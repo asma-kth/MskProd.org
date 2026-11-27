@@ -332,10 +332,10 @@ def _task_icon(task):
 RUN_ART = ('<img class="st-run-shot" src="/assets/img/city-run-scene.jpg" width="1440" height="772" alt="" '
            'loading="lazy" decoding="async">')
 
-# Neon Roll's picture: the ball rolling down the slope towards a question gate,
-# drawn by static/js/neonroll.js itself, for its band in the lobby and the
-# start of a run.
-ROLL_ART = ('<img class="st-roll-shot" src="/assets/img/neon-roll-scene.jpg" width="1440" height="772" alt="" '
+# Neon Roll's picture: the ball rolling down the slope between towers lit with
+# neon signs of Pixel the cat, drawn by static/js/neonroll.js itself, for its
+# band in the lobby and the start of a run.
+ROLL_ART = ('<img class="st-roll-shot" src="/assets/img/neon-roll-city.jpg" width="1440" height="772" alt="" '
             'loading="lazy" decoding="async">')
 # The ball on its own, for the link to Neon Roll at the top of the lobby.
 ROLL_BALL = ('<svg class="st-roll-teaser-ball" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
@@ -893,8 +893,9 @@ def _lobby(r):
                 "Tunnel. Every question is a row of neon gates across the tracks: skate through the one with the "
                 "right answer, dodge the trains and barriers, and grab diamonds.",
                 "%d questions, about 6 minutes" % city_run.QUESTIONS),
-        "roll": ("Roll a glowing ball down an endless neon slope. Steer, jump the gaps and dodge the blocks. "
-                 "Questions from this lesson wait at gates along the way: every right answer keeps the ball rolling.",
+        "roll": ("Roll a glowing ball down an endless neon slope, past towers lit up with neon signs of Pixel the cat. "
+                 "Steer, jump the gaps and dodge the blocks. Questions from this lesson wait at gates along the way: "
+                 "every right answer keeps the ball rolling.",
                  "Endless, about 5 minutes"),
     }
     points = {

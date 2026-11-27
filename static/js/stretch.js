@@ -4151,7 +4151,8 @@
     else hero.innerHTML = ROLL_BALL;
     s.appendChild(hero);
     s.appendChild(el("h2", { tabindex: "-1", text: "Neon Roll" }));
-    var sub = "Roll a glowing ball down an endless neon slope. Questions from this lesson wait at gates along the way: " +
+    var sub = "Roll a glowing ball down an endless neon slope, past towers lit up with neon signs of Pixel the cat. " +
+      "Questions from this lesson wait at gates along the way: " +
       "every right answer keeps the ball rolling, but one wrong answer and it stops." +
       (opts.timer ? "" : " The clock is off, so take your time over each question.");
     s.appendChild(el("p", { text: sub }));

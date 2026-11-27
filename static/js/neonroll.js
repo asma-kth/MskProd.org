@@ -7,6 +7,8 @@
    to dodge or jump, gaps to jump, holes, narrow bridges, bends, walls with
    one way through and sudden drops. It gets faster and harder the further
    the ball rolls, and every so often a question gate stands across it.
+   Towers line the slope on both sides, lit with neon signs of Pixel the
+   cat, and a far skyline sits on the horizon.
 
    This file knows nothing about questions. stretch.js starts the world and
    hears back when the ball rolls through a gate, crashes or picks up a gem;
@@ -47,6 +49,53 @@
   var PINK = "#FF2E9A", HOT = "#FF5CB8", SOFT = "#FFA6D8", PALE = "#FFD9EE", DEEP = "#A3105C";
   var FONT = "Poppins, Inter, sans-serif";
 
+  /* Pixel the cat, the site's own mascot, as a neon sign: the outline of
+     mskbuild/cat.py in its box a hundred units square, with ears, the band
+     of the visor, headphones, eyes, nose and mouth. Built once. */
+  var CAT = null;
+  try {
+    if (window.Path2D) CAT = {
+      line: new Path2D("M42 21H58A27 27 0 0 1 85 48V51A27 27 0 0 1 58 78H42A27 27 0 0 1 15 51V48A27 27 0 0 1 42 21Z" +
+        "M22 32L24 10Q24.4 7.2 27.2 8.9L41.5 19M78 32L76 10Q75.6 7.2 72.8 8.9L58.5 19" +
+        "M16 44H12A6 6 0 0 0 6 50V56A6 6 0 0 0 12 62H16M84 44H88A6 6 0 0 1 94 50V56A6 6 0 0 1 88 62H84" +
+        "M16.9 38H83.1M50 67V69.6M50 69.6Q47 72 44.8 69.6M50 69.6Q53 72 55.2 69.6"),
+      eyes: new Path2D("M27.1 53A9.4 10.6 0 1 0 45.9 53A9.4 10.6 0 1 0 27.1 53ZM54.1 53A9.4 10.6 0 1 0 72.9 53A9.4 10.6 0 1 0 54.1 53Z"),
+      nose: new Path2D("M50 67L46.8 64.2H53.2Z")
+    };
+  } catch (e) { CAT = null; }
+
+  /* The sign drawn once at a few sizes and kept, since stroking its glow
+     afresh every frame would cost more than the rest of a tower. Each
+     picture has room around the cat for the glow. */
+  var SPRITE_PAD = 1.3, sprites = {};
+  function catSprite(px) {
+    if (sprites[px] !== undefined) return sprites[px];
+    var c = null;
+    try {
+      if (CAT) {
+        c = document.createElement("canvas");
+        c.width = c.height = Math.round(px * SPRITE_PAD);
+        var g = c.getContext("2d"), k = px / 100;
+        g.translate((c.width - px) / 2, (c.height - px) / 2);
+        g.scale(k, k);
+        g.lineCap = "round"; g.lineJoin = "round";
+        g.fillStyle = "rgba(255,46,154,.5)";
+        g.fill(CAT.eyes);
+        g.strokeStyle = "rgba(255,46,154,.38)";
+        g.lineWidth = 9;
+        g.stroke(CAT.line); g.stroke(CAT.eyes);
+        g.strokeStyle = "#FFE1F1";
+        g.lineWidth = 3;
+        g.stroke(CAT.line); g.stroke(CAT.eyes);
+        g.fillStyle = "#FFE1F1";
+        g.fill(CAT.nose);
+        g.beginPath(); g.arc(33, 48.5, 2.8, 0, Math.PI * 2); g.arc(60, 48.5, 2.8, 0, Math.PI * 2); g.fill();
+      }
+    } catch (e) { c = null; }
+    sprites[px] = c;
+    return c;
+  }
+
   /* ------------------------------------------------------------ helpers */
   function rng(seed) {
     var a = seed >>> 0;
@@ -83,6 +132,14 @@
     var nGems = 0, nCrash = 0, nJump = 0;
     var parts = [], trail = [], stars = [];
     for (var s0 = 0; s0 < 90; s0++) stars.push({ x: rnd(), y: rnd(), d: 0.2 + rnd() * 0.8, r: rnd() < 0.15 ? 1.6 : 1, ph: rnd() * 6 });
+    // a far skyline along the horizon, in fractions of the view, wider than it so it can drift
+    var skyline = [];
+    for (var sx0 = 0; sx0 < 1.6;) {
+      var sw = 0.025 + rnd() * 0.05, sk = { x: sx0, w: sw, h: 0.02 + rnd() * 0.08, cat: rnd() < 0.2, win: [] };
+      for (var sq = 0; sq < 6; sq++) sk.win.push([rnd(), rnd()]);
+      skyline.push(sk);
+      sx0 += sw + rnd() * 0.012;
+    }
 
     function vOf(z) { return v0 + (vTop - v0) * (1 - Math.exp(-Math.max(0, z) / VRAMP)); }
 
@@ -286,8 +343,35 @@
       PATTERNS[kind](lvl);
       flat(lvl >= 3 ? 1 : 2);
     }
-    function fill() { var want = Math.floor(ball.z / ROW) + AHEAD + 24; while (gen.i < want) more(); }
-    function trim() { var keep = Math.floor(cam.z / ROW) - 2; while (rows.length > 1 && rows[0].i < keep) { rows.shift(); base += 1; } }
+    function fill() { var want = Math.floor(ball.z / ROW) + AHEAD + 24; while (gen.i < want) more(); city(); }
+    function trim() {
+      var keep = Math.floor(cam.z / ROW) - 2;
+      while (rows.length > 1 && rows[0].i < keep) { rows.shift(); base += 1; }
+      while (towers.length && towers[0].z1 < cam.z - 1) towers.shift();
+    }
+    /* ----------------------------------------------- the city beside it
+       Towers rise out of the dark on both sides of the slope, with lit
+       windows, neon edges and neon signs of Pixel the cat, on the front of a
+       tower or in a frame standing on its roof. A tower stays where it was
+       built, beside the slope as the slope was there. */
+    var towers = [], nextTower = [START + 14, START + 22];
+    function city() {
+      var upto = gen.i * ROW - 6;
+      for (var sd = 0; sd < 2; sd++) {
+        while (nextTower[sd] < upto) {
+          var z0 = nextTower[sd], depth = 4 + rnd() * 5, w = 3.6 + rnd() * 4, a = at(z0), side = sd ? 1 : -1;
+          var t = { side: side, z0: z0, z1: z0 + depth, xin: a.x + side * (7 + rnd() * 4), w: w,
+                    top: a.y + 1.5 + rnd() * 15, low: a.y - 7, base: a.y - 34, ph: rnd() * 30,
+                    sign: rnd() < 0.6 ? (rnd() < 0.5 ? 1 : 2) : 0, warm: rnd() < 0.55, lit: [] };
+          t.cols = Math.max(3, Math.floor(w / 0.9));
+          t.floors = Math.max(2, Math.floor((t.top - t.low) / 1.4));
+          for (var q = 0; q < t.cols * t.floors; q++) t.lit.push(rnd() < 0.32);
+          towers.push(t);
+          nextTower[sd] = t.z1 + 2 + rnd() * 8;
+        }
+      }
+    }
+
     flat(14);
     rows[Math.floor(START / ROW)].start = true;
     fill();
@@ -328,7 +412,7 @@
       var b = canvas.getBoundingClientRect();
       W = Math.max(1, b.width); H = Math.max(1, b.height);
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      if (W * H * dpr * dpr > 2.6e6) dpr = Math.max(1, Math.sqrt(2.6e6 / (W * H)));
+      if (W * H * dpr * dpr > 2.2e6) dpr = Math.max(1, Math.sqrt(2.2e6 / (W * H)));
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       hy = H * (W < H ? 0.34 : 0.3);
       F = Math.min(0.95 * H, 0.62 * W);
@@ -543,14 +627,25 @@
       ctx.save();
       ctx.translate(sx, sy);
       var bi = Math.floor(ball.z / ROW), drawn = false;
+      // each tower is drawn with the row its nearest part stands on, so the
+      // slope further away goes behind it and the slope nearer comes in front
+      var byRow = {}, close = [];
+      for (var q = 0; q < towers.length; q++) {
+        var t = towers[q];
+        if (t.z1 - cam.z <= NEAR || t.z0 - cam.z > AHEAD * ROW) continue;
+        var ti = Math.floor(Math.max(t.z0, cam.z + NEAR + 0.01) / ROW);
+        if (rowAt(ti)) (byRow[ti] || (byRow[ti] = [])).push(t); else close.push(t);
+      }
       for (var k = rows.length - 1; k >= 0; k--) {
         var r = rows[k];
         if (r.i * ROW - cam.z > AHEAD * ROW) continue;
+        if (byRow[r.i]) byRow[r.i].forEach(tower);
         if ((r.i + 1) * ROW - cam.z <= NEAR) continue;
         tiles(r);
         things(r, r.i === bi);
         if (r.i === bi) drawn = true;
       }
+      close.forEach(tower);
       if (!drawn) drawBall();
       ctx.restore();
       particles();
@@ -590,6 +685,101 @@
         ctx.fillRect(x, y, st.r, st.r);
       }
       ctx.globalAlpha = 1;
+      // the far skyline, drifting a little as the camera moves across
+      var span = W * 1.6, drift = ((-cam.x * 4) % span + span) % span;
+      for (var j = 0; j < skyline.length; j++) {
+        var sk = skyline[j], bx = (sk.x * W + drift) % span - W * 0.3, bw = sk.w * W, bh = sk.h * H;
+        if (bx > W || bx + bw < 0) continue;
+        ctx.globalAlpha = 0.9;
+        ctx.fillStyle = "#0C0209";
+        ctx.fillRect(bx, hy - bh, bw, bh + 3);
+        ctx.fillStyle = "rgba(255,46,154,.55)";
+        ctx.fillRect(bx, hy - bh, bw, 1.2);
+        ctx.fillStyle = "rgba(255,166,216,.5)";
+        for (var wi = 0; wi < sk.win.length; wi++) ctx.fillRect(bx + 2 + sk.win[wi][0] * (bw - 5), hy - bh + 4 + sk.win[wi][1] * (bh - 6), 1.6, 1.6);
+        if (sk.cat && bw > 14) neonCat(bx + bw / 2, hy - bh - bw * 0.42, bw * 0.7, 0.75, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* A tower: the side that faces the slope, then its front, with lit
+       windows, neon edges and perhaps Pixel in neon. */
+    function tower(t) {
+      var zn = Math.max(t.z0, cam.z + NEAR), dn = zn - cam.z, df = t.z1 - cam.z;
+      if (df <= NEAR) return;
+      var a = fog(dn);
+      if (a <= 0.02) return;
+      var sN = F / dn, sF = F / df, xo = t.xin + t.side * t.w, keep = ctx.globalAlpha;
+      var X = function (x, s) { return mx + (x - cam.x) * s; }, Y = function (y, s) { return hy + (cam.y - y) * s; };
+      var lw = clamp(sN * 0.025, 0.6, 2.2);
+      ctx.globalAlpha = keep * a;
+      ctx.lineJoin = "round";
+      if (t.side > 0 ? cam.x < t.xin : cam.x > t.xin) {
+        ctx.fillStyle = "#0A0207";
+        ctx.beginPath();
+        quadPath(X(t.xin, sN), Y(t.top, sN), X(t.xin, sF), Y(t.top, sF), X(t.xin, sF), Y(t.base, sF), X(t.xin, sN), Y(t.base, sN));
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,46,154,.26)";
+        ctx.lineWidth = Math.max(0.6, lw * 0.6);
+        ctx.beginPath();
+        for (var y = t.top - 2.2; y > t.low; y -= 3) { ctx.moveTo(X(t.xin, sN), Y(y, sN)); ctx.lineTo(X(t.xin, sF), Y(y, sF)); }
+        ctx.stroke();
+        ctx.strokeStyle = HOT;
+        ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(X(t.xin, sN), Y(t.top, sN)); ctx.lineTo(X(t.xin, sF), Y(t.top, sF)); ctx.stroke();
+      }
+      if (t.z0 - cam.z >= NEAR) {
+        var x1 = X(t.xin, sN), x2 = X(xo, sN), L = Math.min(x1, x2), Rt = Math.max(x1, x2), yt = Y(t.top, sN), yb = Y(t.base, sN);
+        if (Rt > 0 && L < W) {
+          ctx.fillStyle = "#110309";
+          ctx.fillRect(L, yt, Rt - L, yb - yt);
+          // lit windows, leaving room for a sign on the front
+          var cw = (Rt - L) / t.cols, rh = (t.top - t.low) / t.floors * sN, skip = t.sign === 1 ? Math.ceil((Math.min(t.w * 0.74, 4.6) + 0.8) / 1.4) : 0;
+          if (cw > 3 && rh > 3) {
+            ctx.fillStyle = t.warm ? "rgba(255,46,154,.8)" : "rgba(255,143,203,.72)";
+            for (var j = skip; j < t.floors; j++) {
+              for (var i = 0; i < t.cols; i++) {
+                if (t.lit[j * t.cols + i]) ctx.fillRect(L + i * cw + cw * 0.3, yt + j * rh + rh * 0.32, cw * 0.4, rh * 0.34);
+              }
+            }
+          }
+          // neon on the roof line and down the corner nearest the slope
+          ctx.strokeStyle = HOT;
+          ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.moveTo(x2, yt); ctx.lineTo(x1, yt); ctx.lineTo(x1, Y(t.low, sN)); ctx.stroke();
+          var on = calm || (T + t.ph) % 9 > 0.16 ? 1 : 0.3, mid = X(t.xin + t.side * t.w / 2, sN);
+          if (t.sign === 1) {
+            var m = Math.min(t.w * 0.74, 4.6);
+            neonCat(mid, Y(t.top - m / 2 - 0.5, sN), m * sN, 1, on);
+          } else if (t.sign === 2) {
+            // a frame standing on the roof, on two legs
+            var fw = Math.min(t.w * 0.9, 5.4), fy = t.top + 0.7, fl = X(t.xin + t.side * (t.w - fw) / 2, sN), fr = X(t.xin + t.side * (t.w + fw) / 2, sN);
+            var fL = Math.min(fl, fr), fR = Math.max(fl, fr), ft = Y(fy + fw * 0.86, sN), fb = Y(fy, sN);
+            ctx.strokeStyle = "rgba(255,166,216,.7)";
+            ctx.beginPath(); ctx.moveTo(fL + (fR - fL) * 0.25, fb); ctx.lineTo(fL + (fR - fL) * 0.25, yt); ctx.moveTo(fL + (fR - fL) * 0.75, fb); ctx.lineTo(fL + (fR - fL) * 0.75, yt); ctx.stroke();
+            ctx.fillStyle = "rgba(10,2,8,.88)";
+            ctx.fillRect(fL, ft, fR - fL, fb - ft);
+            ctx.strokeStyle = rgba(PINK, 0.4 * on); ctx.lineWidth = lw * 3;
+            ctx.strokeRect(fL, ft, fR - fL, fb - ft);
+            ctx.strokeStyle = on > 0.5 ? PALE : PINK; ctx.lineWidth = lw;
+            ctx.strokeRect(fL, ft, fR - fL, fb - ft);
+            neonCat(mid, (ft + fb) / 2, (fb - ft) * 0.82, 1, on);
+          }
+        }
+      }
+      ctx.globalAlpha = keep;
+    }
+
+    /* Pixel in neon, centred on x and y and size pixels across, from a
+       picture drawn once (catSprite). on dims a sign as it flickers. */
+    function neonCat(x, y, size, alpha, on) {
+      if (size < 7) return;
+      var sp = catSprite(size <= 48 ? 64 : size <= 120 ? 128 : 256);
+      if (!sp) return;
+      var keep = ctx.globalAlpha, box = size * SPRITE_PAD;
+      ctx.globalAlpha = keep * alpha * (on > 0.5 ? 1 : 0.4);
+      ctx.drawImage(sp, x - box / 2, y - box / 2, box, box);
+      ctx.globalAlpha = keep;
     }
 
     /* One row of tiles: the sides and fronts that show, the tops, then their neon edges. */
