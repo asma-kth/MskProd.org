@@ -15,9 +15,11 @@ brain training: Odd One Out (logic), Memory Flash (memory) and Fact or Fib
 (speed); content/brain_games.py builds and checks them. Every lesson ends
 with City Run: a robot cat races through a neon cyber city and every lane is
 an answer, twenty questions from the lesson's own tasks; content/city_run.py
-builds and checks them. Results are rated out of three diamonds. The games
-themselves are static/js/stretch.js; this module writes the pages, a hub for
-each key stage, and the links from the lessons to them.
+builds and checks them. Key Stage 3 lessons add Neon Roll: a ball rolls down
+an endless neon slope, and only right answers keep it rolling; it asks City
+Run's questions (content/neon_roll.py). Results are rated out of three
+diamonds. The games themselves are static/js/stretch.js; this module writes
+the pages, a hub for each key stage, and the links from the lessons to them.
 
 Every page also carries the whole task as plain HTML: it is what a browser
 without JavaScript shows, and what prints when a teacher wants it on paper.
@@ -36,6 +38,7 @@ from content import ks5
 from content import ks5_stretch
 from content import brain_games
 from content import city_run
+from content import neon_roll
 
 HUB = "/ks3/stretch/"
 DESC_LIMIT = 160   # characters a search result shows; a longer description is cut mid phrase
@@ -48,10 +51,10 @@ def _desc(name, games, short):
 HUB_TITLE = "Stretch tasks"
 HUB_LEAD3 = ("Three tasks for every Year 7, 8 and 9 lesson: a quiz challenge, This or That with "
              "Pixel the cat, and Memory Match.")
-HUB_LEAD = ("Ten tasks for every Year 7, 8 and 9 lesson: a quiz challenge, This or That with Pixel the cat, "
+HUB_LEAD = ("Eleven tasks for every Year 7, 8 and 9 lesson: a quiz challenge, This or That with Pixel the cat, "
             "Memory Match, Code Word, Link Up and Bug Hunt, three brain games (Odd One Out, Memory Flash and "
-            "Fact or Fib), then City Run, a robot cat's race through a neon cyber city. Every result is rated out of "
-            "three diamonds.")
+            "Fact or Fib), City Run, a robot cat's race through a neon cyber city, and Neon Roll, a ball's endless "
+            "roll down a neon slope. Every result is rated out of three diamonds.")
 
 HUB4 = "/ks4/stretch/"
 HUB4_TITLE = "Key Stage 4 stretch tasks"
@@ -64,11 +67,14 @@ ROUNDS = [("Quiz Blitz", "blitz"), ("Quick Fire", "short"), ("Big Think", "long"
 # what the game and the saved results call each one. Sort It is the fourth
 # task at Key Stage 4. Code Word, Link Up and Bug Hunt follow: the fourth,
 # fifth and sixth at Key Stage 3, the fifth, sixth and seventh at Key Stage 4.
-# The three brain games come next, in a band of their own, and City Run last
-# of all.
+# The three brain games come next, in a band of their own, then City Run,
+# and at Key Stage 3 Neon Roll last of all.
 TASKS = [("quiz", "Quiz Challenge"), ("cat", "This or That"), ("match", "Memory Match"), ("sort", "Sort It"),
          ("word", "Code Word"), ("link", "Link Up"), ("bug", "Bug Hunt"),
-         ("odd", "Odd One Out"), ("flash", "Memory Flash"), ("fib", "Fact or Fib"), ("run", "City Run")]
+         ("odd", "Odd One Out"), ("flash", "Memory Flash"), ("fib", "Fact or Fib"), ("run", "City Run"),
+         ("roll", "Neon Roll")]
+# City Run and Neon Roll each have a band of their own at the end of the lobby.
+BANDS = ("run", "roll")
 GAMES = ("word", "link", "bug")
 BRAIN = ("odd", "flash", "fib")
 SKILL = {"odd": "Logic", "flash": "Memory", "fib": "Speed"}
@@ -82,13 +88,18 @@ def _tasks(r):
     """The tasks one lesson has, in the order its page offers them."""
     st = r["stretch"]
     brain = bool(st.groups and st.bugs and len(st.pairs) >= max(brain_games.FLASH_LEVELS))
+    run = city_run.available(r["stage"], brain)
     has = {"sort": bool(st.sort), "word": bool(st.words), "link": bool(st.groups), "bug": bool(st.bugs),
-           "odd": brain, "flash": brain, "fib": brain, "run": city_run.available(r["stage"], brain)}
+           "odd": brain, "flash": brain, "fib": brain, "run": run, "roll": neon_roll.available(r["stage"], run)}
     return [t for t in TASKS if has.get(t[0], True)]
 
 
 def _has_run(r):
     return any(t == "run" for t, _ in _tasks(r))
+
+
+def _has_roll(r):
+    return any(t == "roll" for t, _ in _tasks(r))
 
 
 def _tasks_of(recs):
@@ -275,6 +286,21 @@ def _task_icon(task):
                 '<path d="M12.5 37.5 6 36.5M12.5 39.5 6.5 41M37.5 37.5 44 36.5M37.5 39.5 43.5 41" stroke="#7A7E9E" '
                 'stroke-width="1" stroke-linecap="round"/>'
                 '</svg>')
+    if task == "roll":
+        # A glowing pink ball on a neon slope that runs away into the dark.
+        return ('<svg viewBox="0 0 50 50" aria-hidden="true" focusable="false">'
+                '<rect x="1" y="1" width="48" height="48" rx="12" fill="#09020A"/>'
+                '<path d="M5 47 20.5 17h9L45 47Z" fill="#1A0612"/>'
+                '<path d="M5 47 20.5 17h9L45 47M8.8 39.6h32.4M12.75 32h24.5M16.7 24.3h16.6M23.5 17l-5.17 30M26.5 17l5.17 30" '
+                'fill="none" stroke="#FF2E9A" stroke-width="1.3" stroke-linejoin="round"/>'
+                '<circle cx="25" cy="31" r="10.5" fill="#FF2E9A" opacity=".25"/>'
+                '<circle cx="25" cy="31" r="7.6" fill="#FF2E9A"/>'
+                '<path d="M17.5 32.4a7.6 7.6 0 0 0 15 0Z" fill="#B3105F" opacity=".7"/>'
+                '<circle cx="22.4" cy="28.2" r="3" fill="#FF8FCB"/>'
+                '<ellipse cx="22" cy="27.4" rx="1.7" ry="1" fill="#fff" transform="rotate(-30 22 27.4)"/>'
+                '<path d="M17.8 30.6q7.2 2.6 14.4 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>'
+                '<circle cx="25" cy="31" r="7.6" fill="none" stroke="#FFD9EE" stroke-width=".9"/>'
+                '<path d="M40 6.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1Z" fill="#FFD9EE"/></svg>')
     if task == "sort":
         return ('<svg viewBox="0 0 50 50" aria-hidden="true" focusable="false">'
                 '<path d="M2.5 30h19.5l-2.3 16.5H4.8Z" fill="#F97316" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>'
@@ -306,6 +332,20 @@ def _task_icon(task):
 RUN_ART = ('<img class="st-run-shot" src="/assets/img/city-run-scene.jpg" width="1440" height="772" alt="" '
            'loading="lazy" decoding="async">')
 
+# Neon Roll's picture: the ball rolling down the slope towards a question gate,
+# drawn by static/js/neonroll.js itself, for its band in the lobby and the
+# start of a run.
+ROLL_ART = ('<img class="st-roll-shot" src="/assets/img/neon-roll-scene.jpg" width="1440" height="772" alt="" '
+            'loading="lazy" decoding="async">')
+# The ball on its own, for the link to Neon Roll at the top of the lobby.
+ROLL_BALL = ('<svg class="st-roll-teaser-ball" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
+             '<circle cx="20" cy="20" r="19" fill="#09020A"/><circle cx="20" cy="20" r="13" fill="#FF2E9A"/>'
+             '<path d="M7.2 21.6a13 13 0 0 0 25.6 0Z" fill="#B3105F" opacity=".7"/>'
+             '<circle cx="16" cy="15.5" r="5" fill="#FF8FCB"/>'
+             '<ellipse cx="15.2" cy="14.2" rx="2.8" ry="1.6" fill="#fff" transform="rotate(-30 15.2 14.2)"/>'
+             '<path d="M7.6 18.6q12.4 4.6 24.8 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>'
+             '<circle cx="20" cy="20" r="13" fill="none" stroke="#FFD9EE" stroke-width="1.2"/></svg>')
+
 
 def ks3_records():
     """Every Key Stage 3 stretch task in teaching order, with what its pages need to know."""
@@ -328,10 +368,10 @@ def ks3_records():
                 "hub": HUB, "active": "/ks3/", "level": "Key Stage 3, %s" % unit.title,
                 "course_name": ks3.COURSE.title, "course_url": "/ks3/",
                 "desc": _desc("%s (%s, lesson %d)" % (st.lesson, topic.title, n),
-                              "ten stretch games: a quiz, This or That, Memory Match, Code Word, Link Up, Bug Hunt, "
-                              "three brain games and City Run." if st.words else
+                              "eleven stretch games: a quiz, This or That, Memory Match, Code Word, Link Up, Bug Hunt, "
+                              "three brain games, City Run and Neon Roll." if st.words else
                               "a quiz challenge, This or That with Pixel the cat, and Memory Match.",
-                              "ten stretch games, from a quiz to City Run, a neon city race." if st.words
+                              "eleven stretch games, from a quiz to City Run and Neon Roll." if st.words
                               else "three stretch games."),
             })
     return out
@@ -457,6 +497,9 @@ def check():
     run = city_run.check(records(), _has_run)
     if run:
         raise SystemExit("City Run failed its checks:\n  " + "\n  ".join(run))
+    roll = neon_roll.check(records(), _has_roll, _has_run)
+    if roll:
+        raise SystemExit("Neon Roll failed its checks:\n  " + "\n  ".join(roll))
     return missing
 
 
@@ -562,6 +605,10 @@ def payload(r, nxt):
                   for q, right, wrong, why, code, lang in city_run.picks(st)],
             "n": city_run.QUESTIONS, "mix": [list(m) for m in city_run.MIX], "d": list(city_run.DISTRICTS),
         }
+    if _has_roll(r):
+        # Neon Roll asks City Run's questions, above: all it needs is how many
+        # right answers win two and three diamonds
+        d["roll"] = {"g": list(neon_roll.GOALS)}
     return d
 
 
@@ -648,6 +695,10 @@ def _sheet(r):
         sort_q += ('<h3>City Run</h3><p class="st-sheet-hint">City Run is a race through a neon cyber city, played on screen. '
                    'It asks %d of the questions above, from the quiz, This or That, Memory Flash and Fact or Fib.</p>'
                    % city_run.QUESTIONS)
+    if _has_roll(r):
+        sort_q += ('<h3>Neon Roll</h3><p class="st-sheet-hint">Neon Roll is a ball rolling down an endless neon slope, '
+                   'played on screen. Every right answer keeps it rolling. It asks the questions above, from the quiz, '
+                   'This or That, Memory Flash and Fact or Fib.</p>')
     return """<section class="st-sheet" id="st-sheet" aria-labelledby="st-sheet-title">
   <h2 id="st-sheet-title">%s: the questions</h2>
   <h3>Quiz Challenge, round 1: Quiz Blitz</h3><ol class="st-sheet-list">%s</ol>
@@ -842,6 +893,9 @@ def _lobby(r):
                 "Tunnel. Every question is a row of neon gates across the tracks: skate through the one with the "
                 "right answer, dodge the trains and barriers, and grab diamonds.",
                 "%d questions, about 6 minutes" % city_run.QUESTIONS),
+        "roll": ("Roll a glowing ball down an endless neon slope. Steer, jump the gaps and dodge the blocks. "
+                 "Questions from this lesson wait at gates along the way: every right answer keeps the ball rolling.",
+                 "Endless, about 5 minutes"),
     }
     points = {
         "cat": ["Two answers to every question", "A fish treat for every right answer",
@@ -863,6 +917,8 @@ def _lobby(r):
         "fib": ["Swipe, tap or use the arrow keys", "Every fib comes with its fix", "Streaks multiply your points"],
         "run": ["%d questions from this lesson, in four parts of the city" % city_run.QUESTIONS,
                 "Swipe, tap or use the arrow keys", "Dodge trains and holograms, and jump crates and cones"],
+        "roll": ["Questions from this lesson at every gate", "Hold the arrow keys or a side of the slope to steer",
+                 "%d right answers win two diamonds, %d win three" % neon_roll.GOALS],
     }
     tasks = _tasks(r)
 
@@ -879,7 +935,7 @@ def _lobby(r):
                                '<ul class="st-points">%s</ul>' % "".join("<li>%s%s</li>" % (ico("i-check"), esc(t))
                                                                          for t in points[task])),
                        clock=ico("i-clock"), play=ico("i-play"))
-    main = [t for t in tasks if t[0] not in BRAIN and t[0] != "run"]
+    main = [t for t in tasks if t[0] not in BRAIN and t[0] not in BANDS]
     cards = [card(task, name, "Task %d" % n, "h2") for n, (task, name) in enumerate(main, 1)]
     brain = [t for t in tasks if t[0] in BRAIN]
     band = ""
@@ -914,6 +970,25 @@ def _lobby(r):
                    ico("i-clock"), about["run"][1], ico("i-play"))
         teaser = ('\n    <a class="st-run-teaser" href="#st-run">%s<span><b>City Run</b> Race a skating robot cat through a neon city</span></a>'
                   % robocat.head(cls="rc rc-head-only st-run-teaser-cat"))
+    roll = ""
+    if any(t == "roll" for t, _ in tasks):
+        roll = """<section class="st-roll-band st-task-roll" id="st-roll" aria-labelledby="st-roll-h">
+    <div class="st-roll-art" aria-hidden="true">%s</div>
+    <div class="st-roll-body">
+      <h2 class="st-roll-tag" id="st-roll-h"><span class="st-roll-ico" data-st-art="roll">%s</span>Bonus challenge</h2>
+      <h3 id="st-t-roll">Neon Roll</h3>
+      <p class="st-task-sum">%s</p>
+      <ul class="st-points">%s</ul>
+      <p class="st-task-time">%s %s</p>
+      <p class="st-best" data-st-best="roll" hidden></p>
+      <button class="st-start" type="button" data-st-start="roll">%s Play<span class="sr-only"> Neon Roll</span></button>
+    </div>
+  </section>""" % (ROLL_ART, _task_icon("roll"), esc(about["roll"][0]),
+                    "".join("<li>%s%s</li>" % (ico("i-check"), esc(t)) for t in points["roll"]),
+                    ico("i-clock"), about["roll"][1], ico("i-play"))
+        # two links to the bands, side by side
+        teaser = ('\n    <div class="st-teasers">%s\n    <a class="st-roll-teaser" href="#st-roll">%s<span><b>Neon Roll</b> '
+                  'Roll a ball down an endless neon slope</span></a></div>' % (teaser, ROLL_BALL))
     return """<section class="st-lobby" id="st-lobby" aria-labelledby="st-title">
   <div class="st-bg" aria-hidden="true">%s</div>
   <div class="st-lobby-host" aria-hidden="true">%s</div>
@@ -932,7 +1007,7 @@ def _lobby(r):
       %s
   </div>
   %s
-  %s
+  %s%s
   <div class="st-lobby-go">
     <button class="st-link" type="button" data-st-print="sheet">%s Print the questions</button>
     <button class="st-link" type="button" data-st-print="answers">%s Print with answers</button>
@@ -940,7 +1015,7 @@ def _lobby(r):
   <p class="st-nojs">The games need JavaScript. Every question is below, with the answers at the end.</p>
 </section>""" % (BG, cat.rig(cls="px st-px"), " &middot; ".join(esc(k) for k in r["kicker"]),
                  esc(r["title"]), ico("i-timer"), ico("i-sound"), teaser, len(main), "\n      ".join(cards), band, run,
-                 ico("i-paper"), ico("i-check"))
+                 ("\n  " + roll) if roll else "", ico("i-paper"), ico("i-check"))
 
 
 def _lesson_page(r, nxt, prev):
@@ -981,7 +1056,8 @@ def _lesson_page(r, nxt, prev):
     }]
     return layout(title=title, description=r["desc"], path=r["url"], body=body, active=r["active"],
                   extra_head='<link rel="stylesheet" href="/assets/css/stretch.css">',
-                  scripts=["/assets/js/quiz.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) + ["/assets/js/stretch.js"],
+                  scripts=["/assets/js/quiz.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
+                  (["/assets/js/neonroll.js"] if _has_roll(r) else []) + ["/assets/js/stretch.js"],
                   jsonld=ld)
 
 
@@ -1034,6 +1110,17 @@ GLYPHS = ('<svg class="st-glyphs" width="0" height="0" aria-hidden="true" focusa
           '<path d="M7.3 13.3v2.6M9.5 13.3v2.6M7.3 14.6h2.2M14.5 13.3v2.6M16.7 13.3v2.6M14.5 14.6h2.2" stroke="#67E8F9" '
           'stroke-width=".8" stroke-linecap="round"/><path d="M11.3 18.9h1.4l-.7.8Z" fill="#3B3346"/></symbol>'
           '<symbol id="st-gem" viewBox="0 0 24 22">' + GEM_FACETS + '</symbol></svg>')
+# Neon Roll's mark, added to the hubs whose lessons have it.
+GLYPH_ROLL = ('<symbol id="st-g-roll" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#09020A"/>'
+              '<path d="M3 22 9.6 8.5h4.8L21 22M6.4 15.6h11.2" fill="none" stroke="#FF2E9A" stroke-width="1.1" '
+              'stroke-linejoin="round"/><circle cx="12" cy="14.2" r="5" fill="#FF2E9A"/>'
+              '<circle cx="10.3" cy="12.5" r="1.8" fill="#FFD9EE"/></symbol>')
+
+
+def _glyphs(tasks):
+    if any(t == "roll" for t, _ in tasks):
+        return GLYPHS.replace('<symbol id="st-gem"', GLYPH_ROLL + '<symbol id="st-gem"', 1)
+    return GLYPHS
 
 
 def _hub_tasks(tasks):
@@ -1043,8 +1130,8 @@ def _hub_tasks(tasks):
         return ('<span class="st-hub-task" data-st-task="%s"><svg class="st-g" aria-hidden="true" focusable="false">'
                 '<use href="#st-g-%s"></use></svg><span class="st-gems" data-st-gems aria-hidden="true">%s</span>'
                 '<span class="sr-only" data-st-sr>%s: not played yet.</span></span>' % (task, task, _gem() * 3, name))
-    main = [t for t in tasks if t[0] not in BRAIN and t[0] != "run"]
-    brain = [t for t in tasks if t[0] in BRAIN or t[0] == "run"]
+    main = [t for t in tasks if t[0] not in BRAIN and t[0] not in BANDS]
+    brain = [t for t in tasks if t[0] in BRAIN or t[0] in BANDS]
     cls = {4: " is-four", 6: " is-six", 7: " is-seven"}.get(len(main), "")
     out = '<span class="st-hub-tasks%s">%s</span>' % (cls, "".join(badge(*t) for t in main))
     if brain:
@@ -1076,7 +1163,7 @@ def _hub_page(*, path, title, h1, lead, trail, sections, tasks, course_name, cou
   </div>
 </div></section>
 <div class="wrap st-hub">%s%s</div>""" % (crumbs(trail), esc(h1), esc(lead), jump, len(tasks),
-                                          "".join(_task_icon(t) for t, _ in tasks), GLYPHS, sections)
+                                          "".join(_task_icon(t) for t, _ in tasks), _glyphs(tasks), sections)
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org", "@type": "CollectionPage", "name": h1,
         "description": lead, "url": SITE_URL + path, "inLanguage": "en-GB",
@@ -1105,8 +1192,8 @@ def _hub(recs):
                          % (slugify(year), year, "".join(units)))
     tasks = _tasks_of(recs)
     # The lead is too long for a search snippet, so the description says it shorter
-    summary = ("Ten stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run, a robot cat's neon "
-               "city race, with diamonds to win." if len(tasks) > 3 else "")
+    summary = ("Eleven stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run and Neon Roll, "
+               "with diamonds to win." if len(tasks) > 3 else "")
     return _hub_page(path=HUB, title="KS3 Computing stretch tasks", h1=HUB_TITLE, summary=summary,
                      lead=HUB_LEAD if len(tasks) > 3 else HUB_LEAD3,
                      trail=[("Home", "/"), ("Key Stage 3", "/ks3/"), (HUB_TITLE, None)],
@@ -1193,7 +1280,8 @@ def _publish(recs, register, add_search):
                        "%s %s, lesson %d" % (r["topic"].spec, r["topic"].title, r["n"]),
                        ("stretch task challenge quiz game this or that pixel cat memory match pairs code word "
                         "link up bug hunt word puzzle brain games odd one out memory flash fact or fib diamonds "
-                        "city run cyber city neon runner robot cat inline skates ks3 %s %s %s" % (r["year"], r["topic"].title, r["title"])).lower())
+                        "city run cyber city neon runner robot cat inline skates neon roll rolling ball slope "
+                        "ks3 %s %s %s" % (r["year"], r["topic"].title, r["title"])).lower())
         else:
             add_search("Stretch tasks: %s" % r["title"], r["url"], "%s %s" % (r["cname"], r["topic"].spec),
                        ("stretch task challenge quiz game this or that pixel cat memory match sort it code word link up "
@@ -1215,10 +1303,11 @@ def build(register, add_search):
     write(HUB, _hub(ks3r))
     register(HUB, 0.8, "weekly")
     add_search(HUB_TITLE, HUB, "Years 7, 8 and 9: %s tasks for every lesson"
-               % ("ten" if len(_tasks_of(ks3r)) > 3 else "three"),
+               % {3: "three", 10: "ten", 11: "eleven"}.get(len(_tasks_of(ks3r)), str(len(_tasks_of(ks3r)))),
                "stretch tasks challenge extension fast finishers quiz game kahoot this or that pixel cat "
                "memory match pairs code word link up bug hunt word puzzle games brain games odd one out "
-               "memory flash fact or fib diamonds city run cyber city neon runner robot cat inline skates ks3 year 7 year 8 year 9 lessons")
+               "memory flash fact or fib diamonds city run cyber city neon runner robot cat inline skates "
+               "neon roll rolling ball slope ks3 year 7 year 8 year 9 lessons")
     if ks4r:
         for key in dict.fromkeys(r["ckey"] for r in ks4r):
             _publish([r for r in ks4r if r["ckey"] == key], register, add_search)
@@ -1258,3 +1347,4 @@ def build(register, add_search):
     runs = [r for r in recs if _has_run(r)]
     n_run = sum(sum(city_run.counts(r["key"], r["stretch"]).values()) for r in runs)
     print("City Run: %d lessons, %d questions to draw from checked" % (len(runs), n_run))
+    print("Neon Roll: %d lessons" % len([r for r in recs if _has_roll(r)]))

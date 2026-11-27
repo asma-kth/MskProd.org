@@ -16,8 +16,10 @@
  * Then three brain games replay the lesson as brain training: Odd One Out
  * (logic), Memory Flash (memory) and Fact or Fib (speed). Every lesson ends
  * with City Run: a robot cat races through a neon cyber city and every lane is
- * an answer; static/js/cityrun.js draws the street. Every result is rated out
- * of three diamonds. Best scores are kept on this device only.
+ * an answer; static/js/cityrun.js draws the street. Key Stage 3 lessons add
+ * Neon Roll: a ball rolls down an endless neon slope, and every right answer
+ * keeps it rolling; static/js/neonroll.js draws the slope. Every result is
+ * rated out of three diamonds. Best scores are kept on this device only.
  *
  * The hub page uses only the diamond painting near the top of this file.
  */
@@ -240,10 +242,10 @@
   }
 
   /* ================================================================ HUB */
-  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run"];
+  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run", "roll"];
   var TASK_NAMES = { quiz: "Quiz Challenge", cat: "This or That", match: "Memory Match", sort: "Sort It",
                      word: "Code Word", link: "Link Up", bug: "Bug Hunt",
-                     odd: "Odd One Out", flash: "Memory Flash", fib: "Fact or Fib", run: "City Run" };
+                     odd: "Odd One Out", flash: "Memory Flash", fib: "Fact or Fib", run: "City Run", roll: "Neon Roll" };
   var BRAIN = { odd: "Logic", flash: "Memory", fib: "Speed" };
   /* The Quiz Challenge keeps the lesson's own key, so results saved before
      the other tasks existed still count. */
@@ -419,9 +421,9 @@
       ui.groupsChip = el("span", { class: "st-chip" }, [el("small", { text: "Groups" }), ui.groupsN]);
       ui.timeChip = el("span", { class: "st-chip st-chip-time", hidden: !opts.timer }, [el("span", { html: ico("i-timer") }).firstChild, ui.timeN]);
       chips = [ui.groupsChip, ui.timeChip];
-    } else if (BRAIN[task] || task === "run") {
+    } else if (BRAIN[task] || task === "run" || task === "roll") {
       ui.progN = el("span", { text: "" });
-      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : "Round" }), ui.progN]);
+      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : "Round" }), ui.progN]);
       ui.ptsN = el("span", { text: "0" });
       ui.ptsChip = el("span", { class: "st-chip st-chip-gem" }, [el("span", { class: "st-chip-gemico", html: GEM }), el("small", { text: "Points" }), ui.ptsN]);
       ui.multi = el("b", { class: "st-multi", hidden: true });
@@ -519,7 +521,8 @@
   function has(task) {
     return task === "sort" ? !!D.sort : task === "word" ? !!D.words : task === "link" ? !!D.link :
       task === "bug" ? !!D.bugs : BRAIN[task] ? !!(D.odd && D.fib && D.flash && D.link) :
-      task === "run" ? !!(D.run && D.fib && D.flash && window.MskCityRun) : !!TASK_NAMES[task];
+      task === "run" ? !!(D.run && D.fib && D.flash && window.MskCityRun) :
+      task === "roll" ? !!(D.roll && D.run && D.fib && D.flash && window.MskNeonRoll) : !!TASK_NAMES[task];
   }
   function begin(task) {
     task = has(task) ? task : "quiz";
@@ -546,6 +549,7 @@
     else if (task === "flash") flashSplash();
     else if (task === "fib") fibSplash();
     else if (task === "run") runSplash();
+    else if (task === "roll") rollSplash();
     else matchSplash();
   }
   function leave(ask) {
@@ -598,6 +602,7 @@
       e.preventDefault(); fibAnswer(e.key === "ArrowRight", false); return;
     }
     if (G.task === "run" && G.world && !G.done && runKey(e, tag)) { e.preventDefault(); return; }
+    if (G.task === "roll" && G.world && !G.done && rollKey(e, tag)) { e.preventDefault(); return; }
     if (/^[1-6]$/.test(e.key) && ui.tiles && !G.locked) {
       var t = ui.tiles[parseInt(e.key, 10) - 1];
       if (t && !t.disabled) { e.preventDefault(); t.click(); }
@@ -4047,6 +4052,495 @@
     });
     stage.classList.remove("is-running");
   }
+  /* =========================================================== NEON ROLL */
+  /* A glowing ball rolls down an endless neon slope. Hold left or right to
+     steer, and jump the gaps, the holes and the low blocks. Every so often a
+     question gate stops the ball and asks a question from the lesson: a
+     right answer and it rolls on, a wrong one and it stops for good. A crash
+     asks a question too, and a right answer puts the ball back on the slope.
+     It asks City Run's questions: the quiz's, This or That's, Memory Flash's
+     pairs and Fact or Fib's statements. static/js/neonroll.js draws the
+     slope; what is right is decided here. */
+  var ROLL_RIGHT = ["Correct!", "Spot on!", "Brilliant!", "Nailed it!", "Superb!", "Yes!"];
+  var ROLL_SAVED = ["Saved!", "Back on the slope!", "Phew, saved!"];
+  var ROLL_WRONG = ["Not quite.", "Not this time.", "So close."];
+  var ROLL_PTS = 100, ROLL_SAVE_PTS = 50, ROLL_QUICK = 50, ROLL_GEM = 10;
+  var ROLL_BALL = '<svg class="st-roll-ballart" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+    '<circle cx="60" cy="60" r="56" fill="#FF2E9A" opacity=".16"/><circle cx="60" cy="60" r="46" fill="#FF2E9A" opacity=".22"/>' +
+    '<circle cx="60" cy="60" r="38" fill="#FF2E9A"/><path d="M22.4 64a38 38 0 0 0 75.2 0Z" fill="#B3105F" opacity=".75"/>' +
+    '<circle cx="48" cy="46" r="15" fill="#FF8FCB"/><path d="M23 56q37 14 74 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<path d="M60 22.5q-10 37.5 0 75" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>' +
+    '<ellipse cx="45" cy="40" rx="8" ry="4.6" fill="#fff" transform="rotate(-30 45 40)"/>' +
+    '<circle cx="60" cy="60" r="38" fill="none" stroke="#FFD9EE" stroke-width="2.4"/>' +
+    '<path d="M101 20l2.6 5.6 5.6 2.6-5.6 2.6-2.6 5.6-2.6-5.6-5.6-2.6 5.6-2.6Z" fill="#FFD9EE"/>' +
+    '<path d="M16 88l1.8 3.9 3.9 1.8-3.9 1.8-1.8 3.9-1.8-3.9-3.9-1.8 3.9-1.8Z" fill="#FF8FCB"/></svg>';
+  var ROLL_FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21 21 7" stroke="#FF2E9A" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M15 3v8" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/><path d="M15 3.4h6.2l-1.8 2.2 1.8 2.2H15Z" fill="#FF2E9A" stroke="#1E293B" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<circle cx="6.5" cy="15.6" r="2.6" fill="#FF5CB8" stroke="#1E293B" stroke-width="1.2"/></svg>';
+
+  /* Twenty questions at a time in City Run's mix, with no three of a kind in
+     a row. Questions this run has not asked yet come first, so a long run
+     goes through the lesson before it repeats anything. A question is known
+     by its words and its code together: several ask "What is printed?" of
+     different programs. */
+  function rollId(q) { return q.q + "|" + (q.c || q.code || ""); }
+  function rollDeal(asked) {
+    var R = D.run, most = {}, out = [];
+    R.mix.forEach(function (m) { most[m[0]] = m[1]; });
+    function fresh(list, key) {
+      return shuffle(list.filter(function (x) { return !asked[key(x)]; })).concat(shuffle(list.filter(function (x) { return asked[key(x)]; })));
+    }
+    fresh(R.c, rollId).slice(0, most.c).forEach(function (q) {
+      out.push({ k: "c", q: q.q, code: q.c, x: q.x, o: [q.o[0]].concat(shuffle(q.o.slice(1)).slice(0, 2)) });
+    });
+    fresh(R.p, rollId).slice(0, most.p).forEach(function (q) {
+      out.push({ k: "p", q: q.q, code: q.c, x: q.x, o: [q.o[0], q.o[1]] });
+    });
+    var pairs = D.flash.p, idx = pairs.map(function (p, i) { return i; });
+    fresh(idx, function (i) { return pairs[i].b + "|"; }).slice(0, Math.min(most.m, pairs.length)).forEach(function (i) {
+      var other = shuffle(idx.filter(function (j) { return j !== i; })).slice(0, 2);
+      out.push({ k: "m", q: pairs[i].b, o: [pairs[i].a, pairs[other[0]].a, pairs[other[1]].a] });
+    });
+    var need = R.n - out.length, key = function (f) { return f.s + "|"; };
+    var fibs = fresh(D.fib.filter(function (f) { return !f.t; }), key), facts = fresh(D.fib.filter(function (f) { return f.t; }), key);
+    var nf = Math.min(fibs.length, Math.ceil(need / 2)), nt = Math.min(facts.length, need - nf);
+    nf = Math.min(fibs.length, need - nt);
+    fibs.slice(0, nf).concat(facts.slice(0, nt)).forEach(function (f) { out.push({ k: "f", q: f.s, truth: !!f.t, x: f.x }); });
+    for (var k = 0; k < 120; k++) {
+      out = shuffle(out);
+      var three = false;
+      for (var i = 2; i < out.length; i++) if (out[i].k === out[i - 1].k && out[i].k === out[i - 2].k) three = true;
+      if (!three) break;
+    }
+    out.forEach(function (q) {
+      if (q.k === "f") { q.opts = [{ t: "Fib", fib: true }, { t: "Fact" }]; q.right = q.truth ? 1 : 0; return; }
+      var order = shuffle(q.o.map(function (o, j) { return j; }));
+      q.opts = order.map(function (j) { return { t: q.o[j] }; });
+      q.right = order.indexOf(0);
+    });
+    return out;
+  }
+  function rollNext() {
+    if (!G.deck.length) G.deck = rollDeal(G.seen);
+    var q = G.deck.shift();
+    G.seen[rollId(q)] = true;
+    return q;
+  }
+  function rollLetter(q, i) { return q.k === "f" ? q.opts[i].t : "ABC".charAt(i); }
+  function rollPoints() {
+    return G.world ? Math.floor(G.world.distance()) + G.qPts + G.world.gems() * ROLL_GEM : G.pts;
+  }
+  function rollChips() {
+    ui.progN.textContent = String(G.right);
+    ui.progChip.setAttribute("aria-label", plural(G.right, "right answer"));
+    var p = rollPoints();
+    ui.ptsN.textContent = fmt(p);
+    ui.ptsChip.setAttribute("aria-label", fmt(p) + " points");
+  }
+
+  function rollSplash() {
+    label("Neon Roll", "Endless slope");
+    ui.dots.innerHTML = "";
+    G.right = 0; G.qPts = 0; G.pts = 0;
+    rollChips();
+    var s = screen("st-splash st-roll-splash");
+    s.appendChild(el("span", { class: "st-splash-tag st-roll-badge", text: "Endless slope" }));
+    // the picture from the lobby, or the ball on its own
+    var shot = lobby.querySelector(".st-roll-shot"), hero = el("div", { class: "st-roll-hero", "aria-hidden": "true" });
+    if (shot) { var pic = shot.cloneNode(true); pic.setAttribute("loading", "eager"); hero.appendChild(pic); }
+    else hero.innerHTML = ROLL_BALL;
+    s.appendChild(hero);
+    s.appendChild(el("h2", { tabindex: "-1", text: "Neon Roll" }));
+    var sub = "Roll a glowing ball down an endless neon slope. Questions from this lesson wait at gates along the way: " +
+      "every right answer keeps the ball rolling, but one wrong answer and it stops." +
+      (opts.timer ? "" : " The clock is off, so take your time over each question.");
+    s.appendChild(el("p", { text: sub }));
+    var how = el("ul", { class: "st-run-how st-roll-how" });
+    [[RUN_ARROW[0] + RUN_ARROW[2], "Steer", "hold the arrow keys, A and D, or a side of the slope"],
+     [RUN_ARROW[1], "Jump", "up arrow, W or space, or tap the middle of the slope"],
+     ['<b class="st-run-k">1</b><b class="st-run-k">2</b><b class="st-run-k">3</b>', "Answer", "tap an answer, or press its number"],
+     [CROSS, "Crash", "a right answer puts the ball back on the slope"]].forEach(function (r) {
+      how.appendChild(el("li", {}, [el("span", { class: "st-run-how-ico", "aria-hidden": "true", html: r[0] }), el("b", { text: r[1] + ": " }), document.createTextNode(r[2])]));
+    });
+    s.appendChild(how);
+    if (calm()) s.appendChild(el("p", { class: "st-run-calm", text: "Your device asks for less motion, so the ball rolls more slowly and nothing shakes or flashes." }));
+    s.appendChild(el("p", { class: "st-brain-prize", html: '<span class="st-brain-prize-g" aria-hidden="true">' + GEM + GEM + GEM + "</span>" +
+      D.roll.g[0] + " right answers win two diamonds, " + D.roll.g[1] + " win three" }));
+    var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Start rolling" });
+    go.addEventListener("click", rollStart);
+    s.appendChild(go);
+    sfx("board");
+    say("Neon Roll. " + sub);
+    focusFirst(go);
+  }
+
+  function rollStart() {
+    if (!window.MskNeonRoll) return;
+    G.deck = []; G.seen = {}; G.right = 0; G.asked = 0; G.qPts = 0; G.pts = 0; G.fast = 0; G.saves = 0;
+    G.cur = null; G.wrong = null; G.locked = false; G.lastCoin = 0;
+    var s = screen("st-roll");
+    stage.classList.add("is-running");
+    ui.rollCanvas = el("canvas", { class: "st-roll-canvas", "aria-hidden": "true" });
+    ui.rollPause = el("button", { class: "st-roll-pause", type: "button", "aria-label": "Pause. Key P", html: RUN_PAUSE });
+    ui.rollPause.addEventListener("click", function () { if (G && G.world) rollPause(!G.world.paused()); });
+    ui.rollLayer = el("div", { class: "st-roll-layer", "aria-hidden": "true" });
+    ui.rollView = el("div", { class: "st-roll-view", tabindex: "-1" }, [ui.rollCanvas, ui.rollPause, ui.rollLayer]);
+    ui.rollPad = rollPad();
+    ui.rollAsk = el("div", { class: "st-roll-ask", hidden: true });
+    s.appendChild(ui.rollView);
+    s.appendChild(ui.rollPad);
+    s.appendChild(ui.rollAsk);
+    rollTouch(ui.rollView);
+    G.world = window.MskNeonRoll.world(ui.rollCanvas, {
+      calm: calm(),
+      onGate: function () { if (G && G.world && !G.done) rollAsk("gate"); },
+      onCrash: function (kind) { if (G && G.world && !G.done) rollAsk(kind); },
+      onGem: function () { rollGem(); },
+      onMile: function (m) { rollMile(m); },
+      onAutoPause: function () { if (G && G.world && !G.done) rollPause(true); },
+      sound: function (name) { sfx(name); }
+    });
+    rollChips();
+    rollTick(G);
+    // three, two, one, go
+    var c = el("div", { class: "st-count st-roll-count" });
+    ui.rollLayer.appendChild(c);
+    var n = 3, game = G;
+    (function tick() {
+      if (G !== game || !G.world) return;
+      if (n === 0) {
+        c.textContent = "Go!";
+        c.classList.remove("is-pop"); void c.offsetWidth; c.classList.add("is-pop");
+        sfx("go");
+        G.world.start();
+        setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 600);
+        return;
+      }
+      c.textContent = String(n);
+      c.classList.remove("is-pop"); void c.offsetWidth; c.classList.add("is-pop");
+      sfx("count");
+      n -= 1;
+      setTimeout(tick, 700);
+    })();
+    say("Get ready. 3, 2, 1, go!");
+    focusFirst(ui.rollView);
+  }
+
+  /* The steering buttons under the slope: hold Left or Right, tap Jump. A
+     click from the keyboard gives a short push instead of a hold. */
+  function rollPad() {
+    var pad = el("div", { class: "st-roll-pad" });
+    [[RUN_ARROW[0], "Left", "Steer left. Left arrow key", -1], [RUN_ARROW[1], "Jump", "Jump. Up arrow or space", 0],
+     [RUN_ARROW[2], "Right", "Steer right. Right arrow key", 1]].forEach(function (c) {
+      var b = el("button", { class: "st-roll-padbtn", type: "button", "aria-label": c[2] }, [el("span", { html: c[0] }), el("b", { text: c[1] })]);
+      var held = false, tapped = 0;
+      b.addEventListener("pointerdown", function (e) {
+        if (!G || !G.world) return;
+        held = true; tapped = performance.now();
+        try { b.setPointerCapture(e.pointerId); } catch (err) { /* not every pointer can be captured */ }
+        if (c[3]) G.world.steer(c[3], true); else G.world.jump();
+      });
+      var up = function () {
+        if (!held) return;
+        held = false;
+        if (G && G.world && c[3]) G.world.steer(c[3], false);
+      };
+      b.addEventListener("pointerup", up);
+      b.addEventListener("pointercancel", up);
+      b.addEventListener("lostpointercapture", up);
+      b.addEventListener("click", function () {
+        if (performance.now() - tapped < 900) return;
+        if (!G || !G.world) return;
+        if (c[3]) G.world.nudge(c[3]); else G.world.jump();
+      });
+      pad.appendChild(b);
+    });
+    return pad;
+  }
+  /* On the slope itself: hold the left or right of it to steer, tap the
+     middle or swipe up to jump. */
+  function rollTouch(view) {
+    var ptrs = {};
+    function sideAt(e) {
+      var r = view.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width;
+      return fx < 0.38 ? -1 : fx > 0.62 ? 1 : 0;
+    }
+    view.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button") || !G || !G.world || G.cur) return;
+      var d = sideAt(e);
+      ptrs[e.pointerId] = { d: d, y: e.clientY, jumped: !d };
+      try { view.setPointerCapture(e.pointerId); } catch (err) { /* not every pointer can be captured */ }
+      if (d) G.world.steer(d, true); else G.world.jump();
+    });
+    view.addEventListener("pointermove", function (e) {
+      var p = ptrs[e.pointerId];
+      if (!p || !G || !G.world) return;
+      if (!p.jumped && p.y - e.clientY > 30) { p.jumped = true; G.world.jump(); }
+      var d = sideAt(e);
+      if (d !== p.d) {
+        if (p.d) G.world.steer(p.d, false);
+        p.d = d;
+        if (d) G.world.steer(d, true);
+      }
+    });
+    function end(e) {
+      var p = ptrs[e.pointerId];
+      if (!p) return;
+      delete ptrs[e.pointerId];
+      if (p.d && G && G.world) G.world.steer(p.d, false);
+    }
+    view.addEventListener("pointerup", end);
+    view.addEventListener("pointercancel", end);
+  }
+  /* Keys: arrows or A and D steer while held, up, W or space jump, 1 to 3
+     answer, and P pauses. */
+  function rollKey(e, tag) {
+    var w = G.world, k = e.key;
+    if (k === "p" || k === "P") { rollPause(!w.paused()); return true; }
+    if (w.paused()) return false;
+    if (G.cur) {
+      if (/^[1-3]$/.test(k) && !G.locked && ui.rollBtns) {
+        var b = ui.rollBtns[parseInt(k, 10) - 1];
+        if (b) { b.click(); return true; }
+      }
+      return false;
+    }
+    var onButton = tag === "button" || tag === "a";
+    if (k === "ArrowLeft" || k === "a" || k === "A") { w.steer(-1, true); return true; }
+    if (k === "ArrowRight" || k === "d" || k === "D") { w.steer(1, true); return true; }
+    if (k === "ArrowUp" || k === "w" || k === "W" || (k === " " && !onButton)) { if (!e.repeat) w.jump(); return true; }
+    return false;
+  }
+  document.addEventListener("keyup", function (e) {
+    if (!G || G.task !== "roll" || !G.world) return;
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "a" || k === "A") G.world.steer(-1, false);
+    if (k === "ArrowRight" || k === "d" || k === "D") G.world.steer(1, false);
+  });
+
+  /* Every frame: the chips, and the clock while a question is up. */
+  function rollTick(game) {
+    if (G !== game || !G.world) return;
+    var now = performance.now();
+    if (!G.chipT || now - G.chipT > 150) { G.chipT = now; rollChips(); }
+    if (G.cur && opts.timer && !G.locked && !G.world.paused()) {
+      G.left = Math.max(0, G.left - (G.tickT ? (now - G.tickT) / 1000 : 0));
+      ui.rollFuse.style.setProperty("--p", (G.left / G.limit).toFixed(4));
+      var secs = Math.ceil(G.left);
+      if (secs !== G.lastSecs) {
+        G.lastSecs = secs;
+        ui.rollSecs.textContent = secs + "s";
+        ui.rollFuse.classList.toggle("is-low", secs <= 3);
+        if (secs === 3) say("3 seconds");
+      }
+      if (G.left <= 0) rollOut();
+    }
+    G.tickT = now;
+    requestAnimationFrame(function () { rollTick(game); });
+  }
+
+  /* The ball waits at a gate, or after a crash, while a question is asked. */
+  function rollAsk(why) {
+    var q = rollNext(), save = why !== "gate";
+    G.cur = q; G.why = why; G.locked = false; G.asked += 1;
+    G.limit = runRead(q); G.left = G.limit; G.lastSecs = -1;
+    var n = G.asked;
+    label("Neon Roll", (save ? "Crash! " : "") + "Question " + n);
+    var kind = q.k === "f" ? "Fact or fib?" : q.k === "m" ? stripTags(D.flash.q) : q.k === "p" ? "This or That" : "Pick one";
+    var top = el("div", { class: "st-roll-cardtop" });
+    if (save) top.appendChild(el("span", { class: "st-roll-crash", text: why === "fall" ? "You fell off!" : "Crash!" }));
+    top.appendChild(el("p", { class: "st-roll-kick", text: (save ? "Answer to keep rolling" : "Question " + n) + " · " + kind }));
+    ui.rollSecs = el("span", { class: "st-roll-secs", "aria-hidden": "true", text: opts.timer ? Math.ceil(G.left) + "s" : "No clock" });
+    top.appendChild(ui.rollSecs);
+    var body = el("div", { class: "st-roll-q" });
+    if (q.k === "m") body.appendChild(el("span", { class: "st-roll-cluetag", text: D.pn[1] }));
+    body.appendChild(el("p", { class: "st-roll-qt", id: "st-roll-qt", html: q.q }));
+    if (q.code) body.appendChild(codeBox(q.code));
+    ui.rollFuse = el("div", { class: "st-roll-fuse", "aria-hidden": "true", hidden: !opts.timer }, [el("span", { class: "st-roll-fuse-fill" })]);
+    ui.rollFuse.style.setProperty("--p", "1");
+    ui.rollOpts = el("div", { class: "st-roll-opts is-" + q.opts.length + (q.k === "f" ? " is-fib" : "") });
+    ui.rollBtns = q.opts.map(function (o, i) {
+      var said = q.k === "f" ? (o.fib ? "Fib: it is not true" : "Fact: it is true") : "Answer " + rollLetter(q, i) + ": " + stripTags(o.t);
+      var b = el("button", { class: "st-roll-opt", type: "button", "aria-label": said + ". Key " + (i + 1) }, [
+        el("span", { class: "st-roll-letter", "aria-hidden": "true", html: q.k === "f" ? (o.fib ? CROSS : TICK) : rollLetter(q, i) }),
+        el("span", { class: "st-roll-txt", html: q.k === "f" ? "<b>" + o.t + "</b>" : o.t }),
+        el("span", { class: "st-roll-key", "aria-hidden": "true", text: String(i + 1) })]);
+      b.addEventListener("click", function () { rollPick(i); });
+      ui.rollOpts.appendChild(b);
+      return b;
+    });
+    ui.rollFb = el("div", { class: "st-roll-fbx" });
+    ui.rollCard = el("div", { class: "st-roll-card" + (save ? " is-save" : ""), role: "group", "aria-labelledby": "st-roll-qt", tabindex: "-1" },
+                     [top, body, ui.rollFuse, ui.rollOpts, ui.rollFb]);
+    ui.rollAsk.innerHTML = "";
+    ui.rollAsk.appendChild(ui.rollCard);
+    ui.rollAsk.hidden = false;
+    ui.rollPad.classList.add("is-off");
+    fitWords(ui.rollAsk, ".st-roll-qt", 0.8);
+    var spoken = q.opts.map(function (o, i) { return q.k === "f" ? o.t : "Answer " + rollLetter(q, i) + ": " + stripTags(o.t); }).join(". ");
+    say((save ? (why === "fall" ? "You fell off. " : "Crash. ") + "Answer this to keep rolling. " : "Question " + n + ". ") +
+        (q.k === "m" ? stripTags(D.flash.q) + " " : "") + stripTags(q.q) + (q.k === "f" ? " Fact or fib?" : "") + " " + spoken + ".");
+    focusFirst(ui.rollCard);
+  }
+  function rollPick(i) {
+    if (!G || !G.cur || G.locked || G.done || !G.world || G.world.paused()) return;
+    var q = G.cur, ok = i === q.right;
+    G.locked = true;
+    ui.rollBtns.forEach(function (b, j) {
+      b.disabled = true;
+      if (j === q.right) b.classList.add("is-right");
+      else if (j === i) b.classList.add("is-wrong");
+    });
+    if (ok) rollRight(q); else rollWrong(q, false);
+  }
+  function rollRight(q) {
+    var save = G.why !== "gate", quick = opts.timer && G.left > G.limit / 2;
+    G.right += 1;
+    if (quick) G.fast += 1;
+    if (save) G.saves += 1;
+    var gain = (save ? ROLL_SAVE_PTS : ROLL_PTS) + (quick ? ROLL_QUICK : 0);
+    G.qPts += gain;
+    var from = ui.rollBtns[q.right];
+    floatText(from, "+" + fmt(gain), "");
+    gemFly(from, quick ? 6 : 4, function () { bump(ui.ptsChip); sfx("gem"); });
+    rollChips();
+    ui.rollSecs.textContent = "";
+    setTimeout(function () { sfx("good"); }, 80);
+    var head = save ? pick(ROLL_SAVED) : pick(ROLL_RIGHT), right = G.right, g = D.roll.g;
+    say("Right! Plus " + gain + " points. " + (save ? "Back on the slope." : "Keep rolling."));
+    var game = G;
+    setTimeout(function () {
+      if (G !== game || G.done || !G.world) return;
+      rollClose();
+      if (save) G.world.revive(); else G.world.resume();
+      rollToast(head, "is-ok");
+      if (right === g[0] || right === g[1]) rollBanner(right === g[1] ? "Three diamonds!" : "Two diamonds!", plural(right, "right answer"));
+      focusFirst(ui.rollView);
+    }, calm() ? 500 : 900);
+  }
+  function rollAnswerHtml(q) {
+    if (q.k === "f") {
+      return q.truth ? "<b>It is a fact:</b> " + q.q :
+        '<span class="st-fb-ans"><b>It is a fib:</b> ' + q.q + "</span>" + (q.x ? " <b>The truth:</b> " + q.x : "");
+    }
+    return "<b>The answer was " + rollLetter(q, q.right) + ":</b> " + q.o[0] + endStop(q.o[0]) + (q.x ? " " + q.x : "");
+  }
+  /* A wrong answer, or the clock running out: the ball stops for good. */
+  function rollWrong(q, late) {
+    G.wrong = q;
+    G.world.end();
+    quake();
+    setTimeout(function () { sfx("bad"); }, 80);
+    if (late) ui.rollBtns.forEach(function (b, j) { b.disabled = true; if (j === q.right) b.classList.add("is-right"); });
+    ui.rollSecs.textContent = "";
+    var head = (late ? "Out of time!" : pick(ROLL_WRONG)) + " The ball stops here.";
+    var html = rollAnswerHtml(q);
+    var go = el("button", { class: "st-go", type: "button", html: "See how you did " + ico("i-arrow-right") });
+    go.addEventListener("click", function () { if (go.disabled) return; go.disabled = true; rollResults(); });
+    ui.rollFb.appendChild(el("div", { class: "st-catfb is-plain is-bad st-roll-panel", role: "status" }, [
+      el("div", { class: "st-catfb-head" }, [el("span", { class: "st-catfb-badge", "aria-hidden": "true", html: ico("i-cross") }), el("b", { text: head })]),
+      el("p", { class: "st-catfb-x", html: html }),
+      el("div", { class: "st-fb-go" }, [go])]));
+    say(head + " " + stripTags(html));
+    focusFirst(go);
+  }
+  function rollOut() {
+    if (!G.cur || G.locked) return;
+    G.locked = true;
+    rollWrong(G.cur, true);
+  }
+  function rollClose() {
+    G.cur = null;
+    ui.rollAsk.hidden = true;
+    ui.rollAsk.innerHTML = "";
+    ui.rollBtns = null;
+    ui.rollPad.classList.remove("is-off");
+  }
+  function rollToast(text, cls) {
+    if (!ui.rollLayer) return;
+    var t = el("div", { class: "st-roll-toast " + (cls || ""), text: text });
+    ui.rollLayer.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 1500);
+  }
+  function rollBanner(big, small) {
+    if (!ui.rollLayer) return;
+    var b = el("div", { class: "st-roll-banner" }, [el("span", { class: "st-roll-banner-g", html: GEM + GEM + GEM }), el("b", { text: big }), el("small", { text: small })]);
+    ui.rollLayer.appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 2600);
+    sfx("level");
+    say(big);
+  }
+  function rollGem() {
+    if (!G || G.done) return;
+    var now = performance.now();
+    if (now - G.lastCoin > 90) { G.lastCoin = now; sfx("coin"); }
+  }
+  function rollMile(m) {
+    if (!G || G.done) return;
+    rollToast(fmt(m) + " metres!", "is-mile");
+    sfx("level");
+    say(fmt(m) + " metres.");
+  }
+  function rollPause(on) {
+    if (!G || !G.world || G.done) return;
+    G.world.pause(on);
+    ui.rollPause.innerHTML = on ? RUN_PLAY : RUN_PAUSE;
+    ui.rollPause.setAttribute("aria-label", on ? "Carry on. Key P" : "Pause. Key P");
+    var old = ui.rollView.parentNode.querySelector(".st-roll-paused");
+    if (old) old.parentNode.removeChild(old);
+    if (on) {
+      var go = el("button", { class: "st-go", type: "button", html: RUN_PLAY + " Carry on" });
+      go.addEventListener("click", function () { rollPause(false); focusFirst(G && G.cur ? ui.rollCard : ui.rollView); });
+      var stop = el("button", { class: "st-ghost", type: "button", html: ico("i-check") + " End the run here" });
+      stop.addEventListener("click", function () {
+        if (!G || G.done) return;
+        if (G.cur && !G.locked) G.asked -= 1;
+        rollResults();
+      });
+      ui.rollView.parentNode.appendChild(el("div", { class: "st-roll-paused" }, [el("b", { text: "Paused" }),
+        el("p", { text: "End the run here to keep your score, or carry on rolling." }), go, stop]));
+      say("Paused.");
+      focusFirst(go);
+    }
+  }
+
+  function rollResults() {
+    if (!G || G.done || !G.world) return;
+    var w = G.world, dist = Math.floor(w.distance()), gems = w.gems(), crashes = w.crashes(), g = D.roll.g, n = G.right;
+    G.pts = dist + G.qPts + gems * ROLL_GEM;
+    var stars = n >= g[1] ? 3 : n >= g[0] ? 2 : 1;
+    var medals = [];
+    if (n >= g[1] && !G.wrong) medals.push(["sweep", "#16A34A", "Perfect roll", plural(n, "answer") + ", every one right"]);
+    if (crashes === 0 && dist >= 300) medals.push(["shield", "#0284C7", "Untouchable", "Not one crash"]);
+    if (dist >= 2000) medals.push(["fire", "#EA580C", "Long roller", fmt(dist) + " metres"]);
+    if (gems >= 40) medals.push(["gem", "#7C3AED", "Gem magnet", plural(gems, "gem") + " picked up"]);
+    if (G.fast >= 6) medals.push(["bolt", "#DB2777", "Quick thinker", plural(G.fast, "fast answer")]);
+    var missed = [];
+    if (G.wrong) {
+      var q = G.wrong;
+      missed.push((q.k === "m" ? stripTags(D.flash.q) + " " : "") + q.q + ' <span class="st-res-ans">' +
+        (q.k === "f" ? (q.truth ? "A fact." : "A fib." + (q.x ? " The truth: " + q.x : "")) : "Answer: " + q.o[0]) + "</span>");
+    }
+    var asked = G.asked;
+    w.destroy();
+    G.world = null;
+    ui.progChip.hidden = true;
+    var hero = el("span", { class: "st-roll-herobox", html: ROLL_BALL });
+    taskResults({
+      stars: stars, pts: G.pts, pct: asked ? n / asked : 0, hero: hero,
+      title: stars === 3 ? "Neon Roll legend" : stars === 2 ? "Smooth roller" : "A good first roll: try again to win more diamonds",
+      rows: [[art("roll"), "Right answers", plural(n, "question") + " right" + (G.saves ? ", " + G.saves + (G.saves === 1 ? " crash" : " crashes") + " saved" : ""), ""],
+             [ROLL_FLAG, "Distance rolled", fmt(dist) + " metres", ""],
+             [GEM, "Gems picked up", plural(gems, "gem"), ""]],
+      medals: medals,
+      extra: missed.length ? reviewList("The one to look at again", missed) : null,
+      summary: plural(n, "right answer") + " and " + fmt(dist) + " metres rolled."
+    });
+    stage.classList.remove("is-running");
+  }
+  hooks.rollDeal = function () { return rollDeal({}); };
+  hooks.rollWorld = function () { return G && G.world; };
+
   hooks.runDeal = function () { return runDeal(); };
   hooks.runWorld = function () { return G && G.world; };
   hooks.runRead = function (q) { return runRead(q); };
