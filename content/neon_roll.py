@@ -10,9 +10,10 @@ questions, This or That, Memory Flash's pairs and Fact or Fib's statements
 (content/city_run.py), so it needs no data of its own beyond how many right
 answers win each diamond. Game text has no dashes, as in City Run.
 
-Key Stage 3 lessons have Neon Roll. A key stage joins by adding it to STAGES.
+Key Stage 3, Key Stage 4 and A Level lessons have Neon Roll, as they all
+have City Run. A key stage joins by adding it to STAGES.
 """
-STAGES = ("ks3",)
+STAGES = ("ks3", "ks4", "ks5")
 GOALS = (8, 15)    # right answers in one run that win two and three diamonds
 
 

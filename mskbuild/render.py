@@ -753,13 +753,16 @@ def _stretch_cta(href: str, n: int) -> str:
             '<span class="stretch-cta-go">Play %s</span></a>' % (href, STRETCH_SHAPES, n, ico("i-arrow-right")))
 
 
-def _topic_stretch(href: str) -> str:
-    """At Key Stage 4 and A Level a whole topic is one lesson, so its stretch tasks close the page."""
+def _topic_stretch(href: str, roll: bool = False) -> str:
+    """At Key Stage 4 and A Level a whole topic is one lesson, so its stretch tasks close the page.
+    roll: the lesson ends with Neon Roll."""
     return ('<h2 id="stretch-tasks">Stretch tasks</h2>'
-            '<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>Eleven games on this topic</b>'
-            '<span>Quiz Challenge, This or That, Memory Match, Sort It, Code Word, Link Up, Bug Hunt, three brain games '
-            'and City Run</span></span>'
-            '<span class="stretch-cta-go">Play %s</span></a>' % (href, STRETCH_SHAPES, ico("i-arrow-right")))
+            '<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s games on this topic</b>'
+            '<span>Quiz Challenge, This or That, Memory Match, Sort It, Code Word, Link Up, Bug Hunt, three brain games%s'
+            '</span></span>'
+            '<span class="stretch-cta-go">Play %s</span></a>'
+            % (href, STRETCH_SHAPES, "Twelve" if roll else "Eleven",
+               ", City Run and Neon Roll" if roll else " and City Run", ico("i-arrow-right")))
 
 
 # A wizard's hat with a star, for links into The Media Realms.
@@ -911,7 +914,8 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
 </div>""" % (crumbs(trail), banner_for(course.slug, topic.slug), "".join(badges), esc(topic.title),
              "\n".join(sec_html), fact,
              render_quiz(tid, topic.quiz),
-             render_exam(tid, topic.exam, topic.exam_title) + (_topic_stretch(stretch_all) if stretch_all else "")
+             render_exam(tid, topic.exam, topic.exam_title)
+             + (_topic_stretch(stretch_all, getattr(topic, "stretch_roll", False)) if stretch_all else "")
              + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else ""),
              _unit_exams_note(topic),
              nav_html, toc_html,

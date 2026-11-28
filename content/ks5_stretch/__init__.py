@@ -2,9 +2,10 @@
 
 As at Key Stage 4, a lesson is a whole topic page, and it gets every task:
 the quiz challenge, This or That, Memory Match and Sort It, then Code Word,
-Link Up and Bug Hunt, the three brain games and City Run. Each module holds
-the lessons for one unit of the course: it defines COURSE, the course's
-slug, and LESSONS, one Stretch per topic, whose `lesson` is the topic's slug.
+Link Up and Bug Hunt, the three brain games, City Run and Neon Roll. Each
+module holds the lessons for one unit of the course: it defines COURSE, the
+course's slug, and LESSONS, one Stretch per topic, whose `lesson` is the
+topic's slug.
 Beside each sits a module whose name ends in _games, defining GAMES: the
 words for Code Word, the groups for Link Up and the rounds of Bug Hunt.
 

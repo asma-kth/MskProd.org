@@ -14,12 +14,12 @@
  * guess shows which letters are right. Link Up: twelve tiles hide three groups
  * of four. Bug Hunt: two statements are true and one has a mistake to catch.
  * Then three brain games replay the lesson as brain training: Odd One Out
- * (logic), Memory Flash (memory) and Fact or Fib (speed). Every lesson ends
- * with City Run: a robot cat races through a neon cyber city and every lane is
- * an answer; static/js/cityrun.js draws the street. Key Stage 3 lessons add
- * Neon Roll: a ball rolls down an endless neon slope, and every right answer
- * keeps it rolling; static/js/neonroll.js draws the slope. Every result is
- * rated out of three diamonds. Best scores are kept on this device only.
+ * (logic), Memory Flash (memory) and Fact or Fib (speed). Then comes City Run:
+ * a robot cat races through a neon cyber city and every lane is an answer;
+ * static/js/cityrun.js draws the street. Every lesson ends with Neon Roll: a
+ * ball rolls down an endless neon slope, and every right answer keeps it
+ * rolling; static/js/neonroll.js draws the slope. Every result is rated out
+ * of three diamonds. Best scores are kept on this device only.
  *
  * The hub page uses only the diamond painting near the top of this file.
  */

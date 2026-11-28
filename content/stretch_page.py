@@ -12,13 +12,12 @@ secret word shows which letters are right; Link Up, where twelve tiles hide
 three groups of four; and Bug Hunt, where two statements are true and one has
 a mistake to catch. Last come three brain games, which replay the lesson as
 brain training: Odd One Out (logic), Memory Flash (memory) and Fact or Fib
-(speed); content/brain_games.py builds and checks them. Every lesson ends
-with City Run: a robot cat races through a neon cyber city and every lane is
-an answer, twenty questions from the lesson's own tasks; content/city_run.py
-builds and checks them. Key Stage 3 lessons add Neon Roll: a ball rolls down
-an endless neon slope, and only right answers keep it rolling; it asks City
-Run's questions (content/neon_roll.py). Results are rated out of three
-diamonds. The games themselves are static/js/stretch.js; this module writes
+(speed); content/brain_games.py builds and checks them. Then comes City
+Run: a robot cat races through a neon cyber city and every lane is an answer,
+twenty questions from the lesson's own tasks; content/city_run.py builds and
+checks them. Every lesson ends with Neon Roll: a ball rolls down an endless
+neon slope, and only right answers keep it rolling; it asks City Run's
+questions (content/neon_roll.py). Results are rated out of three diamonds. The games themselves are static/js/stretch.js; this module writes
 the pages, a hub for each key stage, and the links from the lessons to them.
 
 Every page also carries the whole task as plain HTML: it is what a browser
@@ -68,7 +67,7 @@ ROUNDS = [("Quiz Blitz", "blitz"), ("Quick Fire", "short"), ("Big Think", "long"
 # task at Key Stage 4. Code Word, Link Up and Bug Hunt follow: the fourth,
 # fifth and sixth at Key Stage 3, the fifth, sixth and seventh at Key Stage 4.
 # The three brain games come next, in a band of their own, then City Run,
-# and at Key Stage 3 Neon Roll last of all.
+# and Neon Roll last of all.
 TASKS = [("quiz", "Quiz Challenge"), ("cat", "This or That"), ("match", "Memory Match"), ("sort", "Sort It"),
          ("word", "Code Word"), ("link", "Link Up"), ("bug", "Bug Hunt"),
          ("odd", "Odd One Out"), ("flash", "Memory Flash"), ("fib", "Fact or Fib"), ("run", "City Run"),
@@ -377,9 +376,9 @@ def ks3_records():
     return out
 
 
-ELEVEN = ("eleven stretch games: a quiz, This or That, Memory Match, Sort It, Code Word, Link Up, "
-          "Bug Hunt, three brain games and City Run.")
-ELEVEN_SHORT = "eleven stretch games, from a quiz to City Run, a neon city race."
+TWELVE = ("twelve stretch games: a quiz, This or That, Memory Match, Sort It, Code Word, Link Up, "
+          "Bug Hunt, three brain games, City Run and Neon Roll.")
+TWELVE_SHORT = "twelve stretch games, from a quiz to City Run and Neon Roll."
 
 
 def _topic_records(stage, hub, courses, course_of):
@@ -411,9 +410,9 @@ def _topic_records(stage, hub, courses, course_of):
                 "course_name": course.title, "course_url": "/%s/" % slug,
                 "desc": _desc(topic.title if topic.title.startswith(topic.spec)
                               else "%s (%s %s)" % ((topic.title,) + ref),
-                              ELEVEN if st.words else
+                              TWELVE if st.words else
                               "a quiz challenge, This or That with Pixel the cat, Memory Match and Sort It.",
-                              ELEVEN_SHORT if st.words else "four stretch games."),
+                              TWELVE_SHORT if st.words else "four stretch games."),
             })
     return out
 
@@ -447,6 +446,7 @@ def attach_links():
             links[r["stretch"].lesson] = (r["url"], r["n"])
         else:
             r["topic"].stretch_all = r["url"]
+            r["topic"].stretch_roll = _has_roll(r)
             r["course"].extra_cta = ("Stretch tasks", "%s#%s" % (r["hub"], r["ckey"]), "i-target")
     for stage, link in (("ks4", ("KS4 stretch tasks", HUB4)), ("ks5", ("A Level stretch tasks", HUB5))):
         if any(r["stage"] == stage for r in recs) and link not in render.PRACTISE_LINKS:
@@ -1126,7 +1126,8 @@ def _glyphs(tasks):
 
 def _hub_tasks(tasks):
     """Each task's best diamonds on a hub card, filled in from this device's
-    results. The brain games take a row of their own."""
+    results. The brain games take a row of their own, with City Run and Neon
+    Roll on the line under them."""
     def badge(task, name):
         return ('<span class="st-hub-task" data-st-task="%s"><svg class="st-g" aria-hidden="true" focusable="false">'
                 '<use href="#st-g-%s"></use></svg><span class="st-gems" data-st-gems aria-hidden="true">%s</span>'
@@ -1136,7 +1137,8 @@ def _hub_tasks(tasks):
     cls = {4: " is-four", 6: " is-six", 7: " is-seven"}.get(len(main), "")
     out = '<span class="st-hub-tasks%s">%s</span>' % (cls, "".join(badge(*t) for t in main))
     if brain:
-        out += '<span class="st-hub-tasks is-brain">%s</span>' % "".join(badge(*t) for t in brain)
+        out += ('<span class="st-hub-tasks is-brain%s">%s</span>'
+                % (" is-five" if len(brain) == 5 else "", "".join(badge(*t) for t in brain)))
     return out
 
 
@@ -1213,10 +1215,11 @@ def _hub4_lead(courses):
     names = [n for n, _ in courses]
     played = [n for n, g in courses if g]
     if played and len(played) == len(names):
-        return ("Eleven tasks for every lesson of %s: a quiz challenge, This or That with Pixel the cat, "
+        return ("Twelve tasks for every lesson of %s: a quiz challenge, This or That with Pixel the cat, "
                 "Memory Match, Sort It, Code Word, Link Up and Bug Hunt, three brain games (Odd One Out, "
-                "Memory Flash and Fact or Fib), then City Run, a robot cat's race through a neon cyber city. "
-                "Every result is rated out of three diamonds." % _and(names))
+                "Memory Flash and Fact or Fib), then City Run, a robot cat's race through a neon cyber city, "
+                "and Neon Roll, a ball's endless roll down a neon slope. Every result is rated out of three "
+                "diamonds." % _and(names))
     lead = ("Four tasks for every lesson of %s: a quiz challenge, This or That with Pixel the cat, "
             "Memory Match and Sort It." % _and(names))
     if played:
@@ -1257,14 +1260,14 @@ def _hub4(recs):
     courses = list(dict.fromkeys(r["ckey"] for r in recs))
     title = "GCSE Computer Science%s stretch tasks" % (" and Creative iMedia" if "imedia" in courses else "")
     # The lead names every course, too long for a search snippet once all four carry the games
-    summary = ("Eleven stretch tasks for every %s lesson, from a quiz to City Run, a neon city race."
+    summary = ("Twelve stretch tasks for every %s lesson, from a quiz to City Run and Neon Roll."
                % title[:-len(" stretch tasks")] if all(r["stretch"].words for r in recs) else "")
     return _topic_hub(recs, path=HUB4, h1=HUB4_TITLE, title=title, summary=summary,
                       trail=[("Home", "/"), (HUB4_TITLE, None)])
 
 
 def _hub5(recs):
-    summary = ("Eleven stretch tasks for every %s topic, from a quiz to City Run, a neon city race."
+    summary = ("Twelve stretch tasks for every %s topic, from a quiz to City Run and Neon Roll."
                % recs[0]["cname"] if all(r["stretch"].words for r in recs) else "")
     return _topic_hub(recs, path=HUB5, h1=HUB5_TITLE, title="A Level Computer Science stretch tasks", summary=summary,
                       trail=[("Home", "/"), (ks5.COURSE.short, "/ks5/"), (HUB5_TITLE, None)])
@@ -1287,7 +1290,7 @@ def _publish(recs, register, add_search):
             add_search("Stretch tasks: %s" % r["title"], r["url"], "%s %s" % (r["cname"], r["topic"].spec),
                        ("stretch task challenge quiz game this or that pixel cat memory match sort it code word link up "
                         "bug hunt brain games odd one out memory flash fact or fib diamonds city run cyber city neon "
-                        "runner robot cat inline skates %s %s %s %s"
+                        "runner robot cat inline skates neon roll rolling ball slope %s %s %s %s"
                         % ("ks4 gcse" if r["stage"] == "ks4" else "ks5 a level", r["cname"], r["topic"].spec,
                            r["title"])).lower())
 
