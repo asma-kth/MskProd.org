@@ -332,10 +332,10 @@ def _task_icon(task):
 RUN_ART = ('<img class="st-run-shot" src="/assets/img/city-run-scene.jpg" width="1440" height="772" alt="" '
            'loading="lazy" decoding="async">')
 
-# Neon Roll's picture: the ball rolling down the slope between towers lit with
-# neon signs of Pixel the cat, drawn by static/js/neonroll.js itself, for its
-# band in the lobby and the start of a run.
-ROLL_ART = ('<img class="st-roll-shot" src="/assets/img/neon-roll-city.jpg" width="1440" height="772" alt="" '
+# Neon Roll's picture: the ball rolling into a leaning turn between towers lit
+# with neon signs of Pixel the cat, drawn by static/js/neonroll.js itself, for
+# its band in the lobby and the start of a run.
+ROLL_ART = ('<img class="st-roll-shot" src="/assets/img/neon-roll-slope.jpg" width="1440" height="772" alt="" '
             'loading="lazy" decoding="async">')
 # The ball on its own, for the link to Neon Roll at the top of the lobby.
 ROLL_BALL = ('<svg class="st-roll-teaser-ball" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
