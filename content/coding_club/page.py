@@ -1,0 +1,583 @@
+"""The Coding Club's pages: the club's front page, a page for each track
+with its setup guide, a page for each project, and the Web Studio."""
+import difflib
+import json
+import re
+
+from mskbuild import markup
+from mskbuild.render import layout, crumbs, crumbs_ld, ico, esc, write, SITE_URL
+
+from . import tracks, render_pic, runner, web, draw, Step
+from . import Turtle, Window, Microbit, Browser
+
+BASE = "/coding-club/"
+STUDIO = BASE + "web-studio/"
+CSS = '<link rel="stylesheet" href="/assets/css/club.css">'
+LANG_NAME = {"python": "Python", "microbit": "MicroPython", "html": "HTML", "css": "CSS", "js": "JavaScript"}
+
+
+def md(text):
+    return markup.render(text) if text else ""
+
+
+def inline(text):
+    return markup.inline(text) if text else ""
+
+
+def plain(text):
+    return re.sub(r"[*`]", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text or ""))
+
+
+def kind_of(code):
+    if code is None:
+        return None
+    if re.search(r"^\s*(import tkinter|from tkinter)", code, re.M):
+        return "tk"
+    if re.search(r"^\s*(from microbit|import microbit)", code, re.M):
+        return "microbit"
+    if re.search(r"^\s*(import turtle|from turtle)", code, re.M):
+        return "turtle"
+    return "python"
+
+
+def new_lines(prev, code):
+    """The line numbers (from 1) of code that are new since prev."""
+    if prev is None:
+        return ()
+    a, b = prev.split("\n"), code.split("\n")
+    out = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op in ("replace", "insert"):
+            out.extend(range(j1 + 1, j2 + 1))
+    return tuple(out)
+
+
+def ranges(lines):
+    """5, 6, 7, 10, 11 as "5 to 7, 10 and 11"."""
+    lines = sorted(lines)
+    groups = []
+    for n in lines:
+        if groups and n == groups[-1][1] + 1:
+            groups[-1][1] = n
+        else:
+            groups.append([n, n])
+    words = []
+    for a, b in groups:
+        if a == b:
+            words.append("%d" % a)
+        elif b == a + 1:
+            words += ["%d" % a, "%d" % b]
+        else:
+            words.append("%d to %d" % (a, b))
+    if len(words) == 1:
+        return words[0]
+    return ", ".join(words[:-1]) + " and " + words[-1]
+
+
+# ------------------------------------------------------------ preparing
+
+def prepare(project):
+    """Number the steps, work out what each one changes, and run every
+    program, so the build stops on one that does not work."""
+    track = project.track.slug
+    prev_code = None
+    prev_files = {}
+    for i, step in enumerate(project.steps):
+        step.number = i + 1
+        step.new_lines = ()
+        step.new_lines_in = {}
+        step.changed = []
+        if track == "web" and step.files is not None:
+            files = dict(prev_files)
+            files.update(step.files)
+            step.files = files
+            for name in web.FILES:
+                if name in step.files and step.files.get(name) != prev_files.get(name):
+                    step.changed.append(name)
+                    step.new_lines_in[name] = new_lines(prev_files.get(name), step.files[name]) \
+                        if prev_files.get(name) else ()
+            web.check(step.files, runner_where(project, step))
+            prev_files = files
+        elif step.code is not None:
+            step.code = step.code.strip("\n")
+            step.same = step.code == prev_code
+            step.new_lines = new_lines(prev_code, step.code) if prev_code is not None else ()
+            step.prev_code = prev_code
+            check_program(step.code, project, step)
+            prev_code = step.code
+    project.final_code = prev_code
+    project.final_files = prev_files
+    for c in project.challenges:
+        if c.answer:
+            check_program(c.answer, project, None, c.inputs)
+        if c.files:
+            merged = dict(prev_files)
+            merged.update(c.files)
+            web.check(merged, runner_where(project, None) + " challenge " + c.title)
+
+
+def runner_where(project, step):
+    from . import where
+    return where(project, step)
+
+
+def check_program(code, project, step, inputs=()):
+    where = runner_where(project, step)
+    k = kind_of(code)
+    runner.check_syntax(code, where)
+    if k == "turtle":
+        runner.run_turtle(code, where, step.inputs if step else inputs)
+    elif k == "tk":
+        runner.run_tk(code, where, step.actions if step else ())
+    elif k == "microbit":
+        runner.run_microbit(code, where, dict(step.scene or {}) if step else {"until": 6000})
+
+
+def default_pic(step, project):
+    track = project.track.slug
+    if track == "web" and step.files is not None and step.changed:
+        return Browser(step.caption or "", step.label or "The page so far")
+    if step.code is None:
+        return None
+    k = kind_of(step.code)
+    if k == "turtle":
+        return Turtle(step.caption or "", step.label or "The turtle window", inputs=step.inputs)
+    if k == "tk":
+        return Window(step.caption or "", step.label or "The program's window", actions=step.actions)
+    if k == "microbit":
+        return Microbit(step.caption or "", step.label or "The micro:bit Python Editor with the simulator",
+                        scene=step.scene, at=step.at, hi=step.hi, sensors=step.sensors)
+    return None
+
+
+# ----------------------------------------------------------------- code
+
+def code_block(code, prev_lines_new, lang, file, buttons, label=None, note=True):
+    """A program with its lines numbered and the new ones marked. A long
+    program folds away runs of lines the student already has."""
+    lines = code.split("\n")
+    marks = set(prev_lines_new)
+    fold = set()
+    if len(lines) > 24 and marks:
+        near = set()
+        for m in marks:
+            near.update(range(m - 3, m + 4))
+        run = []
+        for n in range(1, len(lines) + 2):
+            if n <= len(lines) and n not in near:
+                run.append(n)
+                continue
+            if len(run) >= 8:
+                fold.update(run)
+            run = []
+    rows = []
+    folded = []
+
+    def flush():
+        if folded:
+            rows.append('<button class="cc-unfold" type="button">Show %d line%s you already have</button>'
+                        % (len(folded), "" if len(folded) == 1 else "s"))
+            rows.extend(folded)
+            del folded[:]
+
+    hl = "python" if lang in ("python", "microbit") else lang
+    for i, line in enumerate(lines):
+        n = i + 1
+        cls = "cc-l" + (" is-new" if n in marks else "") + (" is-fold" if n in fold else "")
+        row = '<span class="%s"><b aria-hidden="true">%d</b><span>%s</span></span>' % (
+            cls, n, draw.highlight_line(line, hl) or " ")
+        if n in fold:
+            folded.append(row)
+        else:
+            flush()
+            rows.append(row)
+    flush()
+    said = ""
+    if note and marks and len(marks) < len(lines):
+        said = '<p class="cc-new-note">%s New: line%s %s.</p>' % (
+            ico("i-sparkle"), "" if len(marks) == 1 else "s", ranges(marks))
+    bar = ('<div class="cc-code-bar"><span class="cc-file">%s</span><span class="cc-lang">%s</span><span class="cc-acts">'
+           '<button class="cc-btn cc-copy" type="button">%s Copy</button>%s</span></div>'
+           % (esc(file or ""), esc(label or LANG_NAME.get(lang, lang)), ico("i-copy"), buttons))
+    return '%s<div class="cc-code%s" data-lang="%s">%s<pre><code>%s</code></pre></div>' % (
+        said, " can-fold" if fold else "", lang, bar, "".join(rows))
+
+
+def run_buttons(kind):
+    if kind in ("turtle", "tk"):
+        return ('<button class="cc-btn cc-run" type="button" data-run="%s">%s Run it here</button>'
+                '<button class="cc-btn cc-edit" type="button">Edit</button>' % (kind, ico("i-play")))
+    if kind == "microbit":
+        return ('<a class="cc-btn cc-ext" href="https://python.microbit.org/v/3" target="_blank" rel="noopener">%s '
+                'micro:bit editor</a>' % ico("i-external"))
+    return ""
+
+
+# ---------------------------------------------------------------- pages
+
+def chips(project):
+    return ('<div class="cc-chips"><span class="cc-chip is-day">Day %d</span><span class="cc-chip">%s %s</span>'
+            '<span class="cc-chip">%s %d steps</span><span class="cc-chip">%s Key Stage 3</span></div>'
+            % (project.day, ico("i-clock"), esc(project.minutes), ico("i-list"), len(project.steps), ico("i-user")))
+
+
+def step_html(step, project):
+    track = project.track.slug
+    parts = ['<li class="cc-step" id="step-%d"><div class="cc-step-head"><span class="cc-num" aria-hidden="true">%d</span>'
+             '<h3><span class="sr-only">Step %d: </span>%s</h3></div><div class="cc-step-body">'
+             % (step.number, step.number, step.number, inline(step.title))]
+    parts.append('<div class="cc-say">%s</div>' % md(step.text))
+    if track == "web" and step.files is not None:
+        for name in step.changed:
+            lang = web.LANG[name]
+            btn = ('<button class="cc-btn cc-studio" type="button" data-step="%d">%s Open in Web Studio</button>'
+                   % (step.number, ico("i-external")))
+            parts.append(code_block(step.files[name], step.new_lines_in.get(name, ()), lang, name, btn))
+    elif step.code is not None and not step.same:
+        kind = kind_of(step.code)
+        lang = "microbit" if kind == "microbit" else "python"
+        file = project.file if kind != "microbit" else (project.file or "main.py")
+        parts.append(code_block(step.code, step.new_lines, lang, file, run_buttons(kind)))
+    pics = step.pics if step.pics is not None else ([step.pic] if step.pic else [])
+    if step.pic is None and step.pics is None:
+        dp = default_pic(step, project)
+        pics = [dp] if dp else []
+    if pics:
+        parts.append('<div class="cc-pics%s">%s</div>' % (" is-two" if len(pics) > 1 else "",
+                                                           "".join(render_pic(p, step, project) for p in pics)))
+    if step.tip:
+        parts.append('<div class="cc-tip">%s<div><b>Tip</b> %s</div></div>' % (ico("i-bulb"), inline(step.tip)))
+    if step.watch:
+        parts.append('<div class="cc-watch">%s<div><b>Watch out</b> %s</div></div>' % (ico("i-warn"), inline(step.watch)))
+    parts.append("</div></li>")
+    return "".join(parts)
+
+
+def result_pic(project):
+    if project.result is not None:
+        return render_pic(project.result, project.steps[-1], project)
+    last = project.steps[-1]
+    for step in reversed(project.steps):
+        if step.pic is None and step.pics is None:
+            dp = default_pic(step, project)
+            if dp is not None:
+                dp.caption = project.result_caption or ""
+                dp.label = "The finished %s" % project.title
+                return render_pic(dp, step, project)
+    return ""
+
+
+def thumb(project):
+    """A small picture of the finished project for the cards."""
+    try:
+        return result_pic(project)
+    except Exception:
+        raise
+
+
+def project_page(project, prev, nxt):
+    track = project.track
+    path = "%s%s/%s/" % (BASE, track.slug, project.slug)
+    trail = [("Home", "/"), ("Coding Club", BASE), (track.short, BASE + track.slug + "/"),
+             ("Day %d" % project.day, None)]
+    learn = "".join("<li>%s</li>" % inline(x) for x in project.learn)
+    need = "".join("<li>%s</li>" % inline(x) for x in project.need)
+    words = ""
+    if project.words:
+        words = ('<section class="cc-words" aria-labelledby="words"><h2 id="words">Words to know</h2><dl>%s</dl></section>'
+                 % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (inline(w), inline(d)) for w, d in project.words))
+    steps = "".join(step_html(s, project) for s in project.steps)
+    tests = "".join('<li><label><input type="checkbox"> <span>%s</span></label></li>' % inline(t) for t in project.test)
+    chal = []
+    for i, c in enumerate(project.challenges):
+        body = md(c.text)
+        if c.hint:
+            body += ('<details class="cc-hint"><summary>%s Show a hint</summary><div>%s</div></details>'
+                     % (ico("i-bulb"), md(c.hint)))
+        if c.answer:
+            kind = kind_of(c.answer)
+            lang = "microbit" if kind == "microbit" else "python"
+            body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
+                     % (ico("i-key"), code_block(c.answer, (), lang, project.file, run_buttons(kind), note=False)))
+        if c.files:
+            blocks = "".join(code_block(v, (), web.LANG[k], k, "", note=False) for k, v in c.files.items())
+            body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
+                     % (ico("i-key"), blocks))
+        chal.append('<li class="cc-chal"><h3><span class="cc-star" aria-hidden="true">%s</span>%s</h3>%s</li>'
+                    % ("★" * (i + 1 if i < 3 else 3), inline(c.title), body))
+    final = ""
+    if project.final_code:
+        kind = kind_of(project.final_code)
+        lang = "microbit" if kind == "microbit" else "python"
+        final = code_block(project.final_code, (), lang, project.file, run_buttons(kind), note=False)
+    elif project.final_files:
+        final = "".join(code_block(project.final_files[n], (), web.LANG[n], n,
+                                   '<button class="cc-btn cc-studio" type="button" data-step="%d">%s Open in Web Studio'
+                                   '</button>' % (len(project.steps), ico("i-external")), note=False)
+                        for n in web.FILES if project.final_files.get(n))
+    finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished %s</h2><details>'
+                '<summary>%s Show the whole %s</summary>%s</details></section>'
+                % ("code" if final else "app", ico("i-code"), "program" if project.final_code else "page", final)
+                if final else "")
+    nav = '<nav class="cc-daynav" aria-label="Other days">%s%s</nav>' % (
+        '<a class="is-prev" href="%s%s/%s/"><small>Day %d</small><span>%s</span></a>'
+        % (BASE, track.slug, prev.slug, prev.day, esc(prev.title)) if prev else
+        '<a class="is-prev" href="%s%s/"><small>Back to</small><span>%s</span></a>' % (BASE, track.slug, esc(track.short)),
+        '<a class="is-next" href="%s%s/%s/"><small>Day %d</small><span>%s</span></a>'
+        % (BASE, track.slug, nxt.slug, nxt.day, esc(nxt.title)) if nxt else
+        '<a class="is-next" href="%s"><small>All done?</small><span>Try another track</span></a>' % BASE)
+    payload = ""
+    if track.slug == "web":
+        data = {str(s.number): {k: v for k, v in s.files.items() if v} for s in project.steps if s.files}
+        payload = '<script type="application/json" id="cc-steps">%s</script>' % json.dumps(
+            {"project": project.slug, "title": project.title, "steps": data}).replace("</", "<\\/")
+    body = """<div class="wrap cc-page cc-%(track)s">
+  %(crumbs)s
+  <article class="cc-project">
+    <header class="cc-hero">
+      <div class="cc-hero-text">
+        <p class="cc-kicker">%(trackname)s</p>
+        <h1>%(title)s</h1>
+        <p class="cc-lead">%(blurb)s</p>
+        %(chips)s
+        <div class="cc-hero-btns"><a class="btn btn-primary btn-sm" href="#step-1">%(go)s Start step 1</a><button class="btn btn-secondary btn-sm cc-print" type="button">%(printer)s Print this project</button></div>
+      </div>
+      <div class="cc-hero-pic">%(result)s</div>
+    </header>
+    <div class="cc-intro">%(intro)s</div>
+    <div class="cc-know">
+      <section aria-labelledby="learn"><h2 id="learn">%(target)s You will learn</h2><ul>%(learn)s</ul></section>
+      <section aria-labelledby="need"><h2 id="need">%(box)s You will need</h2><ul>%(need)s</ul></section>
+    </div>
+    %(words)s
+    <section class="cc-steps-wrap" aria-labelledby="steps"><h2 id="steps">Step by step</h2><ol class="cc-steps">%(steps)s</ol></section>
+    <section class="cc-test" aria-labelledby="test"><h2 id="test">%(check)s Test it</h2><p>Tick each one when it works. If one does not, look back at the step it comes from.</p><ul>%(tests)s</ul></section>
+    <section class="cc-challenges" aria-labelledby="chal"><h2 id="chal">%(trophy)s Stretch challenges</h2><p>Finished early? Try these. Each one has a hint if you get stuck.</p><ol>%(chal)s</ol></section>
+    %(finished)s
+    <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
+    %(nav)s
+  </article>
+</div>%(payload)s""" % {
+        "track": track.slug, "crumbs": crumbs(trail), "trackname": esc(track.name), "title": esc(project.title),
+        "blurb": inline(project.blurb), "chips": chips(project), "go": ico("i-play"), "printer": ico("i-print"),
+        "result": result_pic(project), "intro": md(project.intro), "target": ico("i-target"), "learn": learn,
+        "box": ico("i-tools"), "need": need, "words": words, "steps": steps, "check": ico("i-check"), "tests": tests,
+        "trophy": ico("i-trophy"), "chal": "".join(chal), "finished": finished, "teach": ico("i-user"),
+        "teacher": md(project.teacher), "nav": nav, "payload": payload}
+    title = "%s: Day %d %s" % (track.short, project.day, project.title)
+    ld = [crumbs_ld(trail), {
+        "@context": "https://schema.org", "@type": "HowTo", "name": "%s (Coding Club, %s)" % (project.title, track.short),
+        "description": plain(project.blurb), "url": SITE_URL + path, "totalTime": "PT%dM" % int(
+            re.findall(r"\d+", project.minutes)[-1]),
+        "step": [{"@type": "HowToStep", "position": s.number, "name": plain(s.title),
+                  "text": plain(s.text)[:500], "url": SITE_URL + path + "#step-%d" % s.number} for s in project.steps]}]
+    scripts = ["/assets/js/club.js"]
+    if track.slug == "python":
+        scripts.insert(0, "/assets/js/pyrun.js")
+    write(path, layout(title=title, description=plain(project.blurb), path=path, body=body, active=BASE,
+                       jsonld=ld, extra_head=CSS, scripts=scripts))
+    return path
+
+
+def track_page(track):
+    path = "%s%s/" % (BASE, track.slug)
+    trail = [("Home", "/"), ("Coding Club", BASE), (track.short, None)]
+    setup = "".join(step_html(s, None) if False else _setup_step(s, i + 1, track) for i, s in enumerate(track.setup))
+    cards = []
+    for p in track.projects:
+        cards.append('<a class="cc-card" href="%s%s/%s/"><span class="cc-card-pic">%s</span><span class="cc-card-text">'
+                     '<small>Day %d</small><b>%s</b><span>%s</span></span></a>'
+                     % (BASE, track.slug, p.slug, thumb(p), p.day, esc(p.title), inline(p.blurb)))
+    kit = "".join("<li>%s</li>" % inline(k) for k in track.kit)
+    body = """<div class="wrap cc-page cc-%(slug)s">
+  %(crumbs)s
+  <header class="cc-track-hero">
+    <p class="cc-kicker">Coding Club</p>
+    <h1>%(name)s</h1>
+    <p class="cc-lead">%(lead)s</p>
+    <div class="cc-hero-btns"><a class="btn btn-primary btn-sm" href="#days">%(go)s See the six projects</a><a class="btn btn-secondary btn-sm" href="#setup">%(tools)s Get set up</a></div>
+  </header>
+  <section class="cc-days" id="days" aria-labelledby="days-h"><h2 id="days-h">Six days, six projects</h2><p>One small project a session. Each one is a numbered list of steps with a picture of what to click and what you should see, then tests and stretch challenges for anyone who finishes early.</p><div class="cc-cards">%(cards)s</div></section>
+  <section class="cc-setup" id="setup" aria-labelledby="setup-h"><h2 id="setup-h">Get set up before day 1</h2><div class="cc-kit"><h3>You will need</h3><ul>%(kit)s</ul></div><ol class="cc-steps">%(setup)s</ol></section>
+  <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
+</div>""" % {"slug": track.slug, "crumbs": crumbs(trail), "name": esc(track.name), "lead": inline(track.lead),
+             "go": ico("i-play"), "tools": ico("i-tools"), "cards": "".join(cards), "kit": kit, "setup": setup,
+             "teach": ico("i-user"), "teacher": md(track.teacher)}
+    ld = [crumbs_ld(trail)]
+    write(path, layout(title="Coding Club: %s" % track.name, description=plain(track.blurb), path=path, body=body,
+                       active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
+    return path
+
+
+def _setup_step(step, n, track):
+    step.number = n
+    step.new_lines = ()
+    step.new_lines_in = {}
+    step.changed = []
+    step.same = False
+    pics = step.pics if step.pics is not None else ([step.pic] if step.pic else [])
+    pic_html = "".join(render_pic(p, step, None) for p in pics)
+    code = ""
+    if step.code:
+        kind = kind_of(step.code)
+        if kind:
+            check_program(step.code, None, None)
+        lang = "microbit" if kind == "microbit" else "python"
+        code = code_block(step.code, (), lang, "", run_buttons(kind), note=False)
+    return ('<li class="cc-step" id="setup-%d"><div class="cc-step-head"><span class="cc-num" aria-hidden="true">%d'
+            '</span><h3><span class="sr-only">Setup step %d: </span>%s</h3></div><div class="cc-step-body"><div '
+            'class="cc-say">%s</div>%s%s%s%s</div></li>'
+            % (n, n, n, inline(step.title), md(step.text), code,
+               '<div class="cc-pics%s">%s</div>' % (" is-two" if len(pics) > 1 else "", pic_html) if pics else "",
+               '<div class="cc-tip">%s<div><b>Tip</b> %s</div></div>' % (ico("i-bulb"), inline(step.tip))
+               if step.tip else "",
+               '<div class="cc-watch">%s<div><b>Watch out</b> %s</div></div>' % (ico("i-warn"), inline(step.watch))
+               if step.watch else ""))
+
+
+HUB_TEACHER = """
+## Running the club
+
+Each track is six sessions long, one project a session, and each project is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. The four tracks are independent, so a club can run one track a half term, or run two side by side for students who want different things.
+
+1. Start each session by showing the finished project at the top of its page, and read the "You will learn" list together.
+2. Students work through the numbered steps at their own pace, in pairs if you like: one types, one reads the step, and they swap every few steps.
+3. Every step ends with a picture of what they should see. When their screen does not match, the step's tip or "Watch out" box usually says why.
+4. Finish with the "Test it" list, then let early finishers loose on the stretch challenges.
+5. The notes for the teacher at the bottom of each project list the mistakes students make most often, and how long each part takes.
+
+## Printing
+
+Every project page prints as a handout: press **Print this project** at the top of the page. The pictures and code print in colour or black and white; the hints, answers and teacher notes only print if you open them first.
+
+## Equipment and accounts
+
+| Track | Software | Hardware | Accounts |
+|---|---|---|---|
+| Python | Thonny (free) or IDLE | Any Windows, Mac or Linux computer | None |
+| micro:bit | The micro:bit Python Editor in Chrome or Edge | A micro:bit V2 and a USB data cable per pair, or the editor's simulator alone | None |
+| Web | The Web Studio on this site, or Notepad and a browser | Any computer | None |
+| Mobile apps | MIT App Inventor in a browser | Android phones or tablets, or iPhones and iPads, with the free MIT AI2 Companion app | A Google account, or App Inventor's own revisit code |
+"""
+
+
+def hub_page(all_tracks):
+    path = BASE
+    trail = [("Home", "/"), ("Coding Club", None)]
+    cards = []
+    for t in all_tracks:
+        days = "".join('<li><a href="%s%s/%s/"><b>Day %d</b> %s</a></li>' % (BASE, t.slug, p.slug, p.day, esc(p.title))
+                       for p in t.projects)
+        cards.append('<section class="cc-track cc-%s" aria-labelledby="t-%s"><a class="cc-track-pic" href="%s%s/" '
+                     'tabindex="-1" aria-hidden="true">%s</a><div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s'
+                     '</a></h2><p>%s</p><p class="cc-tool">%s %s</p><ol class="cc-daylist">%s</ol></div></section>'
+                     % (t.slug, t.slug, BASE, t.slug, thumb(t.projects[-1]), t.slug, BASE, t.slug, esc(t.name),
+                        inline(t.blurb), ico("i-tools"), inline(t.tool), days))
+    body = """<div class="wrap cc-page">
+  %(crumbs)s
+  <header class="cc-track-hero cc-hub-hero">
+    <p class="cc-kicker">Key Stage 3</p>
+    <h1>Coding Club</h1>
+    <p class="cc-lead">Four tracks, six small projects each: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
+  </header>
+  <div class="cc-tracks">%(cards)s</div>
+  <section class="cc-howto" aria-labelledby="how"><h2 id="how">How a session works</h2><ol class="cc-how">
+    <li><b>See it.</b> Each project starts with a picture of what you will make.</li>
+    <li><b>Build it.</b> Follow the numbered steps. New lines of code are highlighted, so you always know what to type.</li>
+    <li><b>Check it.</b> After each step, compare your screen with the picture.</li>
+    <li><b>Test it.</b> Tick off the tests at the end.</li>
+    <li><b>Stretch it.</b> Finished early? Each project has three stretch challenges, with hints.</li>
+  </ol></section>
+  <section class="cc-hubteacher page-panel" aria-labelledby="running"><div class="prose">%(teacher)s</div></section>
+</div>""" % {"crumbs": crumbs(trail), "cards": "".join(cards), "teacher": md(HUB_TEACHER).replace(
+        '<h2 id="running-the-club">', '<h2 id="running">', 1)}
+    ld = [crumbs_ld(trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coding Club",
+                             "url": SITE_URL + path,
+                             "description": "Twenty four step by step coding projects for Key Stage 3 clubs."}]
+    write(path, layout(title="Coding Club: 24 Step by Step Projects for KS3",
+                       description="Twenty four step by step coding projects for a Key Stage 3 club: Python turtle and "
+                                   "tkinter, micro:bit, web pages and phone apps, with a picture for every step.",
+                       path=path, body=body, active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
+    return path
+
+
+def studio_page(all_tracks):
+    path = STUDIO
+    trail = [("Home", "/"), ("Coding Club", BASE), ("Web Studio", None)]
+    web_tracks = [t for t in all_tracks if t.slug == "web"]
+    starters = {"blank": {"title": "A blank page", "files": {
+        "index.html": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>My page</title>\n    <link rel=\"stylesheet\" "
+                      "href=\"style.css\">\n  </head>\n  <body>\n    <h1>Hello!</h1>\n    <script src=\"script.js\">"
+                      "</script>\n  </body>\n</html>",
+        "style.css": "body {\n  font-family: Arial, sans-serif;\n}", "script.js": ""}}}
+    for p in (web_tracks[0].projects if web_tracks else []):
+        first = [s for s in p.steps if s.files][0]
+        starters[p.slug] = {"title": "Day %d: %s" % (p.day, p.title), "files": dict(first.files)}
+    options = "".join('<option value="%s">%s</option>' % (k, esc(v["title"])) for k, v in starters.items())
+    body = """<div class="wrap cc-page cc-web">
+  %(crumbs)s
+  <header class="cc-studio-head">
+    <h1>Web Studio</h1>
+    <p class="cc-lead">Write a web page in three files, as a web developer does, and see it change as you type. Your work is saved in this browser.</p>
+  </header>
+  <div class="cc-studio" data-studio>
+    <div class="cs-bar">
+      <label class="cs-pick">Project <select data-cs-project>%(options)s</select></label>
+      <span class="cs-btns">
+        <button class="cc-btn" type="button" data-cs-run>%(play)s Run</button>
+        <label class="cs-auto"><input type="checkbox" data-cs-auto checked> Run as I type</label>
+        <button class="cc-btn" type="button" data-cs-download>%(down)s Download</button>
+        <button class="cc-btn" type="button" data-cs-share>%(link)s Copy a link</button>
+        <button class="cc-btn" type="button" data-cs-reset>Start again</button>
+      </span>
+    </div>
+    <div class="cs-body">
+      <div class="cs-edit">
+        <div class="cs-tabs" role="tablist" aria-label="Files">
+          <button type="button" role="tab" id="cs-tab-html" aria-controls="cs-panel" aria-selected="true" data-cs-tab="index.html">index.html</button>
+          <button type="button" role="tab" id="cs-tab-css" aria-controls="cs-panel" aria-selected="false" data-cs-tab="style.css" tabindex="-1">style.css</button>
+          <button type="button" role="tab" id="cs-tab-js" aria-controls="cs-panel" aria-selected="false" data-cs-tab="script.js" tabindex="-1">script.js</button>
+        </div>
+        <div class="cs-panel" id="cs-panel" role="tabpanel" aria-labelledby="cs-tab-html">
+          <textarea class="cs-code" data-cs-code spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code for index.html"></textarea>
+        </div>
+      </div>
+      <div class="cs-view"><div class="cs-viewbar">Preview</div><iframe class="cs-frame" data-cs-frame title="Preview of your page" sandbox="allow-scripts allow-modals"></iframe></div>
+    </div>
+    <p class="cs-status" data-cs-status aria-live="polite"></p>
+    <noscript><p>The Web Studio needs JavaScript. You can still build every project in Notepad: see <a href="/coding-club/web/#setup">getting set up</a>.</p></noscript>
+  </div>
+  <script type="application/json" id="cs-starters">%(starters)s</script>
+</div>""" % {"crumbs": crumbs(trail), "options": options, "play": ico("i-play"), "down": ico("i-download"),
+             "link": ico("i-link"), "starters": json.dumps(starters).replace("</", "<\\/")}
+    write(path, layout(title="Web Studio: Write HTML, CSS and JavaScript", path=path, body=body, active=BASE,
+                       description="Write HTML, CSS and JavaScript in three files and see your page change as you "
+                                   "type. Free, with nothing to install, for the Coding Club web projects.",
+                       jsonld=[crumbs_ld(trail)], extra_head=CSS, scripts=["/assets/js/club.js", "/assets/js/studio.js"]))
+    return path
+
+
+def build(register, add_search):
+    all_tracks = tracks()
+    for t in all_tracks:
+        for p in t.projects:
+            prepare(p)
+    register(hub_page(all_tracks), 0.8, "monthly")
+    add_search("Coding Club", BASE, "24 step by step projects: Python, micro:bit, web and apps",
+               "coding club code club ks3 projects python turtle tkinter microbit micro:bit web html css javascript "
+               "app inventor mobile apps step by step")
+    for t in all_tracks:
+        register(track_page(t), 0.7, "monthly")
+        add_search("Coding Club: " + t.name, BASE + t.slug + "/", "Six projects, one a session",
+                   "coding club " + t.name.lower() + " " + t.slug)
+        for i, p in enumerate(t.projects):
+            prev = t.projects[i - 1] if i else None
+            nxt = t.projects[i + 1] if i + 1 < len(t.projects) else None
+            path = project_page(p, prev, nxt)
+            register(path, 0.6, "monthly")
+            add_search("%s (Day %d)" % (p.title, p.day), path, "Coding Club, " + t.short,
+                       " ".join([p.title, plain(p.blurb), t.name, "coding club project"] + [plain(x) for x in p.learn]
+                                ).lower())
+    register(studio_page(all_tracks), 0.6, "monthly")
+    add_search("Web Studio", STUDIO, "Write HTML, CSS and JavaScript and see your page as you type",
+               "web studio html css javascript editor code playground live preview coding club")
