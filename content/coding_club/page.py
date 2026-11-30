@@ -11,6 +11,21 @@ from . import tracks, render_pic, runner, web, draw, Step
 from . import Turtle, Window, Microbit, Browser
 
 BASE = "/coding-club/"
+
+
+def _py_version():
+    """A fingerprint of the turtle and tkinter files the runner downloads,
+    so a browser that kept an old copy fetches the new one after a change."""
+    import hashlib
+    import os
+    h = hashlib.sha256()
+    for name in ("turtle.py", "tkinter.py"):
+        with open(os.path.join(runner.PY, name), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:10]
+
+
+PYV = _py_version()
 STUDIO = BASE + "web-studio/"
 CSS = '<link rel="stylesheet" href="/assets/css/club.css">'
 LANG_NAME = {"python": "Python", "microbit": "MicroPython", "html": "HTML", "css": "CSS", "js": "JavaScript"}
@@ -136,7 +151,7 @@ def check_program(code, project, step, inputs=()):
 def default_pic(step, project):
     track = project.track.slug
     if track == "web" and step.files is not None and step.changed:
-        return Browser(step.caption or "", step.label or "The page so far")
+        return Browser(step.caption or "", step.label or "The page so far", height=step.height or 380)
     if step.code is None:
         return None
     k = kind_of(step.code)
@@ -146,7 +161,8 @@ def default_pic(step, project):
         return Window(step.caption or "", step.label or "The program's window", actions=step.actions)
     if k == "microbit":
         return Microbit(step.caption or "", step.label or "The micro:bit Python Editor with the simulator",
-                        scene=step.scene, at=step.at, hi=step.hi, sensors=step.sensors)
+                        scene=step.scene, at=step.at, hi=step.hi, sensors=step.sensors, show=step.show,
+                        pressed=step.pressed, values=step.values)
     return None
 
 
@@ -230,21 +246,20 @@ def step_html(step, project):
     if track == "web" and step.files is not None:
         for name in step.changed:
             lang = web.LANG[name]
-            btn = ('<button class="cc-btn cc-studio" type="button" data-step="%d">%s Open in Web Studio</button>'
+            btn = ('<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio</button>'
                    % (step.number, ico("i-external")))
             parts.append(code_block(step.files[name], step.new_lines_in.get(name, ()), lang, name, btn))
     elif step.code is not None and not step.same:
         kind = kind_of(step.code)
         lang = "microbit" if kind == "microbit" else "python"
-        file = project.file if kind != "microbit" else (project.file or "main.py")
+        file = project.file if kind != "microbit" else "main.py"
         parts.append(code_block(step.code, step.new_lines, lang, file, run_buttons(kind)))
     pics = step.pics if step.pics is not None else ([step.pic] if step.pic else [])
     if step.pic is None and step.pics is None:
         dp = default_pic(step, project)
         pics = [dp] if dp else []
     if pics:
-        parts.append('<div class="cc-pics%s">%s</div>' % (" is-two" if len(pics) > 1 else "",
-                                                           "".join(render_pic(p, step, project) for p in pics)))
+        parts.append(pics_html(pics, step, project))
     if step.tip:
         parts.append('<div class="cc-tip">%s<div><b>Tip</b> %s</div></div>' % (ico("i-bulb"), inline(step.tip)))
     if step.watch:
@@ -253,26 +268,39 @@ def step_html(step, project):
     return "".join(parts)
 
 
-def result_pic(project):
+def pics_html(pics, step, project):
+    """Pictures side by side when they are narrow enough to share a row,
+    and one under another when they are wide screens."""
+    rendered = [render_pic(p, step, project) for p in pics]
+    widths = [int(w) for r in rendered for w in re.findall(r'--dw:(\d+)', r[:300])]
+    side = len(rendered) > 1 and all(w <= 700 for w in widths) and len(widths) == len(rendered)
+    return '<div class="cc-pics%s">%s</div>' % (" is-two" if side else "", "".join(rendered))
+
+
+def result_pic(project, thumb=False):
+    """The picture of the finished project: given, or the last step's."""
     if project.result is not None:
         return render_pic(project.result, project.steps[-1], project)
-    last = project.steps[-1]
     for step in reversed(project.steps):
         if step.pic is None and step.pics is None:
             dp = default_pic(step, project)
             if dp is not None:
                 dp.caption = project.result_caption or ""
                 dp.label = "The finished %s" % project.title
+                if isinstance(dp, Browser) and thumb:
+                    dp.thumb = True
+                    dp.height = 320
                 return render_pic(dp, step, project)
+        else:
+            pics = step.pics if step.pics is not None else [step.pic]
+            if pics:
+                return render_pic(pics[-1], step, project)
     return ""
 
 
 def thumb(project):
     """A small picture of the finished project for the cards."""
-    try:
-        return result_pic(project)
-    except Exception:
-        raise
+    return result_pic(project, thumb=True)
 
 
 def project_page(project, prev, nxt):
@@ -298,7 +326,8 @@ def project_page(project, prev, nxt):
             kind = kind_of(c.answer)
             lang = "microbit" if kind == "microbit" else "python"
             body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
-                     % (ico("i-key"), code_block(c.answer, (), lang, project.file, run_buttons(kind), note=False)))
+                     % (ico("i-key"), code_block(c.answer, (), lang, "main.py" if kind == "microbit" else project.file,
+                                                 run_buttons(kind), note=False)))
         if c.files:
             blocks = "".join(code_block(v, (), web.LANG[k], k, "", note=False) for k, v in c.files.items())
             body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
@@ -309,10 +338,11 @@ def project_page(project, prev, nxt):
     if project.final_code:
         kind = kind_of(project.final_code)
         lang = "microbit" if kind == "microbit" else "python"
-        final = code_block(project.final_code, (), lang, project.file, run_buttons(kind), note=False)
+        final = code_block(project.final_code, (), lang, "main.py" if kind == "microbit" else project.file,
+                           run_buttons(kind), note=False)
     elif project.final_files:
         final = "".join(code_block(project.final_files[n], (), web.LANG[n], n,
-                                   '<button class="cc-btn cc-studio" type="button" data-step="%d">%s Open in Web Studio'
+                                   '<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio'
                                    '</button>' % (len(project.steps), ico("i-external")), note=False)
                         for n in web.FILES if project.final_files.get(n))
     finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished %s</h2><details>'
@@ -331,7 +361,7 @@ def project_page(project, prev, nxt):
         data = {str(s.number): {k: v for k, v in s.files.items() if v} for s in project.steps if s.files}
         payload = '<script type="application/json" id="cc-steps">%s</script>' % json.dumps(
             {"project": project.slug, "title": project.title, "steps": data}).replace("</", "<\\/")
-    body = """<div class="wrap cc-page cc-%(track)s">
+    body = """<div class="wrap cc-page cc-%(track)s" data-pyv="%(pyv)s">
   %(crumbs)s
   <article class="cc-project">
     <header class="cc-hero">
@@ -363,7 +393,7 @@ def project_page(project, prev, nxt):
         "result": result_pic(project), "intro": md(project.intro), "target": ico("i-target"), "learn": learn,
         "box": ico("i-tools"), "need": need, "words": words, "steps": steps, "check": ico("i-check"), "tests": tests,
         "trophy": ico("i-trophy"), "chal": "".join(chal), "finished": finished, "teach": ico("i-user"),
-        "teacher": md(project.teacher), "nav": nav, "payload": payload}
+        "teacher": md(project.teacher), "nav": nav, "payload": payload, "pyv": PYV}
     title = "%s: Day %d %s" % (track.short, project.day, project.title)
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org", "@type": "HowTo", "name": "%s (Coding Club, %s)" % (project.title, track.short),
@@ -385,9 +415,9 @@ def track_page(track):
     setup = "".join(step_html(s, None) if False else _setup_step(s, i + 1, track) for i, s in enumerate(track.setup))
     cards = []
     for p in track.projects:
-        cards.append('<a class="cc-card" href="%s%s/%s/"><span class="cc-card-pic">%s</span><span class="cc-card-text">'
-                     '<small>Day %d</small><b>%s</b><span>%s</span></span></a>'
-                     % (BASE, track.slug, p.slug, thumb(p), p.day, esc(p.title), inline(p.blurb)))
+        cards.append('<div class="cc-card"><div class="cc-card-pic">%s</div><div class="cc-card-text"><small>Day %d'
+                     '</small><a class="cc-card-link" href="%s%s/%s/">%s</a><span>%s</span></div></div>'
+                     % (thumb(p), p.day, BASE, track.slug, p.slug, esc(p.title), inline(p.blurb)))
     kit = "".join("<li>%s</li>" % inline(k) for k in track.kit)
     body = """<div class="wrap cc-page cc-%(slug)s">
   %(crumbs)s
@@ -416,7 +446,6 @@ def _setup_step(step, n, track):
     step.changed = []
     step.same = False
     pics = step.pics if step.pics is not None else ([step.pic] if step.pic else [])
-    pic_html = "".join(render_pic(p, step, None) for p in pics)
     code = ""
     if step.code:
         kind = kind_of(step.code)
@@ -428,7 +457,7 @@ def _setup_step(step, n, track):
             '</span><h3><span class="sr-only">Setup step %d: </span>%s</h3></div><div class="cc-step-body"><div '
             'class="cc-say">%s</div>%s%s%s%s</div></li>'
             % (n, n, n, inline(step.title), md(step.text), code,
-               '<div class="cc-pics%s">%s</div>' % (" is-two" if len(pics) > 1 else "", pic_html) if pics else "",
+               pics_html(pics, step, None) if pics else "",
                '<div class="cc-tip">%s<div><b>Tip</b> %s</div></div>' % (ico("i-bulb"), inline(step.tip))
                if step.tip else "",
                '<div class="cc-watch">%s<div><b>Watch out</b> %s</div></div>' % (ico("i-warn"), inline(step.watch))
@@ -468,11 +497,11 @@ def hub_page(all_tracks):
     for t in all_tracks:
         days = "".join('<li><a href="%s%s/%s/"><b>Day %d</b> %s</a></li>' % (BASE, t.slug, p.slug, p.day, esc(p.title))
                        for p in t.projects)
-        cards.append('<section class="cc-track cc-%s" aria-labelledby="t-%s"><a class="cc-track-pic" href="%s%s/" '
-                     'tabindex="-1" aria-hidden="true">%s</a><div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s'
-                     '</a></h2><p>%s</p><p class="cc-tool">%s %s</p><ol class="cc-daylist">%s</ol></div></section>'
-                     % (t.slug, t.slug, BASE, t.slug, thumb(t.projects[-1]), t.slug, BASE, t.slug, esc(t.name),
-                        inline(t.blurb), ico("i-tools"), inline(t.tool), days))
+        cards.append('<section class="cc-track cc-%s" aria-labelledby="t-%s"><div class="cc-track-pic">%s</div>'
+                     '<div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s</a></h2><p>%s</p><p class="cc-tool">'
+                     '%s %s</p><ol class="cc-daylist">%s</ol></div></section>'
+                     % (t.slug, t.slug, thumb(t.showcase), t.slug, BASE, t.slug, esc(t.name), inline(t.blurb),
+                        ico("i-tools"), inline(t.tool), days))
     body = """<div class="wrap cc-page">
   %(crumbs)s
   <header class="cc-track-hero cc-hub-hero">

@@ -20,9 +20,9 @@ from .draw import esc, ring, figure, u
 
 # App Inventor's own colours for each kind of block.
 COLOURS = {
-    "control": "#B18E35", "logic": "#77AB41", "math": "#3F71B5", "text": "#B32D5E", "lists": "#49A6D4",
-    "dict": "#2D1799", "colors": "#7D7D7D", "variables": "#D05F2D", "procedures": "#7C5385",
-    "event": "#B18E35", "method": "#7C5385", "getter": "#439970", "setter": "#266643",
+    "control": "#8F6F22", "logic": "#4E7F22", "math": "#3F71B5", "text": "#B32D5E", "lists": "#2A7AA3",
+    "dict": "#2D1799", "colors": "#666666", "variables": "#A9481D", "procedures": "#7C5385",
+    "event": "#8F6F22", "method": "#7C5385", "getter": "#2F7A55", "setter": "#266643",
 }
 
 BUILT_IN = [("Control", "control"), ("Logic", "logic"), ("Math", "math"), ("Text", "text"), ("Lists", "lists"),
@@ -116,12 +116,10 @@ DEFAULTS = {
                "Theme": "Device Default", "TitleVisible": True},
 }
 # App Inventor's named colours, as its colour menus list them.
-COLOUR_NAMES = {"None": None, "Default": None, "Black": "#000000", "Blue": "#2196F3", "Cyan": "#00BCD4",
-                "Dark Gray": "#444444", "Gray": "#888888", "Green": "#4CAF50", "Light Gray": "#CCCCCC",
-                "Magenta": "#E91E63", "Orange": "#FF9800", "Pink": "#FFAFAF", "Red": "#F44336",
-                "White": "#FFFFFF", "Yellow": "#FFEB3B", "Purple": "#9C27B0", "Indigo": "#3F51B5",
-                "Teal": "#009688", "Light Green": "#8BC34A", "Lime": "#CDDC39", "Amber": "#FFC107",
-                "Deep Orange": "#FF5722", "Brown": "#795548", "Light Blue": "#03A9F4"}
+COLOUR_NAMES = {"None": None, "Default": None, "Black": "#000000", "Blue": "#1976D2", "Cyan": "#00BCD4",
+                "Dark Gray": "#444444", "Gray": "#888888", "Green": "#2E7D32", "Light Gray": "#CCCCCC",
+                "Magenta": "#C2185B", "Orange": "#FF9800", "Pink": "#FFAFAF", "Red": "#D32F2F",
+                "White": "#FFFFFF", "Yellow": "#FFEB3B"}
 
 
 class Comp(object):
@@ -204,9 +202,10 @@ class App(object):
         return Pic("designer", self.snapshot(), caption, label,
                    dict(select=select, drag=drag, props=list(props), hi=hi, open_cat=open_cat, focus=focus))
 
-    def blocks_editor(self, caption="", label="", drawer=None, flyout=None, pick=None, new=(), hi=None):
+    def blocks_editor(self, caption="", label="", drawer=None, flyout=None, pick=None, new=(), hi=None, only=None):
         return Pic("blocks", self.snapshot(), caption, label,
-                   dict(drawer=drawer, flyout=flyout, pick=pick, new=list(new), hi=hi))
+                   dict(drawer=drawer, flyout=flyout, pick=pick, new=list(new), hi=hi,
+                        only=None if only is None else [self.blocks.index(b) for b in only]))
 
     def phone(self, caption="", label="", state=None, tap=None, drawing=None, toast=None, speech=None):
         return Pic("phone", self.snapshot(), caption, label,
@@ -293,10 +292,11 @@ def _view(c, app, state, tap, drawing):
         lines = "".join('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-linecap="round"/>'
                         % (d[0], d[1], d[2], d[3], d[4], d[5]) if len(d) == 6 else
                         '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % d[:4] for d in drawing)
-        height = h or u(300)
+        tall = "flex:1 1 auto;min-height:%s;" % u(120) if p.get("Height") == "Fill parent" else \
+            "height:%s;flex:none;" % (h or u(300))
         return ('<div class="aiv aiv-canvas" style="%s%sbackground:%s"%s><svg viewBox="0 0 300 300" '
                 'preserveAspectRatio="xMinYMin slice" aria-hidden="true">%s</svg>%s</div>'
-                % (("width:%s;" % w) if w else "width:%s;" % u(160), "height:%s;" % height, bg, hit, lines, kids))
+                % (("width:%s;" % w) if w else "width:%s;" % u(160), tall, bg, hit, lines, kids))
     if c.kind == "Ball":
         r = float(p.get("Radius", "5"))
         return ('<span class="aiv-ball" style="left:%s;top:%s;width:%s;height:%s;background:%s"%s></span>'
@@ -404,15 +404,16 @@ def designer_html(app, select=None, drag=None, props=(), hi=None, open_cat=None,
     arrow = ""
     if drag and not hi:
         arrow = '<span class="aid-arrow" aria-hidden="true"></span>'
-    return ('<div class="ai-win%s">%s<div class="aid-grid"><div class="aid-pane aid-palette"><div class="aid-h">Palette</div>'
-            '<div class="aid-search">Search Components...</div>%s</div><div class="aid-pane aid-viewer"><div class="aid-h">'
+    return ('<div class="ai-win%s">%s<div class="aid-grid"><div class="aid-pane aid-palette"%s><div class="aid-h">Palette</div>'
+            '<div class="aid-search">Search Components...</div>%s</div><div class="aid-pane aid-viewer"%s><div class="aid-h">'
             'Viewer</div><div class="aid-viewopts"><span class="aid-check"></span>Display hidden components in Viewer</div>'
-            '<div class="aid-phone"%s>%s</div>%s%s</div><div class="aid-pane aid-comps"><div class="aid-h">Components</div>'
+            '<div class="aid-phone"%s>%s</div>%s%s</div><div class="aid-pane aid-comps"%s><div class="aid-h">Components</div>'
             '<div class="aid-tree">%s</div><div class="aid-btns"><span>Rename</span><span>Delete</span></div></div>'
-            '<div class="aid-pane aid-props"><div class="aid-h">Properties</div><div class="aid-pname">%s <small>(%s)</small>'
+            '<div class="aid-pane aid-props"%s><div class="aid-h">Properties</div><div class="aid-pname">%s <small>(%s)</small>'
             '</div>%s</div></div></div>'
-            % (" focus-" + focus if focus else "", _top(app, "designer", hi), "".join(pal), ring("viewer", hi),
-               screen_html(app, designer=True), nv, arrow, "".join(tree), esc(sel.name), sel.kind, "".join(rows)))
+            % (" focus-" + focus if focus else "", _top(app, "designer", hi), ring("pane-palette", hi), "".join(pal),
+               ring("pane-viewer", hi), ring("viewer", hi), screen_html(app, designer=True), nv, arrow,
+               ring("pane-comps", hi), "".join(tree), ring("pane-props", hi), esc(sel.name), sel.kind, "".join(rows)))
 
 
 def _top(app, mode, hi):
@@ -635,7 +636,7 @@ def _block(b, new=False):
     raise SystemExit("unknown block %r" % t)
 
 
-def blocks_html(app, drawer=None, flyout=None, pick=None, new=(), hi=None):
+def blocks_html(app, drawer=None, flyout=None, pick=None, new=(), hi=None, only=None):
     built = "".join('<div class="aik-item"%s><i style="background:%s"></i>%s</div>'
                     % (ring("drawer-" + n, hi) or (' data-hi=""' if drawer == n and not hi else ""), COLOURS[k], n)
                     for n, k in BUILT_IN)
@@ -646,13 +647,17 @@ def blocks_html(app, drawer=None, flyout=None, pick=None, new=(), hi=None):
     if flyout:
         items = []
         for i, b in enumerate(flyout):
-            mark = ' data-hi=""' if pick is not None and i == pick and not hi else ""
+            mark = ""
+            if pick is not None and i == pick:
+                mark = ring("pick", hi) if hi else ' data-hi=""'
             items.append('<div class="aik-fly-item"%s>%s</div>' % (mark, _block(b)))
         fly = '<div class="aik-fly">%s</div>' % "".join(items)
     new_ids = [id(b) for b in new]
     work = []
-    for b in app.blocks:
-        is_new = any(b is n or b == n for n in new)
+    for i, b in enumerate(app.blocks):
+        if only is not None and i not in only:
+            continue
+        is_new = any(b == n for n in new)
         work.append('<div class="aik-top">%s</div>' % _block(b, is_new))
     return ('<div class="ai-win">%s<div class="aik-grid"><div class="aik-pane"><div class="aid-h">Blocks</div><div class='
             '"aik-tree"><div class="aik-group">Built-in</div>%s<div class="aik-group">Screen1</div>%s<div class="aik-item">'
@@ -725,7 +730,7 @@ def connect_dialog(code="gdmrfa"):
 def companion(code=""):
     """The MIT AI2 Companion app on the phone."""
     return ('<div class="aip-phone"><div class="aip-notch"></div><div class="aip-screen"><div class="aip-status" '
-            'style="background:#5a8f29"><span>9:41</span><i></i></div><div class="aip-title" style="background:#6aa832">'
+            'style="background:#3b6416"><span>9:41</span><i></i></div><div class="aip-title" style="background:#4a7a1e">'
             'MIT AI2 Companion</div><div class="aip-body aic-body"><span class="aic-logo"></span><span class="aic-box">%s'
             '</span><span class="aic-btn is-orange" data-hi="1">connect with code</span><span class="aic-or">or'
             '</span><span class="aic-btn is-blue" data-hi="2">scan QR code</span></div></div></div>'

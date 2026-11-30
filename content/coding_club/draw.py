@@ -324,6 +324,9 @@ def thonny(code="", file="untitled", shell=None, hi=None, mark=(), rows=14, dial
 
 # -------------------------------------------------------------- micro:bit
 
+_BOARDS = [0]
+
+
 def microbit_board(grid, hi=None, cls="mb-board", pressed=None):
     """The front of a micro:bit, its 25 lights showing grid (5 rows of 0 to 9)."""
     leds = []
@@ -354,12 +357,15 @@ def microbit_board(grid, hi=None, cls="mb-board", pressed=None):
                 'rx="4" fill="#3c3c3c"/><circle cx="%d" cy="116" r="12" fill="#111"/><circle cx="%d" cy="116" r="12" '
                 'fill="none" stroke="#5a5a5a" stroke-width="1.5"/></g>'
                 % (ring("button-" + key, hi), down, x, letter, x - 18, x, x))
-    return ('<svg class="%s" viewBox="0 0 360 252" aria-hidden="true" focusable="false"><defs><filter id="mbglow" '
+    _BOARDS[0] += 1
+    glow = "mbglow%d" % _BOARDS[0]
+    return ('<svg class="%s" viewBox="0 0 360 252" aria-hidden="true" focusable="false"><defs><filter id="%s" '
             'x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode '
             'in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
             '<rect x="2" y="2" width="356" height="248" rx="22" fill="#222"/>'
-            '<rect x="158" y="18" width="44" height="20" rx="10" fill="none" stroke="#d9a441" stroke-width="3.5"/>'
-            '%s%s%s%s</svg>' % ("".join(leds), button(56, "A", "a"), button(304, "B", "b"), "".join(pads)))
+            '<g%s><rect x="158" y="18" width="44" height="20" rx="10" fill="none" stroke="#d9a441" stroke-width="3.5"/>'
+            '</g>%s%s%s%s</svg>' % (cls, glow, ring("logo", hi), "".join(leds).replace("url(#mbglow)", "url(#%s)" % glow),
+                                    button(56, "A", "a"), button(304, "B", "b"), "".join(pads)))
 
 
 def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="My project", pressed=None,
@@ -404,12 +410,14 @@ def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="
 
 # ------------------------------------------------------------- web pages
 
-def browser(srcdoc, address="my-page.html", height=360, title="The finished page"):
-    """A browser window showing a live page: the step's code, run."""
+def browser(srcdoc, address="my-page.html", height=360, title="The finished page", thumb=False):
+    """A browser window showing a live page: the step's code, run. A
+    thumbnail shows the page as it first loads, with its scripts off."""
+    frame = ('sandbox="" tabindex="-1" aria-hidden="true"' if thumb else 'sandbox="allow-scripts allow-modals"')
     return ('<div class="wb-win"><div class="wb-bar"><span class="wb-dots"><i></i><i></i><i></i></span>'
-            '<span class="wb-addr">%s</span></div><iframe class="wb-frame" sandbox="allow-scripts allow-modals" '
-            'loading="lazy" title="%s" style="height:%dpx" srcdoc="%s"></iframe></div>'
-            % (esc(address), esc(title), height, esc(srcdoc)))
+            '<span class="wb-addr">%s</span></div><iframe class="wb-frame" %s loading="lazy" title="%s" '
+            'style="height:%dpx" srcdoc="%s"></iframe></div>'
+            % (esc(address), frame, esc(title), height, esc(srcdoc)))
 
 
 def studio(files, tab="index.html", hi=None, mark=(), rows=13, preview=None, project="My page"):
@@ -433,3 +441,7 @@ def studio(files, tab="index.html", hi=None, mark=(), rows=13, preview=None, pro
 def mini_page(inner, bg="#ffffff"):
     """A drawn page for the studio picture (not a live one)."""
     return '<div class="ws-mini" style="background:%s">%s</div>' % (bg, inner)
+
+
+def mini_heading(text):
+    return '<div class="ws-h1">%s</div>' % esc(text)

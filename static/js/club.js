@@ -90,7 +90,7 @@
       run(block, t);
       return;
     }
-    if (t.classList.contains("cc-studio")) {
+    if (t.classList.contains("cc-tostudio")) {
       openStudio(t.getAttribute("data-step"));
       return;
     }
@@ -221,7 +221,9 @@
     if (booting) return booting;
     if (!window.MskPython) return Promise.reject(new Error("no Python runner on this page"));
     booting = window.MskPython.boot(say).then(function (p) {
-      return Promise.all([fetchText("/assets/py/turtle.py"), fetchText("/assets/py/tkinter.py")]).then(function (src) {
+      var holder = document.querySelector("[data-pyv]");
+      var v = holder ? "?v=" + holder.getAttribute("data-pyv") : "";
+      return Promise.all([fetchText("/assets/py/turtle.py" + v), fetchText("/assets/py/tkinter.py" + v)]).then(function (src) {
         try { p.FS.mkdirTree("/cc"); } catch (e) { /* already there */ }
         p.FS.writeFile("/cc/turtle.py", src[0]);
         p.FS.writeFile("/cc/tkinter.py", src[1]);

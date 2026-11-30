@@ -239,8 +239,11 @@ kbd {
   transition: background .16s ease, color .16s ease;
 }
 .nav a:hover { background: rgba(255,255,255,.55); color: var(--ink); }
-@media (min-width: 1101px) { .nav a { padding: .5rem .55rem; gap: .3rem; font-size: .9rem; } }
-@media (min-width: 1101px) and (max-width: 1259px) { .nav a .icon { display: none; } }
+@media (min-width: 1101px) { .nav a { padding: .5rem .55rem; gap: .3rem; font-size: .9rem; white-space: nowrap; } }
+/* Twelve items fit with their icons only in a header a little wider than the
+   page's content, so narrower screens show the words alone. */
+@media (min-width: 1101px) and (max-width: 1379px) { .nav a .icon { display: none; } }
+@media (min-width: 1380px) { .site-header .wrap { width: min(100% - 2.4rem, 1330px); } }
 .nav a[aria-current="page"], .nav a.is-active {
   background: var(--grad-brand); color: #fff; font-weight: 600;
 }
@@ -1023,6 +1026,7 @@ a.pill:hover { color: var(--accent); background: #fff; }
   background: #fff; line-height: 0;
 }
 .hero-figure img { width: 100%; height: auto; }
+.club-home-fig svg { display: block; width: 100%; height: auto; }
 @media (max-width: 900px) { .hero-figure { max-width: 34rem; } }
 
 /* ======================================================= inline diagrams

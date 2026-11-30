@@ -14,7 +14,8 @@ from . import draw, runner, web, ai
 
 class Step(object):
     def __init__(self, title, text, code=None, files=None, pic=None, pics=None, caption=None, label=None,
-                 tip=None, watch=None, actions=(), scene=None, at=None, hi=None, sensors=(), inputs=()):
+                 tip=None, watch=None, actions=(), scene=None, at=None, hi=None, sensors=(), inputs=(), show=None,
+                 pressed=None, values=None, height=None):
         self.title = title
         self.text = text
         self.code = code
@@ -31,6 +32,10 @@ class Step(object):
         self.hi = hi
         self.sensors = sensors
         self.inputs = inputs
+        self.show = show
+        self.pressed = pressed
+        self.values = values
+        self.height = height
 
 
 class Challenge(object):
@@ -69,7 +74,7 @@ class Project(object):
 
 class Track(object):
     def __init__(self, slug, name, short, blurb, lead, icon, tool, tool_url, setup, teacher, projects, kit,
-                 lang, colour):
+                 lang, colour, showcase=-1):
         self.slug = slug
         self.name = name
         self.short = short
@@ -84,6 +89,7 @@ class Track(object):
         self.kit = kit
         self.lang = lang
         self.colour = colour
+        self.showcase = projects[showcase]
         for p in projects:
             p.track = self
 
@@ -145,13 +151,16 @@ class Window(Pic):
 
 class Microbit(Pic):
     """The micro:bit Python Editor with the program, and the simulator's
-    board at a moment of a scene: at is the time in milliseconds."""
+    board at a moment of a scene: at is the time in milliseconds, or show
+    picks the first moment the lights show a picture (a built in image's
+    name, five rows of 0 to 9 joined by colons, or a single letter)."""
 
     def __init__(self, caption="", label="", code=None, scene=None, at=None, hi=None, sensors=(), editor=True,
-                 values=None, pressed=None, mark=True):
+                 values=None, pressed=None, mark=True, show=None):
         self.caption, self.label, self.code, self.scene, self.at = caption, label, code, scene, at
         self.hi, self.sensors, self.editor, self.values, self.pressed, self.mark = (hi, sensors, editor, values,
                                                                                      pressed, mark)
+        self.show = show
 
     def html(self, step, project):
         code = self.code if self.code is not None else step.code
@@ -159,27 +168,51 @@ class Microbit(Pic):
         at = self.at if self.at is not None else scene.get("until", 8000) - 1
         scene.setdefault("until", at + 1)
         sim = runner.run_microbit(code, where(project, step), scene)
-        grid = sim.frame_at(at)
+        if self.show is not None:
+            want = picture_grid(self.show, where(project, step))
+            hits = [t for t, g in sim.frames if [list(r) for r in g] == want]
+            if not hits:
+                raise SystemExit("%s: the lights never show %r in this scene" % (where(project, step), self.show))
+            grid = want
+        else:
+            grid = sim.frame_at(at)
         marks = step.new_lines if (step is not None and self.mark and self.code is None) else ()
+        values = dict(self.values or {})
+        for key in ("temp", "light", "sound"):
+            if key in scene and key not in values and not isinstance(scene[key], list):
+                values[key] = scene[key]
         if not self.editor:
             return draw.figure("mb-board", draw.microbit_board(grid, self.hi, pressed=self.pressed), self.caption,
                                self.label, 360)
-        inner = draw.microbit_editor(code, grid, self.hi, marks, self.sensors, project=project.file if project else
-                                     "My project", pressed=self.pressed, values=self.values)
+        inner = draw.microbit_editor(code, grid, self.hi, marks, self.sensors,
+                                     project=project.title if project else "My project", pressed=self.pressed,
+                                     values=values)
         return draw.figure("mb-editor", inner, self.caption, self.label, 860)
+
+
+def picture_grid(show, where_):
+    if show in runner.IMAGES:
+        rows = runner.IMAGES[show]
+    elif len(show) == 1:
+        return runner.glyph(show, where_)
+    else:
+        rows = show
+    return [[int(c) for c in r] for r in rows.split(":")]
 
 
 class Browser(Pic):
     """The page as it is after the step, live, in a browser window."""
 
-    def __init__(self, caption="", label="", files=None, height=380, address=None):
+    def __init__(self, caption="", label="", files=None, height=380, address=None, thumb=False):
         self.caption, self.label, self.files, self.height, self.address = caption, label, files, height, address
+        self.thumb = thumb
 
     def html(self, step, project):
         files = self.files or step.files
         title = "%s after step %d" % (project.title, step.number) if step else project.title
-        inner = draw.browser(web.srcdoc(files), self.address or "%s/index.html" % project.slug, self.height, title)
-        return draw.figure("browser", inner, self.caption, self.label, None, live=True)
+        inner = draw.browser(web.srcdoc(files), self.address or "%s/index.html" % project.slug, self.height, title,
+                             self.thumb)
+        return draw.figure("browser", inner, self.caption, self.label, None, live=not self.thumb)
 
 
 class Studio(Pic):
@@ -246,12 +279,5 @@ def render_pic(pic, step, project):
 
 
 def tracks():
-    import importlib
-    out = []
-    for name in ("python_track", "microbit_track", "web_track", "apps_track"):
-        try:
-            out.append(importlib.import_module("content.coding_club." + name).TRACK)
-        except ModuleNotFoundError as e:
-            if e.name != "content.coding_club." + name:
-                raise
-    return out
+    from . import python_track, microbit_track, web_track, apps_track
+    return [python_track.TRACK, microbit_track.TRACK, web_track.TRACK, apps_track.TRACK]

@@ -126,6 +126,33 @@ def _adventure_band():
 </section>""" % (_adventure_art(), ico("i-map"), ico("i-play"), ico("i-user"))
 
 
+def _club_band():
+    """The home page's way into the Coding Club, with a spiral the club's
+    own turtle drew."""
+    from content.coding_club import runner, draw, python_track
+    rec = runner.run_turtle(python_track.D2[-1], "home page spiral")
+    art = draw.turtle_svg(rec, "club-home-art").replace(
+        'aria-hidden="true" focusable="false"',
+        'role="img" aria-label="A rainbow hexagon spiral on a black background, drawn by Python\'s turtle, with '
+        'the words Spiral Party! above it"', 1)
+    return """<section class="section section-alt">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:center;gap:var(--sp-6)">
+      <figure class="hero-figure club-home-fig">%s</figure>
+      <div>
+        <span class="eyebrow">%s Coding Club</span>
+        <h2>Coding Club: 24 small projects</h2>
+        <p class="lead">Python turtle and tkinter, micro:bit, web pages and phone apps, one project a session, with a picture for every step.</p>
+        <div class="btn-row" style="margin-top:1.4rem">
+          <a class="btn btn-primary" href="/coding-club/">%s Open the Coding Club</a>
+          <a class="btn btn-secondary" href="/coding-club/web-studio/">%s Web Studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>""" % (art, ico("i-club"), ico("i-play"), ico("i-web"))
+
+
 def _adventure_art():
     """Four islands on a sea, one per world, joined by a dotted route."""
     K = 'stroke="#1E293B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"'
@@ -219,7 +246,9 @@ def build_home():
 
 %s
 
-<section class="section section-alt">
+%s
+
+<section class="section">
   <div class="wrap">
     <div class="grid grid-2" style="align-items:center;gap:var(--sp-6)">
       <div>
@@ -239,6 +268,7 @@ def build_home():
         "".join(cards),
         _adventure_band(),
         _pixel_run_band(),
+        _club_band(),
         ico("i-user"),
     )
 
@@ -635,6 +665,9 @@ def main():
 
     from content import contact_page
     contact_page.build(register, add_search)
+
+    from content.coding_club import page as club_page
+    club_page.build(register, add_search)
 
     placements.check(PLACED)
     check_icons()

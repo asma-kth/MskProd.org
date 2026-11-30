@@ -1149,7 +1149,7 @@ window.mainloop()""")],
 ## Mistakes to look out for
 
 1. `command=add_one()` with brackets: the count goes to 1 as the window opens and the button then does nothing.
-2. No `global count` in the function: *UnboundLocalError: cannot access local variable 'count'*, the first time the button is clicked.
+2. No `global count` in the function: an *UnboundLocalError* about `count`, the first time the button is clicked.
 3. `label.config(text=count)` without `str()` works in tkinter, but `label.config(text="Score: " + count)` crashes with *TypeError: can only concatenate str (not "int") to str*.
 4. Forgetting `pack()`: the widget is made but never appears.
 5. Code after `window.mainloop()` does not run until the window is closed.
@@ -1270,7 +1270,7 @@ def check(choice):
     if questions[number][choice] == right:
 %s        feedback.config(text="Correct!", fg="green")
     else:
-        feedback.config(text="The answer was " + right, fg="red")
+        feedback.config(text="The answer was " + right, fg="firebrick")
     number = number + 1
     if number < len(questions):
         show_question()
@@ -1359,7 +1359,7 @@ DAY6 = Project(
         Step("Check the answer",
              "`check(choice)` gets the number of the button that was clicked, 1, 2 or 3. If that answer matches "
              "the right answer, `q[4]`, the feedback says Correct! in green, and otherwise it shows the right "
-             "answer in red. Then `number` goes up by 1 and the next question appears.\n\n"
+             "answer in dark red, `firebrick`. Then `number` goes up by 1 and the next question appears.\n\n"
              "A button's `command` cannot pass a number to a function, so each button has a tiny function of its "
              "own, `choose1`, `choose2` or `choose3`, which calls `check` with its number.",
              code=D6[3], actions=[("press", "Keyboard")],
@@ -1386,7 +1386,7 @@ DAY6 = Project(
     ],
     ["The first question and its three answers appear when the window opens.",
      "A right answer says Correct! in green and adds 1 to the score.",
-     "A wrong answer shows the right answer in red.",
+     "A wrong answer shows the right answer in dark red.",
      "After the last question the buttons switch off and a pop up box shows the score.",
      "Your own question appears in the quiz."],
     [Challenge("Shuffle",
@@ -1448,4 +1448,4 @@ Days 1 to 4 use the turtle: sequence and loops, then variables and lists, then f
     [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
     ["A computer with Thonny (free from thonny.org) or IDLE",
      "A folder to save your programs in", "No account and no internet once Thonny is installed"],
-    "python", "#03969D")
+    "python", "#03969D", showcase=1)
