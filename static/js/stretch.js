@@ -1744,6 +1744,23 @@
       }
     });
   }
+  // Turbo Street's answers: a long word shrinks to fit its lane, and only a word still too long after that may
+  // break, so no word ever spills out of its lane on a small phone.
+  function fitLanes(root) {
+    if (!root || !root.isConnected) return;
+    Array.prototype.forEach.call(root.querySelectorAll(".st-race-opt"), function (b) {
+      var t = b.querySelector(".st-race-txt");
+      if (!t) return;
+      t.style.fontSize = "";
+      t.style.overflowWrap = "";
+      var size = parseFloat(getComputedStyle(t).fontSize), min = size * 0.72;
+      for (var n = 0; n < 12 && size > min && (b.scrollWidth > b.clientWidth + 1 || brokenWord(t)); n++) {
+        size = Math.max(min, size * 0.93);
+        t.style.fontSize = size + "px";
+      }
+      if (b.scrollWidth > b.clientWidth + 1) t.style.overflowWrap = "anywhere";
+    });
+  }
   // Memory Match cards, Link Up tiles and Bug Hunt statements, with how far each may shrink.
   var FIT = [[".st-card-t", 0.62], [".st-lt-t", 0.7], [".st-bug-t", 0.85], [".st-odd-t", 0.7], [".st-fcard-t", 0.62], [".st-fib-t", 0.8]];
   function fitScreen() {
@@ -1755,7 +1772,10 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
   }
   var fitTimer = 0;
-  window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitScreen, 120); });
+  window.addEventListener("resize", function () {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(function () { fitScreen(); fitLanes(ui.raceOpts); }, 120);
+  });
 
   function turnBack() {
     G.open.forEach(function (c) { c.el.classList.remove("is-miss"); setUp(c, false); });
@@ -4845,6 +4865,8 @@
     ui.raceAsk.hidden = false;
     if (!opts.timer) ui.raceFuse.hidden = true;
     fitWords(ui.raceAsk, ".st-race-qt", 0.8);
+    fitLanes(ui.raceOpts);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitLanes(ui.raceOpts); });
     racePicked();
     var spoken = q.opts.map(function (o, i) { return "Answer " + "ABC".charAt(i) + ", " + lanes[i] + " lane: " + stripTags(o); }).join(". ");
     say("Question " + n + ". " + stripTags(q.q) + " " + spoken + ".");
