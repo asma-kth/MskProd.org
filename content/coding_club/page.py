@@ -94,7 +94,6 @@ def ranges(lines):
 def prepare(project):
     """Number the steps, work out what each one changes, and run every
     program, so the build stops on one that does not work."""
-    track = project.track.slug
     prev_code = None
     prev_files = {}
     for i, step in enumerate(project.steps):
@@ -102,7 +101,7 @@ def prepare(project):
         step.new_lines = ()
         step.new_lines_in = {}
         step.changed = []
-        if track == "web" and step.files is not None:
+        if step.files is not None:
             files = dict(prev_files)
             files.update(step.files)
             step.files = files
@@ -149,9 +148,9 @@ def check_program(code, project, step, inputs=()):
 
 
 def default_pic(step, project):
-    track = project.track.slug
-    if track == "web" and step.files is not None and step.changed:
-        return Browser(step.caption or "", step.label or "The page so far", height=step.height or 380)
+    if step.files is not None and step.changed:
+        return Browser(step.caption or "", step.label or ("The game so far" if project.track.games else
+                                                          "The page so far"), height=step.height or 380)
     if step.code is None:
         return None
     k = kind_of(step.code)
@@ -238,12 +237,11 @@ def chips(project):
 
 
 def step_html(step, project):
-    track = project.track.slug
     parts = ['<li class="cc-step" id="step-%d"><div class="cc-step-head"><span class="cc-num" aria-hidden="true">%d</span>'
              '<h3><span class="sr-only">Step %d: </span>%s</h3></div><div class="cc-step-body">'
              % (step.number, step.number, step.number, inline(step.title))]
     parts.append('<div class="cc-say">%s</div>' % md(step.text))
-    if track == "web" and step.files is not None:
+    if step.files is not None:
         for name in step.changed:
             lang = web.LANG[name]
             btn = ('<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio</button>'
@@ -345,9 +343,9 @@ def project_page(project, prev, nxt):
                                    '<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio'
                                    '</button>' % (len(project.steps), ico("i-external")), note=False)
                         for n in web.FILES if project.final_files.get(n))
-    finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished %s</h2><details>'
-                '<summary>%s Show the whole %s</summary>%s</details></section>'
-                % ("code" if final else "app", ico("i-code"), "program" if project.final_code else "page", final)
+    whole = "program" if project.final_code else ("game" if track.games else "page")
+    finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished code</h2><details>'
+                '<summary>%s Show the whole %s</summary>%s</details></section>' % (ico("i-code"), whole, final)
                 if final else "")
     nav = '<nav class="cc-daynav" aria-label="Other days">%s%s</nav>' % (
         '<a class="is-prev" href="%s%s/%s/"><small>Day %d</small><span>%s</span></a>'
@@ -357,7 +355,7 @@ def project_page(project, prev, nxt):
         % (BASE, track.slug, nxt.slug, nxt.day, esc(nxt.title)) if nxt else
         '<a class="is-next" href="%s"><small>All done?</small><span>Try another track</span></a>' % BASE)
     payload = ""
-    if track.slug == "web":
+    if any(s.files for s in project.steps):
         data = {str(s.number): {k: v for k, v in s.files.items() if v} for s in project.steps if s.files}
         payload = '<script type="application/json" id="cc-steps">%s</script>' % json.dumps(
             {"project": project.slug, "title": project.title, "steps": data}).replace("</", "<\\/")
@@ -467,7 +465,7 @@ def _setup_step(step, n, track):
 HUB_TEACHER = """
 ## Running the club
 
-Each track is six sessions long, one project a session, and each project is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. The four tracks are independent, so a club can run one track a half term, or run two side by side for students who want different things.
+Each track is six sessions long, one project a session, and each project is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. The five tracks are independent, so a club can run one track a half term, or run two side by side for students who want different things.
 
 1. Start each session by showing the finished project at the top of its page, and read the "You will learn" list together.
 2. Students work through the numbered steps at their own pace, in pairs if you like: one types, one reads the step, and they swap every few steps.
@@ -486,6 +484,7 @@ Every project page prints as a handout: press **Print this project** at the top 
 | Python | Thonny (free) or IDLE | Any Windows, Mac or Linux computer | None |
 | micro:bit | The micro:bit Python Editor in Chrome or Edge | A micro:bit V2 and a USB data cable per pair, or the editor's simulator alone | None |
 | Web | The Web Studio on this site, or Notepad and a browser | Any computer | None |
+| Games | The Web Studio on this site, or Notepad and a browser | Any computer with a keyboard, Chromebooks included | None |
 | Mobile apps | MIT App Inventor in a browser | Android phones or tablets, or iPhones and iPads, with the free MIT AI2 Companion app | A Google account, or App Inventor's own revisit code |
 """
 
@@ -507,7 +506,7 @@ def hub_page(all_tracks):
   <header class="cc-track-hero cc-hub-hero">
     <p class="cc-kicker">Key Stage 3</p>
     <h1>Coding Club</h1>
-    <p class="cc-lead">Four tracks, six small projects each: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
+    <p class="cc-lead">Five tracks, six small projects each: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, make games in JavaScript, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
   </header>
   <div class="cc-tracks">%(cards)s</div>
   <section class="cc-howto" aria-labelledby="how"><h2 id="how">How a session works</h2><ol class="cc-how">
@@ -522,10 +521,11 @@ def hub_page(all_tracks):
         '<h2 id="running-the-club">', '<h2 id="running">', 1)}
     ld = [crumbs_ld(trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coding Club",
                              "url": SITE_URL + path,
-                             "description": "Twenty four step by step coding projects for Key Stage 3 clubs."}]
-    write(path, layout(title="Coding Club: 24 Step by Step Projects for KS3",
-                       description="Twenty four step by step coding projects for a Key Stage 3 club: Python turtle and "
-                                   "tkinter, micro:bit, web pages and phone apps, with a picture for every step.",
+                             "description": "Thirty step by step coding projects for Key Stage 3 clubs."}]
+    write(path, layout(title="Coding Club: 30 Step by Step Projects for KS3",
+                       description="Thirty step by step coding projects for a Key Stage 3 club: Python turtle and "
+                                   "tkinter, micro:bit, web pages, JavaScript games and phone apps, with a picture "
+                                   "for every step.",
                        path=path, body=body, active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
     return path
 
@@ -533,21 +533,25 @@ def hub_page(all_tracks):
 def studio_page(all_tracks):
     path = STUDIO
     trail = [("Home", "/"), ("Coding Club", BASE), ("Web Studio", None)]
-    web_tracks = [t for t in all_tracks if t.slug == "web"]
+    groups = [t for t in all_tracks if any(s.files for p in t.projects for s in p.steps)]
     starters = {"blank": {"title": "A blank page", "files": {
         "index.html": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>My page</title>\n    <link rel=\"stylesheet\" "
                       "href=\"style.css\">\n  </head>\n  <body>\n    <h1>Hello!</h1>\n    <script src=\"script.js\">"
                       "</script>\n  </body>\n</html>",
         "style.css": "body {\n  font-family: Arial, sans-serif;\n}", "script.js": ""}}}
-    for p in (web_tracks[0].projects if web_tracks else []):
-        first = [s for s in p.steps if s.files][0]
-        starters[p.slug] = {"title": "Day %d: %s" % (p.day, p.title), "files": dict(first.files)}
-    options = "".join('<option value="%s">%s</option>' % (k, esc(v["title"])) for k, v in starters.items())
+    for t in groups:
+        for p in t.projects:
+            first = [s for s in p.steps if s.files][0]
+            starters[p.slug] = {"title": "Day %d: %s" % (p.day, p.title), "files": dict(first.files)}
+    options = '<option value="blank">%s</option>' % esc(starters["blank"]["title"]) + "".join(
+        '<optgroup label="%s">%s</optgroup>' % (esc(t.short), "".join(
+            '<option value="%s">%s</option>' % (p.slug, esc(starters[p.slug]["title"])) for p in t.projects))
+        for t in groups)
     body = """<div class="wrap cc-page cc-web">
   %(crumbs)s
   <header class="cc-studio-head">
     <h1>Web Studio</h1>
-    <p class="cc-lead">Write a web page in three files, as a web developer does, and see it change as you type. Your work is saved in this browser.</p>
+    <p class="cc-lead">Write a web page or a game in three files, as a web developer does, and see it change as you type. Your work is saved in this browser.</p>
   </header>
   <div class="cc-studio" data-studio>
     <div class="cs-bar">
@@ -580,8 +584,9 @@ def studio_page(all_tracks):
 </div>""" % {"crumbs": crumbs(trail), "options": options, "play": ico("i-play"), "down": ico("i-download"),
              "link": ico("i-link"), "starters": json.dumps(starters).replace("</", "<\\/")}
     write(path, layout(title="Web Studio: Write HTML, CSS and JavaScript", path=path, body=body, active=BASE,
-                       description="Write HTML, CSS and JavaScript in three files and see your page change as you "
-                                   "type. Free, with nothing to install, for the Coding Club web projects.",
+                       description="Write HTML, CSS and JavaScript in three files and see your page or game change "
+                                   "as you type. Free, with nothing to install, for the Coding Club web and games "
+                                   "projects.",
                        jsonld=[crumbs_ld(trail)], extra_head=CSS, scripts=["/assets/js/club.js", "/assets/js/studio.js"]))
     return path
 
@@ -592,9 +597,9 @@ def build(register, add_search):
         for p in t.projects:
             prepare(p)
     register(hub_page(all_tracks), 0.8, "monthly")
-    add_search("Coding Club", BASE, "24 step by step projects: Python, micro:bit, web and apps",
+    add_search("Coding Club", BASE, "30 step by step projects: Python, micro:bit, web, games and apps",
                "coding club code club ks3 projects python turtle tkinter microbit micro:bit web html css javascript "
-               "app inventor mobile apps step by step")
+               "games game making canvas app inventor mobile apps step by step")
     for t in all_tracks:
         register(track_page(t), 0.7, "monthly")
         add_search("Coding Club: " + t.name, BASE + t.slug + "/", "Six projects, one a session",
@@ -608,5 +613,5 @@ def build(register, add_search):
                        " ".join([p.title, plain(p.blurb), t.name, "coding club project"] + [plain(x) for x in p.learn]
                                 ).lower())
     register(studio_page(all_tracks), 0.6, "monthly")
-    add_search("Web Studio", STUDIO, "Write HTML, CSS and JavaScript and see your page as you type",
-               "web studio html css javascript editor code playground live preview coding club")
+    add_search("Web Studio", STUDIO, "Write HTML, CSS and JavaScript and see your page or game as you type",
+               "web studio html css javascript editor code playground live preview games coding club")

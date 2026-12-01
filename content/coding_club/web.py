@@ -105,13 +105,53 @@ def highlight(line, lang):
     return {"html": _hl_html, "css": _hl_css, "js": _hl_js}[lang](line)
 
 
-def srcdoc(files):
-    """The page, with its stylesheet and script put inside it."""
+# A game on a project page plays for three seconds and then waits for a
+# click, so a page of games is not all moving at once; a thumbnail plays
+# for two seconds and stops. Only the game's animation frames wait: the
+# first click or key press lets them run on, and the game never pauses
+# again.
+PAUSE = """<script>(function () {
+  var raf = window.requestAnimationFrame.bind(window), held = [], n = 0, live = false, note = null;
+  window.requestAnimationFrame = function (f) {
+    if (live || n < %(limit)d) { n++; return raf(f); }
+    held.push(f);
+    if (%(note)s && !note && document.body) {
+      note = document.createElement("div");
+      note.textContent = "Paused: click the game to play";
+      note.setAttribute("style", "position:fixed;left:50%%;top:50%%;transform:translate(-50%%,-50%%);" +
+        "background:rgba(0,0,0,.8);color:#fff;font:600 14px/1.3 Arial,sans-serif;padding:6px 14px;" +
+        "border-radius:999px;pointer-events:none;z-index:9");
+      document.body.appendChild(note);
+    }
+    return 0;
+  };
+  function wake() {
+    if (live) return;
+    live = true;
+    if (note) note.remove();
+    var h = held;
+    held = [];
+    h.forEach(function (f) { raf(f); });
+  }
+  addEventListener("pointerdown", wake, true);
+  addEventListener("keydown", wake, true);
+})();</script>"""
+
+
+def srcdoc(files, pause=None):
+    """The page, with its stylesheet and script put inside it. pause is
+    "step" or "thumb" for a game (see PAUSE)."""
     page = files.get("index.html", "")
     css = files.get("style.css", "")
     js = files.get("script.js", "").replace("</script", "<\\/script")
     page = re.sub(r'<link[^>]*href="style\.css"[^>]*>', lambda m: "<style>\n" + css + "\n</style>", page)
     page = re.sub(r'<script src="script\.js"></script>', lambda m: "<script>\n" + js + "\n</script>", page)
+    if pause:
+        hold = PAUSE % {"limit": 180 if pause == "step" else 120, "note": "true" if pause == "step" else "false"}
+        if "<head>" in page:
+            page = page.replace("<head>", "<head>\n" + hold, 1)
+        else:
+            page = hold + page
     return page
 
 

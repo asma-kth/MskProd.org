@@ -26,7 +26,7 @@ TEACHERS = """
 + [Assignment links](/assign/)
 + [Interactive tools](/tools/)
 + [The Python course](/python/) and [Pixel Run](/pixel-run/)
-+ [Coding Club](/coding-club/): 24 step by step projects in Python, micro:bit, web and App Inventor, ready to print
++ [Coding Club](/coding-club/): 30 step by step projects in Python, micro:bit, web, JavaScript games and App Inventor, ready to print
 + [Computational Thinking Adventure](/computational-thinking/) and its [teacher mode](/computational-thinking/teacher/)
 + [How to revise](/how-to-revise/) and the [glossary](/glossary/)
 

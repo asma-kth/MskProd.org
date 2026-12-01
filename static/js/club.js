@@ -76,6 +76,8 @@
       block.classList.remove("is-folded");
       var first = block.querySelector(".cc-l.is-fold");
       if (first) first.scrollIntoView({ block: "nearest" });
+      // a longer line may now show: the site looks again at what scrolls sideways
+      window.dispatchEvent(new Event("resize"));
       return;
     }
     if (t.classList.contains("cc-copy") && block) {

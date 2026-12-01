@@ -410,10 +410,14 @@ def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="
 
 # ------------------------------------------------------------- web pages
 
-def browser(srcdoc, address="my-page.html", height=360, title="The finished page", thumb=False):
+def browser(srcdoc, address="my-page.html", height=360, title="The finished page", thumb=False, scripts=False):
     """A browser window showing a live page: the step's code, run. A
-    thumbnail shows the page as it first loads, with its scripts off."""
-    frame = ('sandbox="" tabindex="-1" aria-hidden="true"' if thumb else 'sandbox="allow-scripts allow-modals"')
+    thumbnail shows the page as it first loads, with its scripts off unless
+    it needs them to draw (a game), and nobody can click or tab into it."""
+    if thumb:
+        frame = 'sandbox="%s" tabindex="-1" aria-hidden="true" inert' % ("allow-scripts" if scripts else "")
+    else:
+        frame = 'sandbox="allow-scripts allow-modals"'
     return ('<div class="wb-win"><div class="wb-bar"><span class="wb-dots"><i></i><i></i><i></i></span>'
             '<span class="wb-addr">%s</span></div><iframe class="wb-frame" %s loading="lazy" title="%s" '
             'style="height:%dpx" srcdoc="%s"></iframe></div>'
@@ -431,11 +435,12 @@ def studio(files, tab="index.html", hi=None, mark=(), rows=13, preview=None, pro
     pv = preview or ""
     return ('<div class="ws-win"><div class="ws-head"><span class="ws-name">Web Studio</span><span class="ws-proj"%s>%s</span>'
             '<span class="ws-btns"><span class="ws-btn"%s>Run</span><span class="ws-btn"%s>Download</span>'
-            '<span class="ws-btn"%s>Reset</span></span></div><div class="ws-body"><div class="ws-left"><div class="ws-tabs">'
+            '<span class="ws-btn"%s>Copy a link</span><span class="ws-btn"%s>Start again</span></span></div>'
+            '<div class="ws-body"><div class="ws-left"><div class="ws-tabs">'
             '%s</div><div class="ws-code"%s>%s</div></div><div class="ws-right"%s><div class="ws-addr">Preview</div>'
             '<div class="ws-page">%s</div></div></div></div>'
-            % (ring("project", hi), esc(project), ring("run", hi), ring("download", hi), ring("reset", hi), tabs,
-               ring("code", hi), lines, ring("preview", hi), pv))
+            % (ring("project", hi), esc(project), ring("run", hi), ring("download", hi), ring("share", hi),
+               ring("reset", hi), tabs, ring("code", hi), lines, ring("preview", hi), pv))
 
 
 def mini_page(inner, bg="#ffffff"):

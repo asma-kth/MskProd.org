@@ -1,9 +1,10 @@
-"""The Coding Club: four tracks of six small projects, one a session.
+"""The Coding Club: five tracks of six small projects, one a session.
 
 A project is a list of steps, each with what to do, the code as it stands
 after the step (the page highlights the lines that are new), and a picture
 of what the student should see or click. The tracks are written in
-python_track, microbit_track, web_track and apps_track; page builds them.
+python_track, microbit_track, web_track, games_track and apps_track; page
+builds them.
 
 Every program is run while the site is built (see runner): a step whose
 code does not run, or does not draw what its picture claims, stops the
@@ -74,7 +75,7 @@ class Project(object):
 
 class Track(object):
     def __init__(self, slug, name, short, blurb, lead, icon, tool, tool_url, setup, teacher, projects, kit,
-                 lang, colour, showcase=-1):
+                 lang, colour, showcase=-1, games=False):
         self.slug = slug
         self.name = name
         self.short = short
@@ -90,6 +91,8 @@ class Track(object):
         self.lang = lang
         self.colour = colour
         self.showcase = projects[showcase]
+        # games pause on their pages until clicked, and their thumbnails run
+        self.games = games
         for p in projects:
             p.track = self
 
@@ -210,8 +213,10 @@ class Browser(Pic):
     def html(self, step, project):
         files = self.files or step.files
         title = "%s after step %d" % (project.title, step.number) if step else project.title
-        inner = draw.browser(web.srcdoc(files), self.address or "%s/index.html" % project.slug, self.height, title,
-                             self.thumb)
+        game = bool(project is not None and getattr(project.track, "games", False))
+        pause = ("thumb" if self.thumb else "step") if game else None
+        inner = draw.browser(web.srcdoc(files, pause), self.address or "%s/index.html" % project.slug, self.height,
+                             title, self.thumb, scripts=game)
         return draw.figure("browser", inner, self.caption, self.label, None, live=not self.thumb)
 
 
@@ -279,5 +284,5 @@ def render_pic(pic, step, project):
 
 
 def tracks():
-    from . import python_track, microbit_track, web_track, apps_track
-    return [python_track.TRACK, microbit_track.TRACK, web_track.TRACK, apps_track.TRACK]
+    from . import python_track, microbit_track, web_track, games_track, apps_track
+    return [python_track.TRACK, microbit_track.TRACK, web_track.TRACK, games_track.TRACK, apps_track.TRACK]

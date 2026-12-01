@@ -9,6 +9,7 @@
 .cc-page { --cc: var(--teal-deep); --cc-soft: #DDF1EF; padding-bottom: var(--sp-8); }
 .cc-microbit { --cc: #5B3FA8; --cc-soft: #ECE6F8; }
 .cc-web { --cc: #A63F1B; --cc-soft: #FBE9DF; }
+.cc-games { --cc: #A3195B; --cc-soft: #FBE3EE; }
 .cc-apps { --cc: #2A6E2D; --cc-soft: #E3F2E1; }
 
 .cc-kicker {
@@ -61,7 +62,7 @@
 
 /* ------------------------------------------------------------- the steps */
 .cc-steps-wrap > h2, .cc-setup > h2, .cc-days > h2, .cc-howto > h2 { font-size: var(--step-2); margin: var(--sp-6) 0 var(--sp-4); }
-.cc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.cc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
 .cc-step {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); box-shadow: var(--shadow-1);
   padding: var(--sp-4) var(--sp-5) var(--sp-5); scroll-margin-top: 5.5rem; max-width: none;
