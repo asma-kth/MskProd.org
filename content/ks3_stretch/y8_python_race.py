@@ -34,7 +34,7 @@ RACE = {
         ("Which gives the numbers 1 to 10?", "`range(1, 11)`", "`range(1, 10)`", "`range(10)`"),
         ("Which gives 5, 10, 15, 20?", "`range(5, 21, 5)`", "`range(5, 20, 5)`", "`range(0, 20, 5)`"),
         ("What is the third number of `range(0, 10, 2)`?", "4", "6", "2"),
-        ('`count = 0`, then `for c in "banana": if c == "a": count = count + 1`. What is `count`?', "3", "2", "6"),
+        ('What does `"banana".count("a")` give?', "3", "2", "6"),
         ("What does a while loop check before every repeat?", "Its condition", "The time", "The range"),
         ("A while loop's condition is False at the start. What happens?", "The body is skipped", "It runs once, then stops", "It crashes"),
         ("What is one pass through a loop called?", "An iteration", "A condition", "A function"),

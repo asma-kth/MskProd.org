@@ -2297,7 +2297,7 @@ html.st-locked, html.st-locked body { overflow: hidden; }
   .st-race-opts { gap: .35rem; }
   .st-race-opt { grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; min-height: 46px; padding: .3rem .4rem .4rem; gap: .2rem; font-size: .84rem; }
   .st-race-letter { width: 22px; height: 22px; border-radius: 7px; font-size: .8rem; }
-  .st-race-txt { overflow-wrap: break-word; hyphens: auto; }
+  .st-race-txt { overflow-wrap: break-word; hyphens: manual; }
   .st-race-hint { display: none; }
   .st-race-carword { opacity: .2; }
 }

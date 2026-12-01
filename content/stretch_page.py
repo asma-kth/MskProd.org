@@ -1291,8 +1291,10 @@ def _hub(recs):
                          % (slugify(year), year, "".join(units)))
     tasks = _tasks_of(recs)
     # The lead is too long for a search snippet, so the description says it shorter
-    summary = ("Eleven stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run and Neon Roll, "
-               "with diamonds to win." if len(tasks) > 3 else "")
+    summary = (("Twelve stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run, Neon Roll "
+                "and Turbo Street, with diamonds to win." if any(t[0] == "race" for t in tasks) else
+                "Eleven stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run and Neon Roll, "
+                "with diamonds to win.") if len(tasks) > 3 else "")
     return _hub_page(path=HUB, title="KS3 Computing stretch tasks", h1=HUB_TITLE, summary=summary,
                      lead=HUB_LEAD if len(tasks) > 3 else HUB_LEAD3,
                      trail=[("Home", "/"), ("Key Stage 3", "/ks3/"), (HUB_TITLE, None)],

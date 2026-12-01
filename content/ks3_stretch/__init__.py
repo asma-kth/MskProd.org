@@ -30,7 +30,7 @@ NOT_LESSONS = {("computational-thinking", "Practise it as a game")}
 GAMES_COMPLETE = True
 
 # Likewise every lesson's fifty Turbo Street questions.
-RACE_COMPLETE = False
+RACE_COMPLETE = True
 
 
 def _module(name):
