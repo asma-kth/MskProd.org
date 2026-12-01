@@ -242,10 +242,11 @@
   }
 
   /* ================================================================ HUB */
-  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run", "roll"];
+  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run", "roll", "race"];
   var TASK_NAMES = { quiz: "Quiz Challenge", cat: "This or That", match: "Memory Match", sort: "Sort It",
                      word: "Code Word", link: "Link Up", bug: "Bug Hunt",
-                     odd: "Odd One Out", flash: "Memory Flash", fib: "Fact or Fib", run: "City Run", roll: "Neon Roll" };
+                     odd: "Odd One Out", flash: "Memory Flash", fib: "Fact or Fib", run: "City Run", roll: "Neon Roll",
+                     race: "Turbo Street" };
   var BRAIN = { odd: "Logic", flash: "Memory", fib: "Speed" };
   /* The Quiz Challenge keeps the lesson's own key, so results saved before
      the other tasks existed still count. */
@@ -421,9 +422,9 @@
       ui.groupsChip = el("span", { class: "st-chip" }, [el("small", { text: "Groups" }), ui.groupsN]);
       ui.timeChip = el("span", { class: "st-chip st-chip-time", hidden: !opts.timer }, [el("span", { html: ico("i-timer") }).firstChild, ui.timeN]);
       chips = [ui.groupsChip, ui.timeChip];
-    } else if (BRAIN[task] || task === "run" || task === "roll") {
+    } else if (BRAIN[task] || task === "run" || task === "roll" || task === "race") {
       ui.progN = el("span", { text: "" });
-      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : "Round" }), ui.progN]);
+      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : task === "race" ? "Place" : "Round" }), ui.progN]);
       ui.ptsN = el("span", { text: "0" });
       ui.ptsChip = el("span", { class: "st-chip st-chip-gem" }, [el("span", { class: "st-chip-gemico", html: GEM }), el("small", { text: "Points" }), ui.ptsN]);
       ui.multi = el("b", { class: "st-multi", hidden: true });
@@ -522,7 +523,8 @@
     return task === "sort" ? !!D.sort : task === "word" ? !!D.words : task === "link" ? !!D.link :
       task === "bug" ? !!D.bugs : BRAIN[task] ? !!(D.odd && D.fib && D.flash && D.link) :
       task === "run" ? !!(D.run && D.fib && D.flash && window.MskCityRun) :
-      task === "roll" ? !!(D.roll && D.run && D.fib && D.flash && window.MskNeonRoll) : !!TASK_NAMES[task];
+      task === "roll" ? !!(D.roll && D.run && D.fib && D.flash && window.MskNeonRoll) :
+      task === "race" ? !!(D.race && window.MskCarRace) : !!TASK_NAMES[task];
   }
   function begin(task) {
     task = has(task) ? task : "quiz";
@@ -550,6 +552,7 @@
     else if (task === "fib") fibSplash();
     else if (task === "run") runSplash();
     else if (task === "roll") rollSplash();
+    else if (task === "race") raceSplash();
     else matchSplash();
   }
   function leave(ask) {
@@ -603,6 +606,7 @@
     }
     if (G.task === "run" && G.world && !G.done && runKey(e, tag)) { e.preventDefault(); return; }
     if (G.task === "roll" && G.world && !G.done && rollKey(e, tag)) { e.preventDefault(); return; }
+    if (G.task === "race" && G.world && !G.done && raceKey(e, tag)) { e.preventDefault(); return; }
     if (/^[1-6]$/.test(e.key) && ui.tiles && !G.locked) {
       var t = ui.tiles[parseInt(e.key, 10) - 1];
       if (t && !t.disabled) { e.preventDefault(); t.click(); }
@@ -4539,6 +4543,460 @@
     });
     stage.classList.remove("is-running");
   }
+  /* ======================================================== TURBO STREET
+     A street race from sunset into the night. The student picks one of
+     three cars and races the other two. Every question is a gantry over the
+     road with an answer above each lane: drive under the right one for a
+     burst of nitro, under a wrong one and the car slides. A Sprint asks ten
+     of the lesson's fifty race questions, the ones not raced yet first; a
+     Grand Prix asks all fifty in five laps of ten and drives on into the
+     night. static/js/carrace.js draws the race; what is right is decided
+     here. */
+  var RACE_RIGHT = ["Nitro!", "Correct!", "Spot on!", "Full throttle!", "Brilliant!"];
+  var RACE_WRONG = ["Wrong lane!", "Not that one!", "Skid!"];
+  var RACE_PTS = 100, RACE_STREAK = 20, RACE_PLACE = [500, 250, 0];
+  var RACE_STORE = "st-race";
+  var RACE_FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 22V3" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M5 3.5h14v9H5Z" fill="#fff" stroke="#1E293B" stroke-width="1.4"/><path d="M5 3.5h3.5v3H5ZM12 3.5h3.5v3H12ZM8.5 6.5H12v3H8.5ZM15.5 6.5H19v3h-3.5ZM5 9.5h3.5v3H5ZM12 9.5h3.5v3H12Z" fill="#1E293B"/></svg>';
+  var RACE_NITRO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2Z" fill="#7DD3FC" stroke="#1E293B" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+  function raceSaved() { return store.get(RACE_STORE, {}) || {}; }
+  function raceRead(q) {
+    var chars = stripTags(q.q).length + q.opts.reduce(function (n, o) { return n + stripTags(o).length; }, 0);
+    return Math.max(6, Math.min(14, 4 + 0.055 * chars)) + (calm() ? 2 : 0);
+  }
+  /* The questions for one race. A Sprint takes the ones this browser has not
+     raced in this lesson first, so five Sprints ask all fifty; a Grand Prix
+     asks every one. Each answer is put above a lane at random. */
+  function raceDeal(mode) {
+    var Q = D.race.q, idx = Q.map(function (q, i) { return i; });
+    var seen = (raceSaved().seen || {})[D.key] || [];
+    var order = mode === "gp" ? shuffle(idx) :
+      shuffle(idx.filter(function (i) { return seen.indexOf(i) < 0; })).concat(shuffle(idx.filter(function (i) { return seen.indexOf(i) >= 0; }))).slice(0, D.race.s);
+    return order.map(function (i) {
+      var q = Q[i], lanes = shuffle([0, 1, 2]);
+      return { i: i, q: q[0], answer: q[1], opts: lanes.map(function (j) { return q[1 + j]; }), right: lanes.indexOf(0) };
+    });
+  }
+  function raceSeen(i) {
+    var all = raceSaved(), seen = all.seen || {}, mine = seen[D.key] || [];
+    if (mine.indexOf(i) < 0) mine.push(i);
+    if (mine.length >= D.race.q.length) mine = [];
+    seen[D.key] = mine;
+    all.seen = seen;
+    store.set(RACE_STORE, all);
+  }
+  function raceChips() {
+    var place = G.world ? G.world.place() : 3;
+    ui.progN.textContent = ordinal(place);
+    ui.progChip.setAttribute("aria-label", "Place: " + ordinal(place) + " of 3");
+    ui.ptsN.textContent = fmt(G.pts || 0);
+    ui.ptsChip.setAttribute("aria-label", fmt(G.pts || 0) + " points");
+  }
+  function raceGoals(n) {
+    var g = D.race.g;
+    return [Math.ceil(n * g[0] / 100), Math.ceil(n * g[1] / 100)];
+  }
+
+  function raceSplash() {
+    var R = window.MskCarRace;
+    label("Turbo Street", "Street race");
+    ui.dots.innerHTML = "";
+    G.pts = 0;
+    var saved = raceSaved();
+    G.car = saved.car && R.CARS.some(function (k) { return k.id === saved.car; }) ? saved.car : R.CARS[0].id;
+    G.mode = saved.mode === "gp" ? "gp" : "sprint";
+    raceChips();
+    var s = screen("st-splash st-race-splash");
+    s.appendChild(el("span", { class: "st-splash-tag st-race-badge", text: "Street race" }));
+    s.appendChild(el("h2", { tabindex: "-1", text: "Turbo Street" }));
+    var sub = "Pick a car and race the other two from sunset into the night. Every question hangs over the road on a " +
+      "gantry, one answer above each lane: drive under the right one for a burst of nitro." +
+      (opts.timer ? "" : " The clock is off, so the race waits at each gantry until you pick an answer.");
+    s.appendChild(el("p", { text: sub }));
+    // the cars
+    s.appendChild(el("p", { class: "st-race-step", id: "st-race-carh", text: "1. Pick your car" }));
+    var cars = el("div", { class: "st-race-cars", role: "group", "aria-labelledby": "st-race-carh" });
+    var carBtns = R.CARS.map(function (k) {
+      var stats = el("span", { class: "st-race-stats" });
+      [["Speed", k.stats.speed], ["Grip", k.stats.grip], ["Nitro", k.stats.boost]].forEach(function (p) {
+        stats.appendChild(el("span", { class: "st-race-stat" }, [el("small", { text: p[0] }),
+          el("span", { class: "st-race-pips", html: "<i></i><i></i><i></i>".replace(/<i><\/i>/g, function (m, off) { return off / 7 < p[1] ? '<i class="is-on"></i>' : "<i></i>"; }) })]));
+      });
+      var b = el("button", { class: "st-race-car is-" + k.id, type: "button", "aria-pressed": String(k.id === G.car),
+                             "aria-label": k.name + ". " + k.note + ". Best at " + k.good.toLowerCase() + "." }, [
+        el("span", { class: "st-race-carword", "aria-hidden": "true", text: k.name.split(" ")[1] }),
+        el("span", { class: "st-race-carpic", "aria-hidden": "true", html: R.side(k.id) }),
+        el("b", { class: "st-race-carname", text: k.name }),
+        el("span", { class: "st-race-good", text: "Best at: " + k.good }), stats]);
+      b.addEventListener("click", function () {
+        G.car = k.id;
+        carBtns.forEach(function (x, i) { x.setAttribute("aria-pressed", String(R.CARS[i].id === k.id)); });
+        sfx("pop");
+      });
+      cars.appendChild(b);
+      return b;
+    });
+    s.appendChild(cars);
+    // the race
+    s.appendChild(el("p", { class: "st-race-step", id: "st-race-modeh", text: "2. Pick a race" }));
+    var modes = el("div", { class: "st-race-modes", role: "group", "aria-labelledby": "st-race-modeh" });
+    var prize = el("p", { class: "st-brain-prize st-race-prize" });
+    function paintPrize() {
+      var n = G.mode === "gp" ? D.race.q.length : D.race.s, gl = raceGoals(n);
+      prize.innerHTML = '<span class="st-brain-prize-g" aria-hidden="true">' + GEM + GEM + GEM + "</span>" +
+        gl[0] + " right answers out of " + n + " win two diamonds, " + gl[1] + " win three";
+    }
+    var modeBtns = [["sprint", "Sprint", plural(D.race.s, "question") + ", about 3 minutes"],
+                    ["gp", "Grand Prix", "All " + D.race.q.length + " questions in " + D.race.laps + " laps, about 12 minutes"]].map(function (m) {
+      var b = el("button", { class: "st-race-mode", type: "button", "aria-pressed": String(m[0] === G.mode) },
+                 [el("b", { text: m[1] }), el("span", { text: m[2] })]);
+      b.addEventListener("click", function () {
+        G.mode = m[0];
+        modeBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        paintPrize();
+        sfx("pop");
+      });
+      modes.appendChild(b);
+      return b;
+    });
+    s.appendChild(modes);
+    var how = el("ul", { class: "st-run-how st-race-how" });
+    [[RUN_ARROW[0] + RUN_ARROW[2], "Steer", "the arrow keys, A and D, a swipe, or the buttons under the road"],
+     ['<b class="st-run-k">1</b><b class="st-run-k">2</b><b class="st-run-k">3</b>', "Answer", "tap an answer or press its number, and your car drives into its lane"],
+     [RACE_NITRO, "Nitro", "every right answer fires it, and wrong lanes make you skid"]].forEach(function (r) {
+      how.appendChild(el("li", {}, [el("span", { class: "st-run-how-ico", "aria-hidden": "true", html: r[0] }), el("b", { text: r[1] + ": " }), document.createTextNode(r[2])]));
+    });
+    s.appendChild(how);
+    if (calm()) s.appendChild(el("p", { class: "st-run-calm", text: "Your device asks for less motion, so the cars drive more slowly and nothing shakes or flashes." }));
+    paintPrize();
+    s.appendChild(prize);
+    var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Start the race" });
+    go.addEventListener("click", function () {
+      var all = raceSaved();
+      all.car = G.car;
+      all.mode = G.mode;
+      store.set(RACE_STORE, all);
+      raceStart();
+    });
+    s.appendChild(go);
+    sfx("board");
+    say("Turbo Street. " + sub + " Pick your car, pick a race, then start.");
+    focusFirst(carBtns[R.CARS.map(function (k) { return k.id; }).indexOf(G.car)]);
+  }
+
+  function raceStart() {
+    var R = window.MskCarRace;
+    if (!R) return;
+    G.deck = raceDeal(G.mode);
+    G.qi = 0; G.right = 0; G.streak = 0; G.best = 0; G.pts = 0; G.answers = []; G.missed = []; G.boosts = 0;
+    G.cur = null; G.gate = null; G.place = 0; G.lap = 1; G.laps = G.mode === "gp" ? D.race.laps : 1; G.passT = 0;
+    var all = raceSaved();
+    all.races = (all.races || 0) + 1;
+    store.set(RACE_STORE, all);
+    var s = screen("st-race");
+    stage.classList.add("is-running");
+    ui.raceCanvas = el("canvas", { class: "st-race-canvas", "aria-hidden": "true" });
+    ui.racePause = el("button", { class: "st-race-pause", type: "button", "aria-label": "Pause. Key P", html: RUN_PAUSE });
+    ui.racePause.addEventListener("click", function () { if (G && G.world) racePause(!G.world.paused()); });
+    ui.raceLayer = el("div", { class: "st-race-layer", "aria-hidden": "true" });
+    ui.raceAsk = el("div", { class: "st-race-ask", hidden: true });
+    ui.raceView = el("div", { class: "st-race-view", tabindex: "-1" }, [ui.raceCanvas, ui.raceAsk, ui.racePause, ui.raceLayer]);
+    ui.racePad = racePad();
+    s.appendChild(ui.raceView);
+    s.appendChild(ui.racePad);
+    raceTouch(ui.raceView);
+    // a Sprint is at sunset or at night by turns; a Grand Prix starts at sunset and ends at night
+    var night = G.mode === "gp" ? 0 : (all.races % 2 ? 0 : 1);
+    G.world = R.world(ui.raceCanvas, {
+      car: G.car, calm: calm(), rivals: [0.82, 0.64], night: night,
+      onGate: function (lane, g) { if (G && G.world && !G.done) raceGate(lane, g); },
+      onFinish: function (res) { if (G && G.world && !G.done) raceFinish(res); },
+      onPass: function (p, was) { if (G && G.world && !G.done) racePass(p, was); },
+      onBump: function () { sfx("hit"); },
+      onAutoPause: function () { if (G && G.world && !G.done) racePause(true); }
+    });
+    raceChips();
+    raceTick(G);
+    // five red lights come on, one by one, then go out: go!
+    var n = 0, game = G;
+    (function tick() {
+      if (G !== game || !G.world) return;
+      if (n === 5) {
+        G.world.start();
+        sfx("go");
+        raceToast("Go!", "is-go");
+        say("Go!");
+        setTimeout(function () { if (G === game && G.world && !G.done) raceAsk(); }, calm() ? 1600 : 1300);
+        return;
+      }
+      n += 1;
+      G.world.lights(n);
+      sfx("count");
+      setTimeout(tick, 600);
+    })();
+    say("Get ready. Five lights, then go.");
+    focusFirst(ui.raceView);
+  }
+
+  /* The steering buttons under the road: a lane to the left or right. */
+  function racePad() {
+    var pad = el("div", { class: "st-race-pad" });
+    [[RUN_ARROW[0], "Left lane", "Steer one lane left. Left arrow key", -1],
+     [RUN_ARROW[2], "Right lane", "Steer one lane right. Right arrow key", 1]].forEach(function (c) {
+      var b = el("button", { class: "st-race-padbtn", type: "button", "aria-label": c[2] }, [el("span", { html: c[0] }), el("b", { text: c[1] })]);
+      b.addEventListener("click", function () { raceSteer(c[3]); });
+      pad.appendChild(b);
+    });
+    return pad;
+  }
+  /* On the road itself: swipe or tap a side to change lanes. */
+  function raceTouch(view) {
+    var start = null;
+    view.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("button") || !G || !G.world) return;
+      start = { x: e.clientX, y: e.clientY };
+    });
+    view.addEventListener("pointerup", function (e) {
+      if (!start || !G || !G.world) return;
+      var dx = e.clientX - start.x, r = view.getBoundingClientRect();
+      if (Math.abs(dx) > 30) raceSteer(dx < 0 ? -1 : 1);
+      else { var fx = (e.clientX - r.left) / r.width; if (fx < 0.35) raceSteer(-1); else if (fx > 0.65) raceSteer(1); }
+      start = null;
+    });
+    view.addEventListener("pointercancel", function () { start = null; });
+  }
+  function raceSteer(dir) {
+    if (!G || !G.world || G.done || G.world.paused()) return;
+    G.world.steer(dir);
+    racePicked();
+  }
+  /* Keys: arrows or A and D change lanes, 1 to 3 pick an answer, Enter or
+     space drives on when the race waits for an answer, P pauses. */
+  function raceKey(e, tag) {
+    var w = G.world, k = e.key;
+    if (k === "p" || k === "P") { racePause(!w.paused()); return true; }
+    if (w.paused()) return false;
+    if (k === "ArrowLeft" || k === "a" || k === "A") { if (!e.repeat) raceSteer(-1); return true; }
+    if (k === "ArrowRight" || k === "d" || k === "D") { if (!e.repeat) raceSteer(1); return true; }
+    if (/^[1-3]$/.test(k) && G.cur && !G.locked && ui.raceBtns) { ui.raceBtns[parseInt(k, 10) - 1].click(); return true; }
+    var onButton = tag === "button" || tag === "a";
+    if ((k === "Enter" || k === " ") && !onButton && G.cur && !G.locked && w.waiting()) { w.go(); racePicked(); return true; }
+    return false;
+  }
+
+  /* Every frame: how near the gantry is, and which answer the car is heading for. */
+  function raceTick(game) {
+    if (G !== game || !G.world) return;
+    if (G.cur && G.gate && !G.locked && ui.raceFuse) {
+      var p = G.world.progress(G.gate);
+      ui.raceFuse.style.setProperty("--p", p.toFixed(4));
+      ui.raceFuse.classList.toggle("is-low", p < 0.25);
+    }
+    var now = performance.now();
+    if (!G.chipT || now - G.chipT > 250) { G.chipT = now; raceChips(); racePicked(); }
+    requestAnimationFrame(function () { raceTick(game); });
+  }
+  function racePicked() {
+    if (!G || !G.world || !ui.raceBtns || G.locked) return;
+    var lane = G.world.target();
+    ui.raceBtns.forEach(function (b, i) {
+      b.classList.toggle("is-lane", i === lane);
+      b.setAttribute("aria-pressed", String(i === lane));
+    });
+    if (ui.raceWait) ui.raceWait.hidden = !G.world.waiting();
+  }
+
+  function raceAsk() {
+    if (G.qi >= G.deck.length) { raceLast(); return; }
+    var q = G.deck[G.qi], n = G.qi + 1, total = G.deck.length;
+    G.cur = q; G.locked = false;
+    G.gate = G.world.ask({ right: q.right, time: raceRead(q), hold: !opts.timer });
+    label("Turbo Street", (G.laps > 1 ? "Lap " + G.lap + " of " + G.laps + " · " : "") + "Question " + n + " of " + total);
+    var top = el("div", { class: "st-race-cardtop" }, [
+      el("p", { class: "st-race-kick", text: "Question " + n + " of " + total + (G.laps > 1 ? " · Lap " + G.lap + " of " + G.laps : "") }),
+      el("span", { class: "st-race-hint", text: opts.timer ? "Drive under the right answer" : "Pick an answer to drive on" })]);
+    var body = el("p", { class: "st-race-qt", id: "st-race-qt", html: q.q });
+    ui.raceFuse = el("div", { class: "st-race-fuse", "aria-hidden": "true" }, [el("span", { class: "st-race-fuse-fill" })]);
+    ui.raceFuse.style.setProperty("--p", "1");
+    ui.raceOpts = el("div", { class: "st-race-opts" });
+    var lanes = ["left", "middle", "right"];
+    ui.raceBtns = q.opts.map(function (o, i) {
+      var b = el("button", { class: "st-race-opt is-" + "abc".charAt(i), type: "button", "aria-pressed": "false",
+                             "aria-label": "Answer " + "ABC".charAt(i) + ", " + lanes[i] + " lane: " + stripTags(o) + ". Key " + (i + 1) }, [
+        el("span", { class: "st-race-letter", "aria-hidden": "true", text: "ABC".charAt(i) }),
+        el("span", { class: "st-race-txt", html: o }),
+        el("span", { class: "st-race-key", "aria-hidden": "true", text: String(i + 1) })]);
+      b.addEventListener("click", function () {
+        if (!G || !G.world || G.locked || G.done || G.world.paused()) return;
+        G.world.lane(i);
+        if (G.world.waiting() || !opts.timer) G.world.go();
+        sfx("tick");
+        racePicked();
+      });
+      ui.raceOpts.appendChild(b);
+      return b;
+    });
+    ui.raceWait = el("p", { class: "st-race-wait", hidden: true, text: "The race waits for you: pick an answer, or steer and press Enter." });
+    ui.raceCard = el("div", { class: "st-race-card", role: "group", "aria-labelledby": "st-race-qt", tabindex: "-1" },
+                     [top, body, ui.raceFuse, ui.raceOpts, ui.raceWait]);
+    ui.raceAsk.innerHTML = "";
+    ui.raceAsk.appendChild(ui.raceCard);
+    ui.raceAsk.hidden = false;
+    if (!opts.timer) ui.raceFuse.hidden = true;
+    fitWords(ui.raceAsk, ".st-race-qt", 0.8);
+    racePicked();
+    var spoken = q.opts.map(function (o, i) { return "Answer " + "ABC".charAt(i) + ", " + lanes[i] + " lane: " + stripTags(o); }).join(". ");
+    say("Question " + n + ". " + stripTags(q.q) + " " + spoken + ".");
+    focusFirst(ui.raceCard);
+  }
+
+  function raceGate(lane, g) {
+    if (!G.cur || g !== G.gate || G.locked) return;
+    var q = G.cur, ok = lane === q.right;
+    G.locked = true;
+    G.world.result(g, ok);
+    G.answers.push(ok);
+    if (G.mode !== "gp") raceSeen(q.i);
+    ui.raceBtns.forEach(function (b, j) {
+      b.disabled = true;
+      b.classList.remove("is-lane");
+      if (j === q.right) b.classList.add("is-right");
+      else if (j === lane) b.classList.add("is-wrong");
+    });
+    ui.raceFuse.hidden = true;
+    var line;
+    if (ok) {
+      G.right += 1; G.streak += 1; G.boosts += 1;
+      G.best = Math.max(G.best, G.streak);
+      var gain = RACE_PTS + RACE_STREAK * Math.min(5, G.streak - 1);
+      G.pts += gain;
+      floatText(ui.raceBtns[q.right], "+" + fmt(gain), "");
+      gemFly(ui.raceBtns[q.right], 4, function () { bump(ui.ptsChip); sfx("gem"); });
+      setTimeout(function () { sfx("good"); }, 60);
+      raceToast(pick(RACE_RIGHT) + (G.streak >= 3 ? " " + G.streak + " in a row" : ""), "is-ok");
+      line = "Right! Nitro. Plus " + gain + " points.";
+    } else {
+      G.streak = 0;
+      G.missed.push(q);
+      setTimeout(function () { sfx("bad"); }, 60);
+      raceToast(pick(RACE_WRONG), "is-bad");
+      ui.raceCard.appendChild(el("p", { class: "st-race-was", html: "<b>The answer was " + "ABC".charAt(q.right) + ":</b> " + q.answer + endStop(q.answer) }));
+      line = "Wrong lane. The answer was " + "ABC".charAt(q.right) + ": " + stripTags(q.answer) + ".";
+    }
+    raceChips();
+    say(line);
+    G.qi += 1;
+    var game = G;
+    setTimeout(function () {
+      if (G !== game || G.done || !G.world) return;
+      raceClose();
+      // a new lap every ten questions in a Grand Prix, and the night draws in
+      if (G.laps > 1 && G.qi < G.deck.length && G.qi % D.race.s === 0) {
+        G.lap += 1;
+        G.world.night((G.lap - 1) / (G.laps - 1));
+        raceBanner("Lap " + G.lap + " of " + G.laps, G.lap === G.laps ? "Last lap" : plural(G.deck.length - G.qi, "question") + " to go");
+      }
+      setTimeout(function () { if (G === game && !G.done && G.world) raceAsk(); }, calm() ? 1500 : 1100);
+    }, ok ? 1000 : 2200);
+  }
+  function raceClose() {
+    G.cur = null;
+    G.gate = null;
+    ui.raceAsk.hidden = true;
+    ui.raceAsk.innerHTML = "";
+    ui.raceBtns = null;
+    ui.raceFuse = null;
+    ui.raceWait = null;
+    focusFirst(ui.raceView);
+  }
+  /* Every question asked: the finish line. */
+  function raceLast() {
+    G.world.finish(3.2);
+    raceBanner("Final stretch", "To the finish line!");
+  }
+  function raceFinish(res) {
+    G.place = res.place;
+    sfx(res.place === 1 ? "win" : "level");
+    raceBanner(res.place === 1 ? "You win!" : "You finish " + ordinal(res.place), "Chequered flag");
+    var game = G;
+    setTimeout(function () { if (G === game && !G.done) raceResults(); }, calm() ? 1200 : 2000);
+  }
+  function racePass(p, was) {
+    var now = performance.now();
+    if (now - G.passT < 1200) return;
+    G.passT = now;
+    raceChips();
+    bump(ui.progChip);
+    if (p < was) { raceToast("Up to " + ordinal(p) + "!", "is-up"); sfx("whoosh"); say("Up to " + ordinal(p) + " place."); }
+    else raceToast("Down to " + ordinal(p), "is-down");
+  }
+  function raceToast(text, cls) {
+    if (!ui.raceLayer) return;
+    var t = el("div", { class: "st-race-toast " + (cls || ""), text: text });
+    ui.raceLayer.appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 1500);
+  }
+  function raceBanner(big, small) {
+    if (!ui.raceLayer) return;
+    var b = el("div", { class: "st-race-banner" }, [el("b", { text: big }), el("small", { text: small })]);
+    ui.raceLayer.appendChild(b);
+    setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 2600);
+    sfx("level");
+    say(big + ". " + small + ".");
+  }
+  function racePause(on) {
+    if (!G || !G.world || G.done) return;
+    G.world.pause(on);
+    ui.racePause.innerHTML = on ? RUN_PLAY : RUN_PAUSE;
+    ui.racePause.setAttribute("aria-label", on ? "Carry on. Key P" : "Pause. Key P");
+    var old = ui.raceView.parentNode.querySelector(".st-race-paused");
+    if (old) old.parentNode.removeChild(old);
+    if (on) {
+      var go = el("button", { class: "st-go", type: "button", html: RUN_PLAY + " Carry on" });
+      go.addEventListener("click", function () { racePause(false); focusFirst(G && G.cur ? ui.raceCard : ui.raceView); });
+      var stop = el("button", { class: "st-ghost", type: "button", html: ico("i-check") + " End the race here" });
+      stop.addEventListener("click", function () { if (G && !G.done) raceResults(); });
+      ui.raceView.parentNode.appendChild(el("div", { class: "st-race-paused" }, [el("b", { text: "Paused" }),
+        el("p", { text: "End the race here to keep your score, or carry on racing." }), go, stop]));
+      say("Paused.");
+      focusFirst(go);
+    }
+  }
+
+  function raceResults() {
+    if (!G || G.done || !G.world) return;
+    var R = window.MskCarRace, n = G.answers.length, right = G.right, finished = !!G.place;
+    var place = finished ? G.place : G.world.place();
+    var g = raceGoals(n), stars = n && right >= g[1] ? 3 : n && right >= g[0] ? 2 : 1;
+    var pts = G.pts + (finished ? RACE_PLACE[place - 1] : 0);
+    G.pts = pts;
+    var medals = [];
+    if (finished && place === 1) medals.push(["crown", "#CA8A04", "Champion", "First over the line"]);
+    if (n >= D.race.s && right === n) medals.push(["sweep", "#16A34A", "Clean race", plural(n, "answer") + ", every one right"]);
+    if (G.best >= 5) medals.push(["fire", "#EA580C", "Nitro chain", G.best + " right in a row"]);
+    if (finished && G.mode === "gp") medals.push(["podium", "#7C3AED", "Grand Prix", "All " + n + " questions raced"]);
+    var missed = G.missed.map(function (q) { return q.q + ' <span class="st-res-ans">Answer: ' + q.answer + "</span>"; });
+    G.world.destroy();
+    G.world = null;
+    ui.progChip.hidden = true;
+    var K = R.car(G.car), hero = el("span", { class: "st-race-herobox", html: R.side(G.car) });
+    taskResults({
+      stars: stars, pts: pts, pct: n ? right / n : 0, hero: hero,
+      title: !finished ? "Race ended early: finish a race to win more" : stars === 3 ? "Turbo Street champion" :
+        stars === 2 ? "Fast and sharp" : "A good first race: try again to win more diamonds",
+      rows: [[RACE_FLAG, "Finished", finished ? ordinal(place) + " of 3, in the " + K.name : "Did not finish", ""],
+             [art("race"), "Right answers", right + " of " + plural(n, "question"), ""],
+             [RACE_NITRO, "Nitro boosts", plural(G.boosts, "boost") + (G.best >= 2 ? ", best run " + G.best + " in a row" : ""), ""]],
+      medals: medals,
+      extra: missed.length ? reviewList(missed.length === 1 ? "The one to look at again" : "The ones to look at again", missed) : null,
+      summary: (finished ? "Finished " + ordinal(place) + ". " : "") + right + " of " + plural(n, "question") + " right."
+    });
+    stage.classList.remove("is-running");
+  }
+  hooks.raceDeal = function (mode) { return raceDeal(mode || "sprint"); };
+  hooks.raceWorld = function () { return G && G.world; };
+
   hooks.rollDeal = function () { return rollDeal({}); };
   hooks.rollWorld = function () { return G && G.world; };
 

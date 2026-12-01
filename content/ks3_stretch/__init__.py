@@ -7,6 +7,9 @@ order the unit teaches them. A lesson is a section of the unit's topic page.
 Beside each unit's module sits one whose name ends in _games. It defines
 GAMES, one Games per lesson: the words for Code Word, the groups for Link Up
 and the rounds of Bug Hunt. They are joined to the lesson of the same name.
+
+Another, whose name ends in _race, defines RACE: for each lesson, by its
+name, the fifty questions of Turbo Street, the car race (content/car_race.py).
 """
 import importlib
 
@@ -25,6 +28,9 @@ NOT_LESSONS = {("computational-thinking", "Practise it as a game")}
 # Every Key Stage 3 lesson must have its three extra games before the site
 # is built. Set to False only while they are still being written.
 GAMES_COMPLETE = True
+
+# Likewise every lesson's fifty Turbo Street questions.
+RACE_COMPLETE = False
 
 
 def _module(name):
@@ -59,5 +65,14 @@ def units():
                     raise SystemExit("content/ks3_stretch/%s_games.py: two sets of games for %r" % (name, g.lesson))
                 seen.add(g.lesson)
                 st.words, st.groups, st.bugs = g.words, g.groups, g.bugs
+        race = _module(name + "_race")
+        if race is not None:
+            lessons = {st.lesson: st for st in mod.LESSONS}
+            for lesson, questions in race.RACE.items():
+                st = lessons.get(lesson)
+                if st is None:
+                    raise SystemExit("content/ks3_stretch/%s_race.py: no lesson of %s is called %r"
+                                     % (name, mod.TOPIC, lesson))
+                st.race = [tuple(q) for q in questions]
         out.append((mod.TOPIC, mod.LESSONS))
     return out

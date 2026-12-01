@@ -260,6 +260,8 @@ class Stretch:
     words: List[Word] = field(default_factory=list)
     groups: List[Group] = field(default_factory=list)
     bugs: List[Bug] = field(default_factory=list)
+    # Turbo Street's questions, Key Stage 3 only: (question, right, wrong, wrong)
+    race: List[Tuple[str, str, str, str]] = field(default_factory=list)
 
 
 @dataclass
