@@ -64,7 +64,7 @@ def _exec(code, where, mods, inputs=(), seed=7):
 
     state = random.getstate()
     random.seed(seed)
-    g = {"__name__": "__main__", "input": fake_input, "print": lambda *a, **k: None}
+    g = {"__name__": "__main__", "input": fake_input, "print": lambda *a, **k: None, "open": _files()}
     try:
         exec(compile(code, where, "exec"), g)
     finally:
@@ -75,6 +75,38 @@ def _exec(code, where, mods, inputs=(), seed=7):
             else:
                 sys.modules[k] = v
     return g
+
+
+def _files():
+    """open() for a program run while the site is built: its files live in
+    memory, so a program that saves a high score never writes to the disk."""
+    import io
+    store = {}
+
+    class File(io.StringIO):
+        def __init__(self, name, mode):
+            self.name, self.mode = name, mode
+            io.StringIO.__init__(self, store.get(name, "") if mode[0] in "ra" else "")
+            if mode[0] == "a":
+                self.seek(0, 2)
+
+        def close(self):
+            if self.mode[0] in "wa" and not self.closed:
+                store[self.name] = self.getvalue()
+            io.StringIO.close(self)
+
+        def __exit__(self, *exc):
+            self.close()
+
+    def fake_open(name, mode="r", *args, **kw):
+        name = str(name)
+        if mode[0] == "r" and name not in store:
+            raise FileNotFoundError(2, "No such file or directory", name)
+        if "b" in mode:
+            raise ProgramError("club programs open text files only")
+        return File(name, mode)
+
+    return fake_open
 
 
 def check_syntax(code, where):
@@ -104,16 +136,24 @@ def run_turtle(code, where, inputs=(), seed=7):
 def run_tk(code, where, actions=(), inputs=(), seed=7):
     """The windows a tkinter program opens, after the actions are done:
     ("press", button text), ("type", box number, text), ("fire", n) runs the
-    first n timers. Returns (html of the windows, the pop up boxes shown)."""
+    first n timers, ("run", ms) lets ms milliseconds of timers fire in time
+    order, ("key", keysym) and ("release", keysym) press and let go of a key,
+    and ("click", x, y) or ("click", x, y, 3) clicks the canvas there. For
+    pictures of games in play, "drive" and "play" act as a player would.
+    Returns (html of the windows, the pop up boxes shown)."""
     tk = module("tkinter")
     tk._start()
     mods = {"tkinter": tk, "tkinter.constants": tk}
     mods.update({"tkinter." + sub: getattr(tk, sub) for sub in ("messagebox", "simpledialog", "font", "ttk")})
     saved = {k: sys.modules.get(k) for k in mods}
+    state = random.getstate()
     try:
-        _exec(code, where, mods, inputs, seed)
+        g = _exec(code, where, mods, inputs, seed)
         sys.modules.update(mods)
-        for act in actions:
+        # what the timers and keys do is as repeatable as the program itself
+        random.seed(seed + 1)
+
+        def do(act):
             if act[0] == "press":
                 tk._press(act[1])
             elif act[0] == "type":
@@ -123,13 +163,45 @@ def run_tk(code, where, actions=(), inputs=(), seed=7):
                     if not tk._STATE["timers"]:
                         break
                     tk._fire(sorted(tk._STATE["timers"], key=lambda k: int(k.split("#")[1]))[0])
+            elif act[0] == "run":
+                tk._run(act[1])
+            elif act[0] == "key":
+                tk._key("", act[1], act[2] if len(act) > 2 else (act[1] if len(act[1]) == 1 else ""))
+            elif act[0] == "release":
+                tk._keyup(act[1])
+            elif act[0] == "click":
+                tk._canvas_click("", act[1], act[2], act[3] if len(act) > 3 else 1)
+            elif act[0] == "drive":
+                # ("drive", ms, condition, keysym): for the pictures only, play for ms
+                # milliseconds, tapping the key whenever the condition about the
+                # program's own variables is true, as a player would
+                for _ in range(int(act[1]) // 30):
+                    if eval(act[2], g):
+                        tk._key("", act[3], " " if act[3] == "space" else "")
+                        tk._keyup(act[3])
+                    tk._run(30)
+            elif act[0] == "play":
+                # ("play", turns, chooser, ms): for the pictures only, take turns as a
+                # player would: chooser looks at the program's variables and gives the
+                # next turn's actions, or None when there is no move to make
+                for _ in range(act[1]):
+                    turn = act[2](g)
+                    if not turn:
+                        break
+                    for a in turn:
+                        do(a)
+                    tk._run(act[3])
             else:
                 raise ProgramError("%s: unknown action %r" % (where, act))
+
+        for act in actions:
+            do(act)
     except ProgramError:
         raise
     except Exception as e:
         raise ProgramError("%s stopped with %s: %s" % (where, type(e).__name__, e))
     finally:
+        random.setstate(state)
         for k, v in saved.items():
             if v is None:
                 sys.modules.pop(k, None)
@@ -238,7 +310,8 @@ class MicrobitSim(object):
     """A micro:bit with a clock that moves only when the program waits.
 
     scene: until (ms), presses {"a": [ms, ...], "b": [...], "ab": [...]},
-    shakes [ms, ...], tilt [(ms, x, y), ...], temp, light, sound, logo [ms...]
+    shakes [ms, ...], tilt [(ms, x, y), ...], temp, light, sound, logo [ms...],
+    radio [(ms, message), ...] for messages from another micro:bit
     """
 
     def __init__(self, where, scene):
@@ -251,6 +324,7 @@ class MicrobitSim(object):
         self.notes = []
         self.read = {"a": 0, "b": 0, "shake": 0}
         self.calls = 0
+        self.sent = []
 
     # the clock
     def _tick(self, ms):
@@ -699,7 +773,50 @@ def _microbit_modules(sim):
         sim._tick(80 * len(str(words)))
 
     speech.say = say
-    return {"microbit": mb, "music": music, "audio": audio, "speech": speech}
+
+    # the radio: what the program sends is kept in sim.sent, and the scene's
+    # messages arrive at their times, as if another micro:bit sent them
+    radio = types.ModuleType("radio")
+    rstate = {"on": False, "got": 0}
+    limits = {"group": 255, "channel": 83, "power": 7, "length": 251, "queue": 254}
+
+    def r_on():
+        rstate["on"] = True
+
+    def r_off():
+        rstate["on"] = False
+
+    def r_config(**kw):
+        for key, value in kw.items():
+            if key not in limits and key not in ("address", "data_rate"):
+                raise TypeError("unexpected keyword argument '%s'" % key)
+            if key in limits and not (0 <= int(value) <= limits[key]):
+                raise ValueError("value out of range for argument '%s'" % key)
+
+    def r_send(message):
+        if not rstate["on"]:
+            raise ValueError("radio is not enabled")
+        sim.sent.append((sim.t, str(message)))
+        sim._poll()
+
+    def r_receive():
+        if not rstate["on"]:
+            raise ValueError("radio is not enabled")
+        sim._poll()
+        arrived = [m for t, m in sorted(sim.scene.get("radio", []), key=lambda tm: tm[0]) if t <= sim.t]
+        if rstate["got"] < len(arrived):
+            rstate["got"] += 1
+            return str(arrived[rstate["got"] - 1])
+        return None
+
+    radio.on = r_on
+    radio.off = r_off
+    radio.config = r_config
+    radio.reset = lambda: None
+    radio.send = r_send
+    radio.receive = r_receive
+    radio.RATE_1MBIT, radio.RATE_2MBIT = 1, 2
+    return {"microbit": mb, "music": music, "audio": audio, "speech": speech, "radio": radio}
 
 
 def run_microbit(code, where, scene=None, seed=7):

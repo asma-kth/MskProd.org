@@ -2,7 +2,7 @@
 Web Studio. A browser is all a game needs, so they run on any school
 computer, a Chromebook or a computer at home, with nothing to install, and
 Download saves a game as one file that plays offline."""
-from . import Step, Challenge, Project, Track, Studio, draw
+from . import Step, Challenge, Project, Track, Studio, draw, games_adv
 
 
 class S(str):
@@ -2161,12 +2161,13 @@ for _day in (DAY1, DAY2, DAY3, DAY4, DAY5, DAY6):
 
 TRACK = Track(
     "games", "Game making in JavaScript", "Games",
-    "Make six games in JavaScript that run in any browser: Balloon Pop, Meteor Dodge, Paddle Rally, Pair Up, "
-    "Treasure Maze and Gem Jumper.",
+    "Make six games in JavaScript that run in any browser, from Balloon Pop to Gem Jumper, then three advanced "
+    "ones: a tower defence, a slingshot physics game and a fruit slicer.",
     "Six games, written in JavaScript, the language every web browser understands. They are built in the site's "
     "Web Studio, so they work on any school computer, a Chromebook or a computer at home, with nothing to install "
     "and no account. Each step's game runs on its page, so you can play it as you build it, and Download saves "
-    "your finished game as one file that plays anywhere.",
+    "your finished game as one file that plays anywhere. Then three advanced games add real game maths: aiming "
+    "turrets, slingshot physics and slicing with a swipe.",
     "i-gamepad", "The Web Studio on this site, or Notepad and a browser: nothing to install",
     "/coding-club/web-studio/",
     SETUP,
@@ -2185,8 +2186,12 @@ JavaScript runs in every web browser, so these games need no Python, no installe
 ## How the six games build up
 
 Day 1 is drawing, the game loop and the mouse. Day 2 adds the keyboard and collisions, day 3 velocity and bouncing, day 4 state and a page built from code, day 5 grids and level design, and day 6 gravity and platforms.
+
+## The advanced games
+
+Turret Town, Sling Smash and Fruit Frenzy are bigger games, each about three sessions long, for students who have finished the six or for a second half term. They can be done in any order. Turret Town brings in angles and aiming with `Math.atan2` and drawing at an angle; Sling Smash brings in dragging, launch speeds, bouncing and toppling towers; Fruit Frenzy brings in swipes, the distance from a point to a line, and cutting shapes in half. Sling Smash and Fruit Frenzy work well on touch screens and tablets as well as with a mouse.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + games_adv.ADVANCED,
     ["Any computer with a web browser, including a Chromebook", "A mouse and a keyboard",
      "The Web Studio on this site, or Notepad", "Nothing to install and no account"],
     "web", "#A3195B", games=True)

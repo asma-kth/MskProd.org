@@ -146,7 +146,7 @@ _FAMILIES = {
 }
 
 _STATE = {"windows": [], "widgets": {}, "timers": {}, "next": 0, "timer": 0, "dialogs": [], "notes": [],
-          "default": None}
+          "default": None, "now": 0}
 
 # What the runner in the browser sets, so a pop up box or a timer reaches
 # the page: hook(kind, title, message) returns the answer to a question.
@@ -346,6 +346,13 @@ class Misc(object):
     def winfo_children(self):
         return list(self.children_list)
 
+    def _all_kids(self):
+        out = []
+        for k in self.children_list:
+            out.append(k)
+            out.extend(k._all_kids())
+        return out
+
     def winfo_exists(self):
         return 0 if self._dead else 1
 
@@ -376,7 +383,7 @@ class Misc(object):
             return None
         _STATE["timer"] += 1
         tid = "after#%d" % _STATE["timer"]
-        _STATE["timers"][tid] = (int(ms), func, args)
+        _STATE["timers"][tid] = (int(ms), func, args, _STATE["now"] + max(0, int(ms)))
         if TIMER is not None:
             TIMER(tid, int(ms))
         return tid
@@ -626,6 +633,9 @@ class Tk(Misc):
         else:
             body = "min-width:%s;min-height:%s;" % (_u(150), _u(40))
             outer = 302
+            for k in self._all_kids():
+                if isinstance(k, Canvas) and not k._dead and k._manager:
+                    outer = max(outer, int(float(k.options.get("width") or 378)) + 2)
         pad = self._pad_css(0, 0) if (self.options.get("padx") or self.options.get("pady")) else ""
         inner = self._layout(live)
         return ('<div class="tk-win" style="--w:%d"><div class="tk-bar"><span class="tk-ico"></span>'
@@ -788,27 +798,86 @@ class Entry(Misc):
         return '<span class="tk-entry" style="%s">%s</span>' % (css, _esc(shown) or "&#8203;")
 
 
+def _anchor(anchor):
+    """How far across and down a text's anchor point is: 0, 0.5 or 1 each,
+    so "nw" is (0, 0), "center" is (0.5, 0.5) and "se" is (1, 1)."""
+    a = str(anchor).lower()
+    if a not in (N, S, E, W, NE, NW, SE, SW, CENTER):
+        raise TclError('bad anchor position "%s": must be n, ne, e, se, s, sw, w, nw, or center' % anchor)
+    across = 0 if a in (W, NW, SW) else 1 if a in (E, NE, SE) else 0.5
+    down = 0 if a in (N, NE, NW) else 1 if a in (S, SE, SW) else 0.5
+    return across, down
+
+
 class Canvas(Misc):
     _kind = "canvas"
     _known = {"background", "width", "height", "borderwidth", "relief", "highlightthickness",
               "highlightbackground", "cursor", "scrollregion", "confine", "takefocus"}
+    _COMMON = {"fill", "outline", "width", "tags", "tag", "state", "dash", "dashoffset", "activefill",
+               "activeoutline", "activewidth", "activedash", "disabledfill", "disabledoutline", "disabledwidth",
+               "stipple", "activestipple", "disabledstipple", "outlinestipple", "offset", "outlineoffset"}
+    _OPTIONS = {
+        "line": _COMMON | {"arrow", "arrowshape", "capstyle", "joinstyle", "smooth", "splinesteps"},
+        "rect": _COMMON,
+        "oval": _COMMON,
+        "poly": _COMMON | {"joinstyle", "smooth", "splinesteps"},
+        "arc": _COMMON | {"start", "extent", "style"},
+        "text": {"text", "font", "anchor", "justify", "width", "angle", "fill", "activefill", "disabledfill",
+                 "tags", "tag", "state", "underline", "stipple"},
+    }
+    _TYPES = {"line": "line", "rect": "rectangle", "oval": "oval", "poly": "polygon", "arc": "arc", "text": "text"}
 
     def __init__(self, master=None, cnf=None, **kw):
         self._items = []
+        self._last = 0
         Misc.__init__(self, master, cnf, **kw)
 
-    def _add(self, kind, coords, kw):
+    def _check(self, kind, kw):
+        for key in kw:
+            if key not in self._OPTIONS[kind]:
+                raise TclError('unknown option "-%s"' % key)
+        for key in ("fill", "outline", "activefill", "activeoutline", "disabledfill", "disabledoutline"):
+            if key in kw and kw[key] != "":
+                _colour(kw[key])
+        if "font" in kw:
+            _font(kw["font"])
+        if "state" in kw and kw["state"] not in (NORMAL, HIDDEN, DISABLED, ""):
+            raise TclError('bad state "%s": must be disabled, hidden, or normal' % kw["state"])
+
+    @staticmethod
+    def _flat(coords):
         flat = []
         for c in coords:
             if isinstance(c, (tuple, list)):
-                flat.extend(float(v) for v in c)
+                for v in c:
+                    if isinstance(v, (tuple, list)):
+                        flat.extend(float(u) for u in v)
+                    else:
+                        flat.append(float(v))
             else:
                 flat.append(float(c))
-        for key in ("fill", "outline"):
-            if key in kw and kw[key] != "":
-                _colour(kw[key])
-        self._items.append({"kind": kind, "xy": flat, "opts": dict(kw), "id": len(self._items) + 1})
-        return len(self._items)
+        return flat
+
+    def _add(self, kind, coords, kw):
+        flat = self._flat(coords)
+        need = {"line": 4, "rect": 4, "oval": 4, "poly": 6, "arc": 4, "text": 2}[kind]
+        if len(flat) < need or len(flat) % 2:
+            raise TclError("wrong # coordinates: expected %s%d, got %d"
+                           % ("at least " if kind in ("line", "poly") else "", need, len(flat)))
+        self._check(kind, kw)
+        opts = dict(kw)
+        tags = opts.pop("tags", opts.pop("tag", ()))
+        self._last += 1
+        self._items.append({"kind": kind, "xy": flat, "opts": opts, "id": self._last, "tags": self._tags(tags)})
+        return self._last
+
+    @staticmethod
+    def _tags(tags):
+        if tags is None or tags == "":
+            return []
+        if isinstance(tags, (tuple, list)):
+            return [str(t) for t in tags]
+        return str(tags).split()
 
     def create_line(self, *coords, **kw):
         return self._add("line", coords, kw)
@@ -822,85 +891,306 @@ class Canvas(Misc):
     def create_polygon(self, *coords, **kw):
         return self._add("poly", coords, kw)
 
+    def create_arc(self, *coords, **kw):
+        return self._add("arc", coords, kw)
+
     def create_text(self, *coords, **kw):
         return self._add("text", coords, kw)
 
+    # finding items: by number, by tag, or "all"
+    def _find(self, which):
+        if which is None:
+            return []
+        if isinstance(which, int) or (isinstance(which, str) and which.isdigit()):
+            n = int(which)
+            return [it for it in self._items if it["id"] == n]
+        if which == "all":
+            return list(self._items)
+        return [it for it in self._items if str(which) in it["tags"]]
+
     def _item(self, item):
-        for it in self._items:
-            if it["id"] == item:
-                return it
-        return None
+        found = self._find(item)
+        return found[0] if found else None
+
+    def find_withtag(self, which):
+        return tuple(it["id"] for it in self._find(which))
+
+    def find_all(self):
+        return tuple(it["id"] for it in self._items)
+
+    def gettags(self, which):
+        it = self._item(which)
+        return tuple(it["tags"]) if it else ()
+
+    def addtag_withtag(self, newtag, which):
+        for it in self._find(which):
+            if newtag not in it["tags"]:
+                it["tags"].append(newtag)
+
+    def dtag(self, which, tag=None):
+        for it in self._find(which):
+            gone = which if tag is None else tag
+            it["tags"] = [t for t in it["tags"] if t != gone]
+
+    def type(self, which):
+        it = self._item(which)
+        return self._TYPES[it["kind"]] if it else None
 
     def coords(self, item, *coords):
         it = self._item(item)
         if it is None:
             return []
         if coords:
-            flat = []
-            for c in coords:
-                if isinstance(c, (tuple, list)):
-                    flat.extend(float(v) for v in c)
-                else:
-                    flat.append(float(c))
+            flat = self._flat(coords)
+            if len(flat) % 2 or not flat:
+                raise TclError("wrong # coordinates")
             it["xy"] = flat
         return list(it["xy"])
 
     def move(self, item, dx, dy):
-        targets = self._items if item == "all" else [self._item(item)]
-        for it in targets:
-            if it:
-                it["xy"] = [v + (dx if i % 2 == 0 else dy) for i, v in enumerate(it["xy"])]
+        for it in self._find(item):
+            it["xy"] = [v + (float(dx) if i % 2 == 0 else float(dy)) for i, v in enumerate(it["xy"])]
 
-    def itemconfig(self, item, **kw):
-        it = self._item(item)
-        if it:
-            it["opts"].update(kw)
+    def moveto(self, item, x="", y=""):
+        box = self.bbox(item)
+        if box is None:
+            return
+        dx = float(x) - box[0] if x != "" else 0
+        dy = float(y) - box[1] if y != "" else 0
+        self.move(item, dx, dy)
+
+    def itemconfig(self, item, cnf=None, **kw):
+        settings = dict(cnf or {})
+        settings.update(kw)
+        for it in self._find(item):
+            self._check(it["kind"], settings)
+            for key, value in settings.items():
+                if key in ("tags", "tag"):
+                    it["tags"] = self._tags(value)
+                else:
+                    it["opts"][key] = value
 
     itemconfigure = itemconfig
 
+    def itemcget(self, item, option):
+        it = self._item(item)
+        if it is None:
+            return ""
+        if option not in self._OPTIONS[it["kind"]]:
+            raise TclError('unknown option "-%s"' % option)
+        if option in ("tags", "tag"):
+            return " ".join(it["tags"])
+        value = it["opts"].get(option, "")
+        return "" if value is None else str(value)
+
     def delete(self, *items):
-        if "all" in items:
-            self._items = []
+        gone = set()
+        for which in items:
+            gone.update(id(it) for it in self._find(which))
+        self._items = [it for it in self._items if id(it) not in gone]
+
+    def tag_raise(self, item, above=None):
+        moving = self._find(item)
+        rest = [it for it in self._items if it not in moving]
+        if above is None:
+            self._items = rest + moving
         else:
-            self._items = [it for it in self._items if it["id"] not in items]
+            anchor = self._find(above)
+            at = max(rest.index(a) for a in anchor) + 1 if anchor else len(rest)
+            self._items = rest[:at] + moving + rest[at:]
+
+    def tag_lower(self, item, below=None):
+        moving = self._find(item)
+        rest = [it for it in self._items if it not in moving]
+        if below is None:
+            self._items = moving + rest
+        else:
+            anchor = self._find(below)
+            at = min(rest.index(a) for a in anchor) if anchor else 0
+            self._items = rest[:at] + moving + rest[at:]
+
+    lift = tkraise = tag_raise
+    lower = tag_lower
+
+    def _box(self, it):
+        xy = it["xy"]
+        xs, ys = xy[0::2], xy[1::2]
+        if it["kind"] == "text":
+            family, px, bold, italic, _ = _font(it["opts"].get("font"))
+            lines = str(it["opts"].get("text", "")).split("\n")
+            w = max(len(line) for line in lines) * px * 0.6
+            h = len(lines) * px * 1.25
+            across, down = _anchor(it["opts"].get("anchor", CENTER))
+            x = xs[0] - w * across
+            y = ys[0] - h * down
+            return x, y, x + w, y + h
+        pad = float(it["opts"].get("width", 1)) / 2 + 1
+        return min(xs) - pad, min(ys) - pad, max(xs) + pad, max(ys) + pad
+
+    def bbox(self, *items):
+        boxes = [self._box(it) for which in (items or ("all",)) for it in self._find(which)
+                 if it["opts"].get("state") != HIDDEN]
+        if not boxes:
+            return None
+        return (int(min(b[0] for b in boxes)), int(min(b[1] for b in boxes)), int(round(max(b[2] for b in boxes))),
+                int(round(max(b[3] for b in boxes))))
+
+    def find_overlapping(self, x1, y1, x2, y2):
+        out = []
+        for it in self._items:
+            if it["opts"].get("state") == HIDDEN:
+                continue
+            a = self._box(it)
+            if a[0] <= x2 and a[2] >= x1 and a[1] <= y2 and a[3] >= y1:
+                out.append(it["id"])
+        return tuple(out)
+
+    def find_enclosed(self, x1, y1, x2, y2):
+        out = []
+        for it in self._items:
+            a = self._box(it)
+            if a[0] > x1 and a[2] < x2 and a[1] > y1 and a[3] < y2:
+                out.append(it["id"])
+        return tuple(out)
+
+    def canvasx(self, x, gridspacing=None):
+        return float(x)
+
+    canvasy = canvasx
+
+    def winfo_width(self):
+        return int(float(self.options.get("width") or 378))
+
+    def winfo_height(self):
+        return int(float(self.options.get("height") or 265))
+
+    winfo_reqwidth = winfo_width
+    winfo_reqheight = winfo_height
+
+    @staticmethod
+    def _smooth(pts, closed):
+        """Tk's smooth shapes: each point pulls the curve towards it, and the
+        curve runs through the middle of each side."""
+        def mid(a, b):
+            return ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        if closed:
+            if len(pts) > 2 and pts[0] == pts[-1]:
+                pts = pts[:-1]
+            n = len(pts)
+            start = mid(pts[-1], pts[0])
+            d = ["M%g,%g" % start]
+            for i in range(n):
+                c, e = pts[i], mid(pts[i], pts[(i + 1) % n])
+                d.append("Q%g,%g %g,%g" % (c[0], c[1], e[0], e[1]))
+            return " ".join(d) + " Z"
+        if len(pts) < 3:
+            return "M%g,%g L%g,%g" % (pts[0][0], pts[0][1], pts[-1][0], pts[-1][1])
+        d = ["M%g,%g" % pts[0]]
+        for i in range(1, len(pts) - 1):
+            e = pts[i + 1] if i == len(pts) - 2 else mid(pts[i], pts[i + 1])
+            d.append("Q%g,%g %g,%g" % (pts[i][0], pts[i][1], e[0], e[1]))
+        return " ".join(d)
+
+    @staticmethod
+    def _dash(o):
+        dash = o.get("dash")
+        if not dash:
+            return ""
+        if isinstance(dash, (tuple, list)):
+            return ' stroke-dasharray="%s"' % " ".join("%g" % float(v) for v in dash)
+        return ' stroke-dasharray="4 4"'
+
+    @staticmethod
+    def _true(v):
+        return v not in (None, False, 0, "0", "", "false", "no", "off")
 
     def _html(self, live):
+        import math
         w = float(self.options.get("width") or 378)
         h = float(self.options.get("height") or 265)
         bg = _colour(self.options.get("background")) or FACE
         out = []
         for it in self._items:
             o = it["opts"]
+            if o.get("state") == HIDDEN:
+                continue
             xy = it["xy"]
+            pts = [(xy[i], xy[i + 1]) for i in range(0, len(xy) - 1, 2)]
             fill = _colour(o.get("fill")) if o.get("fill") not in (None, "") else None
             outline = _colour(o.get("outline")) if o.get("outline") not in (None, "") else None
-            width = float(o.get("width", 1))
-            if it["kind"] == "line" and len(xy) >= 4:
-                pts = " ".join("%g,%g" % (xy[i], xy[i + 1]) for i in range(0, len(xy) - 1, 2))
-                out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%g"/>'
-                           % (pts, fill or "#000000", width))
-            elif it["kind"] in ("rect", "oval") and len(xy) >= 4:
+            width = float(o.get("width", 1) or 0)
+            dash = self._dash(o)
+            kind = it["kind"]
+            if kind == "line" and len(xy) >= 4:
+                cap = {"round": "round", "projecting": "square"}.get(str(o.get("capstyle", "")), "butt")
+                join = {"bevel": "bevel", "miter": "miter"}.get(str(o.get("joinstyle", "")), "round")
+                paint = ('fill="none" stroke="%s" stroke-width="%g" stroke-linecap="%s" stroke-linejoin="%s"%s'
+                         % (fill or "#000000", width, cap, join, dash))
+                if self._true(o.get("smooth")) and len(pts) > 2:
+                    out.append('<path d="%s" %s/>' % (self._smooth(pts, False), paint))
+                else:
+                    out.append('<polyline points="%s" %s/>' % (" ".join("%g,%g" % p for p in pts), paint))
+            elif kind in ("rect", "oval", "arc") and len(xy) >= 4:
                 x1, y1, x2, y2 = min(xy[0], xy[2]), min(xy[1], xy[3]), max(xy[0], xy[2]), max(xy[1], xy[3])
                 stroke = outline if "outline" in o else "#000000"
-                paint = 'fill="%s" stroke="%s" stroke-width="%g"' % (fill or "none", stroke or "none", width)
-                if it["kind"] == "rect":
-                    out.append('<rect x="%g" y="%g" width="%g" height="%g" %s/>' % (x1, y1, x2 - x1, y2 - y1, paint))
-                else:
+                paint = ('fill="%s" stroke="%s" stroke-width="%g"%s'
+                         % (fill or "none", stroke or "none", width if stroke else 0, dash))
+                if kind == "rect":
+                    # crisp edges, as Tk draws them, so bands of colour meet without hairline seams
+                    out.append('<rect x="%g" y="%g" width="%g" height="%g" shape-rendering="crispEdges" %s/>'
+                               % (x1, y1, x2 - x1, y2 - y1, paint))
+                elif kind == "oval":
                     out.append('<ellipse cx="%g" cy="%g" rx="%g" ry="%g" %s/>'
                                % ((x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2, paint))
-            elif it["kind"] == "poly" and len(xy) >= 6:
-                pts = " ".join("%g,%g" % (xy[i], xy[i + 1]) for i in range(0, len(xy) - 1, 2))
-                out.append('<polygon points="%s" fill="%s" stroke="%s"/>'
-                           % (pts, fill or ("#000000" if "fill" not in o else "none"), outline or "none"))
-            elif it["kind"] == "text" and len(xy) >= 2:
-                family, px, bold, italic, _ = _font(o.get("font"))
-                out.append('<text x="%g" y="%g" fill="%s" font-size="%g" font-family="%s" text-anchor="middle" '
-                           'dominant-baseline="central"%s>%s</text>'
-                           % (xy[0], xy[1], fill or "#000000", px,
-                              _esc(_FAMILIES.get(family.lower(), family)), ' font-weight="700"' if bold else "",
-                              _esc(o.get("text", ""))))
-        return ('<svg class="tk-canvas" viewBox="0 0 %g %g" style="width:%s;height:%s;background:%s" '
-                'aria-hidden="true">%s</svg>' % (w, h, _u(w), _u(h), bg, "".join(out)))
+                else:
+                    cx, cy, rx, ry = (x1 + x2) / 2, (y1 + y2) / 2, (x2 - x1) / 2, (y2 - y1) / 2
+                    start = float(o.get("start", 0))
+                    extent = float(o.get("extent", 90))
+                    style = str(o.get("style", "pieslice"))
+                    if abs(extent) >= 360:
+                        out.append('<ellipse cx="%g" cy="%g" rx="%g" ry="%g" %s/>' % (cx, cy, rx, ry, paint))
+                        continue
+                    a, b = math.radians(start), math.radians(start + extent)
+                    p1 = (cx + rx * math.cos(a), cy - ry * math.sin(a))
+                    p2 = (cx + rx * math.cos(b), cy - ry * math.sin(b))
+                    arc = "A%g,%g 0 %d,%d %g,%g" % (rx, ry, 1 if abs(extent) > 180 else 0, 0 if extent > 0 else 1,
+                                                     p2[0], p2[1])
+                    if style == "arc":
+                        out.append('<path d="M%g,%g %s" fill="none" stroke="%s" stroke-width="%g"%s/>'
+                                   % (p1[0], p1[1], arc, stroke or "none", width, dash))
+                    elif style == "chord":
+                        out.append('<path d="M%g,%g %s Z" %s/>' % (p1[0], p1[1], arc, paint))
+                    else:
+                        out.append('<path d="M%g,%g L%g,%g %s Z" %s/>' % (cx, cy, p1[0], p1[1], arc, paint))
+            elif kind == "poly" and len(xy) >= 6:
+                paint = ('fill="%s" stroke="%s" stroke-width="%g" stroke-linejoin="round"%s'
+                         % (fill or ("#000000" if "fill" not in o else "none"), outline or "none",
+                            width if outline else 0, dash))
+                if self._true(o.get("smooth")):
+                    out.append('<path d="%s" %s/>' % (self._smooth(pts, True), paint))
+                else:
+                    out.append('<polygon points="%s" %s/>' % (" ".join("%g,%g" % p for p in pts), paint))
+            elif kind == "text" and len(xy) >= 2:
+                family, px, bold, italic, under = _font(o.get("font"))
+                across, down = _anchor(o.get("anchor", CENTER))
+                ta = {0: "start", 1: "end"}.get(across, "middle")
+                lines = str(o.get("text", "")).split("\n")
+                if down == 0:
+                    first = 0.8
+                elif down == 1:
+                    first = -1.25 * (len(lines) - 1) - 0.25
+                else:
+                    first = 0.35 - 0.625 * (len(lines) - 1)
+                spans = "".join('<tspan x="%g" dy="%gem">%s</tspan>' % (xy[0], first if i == 0 else 1.25, _esc(line))
+                                for i, line in enumerate(lines))
+                out.append('<text x="%g" y="%g" fill="%s" font-size="%g" font-family="%s" text-anchor="%s"%s%s%s>'
+                           '%s</text>'
+                           % (xy[0], xy[1], fill or "#000000", px, _esc(_FAMILIES.get(family.lower(), family)), ta,
+                              ' font-weight="700"' if bold else "", ' font-style="italic"' if italic else "",
+                              ' text-decoration="underline"' if under else "", spans))
+        tag = ' data-tk="%d"' % self._id if live else ""
+        return ('<svg class="tk-canvas"%s viewBox="0 0 %g %g" style="width:%s;height:%s;background:%s" '
+                'aria-hidden="true">%s</svg>' % (tag, w, h, _u(w), _u(h), bg, "".join(out)))
 
 
 class _Unsupported(Misc):
@@ -1057,7 +1347,7 @@ sys.modules[__name__ + ".constants"] = constants
 def _start():
     """Forget every window, before the next program runs."""
     _STATE.update({"windows": [], "widgets": {}, "timers": {}, "next": 0, "timer": 0, "dialogs": [], "notes": [],
-                   "default": None})
+                   "default": None, "now": 0})
 
 
 def _open():
@@ -1103,8 +1393,81 @@ def _key(wid, keysym, char):
 def _fire(tid):
     timer = _STATE["timers"].pop(tid, None)
     if timer is not None:
-        ms, func, args = timer
+        ms, func, args, due = timer
+        _STATE["now"] = max(_STATE["now"], due)
         func(*args)
+
+
+def _pending():
+    """The timers already waiting when the runner in the browser takes over,
+    as [id, milliseconds] pairs, oldest first, so it can start them."""
+    return [[k, t[0]] for k, t in sorted(_STATE["timers"].items(), key=lambda kt: int(kt[0].split("#")[1]))]
+
+
+def _run(ms):
+    """Let ms milliseconds pass, firing each timer that falls due, in the
+    order they fall due: the build's way of letting a game play."""
+    end = _STATE["now"] + int(ms)
+    for _ in range(200000):
+        due = [(t[3], int(k.split("#")[1]), k) for k, t in _STATE["timers"].items() if t[3] <= end]
+        if not due:
+            break
+        _fire(min(due)[2])
+    else:
+        raise TclError("timers kept firing without the clock moving on")
+    _STATE["now"] = end
+
+
+def _keyup(keysym):
+    """A key let go of, anywhere in the window."""
+    names = ["<KeyRelease-%s>" % keysym, "<KeyRelease>"]
+    for target in _open():
+        for w in [target] + target._all_kids():
+            for name in names:
+                func = w._binds.get(name)
+                if func:
+                    func(Event(w, keysym, ""))
+                    return
+
+
+def _canvas_click(wid, x, y, num=1):
+    """A click on a canvas at (x, y): the canvas's own binding, else its
+    window's, as Tk passes a click up from a widget to its window."""
+    c = _STATE["widgets"].get(int(wid)) if wid not in (None, "") else None
+    if c is None:
+        c = next((w for w in _STATE["widgets"].values() if isinstance(w, Canvas) and not w._dead), None)
+    if c is None or c._dead:
+        return
+    num = int(num)
+    names = ["<Button-%d>" % num, "<ButtonPress-%d>" % num, "<%d>" % num, "<Button>", "<ButtonPress>"]
+    for target in (c, c._root()):
+        for name in names:
+            func = target._binds.get(name)
+            if func:
+                e = Event(c, "", "", int(float(x)), int(float(y)))
+                e.num = num
+                func(e)
+                return
+
+
+def _keyboard():
+    """What the program listens for besides its buttons: "keys", "mouse"
+    (clicks on a canvas), "both" or "", so the runner in the browser can let
+    the window take the keyboard and say how to play."""
+    import re
+    keys = mouse = False
+    for w in _STATE["widgets"].values():
+        if w._dead:
+            continue
+        for seq in w._binds:
+            if isinstance(w, Entry) and seq == "<Return>":
+                continue
+            if re.match(r"^<(Button|ButtonPress|ButtonRelease|Double|Triple|B\d|Motion|Enter|Leave|"
+                        r"MouseWheel|\d>)", seq):
+                mouse = mouse or isinstance(w, (Canvas, Tk))
+            else:
+                keys = True
+    return "both" if keys and mouse else "keys" if keys else "mouse" if mouse else ""
 
 
 def _press(text):

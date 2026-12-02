@@ -1,4 +1,5 @@
-"""The Coding Club: five tracks of six small projects, one a session.
+"""The Coding Club: five tracks of six small projects, one a session, then
+three advanced projects each, bigger builds over two or three sessions.
 
 A project is a list of steps, each with what to do, the code as it stands
 after the step (the page highlights the lines that are new), and a picture
@@ -16,7 +17,7 @@ from . import draw, runner, web, ai
 class Step(object):
     def __init__(self, title, text, code=None, files=None, pic=None, pics=None, caption=None, label=None,
                  tip=None, watch=None, actions=(), scene=None, at=None, hi=None, sensors=(), inputs=(), show=None,
-                 pressed=None, values=None, height=None):
+                 pressed=None, values=None, height=None, fit=None):
         self.title = title
         self.text = text
         self.code = code
@@ -37,6 +38,8 @@ class Step(object):
         self.pressed = pressed
         self.values = values
         self.height = height
+        # (width, height, rest): a live page that is mostly a canvas, see draw.browser
+        self.fit = fit
 
 
 class Challenge(object):
@@ -72,6 +75,16 @@ class Project(object):
         self.icon = icon
         self.track = None
 
+    @property
+    def advanced(self):
+        """Days 7 to 9 are the track's three advanced projects: bigger builds
+        for students who have finished the six."""
+        return self.day > 6
+
+    @property
+    def label(self):
+        return "Advanced %d" % (self.day - 6) if self.advanced else "Day %d" % self.day
+
 
 class Track(object):
     def __init__(self, slug, name, short, blurb, lead, icon, tool, tool_url, setup, teacher, projects, kit,
@@ -90,7 +103,8 @@ class Track(object):
         self.kit = kit
         self.lang = lang
         self.colour = colour
-        self.showcase = projects[showcase]
+        # the hub's picture for the track comes from its first six projects
+        self.showcase = [p for p in projects if not p.advanced][showcase]
         # games pause on their pages until clicked, and their thumbnails run
         self.games = games
         for p in projects:
@@ -206,9 +220,10 @@ def picture_grid(show, where_):
 class Browser(Pic):
     """The page as it is after the step, live, in a browser window."""
 
-    def __init__(self, caption="", label="", files=None, height=380, address=None, thumb=False):
+    def __init__(self, caption="", label="", files=None, height=380, address=None, thumb=False, fit=None):
         self.caption, self.label, self.files, self.height, self.address = caption, label, files, height, address
         self.thumb = thumb
+        self.fit = fit
 
     def html(self, step, project):
         files = self.files or step.files
@@ -216,7 +231,7 @@ class Browser(Pic):
         game = bool(project is not None and getattr(project.track, "games", False))
         pause = ("thumb" if self.thumb else "step") if game else None
         inner = draw.browser(web.srcdoc(files, pause), self.address or "%s/index.html" % project.slug, self.height,
-                             title, self.thumb, scripts=game)
+                             title, self.thumb, scripts=game, fit=None if self.thumb else self.fit)
         return draw.figure("browser", inner, self.caption, self.label, None, live=not self.thumb)
 
 

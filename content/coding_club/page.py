@@ -150,7 +150,8 @@ def check_program(code, project, step, inputs=()):
 def default_pic(step, project):
     if step.files is not None and step.changed:
         return Browser(step.caption or "", step.label or ("The game so far" if project.track.games else
-                                                          "The page so far"), height=step.height or 380)
+                                                          "The page so far"), height=step.height or 380,
+                       fit=step.fit)
     if step.code is None:
         return None
     k = kind_of(step.code)
@@ -231,9 +232,10 @@ def run_buttons(kind):
 # ---------------------------------------------------------------- pages
 
 def chips(project):
-    return ('<div class="cc-chips"><span class="cc-chip is-day">Day %d</span><span class="cc-chip">%s %s</span>'
+    return ('<div class="cc-chips"><span class="cc-chip is-day%s">%s</span><span class="cc-chip">%s %s</span>'
             '<span class="cc-chip">%s %d steps</span><span class="cc-chip">%s Key Stage 3</span></div>'
-            % (project.day, ico("i-clock"), esc(project.minutes), ico("i-list"), len(project.steps), ico("i-user")))
+            % (" is-adv" if project.advanced else "", project.label, ico("i-clock"), esc(project.minutes),
+               ico("i-list"), len(project.steps), ico("i-user")))
 
 
 def step_html(step, project):
@@ -278,7 +280,11 @@ def pics_html(pics, step, project):
 def result_pic(project, thumb=False):
     """The picture of the finished project: given, or the last step's."""
     if project.result is not None:
-        return render_pic(project.result, project.steps[-1], project)
+        pic = project.result
+        if thumb and isinstance(pic, Browser):
+            # a card shows the same game, as a still picture after two seconds
+            pic = Browser(pic.caption, pic.label, files=pic.files, height=320, address=pic.address, thumb=True)
+        return render_pic(pic, project.steps[-1], project)
     for step in reversed(project.steps):
         if step.pic is None and step.pics is None:
             dp = default_pic(step, project)
@@ -301,11 +307,17 @@ def thumb(project):
     return result_pic(project, thumb=True)
 
 
+def total_time(minutes):
+    """ "45 to 60 minutes" as PT60M and "3 to 4 hours" as PT4H."""
+    most = int(re.findall(r"\d+", minutes)[-1])
+    return ("PT%dH" if "hour" in minutes else "PT%dM") % most
+
+
 def project_page(project, prev, nxt):
     track = project.track
     path = "%s%s/%s/" % (BASE, track.slug, project.slug)
     trail = [("Home", "/"), ("Coding Club", BASE), (track.short, BASE + track.slug + "/"),
-             ("Day %d" % project.day, None)]
+             (project.label, None)]
     learn = "".join("<li>%s</li>" % inline(x) for x in project.learn)
     need = "".join("<li>%s</li>" % inline(x) for x in project.need)
     words = ""
@@ -347,12 +359,12 @@ def project_page(project, prev, nxt):
     finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished code</h2><details>'
                 '<summary>%s Show the whole %s</summary>%s</details></section>' % (ico("i-code"), whole, final)
                 if final else "")
-    nav = '<nav class="cc-daynav" aria-label="Other days">%s%s</nav>' % (
-        '<a class="is-prev" href="%s%s/%s/"><small>Day %d</small><span>%s</span></a>'
-        % (BASE, track.slug, prev.slug, prev.day, esc(prev.title)) if prev else
+    nav = '<nav class="cc-daynav" aria-label="Other projects">%s%s</nav>' % (
+        '<a class="is-prev" href="%s%s/%s/"><small>%s</small><span>%s</span></a>'
+        % (BASE, track.slug, prev.slug, prev.label, esc(prev.title)) if prev else
         '<a class="is-prev" href="%s%s/"><small>Back to</small><span>%s</span></a>' % (BASE, track.slug, esc(track.short)),
-        '<a class="is-next" href="%s%s/%s/"><small>Day %d</small><span>%s</span></a>'
-        % (BASE, track.slug, nxt.slug, nxt.day, esc(nxt.title)) if nxt else
+        '<a class="is-next" href="%s%s/%s/"><small>%s</small><span>%s</span></a>'
+        % (BASE, track.slug, nxt.slug, nxt.label, esc(nxt.title)) if nxt else
         '<a class="is-next" href="%s"><small>All done?</small><span>Try another track</span></a>' % BASE)
     payload = ""
     if any(s.files for s in project.steps):
@@ -392,11 +404,10 @@ def project_page(project, prev, nxt):
         "box": ico("i-tools"), "need": need, "words": words, "steps": steps, "check": ico("i-check"), "tests": tests,
         "trophy": ico("i-trophy"), "chal": "".join(chal), "finished": finished, "teach": ico("i-user"),
         "teacher": md(project.teacher), "nav": nav, "payload": payload, "pyv": PYV}
-    title = "%s: Day %d %s" % (track.short, project.day, project.title)
+    title = "%s: %s %s" % (track.short, project.label, project.title)
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org", "@type": "HowTo", "name": "%s (Coding Club, %s)" % (project.title, track.short),
-        "description": plain(project.blurb), "url": SITE_URL + path, "totalTime": "PT%dM" % int(
-            re.findall(r"\d+", project.minutes)[-1]),
+        "description": plain(project.blurb), "url": SITE_URL + path, "totalTime": total_time(project.minutes),
         "step": [{"@type": "HowToStep", "position": s.number, "name": plain(s.title),
                   "text": plain(s.text)[:500], "url": SITE_URL + path + "#step-%d" % s.number} for s in project.steps]}]
     scripts = ["/assets/js/club.js"]
@@ -411,11 +422,19 @@ def track_page(track):
     path = "%s%s/" % (BASE, track.slug)
     trail = [("Home", "/"), ("Coding Club", BASE), (track.short, None)]
     setup = "".join(step_html(s, None) if False else _setup_step(s, i + 1, track) for i, s in enumerate(track.setup))
-    cards = []
-    for p in track.projects:
-        cards.append('<div class="cc-card"><div class="cc-card-pic">%s</div><div class="cc-card-text"><small>Day %d'
-                     '</small><a class="cc-card-link" href="%s%s/%s/">%s</a><span>%s</span></div></div>'
-                     % (thumb(p), p.day, BASE, track.slug, p.slug, esc(p.title), inline(p.blurb)))
+    def card(p):
+        return ('<div class="cc-card"><div class="cc-card-pic">%s</div><div class="cc-card-text"><small>%s'
+                '</small><a class="cc-card-link" href="%s%s/%s/">%s</a><span>%s</span></div></div>'
+                % (thumb(p), p.label, BASE, track.slug, p.slug, esc(p.title), inline(p.blurb)))
+    cards = [card(p) for p in track.projects if not p.advanced]
+    adv = [p for p in track.projects if p.advanced]
+    advanced = ""
+    advbtn = ""
+    if adv:
+        advanced = ('<section class="cc-days cc-adv" id="advanced" aria-labelledby="adv-h"><h2 id="adv-h">Advanced '
+                    'projects</h2><p>%s</p><div class="cc-cards">%s</div></section>'
+                    % (ADV_INTRO, "".join(card(p) for p in adv)))
+        advbtn = ('<a class="btn btn-secondary btn-sm" href="#advanced">%s Advanced projects</a>' % ico("i-trophy"))
     kit = "".join("<li>%s</li>" % inline(k) for k in track.kit)
     body = """<div class="wrap cc-page cc-%(slug)s">
   %(crumbs)s
@@ -423,18 +442,25 @@ def track_page(track):
     <p class="cc-kicker">Coding Club</p>
     <h1>%(name)s</h1>
     <p class="cc-lead">%(lead)s</p>
-    <div class="cc-hero-btns"><a class="btn btn-primary btn-sm" href="#days">%(go)s See the six projects</a><a class="btn btn-secondary btn-sm" href="#setup">%(tools)s Get set up</a></div>
+    <div class="cc-hero-btns"><a class="btn btn-primary btn-sm" href="#days">%(go)s See the six projects</a>%(advbtn)s<a class="btn btn-secondary btn-sm" href="#setup">%(tools)s Get set up</a></div>
   </header>
   <section class="cc-days" id="days" aria-labelledby="days-h"><h2 id="days-h">Six days, six projects</h2><p>One small project a session. Each one is a numbered list of steps with a picture of what to click and what you should see, then tests and stretch challenges for anyone who finishes early.</p><div class="cc-cards">%(cards)s</div></section>
+  %(advanced)s
   <section class="cc-setup" id="setup" aria-labelledby="setup-h"><h2 id="setup-h">Get set up before day 1</h2><div class="cc-kit"><h3>You will need</h3><ul>%(kit)s</ul></div><ol class="cc-steps">%(setup)s</ol></section>
   <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
 </div>""" % {"slug": track.slug, "crumbs": crumbs(trail), "name": esc(track.name), "lead": inline(track.lead),
              "go": ico("i-play"), "tools": ico("i-tools"), "cards": "".join(cards), "kit": kit, "setup": setup,
+             "advanced": advanced, "advbtn": advbtn,
              "teach": ico("i-user"), "teacher": md(track.teacher)}
     ld = [crumbs_ld(trail)]
     write(path, layout(title="Coding Club: %s" % track.name, description=plain(track.blurb), path=path, body=body,
                        active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
     return path
+
+
+ADV_INTRO = ("Three bigger builds for students who have finished the six. Each one takes two or three sessions "
+             "and adds new ideas to everything the six projects taught. Any step can be picked up as it stands, "
+             "so a student who misses a session can carry straight on.")
 
 
 def _setup_step(step, n, track):
@@ -465,7 +491,7 @@ def _setup_step(step, n, track):
 HUB_TEACHER = """
 ## Running the club
 
-Each track is six sessions long, one project a session, and each project is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. The five tracks are independent, so a club can run one track a half term, or run two side by side for students who want different things.
+Each track starts with six sessions, one project a session, and each of those projects is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. Every track then has three advanced projects: bigger builds in the style of well known games and apps, each taking two or three sessions, for students who have finished the six or for a second half term. The five tracks are independent, so a club can run one track a half term, or run two side by side for students who want different things.
 
 1. Start each session by showing the finished project at the top of its page, and read the "You will learn" list together.
 2. Students work through the numbered steps at their own pace, in pairs if you like: one types, one reads the step, and they swap every few steps.
@@ -491,11 +517,17 @@ Every project page prints as a handout: press **Print this project** at the top 
 
 def hub_page(all_tracks):
     path = BASE
+    count = sum(len(t.projects) for t in all_tracks)
     trail = [("Home", "/"), ("Coding Club", None)]
     cards = []
     for t in all_tracks:
         days = "".join('<li><a href="%s%s/%s/"><b>Day %d</b> %s</a></li>' % (BASE, t.slug, p.slug, p.day, esc(p.title))
-                       for p in t.projects)
+                       for p in t.projects if not p.advanced)
+        adv = [p for p in t.projects if p.advanced]
+        if adv:
+            days += ('</ol><p class="cc-advh">%s Advanced projects</p><ol class="cc-daylist cc-advlist">%s'
+                     % (ico("i-trophy"), "".join('<li><a href="%s%s/%s/"><b>%d</b> %s</a></li>'
+                                                 % (BASE, t.slug, p.slug, p.day - 6, esc(p.title)) for p in adv)))
         cards.append('<section class="cc-track cc-%s" aria-labelledby="t-%s"><div class="cc-track-pic">%s</div>'
                      '<div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s</a></h2><p>%s</p><p class="cc-tool">'
                      '%s %s</p><ol class="cc-daylist">%s</ol></div></section>'
@@ -506,7 +538,7 @@ def hub_page(all_tracks):
   <header class="cc-track-hero cc-hub-hero">
     <p class="cc-kicker">Key Stage 3</p>
     <h1>Coding Club</h1>
-    <p class="cc-lead">Five tracks, six small projects each: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, make games in JavaScript, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
+    <p class="cc-lead">Five tracks, each with six small projects and then three advanced ones: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, make games in JavaScript, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
   </header>
   <div class="cc-tracks">%(cards)s</div>
   <section class="cc-howto" aria-labelledby="how"><h2 id="how">How a session works</h2><ol class="cc-how">
@@ -521,11 +553,11 @@ def hub_page(all_tracks):
         '<h2 id="running-the-club">', '<h2 id="running">', 1)}
     ld = [crumbs_ld(trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coding Club",
                              "url": SITE_URL + path,
-                             "description": "Thirty step by step coding projects for Key Stage 3 clubs."}]
-    write(path, layout(title="Coding Club: 30 Step by Step Projects for KS3",
-                       description="Thirty step by step coding projects for a Key Stage 3 club: Python turtle and "
+                             "description": "%d step by step coding projects for Key Stage 3 clubs." % count}]
+    write(path, layout(title="Coding Club: %d Step by Step Projects for KS3" % count,
+                       description="%d step by step coding projects for a Key Stage 3 club: Python turtle and "
                                    "tkinter, micro:bit, web pages, JavaScript games and phone apps, with a picture "
-                                   "for every step.",
+                                   "for every step." % count,
                        path=path, body=body, active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
     return path
 
@@ -542,7 +574,7 @@ def studio_page(all_tracks):
     for t in groups:
         for p in t.projects:
             first = [s for s in p.steps if s.files][0]
-            starters[p.slug] = {"title": "Day %d: %s" % (p.day, p.title), "files": dict(first.files)}
+            starters[p.slug] = {"title": "%s: %s" % (p.label, p.title), "files": dict(first.files)}
     options = '<option value="blank">%s</option>' % esc(starters["blank"]["title"]) + "".join(
         '<optgroup label="%s">%s</optgroup>' % (esc(t.short), "".join(
             '<option value="%s">%s</option>' % (p.slug, esc(starters[p.slug]["title"])) for p in t.projects))
@@ -597,19 +629,22 @@ def build(register, add_search):
         for p in t.projects:
             prepare(p)
     register(hub_page(all_tracks), 0.8, "monthly")
-    add_search("Coding Club", BASE, "30 step by step projects: Python, micro:bit, web, games and apps",
+    add_search("Coding Club", BASE, "%d step by step projects: Python, micro:bit, web, games and apps"
+               % sum(len(t.projects) for t in all_tracks),
                "coding club code club ks3 projects python turtle tkinter microbit micro:bit web html css javascript "
                "games game making canvas app inventor mobile apps step by step")
     for t in all_tracks:
         register(track_page(t), 0.7, "monthly")
-        add_search("Coding Club: " + t.name, BASE + t.slug + "/", "Six projects, one a session",
-                   "coding club " + t.name.lower() + " " + t.slug)
+        add_search("Coding Club: " + t.name, BASE + t.slug + "/",
+                   "Six projects, one a session, then three advanced projects" if any(p.advanced for p in t.projects)
+                   else "Six projects, one a session",
+                   "coding club " + t.name.lower() + " " + t.slug + " advanced")
         for i, p in enumerate(t.projects):
             prev = t.projects[i - 1] if i else None
             nxt = t.projects[i + 1] if i + 1 < len(t.projects) else None
             path = project_page(p, prev, nxt)
             register(path, 0.6, "monthly")
-            add_search("%s (Day %d)" % (p.title, p.day), path, "Coding Club, " + t.short,
+            add_search("%s (%s)" % (p.title, p.label), path, "Coding Club, " + t.short,
                        " ".join([p.title, plain(p.blurb), t.name, "coding club project"] + [plain(x) for x in p.learn]
                                 ).lower())
     register(studio_page(all_tracks), 0.6, "monthly")

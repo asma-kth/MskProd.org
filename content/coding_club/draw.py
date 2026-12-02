@@ -410,18 +410,27 @@ def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="
 
 # ------------------------------------------------------------- web pages
 
-def browser(srcdoc, address="my-page.html", height=360, title="The finished page", thumb=False, scripts=False):
+def browser(srcdoc, address="my-page.html", height=360, title="The finished page", thumb=False, scripts=False,
+            fit=None):
     """A browser window showing a live page: the step's code, run. A
     thumbnail shows the page as it first loads, with its scripts off unless
-    it needs them to draw (a game), and nobody can click or tab into it."""
+    it needs them to draw (a game), and nobody can click or tab into it.
+    fit=(width, height, rest) is for a page that is mostly a canvas of that
+    size which shrinks to fit: the window is then as tall as the canvas
+    shrunk to the window's width, plus rest pixels for the words, up to
+    height. Browsers without container units keep the plain height."""
     if thumb:
         frame = 'sandbox="%s" tabindex="-1" aria-hidden="true" inert' % ("allow-scripts" if scripts else "")
     else:
         frame = 'sandbox="allow-scripts allow-modals"'
+    style = "height:%dpx" % height
+    if fit:
+        w, h, rest = fit
+        style += ";height:calc(min(%dpx, (100cqw - 18px) * %s) + %dpx)" % (h, ("%.4f" % (h / w)).rstrip("0"), rest)
     return ('<div class="wb-win"><div class="wb-bar"><span class="wb-dots"><i></i><i></i><i></i></span>'
             '<span class="wb-addr">%s</span></div><iframe class="wb-frame" %s loading="lazy" title="%s" '
-            'style="height:%dpx" srcdoc="%s"></iframe></div>'
-            % (esc(address), frame, esc(title), height, esc(srcdoc)))
+            'style="%s" srcdoc="%s"></iframe></div>'
+            % (esc(address), frame, esc(title), style, esc(srcdoc)))
 
 
 def studio(files, tab="index.html", hi=None, mark=(), rows=13, preview=None, project="My page"):

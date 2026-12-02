@@ -1,5 +1,5 @@
 """Coding Club, Python track: four turtle projects, then two with tkinter."""
-from . import Step, Challenge, Project, Track, Thonny, Turtle, Window
+from . import Step, Challenge, Project, Track, Thonny, Turtle, Window, python_adv
 
 # --------------------------------------------------------------- setting up
 
@@ -1428,10 +1428,12 @@ The data (the questions) is kept apart from the code that uses it. Adding a ques
 
 TRACK = Track(
     "python", "Python turtle and tkinter", "Python",
-    "Draw shapes, spirals and a whole town with Python's turtle, then build apps with windows and buttons in "
-    "tkinter.",
+    "Draw shapes, spirals and a whole town with Python's turtle, build apps with windows and buttons in tkinter, "
+    "then make three complete games.",
     "Six projects in Python, the language professional programmers use every day. The turtle draws as you code, "
-    "so you see every line work, and tkinter lets you build real apps with windows and buttons.",
+    "so you see every line work, and tkinter lets you build real apps with windows and buttons. Then three "
+    "advanced projects use tkinter's canvas for complete games: a space shooter, an endless flyer and a match "
+    "three puzzle.",
     "i-python", "Thonny or IDLE, free on any computer", "https://thonny.org",
     SETUP,
     """
@@ -1444,8 +1446,12 @@ TRACK = Track(
 ## How the six projects build up
 
 Days 1 to 4 use the turtle: sequence and loops, then variables and lists, then functions with parameters, then random numbers, `while` and `if`. Days 5 and 6 use tkinter for event driven apps with buttons. Each day reuses something from the day before, but every project starts from an empty file, so a student who missed a session can still join in.
+
+## The advanced projects
+
+Galaxy Guard, Rocket Hop and Crystal Swap are complete games on a tkinter canvas, each about three sessions long. They suit students who have finished the six, or a second half term. Galaxy Guard is the best one to start with, because it introduces the game loop, tags, dictionaries and collisions that the other two reuse; Crystal Swap adds lists of lists and mouse clicks, and Rocket Hop adds physics, files and trigonometry. On the page, **Run it here** plays every step's game in the browser: click the game's window first, so it hears the keys.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + python_adv.ADVANCED,
     ["A computer with Thonny (free from thonny.org) or IDLE",
      "A folder to save your programs in", "No account and no internet once Thonny is installed"],
     "python", "#03969D", showcase=1)

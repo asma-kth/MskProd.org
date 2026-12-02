@@ -613,6 +613,10 @@
     tk.TIMER = function (tid, ms) {
       timers.push(setTimeout(function () { call("_fire", [tid]); }, Math.max(0, ms)));
     };
+    // timers the program set while it started, before this hook was there
+    if (!failed) {
+      try { toJs(tk._pending()).forEach(function (t) { tk.TIMER(t[0], t[1]); }); } catch (e) { /* none */ }
+    }
     function sync() {
       pic.querySelectorAll("input.tk-entry").forEach(function (box) {
         try { tk._typed(box.getAttribute("data-tk"), box.value); } catch (e) { /* box gone */ }
@@ -653,8 +657,60 @@
       if (replaced) note.textContent = "Stopped, because another program was started. Press Run it here to start "
         + "this one again.";
     };
+
+    // A game listens for keys, or for clicks on its canvas: the window takes the keyboard once it is clicked,
+    // and every key is passed on by its Tk name, pressed and let go of.
+    var listens = "";
+    try { listens = String(tk._keyboard() || ""); } catch (e) { listens = ""; }
+    var KEYSYM = { ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", " ": "space",
+                   Enter: "Return", Escape: "Escape", Backspace: "BackSpace" };
+    function keysym(e) {
+      if (KEYSYM[e.key]) return KEYSYM[e.key];
+      if (e.key && e.key.length === 1 && /[A-Za-z0-9]/.test(e.key)) return e.key;
+      return null;
+    }
+    var held = {};
+    function letGo() {
+      Object.keys(held).forEach(function (k) { delete held[k]; call("_keyup", [k]); });
+    }
+    if (listens) {
+      pic.tabIndex = 0;
+      pic.setAttribute("role", "application");
+      pic.setAttribute("aria-label", listens === "mouse" ? "The program's window: click in it to play."
+        : "The program's window: click it, then play with the keys.");
+      pic.addEventListener("keydown", function (e) {
+        if (e.target !== pic || e.ctrlKey || e.metaKey || e.altKey) return;
+        var k = keysym(e);
+        if (!k) return;
+        e.preventDefault();
+        held[k] = true;
+        call("_key", ["", k, e.key.length === 1 ? e.key : (k === "Return" ? "\r" : "")]);
+      });
+      pic.addEventListener("keyup", function (e) {
+        var k = keysym(e);
+        if (!k || !held[k]) return;
+        delete held[k];
+        call("_keyup", [k]);
+      });
+      pic.addEventListener("blur", letGo);
+      pic.addEventListener("pointerdown", function (e) {
+        if (!e.target.closest("button, input")) pic.focus({ preventScroll: true });
+        var svg = e.target.closest("svg.tk-canvas[data-tk]");
+        if (!svg || listens === "keys") return;
+        var r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+        if (!r.width || !r.height) return;
+        e.preventDefault();
+        call("_canvas_click", [svg.getAttribute("data-tk"), (e.clientX - r.left) * vb.width / r.width,
+                               (e.clientY - r.top) * vb.height / r.height, e.button === 2 ? 3 : 1]);
+      });
+      pic.addEventListener("contextmenu", function (e) {
+        if (e.target.closest("svg.tk-canvas")) e.preventDefault();
+      });
+    }
     var notes = toJs(tk._notes());
     if (notes.length) note.textContent = notes.join(" ");
+    else if (listens) note.textContent = listens === "mouse" ? "Click in the window to play."
+      : "Click the window, then play with the keys" + (listens === "both" ? " and the mouse." : ".");
     draw();
     if (!failed && pic.textContent === "" && !pic.querySelector(".tk-win")) {
       note.textContent = "The program did not open a window.";
