@@ -353,6 +353,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .mb-sensor b { width: 100%; font-size: calc(11.5 * var(--u)); color: #2a1d63; }
 .mb-select, .mb-sbtn { border: calc(1 * var(--u)) solid #b9b2d6; border-radius: calc(6 * var(--u)); padding: calc(3 * var(--u)) calc(9 * var(--u)); font-size: calc(11.5 * var(--u)); }
 .mb-sbtn { background: #6c4bc1; color: #fff; border-color: #6c4bc1; font-weight: 700; }
+.mb-radio { flex: 1; min-width: calc(60 * var(--u)); border: calc(1 * var(--u)) solid #b9b2d6; border-radius: calc(6 * var(--u)); padding: calc(3 * var(--u)) calc(8 * var(--u)); font-size: calc(11.5 * var(--u)); font-family: Consolas, monospace; background: #faf9ff; }
 .mb-slider { position: relative; flex: 1; height: calc(6 * var(--u)); background: #ddd8ee; border-radius: calc(3 * var(--u)); }
 .mb-slider i { position: absolute; left: 0; top: 0; bottom: 0; background: #6c4bc1; border-radius: inherit; }
 .mb-slider em { position: absolute; top: 50%; width: calc(14 * var(--u)); height: calc(14 * var(--u)); border-radius: 50%; background: #fff; border: calc(2 * var(--u)) solid #6c4bc1; transform: translate(-50%, -50%); }

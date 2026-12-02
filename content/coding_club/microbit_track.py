@@ -1,7 +1,7 @@
 """Coding Club, micro:bit track: six MicroPython projects for the BBC
 micro:bit, written in the micro:bit Python Editor and tried in its simulator
 before they go onto a real board."""
-from . import Step, Challenge, Project, Track, Microbit, Board
+from . import Step, Challenge, Project, Track, Microbit, Board, microbit_adv
 from .runner import IMAGES
 
 STARTER = """# Imports go at the top
@@ -1083,10 +1083,11 @@ This is a game loop: read the input, update the game, draw it, wait, repeat. Eve
 TRACK = Track(
     "microbit", "BBC micro:bit", "micro:bit",
     "Program the micro:bit's lights, buttons, sensors and speaker in MicroPython: a beating heart, a pet, a dice, "
-    "an instrument, a weather station and a game.",
+    "an instrument, a weather station and a game, then three advanced games, one played by radio.",
     "Six projects for the BBC micro:bit, a tiny computer with 25 lights, two buttons, a speaker and sensors for "
     "movement, light and temperature. You write real Python in the free micro:bit Python Editor and try it in "
-    "the simulator, then send it to a micro:bit and hold it in your hand.",
+    "the simulator, then send it to a micro:bit and hold it in your hand. Then three advanced projects make "
+    "complete games: a snake that grows, a tower of falling blocks, and a duel between two micro:bits by radio.",
     "i-cpu", "The micro:bit Python Editor in Chrome or Edge, free at python.microbit.org",
     "https://python.microbit.org",
     SETUP,
@@ -1101,8 +1102,12 @@ TRACK = Track(
 ## How the six projects build up
 
 Day 1 is sequence and loops, day 2 selection with the buttons, day 3 random numbers and lists, day 4 sound and a sensor, day 5 more sensors and comparisons, and day 6 puts it all together in a game.
+
+## The advanced projects
+
+Pixel Snake, Sky Stacker and Radio Duel are bigger games, each two or three sessions long, for students who have finished the six or for a second half term. Pixel Snake is the best one to start with: it introduces lists of pairs, functions and `global`, which the other two reuse. Sky Stacker adds a list of lists and a little animation. Radio Duel needs two micro:bits, so pairs play each other; give every pair its own radio group. With no micro:bits, every step works in the simulator, whose Radio panel plays the other micro:bit.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + microbit_adv.ADVANCED,
     ["A computer with Chrome or Edge (for sending programs to the micro:bit)",
      "A micro:bit (V2 is best) and a USB data cable, one per pair",
      "No micro:bit? The editor's simulator runs every project", "No account needed"],

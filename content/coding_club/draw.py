@@ -397,6 +397,11 @@ def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="
                         % (ring("tilt", hi), _f(50 + values.get("x", 0) / 41), _f(50 + values.get("x", 0) / 41)))
         elif s == "logo":
             sens.append('<div class="mb-sensor"><b>Logo</b><span class="mb-sbtn"%s>Touch</span></div>' % ring("logo", hi))
+        elif s == "radio":
+            # the radio: the group, the last message heard, and a box to send one, as another micro:bit would
+            sens.append('<div class="mb-sensor"%s><b>Radio</b><span class="mb-select">group %s</span>'
+                        '<span class="mb-radio">%s</span><span class="mb-sbtn">Send</span></div>'
+                        % (ring("radio", hi), esc(str(values.get("group", 7))), esc(str(values.get("radio", "")))))
     return ('<div class="mb-ed"><div class="mb-side"><span class="mb-mark"><i></i></span>%s</div><div class="mb-main">'
             '<div class="mb-head"><span class="mb-proj">%s</span><span class="mb-zoom"><i></i><i></i></span></div>'
             '<div class="mb-code"%s>%s</div><div class="mb-foot"><span class="mb-send"%s><i></i>Send to micro:bit</span>'
