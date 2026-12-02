@@ -1,7 +1,7 @@
 """Coding Club, mobile apps track: six apps in MIT App Inventor, built by
 dragging components onto a phone screen and snapping blocks together, then
 tested on a real phone or tablet with the MIT AI2 Companion app."""
-from . import Step, Challenge, Project, Track, AppScreen
+from . import Step, Challenge, Project, Track, AppScreen, apps_adv
 from .ai import (App, when, set_, get, call, text, num, boolean, join, rand_int, rand_item, make_list,
                  select_item, length, global_, getg, getp, setg, if_, compare, text_compare, add, colour, proc, callp)
 
@@ -799,10 +799,12 @@ The Clock's Timer is the game loop, like `setInterval` in the web track and `whi
 TRACK = Track(
     "apps", "Mobile apps with App Inventor", "Mobile apps",
     "Design apps by dragging, program them with blocks in MIT App Inventor, and run them on a real phone: a "
-    "talking app, a dice, a doodle pad, a quiz, a fortune teller and a game.",
+    "talking app, a dice, a doodle pad, a quiz, a fortune teller and a game, then a space shooter, a mini golf "
+    "game and a to do list app.",
     "Six apps for phones and tablets, built in MIT App Inventor, a free tool that runs in your browser. You design "
     "each screen by dragging buttons and labels onto a phone, make it work by snapping blocks together, and test "
-    "it on a real phone with the free Companion app.",
+    "it on a real phone with the free Companion app. Then three advanced projects build bigger apps with "
+    "pictures and sounds to download: a space shooter, a mini golf game and a to do list that saves your tasks.",
     "i-sparkle", "MIT App Inventor in a browser, and the free MIT AI2 Companion app on a phone",
     "https://ai2.appinventor.mit.edu",
     SETUP,
@@ -817,8 +819,12 @@ TRACK = Track(
 ## How the six projects build up
 
 Day 1 introduces the Designer, events and the Companion. Day 2 adds random numbers and if then else, day 3 event parameters and drawing, day 4 lists, global variables and procedures, day 5 sensors and refactoring, and day 6 animation and a timer in a game.
+
+## The advanced projects
+
+Star Patrol, Garden Golf and Task Planner are bigger apps, each two or three sessions long, for students who have finished the six or for a second half term, in any order. Each page links to the pictures and sounds its app needs, drawn for this site, in one zip file or one at a time: download them before the session if the network is slow, since uploading them is the first step. Star Patrol and Garden Golf are games with sprites and collisions; Task Planner is a to do list app with lists of lists and TinyDB, and suits students who prefer apps to games.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + apps_adv.ADVANCED,
     ["A computer with a web browser", "A Google account, or an App Inventor revisit code",
      "An Android phone or tablet, or an iPhone or iPad, with the free MIT AI2 Companion app",
      "The phone and the computer on the same WiFi"],

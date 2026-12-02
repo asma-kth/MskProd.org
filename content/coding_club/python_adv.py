@@ -1265,7 +1265,7 @@ ADV2 = Project(
              "Save a new file as `rocket_hop.py`. Every colour on a screen is a mix of red, green and blue light, "
              "each from 0 to 255: (255, 126, 95) is a sunset orange. `mix` works out a colour part of the way "
              "between two others: `t` is 0 for the first colour, 1 for the second and 0.5 for halfway.\n\n"
-             "Tk wants colours written like `#ff7e5f`: each number as two **hexadecimal** digits. The f-string "
+             "Tk wants colours written like `#ff7e5f`: each number as two **hexadecimal** digits. The f string "
              "`f\"#{red:02x}{green:02x}{blue:02x}\"` does exactly that, because `02x` means two hex digits.\n\n"
              "The sky is 42 bands, 10 pixels tall, each a little further from deep blue to orange. The ground is "
              "a polygon: `points` starts with the bottom left corner, the loop adds a bump every 40 pixels, each a "

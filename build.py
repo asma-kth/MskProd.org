@@ -686,6 +686,9 @@ def main():
 
     build_home()
     copy_static()
+    # the pictures and sounds students upload to App Inventor, drawn by code
+    from content.coding_club import aimedia
+    aimedia.write(os.path.join(DIST, "assets"))
     build_pwa()
     build_manifest()
     build_sitemap()

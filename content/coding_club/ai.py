@@ -16,6 +16,8 @@ import copy
 import html
 import random
 
+from . import aimedia
+from .ai_ref import REF
 from .draw import esc, ring, figure, u
 
 # App Inventor's own colours for each kind of block.
@@ -38,13 +40,14 @@ PALETTE = [
     ("Drawing and Animation", ["Ball", "Canvas", "ImageSprite"]),
     ("Maps", []), ("Sensors", ["AccelerometerSensor", "BarcodeScanner", "Barometer", "Clock", "GyroscopeSensor",
                                "LightSensor", "LocationSensor", "OrientationSensor", "Pedometer", "ProximitySensor"]),
-    ("Social", []), ("Storage", []), ("Connectivity", []), ("LEGO® MINDSTORMS®", []), ("Experimental", []),
+    ("Social", []), ("Storage", ["CloudDB", "DataFile", "File", "Spreadsheet", "TinyDB", "TinyWebDB"]),
+    ("Connectivity", []), ("LEGO® MINDSTORMS®", []), ("Experimental", []),
     ("Extension", []),
 ]
 CATEGORY = {item: cat for cat, items in PALETTE for item in items}
 
 VISIBLE = {"Button", "Label", "TextBox", "PasswordTextBox", "Image", "Canvas", "Ball", "ImageSprite", "Slider",
-           "HorizontalArrangement", "VerticalArrangement", "CheckBox", "Switch", "ListView", "Spinner"}
+           "HorizontalArrangement", "VerticalArrangement", "CheckBox", "Switch", "ListView", "Spinner", "DatePicker"}
 
 # The properties the Properties panel lists for each kind, in its order.
 PROPS = {
@@ -74,6 +77,14 @@ PROPS = {
     "Image": ["AlternateText", "Clickable", "Height", "Width", "Picture", "RotationAngle", "ScalePictureToFit",
               "Visible"],
     "Notifier": ["BackgroundColor", "NotifierLength", "TextColor"],
+    "ImageSprite": ["Enabled", "Heading", "Height", "Width", "Interval", "OriginX", "OriginY", "Picture", "Rotates",
+                    "Speed", "Visible", "X", "Y", "Z"],
+    "ListView": ["BackgroundColor", "DividerColor", "ElementsFromString", "FontSize", "Height", "Width", "HintText",
+                 "SelectionColor", "ShowFilterBar", "TextColor", "Visible"],
+    "Spinner": ["ElementsFromString", "FontSize", "Height", "Width", "Prompt", "Selection", "TextColor", "Visible"],
+    "DatePicker": ["BackgroundColor", "Enabled", "FontBold", "FontItalic", "FontSize", "FontTypeface", "Height",
+                   "Width", "Image", "Shape", "ShowFeedback", "Text", "TextAlignment", "TextColor", "Visible"],
+    "TinyDB": ["Namespace"],
 }
 DEFAULTS = {
     "Button": {"Text": "Text for {name}", "FontSize": "14.0", "Width": "Automatic", "Height": "Automatic",
@@ -110,6 +121,19 @@ DEFAULTS = {
     "Image": {"AlternateText": "", "Clickable": False, "Width": "Automatic", "Height": "Automatic",
               "Picture": "None...", "RotationAngle": "0.0", "ScalePictureToFit": False, "Visible": True},
     "Notifier": {"BackgroundColor": "Dark Gray", "NotifierLength": "Long", "TextColor": "White"},
+    "ImageSprite": {"Enabled": True, "Heading": "0", "Height": "Automatic", "Width": "Automatic", "Interval": "100",
+                    "OriginX": "0.0", "OriginY": "0.0", "Picture": "None...", "Rotates": True, "Speed": "0.0",
+                    "Visible": True, "X": "0", "Y": "0", "Z": "1.0"},
+    "ListView": {"BackgroundColor": "Black", "DividerColor": "White", "ElementsFromString": "", "FontSize": "22.0",
+                 "Height": "Automatic", "Width": "Automatic", "HintText": "Search list...",
+                 "SelectionColor": "Light Gray", "ShowFilterBar": False, "TextColor": "White", "Visible": True},
+    "Spinner": {"ElementsFromString": "", "FontSize": "14.0", "Height": "Automatic", "Width": "Automatic",
+                "Prompt": "", "Selection": "", "TextColor": "Default", "Visible": True},
+    "DatePicker": {"Text": "Text for {name}", "FontSize": "14.0", "Width": "Automatic", "Height": "Automatic",
+                   "BackgroundColor": "Default", "TextColor": "Default", "Shape": "default", "Enabled": True,
+                   "Visible": True, "FontBold": False, "FontItalic": False, "ShowFeedback": True,
+                   "FontTypeface": "default", "TextAlignment": "center : 1", "Image": "None..."},
+    "TinyDB": {"Namespace": "TinyDB1"},
     "Screen": {"AboutScreen": "", "AccentColor": "Default", "AlignHorizontal": "Left : 1",
                "AlignVertical": "Top : 1", "BackgroundColor": "Default", "Icon": "None...",
                "PrimaryColor": "Default", "ScreenOrientation": "Unspecified", "Sizing": "Responsive",
@@ -152,13 +176,29 @@ class App(object):
         self.comps = []
         self.blocks = []
         self.changed = set()
+        # files uploaded in the Designer's Media panel, from aimedia's folder for this project
+        self.media = []
+        self.media_project = None
+
+    def upload(self, project, *names):
+        known = aimedia.files(project)
+        for n in names:
+            if n not in known:
+                raise SystemExit("%s: no media file %s for %s" % (self.name, n, project))
+            if n not in self.media:
+                self.media.append(n)
+        self.media_project = project
 
     # building the app
-    def add(self, name, kind, parent=None, **props):
+    def add(self, name, kind, parent=None, before=None, **props):
+        """A new component, at the end, or dragged in just above the one named before."""
         if any(c.name == name for c in self.comps):
             raise SystemExit("%s: two components called %s" % (self.name, name))
         c = Comp(name, kind, parent, **props)
-        self.comps.append(c)
+        if before:
+            self.comps.insert(self.comps.index(self.comp(before)), c)
+        else:
+            self.comps.append(c)
         return c
 
     def comp(self, name):
@@ -183,10 +223,14 @@ class App(object):
             if other.parent == old:
                 other.parent = new
 
-    def add_blocks(self, *blocks):
+    def add_blocks(self, *blocks, first=False):
+        """Blocks dragged onto the workspace: at the end, or first at the top, as a new global usually is."""
         for b in blocks:
             _check(b, self)
-        self.blocks.extend(blocks)
+        if first:
+            self.blocks[0:0] = list(blocks)
+        else:
+            self.blocks.extend(blocks)
         return list(blocks)
 
     def replace_block(self, old, new):
@@ -207,9 +251,12 @@ class App(object):
                    dict(drawer=drawer, flyout=flyout, pick=pick, new=list(new), hi=hi,
                         only=None if only is None else [self.blocks.index(b) for b in only]))
 
-    def phone(self, caption="", label="", state=None, tap=None, drawing=None, toast=None, speech=None):
+    def phone(self, caption="", label="", state=None, tap=None, drawing=None, toast=None, speech=None,
+              dialog=None):
+        """dialog: (title, message, [buttons]) for a Notifier's dialog over the app."""
         return Pic("phone", self.snapshot(), caption, label,
-                   dict(state=state or {}, tap=tap, drawing=drawing or [], toast=toast, speech=speech))
+                   dict(state=state or {}, tap=tap, drawing=drawing or [], toast=toast, speech=speech,
+                        dialog=dialog))
 
 
 class Pic(object):
@@ -259,10 +306,26 @@ def _size(value, full):
     return u(float(v))
 
 
+def _src(app, name):
+    """The address of an uploaded picture, or None when it is not one."""
+    if name in (None, "", "None...") or name not in app.media:
+        return None
+    return aimedia.url(app.media_project, name)
+
+
+def _px(value, natural):
+    """A sprite's Width or Height in pixels: Automatic is the picture's own size."""
+    if value in (None, "Automatic"):
+        return natural
+    return float(str(value).replace("px", ""))
+
+
 def _view(c, app, state, tap, drawing):
     p = dict(c.props)
     p.update(state.get(c.name, {}))
     hit = ' data-hi=""' if tap == c.name else ""
+    if p.get("Visible") is False:
+        return ""
     w = _size(p.get("Width"), True)
     h = _size(p.get("Height"), False)
     sz = ("width:%s;" % w if w else "") + ("height:%s;" % h if h else "")
@@ -276,7 +339,7 @@ def _view(c, app, state, tap, drawing):
         css += "text-align:%s;" % align
         return '<div class="aiv aiv-label%s" style="%s"%s>%s</div>' % (
             " has-margin" if p.get("HasMargins", True) else "", css, hit, esc(p.get("Text", "")))
-    if c.kind == "Button":
+    if c.kind in ("Button", "DatePicker"):
         bg = _colour(p.get("BackgroundColor"), "#E0E0E0")
         fg = _colour(p.get("TextColor"), "#000000")
         shape = {"rounded": " is-rounded", "rectangular": " is-rect", "oval": " is-oval"}.get(p.get("Shape"), "")
@@ -294,9 +357,36 @@ def _view(c, app, state, tap, drawing):
                         '<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % d[:4] for d in drawing)
         tall = "flex:1 1 auto;min-height:%s;" % u(120) if p.get("Height") == "Fill parent" else \
             "height:%s;flex:none;" % (h or u(300))
-        return ('<div class="aiv aiv-canvas" style="%s%sbackground:%s"%s><svg viewBox="0 0 300 300" '
+        src = _src(app, p.get("BackgroundImage"))
+        back = '<img class="aiv-bgimg" src="%s" alt="">' % src if src else ""
+        return ('<div class="aiv aiv-canvas" style="%s%sbackground:%s"%s>%s<svg viewBox="0 0 300 300" '
                 'preserveAspectRatio="xMinYMin slice" aria-hidden="true">%s</svg>%s</div>'
-                % (("width:%s;" % w) if w else "width:%s;" % u(160), tall, bg, hit, lines, kids))
+                % (("width:%s;" % w) if w else "width:%s;" % u(160), tall, bg, hit, back, lines, kids))
+    if c.kind == "ImageSprite":
+        src = _src(app, p.get("Picture"))
+        nat = aimedia.size(app.media_project, p.get("Picture")) if src else (32, 32)
+        box = "left:%s;top:%s;width:%s;height:%s" % (u(float(p.get("X", 0))), u(float(p.get("Y", 0))),
+                                                     u(_px(p.get("Width"), nat[0])), u(_px(p.get("Height"), nat[1])))
+        if not src:
+            return '<span class="aiv-sprite is-empty" style="%s"%s></span>' % (box, hit)
+        return '<img class="aiv-sprite" src="%s" alt="" style="%s"%s>' % (src, box, hit)
+    if c.kind == "ListView":
+        items = p.get("Elements")
+        if items is None:
+            items = [x.strip() for x in p.get("ElementsFromString", "").split(",") if x.strip()]
+        bg = _colour(p.get("BackgroundColor"), "#000000")
+        fg = _colour(p.get("TextColor"), "#FFFFFF")
+        line = _colour(p.get("DividerColor"), "#FFFFFF")
+        filt = ('<div class="aiv-filter"><span class="aiv-hint">%s</span></div>' % esc(p.get("HintText", ""))
+                if p.get("ShowFilterBar") else "")
+        rows = "".join('<div class="aiv-li" style="border-color:%s">%s</div>' % (line, esc(t)) for t in items)
+        tall = "flex:1 1 auto;min-height:%s;" % u(60) if p.get("Height") == "Fill parent" else sz
+        return ('<div class="aiv aiv-list" style="%s%sbackground:%s;color:%s;font-size:%s"%s>%s%s</div>'
+                % (("width:%s;" % w) if w else "", tall, bg, fg, u(float(p.get("FontSize", "22.0")) * 0.72),
+                   hit, filt, rows))
+    if c.kind == "Spinner":
+        return ('<div class="aiv aiv-spinner" style="%s%s"%s><span>%s</span><i></i></div>'
+                % (sz, fs, hit, esc(p.get("Selection", ""))))
     if c.kind == "Ball":
         r = float(p.get("Radius", "5"))
         return ('<span class="aiv-ball" style="left:%s;top:%s;width:%s;height:%s;background:%s"%s></span>'
@@ -340,12 +430,17 @@ def screen_html(app, state=None, tap=None, drawing=None, designer=False):
             % (primary, title, bg, align, valign, kids))
 
 
-def phone_html(app, state=None, tap=None, drawing=None, toast=None, speech=None):
+def phone_html(app, state=None, tap=None, drawing=None, toast=None, speech=None, dialog=None):
     extra = ""
     if toast:
         extra += '<div class="aip-toast">%s</div>' % esc(toast)
     if speech:
         extra += '<div class="aip-speech"><i></i>%s</div>' % esc(speech)
+    if dialog:
+        title, message, buttons = dialog
+        extra += ('<div class="aip-dim"></div><div class="aip-dialog"><b>%s</b><p>%s</p><div class="aip-dbtns">%s'
+                  '</div></div>' % (esc(title), esc(message), "".join(
+                      '<span%s>%s</span>' % (' data-hi=""' if tap == "dialog-" + b else "", esc(b)) for b in buttons)))
     return '<div class="aip-phone"><div class="aip-notch"></div>%s%s</div>' % (
         screen_html(app, state, tap, drawing), extra)
 
@@ -404,16 +499,22 @@ def designer_html(app, select=None, drag=None, props=(), hi=None, open_cat=None,
     arrow = ""
     if drag and not hi:
         arrow = '<span class="aid-arrow" aria-hidden="true"></span>'
+    media = ""
+    if app.media or hi == "upload":
+        media = ('<div class="aid-media"><div class="aid-h">Media</div><div class="aid-files">%s</div>'
+                 '<span class="aid-upload"%s>Upload File ...</span></div>'
+                 % ("".join('<span>%s</span>' % esc(n) for n in app.media), ring("upload", hi)))
     return ('<div class="ai-win%s">%s<div class="aid-grid"><div class="aid-pane aid-palette"%s><div class="aid-h">Palette</div>'
             '<div class="aid-search">Search Components...</div>%s</div><div class="aid-pane aid-viewer"%s><div class="aid-h">'
             'Viewer</div><div class="aid-viewopts"><span class="aid-check"></span>Display hidden components in Viewer</div>'
             '<div class="aid-phone"%s>%s</div>%s%s</div><div class="aid-pane aid-comps"%s><div class="aid-h">Components</div>'
-            '<div class="aid-tree">%s</div><div class="aid-btns"><span>Rename</span><span>Delete</span></div></div>'
+            '<div class="aid-tree">%s</div><div class="aid-btns"><span>Rename</span><span>Delete</span></div>%s</div>'
             '<div class="aid-pane aid-props"%s><div class="aid-h">Properties</div><div class="aid-pname">%s <small>(%s)</small>'
             '</div>%s</div></div></div>'
             % (" focus-" + focus if focus else "", _top(app, "designer", hi), ring("pane-palette", hi), "".join(pal),
                ring("pane-viewer", hi), ring("viewer", hi), screen_html(app, designer=True), nv, arrow,
-               ring("pane-comps", hi), "".join(tree), ring("pane-props", hi), esc(sel.name), sel.kind, "".join(rows)))
+               ring("pane-comps", hi), "".join(tree), media, ring("pane-props", hi), esc(sel.name), sel.kind,
+               "".join(rows)))
 
 
 def _top(app, mode, hi):
@@ -522,6 +623,105 @@ def colour(name):
     return {"t": "colour", "v": name}
 
 
+def comp(name):
+    """A component itself, the last block in its drawer."""
+    return {"t": "comp", "comp": name}
+
+
+def lcompare(a, op, b):
+    """Logic's = and \u2260, which compare anything, components too."""
+    return {"t": "lcompare", "a": a, "op": op, "b": b}
+
+
+def and_(a, b):
+    return {"t": "logic2", "op": "and", "a": a, "b": b}
+
+
+def or_(a, b):
+    return {"t": "logic2", "op": "or", "a": a, "b": b}
+
+
+def not_(a):
+    return {"t": "not", "a": a}
+
+
+def sub(a, b):
+    return {"t": "math", "op": "-", "a": a, "b": b}
+
+
+def mul(a, b):
+    return {"t": "math", "op": "\u00d7", "a": a, "b": b}
+
+
+def div(a, b):
+    return {"t": "math", "op": "/", "a": a, "b": b}
+
+
+def minmax(fn, a, b):
+    """Math's min or max of two numbers."""
+    return {"t": "minmax", "fn": fn, "a": a, "b": b}
+
+
+def rand_frac():
+    return {"t": "randfrac"}
+
+
+def round_(a):
+    return {"t": "round", "a": a}
+
+
+def is_empty(a):
+    return {"t": "isempty", "a": a}
+
+
+def trim(a):
+    return {"t": "trim", "a": a}
+
+
+def empty_list():
+    return {"t": "emptylist"}
+
+
+def add_items(lst, *items):
+    return {"t": "additems", "list": lst, "items": list(items)}
+
+
+def insert_item(lst, index, item):
+    return {"t": "insertitem", "list": lst, "index": index, "item": item}
+
+
+def remove_item(lst, index):
+    return {"t": "removeitem", "list": lst, "index": index}
+
+
+def is_list_empty(lst):
+    return {"t": "islistempty", "list": lst}
+
+
+def for_each(var, lst, *body):
+    return {"t": "foreach", "var": var, "list": lst, "body": list(body)}
+
+
+def while_(cond, *body):
+    return {"t": "while", "cond": cond, "body": list(body)}
+
+
+def local_(name, value, *body):
+    """initialize local name to value in: body, a stack of blocks that can use it."""
+    return {"t": "local", "name": name, "value": value, "body": list(body)}
+
+
+def setv(name, value):
+    """set a local variable or an event's parameter."""
+    return {"t": "setv", "name": name, "value": value}
+
+
+def ifs(*branches, else_=None):
+    """if, else if, ..., else: branches are (test, [blocks]) pairs."""
+    return {"t": "ifs", "branches": [(c, list(t)) for c, t in branches],
+            "else": list(else_) if else_ is not None else None}
+
+
 def proc(name, *body):
     return {"t": "proc", "name": name, "body": list(body)}
 
@@ -531,10 +731,31 @@ def callp(name):
 
 
 def _check(b, app):
-    """A block may only name components the app has."""
+    """A block may only name components the app has, and only events,
+    methods and properties App Inventor gives that kind of component, with
+    its own names for their parameters."""
     if isinstance(b, dict):
         if "comp" in b:
-            app.comp(b["comp"])
+            c = app.comp(b["comp"])
+            t = b["t"]
+            if t != "comp":
+                ref = REF.get(c.kind)
+                if ref is None:
+                    raise SystemExit("%s: no reference for %s" % (app.name, c.kind))
+                where = "%s: %s.%s" % (app.name, c.name, b.get("event") or b.get("method") or b.get("prop"))
+                if t == "event":
+                    want = ref["events"].get(b["event"])
+                    if want is None or list(b["params"]) != want:
+                        raise SystemExit("%s: App Inventor's event is %s(%s)" % (where, b["event"], want))
+                elif t in ("call", "callv"):
+                    want = ref["methods"].get(b["method"])
+                    if want is None or [k for k, v in b["args"]] != want:
+                        raise SystemExit("%s: App Inventor's method is %s(%s)" % (where, b["method"], want))
+                else:
+                    flags = ref["props"].get(b["prop"])
+                    if flags is None or "do" in flags.split() or \
+                            ("wo" if t == "get" else "ro") in flags.split():
+                        raise SystemExit("%s: App Inventor has no block to %s it" % (where, t))
         for v in b.values():
             _check(v, app)
     elif isinstance(b, (list, tuple)):
@@ -583,6 +804,38 @@ def _block(b, new=False):
                 % (glow, _dd(b["comp"]), esc(b["method"]), args))
     if t == "callp":
         return '<div class="aib aib-s c-procedures%s">call <b>%s</b></div>' % (glow, esc(b["name"]))
+    if t == "ifs":
+        out = '<div class="aib aib-c c-control%s">' % glow
+        for i, (cond, then) in enumerate(b["branches"]):
+            out += ('<div class="aib-head">%s %s</div><div class="aib-do"><span class="aib-lab">then</span><div '
+                    'class="aib-stack">%s</div></div>' % ("if" if i == 0 else "else if", _sock(cond), _stack(then)))
+        if b["else"] is not None:
+            out += ('<div class="aib-do"><span class="aib-lab">else</span><div class="aib-stack">%s</div></div>'
+                    % _stack(b["else"]))
+        return out + '<div class="aib-foot"></div></div>'
+    if t == "foreach":
+        return ('<div class="aib aib-c c-control%s"><div class="aib-head">for each <b class="aib-name">%s</b> in list %s'
+                '</div><div class="aib-do"><span class="aib-lab">do</span><div class="aib-stack">%s</div></div>'
+                '<div class="aib-foot"></div></div>' % (glow, esc(b["var"]), _sock(b["list"]), _stack(b["body"])))
+    if t == "while":
+        return ('<div class="aib aib-c c-control%s"><div class="aib-head">while test %s</div><div class="aib-do">'
+                '<span class="aib-lab">do</span><div class="aib-stack">%s</div></div><div class="aib-foot"></div></div>'
+                % (glow, _sock(b["cond"]), _stack(b["body"])))
+    if t == "local":
+        return ('<div class="aib aib-c c-variables%s"><div class="aib-head">initialize local <b class="aib-name">%s</b> to '
+                '%s</div><div class="aib-do"><span class="aib-lab">in</span><div class="aib-stack">%s</div></div>'
+                '<div class="aib-foot"></div></div>' % (glow, esc(b["name"]), _sock(b["value"]), _stack(b["body"])))
+    if t == "additems":
+        return ('<div class="aib aib-s c-lists%s">add items to list <span class="aib-arg"><em>list</em>%s</span>%s</div>'
+                % (glow, _sock(b["list"]), "".join('<span class="aib-arg"><em>item</em>%s</span>' % _sock(i)
+                                                    for i in b["items"])))
+    if t == "insertitem":
+        return ('<div class="aib aib-s c-lists%s">insert list item <span class="aib-arg"><em>list</em>%s</span><span '
+                'class="aib-arg"><em>index</em>%s</span><span class="aib-arg"><em>item</em>%s</span></div>'
+                % (glow, _sock(b["list"]), _sock(b["index"]), _sock(b["item"])))
+    if t == "removeitem":
+        return ('<div class="aib aib-s c-lists%s">remove list item <span class="aib-arg"><em>list</em>%s</span><span '
+                'class="aib-arg"><em>index</em>%s</span></div>' % (glow, _sock(b["list"]), _sock(b["index"])))
     if t == "if":
         out = ('<div class="aib aib-c c-control%s"><div class="aib-head">if %s</div><div class="aib-do"><span '
                'class="aib-lab">then</span><div class="aib-stack">%s</div></div>'
@@ -629,6 +882,28 @@ def _block(b, new=False):
     if t == "colour":
         return '<span class="aib aib-v c-colors"><i class="aib-swatch" style="background:%s"></i></span>' % (
             _colour(b["v"], "#000000"))
+    if t == "comp":
+        return '<span class="aib aib-v c-getter">%s</span>' % esc(b["comp"])
+    if t == "lcompare":
+        return '<span class="aib aib-v c-logic">%s %s %s</span>' % (_sock(b["a"]), _dd(b["op"]), _sock(b["b"]))
+    if t == "logic2":
+        return '<span class="aib aib-v c-logic">%s %s %s</span>' % (_sock(b["a"]), _dd(b["op"]), _sock(b["b"]))
+    if t == "not":
+        return '<span class="aib aib-v c-logic">not %s</span>' % _sock(b["a"])
+    if t == "minmax":
+        return '<span class="aib aib-v c-math">%s %s %s</span>' % (_dd(b["fn"]), _sock(b["a"]), _sock(b["b"]))
+    if t == "randfrac":
+        return '<span class="aib aib-v c-math">random fraction</span>'
+    if t == "round":
+        return '<span class="aib aib-v c-math">%s %s</span>' % (_dd("round"), _sock(b["a"]))
+    if t == "isempty":
+        return '<span class="aib aib-v c-text">is empty %s</span>' % _sock(b["a"])
+    if t == "trim":
+        return '<span class="aib aib-v c-text">trim %s</span>' % _sock(b["a"])
+    if t == "emptylist":
+        return '<span class="aib aib-v c-lists">create empty list</span>'
+    if t == "islistempty":
+        return '<span class="aib aib-v c-lists">is list empty? list %s</span>' % _sock(b["list"])
     if t == "callv":
         args = "".join('<span class="aib-arg"><em>%s</em>%s</span>' % (esc(k), _sock(v)) for k, v in b["args"])
         return '<span class="aib aib-v c-method aib-tall">call %s<b>.%s</b>%s</span>' % (
