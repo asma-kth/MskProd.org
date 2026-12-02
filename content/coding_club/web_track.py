@@ -1,6 +1,6 @@
 """Coding Club, web track: six projects in HTML, CSS and JavaScript, built in
 the site's Web Studio (or in Notepad and a browser)."""
-from . import Step, Challenge, Project, Track, Studio, Html, draw
+from . import Step, Challenge, Project, Track, Studio, Html, draw, web_adv
 
 # ---------------------------------------------------------------- setting up
 
@@ -1390,11 +1390,12 @@ This is state: a few numbers that describe the pet, changed by time and by event
 
 TRACK = Track(
     "web", "Web development", "Web",
-    "Build web pages in HTML, style them with CSS and bring them to life with JavaScript: a page about you, a "
-    "fan site, a compliment machine, a game and a virtual pet.",
+    "Build web pages in HTML, style them with CSS and bring them to life with JavaScript, from a page about you "
+    "to a virtual pet, then three advanced apps: a drum machine, a photo filter app and a typing test.",
     "Six projects in the three languages of the web: HTML for content, CSS for style and JavaScript to make "
     "things happen. Everything runs in the site's own Web Studio, so there is nothing to install, and every page "
-    "you make can be downloaded and opened in any browser.",
+    "you make can be downloaded and opened in any browser. Then three advanced projects build real apps, with "
+    "sound made from code, photos changed pixel by pixel, and a typing test that charts your speed.",
     "i-web", "The Web Studio on this site, or Notepad and a browser", "/coding-club/web-studio/",
     SETUP,
     """
@@ -1407,7 +1408,11 @@ TRACK = Track(
 ## How the six projects build up
 
 Days 1 and 2 are HTML then CSS, on the same page. Day 3 is layout. Days 4 to 6 add JavaScript: events, then timers, then state. Every day starts from its own starter in the Studio, so a student who missed a session can still join in.
+
+## The advanced projects
+
+Beat Lab, Filter Studio and Speed Typer are bigger apps, each about three sessions long, for students who have finished the six or for a second half term, in any order. Beat Lab builds a page from code and makes sound with the Web Audio API, so headphones help. Filter Studio works with the pixels of a picture and with files. Speed Typer works with the keyboard, timing and a chart, and needs a real keyboard.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6],
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + web_adv.ADVANCED,
     ["Any computer with a web browser", "The Web Studio on this site, or Notepad", "No account needed"],
     "web", "#A63F1B")

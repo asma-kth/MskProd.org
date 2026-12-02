@@ -283,7 +283,8 @@ def result_pic(project, thumb=False):
         pic = project.result
         if thumb and isinstance(pic, Browser):
             # a card shows the same game, as a still picture after two seconds
-            pic = Browser(pic.caption, pic.label, files=pic.files, height=320, address=pic.address, thumb=True)
+            pic = Browser(pic.caption, pic.label, files=pic.files, height=320, address=pic.address, thumb=True,
+                          scripts=pic.scripts)
         return render_pic(pic, project.steps[-1], project)
     for step in reversed(project.steps):
         if step.pic is None and step.pics is None:

@@ -220,10 +220,13 @@ def picture_grid(show, where_):
 class Browser(Pic):
     """The page as it is after the step, live, in a browser window."""
 
-    def __init__(self, caption="", label="", files=None, height=380, address=None, thumb=False, fit=None):
+    def __init__(self, caption="", label="", files=None, height=380, address=None, thumb=False, fit=None,
+                 scripts=False):
         self.caption, self.label, self.files, self.height, self.address = caption, label, files, height, address
         self.thumb = thumb
         self.fit = fit
+        # a page whose picture needs its script even as a thumbnail, because the script builds it
+        self.scripts = scripts
 
     def html(self, step, project):
         files = self.files or step.files
@@ -231,7 +234,7 @@ class Browser(Pic):
         game = bool(project is not None and getattr(project.track, "games", False))
         pause = ("thumb" if self.thumb else "step") if game else None
         inner = draw.browser(web.srcdoc(files, pause), self.address or "%s/index.html" % project.slug, self.height,
-                             title, self.thumb, scripts=game, fit=None if self.thumb else self.fit)
+                             title, self.thumb, scripts=game or self.scripts, fit=None if self.thumb else self.fit)
         return draw.figure("browser", inner, self.caption, self.label, None, live=not self.thumb)
 
 
