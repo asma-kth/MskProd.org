@@ -55,7 +55,9 @@ class PTopic:
         return []
 
 
-LEVELS = {"warm": "Warm up", "core": "Practice", "challenge": "Challenge"}
+LEVELS = {"warm": "Warm up", "core": "Practice", "challenge": "Challenge", "stretch": "Stretch"}
+RANK = {level: k for k, level in enumerate(LEVELS)}   # the order exercises are shown in
+PER_TOPIC = 20
 
 # The topics, in order. They are loaded on first use, so a single topic's
 # module can be imported, and checked, on its own.

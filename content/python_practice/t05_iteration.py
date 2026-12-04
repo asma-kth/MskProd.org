@@ -295,6 +295,377 @@ print(binary)
        explain="This is the method the exam calls repeated division by 2. 0 needs its own case, because the loop never runs for it."),
 ]
 
+LOOPS = 'count("For") + count("While") >= 1'
+
+EXERCISES += [
+    Ex("A triangle of stars", "core",
+       """Write a program that asks for a number of rows and prints a triangle of stars, one star on the first row, two on the second, and so on.
+
+```
+Rows: 4
+*
+**
+***
+****
+```""",
+       '''rows = int(input("Rows: "))
+''',
+       '''rows = int(input("Rows: "))
+for n in range(1, rows + 1):
+    print("*" * n)
+''',
+       [("4 rows", 'lines(run(["4"])) == ["*", "**", "***", "****"]'),
+        ("1 row is a single star", 'lines(run(["1"])) == ["*"]'),
+        ("7 rows end with 7 stars", 'lines(run(["7"]))[-1] == "*******" and len(lines(run(["7"]))) == 7'),
+        ("Uses a loop", LOOPS)],
+       hints=["`range(1, rows + 1)` counts 1, 2, ... up to rows.",
+              "`\"*\" * n` is a row of n stars."],
+       wrong=['''rows = int(input("Rows: "))
+for n in range(rows):
+    print("*" * n)
+'''],
+       explain="`range(rows)` starts at 0, so the first row would be empty and the last one short. Off by one errors in ranges are the most common loop bug of all."),
+
+    Ex("Average until minus one", "core",
+       """Write a program that keeps asking for numbers until the user types -1, then prints how many numbers were typed and their mean, rounded to 1 decimal place. The -1 is not one of the numbers. If -1 is the first thing typed, print `No numbers`.
+
+```
+Number: 5
+Number: 7
+Number: 9
+Number: -1
+3 numbers
+Mean 7.0
+```""",
+       '''number = int(input("Number: "))
+''',
+       '''total = 0
+count = 0
+number = int(input("Number: "))
+while number != -1:
+    total += number
+    count += 1
+    number = int(input("Number: "))
+if count == 0:
+    print("No numbers")
+else:
+    print(count, "numbers")
+    print("Mean", round(total / count, 1))
+''',
+       [("5, 7 and 9 have a mean of 7", 'nums(run(["5", "7", "9", "-1"])) == [3, 7]'),
+        ("10 and 15 have a mean of 12.5", 'nums(run(["10", "15", "-1"])) == [2, 12.5]'),
+        ("Stopping straight away prints No numbers", 'lines(run(["-1"]))[-1] == "No numbers"'),
+        ("A single 0 counts as a number", 'nums(run(["0", "-1"])) == [1, 0]')],
+       hints=["Ask once before the loop, then again at the end of each pass: `while number != -1:`.",
+              "Keep a running total and a count, and divide only after the loop. Check the count first, so you never divide by 0."],
+       wrong=['''total = 0
+count = 0
+number = 0
+while number != -1:
+    number = int(input("Number: "))
+    total += number
+    count += 1
+print(count, "numbers")
+print("Mean", round(total / count, 1))
+'''],
+       explain="The -1 is a rogue value, a sentinel that ends the input. Reading before the loop and at the end of the loop is what stops the -1 being added in."),
+
+    Ex("Reverse the digits", "core",
+       """Write a program that asks for a positive whole number and prints its digits in reverse order, as a number: 1234 gives 4321 and 1200 gives 21. Use a `while` loop with `//` and `%`, not strings or slicing.
+
+```
+Number: 1234
+4321
+```""",
+       '''n = int(input("Number: "))
+''',
+       '''n = int(input("Number: "))
+reverse = 0
+while n > 0:
+    reverse = reverse * 10 + n % 10
+    n = n // 10
+print(reverse)
+''',
+       [("1234 reverses to 4321", 'nums(run(["1234"]))[-1] == 4321'),
+        ("1200 reverses to 21", 'nums(run(["1200"]))[-1] == 21'),
+        ("A single digit stays the same", 'nums(run(["7"]))[-1] == 7'),
+        ("Uses a loop and arithmetic, not strings", 'count("While") >= 1 and not uses(r"\\bstr\\s*\\(", r"\\[")')],
+       hints=["`n % 10` is the last digit and `n // 10` removes it.",
+              "Build the answer up: multiply it by 10 to make room, then add the digit."],
+       wrong=['''n = int(input("Number: "))
+reverse = 0
+while n > 0:
+    reverse = reverse + n % 10
+    n = n // 10
+print(reverse)
+'''],
+       explain="Without multiplying by 10 the loop just adds the digits up. Shifting the answer one place left each time is the same idea as reading a number digit by digit."),
+
+    Ex("All the factors", "core",
+       """Write a program that asks for a positive whole number and prints all its factors in order, separated by spaces, then how many there are on the next line.
+
+```
+Number: 12
+1 2 3 4 6 12
+6
+```""",
+       '''n = int(input("Number: "))
+''',
+       '''n = int(input("Number: "))
+factors = []
+for d in range(1, n + 1):
+    if n % d == 0:
+        factors.append(d)
+print(" ".join(str(f) for f in factors))
+print(len(factors))
+''',
+       [("12 has factors 1 2 3 4 6 12, which is 6 of them", 'lines(run(["12"])) == ["1 2 3 4 6 12", "6"]'),
+        ("A prime has two factors", 'lines(run(["13"])) == ["1 13", "2"]'),
+        ("1 has one factor", 'lines(run(["1"])) == ["1", "1"]'),
+        ("A square number has an odd number of factors: 36 has 9", 'lines(run(["36"]))[-1] == "9"')],
+       hints=["d is a factor of n when `n % d == 0`.",
+              "Try every d from 1 to n, including n itself."],
+       wrong=['''n = int(input("Number: "))
+factors = []
+for d in range(1, n):
+    if n % d == 0:
+        factors.append(d)
+print(" ".join(str(f) for f in factors))
+print(len(factors))
+'''],
+       explain="Every number is a factor of itself, so the range must go up to n inclusive. Square numbers have an odd number of factors because their square root pairs with itself."),
+
+    Ex("Highest common factor", "core",
+       """Euclid's algorithm finds the highest common factor of two numbers: while the second number is not 0, replace the pair (a, b) with (b, the remainder of a divided by b). The first number is then the answer. Write a program that asks for two whole numbers and prints their highest common factor, without `math.gcd`.
+
+```
+a: 48
+b: 18
+6
+```""",
+       '''a = int(input("a: "))
+b = int(input("b: "))
+''',
+       '''a = int(input("a: "))
+b = int(input("b: "))
+while b != 0:
+    a, b = b, a % b
+print(a)
+''',
+       [("48 and 18 have HCF 6", 'nums(run(["48", "18"]))[-1] == 6'),
+        ("17 and 5 have HCF 1", 'nums(run(["17", "5"]))[-1] == 1'),
+        ("100 and 75 have HCF 25, either way round", 'nums(run(["100", "75"]))[-1] == 25 and nums(run(["75", "100"]))[-1] == 25'),
+        ("7 and 0 have HCF 7", 'nums(run(["7", "0"]))[-1] == 7'),
+        ("Uses a loop, not math.gcd", 'count("While") + count("For") >= 1 and not uses(r"\\bgcd\\b")')],
+       hints=["`a, b = b, a % b` does both replacements at once.",
+              "Loop `while b != 0:`, then print `a`."],
+       wrong=['''a = int(input("a: "))
+b = int(input("b: "))
+while b != 0:
+    a = b
+    b = a % b
+print(a)
+'''],
+       explain="Updating a first means `a % b` uses the new a, which is just b, so the remainder is always 0. Euclid described this algorithm over 2000 years ago, and it is still one of the fastest."),
+
+    Ex("Prime factors", "stretch",
+       """Write a program that asks for a whole number of at least 2 and prints its prime factors from smallest to largest, separated by spaces: 360 gives 2 2 2 3 3 5. Divide out each factor as many times as it goes, and stop trying factors once the factor squared is bigger than what is left. It must handle 999983, which is prime, quickly.
+
+```
+Number: 360
+2 2 2 3 3 5
+```""",
+       '''n = int(input("Number: "))
+''',
+       '''n = int(input("Number: "))
+factors = []
+d = 2
+while d * d <= n:
+    while n % d == 0:
+        factors.append(d)
+        n = n // d
+    d += 1
+if n > 1:
+    factors.append(n)
+print(" ".join(str(f) for f in factors))
+''',
+       [("360 is 2 2 2 3 3 5", 'lines(run(["360"]))[-1] == "2 2 2 3 3 5"'),
+        ("A prime is its own only factor: 97", 'lines(run(["97"]))[-1] == "97"'),
+        ("1024 is ten 2s", 'lines(run(["1024"]))[-1] == "2 2 2 2 2 2 2 2 2 2"'),
+        ("A big factor left at the end: 2 times 999983", 'lines(run(["1999966"]))[-1] == "2 999983"'),
+        ("Handles the prime 999983 quickly", 'lines(run(["999983"]))[-1] == "999983"')],
+       hints=["Keep dividing by d while it goes: `while n % d == 0:`. Then try the next d.",
+              "Loop `while d * d <= n:`. Anything bigger than 1 left at the end is itself a prime factor."],
+       wrong=['''n = int(input("Number: "))
+factors = []
+d = 2
+while d * d <= n:
+    if n % d == 0:
+        factors.append(d)
+        n = n // d
+    d += 1
+if n > 1:
+    factors.append(n)
+print(" ".join(str(f) for f in factors))
+'''],
+       explain="Dividing each factor out only once misses repeated factors, so 360 loses two of its 2s. Stopping at the square root is why the loop is fast: a number with no factor up to its square root is prime."),
+
+    Ex("Pascal's triangle", "stretch",
+       """In Pascal's triangle each row starts and ends with 1, and every other number is the sum of the two numbers above it. Write a program that asks for a number of rows and prints them, with the numbers on each row separated by spaces.
+
+```
+Rows: 5
+1
+1 1
+1 2 1
+1 3 3 1
+1 4 6 4 1
+```""",
+       '''rows = int(input("Rows: "))
+''',
+       '''rows = int(input("Rows: "))
+row = [1]
+for r in range(rows):
+    print(" ".join(str(n) for n in row))
+    nxt = [1]
+    for i in range(len(row) - 1):
+        nxt.append(row[i] + row[i + 1])
+    nxt.append(1)
+    row = nxt
+''',
+       [("5 rows", 'lines(run(["5"])) == ["1", "1 1", "1 2 1", "1 3 3 1", "1 4 6 4 1"]'),
+        ("1 row is just 1", 'lines(run(["1"])) == ["1"]'),
+        ("The 10th row is 1 9 36 84 126 126 84 36 9 1", 'lines(run(["10"]))[-1] == "1 9 36 84 126 126 84 36 9 1"'),
+        ("Uses a loop", LOOPS)],
+       hints=["Keep the current row in a list. Print it, then build the next row from it.",
+              "The next row is 1, then each pair of neighbours added, then 1: `row[i] + row[i + 1]`."],
+       wrong=['''rows = int(input("Rows: "))
+row = [1]
+for r in range(rows):
+    print(" ".join(str(n) for n in row))
+    nxt = [1]
+    for i in range(len(row) - 1):
+        nxt.append(row[i] + row[i + 1])
+    row = nxt
+'''],
+       explain="Each row is built from the one before, so only one row needs storing at a time. Row n holds the number of ways of choosing items from n, which is why the triangle turns up in probability."),
+
+    Ex("Run length encoding", "stretch",
+       """Run length encoding compresses text by writing each run of the same character as the character and the length of the run: aaabccdddd becomes a3b1c2d4. Write a program that asks for some text and prints it encoded.
+
+```
+Text: aaabccdddd
+a3b1c2d4
+```""",
+       '''text = input("Text: ")
+''',
+       '''text = input("Text: ")
+encoded = ""
+i = 0
+while i < len(text):
+    char = text[i]
+    run = 0
+    while i < len(text) and text[i] == char:
+        run += 1
+        i += 1
+    encoded += char + str(run)
+print(encoded)
+''',
+       [("aaabccdddd becomes a3b1c2d4", 'lines(run(["aaabccdddd"]))[-1] == "a3b1c2d4"'),
+        ("abc becomes a1b1c1", 'lines(run(["abc"]))[-1] == "a1b1c1"'),
+        ("Twelve zs become z12", 'lines(run(["zzzzzzzzzzzz"]))[-1] == "z12"'),
+        ("Runs of the same letter apart are counted separately: aabaa becomes a2b1a2", 'lines(run(["aabaa"]))[-1] == "a2b1a2"')],
+       hints=["Walk along the text. At each new character, count how far its run goes with an inner loop.",
+              "Lengths over 9 must stay whole: z12, not z1z2."],
+       wrong=['''text = input("Text: ")
+encoded = ""
+for char in text:
+    if char not in encoded:
+        encoded += char + str(text.count(char))
+print(encoded)
+'''],
+       explain="Counting every copy of a letter in the whole text joins separate runs together, so aabaa would come out as a4b1. Run length encoding is used in fax machines and simple image formats where long runs are common."),
+
+    Ex("Perfect numbers", "stretch",
+       """A perfect number equals the sum of its factors other than itself: 6 = 1 + 2 + 3. Write a program that asks for a limit of up to 500 and prints every perfect number up to and including it, separated by spaces, or `None` if there are none.
+
+```
+Limit: 30
+6 28
+```""",
+       '''limit = int(input("Limit: "))
+''',
+       '''limit = int(input("Limit: "))
+perfect = []
+for n in range(2, limit + 1):
+    total = 0
+    for d in range(1, n // 2 + 1):
+        if n % d == 0:
+            total += d
+    if total == n:
+        perfect.append(n)
+if perfect:
+    print(" ".join(str(n) for n in perfect))
+else:
+    print("None")
+''',
+       [("Up to 30: 6 28", 'lines(run(["30"]))[-1] == "6 28"'),
+        ("Up to 500: 6 28 496", 'lines(run(["500"]))[-1] == "6 28 496"'),
+        ("The limit itself counts: up to 28 includes 28", 'lines(run(["28"]))[-1] == "6 28"'),
+        ("Up to 5 there are none", 'lines(run(["5"]))[-1] == "None"')],
+       hints=["For each number, add up its factors from 1 to half of it: no factor other than itself is bigger than that.",
+              "A loop inside a loop: the outer one goes through the numbers, the inner one through their possible factors."],
+       wrong=['''limit = int(input("Limit: "))
+perfect = []
+for n in range(2, limit):
+    total = 0
+    for d in range(1, n // 2 + 1):
+        if n % d == 0:
+            total += d
+    if total == n:
+        perfect.append(n)
+if perfect:
+    print(" ".join(str(n) for n in perfect))
+else:
+    print("None")
+'''],
+       explain="Only 51 perfect numbers are known, and the fifth is 33,550,336. Whether an odd perfect number exists is one of the oldest unsolved problems in mathematics."),
+
+    Ex("Square roots by hand", "stretch",
+       """Newton's method finds a square root by improving a guess: start with half the number, then keep replacing the guess with the mean of the guess and the number divided by the guess. Stop when the guess changes by less than 0.000001. Write a program that asks for a positive number and prints its square root rounded to 5 decimal places, without `math.sqrt` or `**`.
+
+```
+Number: 2
+1.41421
+```""",
+       '''n = float(input("Number: "))
+guess = n / 2
+''',
+       '''n = float(input("Number: "))
+guess = n / 2
+while True:
+    better = (guess + n / guess) / 2
+    if abs(better - guess) < 0.000001:
+        break
+    guess = better
+print(round(better, 5))
+''',
+       [("The square root of 2 is 1.41421", 'nums(run(["2"]))[-1] == 1.41421'),
+        ("The square root of 10 is 3.16228", 'nums(run(["10"]))[-1] == 3.16228'),
+        ("144 and 1 give 12 and 1", 'nums(run(["144"]))[-1] == 12 and nums(run(["1"]))[-1] == 1'),
+        ("Works for numbers below 1: 0.25 gives 0.5", 'nums(run(["0.25"]))[-1] == 0.5'),
+        ("No sqrt and no powers", 'not uses(r"\\bsqrt\\b", r"\\*\\*", r"\\bpow\\s*\\(") and count("While") + count("For") >= 1')],
+       hints=["The improved guess is `(guess + n / guess) / 2`.",
+              "Loop until `abs(better - guess) < 0.000001`, then round the last guess."],
+       wrong=['''n = float(input("Number: "))
+guess = n / 2
+for step in range(3):
+    guess = (guess + n / guess) / 2
+print(round(guess, 5))
+'''],
+       explain="A fixed number of steps is enough for small numbers but not for big ones. Newton's method roughly doubles the number of correct digits each step, so it needs very few."),
+]
+
 TOPIC = PTopic(
     slug="iteration",
     title="Iteration: for and while",

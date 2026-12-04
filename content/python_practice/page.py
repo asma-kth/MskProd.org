@@ -1,5 +1,9 @@
 """The practice section's pages: a hub listing every topic, and one page for
-each topic with its ten exercises, each marked by running the student's code."""
+each topic with its twenty exercises, each marked by running the student's code.
+
+An exercise's id comes from its place in its topic's list, which only ever grows
+at the end, so saved code and progress stay with the right exercise. The page
+shows the exercises by level, so the five stretch exercises always come last."""
 import json
 import os
 import re
@@ -8,7 +12,7 @@ from mskbuild import markup, papercheck, render
 from mskbuild.models import EQ, CodeTask, Check
 from mskbuild.render import layout, crumbs, crumbs_ld, ico, esc, write, SITE_URL
 
-from . import LEVELS, BASE, load
+from . import LEVELS, RANK, PER_TOPIC, BASE, load
 
 
 class _Where:
@@ -27,15 +31,18 @@ def question(topic, n, ex):
 
 
 def validate():
-    """Every topic has ten exercises, and every exercise is sound."""
+    """Every topic has twenty exercises, the last five of them stretch exercises, and every exercise is sound."""
     problems = []
     slugs = set()
     for topic in load():
         if topic.slug in slugs:
             problems.append("practice: two topics called %s" % topic.slug)
         slugs.add(topic.slug)
-        if len(topic.exercises) != 10:
-            problems.append("practice %s: %d exercises, not 10" % (topic.slug, len(topic.exercises)))
+        if len(topic.exercises) != PER_TOPIC:
+            problems.append("practice %s: %d exercises, not %d" % (topic.slug, len(topic.exercises), PER_TOPIC))
+        levels = [e.level for e in topic.exercises]
+        if levels[10:] != ["core"] * 5 + ["stretch"] * 5 or "stretch" in levels[:10]:
+            problems.append("practice %s: the ten added exercises must be five practice then five stretch" % topic.slug)
         titles = [e.title for e in topic.exercises]
         if len(set(titles)) != len(titles):
             problems.append("practice %s: two exercises have the same title" % topic.slug)
@@ -70,11 +77,17 @@ def _hints(ex, qid):
         for k, h in enumerate(ex.hints))
 
 
-def exercise_html(topic, n, ex):
-    """One exercise: the code question, with its hints above the code box."""
+def order(topic):
+    """The exercises' places in the list, in the order the page shows them."""
+    return sorted(range(len(topic.exercises)), key=lambda i: (RANK[topic.exercises[i].level], i))
+
+
+def exercise_html(topic, n, idx, ex):
+    """One exercise, shown as number n: the code question, with its hints above the code box.
+    idx, its place in the topic's list, names it for saved code and progress."""
     pid = "pp-" + topic.slug
     q = question(topic, n, ex)
-    html = render._examq_html(q, n - 1, pid)
+    html = render._examq_html(q, idx, pid)
     # Practice words, not exam words: tests, not marks, and no examiner override.
     html = html.replace("%s Mark my answer" % ico("i-check"), "%s Check my code" % ico("i-check"), 1)
     html = html.replace('<span class="marks">%d %s</span>' % (q.marks, "mark" if q.marks == 1 else "marks"),
@@ -83,7 +96,7 @@ def exercise_html(topic, n, ex):
     html = html.replace("A program that scores full marks", "A model answer", 1)
     html = re.sub(r'<div class="self-mark">.*?</div>', "", html, count=1, flags=re.S)
     html = html.replace('<div class="xq-code"', _hints(ex, pid) + '<div class="xq-code"', 1)
-    qid = "%s-e%d" % (pid, n - 1)
+    qid = "%s-e%d" % (pid, idx)
     return ('<section class="px-ex" id="ex-%d" aria-labelledby="%s-h" data-px-ex="%s">'
             '<div class="px-ex-head"><span class="px-num" aria-hidden="true">%d</span>'
             '<h2 id="%s-h"><span class="sr-only">Exercise %d: </span>%s</h2>'
@@ -94,7 +107,8 @@ def exercise_html(topic, n, ex):
 def topic_page(i, topic):
     path = BASE + topic.slug + "/"
     trail = [("Home", "/"), ("Python", "/python/"), ("Practice", BASE), (topic.title, None)]
-    exercises = "".join(exercise_html(topic, n, ex) for n, ex in enumerate(topic.exercises, 1))
+    shown = [(i, topic.exercises[i]) for i in order(topic)]
+    exercises = "".join(exercise_html(topic, n, i, ex) for n, (i, ex) in enumerate(shown, 1))
     revise = ""
     if topic.revise:
         revise = ('<p class="px-revise">%s <span>Revise: %s</span></p>'
@@ -107,7 +121,7 @@ def topic_page(i, topic):
         ('<a class="px-next" href="%s%s/"><span>Next topic</span><b>%s</b></a>'
          % (BASE, next_t.slug, esc(next_t.title))) if next_t else '<a class="px-next" href="%s"><span>Back to</span><b>All practice topics</b></a>' % BASE)
     jump = "".join('<li><a href="#ex-%d"><span class="px-jn">%d</span>%s<i class="is-%s" aria-hidden="true"></i></a></li>'
-                   % (n, n, esc(ex.title), ex.level) for n, ex in enumerate(topic.exercises, 1))
+                   % (n, n, esc(ex.title), ex.level) for n, (i, ex) in enumerate(shown, 1))
 
     body = """<div class="wrap">%s</div>
 <div class="wrap px-wrap" data-practice="%s" data-px-total="%d">
@@ -142,8 +156,9 @@ def topic_page(i, topic):
         "teaches": topic.skills,
     }]
     return path, layout(title="%s: Python Practice" % topic.title,
-                        description="Ten Python exercises and challenges on %s, from warm ups to A Level challenges, "
-                                    "each checked in your browser, with hints and model answers." % topic.title.lower(),
+                        description="%d Python exercises on %s, from warm ups to stretch challenges, "
+                                    "each checked in your browser, with hints and model answers."
+                                    % (len(topic.exercises), topic.title.lower()),
                         path=path, body=body, active="/python/", jsonld=ld,
                         extra_head='<link rel="stylesheet" href="/assets/css/practice.css">',
                         scripts=["/assets/js/pyrun.js", "/assets/js/quiz.js", "/assets/js/practice.js"])
@@ -165,7 +180,7 @@ def hub_page():
 <div class="wrap px-wrap" data-practice-hub>
   <header class="px-header">
     <h1>Python Practice</h1>
-    <p class="px-lead">Ten exercises per topic, checked in your browser.</p>
+    <p class="px-lead">Twenty exercises per topic, checked in your browser.</p>
   </header>
   <div class="px-cards">%s</div>
 </div>""" % (crumbs(trail), "".join(cards))
@@ -198,5 +213,5 @@ def build(register, add_search):
         path, html = topic_page(i, t)
         write(path, html)
         register(path, 0.7, "monthly")
-        add_search("%s: Python practice" % t.title, path, "10 exercises and challenges, checked in your browser",
+        add_search("%s: Python practice" % t.title, path, "%d exercises, checked in your browser" % len(t.exercises),
                    (t.title + " " + t.short + " python practice exercises " + " ".join(e.title for e in t.exercises)).lower())

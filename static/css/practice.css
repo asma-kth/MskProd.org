@@ -21,6 +21,7 @@
 .px-jump a i.is-warm { background: #3B7A2C; }
 .px-jump a i.is-core { background: var(--teal-deep); }
 .px-jump a i.is-challenge { background: #A4422B; }
+.px-jump a i.is-stretch { background: #5B3A9E; }
 .px-jn { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; font-size: .82rem; }
 .px-jump a.is-solved .px-jn { background: var(--ok); color: #fff; }
 .px-h { font-size: var(--step-1); margin: 0 0 .4rem; }
@@ -36,6 +37,7 @@
 .px-level.is-warm { background: #3B7A2C; }
 .px-level.is-core { background: var(--teal-deep); }
 .px-level.is-challenge { background: #A4422B; }
+.px-level.is-stretch { background: #5B3A9E; }
 
 .px-ex { margin-top: var(--sp-5); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: var(--sp-4); box-shadow: var(--shadow-1); scroll-margin-top: 90px; }
 .px-ex.is-solved { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok-bg), var(--shadow-1); }

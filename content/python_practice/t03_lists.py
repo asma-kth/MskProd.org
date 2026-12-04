@@ -275,6 +275,302 @@ print(numbers[-k:] + numbers[:-k])
        explain="The wrong version breaks when k is 0 or a multiple of the length, because `numbers[-0:]` is the whole list. Working out the split point as `len(numbers) - k` avoids the problem."),
 ]
 
+NO_BRANCH = 'count("If") + count("IfExp") + count("For") + count("While") == 0'
+
+EXERCISES += [
+    Ex("The canteen queue", "core",
+       """Write a program that asks for the names in a queue, separated by spaces, then the name of someone who joins the back. The person at the front is then served. Print who was served, the queue that is left, and how many are waiting.
+
+```
+Queue: Ali Bea Cy
+Joins: Dev
+Ali is served
+Bea Cy Dev
+3 waiting
+```""",
+       '''queue = input("Queue: ").split()
+''',
+       '''queue = input("Queue: ").split()
+queue.append(input("Joins: "))
+served = queue.pop(0)
+print(served, "is served")
+print(" ".join(queue))
+print(len(queue), "waiting")
+''',
+       [("Ali is served, leaving Bea Cy Dev", 'lines(run(["Ali Bea Cy", "Dev"])) == ["Ali is served", "Bea Cy Dev", "3 waiting"]'),
+        ("A queue of one: Zed is served, leaving Amy", 'lines(run(["Zed", "Amy"])) == ["Zed is served", "Amy", "1 waiting"]'),
+        ("Uses append and pop", 'uses(r"\\.append\\s*\\(") and uses(r"\\.pop\\s*\\(")')],
+       hints=["`.append(name)` adds to the back and `.pop(0)` removes and returns the front.",
+              "`\" \".join(queue)` turns the list back into one line of names."],
+       wrong=['''queue = input("Queue: ").split()
+queue.append(input("Joins: "))
+served = queue.pop()
+print(served, "is served")
+print(" ".join(queue))
+print(len(queue), "waiting")
+'''],
+       explain="`.pop()` with no position takes from the end, so the person who has only just joined would be served first."),
+
+    Ex("Is it sorted?", "core",
+       """Write a program that asks for some numbers and prints `True` or `False` for whether they are in ascending order, then `True` or `False` for whether they are in descending order. Equal neighbours are allowed in both.
+
+```
+Numbers: 1 2 2 5
+True
+False
+```""",
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+''',
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+print(numbers == sorted(numbers))
+print(numbers == sorted(numbers, reverse=True))
+''',
+       [("1 2 2 5 is ascending, not descending", 'lines(run(["1 2 2 5"])) == ["True", "False"]'),
+        ("9 4 1 is descending, not ascending", 'lines(run(["9 4 1"])) == ["False", "True"]'),
+        ("3 1 2 is neither", 'lines(run(["3 1 2"])) == ["False", "False"]'),
+        ("A single number is both", 'lines(run(["7"])) == ["True", "True"]')],
+       hints=["`sorted(numbers)` gives a sorted copy and leaves `numbers` alone.",
+              "`sorted(numbers, reverse=True)` sorts from biggest to smallest."],
+       wrong=['''numbers = [int(x) for x in input("Numbers: ").split()]
+numbers.sort()
+print(numbers == sorted(numbers))
+print(numbers == sorted(numbers, reverse=True))
+'''],
+       explain="`.sort()` changes the list itself, so comparing it with a sorted copy afterwards is always True. `sorted()` makes a new list and keeps the original for comparing."),
+
+    Ex("Count and position", "core",
+       """Write a program that asks for some words, then a word that is always among them. Print how many times it appears, the position of its first appearance and the position of its last, counting from 0. Do not use loops.
+
+```
+Words: the cat sat on the mat the end
+Find: the
+3
+0
+6
+```""",
+       '''words = input("Words: ").split()
+find = input("Find: ")
+''',
+       '''words = input("Words: ").split()
+find = input("Find: ")
+print(words.count(find))
+print(words.index(find))
+print(len(words) - 1 - words[::-1].index(find))
+''',
+       [("the appears 3 times, first at 0 and last at 6", 'nums(run(["the cat sat on the mat the end", "the"])) == [3, 0, 6]'),
+        ("A word that appears once has the same first and last position", 'nums(run(["a b c d", "c"])) == [1, 2, 2]'),
+        ("Works when the word is last", 'nums(run(["x y x", "x"])) == [2, 0, 2]'),
+        ("No loops", 'count("For") + count("While") == 0')],
+       hints=["`.count()` and `.index()` do the first two jobs.",
+              "For the last position, search the reversed list, `words[::-1]`, and turn its position round: `len(words) - 1 - position`."],
+       wrong=['''words = input("Words: ").split()
+find = input("Find: ")
+print(words.count(find))
+print(words.index(find))
+print(words[::-1].index(find))
+'''],
+       explain="A position found in the reversed list counts from the other end, so it has to be converted back before it means anything in the original list."),
+
+    Ex("Every other item", "core",
+       """Write a program that asks for some words and prints three lines: the words in even positions (0, 2, 4 and so on), the words in odd positions, then all the words in reverse order, each line with the words separated by spaces.
+
+```
+Words: a b c d e
+a c e
+b d
+e d c b a
+```""",
+       '''words = input("Words: ").split()
+''',
+       '''words = input("Words: ").split()
+print(" ".join(words[::2]))
+print(" ".join(words[1::2]))
+print(" ".join(words[::-1]))
+''',
+       [("a b c d e splits into a c e and b d", 'lines(run(["a b c d e"])) == ["a c e", "b d", "e d c b a"]'),
+        ("An even number of words", 'lines(run(["red green blue pink"])) == ["red blue", "green pink", "pink blue green red"]'),
+        ("No loops", 'count("For") + count("While") == 0')],
+       hints=["A slice can have a step: `words[::2]` takes every second item from the start.",
+              "`words[1::2]` starts from position 1, and a step of `-1` goes backwards."],
+       wrong=['''words = input("Words: ").split()
+print(" ".join(words[::2]))
+print(" ".join(words[2::2]))
+print(" ".join(words[::-1]))
+'''],
+       explain="The odd positions start at 1, not 2. A slice's three parts are start, stop and step, and any of them can be left out."),
+
+    Ex("Swap the ends", "core",
+       """Write a program that asks for some numbers, swaps the first and last, and prints the list separated by spaces. A list of one number stays as it is.
+
+```
+Numbers: 1 2 3 4
+4 2 3 1
+```""",
+       '''numbers = input("Numbers: ").split()
+''',
+       '''numbers = input("Numbers: ").split()
+numbers[0], numbers[-1] = numbers[-1], numbers[0]
+print(" ".join(numbers))
+''',
+       [("1 2 3 4 becomes 4 2 3 1", 'lines(run(["1 2 3 4"]))[-1] == "4 2 3 1"'),
+        ("Two numbers swap", 'lines(run(["8 9"]))[-1] == "9 8"'),
+        ("One number stays the same", 'lines(run(["5"]))[-1] == "5"')],
+       hints=["`a, b = b, a` swaps two variables in one line.",
+              "The same works with list positions: `numbers[0], numbers[-1] = numbers[-1], numbers[0]`."],
+       wrong=['''numbers = input("Numbers: ").split()
+numbers[0] = numbers[-1]
+numbers[-1] = numbers[0]
+print(" ".join(numbers))
+'''],
+       explain="Doing it in two lines copies the last value over the first, then copies it straight back, losing the first value. Python works out the whole right hand side before assigning anything."),
+
+    Ex("The median", "stretch",
+       """The median is the middle value once the numbers are sorted. With an even count there are two middle values, and the median is their mean. Write a program that asks for some numbers and prints the median, without `if`: one formula works for both odd and even counts.
+
+```
+Numbers: 4 1 3 2
+2.5
+```""",
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+''',
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+ordered = sorted(numbers)
+n = len(ordered)
+print((ordered[(n - 1) // 2] + ordered[n // 2]) / 2)
+''',
+       [("The median of 4 1 3 2 is 2.5", 'nums(run(["4 1 3 2"]))[-1] == 2.5'),
+        ("The median of 3 1 2 is 2", 'nums(run(["3 1 2"]))[-1] == 2'),
+        ("The median of 10 2 38 23 38 23 21 is 23", 'nums(run(["10 2 38 23 38 23 21"]))[-1] == 23'),
+        ("A single number is its own median", 'nums(run(["7"]))[-1] == 7'),
+        ("No if", 'count("If") + count("IfExp") == 0')],
+       hints=["For an odd count, `(n - 1) // 2` and `n // 2` are the same position.",
+              "For an even count they are the two middle positions. Add the two values and halve."],
+       wrong=['''numbers = [int(x) for x in input("Numbers: ").split()]
+ordered = sorted(numbers)
+print(ordered[len(ordered) // 2])
+'''],
+       explain="Taking just `n // 2` picks the upper of the two middle values. The median is often better than the mean because one huge value cannot drag it."),
+
+    Ex("The missing number", "stretch",
+       """The whole numbers from 1 to n have been written in some order, but one is missing. Write a program that asks for the numbers that are left and prints the missing one. Do not use `if`, loops or sorting: there is a formula for 1 + 2 + ... + n.
+
+```
+Numbers: 3 1 4
+2
+```""",
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+''',
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+n = len(numbers) + 1
+print(n * (n + 1) // 2 - sum(numbers))
+''',
+       [("3 1 4 is missing 2", 'nums(run(["3 1 4"]))[-1] == 2'),
+        ("1 2 3 4 5 6 8 is missing 7", 'nums(run(["1 2 3 4 5 6 8"]))[-1] == 7'),
+        ("2 3 4 5 is missing 1, and 2 is missing 1", 'nums(run(["2 3 4 5"]))[-1] == 1 and nums(run(["2"]))[-1] == 1'),
+        ("1 is missing 2", 'nums(run(["1"]))[-1] == 2'),
+        ("No if, loops or sorting", 'not uses(r"\\bsorted\\s*\\(", r"\\.sort\\s*\\(") and ' + NO_BRANCH)],
+       hints=["With one number missing, n is one more than the length of the list.",
+              "1 + 2 + ... + n is `n * (n + 1) // 2`. The missing number is that total minus the total of the list."],
+       wrong=['''numbers = [int(x) for x in input("Numbers: ").split()]
+n = len(numbers)
+print(n * (n + 1) // 2 - sum(numbers))
+'''],
+       explain="The formula is said to have been found by Gauss as a schoolboy: pair 1 with n, 2 with n minus 1, and so on. One pass to add up the list is all the work needed."),
+
+    Ex("Rotate a grid", "stretch",
+       """Write a program that asks for 9 numbers, row by row, as a 3 by 3 grid, then prints the grid turned 90 degrees clockwise, one row per line with the numbers separated by spaces. Do not use loops.
+
+```
+Numbers: 1 2 3 4 5 6 7 8 9
+7 4 1
+8 5 2
+9 6 3
+```""",
+       '''numbers = input("Numbers: ").split()
+grid = [numbers[0:3], numbers[3:6], numbers[6:9]]
+''',
+       '''numbers = input("Numbers: ").split()
+grid = [numbers[0:3], numbers[3:6], numbers[6:9]]
+turned = [[grid[2][0], grid[1][0], grid[0][0]],
+          [grid[2][1], grid[1][1], grid[0][1]],
+          [grid[2][2], grid[1][2], grid[0][2]]]
+print(" ".join(turned[0]))
+print(" ".join(turned[1]))
+print(" ".join(turned[2]))
+''',
+       [("1 to 9 turns into 7 4 1 / 8 5 2 / 9 6 3", 'lines(run(["1 2 3 4 5 6 7 8 9"])) == ["7 4 1", "8 5 2", "9 6 3"]'),
+        ("Letters turn the same way", 'lines(run(["a b c d e f g h i"])) == ["g d a", "h e b", "i f c"]'),
+        ("No loops", 'count("For") + count("While") == 0')],
+       hints=["The new first row is the old first column, read from the bottom up.",
+              "So the new `turned[r][c]` is the old `grid[2 - c][r]`."],
+       wrong=['''numbers = input("Numbers: ").split()
+grid = [numbers[0:3], numbers[3:6], numbers[6:9]]
+print(" ".join([grid[0][0], grid[1][0], grid[2][0]]))
+print(" ".join([grid[0][1], grid[1][1], grid[2][1]]))
+print(" ".join([grid[0][2], grid[1][2], grid[2][2]]))
+'''],
+       explain="Reading each column top to bottom swaps rows and columns, which is a transpose, a reflection rather than a turn. Image editors rotate photos this way, pixel by pixel."),
+
+    Ex("Multiply two matrices", "stretch",
+       """Write a program that asks for 8 numbers: a 2 by 2 matrix A, row by row, then a 2 by 2 matrix B. Print A times B as two rows of two numbers. Each entry is a row of A times a column of B: the top left is A[0][0] × B[0][0] + A[0][1] × B[1][0]. Do not use loops.
+
+```
+Numbers: 1 2 3 4 5 6 7 8
+19 22
+43 50
+```""",
+       '''n = [int(x) for x in input("Numbers: ").split()]
+a = [[n[0], n[1]], [n[2], n[3]]]
+b = [[n[4], n[5]], [n[6], n[7]]]
+''',
+       '''n = [int(x) for x in input("Numbers: ").split()]
+a = [[n[0], n[1]], [n[2], n[3]]]
+b = [[n[4], n[5]], [n[6], n[7]]]
+c = [[a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]],
+     [a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]]]
+print(c[0][0], c[0][1])
+print(c[1][0], c[1][1])
+''',
+       [("1 2 3 4 times 5 6 7 8 is 19 22 / 43 50", 'nums(run(["1 2 3 4 5 6 7 8"])) == [19, 22, 43, 50]'),
+        ("Times the identity matrix changes nothing", 'nums(run(["2 7 1 8 1 0 0 1"])) == [2, 7, 1, 8]'),
+        ("The order matters: 5 6 7 8 times 1 2 3 4 is 23 34 / 31 46", 'nums(run(["5 6 7 8 1 2 3 4"])) == [23, 34, 31, 46]'),
+        ("No loops", 'count("For") + count("While") == 0')],
+       hints=["Entry `c[i][j]` is row i of A times column j of B: `a[i][0] * b[0][j] + a[i][1] * b[1][j]`.",
+              "Write out all four entries, keeping i and j straight."],
+       wrong=['''n = [int(x) for x in input("Numbers: ").split()]
+a = [[n[0], n[1]], [n[2], n[3]]]
+b = [[n[4], n[5]], [n[6], n[7]]]
+print(a[0][0] * b[0][0], a[0][1] * b[0][1])
+print(a[1][0] * b[1][0], a[1][1] * b[1][1])
+'''],
+       explain="Multiplying matching entries is not matrix multiplication. Real matrix multiplication combines rows with columns, which is why A times B and B times A usually differ."),
+
+    Ex("The runner up", "stretch",
+       """Write a program that asks for some numbers, always with at least two different values, and prints the second highest different value: for 5 9 9 3 that is 5, not 9. Do not use `if`, loops or sets. Sort, then use `.count()` to skip every copy of the highest value.
+
+```
+Numbers: 5 9 9 3
+5
+```""",
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+''',
+       '''numbers = [int(x) for x in input("Numbers: ").split()]
+ordered = sorted(numbers)
+copies = ordered.count(ordered[-1])
+print(ordered[-1 - copies])
+''',
+       [("5 9 9 3 gives 5", 'nums(run(["5 9 9 3"]))[-1] == 5'),
+        ("7 7 7 2 7 gives 2", 'nums(run(["7 7 7 2 7"]))[-1] == 2'),
+        ("4 8 6 gives 6, and 1 2 gives 1", 'nums(run(["4 8 6"]))[-1] == 6 and nums(run(["1 2"]))[-1] == 1'),
+        ("No if, loops or sets", 'not uses(r"\\bset\\s*\\(", r"\\{") and ' + NO_BRANCH)],
+       hints=["After sorting, the highest value and all its copies are at the end.",
+              "If the highest value appears c times, the runner up is at position `-1 - c`."],
+       wrong=['''numbers = [int(x) for x in input("Numbers: ").split()]
+print(sorted(numbers)[-2])
+'''],
+       explain="`sorted(numbers)[-2]` is wrong whenever the highest value is repeated, which is exactly the case that is easy to forget when testing."),
+]
+
 TOPIC = PTopic(
     slug="lists-and-arrays",
     title="Lists and Arrays",

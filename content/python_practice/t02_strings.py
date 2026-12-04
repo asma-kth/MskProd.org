@@ -239,6 +239,282 @@ print(f"{item:<12}{price:>8.2f}")
        explain="Format specifiers line text up in columns, which is how receipts, tables and reports are printed."),
 ]
 
+NO_BRANCH = 'count("If") + count("IfExp") + count("For") + count("While") == 0'
+
+EXERCISES += [
+    Ex("Mask a card number", "core",
+       """Receipts hide all but the last 4 digits of a card number. Write a program that asks for a card number and prints it with every digit except the last 4 replaced by a star. Card numbers can be different lengths.
+
+```
+Card: 4929123456785678
+************5678
+```""",
+       '''card = input("Card: ")
+''',
+       '''card = input("Card: ")
+print("*" * (len(card) - 4) + card[-4:])
+''',
+       [("16 digits: 12 stars, then 5678", 'lines(run(["4929123456785678"]))[-1] == "************5678"'),
+        ("15 digits: 11 stars, then the last 4", 'lines(run(["371449635398431"]))[-1] == "***********8431"'),
+        ("Exactly 4 digits: nothing is hidden", 'lines(run(["1234"]))[-1] == "1234"'),
+        ("No if and no loops", NO_BRANCH)],
+       hints=["`card[-4:]` is the last 4 characters.",
+              "`\"*\" * n` makes a string of n stars. How many digits are hidden?"],
+       wrong=['''card = input("Card: ")
+print("************" + card[-4:])
+'''],
+       explain="Working the number of stars out from `len()` means the same line works for any length of card."),
+
+    Ex("Reformat a date", "core",
+       """Some systems store dates as 8 digits, year then month then day, such as 20240315. Write a program that asks for a date in that form and prints it as day/month/year.
+
+```
+Date: 20240315
+15/03/2024
+```""",
+       '''date = input("Date: ")
+''',
+       '''date = input("Date: ")
+print(date[6:] + "/" + date[4:6] + "/" + date[:4])
+''',
+       [("20240315 becomes 15/03/2024", 'lines(run(["20240315"]))[-1] == "15/03/2024"'),
+        ("19991231 becomes 31/12/1999", 'lines(run(["19991231"]))[-1] == "31/12/1999"'),
+        ("20000101 keeps its zeros: 01/01/2000", 'lines(run(["20000101"]))[-1] == "01/01/2000"')],
+       hints=["The year is the first 4 characters, `date[:4]`.",
+              "The month is characters 4 and 5, `date[4:6]`, and the day is the rest."],
+       wrong=['''date = input("Date: ")
+print(date[6:] + "/" + date[4:5] + "/" + date[:4])
+'''],
+       explain="A slice stops before its end position, so `date[4:6]` is two characters. Storing dates year first means they sort into date order as plain text."),
+
+    Ex("File name and extension", "core",
+       """A file's extension is everything after its last dot. Write a program that asks for a file name and prints the name before the last dot on one line and the extension on the next.
+
+```
+File: holiday.photo.jpeg
+holiday.photo
+jpeg
+```""",
+       '''file = input("File: ")
+''',
+       '''file = input("File: ")
+dot = file.rfind(".")
+print(file[:dot])
+print(file[dot + 1:])
+''',
+       [("notes.txt splits into notes and txt", 'lines(run(["notes.txt"])) == ["notes", "txt"]'),
+        ("holiday.photo.jpeg uses the last dot", 'lines(run(["holiday.photo.jpeg"])) == ["holiday.photo", "jpeg"]'),
+        ("archive.tar.gz splits into archive.tar and gz", 'lines(run(["archive.tar.gz"])) == ["archive.tar", "gz"]')],
+       hints=["`.find()` searches from the start, `.rfind()` from the end.",
+              "Slice up to the dot, then from one character after it."],
+       wrong=['''file = input("File: ")
+dot = file.find(".")
+print(file[:dot])
+print(file[dot + 1:])
+'''],
+       explain="`.find()` would split at the first dot and give `photo.jpeg` as the extension. Operating systems use the last dot to decide which app opens a file."),
+
+    Ex("Colours in hex", "core",
+       """Web pages write colours as a # and three pairs of hexadecimal digits for red, green and blue, such as #FFA500 for orange. Write a program that asks for the red, green and blue amounts, each from 0 to 255, and prints the colour code in capitals.
+
+```
+Red: 255
+Green: 165
+Blue: 0
+#FFA500
+```""",
+       '''red = int(input("Red: "))
+green = int(input("Green: "))
+blue = int(input("Blue: "))
+''',
+       '''red = int(input("Red: "))
+green = int(input("Green: "))
+blue = int(input("Blue: "))
+print(f"#{red:02X}{green:02X}{blue:02X}")
+''',
+       [("255, 165, 0 is #FFA500", 'lines(run(["255", "165", "0"]))[-1] == "#FFA500"'),
+        ("18, 52, 86 is #123456", 'lines(run(["18", "52", "86"]))[-1] == "#123456"'),
+        ("Small amounts keep two digits: 1, 2, 3 is #010203, and black is #000000", 'lines(run(["1", "2", "3"]))[-1] == "#010203" and lines(run(["0", "0", "0"]))[-1] == "#000000"')],
+       hints=["In an f string, `{n:X}` shows n in hexadecimal with capital letters.",
+              "`{n:02X}` pads it to 2 digits with a leading zero."],
+       wrong=['''red = int(input("Red: "))
+green = int(input("Green: "))
+blue = int(input("Blue: "))
+print(f"#{red:X}{green:X}{blue:X}")
+'''],
+       explain="Without the padding, 1, 2, 3 would come out as #123, which a browser reads as a quite different colour."),
+
+    Ex("Binary text", "core",
+       """Write a program that asks for a binary number, prints its value in denary, then prints the same number as 8 bits with leading zeros.
+
+```
+Binary: 101101
+45
+00101101
+```""",
+       '''bits = input("Binary: ")
+''',
+       '''bits = input("Binary: ")
+n = int(bits, 2)
+print(n)
+print(f"{n:08b}")
+''',
+       [("101101 is 45, or 00101101 as 8 bits", 'lines(run(["101101"])) == ["45", "00101101"]'),
+        ("11111111 is 255", 'lines(run(["11111111"])) == ["255", "11111111"]'),
+        ("1000000 is 64, or 01000000", 'lines(run(["1000000"])) == ["64", "01000000"]'),
+        ("0 is 0, or 00000000", 'lines(run(["0"])) == ["0", "00000000"]')],
+       hints=["`int(text, 2)` reads text as a base 2 number.",
+              "`f\"{n:08b}\"` writes n in binary, padded with zeros to 8 digits."],
+       wrong=['''bits = input("Binary: ")
+print(int(bits))
+print(bits)
+'''],
+       explain="`int()` reads in base 10 unless told otherwise, so `int(\"101101\")` is one hundred and one thousand, one hundred and one."),
+
+    Ex("Rotate a word", "stretch",
+       """Write a program that asks for a word and a whole number k, and prints the word rotated k places to the left: the first k letters move to the end. k can be bigger than the word, or negative, which rotates to the right. Do not use `if` or loops.
+
+```
+Word: python
+k: 2
+thonpy
+```""",
+       '''word = input("Word: ")
+k = int(input("k: "))
+''',
+       '''word = input("Word: ")
+k = int(input("k: "))
+k = k % len(word)
+print(word[k:] + word[:k])
+''',
+       [("python rotated by 2 is thonpy", 'lines(run(["python", "2"]))[-1] == "thonpy"'),
+        ("Rotating by 8 is the same as by 2", 'lines(run(["python", "8"]))[-1] == "thonpy"'),
+        ("`-1` rotates right: npytho", 'lines(run(["python", "-1"]))[-1] == "npytho"'),
+        ("A whole turn changes nothing: abc rotated by 3 is abc", 'lines(run(["abc", "3"]))[-1] == "abc"'),
+        ("No if and no loops", NO_BRANCH)],
+       hints=["`word[k:] + word[:k]` moves the first k letters to the end.",
+              "`k % len(word)` turns any k, even a negative one, into a number from 0 to len(word) minus 1."],
+       wrong=['''word = input("Word: ")
+k = int(input("k: "))
+print(word[k:] + word[:k])
+'''],
+       explain="Without `%`, a k of 8 slices past the end and prints python unchanged. Python's `%` always gives an answer with the same sign as the divisor, so `-1 % 6` is 5."),
+
+    Ex("Three names to initials", "stretch",
+       """Write a program that asks for a full name of exactly three names, separated by single spaces, in any mix of capitals, and prints the first two as initials and the last name with a capital first letter. Do not use `split()`, `if` or loops: find the spaces instead.
+
+```
+Name: ada byron lovelace
+A. B. Lovelace
+```""",
+       '''name = input("Name: ")
+''',
+       '''name = input("Name: ")
+first_space = name.find(" ")
+last_space = name.rfind(" ")
+first = name[:first_space]
+middle = name[first_space + 1:last_space]
+last = name[last_space + 1:]
+print(f"{first[0].upper()}. {middle[0].upper()}. {last.capitalize()}")
+''',
+       [("ada byron lovelace becomes A. B. Lovelace", 'lines(run(["ada byron lovelace"]))[-1] == "A. B. Lovelace"'),
+        ("ALAN mathison TURING becomes A. M. Turing", 'lines(run(["ALAN mathison TURING"]))[-1] == "A. M. Turing"'),
+        ("Single letters work: x y z becomes X. Y. Z", 'lines(run(["x y z"]))[-1] == "X. Y. Z"'),
+        ("Finds the spaces itself", 'not uses(r"\\.split\\s*\\(") and ' + NO_BRANCH)],
+       hints=["`.find(\" \")` is the first space and `.rfind(\" \")` the last one. The middle name is between them.",
+              "`.capitalize()` gives a capital first letter and makes the rest small."],
+       wrong=['''name = input("Name: ")
+first_space = name.find(" ")
+last_space = name.rfind(" ")
+print(f"{name[0].upper()}. {name[first_space + 1].upper()}. {name[last_space + 1:]}")
+'''],
+       explain="Slicing between two positions you have found is the same idea `split()` uses inside. `.title()` would also capitalise, but it gets names like McDonald wrong."),
+
+    Ex("Text in brackets", "stretch",
+       """A sentence contains one pair of round brackets, always with a space before the opening bracket. Write a program that prints the text inside the brackets, then the sentence with the brackets, their contents and the space before them taken out.
+
+```
+Sentence: The CPU (central processing unit) runs programs
+central processing unit
+The CPU runs programs
+```""",
+       '''sentence = input("Sentence: ")
+''',
+       '''sentence = input("Sentence: ")
+start = sentence.find("(")
+end = sentence.find(")")
+print(sentence[start + 1:end])
+print(sentence[:start - 1] + sentence[end + 1:])
+''',
+       [("Pulls out central processing unit", 'lines(run(["The CPU (central processing unit) runs programs"])) == ["central processing unit", "The CPU runs programs"]'),
+        ("Works with short brackets", 'lines(run(["Use RAM (memory) wisely"])) == ["memory", "Use RAM wisely"]'),
+        ("Works when the brackets end the sentence", 'lines(run(["Python (a language)"])) == ["a language", "Python"]'),
+        ("No if and no loops", NO_BRANCH)],
+       hints=["Find the positions of `(` and `)`. The text inside starts one after the first.",
+              "Keep everything before the space, `sentence[:start - 1]`, and everything after the closing bracket."],
+       wrong=['''sentence = input("Sentence: ")
+start = sentence.find("(")
+end = sentence.find(")")
+print(sentence[start:end + 1])
+print(sentence[:start] + sentence[end + 1:])
+'''],
+       explain="Off by one errors are the classic slicing bug: each end of a slice needs checking against a real example."),
+
+    Ex("Postcode pattern", "stretch",
+       """Postcodes in one town have the pattern of two letters, two digits, a space, a digit and two letters, such as AB12 3CD, in capitals or not. Write a program that asks for a postcode and prints `True` if it fits the pattern exactly and `False` if not. Do not use `if`.
+
+```
+Postcode: AB12 3CD
+True
+```""",
+       '''code = input("Postcode: ")
+''',
+       '''code = input("Postcode: ")
+ok = (len(code) == 8 and code[:2].isalpha() and code[2:4].isdigit()
+      and code[4] == " " and code[5].isdigit() and code[6:].isalpha())
+print(ok)
+''',
+       [("AB12 3CD and ab12 3cd fit", 'lines(run(["AB12 3CD"]))[-1] == "True" and lines(run(["ab12 3cd"]))[-1] == "True"'),
+        ("A digit in a letter place does not fit: A112 3CD", 'lines(run(["A112 3CD"]))[-1] == "False"'),
+        ("Too short or no space does not fit", 'lines(run(["AB12 3C"]))[-1] == "False" and lines(run(["AB123CDE"]))[-1] == "False"'),
+        ("An extra space does not fit", 'lines(run(["AB12  3C"]))[-1] == "False"'),
+        ("No if", 'count("If") + count("IfExp") == 0')],
+       hints=["`.isalpha()` and `.isdigit()` say whether a slice is all letters or all digits.",
+              "Check the length first: `and` stops at the first False, so a short postcode is never sliced past its end."],
+       wrong=['''code = input("Postcode: ")
+print(code[:2].isalpha() and code[2:4].isdigit() and code[5].isdigit() and code[6:].isalpha())
+'''],
+       explain="Every part of the pattern needs its own test, including the length and the space. This kind of check is called a format check, a form of validation."),
+
+    Ex("Palindromic sentences", "stretch",
+       """A sentence is a palindrome if its letters read the same both ways, ignoring capitals, spaces and the punctuation marks , . ! ? and '. Write a program that asks for a sentence and prints `True` or `False`. Do not use `if` or loops.
+
+```
+Sentence: Never odd or even.
+True
+```""",
+       '''text = input("Sentence: ")
+''',
+       '''text = input("Sentence: ").lower()
+text = text.replace(" ", "").replace(",", "").replace(".", "")
+text = text.replace("!", "").replace("?", "").replace("'", "")
+print(text == text[::-1])
+''',
+       [("Never odd or even. is a palindrome", 'lines(run(["Never odd or even."]))[-1] == "True"'),
+        ("Was it a car or a cat I saw? is a palindrome", 'lines(run(["Was it a car or a cat I saw?"]))[-1] == "True"'),
+        ("Madam, I'm Adam. is a palindrome", 'lines(run(["Madam, I\'m Adam."]))[-1] == "True"'),
+        ("Hello, world! is not", 'lines(run(["Hello, world!"]))[-1] == "False"'),
+        ("No if and no loops", NO_BRANCH)],
+       hints=["`.replace(\",\", \"\")` removes every comma. Replacements can be chained one after another.",
+              "Make everything small with `.lower()` first, then compare the text with `text[::-1]`."],
+       wrong=['''text = input("Sentence: ")
+text = text.replace(" ", "").replace(",", "").replace(".", "")
+text = text.replace("!", "").replace("?", "").replace("'", "")
+print(text == text[::-1])
+'''],
+       explain="Cleaning the data first, then doing a simple comparison, is a pattern you will use again and again."),
+]
+
 TOPIC = PTopic(
     slug="string-manipulation",
     title="String Manipulation",

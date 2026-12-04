@@ -326,6 +326,438 @@ else:
        explain="Storing the discriminant avoids working it out three times, and comparing it with 0 picks between the three cases."),
 ]
 
+EXERCISES += [
+    Ex("Postage", "core",
+       """Write a program that asks for the weight of a parcel in grams and prints the cost of posting it:
+
+- up to 100 g: £0.85
+- up to 250 g: £1.55
+- up to 750 g: £2.70
+- up to 2000 g: £3.40
+- heavier: `Too heavy`
+
+Print prices with a pound sign and 2 decimal places.
+
+```
+Weight: 300
+£2.70
+```""",
+       '''weight = int(input("Weight: "))
+''',
+       '''weight = int(input("Weight: "))
+if weight <= 100:
+    print("£0.85")
+elif weight <= 250:
+    print("£1.55")
+elif weight <= 750:
+    print("£2.70")
+elif weight <= 2000:
+    print("£3.40")
+else:
+    print("Too heavy")
+''',
+       [("300 g costs £2.70", 'lines(run(["300"]))[-1] == "£2.70"'),
+        ("Exactly 100 g costs £0.85, and 101 g costs £1.55", 'lines(run(["100"]))[-1] == "£0.85" and lines(run(["101"]))[-1] == "£1.55"'),
+        ("Exactly 750 g costs £2.70, and 2000 g costs £3.40", 'lines(run(["750"]))[-1] == "£2.70" and lines(run(["2000"]))[-1] == "£3.40"'),
+        ("2001 g is too heavy", 'lines(run(["2001"]))[-1] == "Too heavy"')],
+       hints=["Test the bands from the lightest up with `if`, `elif` and `else`.",
+              "\"Up to 100 g\" includes 100, so use `<=`."],
+       wrong=['''weight = int(input("Weight: "))
+if weight < 100:
+    print("£0.85")
+elif weight < 250:
+    print("£1.55")
+elif weight < 750:
+    print("£2.70")
+elif weight < 2000:
+    print("£3.40")
+else:
+    print("Too heavy")
+'''],
+       explain="Boundary values are where bugs hide, so always test the exact edge of each band: 100, 101, 750, 2000 and 2001."),
+
+    Ex("A valid time", "core",
+       """Write a program that asks for an hour and a minute and prints `Valid` if they make a real time on the 24 hour clock, from 00:00 to 23:59, and `Invalid` if not.
+
+```
+Hour: 24
+Minute: 0
+Invalid
+```""",
+       '''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+''',
+       '''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+if 0 <= hour <= 23 and 0 <= minute <= 59:
+    print("Valid")
+else:
+    print("Invalid")
+''',
+       [("23:59 and 00:00 are valid", 'lines(run(["23", "59"]))[-1] == "Valid" and lines(run(["0", "0"]))[-1] == "Valid"'),
+        ("24:00 is invalid", 'lines(run(["24", "0"]))[-1] == "Invalid"'),
+        ("12:60 is invalid", 'lines(run(["12", "60"]))[-1] == "Invalid"'),
+        ("A negative hour or minute is invalid", 'lines(run(["-1", "30"]))[-1] == "Invalid" and lines(run(["5", "-5"]))[-1] == "Invalid"')],
+       hints=["Python allows `0 <= hour <= 23`, which is the same as `0 <= hour and hour <= 23`.",
+              "Both parts must be right, so join them with `and`."],
+       wrong=['''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+if hour <= 23 and minute <= 59:
+    print("Valid")
+else:
+    print("Invalid")
+'''],
+       explain="A range check needs both ends. Forgetting the lower limit lets negative numbers through, a mistake that often turns up in real validation code."),
+
+    Ex("Which quadrant?", "core",
+       """Write a program that asks for the x and y coordinates of a point and prints `Quadrant 1` (top right), `Quadrant 2` (top left), `Quadrant 3` (bottom left) or `Quadrant 4` (bottom right). A point on the x axis or the y axis prints `On an axis`, except the point (0, 0), which prints `Origin`.
+
+```
+x: -3
+y: 5
+Quadrant 2
+```""",
+       '''x = int(input("x: "))
+y = int(input("y: "))
+''',
+       '''x = int(input("x: "))
+y = int(input("y: "))
+if x == 0 and y == 0:
+    print("Origin")
+elif x == 0 or y == 0:
+    print("On an axis")
+elif x > 0 and y > 0:
+    print("Quadrant 1")
+elif x < 0 and y > 0:
+    print("Quadrant 2")
+elif x < 0:
+    print("Quadrant 3")
+else:
+    print("Quadrant 4")
+''',
+       [("The four quadrants", 'lines(run(["2", "3"]))[-1] == "Quadrant 1" and lines(run(["-3", "5"]))[-1] == "Quadrant 2" and lines(run(["-1", "-1"]))[-1] == "Quadrant 3" and lines(run(["4", "-2"]))[-1] == "Quadrant 4"'),
+        ("Points on the axes", 'lines(run(["0", "7"]))[-1] == "On an axis" and lines(run(["-6", "0"]))[-1] == "On an axis"'),
+        ("(0, 0) is the origin", 'lines(run(["0", "0"]))[-1] == "Origin"')],
+       hints=["Deal with the special cases first: the origin, then the axes.",
+              "Once you know neither coordinate is 0, the signs of x and y decide the quadrant."],
+       wrong=['''x = int(input("x: "))
+y = int(input("y: "))
+if x == 0 or y == 0:
+    print("On an axis")
+elif x == 0 and y == 0:
+    print("Origin")
+elif x > 0 and y > 0:
+    print("Quadrant 1")
+elif x < 0 and y > 0:
+    print("Quadrant 2")
+elif x < 0:
+    print("Quadrant 3")
+else:
+    print("Quadrant 4")
+'''],
+       explain="Order matters in an `elif` chain: the first true test wins. The origin is also on both axes, so its test must come first."),
+
+    Ex("Seasons, with match", "core",
+       """Write a program that asks for a month number and uses `match` to print its season: `Winter` for 12, 1 and 2, `Spring` for 3 to 5, `Summer` for 6 to 8 and `Autumn` for 9 to 11. Any other number prints `Not a month`.
+
+```
+Month: 1
+Winter
+```""",
+       '''month = int(input("Month: "))
+''',
+       '''month = int(input("Month: "))
+match month:
+    case 12 | 1 | 2:
+        print("Winter")
+    case 3 | 4 | 5:
+        print("Spring")
+    case 6 | 7 | 8:
+        print("Summer")
+    case 9 | 10 | 11:
+        print("Autumn")
+    case _:
+        print("Not a month")
+''',
+       [("12, 1 and 2 are winter", 'all(lines(run([m]))[-1] == "Winter" for m in ["12", "1", "2"])'),
+        ("3 is spring, 8 is summer and 11 is autumn", 'lines(run(["3"]))[-1] == "Spring" and lines(run(["8"]))[-1] == "Summer" and lines(run(["11"]))[-1] == "Autumn"'),
+        ("0 and 13 are not months", 'lines(run(["0"]))[-1] == "Not a month" and lines(run(["13"]))[-1] == "Not a month"'),
+        ("Uses match", 'count("Match") >= 1')],
+       hints=["`case 12 | 1 | 2:` matches any of the three values.",
+              "`case _:` catches everything else, like `else`."],
+       wrong=['''month = int(input("Month: "))
+match month:
+    case 1 | 2 | 3:
+        print("Winter")
+    case 4 | 5 | 6:
+        print("Spring")
+    case 7 | 8 | 9:
+        print("Summer")
+    case 10 | 11 | 12:
+        print("Autumn")
+    case _:
+        print("Not a month")
+'''],
+       explain="`match` with `|` lists every value a case covers, which reads far more clearly than a long `or` chain."),
+
+    Ex("The 12 hour clock", "core",
+       """Write a program that asks for an hour from 0 to 23 and a minute, and prints the time on the 12 hour clock with `am` or `pm`. Midnight is 12 am and noon is 12 pm. Show the minutes with two digits.
+
+```
+Hour: 13
+Minute: 5
+1:05 pm
+```""",
+       '''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+''',
+       '''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+if hour < 12:
+    suffix = "am"
+else:
+    suffix = "pm"
+twelve = hour % 12
+if twelve == 0:
+    twelve = 12
+print(f"{twelve}:{minute:02d} {suffix}")
+''',
+       [("13:05 is 1:05 pm, and 9:07 is 9:07 am", 'lines(run(["13", "5"]))[-1] == "1:05 pm" and lines(run(["9", "7"]))[-1] == "9:07 am"'),
+        ("Midnight: 0:05 is 12:05 am", 'lines(run(["0", "5"]))[-1] == "12:05 am"'),
+        ("Noon: 12:00 is 12:00 pm", 'lines(run(["12", "0"]))[-1] == "12:00 pm"'),
+        ("23:59 is 11:59 pm", 'lines(run(["23", "59"]))[-1] == "11:59 pm"')],
+       hints=["Hours before 12 are am. `hour % 12` gives the hour on the 12 hour clock, except it gives 0 for midnight and noon.",
+              "`{minute:02d}` shows the minute with two digits."],
+       wrong=['''hour = int(input("Hour: "))
+minute = int(input("Minute: "))
+if hour < 12:
+    print(f"{hour}:{minute:02d} am")
+else:
+    print(f"{hour - 12}:{minute:02d} pm")
+'''],
+       explain="Midnight and noon are the special cases: subtracting 12 gives 0 for noon, and 0 for midnight is never right on a 12 hour clock."),
+
+    Ex("Sort three numbers", "stretch",
+       """Write a program that asks for three numbers and prints them from smallest to largest, on one line separated by spaces. Use `if` statements only: no `sorted()`, `sort()`, `min()`, `max()` or lists.
+
+```
+a: 7
+b: 2
+c: 5
+2 5 7
+```""",
+       '''a = int(input("a: "))
+b = int(input("b: "))
+c = int(input("c: "))
+''',
+       '''a = int(input("a: "))
+b = int(input("b: "))
+c = int(input("c: "))
+if a > b:
+    a, b = b, a
+if b > c:
+    b, c = c, b
+if a > b:
+    a, b = b, a
+print(a, b, c)
+''',
+       [("Every order of 1, 2 and 3 comes out as 1 2 3", 'all(nums(run([str(p[0]), str(p[1]), str(p[2])])) == [1, 2, 3] for p in [(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)])'),
+        ("7, 2, 5 gives 2 5 7", 'nums(run(["7", "2", "5"])) == [2, 5, 7]'),
+        ("Copes with equal numbers and negatives", 'nums(run(["4", "-1", "4"])) == [-1, 4, 4]'),
+        ("Uses if, without sorting functions or lists", 'count("If") >= 1 and not uses(r"\\bsorted\\s*\\(", r"\\.sort\\s*\\(", r"\\bmin\\s*\\(", r"\\bmax\\s*\\(", r"\\[")')],
+       hints=["Compare neighbours and swap them if they are the wrong way round: `if a > b: a, b = b, a`.",
+              "Three compare and swap steps are enough: a with b, b with c, then a with b again."],
+       wrong=['''a = int(input("a: "))
+b = int(input("b: "))
+c = int(input("c: "))
+if a > b:
+    a, b = b, a
+if b > c:
+    b, c = c, b
+print(a, b, c)
+'''],
+       explain="After the first two swaps the largest is in place, but the smallest may still be second, as 3 2 1 shows. This is a bubble sort written out by hand."),
+
+    Ex("Income tax", "stretch",
+       """In this simplified system the first £12,570 of a salary is tax free. Pay between £12,570 and £50,270 is taxed at 20%, pay between £50,270 and £125,140 at 40%, and pay above £125,140 at 45%. Write a program that asks for a salary in whole pounds and prints the tax, with 2 decimal places.
+
+```
+Salary: 60000
+11432.00
+```""",
+       '''salary = int(input("Salary: "))
+''',
+       '''salary = int(input("Salary: "))
+if salary <= 12570:
+    tax = 0
+elif salary <= 50270:
+    tax = (salary - 12570) * 0.2
+elif salary <= 125140:
+    tax = (50270 - 12570) * 0.2 + (salary - 50270) * 0.4
+else:
+    tax = (50270 - 12570) * 0.2 + (125140 - 50270) * 0.4 + (salary - 125140) * 0.45
+print(f"{tax:.2f}")
+''',
+       [("£10,000 and £12,570 pay no tax", 'lines(run(["10000"]))[-1] == "0.00" and lines(run(["12570"]))[-1] == "0.00"'),
+        ("£30,000 pays 3486.00", 'lines(run(["30000"]))[-1] == "3486.00"'),
+        ("£60,000 pays 11432.00", 'lines(run(["60000"]))[-1] == "11432.00"'),
+        ("£150,000 pays 48675.00", 'lines(run(["150000"]))[-1] == "48675.00"')],
+       hints=["Each rate only applies to the slice of pay inside its band, not the whole salary.",
+              "For a salary in the 40% band, add the full 20% band, £37,700 at 20%, to the part above £50,270 at 40%."],
+       wrong=['''salary = int(input("Salary: "))
+if salary <= 12570:
+    tax = 0
+elif salary <= 50270:
+    tax = salary * 0.2
+elif salary <= 125140:
+    tax = salary * 0.4
+else:
+    tax = salary * 0.45
+print(f"{tax:.2f}")
+'''],
+       explain="A higher rate only applies to the pay above its threshold. Taxing the whole salary at the top rate would mean a pay rise could leave you worse off."),
+
+    Ex("Overlapping ranges", "stretch",
+       """Two ranges of whole numbers are given by their first and last values, such as 1 to 5 and 3 to 9. Write a program that asks for the four values and prints the overlap, such as `3 to 5`, or `No overlap`. Ranges include both ends, so 1 to 4 and 4 to 9 overlap at `4 to 4`.
+
+```
+First start: 1
+First end: 5
+Second start: 3
+Second end: 9
+3 to 5
+```""",
+       '''a1 = int(input("First start: "))
+a2 = int(input("First end: "))
+b1 = int(input("Second start: "))
+b2 = int(input("Second end: "))
+''',
+       '''a1 = int(input("First start: "))
+a2 = int(input("First end: "))
+b1 = int(input("Second start: "))
+b2 = int(input("Second end: "))
+low = max(a1, b1)
+high = min(a2, b2)
+if low <= high:
+    print(f"{low} to {high}")
+else:
+    print("No overlap")
+''',
+       [("1 to 5 and 3 to 9 overlap at 3 to 5", 'lines(run(["1", "5", "3", "9"]))[-1] == "3 to 5"'),
+        ("A range inside another: 2 to 8 and 4 to 5 overlap at 4 to 5", 'lines(run(["2", "8", "4", "5"]))[-1] == "4 to 5"'),
+        ("Ranges that touch overlap at one value, in either order", 'lines(run(["1", "4", "4", "9"]))[-1] == "4 to 4" and lines(run(["5", "9", "1", "5"]))[-1] == "5 to 5"'),
+        ("1 to 3 and 4 to 6 do not overlap", 'lines(run(["1", "3", "4", "6"]))[-1] == "No overlap" and lines(run(["7", "8", "1", "2"]))[-1] == "No overlap"')],
+       hints=["The overlap starts at the later of the two starts, `max(a1, b1)`, and ends at the earlier of the two ends.",
+              "If that start is after that end, there is no overlap."],
+       wrong=['''a1 = int(input("First start: "))
+a2 = int(input("First end: "))
+b1 = int(input("Second start: "))
+b2 = int(input("Second end: "))
+if b1 <= a2:
+    print(f"{b1} to {a2}")
+else:
+    print("No overlap")
+'''],
+       explain="Checking just one pair of ends only works when the first range starts first. The max and min version works for every arrangement, which is how calendar apps find clashing bookings."),
+
+    Ex("Rectangles that overlap", "stretch",
+       """A rectangle is given by its bottom left corner and its top right corner: x1 y1 x2 y2. Write a program that asks for two rectangles and prints `Overlap` if they share any area, or `No overlap`. Rectangles that only touch along an edge do not overlap.
+
+```
+Rectangle A: 0 0 4 4
+Rectangle B: 2 2 6 6
+Overlap
+```""",
+       '''a = [int(n) for n in input("Rectangle A: ").split()]
+b = [int(n) for n in input("Rectangle B: ").split()]
+''',
+       '''a = [int(n) for n in input("Rectangle A: ").split()]
+b = [int(n) for n in input("Rectangle B: ").split()]
+if a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]:
+    print("Overlap")
+else:
+    print("No overlap")
+''',
+       [("Overlapping corners", 'lines(run(["0 0 4 4", "2 2 6 6"]))[-1] == "Overlap"'),
+        ("One inside the other, either way round", 'lines(run(["0 0 10 10", "2 2 3 3"]))[-1] == "Overlap" and lines(run(["2 2 3 3", "0 0 10 10"]))[-1] == "Overlap"'),
+        ("A cross shape overlaps, though no corner is inside the other", 'lines(run(["0 4 10 6", "4 0 6 10"]))[-1] == "Overlap"'),
+        ("Apart, or only touching, is no overlap", 'lines(run(["0 0 2 2", "3 3 5 5"]))[-1] == "No overlap" and lines(run(["0 0 2 2", "2 0 4 2"]))[-1] == "No overlap"')],
+       hints=["Think about when they do NOT overlap: one is completely left of, right of, above or below the other.",
+              "They overlap when the x ranges overlap and the y ranges overlap: `a[0] < b[2] and b[0] < a[2]` for x."],
+       wrong=['''a = [int(n) for n in input("Rectangle A: ").split()]
+b = [int(n) for n in input("Rectangle B: ").split()]
+if a[0] <= b[0] <= a[2] and a[1] <= b[1] <= a[3]:
+    print("Overlap")
+else:
+    print("No overlap")
+'''],
+       explain="Checking whether a corner is inside the other rectangle misses the cross shape. Games use this same test to see whether two sprites have collided."),
+
+    Ex("Tomorrow's date", "stretch",
+       """Write a program that asks for a date, the day, month and year, and prints the next day's date as day/month/year with no leading zeros. February has 29 days in a leap year: a year divisible by 4, except years divisible by 100 that are not divisible by 400.
+
+```
+Day: 28
+Month: 2
+Year: 2024
+29/2/2024
+```""",
+       '''day = int(input("Day: "))
+month = int(input("Month: "))
+year = int(input("Year: "))
+''',
+       '''day = int(input("Day: "))
+month = int(input("Month: "))
+year = int(input("Year: "))
+if month == 2:
+    if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+        days = 29
+    else:
+        days = 28
+elif month in [4, 6, 9, 11]:
+    days = 30
+else:
+    days = 31
+day += 1
+if day > days:
+    day = 1
+    month += 1
+    if month > 12:
+        month = 1
+        year += 1
+print(f"{day}/{month}/{year}")
+''',
+       [("An ordinary day: 15/6/2025 becomes 16/6/2025", 'lines(run(["15", "6", "2025"]))[-1] == "16/6/2025"'),
+        ("Month ends: 30/4/2025 becomes 1/5/2025", 'lines(run(["30", "4", "2025"]))[-1] == "1/5/2025"'),
+        ("Leap years: 28/2/2024 becomes 29/2/2024, and 29/2/2024 becomes 1/3/2024", 'lines(run(["28", "2", "2024"]))[-1] == "29/2/2024" and lines(run(["29", "2", "2024"]))[-1] == "1/3/2024"'),
+        ("Century years: 1900 is not a leap year but 2000 is", 'lines(run(["28", "2", "1900"]))[-1] == "1/3/1900" and lines(run(["28", "2", "2000"]))[-1] == "29/2/2000"'),
+        ("New Year: 31/12/1999 becomes 1/1/2000", 'lines(run(["31", "12", "1999"]))[-1] == "1/1/2000"')],
+       hints=["First work out how many days this month has. Then add 1 to the day.",
+              "If the day is now past the end of the month, go to day 1 of the next month, and past month 12 go to January of the next year."],
+       wrong=['''day = int(input("Day: "))
+month = int(input("Month: "))
+year = int(input("Year: "))
+if month == 2:
+    if year % 4 == 0:
+        days = 29
+    else:
+        days = 28
+elif month in [4, 6, 9, 11]:
+    days = 30
+else:
+    days = 31
+day += 1
+if day > days:
+    day = 1
+    month += 1
+    if month > 12:
+        month = 1
+        year += 1
+print(f"{day}/{month}/{year}")
+'''],
+       explain="The simple divisible by 4 rule gets 1900 wrong. The full Gregorian rule keeps the calendar in step with the Earth's orbit, which is about 365.2425 days."),
+]
+
 TOPIC = PTopic(
     slug="selection",
     title="Selection: if and match",
