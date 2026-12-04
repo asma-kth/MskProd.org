@@ -13,8 +13,7 @@ from content.imedia_quest import world as W
 
 PATH = "/ks4/imedia/quest/"
 TITLE = "The Media Realms: an R093 adventure"
-LEAD = ("A fantasy adventure through Creative iMedia R093, topic by topic. Answer questions to cast spells, "
-        "clear the muddles with your pet, and master every R093 lesson on the way to the Studio Spire.")
+LEAD = "An adventure game for Creative iMedia R093: answer questions to clear each land."
 
 
 def _outline(data):

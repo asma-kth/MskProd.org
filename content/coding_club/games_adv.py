@@ -697,13 +697,6 @@ ADV1 = Project(
     ["A computer with a web browser and a mouse",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 1 to 6 of the games track, especially Balloon Pop and Gem Jumper"],
-    "In a tower defence game, enemies march along a path towards something you must protect, and you stop "
-    "them by building towers beside the path. You never fire a shot yourself: the skill is in where you build, "
-    "and what you spend your coins on.\n\n"
-    "Turret Town has a winding path, a glowing power core, robots that march in waves, getting tougher each "
-    "time, and turrets that find the nearest robot, turn to face it and fire. Destroyed robots pay coins, which "
-    "build more turrets and upgrade them. The finished game is about 500 lines of JavaScript, built in thirteen "
-    "steps over about three sessions.",
     [
         Step("The map",
              "Choose **Advanced 1: Turret Town** in the Web Studio. The map is 16 tiles across and 10 down, each "
@@ -2084,13 +2077,6 @@ ADV2 = Project(
     ["A computer with a web browser, and a mouse, trackpad or touch screen",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Gem Jumper, day 6, for gravity"],
-    "Launching things at wobbly towers is one of the best known kinds of physics game: pull back, aim, let go, "
-    "and watch the tower come crashing down. Getting it to feel right takes real physics: a launch speed that "
-    "comes from how far you pull, gravity that curves the flight, bounces that lose energy, and blocks that fall "
-    "when whatever holds them up is knocked away.\n\n"
-    "In Sling Smash you drag a ball back in a slingshot, see a dotted line showing where it will fly, and "
-    "launch it at towers of wooden crates and stone that guard green slimes. Pop every slime with three balls to "
-    "clear the level.",
     [
         Step("A sunny scene",
              "Choose **Advanced 2: Sling Smash** in the Web Studio. The sky is a **gradient**, a colour that "
@@ -2263,13 +2249,6 @@ ADV3 = Project(
     ["A computer with a web browser, and a mouse, trackpad or touch screen",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Balloon Pop and Gem Jumper, days 1 and 6"],
-    "In a slicing game, fruit is thrown up from the bottom of the screen and you swipe across it to cut it in "
-    "two before it falls away. Miss three and the game is over, and slice a bomb and it is over at once. It is a "
-    "perfect game for a touch screen, and it is full of maths: curves under gravity, the distance from a point "
-    "to a line, and angles to cut along.\n\n"
-    "Fruit Frenzy has five kinds of fruit, each with its own peel, flesh and seeds, a glowing trail behind your "
-    "swipe, halves that fly apart spinning, juice that splashes, bombs with fizzing fuses, combos for slicing "
-    "three at once, and a game that speeds up as you score.",
     [
         Step("A night sky",
              "Choose **Advanced 3: Fruit Frenzy** in the Web Studio. The sky is a gradient from deep purple to "

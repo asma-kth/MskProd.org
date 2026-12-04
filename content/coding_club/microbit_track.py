@@ -111,9 +111,6 @@ DAY1 = Project(
     ["Show pictures and scroll words on the micro:bit's 25 lights", "Wait with `sleep()`",
      "Repeat forever with `while True:`", "Design your own picture, light by light"],
     ["A computer with Chrome or Edge", "A micro:bit and a USB data cable, or just the editor's simulator"],
-    "The micro:bit is a tiny computer with 25 red lights, two buttons and sensors that feel movement, light and "
-    "heat. Today you will make it say hello: a heart, your name, some faces, a picture you design yourself, and a "
-    "heart that beats for as long as it has power.",
     [
         Step("Light up a heart",
              "Open [python.microbit.org](https://python.microbit.org), click in the code, press **Ctrl+A** to "
@@ -268,8 +265,6 @@ DAY2 = Project(
      "Check two things at once with `and`", "Count with a variable"],
     ["A computer with Chrome or Edge", "A micro:bit and a USB data cable, or the simulator",
      "A micro:bit V2 for step 5, which uses the touch logo"],
-    "Your micro:bit is about to become a pet. Left alone, it sleeps. Press A and it smiles, press B and it is sad, "
-    "press both and it is amazed. Then it starts counting how many times you have pressed A.",
     [
         Step("Smile when A is pressed",
              "Start a new project and call it Button Buddy. `button_a.is_pressed()` is `True` while you hold "
@@ -433,8 +428,6 @@ DAY3 = Project(
      "Keep pictures in a list and pick one by its number", "Animate with a `for` loop"],
     ["A computer with Chrome or Edge", "A micro:bit and a USB data cable, or the simulator",
      "Optional: a battery pack, so the dice works away from the computer"],
-    "Board games need dice, and your micro:bit can be one. It feels you shake it, spins through a few faces, then "
-    "lands on a random number with a ding. Fair, fast and impossible to lose under the sofa.",
     [
         Step("Feel a shake",
              "Start a new project called Shake Dice. The **accelerometer** senses movement. "
@@ -592,8 +585,6 @@ DAY4 = Project(
      "Change a sound's pitch with a sensor", "Add sound effects to events"],
     ["A computer with Chrome or Edge", "A micro:bit V2, which has a speaker, or a V1 with headphones",
      "The simulator plays sound through the computer's speakers"],
-    "Today the micro:bit makes music. You will play a famous tune, write your own note by note, and turn the "
-    "micro:bit into an instrument that you play by tilting it from side to side.",
     [
         Step("Play a tune",
              "Start a new project called Music Maker. `import music` brings in the micro:bit's music, and it knows "
@@ -753,9 +744,6 @@ DAY5 = Project(
     ["Read the temperature and light level sensors", "Turn numbers into text with `str()`",
      "Compare readings with `>` and `<`", "Make the micro:bit react to the world on its own"],
     ["A computer with Chrome or Edge", "A micro:bit and a USB data cable, or the simulator"],
-    "The micro:bit can feel how warm it is and how bright the room is. Today you will turn it into a weather "
-    "station: it tells you the temperature and the light level, shows a sun when it is warm and a snowflake when "
-    "it is cold, and lights up like a night light when the room goes dark.",
     [
         Step("Take the temperature",
              "Start a new project called Weather Station. `temperature()` reads the micro:bit's thermometer, in "
@@ -1000,9 +988,6 @@ DAY6 = Project(
      "Use variables for the game's score, lives and speed", "End a game with a `while` loop's condition"],
     ["A computer with Chrome or Edge", "A micro:bit and a USB data cable, or the simulator",
      "Days 2 and 3, for buttons and random numbers"],
-    "Stars fall from the top of the micro:bit, one at a time. Your player is the bright light at the bottom. "
-    "Press A and B to move left and right, and catch each star before it lands. Miss three and the game is over, "
-    "and every catch makes the stars fall faster.",
     [
         Step("Put the player on the board",
              "Start a new project called Catch the Star. `display.set_pixel(x, y, 9)` lights one light at "
@@ -1082,12 +1067,7 @@ This is a game loop: read the input, update the game, draw it, wait, repeat. Eve
 
 TRACK = Track(
     "microbit", "BBC micro:bit", "micro:bit",
-    "Program the micro:bit's lights, buttons, sensors and speaker in MicroPython: a beating heart, a pet, a dice, "
-    "an instrument, a weather station and a game, then three advanced games, one played by radio.",
-    "Six projects for the BBC micro:bit, a tiny computer with 25 lights, two buttons, a speaker and sensors for "
-    "movement, light and temperature. You write real Python in the free micro:bit Python Editor and try it in "
-    "the simulator, then send it to a micro:bit and hold it in your hand. Then three advanced projects make "
-    "complete games: a snake that grows, a tower of falling blocks, and a duel between two micro:bits by radio.",
+    "Program the micro:bit's lights, buttons, sensors and speaker, then make three games.",
     "i-cpu", "The micro:bit Python Editor in Chrome or Edge, free at python.microbit.org",
     "https://python.microbit.org",
     SETUP,

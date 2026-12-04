@@ -631,11 +631,8 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
     model = markup.model(q.model) if q.model else ""
     if kind == "code":
         model += markup.code_block(q.code.solution.rstrip(), q.code.lang)
-    self_mark = ('<div class="self-mark"><label for="self-%s">Examiner override</label>'
-                 '<select data-self id="self-%s"></select><span>%s</span></div>'
-                 % (qid, qid, "The marker looks for key phrases. If you said it another way and it is still right, give yourself the mark."
-                    if kind == "text" or (kind == "blanks" and q.working) else
-                    "Marked exactly against the mark scheme. Change it only if an examiner would accept your answer."))
+    self_mark = ('<div class="self-mark"><label for="self-%s">Your mark</label><select data-self id="self-%s"></select></div>'
+                 % (qid, qid))
     return """<div class="examq" data-kind="%s" data-marks="%d" data-exam-id="%s">
   <div class="examq-head"><span class="n">%s</span><span class="stem">%s</span><span class="marks">%d %s</span></div>
   %s%s
@@ -651,7 +648,7 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
       <ul>%s</ul>
       %s
       %s
-      <p class="xq-report"><a href="/contact/?type=answer&amp;q=%s" data-report>Think this answer or mark scheme is wrong? Report it</a></p>
+      <p class="xq-report"><a href="/contact/?type=answer&amp;q=%s" data-report>Report a mistake</a></p>
     </div>
   </div>
 </div>""" % (esc(kind), q.marks, esc(qid), esc(label), _stem_html(q.stem), q.marks,
@@ -749,9 +746,7 @@ STRETCH_SHAPES = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden=
 
 def _stretch_cta(href: str, n: int) -> str:
     """The way from a Key Stage 3 lesson into its stretch task."""
-    return ('<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>Stretch tasks: lesson %d</b>'
-            '<span>Quiz Challenge, This or That, Memory Match, Code Word, Link Up, Bug Hunt, three brain games, City Run, '
-            'Neon Roll and Turbo Street</span></span>'
+    return ('<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>Stretch tasks: lesson %d</b></span>'
             '<span class="stretch-cta-go">Play %s</span></a>' % (href, STRETCH_SHAPES, n, ico("i-arrow-right")))
 
 
@@ -759,12 +754,9 @@ def _topic_stretch(href: str, roll: bool = False) -> str:
     """At Key Stage 4 and A Level a whole topic is one lesson, so its stretch tasks close the page.
     roll: the lesson ends with Neon Roll."""
     return ('<h2 id="stretch-tasks">Stretch tasks</h2>'
-            '<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s games on this topic</b>'
-            '<span>Quiz Challenge, This or That, Memory Match, Sort It, Code Word, Link Up, Bug Hunt, three brain games%s'
-            '</span></span>'
+            '<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s games on this topic</b></span>'
             '<span class="stretch-cta-go">Play %s</span></a>'
-            % (href, STRETCH_SHAPES, "Twelve" if roll else "Eleven",
-               ", City Run and Neon Roll" if roll else " and City Run", ico("i-arrow-right")))
+            % (href, STRETCH_SHAPES, "Twelve" if roll else "Eleven", ico("i-arrow-right")))
 
 
 # A wizard's hat with a star, for links into The Media Realms.
@@ -778,8 +770,7 @@ QUEST_HAT = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden="true
 
 def _topic_quest(href: str) -> str:
     """An R093 topic's place in The Media Realms, the adventure game."""
-    return ('<a class="stretch-cta quest-cta" href="%s">%s<span class="stretch-cta-txt"><b>Battle this topic in The Media Realms</b>'
-            '<span>The R093 adventure: answer to cast spells and clear the muddles with your pet</span></span>'
+    return ('<a class="stretch-cta quest-cta" href="%s">%s<span class="stretch-cta-txt"><b>This topic in The Media Realms</b></span>'
             '<span class="stretch-cta-go">Play %s</span></a>' % (href, QUEST_HAT, ico("i-arrow-right")))
 
 
@@ -793,9 +784,8 @@ CODE_ART = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden="true"
 def _topic_practice(links) -> str:
     """A Python course topic's practice exercises: ten to code and check, per practice topic."""
     return '<h2 id="practice">Practice exercises</h2>' + "".join(
-        '<a class="stretch-cta practice-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s: %d exercises to code</b>'
-        '<span>Warm ups, practice and challenges, each checked by running your code, with hints and model answers</span>'
-        '</span><span class="stretch-cta-go">Practise %s</span></a>' % (esc(href), CODE_ART, esc(title), n, ico("i-arrow-right"))
+        '<a class="stretch-cta practice-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s: %d exercises</b></span>'
+        '<span class="stretch-cta-go">Practise %s</span></a>' % (esc(href), CODE_ART, esc(title), n, ico("i-arrow-right"))
         for title, href, n in links)
 
 

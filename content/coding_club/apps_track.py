@@ -148,9 +148,6 @@ DAY1 = Project(
      "Make a button do something with an event block", "Test an app on a real phone"],
     ["A computer with a web browser", "A phone or tablet with the free MIT AI2 Companion app",
      "A Google account, or an App Inventor revisit code"],
-    "Today you will build a real app and run it on a phone. It is simple and surprisingly fun: whatever you type, "
-    "the phone says out loud. You will design the screen by dragging, then make it work by snapping blocks "
-    "together, with no typing of code at all.",
     d1,
     ["The bar at the top says Talk Back.", "The label, box and button are lined up in the middle.",
      "Tapping Say it reads out whatever is in the box.", "It works on a real phone."],
@@ -260,8 +257,6 @@ DAY2 = Project(
      "Use random numbers", "Make a decision with an if then else block"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Day 1, for the Designer and the Blocks editor"],
-    "No more lost dice under the sofa. Today's app rolls a dice every time you tap a button, with a huge number "
-    "you can read from across the table, and it cheers when you roll a six.",
     d2,
     ["The screen is blue, with the title Dice Roller.", "Roll shows a random whole number from 1 to 6.",
      "Every number from 1 to 6 comes up if you roll enough.", "A six shows A six! You win!, and anything else Roll again."],
@@ -383,8 +378,6 @@ DAY3 = Project(
      "Use an event's own information, such as where a finger is", "Draw lines and circles on a Canvas"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Days 1 and 2, for the Designer and blocks"],
-    "Today's app turns the phone into a sketch pad. Drag your finger to draw, tap to make dots, choose red, blue "
-    "or green, and clear the screen to start again. It takes only six events.",
     d3,
     ["Dragging a finger draws a smooth line.", "Each colour button changes the pen's colour.",
      "A tap draws a dot.", "Clear wipes the whole canvas."],
@@ -522,9 +515,6 @@ DAY4 = Project(
      "Make your own blocks with procedures", "Check answers with if then else and keep score"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Days 1 to 3, for components and blocks"],
-    "A quiz app is a great way to revise, and a great way to learn how real apps keep data. The questions live in "
-    "a list, the app works through them one by one, and it keeps your score. Swap in your own questions and you "
-    "have a revision app for any subject.",
     d4,
     ["The first question shows when the app starts.", "A right answer says Correct! and adds 1 to the score.",
      "A wrong answer says Wrong!.", "After the last question it says Quiz over! and the buttons stop working."],
@@ -638,8 +628,6 @@ DAY5 = Project(
      "Use speech and vibration together", "Tidy repeated blocks into a procedure"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Days 1 and 4, for TextToSpeech and lists"],
-    "Ask the app anything. Will it rain tomorrow? Will I win the match? Shake the phone and it answers: on the "
-    "screen, out loud, and with a buzz. Its answers are random, of course, so do not plan your life by it.",
     d5,
     ["The screen is dark, with a big question mark.", "Shaking shows a random answer.",
      "The answer is spoken, and the phone vibrates.", "The Ask button does exactly the same as a shake."],
@@ -755,9 +743,6 @@ DAY6 = Project(
      "Use a Clock as a timer", "End a game by switching things off"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Days 2 and 4, for random numbers and global variables"],
-    "Time for a game. A red ball bounces round the screen, and you tap it to catch it. Every catch sends it "
-    "somewhere new, a little faster than before, and a clock counts down the 30 seconds you have to get the best "
-    "score you can.",
     d6,
     ["The ball moves and bounces off every edge.", "Tapping the ball adds 1 to the score and moves it.",
      "The ball gets faster with each catch.", "After 30 seconds the ball stops and the screen says Game over!"],
@@ -798,13 +783,7 @@ The Clock's Timer is the game loop, like `setInterval` in the web track and `whi
 
 TRACK = Track(
     "apps", "Mobile apps with App Inventor", "Mobile apps",
-    "Design apps by dragging, program them with blocks in MIT App Inventor, and run them on a real phone: a "
-    "talking app, a dice, a doodle pad, a quiz, a fortune teller and a game, then a space shooter, a mini golf "
-    "game and a to do list app.",
-    "Six apps for phones and tablets, built in MIT App Inventor, a free tool that runs in your browser. You design "
-    "each screen by dragging buttons and labels onto a phone, make it work by snapping blocks together, and test "
-    "it on a real phone with the free Companion app. Then three advanced projects build bigger apps with "
-    "pictures and sounds to download: a space shooter, a mini golf game and a to do list that saves your tasks.",
+    "Build phone apps with blocks in MIT App Inventor, then three bigger apps.",
     "i-sparkle", "MIT App Inventor in a browser, and the free MIT AI2 Companion app on a phone",
     "https://ai2.appinventor.mit.edu",
     SETUP,

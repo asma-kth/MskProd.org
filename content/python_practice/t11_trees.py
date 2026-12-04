@@ -88,7 +88,7 @@ def total(node):
        explain="Almost every tree algorithm has this shape: deal with the empty tree, then combine the answers from the two subtrees."),
 
     Ex("Search a binary search tree", "warm",
-       """Write a function `contains(node, value)` that returns `True` if value is in the binary search tree. At each node, stop if you have found it, go left if value is smaller, and go right if it is bigger. Never look down both sides: that is what makes the search fast.
+       """Write a function `contains(node, value)` that returns `True` if value is in the binary search tree. At each node, stop if you have found it, go left if value is smaller, and go right if it is bigger. Never look down both sides.
 
 ```
 >>> contains(t, 6), contains(t, 7)

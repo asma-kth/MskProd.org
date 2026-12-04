@@ -442,12 +442,6 @@ ADV1 = Project(
     ["A computer with Chrome or Edge",
      "A micro:bit and a USB data cable, or the simulator. A micro:bit V2 plays the sounds through its speaker",
      "Day 6, Catch the Star, for `set_pixel()` and game loops"],
-    "Snake games go back to the arcades of the 1970s, and millions of people played one on their first mobile "
-    "phone. The snake slides along by itself, you steer it, and every piece of food makes it longer, until it is "
-    "so long that it is hard not to run into yourself.\n\n"
-    "On the micro:bit the snake is a line of lights: a bright head and a dimmer body. You will build it in eleven "
-    "steps over about three sessions: a snake that moves, turns and wraps round the edges, food in random places, "
-    "growing, crashing, speed, sound, glowing food and a best score. Every step ends with a game you can run.",
     [
         Step("A snake of lights",
              "Start a new project called Pixel Snake. The snake is a **list** of cells, and each cell is a pair of "
@@ -612,11 +606,6 @@ ADV2 = Project(
     ["A computer with Chrome or Edge",
      "A micro:bit and a USB data cable, or the simulator. A micro:bit V2 plays the sounds through its speaker",
      "Day 6, Catch the Star, for `set_pixel()` and game loops"],
-    "Stacking games are all about timing. A block slides from side to side, and you drop it on top of the tower. "
-    "Line it up perfectly and the next block is just as wide. Miss by a little and the part that hangs over the "
-    "edge falls off, so the next block is smaller. Miss completely, and the game is over.\n\n"
-    "You will build it in ten steps over about two sessions: a sliding block, a tower that remembers every light, "
-    "overhangs that fall, a tower that moves down when it reaches the top, speed, sound and a best score.",
     [
         Step("The block",
              "Start a new project called Sky Stacker. Three numbers describe the moving block: `x` is the column "
@@ -760,14 +749,6 @@ ADV3 = Project(
      "Two micro:bits, one for each player, with USB data cables. No micro:bits? The simulator's Radio panel can "
      "play the other micro:bit",
      "Days 2 and 3, for buttons and random choices"],
-    "Rock, paper, scissors is played all over the world, and it needs two players. So does this project: each "
-    "player has a micro:bit, and the two talk to each other by **radio**, through the air, with no wires. You "
-    "press A to choose rock, paper or scissors and B to lock it in, and your micro:bit sends your choice to your "
-    "friend's. As soon as both choices have arrived, both micro:bits show the result.\n\n"
-    "You will build it in ten steps over about two sessions: messages by radio, pictures for the three choices, "
-    "locking in, deciding the winner, a match of rounds, shaking for luck, sound and a light that runs round "
-    "while you wait. No second micro:bit? In the simulator, the Radio panel lets you be the other player: type R, "
-    "P or S and press Send.",
     [
         Step("Talk by radio",
              "Start a new project called Radio Duel. `import radio` gives you the radio, and `radio.on()` switches "

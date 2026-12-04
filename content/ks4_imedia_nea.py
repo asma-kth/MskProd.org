@@ -35,9 +35,9 @@ MOD_2024 = "https://www.ocr.org.uk/Images/727137-moderators-report-creative-imed
 MOD_2023 = "https://www.ocr.org.uk/Images/704362-moderators-report-creative-imedia.pdf"
 
 OCR_LINKS = """
-- [OCR Cambridge Nationals in Creative iMedia (J834)](%s): the qualification page, with the specification and the assessment materials your teacher works from.
-- [The J834 specification (PDF)](%s): the content of every topic area. Check that your version matches.
-- [Moderators' report, summer 2024 (PDF)](%s) and [summer 2023 (PDF)](%s): what moderators saw in real R094 and R097 work, including where marks were most often lost.
+- [OCR Cambridge Nationals in Creative iMedia (J834)](%s)
+- [The J834 specification (PDF)](%s)
+- [Moderators' report, summer 2024 (PDF)](%s) and [summer 2023 (PDF)](%s)
 """ % (J834_PAGE, J834_SPEC, MOD_2024, MOD_2023)
 
 # ================================================================ R094 TA1

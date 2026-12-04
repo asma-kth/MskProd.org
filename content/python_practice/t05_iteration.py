@@ -235,7 +235,7 @@ print(*primes)
        explain="A loop inside a loop. The square root limit makes it far faster: checking 997 takes 30 divisions instead of 995."),
 
     Ex("Collatz sequence", "challenge",
-       """Start with any whole number. If it is even, halve it, and if it is odd, multiply by 3 and add 1. Repeat until you reach 1. Nobody has ever proved this always reaches 1, but it always has.
+       """Start with any whole number. If it is even, halve it, and if it is odd, multiply by 3 and add 1. Repeat until you reach 1.
 
 Write a program that asks for a starting number and prints the whole sequence on one line, separated by spaces, then the number of steps it took on the next line.
 

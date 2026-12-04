@@ -51,13 +51,8 @@ def _desc(name, games, short):
     full = "%s. %s%s" % (name, games[0].upper(), games[1:])
     return full if len(full) <= DESC_LIMIT else "%s. %s%s" % (name, short[0].upper(), short[1:])
 HUB_TITLE = "Stretch tasks"
-HUB_LEAD3 = ("Three tasks for every Year 7, 8 and 9 lesson: a quiz challenge, This or That with "
-             "Pixel the cat, and Memory Match.")
-HUB_LEAD = ("Twelve tasks for every Year 7, 8 and 9 lesson: a quiz challenge, This or That with Pixel the cat, "
-            "Memory Match, Code Word, Link Up and Bug Hunt, three brain games (Odd One Out, Memory Flash and "
-            "Fact or Fib), City Run, a robot cat's race through a neon cyber city, Neon Roll, a ball's endless "
-            "roll down a neon slope, and Turbo Street, a street race with fifty questions of its own. Every result "
-            "is rated out of three diamonds.")
+HUB_LEAD3 = "Three tasks for every Year 7, 8 and 9 lesson."
+HUB_LEAD = "Twelve tasks for every Year 7, 8 and 9 lesson."
 
 HUB4 = "/ks4/stretch/"
 HUB4_TITLE = "Key Stage 4 stretch tasks"
@@ -737,14 +732,6 @@ def _sheet(r):
     if any(t == "odd" for t, _ in _tasks(r)):
         brain_q, brain_k = _sheet_brain(r)
         sort_q, sort_k = sort_q + brain_q, sort_k + brain_k
-    if _has_run(r):
-        sort_q += ('<h3>City Run</h3><p class="st-sheet-hint">City Run is a race through a neon cyber city, played on screen. '
-                   'It asks %d of the questions above, from the quiz, This or That, Memory Flash and Fact or Fib.</p>'
-                   % city_run.QUESTIONS)
-    if _has_roll(r):
-        sort_q += ('<h3>Neon Roll</h3><p class="st-sheet-hint">Neon Roll is a ball rolling down an endless neon slope, '
-                   'played on screen. Every right answer keeps it rolling. It asks the questions above, from the quiz, '
-                   'This or That, Memory Flash and Fact or Fib.</p>')
     if _has_race(r):
         race_q, race_k = _sheet_race(st)
         sort_q += race_q
@@ -784,8 +771,8 @@ def _sheet_race(st):
                   % (markup.inline(q), "".join('<li><span class="st-box"></span><span>%s</span></li>' % markup.inline(o)
                                               for o in order)))
         ks.append("<li>%s</li>" % markup.inline(right))
-    return (('<h3>Turbo Street: %d race questions</h3><p class="st-sheet-hint">On screen, each question is a gantry '
-             'over the road and the car drives under the answer.</p><ol class="st-sheet-list">%s</ol>'
+    return (('<h3>Turbo Street: %d race questions</h3><p class="st-sheet-hint">Tick the right answer.</p>'
+             '<ol class="st-sheet-list">%s</ol>'
              % (len(st.race), "".join(qs))),
             '<h3>Turbo Street</h3><ol class="st-sheet-list">%s</ol>' % "".join(ks))
 
@@ -936,65 +923,21 @@ def _lobby(r):
     n_sort = len(st.sort.items) if st.sort else 0
     flash_levels = brain_games.flash_levels(len(brain_games.flash_pairs(r["key"], st)))
     about = {
-        "quiz": ("A quiz game against four computer players, then short and long written answers.",
-                 "About 20 minutes"),
-        "cat": ("Pixel the cat asks %d questions. Each has two answers: pick the right one." % len(st.picks),
-                "About 4 minutes"),
-        "match": ("Flip the cards two at a time to match each %s card to its %s card." % (word, meaning),
-                  "%d pairs, about 4 minutes" % len(st.pairs)),
-        "sort": ("Sort each statement into the right box, like the tick box tables in the exam.",
-                 "%d cards, about 4 minutes" % n_sort),
-        "word": ("Guess the lesson's secret words. Every guess shows which letters are right.",
-                 "%d words, about 4 minutes" % len(st.words)),
-        "link": ("%d tiles hide %d groups of %d. Work out what links them."
-                 % (sum(len(g.tiles) for g in st.groups), len(st.groups), len(st.groups[0].tiles) if st.groups else 0),
+        "quiz": ("Beat four computer players, then write short and long answers.", "About 20 minutes"),
+        "cat": ("Pick the right answer of two.", "%d questions, about 4 minutes" % len(st.picks)),
+        "match": ("Match each %s to its %s." % (word, meaning), "%d pairs, about 4 minutes" % len(st.pairs)),
+        "sort": ("Sort each statement into the right box.", "%d cards, about 4 minutes" % n_sort),
+        "word": ("Guess the secret words.", "%d words, about 4 minutes" % len(st.words)),
+        "link": ("Find the %d groups of %d." % (len(st.groups), len(st.groups[0].tiles) if st.groups else 0),
                  "%d groups, about 3 minutes" % len(st.groups)),
-        "bug": ("Two statements are true and one has a bug. Catch the bug before it gets away.",
-                "%d rounds, about 4 minutes" % len(st.bugs)),
-        "odd": ("Four tiles: three share a link and one does not. Spot the odd one out, then see what links the rest.",
-                "%d rounds, about 3 minutes" % brain_games.ODD_ROUNDS),
-        "flash": ("Study the %s cards, then they flip over. Find the card that goes with each clue, from memory." % word,
+        "bug": ("Find the statement with the mistake.", "%d rounds, about 4 minutes" % len(st.bugs)),
+        "odd": ("Spot the odd one out.", "%d rounds, about 3 minutes" % brain_games.ODD_ROUNDS),
+        "flash": ("Remember the cards, then find each one from its clue.",
                   "%d levels, about 4 minutes" % len(flash_levels)),
-        "fib": ("Statements fly in one at a time. Is each one a fact or a fib? Decide fast.",
-                "%d statements, about 3 minutes" % brain_games.FIB_DEAL),
-        "run": ("Race a robot cat on inline skates through a neon cyber city, from Neon Station to the Hyper "
-                "Tunnel. Every question is a row of neon gates across the tracks: skate through the one with the "
-                "right answer, dodge the trains and barriers, and grab diamonds.",
-                "%d questions, about 6 minutes" % city_run.QUESTIONS),
-        "roll": ("Roll a glowing ball down an endless neon slope, past towers lit up with neon signs of Pixel the cat. "
-                 "Steer, jump the gaps and dodge the blocks. Questions from this lesson wait at gates along the way: "
-                 "every right answer keeps the ball rolling.",
-                 "Endless, about 5 minutes"),
-        "race": ("Pick a car and race two rivals from sunset into the night. Every question hangs over the road on a "
-                 "gantry with an answer above each lane: drive under the right one for a burst of nitro.",
-                 "%d questions, a Sprint of %d or a Grand Prix of all %d" % (car_race.PER_LESSON, car_race.SPRINT,
-                                                                           car_race.PER_LESSON)),
-    }
-    points = {
-        "cat": ["Two answers to every question", "A fish treat for every right answer",
-                "Streaks win Pixel shades, then a party hat"],
-        "match": ["%d cards: each %s has a %s" % (2 * len(st.pairs), word, meaning), "One peek at every card",
-                  "Combo points for pairs found in a row"],
-        "sort": ["%d cards to sort into %d boxes" % (n_sort, len(st.sort.bins) if st.sort else 0),
-                 "Drag a card, tap a box or press its number", "Combo points for cards sorted in a row"],
-        "word": ["A clue for every word", "Tiles turn green, amber or grey after each guess",
-                 "Fewer guesses win more points"],
-        "link": ["Pick four tiles that belong together", "Four slips and the round is over",
-                 "Fewer slips win more points"],
-        "bug": ["Three statements in every round", "Tap the one with the mistake",
-                "Streaks win bonus points"],
-        "odd": ["Three belong together, one does not", "A hint shows the link, for fewer points",
-                "Quick answers and streaks win more"],
-        "flash": ["Three levels: %s cards" % _and(str(n) for n in flash_levels),
-                  "Two tries to find each card", "Streaks win bonus points"],
-        "fib": ["Swipe, tap or use the arrow keys", "Every fib comes with its fix", "Streaks multiply your points"],
-        "run": ["%d questions from this lesson, in four parts of the city" % city_run.QUESTIONS,
-                "Swipe, tap or use the arrow keys", "Dodge trains and holograms, and jump crates and cones"],
-        "roll": ["Questions from this lesson at every gate", "Hold the arrow keys or a side of the slope to steer",
-                 "%d right answers win two diamonds, %d win three" % neon_roll.GOALS],
-        "race": ["%d new questions written for this lesson's race" % car_race.PER_LESSON,
-                 "Three cars to choose from: %s" % _and(car_race.CARS),
-                 "Steer with the arrow keys, a swipe or a tap"],
+        "fib": ("Fact or fib? Decide fast.", "%d statements, about 3 minutes" % brain_games.FIB_DEAL),
+        "run": ("Skate through the gate with the right answer.", "%d questions, about 6 minutes" % city_run.QUESTIONS),
+        "roll": ("Roll through the gate with the right answer.", "Endless, about 5 minutes"),
+        "race": ("Drive under the right answer.", "%d questions" % car_race.PER_LESSON),
     }
     tasks = _tasks(r)
 
@@ -1007,9 +950,7 @@ def _lobby(r):
         <p class="st-best" data-st-best="%(t)s" hidden></p>
         <button class="st-start" type="button" data-st-start="%(t)s">%(play)s Play<span class="sr-only"> %(name)s</span></button>
       </div>""" % dict(t=task, tag=tag, h=h, name=name, art=_task_icon(task), sum=esc(about[task][0]), time=about[task][1],
-                       rounds=('<ol class="st-rounds">%s</ol>' % rounds if task == "quiz" else
-                               '<ul class="st-points">%s</ul>' % "".join("<li>%s%s</li>" % (ico("i-check"), esc(t))
-                                                                         for t in points[task])),
+                       rounds='<ol class="st-rounds">%s</ol>' % rounds if task == "quiz" else "",
                        clock=ico("i-clock"), play=ico("i-play"))
     main = [t for t in tasks if t[0] not in BRAIN and t[0] not in BANDS]
     cards = [card(task, name, "Task %d" % n, "h2") for n, (task, name) in enumerate(main, 1)]
@@ -1019,8 +960,7 @@ def _lobby(r):
         band = """<section class="st-brain" aria-labelledby="st-brain-h">
     <div class="st-brain-head">
       <span class="st-brain-ico" aria-hidden="true">%s</span>
-      <div><p class="st-brain-tag">Brain games</p><h2 id="st-brain-h">Train your brain on this lesson</h2>
-      <p>Logic, memory and speed, built from this lesson's own key ideas. Win up to three diamonds in each game.</p></div>
+      <div><h2 id="st-brain-h">Brain games</h2></div>
       <span class="st-brain-gems" aria-hidden="true">%s</span>
     </div>
     <div class="st-tasks st-brain-tasks" data-n="%d">
@@ -1036,15 +976,13 @@ def _lobby(r):
       <h2 class="st-run-tag" id="st-run-h"><span class="st-run-ico" data-st-art="run">%s</span>The final challenge</h2>
       <h3 id="st-t-run">City Run</h3>
       <p class="st-task-sum">%s</p>
-      <ul class="st-points">%s</ul>
       <p class="st-task-time">%s %s</p>
       <p class="st-best" data-st-best="run" hidden></p>
       <button class="st-start" type="button" data-st-start="run">%s Play<span class="sr-only"> City Run</span></button>
     </div>
   </section>""" % (RUN_ART, _task_icon("run"), esc(about["run"][0]),
-                   "".join("<li>%s%s</li>" % (ico("i-check"), esc(t)) for t in points["run"]),
                    ico("i-clock"), about["run"][1], ico("i-play"))
-        teaser = ('\n    <a class="st-run-teaser" href="#st-run">%s<span><b>City Run</b> Race a skating robot cat through a neon city</span></a>'
+        teaser = ('\n    <a class="st-run-teaser" href="#st-run">%s<span><b>City Run</b></span></a>'
                   % robocat.head(cls="rc rc-head-only st-run-teaser-cat"))
     roll = ""
     if any(t == "roll" for t, _ in tasks):
@@ -1054,17 +992,14 @@ def _lobby(r):
       <h2 class="st-roll-tag" id="st-roll-h"><span class="st-roll-ico" data-st-art="roll">%s</span>Bonus challenge</h2>
       <h3 id="st-t-roll">Neon Roll</h3>
       <p class="st-task-sum">%s</p>
-      <ul class="st-points">%s</ul>
       <p class="st-task-time">%s %s</p>
       <p class="st-best" data-st-best="roll" hidden></p>
       <button class="st-start" type="button" data-st-start="roll">%s Play<span class="sr-only"> Neon Roll</span></button>
     </div>
   </section>""" % (ROLL_ART, _task_icon("roll"), esc(about["roll"][0]),
-                    "".join("<li>%s%s</li>" % (ico("i-check"), esc(t)) for t in points["roll"]),
                     ico("i-clock"), about["roll"][1], ico("i-play"))
         # two links to the bands, side by side
-        teaser = ('\n    <div class="st-teasers">%s\n    <a class="st-roll-teaser" href="#st-roll">%s<span><b>Neon Roll</b> '
-                  'Roll a ball down an endless neon slope</span></a></div>' % (teaser, ROLL_BALL))
+        teaser = ('\n    <div class="st-teasers">%s\n    <a class="st-roll-teaser" href="#st-roll">%s<span><b>Neon Roll</b></span></a></div>' % (teaser, ROLL_BALL))
     race = ""
     if any(t == "race" for t, _ in tasks):
         race = """<section class="st-race-band st-task-race" id="st-race" aria-labelledby="st-race-h">
@@ -1073,16 +1008,13 @@ def _lobby(r):
       <h2 class="st-race-tag" id="st-race-h"><span class="st-race-ico" data-st-art="race">%s</span>Race challenge</h2>
       <h3 id="st-t-race">Turbo Street</h3>
       <p class="st-task-sum">%s</p>
-      <ul class="st-points">%s</ul>
       <p class="st-task-time">%s %s</p>
       <p class="st-best" data-st-best="race" hidden></p>
       <button class="st-start" type="button" data-st-start="race">%s Play<span class="sr-only"> Turbo Street</span></button>
     </div>
   </section>""" % (RACE_ART, _task_icon("race"), esc(about["race"][0]),
-                    "".join("<li>%s%s</li>" % (ico("i-check"), esc(t)) for t in points["race"]),
                     ico("i-clock"), about["race"][1], ico("i-play"))
-        link = ('\n    <a class="st-race-teaser" href="#st-race">%s<span><b>Turbo Street</b> '
-                'Race a car through the city at sunset</span></a>' % RACE_TEASER)
+        link = ('\n    <a class="st-race-teaser" href="#st-race">%s<span><b>Turbo Street</b></span></a>' % RACE_TEASER)
         teaser = (teaser[:-len("</div>")] + link + "</div>") if teaser.endswith("</div>") else teaser + link
     return """<section class="st-lobby" id="st-lobby" aria-labelledby="st-title">
   <div class="st-bg" aria-hidden="true">%s</div>
@@ -1107,7 +1039,7 @@ def _lobby(r):
     <button class="st-link" type="button" data-st-print="sheet">%s Print the questions</button>
     <button class="st-link" type="button" data-st-print="answers">%s Print with answers</button>
   </div>
-  <p class="st-nojs">The games need JavaScript. Every question is below, with the answers at the end.</p>
+  <p class="st-nojs">The games need JavaScript. The questions are below.</p>
 </section>""" % (BG, cat.rig(cls="px st-px"), " &middot; ".join(esc(k) for k in r["kicker"]),
                  esc(r["title"]), ico("i-timer"), ico("i-sound"), teaser, len(main), "\n      ".join(cards), band, run,
                  ("\n  " + roll) if roll else "", ("\n  " + race) if race else "", ico("i-paper"), ico("i-check"))
@@ -1313,15 +1245,10 @@ def _hub4_lead(courses):
     names = [n for n, _ in courses]
     played = [n for n, g in courses if g]
     if played and len(played) == len(names):
-        return ("Twelve tasks for every lesson of %s: a quiz challenge, This or That with Pixel the cat, "
-                "Memory Match, Sort It, Code Word, Link Up and Bug Hunt, three brain games (Odd One Out, "
-                "Memory Flash and Fact or Fib), then City Run, a robot cat's race through a neon cyber city, "
-                "and Neon Roll, a ball's endless roll down a neon slope. Every result is rated out of three "
-                "diamonds." % _and(names))
-    lead = ("Four tasks for every lesson of %s: a quiz challenge, This or That with Pixel the cat, "
-            "Memory Match and Sort It." % _and(names))
+        return "Twelve tasks for every lesson."
+    lead = "Four tasks for every lesson."
     if played:
-        lead += " Lessons of %s add Code Word, Link Up and Bug Hunt." % _and(played)
+        lead += " Lessons of %s have three more." % _and(played)
     return lead
 
 

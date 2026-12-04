@@ -173,8 +173,6 @@ DAY1 = Project(
      "Change the pen's colour and thickness, and fill shapes in",
      "Move the turtle to any spot with `goto()`"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button", "About 45 minutes"],
-    "Python's turtle is a robot pen. You give it orders in code, such as *go forward 100 steps* or *turn left*, "
-    "and it draws a line wherever it goes. Today you will teach it three shapes and finish with a gold star.",
     [
         Step("Start a new file",
              "Open Thonny. Click **New**, then **Save**, and call the file `shapes.py`.",
@@ -408,8 +406,6 @@ DAY2 = Project(
      "Write words in the turtle's window"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "Day 1's project helps, but you can start here"],
-    "Yesterday every line was the same length. Today each line will be a little longer than the one before, so "
-    "the turtle spirals outwards. Tiny changes to one number make wild new patterns, so keep experimenting.",
     [
         Step("Start a new file",
              "Open Thonny, click **New** and save the file as `spirals.py`.",
@@ -656,10 +652,6 @@ DAY3 = Project(
      "Use functions inside other functions", "Plan a picture with x and y coordinates"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "Day 1's project, for `goto` and filling shapes"],
-    "Drawing a house takes a lot of code. Drawing ten houses would take ten times as much. A **function** is a "
-    "command you make yourself: write the code once, give it a name, and use the name whenever you need it. "
-    "Today you will make a `rectangle`, a `triangle`, a `house`, a `tree` and a `sun`, then build a town with "
-    "them.",
     [
         Step("Start a new file with a sky",
              "Click **New**, save the file as `town.py`, and type this. `speed(0)` makes the turtle draw at full "
@@ -850,9 +842,6 @@ DAY4 = Project(
     ["Make several turtles and keep them in a list", "Use random numbers so every race is different",
      "Repeat with a `while` loop until something happens", "Make a decision with `if` and `else`"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button"],
-    "Four turtles, one finish line, and nobody knows who will win, not even you. Each turtle moves forward a "
-    "random number of steps at a time, so every race is different. Before the race starts, you will guess the "
-    "winner.",
     [
         Step("Start a new file",
              "Click **New** and save the file as `race.py`. `import random` gives you Python's random numbers, "
@@ -1059,9 +1048,6 @@ DAY5 = Project(
      "Run a function when a button is clicked", "Change what a label says while the program runs"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "Day 3's project, for functions"],
-    "So far the turtle has drawn pictures. Today you will make an app with a window, a big number and a button. "
-    "Every click adds one, and the number turns green when you reach 10. The windows, labels and buttons come "
-    "from **tkinter**, which is built into Python.",
     [
         Step("An empty window",
              "Save a new file as `counter.py` and type this. `tk.Tk()` makes a window, `title` and `geometry` set "
@@ -1336,9 +1322,6 @@ DAY6 = Project(
      "Check an answer and keep score", "Switch buttons off and show a pop up message"],
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "Day 5's project, for labels, buttons and `command`"],
-    "Today's app asks five questions, one at a time. Click an answer and it tells you straight away whether you "
-    "were right, adds to your score, and moves on. At the end a pop up box gives your final score. Then you can "
-    "swap in questions of your own and test your friends.",
     [
         Step("A window with a question",
              "Save a new file as `quiz.py`. The question is a **Label**. `wraplength=380` wraps long questions "
@@ -1428,12 +1411,7 @@ The data (the questions) is kept apart from the code that uses it. Adding a ques
 
 TRACK = Track(
     "python", "Python turtle and tkinter", "Python",
-    "Draw shapes, spirals and a whole town with Python's turtle, build apps with windows and buttons in tkinter, "
-    "then make three complete games.",
-    "Six projects in Python, the language professional programmers use every day. The turtle draws as you code, "
-    "so you see every line work, and tkinter lets you build real apps with windows and buttons. Then three "
-    "advanced projects use tkinter's canvas for complete games: a space shooter, an endless flyer and a match "
-    "three puzzle.",
+    "Draw with Python's turtle, build apps with tkinter, then make three games.",
     "i-python", "Thonny or IDLE, free on any computer", "https://thonny.org",
     SETUP,
     """

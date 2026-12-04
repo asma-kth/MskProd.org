@@ -54,7 +54,7 @@ class Challenge(object):
 
 
 class Project(object):
-    def __init__(self, day, slug, title, blurb, minutes, learn, need, intro, steps, test, challenges, teacher,
+    def __init__(self, day, slug, title, blurb, minutes, learn, need, steps, test, challenges, teacher,
                  words=(), file=None, result=None, result_caption=None, icon="i-code"):
         self.day = day
         self.slug = slug
@@ -63,7 +63,6 @@ class Project(object):
         self.minutes = minutes
         self.learn = learn
         self.need = need
-        self.intro = intro
         self.steps = steps
         self.test = test
         self.challenges = challenges
@@ -87,13 +86,12 @@ class Project(object):
 
 
 class Track(object):
-    def __init__(self, slug, name, short, blurb, lead, icon, tool, tool_url, setup, teacher, projects, kit,
+    def __init__(self, slug, name, short, blurb, icon, tool, tool_url, setup, teacher, projects, kit,
                  lang, colour, showcase=-1, games=False):
         self.slug = slug
         self.name = name
         self.short = short
         self.blurb = blurb
-        self.lead = lead
         self.icon = icon
         self.tool = tool
         self.tool_url = tool_url

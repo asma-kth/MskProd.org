@@ -94,12 +94,11 @@ def exercise_html(topic, n, ex):
 def topic_page(i, topic):
     path = BASE + topic.slug + "/"
     trail = [("Home", "/"), ("Python", "/python/"), ("Practice", BASE), (topic.title, None)]
-    counts = {k: sum(1 for e in topic.exercises if e.level == k) for k in LEVELS}
     exercises = "".join(exercise_html(topic, n, ex) for n, ex in enumerate(topic.exercises, 1))
     revise = ""
     if topic.revise:
-        revise = ('<p class="px-revise">%s <span>Need to revise first? Read %s.</span></p>'
-                  % (ico("i-book"), " or ".join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in topic.revise)))
+        revise = ('<p class="px-revise">%s <span>Revise: %s</span></p>'
+                  % (ico("i-book"), ", ".join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in topic.revise)))
     prev_t = load()[i - 1] if i > 0 else None
     next_t = load()[i + 1] if i + 1 < len(load()) else None
     nav = '<nav class="px-nav" aria-label="Practice topics">%s%s</nav>' % (
@@ -113,24 +112,14 @@ def topic_page(i, topic):
     body = """<div class="wrap">%s</div>
 <div class="wrap px-wrap" data-practice="%s" data-px-total="%d">
   <header class="px-header">
-    <div class="badge-row">
-      <span class="badge badge-spec">%s Topic %d of %d</span>
-      <span class="badge">%s %d exercises</span>
-      <span class="badge">%s about %d minutes</span>
-    </div>
     <h1>%s</h1>
-    <p class="px-lead">%s</p>
     <div class="px-progress" aria-live="polite"><span class="px-bar"><i data-px-bar></i></span><span data-px-count>0 of %d solved</span></div>
   </header>
   <div class="px-cols">
     <div class="px-main">
       <div class="px-intro">
-        <h2 class="px-h">What you will practise</h2>
-        <ul class="px-skills">%s</ul>
         %s
-        <p class="px-how">%s <span>Write your code in the box, press <b>Run</b> to try it, then <b>Check my code</b>: it runs your code against the tests in your browser and ticks each one it passes. Stuck? Open a hint. Every answer has a model answer after you check it, and your code is saved on this device as you type.</span></p>
-        <details class="px-remind"><summary>%s Quick reminder: the Python you need</summary><div class="prose">%s</div></details>
-        <p class="px-levels"><span class="px-level is-warm">Warm up</span> %d &nbsp; <span class="px-level is-core">Practice</span> %d &nbsp; <span class="px-level is-challenge">Challenge</span> %d</p>
+        <details class="px-remind"><summary>%s Python reminder</summary><div class="prose">%s</div></details>
       </div>
       <div data-exam-set>%s</div>
       %s
@@ -140,11 +129,8 @@ def topic_page(i, topic):
     </aside>
   </div>
 </div>%s""" % (crumbs(trail), esc(topic.slug), len(topic.exercises),
-              ico("i-python"), i + 1, len(load()), ico("i-code"), len(topic.exercises), ico("i-clock"), topic.minutes,
-              esc(topic.title), markup.inline(topic.blurb), len(topic.exercises),
-              "".join("<li>%s</li>" % markup.inline(s) for s in topic.skills), revise,
-              ico("i-info"), ico("i-book"), markup.render(topic.reminder),
-              counts["warm"], counts["core"], counts["challenge"],
+              esc(topic.title), len(topic.exercises), revise,
+              ico("i-book"), markup.render(topic.reminder),
               exercises, nav, jump, _harness())
 
     ld = [crumbs_ld(trail), {
@@ -171,41 +157,18 @@ def hub_page():
     for i, t in enumerate(load()):
         cards.append('<a class="px-card" href="%s%s/" data-px-topic="%s" data-px-total="%d">'
                      '<span class="px-card-top"><span class="px-card-n">%d</span><span class="px-card-ico">%s</span></span>'
-                     '<h3>%s</h3><p>%s</p>'
+                     '<h2>%s</h2><p>%s</p>'
                      '<span class="px-card-foot"><span class="px-bar"><i></i></span><span data-px-count>%d exercises</span></span></a>'
                      % (BASE, t.slug, esc(t.slug), len(t.exercises), i + 1, ico(t.icon), esc(t.title), esc(t.short),
                         len(t.exercises)))
     body = """<div class="wrap">%s</div>
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <span class="eyebrow">%s Python from Scratch</span>
-      <h1>Python Practice</h1>
-      <p class="lead">Coding exercises and challenges, ten for every topic, from your first variables to A Level trees, graphs and functional programming. Write the code here, run it, and check it against the tests: everything runs in your browser.</p>
-      <div class="btn-row" style="margin-top:1.4rem">
-        <a class="btn btn-primary" href="%s%s/">%s Start with topic 1</a>
-        <a class="btn btn-secondary" href="/python/">%s The Python course</a>
-      </div>
-    </div>
-    <div class="stat-row">
-      <div class="stat"><b>%d</b><span>Topics</span></div>
-      <div class="stat"><b>%d</b><span>Exercises</span></div>
-      <div class="stat"><b>3</b><span>Levels</span></div>
-    </div>
-  </div>
-</div></section>
-<section class="section"><div class="wrap" data-practice-hub>
-  <div class="section-head"><h2>How it works</h2></div>
-  <ol class="px-steps">
-    <li><b>Read the task</b><span>Each exercise says exactly what to write, usually with an example of it working.</span></li>
-    <li><b>Write and run</b><span>Type into the code box and press Run. If your program asks for input, type it in the box first, one value per line.</span></li>
-    <li><b>Check your code</b><span>Check my code runs it against the tests and ticks each one it passes. Hints are there when you are stuck, and a model answer when you have finished.</span></li>
-  </ol>
-  <p class="px-hubnote">Each topic starts with three <span class="px-level is-warm">Warm up</span> exercises, then four for <span class="px-level is-core">Practice</span>, then three harder <span class="px-level is-challenge">Challenge</span> exercises. The topics build on each other, so a later topic can use anything from an earlier one. Your code and the exercises you have solved are saved on this device only.</p>
-  <div class="section-head" style="margin-top:2rem"><h2>Topics</h2></div>
+<div class="wrap px-wrap" data-practice-hub>
+  <header class="px-header">
+    <h1>Python Practice</h1>
+    <p class="px-lead">Ten exercises per topic, checked in your browser.</p>
+  </header>
   <div class="px-cards">%s</div>
-</div></section>""" % (crumbs(trail), ico("i-python"), BASE, load()[0].slug, ico("i-play"), ico("i-book"),
-                       len(load()), total, "".join(cards))
+</div>""" % (crumbs(trail), "".join(cards))
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org", "@type": "LearningResource",
         "name": "Python Practice", "url": SITE_URL + path,

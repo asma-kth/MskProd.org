@@ -323,9 +323,6 @@ DAY1 = Project(
      "Keep lots of things in an array of objects", "Hit test a mouse click, and keep score"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "A mouse makes popping easier than a touchpad"],
-    "Balloons drift up from the bottom of the sky. Click one to pop it and score a point, but let five get away "
-    "and the game is over. Along the way you will learn the idea at the heart of every video game: the game "
-    "loop, which moves everything a little and draws it again, sixty times a second.",
     [
         Step("A sky to play in",
              "Open the [Web Studio](/coding-club/web-studio/) and choose **Day 1: Balloon Pop** under **Games**. "
@@ -668,9 +665,6 @@ DAY2 = Project(
      "Spot a collision between two things", "Make a game harder as it goes on"],
     ["A computer with a web browser and a keyboard", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Day 1, for the canvas and the game loop"],
-    "Meteors rain down on your ship. Slide left and right to dodge them: three hits and you are done. The longer "
-    "you survive, the higher your score, and the harder the storm gets. Today's new idea is the keyboard: the game "
-    "remembers which keys are held down, so the ship glides smoothly while you hold an arrow.",
     [
         Step("A sky full of stars",
              "Choose **Day 2: Meteor Dodge** in the Web Studio. The page has a black canvas. The script fills an "
@@ -985,9 +979,6 @@ DAY3 = Project(
      "Control a paddle with the mouse and the keyboard", "Change the angle of a bounce with a little maths"],
     ["A computer with a web browser and a mouse", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 1 and 2, for the game loop and the keyboard"],
-    "A ball races round a court, and your paddle is all that stops it escaping. Every hit scores a point and makes "
-    "the ball a little faster. Where it hits the paddle matters: the middle sends it straight up, the ends send it "
-    "off at an angle. Today's new idea is velocity: a ball's speed across and its speed down.",
     [
         Step("The court",
              "Choose **Day 3: Paddle Rally**. `drawCourt` draws white lines with `strokeRect`, a rectangle that is "
@@ -1305,9 +1296,6 @@ DAY4 = Project(
      "Remember the state of a game in variables", "Wait before acting with `setTimeout`"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Day 1, for arrays and click events"],
-    "Sixteen cards lie face down. Turn over two: if they match, they stay up. If not, they turn back over, and you "
-    "have to remember where they were. This game needs no canvas: every card is a button that JavaScript makes, "
-    "and the clever part is remembering which cards are turned over at each moment.",
     [
         Step("The board",
              "Choose **Day 4: Pair Up**. The page has a message and an empty `board`. The CSS makes the board a "
@@ -1666,9 +1654,6 @@ DAY5 = Project(
      "Move a player one square at a time, with solid walls", "Use game state to lock and unlock the exit"],
     ["A computer with a web browser and a keyboard", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Day 2, for the keyboard"],
-    "This maze is drawn from text: each `#` is a wall, each `.` is floor, `C` is a coin and `E` is the exit. "
-    "Change the letters and you have a new level, which is exactly how many real games store theirs. Collect "
-    "every coin to open the exit, in as few moves as you can.",
     [
         Step("Draw the maze",
              "Choose **Day 5: Treasure Maze**. The level is a list of nine strings, twelve characters each: one "
@@ -2065,9 +2050,6 @@ DAY6 = Project(
      "Check whether two rectangles overlap", "Put a whole game together: a goal, a hazard, a timer and a restart"],
     ["A computer with a web browser and a keyboard", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 1 to 3, for the game loop, keys and velocity"],
-    "Every platform game needs the same few ideas: gravity pulls you down, the ground stops you, and a jump "
-    "launches you up until gravity wins again. Today you will build them all, then add five gems to collect, "
-    "water to avoid and a clock to beat.",
     [
         Step("The scene",
              "Choose **Day 6: Gem Jumper**. The CSS paints a sky behind the canvas. The platforms are an array of "
@@ -2161,13 +2143,7 @@ for _day in (DAY1, DAY2, DAY3, DAY4, DAY5, DAY6):
 
 TRACK = Track(
     "games", "Game making in JavaScript", "Games",
-    "Make six games in JavaScript that run in any browser, from Balloon Pop to Gem Jumper, then three advanced "
-    "ones: a tower defence, a slingshot physics game and a fruit slicer.",
-    "Six games, written in JavaScript, the language every web browser understands. They are built in the site's "
-    "Web Studio, so they work on any school computer, a Chromebook or a computer at home, with nothing to install "
-    "and no account. Each step's game runs on its page, so you can play it as you build it, and Download saves "
-    "your finished game as one file that plays anywhere. Then three advanced games add real game maths: aiming "
-    "turrets, slingshot physics and slicing with a swipe.",
+    "Make six games in JavaScript, then three advanced ones.",
     "i-gamepad", "The Web Studio on this site, or Notepad and a browser: nothing to install",
     "/coding-club/web-studio/",
     SETUP,

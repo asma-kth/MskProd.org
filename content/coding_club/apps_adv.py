@@ -387,12 +387,6 @@ ADV1 = Project(
      "Organise a game with procedures and global variables", "Save a best score with TinyDB"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Day 6, Catch the Ball, for sprites, canvases and clocks"],
-    "Shooting games have been in arcades and on phones for as long as there have been video games. In this one "
-    "you fly a ship along the bottom of the screen, slide your finger to steer and tap to fire. Alien saucers "
-    "sweep across the sky, creeping lower every time they turn, and meteors fall from above.\n\n"
-    "Every picture and sound in the game is ready to download, and you build the game in twelve steps over "
-    "about three sessions: a ship that fits any phone, lasers, a saucer that bounces and explodes, meteors, "
-    "lives, a game over dialog and a best score that is saved on the phone.",
     sp,
     ["Sliding a finger steers the ship, which never leaves the screen.",
      "Tapping fires one laser at a time, with a sound.",
@@ -744,12 +738,6 @@ ADV2 = Project(
      "Use local variables and fractions of the screen", "Keep the best round with TinyDB"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Day 6, Catch the Ball, for sprites, canvases and clocks"],
-    "Mini golf is all about the perfect putt: hit the ball too softly and it stops short, too hard and it skips "
-    "right over the hole. In this game you flick the ball with your finger, and it rolls, bounces off the hedge "
-    "and slows down, just like a real ball.\n\n"
-    "There are three holes, each with a wall sliding across and a pond to avoid, and the course is kept in a list "
-    "of lists, so adding more holes is easy. You will build it in eleven steps over two or three sessions, and "
-    "finish with a scorecard that remembers your best round.",
     gg,
     ["Flicking a still ball sends it the way you flicked, faster for a faster flick.",
      "The ball bounces off the edges and slows down until it stops.",
@@ -1125,12 +1113,6 @@ ADV3 = Project(
      "Keep the data apart from how it is shown"],
     ["A computer with a web browser", "A phone or tablet with the MIT AI2 Companion app",
      "Day 4, True or False Quiz, for lists and global variables"],
-    "To do list apps are on millions of phones, and they all work in much the same way. You type a task and "
-    "add it, choose how important it is and when it is due, and tick it off when it is finished. The list is "
-    "sorted with the most important tasks first, and it is still there tomorrow.\n\n"
-    "Behind the screen, the app keeps every task as a small list inside one big list, and turns them into lines "
-    "of text to show. That is how real apps are built: the data in one place and the screen in another. You "
-    "will build it in ten steps over two or three sessions.",
     tp,
     ["Adding a task puts it on the list; an empty box gives a message instead.",
      "Tapping a task gives Done, Delete and Cancel.",

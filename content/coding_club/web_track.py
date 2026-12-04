@@ -186,8 +186,6 @@ DAY1 = Project(
     ["Write HTML tags, which open and close", "Make headings, paragraphs and lists",
      "Make words bold and italic", "Link to another website"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad"],
-    "Every website you have ever visited is made of HTML, the language that tells a browser what is on a page. "
-    "Today you will write a page about the most interesting person you know: you.",
     [
         Step("Open your project",
              "Open the [Web Studio](/coding-club/web-studio/) in a new tab and choose **Day 1: All About Me** from "
@@ -369,8 +367,6 @@ DAY2 = Project(
      "Draw boxes with borders, padding and rounded corners", "Style one element with a class"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Day 1's page, or the one the Studio starts you with"],
-    "Yesterday's page was all black text on white. Today you will style it with CSS, the language of colour and "
-    "layout. The HTML hardly changes: one new line links it to a stylesheet, and the stylesheet does the rest.",
     [
         Step("Link a stylesheet",
              "In the Web Studio, choose **Day 2: Style Studio**. It starts with the All About Me page and one new "
@@ -578,8 +574,6 @@ DAY3 = Project(
      "Lay out cards side by side with flexbox", "Add shadows and a hover effect"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 1 and 2, for HTML and CSS"],
-    "Real websites have a header, a menu, content laid out in a grid and a footer. Today you will build one: a fan "
-    "site for your top five animals, each on its own card, side by side.",
     [
         Step("Plan the page",
              "In the Web Studio, choose **Day 3: Top 5 Fan Site**. The page has three parts: a `<header>` at the "
@@ -776,9 +770,6 @@ DAY4 = Project(
      "Pick at random from an array", "Change words and colours with code"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 1 and 2, for HTML and CSS"],
-    "HTML says what is on a page and CSS how it looks. JavaScript makes it do things. Today you will build a "
-    "Magic Compliment Machine: press the button and it says something nice about you, in a new colour every "
-    "time.",
     [
         Step("A button on the page",
              "In the Web Studio, choose **Day 4: Magic Button**. The page has a button and a paragraph, each with "
@@ -1035,8 +1026,6 @@ DAY5 = Project(
      "Repeat code every second with `setInterval`", "Start, stop and restart a game"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Day 4, for buttons and click events"],
-    "Today you will make a real game. A star appears somewhere in a night sky. Click it and it jumps somewhere "
-    "else, and you score a point. But the star moves on its own every second, and the clock is ticking.",
     [
         Step("The night sky",
              "In the Web Studio, choose **Day 5: Star Catcher**. The game area is a `<div>` with the id `game`, "
@@ -1312,9 +1301,6 @@ DAY6 = Project(
      "Keep numbers between limits with `Math.min` and `Math.max`", "Change a pet's mood with `if` and `else if`"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 4 and 5, for events and intervals"],
-    "Meet Mochi, a cat who lives in your browser. Every second Mochi gets a little hungrier and a little more "
-    "bored. Two bars show how Mochi is doing, and it is up to you to keep them filled up. Leave Mochi alone too "
-    "long and you might come back to an empty basket.",
     [
         Step("Meet your pet",
              "In the Web Studio, choose **Day 6: Pet Pal**. The page has the pet, a line about its mood, two bars "
@@ -1390,12 +1376,7 @@ This is state: a few numbers that describe the pet, changed by time and by event
 
 TRACK = Track(
     "web", "Web development", "Web",
-    "Build web pages in HTML, style them with CSS and bring them to life with JavaScript, from a page about you "
-    "to a virtual pet, then three advanced apps: a drum machine, a photo filter app and a typing test.",
-    "Six projects in the three languages of the web: HTML for content, CSS for style and JavaScript to make "
-    "things happen. Everything runs in the site's own Web Studio, so there is nothing to install, and every page "
-    "you make can be downloaded and opened in any browser. Then three advanced projects build real apps, with "
-    "sound made from code, photos changed pixel by pixel, and a typing test that charts your speed.",
+    "Build web pages with HTML, CSS and JavaScript, then three apps.",
     "i-web", "The Web Studio on this site, or Notepad and a browser", "/coding-club/web-studio/",
     SETUP,
     """

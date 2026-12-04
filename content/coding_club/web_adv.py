@@ -550,12 +550,6 @@ ADV1 = Project(
     ["A computer with a web browser, and headphones or speakers",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 4 to 6, for events, timers and state"],
-    "Drum machines and beat making apps all work the same way: a grid of pads, one row for each drum and one "
-    "column for each step of the beat, and a sequencer that sweeps across the grid, playing every pad that is "
-    "switched on.\n\n"
-    "Beat Lab builds that from scratch. JavaScript makes the 64 pads, and the drums are not recordings: each one "
-    "is made from numbers, with a sine wave for the kick and random noise for the snare, hi hat and clap, shaped by "
-    "filters and fades. Then come a tempo slider, random beats, a mixer, and bars that dance to the sound.",
     [
         Step("The page",
              "Choose **Advanced 1: Beat Lab** in the Web Studio. The page has a header, a row of controls, and an "
@@ -1857,13 +1851,6 @@ ADV2 = Project(
     ["A computer with a web browser",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 4 to 6, for events and functions. A photo of your own is a bonus."],
-    "Every photo app has filters: one tap and your picture turns black and white, warm and golden, or old "
-    "fashioned brown. Underneath, a filter is a little sum done to every one of the picture's pixels, hundreds of "
-    "thousands of times in the blink of an eye.\n\n"
-    "Filter Studio paints its own picture in code, a sunset over mountains and a lake, so there is always "
-    "something to work on. Then you will read its pixels, write nine filters, add sliders for brightness, "
-    "contrast and saturation, show a preview of every filter on its button, open your own photos, compare "
-    "before and after, add frames, and save the result.",
     [
         Step("The layout",
              "Choose **Advanced 2: Filter Studio** in the Web Studio. The page has a header, a canvas for the photo "
@@ -2020,13 +2007,6 @@ ADV3 = Project(
     ["A computer with a web browser and a keyboard",
      "The [Web Studio](/coding-club/web-studio/), or Notepad",
      "Days 4 to 6, for events, timers and state"],
-    "Typing tests are some of the most popular little apps on the web: a passage of text, a clock, and letters "
-    "lighting up as you type them right or wrong. They are also a good way to get faster at typing, which makes "
-    "all your coding quicker.\n\n"
-    "Speed Typer splits its text into single letters so each one can be coloured, listens to every key, works "
-    "out your words a minute and accuracy as you go, and counts down a minute on a ring. At the end it draws a "
-    "chart of your speed, second by second, and tells you which keys to practise. An on screen keyboard lights "
-    "up the next key to press.",
     [
         Step("The layout",
              "Choose **Advanced 3: Speed Typer** in the Web Studio. The page has three stat cards in a CSS grid, a "

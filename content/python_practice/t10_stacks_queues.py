@@ -366,7 +366,7 @@ Write a class `PriorityQueue` with methods `enqueue(item, priority)`, `dequeue()
 - `undo()` takes off the last piece written; with nothing to undo, it does nothing
 - `redo()` puts back the last piece undone; with nothing to redo, it does nothing
 
-Writing something new after an undo clears everything that could have been redone, just like a real editor. Use two stacks.""",
+Writing something new after an undo clears the redo stack. Use two stacks.""",
        '''class Editor:
     def __init__(self):
         self.text = ""

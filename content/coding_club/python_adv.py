@@ -359,13 +359,6 @@ ADV1 = Project(
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "A keyboard: you play with the arrow keys and Space",
      "Days 5 and 6, for windows, functions and `global`"],
-    "In a fixed shooter your ship slides along the bottom of the screen while a fleet of aliens marches down "
-    "from above. Games like this filled the first video arcades, and they are still one of the best ways to learn "
-    "how every video game works.\n\n"
-    "You will build the whole game from shapes on a tkinter canvas: a starry sky, a ship that glides and fires, "
-    "a fleet of 32 aliens that marches and drops bombs, explosions, a score, lives, a game over screen and waves "
-    "that get faster and faster. It is a big project, so it is split into twelve steps over about three "
-    "sessions, and every step ends with a game you can run.",
     [
         Step("A window full of stars",
              "Save a new file as `galaxy_guard.py`. `WIDTH` and `HEIGHT` are in capitals because they never "
@@ -1254,12 +1247,6 @@ ADV2 = Project(
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "A keyboard: Space boosts the rocket",
      "Galaxy Guard, Advanced 1, helps: it explains the game loop, tags and collisions"],
-    "In an endless flyer you tap one key to keep your craft in the air while the world scrolls past, and one "
-    "touch of an obstacle ends the run. It sounds simple, but making it feel right takes real physics: gravity "
-    "that pulls harder the longer you fall, and a boost that kicks you back up.\n\n"
-    "You will build Rocket Hop from nothing: a sunset sky blended in code, a rocket made from a list of shapes, "
-    "columns of space rock with craters, a score, a best score saved in a file so it is still there tomorrow, "
-    "smoke trails, and a rocket that tips its nose up as it climbs and down as it dives.",
     [
         Step("A sunset sky",
              "Save a new file as `rocket_hop.py`. Every colour on a screen is a mix of red, green and blue light, "
@@ -1479,13 +1466,6 @@ ADV3 = Project(
     ["A computer with Thonny or IDLE, or this page's **Run it here** button",
      "A mouse or trackpad: you play by clicking",
      "Day 6, Quiz Master, for lists of lists"],
-    "Match three puzzles are some of the most played games in the world. Swap two neighbouring gems, and any "
-    "line of three or more the same vanishes, the gems above fall into the gap, and new ones drop in from the "
-    "top. Sometimes the falling gems make new lines by themselves, and a chain reaction rattles down the "
-    "board.\n\n"
-    "Under the colours, a game like this is a grid of numbers and a few clever loops. You will keep the board "
-    "in a list of lists, turn mouse clicks into rows and columns, search the grid for lines, make crystals fall "
-    "and run chain reactions, then add moves, a target and floating points.",
     [
         Step("The board",
              "Save a new file as `crystal_swap.py`. The board is 8 rows of 8 cells, each 56 pixels square, under "

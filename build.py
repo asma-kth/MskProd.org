@@ -142,7 +142,7 @@ def _club_band():
       <div>
         <span class="eyebrow">%s Coding Club</span>
         <h2>Coding Club: 30 small projects</h2>
-        <p class="lead">Python turtle and tkinter, micro:bit, web pages, JavaScript games and phone apps, one project a session, with a picture for every step.</p>
+        <p class="lead">Python, micro:bit, web pages, JavaScript games and phone apps.</p>
         <div class="btn-row" style="margin-top:1.4rem">
           <a class="btn btn-primary" href="/coding-club/">%s Open the Coding Club</a>
           <a class="btn btn-secondary" href="/coding-club/web-studio/">%s Web Studio</a>

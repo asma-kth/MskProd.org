@@ -84,8 +84,7 @@ def _worksheet(course, unit, topic):
             % (i + 1, cmd, markup.inline(q.stem), q.marks, fig,
                _lines(max(3, q.marks * 2))))
     section_b = ('<section class="ws-section ws-break"><h2>Section B</h2>'
-                 '<p class="ws-lead">Answer in the space provided. The number of marks '
-                 'tells you how many separate points to make.</p>'
+                 '<p class="ws-lead">Answer in the space provided.</p>'
                  '<ol class="ws-list">%s</ol></section>' % "".join(b_items)) if topic.exam else ""
 
     # -------------------------------------------------------- mark scheme

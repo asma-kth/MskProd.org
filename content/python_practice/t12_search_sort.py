@@ -142,7 +142,7 @@ EXERCISES = [
     Ex("Binary search", "core",
        """Write a function `binary_search(items, target)` for a sorted list. Keep two markers, `low` and `high`, round the part still to search. Look at the middle item: if it is the target, return its index; if it is too small, search the right half; if too big, the left half. Return `-1` if the part to search becomes empty.
 
-A binary search of a thousand items should look at about ten of them. The last test checks that.""",
+It must not look at every item.""",
        '''def binary_search(items, target):
     low = 0
     high = len(items) - 1
@@ -177,7 +177,7 @@ A binary search of a thousand items should look at about ten of them. The last t
     Ex("Insertion sort", "core",
        """Write a function `insertion_sort(items)` that sorts the list in place. Take each item from the second one onwards; shift the bigger items in the sorted part before it one place right, then drop the item into the gap.
 
-Insertion sort is quick on a list that is already nearly sorted: given a sorted list it makes just one comparison per item. The last test checks that. Do not use `sort` or `sorted`.""",
+On a list that is already sorted it should make one comparison per item. Do not use `sort` or `sorted`.""",
        '''def insertion_sort(items):
     for i in range(1, len(items)):
         current = items[i]
@@ -380,7 +380,7 @@ def merge_sort(items):
     Ex("First of many", "challenge",
        """A sorted list can hold repeats, such as `[1, 2, 2, 2, 3, 5]`. Write `first_index(items, target)`, which returns the index of the first copy of target, or `-1`, using a binary search.
 
-When the middle item matches, do not stop: remember its index and keep searching the left half, in case there is an earlier copy. Like any binary search it should look at only a few items, even when there are a thousand copies of the target.""",
+When the middle item matches, do not stop: remember its index and keep searching the left half, in case there is an earlier copy. It must look at only a few items, even with a thousand copies of the target.""",
        '''def first_index(items, target):
     low = 0
     high = len(items) - 1

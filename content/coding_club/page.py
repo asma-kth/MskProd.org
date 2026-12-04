@@ -385,15 +385,14 @@ def project_page(project, prev, nxt):
       </div>
       <div class="cc-hero-pic">%(result)s</div>
     </header>
-    <div class="cc-intro">%(intro)s</div>
     <div class="cc-know">
       <section aria-labelledby="learn"><h2 id="learn">%(target)s You will learn</h2><ul>%(learn)s</ul></section>
       <section aria-labelledby="need"><h2 id="need">%(box)s You will need</h2><ul>%(need)s</ul></section>
     </div>
     %(words)s
     <section class="cc-steps-wrap" aria-labelledby="steps"><h2 id="steps">Step by step</h2><ol class="cc-steps">%(steps)s</ol></section>
-    <section class="cc-test" aria-labelledby="test"><h2 id="test">%(check)s Test it</h2><p>Tick each one when it works. If one does not, look back at the step it comes from.</p><ul>%(tests)s</ul></section>
-    <section class="cc-challenges" aria-labelledby="chal"><h2 id="chal">%(trophy)s Stretch challenges</h2><p>Finished early? Try these. Each one has a hint if you get stuck.</p><ol>%(chal)s</ol></section>
+    <section class="cc-test" aria-labelledby="test"><h2 id="test">%(check)s Test it</h2><ul>%(tests)s</ul></section>
+    <section class="cc-challenges" aria-labelledby="chal"><h2 id="chal">%(trophy)s Stretch challenges</h2><ol>%(chal)s</ol></section>
     %(finished)s
     <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
     %(nav)s
@@ -401,7 +400,7 @@ def project_page(project, prev, nxt):
 </div>%(payload)s""" % {
         "track": track.slug, "crumbs": crumbs(trail), "trackname": esc(track.name), "title": esc(project.title),
         "blurb": inline(project.blurb), "chips": chips(project), "go": ico("i-play"), "printer": ico("i-print"),
-        "result": result_pic(project), "intro": md(project.intro), "target": ico("i-target"), "learn": learn,
+        "result": result_pic(project), "target": ico("i-target"), "learn": learn,
         "box": ico("i-tools"), "need": need, "words": words, "steps": steps, "check": ico("i-check"), "tests": tests,
         "trophy": ico("i-trophy"), "chal": "".join(chal), "finished": finished, "teach": ico("i-user"),
         "teacher": md(project.teacher), "nav": nav, "payload": payload, "pyv": PYV}
@@ -433,8 +432,7 @@ def track_page(track):
     advbtn = ""
     if adv:
         advanced = ('<section class="cc-days cc-adv" id="advanced" aria-labelledby="adv-h"><h2 id="adv-h">Advanced '
-                    'projects</h2><p>%s</p><div class="cc-cards">%s</div></section>'
-                    % (ADV_INTRO, "".join(card(p) for p in adv)))
+                    'projects</h2><div class="cc-cards">%s</div></section>' % "".join(card(p) for p in adv))
         advbtn = ('<a class="btn btn-secondary btn-sm" href="#advanced">%s Advanced projects</a>' % ico("i-trophy"))
     kit = "".join("<li>%s</li>" % inline(k) for k in track.kit)
     body = """<div class="wrap cc-page cc-%(slug)s">
@@ -445,11 +443,11 @@ def track_page(track):
     <p class="cc-lead">%(lead)s</p>
     <div class="cc-hero-btns"><a class="btn btn-primary btn-sm" href="#days">%(go)s See the six projects</a>%(advbtn)s<a class="btn btn-secondary btn-sm" href="#setup">%(tools)s Get set up</a></div>
   </header>
-  <section class="cc-days" id="days" aria-labelledby="days-h"><h2 id="days-h">Six days, six projects</h2><p>One small project a session. Each one is a numbered list of steps with a picture of what to click and what you should see, then tests and stretch challenges for anyone who finishes early.</p><div class="cc-cards">%(cards)s</div></section>
+  <section class="cc-days" id="days" aria-labelledby="days-h"><h2 id="days-h">Six days, six projects</h2><div class="cc-cards">%(cards)s</div></section>
   %(advanced)s
   <section class="cc-setup" id="setup" aria-labelledby="setup-h"><h2 id="setup-h">Get set up before day 1</h2><div class="cc-kit"><h3>You will need</h3><ul>%(kit)s</ul></div><ol class="cc-steps">%(setup)s</ol></section>
   <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
-</div>""" % {"slug": track.slug, "crumbs": crumbs(trail), "name": esc(track.name), "lead": inline(track.lead),
+</div>""" % {"slug": track.slug, "crumbs": crumbs(trail), "name": esc(track.name), "lead": inline(track.blurb),
              "go": ico("i-play"), "tools": ico("i-tools"), "cards": "".join(cards), "kit": kit, "setup": setup,
              "advanced": advanced, "advbtn": advbtn,
              "teach": ico("i-user"), "teacher": md(track.teacher)}
@@ -457,11 +455,6 @@ def track_page(track):
     write(path, layout(title="Coding Club: %s" % track.name, description=plain(track.blurb), path=path, body=body,
                        active=BASE, jsonld=ld, extra_head=CSS, scripts=["/assets/js/club.js"]))
     return path
-
-
-ADV_INTRO = ("Three bigger builds for students who have finished the six. Each one takes two or three sessions "
-             "and adds new ideas to everything the six projects taught. Any step can be picked up as it stands, "
-             "so a student who misses a session can carry straight on.")
 
 
 def _setup_step(step, n, track):
@@ -530,28 +523,20 @@ def hub_page(all_tracks):
                      % (ico("i-trophy"), "".join('<li><a href="%s%s/%s/"><b>%d</b> %s</a></li>'
                                                  % (BASE, t.slug, p.slug, p.day - 6, esc(p.title)) for p in adv)))
         cards.append('<section class="cc-track cc-%s" aria-labelledby="t-%s"><div class="cc-track-pic">%s</div>'
-                     '<div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s</a></h2><p>%s</p><p class="cc-tool">'
+                     '<div class="cc-track-text"><h2 id="t-%s"><a href="%s%s/">%s</a></h2><p class="cc-tool">'
                      '%s %s</p><ol class="cc-daylist">%s</ol></div></section>'
-                     % (t.slug, t.slug, thumb(t.showcase), t.slug, BASE, t.slug, esc(t.name), inline(t.blurb),
+                     % (t.slug, t.slug, thumb(t.showcase), t.slug, BASE, t.slug, esc(t.name),
                         ico("i-tools"), inline(t.tool), days))
     body = """<div class="wrap cc-page">
   %(crumbs)s
   <header class="cc-track-hero cc-hub-hero">
     <p class="cc-kicker">Key Stage 3</p>
     <h1>Coding Club</h1>
-    <p class="cc-lead">Five tracks, each with six small projects and then three advanced ones: draw with Python's turtle and build windows with tkinter, program a micro:bit, make web pages, make games in JavaScript, and build apps for a phone. Every project is a list of steps with a picture of what to click and what you should see.</p>
+    <p class="cc-lead">Step by step projects in five tracks.</p>
   </header>
   <div class="cc-tracks">%(cards)s</div>
-  <section class="cc-howto" aria-labelledby="how"><h2 id="how">How a session works</h2><ol class="cc-how">
-    <li><b>See it.</b> Each project starts with a picture of what you will make.</li>
-    <li><b>Build it.</b> Follow the numbered steps. New lines of code are highlighted, so you always know what to type.</li>
-    <li><b>Check it.</b> After each step, compare your screen with the picture.</li>
-    <li><b>Test it.</b> Tick off the tests at the end.</li>
-    <li><b>Stretch it.</b> Finished early? Each project has three stretch challenges, with hints.</li>
-  </ol></section>
-  <section class="cc-hubteacher page-panel" aria-labelledby="running"><div class="prose">%(teacher)s</div></section>
-</div>""" % {"crumbs": crumbs(trail), "cards": "".join(cards), "teacher": md(HUB_TEACHER).replace(
-        '<h2 id="running-the-club">', '<h2 id="running">', 1)}
+  <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
+</div>""" % {"crumbs": crumbs(trail), "cards": "".join(cards), "teach": ico("i-user"), "teacher": md(HUB_TEACHER)}
     ld = [crumbs_ld(trail), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Coding Club",
                              "url": SITE_URL + path,
                              "description": "%d step by step coding projects for Key Stage 3 clubs." % count}]
@@ -584,7 +569,7 @@ def studio_page(all_tracks):
   %(crumbs)s
   <header class="cc-studio-head">
     <h1>Web Studio</h1>
-    <p class="cc-lead">Write a web page or a game in three files, as a web developer does, and see it change as you type. Your work is saved in this browser.</p>
+    <p class="cc-lead">Write HTML, CSS and JavaScript and see the result as you type.</p>
   </header>
   <div class="cc-studio" data-studio>
     <div class="cs-bar">

@@ -150,7 +150,7 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
 !key Formatting changes what you see, not what is stored :: A cell showing £27.50 may hold 27.4999. Add up a column of cells like that and the total can be a penny different from the values on screen. Where money has to add up exactly, use `ROUND` in the formula rather than relying on the format.
 """),
         Section("Sources and further reading", """
-- [OCR Cambridge Advanced National in IT: Data Analytics (H019, H119)](%s): the qualification page, with the specification and assessment materials.
+- [OCR Cambridge Advanced National in IT: Data Analytics (H019, H119)](%s)
 - [The H019 and H119 specification (PDF)](%s): F202's content, topic area by topic area. Check that your version matches.
 - [Microsoft Excel help and learning](https://support.microsoft.com/en-us/excel): official guidance on every function and tool.
 - [Google Sheets function list](https://support.google.com/docs/table/25273): every Sheets function, with examples.
@@ -1254,7 +1254,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
 + Files are saved as numbered versions, with the final version clearly named
 """),
         Section("Sources and further reading", """
-- [OCR: IT Data Analytics (H019, H119)](%s): the qualification page, with the specification and assessment information your teacher works from.
+- [OCR: IT Data Analytics (H019, H119)](%s)
 - [The H019 and H119 specification (PDF)](%s): F202's content and how it is assessed.
 - [JCQ: instructions for conducting non-examination assessments](https://www.jcq.org.uk/exams-office/non-examination-assessments/): the rules every centre follows for coursework.
 - [JCQ: artificial intelligence](https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/): what counts as misuse of AI, and how to acknowledge permitted use.

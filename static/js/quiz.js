@@ -380,7 +380,7 @@
     var lis = examq.querySelectorAll(".ms li");
     var verdict = examq.querySelector("[data-verdict]");
     if (verdict) verdict.textContent = lang === "sql" ? "Running your SQL against the database." :
-      examq.closest(".px-ex") ? "Running your code against the tests." : "Running your program against the mark scheme.";
+      examq.closest(".px-ex") ? "Running the tests." : "Running your program against the mark scheme.";
     return codemark().then(function (py) {
       py.globals.set("__msk_src", src);
       py.globals.set("__msk_checks", checks);
@@ -413,20 +413,17 @@
 
   /* The Python practice pages check code against tests rather than award exam marks. */
   function practiceVerdict(res, max) {
-    if (res.offline) return "Python could not be loaded, so your code cannot be run and checked here. Try again when you are online.";
-    if (!res.answered) return "You have not changed the starter code yet. Write your answer in the box, then check it.";
-    if (res.awarded >= max) return "Every test passed. Compare your code with the model answer below.";
-    return "Your code passed " + res.awarded + " of " + max + " tests. The unticked tests say what it does not do yet. Fix it and check again.";
+    if (res.offline) return "Python could not load. Try again online.";
+    if (!res.answered) return "Change the starter code first.";
+    if (res.awarded >= max) return "All tests passed.";
+    return res.awarded + " of " + max + " tests passed.";
   }
 
   function verdictFor(kind, res, max) {
-    if (res.offline) return "Python could not be loaded, so this program cannot be run and marked here. Compare it with the program in the mark scheme and give yourself the marks it earns.";
-    if (!res.answered) return "You have not answered this yet. In the real exam a blank is a guaranteed zero, so always write something.";
-    if (res.awarded >= max) return kind === "text" ? "That covers every mark point. Check the model answer as well, because how you order and link the points is what separates a top answer from an average one." : "Full marks.";
-    if (kind === "code") return "Your program earned " + res.awarded + " of " + max + ". The unticked lines say what it does not do yet. Fix it and mark it again.";
-    if (kind !== "text") return res.awarded ? "Part marks: " + res.awarded + " of " + max + ". The mark scheme below shows the answers that earn the rest." : "No marks this time. The mark scheme below shows the answer.";
-    if (res.awarded >= Math.ceil(max / 2)) return "Part marks. You have the right idea but the answer is missing " + (max - res.awarded) + " mark point" + (max - res.awarded === 1 ? "" : "s") + ". The unticked lines below show exactly what to add.";
-    return "The marker found " + res.awarded + " of " + max + ". Read the unticked mark points below, then close this and write the answer again from memory. Rewriting is what makes it stick.";
+    if (res.offline) return "Python could not load. Compare your program with the mark scheme.";
+    if (!res.answered) return "Not answered.";
+    if (res.awarded >= max) return "Full marks.";
+    return res.awarded + " of " + max + " marks.";
   }
 
   function record(examq, awarded, max, self) {
