@@ -563,6 +563,455 @@ def delete(node, value):
        explain="The smallest value on the right is the next value in order, so it can take the deleted value's place without breaking the rule. Forgetting to delete it from below leaves it in the tree twice."),
 ]
 
+# A node that fails if anything looks at its value: proof that a search kept to one path.
+TRAP = ("class Trap:\\n    left = None\\n    right = None\\n    @property\\n    def value(self):\\n"
+        "        raise RuntimeError('looked down the wrong side')\\n")
+IN = "def _in(n):\\n    return [] if n is None else _in(n.left) + [n.value] + _in(n.right)\\n"
+
+EXERCISES += [
+    Ex("Smallest and largest", "core",
+       """In a binary search tree the smallest value is as far left as you can go, and the largest as far right. Write `smallest(node)` and `largest(node)` for a tree that is never empty. Each should follow one path down the tree, not visit every node.
+
+```
+>>> smallest(t), largest(t)
+(1, 14)
+```""",
+       NODE + '''
+
+def smallest(node):
+    pass
+
+
+def largest(node):
+    pass
+''',
+       NODE + '''
+
+def smallest(node):
+    while node.left is not None:
+        node = node.left
+    return node.value
+
+
+def largest(node):
+    while node.right is not None:
+        node = node.right
+    return node.value
+''',
+       [("The example tree: smallest 1, largest 14", 'test("' + T + 'result = (smallest(t), largest(t))") == (1, 14)'),
+        ("A single node is both", 'test("result = (smallest(Node(5)), largest(Node(5)))") == (5, 5)'),
+        ("The root can be the smallest or the largest", 'test("result = (smallest(Node(2, None, Node(9))), largest(Node(9, Node(2))))") == (2, 9)'),
+        ("Follows one path only", 'test("' + TRAP + 'result = (smallest(Node(8, Node(3), Trap())), largest(Node(8, Trap(), Node(10))))") == (3, 10)')],
+       hints=["Keep moving `node = node.left` while there is a left child.",
+              "The largest is the same idea going right."],
+       wrong=[NODE + '''
+
+def smallest(node):
+    if node is None:
+        return 10 ** 9
+    return min(node.value, smallest(node.left), smallest(node.right))
+
+
+def largest(node):
+    if node is None:
+        return -10 ** 9
+    return max(node.value, largest(node.left), largest(node.right))
+'''],
+       explain="Searching the whole tree gets the right answer for any binary tree, but a binary search tree's ordering means one path is enough: about 20 steps for a balanced tree of a million values."),
+
+    Ex("Mirror image", "core",
+       """Write `mirror(node)`, which turns a binary tree into its mirror image by swapping the left and right children of every node, in place, and returns the root. The inorder traversal of a mirrored binary search tree is in descending order.
+
+""" + PICTURE,
+       NODE + '''
+
+def mirror(node):
+    pass
+''',
+       NODE + '''
+
+def mirror(node):
+    if node is not None:
+        node.left, node.right = mirror(node.right), mirror(node.left)
+    return node
+''',
+       [("The mirrored example tree's preorder is 8, 10, 14, 3, 6, 1", 'test("' + T + PRE + 'result = _pre(mirror(t))") == [8, 10, 14, 3, 6, 1]'),
+        ("Its inorder is in descending order", 'test("' + T + IN + 'mirror(t)\\nresult = _in(t)") == [14, 10, 8, 6, 3, 1]'),
+        ("It changes the tree in place and returns the same root", 'test("' + T + 'r = mirror(t)\\nresult = (r is t, t.left.value, t.right.value)") == (True, 10, 3)'),
+        ("An empty tree stays empty", 'call("mirror", None) is None')],
+       hints=["Mirror both subtrees, then swap them.",
+              "`node.left, node.right = mirror(node.right), mirror(node.left)` does it in one line."],
+       wrong=[NODE + '''
+
+def mirror(node):
+    if node is not None:
+        node.left, node.right = node.right, node.left
+    return node
+'''],
+       explain="Swapping only the root's children leaves every subtree the right way round. The change has to happen at every level, which is what the recursion gives."),
+
+    Ex("The path to a value", "core",
+       """Write `path(node, value)`, which returns the list of values visited when searching a binary search tree for value, from the root to the value itself, or `None` if the value is not in the tree.
+
+```
+>>> path(t, 6), path(t, 7)
+([8, 3, 6], None)
+```""",
+       NODE + '''
+
+def path(node, value):
+    visited = []
+''',
+       NODE + '''
+
+def path(node, value):
+    visited = []
+    while node is not None:
+        visited.append(node.value)
+        if value == node.value:
+            return visited
+        if value < node.value:
+            node = node.left
+        else:
+            node = node.right
+    return None
+''',
+       [("The path to 6 is 8, 3, 6", 'test("' + T + 'result = path(t, 6)") == [8, 3, 6]'),
+        ("The path to 14 is 8, 10, 14", 'test("' + T + 'result = path(t, 14)") == [8, 10, 14]'),
+        ("The root's path is just itself", 'test("' + T + 'result = path(t, 8)") == [8]'),
+        ("A missing value gives None", 'test("' + T + 'result = (path(t, 7), path(None, 1))") == (None, None)')],
+       hints=["Search as usual, adding each node's value to the list as you visit it.",
+              "Only return the list when you find the value; if you fall off the tree, return `None`."],
+       wrong=[NODE + '''
+
+def path(node, value):
+    visited = []
+    while node is not None:
+        visited.append(node.value)
+        if value == node.value:
+            break
+        if value < node.value:
+            node = node.left
+        else:
+            node = node.right
+    return visited
+'''],
+       explain="Returning the list whatever happens makes a failed search look like a path. `None` makes \"not found\" impossible to mistake for an answer."),
+
+    Ex("Same tree?", "core",
+       """Write `same(a, b)`, which returns `True` if two binary trees have exactly the same shape and the same values in the same places.
+
+```
+>>> same(Node(1, Node(2)), Node(1, Node(2))), same(Node(1, Node(2)), Node(1, None, Node(2)))
+(True, False)
+```""",
+       NODE + '''
+
+def same(a, b):
+    pass
+''',
+       NODE + '''
+
+def same(a, b):
+    if a is None and b is None:
+        return True
+    if a is None or b is None:
+        return False
+    return a.value == b.value and same(a.left, b.left) and same(a.right, b.right)
+''',
+       [("Two copies of the example tree are the same", 'test("' + T + 'u = Node(8, Node(3, Node(1), Node(6)), Node(10, None, Node(14)))\\nresult = same(t, u)") is True'),
+        ("Same values in the same order, but a different shape", 'test("result = (same(Node(2, Node(1)), Node(1, None, Node(2))), same(Node(1, Node(2)), Node(1, None, Node(2))))") == (False, False)'),
+        ("Same shape, a different value deep down", 'test("' + T + 'u = Node(8, Node(3, Node(1), Node(7)), Node(10, None, Node(14)))\\nresult = same(t, u)") is False'),
+        ("Empty trees", 'test("result = (same(None, None), same(Node(1), None))") == (True, False)')],
+       hints=["Two empty trees are the same; one empty and one not are different.",
+              "Otherwise the values must match and both pairs of subtrees must be the same."],
+       wrong=[NODE + '''
+
+def _values(n):
+    return [] if n is None else _values(n.left) + [n.value] + _values(n.right)
+
+
+def same(a, b):
+    return _values(a) == _values(b)
+'''],
+       explain="Comparing inorder traversals ignores shape: a node with a left child 2 and one with a right child 2 can give the same list. Comparing node by node checks both shape and values."),
+
+    Ex("A balanced tree from a sorted list", "core",
+       """Write `build_balanced(values)`, which takes a sorted list and returns the root of a binary search tree that is as short as possible. The root is the value at position `len(values) // 2`, and the left and right subtrees are built in the same way from the values before and after it.
+
+```
+>>> preorder(build_balanced([1, 2, 3, 4, 5, 6, 7]))
+[4, 2, 1, 3, 6, 5, 7]
+```""",
+       NODE + '''
+
+def build_balanced(values):
+    pass
+''',
+       NODE + '''
+
+def build_balanced(values):
+    if len(values) == 0:
+        return None
+    mid = len(values) // 2
+    return Node(values[mid], build_balanced(values[:mid]), build_balanced(values[mid + 1:]))
+''',
+       [("1 to 7 gives a perfect tree with 4 at the root", 'test("' + PRE + 'result = _pre(build_balanced([1, 2, 3, 4, 5, 6, 7]))") == [4, 2, 1, 3, 6, 5, 7]'),
+        ("It is a binary search tree of the same values", 'test("' + IN + 'result = _in(build_balanced([2, 4, 6, 8, 10, 12]))") == [2, 4, 6, 8, 10, 12]'),
+        ("15 values make a tree only 4 levels high", 'test("def _h(n):\\n    return 0 if n is None else 1 + max(_h(n.left), _h(n.right))\\nresult = _h(build_balanced(list(range(15))))") == 4'),
+        ("No values give None, and one value one node", 'test("r = build_balanced([9])\\nresult = (build_balanced([]), r.value, r.left, r.right)") == (None, 9, None, None)')],
+       hints=["Base case: an empty list gives no tree.",
+              "`values[:mid]` builds the left subtree and `values[mid + 1:]` the right."],
+       wrong=[NODE + '''
+
+def build_balanced(values):
+    root = None
+    for v in values:
+        node = Node(v)
+        if root is None:
+            root = node
+        else:
+            last = root
+            while last.right is not None:
+                last = last.right
+            last.right = node
+    return root
+'''],
+       explain="Inserting sorted values one by one makes a tree that is one long line, as slow to search as a list. Taking the middle each time gives a height of about log n."),
+
+    Ex("Lowest common ancestor", "stretch",
+       """In a binary search tree, the lowest common ancestor of two values is the deepest node that has both of them in its subtree, counting a node as in its own subtree. Write `ancestor(node, a, b)`, which returns that node's value. Both values are in the tree. Walk down from the root: while both values are smaller go left, while both are bigger go right; otherwise you have found it.
+
+""" + PICTURE,
+       NODE + '''
+
+def ancestor(node, a, b):
+    pass
+''',
+       NODE + '''
+
+def ancestor(node, a, b):
+    while True:
+        if a < node.value and b < node.value:
+            node = node.left
+        elif a > node.value and b > node.value:
+            node = node.right
+        else:
+            return node.value
+''',
+       [("1 and 6 meet at 3", 'test("' + T + 'result = ancestor(t, 1, 6)") == 3'),
+        ("1 and 14 meet at the root, 8", 'test("' + T + 'result = ancestor(t, 1, 14)") == 8'),
+        ("A node can be its own ancestor: 3 and 6 meet at 3, and 10 and 14 at 10", 'test("' + T + 'result = (ancestor(t, 6, 3), ancestor(t, 10, 14))") == (3, 10)'),
+        ("A value with itself", 'test("' + T + 'result = ancestor(t, 6, 6)") == 6'),
+        ("Follows one path only", 'test("' + TRAP + 'result = ancestor(Node(8, Node(3, Node(1), Node(6)), Trap()), 1, 6)") == 3')],
+       hints=["If a and b are both less than the node's value, the answer must be in the left subtree.",
+              "As soon as they split, one on each side, or one of them is the node itself, the node is the answer."],
+       wrong=[NODE + '''
+
+def ancestor(node, a, b):
+    while True:
+        if a < node.value:
+            node = node.left
+        elif a > node.value:
+            node = node.right
+        else:
+            return node.value
+'''],
+       explain="Following only a just finds a itself. The ordering of a binary search tree means the point where the two searches part company is the answer, found in one walk down."),
+
+    Ex("The kth smallest", "stretch",
+       """Write `kth_smallest(node, k)`, which returns the kth smallest value in a binary search tree, with k = 1 for the smallest, or `None` if the tree has fewer than k values. An inorder traversal visits the values in order: count as you go and stop at the kth.
+
+```
+>>> kth_smallest(t, 3)
+6
+```""",
+       NODE + '''
+
+def kth_smallest(node, k):
+    pass
+''',
+       NODE + '''
+
+def kth_smallest(node, k):
+    stack = []
+    count = 0
+    while node is not None or len(stack) > 0:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        count += 1
+        if count == k:
+            return node.value
+        node = node.right
+    return None
+''',
+       [("The 1st, 3rd and 6th smallest are 1, 6 and 14", 'test("' + T + 'result = (kth_smallest(t, 1), kth_smallest(t, 3), kth_smallest(t, 6))") == (1, 6, 14)'),
+        ("The 4th smallest is the root, 8", 'test("' + T + 'result = kth_smallest(t, 4)") == 8'),
+        ("Asking for too many gives None", 'test("' + T + 'result = (kth_smallest(t, 7), kth_smallest(None, 1))") == (None, None)'),
+        ("Works on a lopsided tree", 'test("t = Node(5, Node(4, Node(3, Node(2, Node(1)))))\\nresult = [kth_smallest(t, k) for k in range(1, 6)]") == [1, 2, 3, 4, 5]')],
+       hints=["An inorder traversal visits a binary search tree's values smallest first.",
+              "Count each value as it is visited and return when the count reaches k. A stack lets you stop part way, or a recursive traversal can return early."],
+       wrong=[NODE + '''
+
+def kth_smallest(node, k):
+    values = []
+    stack = [node] if node else []
+    while stack:
+        n = stack.pop()
+        values.append(n.value)
+        if n.left:
+            stack.append(n.left)
+        if n.right:
+            stack.append(n.right)
+    if k > len(values):
+        return None
+    return values[k - 1]
+'''],
+       explain="A preorder traversal visits the root first, so its kth value is not the kth smallest. The inorder order is what turns a binary search tree into a sorted sequence."),
+
+    Ex("Is it balanced?", "stretch",
+       """A binary tree is balanced if, at every node, the heights of its two subtrees differ by at most 1. Write `balanced(node)`, which returns `True` or `False`. Checking only the root is not enough.
+
+```
+>>> balanced(Node(1, None, Node(2, None, Node(3))))
+False
+```""",
+       NODE + '''
+
+def balanced(node):
+    pass
+''',
+       NODE + '''
+
+def check(node):
+    """The height of the tree, or -1 if it is not balanced."""
+    if node is None:
+        return 0
+    left = check(node.left)
+    right = check(node.right)
+    if left == -1 or right == -1 or abs(left - right) > 1:
+        return -1
+    return 1 + max(left, right)
+
+
+def balanced(node):
+    return check(node) != -1
+''',
+       [("The example tree is balanced", 'test("' + T + 'result = balanced(t)") is True'),
+        ("A tree in a line is not", 'test("result = balanced(Node(1, None, Node(2, None, Node(3))))") is False'),
+        ("The root looks fine but a subtree is not", 'test("t = Node(5, Node(3, Node(2, Node(1))), Node(8, Node(7), Node(9)))\\nresult = balanced(t)") is False'),
+        ("Empty and one node trees are balanced, and so is a root with one child", 'test("result = (balanced(None), balanced(Node(1)), balanced(Node(2, Node(1))))") == (True, True, True)')],
+       hints=["Work out both subtrees' heights and compare them, at every node, not just the root.",
+              "One function can return a tree's height, or a special value such as `-1` meaning \"not balanced\", so each node is visited once."],
+       wrong=[NODE + '''
+
+def height(node):
+    if node is None:
+        return 0
+    return 1 + max(height(node.left), height(node.right))
+
+
+def balanced(node):
+    if node is None:
+        return True
+    return abs(height(node.left) - height(node.right)) <= 1
+'''],
+       explain="The root's subtrees can have similar heights while one of them is badly lopsided inside. Self balancing trees such as AVL trees check exactly this after every insert."),
+
+    Ex("Rebuild from two traversals", "stretch",
+       """A preorder traversal starts with the root, and in the inorder traversal the root separates the left subtree's values from the right's. Write `rebuild(preorder, inorder)`, which takes both traversals of a tree with all different values and returns its root.
+
+```
+>>> r = rebuild([8, 3, 1, 6, 10, 14], [1, 3, 6, 8, 10, 14])
+>>> r.value, r.left.value, r.right.right.value
+(8, 3, 14)
+```""",
+       NODE + '''
+
+def rebuild(preorder, inorder):
+    pass
+''',
+       NODE + '''
+
+def rebuild(preorder, inorder):
+    if len(preorder) == 0:
+        return None
+    root = preorder[0]
+    i = inorder.index(root)
+    left = rebuild(preorder[1:i + 1], inorder[:i])
+    right = rebuild(preorder[i + 1:], inorder[i + 1:])
+    return Node(root, left, right)
+''',
+       [("Rebuilds the example tree", 'test("' + PRE + IN + 'r = rebuild([8, 3, 1, 6, 10, 14], [1, 3, 6, 8, 10, 14])\\nresult = (_pre(r), _in(r), r.right.left)") == ([8, 3, 1, 6, 10, 14], [1, 3, 6, 8, 10, 14], None)'),
+        ("Works for a tree that is not a search tree", 'test("' + PRE + IN + 'r = rebuild([\'a\', \'b\', \'d\', \'c\', \'e\'], [\'d\', \'b\', \'a\', \'e\', \'c\'])\\nresult = (_pre(r), _in(r), r.left.right)") == (["a", "b", "d", "c", "e"], ["d", "b", "a", "e", "c"], None)'),
+        ("A tree in a line to the right", 'test("' + PRE + 'r = rebuild([1, 2, 3], [1, 2, 3])\\nresult = (_pre(r), r.left)") == ([1, 2, 3], None)'),
+        ("Empty traversals give no tree", 'call("rebuild", [], []) is None')],
+       hints=["The first preorder value is the root. Find it in the inorder list: i values come before it, so the left subtree has i nodes.",
+              "The left subtree's preorder is the next i values, `preorder[1:i + 1]`, and the right's is the rest."],
+       wrong=[NODE + '''
+
+def rebuild(preorder, inorder):
+    if len(preorder) == 0:
+        return None
+    root = preorder[0]
+    i = inorder.index(root)
+    left = rebuild(preorder[1:i], inorder[:i])
+    right = rebuild(preorder[i:], inorder[i + 1:])
+    return Node(root, left, right)
+'''],
+       explain="The left subtree has exactly i values, so its preorder slice must be i long, starting after the root. One slice out by one scrambles the whole tree."),
+
+    Ex("Huffman codes", "stretch",
+       """Huffman coding gives frequent characters short codes. Start with one tree per character, weighted by its count. Repeatedly join the two lightest trees under a new node whose weight is their total, until one tree is left. Then each character's code is its path from the root: 0 for left, 1 for right.
+
+Write `huffman(counts)`, which takes a dictionary of characters and counts and returns a dictionary of characters and codes. A single character gets the code `0`. Ties can be broken any way: the tests check that no code starts another and that the total length is the shortest possible.
+
+```
+>>> codes = huffman({"a": 5, "b": 9, "c": 12, "d": 13, "e": 16, "f": 45})
+>>> len(codes["f"]), len(codes["a"])
+(1, 4)
+```""",
+       '''def huffman(counts):
+    pass
+''',
+       '''def huffman(counts):
+    if len(counts) == 1:
+        return {char: "0" for char in counts}
+    trees = [(count, i, char) for i, (char, count) in enumerate(counts.items())]
+    made = len(trees)
+    while len(trees) > 1:
+        trees.sort()
+        w1, o1, a = trees.pop(0)
+        w2, o2, b = trees.pop(0)
+        trees.append((w1 + w2, made, (a, b)))
+        made += 1
+    codes = {}
+
+    def walk(item, code):
+        if isinstance(item, tuple):
+            walk(item[0], code + "0")
+            walk(item[1], code + "1")
+        else:
+            codes[item] = code
+
+    walk(trees[0][2], "")
+    return codes
+''',
+       [("The most frequent character gets the shortest code", 'test("c = huffman({\'a\': 5, \'b\': 9, \'c\': 12, \'d\': 13, \'e\': 16, \'f\': 45})\\nresult = (len(c[\'f\']), len(c[\'a\']), len(c[\'b\']))") == (1, 4, 4)'),
+        ("The codes are as short as possible in total", 'test("import heapq\\nf = {\'a\': 5, \'b\': 9, \'c\': 12, \'d\': 13, \'e\': 16, \'f\': 45, \'g\': 7}\\nc = huffman(f)\\nh = list(f.values())\\nheapq.heapify(h)\\nbest = 0\\nwhile len(h) > 1:\\n    x = heapq.heappop(h)\\n    y = heapq.heappop(h)\\n    best += x + y\\n    heapq.heappush(h, x + y)\\nresult = sum(f[k] * len(c[k]) for k in f) == best") is True'),
+        ("No code is the start of another, and every code is 0s and 1s", 'test("c = huffman({\'x\': 1, \'y\': 1, \'z\': 2, \'w\': 4})\\nv = list(c.values())\\nresult = (all(not b.startswith(a) for a in v for b in v if a is not b), all(len(a) > 0 and set(a) <= {\'0\', \'1\'} for a in v), sorted(c))") == (True, True, ["w", "x", "y", "z"])'),
+        ("A single character gets 0", 'call("huffman", {"q": 3}) == {"q": "0"}')],
+       hints=["Keep a list of trees as tuples `(weight, order, item)`, where item is a character or a pair of items. Sorting finds the two lightest.",
+              "Walk the final tree: add 0 going left and 1 going right, and record the code when you reach a character."],
+       wrong=['''def huffman(counts):
+    order = sorted(counts, key=counts.get, reverse=True)
+    return {char: "1" * i + "0" for i, char in enumerate(order)}
+'''],
+       explain="Giving codes 0, 10, 110 and so on in order of frequency is prefix free, but rarely the shortest. Huffman's greedy merging is provably optimal, and it is still inside ZIP files and JPEG images."),
+]
+
 TOPIC = PTopic(
     slug="trees",
     title="Trees",

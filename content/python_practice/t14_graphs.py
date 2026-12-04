@@ -483,6 +483,498 @@ Count how many unfinished needs each task is waiting for. Keep a list of the rea
        explain="This is a topological sort, Kahn's algorithm. Build tools use it to compile files in the right order, and spreadsheets use it to work out cells that depend on other cells."),
 ]
 
+# A check that a two colouring is complete and that no edge joins two vertices of the same colour.
+TWO = "(lambda g, c: c is not None and set(c) == set(g) and all(c[a] in (0, 1) and c[a] != c[b] for a in g for b in g[a]))"
+SQUARE = '{"A": ["B", "D"], "B": ["A", "C"], "C": ["B", "D"], "D": ["A", "C"]}'
+PIECES = '{"A": ["B"], "B": ["A"], "C": ["D"], "D": ["C"], "E": []}'
+M2 = ('{"A": {"B": 1, "C": 3, "E": 10}, "B": {"A": 1, "C": 2, "E": 9}, "C": {"A": 3, "B": 2, "D": 7}, '
+      '"D": {"C": 7, "E": 4}, "E": {"A": 10, "B": 9, "D": 4}}')
+FRIENDS = '{"Ali": ["Bea", "Cal"], "Bea": ["Ali", "Dev"], "Cal": ["Ali", "Dev", "Eve"], "Dev": ["Bea", "Cal"], "Eve": ["Cal"]}'
+STREETS = '{"A": ["B"], "B": ["C"], "C": ["A"], "D": ["A"]}'
+
+EXERCISES += [
+    Ex("From a matrix to a list", "core",
+       """Write `matrix_to_list(vertices, matrix)`, which turns an adjacency matrix into an adjacency list. Row i, column j is 1 if there is an edge from vertex i to vertex j. List each vertex's neighbours in the same order as `vertices`, and give a vertex with no edges an empty list.
+
+```
+>>> matrix_to_list(["A", "B", "C"], [[0, 1, 1], [1, 0, 0], [1, 0, 0]])
+{'A': ['B', 'C'], 'B': ['A'], 'C': ['A']}
+```""",
+       '''def matrix_to_list(vertices, matrix):
+    graph = {}
+''',
+       '''def matrix_to_list(vertices, matrix):
+    graph = {}
+    for i in range(len(vertices)):
+        graph[vertices[i]] = []
+        for j in range(len(vertices)):
+            if matrix[i][j] == 1:
+                graph[vertices[i]].append(vertices[j])
+    return graph
+''',
+       [("Converts the example", 'call("matrix_to_list", ["A", "B", "C"], [[0, 1, 1], [1, 0, 0], [1, 0, 0]]) == {"A": ["B", "C"], "B": ["A"], "C": ["A"]}'),
+        ("Follows the direction of one way edges", 'call("matrix_to_list", ["P", "Q", "R"], [[0, 1, 0], [0, 0, 1], [0, 0, 0]]) == {"P": ["Q"], "Q": ["R"], "R": []}'),
+        ("Neighbours come in the order of the vertices", 'call("matrix_to_list", ["D", "B", "C"], [[0, 1, 1], [1, 0, 1], [1, 1, 0]]) == {"D": ["B", "C"], "B": ["D", "C"], "C": ["D", "B"]}'),
+        ("No vertices give an empty dictionary", 'call("matrix_to_list", [], []) == {}')],
+       hints=["Loop through the rows with i and the columns with j; `matrix[i][j] == 1` means an edge from `vertices[i]` to `vertices[j]`.",
+              "Make each vertex's empty list before looking along its row, so vertices with no edges still appear."],
+       wrong=['''def matrix_to_list(vertices, matrix):
+    graph = {}
+    for i in range(len(vertices)):
+        graph[vertices[i]] = []
+        for j in range(len(vertices)):
+            if matrix[j][i] == 1:
+                graph[vertices[i]].append(vertices[j])
+    return graph
+'''],
+       explain="Reading `matrix[j][i]` swaps the direction of every edge. For an undirected graph the matrix is symmetric, so the mistake only shows up on one way edges."),
+
+    Ex("In and out degrees", "core",
+       """In a directed graph each edge goes one way: `graph["A"]` lists the vertices you can go to from A. A vertex's out degree is how many edges leave it, and its in degree is how many arrive. Write `in_out(graph)`, which returns a dictionary mapping each vertex to a tuple `(in degree, out degree)`. Every vertex is a key of graph.
+
+```
+>>> in_out({"A": ["B", "C"], "B": ["C"], "C": []})
+{'A': (0, 2), 'B': (1, 1), 'C': (2, 0)}
+```""",
+       '''def in_out(graph):
+    pass
+''',
+       '''def in_out(graph):
+    into = {}
+    for vertex in graph:
+        into[vertex] = 0
+    for vertex in graph:
+        for neighbour in graph[vertex]:
+            into[neighbour] += 1
+    result = {}
+    for vertex in graph:
+        result[vertex] = (into[vertex], len(graph[vertex]))
+    return result
+''',
+       [("The example", 'call("in_out", {"A": ["B", "C"], "B": ["C"], "C": []}) == {"A": (0, 2), "B": (1, 1), "C": (2, 0)}'),
+        ("Round a loop every vertex has one in and one out", 'call("in_out", {"A": ["B"], "B": ["C"], "C": ["A"]}) == {"A": (1, 1), "B": (1, 1), "C": (1, 1)}'),
+        ("A vertex on its own has (0, 0)", 'call("in_out", {"A": ["B"], "B": [], "Z": []})["Z"] == (0, 0)'),
+        ("An edge from a vertex to itself counts both ways", 'call("in_out", {"A": ["A", "B"], "B": []}) == {"A": (1, 2), "B": (1, 0)}')],
+       hints=["The out degree is just the length of the vertex's list.",
+              "For the in degree, start every count at 0, then add 1 to `into[neighbour]` for every edge."],
+       wrong=['''def in_out(graph):
+    into = {}
+    for vertex in graph:
+        into[vertex] = 0
+    for vertex in graph:
+        for neighbour in graph[vertex]:
+            into[neighbour] += 1
+    result = {}
+    for vertex in graph:
+        result[vertex] = (len(graph[vertex]), into[vertex])
+    return result
+'''],
+       explain="A vertex with in degree 0 is a source, where a route can only start; one with out degree 0 is a sink, where every route ends. Web search ranks pages partly by the links coming in."),
+
+    Ex("Can you get there?", "core",
+       """A directed graph shows one way streets. Write `can_reach(graph, start, goal)`, which returns `True` if you can drive from start to goal following the direction of the edges. Streets can go round in loops, so keep track of the vertices already visited.
+
+```
+>>> streets = """ + STREETS + """
+>>> can_reach(streets, "A", "C"), can_reach(streets, "A", "D")
+(True, False)
+```""",
+       '''def can_reach(graph, start, goal):
+    visited = set()
+''',
+       '''def can_reach(graph, start, goal):
+    visited = set()
+    stack = [start]
+    while len(stack) > 0:
+        vertex = stack.pop()
+        if vertex == goal:
+            return True
+        if vertex not in visited:
+            visited.add(vertex)
+            for neighbour in graph[vertex]:
+                stack.append(neighbour)
+    return False
+''',
+       [("A to C round the loop: True", 'call("can_reach", ' + STREETS + ', "A", "C") is True'),
+        ("A to D against the one way edge: False", 'call("can_reach", ' + STREETS + ', "A", "D") is False'),
+        ("D can reach everything", 'all(call("can_reach", ' + STREETS + ', "D", v) for v in "ABC")'),
+        ("A vertex can reach itself", 'call("can_reach", {"A": []}, "A", "A") is True'),
+        ("A loop with no way out does not go on for ever", 'call("can_reach", {"A": ["B"], "B": ["A"], "C": []}, "A", "C") is False')],
+       hints=["Keep a stack of vertices to visit, starting with start. Pop one, check it, and push its neighbours.",
+              "Skip a vertex you have already visited, or a loop would keep you going round."],
+       wrong=['''def can_reach(graph, start, goal):
+    visited = set()
+    stack = [start]
+    while len(stack) > 0:
+        vertex = stack.pop()
+        if vertex == goal:
+            return True
+        if vertex not in visited:
+            visited.add(vertex)
+            for other in graph:
+                if vertex in graph[other] or other in graph[vertex]:
+                    stack.append(other)
+    return False
+'''],
+       explain="Following edges backwards as well treats every street as two way, so A could reach D. Sat navs answer this question for real road maps with one way streets."),
+
+    Ex("Every edge once", "core",
+       """In an undirected adjacency list every edge appears twice: B is in A's list and A is in B's. Write `edge_list(graph)`, which returns each edge once, as a tuple with its vertex names in alphabetical order, in a sorted list.
+
+```
+>>> edge_list({"A": ["B", "C"], "B": ["A"], "C": ["A"]})
+[('A', 'B'), ('A', 'C')]
+```""",
+       '''def edge_list(graph):
+    edges = []
+''',
+       '''def edge_list(graph):
+    edges = []
+    for a in graph:
+        for b in graph[a]:
+            if a < b:
+                edges.append((a, b))
+    edges.sort()
+    return edges
+''',
+       [("The example", 'call("edge_list", {"A": ["B", "C"], "B": ["A"], "C": ["A"]}) == [("A", "B"), ("A", "C")]'),
+        ("The ladder graph has 7 edges", 'call("edge_list", ' + G3 + ') == [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D"), ("C", "E"), ("D", "F"), ("E", "F")]'),
+        ("Half as many edges as entries in the lists", 'len(call("edge_list", ' + G2 + ')) == 6'),
+        ("No vertices, or no edges, give []", 'call("edge_list", {}) == [] and call("edge_list", {"A": []}) == []')],
+       hints=["Each edge appears as (a, b) and as (b, a). Keep only the one where `a < b`.",
+              "Sort the list at the end: tuples sort by their first item, then their second."],
+       wrong=['''def edge_list(graph):
+    edges = []
+    for a in graph:
+        for b in graph[a]:
+            edges.append((min(a, b), max(a, b)))
+    edges.sort()
+    return edges
+'''],
+       explain="Putting each pair in order is not enough on its own: every edge would still be listed twice. A list of edges is a third way to store a graph, and Kruskal's algorithm works from one."),
+
+    Ex("Friends of friends", "core",
+       """A social network is an undirected graph of friends. Write `suggest(graph, person)`, which returns a sorted list of friends of friends: people joined to one of person's friends who are not person and not already their friend. List each once.
+
+```
+>>> g = """ + FRIENDS + """
+>>> suggest(g, "Ali")
+['Dev', 'Eve']
+```""",
+       '''def suggest(graph, person):
+    found = set()
+''',
+       '''def suggest(graph, person):
+    found = set()
+    for friend in graph[person]:
+        for other in graph[friend]:
+            if other != person and other not in graph[person]:
+                found.add(other)
+    return sorted(found)
+''',
+       [("Ali: Dev and Eve, with Dev listed once", 'call("suggest", ' + FRIENDS + ', "Ali") == ["Dev", "Eve"]'),
+        ("Eve: Ali and Dev", 'call("suggest", ' + FRIENDS + ', "Eve") == ["Ali", "Dev"]'),
+        ("People who are already friends are left out", 'call("suggest", {"A": ["B", "C"], "B": ["A", "C"], "C": ["A", "B", "D"], "D": ["C"]}, "A") == ["D"]'),
+        ("Someone with no friends gets no suggestions", 'call("suggest", {"A": [], "B": ["C"], "C": ["B"]}, "A") == []')],
+       hints=["Two loops: through person's friends, then through each friend's friends.",
+              "A set stops anyone being added twice; turn it into a sorted list at the end."],
+       wrong=['''def suggest(graph, person):
+    found = set()
+    for friend in graph[person]:
+        for other in graph[friend]:
+            if other != person:
+                found.add(other)
+    return sorted(found)
+'''],
+       explain="Without the check, friends who know each other suggest each other. These are the vertices exactly two edges away, which a breadth first search would find on its second level."),
+
+    Ex("Spot a cycle", "stretch",
+       """In a directed graph a cycle is a route that follows the edges and comes back to where it started. Write `has_cycle(graph)`. A visited set is not enough: in a diamond, where A leads to B and C and both lead to D, you reach D twice without any cycle.
+
+Use a depth first search that gives each vertex one of three states: new, active while it is on the current route, and done once all its neighbours are finished. Meeting an active vertex again means you have gone round a cycle; meeting a done one does not.""",
+       '''def has_cycle(graph):
+    state = {}
+    for vertex in graph:
+        state[vertex] = "new"
+''',
+       '''def has_cycle(graph):
+    state = {}
+    for vertex in graph:
+        state[vertex] = "new"
+
+    def visit(vertex):
+        state[vertex] = "active"
+        for neighbour in graph[vertex]:
+            if state[neighbour] == "active":
+                return True
+            if state[neighbour] == "new" and visit(neighbour):
+                return True
+        state[vertex] = "done"
+        return False
+
+    for vertex in graph:
+        if state[vertex] == "new" and visit(vertex):
+            return True
+    return False
+''',
+       [("A chain has no cycle", 'call("has_cycle", {"A": ["B"], "B": ["C"], "C": []}) is False'),
+        ("A diamond has no cycle", 'call("has_cycle", {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}) is False'),
+        ("A route back to the start is a cycle", 'call("has_cycle", {"A": ["B"], "B": ["C"], "C": ["A"]}) is True'),
+        ("An edge from a vertex to itself is a cycle", 'call("has_cycle", {"A": ["A"]}) is True'),
+        ("A cycle in a separate piece is still found", 'call("has_cycle", {"A": ["B"], "B": [], "C": ["D"], "D": ["E"], "E": ["C"]}) is True')],
+       hints=["Mark a vertex active when you arrive, search its neighbours, then mark it done as you leave.",
+              "Start a search from every vertex that is still new, so separate pieces are checked too."],
+       wrong=['''def has_cycle(graph):
+    visited = set()
+
+    def visit(vertex):
+        visited.add(vertex)
+        for neighbour in graph[vertex]:
+            if neighbour in visited:
+                return True
+            if visit(neighbour):
+                return True
+        return False
+
+    for vertex in graph:
+        if vertex not in visited and visit(vertex):
+            return True
+    return False
+'''],
+       explain="With only a visited set the diamond looks like a cycle, because D is reached a second time by a different route. Spreadsheets use this check to refuse formulas that depend on themselves."),
+
+    Ex("Dijkstra with the route", "stretch",
+       """Extend Dijkstra's algorithm to find the route as well as its cost. Write `cheapest_route(graph, start, goal)` for a weighted graph stored as a dictionary of dictionaries. Return a tuple of the cheapest cost and the list of vertices on that route, or `None` if goal cannot be reached.
+
+Keep a dictionary `parent`. Whenever a vertex's distance improves, record the vertex you came from. When you finish goal, follow the parents back to start.
+
+```
+>>> w = """ + W + """
+>>> cheapest_route(w, "A", "D")
+(8, ['A', 'C', 'B', 'D'])
+```""",
+       '''def cheapest_route(graph, start, goal):
+    distance = {start: 0}
+    parent = {start: None}
+    finished = set()
+''',
+       '''def cheapest_route(graph, start, goal):
+    distance = {start: 0}
+    parent = {start: None}
+    finished = set()
+    while True:
+        current = None
+        for vertex in distance:
+            if vertex not in finished and (current is None or distance[vertex] < distance[current]):
+                current = vertex
+        if current is None:
+            return None
+        if current == goal:
+            route = []
+            while current is not None:
+                route.append(current)
+                current = parent[current]
+            route.reverse()
+            return (distance[goal], route)
+        finished.add(current)
+        for neighbour in graph[current]:
+            new = distance[current] + graph[current][neighbour]
+            if neighbour not in distance or new < distance[neighbour]:
+                distance[neighbour] = new
+                parent[neighbour] = current
+''',
+       [("A to D costs 8 through C and B", 'call("cheapest_route", ' + W + ', "A", "D") == (8, ["A", "C", "B", "D"])'),
+        ("D to A costs 8 through B and C", 'call("cheapest_route", ' + W + ', "D", "A") == (8, ["D", "B", "C", "A"])'),
+        ("Many cheap roads beat one dear one", 'call("cheapest_route", {"S": {"A": 1, "T": 10}, "A": {"B": 1}, "B": {"C": 1}, "C": {"T": 1}, "T": {}}, "S", "T") == (4, ["S", "A", "B", "C", "T"])'),
+        ("Going nowhere costs 0", 'call("cheapest_route", ' + W + ', "B", "B") == (0, ["B"])'),
+        ("No route gives None", 'call("cheapest_route", {"A": {"B": 2}, "B": {}, "C": {}}, "A", "C") is None')],
+       hints=["Set `parent[neighbour] = current` in the same place as you improve `distance[neighbour]`.",
+              "To build the route, start at goal and keep stepping to the parent until you reach `None`, then reverse the list."],
+       wrong=['''def cheapest_route(graph, start, goal):
+    distance = {start: 0}
+    parent = {start: None}
+    finished = set()
+    while True:
+        current = None
+        for vertex in distance:
+            if vertex not in finished and (current is None or distance[vertex] < distance[current]):
+                current = vertex
+        if current is None:
+            return None
+        if current == goal:
+            route = []
+            while current is not None:
+                route.append(current)
+                current = parent[current]
+            route.reverse()
+            return (distance[goal], route)
+        finished.add(current)
+        for neighbour in graph[current]:
+            new = distance[current] + graph[current][neighbour]
+            if neighbour not in distance:
+                parent[neighbour] = current
+            if neighbour not in distance or new < distance[neighbour]:
+                distance[neighbour] = new
+'''],
+       explain="If the parent is only set the first time a vertex is reached, the cost is right but the route is the first one found, A, C, D, which really costs 9. Sat navs store parents in the same way to read the route back."),
+
+    Ex("Two colours", "stretch",
+       """A graph is bipartite if its vertices can be coloured 0 and 1 so that every edge joins two different colours, like students and the clubs they belong to. Write `two_colour(graph)` for an undirected graph. Return a dictionary giving every vertex a colour, 0 or 1, so that no edge joins two vertices of the same colour, or `None` if that cannot be done.
+
+Give a vertex colour 0, then search outwards, giving each new neighbour the other colour. A neighbour that already has the same colour means it cannot be done. The graph may be in several pieces.""",
+       '''def two_colour(graph):
+    colour = {}
+''',
+       '''def two_colour(graph):
+    colour = {}
+    for start in graph:
+        if start in colour:
+            continue
+        colour[start] = 0
+        queue = [start]
+        while len(queue) > 0:
+            vertex = queue.pop(0)
+            for neighbour in graph[vertex]:
+                if neighbour not in colour:
+                    colour[neighbour] = 1 - colour[vertex]
+                    queue.append(neighbour)
+                elif colour[neighbour] == colour[vertex]:
+                    return None
+    return colour
+''',
+       [("A square can be two coloured", TWO + '(' + SQUARE + ', call("two_colour", ' + SQUARE + '))'),
+        ("A triangle cannot", 'call("two_colour", {"A": ["B", "C"], "B": ["A", "C"], "C": ["A", "B"]}) is None'),
+        ("The ladder graph can be two coloured", TWO + '(' + G3 + ', call("two_colour", ' + G3 + '))'),
+        ("Every piece is coloured", TWO + '(' + PIECES + ', call("two_colour", ' + PIECES + '))'),
+        ("An odd loop in a second piece is still found", 'call("two_colour", {"A": ["B"], "B": ["A"], "C": ["D", "E"], "D": ["C", "E"], "E": ["C", "D"]}) is None')],
+       hints=["`1 - colour[vertex]` turns 0 into 1 and 1 into 0.",
+              "Loop over every vertex and start a new search from any that has no colour yet, so every piece is coloured."],
+       wrong=['''def two_colour(graph):
+    colour = {}
+    for start in graph:
+        colour[start] = 0
+        queue = [start]
+        while len(queue) > 0:
+            vertex = queue.pop(0)
+            for neighbour in graph[vertex]:
+                if neighbour not in colour:
+                    colour[neighbour] = 1 - colour[vertex]
+                    queue.append(neighbour)
+                elif colour[neighbour] == colour[vertex]:
+                    return None
+        return colour
+'''],
+       explain="Returning after the first search colours only one piece. A graph is bipartite exactly when it has no loop of odd length, which is why the triangle fails and the square does not."),
+
+    Ex("Minimum spanning tree", "stretch",
+       """A minimum spanning tree joins every vertex of a weighted undirected graph using the edges with the smallest possible total: the least cable to connect every building, say. Write `prim(graph)` using Prim's algorithm. Start with a tree holding just the alphabetically first vertex. Repeatedly add the cheapest edge that joins a vertex in the tree to one outside it, until every vertex is in.
+
+Return a tuple of the total cost and a sorted list of the edges used, each with its vertex names in alphabetical order, or `None` if the graph is in more than one piece.
+
+```
+>>> w = """ + W + """
+>>> prim(w)
+(8, [('A', 'C'), ('B', 'C'), ('B', 'D')])
+```""",
+       '''def prim(graph):
+    in_tree = {min(graph)}
+    edges = []
+    total = 0
+''',
+       '''def prim(graph):
+    in_tree = {min(graph)}
+    edges = []
+    total = 0
+    while len(in_tree) < len(graph):
+        best = None
+        for a in in_tree:
+            for b in graph[a]:
+                if b not in in_tree and (best is None or graph[a][b] < best[2]):
+                    best = (a, b, graph[a][b])
+        if best is None:
+            return None
+        a, b, cost = best
+        in_tree.add(b)
+        total += cost
+        edges.append((min(a, b), max(a, b)))
+    edges.sort()
+    return (total, edges)
+''',
+       [("The example: a total of 8", 'call("prim", ' + W + ') == (8, [("A", "C"), ("B", "C"), ("B", "D")])'),
+        ("Never takes an edge that would close a loop", 'call("prim", ' + M2 + ') == (14, [("A", "B"), ("B", "C"), ("C", "D"), ("D", "E")])'),
+        ("A graph in two pieces gives None", 'call("prim", {"A": {"B": 1}, "B": {"A": 1}, "C": {}}) is None'),
+        ("One vertex needs no edges", 'call("prim", {"A": {}}) == (0, [])')],
+       hints=["Each round, look at every edge from a vertex in the tree to a vertex outside it, and keep the cheapest.",
+              "If a round finds no such edge but some vertices are still outside, the graph is in pieces."],
+       wrong=['''def prim(graph):
+    every = []
+    for a in graph:
+        for b in graph[a]:
+            if a < b:
+                every.append((graph[a][b], a, b))
+    every.sort()
+    chosen = every[:len(graph) - 1]
+    total = 0
+    edges = []
+    for cost, a, b in chosen:
+        total += cost
+        edges.append((a, b))
+    edges.sort()
+    return (total, edges)
+'''],
+       explain="Taking the cheapest edges overall can close a loop: A to B, B to C and A to C cost 1, 2 and 3 but join only three vertices. Prim's algorithm grows one tree, so it never makes a loop."),
+
+    Ex("Word ladder", "stretch",
+       """A word ladder turns one word into another by changing one letter at a time, where every word on the way must be in a given list: cold, cord, card, ward, warm. Write `ladder(start, goal, words)`, which returns the number of words in the shortest ladder, counting start and goal, or 0 if there is none. start need not be in words, but goal and every word in between must be.
+
+Think of each word as a vertex, joined to the words that differ from it in one letter, and use a breadth first search.""",
+       '''def ladder(start, goal, words):
+    pass
+''',
+       '''def ladder(start, goal, words):
+    if start == goal:
+        return 1
+    allowed = set(words)
+    steps = {start: 1}
+    queue = [start]
+    while len(queue) > 0:
+        word = queue.pop(0)
+        for i in range(len(word)):
+            for letter in "abcdefghijklmnopqrstuvwxyz":
+                new = word[:i] + letter + word[i + 1:]
+                if new in allowed and new not in steps:
+                    steps[new] = steps[word] + 1
+                    if new == goal:
+                        return steps[new]
+                    queue.append(new)
+    return 0
+''',
+       [("cold to warm takes 5 words", 'call("ladder", "cold", "warm", ["cord", "card", "ward", "warm", "word", "worm", "wore"]) == 5'),
+        ("Finds the shortest ladder, not the first one", 'call("ladder", "aaa", "ccc", ["baa", "bba", "bbb", "bbc", "bcc", "ccc", "caa", "cca"]) == 4'),
+        ("Every word on the way must be in the list", 'call("ladder", "cold", "warm", ["cord", "card", "warm"]) == 0'),
+        ("No way through gives 0", 'call("ladder", "cat", "dog", ["cot", "cog"]) == 0'),
+        ("A word is a ladder of 1 to itself", 'call("ladder", "same", "same", []) == 1')],
+       hints=["Store how many words it took to reach each word, starting with `{start: 1}`, and search level by level with a queue.",
+              "To find a word's neighbours, try every letter in every position and keep the results that are in the list."],
+       wrong=['''def ladder(start, goal, words):
+    def differ(a, b):
+        return len(a) == len(b) and sum(1 for x, y in zip(a, b) if x != y) == 1
+
+    def go(word, used):
+        if word == goal:
+            return len(used)
+        for w in words:
+            if w not in used and differ(w, word):
+                found = go(w, used + [w])
+                if found:
+                    return found
+        return 0
+
+    return go(start, [start])
+'''],
+       explain="A depth first search returns the first ladder it finds, which can be long: 7 words from aaa to ccc instead of 4. Breadth first search reaches every word by the fewest steps, so the first time it meets goal is the shortest."),
+]
+
 TOPIC = PTopic(
     slug="graphs",
     title="Graphs",
