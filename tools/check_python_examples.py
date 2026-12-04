@@ -45,6 +45,9 @@ sys.path.insert(0, ROOT)
 
 NEW_MODULES = ["content.python_gcse", "content.python_alevel", "content.python_advanced",
                "content.ai_course"]
+# The practice section reuses some course slugs, so its quick reminders are
+# collected apart, with its own INPUTS and EXPECT, and named "practice/<slug>".
+PRACTICE = "content.python_practice"
 SLOW_MS = 2500        # the budget for one block under Pyodide
 
 
@@ -88,24 +91,34 @@ def collect(everything, wanted="python"):
         feeds.update(getattr(mod, "INPUTS", {}))
         expects.update(getattr(mod, "EXPECT", {}))
     for t in topics:
-        n = 0
-        for s in t.sections:
-            for code in blocks_of(s.body, wanted):
-                n += 1
-                key = "#%d" % n
-                out.append({"id": "%s %s (%s)" % (t.slug, key, s.title[:28]), "code": code,
+        out += topic_blocks(t, feeds, expects, wanted)
+    practice = importlib.import_module(PRACTICE)
+    for t in practice.TOPICS:
+        out += topic_blocks(t, getattr(practice, "INPUTS", {}), getattr(practice, "EXPECT", {}), wanted,
+                            "practice/")
+    return out
+
+
+def topic_blocks(t, feeds, expects, wanted, prefix=""):
+    out = []
+    n = 0
+    for s in t.sections:
+        for code in blocks_of(s.body, wanted):
+            n += 1
+            key = "#%d" % n
+            out.append({"id": "%s%s %s (%s)" % (prefix, t.slug, key, s.title[:28]), "code": code,
+                        "feed": feeds.get(t.slug, {}).get(key),
+                        "raises": expects.get(t.slug, {}).get(key)})
+    # Model answers are programs too, and a model answer that does not run
+    # is worse than none. Exam figures are set code to trace or to fix, so
+    # only the ones marked as Python (not pseudocode) are run.
+    for k, q in enumerate(t.exam):
+        for what, text in (("model", q.model), ("figure", q.figure)):
+            key = "exam %d %s" % (k + 1, what)
+            for code in blocks_of(text, wanted):
+                out.append({"id": "%s%s %s" % (prefix, t.slug, key), "code": code,
                             "feed": feeds.get(t.slug, {}).get(key),
                             "raises": expects.get(t.slug, {}).get(key)})
-        # Model answers are programs too, and a model answer that does not run
-        # is worse than none. Exam figures are set code to trace or to fix, so
-        # only the ones marked as Python (not pseudocode) are run.
-        for k, q in enumerate(t.exam):
-            for what, text in (("model", q.model), ("figure", q.figure)):
-                key = "exam %d %s" % (k + 1, what)
-                for code in blocks_of(text, wanted):
-                    out.append({"id": "%s %s" % (t.slug, key), "code": code,
-                                "feed": feeds.get(t.slug, {}).get(key),
-                                "raises": expects.get(t.slug, {}).get(key)})
     return out
 
 

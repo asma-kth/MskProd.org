@@ -320,7 +320,7 @@ cube = [[[1, 2], [3, 4]],
 print(cube[1][0][1])        # layer 1, row 0, column 1: 6
 
 words = "red green blue".split()    # split text into a list
-print(words, "-".join(words))
+print(words, " and ".join(words))
 ```
 """,
     exercises=EXERCISES,

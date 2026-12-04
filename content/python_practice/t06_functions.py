@@ -320,7 +320,7 @@ TOPIC = PTopic(
 def square(n):                   # a function: gives back a value
     return n * n
 
-def show_line(width, symbol="-"):    # a procedure, with a default parameter
+def show_line(width, symbol="="):    # a procedure, with a default parameter
     print(symbol * width)
 
 print(square(7) + 1)             # the value can be used in a sum
