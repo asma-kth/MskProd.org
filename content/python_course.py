@@ -3588,3 +3588,6 @@ COURSE = Course(
              [P_TKINTER, P_PYGAME], icon="i-web", term="Advanced"),
     ],
 )
+
+# Ten coding exercises and challenges for each topic, in content/python_practice.
+COURSE.practice_cta = ("Practice exercises", "/python/practice/", "i-code")

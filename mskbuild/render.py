@@ -783,6 +783,22 @@ def _topic_quest(href: str) -> str:
             '<span class="stretch-cta-go">Play %s</span></a>' % (href, QUEST_HAT, ico("i-arrow-right")))
 
 
+# Angle brackets and a slash, for links into the Python practice exercises.
+CODE_ART = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden="true" focusable="false">'
+            '<circle cx="25" cy="25" r="25" fill="#017279"/>'
+            '<path d="M18 16 9 25l9 9M32 16l9 9-9 9M28 13l-6 24" stroke="#F2FBFB" stroke-width="3.4" fill="none" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+def _topic_practice(links) -> str:
+    """A Python course topic's practice exercises: ten to code and check, per practice topic."""
+    return '<h2 id="practice">Practice exercises</h2>' + "".join(
+        '<a class="stretch-cta practice-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s: %d exercises to code</b>'
+        '<span>Warm ups, practice and challenges, each checked by running your code, with hints and model answers</span>'
+        '</span><span class="stretch-cta-go">Practise %s</span></a>' % (esc(href), CODE_ART, esc(title), n, ico("i-arrow-right"))
+        for title, href, n in links)
+
+
 def _unit_exams_note(topic) -> str:
     exams = getattr(topic, "exams", None)
     if not exams:
@@ -918,7 +934,8 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
              render_quiz(tid, topic.quiz),
              render_exam(tid, topic.exam, topic.exam_title)
              + (_topic_stretch(stretch_all, getattr(topic, "stretch_roll", False)) if stretch_all else "")
-             + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else ""),
+             + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else "")
+             + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else ""),
              _unit_exams_note(topic),
              nav_html, toc_html,
              ('<div class="aside-block">%s%s</div>' % (worksheet_link, (
@@ -1053,7 +1070,10 @@ def course_page(course: Course) -> tuple:
         (('\n        <a class="btn btn-secondary" href="%s">%s %s</a>'
           % (course.extra_cta[1], ico(course.extra_cta[2]), esc(course.extra_cta[0]))) if course.extra_cta else "")
         + (('\n        <a class="btn btn-secondary" href="%s">%s %s</a>'
-            % (course.quest_cta[1], ico(course.quest_cta[2]), esc(course.quest_cta[0]))) if getattr(course, "quest_cta", None) else ""),
+            % (course.quest_cta[1], ico(course.quest_cta[2]), esc(course.quest_cta[0]))) if getattr(course, "quest_cta", None) else "")
+        + (('\n        <a class="btn btn-secondary" href="%s">%s %s</a>'
+            % (course.practice_cta[1], ico(course.practice_cta[2]), esc(course.practice_cta[0])))
+           if getattr(course, "practice_cta", None) else ""),
         stats,
         course_banner(course.slug), units_html)
 

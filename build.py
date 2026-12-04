@@ -626,6 +626,9 @@ def main():
     stretch_page.attach_links()
     from content import quest_page
     quest_page.attach_links()
+    # Python course topics link to the practice exercises on the same topic.
+    from content import python_practice
+    python_practice.attach_links()
 
     for mod in modules:
         build_course(mod.COURSE)
@@ -668,6 +671,8 @@ def main():
 
     from content.coding_club import page as club_page
     club_page.build(register, add_search)
+
+    python_practice.build(register, add_search)
 
     placements.check(PLACED)
     check_icons()
