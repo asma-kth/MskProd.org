@@ -108,13 +108,13 @@ J277_01_C = Paper(
             ("Benefit: it is cheaper and simpler, with less cabling, and new devices are easy to add", ["cheaper", "less cabl", "fewer cables", "less cable", "cost", "easier to add", "easy to add", "simpler"]),
             ("Because each device needs only one connection, to the switch", ["one connection", "only one", "one cable", "not connected to every", "fewer connections"]),
             ("Drawback: if the central switch fails, the whole network stops working", ["switch fails", "central", "whole network", "single point", "goes down", "stops"]),
-            ("Because all data passes through the switch, with no other route as there is in a mesh", ["no other route", "no alternative", "only route", "all data", "through the switch", "other path", "redundan"]),
+            ("Because all data passes through the switch, with no other route as there is in a mesh", ["no other route", "no alternative", "only route", "all data", "through the switch", "other path", "redundant", "redundancy"]),
         ], "Benefit: a star needs much less cabling than a mesh, because each device needs only one connection, to the switch, so it is cheaper to install and new devices are easy to add. Drawback: all data passes through the central switch, so if it fails the whole network stops, whereas a mesh has other routes the data could take.",
               command="Describe", label="4(b)(ii)"),
         write("The library decides that the staff computers will use wired connections, while visitors will use wireless connections. Explain why wired connections are more suitable for the staff computers.", 3, [
             ("Wired connections are faster, with a higher bandwidth, and more reliable", ["faster", "bandwidth", "speed", "reliable", "stable"]),
             ("They suffer less interference, from walls or other devices, so fewer errors occur", ["interference", "walls", "fewer errors", "signal", "obstacle"]),
-            ("They are more secure, because data cannot be intercepted without physical access to a cable", ["secure", "intercept", "physical", "hack", "eavesdrop"]),
+            ("They are more secure, because data cannot be intercepted without physical access to a cable", ["secure", "securely", "intercept", "physical", "hack", "eavesdrop"]),
         ], "Wired connections have a higher bandwidth and are more reliable, so staff can work with members' records quickly. They are not affected by interference from walls or other devices, so fewer packets are lost. They are also more secure, because data can only be intercepted by someone with physical access to the cables, which matters for personal data.",
               command="Explain", label="4(c)(i)"),
         write("Explain how each of these factors can affect the performance of the library's network:\n\n- interference\n- the number of devices connected to a wireless access point.", 4, [
@@ -142,7 +142,7 @@ J277_01_C = Paper(
         write("A member downloads a large electronic book from a web server. Describe how packet switching is used to send the book across the internet.", 4, [
             ("The file is split into small packets", ["split", "packets", "broken", "divided", "small"]),
             ("Each packet has a header holding the destination IP address and its packet number", ["header", "destination", "ip address", "sequence", "packet number", "order"]),
-            ("Packets are sent independently and may take different routes, with routers forwarding each one", ["different routes", "router", "independent", "separately", "different paths", "fastest route"]),
+            ("Packets are sent independently and may take different routes, with routers forwarding each one", ["different routes", "router", "independent", "independently", "separately", "different paths", "fastest route"]),
             ("At the destination they are reassembled in order using the packet numbers, and any missing packet is requested again", ["reassembl", "put back", "in order", "correct order", "resent", "missing"]),
         ], "The book is split into small packets. Each packet is given a header containing the destination IP address and a packet number. Routers forward each packet independently along the best route available, so packets may take different routes and arrive out of order. The member's computer reassembles them in order using the packet numbers and requests any packet that is missing.",
               command="Describe", label="4(e)(iii)"),
@@ -190,7 +190,7 @@ J277_01_C = Paper(
               command="Explain", label="6(b)"),
         write("State the purpose of the Memory Address Register (MAR) and the purpose of the accumulator in a CPU.", 2, [
             ("MAR: holds the address of the memory location to be read from or written to", ["address"]),
-            ("Accumulator: holds the result of a calculation carried out by the ALU", ["result", "calculation", "alu", "answer", "temporar"]),
+            ("Accumulator: holds the result of a calculation carried out by the ALU", ["result", "calculation", "alu", "answer", "temporary", "temporarily"]),
         ], "The MAR holds the address of the memory location that is about to be read from or written to. The accumulator holds the result of the calculation the ALU has just carried out.",
               command="State", label="6(c)"),
     ],
@@ -260,14 +260,14 @@ J277_01_D = Paper(
               command="Describe", label="2(d)"),
         write("State the purpose of each of these protocols:\n\n- SMTP (Simple Mail Transfer Protocol)\n- HTTPS (Hypertext Transfer Protocol Secure)\n- FTP (File Transfer Protocol)", 3, [
             ("SMTP: sending email, from an email client to a server or between mail servers", ["sending email", "send email", "send mail", "outgoing email", "sending mail", "sends email"]),
-            ("HTTPS: requesting and sending web pages securely, with encryption", ["web page", "secure", "encrypt", "website", "web"]),
+            ("HTTPS: requesting and sending web pages securely, with encryption", ["web page", "secure", "securely", "encrypt", "website", "web"]),
             ("FTP: transferring files between computers", ["transfer files", "file transfer", "upload", "download", "files"]),
         ], "SMTP sends email from a client to a mail server and between mail servers. HTTPS requests and sends web pages, encrypting them so they cannot be read if intercepted. FTP transfers files between computers, for example uploading files to a web server.",
               command="State", label="2(e)"),
 
         # ---------------------------------------------------- 3 characters
         write("State why a computer needs a character set.", 1, [
-            ("So that every character has a unique binary code that computers agree on", ["unique", "binary code", "code for each", "represent", "convert", "same code"]),
+            ("So that every character has a unique binary code that computers agree on", ["unique", "uniquely", "binary code", "code for each", "represent", "convert", "same code"]),
         ], "A character set gives every character a unique binary code, so that text can be stored in binary and every computer using the set agrees on what each code means.",
               command="State", label="3(a)"),
         boxes("Give the denary values that will be stored for the word Hid.",
@@ -318,7 +318,7 @@ J277_01_D = Paper(
 
         # ---------------------------------------------------- 5 storage
         write("State what is meant by non volatile storage.", 1, [
-            ("Storage that keeps its data when the power is turned off", ["power", "turned off", "switched off", "keeps", "retains", "permanent"]),
+            ("Storage that keeps its data when the power is turned off", ["power", "turned off", "switched off", "keeps", "retains", "permanent", "permanently"]),
         ], "Non volatile storage keeps its data when the power is turned off.", command="State", label="5(a)"),
         write("Describe **two** reasons why magnetic storage is appropriate for storing the studio's video files.", 4, [
             ("Magnetic storage has a high capacity", ["capacity", "terabyte", "lots of data", "a lot of"]),
@@ -381,9 +381,9 @@ J277_01_D = Paper(
             ("Wired: devices connect by cables, such as Ethernet, to a switch", ["cable", "ethernet", "wire", "switch", "copper", "fibre"]),
             ("Wireless: devices connect using radio waves to a wireless access point", ["radio", "access point", "wap", "wifi", "airwaves", "signal"]),
             ("Wired benefit: faster and more reliable, with less interference", ["faster", "reliable", "interference", "stable", "bandwidth"]),
-            ("Wired benefit: more secure, because a cable must be physically connected", ["secure", "physical", "intercept", "harder to hack"]),
+            ("Wired benefit: more secure, because a cable must be physically connected", ["secure", "securely", "physical", "intercept", "harder to hack"]),
             ("Wired drawback: cables cost money to install, can be a trip hazard, and tie each device to one place", ["install", "trip", "fixed", "tied", "one place", "cannot move", "cost of cabl"]),
-            ("Wireless benefit: laptops can be used anywhere in the room and moved freely, with no cables", ["anywhere", "mobility", "portable", "no cables", "flexib", "moved", "freely"]),
+            ("Wireless benefit: laptops can be used anywhere in the room and moved freely, with no cables", ["anywhere", "mobility", "portable", "no cables", "flexible", "flexibility", "moved", "freely"]),
             ("Wireless drawback: slower and affected by interference, with 30 laptops sharing the bandwidth; signals can be intercepted", ["slower", "share", "30", "range", "walls", "intercept", "congest"]),
             ("A justified recommendation, such as a wired connection for the teacher's desktop and wireless for the laptops", ["recommend", "both", "should use", "best", "i would", "conclusion", "overall"]),
         ], "A wired connection uses a cable, such as Ethernet, from each device to a switch, while a wireless connection uses radio waves between each device and a wireless access point. Wired connections are faster and more reliable, because they are not affected by interference, and more secure, because data can only be intercepted by someone with physical access to a cable. However, cables are costly to install, can be a trip hazard and tie each device to one place. Wireless lets students use their laptops anywhere in the room and move them freely, with no cabling to install, but it is slower, it is affected by walls and other devices, all 30 laptops share the access point's bandwidth, and the signal could be intercepted, so it must be encrypted. I recommend using both: a wired connection for the teacher's desktop, which never moves and needs a fast, reliable link, and wireless for the laptops, so they can be used flexibly, with an access point placed in the classroom so the signal is strong.",
@@ -633,7 +633,7 @@ J277_02_C = Paper(
               label="4(c)"),
         write("Give **two** examples of how abstraction can be used in the design of the program.", 2, [
             ("Only store the details that are needed, such as name, date and time, ignoring others such as a patient's hobbies", ["only store", "only the details", "ignore", "remove", "unnecessary", "not needed", "irrelevant", "only need"]),
-            ("Represent the diary as a simple list of time slots, or show patients a simple menu that hides how the data is stored", ["time slots", "slots", "menu", "hide", "simplif", "symbols", "icons"]),
+            ("Represent the diary as a simple list of time slots, or show patients a simple menu that hides how the data is stored", ["time slots", "slots", "menu", "hide", "simplify", "simplified", "simpler", "symbols", "icons"]),
         ], "Only the details needed to book an appointment are stored, the patient's name, the date and the time, and everything else about the patient is ignored. The dentist's diary can be represented simply as a list of time slots that are free or booked.",
               command="Give", label="5(a)",
               lead="A dentist wants a program that lets patients book an appointment, cancel an appointment or view their next appointment."),

@@ -118,7 +118,7 @@ H446_01_C = Paper(
               model="The largest value starts as the first item, data[0], and is replaced whenever data[i] > largest. Half the largest is largest / 2. The count starts at 0 and becomes count + 1 for each number that is at least half, and the function ends with return count.",
               figure=COUNT_HALF, label="1(b)(i)"),
         write("An array is an example of a static data structure. Give **one** advantage and **one** disadvantage of using a static data structure instead of a dynamic data structure.", 2, [
-            ("Advantage: its memory is allocated once and items are reached directly by index, with no pointers to store, so it is fast and simple to program", ["fast", "quick", "index", "no pointers", "pointer", "simpler", "easier", "known size", "allocated once", "contiguous", "predictable"]),
+            ("Advantage: its memory is allocated once and items are reached directly by index, with no pointers to store, so it is fast and simple to program", ["fast", "quick", "quickly", "index", "no pointers", "pointer", "simpler", "easier", "known size", "allocated once", "contiguous", "predictable", "predictably"]),
             ("Disadvantage: its size is fixed, so memory is wasted when it is not full, and it cannot grow when more items are needed", ["waste", "wasted", "cannot grow", "can't grow", "full", "overflow", "run out", "fixed"]),
         ], "Advantage: the memory is allocated once and every item can be reached directly by its index, with no pointers to store, so it is fast and easy to program. Disadvantage: its size is fixed, so memory is wasted if it is not full, and it cannot grow if more items need to be stored.",
               command="Give", label="1(b)(ii)"),
@@ -178,14 +178,14 @@ H446_01_C = Paper(
              label="2(a)", lead="A modern laptop has a multicore processor."),
         write("Identify the purpose of cache memory and the purpose of virtual memory, and give a characteristic of each that makes it suitable for its purpose.", 4, [
             ("Cache: holds frequently used instructions and data for the CPU", ["frequently", "often", "instructions", "recently"]),
-            ("Characteristic: it is very fast, and built into or next to the CPU", ["fast", "quick", "inside the cpu", "on the cpu", "close", "near"]),
+            ("Characteristic: it is very fast, and built into or next to the CPU", ["fast", "quick", "quickly", "inside the cpu", "on the cpu", "close", "near"]),
             ("Virtual memory: extends RAM when it is full, holding data that is not currently needed", ["ram is full", "full", "extend", "more memory", "not currently", "swap"]),
             ("Characteristic: it is part of secondary storage, so it has a large capacity", ["secondary storage", "large capacity", "hard disk", "disk", "ssd", "capacity"]),
         ], "Cache holds the instructions and data the CPU uses most often; it is very fast because it is built into the processor. Virtual memory is used when RAM is full, holding pages that are not currently needed; it is part of secondary storage, so it has a large capacity, although it is much slower.",
               command="Identify", label="2(b)"),
         write("A car's engine management computer uses a real time operating system. Describe what is meant by a real time operating system, and explain why one is needed here.", 3, [
             ("It processes inputs and responds within a guaranteed, very short time", ["guaranteed", "short time", "immediately", "within", "time limit", "real time", "instantly"]),
-            ("It is designed to be reliable, responding in the same predictable way every time", ["reliable", "predictable", "deterministic", "consistent", "always"]),
+            ("It is designed to be reliable, responding in the same predictable way every time", ["reliable", "predictable", "predictably", "deterministic", "consistent", "always"]),
             ("A late response to the engine's sensors could damage the engine or cause an accident", ["accident", "danger", "damage", "safety", "crash", "late", "delay"]),
         ], "A real time operating system guarantees to process inputs and respond within a fixed, very short time, and it is designed to behave predictably every time. The engine management computer must react to its sensors at once: a late response could damage the engine or cause an accident.",
               command="Describe", label="2(c)(i)"),
@@ -203,7 +203,7 @@ H446_01_C = Paper(
         ], "The BIOS is stored in ROM or flash memory and runs as soon as the computer is switched on. It carries out the power on self test to check that the hardware is working, then runs the bootstrap loader, which loads the operating system from secondary storage into RAM.",
               command="Describe", label="2(c)(iii)"),
         write("State **one** use of a virtual machine, other than running intermediate code.", 1, [
-            ("Running a different operating system inside the current one, testing software safely in isolation, or running old software", ["different operating system", "another operating system", "test", "isolat", "sandbox", "old software", "legacy", "server", "emulat"]),
+            ("Running a different operating system inside the current one, testing software safely in isolation, or running old software", ["different operating system", "another operating system", "test", "isolat", "sandbox", "old software", "legacy", "server", "emulat", "emulator"]),
         ], "Running another operating system inside the current one, for example to test software safely without affecting the real computer.",
               command="State", label="2(d)(i)"),
         write("Some programs are compiled into intermediate code rather than into machine code. Explain **one** advantage of this.", 3, [
@@ -217,8 +217,8 @@ H446_01_C = Paper(
         write("Define each of these database terms:\n\n- entity\n- field\n- primary key\n- index", 4, [
             ("Entity: a thing about which data is stored, such as a member, represented by a table", ["thing", "object", "about which", "table", "real world"]),
             ("Field: one item of data stored about every record, a column of a table, such as surname", ["column", "attribute", "single item", "one item", "category"]),
-            ("Primary key: a field that uniquely identifies each record", ["unique"]),
-            ("Index: a list of key values and where each record is stored, used to find records quickly", ["quick", "fast", "location", "where", "position", "look up", "lookup", "search"]),
+            ("Primary key: a field that uniquely identifies each record", ["unique", "uniquely"]),
+            ("Index: a list of key values and where each record is stored, used to find records quickly", ["quick", "quickly", "fast", "location", "where", "position", "look up", "lookup", "search"]),
         ], "An entity is a thing about which data is stored, such as a member, and becomes a table. A field is one item of data stored for every record, a column such as surname. A primary key is a field whose value uniquely identifies each record. An index is a list of key values with the position of each record, so records can be found quickly.",
               command="Define", label="3(a)"),
         rows("Tick (✓) one box in each row to identify the type of relationship between each pair of tables.",
@@ -240,14 +240,14 @@ H446_01_C = Paper(
                    "SELECT memberID, bookingDate FROM tblBooking WHERE classID = 10"],
             label="3(b)(ii)"),
         write("Give **two** problems that can occur in a database that has not been normalised.", 2, [
-            ("Data is duplicated, which wastes storage space", ["duplicat", "redundan", "repeated", "same data stored", "wast"]),
-            ("Updates can leave different copies of the data inconsistent, or data can be lost when a record is deleted", ["inconsisten", "anomal", "update", "out of date", "deleted", "lost", "integrity"]),
+            ("Data is duplicated, which wastes storage space", ["duplicat", "redundant", "redundancy", "repeated", "same data stored", "wast"]),
+            ("Updates can leave different copies of the data inconsistent, or data can be lost when a record is deleted", ["inconsistent", "inconsistency", "inconsistencies", "anomaly", "anomalies", "update", "out of date", "deleted", "lost", "integrity"]),
         ], "The same data is stored many times, which wastes space, and when it changes some copies may be updated and others not, leaving the database inconsistent. Deleting a record can also remove data that is still needed.",
               command="Give", label="3(c)"),
         write("The database follows the ACID rules. Define the meaning of these rules:\n\n- consistency\n- durability", 4, [
             ("Consistency: a transaction can only take the database from one valid state to another", ["valid state", "valid", "rules", "consistent state"]),
             ("A transaction that would break the rules, such as referential integrity, is not allowed", ["integrity", "break the rules", "not allowed", "rejected", "constraints"]),
-            ("Durability: once a transaction has been committed, its changes are permanent", ["committed", "permanent", "remain", "saved"]),
+            ("Durability: once a transaction has been committed, its changes are permanent", ["committed", "permanent", "permanently", "remain", "saved"]),
             ("Even if there is a power cut or a system failure straight afterwards, because the changes are stored in non volatile storage", ["power", "failure", "crash", "non volatile", "secondary storage", "written to disk"]),
         ], "Consistency: every transaction takes the database from one valid state to another, so a transaction that would break its rules, such as referential integrity, is not allowed. Durability: once a transaction has been committed its changes are permanent, kept in non volatile storage, so they survive a power cut or crash.",
               command="Define", label="3(d)(i)"),
@@ -267,7 +267,7 @@ H446_01_C = Paper(
               [("(1)", ["h1"]), ("(2)", ["src"]), ("(3)", ["href"]), ("(4)", ["Login here"]), ("(5)", ["ul"]), ("(6)", ["li"])],
               model="The main heading uses h1, an image's file is given by src, a link's address by href and the link text sits between the a tags. A bulleted list is a ul, and each item in it is an li.",
               figure=BANK_HTML, label="4(a)",
-              lead="Northgate Bank is an online bank. Its home page shows the main heading Northgate Bank, the paragraph Bank safely from home., the image logo.png with the alternative text Northgate logo, the words Login here as a link to the login page at https://www.northgatebank.co.uk/login.html, and a bulleted list of two accounts: Current account and Savings account."),
+              lead="Northgate Bank is an online bank. Its home page shows the main heading \"Northgate Bank\", the paragraph \"Bank safely from home.\", the image logo.png with the alternative text \"Northgate logo\", the words \"Login here\" as a link to the login page at https://www.northgatebank.co.uk/login.html, and a bulleted list of two accounts: \"Current account\" and \"Savings account\"."),
         write("Explain why the bank stores a hash of each customer's password rather than the password itself.", 2, [
             ("A hash cannot be reversed to find the password", ["cannot be reversed", "one way", "irreversible", "cannot be undone", "cannot get the password", "cannot work out"]),
             ("So if the database is stolen the passwords are not revealed; at login the password entered is hashed and compared with the stored hash", ["stolen", "hacked", "breach", "compared", "compare", "matches"]),
@@ -279,7 +279,7 @@ H446_01_C = Paper(
             ("Encryption uses an algorithm and a key to turn plaintext into ciphertext that cannot be understood without the key", ["algorithm", "key", "ciphertext", "plaintext", "scrambl", "cannot be understood", "meaningless"]),
             ("Symmetric: the same key is used to encrypt and decrypt", ["same key"]),
             ("Asymmetric: data encrypted with the recipient's public key can only be decrypted with their private key", ["public key", "private key"]),
-            ("Symmetric benefit: it is fast, so it suits large amounts of data", ["fast", "quick", "efficient", "large amounts", "less processing"]),
+            ("Symmetric benefit: it is fast, so it suits large amounts of data", ["fast", "quick", "quickly", "efficient", "efficiently", "large amounts", "less processing"]),
             ("Symmetric drawback: the key must be shared, and if it is intercepted the data can be read", ["shared", "share the key", "intercept", "key exchange", "send the key", "distribut"]),
             ("Asymmetric benefit: the private key is never sent, so keys can be exchanged securely", ["never sent", "never shared", "kept secret", "secure exchange", "only the bank"]),
             ("Asymmetric drawback: it is much slower, needing more processing", ["slower", "slow", "more processing", "computational", "intensive"]),
@@ -712,7 +712,7 @@ H446_02_C = Paper(
         write("A processor is being designed with a four stage pipeline. Each instruction is (A) fetched, (B) decoded, (C) executed and (D) has its result written back to a register, and each stage takes one time interval. The first five instructions to be processed are instructions 1, 2, 3, 4 and 5.\n\n"
               "Discuss the use of pipelining by this processor.\n\nYou should include the following in your answer:\n\n"
               "- the features of pipelining\n- how pipelining can be used to process the first five instructions\n- a conclusion justifying the use of pipelining in this scenario.", 9, [
-            ("Pipelining overlaps the stages of different instructions, so several instructions are being processed at once", ["overlap", "at the same time", "simultaneous", "several instructions", "different stages"]),
+            ("Pipelining overlaps the stages of different instructions, so several instructions are being processed at once", ["overlap", "at the same time", "simultaneous", "simultaneously", "several instructions", "different stages"]),
             ("While one instruction is decoded the next is fetched, so no stage of the processor is left idle", ["while", "idle", "next is fetched", "each stage", "busy"]),
             ("Interval 1: instruction 1 is fetched; interval 2: instruction 1 is decoded while instruction 2 is fetched", ["interval 1", "interval 2", "time 1", "1 is fetched", "2 is fetched"]),
             ("From interval 4 all four stages are busy, with instructions 1 to 4 each at a different stage", ["interval 4", "all four", "four stages", "full", "every stage"]),
@@ -749,7 +749,7 @@ H446_02_C = Paper(
             ("Auto completion", ["auto", "complet", "suggest", "intellisense"]),
             ("Which suggests variable and function names while typing, saving time and avoiding spelling mistakes", ["typing", "spelling", "saves time", "names", "while you type"]),
             ("Automatic indentation, or code folding", ["indent", "fold", "collapse"]),
-            ("Which keeps the structure of each block clear, or hides blocks so a long program is easier to navigate", ["structure", "blocks", "hide", "navigate", "readab"]),
+            ("Which keeps the structure of each block clear, or hides blocks so a long program is easier to navigate", ["structure", "blocks", "hide", "navigate", "readable", "readability"]),
         ], "Syntax highlighting shows keywords, strings and variables in different colours, so the structure of the code is clear and mistakes stand out. Auto completion suggests the names of variables and functions while the student types, saving time and preventing spelling mistakes. Automatic indentation keeps every block laid out correctly, and code folding hides blocks that are not being worked on, so a long program is easier to navigate.",
               command="Identify", label="6(a)"),
         write("Explain what is meant by the scope of a variable.", 2, [
@@ -759,7 +759,7 @@ H446_02_C = Paper(
               command="Explain", label="6(b)(i)"),
         write("Describe **one** benefit of using local variables.", 2, [
             ("A local variable can only be changed inside its own subroutine", ["only", "inside", "own subroutine", "cannot be changed", "elsewhere"]),
-            ("So subroutines cannot accidentally change each other's data, making them easier to test and reuse, and its memory is freed when the subroutine ends", ["accidental", "side effect", "test", "reuse", "independent", "memory", "freed", "same name"]),
+            ("So subroutines cannot accidentally change each other's data, making them easier to test and reuse, and its memory is freed when the subroutine ends", ["accidental", "side effect", "test", "reuse", "independent", "independently", "memory", "freed", "same name"]),
         ], "A local variable can only be changed by the subroutine it belongs to, so one subroutine cannot accidentally change another's data. Each subroutine is then self contained, which makes it easier to test and to reuse.",
               command="Describe", label="6(b)(ii)"),
         write("Describe **one** situation in which it would be sensible to use a global variable.", 2, [
@@ -870,9 +870,9 @@ H446_02_C = Paper(
               "- the features of both designs, including the reusability of program components\n- the benefits and drawbacks of each design for this program\n"
               "- a conclusion evaluating the efficiency of each design for a program that often inserts and removes tracks.", 12, [
             ("Linked list: each track is an object holding its title and a pointer to the next track", ["object", "pointer", "next track", "node"]),
-            ("The Track and Playlist classes can be reused in other programs, and extended through inheritance", ["reuse", "reusab", "inherit", "other programs", "class"]),
+            ("The Track and Playlist classes can be reused in other programs, and extended through inheritance", ["reuse", "reusable", "reusability", "inherit", "other programs", "class"]),
             ("Encapsulation: the private attributes can only be changed through methods, so the list is not corrupted by mistake", ["encapsulat", "private", "methods", "getter", "setter", "corrupt"]),
-            ("Array: the titles are stored next to each other in memory and reached directly by index", ["contiguous", "next to each other", "index", "direct", "position"]),
+            ("Array: the titles are stored next to each other in memory and reached directly by index", ["contiguous", "next to each other", "index", "direct", "directly", "position"]),
             ("Array benefit: any track can be reached at once, O(1), for example to jump to the fiftieth track", ["o(1)", "immediately", "jump", "directly", "constant"]),
             ("Linked list drawback: reaching a track means following the pointers from the head, O(n)", ["o(n)", "follow", "traverse", "from the head", "linear"]),
             ("Array drawback: inserting or removing a title means moving every later title along one place, O(n)", ["move", "shift", "every later", "along one place"]),
@@ -997,12 +997,12 @@ H046_01_A = Paper(
         # ---------------------------------------------------- 4 processors and operating systems
         write("Compare **one** difference between the von Neumann architecture and the Harvard architecture.", 2, [
             ("Von Neumann stores instructions and data in the same memory, using the same buses", ["same memory", "shared memory", "same bus", "shared bus", "one memory"]),
-            ("Harvard has separate memories and buses for instructions and data, so both can be fetched at the same time", ["separate", "different memories", "two memories", "at the same time", "simultaneous"]),
+            ("Harvard has separate memories and buses for instructions and data, so both can be fetched at the same time", ["separate", "different memories", "two memories", "at the same time", "simultaneous", "simultaneously"]),
         ], "In the von Neumann architecture instructions and data share one memory and one set of buses, so they must be fetched one after the other. The Harvard architecture has separate memories and buses for instructions and data, so an instruction and its data can be fetched at the same time.",
               command="Compare", label="4(a)(i)",
               lead="Mei is starting a new job and will work from home. Her employer is sending her a computer, keyboard, mouse, monitor and printer."),
         write("Mei's computer uses pipelining. Describe what is meant by pipelining.", 2, [
-            ("The fetch, decode and execute stages of different instructions overlap", ["overlap", "at the same time", "simultaneous", "different stages", "different instructions"]),
+            ("The fetch, decode and execute stages of different instructions overlap", ["overlap", "at the same time", "simultaneous", "simultaneously", "different stages", "different instructions"]),
             ("So the next instruction is fetched while the current one is decoded or executed, increasing the number of instructions completed each second", ["while", "next instruction", "throughput", "idle", "more instructions", "faster"]),
         ], "Pipelining overlaps the stages of different instructions: while one instruction is being executed, the next is being decoded and the one after that fetched, so more instructions are completed every second.",
               command="Describe", label="4(a)(ii)"),
@@ -1045,7 +1045,7 @@ H046_01_A = Paper(
               [("(1)", ["h2", "h3", "h4", "h5", "h6"]), ("(2)", ["p"]), ("(3)", ["src"]), ("(4)", ["href"]), ("(5)", ["here"])],
               model="A subheading uses h2, a paragraph p, the image file is given by src, the link's address by href, and the link text, here, sits between the a tags.",
               figure=SHOP_HTML, label="6(a)",
-              lead="A shop that sells sports equipment is designing its website. Part of its About Us page shows the main heading About Us, the subheading Our shop, the paragraph We sell rackets, balls and nets., the image shop.jpg with the alternative text Our shop, and the sentence Contact us here, in which the word here links to the page contact_us.html."),
+              lead="A shop that sells sports equipment is designing its website. Part of its About Us page shows the main heading \"About Us\", the subheading \"Our shop\", the paragraph \"We sell rackets, balls and nets.\", the image shop.jpg with the alternative text \"Our shop\", and the sentence \"Contact us here\", in which the word \"here\" links to the page contact_us.html."),
         write("Another page of the website lets customers buy products. It contains photographs of the products, videos of them in use, CSS code and JavaScript code. The shop would like to compress these files.\n\n"
               "Discuss which methods of compression the shop should use and how it can use them.\n\nYou should include the following in your answer:\n\n"
               "- the different methods of compression that are available\n- the benefits and drawbacks of compressing the files and code in this scenario\n"
