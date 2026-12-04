@@ -19,6 +19,7 @@ OFFICIAL = {
     "8525/1B": (90, 120), "8525/2": (90, 105),                # AQA GCSE Computer Science
     "1CP2/01": (75, 90), "1CP2/02": (75, 120),                # Pearson Edexcel GCSE Computer Science
     "H446/01": (140, 150), "H446/02": (140, 150),             # OCR A Level Computer Science
+    "H046/01": (70, 75), "H046/02": (70, 75),                 # OCR AS Level Computer Science
     "R093": (70, 90),                                          # OCR Cambridge National Creative iMedia
     "F200": (60, 75), "F201": (60, 90),                        # OCR Cambridge Advanced National IT: Data Analytics
 }

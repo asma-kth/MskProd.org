@@ -17,7 +17,7 @@ from mskbuild.render import layout, crumbs, crumbs_ld, ico, esc, write, SITE_URL
 OFFICIAL = [
     ("OCR GCSE Computer Science J277 past papers",
      "https://www.ocr.org.uk/qualifications/gcse/computer-science-j277-from-2020/assessment/"),
-    ("OCR A Level Computer Science H446 past papers",
+    ("OCR AS and A Level Computer Science H046 and H446 past papers",
      "https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/assessment/"),
     ("OCR Cambridge National Creative iMedia J834 assessment materials",
      "https://www.ocr.org.uk/qualifications/cambridge-nationals/creative-imedia-level-1-2-j834/assessment/"),
@@ -890,6 +890,9 @@ SPECS = [
     ("H446", "OCR A Level Computer Science (H446)",
      "Two written papers, each 2 hours 30 minutes and 140 marks: H446/01 Computer systems, and H446/02 Algorithms and programming, "
      "which ends with a scenario based Section B. No calculator."),
+    ("H046", "OCR AS Level Computer Science (H046)",
+     "Two written papers, each 1 hour 15 minutes and 70 marks: H046/01 Computing principles, and H046/02 Algorithms and "
+     "problem solving. No calculator."),
     ("R093", "OCR Cambridge National Creative iMedia (R093)",
      "One written paper, 1 hour 30 minutes and 70 marks: a 10 mark Section A of short questions, then a 60 mark Section B built "
      "around a single client scenario."),
@@ -994,10 +997,10 @@ def build(register, add_search, *_):
     ld = [crumbs_ld([("Home", "/"), ("Exam papers", None)])]
     write("/exam-papers/", layout(
         title="Practice Exam Papers",
-        description="Full length practice papers for OCR J277, AQA 8525, Edexcel 1CP2, OCR A Level H446, Creative iMedia R093 and OCR Data Analytics, with the real marks and timings, a countdown clock and automatic marking, plus two unit exams for every Key Stage 3 unit.",
+        description="Full length practice papers for OCR J277, AQA 8525, Edexcel 1CP2, OCR A Level H446, OCR AS Level H046, Creative iMedia R093 and OCR Data Analytics, with the real marks and timings, a countdown clock and automatic marking, plus two unit exams for every Key Stage 3 unit.",
         path="/exam-papers/", body=body, active="/exam-papers/",
         jsonld=ld))
     register("/exam-papers/", 0.9, "monthly")
     add_search("Practice exam papers", "/exam-papers/",
                "Full length papers, timed and marked",
-               "exam papers past papers practice mark scheme timed j277 8525 1cp2 h446 r093 f200 f201 ks3 unit exam")
+               "exam papers past papers practice mark scheme timed j277 8525 1cp2 h446 h046 r093 f200 f201 ks3 unit exam")

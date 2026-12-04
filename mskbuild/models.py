@@ -350,7 +350,7 @@ class Paper:
     questions: List[EQ]
     calculator: str = "No calculator is permitted."
     accent: str = "var(--teal)"
-    # Grouping on the papers page: "J277", "8525", "1CP2", "H446", "R093",
+    # Grouping on the papers page: "J277", "8525", "1CP2", "H446", "H046", "R093",
     # "F200", "F201", "KS3".
     spec: str = ""
     # A full length paper: its marks and time allowed are the real paper's,
