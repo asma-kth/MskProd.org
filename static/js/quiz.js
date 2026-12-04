@@ -379,7 +379,8 @@
     var lang = box.getAttribute("data-lang") || "python";
     var lis = examq.querySelectorAll(".ms li");
     var verdict = examq.querySelector("[data-verdict]");
-    if (verdict) verdict.textContent = lang === "sql" ? "Running your SQL against the database." : "Running your program against the mark scheme.";
+    if (verdict) verdict.textContent = lang === "sql" ? "Running your SQL against the database." :
+      examq.closest(".px-ex") ? "Running your code against the tests." : "Running your program against the mark scheme.";
     return codemark().then(function (py) {
       py.globals.set("__msk_src", src);
       py.globals.set("__msk_checks", checks);
@@ -409,6 +410,14 @@
   }
 
   var MARKERS = { text: markText, choice: markChoice, matrix: markMatrix, blanks: markBlanks, code: markCode };
+
+  /* The Python practice pages check code against tests rather than award exam marks. */
+  function practiceVerdict(res, max) {
+    if (res.offline) return "Python could not be loaded, so your code cannot be run and checked here. Try again when you are online.";
+    if (!res.answered) return "You have not changed the starter code yet. Write your answer in the box, then check it.";
+    if (res.awarded >= max) return "Every test passed. Compare your code with the model answer below.";
+    return "Your code passed " + res.awarded + " of " + max + " tests. The unticked tests say what it does not do yet. Fix it and check again.";
+  }
 
   function verdictFor(kind, res, max) {
     if (res.offline) return "Python could not be loaded, so this program cannot be run and marked here. Compare it with the program in the mark scheme and give yourself the marks it earns.";
@@ -442,7 +451,7 @@
       var award = result.querySelector(".award");
       if (award) award.textContent = awarded + " / " + max;
       var verdict = result.querySelector("[data-verdict]");
-      if (verdict) verdict.textContent = verdictFor(kind, res, max);
+      if (verdict) verdict.textContent = kind === "code" && examq.closest(".px-ex") ? practiceVerdict(res, max) : verdictFor(kind, res, max);
       var sel = result.querySelector("[data-self]");
       if (sel) {
         sel.innerHTML = "";

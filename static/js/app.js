@@ -297,10 +297,11 @@
      table) after this script has run, and rebuilds it as it works, so a page with
      a tool looks again whenever the tool changes. The tool names the box in
      data-scroll-name. */
-  var SCROLLERS = ".illus-art, .table-scroll, .code-block > pre, .cc-code > pre, .tool-scroll";
+  var SCROLLERS = ".illus-art, .table-scroll, .code-block > pre, .cc-code > pre, .tool-scroll, .examq-pre";
   var kindOf = function (a) {
     if (a.classList.contains("tool-scroll")) return a.getAttribute("data-scroll-name") || "Tool output";
-    return a.classList.contains("table-scroll") ? "Table" : a.tagName === "PRE" ? "Code" : "Picture";
+    return a.classList.contains("table-scroll") ? "Table" :
+      a.tagName === "PRE" || a.classList.contains("examq-pre") ? "Code" : "Picture";
   };
   var syncArts = function () {
     [].forEach.call(document.querySelectorAll(SCROLLERS), function (a) {

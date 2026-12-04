@@ -98,7 +98,7 @@ def topic_page(i, topic):
     exercises = "".join(exercise_html(topic, n, ex) for n, ex in enumerate(topic.exercises, 1))
     revise = ""
     if topic.revise:
-        revise = ('<p class="px-revise">%s Need to revise first? Read %s.</p>'
+        revise = ('<p class="px-revise">%s <span>Need to revise first? Read %s.</span></p>'
                   % (ico("i-book"), " or ".join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in topic.revise)))
     prev_t = load()[i - 1] if i > 0 else None
     next_t = load()[i + 1] if i + 1 < len(load()) else None
@@ -128,7 +128,7 @@ def topic_page(i, topic):
         <h2 class="px-h">What you will practise</h2>
         <ul class="px-skills">%s</ul>
         %s
-        <p class="px-how">%s Write your code in the box, press <b>Run</b> to try it, then <b>Check my code</b>: it runs your code against the tests in your browser and ticks each one it passes. Stuck? Open a hint. Every answer has a model answer after you check it, and your code is saved on this device as you type.</p>
+        <p class="px-how">%s <span>Write your code in the box, press <b>Run</b> to try it, then <b>Check my code</b>: it runs your code against the tests in your browser and ticks each one it passes. Stuck? Open a hint. Every answer has a model answer after you check it, and your code is saved on this device as you type.</span></p>
         <details class="px-remind"><summary>%s Quick reminder: the Python you need</summary><div class="prose">%s</div></details>
         <p class="px-levels"><span class="px-level is-warm">Warm up</span> %d &nbsp; <span class="px-level is-core">Practice</span> %d &nbsp; <span class="px-level is-challenge">Challenge</span> %d</p>
       </div>

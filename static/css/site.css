@@ -710,6 +710,10 @@ pre code { background: none; border: 0; padding: 0; color: inherit; white-space:
   font-weight: 400; line-height: 1.5; background: var(--surface-2); border: 1px solid var(--border);
   border-radius: var(--r-s); padding: .55rem .75rem; margin: .45rem 0 .2rem;
 }
+/* Its code is a block of lines, not an inline chip: keep every space and line break. */
+.examq-head .stem .examq-pre code {
+  background: none; border: 0; padding: 0; border-radius: 0; color: inherit; font-size: inherit; white-space: inherit;
+}
 
 /* Resource material: a chart to read, a table to find the faults in. It sits
    between the question and the answer box, indented to the stem. */

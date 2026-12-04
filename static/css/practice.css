@@ -5,6 +5,7 @@
 .px-header h1 { margin: .5rem 0 .4rem; }
 .px-lead { max-width: 70ch; color: var(--ink-2); font-size: var(--step-0); }
 .px-progress { display: flex; align-items: center; gap: .8rem; margin-top: var(--sp-3); font-weight: 600; color: var(--ink-2); }
+.px-progress [data-px-count] { white-space: nowrap; }
 .px-bar { position: relative; flex: 0 1 280px; height: 10px; border-radius: var(--r-pill); background: var(--surface-sunk); overflow: hidden; }
 .px-bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ok); border-radius: inherit; transition: width .3s; }
 
@@ -17,7 +18,7 @@
 .px-jump a { display: flex; align-items: center; gap: .55rem; padding: .32rem .3rem; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .92rem; line-height: 1.3; }
 .px-jump a:hover { background: var(--surface-2); }
 .px-jump a i { margin-left: auto; flex: none; width: 9px; height: 9px; border-radius: 50%; }
-.px-jump a i.is-warm { background: #4C8C3A; }
+.px-jump a i.is-warm { background: #3B7A2C; }
 .px-jump a i.is-core { background: var(--teal-deep); }
 .px-jump a i.is-challenge { background: #A4422B; }
 .px-jn { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; font-size: .82rem; }
@@ -35,7 +36,7 @@
 .px-levels { margin: .6rem 0 0; font-size: .92rem; color: var(--ink-2); }
 
 .px-level { display: inline-block; padding: .14rem .6rem; border-radius: var(--r-pill); font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: #fff; }
-.px-level.is-warm { background: #4C8C3A; }
+.px-level.is-warm { background: #3B7A2C; }
 .px-level.is-core { background: var(--teal-deep); }
 .px-level.is-challenge { background: #A4422B; }
 
@@ -45,8 +46,10 @@
 .px-ex-head h2 { margin: 0; font-size: var(--step-1); flex: 1 1 12rem; }
 .px-num { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--grad-brand); color: #fff; font-weight: 800; }
 .px-solved { display: inline-flex; align-items: center; gap: .3rem; padding: .14rem .6rem; border-radius: var(--r-pill); background: var(--ok-bg); color: var(--ok); font-weight: 700; font-size: .8rem; }
+.px-solved[hidden] { display: none; }
 .px-ex .examq { border-top: 0; padding-top: var(--sp-2); }
 .px-ex .examq-head .n { display: none; }
+.px-ex .xq-code { margin-left: 0; }
 .px-hints { display: grid; gap: .45rem; margin: .2rem 0 .8rem; }
 .px-hint { border: 1px dashed var(--border-strong); border-radius: var(--r-s); background: var(--bg-alt); }
 .px-hint > summary { cursor: pointer; padding: .45rem .8rem; font-weight: 600; color: var(--teal-deep); }
