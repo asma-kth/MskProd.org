@@ -1,10 +1,11 @@
-"""OCR A Level Computer Science: H446 Paper 1 C and Paper 2 C, and AS Level H046 Paper 1 A.
+"""OCR A Level Computer Science: H446 Paper 1 C and Paper 2 C, and AS Level H046 Paper 1 A and Paper 2 A.
 
 Each follows the layout of a recent OCR paper question by question, with new
 contexts, numbers and wording. The H446 papers are 140 marks in 2 hours 30
 minutes; Paper 2 C has a 100 mark Section A and a 40 mark Section B built on a
 music app, with its programs written in Python so they can be run and marked.
-The AS paper, H046/01 Computing principles, is 70 marks in 1 hour 15 minutes.
+The AS papers, H046/01 Computing principles and H046/02 Algorithms and problem
+solving, are 70 marks in 1 hour 15 minutes each.
 """
 from mskbuild.examkit import tick, rows, ans, boxes, table, calc, write, prog, db, sql
 from mskbuild.models import Paper
@@ -1109,4 +1110,305 @@ H046_01_A = Paper(
     ],
 )
 
-PAPERS = [H446_01_C, H446_02_C, H046_01_A]
+
+# ===================================================================== H046/02 A
+
+COMES_FIRST = """```pseudo
+function comesFirst(name1, (1))
+    letter1 = name1.substring(0, 1)
+    letter2 = name2.substring(0, 1)
+    if (2) then
+        return true
+    else
+        return (3)
+    endif
+endfunction
+```"""
+
+COMES_FIRST_PY = '''def comesFirst(name1, name2):
+    return name1[0] < name2[0]
+'''
+
+SORT_NAMES = '''
+
+def sortNames(names):
+    swapped = True
+    end = len(names) - 1
+    while swapped:
+        swapped = False
+        for i in range(end):
+            if not comesFirst(names[i], names[i + 1]):
+                names[i], names[i + 1] = names[i + 1], names[i]
+                swapped = True
+        end = end - 1
+'''
+
+# A list that counts how many items are read from it.
+READS = ("class Look(list):\n    reads = 0\n    def __getitem__(self, i):\n        Look.reads += 1\n"
+         "        return list.__getitem__(self, i)\n")
+
+ANIMALS = ["ant", "bee", "crab", "deer", "moth", "owl", "wren"]
+
+PUSH_FN = """```pseudo
+function push(newItem:byVal, stack:byRef, top:byRef)
+    if top == 499 then
+        return false
+    else
+        top = top + 1
+        stack[top] = newItem
+        return true
+    endif
+endfunction
+```"""
+
+PUSH_PY = '''stack = [None] * 500
+top = -1
+
+
+def push(newItem):
+    global top
+    if top == 499:
+        return False
+    top = top + 1
+    stack[top] = newItem
+    return True
+'''
+
+ADD_ITEM = '''
+
+def addItem(item):
+    if push(item):
+        print("Added")
+    else:
+        print("Stack full")
+
+
+addItem(815)
+'''
+
+HEX = '''digits = "0123456789ABCDEF"
+number = input("Enter a 2 digit hexadecimal number: ")
+denary = digits.index(number[0]) * 16 + digits.index(number[1])
+print(denary)
+'''
+
+EMPTIERS = '''emptied = []
+
+
+def emptyX():
+    emptied.append("X")
+
+
+def emptyY():
+    emptied.append("Y")
+
+
+def emptyZ():
+    emptied.append("Z")
+'''
+
+FILL_BAG = '''
+
+def fillBag(x, y, z):
+    if 1990 <= x + y + z <= 2010:
+        emptyX()
+        emptyY()
+        emptyZ()
+        return True
+    if 1990 <= x + y <= 2010:
+        emptyX()
+        emptyY()
+        return True
+    if 1990 <= x + z <= 2010:
+        emptyX()
+        emptyZ()
+        return True
+    if 1990 <= y + z <= 2010:
+        emptyY()
+        emptyZ()
+        return True
+    return False
+'''
+
+
+def _bag(x, y, z):
+    return "emptied.clear()\nr = fillBag(%d, %d, %d)\nresult = (r, sorted(emptied))" % (x, y, z)
+
+
+H046_02_A = Paper(
+    slug="h046-paper-2-a",
+    title="AS Level Computer Science Paper 2 A: Algorithms and Problem Solving",
+    course="AS Level Computer Science", board="OCR", code="H046/02",
+    minutes=75, marks=70, accent=ACC, spec="H046", full=True,
+    blurb="A full length H046/02 paper: decomposition and components for a farming game, extreme programming, waterfall and spiral; an insertion sort to trace and a bubble sort to write; a stack, its parameters and pop; a 9 mark comparison of linear and binary search; converting hexadecimal to denary with black box and white box testing; and a function that fills bags of rice.",
+    calculator="You must not use a calculator.",
+    instructions=["Write program code in Python, so it can be run and marked here.",
+                  "The 9 mark question earns a mark for each relevant point here; the real exam marks it in levels."],
+    questions=[
+        # ---------------------------------------------------- 1 computational thinking and methodologies
+        write("State the meaning of the term decomposition.", 1, [
+            ("Breaking a problem down into smaller sub problems that are easier to solve", ["break", "smaller", "sub problem", "subproblem", "parts", "split", "divid"]),
+        ], "Decomposition is breaking a large problem down into smaller sub problems, each of which is easier to solve.",
+              command="State", label="1(a)(i)",
+              lead="An online farming game is being designed. Players run a farm: they plant and harvest crops, look after animals and sell what they produce at a market to earn coins."),
+        write("Identify **two** sub problems that the farming game could be decomposed into.", 2, [
+            ("Growing crops: planting, watering and harvesting them", ["crop", "plant", "harvest", "grow", "water", "seed"]),
+            ("Another part, such as looking after the animals, the market, the player's coins, saving progress or drawing the farm", ["animal", "market", "sell", "coins", "money", "save", "graphics", "display", "login", "account", "trade", "draw"]),
+        ], "For example, growing crops (planting, watering and harvesting), and the market, where players sell produce for coins.",
+              command="Identify", label="1(a)(ii)"),
+        write("Explain **one** benefit of using decomposition when designing a program.", 2, [
+            ("Each sub problem is smaller, so it is easier to solve, test and debug", ["easier", "smaller", "simpler", "test", "debug", "manageable"]),
+            ("So the program can be built one part at a time, by different programmers at once, and parts can be reused", ["one part at a time", "different programmers", "team", "same time", "at once", "find errors", "reuse", "reused", "sooner"]),
+        ], "Each sub problem is small enough to be solved, tested and debugged on its own, so different programmers can work on different parts at the same time and the game is finished sooner.",
+              command="Explain", label="1(a)(iii)"),
+        write("Identify **two** component parts of this feature, each of which will become a function or procedure, and state the purpose of each.", 2, [
+            ("A part that lets the player choose the crop and how many to sell, checking that they have enough", ["choose", "select", "input", "quantity", "how many", "menu", "enough"]),
+            ("A part that calculates the price, or one that updates the player's balance and store", ["price", "calculat", "balance", "coins", "update", "remove", "store", "total"]),
+        ], "chooseCrop lets the player pick a crop and a quantity and checks they have that many in their store. calculatePrice works out how many coins the sale is worth. A third part, updateAccounts, could add the coins to the balance and remove the crops from the store.",
+              command="Identify", label="1(b)",
+              lead="The game needs a feature that lets a player sell crops at the market. The player chooses a crop and how many to sell, the price is calculated, the coins are added to the player's balance and the crops are removed from their store."),
+        write("The developers plan to use extreme programming (XP). Describe the key features of extreme programming.", 3, [
+            ("Programmers work in pairs, one writing the code while the other reviews it", ["pair"]),
+            ("The program is developed in short iterations, with working versions released often", ["short", "iteration", "frequent", "small releases", "regular", "often"]),
+            ("The customer is closely involved all the way through, writing user stories and giving feedback", ["customer", "client", "user stories", "feedback", "involved"]),
+            ("Tests are written before the code they test, and run continually", ["test first", "tests are written", "test driven", "before the code", "unit test"]),
+            ("The code is kept simple and is improved (refactored) as it changes, and everyone owns all of it", ["refactor", "simple", "collective", "everyone owns", "shared ownership", "improved"]),
+        ], "In extreme programming, programmers work in pairs, one writing while the other reviews. The program is built in short iterations, with a working version released every week or two. The customer works closely with the team, describing the requirements as user stories and giving feedback on each release. Tests are written before the code, and the code is kept simple and refactored as it grows.",
+              command="Describe", label="1(c)(i)"),
+        write("Describe the waterfall lifecycle and the spiral model.", 6, [
+            ("Waterfall: the stages, such as analysis, design, implementation, testing and evaluation, are completed in order", ["stages", "in order", "sequential", "one after", "linear"]),
+            ("Each stage is finished and signed off before the next begins, so it is hard to go back and make changes", ["finished before", "signed off", "cannot go back", "hard to go back", "before the next", "difficult to change"]),
+            ("The user is involved mainly at the start and the end, so it suits projects with clear, fixed requirements", ["start and the end", "little user", "fixed requirements", "clear requirements", "stable", "at the start"]),
+            ("Spiral: the project goes round a series of repeated loops", ["loop", "spiral", "repeat", "cycle", "iteration"]),
+            ("Each loop plans, analyses the risks, builds and evaluates a version", ["risk"]),
+            ("It suits large, high risk projects because risks are found early, but it can be expensive and needs risk assessment expertise", ["large", "high risk", "expensive", "expert", "early"]),
+        ], "In the waterfall lifecycle the stages, analysis, design, implementation, testing and evaluation, are completed one after another, and each is finished and signed off before the next begins, so going back to change something is difficult. The user is involved mainly at the start and the end, so it suits projects whose requirements are clear and fixed. The spiral model goes round a series of loops. In each loop the team plans, analyses the risks, builds a version and evaluates it before starting the next loop. Because risks are found and dealt with early, it suits large, high risk projects, but it is expensive and needs people skilled in risk assessment.",
+              command="Describe", label="1(c)(ii)"),
+
+        # ---------------------------------------------------- 2 sorting
+        table("A program stores seven words in an unordered 1 dimensional array. It sorts them into ascending alphabetical order using an insertion sort. The array starts as:\n\nmoth, bee, wren, ant, owl, crab, deer\n\nComplete the table to show the contents of the array after each pass of the insertion sort. Write the words separated by commas.",
+              ["Pass", "Contents of the array"],
+              [["1", "=bee, moth, wren, ant, owl, crab, deer|bee moth wren ant owl crab deer"],
+               ["2", "=bee, moth, wren, ant, owl, crab, deer|bee moth wren ant owl crab deer"],
+               ["3", "=ant, bee, moth, wren, owl, crab, deer|ant bee moth wren owl crab deer"],
+               ["4", "=ant, bee, moth, owl, wren, crab, deer|ant bee moth owl wren crab deer"],
+               ["5", "=ant, bee, crab, moth, owl, wren, deer|ant bee crab moth owl wren deer"],
+               ["6", "=ant, bee, crab, deer, moth, owl, wren|ant bee crab deer moth owl wren"]],
+              groups=[("Pass 1", [0]), ("Passes 2 and 3", [1, 2]), ("Pass 4", [3]), ("Pass 5", [4]), ("Pass 6", [5])],
+              model="Each pass takes the next word and inserts it into the sorted words before it: bee goes before moth, wren stays, ant goes to the front, owl goes between moth and wren, crab goes between bee and moth, and deer goes between crab and moth.",
+              width=40, label="2(a)"),
+        boxes("The function comesFirst():\n\n- takes two lowercase strings as parameters\n- compares the first character of each string\n- returns true if the first string comes first alphabetically, and false otherwise.\n\nYou can assume that no two strings start with the same character. Complete the function by writing the missing items (1) to (3).",
+              [("(1)", ["name2"]), ("(2)", ["letter1 < letter2", "letter2 > letter1"]), ("(3)", ["false"])],
+              model="The second parameter is name2. The first string comes first when letter1 < letter2, and the function returns false otherwise.",
+              figure=COMES_FIRST, label="2(b)(i)"),
+        prog("The array names holds seven lowercase strings, and no two of them start with the same character.\n\nWrite the procedure sortNames(names), which sorts the array into ascending alphabetical order using a bubble sort. It must:\n\n- compare neighbouring strings using the function comesFirst, which is given in Python\n- swap two strings when the second one comes first\n- be efficient, stopping as soon as a pass makes no swaps.",
+             COMES_FIRST_PY + "\n\ndef sortNames(names):\n    # sort names into alphabetical order using a bubble sort\n    pass\n",
+             COMES_FIRST_PY + SORT_NAMES,
+             [("Sorts the names into alphabetical order", T("n = ['wren', 'ant', 'owl', 'bee', 'moth', 'crab', 'deer']\nsortNames(n)\nresult = n", ANIMALS)),
+              ("Compares the names with comesFirst", 'uses(r"(?<!def )comesFirst\\s*\\(")'),
+              ("Swaps two names when the second comes first", T("n = ['bee', 'ant']\nsortNames(n)\nresult = n", ["ant", "bee"])),
+              ("Works when the names start in reverse order", T("n = ['wren', 'owl', 'moth', 'deer', 'crab', 'bee', 'ant']\nsortNames(n)\nresult = n", ANIMALS)),
+              ("Leaves names that are already in order unchanged", T("n = ['ant', 'bee', 'crab']\nsortNames(n)\nresult = n", ["ant", "bee", "crab"])),
+              ("Is efficient: a list already in order takes only one pass", T(READS + "n = Look(%r)\nsortNames(n)\nresult = (list(n), Look.reads <= 20)" % ANIMALS, (ANIMALS, True)))],
+             model="Repeat passes while a swap has been made. In each pass compare each pair of neighbours with comesFirst and swap them when it returns False, setting a flag. When a pass makes no swaps the list is sorted and the loop stops; each pass can also stop one place earlier than the last.",
+             wrong=[COMES_FIRST_PY + "\n\ndef sortNames(names):\n    for p in range(len(names) - 1):\n        for i in range(len(names) - 1):\n            if not comesFirst(names[i], names[i + 1]):\n                names[i], names[i + 1] = names[i + 1], names[i]\n",
+                    COMES_FIRST_PY + "\n\ndef sortNames(names):\n    names.sort()\n"],
+             label="2(b)(ii)", filename="sortnames.py"),
+
+        # ---------------------------------------------------- 3 stacks
+        write("A stack is Last In First Out (LIFO), while a queue is First In First Out (FIFO). Describe **one** other difference between a stack and a queue.", 2, [
+            ("Items are added to and removed from the same end of a stack, the top, but a queue adds at the back and removes from the front", ["same end", "one end", "top", "front", "back", "rear", "head", "tail", "other end"]),
+            ("So a stack needs only one pointer, while a queue needs two and may be circular so that space at the front is reused", ["one pointer", "two pointers", "circular", "wrap", "reuse"]),
+        ], "A stack adds and removes items at the same end, the top, so it needs only one pointer. A queue adds items at the back and removes them from the front, so it needs two pointers, and it is often circular so that the spaces freed at the front can be reused.",
+              command="Describe", label="3(a)",
+              lead="A program uses a stack to store the screens a user has opened, so that the Back button can return to the previous screen. The stack is a 1 dimensional array of 500 elements, indexed from 0, and top holds the index of the item at the top of the stack. top is `-1` when the stack is empty."),
+        ans("Identify the data type of the value returned by the function push().", ["boolean", "bool"],
+            model="It returns true or false, so Boolean.", width=12, label="3(b)(i)", figure=PUSH_FN),
+        write("Explain why stack and top are passed by reference but newItem is passed by value.", 3, [
+            ("stack and top are changed by the function", ["changed", "updated", "modified", "altered"]),
+            ("Passing them by reference means the changes are made to the originals, so they are kept after the function ends", ["original", "kept", "after the function", "main program", "persist", "remain"]),
+            ("newItem is only read, so a copy is enough, and passing by value stops the original being changed by mistake", ["only read", "not changed", "copy", "cannot be changed", "protect", "accident", "only used"]),
+        ], "push() changes stack and top, and passing them by reference means it changes the original variables, so the new item and the new top are still there when the function ends. newItem is only read, so a copy of its value is all that is needed, and the original cannot be changed by accident.",
+              command="Explain", label="3(b)(ii)"),
+        write("Describe the decision that is made in the function push() and how it affects the outcome.", 2, [
+            ("It checks whether the stack is full, which is when top is 499", ["full", "499", "top == 499"]),
+            ("If it is full, the item is not added and false is returned; otherwise the item is added at the new top and true is returned", ["not added", "return false", "returns false", "added", "returns true", "true"]),
+        ], "push() checks whether the stack is full, which is when top is 499. If it is, the item is not added and false is returned. If not, top goes up by 1, the item is stored there and true is returned.",
+              command="Describe", label="3(b)(iii)"),
+        prog("In Python, push() uses the global variables stack and top. Write a procedure addItem(item) that calls push() to store item, and outputs Added if it was stored or Stack full if it was not. Then call addItem to store the number 815.",
+             PUSH_PY + "\n\n# write the procedure addItem here, then call it to store 815\n",
+             PUSH_PY + ADD_ITEM,
+             [("Calls push from addItem, so 815 is stored at the top of the stack", 'ns()["stack"][0] == 815 and ns()["top"] == 0'),
+              ("Outputs Added when the item is stored", 'has(run(), "added")'),
+              ("Outputs Stack full when push returns False", 'has((lambda g: (g.__setitem__("top", 499), printed("addItem", 7))[1])(ns()), "stack full")')],
+             model="if push(item): print(\"Added\") else: print(\"Stack full\"). The value push() returns decides which message is output.",
+             wrong=[PUSH_PY + '\n\ndef addItem(item):\n    push(item)\n    print("Added")\n\n\naddItem(815)\n',
+                    PUSH_PY + '\n\ndef addItem(item):\n    stack[0] = item\n    print("Added")\n\n\naddItem(815)\n'],
+             label="3(b)(iv)", filename="stack.py"),
+        write("The function pop() returns the item at the top of the stack, or `-999` if the stack is empty. Describe the steps that will be taken in the function pop().", 4, [
+            ("Check whether the stack is empty: whether top is `-1`", ["empty", "top == -1", "-1"]),
+            ("If it is empty, return `-999`", ["-999", "999"]),
+            ("Otherwise copy the item at stack[top] into a variable", ["stack[top]", "store", "item at the top", "copy", "read"]),
+            ("Take 1 off top, then return the item", ["subtract", "decrease", "minus", "decrement", "take 1", "top - 1", "return the item"]),
+        ], "pop() first checks whether the stack is empty, which is when top is `-1`, and if so returns `-999`. Otherwise it copies the item at stack[top] into a variable, takes 1 off top, and returns the item.",
+              command="Describe", label="3(c)"),
+
+        # ---------------------------------------------------- 4 searching
+        write("Compare the suitability of a binary search and a linear search for finding a parcel's record.\n\nYou should include the following in your answer:\n\n"
+              "- the features of a binary search and a linear search, and any preconditions\n- the benefits and drawbacks of each search, including the preconditions, in this scenario\n"
+              "- a conclusion that justifies the most appropriate algorithm for this scenario.", 9, [
+            ("Linear search checks each record in turn until the tracking number is found or the end is reached", ["each", "in turn", "one by one", "sequential", "every record", "from the start"]),
+            ("Linear search has no precondition, so it works on this unordered array", ["unsorted", "unordered", "no precondition", "any order", "not sorted", "does not need"]),
+            ("Linear search is slow here: up to 500 000 comparisons, O(n)", ["500 000", "500000", "slow", "o(n)", "every record", "worst case", "linear time"]),
+            ("Binary search repeatedly checks the middle record and discards the half that cannot contain the tracking number", ["middle", "discard", "half", "halves"]),
+            ("Binary search needs the array to be sorted by tracking number first", ["sorted", "precondition", "in order", "sort first"]),
+            ("Sorting 500 000 records takes a long time, O(n log n), and must be repeated as new parcels are added", ["sorting takes", "time to sort", "n log n", "new parcels", "re sort", "resort", "added", "long time"]),
+            ("Once the array is sorted, a binary search needs at most about 19 comparisons, O(log n)", ["19", "20", "log", "logarithmic", "few comparisons"]),
+            ("With many searches, and customers entering several numbers at once, the cost of sorting is soon outweighed", ["many searches", "several", "multiple", "outweigh", "worth", "repeated"]),
+            ("A justified conclusion for this scenario", ["conclusion", "recommend", "should", "overall", "therefore", "best"]),
+        ], "A linear search checks each record in turn until it finds the tracking number or reaches the end. It has no precondition, so it works on the unordered array as it is, but it is O(n): a search may need all 500 000 comparisons, and a customer who enters several numbers waits for several full searches. A binary search checks the middle record and discards the half that cannot contain the number, repeating until it is found. It needs the array to be sorted by tracking number first, which takes O(n log n) time for 500 000 records and has to be maintained as new parcels are added. Once sorted, though, each search needs at most about 19 comparisons, O(log n). Because the company searches constantly and customers often enter several numbers, the one off cost of sorting is soon outweighed, so the records should be kept sorted and searched with a binary search.",
+              command="Compare", label="4",
+              lead="A delivery company stores the records of 500 000 parcels in an unordered 1 dimensional array. Each record holds 15 data items, including a unique integer tracking number. A customer enters a tracking number, and the program outputs the parcel's details or a message saying it was not found. Some customers enter several tracking numbers at once."),
+
+        # ---------------------------------------------------- 5 programming and testing
+        prog("A program is being written to convert 2 digit hexadecimal numbers into denary. For example, 3C is 3 × 16 + 12 = 60.\n\nWrite a program that:\n\n- takes a 2 digit hexadecimal number as a string input, using capital letters for the digits A to F\n- converts the number to denary, working out the value of each digit itself\n- outputs the denary number.",
+             "# Write your program here\n",
+             HEX,
+             [("Converts a number with no letters: 10 is 16", 'nums(run(["10"]))[-1:] == [16]'),
+              ("Converts a letter digit: 1A is 26", 'nums(run(["1A"]))[-1:] == [26]'),
+              ("Multiplies the first digit by 16: A0 is 160", 'nums(run(["A0"]))[-1:] == [160]'),
+              ("Converts the largest value, FF, to 255", 'nums(run(["FF"]))[-1:] == [255]'),
+              ("Works out the value itself, without int(..., 16) or hex", 'not uses(r"int\\s*\\([^)]*,\\s*16", r"0x", r"\\bhex\\s*\\(")')],
+             model="Find each digit's value, for example with \"0123456789ABCDEF\".index(digit), then the denary value is the first digit's value × 16 + the second digit's value.",
+             wrong=['number = input()\nprint(int(number[0]) * 16 + int(number[1]))\n',
+                    'digits = "0123456789ABCDEF"\nnumber = input()\nprint(digits.index(number[0]) + digits.index(number[1]) * 16)\n'],
+             label="5(a)", filename="hex.py"),
+        write("The program will be extended to convert hexadecimal numbers of any length. Describe how black box testing and white box testing could be used to test the program.", 4, [
+            ("Black box testing checks the output for each input against the expected output, without looking at the code", ["black box", "without looking", "inputs and outputs", "expected output"]),
+            ("For example, entering 00, 1A, FF and 3E8 and checking that the outputs are 0, 26, 255 and 1000", ["00", "ff", "1a", "expected", "compare", "test data", "check the output"]),
+            ("White box testing uses knowledge of the code to test every path through it", ["white box", "every path", "each path", "structure", "knowledge of the code", "all paths", "branch"]),
+            ("For example, choosing data so every branch and loop runs, such as digits with and without letters, and numbers of one and several digits", ["every branch", "loop", "with and without letters", "each branch", "trace", "all routes"]),
+        ], "Black box testing treats the program as a box whose inside is not seen: inputs such as 00, 1A, FF and 3E8 are entered and the outputs checked against the expected 0, 26, 255 and 1000. White box testing uses knowledge of the code to test every path through it, choosing data so that every branch and loop runs, such as digits with and without letters and numbers of different lengths.",
+              command="Describe", label="5(b)"),
+
+        # ---------------------------------------------------- 6 problem solving
+        prog("A machine fills bags of rice. Each bag must weigh between 1990 grams and 2010 grams inclusive. Three containers, X, Y and Z, slowly fill with rice. When two or three of them together hold a weight in that range, they are emptied into the bag.\n\n"
+             "The function fillBag(x, y, z) takes the weight in each container. It checks the containers in this order: all three together, then X and Y, then X and Z, then Y and Z. For the first combination whose total is in range, it empties each container in it by calling emptyX(), emptyY() or emptyZ(), and returns True. If no combination is in range, it returns False.\n\n"
+             "You can assume that one container never holds enough rice on its own. Write the function fillBag.",
+             EMPTIERS + "\n\ndef fillBag(x, y, z):\n    pass\n",
+             EMPTIERS + FILL_BAG,
+             [("X and Y in range: empties X and Y and returns True", T(_bag(1000, 995, 700), (True, ["X", "Y"]))),
+              ("X and Z in range: empties X and Z", T(_bag(1200, 300, 800), (True, ["X", "Z"]))),
+              ("Y and Z in range: empties Y and Z", T(_bag(500, 1100, 900), (True, ["Y", "Z"]))),
+              ("Only all three together in range: empties all three", T(_bag(700, 650, 650), (True, ["X", "Y", "Z"]))),
+              ("1990 and 2010 are both in range", T(_bag(1000, 990, 50), (True, ["X", "Y"])) + " and " + T(_bag(1010, 1000, 50), (True, ["X", "Y"]))),
+              ("1989 and 2011 are out of range", T(_bag(1000, 989, 2000), (False, [])) + " and " + T(_bag(1011, 1000, 3000), (False, []))),
+              ("Returns False and empties nothing when no combination is in range", T(_bag(500, 500, 500), (False, [])))],
+             model="Test the total of all three first, then each pair in the order given, using >= 1990 and <= 2010 so that both limits count. Call the empty function for each container in the first combination that fits and return True; if none fits, return False.",
+             wrong=[EMPTIERS + FILL_BAG.replace("1990 <=", "1990 <").replace("<= 2010", "< 2010"),
+                    EMPTIERS + FILL_BAG.replace("    if 1990 <= x + y + z <= 2010:\n        emptyX()\n        emptyY()\n        emptyZ()\n        return True\n", "")],
+             label="6", filename="fillbag.py"),
+    ],
+)
+
+PAPERS = [H446_01_C, H446_02_C, H046_01_A, H046_02_A]
