@@ -72,7 +72,7 @@ while number != 0:
     number = int(input())
 print(total)
 ''',
-       [("4, 10, -2 then 0 totals 12", 'nums(run(["4", "10", "-2", "0"]))[-1] == 12'),
+       [("4, 10, `-2` then 0 totals 12", 'nums(run(["4", "10", "-2", "0"]))[-1] == 12'),
         ("Typing 0 straight away totals 0", 'nums(run(["0"]))[-1] == 0'),
         ("Works for a long run of numbers", 'nums(run(["1"] * 20 + ["0"]))[-1] == 20')],
        hints=["A `while` loop repeats as long as its test is True: `while number != 0:`.",

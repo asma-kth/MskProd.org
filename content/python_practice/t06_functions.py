@@ -50,7 +50,7 @@ False
 ''',
        [("is_even(4) is True", 'call("is_even", 4) is True'),
         ("is_even(7) is False", 'call("is_even", 7) is False'),
-        ("is_even(0) is True and is_even(-3) is False", 'call("is_even", 0) is True and call("is_even", -3) is False')],
+        ("`is_even(0)` is True and `is_even(-3)` is False", 'call("is_even", 0) is True and call("is_even", -3) is False')],
        hints=["`n % 2 == 0` is already True or False, so you can return it directly."],
        explain="`if n % 2 == 0: return True else: return False` works too, but returning the comparison itself says the same thing in one line."),
 

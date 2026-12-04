@@ -99,7 +99,7 @@ EXERCISES = [
        [("reverse(\"hello\") is olleh", 'call("reverse", "hello") == "olleh"'),
         ("An empty string reverses to an empty string", 'call("reverse", "") == ""'),
         ("A single letter reverses to itself", 'call("reverse", "a") == "a"'),
-        ("Calls itself, with no loop and no [::-1]", recursive("reverse") + ' and not uses(r"::\\s*-1", r"reversed")')],
+        ("Calls itself, with no loop and no `[::-1]`", recursive("reverse") + ' and not uses(r"::\\s*-1", r"reversed")')],
        hints=["The reverse of a string is the reverse of everything after the first letter, followed by the first letter.",
               "`text[1:]` is everything after the first character, and `text[0]` is the first."],
        explain="Each call peels one character off the front and adds it to the end of the reversed rest."),

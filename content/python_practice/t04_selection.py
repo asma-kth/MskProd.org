@@ -48,7 +48,7 @@ else:
     print("Zero")
 ''',
        [("7 is Positive", 'lines(run(["7"]))[-1] == "Positive"'),
-        ("-4 is Negative", 'lines(run(["-4"]))[-1] == "Negative"'),
+        ("`-4` is Negative", 'lines(run(["-4"]))[-1] == "Negative"'),
         ("0 is Zero", 'lines(run(["0"]))[-1] == "Zero"')],
        hints=["Three outcomes need `if`, `elif` and `else`."],
        explain="Only one branch of an `if`, `elif`, `else` chain ever runs: the first whose test is True."),
@@ -104,7 +104,7 @@ else:
        [("70 is an A and 100 is an A", 'lines(run(["70"]))[-1] == "A" and lines(run(["100"]))[-1] == "A"'),
         ("65 is a B and 50 is a C", 'lines(run(["65"]))[-1] == "B" and lines(run(["50"]))[-1] == "C"'),
         ("40 is a D and 39 is a U", 'lines(run(["40"]))[-1] == "D" and lines(run(["39"]))[-1] == "U"'),
-        ("101 and -1 are Invalid", 'lines(run(["101"]))[-1] == "Invalid" and lines(run(["-1"]))[-1] == "Invalid"')],
+        ("`101` and `-1` are Invalid", 'lines(run(["101"]))[-1] == "Invalid" and lines(run(["-1"]))[-1] == "Invalid"')],
        hints=["Deal with invalid marks first, then the grades from the top down.",
               "Going from the highest grade down means each `elif` only needs one comparison."],
        explain="Because only the first true branch runs, checking from the top grade down means `elif mark >= 60` already knows the mark is below 70."),
@@ -209,7 +209,7 @@ match op:
     case _:
         print("Unknown operator")
 ''',
-       [("7 * 6 is 42 and 7 - 10 is -3", 'nums(run(["7", "*", "6"]))[-1] == 42 and nums(run(["7", "-", "10"]))[-1] == -3'),
+       [("`7 * 6` is 42 and `7 - 10` is `-3`", 'nums(run(["7", "*", "6"]))[-1] == 42 and nums(run(["7", "-", "10"]))[-1] == -3'),
         ("2.5 + 1 is 3.5 and 9 / 2 is 4.5", 'nums(run(["2.5", "+", "1"]))[-1] == 3.5 and nums(run(["9", "/", "2"]))[-1] == 4.5'),
         ("Dividing by zero is caught", 'lines(run(["5", "/", "0"]))[-1] == "Cannot divide by zero"'),
         ("An unknown operator is caught", 'lines(run(["5", "^", "2"]))[-1] == "Unknown operator"')],
@@ -320,7 +320,7 @@ else:
         ("x² plus 2x plus 1 has one root, minus 1", 'nums(run(["1", "2", "1"])) == [-1]'),
         ("x² plus 1 has no real roots", 'lines(run(["1", "0", "1"]))[-1] == "No real roots"'),
         ("Prints the smaller root first, even when a is negative", 'nums(run(["-1", "0", "4"])) == [-2, 2]'),
-        ("Rounds to 2 decimal places: 2x² minus 3 gives -1.22 and 1.22", 'nums(run(["2", "0", "-3"])) == [-1.22, 1.22]')],
+        ("Rounds to 2 decimal places: 2x² minus 3 gives `-1.22` and `1.22`", 'nums(run(["2", "0", "-3"])) == [-1.22, 1.22]')],
        hints=["Work out the discriminant once, store it in `d`, then choose a branch on it.",
               "When a is negative the plus root is the smaller one, so use `min()` and `max()` to print them in order."],
        explain="Storing the discriminant avoids working it out three times, and comparing it with 0 picks between the three cases."),
