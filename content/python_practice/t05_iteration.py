@@ -327,7 +327,7 @@ for n in range(rows):
        explain="`range(rows)` starts at 0, so the first row would be empty and the last one short. Off by one errors in ranges are the most common loop bug of all."),
 
     Ex("Average until minus one", "core",
-       """Write a program that keeps asking for numbers until the user types -1, then prints how many numbers were typed and their mean, rounded to 1 decimal place. The -1 is not one of the numbers. If -1 is the first thing typed, print `No numbers`.
+       """Write a program that keeps asking for numbers until the user types `-1`, then prints how many numbers were typed and their mean, rounded to 1 decimal place. The `-1` is not one of the numbers. If `-1` is the first thing typed, print `No numbers`.
 
 ```
 Number: 5
@@ -368,7 +368,7 @@ while number != -1:
 print(count, "numbers")
 print("Mean", round(total / count, 1))
 '''],
-       explain="The -1 is a rogue value, a sentinel that ends the input. Reading before the loop and at the end of the loop is what stops the -1 being added in."),
+       explain="The `-1` is a rogue value, a sentinel that ends the input. Reading before the loop and at the end of the loop is what stops the `-1` being added in."),
 
     Ex("Reverse the digits", "core",
        """Write a program that asks for a positive whole number and prints its digits in reverse order, as a number: 1234 gives 4321 and 1200 gives 21. Use a `while` loop with `//` and `%`, not strings or slicing.
