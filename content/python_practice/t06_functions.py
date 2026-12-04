@@ -302,6 +302,440 @@ def encrypt(text, shift):
        explain="Reusing `encrypt` inside `decrypt` means the shifting logic lives in one place: fix it once and both are fixed."),
 ]
 
+def calls(fn, inner):
+    """A check that function fn calls function inner somewhere in its body."""
+    return r'uses(r"def %s\b[^\n]*\n(?:[ \t][^\n]*\n)*?[ \t][^\n]*\b%s\s*\(")' % (fn, inner)
+
+
+EXERCISES += [
+    Ex("Is it prime?", "core",
+       """Write a function `is_prime(n)` that returns `True` if n is a prime number and `False` if not. Numbers below 2 are not prime.
+
+```
+>>> is_prime(97), is_prime(91)
+(True, False)
+```""",
+       '''def is_prime(n):
+    pass
+''',
+       '''def is_prime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+''',
+       [("Primes give True", 'all(call("is_prime", n) is True for n in [2, 3, 5, 7, 11, 97])'),
+        ("Composite numbers give False: 91 is 7 times 13", 'all(call("is_prime", n) is False for n in [4, 9, 15, 91, 100])'),
+        ("0 and 1 are not prime", 'call("is_prime", 0) is False and call("is_prime", 1) is False'),
+        ("Returns a value rather than printing", 'printed("is_prime", 7) == ""')],
+       hints=["Return `False` as soon as you find a factor; only after checking them all can you return `True`.",
+              "You only need to try factors d while `d * d <= n`."],
+       wrong=['''def is_prime(n):
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+        else:
+            return True
+'''],
+       explain="Returning `True` inside the loop decides after testing just one factor, so 91 would be called prime. Wait until the loop has finished before saying yes."),
+
+    Ex("HCF and LCM", "core",
+       """Write `hcf(a, b)`, which returns the highest common factor of two positive whole numbers, using Euclid's algorithm. Then write `lcm(a, b)`, the lowest common multiple, which calls `hcf`: the LCM is a times b divided by their HCF. Do not use the `math` module.
+
+```
+>>> hcf(12, 18), lcm(4, 6)
+(6, 12)
+```""",
+       '''def hcf(a, b):
+    pass
+
+
+def lcm(a, b):
+    pass
+''',
+       '''def hcf(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+
+def lcm(a, b):
+    return a * b // hcf(a, b)
+''',
+       [("hcf(12, 18) is 6, and hcf(17, 5) is 1", 'call("hcf", 12, 18) == 6 and call("hcf", 17, 5) == 1'),
+        ("lcm(4, 6) is 12, and lcm(21, 6) is 42", 'call("lcm", 4, 6) == 12 and call("lcm", 21, 6) == 42'),
+        ("lcm(5, 7) is 35, and lcm(8, 8) is 8", 'call("lcm", 5, 7) == 35 and call("lcm", 8, 8) == 8'),
+        ("lcm calls hcf, without the math module", calls("lcm", "hcf") + ' and not uses(r"\\bmath\\b")')],
+       hints=["Euclid's algorithm: while b is not 0, replace a and b with b and `a % b`.",
+              "`lcm` is one line: `return a * b // hcf(a, b)`."],
+       wrong=['''def hcf(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+
+def lcm(a, b):
+    return a * b
+'''],
+       explain="Multiplying gives a common multiple, but not the lowest unless the numbers share no factor. Reusing `hcf` is the point: each function does one job well."),
+
+    Ex("A box of characters", "core",
+       """Write a procedure `print_box(width, height, char="#")` that prints a hollow rectangle: full rows at the top and bottom, and rows with the character only at each end in between. Width and height are at least 2.
+
+```
+>>> print_box(5, 3)
+#####
+#   #
+#####
+```""",
+       '''def print_box(width, height, char="#"):
+    pass
+''',
+       '''def print_box(width, height, char="#"):
+    print(char * width)
+    for row in range(height - 2):
+        print(char + " " * (width - 2) + char)
+    print(char * width)
+''',
+       [("print_box(5, 3) prints a 5 by 3 box", 'printed("print_box", 5, 3) == "#####\\n#   #\\n#####\\n"'),
+        ("A different character: print_box(3, 4, \"*\")", 'printed("print_box", 3, 4, "*") == "***\\n* *\\n* *\\n***\\n"'),
+        ("A 2 by 2 box has no middle rows", 'printed("print_box", 2, 2) == "##\\n##\\n"'),
+        ("It is a procedure: it returns None", 'call("print_box", 4, 2) is None')],
+       hints=["Print the top row, then `height - 2` middle rows, then the bottom row.",
+              "A middle row is the character, `width - 2` spaces, then the character."],
+       wrong=['''def print_box(width, height, char="#"):
+    for row in range(height):
+        print(char + " " * (width - 2) + char)
+'''],
+       explain="A procedure does a job, here printing, and returns nothing. The default parameter means `print_box(5, 3)` and `print_box(5, 3, \"#\")` do the same."),
+
+    Ex("Range check with defaults", "core",
+       """Write a function `in_range(n, low=0, high=100)` that returns `True` if n is between low and high, including both, and `False` if not. Called with just n it checks 0 to 100.
+
+```
+>>> in_range(50), in_range(101), in_range(5, 1, 10), in_range(5, high=4)
+(True, False, True, False)
+```""",
+       '''def in_range(n, low=0, high=100):
+    pass
+''',
+       '''def in_range(n, low=0, high=100):
+    return low <= n <= high
+''',
+       [("With the defaults: 50 and 0 are in, 101 and `-1` are out", 'call("in_range", 50) is True and call("in_range", 0) is True and call("in_range", 101) is False and call("in_range", -1) is False'),
+        ("in_range(5, 1, 10) is True, and in_range(10, 1, 10) includes the end", 'call("in_range", 5, 1, 10) is True and call("in_range", 10, 1, 10) is True'),
+        ("A keyword argument: in_range(5, high=4) is False", 'test("result = in_range(5, high=4)") is False'),
+        ("Has the parameters n, low and high", 'params("in_range") == ["n", "low", "high"]')],
+       hints=["`low <= n <= high` is already True or False, so you can return it directly.",
+              "Defaults go in the def line: `low=0, high=100`."],
+       wrong=['''def in_range(n, low=0, high=100):
+    return low < n < high
+'''],
+       explain="A range check usually includes its ends, so 100 out of 100 is valid. Keyword arguments let callers give only the values they want to change."),
+
+    Ex("Clock times and minutes", "core",
+       """Write two functions. `to_minutes(time)` takes a time as text, such as \"07:30\", and returns the minutes since midnight. `to_clock(minutes)` does the opposite, returning text with two digit hours and minutes, and wrapping past midnight.
+
+```
+>>> to_minutes("07:30"), to_clock(450), to_clock(1500)
+(450, '07:30', '01:00')
+```""",
+       '''def to_minutes(time):
+    pass
+
+
+def to_clock(minutes):
+    pass
+''',
+       '''def to_minutes(time):
+    hours = int(time[:2])
+    mins = int(time[3:])
+    return hours * 60 + mins
+
+
+def to_clock(minutes):
+    minutes = minutes % 1440
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+''',
+       [("to_minutes: 07:30 is 450, 00:00 is 0, 23:59 is 1439", 'call("to_minutes", "07:30") == 450 and call("to_minutes", "00:00") == 0 and call("to_minutes", "23:59") == 1439'),
+        ("to_clock: 450 is 07:30, and 5 is 00:05", 'call("to_clock", 450) == "07:30" and call("to_clock", 5) == "00:05"'),
+        ("to_clock wraps past midnight: 1500 is 01:00", 'call("to_clock", 1500) == "01:00"'),
+        ("They undo each other", 'all(call("to_minutes", call("to_clock", m)) == m for m in [0, 61, 720, 1439])')],
+       hints=["The hours are the first two characters and the minutes the last two: slice, then `int()`.",
+              "In `to_clock`, wrap with `% 1440` first, then `//` and `%` by 60. `{n:02d}` keeps two digits."],
+       wrong=['''def to_minutes(time):
+    hours = int(time[:2])
+    mins = int(time[3:])
+    return hours * 60 + mins
+
+
+def to_clock(minutes):
+    return f"{minutes // 60}:{minutes % 60}"
+'''],
+       explain="Converting to a single unit makes time arithmetic easy, and a pair of functions that undo each other can be tested by doing one then the other."),
+
+    Ex("Roman numerals", "stretch",
+       """Write `to_roman(n)`, which returns the Roman numeral for a whole number from 1 to 3999 as text. Use the values M 1000, CM 900, D 500, CD 400, C 100, XC 90, L 50, XL 40, X 10, IX 9, V 5, IV 4 and I 1: repeatedly take the largest value that still fits.
+
+```
+>>> to_roman(1994)
+'MCMXCIV'
+```""",
+       '''def to_roman(n):
+    values = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+              (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+''',
+       '''def to_roman(n):
+    values = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+              (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    roman = ""
+    for value, letters in values:
+        while n >= value:
+            roman += letters
+            n -= value
+    return roman
+''',
+       [("Simple numbers: 3 is III, 8 is VIII, 2024 is MMXXIV", 'call("to_roman", 3) == "III" and call("to_roman", 8) == "VIII" and call("to_roman", 2024) == "MMXXIV"'),
+        ("The subtractions: 4, 9, 40, 90, 400 and 900", '[call("to_roman", n) for n in [4, 9, 40, 90, 400, 900]] == ["IV", "IX", "XL", "XC", "CD", "CM"]'),
+        ("1994 is MCMXCIV", 'call("to_roman", 1994) == "MCMXCIV"'),
+        ("The ends of the range: 1 is I and 3999 is MMMCMXCIX", 'call("to_roman", 1) == "I" and call("to_roman", 3999) == "MMMCMXCIX"')],
+       hints=["Go through the list of values in order. For each one, add its letters while n is at least that big, taking the value off n each time.",
+              "Including the pairs such as 900 and 4 in the list means no special cases are needed."],
+       wrong=['''def to_roman(n):
+    values = [(1000, "M"), (500, "D"), (100, "C"), (50, "L"), (10, "X"), (5, "V"), (1, "I")]
+    roman = ""
+    for value, letters in values:
+        while n >= value:
+            roman += letters
+            n -= value
+    return roman
+'''],
+       explain="Without the subtractive pairs, 4 comes out as IIII. Putting 900, 400, 90, 40, 9 and 4 in the table turns the special cases into ordinary data, a greedy algorithm like giving change."),
+
+    Ex("The Luhn check", "stretch",
+       """Card numbers end with a check digit chosen by the Luhn algorithm. Starting from the rightmost digit, double every second digit, so the 2nd, 4th and so on from the right. If doubling gives more than 9, take 9 off. Add up all the digits: the number is valid if the total is a multiple of 10.
+
+Write `luhn_valid(number)`, where number is a string of digits, returning `True` or `False`.
+
+```
+>>> luhn_valid("79927398713"), luhn_valid("79927398710")
+(True, False)
+```""",
+       '''def luhn_valid(number):
+    pass
+''',
+       '''def luhn_valid(number):
+    total = 0
+    for position, char in enumerate(number[::-1]):
+        digit = int(char)
+        if position % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+    return total % 10 == 0
+''',
+       [("79927398713 is valid, 79927398710 is not", 'call("luhn_valid", "79927398713") is True and call("luhn_valid", "79927398710") is False'),
+        ("Test card numbers: 4539148803436467 and 4111111111111111 are valid", 'call("luhn_valid", "4539148803436467") is True and call("luhn_valid", "4111111111111111") is True'),
+        ("1234567812345678 is not valid", 'call("luhn_valid", "1234567812345678") is False'),
+        ("Doubling starts at the second digit from the right: 18 is valid, 81 is not", 'call("luhn_valid", "18") is True and call("luhn_valid", "81") is False')],
+       hints=["Work from the right: `number[::-1]` reverses it, and `enumerate` gives each digit's position.",
+              "Positions 1, 3, 5 and so on in the reversed number are the ones to double."],
+       wrong=['''def luhn_valid(number):
+    total = 0
+    for position, char in enumerate(number):
+        digit = int(char)
+        if position % 2 == 1:
+            digit *= 2
+            if digit > 9:
+                digit -= 9
+        total += digit
+    return total % 10 == 0
+'''],
+       explain="Counting from the left only works for numbers of even length. The Luhn check catches every single mistyped digit and most swaps of two neighbouring digits."),
+
+    Ex("Binary both ways", "stretch",
+       """Write `to_binary(n)`, which returns the binary digits of a whole number n as text, and `from_binary(bits)`, which turns binary text back into a number. Do not use `bin()`, `int(..., 2)` or format codes. Both must raise a `ValueError` for bad input: a negative n, or bits that are empty or contain anything other than 0 and 1.
+
+```
+>>> to_binary(5), from_binary("101")
+('101', 5)
+```""",
+       '''def to_binary(n):
+    pass
+
+
+def from_binary(bits):
+    pass
+''',
+       '''def to_binary(n):
+    if n < 0:
+        raise ValueError("n must not be negative")
+    if n == 0:
+        return "0"
+    bits = ""
+    while n > 0:
+        bits = str(n % 2) + bits
+        n = n // 2
+    return bits
+
+
+def from_binary(bits):
+    if bits == "":
+        raise ValueError("no bits")
+    value = 0
+    for bit in bits:
+        if bit not in "01":
+            raise ValueError("not a binary digit: " + bit)
+        value = value * 2 + int(bit)
+    return value
+''',
+       [("to_binary: 5 is 101, 255 is 11111111, 0 is 0", 'call("to_binary", 5) == "101" and call("to_binary", 255) == "11111111" and call("to_binary", 0) == "0"'),
+        ("from_binary: 101 is 5, 0 is 0, 10000000 is 128", 'call("from_binary", "101") == 5 and call("from_binary", "0") == 0 and call("from_binary", "10000000") == 128'),
+        ("Bad input raises ValueError", 'test("bad = 0\\nfor arg in [\'102\', \'\', \'1a\']:\\n    try:\\n        from_binary(arg)\\n    except ValueError:\\n        bad += 1\\ntry:\\n    to_binary(-3)\\nexcept ValueError:\\n    bad += 1\\nresult = bad") == 4'),
+        ("Does the conversions itself", 'not uses(r"\\bbin\\s*\\(", r",\\s*2\\s*\\)", r":0?\\d*b\\}", r"\\bformat\\s*\\(")')],
+       hints=["To binary: `n % 2` is the last bit and `n // 2` drops it. Build the text from the right.",
+              "From binary: for each bit, `value = value * 2 + int(bit)`. `raise ValueError(\"message\")` reports bad input."],
+       wrong=['''def to_binary(n):
+    bits = ""
+    while n > 0:
+        bits = str(n % 2) + bits
+        n = n // 2
+    return bits
+
+
+def from_binary(bits):
+    value = 0
+    for bit in bits:
+        value = value * 2 + int(bit)
+    return value
+'''],
+       explain="Without validation, `from_binary(\"102\")` quietly returns 10, a wrong answer that looks right. Raising an error at once is far safer than carrying on with bad data."),
+
+    Ex("Next date, by decomposition", "stretch",
+       """Break the problem into three functions:
+
+- `is_leap(year)` returns `True` for a leap year: divisible by 4, except years divisible by 100 that are not divisible by 400
+- `days_in_month(month, year)` returns how many days the month has
+- `next_date(day, month, year)` returns the next day's date as a tuple, using `days_in_month`
+
+```
+>>> next_date(28, 2, 2024), next_date(31, 12, 1999)
+((29, 2, 2024), (1, 1, 2000))
+```""",
+       '''def is_leap(year):
+    pass
+
+
+def days_in_month(month, year):
+    pass
+
+
+def next_date(day, month, year):
+    pass
+''',
+       '''def is_leap(year):
+    return (year % 4 == 0 and year % 100 != 0) or year % 400 == 0
+
+
+def days_in_month(month, year):
+    if month == 2:
+        if is_leap(year):
+            return 29
+        return 28
+    if month in [4, 6, 9, 11]:
+        return 30
+    return 31
+
+
+def next_date(day, month, year):
+    if day < days_in_month(month, year):
+        return (day + 1, month, year)
+    if month < 12:
+        return (1, month + 1, year)
+    return (1, 1, year + 1)
+''',
+       [("is_leap: 2024 and 2000 are leap years, 2023 and 1900 are not", 'call("is_leap", 2024) is True and call("is_leap", 2000) is True and call("is_leap", 2023) is False and call("is_leap", 1900) is False'),
+        ("days_in_month: February has 29 days in 2024 and 28 in 2023; April has 30", 'call("days_in_month", 2, 2024) == 29 and call("days_in_month", 2, 2023) == 28 and call("days_in_month", 4, 2025) == 30 and call("days_in_month", 12, 2025) == 31'),
+        ("next_date across the end of a month and of February", 'call("next_date", 30, 4, 2025) == (1, 5, 2025) and call("next_date", 28, 2, 2024) == (29, 2, 2024) and call("next_date", 28, 2, 2023) == (1, 3, 2023)'),
+        ("next_date across New Year, and an ordinary day", 'call("next_date", 31, 12, 1999) == (1, 1, 2000) and call("next_date", 15, 6, 2025) == (16, 6, 2025)'),
+        ("next_date uses days_in_month, which uses is_leap", calls("next_date", "days_in_month") + " and " + calls("days_in_month", "is_leap"))],
+       hints=["Write and test `is_leap` first, then `days_in_month`, then `next_date`.",
+              "In `next_date`: if the day is before the end of the month, add 1; otherwise go to day 1 of the next month, or of January next year."],
+       wrong=['''def is_leap(year):
+    return year % 4 == 0
+
+
+def days_in_month(month, year):
+    if month == 2:
+        if is_leap(year):
+            return 29
+        return 28
+    if month in [4, 6, 9, 11]:
+        return 30
+    return 31
+
+
+def next_date(day, month, year):
+    if day < days_in_month(month, year):
+        return (day + 1, month, year)
+    if month < 12:
+        return (1, month + 1, year)
+    return (1, 1, year + 1)
+'''],
+       explain="Each function is small enough to test on its own, so a mistake such as the simple leap year rule shows up in `is_leap` rather than somewhere deep inside `next_date`."),
+
+    Ex("Word wrap", "stretch",
+       """Write `word_wrap(text, width)`, which splits text into lines no longer than width characters, breaking only at spaces, and returns the lines as a list. Fit as many words as possible on each line before starting the next. A word longer than width goes on a line of its own.
+
+```
+>>> word_wrap("the quick brown fox jumps over the lazy dog", 10)
+['the quick', 'brown fox', 'jumps over', 'the lazy', 'dog']
+```""",
+       '''def word_wrap(text, width):
+    lines = []
+    line = ""
+''',
+       '''def word_wrap(text, width):
+    lines = []
+    line = ""
+    for word in text.split():
+        if line == "":
+            line = word
+        elif len(line) + 1 + len(word) <= width:
+            line += " " + word
+        else:
+            lines.append(line)
+            line = word
+    if line != "":
+        lines.append(line)
+    return lines
+''',
+       [("The quick brown fox at width 10", 'call("word_wrap", "the quick brown fox jumps over the lazy dog", 10) == ["the quick", "brown fox", "jumps over", "the lazy", "dog"]'),
+        ("A line can be exactly width long", 'call("word_wrap", "ab cd ef", 5) == ["ab cd", "ef"]'),
+        ("Long words get a line of their own", 'call("word_wrap", "a bb ccc dddd", 3) == ["a", "bb", "ccc", "dddd"]'),
+        ("Everything fits on one line, and no text gives no lines", 'call("word_wrap", "hello there", 100) == ["hello there"] and call("word_wrap", "", 10) == []')],
+       hints=["Build the current line word by word. A word fits if the line's length, plus 1 for the space, plus the word's length is at most width.",
+              "When a word does not fit, store the line and start a new one with that word. Do not forget the last line."],
+       wrong=['''def word_wrap(text, width):
+    lines = []
+    line = ""
+    for word in text.split():
+        if len(line) + len(word) <= width:
+            line += word + " "
+        else:
+            lines.append(line)
+            line = word + " "
+    lines.append(line)
+    return lines
+'''],
+       explain="Forgetting to count the space, or leaving a trailing space on each line, are the classic slips here. Text editors and e books run this greedy algorithm every time a window is resized."),
+]
+
 TOPIC = PTopic(
     slug="functions-and-procedures",
     title="Functions and Procedures",
