@@ -1141,7 +1141,7 @@ a.pill:hover { color: var(--accent); background: #fff; }
    edge on narrow screens. Same cause as the callout title above. */
 .examq-head, .q-stem { flex-wrap: wrap; }
 .examq-head .stem, .q-stem { min-width: 0; }
-.examq-head .stem, .q-stem, .ms li, .q-feedback { overflow-wrap: anywhere; }
+.examq-head .stem, .q-stem, .ms li, .q-feedback, .xq-lead { overflow-wrap: anywhere; }
 .examq-head .marks { margin-left: auto; }
 
 /* Quiz options are flex rows: a letter chip and the option text. The text is an
