@@ -468,13 +468,14 @@
   /* Did the revision deal with the target it was set? Any change is not
      enough: the sentence that now meets the target must be one the student
      changed, or the misconception must be gone. */
-  function improvement(ch, before, prev, after, picked) {
-    var res = feedback(ch, after), ch2 = changes(before, after), t = prev && prev.target || { type: "none" };
+  function improvement(ch, before, prev, after, picked, given) {
+    var res = given || feedback(ch, after), ch2 = changes(before, after), t = prev && prev.target || { type: "none" };
     var out = { res: res, improved: false, partly: false, changed: ch2.idx, why: "" };
     if (norm(before) === norm(after)) { out.why = "same"; return out; }
     if (ch2.added < 3 && t.type !== "mis") { out.why = "tiny"; return out; }
     if (t.type === "mis") {
-      var still = res.mis.some(function (m) { return m.m === t.m; });
+      var still = res.ai ? !!(res.target && res.target.type === "mis" && res.target.about === t.about) :
+        res.mis.some(function (m) { return m.m === t.m; });
       if (!still) {
         out.improved = true;
         out.partly = !ch2.idx.length;
@@ -508,8 +509,112 @@
     return out;
   }
 
+  /* How strong each criterion's evidence is in one sentence, j, of an answer:
+     the sentence alone and with each neighbour. Used to check the evidence a
+     student points to in the guided self check. */
+  function sentenceStatus(ch, text, k, j) {
+    var S = prep(text), c = ch.c[k], best = "N";
+    [[j, j + 1], [j - 1, j + 1]].forEach(function (w) {
+      var win = S.slice(Math.max(w[0], 0), Math.min(w[1] + 1, S.length));
+      if (!win.length) return;
+      var r = judgeCrit(ch, c, win);
+      if (RANK[r.status] > RANK[best]) best = r.status;
+    });
+    return best;
+  }
+
+  /* ---------------------------------------------------- progress and reports */
+  var XP = { attempt: 10, improve: 15, skill: 20, reflect: 5, follow: 5, boss: 25, selfcheck: 5 };
+  var BADGES = [
+    { id: "explain", name: "Clear Explainer", wear: "scarf", hat: "a scarf" },
+    { id: "compare", name: "Strong Comparer", wear: "shades", hat: "shades" },
+    { id: "justify", name: "Convincing Justifier", wear: "wizard", hat: "a wizard hat" },
+    { id: "fixer", name: "Feedback Fixer", wear: "party", hat: "a party hat" },
+    { id: "boss", name: "Boss Beater", wear: "crown", hat: "a crown" }
+  ];
+  var LABELS = { D: "Demonstrated", Dev: "Developing", N: "Next step" };
+
+  function totalsOf(all) {
+    var xp = 0, count = { explain: 0, compare: 0, justify: 0, fixer: 0, boss: 0 };
+    Object.keys((all && all.missions) || {}).forEach(function (k) {
+      var m = all.missions[k];
+      if (!m || !m.xp) return;
+      Object.keys(m.xp).forEach(function (n) { if (m.xp[n] && XP[n]) xp += XP[n]; });
+      if (m.xp.skill && count.hasOwnProperty(m.skill)) count[m.skill]++;
+      if (m.xp.improve) count.fixer++;
+      if (m.xp.boss) count.boss++;
+    });
+    return { xp: xp, count: count };
+  }
+  function day(ts) {
+    try { return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); }
+    catch (e) { return ""; }
+  }
+  /* A plain report a student can give a teacher: every answer, every
+     revision, the feedback, the targets and anything still to do. */
+  function reportText(missions) {
+    var lines = ["Level Up Your Answer: report", "Made on " + day(Date.now()) + ". The feedback is practice feedback, " +
+      "not a mark and not a judgement of mastery. Please check it.", ""];
+    missions.forEach(function (pair) {
+      var ch = pair[0] || {}, m = pair[1] || {};
+      lines.push("Mission: " + (m.m || "") + (m.lesson ? " (" + m.lesson + ")" : ""));
+      if (ch.q) lines.push("Question: " + (ch.cmd && ch.q.indexOf(ch.cmd) !== 0 ? ch.cmd + ": " : "") + ch.q);
+      var cs = ch.c || [];
+      if (cs.length) lines.push("Success criteria: " + cs.map(function (c, i) { return (i + 1) + ". " + c.t; }).join(" "));
+      (m.rounds || []).forEach(function (r, i) {
+        lines.push("");
+        lines.push((i === 0 ? "First answer" : "Revision " + i) + " (" + (r.mode === "ai" ? "AI feedback, provisional" :
+          "Pixel's self check") + "):");
+        lines.push(r.text);
+        if (r.res && r.res.crit) {
+          lines.push("Criteria: " + r.res.crit.map(function (c, k) { return (k + 1) + " " + LABELS[c.status]; }).join(", "));
+          if (r.res.strength) lines.push("Strength: " + r.res.strength.text + (r.res.strength.quote ? " \"" +
+            r.res.strength.quote + "\"" : ""));
+          if (r.res.target && r.res.target.type !== "none") lines.push("Target: " + r.res.target.text);
+          if (r.res.target && r.res.target.type === "mis") lines.push("Possible misconception: " + r.res.target.about);
+        }
+        if (r.check) lines.push("Improvement check: " + (r.check.improved ? (r.check.partly ? "closer to the target" :
+          "target met") : "target not met") + ".");
+      });
+      if (m.ev && m.ev.picks) {
+        var AGREE = { agreed: "Pixel agreed", partly: "Pixel found only a start there",
+          look: "Pixel found no evidence there", missed: "Pixel found evidence the student did not pick" };
+        lines.push("");
+        lines.push("The student's own evidence check: " + m.ev.picks.map(function (p, k) {
+          return "criterion " + (k + 1) + ", " + (p < 0 ? "not yet" : "sentence " + (p + 1)) +
+            (m.ev.agree && AGREE[m.ev.agree[k]] ? " (" + AGREE[m.ev.agree[k]] + ")" : "");
+        }).join("; ") + ".");
+      }
+      if (m.xp && m.xp.skill) lines.push("Skill badge: earned (" + (m.skillBy === "ai" ? "AI checked" :
+        "self checked") + "). Practice progress only.");
+      var last = m.rounds && m.rounds[m.rounds.length - 1];
+      if (last && last.res && last.res.target && last.res.target.type !== "none") lines.push("Still to do: " +
+        last.res.target.text);
+      if (m.reflect !== undefined && m.reflect !== null && ch.feat) lines.push("Useful feature of the model answer: " +
+        (ch.feat[m.reflect] || ""));
+      if (m.follow) { lines.push(""); lines.push("Deeper question answer:"); lines.push(m.follow); }
+      if (m.boss && m.boss.rounds && m.boss.rounds.length) {
+        var bl = m.boss.rounds[m.boss.rounds.length - 1];
+        lines.push(""); lines.push("Boss challenge answer:"); lines.push(bl.text);
+        if (bl.res) lines.push("Boss result: " + (bl.res.complete ? "all three criteria had evidence" :
+          "target: " + bl.res.target.text));
+      }
+      if (m.review) lines.push("Teacher review requested on " + day(m.review) + ".");
+      lines.push(""); lines.push("Teacher comment:"); lines.push(""); lines.push("________"); lines.push("");
+    });
+    return lines.join("\n");
+  }
+  function reportHTML(text) {
+    var esc = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    return "<!doctype html><html lang=\"en-GB\"><head><meta charset=\"utf-8\"><title>Level Up report</title>" +
+      "<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1f2937}" +
+      "pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>" + esc(text) + "</pre></body></html>";
+  }
+
   var ENGINE = { norm: norm, stem: stem, stems: stems, split: split, at: at, feedback: feedback,
-                 improvement: improvement, changes: changes, RANK: RANK };
+                 improvement: improvement, changes: changes, sentenceStatus: sentenceStatus, RANK: RANK,
+                 XP: XP, BADGES: BADGES, LABELS: LABELS, totals: totalsOf, report: reportText,
+                 reportHTML: reportHTML, day: day };
   window.MskLevelUp = ENGINE;
 
   /* ================================================================ page */
@@ -529,15 +634,7 @@
       set: function (k, v) { try { localStorage.setItem("mskprod:" + k, JSON.stringify(v)); } catch (e) {} },
       del: function (k) { try { localStorage.removeItem("mskprod:" + k); } catch (e) {} }
     };
-    var XP = { attempt: 10, improve: 15, skill: 20, reflect: 5, follow: 5, boss: 25 };
-    var BADGES = [
-      { id: "explain", name: "Clear Explainer", wear: "scarf", hat: "a scarf" },
-      { id: "compare", name: "Strong Comparer", wear: "shades", hat: "shades" },
-      { id: "justify", name: "Convincing Justifier", wear: "wizard", hat: "a wizard hat" },
-      { id: "fixer", name: "Feedback Fixer", wear: "party", hat: "a party hat" },
-      { id: "boss", name: "Boss Beater", wear: "crown", hat: "a crown" }
-    ];
-    var LABEL = { D: "Demonstrated", Dev: "Developing", N: "Next step" };
+    var LABEL = LABELS;
     var MAXLEN = 6000;
     var AI = root.getAttribute("data-lu-ai") || "";
 
@@ -547,6 +644,57 @@
     var sayEl = root.querySelector("#lu-say");
     var px = root.querySelector(".lu-coach .px");
     var savedEl = root.querySelector(".lu-saved");
+
+    /* ------------------------------------------------------ AI service
+       Only when the page names a feedback service (data-lu-ai). The service
+       holds the teacher approved challenge itself, so only the lesson key and
+       the student's own text are sent. Whatever comes back is checked here:
+       three statuses, quotes that really are in the answer, short texts.
+       Anything else, or no answer within 15 seconds, and Pixel's self check
+       takes over. */
+    function askAI(body) {
+      if (!AI || !window.fetch) return Promise.resolve(null);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      return fetch(AI, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit",
+        body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { clearTimeout(timer); return checkAI(j, body.answer); },
+              function () { clearTimeout(timer); return null; });
+    }
+    function inText(text, q) {
+      return typeof q === "string" && q.trim() && norm(text).indexOf(norm(q)) >= 0 ? q.slice(0, 300) : "";
+    }
+    function checkAI(j, text) {
+      if (!j || typeof j !== "object" || !Array.isArray(j.crit) || j.crit.length !== CH.c.length) return null;
+      var S = split(text), crit = [], ok = true;
+      j.crit.forEach(function (c) {
+        if (!c || ["D", "Dev", "N"].indexOf(c.status) < 0) { ok = false; return; }
+        var q = inText(text, c.quote), i = -1;
+        for (var n = 0; q && n < S.length; n++) if (norm(S[n]).indexOf(norm(q)) >= 0) { i = n; break; }
+        crit.push({ status: c.status, i: i, quote: q, why: "" });
+      });
+      if (!ok) return null;
+      var st = j.strength || {}, tg = j.target || {};
+      var stext = typeof st.text === "string" ? st.text.slice(0, 400) : "";
+      var ttext = typeof tg.text === "string" ? tg.text.slice(0, 400) : "";
+      var complete = crit.every(function (c) { return c.status === "D"; });
+      if (!stext || (!complete && !ttext)) return null;
+      var tc = -1;
+      for (var k = 0; k < crit.length; k++) if (crit[k].status !== "D") { tc = k; break; }
+      if (typeof tg.c === "number" && tg.c >= 0 && tg.c < crit.length) tc = tg.c;
+      return { ai: true, crit: crit, mis: [], stuffed: false, copied: false, complete: complete,
+        strength: { c: -1, quote: inText(text, st.quote), text: stext },
+        target: complete ? { type: "none", text: "All three criteria have evidence. Try the deeper question to push "
+          + "further." } : { type: tg.type === "mis" ? "mis" : "crit", c: tc, text: ttext,
+          about: typeof tg.about === "string" ? tg.about.slice(0, 200) : "", quote: "",
+          status: tc >= 0 ? crit[tc].status : "N" } };
+    }
+    function busy(on) {
+      Array.prototype.forEach.call(root.querySelectorAll('[data-lu-act="feedback"],[data-lu-act="check"]'),
+        function (b) { b.disabled = on; });
+      if (on) say("Reading your answer. This can take a few seconds.", "think");
+    }
 
     /* --------------------------------------------------------- saving */
     function load() {
@@ -572,18 +720,7 @@
       store.set(KEY, ALL);
       if (savedEl) { savedEl.textContent = "Saved on this device"; }
     }
-    function totals() {
-      var xp = 0, count = { explain: 0, compare: 0, justify: 0, fixer: 0, boss: 0 };
-      Object.keys(ALL.missions).forEach(function (k) {
-        var m = ALL.missions[k];
-        if (!m || !m.xp) return;
-        Object.keys(m.xp).forEach(function (n) { if (m.xp[n] && XP[n]) xp += XP[n]; });
-        if (m.xp.skill && count.hasOwnProperty(m.skill)) count[m.skill]++;
-        if (m.xp.improve) count.fixer++;
-        if (m.xp.boss) count.boss++;
-      });
-      return { xp: xp, count: count };
-    }
+    function totals() { return totalsOf(ALL); }
     function award(what) {
       if (M.xp[what]) return 0;
       M.xp[what] = Date.now();
@@ -739,7 +876,10 @@
       }
       if (stage === "done") { out.appendChild(donePanel()); }
       else if (stage === "improve") { out.appendChild(improvePanel(last)); }
-      else { out.appendChild(nextPanel(last)); }
+      else {
+        if (M.mode !== "ai") out.appendChild(evidenceBox(last));
+        out.appendChild(nextPanel(last));
+      }
       out.appendChild(teacherBox());
       showXP();
     }
@@ -789,6 +929,8 @@
     function nextPanel(last) {
       var box = el("div", { class: "lu-next" });
       if (last.res.complete) {
+        if (M.mode !== "ai" && !M.xp.skill) box.appendChild(el("p", { class: "lu-lead", text: "Check your evidence above "
+          + "to earn the " + skillName() + " badge, then finish the mission." }));
         box.appendChild(btn("Finish the mission", "done", "lu-go"));
         return box;
       }
@@ -849,10 +991,20 @@
       var earned = el("ul", { class: "lu-earned" });
       if (M.xp.attempt) earned.appendChild(el("li", { text: "+" + XP.attempt + " XP for your first answer" }));
       if (M.xp.improve) earned.appendChild(el("li", { text: "+" + XP.improve + " XP and the Feedback Fixer badge for acting on feedback" }));
-      if (M.xp.skill) earned.appendChild(el("li", { text: "+" + XP.skill + " XP and the " + skillName() + " badge" }));
-      if (!M.xp.skill) earned.appendChild(el("li", { text: "The " + skillName() + " badge is waiting: it comes when all three criteria have evidence. You can come back to this mission any time." }));
+      if (M.xp.selfcheck) earned.appendChild(el("li", { text: "+" + XP.selfcheck + " XP for checking your own evidence" }));
+      if (M.xp.skill) earned.appendChild(el("li", { text: "+" + XP.skill + " XP and the " + skillName() + " badge (" +
+        (M.skillBy === "ai" ? "AI checked" : "self checked") + ")" }));
+      var waiting = !M.xp.skill && met && M.mode !== "ai";
+      if (!M.xp.skill) earned.appendChild(el("li", { text: waiting ? "The " + skillName() + " badge is waiting: point "
+        + "to your evidence for each criterion below." : "The " + skillName() + " badge is waiting: it comes when all "
+        + "three criteria have evidence. You can come back to this mission any time." }));
       box.appendChild(earned);
-      box.appendChild(el("p", { class: "lu-help-txt", text: "Badges and XP here come from Pixel's self check: practice progress, not a grade. Your teacher can confirm them." }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: M.mode === "ai" ? "AI feedback can be wrong, so these "
+        + "are practice badges, not a grade. Your teacher can confirm them." : "These are practice badges from a "
+        + "self check: progress for taking part and checking your own work, not a grade and not a judgement of "
+        + "mastery. Your teacher can confirm them." }));
+      var ri = M.rounds.length - 1;
+      if (waiting || (M.mode !== "ai" && met && M.ev && M.ev.r === ri)) box.appendChild(evidenceBox(M.rounds[ri]));
       box.appendChild(modelBox());
       box.appendChild(followBox());
       if (CH.boss) box.appendChild(bossBox());
@@ -860,6 +1012,94 @@
       box.appendChild(el("div", { class: "lu-row" }, [btn("Start this mission again", "reset", "lu-quiet")]));
       return box;
     }
+    /* The guided self check: the student points to the sentence that shows
+       each criterion, and Pixel says whether it found the same evidence. */
+    function evidenceBox(last) {
+      var ri = M.rounds.length - 1, S = split(last.text);
+      var ev = M.ev && M.ev.r === ri ? M.ev : null;
+      var box = el("div", { class: "lu-ev", role: "group", "aria-labelledby": "lu-ev-h" });
+      box.appendChild(el("h3", { id: "lu-ev-h", class: "lu-sub", tabindex: "-1", text: "Find your evidence" }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: "This is a self check. For each criterion, choose the "
+        + "sentence in your answer that shows it. If none does, choose Not yet. Pixel then compares your choice with "
+        + "its own." }));
+      CH.c.forEach(function (c, k) {
+        var fs = el("fieldset", { class: "lu-ev-q" });
+        fs.appendChild(el("legend", { text: (k + 1) + ". " + c.t }));
+        var opts = S.map(function (sent, j) { return [j, quote(sent, 16)]; }).concat([[-1, "Not in my answer yet"]]);
+        opts.forEach(function (o) {
+          var id = "lu-ev-" + k + "-" + (o[0] < 0 ? "n" : o[0]);
+          var r = el("input", { type: "radio", name: "lu-ev-" + k, id: id, value: String(o[0]) });
+          if (ev && ev.picks[k] === o[0]) r.checked = true;
+          fs.appendChild(el("div", { class: "lu-radio" + (o[0] < 0 ? " is-none" : "") }, [r, el("label", { for: id, text: o[1] })]));
+        });
+        box.appendChild(fs);
+      });
+      box.appendChild(btn("Check my evidence", "evidence", "lu-go"));
+      var o2 = el("div", { class: "lu-ev-out", "aria-live": "polite" });
+      if (ev) o2.appendChild(evidenceResult(ev, last));
+      box.appendChild(o2);
+      return box;
+    }
+    function verdict(last, k, p) {
+      var r = last.res.crit[k];
+      if (p < 0) return r.status === "N" ? "agreed" : "missed";
+      var st = sentenceStatus(CH, last.text, k, p);
+      if (r.status === "D" && (p === r.i || st === "D")) return "agreed";
+      if (st !== "N" || (r.status !== "N" && p === r.i)) return "partly";
+      return "look";
+    }
+    function evidenceAgreed() {
+      var ri = M.rounds.length - 1, last = M.rounds[ri];
+      if (!M.ev || M.ev.r !== ri || !last) return false;
+      return last.res.crit.every(function (r, k) { return r.status === "D" && M.ev.picks[k] >= 0 &&
+        M.ev.agree[k] === "agreed"; });
+    }
+    function evidenceResult(ev, last) {
+      var ICONS = { agreed: "✓", partly: "◐", look: "?", missed: "!" };
+      var ul = el("ul", { class: "lu-ev-res" });
+      CH.c.forEach(function (c, k) {
+        var v = ev.agree[k], p = ev.picks[k], r = last.res.crit[k], txt;
+        if (v === "agreed") txt = p < 0 ? "Agreed: it is not there yet. Your next step: " + c.next :
+          "Agreed. Pixel found evidence in that sentence too.";
+        else if (v === "partly") txt = "That sentence makes a start. " + (c.dev || c.next);
+        else if (v === "look") txt = "Pixel could not find this criterion in that sentence. Read the criterion again: "
+          + "does the sentence really do it?";
+        else txt = "You may have more than you think. Pixel found " + (r.status === "D" ? "evidence" : "a start") +
+          (r.quote ? " here: \u201c" + r.quote + "\u201d" : "") + ". Look again.";
+        ul.appendChild(el("li", { class: "lu-ev-row is-" + v }, [
+          el("span", { class: "lu-ev-ico", "aria-hidden": "true", text: ICONS[v] }),
+          el("span", {}, [el("b", { text: (k + 1) + ". " + { agreed: "Agreed", partly: "Partly", look: "Look again",
+            missed: "Look again" }[v] + ": " }), txt])]));
+      });
+      var box = el("div", {}, [ul]);
+      if (evidenceAgreed() && last.res.complete) box.appendChild(el("p", { class: "lu-ev-sum", text: "You and Pixel "
+        + "agree on all three criteria. " + (M.xp.skill ? "The " + skillName() + " badge is yours (self checked)." :
+        "") }));
+      else box.appendChild(el("p", { class: "lu-ev-sum", text: "Where you and Pixel disagree, read that criterion "
+        + "again. Anything not there yet is your next step." }));
+      return box;
+    }
+    function checkEvidence() {
+      var ri = M.rounds.length - 1, last = M.rounds[ri];
+      var picks = CH.c.map(function (c, k) {
+        var r = root.querySelector('input[name="lu-ev-' + k + '"]:checked');
+        return r ? parseInt(r.value, 10) : null;
+      });
+      if (picks.some(function (p) { return p === null; })) {
+        say("Choose a sentence, or Not yet, for every criterion.", "think");
+        return;
+      }
+      M.ev = { r: ri, picks: picks, agree: picks.map(function (p, k) { return verdict(last, k, p); }) };
+      award("selfcheck");
+      var badge = last.res.complete && evidenceAgreed() && !M.xp.skill;
+      if (badge) { M.skillBy = "self"; award("skill"); }
+      save();
+      render();
+      say(badge ? "You and Pixel agree: badge earned, self checked. Finish the mission when you are ready." :
+        "Evidence checked. Use what you found to decide your next step.", badge ? "proud" : "happy");
+      focus(root.querySelector("#lu-ev-h"));
+    }
+
     function skillName() { for (var i = 0; i < BADGES.length; i++) if (BADGES[i].id === CH.skill) return BADGES[i].name; return ""; }
 
     /* The model answer: after a real attempt and a chance to improve. */
@@ -998,41 +1238,6 @@
       if (M.review) box.appendChild(el("p", { class: "lu-help-txt", text: "You asked for a teacher review on " + day(M.review) + "." }));
       return box;
     }
-    function day(ts) { try { return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return ""; } }
-
-    function reportText(missions) {
-      var lines = ["Level Up Your Answer: report", "Made on " + day(Date.now()) + ". Feedback is " + "practice feedback from Pixel's self check, not a mark.", ""];
-      missions.forEach(function (pair) {
-        var ch = pair[0], m = pair[1];
-        lines.push("Mission: " + m.m + (m.lesson ? " (" + m.lesson + ")" : ""));
-        if (ch) {
-          lines.push("Question: " + ch.q);
-          lines.push("Success criteria: " + ch.c.map(function (c, i) { return (i + 1) + ". " + c.t; }).join(" "));
-        }
-        (m.rounds || []).forEach(function (r, i) {
-          lines.push("");
-          lines.push(i === 0 ? "First answer:" : "Revision " + i + ":");
-          lines.push(r.text);
-          if (r.res && ch) {
-            lines.push("Criteria: " + ch.c.map(function (c, k) { return (k + 1) + " " + LABEL[r.res.crit[k].status]; }).join(", "));
-            if (r.res.strength) lines.push("Strength: " + r.res.strength.text + (r.res.strength.quote ? " \"" + r.res.strength.quote + "\"" : ""));
-            if (r.res.target && r.res.target.type !== "none") lines.push("Target: " + r.res.target.text);
-            if (r.res.target && r.res.target.type === "mis") lines.push("Possible misconception: " + r.res.target.about);
-          }
-          if (r.check) lines.push("Improvement check: " + (r.check.improved ? (r.check.partly ? "closer to the target" : "target met") : "target not met") + ".");
-        });
-        var last = m.rounds && m.rounds[m.rounds.length - 1];
-        if (last && last.res && last.res.target && last.res.target.type !== "none") lines.push("Still to do: " + last.res.target.text);
-        if (m.follow) { lines.push(""); lines.push("Deeper question answer:"); lines.push(m.follow); }
-        if (m.boss && m.boss.rounds && m.boss.rounds.length) {
-          var bl = m.boss.rounds[m.boss.rounds.length - 1];
-          lines.push(""); lines.push("Boss challenge answer:"); lines.push(bl.text);
-          if (bl.res) lines.push("Boss result: " + (bl.res.complete ? "all three criteria had evidence" : "target: " + bl.res.target.text));
-        }
-        lines.push(""); lines.push("Teacher comment:"); lines.push(""); lines.push("--------");
-      });
-      return lines.join("\n").replace(/--------/g, "________");
-    }
     function download(name, type, content) {
       try {
         var blob = new Blob([content], { type: type });
@@ -1043,13 +1248,6 @@
         return true;
       } catch (e) { return false; }
     }
-    function reportHTML(text) {
-      var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-      return "<!doctype html><html lang=\"en-GB\"><head><meta charset=\"utf-8\"><title>Level Up report</title>" +
-        "<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1f2937}" +
-        "pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>" + esc(text) + "</pre></body></html>";
-    }
-
     /* ------------------------------------------------------------ events */
     if (answer) answer.addEventListener("input", function () {
       if (M.rounds.length) return;
@@ -1115,7 +1313,7 @@
       if (what === "later") { save(); say("Saved. Come back any time: your answer and feedback will be here.", "wave"); return; }
       if (what === "done" || what === "giveup") {
         M.stage = "done";
-        if (M.rounds[M.rounds.length - 1].res.complete) award("skill");
+        if (M.rounds[M.rounds.length - 1].res.complete && (M.mode === "ai" || evidenceAgreed())) award("skill");
         save(); render();
         say(M.xp.skill ? "Mission complete! Want to go deeper?" : "Mission saved. You can come back and level it up any time.", M.xp.skill ? "proud" : "happy");
         focus(root.querySelector("#lu-done-h"));
@@ -1144,6 +1342,7 @@
         else say("Copying is not available here. Use Download instead.", "think");
         return;
       }
+      if (what === "evidence") return checkEvidence();
       if (what === "export") return exportAll();
       if (what === "import") { var f = root.querySelector("#lu-import"); if (f) f.click(); return; }
       if (what === "clear") return clearAll();
@@ -1157,17 +1356,31 @@
         return;
       }
       M.draft = text;
-      var r = feedback(CH, text);
-      M.rounds = [{ text: text, at: Date.now(), res: slim(r) }];
+      remember();
+      if (AI) {
+        busy(true);
+        askAI({ v: 1, key: CH.k, answer: text }).then(function (r) { busy(false); firstRound(text, r); });
+      } else firstRound(text, null);
+    }
+    function firstRound(text, ai) {
+      var r = ai || feedback(CH, text);
+      M.mode = ai ? "ai" : "self";
+      M.rounds = [{ text: text, at: Date.now(), res: slim(r), mode: M.mode }];
       M.stage = "feedback";
-      M.mode = "self";
+      M.ev = null;
       award("attempt");
-      if (r.complete) award("skill");
+      if (r.complete && M.mode === "ai") { M.skillBy = "ai"; award("skill"); }
       save();
       render();
-      say(r.complete ? "Brilliant: every criterion has evidence. Finish the mission, then try going deeper." :
-        "One thing you did well, and one thing to work on next.", r.complete ? "cheer" : "happy");
+      var fell = AI && !ai ? "AI feedback is not available right now, so this is Pixel's self check. " : "";
+      say(fell + (r.complete ? (M.mode === "ai" ? "Every criterion has evidence. Finish the mission, then go deeper." :
+        "Pixel found evidence for every criterion. Now point to your own evidence to check it.") :
+        "One thing you did well, and one thing to work on next."), r.complete ? "cheer" : "happy");
       focus(root.querySelector("#lu-fb-h"));
+    }
+    /* What the report needs, kept with the mission in case the page changes. */
+    function remember() {
+      M.q = CH.q; M.cmd = CH.cmd; M.ct = CH.c.map(function (c) { return c.t; }); M.feat = CH.feat;
     }
 
     function markImprovement() {
@@ -1199,20 +1412,32 @@
         say("Choose at least one sentence that shows your improvement.", "think");
         return;
       }
-      var chk = improvement(CH, last.text, last.res, text, picked);
+      if (AI && M.mode === "ai") {
+        busy(true);
+        askAI({ v: 1, key: CH.k, answer: text, previous: last.text, target: last.res.target.text })
+          .then(function (r) { busy(false); nextRound(last, text, picked, r); });
+      } else nextRound(last, text, picked, null);
+    }
+    function nextRound(last, text, picked, ai) {
+      var chk = improvement(CH, last.text, last.res, text, picked, ai || undefined);
+      var mode = ai ? "ai" : "self";
       var round = { text: text, at: Date.now(), res: slim(chk.res), picked: picked, target: last.res.target.text,
-        check: { improved: chk.improved, partly: chk.partly, why: chk.why, changed: chk.changed, pickedNew: chk.pickedNew } };
+        mode: mode, check: { improved: chk.improved, partly: chk.partly, why: chk.why, changed: chk.changed,
+        pickedNew: chk.pickedNew } };
       M.rounds.push(round);
       if (M.rounds.length > 8) M.rounds.splice(1, M.rounds.length - 8);
+      M.mode = mode;
       M.draft2 = null;
+      M.ev = null;
       if (chk.improved && !chk.partly) award("improve");
-      else if (chk.improved) { /* closer: the badge waits for the target itself */ }
       if (!chk.improved) M.fails = (M.fails || 0) + 1; else M.fails = 0;
-      if (chk.res.complete) { award("skill"); if (chk.improved) award("improve"); M.stage = "done"; }
+      if (chk.res.complete && chk.improved) award("improve");
+      if (chk.res.complete && mode === "ai") { M.skillBy = "ai"; award("skill"); M.stage = "done"; }
       else M.stage = "feedback";
       save();
       render();
       if (M.stage === "done") { say("You fixed the target and met all three criteria. That is how answers level up!", "proud"); focus(root.querySelector("#lu-done-h")); }
+      else if (chk.res.complete) { say("Target met, and Pixel found evidence for every criterion. Now point to your own evidence to check it.", "cheer"); focus(root.querySelector("#lu-ev-h")); }
       else if (chk.improved) { say(chk.partly ? "You are getting closer. One more step on the same target." : "Target met! Here is your next one.", "cheer"); focus(root.querySelector("#lu-fb-h2")); }
       else { say(M.fails >= 2 ? "Let's take a smaller step together. There is one waiting when you improve again." : "Not yet. Read the target again, then try once more.", "think"); focus(root.querySelector("#lu-fb-h2")); }
     }

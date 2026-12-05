@@ -324,3 +324,26 @@
 @media print {
   .lu { display: none; }
 }
+
+/* ------------------------------------------------- guided self check */
+.lu-ev {
+  margin-top: var(--sp-3); border-radius: var(--r-l); padding: var(--sp-4); background: #fff; border: 2px solid #B9CFD4;
+}
+.lu-ev .lu-sub:first-child { margin-top: 0; }
+.lu-ev-q { margin: var(--sp-3) 0 0; padding: .6rem .9rem .7rem; border: 1px solid var(--border); border-radius: var(--r-m); background: var(--surface-2); min-width: 0; }
+.lu-ev-q legend { font-weight: 700; padding: 0 .3rem; max-width: 100%; }
+.lu-ev-q .lu-radio label { line-height: 1.5; overflow-wrap: anywhere; }
+.lu-ev-q .lu-radio.is-none label { font-style: italic; color: var(--ink-3); }
+.lu-ev > .lu-btn { margin-top: var(--sp-3); }
+.lu-ev-out:empty { display: none; }
+.lu-ev-res { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: .4rem; }
+.lu-ev-row {
+  display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; align-items: start; padding: .5rem .7rem;
+  border-radius: var(--r-s); border: 1px solid var(--border); border-left-width: 6px; font-size: .93rem; line-height: 1.45;
+}
+.lu-ev-row.is-agreed { border-left-color: var(--lu-ok); background: var(--lu-ok-bg); }
+.lu-ev-row.is-partly { border-left-color: #C58A12; background: var(--lu-mid-bg); }
+.lu-ev-row.is-look, .lu-ev-row.is-missed { border-left-color: var(--lu-next); background: var(--lu-next-bg); }
+.lu-ev-ico { font-weight: 900; text-align: center; }
+.lu-ev-sum { margin: .6rem 0 0; font-weight: 600; }
+@media (max-width: 600px) { .lu-ev { padding: var(--sp-3); } }
