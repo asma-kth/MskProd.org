@@ -10,6 +10,7 @@ from content.papers_edexcel import PAPERS as EDEXCEL
 from content.papers_h446 import PAPERS as H446
 from content.papers_h446_more import PAPERS as H446_MORE
 from content.papers_r093 import PAPERS as R093
+from content.papers_r093_more import PAPERS as R093_MORE
 from content.papers_da import PAPERS as DA
 
-FULL_PAPERS = J277 + J277_MORE + AQA + EDEXCEL + H446 + H446_MORE + R093 + DA
+FULL_PAPERS = J277 + J277_MORE + AQA + EDEXCEL + H446 + H446_MORE + R093 + R093_MORE + DA
