@@ -1202,7 +1202,8 @@
   function standing(n) { return n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"); }
 
   /* A race on the canvas. o: { car: the player's car, calm: less motion,
-     rivals: [accuracy, accuracy] for the two other cars, night: 0 to 1,
+     rivals: [accuracy, accuracy], how often each of the two other cars gets
+     nitro at a gantry, night: 0 to 1,
      onGate(lane, gate), onFinish(result), onPass(place), onBump(),
      onAutoPause(), sound(name) }. The page asks the questions: ask() puts a
      gantry on the road, the world says which lane the car went under, and
@@ -1214,7 +1215,7 @@
     function make(id, d, lane, me, acc) {
       var K = car(id);
       return { id: id, name: K.name, d: d, x: LANE_X[lane], lane: lane, v: 0, boostT: 0, boost: 0, spinT: 0, spin: 0,
-               brake: false, tilt: 0, me: me, acc: acc || 0, plan: {}, done: null, wob: r() * 6,
+               brake: false, tilt: 0, me: me, acc: acc || 0, wander: 1 + r() * 3, done: null, wob: r() * 6,
                top: K.stats.speed === 3 ? 1.03 : 1, grip: K.stats.grip === 3 ? 1.35 : 1, nitro: K.stats.boost === 3 ? 2.6 : 2.1 };
     }
     var start = 4000;
@@ -1243,10 +1244,11 @@
       for (var i = 1; i < 3; i++) if (Math.abs(k.x - LANE_X[i]) < Math.abs(k.x - LANE_X[best])) best = i;
       return best;
     }
+    // a lane is free when no other car close by is in it, or moving into it
     function free(k, lane) {
       for (var i = 0; i < cars.length; i++) {
         var j = cars[i];
-        if (j !== k && Math.abs(j.d - k.d) < CAR_LEN * 2.2 && laneOf(j) === lane) return false;
+        if (j !== k && Math.abs(j.d - k.d) < CAR_LEN * 2.2 && (laneOf(j) === lane || j.lane === lane)) return false;
       }
       return true;
     }
@@ -1271,7 +1273,10 @@
       if (k.me) {
         g.pick = lane;
         if (o.onGate) o.onGate(lane, g);
-      } else if (lane === g.right) boostCar(k);
+      }
+      // a rival's nitro is its own roll of the dice, whatever lane it is in,
+      // so a rival that goes through first gives nothing away
+      else if (r() < k.acc) boostCar(k);
       else spinCar(k);
     }
     function boostCar(k) {
@@ -1297,19 +1302,19 @@
         var acc = want > k.v ? (k.v < BASE * 0.5 ? 0.9 : 1.6) : 3.2;
         k.v += (want - k.v) * Math.min(1, dt * acc);
         k.brake = want < k.v * 0.92 || k.spin > 0.2;
-        // the rivals pick their lane for the next gantry, then make for it
-        if (!k.me) {
-          var next = null;
-          for (var g = 0; g < gates.length; g++) if (!gates[g].finish && gates[g].d > k.d && (!next || gates[g].d < next.d)) next = gates[g];
-          if (next) {
-            if (next.plan[k.id] === undefined) {
-              var right = r() < k.acc, others = [0, 1, 2].filter(function (l) { return l !== next.right; });
-              next.plan[k.id] = right ? next.right : others[Math.floor(r() * 2)];
-            }
-            if (next.d - k.d < Math.max(k.v, BASE) * 1.6) k.lane = next.plan[k.id];
-            else if (!free(k, laneOf(k))) {
-              for (var l = 0; l < 3; l++) if (l !== k.lane && Math.abs(l - k.lane) === 1 && free(k, l)) { k.lane = l; break; }
-            }
+        // A rival never sees the answers. It changes lane now and then, at
+        // moments of its own that have nothing to do with the gantries, and
+        // moves over when a car close by is in its lane, so the lane it is in
+        // says nothing about which answer is right.
+        if (!k.me && running) {
+          k.wander -= dt;
+          if (!free(k, laneOf(k))) {
+            for (var l = 0; l < 3; l++) if (Math.abs(l - k.lane) === 1 && free(k, l)) { k.lane = l; break; }
+          } else if (k.wander <= 0) {
+            k.wander = 1.2 + r() * 3.8;
+            var to = Math.floor(r() * 3), clear = to !== k.lane;
+            for (var m = Math.min(to, k.lane); clear && m <= Math.max(to, k.lane); m++) if (m !== k.lane && !free(k, m)) clear = false;
+            if (clear) k.lane = to;
           }
         }
         // the player steers in real time, even while the race waits for an answer
@@ -1490,7 +1495,7 @@
          how many seconds away it is, hold whether the car waits for an answer. */
       ask: function (q) {
         var v = Math.max(me.v, BASE * (calm ? 0.82 : 1) * 0.9);
-        var g = { d: me.d + v * q.time, right: q.right, letters: ["A", "B", "C"], plan: {}, pick: undefined, result: undefined, finish: false };
+        var g = { d: me.d + v * q.time, right: q.right, letters: ["A", "B", "C"], pick: undefined, result: undefined, finish: false };
         if (q.hold) {
           g.d = me.d + Math.max(v * Math.min(q.time, 4.5), SEG * 80);
           hold = { gate: g, stop: g.d - SEG * 32, waiting: false };
@@ -1507,7 +1512,7 @@
         if (ok) boostCar(me); else spinCar(me);
       },
       finish: function (secs) {
-        var g = { d: me.d + Math.max(me.v, BASE) * (secs || 3), finish: true, plan: {} };
+        var g = { d: me.d + Math.max(me.v, BASE) * (secs || 3), finish: true };
         gates.push(g);
         return g;
       },
