@@ -160,7 +160,7 @@
     "advise", "suggest", "i think", "i believe", "ideal", "most effective", "more effective", "the answer is",
     "outweigh", "outweighs", "is right for", "would be right", "wrong", "would not help", "will not help",
     "would help", "would fix", "will fix", "would not fix", "will not fix", "would not work", "will not work",
-    "would work"];
+    "would work", "acceptable", "unacceptable"];
   var CONTRAST = ["however", "but", "although", "though", "on the other hand", "whereas", "while", "despite",
     "even though", "yet", "nevertheless", "still", "in contrast", "conversely", "alternatively", "downside",
     "drawback", "disadvantage", "on the downside", "the problem", "the risk", "a risk", "outweigh", "outweighs"];
@@ -193,7 +193,7 @@
        choice   a choice with no reason, or that does not weigh the alternative
        reason   reasoning about an option, but no clear choice */
   function judgeCrit(ch, c, S) {
-    var best = { status: "N", i: -1, why: "" };
+    var best = { status: "N", i: -1, why: "" }, cross = -1;
     function take(status, i, why) { if (RANK[status] > RANK[best.status]) best = { status: status, i: i, why: why || "" }; }
     for (var i = 0; i < S.length && best.status !== "D"; i++) {
       var s = S[i], nx = S[i + 1];
@@ -220,14 +220,20 @@
         else if ((aHere || bHere) && aNear && bNear) take("Dev", i, "both");
         else if (aHere || bHere) take("Dev", i, "one");
       } else if (c.kind === "judge") {
-        var j = any(s.st, JUDGE), opt = hit || (nx && any(nx.st, c.look));
-        if (j && opt && ((reasonIn(s) && s.n >= MIN) || (nx && reasonIn(nx) && nx.n >= 4))) take("D", i);
-        else if (j && opt) take("Dev", i, "choice");
+        // the choice and the judgement in one sentence come first; a choice
+        // named in the next sentence ("I recommend the second. A bar chart
+        // ...") counts only if no sentence holds both
+        var j = any(s.st, JUDGE), optNext = !!(nx && any(nx.st, c.look));
+        var why = (reasonIn(s) && s.n >= MIN) || (nx && reasonIn(nx) && nx.n >= 4);
+        if (j && hit && why) take("D", i);
+        else if (j && optNext && why) { if (cross < 0) cross = i + 1; }
+        else if (j && (hit || optNext)) take("Dev", i, "choice");
         else if (hit && reasonIn(s)) take("Dev", i, "reason");
       } else if (c.kind === "balance") {
         if (hit || any(s.st, c.look2)) take("Dev", i, "one");
       }
     }
+    if (c.kind === "judge" && best.status !== "D" && cross >= 0) best = { status: "D", i: cross, why: "" };
     if (c.kind === "judge" && best.status === "D" && c.look2 && c.look2.length &&
         !S.some(function (x) { return any(x.st, c.look2); })) {
       // a justified conclusion here must also weigh the alternative or a drawback
@@ -267,35 +273,78 @@
     return c.dev || c.next;
   }
 
+  /* A misconception is a sentence with a phrase from every group of `find`.
+     A phrase in `unless` clears it, but a lone negative word such as "not"
+     only clears it when it comes before or among the phrases it negates:
+     "cookies are not viruses" is cleared, while "cookies are viruses so she
+     should not accept them" is not. */
+  var NEG = { not: 1, no: 1, never: 1, cannot: 1, neither: 1, nor: 1 };
+  /* Every place a sentence holds one of these phrases, by the index it starts at. */
+  function starts(st, list) {
+    var out = [];
+    (list || []).forEach(function (p) {
+      var ph = compile(p);
+      if (!ph.length) return;
+      for (var i = 0; i < st.length; i++) {
+        if (st[i] !== ph[0]) continue;
+        var j = i, k = 1;
+        while (k < ph.length) {
+          var f = -1;
+          for (var g = j + 1; g <= j + 3 && g < st.length; g++) if (st[g] === ph[k]) { f = g; break; }
+          if (f < 0) break;
+          j = f; k++;
+        }
+        if (k === ph.length) out.push(i);
+      }
+    });
+    return out;
+  }
+  function cleared(st, unless, lo, hi) {
+    return (unless || []).some(function (u) {
+      if (!NEG[norm(u)]) return at(st, u) >= 0;
+      for (var q = Math.max(lo - 4, 0); q <= hi && q < st.length; q++) if (st[q] === norm(u)) return true;
+      return false;
+    });
+  }
   function misconceptions(ch, S) {
     var out = [];
     (ch.mis || []).forEach(function (m, mi) {
       for (var i = 0; i < S.length; i++) {
-        var all = m.find.every(function (g) { return any(S[i].st, g); });
-        if (all && !any(S[i].st, m.unless)) { out.push({ m: mi, i: i }); break; }
+        var lo = Infinity, hi = -1, all = m.find.every(function (g) {
+          var p = starts(S[i].st, g);
+          if (!p.length) return false;
+          lo = Math.min(lo, Math.min.apply(null, p));
+          hi = Math.max(hi, Math.max.apply(null, p));
+          return true;
+        });
+        if (all && !cleared(S[i].st, m.unless, lo, hi)) { out.push({ m: mi, i: i }); break; }
       }
     });
     return out;
   }
 
   /* Key words with nothing joining them: a list, or text with almost none of
-     the small words that carry an explanation. */
+     the small words that carry an explanation. Numbers are left out, so a
+     line of working such as 2,880 x 10 = 28,800 minutes is not a list. */
+  function isNum(x) { return /^[0-9]/.test(x); }
   function stuffing(ch, text, S) {
-    var w = words(text), concepts = lookOf(ch), st = stems(text);
+    var w = words(text).filter(function (x) { return !isNum(x); }), concepts = lookOf(ch), st = stems(text);
     var distinct = 0;
     concepts.forEach(function (p) { if (at(st, p) >= 0) distinct++; });
     if (distinct < 3 || !w.length) return false;
     var fn = w.filter(function (x) { return STOP[x]; }).length / w.length;
-    var items = String(text).split(/[,;\n\/]|\band\b/).map(function (x) { return words(x).length; }).filter(Boolean);
+    var items = String(text).replace(/(\d),(?=\d)/g, "$1").split(/[,;\n\/]|\band\b/)
+      .map(function (x) { return words(x).length; }).filter(Boolean);
     var shortItems = items.filter(function (n) { return n <= 4; }).length;
     var listy = items.length >= 4 && shortItems / items.length >= 0.7;
     var avg = S.length ? w.length / S.length : w.length;
-    // one sentence that is mostly key words, with few of the small words that join ideas
+    // one long sentence that is mostly key words, with few of the small words that join ideas
     var crammed = S.some(function (x) {
-      if (x.n < 6) return false;
-      var hit = covered(x.st, concepts.concat(ch.scene));
-      var ws = words(x.text), f = ws.filter(function (y) { return STOP[y]; }).length / (ws.length || 1);
-      var share = hit / x.st.length;
+      var ws = words(x.text).filter(function (y) { return !isNum(y); });
+      if (ws.length < 12) return false;
+      var xs = x.st.filter(function (y) { return !isNum(y); });
+      var share = covered(xs, concepts.concat(ch.scene)) / xs.length;
+      var f = ws.filter(function (y) { return STOP[y]; }).length / ws.length;
       return share >= 0.7 || (share >= 0.55 && f < 0.3);
     });
     return fn < 0.2 || listy || crammed || (!S.some(reasonIn) && avg < 7 && distinct >= 4);
