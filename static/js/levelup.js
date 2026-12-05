@@ -45,6 +45,8 @@
     // the same without the apostrophe, as pupils often type them
     s = s.replace(/\bcant\b/g, "can not").replace(/\bwont\b/g, "will not").replace(/\bdont\b/g, "do not")
       .replace(/\b(does|is|are|was|were|should|would|could|did|has|have|had|must)nt\b/g, "$1 not");
+    // 2,880 is one number, and 5.292 stays one token
+    s = s.replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(\d)\.(?=\d)/g, "$1p");
     s = s.replace(/[‐-―−\-]/g, " ");
     s = s.replace(/'s\b/g, "").replace(/'/g, "");
     s = s.replace(/[^a-z0-9£%\s]/g, " ");
