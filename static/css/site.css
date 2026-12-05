@@ -857,6 +857,34 @@ pre code { background: none; border: 0; padding: 0; color: inherit; white-space:
 }
 @media print { .stretch-cta { display: none; } }
 
+/* ----------------------------------------------- Level Up mission card
+   After each lesson's stretch link: the way into its writing mission, which
+   sits at the end of the lesson's own page (static/css/levelup.css). */
+.lu-card {
+  display: flex; align-items: center; gap: 1rem; margin: var(--sp-3) 0 var(--sp-4); padding: .9rem 1.1rem;
+  border-radius: var(--r-l); text-decoration: none; color: #fff;
+  background: radial-gradient(130% 160% at 0% 0%, #0D7C83 0%, #135C70 45%, #3D2B6B 100%);
+  box-shadow: 0 10px 26px rgba(19, 92, 112, .26); transition: transform .2s ease, box-shadow .2s ease;
+}
+.lu-card:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(19, 92, 112, .34); }
+.lu-card-art { flex: none; width: 50px; height: 50px; }
+.lu-card-txt { flex: 1; min-width: 0; display: grid; gap: .1rem; line-height: 1.35; }
+.lu-card-tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: #FDE68A; }
+.lu-card-txt b { font-family: var(--font-display); font-size: 1.04rem; color: #fff; }
+.lu-card-txt span:last-child { font-size: .87rem; color: #D8F3F5; }
+.lu-card-go {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem; padding: .45rem 1rem; border-radius: var(--r-pill);
+  font-weight: 800; font-size: .92rem; color: #1F1A05; background: #FDE047;
+}
+.lu-card-go .icon { width: 1em; height: 1em; }
+.lu-card:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .lu-card { flex-wrap: wrap; }
+  .lu-card-txt { flex: 1 1 calc(100% - 50px - 1rem); }
+  .lu-card-go { margin-left: calc(50px + 1rem); }
+}
+@media print { .lu-card { display: none; } }
+
 
 /* ----------------------------------------------------------------- search */
 .search-shell {

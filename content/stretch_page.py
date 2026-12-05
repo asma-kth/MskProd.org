@@ -41,6 +41,8 @@ from content import brain_games
 from content import city_run
 from content import neon_roll
 from content import car_race
+from content import level_up
+from mskbuild import levelup as lu
 
 HUB = "/ks3/stretch/"
 DESC_LIMIT = 160   # characters a search result shows; a longer description is cut mid phrase
@@ -109,6 +111,20 @@ def _tasks_of(recs):
     """The tasks any of these lessons has: what a hub's cards make room for."""
     keys = {k for r in recs for k, _ in _tasks(r)}
     return [t for t in TASKS if t[0] in keys]
+
+
+def _lu(r):
+    """A lesson's Level Up Your Answer challenge: every Key Stage 3 and Key Stage 4 lesson has one."""
+    return level_up.for_lesson(r["key"]) if r["stage"] in ("ks3", "ks4") else None
+
+
+def _lu_where(r):
+    return "%s: %s" % (r["where"], brain_games.tidy(r["title"]))
+
+
+def _lu_lesson(r):
+    return {"title": brain_games.tidy(r["title"]), "where": r["where"], "url": r["url"], "notes": r["lesson_url"],
+            "stage": r["stage"]}
 
 
 def _ks4_course(slug):
@@ -471,12 +487,20 @@ def attach_links():
     topic closes with one, and its course's page gets a button to the hub."""
     recs = records()
     for r in recs:
+        ch = _lu(r)
         if r["stage"] == "ks3":
             links = getattr(r["topic"], "stretch", None)
             if links is None:
                 links = r["topic"].stretch = {}
             links[r["stretch"].lesson] = (r["url"], r["n"])
+            if ch:
+                cards = getattr(r["topic"], "levelup_cards", None)
+                if cards is None:
+                    cards = r["topic"].levelup_cards = {}
+                cards[r["stretch"].lesson] = lu.card(ch, r["url"])
         else:
+            if ch:
+                r["topic"].levelup_card = lu.card(ch, r["url"], heading=True)
             r["topic"].stretch_all = r["url"]
             r["topic"].stretch_roll = _has_roll(r)
             r["course"].extra_cta = ("Stretch tasks", "%s#%s" % (r["hub"], r["ckey"]), "i-target")
@@ -736,6 +760,10 @@ def _sheet(r):
         race_q, race_k = _sheet_race(st)
         sort_q += race_q
         sort_k += race_k
+    if _lu(r):
+        lu_q, lu_k = lu.sheet(_lu(r))
+        sort_q += lu_q
+        sort_k += lu_k
     return """<section class="st-sheet" id="st-sheet" aria-labelledby="st-sheet-title">
   <h2 id="st-sheet-title">%s: the questions</h2>
   <h3>Quiz Challenge, round 1: Quiz Blitz</h3><ol class="st-sheet-list">%s</ol>
@@ -1016,6 +1044,10 @@ def _lobby(r):
                     ico("i-clock"), about["race"][1], ico("i-play"))
         link = ('\n    <a class="st-race-teaser" href="#st-race">%s<span><b>Turbo Street</b></span></a>' % RACE_TEASER)
         teaser = (teaser[:-len("</div>")] + link + "</div>") if teaser.endswith("</div>") else teaser + link
+    if _lu(r):
+        chip = "\n    " + lu.teaser()
+        teaser = ((teaser[:-len("</div>")] + chip + "</div>") if teaser.endswith("</div>")
+                  else '\n    <div class="st-teasers">%s%s</div>' % (teaser, chip))
     return """<section class="st-lobby" id="st-lobby" aria-labelledby="st-title">
   <div class="st-bg" aria-hidden="true">%s</div>
   <div class="st-lobby-host" aria-hidden="true">%s</div>
@@ -1048,6 +1080,8 @@ def _lobby(r):
 def _lesson_page(r, nxt, prev):
     trail = r["trail"]
     data = json.dumps(payload(r, nxt), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    ch = _lu(r)
+    mission = lu.section(ch, level_up.payload(ch, _lu_lesson(r)), _lu_where(r)) if ch else ""
     nav = []
     if prev:
         nav.append('<a class="prev" href="%s"><span>%s Previous</span><b>%s</b></a>' % (prev["url"], ico("i-arrow-left"), esc(prev["title"])))
@@ -1062,6 +1096,7 @@ def _lesson_page(r, nxt, prev):
     %s
     <div class="st-stage" id="st-stage" hidden></div>
   </div>
+  %s
   <p class="st-back"><a href="%s">%s Read the lesson: %s</a></p>
   %s
   <nav class="topic-nav" aria-label="Stretch tasks">%s</nav>
@@ -1069,7 +1104,7 @@ def _lesson_page(r, nxt, prev):
 <template id="st-pixel">%s</template>%s
 %s
 <script type="application/json" id="st-data">%s</script>""" % (
-        crumbs(trail), _lobby(r), r["lesson_url"], ico("i-book"), esc(r["title"]), _sheet(r), "".join(nav),
+        crumbs(trail), _lobby(r), mission, r["lesson_url"], ico("i-book"), esc(r["title"]), _sheet(r), "".join(nav),
         cat.rig(), ('\n<template id="st-robocat">%s</template>' % robocat.svg("idle")) if _has_run(r) else "",
         GEM_DEFS, data)
     title = "Stretch tasks: %s" % r["title"]
@@ -1082,10 +1117,12 @@ def _lesson_page(r, nxt, prev):
         "provider": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
     }]
     return layout(title=title, description=r["desc"], path=r["url"], body=body, active=r["active"],
-                  extra_head='<link rel="stylesheet" href="/assets/css/stretch.css">',
+                  extra_head='<link rel="stylesheet" href="/assets/css/stretch.css">' +
+                  ('<link rel="stylesheet" href="/assets/css/levelup.css">' if ch else ""),
                   scripts=["/assets/js/quiz.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
                   (["/assets/js/neonroll.js"] if _has_roll(r) else []) +
-                  (["/assets/js/carrace.js"] if _has_race(r) else []) + ["/assets/js/stretch.js"],
+                  (["/assets/js/carrace.js"] if _has_race(r) else []) + ["/assets/js/stretch.js"] +
+                  (["/assets/js/levelup.js"] if ch else []),
                   jsonld=ld)
 
 
@@ -1320,11 +1357,32 @@ def _publish(recs, register, add_search):
                            r["title"])).lower())
 
 
+# Every mission, written by build.py to /assets/data/levelup.json once the
+# static files are in place.
+LEVELUP_INDEX = {}
+
+
+def _levelup_index(recs):
+    """Every mission, for the progress page: no student data, only what each mission is and where."""
+    out = {}
+    for r in recs:
+        ch = _lu(r)
+        if ch:
+            out[ch.key] = {"m": ch.mission, "lesson": brain_games.tidy(r["title"]), "where": r["where"],
+                           "url": r["url"], "skill": ch.skill, "cmd": ch.command, "boss": bool(ch.boss),
+                           "stage": r["stage"], "course": r.get("cname") or r.get("year", "")}
+    return out
+
+
 def build(register, add_search):
     missing = check()
     if missing:
         raise SystemExit("Lessons with no stretch task:\n  " + "\n  ".join(missing))
     recs = records()
+    import os
+    if not os.environ.get("LEVELUP_PARTIAL"):
+        level_up.check([r["key"] for r in recs if r["stage"] in ("ks3", "ks4")])
+    LEVELUP_INDEX.update(_levelup_index(recs))
     ks3r = [r for r in recs if r["stage"] == "ks3"]
     ks4r = [r for r in recs if r["stage"] == "ks4"]
     ks5r = [r for r in recs if r["stage"] == "ks5"]

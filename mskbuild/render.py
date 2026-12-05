@@ -816,11 +816,14 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     # sections
     sec_html, toc = [], []
     stretch = getattr(topic, "stretch", None) or {}
+    # a Key Stage 3 lesson's Level Up mission card, after its stretch link
+    lu_cards = getattr(topic, "levelup_cards", None) or {}
     for s in topic.sections:
         sid = s.id or slugify(s.title)
         toc.append((sid, s.title))
-        sec_html.append('<h2 id="%s">%s</h2>\n%s%s' % (sid, esc(s.title), markup.render(s.body),
-                                                      _stretch_cta(*stretch[s.title]) if s.title in stretch else ""))
+        sec_html.append('<h2 id="%s">%s</h2>\n%s%s%s' % (sid, esc(s.title), markup.render(s.body),
+                                                        _stretch_cta(*stretch[s.title]) if s.title in stretch else "",
+                                                        lu_cards.get(s.title, "")))
 
     if topic.keyterms:
         toc.append(("key-terms", "Key terms"))
@@ -855,6 +858,10 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     stretch_all = getattr(topic, "stretch_all", None)
     if stretch_all:
         toc.append(("stretch-tasks", "Stretch tasks"))
+    # a Key Stage 4 lesson's Level Up mission closes the page
+    lu_card = getattr(topic, "levelup_card", "")
+    if lu_card:
+        toc.append(("level-up-mission", "Level Up Your Answer"))
 
     toc_html = '<div class="toc"><h2 class="toc-title">On this page</h2><ol>%s</ol></div>' % "".join(
         '<li><a href="#%s">%s</a></li>' % (i, esc(t)) for i, t in toc)
@@ -924,6 +931,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
              render_quiz(tid, topic.quiz),
              render_exam(tid, topic.exam, topic.exam_title)
              + (_topic_stretch(stretch_all, getattr(topic, "stretch_roll", False)) if stretch_all else "")
+             + lu_card
              + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else "")
              + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else ""),
              _unit_exams_note(topic),

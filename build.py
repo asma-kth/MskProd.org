@@ -504,6 +504,11 @@ def build_manifest():
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "progress.json"), "w", encoding="utf-8") as fh:
         json.dump({"courses": MANIFEST}, fh, separators=(",", ":"))
+    # Level Up Your Answer: what each lesson's mission is and where it lives,
+    # for the progress page's list of missions. No student data.
+    from content import stretch_page
+    with open(os.path.join(out, "levelup.json"), "w", encoding="utf-8") as fh:
+        json.dump(stretch_page.LEVELUP_INDEX, fh, separators=(",", ":"), ensure_ascii=False)
 
 
 
