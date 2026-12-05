@@ -42,6 +42,9 @@
     s = s.replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"');
     s = s.replace(/\bcan't\b/g, "can not").replace(/\bwon't\b/g, "will not").replace(/\bshan't\b/g, "shall not")
       .replace(/n't\b/g, " not");
+    // the same without the apostrophe, as pupils often type them
+    s = s.replace(/\bcant\b/g, "can not").replace(/\bwont\b/g, "will not").replace(/\bdont\b/g, "do not")
+      .replace(/\b(does|is|are|was|were|should|would|could|did|has|have|had|must)nt\b/g, "$1 not");
     s = s.replace(/[‐-―−\-]/g, " ");
     s = s.replace(/'s\b/g, "").replace(/'/g, "");
     s = s.replace(/[^a-z0-9£%\s]/g, " ");
@@ -176,7 +179,7 @@
   var VAGUE = {};
   ("better best easier easy good nicer nice great bad worse worst simpler simple quicker quick faster fast " +
    "efficient safer safe useful helpful important really way lot lots much thing things stuff ok okay fine " +
-   "cool smart works work").split(" ").forEach(function (w) { VAGUE[w] = 1; });
+   "cool smart works work fastest quickest easiest simplest nicest safest").split(" ").forEach(function (w) { VAGUE[w] = 1; });
   function reasonIn(s) {
     if (!s) return false;
     var w = words(s.text);
@@ -356,12 +359,16 @@
     var listy = items.length >= 4 && shortItems / items.length >= 0.7;
     var avg = S.length ? w.length / S.length : w.length;
     // one long sentence that is mostly key words, with few of the small words that join ideas
+    var seen = {}, phrases = concepts.concat(ch.scene).filter(function (p) {
+      return seen.hasOwnProperty(p) ? false : (seen[p] = true);
+    });
     var crammed = S.some(function (x) {
       var ws = words(x.text).filter(function (y) { return !isNum(y); });
       if (ws.length < 12) return false;
-      var share = covered(x.st, concepts.concat(ch.scene)) / x.st.length;
+      var share = covered(x.st, phrases) / x.st.length;
       var f = ws.filter(function (y) { return STOP[y]; }).length / ws.length;
-      return (share >= 0.7 && ws.length >= 18) || (share >= 0.55 && f < 0.3);
+      var dist = phrases.filter(function (p) { return at(x.st, p) >= 0; }).length;
+      return (share >= 0.7 && ws.length >= 18) || (share >= 0.55 && f < 0.3 && dist >= 5);
     });
     return fn < 0.2 || listy || crammed || (!S.some(reasonIn) && avg < 7 && distinct >= 4);
   }
