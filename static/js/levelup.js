@@ -160,7 +160,8 @@
     "advise", "suggest", "i think", "i believe", "ideal", "most effective", "more effective", "the answer is",
     "outweigh", "outweighs", "is right for", "would be right", "wrong", "would not help", "will not help",
     "would help", "would fix", "will fix", "would not fix", "will not fix", "would not work", "will not work",
-    "would work", "acceptable", "unacceptable"];
+    "would work", "acceptable", "unacceptable", "will fit", "would fit", "fits", "does fit", "will not fit",
+    "would not fit", "does not fit", "enough space", "enough room"];
   var CONTRAST = ["however", "but", "although", "though", "on the other hand", "whereas", "while", "despite",
     "even though", "yet", "nevertheless", "still", "in contrast", "conversely", "alternatively", "downside",
     "drawback", "disadvantage", "on the downside", "the problem", "the risk", "a risk", "outweigh", "outweighs"];
@@ -170,7 +171,23 @@
    "my me can could will would should may might must do does did not no has have had into about also just only " +
    "very more most less such each any some all both other one how why").split(" ").forEach(function (w) { STOP[w] = 1; });
 
-  function reasonIn(s) { return !!(s && any(s.st, REASON)); }
+  /* A reason word only counts when something real follows it: "because it is
+     better" or "so it is easier" gives no reason at all. */
+  var VAGUE = {};
+  ("better best easier easy good nicer nice great bad worse worst simpler simple quicker quick faster fast " +
+   "efficient safer safe useful helpful important really way lot lots much thing things stuff ok okay fine " +
+   "cool smart works work").split(" ").forEach(function (w) { VAGUE[w] = 1; });
+  function reasonIn(s) {
+    if (!s) return false;
+    var w = words(s.text);
+    for (var r = 0; r < REASON.length; r++) {
+      var len = compile(REASON[r]).length, at0 = starts(s.st, [REASON[r]]);
+      for (var k = 0; k < at0.length; k++) {
+        if (w.slice(at0[k] + len).some(function (x) { return !STOP[x] && !VAGUE[x]; })) return true;
+      }
+    }
+    return false;
+  }
 
   /* ============================================================ analysis */
 
@@ -342,10 +359,9 @@
     var crammed = S.some(function (x) {
       var ws = words(x.text).filter(function (y) { return !isNum(y); });
       if (ws.length < 12) return false;
-      var xs = x.st.filter(function (y) { return !isNum(y); });
-      var share = covered(xs, concepts.concat(ch.scene)) / xs.length;
+      var share = covered(x.st, concepts.concat(ch.scene)) / x.st.length;
       var f = ws.filter(function (y) { return STOP[y]; }).length / ws.length;
-      return share >= 0.7 || (share >= 0.55 && f < 0.3);
+      return (share >= 0.7 && ws.length >= 18) || (share >= 0.55 && f < 0.3);
     });
     return fn < 0.2 || listy || crammed || (!S.some(reasonIn) && avg < 7 && distinct >= 4);
   }
