@@ -1420,9 +1420,11 @@ Choose test data of three kinds:
 
 - **Normal**: a typical value that should work, such as 25 for an age
 - **Boundary**: right at the edge of what is allowed, such as 0 and 120
-- **Erroneous**: something that should be rejected, such as "hello" or -5
+- **Erroneous**: something that should be rejected, such as "hello", which is the wrong type, or 200, which is outside the range
 
 Boundary data is the most useful, because that is exactly where mistakes hide.
+
+Some GCSE courses split erroneous data in two. They call 200 invalid data, because it is the right type but outside the range, and keep the word erroneous for the wrong type, such as "hello".
 """),
         Section("Practise it as a game", """
 Play the [Computational Thinking Adventure](/computational-thinking/): forty short game levels on decomposition, abstraction, pattern recognition and algorithms, with flowcharts and pseudocode.
@@ -1489,7 +1491,7 @@ The top level here comes from **applying the techniques to a specific problem**,
           "It lets you follow exactly what happens step by step, which is how logic errors get found."),
         Q("Which is erroneous test data for a field that accepts a whole number between 1 and 10?",
           ["\"seven\"", "5", "1", "10"], 0,
-          "Erroneous data is the wrong type entirely. 5 is normal, and 1 and 10 are boundary values."),
+          "The text \"seven\" is not a whole number, so it should be rejected. 5 is normal, and 1 and 10 are boundary values."),
         Q("How many exits does a decision diamond have?",
           ["Two", "One", "Three", "It depends on the question"], 0,
           "Yes and no, and both must be labelled so the reader knows which is which."),
@@ -1530,8 +1532,8 @@ The top level here comes from **applying the techniques to a specific problem**,
             MP("Explains that normal data checks the program works with a typical value", ["typical", "should be accepted", "works normally", "usual"]),
             MP("Boundary data such as 0 or 100", ["boundary", "0", "100", "edge", "101", "-1"]),
             MP("Explains that boundary data tests the exact edge of the allowed range", ["edge", "exactly", "limit", "off by one", "just outside"]),
-            MP("Erroneous data such as the word hello", ["erroneous", "hello", "letters", "text", "blank", "abc"]),
-            MP("Explains that erroneous data checks the program rejects the wrong type without crashing", ["reject", "wrong type", "crash", "error message", "handled"]),
+            MP("Erroneous data such as the word hello or a mark of 150", ["erroneous", "hello", "letters", "text", "blank", "abc", "150", "-5", "negative", "out of range", "outside the range"]),
+            MP("Explains that erroneous data checks the program rejects bad data without crashing", ["reject", "wrong type", "crash", "error message", "handled"]),
         ], "Normal test data would be a mark of 57. This is a typical value well inside the allowed range, and it tests that the program accepts and processes ordinary input correctly. Boundary test data would be 0 and 100, and also 101, because these sit exactly at the edge of what is allowed. Boundary data is the most valuable kind, since the difference between a condition written as less than 100 and one written as less than or equal to 100 only shows up at exactly that value, and off by one errors are extremely common. Erroneous test data would be entering the word hello. This is the wrong type of data entirely and should never be accepted, so the test checks that the program rejects it with a helpful message rather than crashing when it tries to treat text as a number.",
            command="Give"),
     ],
@@ -3315,7 +3317,7 @@ An app for young children needs large simple controls, few words and instant fee
 
 - **Normal**, a typical value that should be accepted
 - **Boundary**, right at the edge of what is allowed
-- **Erroneous**, the wrong type entirely, which should be rejected politely
+- **Erroneous**, data that should be rejected politely, such as letters where a number belongs or a value outside the range
 
 ### A test plan
 
@@ -3414,7 +3416,7 @@ The top level here is about **evidence and honesty**.
            "The app is deleted"], 0,
           "Real development is iterative, which is why apps receive updates for years after release."),
         Q("What is erroneous test data?",
-          ["Data of the wrong type entirely, which should be rejected",
+          ["Data that should be rejected, such as letters in an age box",
            "Data at the edge of the allowed range",
            "Typical data that should be accepted",
            "Data copied from another app"], 0,

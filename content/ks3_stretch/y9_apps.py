@@ -363,7 +363,7 @@ LESSONS = [
                  "Go back to the requirements and check them one at a time: met, partly met or not met."),
             Pick("Which is erroneous test data for a due date?",
                  "banana", "Tomorrow's date",
-                 "Erroneous data is the wrong type entirely, and the app should reject it politely."),
+                 "Erroneous data should be rejected, and banana is not a date at all. The app should reject it politely."),
             Pick("Users hesitated three times on the settings screen. What does that tell you?",
                  "The screen needs redesigning", "The users need more training",
                  "Wherever users hesitate is a design problem, not a user problem."),
