@@ -391,3 +391,12 @@
   .lup { padding: var(--sp-4); margin-left: -.35rem; margin-right: -.35rem; }
   .lup-head .lu-card-art { width: 48px; height: 48px; }
 }
+
+/* ------------------------------------------- the sheet a screenshot shows */
+.lu-snap { position: absolute; left: -100000px; top: 0; background: #fff; color: var(--lu-ink); border-radius: var(--r-l); overflow: hidden; }
+.lu-snap .lu-head { border-radius: 0; }
+.lu-snap-body { display: grid; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+.lu-snap-answer { padding: .8rem 1rem; border-radius: var(--r-m); background: #FFFEFA; border: 2px solid #C9BEA3; }
+.lu-snap-label { margin: 0 0 .3rem; font-weight: 800; color: var(--deep); }
+.lu-snap-text { margin: 0; white-space: pre-wrap; line-height: 1.6; overflow-wrap: anywhere; }
+.lu-snap-done .lu-sub { margin-top: 0; }

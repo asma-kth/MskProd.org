@@ -370,6 +370,21 @@ https://mskprod.org (CORS, with `Content-Type` allowed); and keep nothing longer
 Before switching it on, update the privacy policy, because student writing would then leave the
 browser, and check it against the school's data protection arrangements.
 
+## Screenshot buttons
+
+Every stretch task result (KS3, KS4 and KS5), the Level Up feedback and every marked exam style
+answer has a Screenshot button, so a student can paste their work into a class notebook.
+`static/js/snap.js` copies the result with the styles the browser has worked out for it, folds in
+the site's fonts and any pictures, draws it as an SVG onto a canvas and puts the PNG on the clipboard.
+Where a browser will not let a page copy pictures it saves the PNG instead, and if a browser cannot
+draw it at all the student is told to use their device's screenshot keys. Nothing leaves the browser.
+
+A button with `data-snap` takes a picture of its closest `data-snap-target`; anything marked
+`data-snap-skip` (the buttons, for example) is left out, and `data-snap-text` replaces a number that
+is still counting up. Level Up builds its own picture of the mission, the latest answer and its
+feedback (`snapSheet` in `static/js/levelup.js`). Pages with a marked answer load the script
+automatically; stretch pages load it with their other scripts.
+
 ## Adding a topic
 
 Every topic is a `Topic` object. Add one to the relevant list in `content/`, then

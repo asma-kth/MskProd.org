@@ -1708,3 +1708,9 @@ h1, h2, h3, h4, h5 { overflow-wrap: break-word; }
 .footer-report a { text-decoration: underline; }
 .xq-report { margin: .9rem 0 0; font-size: .85rem; }
 .xq-report a { color: var(--ink-3); }
+
+/* Screenshot buttons (static/js/snap.js): the message after one */
+.snap-msg { display: block; flex-basis: 100%; margin: .45rem 0 0; font-size: .9rem; font-weight: 600; }
+.snap-btn[aria-busy="true"] { cursor: progress; opacity: .75; }
+.examq-snap { margin-top: .6rem; }
+@media print { .snap-btn, .snap-msg, .examq-snap { display: none !important; } }

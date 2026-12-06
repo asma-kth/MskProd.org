@@ -354,6 +354,8 @@ Pixel, the robot cat, runs entirely in your browser. The facts, tips and message
 
 The writing feedback in Level Up Your Answer works the same way: Pixel compares your answer with criteria written by a teacher, inside your own browser. Your writing is not sent anywhere and nobody else can see it unless you choose to download a report and share it.
 
+The Screenshot buttons on results and marked answers make the picture inside your browser too. It goes onto your clipboard, or into your downloads, ready for you to paste or add to your class notebook; it is not sent anywhere.
+
 ## Third party services
 
 The site's typefaces are served from mskprod.org itself. They used to come from Google Fonts, which meant your browser made a request to Google's servers for every page; that request no longer happens.

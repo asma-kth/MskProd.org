@@ -235,6 +235,17 @@
     var best = { status: "N", i: -1, why: "" }, cross = -1;
     var two = !!(c.look2 && c.look2.length && (c.kind === "point" || c.kind === "explain"));
     function take(status, i, why) { if (RANK[status] > RANK[best.status]) best = { status: status, i: i, why: why || "" }; }
+    // the best evidence is one sentence that holds both parts of a two part
+    // criterion, or a judgement that also weighs the other side: quote that
+    // one before any sentence that only makes it with its neighbour's help
+    for (var q = 0; q < S.length && (two || (c.kind === "judge" && c.look2 && c.look2.length)); q++) {
+      var s0 = S[q], n0 = S[q + 1];
+      var reason0 = (reasonIn(s0) && s0.n >= MIN) || (n0 && reasonIn(n0) && n0.n >= 4);
+      if (two && any(s0.st, c.look) && any(s0.st, c.look2) &&
+          (c.kind === "point" ? s0.n >= 3 : s0.n >= MIN && reason0)) return { status: "D", i: q, why: "" };
+      if (c.kind === "judge" && any(s0.st, JUDGE) && any(s0.st, c.look) && reason0 &&
+          (any(s0.st, c.look2) || (n0 && any(n0.st, c.look2)))) return { status: "D", i: q, why: "" };
+    }
     for (var i = 0; i < S.length && best.status !== "D"; i++) {
       var s = S[i], nx = S[i + 1];
       var hit = any(s.st, c.look);
@@ -1341,11 +1352,65 @@
       var box = el("div", { class: "lu-teacher" });
       box.appendChild(el("p", {}, [el("b", { text: "Not sure the feedback is right? " }),
         "Ask your teacher to look at your work. Download the report and send or show it to them."]));
-      box.appendChild(el("div", { class: "lu-row" }, [btn("Download a report for my teacher", "report", "lu-quiet"),
+      var snap = window.MskSnap ? el("button", { type: "button", class: "lu-btn lu-quiet snap-btn", "data-snap": "",
+        "data-snap-own": "", "data-lu-act": "snap" }, [camera(), " Screenshot"]) : null;
+      box.appendChild(el("div", { class: "lu-row" }, [snap, btn("Download a report for my teacher", "report", "lu-quiet"),
         btn("Copy the report", "copy", "lu-quiet")]));
       if (M.review) box.appendChild(el("p", { class: "lu-help-txt", text: "You asked for a teacher review on " + day(M.review) + "." }));
       return box;
     }
+    function camera() {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "icon");
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#i-camera");
+      svg.appendChild(use);
+      return svg;
+    }
+
+    /* What a screenshot shows: the mission, the question and criteria, the
+       student's latest answer and the feedback on it. Built out of sight,
+       copied by static/js/snap.js, then taken away again. */
+    function snapSheet() {
+      var last = M.rounds[M.rounds.length - 1];
+      var sheet = el("div", { class: "lu-snap", "aria-hidden": "true", inert: "" });
+      sheet.style.width = Math.min(960, Math.max(320, root.getBoundingClientRect().width)) + "px";
+      function copyOf(node) {
+        if (!node) return null;
+        var c = node.cloneNode(true);
+        c.removeAttribute("id");
+        Array.prototype.forEach.call(c.querySelectorAll("[id]"), function (n) {
+          if (n.namespaceURI !== "http://www.w3.org/2000/svg") n.removeAttribute("id");
+        });
+        return c;
+      }
+      var head = copyOf(root.querySelector(".lu-head"));
+      if (head) {
+        var bubble = head.querySelector(".lu-bubble");
+        if (bubble) bubble.remove();
+        sheet.appendChild(head);
+      }
+      var body = el("div", { class: "lu-snap-body" });
+      body.appendChild(copyOf(root.querySelector(".lu-mission")));
+      body.appendChild(el("div", { class: "lu-snap-answer" }, [
+        el("p", { class: "lu-snap-label", text: M.rounds.length > 1 ? "My improved answer" : "My answer" }),
+        el("p", { class: "lu-snap-text", text: last.text })]));
+      var cards = out.querySelectorAll(".lu-fb");
+      if (cards.length) body.appendChild(copyOf(cards[cards.length - 1]));
+      if (M.stage === "done") {
+        var done = el("div", { class: "lu-done lu-snap-done" });
+        var h = out.querySelector("#lu-done-h"), earned = out.querySelector(".lu-earned");
+        if (h) done.appendChild(copyOf(h));
+        if (earned) done.appendChild(copyOf(earned));
+        body.appendChild(done);
+      }
+      sheet.appendChild(body);
+      root.appendChild(sheet);
+      return sheet;
+    }
+
     function download(name, type, content) {
       try {
         var blob = new Blob([content], { type: type });
@@ -1452,6 +1517,13 @@
         return;
       }
       if (what === "evidence") return checkEvidence();
+      if (what === "snap") {
+        if (!window.MskSnap || !M.rounds.length) return;
+        var sheet = snapSheet();
+        window.MskSnap.run(t, sheet, { caption: "Level Up Your Answer: " + CH.m, name: "level-up-screenshot.png" })
+          .then(function () { sheet.remove(); }, function () { sheet.remove(); });
+        return;
+      }
       if (what === "bossev") return checkBossEvidence();
       if (what === "export") return exportAll();
       if (what === "import") { var f = root.querySelector("#lu-import"); if (f) f.click(); return; }

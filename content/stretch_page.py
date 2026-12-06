@@ -1119,7 +1119,7 @@ def _lesson_page(r, nxt, prev):
     return layout(title=title, description=r["desc"], path=r["url"], body=body, active=r["active"],
                   extra_head='<link rel="stylesheet" href="/assets/css/stretch.css">' +
                   ('<link rel="stylesheet" href="/assets/css/levelup.css">' if ch else ""),
-                  scripts=["/assets/js/quiz.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
+                  scripts=["/assets/js/quiz.js", "/assets/js/snap.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
                   (["/assets/js/neonroll.js"] if _has_roll(r) else []) +
                   (["/assets/js/carrace.js"] if _has_race(r) else []) + ["/assets/js/stretch.js"] +
                   (["/assets/js/levelup.js"] if ch else []),

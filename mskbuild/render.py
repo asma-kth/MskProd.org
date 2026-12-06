@@ -151,6 +151,11 @@ def layout(*, title: str, description: str, path: str, body: str,
     if 'diagram-steps' in body:
         scripts.append("/assets/js/diagrams.js")
 
+    # A Screenshot button on a marked answer: one small script, only on
+    # pages that have one (stretch pages add it themselves).
+    if 'data-snap' in body and "/assets/js/snap.js" not in scripts:
+        scripts.append("/assets/js/snap.js")
+
     # Runnable Python. The marker goes on <main>, and pyrun.js finds the Python
     # code blocks inside it. Pyodide itself is fetched only when a Run button is
     # pressed, so a page that is merely read costs nothing extra.
@@ -637,7 +642,7 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
   <div class="examq-head"><span class="n">%s</span><span class="stem">%s</span><span class="marks">%d %s</span></div>
   %s%s
   %s
-  <div class="examq-tools">
+  <div class="examq-tools" data-snap-skip>
     <button class="btn btn-primary btn-sm" type="button" data-mark>%s Mark my answer</button>
     <button class="btn btn-ghost btn-sm" type="button" data-exam-reset>Clear</button>
   </div>
@@ -648,8 +653,9 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
       <ul>%s</ul>
       %s
       %s
-      <p class="xq-report"><a href="/contact/?type=answer&amp;q=%s" data-report>Report a mistake</a></p>
+      <p class="xq-report" data-snap-skip><a href="/contact/?type=answer&amp;q=%s" data-report>Report a mistake</a></p>
     </div>
+    <div class="examq-snap" data-snap-skip><button class="btn btn-ghost btn-sm snap-btn" type="button" data-snap data-snap-target=".examq">%s Screenshot</button></div>
   </div>
 </div>""" % (esc(kind), q.marks, esc(qid), esc(label), _stem_html(q.stem), q.marks,
              "mark" if q.marks == 1 else "marks", cmdbadge, fig, area, ico("i-check"),
@@ -657,7 +663,7 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
              ('<div class="model-answer"><b>%s</b>%s</div>' % ("Model answer" if kind != "code" else
                                                                "An answer that scores full marks" if q.code.lang == "sql" else
                                                                "A program that scores full marks", model)) if model else "",
-             self_mark, quote(label, safe=""))
+             self_mark, quote(label, safe=""), ico("i-camera"))
 
 
 def render_exam(topic_slug: str, questions: List[EQ], title: str = "Exam-style questions",

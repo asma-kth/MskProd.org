@@ -1290,7 +1290,7 @@
     s.appendChild(el("div", { class: "st-res-top" }, [cat, el("p", { class: "st-res-title", text: title })]));
     s.appendChild(el("h2", { tabindex: "-1", text: D.lesson }));
     s.appendChild(el("div", { class: "st-res-stars", role: "img", "aria-label": stars + " of 3 diamonds", html: bigGem(stars >= 1) + bigGem(stars >= 2) + bigGem(stars >= 3) }));
-    var totalN = el("span", { text: "0" });
+    var totalN = el("span", { text: "0", "data-snap-text": fmt(total) });
     s.appendChild(el("div", { class: "st-res-total" }, [totalN, el("small", { text: "points" })]));
     if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New personal best!" }));
 
@@ -1332,12 +1332,15 @@
     return i > -1 && i < mine.length - 1 ? mine[i + 1] : null;
   }
   function resultButtons(task) {
-    var go = el("div", { class: "st-res-go" });
+    var go = el("div", { class: "st-res-go", "data-snap-skip": true });
     go.appendChild(el("button", { class: "st-go", type: "button", html: ico("i-repeat") + " Play again", onclick: function () { leave(false); begin(task); } }));
     var nt = nextTask(task);
     if (nt) go.appendChild(el("button", { class: "st-ghost", type: "button", html: "Next task: " + TASK_NAMES[nt] + " " + ico("i-arrow-right"), onclick: function () { leave(false); begin(nt); } }));
     else if (D.next) go.appendChild(el("a", { class: "st-ghost", href: D.next.u, html: "Next lesson: " + escHtml(D.next.t) + " " + ico("i-arrow-right") }));
     go.appendChild(el("a", { class: "st-ghost", href: D.back, html: ico("i-book") + " Back to the lesson" }));
+    // a picture of the result for a class notebook (static/js/snap.js)
+    go.appendChild(el("button", { class: "st-ghost snap-btn", type: "button", "data-snap": true, "data-snap-target": ".st-results",
+      "data-snap-caption": TASK_NAMES[task] + ": " + D.lesson, html: ico("i-camera") + " Screenshot" }));
     go.appendChild(el("button", { class: "st-ghost", type: "button", html: ico("i-paper") + " Print my result", onclick: function () { printAs("result"); } }));
     go.appendChild(el("button", { class: "st-ghost", type: "button", html: ico("i-cross") + " Close", onclick: function () { leave(false); } }));
     return go;
@@ -1376,7 +1379,7 @@
     s.appendChild(el("div", { class: "st-res-top" }, [cat, el("p", { class: "st-res-title", text: o.title })]));
     s.appendChild(el("h2", { tabindex: "-1", text: D.lesson }));
     s.appendChild(el("div", { class: "st-res-stars", role: "img", "aria-label": o.stars + " of 3 diamonds", html: bigGem(o.stars >= 1) + bigGem(o.stars >= 2) + bigGem(o.stars >= 3) }));
-    var totalN = el("span", { text: "0" });
+    var totalN = el("span", { text: "0", "data-snap-text": fmt(o.pts) });
     s.appendChild(el("div", { class: "st-res-total" }, [totalN, el("small", { text: "points" })]));
     if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New personal best!" }));
 
