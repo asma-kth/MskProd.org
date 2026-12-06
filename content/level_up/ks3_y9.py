@@ -68,11 +68,11 @@ C("digital-literacy-and-the-law/1",
   starters=["Logging into the rival's account breaks ... because ...", "Using the song and the clips breaks ... "
             "because ...", "Instead, Jay could ..."],
   model="Logging into the rival club's account with a guessed password breaks the Computer Misuse Act, because it is "
-        "unauthorised access to computer material, even if Jay only looks and changes nothing. Using the chart song "
-        "and the film clips in a public video breaks the Copyright, Designs and Patents Act, because they are other "
-        "people's work and he does not have permission from the owners. Instead, Jay could study the rival's public "
-        "matches to learn their tactics, and use royalty free or Creative Commons music, crediting the creator as "
-        "the licence asks.",
+        "unauthorised access to computer material. This is true even if Jay only looks and changes nothing. Using the "
+        "chart song and the film clips in a public video breaks the Copyright, Designs and Patents Act, because they "
+        "are other people's work. Jay does not have permission from the owners. Instead, he could study the rival "
+        "team's public matches to learn their tactics. He could also use royalty free or Creative Commons music, "
+        "crediting the creator as the licence asks.",
   features=["It names the correct law for each plan.",
             "It explains why each plan is illegal, using because.",
             "It gives Jay legal alternatives for both aims."],
@@ -139,14 +139,13 @@ C("digital-literacy-and-the-law/2",
          "End with your judgement. Is there a middle way, such as changing her settings?"],
   starters=["The free version is good because ..., however ...", "The company makes money because ...",
             "Overall, Maya should ... because ..."],
-  model="The free version is attractive because it costs Maya no money and her friends already use it, however it "
-        "tracks her across websites and knows her location at all times. The company can afford to give it away "
-        "because advertisers pay more for targeted adverts when they know a person's interests, so Maya pays with "
-        "her data and attention instead of money. Overall, Maya should choose the paid version if she can afford "
-        "it, because £2 a month protects her privacy, and if she cannot, she should only use the free version after "
-        "turning off location access.",
-  features=["It weighs the benefit against the cost in one sentence.",
-            "It explains how the free app makes money.",
+  model="The free version is attractive because it costs Maya no money, and her friends already use it. However, it "
+        "tracks her across websites and knows her location at all times. The company can give it away because "
+        "advertisers pay more for targeted adverts when they know a person's interests. So Maya pays with her data "
+        "and attention instead of money. Overall, Maya should choose the paid version if she can afford it, because "
+        "£2 a month protects her privacy. If she cannot, she should only use the free version after turning off "
+        "location access.",
+  features=["It weighs the benefit against the cost, using however.", "It explains how the free app makes money.",
             "It ends with a judgement that has a reason and a fallback."],
   followup="Maya's school wants every pupil to log into the app with their school account. What should the school "
            "check about how the company stores and uses pupils' data, and which law applies?",
@@ -220,12 +219,12 @@ C("digital-literacy-and-the-law/3",
          "Finish with a judgement. Could the plan be changed to keep the benefit and cut the damage?"],
   starters=["The plan would help ... because ...", "However, replacing tablets every two years ...",
             "Overall, the school should ... because ..."],
-  model="The plan would help pupils from low income families who have no device at home, because they could do "
-        "schoolwork online like everyone else, which narrows the digital divide. However, replacing every tablet "
-        "every two years damages the environment, because making them uses rare earth metals that are mined, and "
-        "the old ones become electronic waste containing toxic materials such as lead and mercury. Overall, the "
-        "school should keep the plan for pupils who need a device, but replace each tablet only when it breaks and "
-        "recycle it properly, because this keeps the benefit while cutting the waste.",
+  model="The plan would help pupils from low income families who have no device at home. They could do schoolwork "
+        "online like everyone else, which narrows the digital divide. However, replacing every tablet every two years "
+        "damages the environment. Making tablets uses rare earth metals that are mined, and the old ones become "
+        "electronic waste containing toxic materials such as lead and mercury. Overall, the school should keep the "
+        "plan for pupils who need a device, because they gain the most from it. However, each tablet should be "
+        "replaced only when it breaks and then recycled properly, so the waste is cut.",
   features=["It names the group who benefits.",
             "It weighs the environmental cost with specific facts.",
             "It ends with a judgement that keeps the benefit and reduces the harm."],
@@ -290,13 +289,13 @@ C("digital-literacy-and-the-law/3",
              "Weigh the owner's reasons against the risks before you decide."],
       starters=["A face scan is personal data, so ...", "One ethical concern is ... because ...",
                 "Overall, the gym should ... because ..., although ..."],
-      model="A face scan is personal data, so the Data Protection Act means the gym must keep it secure and use it "
-            "only for letting members in, because the law says data must be collected for a specified purpose and "
-            "not kept longer than necessary. One ethical concern is that members would be tracked on every visit, "
-            "and if the scans were stolen they could not simply change their face like a password. Overall, the gym "
-            "should not make facial recognition compulsory, because the privacy risk outweighs the benefit, "
-            "although faster entry is useful, so it could be offered as an option with cards kept for members who "
-            "refuse.",
+      model="A face scan is personal data, so the Data Protection Act means the gym must keep it secure. It must also "
+            "use the scans only for letting members in. This is because the law says data must be collected for a "
+            "specified purpose and not kept longer than necessary. One ethical concern is that members would be "
+            "tracked on every visit, because the system records each one. If the scans were stolen, members could not "
+            "simply change their face like a password. Overall, the gym should not make facial recognition "
+            "compulsory, because the privacy risk outweighs the benefit. Faster entry is useful, so it could be "
+            "offered as an option, with cards kept for members who refuse.",
       features=["It names the law and what it requires.",
                 "It explains an ethical concern that is specific to faces.",
                 "It weighs the owner's reason before deciding."],
@@ -363,10 +362,10 @@ C("data-representation/1",
          "Which is easier to read out over the phone without a mistake: 11010110 or D6?",
          "Does showing D6 on a screen change what the computer stores?"],
   starters=["Hex is ..., whereas binary ...", "Hex is easier for the technician because ...", "D6 and 11010110 ..."],
-  model="Hex is much shorter than binary, because one hex digit replaces four bits, so 11010110 splits into 1101 and "
+  model="Hex is much shorter than binary, because one hex digit replaces four bits. So 11010110 splits into 1101 and "
         "0110, which are 13 and 6, giving D6. This makes hex easier for the technician to read and copy without "
-        "mistakes, so it is used for things like device addresses. D6 does not change the value, because both are "
-        "214 and the computer still stores 11010110 in binary; hex is only a way of showing it to people.",
+        "mistakes. D6 does not change the value, because both are 214. The computer still stores 11010110 in binary, "
+        "and hex is only a way of showing it to people.",
   features=["It compares the two in one sentence.",
             "It shows the conversion as evidence.",
             "It answers the apprentice's worry about the value."],
@@ -494,11 +493,11 @@ C("data-representation/3",
          "Every choice has a cost. What does Unicode take more of?"],
   starters=["ASCII uses ..., whereas Unicode ...", "The noticeboard needs ..., so ...",
             "I recommend ... because ..., although ..."],
-  model="ASCII uses 7 bits per character, giving only 128 characters, whereas Unicode uses 16 bits or more and covers "
-        "over a million characters from every major writing system. ASCII is enough for English, but it cannot store "
-        "the Arabic, Polish and Chinese letters in pupils' names, or the emoji in their posts. I recommend Unicode, "
-        "because the noticeboard must show every pupil's name correctly, although each character takes more bits, so "
-        "the files will be bigger. That cost is small for short posts, so it is worth it.",
+  model="ASCII uses 7 bits per character, giving only 128 characters, whereas Unicode uses 16 bits or more and has "
+        "room for over a million characters. Unicode covers every major writing system and emoji. ASCII is enough for "
+        "English, but it cannot store the Arabic, Polish and Chinese letters in pupils' names, or the emoji in their "
+        "posts. I recommend Unicode, because the noticeboard must show every pupil's name correctly. Each character "
+        "takes more bits, so the files will be bigger, but that cost is small for short posts, so it is worth it.",
   features=["It compares the two sets with numbers.",
             "It names the exact characters ASCII would lose.",
             "It weighs the file size cost before deciding."],
@@ -541,8 +540,9 @@ C("data-representation/3",
              "24 x 1000 x 800 = 19,200,000 bits, which is 2,400,000 bytes or 2.4 MB.",
              "Fewer pixels, or fewer bits per pixel, means fewer numbers to send.",
              "Lowering either reduces quality: less detail, or fewer colours."],
-      alternatives=["Compressing the photos before sending them is also a valid way to send them faster.",
-                    "Sending fewer photos, such as only when the camera detects movement, also helps."],
+      alternatives=["Sending fewer photos, such as only when the camera detects movement, also helps.",
+                    "Sending black and white photos, which need fewer bits per pixel, is also valid if the loss of "
+                    "colour is weighed."],
       misconceptions=[
           M("A higher colour depth gives a photo more pixels",
             [["colour depth", "color depth", "bits per pixel"], ["more pixels", "bigger on the screen",
@@ -626,10 +626,10 @@ C("python-programming/1",
   starters=["A subroutine would ... so ...", "Local variables are safer because ...",
             "In Dan's program, this means ..."],
   model="Dan should put the eight answer checking lines in a subroutine, so they are written once and called five "
-        "times. In Dan's quiz, this means a fix to the checking code only needs to be made in one place, and the main "
-        "program becomes short and readable. Local variables are safer than global ones, because a local variable "
-        "only exists inside its subroutine, so no other part of the program can change it by accident, which would "
-        "have stopped the score bug.",
+        "times. In Dan's quiz, a fix to the checking code then only needs to be made in one place. The main program "
+        "also becomes short and readable. Local variables are safer than global ones, because a local variable only "
+        "exists inside its subroutine. No other part of the program can change it by accident, so the score bug would "
+        "not have happened.",
   features=["It says exactly what goes in the subroutine.",
             "It explains why local is safer, not just that it is.",
             "It links each idea back to Dan's program."],
@@ -690,10 +690,10 @@ C("python-programming/2",
          "Which is easier to read, and to get right, for the volunteers?"],
   starters=["In a list, ..., whereas in a dictionary ...", "At the shelter, volunteers ...",
             "The shelter should use ... because ..."],
-  model='In a list, each value is found by its index, so the bay is animal[3], whereas in a dictionary each value has '
-        'a named key, so the bay is animal["bay"]. At the shelter, volunteers print the age by mistake because '
-        'nothing in animal[2] says it means age, so they have to remember which index is which. The shelter should '
-        'use a dictionary for each animal, because the keys make the code readable and much harder to get wrong.',
+  model="In a list, each value is found by its index, so the bay is animal[3], whereas in a dictionary each value has "
+        "a named key, so the bay is animal[\"bay\"]. At the shelter, volunteers print the age by mistake because "
+        "nothing in animal[2] says it means age. They have to remember which index is which. The shelter should use a "
+        "dictionary for each animal, because the keys make the code readable and much harder to get wrong.",
   features=["It compares the two with real code.",
             "It explains the volunteers' mistake.",
             "It recommends one with a clear reason."],
@@ -757,11 +757,11 @@ C("python-programming/3",
          "What error does Python raise when a file is missing, and how can a program catch it?"],
   starters=['Opening the file with "w" ... because ...', "To keep the older scores, Mia should ...",
             "To stop the crash, ..."],
-  model='The older scores disappear because Mia opens scores.txt in write mode, "w", which erases everything already '
-        'in the file before writing the new score. To keep them, she should open the file in append mode, "a", which '
-        'adds the new score to the end without deleting anything. The program crashed because reading a file that '
-        'does not exist raises a FileNotFoundError, so she should wrap the reading code in try and except, which '
-        'catches the error and starts with an empty set of scores instead.',
+  model="The older scores disappear because Mia opens scores.txt in write mode, \"w\". This erases everything already "
+        "in the file before the new score is written. To keep them, she should open the file in append mode, \"a\", "
+        "which adds the new score to the end without deleting anything. The program crashed because reading a file "
+        "that does not exist raises a FileNotFoundError. She should wrap the reading code in try and except, so the "
+        "error is caught and the program starts with an empty set of scores.",
   features=["It explains the cause before the fix.",
             "It names the exact mode and the exact error.",
             "It fixes both problems, not just one."],
@@ -819,13 +819,13 @@ C("python-programming/3",
              "Where does data go so it survives a restart?"],
       starters=["Each loan should be stored as ... because ...", "The loans must be saved to a file because ...",
                 "This design is better than ... because ..."],
-      model="Each loan should be stored as a dictionary with keys for the name, title and due date, kept in a list of "
-            "loans, because the keys make the code readable and the list can grow to any number of loans. The "
-            "program must save the loans to a text file, because variables are lost when the program stops, and it "
-            "should load them at the start using try and except in case the file is missing. This design is better "
-            "than the helper's separate variables in one long block, because loan1, loan2 and loan3 only allow "
-            "three loans, while subroutines such as add_loan and save_loans keep each job separate and easy to "
-            "test.",
+      model="Each loan should be stored as a dictionary with keys for the name, title and due date. The loans should "
+            "be kept in a list, because the keys make the code readable and the list can grow to any number of loans. "
+            "The program must save the loans to a text file, because variables are lost when the program stops. It "
+            "should load them at the start, using try and except in case the file is missing. This design, with a "
+            "list of dictionaries saved to a file, is better than the helper's version, because loan1, loan2 and "
+            "loan3 only allow three loans. Subroutines such as add_loan and save_loans would also keep each job "
+            "separate and easy to test.",
       features=["It chooses a structure and says why.",
                 "It explains why a file is needed, and handles a missing file.",
                 "It justifies the design against the helper's version."],
@@ -873,7 +873,7 @@ C("app-development/1",
          "A wireframe plans each screen cheaply, and a navigation diagram shows how the screens connect.",
          "Changing a sketch takes seconds, while changing finished code takes hours."],
   alternatives=["Mentioning analysis questions, such as what Year 7 pupils actually need, is a good part of the plan.",
-                "Saying they could build a quick prototype after the wireframes is also reasonable."],
+                "Saying they should also plan how they will test each requirement is also reasonable."],
   misconceptions=[
       M("Planning wastes time that should be spent coding",
         [["planning", "plan", "design", "wireframe", "wireframes"], ["waste of time", "wastes time", "waste time",
@@ -894,12 +894,13 @@ C("app-development/1",
          "End with a decision. What would go wrong if they started today?"],
   starters=["Make it good is not a requirement because ...", "A wireframe would help because ...",
             "The team should ... because ..., whereas starting to code today ..."],
-  model="Make it good is not a requirement, because nobody can test it, so the team would never know when they had "
-        "met it; a testable requirement would be: a user can add a homework task with a subject and a due date in two "
-        "taps. Before coding, they should draw wireframes of each screen without colours or fonts, and a navigation "
-        "diagram, so they can agree the layout and flow while changes still take seconds. The team should plan first, "
-        "because starting to code today with no requirements means they will build the wrong things and have to "
-        "rewrite code later, which costs far more time than an afternoon of planning.",
+  model="Make it good is not a requirement, because nobody can test it. The team would never know when they had met "
+        "it. A testable requirement would be: a user can add a homework task with a subject and a due date in two "
+        "taps. Before coding, they should draw wireframes of each screen, without colours or fonts. A navigation "
+        "diagram would show how the screens connect, so they can agree the layout and flow while changes still take "
+        "seconds. The team should plan first, because starting to code today with no requirements means they will "
+        "build the wrong things. They would have to rewrite code later, which costs far more time than an afternoon "
+        "of planning.",
   features=["It shows why the note fails, then fixes it.",
             "It explains what the wireframe saves.",
             "It weighs planning against coding today before deciding."],
@@ -966,12 +967,12 @@ C("app-development/2",
          "Which problem would stop a child the most? Fix that first."],
   starters=["The bright pictures and sounds ..., however ...", "For six year olds, ... because ...",
             "Overall, the first change should be ... because ..."],
-  model="The bright pictures and the instant sound after a correct answer suit six year olds, however the tiny "
+  model="The bright pictures and the instant sound after a correct answer suit six year olds. However, the tiny "
         "buttons, the red only feedback and the twelve text options are serious weaknesses. Six year olds have small "
-        "fingers and are still learning to read, so they will miss tiny buttons and cannot read twelve text options, "
-        "and a colour blind child cannot tell when the word turns red. Overall, the design is only partly suitable, "
-        "and the first change should be much bigger buttons, because a child who cannot tap the right button cannot "
-        "use any other part of the app.",
+        "fingers and are still learning to read, so they will miss tiny buttons and cannot read twelve text options. "
+        "A colour blind child cannot tell when the word turns red. Overall, the design is only partly suitable. The "
+        "first change should be much bigger buttons, because a child who cannot tap the right button cannot use any "
+        "other part of the app.",
   features=["It gives strengths before weaknesses.",
             "It explains each weakness through the children's needs.",
             "It picks one change first and justifies the priority."],
@@ -1035,11 +1036,11 @@ C("app-development/3",
          "Why is the person who built an app the worst person to judge it?"],
   starters=["Testing only 12, 13 and 14 is weak because ...", "He should also test ...",
             "To evaluate fairly, Leo should ... because ..."],
-  model="Testing only 12, 13 and 14 is weak because they are all normal data that Leo already knew would be accepted, "
-        "so the tests cannot find any bugs. He should add boundary tests, where 11 and 16 should be accepted and 10 "
-        "and 17 rejected, and erroneous tests such as abc or an empty box, which should be rejected with a polite "
-        "message. To evaluate fairly, he should watch someone else use the app and check each original requirement, "
-        "because he built it and already knows where everything is.",
+  model="Testing only 12, 13 and 14 is weak, because they are all normal data that Leo already knew would be "
+        "accepted. So the tests cannot find any bugs. He should add boundary tests, where 11 and 16 should be "
+        "accepted and 10 and 17 rejected. He should also add erroneous tests, such as abc or an empty box, which "
+        "should be rejected with a polite message. To evaluate fairly, he should watch someone else use the app and "
+        "check each original requirement. This matters because he built it and already knows where everything is.",
   features=["It explains why the old tests prove little.",
             "It gives exact test data with expected results.",
             "It explains why someone else must evaluate the app."],
@@ -1096,11 +1097,11 @@ C("app-development/3",
       starters=["For ..., the company should ... because ...", "This follows the principle of ...",
                 "I recommend testing it by ... because ..."],
       model="For older passengers, the company should use larger text with strong contrast instead of small grey "
-            "text, and for tourists it should add a language button with clear icons. Removing the 90 second limit "
-            "and adding a back button follows the principle of forgiveness, because passengers who make a mistake or "
-            "need more time can recover instead of starting again. I recommend testing it by watching real "
-            "passengers, including a wheelchair user, buy tickets at the station without help, because wherever "
-            "they hesitate shows a design problem.",
+            "text. For tourists, it should add a language button with clear icons. Removing the 90 second limit and "
+            "adding a back button follows the principle of forgiveness. So passengers who make a mistake or need more "
+            "time can recover instead of starting again. I recommend testing it by watching real passengers, "
+            "including a wheelchair user, buy tickets at the station without help. This is because wherever they "
+            "hesitate shows a design problem.",
       features=["Each change is linked to a group of passengers.",
                 "It names the principle behind a change.",
                 "It recommends testing with real users, and says why."],
@@ -1168,12 +1169,12 @@ C("artificial-intelligence/1",
          "Does the system know what glass is? What has it really found?"],
   starters=["The engineers would show the system ...", "They would test it on ... because ...",
             "It could be confidently wrong because ..."],
-  model="The engineers would show the system thousands of photos of items, each labelled plastic, paper or glass, and "
-        "it adjusts its internal values so it gets more labels right, finding patterns itself. They would then test "
-        "it on photos it has never seen, because that checks it has learned something general instead of memorising "
-        "its training data. It could still be confidently wrong, because it has no idea what glass actually is; it has "
-        "only found patterns that correlate with each label, so an unusual item such as a clear plastic bottle could "
-        "be labelled glass.",
+  model="The engineers would show the system thousands of photos of items, each labelled plastic, paper or glass. The "
+        "system adjusts its internal values to get more labels right, so it finds the patterns itself. They would "
+        "then test it on photos it has never seen, because that checks it has learned something general instead of "
+        "memorising its training data. It could still be confidently wrong, because it has no idea what glass "
+        "actually is. It has only found patterns that go with each label, so an unusual item, such as a clear plastic "
+        "bottle, could be labelled glass.",
   features=["It explains the training step by step.",
             "It explains why testing uses unseen photos.",
             "It explains the confident mistake with an example."],
@@ -1239,12 +1240,12 @@ C("artificial-intelligence/2",
          "Finish with a judgement. Could people check the system's choices?"],
   starters=["The plan would ..., however ...", "The system would be biased because ...",
             "Overall, the company should ... because ..."],
-  model="The plan would save time, because the system could sort 5,000 applications far faster than people, however "
-        "it is likely to be biased against women. This is because it learns the patterns in twenty years of past "
-        "decisions, so if the company rarely hired women as engineers, the system will reproduce that "
-        "discrimination, and its output will look neutral and mathematical. Overall, the company should not let the "
-        "system decide alone, because unfair rejections would be hard to spot, so humans should check its shortlists "
-        "and the company should test it for bias before using it.",
+  model="The plan would save time, because the system could sort 5,000 applications far faster than people, but it is "
+        "likely to be biased against women. It learns the patterns in twenty years of past decisions, so if the "
+        "company rarely hired women as engineers, the system will repeat that discrimination. Its output would also "
+        "look neutral and mathematical, which hides the bias. Overall, the company should not let the system decide "
+        "alone, because unfair rejections would be hard to spot. Humans should check its shortlists, and the company "
+        "should test it for bias before using it.",
   features=["It weighs the time saved against the bias.",
             "It explains exactly where the bias comes from.",
             "It ends with a judgement and a safeguard."],
@@ -1313,12 +1314,12 @@ C("artificial-intelligence/3",
          "What would need to be true for this plan to be acceptable?"],
   starters=["The plan benefits ..., however ...", "The till workers may struggle because ...",
             "Overall, the plan would be acceptable if ... because ..."],
-  model="The plan benefits the company, which saves money, and shoppers may get lower prices, however the till "
-        "workers bear the cost because many will lose their jobs, and every shopper is tracked by cameras. New jobs "
-        "maintaining the machines will be created, but they need different skills and may be in different places, "
-        "so older workers who have spent years on the tills may not get them. Overall, the plan would only be "
-        "acceptable if the supermarket retrained staff or moved them to new roles and kept some staffed tills, "
-        "because then the people who bear the cost would share in the benefit.",
+  model="The plan benefits the company and may give shoppers lower prices, but the till workers bear the cost, "
+        "because many will lose their jobs. Every shopper would also be tracked by cameras. New jobs maintaining the "
+        "machines will be created, but they need different skills and may be in different places. So older workers "
+        "who have spent years on the tills may not get them. Overall, the plan would only be acceptable if the "
+        "supermarket retrained staff or moved them to new roles, and kept some staffed tills. This is because the "
+        "people who bear the cost would then share in the benefit.",
   features=["It names who benefits and who pays the cost.",
             "It explains why new jobs may not help these workers.",
             "It ends with what would make the plan acceptable."],
@@ -1373,12 +1374,13 @@ C("artificial-intelligence/3",
              "Who decides the zero, the system or a teacher? Who is responsible if it is wrong?"],
       starters=["95% accurate means ...", "The system could flag an honest essay because ...",
                 "The school should ... because ..."],
-      model="95% accurate means about 1 in 20 judgements are wrong, so if the school checks 1,000 essays, around 50 "
-            "honest pupils could be wrongly flagged. The system can be confidently wrong, because it does not "
-            "understand writing; it reports what is statistically likely, so a pupil with an unusual style or writing "
-            "in a second language may be flagged more often. The school should not give zero on the system's flag "
-            "alone, because nobody would clearly be responsible for an unfair zero, so a teacher should treat a flag "
-            "only as a reason to look at the evidence and talk to the pupil.",
+      model="95% accurate means about 1 in 20 judgements are wrong, so some honest pupils will still be flagged. If "
+            "the school checks 1,000 essays, about 50 judgements could be wrong, and many of those could be honest "
+            "pupils. The system can be confidently wrong, because it does not understand writing. It only reports "
+            "what is statistically likely. So a pupil with an unusual style, or who writes in a second language, may "
+            "be flagged more often. The school should not give zero on the system's flag alone, because nobody would "
+            "clearly be responsible for an unfair zero. A teacher should treat a flag only as a reason to look at the "
+            "evidence and talk to the pupil.",
       features=["It turns 95% into real pupils.",
                 "It explains why confidence is not proof.",
                 "It decides who acts on a flag, and why."],
@@ -1446,10 +1448,10 @@ C("3d-modelling-and-animation/1",
          "How could a game make a simple model look detailed?"],
   starters=["The film team can ..., whereas the game team ...", "This is because ...",
             "The game team could use ... to ..."],
-  model="The film team can build the dragon from millions of polygons, whereas the game team must use far fewer. "
-        "This is because more polygons need more processing power and memory, and the film renders each frame once "
-        "over hours, while the game must draw 60 frames every second. The game team could wrap detailed textures onto "
-        "a simpler model, which fakes the detail of the scales cheaply.",
+  model="The film team can build the dragon from millions of polygons, whereas the game team must use far fewer. This "
+        "is because more polygons need more processing power and memory. The film renders each frame once over hours, "
+        "but the game must draw 60 frames every second. The game team could wrap detailed textures onto a simpler "
+        "model, which fakes the detail of the scales cheaply.",
   features=["It compares both teams in one sentence.",
             "It explains the time limit behind the difference.",
             "It shows how the game keeps the detail cheaply."],
@@ -1512,11 +1514,11 @@ C("3d-modelling-and-animation/2",
          "Where should the camera be to make the castle loom over the viewer?"],
   starters=["A stone texture would ... because ...", "For the lighting, Zoe could ... so ...",
             "A low camera angle would ... because ..."],
-  model="Zoe could wrap a crumbling stone texture onto the walls using UV mapping, which adds detail without "
-        "modelling every stone, so the castle looks old while the model stays simple. She should replace the even sun "
-        "light with dim moonlight and a strong back light, because deep shadows hide parts of the castle and the back "
-        "light makes its outline stand out against the sky, which feels threatening. A low camera angle looking up at "
-        "the castle would make it look powerful, because the viewer feels small beneath it.",
+  model="Zoe could wrap a crumbling stone texture onto the walls using UV mapping. This adds detail without modelling "
+        "every stone, so the castle looks old while the model stays simple. She should replace the even sun light "
+        "with dim moonlight and a strong back light. Deep shadows hide parts of the castle, so it feels threatening, "
+        "and the back light makes its outline stand out against the sky. A low camera angle looking up at the castle "
+        "would make it look powerful, because the viewer feels small beneath it.",
   features=["Each choice is linked to the mood it creates.",
             "It explains why the texture is cheap.",
             "It uses the correct name for each light and angle."],
@@ -1573,11 +1575,11 @@ C("3d-modelling-and-animation/3",
         "Check the calculation: how many frames are there, and how long does each one take?",
         unless=["not", "much longer", "far longer"],
         example="Rendering will take about 2 minutes to render because the animation is 2 minutes long."),
-      M("A lower frame rate makes each frame render faster",
+      M("Fewer frames per second make each frame render faster",
         [["lower frame rate", "frame rate", "fewer frames per second"], ["each frame faster",
                                                                          "frames render faster",
                                                                          "each frame quicker"]],
-        "Does a lower frame rate change the work in one frame, or the number of frames? Which one saves time?",
+        "Do fewer frames per second change the work in one frame, or the number of frames? Which one saves time?",
         unless=["not", "fewer frames", "total"],
         example="A lower frame rate makes each frame render faster."),
   ],
@@ -1586,17 +1588,17 @@ C("3d-modelling-and-animation/3",
          "What could cut the time: more computers, or less work in each frame? What does each cost?"],
   starters=["The animation has ... frames, so ...", "Amir could cut the time by ... because ...",
             "I recommend ... because ..., although ..."],
-  model="The animation has 120 x 24 = 2,880 frames, and at 10 minutes each that is 28,800 minutes, which is 480 hours "
-        "or 20 days, so his laptop cannot finish in 5 days. Amir could use a render farm, because splitting the "
-        "frames across many computers renders them at the same time, so 5 computers would finish in about 4 days. I "
-        "recommend a render farm if he can afford or borrow one, because it keeps the full quality of his "
-        "animation, although it may cost money. If he cannot, he should simplify the lighting so each frame takes "
-        "5 minutes and render on three borrowed computers, which takes about 3 days.",
+  model="The animation has 120 x 24 = 2,880 frames. At 10 minutes each, that is 28,800 minutes, which is 480 hours or "
+        "20 days, so his laptop cannot finish in 5 days. Amir could use a render farm, because splitting the frames "
+        "across many computers renders them at the same time. With 5 computers it would take about 4 days. I "
+        "recommend a render farm if he can afford or borrow one, because it keeps the full quality of his animation, "
+        "although it may cost money. If he cannot, he should simplify the lighting so each frame takes 5 minutes, and "
+        "render on three borrowed computers. That takes just over 3 days.",
   features=["It proves the problem with a full calculation.",
             "It gives each fix with numbers.",
             "It weighs quality against cost before recommending."],
-  followup="Amir's character stops dead at the end of each move and looks robotic. Which animation principles would "
-           "make the movement look more natural, and why?",
+  followup="Amir's character stops dead at the end of each move and looks robotic. Which of easing, anticipation and "
+           "follow through would make the movement look more natural, and why?",
   weak="He should use a render farm because it is faster.",
   scaffold="Finish this sentence: 2 minutes at 24 frames per second is ... frames, so at 10 minutes each ...",
   boss=B(
@@ -1649,12 +1651,12 @@ C("3d-modelling-and-animation/3",
              "What does option B offer that option A cannot?"],
       starters=["Option A can ... because ...", "Option B must ... because ...",
                 "The museum should ... because ..., although ..."],
-      model="Option A can show the most realistic dinosaur, because the film is rendered in advance, so each frame can "
-            "take hours with millions of polygons and perfect lighting. Option B must draw every frame in under a "
-            "ninetieth of a second while reacting to visitors, so it has to use simpler models and approximations of "
+      model="Option A can show the most realistic dinosaur, because the film is rendered in advance. Each frame can "
+            "take hours, with millions of polygons and perfect lighting. Option B must draw every frame in under a "
+            "ninetieth of a second while reacting to visitors. So it has to use simpler models and approximations of "
             "the lighting. The museum should choose option A for the most realistic dinosaur, because the time for "
-            "each frame limits the detail, not the artists' talent, although option B offers something the film "
-            "cannot: visitors could walk around the dinosaur and watch it react to them.",
+            "each frame limits the detail, not the artists' talent. However, option B offers something the film "
+            "cannot, because visitors could walk around the dinosaur and watch it react to them.",
       features=["It explains the time limit for each option.",
                 "It uses the time per frame to justify the choice.",
                 "It weighs what the other option offers."],

@@ -72,10 +72,10 @@ C("using-computers/1",
          "Use because: the computer needs software because ..."],
   starters=["Hardware is ...", "Software is ...", "Without software, the hardware ... because ..."],
   model="Hardware is the physical parts of a computer that you can touch, such as the keyboard, the screen and the "
-        "processor. Software is the set of instructions, such as the operating system or a web browser, that tells "
-        "the hardware what to do. A computer needs both because the hardware can not do anything without "
-        "instructions, so with no software the screen would stay blank. Software also needs hardware, because a "
-        "program has to run on a processor and be stored somewhere, so Ella and Josh are both partly right.",
+        "processor. Software is the instructions that tell the hardware what to do, such as the operating system or a "
+        "web browser. A computer needs both. The hardware cannot do anything without instructions, so with no "
+        "software the screen would stay blank. Software also needs hardware, because a program has to run on a "
+        "processor. So Ella and Josh are both partly right.",
   features=["It explains each word before using it.",
             "It uses because and so to explain why both are needed.",
             "It answers the argument in the scenario at the end."],
@@ -135,11 +135,10 @@ C("using-computers/2",
          "For each change, add because or so to say how it helps Sam find work."],
   starters=["Sam should name each file ... because ...", "Sam should make a folder for ... so that ...",
             "This would help Sam find ..."],
-  model="First, Sam should give each file a name that says what it is, such as science homework forces, instead of "
-        "doc1. This helps because Sam can see what is inside a file without opening it, so last week's science "
-        "homework can be found straight away. Second, Sam should make a folder for each subject, with a folder for "
-        "each topic inside it. This keeps related work together, so Sam would only need to open the Science folder "
-        "to find the homework quickly.",
+  model="First, Sam should give each file a name that says what it is, such as science homework forces instead of "
+        "doc1. This helps because Sam can see what is in a file without opening it, so the science homework is quick "
+        "to find. Second, Sam should make a folder for each subject, with a folder for each topic inside it. This "
+        "keeps related work together, so Sam only needs to open the Science folder to find the homework.",
   features=["It gives an example of a good file name.",
             "Each change is followed by how it helps, using because or so.",
             "It links back to Sam finding the science homework."],
@@ -181,7 +180,7 @@ C("using-computers/3",
          "Anything done while logged in as Mia looks like Mia did it.",
          "Three random words make a long password that is strong and easy to remember.",
          "Always log off, and never share a password, even with a friend."],
-  alternatives=["Using a password manager to remember different passwords is also good advice.",
+  alternatives=["Not using anything from her social media, such as a pet's name, in a password is also good advice.",
                 "Telling an adult if she thinks someone knows her password is a good extra step."],
   misconceptions=[
       M("Adding numbers makes any password strong",
@@ -200,12 +199,11 @@ C("using-computers/3",
          "What could someone do while logged in as Mia? Who would get the blame?",
          "Tell Mia what to do instead, and use because to say why."],
   starters=["Mia's password is weak because ...", "If her friend logs in as her, ...", "Instead, Mia should ..."],
-  model="Mia's password is weak because it is made from her name and birth year, so anyone who knows her could guess "
-        "it, and because she uses it for two accounts, one leak would let someone into both. She should use a long "
-        "password made of three random words, and a different one for each account. Letting her friend log in as "
-        "her is also a risk, because anything done on her account looks like Mia did it, so she could be blamed for "
-        "something she did not do. She should never share her password and should always log off before leaving "
-        "the computer.",
+  model="Mia's password is weak because it uses her name and birth year, so anyone who knows her could guess it. She "
+        "also uses it for two accounts, so one leak would open both. She should use a long password of three random "
+        "words, and a different one for each account. Letting her friend log in as her is risky, because anything "
+        "done on her account looks like Mia did it. She could be blamed for something she did not do. She should "
+        "never share her password, and she should always log off before she leaves the computer.",
   features=["It says exactly what makes the password weak.",
             "It explains the risk of sharing with because and so.",
             "It gives Mia a clear better choice for each risk."],
@@ -251,11 +249,10 @@ C("using-computers/3",
       hints=["Which of Grandad's wishes are about safety, and which are about his photos?",
              "For each piece of advice, use because or so to say how it helps."],
       starters=["Grandad should ... because ...", "This means his photos ..."],
-      model="First, Grandad should protect his email with a long password made of three random words that he does not "
-            "use anywhere else. This matters because strangers would find it hard to guess, so his email stays safe. "
-            "Second, he should back up his photos to the cloud and put them in folders named by year and event. "
-            "That way his photos will not be lost if the tablet breaks, and he can find a family photo quickly when "
-            "he wants it.",
+      model="First, Grandad should protect his email with a long password of three random words that he uses nowhere "
+            "else. This matters because strangers would find it hard to guess, so his email stays safe. Second, he "
+            "should back up his photos to the cloud and put them in folders named by year and event. Then his photos "
+            "will not be lost if the tablet breaks, and he can find a family photo quickly.",
       features=["It gives one piece of advice for each of Grandad's wishes.",
                 "Each piece of advice comes with a reason."],
       followup="Grandad's tablet asks to install an update. Should he say yes, and why?",
@@ -316,10 +313,9 @@ C("programming-in-scratch/1",
          "Tell Leo exactly which block to move and where."],
   starters=["A sequence is ...", "The order matters because ...", "Leo should move ..."],
   model="A sequence is a set of instructions that the computer carries out in order, one after another. The order "
-        "matters because the computer is literal and does exactly what the blocks say, so if the turn block runs too "
-        "early the cat faces the wrong way and walks to a different place. Leo should drag the say block to the top, "
-        "straight under the green flag block, so the cat says Hello first, then moves 100 steps, turns and moves "
-        "again.",
+        "matters because the computer does exactly what the blocks say. If the turn block runs too early, the cat "
+        "faces the wrong way, so it walks to the wrong place. Leo should drag the say block to the top, straight "
+        "under the green flag block. Then the cat says Hello first, moves 100 steps, turns and moves again.",
   features=["It explains the key word, sequence, first.",
             "It explains why with because and so.",
             "It gives Leo an exact fix."],
@@ -359,7 +355,7 @@ C("programming-in-scratch/2",
          "The score is never set to 0, so it carries over from the last game.",
          "Set score to 0 when the green flag is clicked.",
          "The if block checks a condition; only one of its two paths runs."],
-  alternatives=["Using a repeat until score > 10 loop and then saying You win is also a valid design."],
+  alternatives=["Using an if else block, so the game says Keep going until the score is over 10, is also fine."],
   misconceptions=[
       M("A variable resets itself when the game starts",
         [["variable", "score"], ["resets itself", "reset itself", "automatically reset", "resets automatically",
@@ -378,10 +374,10 @@ C("programming-in-scratch/2",
          "An if block checks a condition. What happens when it is true?"],
   starters=["A variable is ...", "The score starts at 12 because ...", "The if block checks ..., so ..."],
   model="A variable is a named box that stores a value which can change while the program runs, like Priya's score. "
-        "The game goes wrong because the score is never set back to 0, so it carries over from the last game and "
+        "The game goes wrong because the score is never set back to 0. It carries over from the last game, so it "
         "starts at 12. Priya should add set score to 0 under the when green flag clicked block, so every game starts "
-        "from zero. The if block uses selection: it checks the condition score > 10, so You win only appears once "
-        "the condition is true, and only one of the two paths runs.",
+        "from zero. The if block uses selection. It checks the condition score > 10, so You win only appears when the "
+        "condition is true. Only one of the two paths runs.",
   features=["It defines variable using Priya's score.",
             "It explains the cause of the bug with because.",
             "It explains exactly what the if block checks."],
@@ -423,7 +419,7 @@ C("programming-in-scratch/3",
          "An event block such as when space key pressed starts the script when that event happens.",
          "Iteration means repeating instructions."],
   alternatives=["Explaining that changing one number turns the square into another shape is a strong benefit.",
-                "Using broadcast to start the drawing from another sprite is also a valid event."],
+                "Using when this sprite clicked as the event instead also works."],
   misconceptions=[
       M("A forever loop would draw the square and then stop",
         [["forever"], ["four times", "4 times", "stop after", "stops after", "draws one square", "and then stop"]],
@@ -441,10 +437,10 @@ C("programming-in-scratch/3",
          "Which kind of block starts a script when something happens?"],
   starters=["A repeat 4 loop would ...", "This is better because ...", "A when space key pressed block would ..."],
   model="A repeat 4 loop would run move 100 steps and turn 90 degrees four times, so Tom only needs three blocks "
-        "instead of eight. This makes the program shorter and easier to read, and easier to change, because he could "
-        "draw a pentagon just by changing the 4 to a 5 and changing the angle. Putting a when space key pressed "
-        "block on top would start the script when that event happens, so the square is only drawn when someone "
-        "presses the space key.",
+        "instead of eight. This makes the program shorter and easier to read. It is also easier to change, because he "
+        "could draw a pentagon by changing the 4 to a 5 and changing the angle. A when space key pressed block on top "
+        "would start the script when that event happens. So the square is only drawn when someone presses the space "
+        "key.",
   features=["It says exactly what the loop repeats.",
             "It gives a benefit and explains it with because.",
             "It explains when the event makes the script run."],
@@ -454,8 +450,9 @@ C("programming-in-scratch/3",
   scaffold="Finish this sentence: With a loop, Tom only needs ... blocks because ...",
   boss=B(
       mission="The traffic light model",
-      scenario="A town council wants a Scratch model of a traffic light that keeps going all day: red for 5 seconds, "
-               "then green for 5 seconds, then amber, over and over. It should start when the green flag is clicked.",
+      scenario="A town council wants a Scratch model of a traffic light that keeps going all day. It shows red, then "
+               "red and amber together, then green, then amber, over and over. It should start when the green flag is "
+               "clicked.",
       question="Explain how sequence, iteration and an event would be used in this program.",
       command="Explain",
       criteria=[
@@ -478,7 +475,7 @@ C("programming-in-scratch/3",
       scene=["traffic light", "council", "colours", "all day"],
       ideas=["The colours run as a sequence in a fixed order.", "A forever loop repeats the sequence all day.",
              "The green flag event starts the script."],
-      alternatives=["Using wait blocks for the timing is a good detail to add."],
+      alternatives=["Using wait blocks to keep each colour on for a few seconds is a good detail to add."],
       misconceptions=[
           M("A repeat 3 loop would keep the lights going all day",
             [["repeat 3", "repeat three", "repeat 10"], ["all day", "keep going", "keeps going", "forever",
@@ -487,14 +484,14 @@ C("programming-in-scratch/3",
             unless=["not", "only", "stops"],
             example="A repeat 3 block would keep the lights going all day."),
       ],
-      hints=["Which colour comes first, second and third? That is the sequence.",
+      hints=["Which colours come first, second, third and fourth? That is the sequence.",
              "Which loop keeps going until the program is stopped?"],
       starters=["The colours must be in order because ...", "A forever loop would ..."],
-      model="The colours must be a sequence in the right order, red then green then amber, because the computer does "
-            "exactly what the blocks say, so swapping two blocks would show the colours in the wrong order. A forever "
-            "loop should go around the colour blocks, so the light keeps changing all day without anyone restarting "
-            "it. The when green flag clicked block is the event that starts the script, so the lights begin as soon "
-            "as the flag is clicked.",
+      model="The colours must run as a sequence in the right order: red, then red and amber, then green, then amber. "
+            "The order matters because the computer does exactly what the blocks say. Swapping two blocks would show "
+            "the colours in the wrong order. A forever loop should go around the colour blocks, so the light keeps "
+            "changing all day. Nobody has to restart it. The when green flag clicked block is the event that starts "
+            "the script. So the lights begin as soon as the flag is clicked.",
       features=["It explains all three ideas, each with a reason.", "It ties each idea to the traffic light."],
       followup="The council wants a button that turns the light red when someone wants to cross. Which kind of block "
                "would start that, and what would it need to check?",
@@ -562,7 +559,7 @@ C("introduction-to-python/1",
   features=["It explains each mistake separately.",
             "It says what Python actually does, step by step.",
             "It uses so to show the result of each fix."],
-  followup="Kai writes Score = 0 at the top and score = score + 10 later. What error might he get, and why?",
+  followup="Kai writes Score = 0 at the top and score = score + 10 later. What goes wrong, and why?",
   weak="He needs to take away the speech marks.",
   scaffold='Finish this sentence: print("score") shows the word because ...',
 ),
@@ -570,7 +567,7 @@ C("introduction-to-python/1",
 C("introduction-to-python/2",
   mission="The birthday bug",
   scenario="Zara writes a program that asks How old are you? and then adds 1 to say how old the user will be next "
-           "year. When she types 12, the program crashes with a TypeError.",
+           "year. When she types 12, the program crashes with an error.",
   question="Explain why Zara's program crashes and how she should fix it.",
   command="Explain",
   criteria=[
@@ -592,8 +589,8 @@ C("introduction-to-python/2",
   ],
   scene=["zara", "12", "next year", "how old"],
   ideas=["input always returns a string, even if the user types digits.",
-         "Python cannot add a number to a string, so it raises a TypeError.",
-         "Converting with int() turns the text into an integer.",
+         "Python cannot add a number to a string, so it gives an error.",
+         "Converting with int() turns the text into a whole number.",
          "After converting, age + 1 gives the right answer."],
   alternatives=["Converting later, with int(age) + 1, also works.",
                 "Using float() also works, though int() suits whole years."],
@@ -609,19 +606,18 @@ C("introduction-to-python/2",
         unless=["not", "without"],
         example="Zara should put the 1 in quotes so it matches the text."),
   ],
-  hints=["What type of data does input always give, even for 12?",
-         "Can Python add a number to a piece of text?",
-         "Which function turns text into a whole number?"],
+  hints=["What type of data does input always give, even for 12?", "Can Python add a number to a piece of text?",
+         "What turns text into a whole number?"],
   starters=["input always gives ...", "Python cannot add 1 because ...", "Zara should use ... so that ..."],
-  model='Zara\'s program crashes because input always gives Python text, called a string, even when the user types '
-        'a number. When she types 12, the program has the text 12, so Python cannot add 1 to it, because you cannot '
-        'add a number to text, which causes the TypeError. She should convert the input to a whole number with int, '
-        'writing age = int(input("How old are you? ")), so age + 1 works and gives 13.',
+  model="Zara's program crashes because input always gives Python text, called a string, even when the user types a "
+        "number. When she types 12, the program has the text 12. Python cannot add 1 to it, because you cannot add a "
+        "number to text, so it gives an error. She should convert the input to a whole number with int, writing age = "
+        "int(input(\"How old are you? \")). Then age + 1 works and gives 13.",
   features=["It names the data type, string.",
             "It explains the cause before the fix.",
             "It shows the exact line of fixed code."],
-  followup="If Zara's user types twelve in words, the fixed program still crashes. What error will it be, and how "
-           "could a program check the input first?",
+  followup="If Zara's user types twelve in words, the fixed program still crashes. Why can int() turn 12 into a "
+           "number, but not twelve?",
   weak="It crashes because it is text.",
   scaffold="Finish this sentence: When Zara types 12, input gives the text 12, so ...",
 ),
@@ -646,8 +642,8 @@ C("introduction-to-python/3",
         good="You explained exactly what happens for 95.",
         next="Explain what happens when the mark is 95: which condition is true first?",
         dev="You mentioned 95. Now say which condition it matches first, and why."),
-      K("point", "Gives the fix: put the most restrictive condition, mark >= 70, first",
-        ["70 first", "most restrictive", "highest first", "biggest first", "largest first", "reverse the order",
+      K("point", "Gives the fix: check the highest mark, mark >= 70, first",
+        ["70 first", "most restrictive", "highest first", "highest mark first", "check the highest", "biggest first", "largest first", "reverse the order",
          "swap the order", "change the order", "start with 70", "70 at the top", "check 70"],
         good="You gave the right fix.",
         next="Say how Mr Hall should reorder the conditions."),
@@ -655,9 +651,10 @@ C("introduction-to-python/3",
   scene=["95", "keep working", "mr hall"],
   ideas=["In an if and elif chain, Python runs only the first condition that is true.",
          "95 is greater than 30, so mark >= 30 is true first and Keep working is printed.",
-         "Put the most restrictive condition, mark >= 70, first.",
+         "Check the highest mark, mark >= 70, first.",
          "The order of conditions matters."],
-  alternatives=["Using and to give each condition a range, such as mark >= 30 and mark < 50, also fixes it."],
+  alternatives=["Tracing 95, 55 and 35 through the fixed order, to prove each gets the right message, is also a "
+                "strong answer."],
   misconceptions=[
       M("Python checks every condition and prints every true one",
         [["checks every", "checks all", "every condition", "all the conditions", "all conditions"],
@@ -676,11 +673,11 @@ C("introduction-to-python/3",
          "Python stops at the first true condition. Does it ever reach mark >= 70?",
          "Which condition should be checked first?"],
   starters=["Python checks the conditions ...", "For 95, the first condition ... because ...", "Mr Hall should ..."],
-  model="Python checks each condition in order, from the top, and runs only the first one that is true, then skips "
-        "the rest. For a mark of 95, the first condition, mark >= 30, is already true, because 95 is greater than "
-        "30, so the program prints Keep working and never reaches the other conditions. Mr Hall should put the most "
-        "restrictive condition first: check mark >= 70, then mark >= 50, then mark >= 30, so a mark of 95 is caught "
-        "by the right condition.",
+  model="Python checks each condition in order, from the top, and runs only the first one that is true. Then it skips "
+        "the rest. For a mark of 95, the first condition, mark >= 30, is already true, because 95 is greater than 30. "
+        "So the program prints Keep working and never reaches the other conditions. Mr Hall should reverse the "
+        "order, so the highest mark is checked first. He should check mark >= 70, then mark >= 50, then mark >= 30, "
+        "so a mark of 95 gets Excellent.",
   features=["It explains the rule Python follows first.",
             "It tests the rule on the mark of 95.",
             "It gives the fixed order of conditions."],
@@ -726,11 +723,11 @@ C("introduction-to-python/3",
       hints=["What type does input give? Can that be compared with 12?",
              "Which condition should be checked first so each age gets the right ticket?"],
       starters=["The program crashes because ...", "The conditions should be checked ..."],
-      model="The program crashes because input always gives text, so comparing it with a number fails. The age "
-            "should be converted with int, so it becomes a whole number that can be compared. The program should "
-            "check the conditions in order with if, elif and else, because Python runs only the first condition that "
-            "is true. If the age is under 12 it should print Child ticket, elif the age is under 65 it should print "
-            "Adult ticket, and else it should print Senior ticket.",
+      model="The program crashes because input always gives text, so comparing it with a number fails. The age should "
+            "be converted with int, so it becomes a whole number that can be compared. The program should check the "
+            "conditions in order with if, elif and else, because Python runs only the first condition that is true. "
+            "If the age is under 12, it prints Child ticket. Elif the age is under 65, it prints Adult ticket. Else "
+            "it prints Senior ticket.",
       features=["It finds the cause of the crash first.", "It gives the conditions in a working order."],
       followup="A customer types 12.5 as their age. What happens with int(), and how could the program handle it?",
       weak="It needs int and some if statements.",
@@ -790,11 +787,11 @@ C("understanding-computers/1",
          "What does the hard drive do? Does it hold the programs you are using right now?",
          "Finish with your answer: would the advice work, and what should Jade do?"],
   starters=["RAM holds ...", "A hard drive ..., so ...", "The advice would ... because ..."],
-  model="RAM holds the programs and data being used right now, so with a browser, a game and a video call open at "
-        "once, Jade's 4 GB of RAM fills up and the laptop slows down. A hard drive is storage: it keeps files "
-        "permanently, even when the laptop is switched off, so a bigger one gives more space for files but does not "
-        "give the open programs more room. The shop assistant's advice would not fix the problem, so Jade should buy "
-        "more RAM instead, because the slowness comes from too little RAM, not too little storage.",
+  model="RAM holds the programs and data being used right now. With a browser, a game and a video call open at once, "
+        "Jade's 4 GB of RAM fills up, so the laptop slows down. A hard drive is storage, so it keeps files "
+        "permanently, even when the laptop is switched off. A bigger hard drive gives more space for files, but it "
+        "does not give the open programs more room. The shop assistant's advice would not fix the problem. Jade "
+        "should buy more RAM instead, because the slowness comes from too little RAM, not too little storage.",
   features=["It explains RAM and storage before judging the advice.",
             "It links RAM to Jade's three programs.",
             "It ends with a clear answer and a reason."],
@@ -853,11 +850,11 @@ C("understanding-computers/2",
          "Imagine reading ten brightness levels across a dark street. What could go wrong?",
          "Write 128 64 32 16 8 4 2 1 above the pattern and add the columns with a 1."],
   starters=["Computers use binary because ...", "With ten levels, ...", "The pattern is ..., which adds up to ..."],
-  model="Computers use binary because a circuit is either on or off, and two states are easy to tell apart reliably. "
-        "If each torch had ten brightness levels, a dim torch could easily be mixed up with a slightly brighter one "
-        "at night, so Ruby's friend would read the wrong digit, just as ten voltage levels would cause errors in a "
-        "computer. With place values of 128, 64, 32, 16, 8, 4, 2 and 1, the pattern on off on on off on off off is "
-        "1 0 1 1 0 1 0 0, which is 128 + 32 + 16 + 4 = 180.",
+  model="Computers use binary because a circuit is either on or off, and two states are easy to tell apart. If each "
+        "torch had ten brightness levels, a dim torch could easily be mixed up with a slightly brighter one at night. "
+        "Then Ruby's friend would read the wrong digit, just as ten voltage levels would cause errors in a computer. "
+        "With place values of 128, 64, 32, 16, 8, 4, 2 and 1, the pattern on off on on off on off off is 1 0 1 1 0 1 "
+        "0 0. That is 128 + 32 + 16 + 4 = 180.",
   features=["It explains the reason with on and off.",
             "It uses the torches to show what goes wrong with ten levels.",
             "It shows the place values before adding."],
@@ -896,7 +893,7 @@ C("understanding-computers/3",
          "More bits per pixel give more possible colours and a bigger file.",
          "More samples per second give a more accurate recording and a bigger file.",
          "Better quality always means more numbers to store, so bigger files."],
-  alternatives=["Mentioning compression as another way to make files smaller is also relevant."],
+  alternatives=["Using numbers, such as halving the pixels to halve the file size, is also a good way to explain it."],
   misconceptions=[
       M("Fewer pixels, bits or samples make the file bigger",
         [["fewer pixels", "less pixels", "fewer bits", "fewer samples", "less samples"], ["bigger", "larger",
@@ -914,12 +911,11 @@ C("understanding-computers/3",
          "What do bits per pixel decide about each pixel?",
          "What is sampling? What happens with fewer measurements each second?"],
   starters=["Fewer pixels means ..., so ...", "Bits per pixel decide ...", "Fewer samples per second ..."],
-  model="A photo is a grid of pixels, so fewer pixels means less detail but also fewer numbers to store, which makes "
-        "the file smaller. Bits per pixel decide how many colours each pixel can be, so with fewer bits, such as 8 "
-        "bits for 256 colours, the file is smaller but the colours look less realistic. Sound is stored by sampling "
-        "the wave many times a second, so fewer samples per second makes the voice notes less accurate but the files "
-        "smaller. In every case better quality means more numbers to store, so the developer has to balance quality "
-        "against file size.",
+  model="A photo is a grid of pixels. Fewer pixels means less detail, but also fewer numbers to store, so the file is "
+        "smaller. Bits per pixel decide how many colours each pixel can be, so 8 bits gives only 256 colours. Fewer "
+        "bits make a smaller file, but the colours look less real. Sound is stored by sampling the wave many times a "
+        "second, so fewer samples per second make the voice notes less accurate. The files are smaller too. Better "
+        "quality always means more numbers to store, so the developer has to balance quality against file size.",
   features=["It explains each setting separately.",
             "Each point gives the effect on quality and on file size.",
             "It ends with the pattern that links them all."],
@@ -956,7 +952,7 @@ C("understanding-computers/3",
       scene=["probe", "earth", "engineers", "space"],
       ideas=["Binary suits circuits with two states.", "Fewer pixels or fewer bits per pixel make smaller files.",
              "Smaller files take less time to send and use less memory."],
-      alternatives=["Compressing the photos is another good way to make them smaller."],
+      alternatives=["Sending only the most useful photos, instead of every one, is another sensible idea."],
       misconceptions=[
           M("Storing pictures in binary makes them smaller",
             [["binary"], ["smaller", "less space", "compress"]],
@@ -967,11 +963,11 @@ C("understanding-computers/3",
       hints=["Why are two states easier to read than ten, even far out in space?",
              "Which settings decide how many numbers a photo needs?"],
       starters=["The probe uses binary because ...", "Fewer pixels would ..., so ..."],
-      model="The probe stores pictures in binary because its circuits are either on or off, and two states are easy "
-            "to tell apart reliably, even far out in space. The engineers could use fewer pixels or fewer bits per "
-            "pixel, so there are fewer numbers to store and each photo is smaller. This matters because the probe has "
-            "a small memory and sends slowly, so smaller photos take less time to send back to Earth and more of them "
-            "fit in memory.",
+      model="The probe stores pictures in binary because its circuits are either on or off. Two states are easy to "
+            "tell apart, even far out in space. The engineers could use fewer pixels or fewer bits per pixel, so "
+            "there are fewer numbers to store and each photo is smaller. This matters because the probe has a small "
+            "memory and sends slowly. Smaller photos take less time to send back to Earth, and more of them fit in "
+            "memory.",
       features=["It explains binary with on and off.",
                 "It links smaller files to the probe's slow link and small memory."],
       followup="The engineers can either make photos black and white or halve the number of pixels. Which loses less "
@@ -1033,10 +1029,10 @@ C("vector-graphics/1",
   starters=["A bitmap is ..., whereas a vector is ...", "When it is enlarged, ... because ...",
             "The logo should be ... so that ..."],
   model="A bitmap is a grid of pixels, whereas a vector is a list of shapes and instructions for drawing them. When a "
-        "bitmap is made bigger it becomes blocky, because there is no extra detail to reveal, but a vector stays "
-        "sharp at any size because the shapes are redrawn from the maths every time. The bakery logo should be a "
-        "vector, so it looks just as sharp on the tiny bags as on the huge shop sign. The cake photo should be a "
-        "bitmap, because a photo has too much irregular colour detail to draw as shapes.",
+        "bitmap is made bigger it becomes blocky, because there is no extra detail to show. A vector stays sharp at "
+        "any size, because the shapes are redrawn from the maths every time. The bakery logo should be a vector, so "
+        "it looks sharp on the tiny bags and on the huge sign. The cake photo should be a bitmap, because a photo has "
+        "too much detail to draw as shapes.",
   features=["It compares the two types in one sentence.",
             "It explains why with because.",
             "It gives the bakery a clear choice for each job."],
@@ -1075,7 +1071,7 @@ C("vector-graphics/2",
          "Shapes stack: the one drawn most recently is on top; raise or lower changes the order.",
          "Align and distribute centre shapes exactly.",
          "Group keeps shapes together when they are moved or scaled."],
-  alternatives=["Drawing the crescent by hand with the pen tool also works, though Difference is quicker and neater.",
+  alternatives=["Drawing the crescent shape by hand also works, though Difference is quicker and neater.",
                 "Using exclusion or intersection correctly to make other shapes also shows understanding."],
   misconceptions=[
       M("Union makes the crescent",
@@ -1093,10 +1089,10 @@ C("vector-graphics/2",
          "Shapes stack. Which shape is on top, and how do you change that?",
          "Dragging by eye is rarely exact. Which tools line things up?"],
   starters=["To make the crescent, ...", "The moon is hidden because ..., so ...", "To centre the star, ..."],
-  model="To make the crescent, the designer should draw two circles that overlap and use Difference, which cuts the "
-        "top circle out of the one beneath, so a crescent shape is left. The moon and star are behind the blue "
-        "circle because shapes stack and the circle is on top, so the designer should raise the moon and star, or "
-        "lower the circle, to change the stacking order. To centre the star, the designer should use the align and "
+  model="To make the crescent, the designer should draw two circles that overlap and use Difference. Difference cuts "
+        "the top circle out of the one beneath, so a crescent shape is left. The moon and star are behind the blue "
+        "circle because shapes stack, and the circle is on top. The designer should raise the moon and star, or lower "
+        "the circle, to change the stacking order. To centre the star, the designer should use the align and "
         "distribute tools instead of dragging by eye, so it lines up exactly.",
   features=["It names the exact tool for each problem.",
             "It explains why each problem happens.",
@@ -1157,12 +1153,12 @@ C("vector-graphics/3",
          "How would the photo look printed in one colour on a certificate?",
          "Recommend a design: what simple shape could stand for swimming?"],
   starters=["The photo would fail because ...", "It also breaks the rule that ...", "I would recommend ... because ..."],
-  model="The first idea would not work well because a detailed photo cannot be recognised at 16 pixels on a browser "
-        "tab, so people would just see a blur. It also breaks the rule that a logo must work in one colour, because "
-        "a photo printed in a single colour on the certificates would turn into a dark shape, and the curly font "
-        "would be hard to read when small. I would recommend a simple vector shape for the club, such as a swimmer's "
-        "outline above a wave with the name in a bold, clear font, because a vector stays sharp on caps, "
-        "certificates and the website at any size.",
+  model="The first idea would not work well, because a detailed photo cannot be recognised at 16 pixels on a browser "
+        "tab. People would just see a blur. It also breaks the rule that a logo must work in one colour. Printed in "
+        "one colour on the certificates, the photo would turn into a dark shape, so nobody could tell what it shows. "
+        "The curly font would also be hard to read when it is small. I would recommend a simple vector shape for the "
+        "club, such as a swimmer's outline above a wave, with the name in a bold, clear font. This is because a "
+        "vector stays sharp on caps, certificates and the website at any size.",
   features=["It tests the idea against the rules of a good logo.",
             "Each problem comes with a reason.",
             "It ends with a clear, simple recommendation."],
@@ -1207,13 +1203,13 @@ C("vector-graphics/3",
       hints=["Which images must be resized a lot? Which are photographs?",
              "For each choice, say what would happen with the other type."],
       starters=["The logo should be a vector because ...", "The crowd photos should be ... because ..."],
-      model="The festival logo on the wristband and the stage banner should be a vector, because it is stored as "
-            "shapes that are redrawn at any size. That means it stays sharp on a 2 cm wristband and on a giant banner, "
-            "where a bitmap would go blocky. The crowd photos should be bitmaps, because a photograph has far too much "
-            "irregular detail to store as shapes, so it is best kept as a grid of pixels.",
+      model="The festival logo should be a vector, because it is stored as shapes that are redrawn at any size. That "
+            "means it stays sharp on a 2 cm wristband and on a giant stage banner. A bitmap would go blocky on the "
+            "banner. The crowd photos should be bitmaps, because a photo has far too much detail to store as shapes. "
+            "So they are best kept as a grid of pixels.",
       features=["It decides for each use, not just once.", "It explains what would go wrong with the other type."],
-      followup="The festival's printer can only open images, so the vector logo is exported as a bitmap. What could "
-               "go wrong, and how can they avoid it?",
+      followup="The festival's printer can only open bitmap files, so the vector logo is exported as a bitmap. What "
+               "could go wrong, and how can they avoid it?",
       weak="The logo should be a vector.",
   ),
 ),

@@ -62,11 +62,11 @@ C("digital-literacy/1",
          "Can a post really be deleted once other people have seen it?",
          "What could Noah change: the settings, the caption, or when he posts?"],
   starters=["A digital footprint is ...", "The post is risky because ...", "Noah should ..."],
-  model="A digital footprint is the trail of data you leave online, and Noah's post could become permanent because "
-        "anyone can screenshot or share it, even if he deletes it later. The post is risky because the location tag "
-        "shows where he lives, and the caption tells strangers that his home will be empty all week, which could "
-        "help a burglar. Noah should turn off location tagging, make his profile private and wait until after the "
-        "holiday to post, without saying he is home alone.",
+  model="A digital footprint is the trail of data you leave online. Noah's post could become permanent, because "
+        "anyone can screenshot or share it, even if he deletes it later. Noah's post is risky because the location "
+        "tag shows where he lives. The caption also tells strangers that his home will be empty all week, which could "
+        "help a burglar. Noah should turn off location tagging and make his profile private. He should also wait "
+        "until he is back from the holiday before he posts, and he should not say that he is home alone.",
   features=["It defines digital footprint before using it.",
             "It names exactly what the post gives away.",
             "It gives Noah practical, safer choices."],
@@ -127,12 +127,12 @@ C("digital-literacy/2",
          "Would a real company ever ask for her password in a text?",
          "Instead of the link, how could Lily check her account safely?"],
   starters=["One warning sign is ... because ...", "Asking for her password shows ...", "Lily should ..."],
-  model="Lily can tell the message is probably phishing because it creates urgency by saying her account will close in "
-        "24 hours, so she panics and acts without thinking, and it uses a generic greeting, Dear customer, instead "
-        "of her name. The link goes to streambox.safelogin.net, which does not match the real company's address. "
-        "The biggest giveaway is the request for her password, because a real company never asks for your password "
-        "in a message. Lily should not click the link, and should go to the real StreamBox website or app by typing "
-        "the address herself to check her account.",
+  model="Lily can tell the message is probably phishing because it creates urgency. It says her account will close in "
+        "24 hours, so she panics and acts without thinking. It also uses a generic greeting, Dear customer, instead "
+        "of her name. The link goes to streambox.safelogin.net, which does not match the real company's address. The "
+        "biggest giveaway is the request for her password, because a real company never asks for your password in a "
+        "message. Lily should not click the link. She should check her account by typing the real StreamBox address "
+        "herself, or by using the app.",
   features=["It explains why each warning sign matters, not just what it is.",
             "It points out the biggest giveaway.",
             "It ends with a safe action."],
@@ -197,12 +197,11 @@ C("digital-literacy/3",
          "How could Ben's friend stop someone else using her account next time?"],
   starters=["Ben's joke would break the ... because ...", "Aisha should ... because ...",
             "To protect her account, ..."],
-  model="Ben's joke would be a crime under the Computer Misuse Act, because logging into someone else's account "
-        "without permission is illegal even if he only posts something silly, so it is not just a joke. Aisha "
-        "should not reply, because a response is what the bully wants, and she should screenshot the messages as "
-        "evidence, block and report the sender, and tell a trusted adult. Ben's friend should always log out on "
-        "shared computers and turn on two factor authentication, so a stolen password alone would not let anyone "
-        "into her account.",
+  model="Ben's joke would be a crime under the Computer Misuse Act. Using someone else's account without permission "
+        "is illegal, even if he only posts something silly, so it is not just a joke. Aisha should not reply, because "
+        "a reply is what the bully wants. She should screenshot the messages as evidence, block and report the "
+        "sender, and tell a trusted adult. Ben's friend should always log out on shared computers. She should also "
+        "turn on two factor authentication, so a stolen password alone would not let anyone into her account.",
   features=["It names the law and explains why it applies.",
             "Each step for Aisha comes with a reason.",
             "It explains how the protection works."],
@@ -250,10 +249,10 @@ C("digital-literacy/3",
       ],
       hints=["What is Tom being asked to give, and what is he offered?", "What could someone do with his password?"],
       starters=["Tom should not trust it because ...", "If he typed his password, ..."],
-      model="Tom should not trust the offer, because free coins in exchange for a password is a classic scam that is "
-            "too good to be true, and the game's logo is easy to copy onto a fake website. If he typed his details, "
-            "the scammer could steal his account and lock him out, so he would lose everything he has earned. He "
-            "should not type his password, report the player in the game and tell an adult, and turn on two factor "
+      model="Tom should not trust the offer. Free coins in exchange for a password is a classic scam, because it is "
+            "too good to be true. The game's logo is easy to copy onto a fake website. If he typed his details, the "
+            "scammer could steal his account and lock him out, so he would lose everything he has earned. He should "
+            "not type his password. He should report the player in the game, tell an adult and turn on two factor "
             "authentication to protect his account.",
       features=["It explains why the offer is suspicious.", "It explains what could happen to Tom's account."],
       followup="Why might scammers fill a chat with fake players saying it worked? What does that tell you about "
@@ -314,12 +313,12 @@ C("computational-thinking/1",
          "Abstraction: what would visitors not need on their map?",
          "Use because or so to say how each technique helps."],
   starters=["Decomposition means ..., so ...", "Abstraction means ..., so the map ...", "This helps because ..."],
-  model="Decomposition means breaking a big problem into smaller problems that are easier to solve, so the class "
-        "could split sports day into choosing the events, writing the timings, arranging staff and sorting out "
-        "equipment, with a group working on each part. This helps because each small task is manageable and can be "
-        "done at the same time as the others. Abstraction means removing detail that does not matter, so the "
-        "visitors' map would show the track, the toilets, the exits and the first aid tent, but leave out things "
-        "like the colour of the buildings, because visitors only need to find their way.",
+  model="Decomposition means breaking a big problem into smaller problems that are easier to solve. The class could "
+        "split sports day into the events, the timings, the staff and the equipment, with a group working on each "
+        "part. This helps because each small task is manageable, and the groups can work at the same time. "
+        "Abstraction means removing detail that does not matter. The visitors' map would show the track, the toilets, "
+        "the exits and the first aid tent. It would leave out things like the colour of the buildings, because "
+        "visitors only need to find their way.",
   features=["It defines each technique before applying it.",
             "It gives sports day examples for both.",
             "It explains why each technique helps."],
@@ -372,11 +371,11 @@ C("computational-thinking/2",
          "Where does the height come from? Which shape shows input?",
          "How must every flowchart begin and end?"],
   starters=["The height check should be ... because ...", "Before the decision, ...", "The flowchart must end with ..."],
-  model="The height check is a question with two possible answers, so it should be a decision diamond instead of a "
-        "box, with its two arrows labelled Yes and No, because otherwise nobody can tell which way means the rider is "
-        "tall enough. Before the decision, the height must be input, shown in a parallelogram, because the "
-        "flowchart cannot check a height it has not been given. Finally, the flowchart must end with Stop in a "
-        "rounded rectangle, so it is clear where the algorithm finishes.",
+  model="The height check is a question with two possible answers, so it should be a decision diamond, not a "
+        "rectangle. Its two arrows should be labelled Yes and No, because otherwise nobody can tell which way means "
+        "the rider is tall enough. Before the decision, the height must be input, shown in a parallelogram. This is "
+        "because the flowchart cannot check a height it has not been given. Finally, the flowchart must end with Stop "
+        "in a rounded rectangle, so it is clear where the algorithm finishes.",
   features=["It names the correct symbol for each fix.",
             "It explains why each fix matters.",
             "It checks the start, middle and end of the flowchart."],
@@ -436,11 +435,11 @@ C("computational-thinking/3",
          "What should happen if someone types a word instead of an age?"],
   starters=["Testing only 13 is not enough because ...", "Boundary data such as ... matters because ...",
             "Erroneous data such as ... should ..."],
-  model="Testing only 13 is not enough, because one normal value only shows the program works for typical ages, so a "
+  model="Testing only 13 is not enough, because one normal value only shows the program works for typical ages. A "
         "mistake with other values would not be found. The programmer should test boundary data, such as 11 and 16, "
-        "and values just outside, such as 10 and 17, because mistakes like using > instead of >= hide right at the "
-        "edges. They should also test erroneous data, such as hello or a negative age, which the program should "
-        "reject, so it does not crash or let invalid ages through.",
+        "and values just outside, such as 10 and 17. This matters because mistakes like using > instead of >= hide "
+        "right at the edges. They should also test erroneous data, such as hello or a negative age. The program "
+        "should reject these, so it does not crash or let invalid ages through.",
   features=["It explains why one test proves very little.",
             "It gives exact values for each kind of test data.",
             "It says what the program should do with each."],
@@ -489,11 +488,11 @@ C("computational-thinking/3",
       hints=["What smaller jobs does the robot have to do?", "Which details about the house does the robot not need?"],
       starters=["Decomposition would ..., so ...", "Testing matters because ..."],
       model="Decomposition would break the big problem into smaller parts, such as moving around rooms, detecting "
-            "stairs and finding the charger, so each part can be programmed and checked on its own. Abstraction "
-            "would remove detail that does not matter, because the robot only needs to know where the walls, the "
-            "stairs and the charger are, not the colour of the furniture. Testing matters because the robot must be "
-            "checked in boundary cases, such as a battery at exactly the low level or the very edge of a stair, so "
-            "that it does not fall or run out of power.",
+            "stairs and finding the charger. This helps because each part can be programmed and checked on its own. "
+            "Abstraction would remove detail that does not matter, because the robot only needs to know where the "
+            "walls, the stairs and the charger are. It does not need the colour of the furniture. Testing matters "
+            "because the robot must be checked in boundary cases, such as a battery at exactly the low level or the "
+            "very edge of a stair. That way it does not fall or run out of power.",
       features=["It uses each technique on the robot's real jobs.", "Each technique comes with a reason."],
       followup="Which part of the robot's program would you test first, and why?",
       weak="They should break it down and test it.",
@@ -535,7 +534,7 @@ C("python-loops-and-lists/1",
          "A while loop repeats while a condition is true, for an unknown number of times.",
          "The number of tries is unknown, so a while loop suits the door.",
          "Something inside a while loop must change, or it runs forever."],
-  alternatives=["A for loop with a break when the password is right also works if Amir wants a limit on tries."],
+  alternatives=["Counting the tries in a variable inside the while loop also works if Amir wants a limit on tries."],
   misconceptions=[
       M("range(3) runs four times or includes 3",
         [["range 3"], ["four times", "4 times", "includes 3", "up to 3"]],
@@ -554,11 +553,10 @@ C("python-loops-and-lists/1",
   starters=["A for loop ..., whereas a while loop ...", "Amir should use ... because ...",
             "If nothing changes inside the loop, ..."],
   model="A for loop repeats a known number of times, whereas a while loop keeps repeating for as long as a condition "
-        "is true. Amir should use a while loop, because he does not know how many attempts the player will need, so "
-        "the loop should keep asking until the correct password is typed. His for loop only allows exactly 3 tries, "
-        "which would end the loop even if the player has not got the password yet. He must make sure the password "
-        "variable changes inside the while loop, because otherwise the condition never becomes false and the loop "
-        "runs forever.",
+        "is true. Amir should use a while loop, because he does not know how many attempts the player will need. The "
+        "loop should keep asking until the correct password is typed. His for loop only allows exactly 3 tries, so it "
+        "would end even if the player has not got the password yet. He must make sure the password variable changes "
+        "inside the while loop. Otherwise the condition never becomes false, so the loop runs forever.",
   features=["It compares the loops in one sentence.",
             "It ties the choice to the player's unknown number of tries.",
             "It warns about the infinite loop."],
@@ -600,7 +598,7 @@ C("python-loops-and-lists/2",
          "append adds a new item without changing the program.",
          "The average is sum(scores) / len(scores).",
          "List indexes start at 0."],
-  alternatives=["Using a dictionary with pupils' names as keys is also a valid, more advanced choice."],
+  alternatives=["Using max and min on the list to find the highest and lowest scores is a good extra."],
   misconceptions=[
       M("The first item in a list is at index 1",
         [["first item", "first score", "first value"], ["index 1", "position 1"]],
@@ -613,19 +611,18 @@ C("python-loops-and-lists/2",
         unless=["not"],
         example="A list can only hold ten values, so 30 scores is too many."),
   ],
-  hints=["How many names does a list need for 30 scores?",
-         "Which list method adds an item to the end?",
+  hints=["How many names does a list need for 30 scores?", "What adds a new item to the end of a list?",
          "Which two functions give the total and the count?"],
   starters=["30 separate variables ..., whereas a list ...", "This is better because ...", "The average is ..."],
   model="30 separate variables need 30 different names, whereas a list stores all 30 scores under one name, scores. "
-        "This is better because a for loop can go through every score in the list, and a new pupil's "
-        "score can be added with append, so the program does not need changing. Ms Okafor could find the average "
-        "with sum(scores) / len(scores), because sum adds up every score and len counts how many there are.",
+        "This is better because a for loop can go through every score in the list. A new pupil's score can be added "
+        "with append, so the program does not need changing. Ms Okafor could find the average with sum(scores) / "
+        "len(scores). This works because sum adds up every score and len counts how many there are.",
   features=["It compares the two ways in one sentence.",
             "It shows how the list makes changes easier.",
             "It gives the exact code for the average."],
-  followup="Ms Okafor wants the top three scores. Which list function would help, and how would you get the top three "
-           "from its result?",
+  followup="Ms Okafor wants the highest score, the lowest score and all the scores in order. Which built in functions "
+           "would give her each one?",
   weak="She should use a list called scores.",
   scaffold="Finish this sentence: With a list, Ms Okafor only needs one name for the scores, so ...",
 ),
@@ -662,7 +659,8 @@ C("python-loops-and-lists/3",
          "Validation checks that input is sensible before it is used.",
          "A type check and a range check would catch abc and impossible ages.",
          "Looping until the input is acceptable stops the crash."],
-  alternatives=["Using try and except to catch the error is also a valid, more advanced way to stop the crash."],
+  alternatives=["Giving the user a clear message, such as Please enter an age from 0 to 120, before asking again is "
+                "also a good point."],
   misconceptions=[
       M("Validation makes sure the data is true",
         [["validation", "validate"], ["true", "correct age", "real age", "the truth", "accurate"]],
@@ -679,11 +677,11 @@ C("python-loops-and-lists/3",
          "If the age code had a bug, how many places would you fix, with and without a function?",
          "Which checks would catch abc or an age of 500?"],
   starters=["A function would ..., so ...", "This helps because ...", "Validation would check ..."],
-  model="The three copies of the age code could be replaced by one function, defined once with def and then called in "
-        "each place, so the program is shorter and easier to read. If there is a bug, it only needs fixing in one "
-        "place, because every part of the program uses the same function. Inside the function, validation would "
-        "check the input with a type check, such as isdigit, and a range check, such as between 0 and 120, and keep "
-        "asking until the input is acceptable, so typing abc gives a message instead of crashing.",
+  model="The three copies of the age code could be replaced by one function. It is defined once with def and then "
+        "called in each place, so the program is shorter and easier to read. If there is a bug, it only needs fixing "
+        "in one place, because every part of the program uses the same function. Inside the function, validation "
+        "would check the input. A type check, such as isdigit, and a range check, such as 0 to 120, would keep asking "
+        "until the input is acceptable. So typing abc gives a message instead of crashing.",
   features=["It explains define once, call many times.",
             "It gives a real benefit with because.",
             "It names the exact checks and what happens to bad input."],
@@ -729,11 +727,10 @@ C("python-loops-and-lists/3",
       ],
       hints=["Does the program know how many prices will be typed?", "Where can all the prices be kept until the end?"],
       starters=["A while loop would ... because ...", "The prices would be stored in ..."],
-      model="A while loop should keep asking for prices until the pupil types 0, because the program does not know "
-            "how many items each pupil will buy. Each price should be added to a list with append, so all the prices "
-            "are stored under one name and can be used afterwards. A function could then use sum and max on the "
-            "list, so the total and the most expensive item are found in a couple of lines that can be reused for "
-            "every customer.",
+      model="A while loop should keep asking for prices until the pupil types 0. This is because the program does not "
+            "know how many items each pupil will buy. Each price should be added to a list with append, so all the "
+            "prices are stored under one name. A function could use sum and max on the list, so the total and the "
+            "most expensive item are found in a couple of lines. The same function can be reused for every customer.",
       features=["It picks the right loop and explains why.", "It shows how the list and functions work together."],
       followup="How would you add validation so that a pupil cannot type a negative price or a word?",
       weak="Use a loop, a list and sum.",
@@ -791,11 +788,11 @@ C("spreadsheets/1",
          "Which formula multiplies the cakes sold by the price for row 2?",
          "IF needs a condition, a value if true and a value if false."],
   starters=["Cell references are better because ...", "In D2 Erin should write ...", "An IF function would ..."],
-  model='Erin should use cell references, such as =B2*C2, because a formula that refers to cells updates '
-        'automatically when the data changes, so if more cakes are sold the money is recalculated without her doing '
-        'anything. A typed number such as 12 never changes, so her money would be wrong as soon as the sales figure '
-        'changed. To show Target met, she could use an IF function such as =IF(D2>5,"Target met",""), which checks '
-        'the condition D2 > 5 and shows Target met only when it is true.',
+  model="Erin should use cell references, such as =B2*C2, because a formula that refers to cells updates "
+        "automatically when the data changes. If more cakes are sold, the money is worked out again without her doing "
+        "anything. A typed number such as 12 never changes, so her money would be wrong as soon as the sales changed. "
+        "To show Target met, she could use an IF function such as =IF(D2>5,\"Target met\",\"\"), because it checks the "
+        "condition D2 > 5. It shows Target met only when the condition is true.",
   features=["It explains why references matter, not just that they do.",
             "It gives the exact formula.",
             "It explains what the IF function checks."],
@@ -853,11 +850,11 @@ C("spreadsheets/2",
          "What is in E2 and E3?",
          "Where do the dollar signs go, and what do they lock?"],
   starters=["When the formula is copied down, ...", "The answers are wrong because ...", "Writing $E$1 ..."],
-  model="B2 and E1 are relative references, so when Kofi copies the formula down, both move down one row each time: "
+  model="B2 and E1 are relative references, so when Kofi copies the formula down, both move down one row each time. "
         "C3 becomes =B3*E2 and C4 becomes =B4*E3. E2 and E3 are empty, so the answers are wrong because the formula "
-        "no longer points at the VAT rate. Writing $E$1 makes it an absolute reference, because the dollar signs "
-        "lock the column and the row, so it never changes when copied. Kofi should write =B2*$E$1 in C2, and when it "
-        "is copied down every row uses the same VAT rate in E1, giving =B3*$E$1 and =B4*$E$1.",
+        "no longer points at the VAT rate. Writing $E$1 makes it an absolute reference, because the dollar signs lock "
+        "the column and the row. It never changes when copied. Kofi should write =B2*$E$1 in C2. When it is copied "
+        "down, every row uses the same VAT rate in E1, giving =B3*$E$1 and =B4*$E$1.",
   features=["It shows exactly what the copied formulas become.",
             "It explains why the answers go wrong.",
             "It gives the fixed formula and shows it copied."],
@@ -918,11 +915,11 @@ C("spreadsheets/3",
   starters=["Mrs Grant should put ... in its own cell, so ...", "A bar chart is better because ...",
             "The chart also needs ..."],
   model="Mrs Grant should put each input, such as the coach cost, the ticket price and the number of pupils, in its "
-        "own labelled cell at the top and refer to those cells in her formulas, so that changing one input updates "
-        "every figure instantly and she can ask what if questions, such as what happens if ten more pupils come. Her "
-        "chart should be a bar chart, not a pie chart, because eight slices of similar size are impossible to "
-        "compare, whereas bars of different heights are easy to compare side by side. The chart also needs a title "
-        "and axis labels, so anyone reading it knows what it shows.",
+        "own labelled cell. Her formulas should refer to those cells. Then changing one input updates every figure "
+        "instantly, so she can ask what if questions, such as what happens if ten more pupils come. Her chart should "
+        "be a bar chart, not a pie chart, because eight slices of similar size are very hard to compare. Bars of "
+        "different heights are easy to compare side by side. The chart also needs a title and axis labels, so anyone "
+        "reading it knows what it shows.",
   features=["It explains what a model lets Mrs Grant do.",
             "It explains the chart choice with a reason and a comparison.",
             "It covers both the spreadsheet and the chart."],
@@ -968,12 +965,12 @@ C("spreadsheets/3",
       hints=["The price is stored once in F1. What kind of reference does every row need?",
              "Which chart shows change over time?"],
       starters=["The income formula should be ... because ...", "A line chart is best because ..."],
-      model='The income for each match should be =B2*$F$1, with an absolute reference to F1, because the price is '
-            'stored once and the dollar signs stop it changing when the formula is copied down. The season total '
-            'should use SUM on the income column, and an IF function such as =IF(C2>D2,"Loss","") can show a '
-            'message, because IF checks whether the costs are more than the income and only shows Loss when that is '
-            'true. A line chart is best for income across the season, because it shows change over time, with the '
-            'matches along the bottom axis.',
+      model="The income for each match should go in column D, as =B2*$F$1. It uses an absolute reference to F1, "
+            "because the price is stored once and the dollar signs stop it changing when the formula is copied down. "
+            "The season total should use SUM on the income column. An IF function such as =IF(C2>D2,\"Loss\",\"\") can "
+            "show a message, because IF checks whether the costs are more than the income. It only shows Loss when "
+            "that is true. A line chart is best for income across the season, because it shows change over time, with "
+            "the matches along the bottom axis.",
       features=["It gives exact formulas, not just function names.", "Each choice has a reason."],
       followup="How could conditional formatting make the loss making matches stand out without a separate column?",
       weak="Use SUM and a line chart.",
@@ -1032,11 +1029,11 @@ C("networks-and-cyber-security/1",
          "End with a recommendation and the main reason for it."],
   starters=["Wired connections are ..., whereas wireless ...", "The desktops never move, so ...",
             "I recommend ... because ..."],
-  model="Wired connections are faster, more consistent and more secure than wireless, whereas wireless is slower and "
-        "its signal weakens through walls, but it lets devices move freely. The library's 20 desktops never move, so "
-        "they do not need the freedom of wireless, while the pupils' tablets do. I recommend connecting the desktops "
-        "with cables, because they stay in one place and a wired connection gives them faster, more reliable access. "
-        "WiFi can still be kept for the tablets.",
+  model="Wired connections are faster, more reliable and more secure than wireless, whereas wireless signals weaken "
+        "through walls but let devices move freely. The library's 20 desktops never move, so they do not need "
+        "wireless, but the pupils' tablets do. I recommend connecting the desktops with cables, because they stay in "
+        "one place and a wired connection gives them faster, more reliable access. WiFi can still be kept for the "
+        "tablets.",
   features=["It compares the two in one sentence.",
             "It uses how the library works to decide.",
             "It ends with a clear recommendation and its reason."],
@@ -1098,11 +1095,11 @@ C("networks-and-cyber-security/2",
   starters=["First, DNS ... because ...", "The page is split into ..., so ...",
             "The internet is ..., whereas the web ..."],
   model="When Kai types the address, his computer asks a DNS server to look up the IP address for "
-        "www.rivertownzoo.org, because computers find each other by number, not by name. His computer then requests "
-        "the page from that IP address, and the web server sends it back split into packets, each with a packet "
-        "number, so they can take different routes and be put back in the right order when they arrive, rather than "
-        "arriving in one piece. The internet is the global network of connected computers, whereas the web is just "
-        "one service that runs on it, so they are not the same thing.",
+        "www.rivertownzoo.org. This is needed because computers find each other by number, not by name. His computer "
+        "then asks the zoo's web server, at that IP address, for the page. The server sends the page back split into "
+        "packets, so they can take different routes across the internet. Each packet is numbered, so they can be put back in the right order "
+        "when they arrive. The internet is the global network of connected computers, whereas the web is just one "
+        "service that runs on it. So they are not the same thing.",
   features=["It explains the steps in the order they happen.",
             "It explains why each step is needed.",
             "It corrects both of Kai's mistakes."],
@@ -1162,13 +1159,13 @@ C("networks-and-cyber-security/3",
          "For each defence, say exactly how it stops the threat."],
   starters=["One threat is ..., which ...", "The surgery could defend itself by ... because ...",
             "Because the password is dentist1, ..."],
-  model="One threat is ransomware, which encrypts files and demands payment to unlock them, so the surgery could lose "
-        "access to every patient record because it has no backups. Regular backups are the defence, because the "
-        "records could simply be restored after an attack instead of paying. A second threat is a brute force "
-        "attack, which tries millions of passwords automatically, and the staff's shared password dentist1 would be "
-        "guessed almost at once. Long, different passwords with two factor authentication would protect the "
-        "computers, because a guessed password alone would not be enough, and installing the missing updates would "
-        "close the security holes that malware uses.",
+  model="One threat is ransomware, which encrypts files and demands payment to unlock them. The surgery could lose "
+        "every patient record, because it has no backups. Regular backups are the defence, because the records could "
+        "be restored after an attack instead of paying. A second threat is a brute force attack, which tries millions "
+        "of passwords automatically. The staff's shared password, dentist1, would be guessed almost at once. Long, "
+        "different passwords with two factor authentication would protect the computers, because a guessed password "
+        "alone would not be enough. Installing the missing updates would also close the security holes that malware "
+        "uses.",
   features=["It pairs each threat with the defence that stops it.",
             "It uses the surgery's real weaknesses.",
             "It explains how each defence works."],
@@ -1215,11 +1212,11 @@ C("networks-and-cyber-security/3",
       hints=["Who can join a network that has no password?",
              "Should customers be on the same network as the payment records?"],
       starters=["With no password, ...", "The owner should ... because ..."],
-      model="With no password, anyone in or near the café can join the network, so an attacker could try to "
-            "intercept data or reach the owner's laptop, which holds the card payment records. The owner should put "
-            "customers on a separate guest network, because then their devices can never reach the laptop. The "
-            "owner's own network should use a strong password and encryption, so intercepted data is unreadable, and "
-            "the laptop should have a firewall and up to date software.",
+      model="With no password, anyone in or near the café can join the network, so an attacker could try to intercept "
+            "data. They could even reach the owner's laptop, which holds the card payment records. The owner should "
+            "put customers on a separate guest network, because then their devices can never reach the laptop. The "
+            "owner's own network should use a strong password and encryption, so intercepted data is unreadable. The "
+            "laptop should also have a firewall and up to date software.",
       features=["It explains who could reach the laptop and how.", "It separates customers from the business data."],
       followup="Even on a secure network, why should customers check for https before logging in to their bank on "
                "public WiFi?",
@@ -1231,8 +1228,8 @@ C("networks-and-cyber-security/3",
 
 C("web-development/1",
   mission="The chess club page",
-  scenario="Ali made a web page for the chess club. All the text is in one long <p>, the photo of the team has no "
-           "alt attribute, and he used <b> tags to make the title look big.",
+  scenario="Ali made a web page for the chess club. All the text is in one long <p>, the photo of the team has no alt "
+           "attribute, and he used <b> tags to make the title stand out.",
   question="Explain how Ali should use HTML to give the page a proper structure, and why it matters.",
   command="Explain",
   criteria=[
@@ -1275,12 +1272,12 @@ C("web-development/1",
          "Which language says what things are, and which says how they look?"],
   starters=["Ali should use ... because ...", "The photo needs an alt attribute because ...",
             "HTML is for ..., while CSS ..."],
-  model="Ali should use an <h1> tag for the page title and <h2> headings for each section, instead of bold text, "
-        "because headings describe the structure of the page, so screen readers and search engines know what is a "
-        "title. The team photo needs an alt attribute that describes it, such as a photo of the chess team with their "
-        "trophy, because screen readers read the alt text aloud and it is shown if the image fails to load. HTML is "
-        "for structure, saying what each part of the page is, while CSS controls how it looks, so the big title size "
-        "should come from CSS, not from <b> tags.",
+  model="Ali should use an <h1> tag for the page title and <h2> headings for each section, instead of bold text. "
+        "Headings describe the structure of the page, so screen readers and search engines know what is a title. The "
+        "team photo needs an alt attribute that describes it, such as a photo of the chess team with their trophy. "
+        "This matters because screen readers read the alt text aloud, and it is shown if the image fails to load. "
+        "HTML is for structure, saying what each part of the page is, while CSS controls how it looks. So the title's "
+        "size and style should come from CSS, not from <b> tags.",
   features=["It names the exact tags.",
             "It explains who each change helps.",
             "It separates the jobs of HTML and CSS."],
@@ -1338,10 +1335,10 @@ C("web-development/2",
   starters=["Inline styles are ..., whereas an external CSS file ...", "This saves Ella work because ...",
             "A class lets ..."],
   model="Inline styles are typed into each tag, so they cannot be reused, whereas an external CSS file keeps every "
-        "style in one place, linked from every page. This saves Ella work because a change made once in that file "
-        "updates all ten pages, so switching to teal would take seconds instead of editing every heading. A class lets her give several elements the same style: for example, a "
-        "highlight class in the CSS file styles every element given that class, so related elements stay "
-        "consistent.",
+        "style in one place, linked from every page. This saves Ella work, because a change made once in that file "
+        "updates all ten pages. Switching to teal would take seconds instead of editing every heading. A class lets "
+        "her give several elements the same style. For example, a highlight class in the CSS file styles every "
+        "element given that class, so related parts of the site look the same.",
   features=["It compares the two ways of styling in one sentence.",
             "It shows how much time the change saves.",
             "It gives an example of a class."],
@@ -1403,13 +1400,13 @@ C("web-development/3",
          "Why can't the person who built the site judge how easy it is to use?"],
   starters=["The pale text is a problem because ...", "The museum should ...",
             "The designer should test it with others because ..."],
-  model="The pale grey text on a white background has poor contrast, so people with limited vision may not be able "
-        "to read it at all, and the menu that only works with a mouse shuts out anyone who uses a keyboard. Links "
-        "that all say click here are useless to screen reader users, because they often listen to a list of links "
-        "and cannot tell where each one goes. The museum should use darker text with better contrast, make every "
-        "link describe its destination, such as Plan your visit, and put the headings in order. The designer "
-        "finding everything easily proves nothing, because he built the site and knows where everything is, so he "
-        "should watch other people try to use it.",
+  model="The pale grey text on a white background has poor contrast, so people with limited vision may not be able to "
+        "read it. The menu only works with a mouse, so it shuts out anyone who uses a keyboard. Links that all say "
+        "click here are useless to screen reader users, because they often listen to a list of links and cannot tell "
+        "where each one goes. The museum should use darker text with better contrast and make every link describe "
+        "where it goes, such as Plan your visit. It should also put the headings in order. The designer finding "
+        "everything easily proves nothing, because he built the site and knows where everything is. He should watch "
+        "other people try to use it.",
   features=["It names who each problem affects.",
             "It gives a specific fix for each problem.",
             "It explains why the designer's own view is not enough."],
@@ -1455,11 +1452,11 @@ C("web-development/3",
       hints=["Can a screen reader read the words inside a photo?", "How can one change restyle every page?"],
       starters=["The timetables should be ... because ...", "For passengers with sight loss, ..."],
       model="The timetables should be real HTML tables of text, not photos, because a screen reader cannot read the "
-            "words in a photo, but it can read a table row by row. All the pages should share one external CSS file, "
-            "so the look is consistent and can be changed in one place, instead of inline styles on every tag. For "
-            "passengers with sight loss, the text should have strong contrast and be able to be enlarged without "
-            "breaking the layout, and the menu must work with a keyboard, so older passengers who find a mouse hard "
-            "can still find their bus.",
+            "words in a photo. It can read a table row by row. All the pages should share one external CSS file, "
+            "instead of inline styles on every tag. Then the look stays the same everywhere, so it can be changed in "
+            "one place. For passengers with sight loss, the text should have strong contrast and be able to be made "
+            "bigger without breaking the layout. The menu must work with a keyboard, so older passengers who find a "
+            "mouse hard can still find their bus.",
       features=["It fixes structure, style and accessibility separately.", "It explains who each change helps."],
       followup="How would you test the rebuilt site with real passengers before it goes live?",
       weak="Use a table and a CSS file.",
