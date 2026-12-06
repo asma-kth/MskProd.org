@@ -15,7 +15,7 @@ LEVEL_UP = """<section class="lup" id="level-up" aria-labelledby="lup-h">
     <div class="lup-head">%s
       <div>
         <h2 id="lup-h">Level Up Your Answer</h2>
-        <p>Your writing missions from the end of every lesson's stretch page.</p>
+        <p>Your writing missions from the KS3 lessons and the OCR and AQA GCSE lessons.</p>
       </div>
     </div>
     <p class="lup-private"><b>Private to you.</b> This is saved in this browser on this device only. Nothing is sent

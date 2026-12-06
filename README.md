@@ -265,15 +265,16 @@ Progress is stored in the browser under `mskprod:ct`, and the name on the certif
 
 ## Level Up Your Answer
 
-Every Key Stage 3 and Key Stage 4 lesson (Computer Science for OCR J277, AQA 8525 and Edexcel 1CP2,
-and OCR J834 Creative iMedia) ends with a writing challenge at the bottom of its stretch page, and
-the lesson's notes link to it with a mission card. The student reads the mission, plans, writes,
+Every Key Stage 3 lesson and every GCSE Computer Science lesson for OCR J277 and AQA 8525 ends with
+a writing challenge at the bottom of its stretch page, and the lesson's notes link to it with a
+mission card. The Edexcel 1CP2 and Creative iMedia lessons have none (`NOT_COVERED` in
+`content/level_up/__init__.py`). The student reads the mission, plans, writes,
 gets feedback, improves and earns progress, with Pixel as the writing coach. A lesson that ends a
 unit adds a boss challenge: the same ideas in an unfamiliar scenario.
 
 ```
 content/level_up/              The challenges, one module per year or course (ks3_y7, ks3_y8, ks3_y9,
-                               ks4_ocr, ks4_aqa, ks4_edexcel, ks4_imedia), the data model and checks
+                               ks4_ocr, ks4_aqa), the data model and checks
 mskbuild/levelup.py            The shared component: the section, the mission card, the printed sheet
 static/js/levelup.js           The feedback engine (window.MskLevelUp) and the page
 static/js/levelup-progress.js  The Level Up part of /progress/
@@ -288,8 +289,8 @@ success criteria (each a `K(kind, text, look, good, next, dev, look2)`), the ide
 uses and acceptable alternatives, misconceptions (`M(text, find, fix, unless, example)`), hints,
 sentence starters, a model answer and what makes it good, a deeper follow up question, and a typical
 weak first attempt. The kinds of criterion and how each is recognised are described at the top of
-`content/level_up/__init__.py`. `python3 build.py` stops if a KS3 or KS4 lesson has no challenge or a
-challenge is incomplete, and
+`content/level_up/__init__.py`. `python3 build.py` stops if a KS3, OCR or AQA lesson has no challenge
+or a challenge is incomplete, and
 
 ```bash
 node tools/check_levelup.mjs

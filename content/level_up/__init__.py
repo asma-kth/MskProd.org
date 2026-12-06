@@ -1,7 +1,8 @@
-"""Level Up Your Answer: a writing challenge at the end of every Key Stage 3 and
-Key Stage 4 lesson.
+"""Level Up Your Answer: a writing challenge at the end of every Key Stage 3
+lesson and every OCR J277 and AQA 8525 GCSE Computer Science lesson. The
+Edexcel and Creative iMedia lessons do not have one.
 
-Every lesson has one challenge of its own, written from what that lesson
+Every lesson it covers has one challenge of its own, written from what that lesson
 teaches: a mission title and a short scenario, a question with a command word,
 three success criteria that belong to that question, the ideas a good answer
 uses and acceptable alternatives, the misconceptions to watch for, optional
@@ -62,7 +63,15 @@ SKILLS = {"explain": "Clear Explainer", "compare": "Strong Comparer", "justify":
 KINDS = ("point", "explain", "apply", "compare", "judge", "balance")
 
 # The modules that hold the challenges, in teaching order.
-MODULES = ("ks3_y7", "ks3_y8", "ks3_y9", "ks4_ocr", "ks4_aqa", "ks4_edexcel", "ks4_imedia")
+MODULES = ("ks3_y7", "ks3_y8", "ks3_y9", "ks4_ocr", "ks4_aqa")
+
+# The courses that have no Level Up challenges.
+NOT_COVERED = ("ks4/edexcel/", "ks4/imedia/")
+
+
+def covers(key):
+    """Whether a stretch lesson should have a challenge."""
+    return not key.startswith(NOT_COVERED)
 
 
 @dataclass

@@ -121,8 +121,7 @@
       "and Pixel agreed on your evidence; your teacher can confirm it."));
 
     if (!list.length) {
-      box.appendChild(el("p", "lup-empty", "No missions yet. Every lesson's stretch page ends with one: pick a lesson " +
-        "below to start."));
+      box.appendChild(el("p", "lup-empty", "No missions yet. Pick a lesson below to start one."));
     }
     if (open.length) {
       box.appendChild(el("h3", "lup-h3", "Carry on"));

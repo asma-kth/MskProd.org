@@ -114,7 +114,7 @@ def _tasks_of(recs):
 
 
 def _lu(r):
-    """A lesson's Level Up Your Answer challenge: every Key Stage 3 and Key Stage 4 lesson has one."""
+    """A lesson's Level Up Your Answer challenge: every Key Stage 3 lesson and every OCR and AQA GCSE lesson has one."""
     return level_up.for_lesson(r["key"]) if r["stage"] in ("ks3", "ks4") else None
 
 
@@ -1381,7 +1381,7 @@ def build(register, add_search):
     recs = records()
     import os
     if not os.environ.get("LEVELUP_PARTIAL"):
-        level_up.check([r["key"] for r in recs if r["stage"] in ("ks3", "ks4")])
+        level_up.check([r["key"] for r in recs if r["stage"] in ("ks3", "ks4") and level_up.covers(r["key"])])
     LEVELUP_INDEX.update(_levelup_index(recs))
     ks3r = [r for r in recs if r["stage"] == "ks3"]
     ks4r = [r for r in recs if r["stage"] == "ks4"]
