@@ -39,6 +39,9 @@ jobs:
       - name: Check the marking of every stretch task
         run: node tools/check_stretch.mjs
 
+      - name: Check every Level Up Your Answer challenge
+        run: node tools/check_levelup.mjs
+
       - name: Build the site
         run: python3 build.py
 

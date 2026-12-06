@@ -25,6 +25,11 @@ A criterion is one of these kinds:
   explain  develops the idea with a reason or a consequence: `look` and a
            reason word (because, so, this means...) in the same sentence or
            the one after it
+
+  A point or explain criterion that asks for two things, such as what
+  hardware is and an example of it, puts one in `look` and the other in
+  `look2`: both must then be in the sentence or the one after it, and one
+  alone is Developing.
   apply    ties the idea to the scenario: `look` and one of the challenge's
            `scene` words in the same sentence, or in two sentences joined by a
            reason word

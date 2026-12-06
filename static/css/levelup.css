@@ -256,7 +256,7 @@
 .lu-boss .lu-label, .lu-boss .lu-question { color: #fff; }
 .lu-boss .lu-cmd { background: var(--lu-gold); color: #1F1A05; }
 .lu-boss-tag {
-  display: inline-block; margin: 0; padding: .2rem .7rem; border-radius: var(--r-pill); background: #F43F5E; color: #fff;
+  display: inline-block; margin: 0; padding: .2rem .7rem; border-radius: var(--r-pill); background: #BE123C; color: #fff;
   font-family: var(--font-display); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem;
 }
 .lu-boss-h { margin: .4rem 0 .2rem; color: #fff; font-size: var(--step-2); }
@@ -347,3 +347,47 @@
 .lu-ev-ico { font-weight: 900; text-align: center; }
 .lu-ev-sum { margin: .6rem 0 0; font-weight: 600; }
 @media (max-width: 600px) { .lu-ev { padding: var(--sp-3); } }
+
+/* ------------------------------------------------ the progress page */
+.lup { margin-top: var(--sp-6); padding: var(--sp-5); border-radius: var(--r-l); background: #FFFBEA; border: 2px solid #E9D9A6; color: var(--lu-ink); }
+.lup-head { display: flex; gap: var(--sp-4); align-items: center; }
+.lup-head .lu-card-art { width: 64px; height: 64px; flex: none; }
+.lup-head h2 { margin: 0 0 .2rem; }
+.lup-head p { margin: 0; color: var(--ink-3); }
+.lup-private { margin: var(--sp-4) 0; padding: .6rem .9rem; border-radius: var(--r-m); background: #fff; border-left: 6px solid var(--teal-deep); }
+.lup-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin: var(--sp-3) 0; }
+.lup-stat { margin: 0; padding: .6rem .8rem; border-radius: var(--r-m); background: #fff; border: 1px solid var(--border); display: grid; }
+.lup-stat b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.1; }
+.lup-stat span { font-size: .9rem; color: var(--ink-3); }
+.lup-h3 { margin: var(--sp-5) 0 .5rem; font-size: 1.1rem; }
+.lup-h4 { margin: var(--sp-3) 0 .3rem; font-size: 1rem; }
+.lup-badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .55rem; }
+.lup-badge { display: grid; gap: .1rem; padding: .6rem .8rem; border-radius: var(--r-m); background: #fff; border: 2px dashed #C9BEA3; }
+.lup-badge.is-on { border-style: solid; border-color: #C58A12; background: #FFF6D6; }
+.lup-badge span { font-size: .9rem; }
+.lup-badge small { color: var(--ink-3); }
+.lup-small { font-size: .9rem; color: var(--ink-3); margin: .5rem 0 0; }
+.lup-empty { margin: var(--sp-4) 0 0; padding: .7rem .9rem; border-radius: var(--r-m); background: #fff; font-weight: 600; }
+.lup-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.lup-item { display: grid; gap: .2rem; padding: .7rem .9rem; border-radius: var(--r-m); background: #fff; border: 1px solid var(--border); border-left-width: 6px; }
+.lup-item.is-complete { border-left-color: var(--lu-ok); }
+.lup-item.is-working { border-left-color: #C58A12; }
+.lup-item.is-draft { border-left-color: var(--lu-next); }
+.lup-name { font-weight: 800; }
+.lup-where { font-size: .88rem; color: var(--ink-3); }
+.lup-tag { font-size: .9rem; font-weight: 700; }
+.lup-ico { display: inline-block; width: 1.3em; }
+.lup-target, .lup-note { margin: .15rem 0 0; font-size: .92rem; }
+.lup-find { margin-top: var(--sp-5); padding: .6rem .9rem; border-radius: var(--r-m); background: #fff; border: 1px solid var(--border); }
+.lup-find summary { cursor: pointer; font-weight: 700; }
+.lup-find-list { margin: 0; padding-left: 1.2rem; }
+.lup-find-list li { margin: .25rem 0; }
+.lup-mini { display: inline-block; margin-left: .4rem; padding: 0 .45rem; border-radius: var(--r-pill); background: var(--lu-ok-bg); color: var(--lu-ok); font-size: .78rem; font-weight: 800; }
+.lup-mini.is-boss { background: #EDE7F6; color: #4C1D95; }
+.lup-tools { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid #E9D9A6; }
+.lup-tools .lup-h3 { margin-top: 0; }
+.lup-msg { margin: .5rem 0 0; font-weight: 600; min-height: 1.2em; }
+@media (max-width: 600px) {
+  .lup { padding: var(--sp-4); margin-left: -.35rem; margin-right: -.35rem; }
+  .lup-head .lu-card-art { width: 48px; height: 48px; }
+}

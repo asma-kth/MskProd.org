@@ -295,7 +295,7 @@ Corrections: [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
 
     # ----------------------------------------------------------- privacy
     privacy = """
-**Last updated: October 2026**
+**Last updated: December 2026**
 
 MskProd Computing is run by Ms Kethiri, who is responsible for this policy and can be contacted at [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
 
@@ -334,6 +334,7 @@ The following may be stored locally:
 | Your Pixel Run progress: the level you reached, your stars, which challenges you have solved, and whether you chose quiz mode or calm mode | So the game can pick up where you stopped |
 | Your Computational Thinking Adventure progress: levels finished, stars, XP, badges, chests, your daily streak and your sound, voice and animation settings | So the adventure can pick up where you stopped |
 | The name you type on an adventure certificate | So it is still there next time you print it |
+| Your Level Up Your Answer missions: your plans, answers and revisions, Pixel's feedback, the evidence you picked, your XP and badges, and what Pixel is wearing | So you can come back to a mission, see how your answer improved and download a report for your teacher |
 
 **This data never leaves your device.** It is not transmitted to any server, it is not accessible to the site owner, and there is no mechanism by which it could be. It is stored by your browser under this website's address and is readable only by this website on this device.
 
@@ -350,6 +351,8 @@ If you email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org), your email a
 ## The mascot
 
 Pixel, the robot cat, runs entirely in your browser. The facts, tips and messages are all contained in a JavaScript file downloaded with the page. Nothing you do is analysed and no request is made to any server when Pixel speaks.
+
+The writing feedback in Level Up Your Answer works the same way: Pixel compares your answer with criteria written by a teacher, inside your own browser. Your writing is not sent anywhere and nobody else can see it unless you choose to download a report and share it.
 
 ## Third party services
 

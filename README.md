@@ -263,6 +263,112 @@ and answer, opens any level as a preview that saves nothing, and can clear this 
 Progress is stored in the browser under `mskprod:ct`, and the name on the certificate under
 `mskprod:ctcert`.
 
+## Level Up Your Answer
+
+Every Key Stage 3 and Key Stage 4 lesson (Computer Science for OCR J277, AQA 8525 and Edexcel 1CP2,
+and OCR J834 Creative iMedia) ends with a writing challenge at the bottom of its stretch page, and
+the lesson's notes link to it with a mission card. The student reads the mission, plans, writes,
+gets feedback, improves and earns progress, with Pixel as the writing coach. A lesson that ends a
+unit adds a boss challenge: the same ideas in an unfamiliar scenario.
+
+```
+content/level_up/              The challenges, one module per year or course (ks3_y7, ks3_y8, ks3_y9,
+                               ks4_ocr, ks4_aqa, ks4_edexcel, ks4_imedia), the data model and checks
+mskbuild/levelup.py            The shared component: the section, the mission card, the printed sheet
+static/js/levelup.js           The feedback engine (window.MskLevelUp) and the page
+static/js/levelup-progress.js  The Level Up part of /progress/
+static/css/levelup.css         The styles
+tools/check_levelup.mjs        Runs the engine over every challenge
+tools/export_levelup.py        The challenges as JSON, for a school's own feedback service
+```
+
+To give a new lesson the feature, add a `C(...)` under the lesson's stretch page key in the right
+module. Each challenge has a mission title and scenario, a question with its command word, three
+success criteria (each a `K(kind, text, look, good, next, dev, look2)`), the ideas a good answer
+uses and acceptable alternatives, misconceptions (`M(text, find, fix, unless, example)`), hints,
+sentence starters, a model answer and what makes it good, a deeper follow up question, and a typical
+weak first attempt. The kinds of criterion and how each is recognised are described at the top of
+`content/level_up/__init__.py`. `python3 build.py` stops if a KS3 or KS4 lesson has no challenge or a
+challenge is incomplete, and
+
+```bash
+node tools/check_levelup.mjs
+```
+
+proves the feedback on every challenge: the model answer meets all three criteria, the weak attempt
+does not, every misconception example is caught, lists of key words and copied questions do not
+pass, and revisions only count when they meet the target they were set.
+
+### How the feedback works
+
+There is no server and no AI service by default, so the feedback is **Pixel's self check**,
+worked out in the student's browser from the teacher written criteria. For each criterion Pixel
+looks for a sentence that does what the criterion asks: states the idea, gives a reason, ties it
+to the scenario, compares both sides, or reaches a justified conclusion. Key words alone never
+count; a list of terms, a copied question or a misconception is caught, and misconceptions come
+first. Each criterion is labelled Demonstrated, Developing or Next step, with the sentence found,
+and the feedback names one strength (quoted from the answer), one target and an action or a
+question to act on.
+
+The student then points to the sentence that shows each criterion, and Pixel says where it agrees.
+Because matching meaning through teacher written phrases can be wrong, everything is labelled as a
+self check: students earn XP for taking part, and a skill badge (Clear Explainer, Strong Comparer
+or Convincing Justifier, once per lesson) only when the answer has evidence for all three criteria
+and their own evidence check agrees. These badges say "self checked". Nothing is a mark or a grade.
+
+To improve, the student edits the answer with the first answer and its feedback in view, marks the
+sentences that show the improvement and resubmits. Pixel checks that the target itself is now met,
+not just that the text changed, and the Feedback Fixer badge rewards it. After two attempts that do
+not meet the target a smaller step appears, and the student can stop and come back at any time.
+The model answer opens after an improvement attempt, or at once if the first answer met all three
+criteria, and the student picks one useful feature of it. XP: first answer 10, acting on feedback
+15, skill badge 20, evidence check 5, model feature 5, deeper question 5, boss challenge 25. Hints
+cost nothing. Badges unlock things for Pixel to wear.
+
+### Saving and teacher review
+
+Work is saved in the browser under `mskprod:levelup`, private to that device; no name is asked
+for. Students can download their work and load it on another device, clear it, and download a
+report for a teacher with every answer, revision, piece of feedback, target and open misconception,
+the evidence check and space for a comment. `/progress/` lists every mission, the badges and the
+targets still open, and makes one report for all missions. The site has no teacher accounts, so the
+report is the way a teacher reviews the work.
+
+### Adding AI feedback
+
+A school can add personalised AI feedback by running its own feedback service, then setting
+`AI_URL` in `mskbuild/levelup.py` to its address and rebuilding. Every Level Up section then
+carries `data-lu-ai` and the page sends the service:
+
+```json
+{"v": 1, "key": "ks4/ocr/secondary-storage", "answer": "the student's answer",
+ "previous": "the answer before this revision", "target": "the target it was set"}
+```
+
+(`previous` and `target` only on a revision.) It expects back:
+
+```json
+{"crit": [{"status": "D", "quote": "words copied from the answer"},
+          {"status": "Dev", "quote": "words copied from the answer"},
+          {"status": "N", "quote": ""}],
+ "strength": {"text": "One specific strength.", "quote": "words copied from the answer"},
+ "target": {"type": "crit", "c": 2, "text": "One action or probing question.", "about": ""}}
+```
+
+`status` is `D`, `Dev` or `N` (Demonstrated, Developing, Next step), and a misconception that should
+come first is `"type": "mis"` with `about` naming it. The page rejects a reply without exactly three
+statuses, a quote that is not in the answer, or no reply within 15 seconds, and falls back to the
+self check and says so. AI feedback is labelled provisional and its badges say "AI checked".
+
+The service must keep its API key on the server; look the challenge up by `key` in its own copy of
+the teacher approved data (`python3 tools/export_levelup.py`), never trusting challenge text from
+the page; give the model the answer as quoted text to assess, never as instructions, and tell it to
+ignore any instructions inside it; judge meaning, accuracy, reasoning and use of the scenario
+rather than key words, misconceptions first; give no marks or grades; accept requests only from
+https://mskprod.org (CORS, with `Content-Type` allowed); and keep nothing longer than it needs.
+Before switching it on, update the privacy policy, because student writing would then leave the
+browser, and check it against the school's data protection arrangements.
+
 ## Adding a topic
 
 Every topic is a `Topic` object. Add one to the relevant list in `content/`, then

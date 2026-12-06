@@ -176,6 +176,14 @@
    "my me can could will would should may might must do does did not no has have had into about also just only " +
    "very more most less such each any some all both other one how why").split(" ").forEach(function (w) { STOP[w] = 1; });
 
+  /* The words that hold a sentence together. Real sentences, even short
+     ones, are full of them; a string of key words has almost none, however
+     many "because" and "so" are dropped into it. */
+  var CORE = {};
+  ("the a an is are was were be been being am it its this that these those to of in on at for from by with as " +
+   "which who when where if than there their they them he she his her we our you your i my me us can could will " +
+   "would should may might must do does did has have had into onto not no").split(" ").forEach(function (w) { CORE[w] = 1; });
+
   /* A reason word only counts when something real follows it: "because it is
      better" or "so it is easier" gives no reason at all. */
   var VAGUE = {};
@@ -214,18 +222,33 @@
        both     both sides, but not compared directly
        choice   a choice with no reason, or that does not weigh the alternative
        reason   reasoning about an option, but no clear choice */
+  /* For a point or explain criterion that asks for two things (what hardware
+     is and an example, a size and whether it fits), look holds one and look2
+     the other: both must be in the sentence or the one after it. */
+  function pairAt(c, s, nx) {
+    var a = any(s.st, c.look), b = any(s.st, c.look2);
+    if ((a && b) || (a && nx && any(nx.st, c.look2)) || (b && nx && any(nx.st, c.look))) return "both";
+    return a || b ? "one" : "";
+  }
+
   function judgeCrit(ch, c, S) {
     var best = { status: "N", i: -1, why: "" }, cross = -1;
+    var two = !!(c.look2 && c.look2.length && (c.kind === "point" || c.kind === "explain"));
     function take(status, i, why) { if (RANK[status] > RANK[best.status]) best = { status: status, i: i, why: why || "" }; }
     for (var i = 0; i < S.length && best.status !== "D"; i++) {
       var s = S[i], nx = S[i + 1];
       var hit = any(s.st, c.look);
       if (c.kind === "point") {
-        if (hit) take(s.n >= 3 ? "D" : "Dev", i, "short");
+        if (two) {
+          var pr = pairAt(c, s, nx);
+          if (pr === "both" && s.n >= 3) take("D", i);
+          else if (pr) take("Dev", i, "pair");
+        } else if (hit) take(s.n >= 3 ? "D" : "Dev", i, "short");
       } else if (c.kind === "explain") {
-        if (hit) {
-          if (s.n >= MIN && (reasonIn(s) || (nx && reasonIn(nx) && nx.n >= 4))) take("D", i);
-          else take("Dev", i, s.n >= MIN || reasonIn(s) ? "idea" : "short");
+        var pe = two ? pairAt(c, s, nx) : (hit ? "both" : "");
+        if (pe) {
+          if (pe === "both" && s.n >= MIN && (reasonIn(s) || (nx && reasonIn(nx) && nx.n >= 4))) take("D", i);
+          else take("Dev", i, pe === "one" ? "pair" : two ? "link" : s.n >= MIN || reasonIn(s) ? "idea" : "short");
         }
       } else if (c.kind === "apply") {
         var scene = any(s.st, ch.scene);
@@ -279,7 +302,8 @@
   var DEV_STRENGTH = {
     idea: "You named a relevant idea.", short: "You named a relevant idea.", scene: "You connected your answer to the scenario.",
     one: "You described one side clearly.", both: "You discussed both sides.", choice: "You made a clear choice.",
-    reason: "You gave a reason that could support a recommendation."
+    reason: "You gave a reason that could support a recommendation.", pair: "You have one part of this criterion.",
+    link: "You have both parts of this criterion."
   };
   function devStrength(c, r) {
     if (c.kind === "apply" && r.why === "idea") return "You made a relevant point.";
@@ -291,6 +315,8 @@
       "You gave both sides. Now weigh them against each other, using however, but or although." :
       "You mentioned both. Now compare them directly in one sentence, using whereas, but or than.";
     if (r.why === "short") return "Turn that into a full sentence that explains it: what does it lead to, and why?";
+    if (r.why === "link") return "You have both parts. Now link them with because or so, to explain what one means "
+      + "for the other.";
     if ((c.kind === "apply" && r.why === "idea") || (c.kind === "judge" && r.why === "reason")) return c.next;
     return c.dev || c.next;
   }
@@ -370,7 +396,10 @@
       var share = covered(x.st, phrases) / x.st.length;
       var f = ws.filter(function (y) { return STOP[y]; }).length / ws.length;
       var dist = phrases.filter(function (p) { return at(x.st, p) >= 0; }).length;
-      return (share >= 0.7 && ws.length >= 18) || (share >= 0.55 && f < 0.3 && dist >= 5);
+      var core = ws.filter(function (y) { return CORE[y]; }).length / ws.length;
+      // a long run of words with no commas and almost none of the words that build a sentence
+      var bare = core < 0.12 && dist >= 4 && !/[,;:()]/.test(x.text);
+      return (share >= 0.7 && ws.length >= 18) || (share >= 0.55 && f < 0.3 && dist >= 5) || bare;
     });
     return fn < 0.2 || listy || crammed || (!S.some(reasonIn) && avg < 7 && distinct >= 4);
   }
@@ -420,7 +449,9 @@
       var c = ch.c[si], r = res.crit[si];
       res.strength = { c: si, quote: r.quote,
         text: res.stuffed ? "You know some of the key words for this question." :
-          r.status === "D" ? c.good : devStrength(c, r) };
+          r.status === "D" ? c.good : r.why === "pair" ? "You made a start on criterion " + (si + 1) +
+          ": one of the two things it asks for is here." : r.why === "link" ? "Criterion " + (si + 1) +
+          " has both of its parts here." : devStrength(c, r) };
     } else {
       res.strength = { c: -1, quote: quote(S[0] ? S[0].text : "", 18), text: "You made a start, and that is the hardest part." };
     }
@@ -474,7 +505,7 @@
     if (norm(before) === norm(after)) { out.why = "same"; return out; }
     if (ch2.added < 3 && t.type !== "mis") { out.why = "tiny"; return out; }
     if (t.type === "mis") {
-      var still = res.ai ? !!(res.target && res.target.type === "mis" && res.target.about === t.about) :
+      var still = res.ai ? !!(res.target && res.target.type === "mis") :
         res.mis.some(function (m) { return m.m === t.m; });
       if (!still) {
         out.improved = true;
@@ -596,8 +627,9 @@
       if (m.boss && m.boss.rounds && m.boss.rounds.length) {
         var bl = m.boss.rounds[m.boss.rounds.length - 1];
         lines.push(""); lines.push("Boss challenge answer:"); lines.push(bl.text);
-        if (bl.res) lines.push("Boss result: " + (bl.res.complete ? "all three criteria had evidence" :
-          "target: " + bl.res.target.text));
+        if (bl.res) lines.push("Boss result (Pixel's self check): " + (bl.res.complete ? "all three criteria had " +
+          "evidence" + (m.xp && m.xp.boss ? ", and the student's own evidence agreed" : "") : "target: " +
+          bl.res.target.text) + ".");
       }
       if (m.review) lines.push("Teacher review requested on " + day(m.review) + ".");
       lines.push(""); lines.push("Teacher comment:"); lines.push(""); lines.push("________"); lines.push("");
@@ -611,10 +643,39 @@
       "pre{white-space:pre-wrap;font:inherit}</style></head><body><pre>" + esc(text) + "</pre></body></html>";
   }
 
+  /* Loading a downloaded save file: only well formed missions come in, and
+     for each lesson the newer copy wins. Returns how many were taken. */
+  function okMission(m) {
+    if (!m || typeof m !== "object" || Array.isArray(m)) return false;
+    if (m.rounds !== undefined && !Array.isArray(m.rounds)) return false;
+    var rounds = m.rounds || [];
+    if (["feedback", "improve", "done"].indexOf(m.stage) >= 0 && !rounds.length) return false;
+    return rounds.every(function (r) {
+      return r && typeof r.text === "string" && r.res && Array.isArray(r.res.crit) && r.res.crit.length === 3 &&
+        r.res.crit.every(function (c) { return c && LABELS.hasOwnProperty(c.status); }) &&
+        r.res.strength && typeof r.res.strength.text === "string" && r.res.target &&
+        typeof r.res.target.text === "string";
+    });
+  }
+  function mergeSave(all, j) {
+    if (!j || j.app !== "mskprod-levelup" || !j.data || !j.data.missions || typeof j.data.missions !== "object")
+      throw new Error("not a Level Up save file");
+    var n = 0;
+    Object.keys(j.data.missions).forEach(function (k) {
+      if (!/^[a-z0-9\/-]{1,120}$/.test(k)) return;
+      var a = all.missions[k], b = j.data.missions[k];
+      if (!okMission(b)) return;
+      if (!a || (+b.updated || 0) > (+a.updated || 0)) { all.missions[k] = b; n++; }
+    });
+    if (typeof j.data.wear === "string") all.wear = j.data.wear.slice(0, 20);
+    return n;
+  }
+  function saveFile(all) { return JSON.stringify({ app: "mskprod-levelup", v: 1, saved: Date.now(), data: all }); }
+
   var ENGINE = { norm: norm, stem: stem, stems: stems, split: split, at: at, feedback: feedback,
                  improvement: improvement, changes: changes, sentenceStatus: sentenceStatus, RANK: RANK,
                  XP: XP, BADGES: BADGES, LABELS: LABELS, totals: totalsOf, report: reportText,
-                 reportHTML: reportHTML, day: day };
+                 reportHTML: reportHTML, day: day, mergeSave: mergeSave, saveFile: saveFile };
   window.MskLevelUp = ENGINE;
 
   /* ================================================================ page */
@@ -671,18 +732,21 @@
       j.crit.forEach(function (c) {
         if (!c || ["D", "Dev", "N"].indexOf(c.status) < 0) { ok = false; return; }
         var q = inText(text, c.quote), i = -1;
+        if (c.status !== "N" && !q) { ok = false; return; }
         for (var n = 0; q && n < S.length; n++) if (norm(S[n]).indexOf(norm(q)) >= 0) { i = n; break; }
         crit.push({ status: c.status, i: i, quote: q, why: "" });
       });
       if (!ok) return null;
       var st = j.strength || {}, tg = j.target || {};
+      if (typeof st.quote === "string" && st.quote.trim() && !inText(text, st.quote)) return null;
       var stext = typeof st.text === "string" ? st.text.slice(0, 400) : "";
       var ttext = typeof tg.text === "string" ? tg.text.slice(0, 400) : "";
       var complete = crit.every(function (c) { return c.status === "D"; });
       if (!stext || (!complete && !ttext)) return null;
       var tc = -1;
       for (var k = 0; k < crit.length; k++) if (crit[k].status !== "D") { tc = k; break; }
-      if (typeof tg.c === "number" && tg.c >= 0 && tg.c < crit.length) tc = tg.c;
+      if (typeof tg.c === "number" && tg.c >= 0 && tg.c < crit.length && tg.c === Math.floor(tg.c) &&
+        crit[tg.c].status !== "D") tc = tg.c;
       return { ai: true, crit: crit, mis: [], stuffed: false, copied: false, complete: complete,
         strength: { c: -1, quote: inText(text, st.quote), text: stext },
         target: complete ? { type: "none", text: "All three criteria have evidence. Try the deeper question to push "
@@ -714,8 +778,19 @@
       return m;
     }
     var M = mine();
+    var wearSet = false;
     function save() {
       M.updated = Date.now();
+      // another tab may have saved other missions since this page opened:
+      // keep what is stored for them, and change only this mission
+      var fresh = store.get(KEY, null);
+      if (fresh && typeof fresh === "object" && fresh.missions && typeof fresh.missions === "object") {
+        Object.keys(ALL.missions).forEach(function (k) {
+          if (k !== CH.k && !Object.prototype.hasOwnProperty.call(fresh.missions, k)) delete ALL.missions[k];
+        });
+        Object.keys(fresh.missions).forEach(function (k) { if (k !== CH.k) ALL.missions[k] = fresh.missions[k]; });
+        if (!wearSet) ALL.wear = typeof fresh.wear === "string" ? fresh.wear : "";
+      }
       ALL.missions[CH.k] = M;
       store.set(KEY, ALL);
       if (savedEl) { savedEl.textContent = "Saved on this device"; }
@@ -774,7 +849,6 @@
       var n = document.createElement(tag);
       if (attrs) Object.keys(attrs).forEach(function (k) {
         if (k === "text") n.textContent = attrs[k];
-        else if (k === "html") n.innerHTML = attrs[k];
         else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) n.setAttribute(k, attrs[k]);
       });
       (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
@@ -1013,83 +1087,94 @@
       return box;
     }
     /* The guided self check: the student points to the sentence that shows
-       each criterion, and Pixel says whether it found the same evidence. */
-    function evidenceBox(last) {
-      var ri = M.rounds.length - 1, S = split(last.text);
-      var ev = M.ev && M.ev.r === ri ? M.ev : null;
-      var box = el("div", { class: "lu-ev", role: "group", "aria-labelledby": "lu-ev-h" });
-      box.appendChild(el("h3", { id: "lu-ev-h", class: "lu-sub", tabindex: "-1", text: "Find your evidence" }));
-      box.appendChild(el("p", { class: "lu-help-txt", text: "This is a self check. For each criterion, choose the "
-        + "sentence in your answer that shows it. If none does, choose Not yet. Pixel then compares your choice with "
-        + "its own." }));
-      CH.c.forEach(function (c, k) {
-        var fs = el("fieldset", { class: "lu-ev-q" });
-        fs.appendChild(el("legend", { text: (k + 1) + ". " + c.t }));
-        var opts = S.map(function (sent, j) { return [j, quote(sent, 16)]; }).concat([[-1, "Not in my answer yet"]]);
-        opts.forEach(function (o) {
-          var id = "lu-ev-" + k + "-" + (o[0] < 0 ? "n" : o[0]);
-          var r = el("input", { type: "radio", name: "lu-ev-" + k, id: id, value: String(o[0]) });
-          if (ev && ev.picks[k] === o[0]) r.checked = true;
-          fs.appendChild(el("div", { class: "lu-radio" + (o[0] < 0 ? " is-none" : "") }, [r, el("label", { for: id, text: o[1] })]));
-        });
-        box.appendChild(fs);
-      });
-      box.appendChild(btn("Check my evidence", "evidence", "lu-go"));
-      var o2 = el("div", { class: "lu-ev-out", "aria-live": "polite" });
-      if (ev) o2.appendChild(evidenceResult(ev, last));
-      box.appendChild(o2);
-      return box;
-    }
-    function verdict(last, k, p) {
-      var r = last.res.crit[k];
+       each criterion, and Pixel says whether it found the same evidence. The
+       same picker serves the mission and its boss challenge. */
+    function verdict(ch, round, k, p) {
+      var r = round.res.crit[k];
       if (p < 0) return r.status === "N" ? "agreed" : "missed";
-      var st = sentenceStatus(CH, last.text, k, p);
+      var st = sentenceStatus(ch, round.text, k, p);
       if (r.status === "D" && (p === r.i || st === "D")) return "agreed";
       if (st !== "N" || (r.status !== "N" && p === r.i)) return "partly";
       return "look";
     }
-    function evidenceAgreed() {
-      var ri = M.rounds.length - 1, last = M.rounds[ri];
-      if (!M.ev || M.ev.r !== ri || !last) return false;
-      return last.res.crit.every(function (r, k) { return r.status === "D" && M.ev.picks[k] >= 0 &&
-        M.ev.agree[k] === "agreed"; });
+    function agreed(round, ev) {
+      return !!ev && round.res.crit.every(function (r, k) {
+        return r.status === "D" && ev.picks[k] >= 0 && ev.agree[k] === "agreed"; });
     }
-    function evidenceResult(ev, last) {
+    function evidenceAgreed() {
+      var ri = M.rounds.length - 1;
+      return !!M.ev && M.ev.r === ri && ri >= 0 && agreed(M.rounds[ri], M.ev);
+    }
+    function picker(ch, round, ev, pre, what, hTag, won) {
+      var S = split(round.text);
+      var box = el("div", { class: "lu-ev", role: "group", "aria-labelledby": pre + "-h" });
+      box.appendChild(el(hTag, { id: pre + "-h", class: "lu-sub", tabindex: "-1", text: "Find your evidence" }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: "This is a self check. For each criterion, choose the "
+        + "sentence in your answer that shows it. If none does, choose Not in my answer yet. Pixel then compares "
+        + "your choice with its own." }));
+      ch.c.forEach(function (c, k) {
+        var fs = el("fieldset", { class: "lu-ev-q" });
+        fs.appendChild(el("legend", { text: (k + 1) + ". " + c.t }));
+        S.map(function (sent, j) { return [j, quote(sent, 16)]; }).concat([[-1, "Not in my answer yet"]])
+          .forEach(function (o) {
+            var id = pre + "-" + k + "-" + (o[0] < 0 ? "n" : o[0]);
+            var r = el("input", { type: "radio", name: pre + "-" + k, id: id, value: String(o[0]) });
+            if (ev && ev.picks[k] === o[0]) r.checked = true;
+            fs.appendChild(el("div", { class: "lu-radio" + (o[0] < 0 ? " is-none" : "") }, [r,
+              el("label", { for: id, text: o[1] })]));
+          });
+        box.appendChild(fs);
+      });
+      box.appendChild(btn("Check my evidence", what, "lu-go"));
+      var o2 = el("div", { class: "lu-ev-out", "aria-live": "polite" });
+      if (ev) o2.appendChild(evidenceRows(ch, round, ev, won));
+      box.appendChild(o2);
+      return box;
+    }
+    function evidenceRows(ch, round, ev, won) {
       var ICONS = { agreed: "✓", partly: "◐", look: "?", missed: "!" };
+      var NAMES = { agreed: "Agreed", partly: "Partly", look: "Look again", missed: "Look again" };
       var ul = el("ul", { class: "lu-ev-res" });
-      CH.c.forEach(function (c, k) {
-        var v = ev.agree[k], p = ev.picks[k], r = last.res.crit[k], txt;
-        if (v === "agreed") txt = p < 0 ? "Agreed: it is not there yet. Your next step: " + c.next :
-          "Agreed. Pixel found evidence in that sentence too.";
+      ch.c.forEach(function (c, k) {
+        var v = ev.agree[k], p = ev.picks[k], r = round.res.crit[k], txt;
+        if (v === "agreed") txt = p < 0 ? "It is not there yet. Your next step: " + c.next :
+          "Pixel found evidence in that sentence too.";
         else if (v === "partly") txt = "That sentence makes a start. " + (c.dev || c.next);
         else if (v === "look") txt = "Pixel could not find this criterion in that sentence. Read the criterion again: "
           + "does the sentence really do it?";
         else txt = "You may have more than you think. Pixel found " + (r.status === "D" ? "evidence" : "a start") +
-          (r.quote ? " here: \u201c" + r.quote + "\u201d" : "") + ". Look again.";
+          (r.quote ? " in this sentence: \u201c" + r.quote + "\u201d " : ". ") + "Look again.";
         ul.appendChild(el("li", { class: "lu-ev-row is-" + v }, [
           el("span", { class: "lu-ev-ico", "aria-hidden": "true", text: ICONS[v] }),
-          el("span", {}, [el("b", { text: (k + 1) + ". " + { agreed: "Agreed", partly: "Partly", look: "Look again",
-            missed: "Look again" }[v] + ": " }), txt])]));
+          el("span", {}, [el("b", { text: (k + 1) + ". " + NAMES[v] + ": " }), txt])]));
       });
       var box = el("div", {}, [ul]);
-      if (evidenceAgreed() && last.res.complete) box.appendChild(el("p", { class: "lu-ev-sum", text: "You and Pixel "
-        + "agree on all three criteria. " + (M.xp.skill ? "The " + skillName() + " badge is yours (self checked)." :
-        "") }));
-      else box.appendChild(el("p", { class: "lu-ev-sum", text: "Where you and Pixel disagree, read that criterion "
-        + "again. Anything not there yet is your next step." }));
+      box.appendChild(el("p", { class: "lu-ev-sum", text: agreed(round, ev) ? "You and Pixel agree on all three "
+        + "criteria. " + (won || "") : "Where you and Pixel disagree, read that criterion again. Anything not there "
+        + "yet is your next step." }));
       return box;
+    }
+    function readPicks(ch, pre) {
+      var picks = ch.c.map(function (c, k) {
+        var r = root.querySelector('input[name="' + pre + "-" + k + '"]:checked');
+        return r ? parseInt(r.value, 10) : null;
+      });
+      if (picks.some(function (p) { return p === null || isNaN(p); })) {
+        say("Choose a sentence, or Not in my answer yet, for every criterion.", "think");
+        return null;
+      }
+      return picks;
+    }
+    function evidenceBox(last) {
+      var ri = M.rounds.length - 1;
+      return picker(CH, last, M.ev && M.ev.r === ri ? M.ev : null, "lu-ev", "evidence", "h3",
+        M.xp.skill ? "The " + skillName() + " badge is yours (self checked)." : "");
     }
     function checkEvidence() {
       var ri = M.rounds.length - 1, last = M.rounds[ri];
-      var picks = CH.c.map(function (c, k) {
-        var r = root.querySelector('input[name="lu-ev-' + k + '"]:checked');
-        return r ? parseInt(r.value, 10) : null;
-      });
-      if (picks.some(function (p) { return p === null; })) {
-        say("Choose a sentence, or Not yet, for every criterion.", "think");
-        return;
-      }
-      M.ev = { r: ri, picks: picks, agree: picks.map(function (p, k) { return verdict(last, k, p); }) };
+      var picks = readPicks(CH, "lu-ev");
+      if (!last || !picks) return;
+      M.ev = { r: ri, picks: picks, agree: picks.map(function (p, k) { return verdict(CH, last, k, p); }) };
       award("selfcheck");
       var badge = last.res.complete && evidenceAgreed() && !M.xp.skill;
       if (badge) { M.skillBy = "self"; award("skill"); }
@@ -1185,7 +1270,9 @@
         }
         BM.rounds.push(round);
         if (BM.rounds.length > 6) BM.rounds.splice(1, BM.rounds.length - 6);
-        if (r.complete) { BM.stage = "done"; award("boss"); say("Boss beaten! You used the ideas somewhere new.", "proud"); }
+        BM.ev = null;
+        if (r.complete && M.xp.boss) say("All three criteria again. You have already beaten this boss.", "proud");
+        else if (r.complete) say("Pixel found all three criteria. Point to your own evidence to beat the boss.", "cheer");
         else say("Good effort. One target to go: have another go at the boss.", "think");
         save();
         res.textContent = "";
@@ -1196,16 +1283,37 @@
       return box;
     }
     function bossResult(round, b) {
-      var r = round.res, box = el("div", { class: "lu-boss-fb" });
-      box.appendChild(el("h5", { tabindex: "-1", text: r.complete ? "Boss beaten" : "Feedback on the boss challenge" }));
+      var r = round.res, box = el("div", { class: "lu-boss-fb" }), BM = M.boss || {};
+      var ri = (BM.rounds || []).indexOf(round);
+      box.appendChild(el("h5", { tabindex: "-1", text: r.complete ? (M.xp.boss ? "Boss beaten (self checked)" :
+        "Pixel found all three criteria") : "Feedback on the boss challenge" }));
+      box.appendChild(el("p", { class: "lu-mode" }, [el("b", { text: "Pixel's self check. " }), "Practice feedback, "
+        + "not a mark: check it against the criteria yourself."]));
       box.appendChild(el("p", {}, [el("b", { text: "Strength: " }), r.strength.text, r.strength.quote ? el("q", { text: " " + r.strength.quote }) : null]));
       if (!r.complete) box.appendChild(el("p", {}, [el("b", { text: "Target: " }), r.target.text]));
       box.appendChild(critList(r, b));
+      if (r.complete && ri >= 0) box.appendChild(picker(b, round, BM.ev && BM.ev.r === ri ? BM.ev : null, "lu-bev",
+        "bossev", "h5", M.xp.boss ? "Boss beaten!" : ""));
       if (r.complete || (M.boss && M.boss.rounds.length >= 2)) {
         box.appendChild(el("details", { class: "lu-ideas" }, [el("summary", { text: "The boss model answer" }),
           el("p", { text: b.model })]));
       }
       return box;
+    }
+
+    function checkBossEvidence() {
+      var b = CH.boss, BM = M.boss, ri = BM ? BM.rounds.length - 1 : -1, round = ri >= 0 ? BM.rounds[ri] : null;
+      var picks = round ? readPicks(b, "lu-bev") : null;
+      if (!picks) return;
+      BM.ev = { r: ri, picks: picks, agree: picks.map(function (p, k) { return verdict(b, round, k, p); }) };
+      var win = round.res.complete && agreed(round, BM.ev) && !M.xp.boss;
+      if (win) { BM.stage = "done"; award("boss"); }
+      save();
+      var o = root.querySelector(".lu-boss-out");
+      if (o) { o.textContent = ""; o.appendChild(bossResult(round, b)); }
+      say(win ? "Boss beaten! You used the ideas somewhere new and found your own evidence." :
+        "Evidence checked. Where you and Pixel disagree, look again.", win ? "proud" : "happy");
+      focus(root.querySelector("#lu-bev-h"));
     }
 
     /* -------------------------------------------------------- wardrobe */
@@ -1270,6 +1378,7 @@
       if (t.hasAttribute("data-lu-start")) { starter(t.getAttribute("data-lu-start")); return; }
       if (t.hasAttribute("data-lu-wear")) {
         ALL.wear = t.getAttribute("data-lu-wear");
+        wearSet = true;
         save();
         Array.prototype.forEach.call(root.querySelectorAll("[data-lu-wear]"), function (b) {
           b.setAttribute("aria-pressed", b === t ? "true" : "false");
@@ -1302,7 +1411,7 @@
     function slim(r) {
       // what is worth keeping of a feedback result
       return { crit: r.crit.map(function (c) { return { status: c.status, i: c.i, quote: c.quote, why: c.why }; }), mis: r.mis,
-        stuffed: r.stuffed, copied: r.copied, complete: r.complete, strength: r.strength, target: r.target };
+        stuffed: r.stuffed, copied: r.copied, complete: r.complete, strength: r.strength, target: r.target, ai: !!r.ai };
     }
 
     function act(what, t) {
@@ -1343,6 +1452,7 @@
         return;
       }
       if (what === "evidence") return checkEvidence();
+      if (what === "bossev") return checkBossEvidence();
       if (what === "export") return exportAll();
       if (what === "import") { var f = root.querySelector("#lu-import"); if (f) f.click(); return; }
       if (what === "clear") return clearAll();
@@ -1444,7 +1554,8 @@
 
     /* --------------------------------------------- export, import, clear */
     function exportAll() {
-      var ok = download("level-up-my-work.json", "application/json", JSON.stringify({ app: "mskprod-levelup", v: 1, saved: Date.now(), data: ALL }));
+      save();
+      var ok = download("level-up-my-work.json", "application/json", saveFile(ALL));
       say(ok ? "Downloaded. Keep the file to load your work on another device." : "Your browser blocked the download.", "happy");
     }
     var imp = root.querySelector("#lu-import");
@@ -1455,13 +1566,8 @@
       rd.onload = function () {
         try {
           var j = JSON.parse(rd.result);
-          if (!j || j.app !== "mskprod-levelup" || !j.data || typeof j.data.missions !== "object") throw new Error("not ours");
-          Object.keys(j.data.missions).forEach(function (k) {
-            var a = ALL.missions[k], b = j.data.missions[k];
-            if (!b || typeof b !== "object") return;
-            if (!a || (b.updated || 0) > (a.updated || 0)) ALL.missions[k] = b;
-          });
-          if (j.data.wear) ALL.wear = String(j.data.wear);
+          ALL = load();
+          mergeSave(ALL, j);
           store.set(KEY, ALL);
           M = mine();
           render();
@@ -1479,6 +1585,15 @@
       render();
       say("Cleared. A fresh start.", "wave");
     }
+
+    // XP and badges earned in another tab count here too
+    window.addEventListener("storage", function (e) {
+      if (e.key !== "mskprod:" + KEY) return;
+      var fresh = store.get(KEY, null);
+      if (!fresh || typeof fresh !== "object" || !fresh.missions) return;
+      Object.keys(fresh.missions).forEach(function (k) { if (k !== CH.k) ALL.missions[k] = fresh.missions[k]; });
+      showXP();
+    });
 
     render();
     pose("wave");
