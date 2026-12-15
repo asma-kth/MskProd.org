@@ -1,6 +1,7 @@
 """Coding Club, web track: six projects in HTML, CSS and JavaScript, built in
-the site's Web Studio (or in Notepad and a browser)."""
-from . import Step, Challenge, Project, Track, Studio, Html, draw, web_adv
+the site's Web Studio (or in Notepad and a browser); web_more has days 7 to 11
+and web_adv the advanced projects."""
+from . import Step, Challenge, Project, Track, Studio, Html, draw, web_more, web_adv
 
 # ---------------------------------------------------------------- setting up
 
@@ -1386,14 +1387,16 @@ TRACK = Track(
 2. Work is saved in each browser, on that computer. If students change computers between sessions, they should use **Download** or **Copy a link** at the end of each session, or start each day from its own starter, which is how the projects are written.
 3. Without the Studio, any text editor and browser will do: see the last setup step.
 
-## How the six projects build up
+## How the projects build up
 
 Days 1 and 2 are HTML then CSS, on the same page. Day 3 is layout. Days 4 to 6 add JavaScript: events, then timers, then state. Every day starts from its own starter in the Studio, so a student who missed a session can still join in.
 
+Days 7 to 11 are five more projects of one session each, and each adds one new idea. Colour Mixer reads sliders and introduces hexadecimal, and Silly Story Maker reads a form and validates it. Tuck Shop keeps its data in objects, Countdown Clock works with dates and remainders, and Flashcard Flipper animates with CSS and listens to the keyboard. Together the eleven fill a term of weekly sessions.
+
 ## The advanced projects
 
-Beat Lab, Filter Studio and Speed Typer are bigger apps, each about three sessions long, for students who have finished the six or for a second half term, in any order. Beat Lab builds a page from code and makes sound with the Web Audio API, so headphones help. Filter Studio works with the pixels of a picture and with files. Speed Typer works with the keyboard, timing and a chart, and needs a real keyboard.
+Beat Lab, Filter Studio and Speed Typer are bigger apps, each about three sessions long, for students who have finished the eleven or for a second term, in any order. Beat Lab builds a page from code and makes sound with the Web Audio API, so headphones help. Filter Studio works with the pixels of a picture and with files. Speed Typer works with the keyboard, timing and a chart, and needs a real keyboard.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + web_adv.ADVANCED,
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + web_more.MORE + web_adv.ADVANCED,
     ["Any computer with a web browser", "The Web Studio on this site, or Notepad", "No account needed"],
     "web", "#A63F1B")
