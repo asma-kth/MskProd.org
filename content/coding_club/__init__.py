@@ -1,5 +1,6 @@
-"""The Coding Club: five tracks of six small projects, one a session, then
-three advanced projects each, bigger builds over two or three sessions.
+"""The Coding Club: five tracks of eleven projects, one a session (six to
+start with, then five more), then three advanced projects each, bigger
+builds over two or three sessions.
 
 A project is a list of steps, each with what to do, the code as it stands
 after the step (the page highlights the lines that are new), and a picture
@@ -12,6 +13,22 @@ code does not run, or does not draw what its picture claims, stops the
 build. Pictures are drawn, not photographed (see draw and ai).
 """
 from . import draw, runner, web, ai
+
+# Days 1 to 6 are a track's first six projects and days 7 to 11 its five
+# more; the days after those are its advanced projects.
+FIRST = 6
+DAYS = 11
+
+
+def change(code, *pairs):
+    """The code with each (old, new) pair swapped in, for a step built from
+    the one before. Each old text must be in the code exactly once, so a
+    step can never change the wrong line."""
+    for old, new in pairs:
+        if code.count(old) != 1:
+            raise SystemExit("Coding Club: %r is in the code %d times, not once" % (old, code.count(old)))
+        code = code.replace(old, new)
+    return code
 
 
 class Step(object):
@@ -76,13 +93,19 @@ class Project(object):
 
     @property
     def advanced(self):
-        """Days 7 to 9 are the track's three advanced projects: bigger builds
-        for students who have finished the six."""
-        return self.day > 6
+        """Days 12 to 14 are the track's three advanced projects: bigger
+        builds for students who have finished the eleven."""
+        return self.day > DAYS
+
+    @property
+    def more(self):
+        """Days 7 to 11: five more projects of one session each, after the
+        first six."""
+        return FIRST < self.day <= DAYS
 
     @property
     def label(self):
-        return "Advanced %d" % (self.day - 6) if self.advanced else "Day %d" % self.day
+        return "Advanced %d" % (self.day - DAYS) if self.advanced else "Day %d" % self.day
 
 
 class Track(object):
@@ -102,7 +125,10 @@ class Track(object):
         self.lang = lang
         self.colour = colour
         # the hub's picture for the track comes from its first six projects
-        self.showcase = [p for p in projects if not p.advanced][showcase]
+        self.showcase = [p for p in projects if p.day <= FIRST][showcase]
+        days = [p.day for p in projects]
+        if days != sorted(days) or len(set(days)) != len(days):
+            raise SystemExit("Coding Club %s: the projects' days are out of order or repeated: %s" % (slug, days))
         # games pause on their pages until clicked, and their thumbnails run
         self.games = games
         for p in projects:
@@ -171,11 +197,12 @@ class Microbit(Pic):
     name, five rows of 0 to 9 joined by colons, or a single letter)."""
 
     def __init__(self, caption="", label="", code=None, scene=None, at=None, hi=None, sensors=(), editor=True,
-                 values=None, pressed=None, mark=True, show=None):
+                 values=None, pressed=None, mark=True, show=None, focus=False):
         self.caption, self.label, self.code, self.scene, self.at = caption, label, code, scene, at
         self.hi, self.sensors, self.editor, self.values, self.pressed, self.mark = (hi, sensors, editor, values,
                                                                                      pressed, mark)
-        self.show = show
+        # focus: scroll the code to the biggest group of new lines when they do not all fit
+        self.show, self.focus = show, focus
 
     def html(self, step, project):
         code = self.code if self.code is not None else step.code
@@ -201,7 +228,7 @@ class Microbit(Pic):
                                self.label, 360)
         inner = draw.microbit_editor(code, grid, self.hi, marks, self.sensors,
                                      project=project.title if project else "My project", pressed=self.pressed,
-                                     values=values)
+                                     values=values, focus=self.focus)
         return draw.figure("mb-editor", inner, self.caption, self.label, 860)
 
 
@@ -302,3 +329,8 @@ def render_pic(pic, step, project):
 def tracks():
     from . import python_track, microbit_track, web_track, games_track, apps_track
     return [python_track.TRACK, microbit_track.TRACK, web_track.TRACK, games_track.TRACK, apps_track.TRACK]
+
+
+def count():
+    """How many projects the club has, in all its tracks."""
+    return sum(len(t.projects) for t in tracks())

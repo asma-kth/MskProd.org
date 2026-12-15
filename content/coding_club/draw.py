@@ -79,15 +79,24 @@ def code_window(code, lang, first=1, count=None, mark=()):
     return "".join(rows)
 
 
-def scroll_to(code, mark, rows):
+def scroll_to(code, mark, rows, focus=False):
     """The first line an editor this many rows tall shows, scrolled so the
-    marked lines are in view, as a student scrolling down would see it."""
+    marked lines are in view, as a student scrolling down would see it. With
+    focus, when the marked lines do not all fit, it shows the window holding
+    the most of them (the lower one on a tie), not the first."""
     n = len(code.split("\n"))
     if n <= rows or not mark:
         return 1
+    if focus and max(mark) - min(mark) > rows - 4:
+        def held(s):
+            return [m for m in mark if s <= m < s + rows]
+        mark = held(max(range(1, n - rows + 2), key=lambda s: (len(held(s)), s)))
     last = max(mark)
     first = min(mark)
     start = max(1, min(first - 2, last - rows + 2))
+    if focus:
+        # the last new line stays in view too
+        start = max(start, last - rows + 1)
     return max(1, min(start, n - rows + 1))
 
 
@@ -369,14 +378,14 @@ def microbit_board(grid, hi=None, cls="mb-board", pressed=None):
 
 
 def microbit_editor(code, grid, hi=None, mark=(), sensors=(), rows=13, project="My project", pressed=None,
-                    running=True, values=None):
+                    running=True, values=None, focus=False):
     """The micro:bit Python Editor: the code, the buttons under it, and the
     simulator with the board, its play button and the sensors in use."""
     values = values or {}
     side = "".join('<span class="mb-tab%s"%s><i></i>%s</span>' % (" is-on" if n == "Reference" else "",
                                                                    ring("tab-" + n.lower(), hi), n)
                    for n in ("Reference", "Ideas", "API", "Project"))
-    first = scroll_to(code, mark, rows)
+    first = scroll_to(code, mark, rows, focus)
     lines = code_window(code, "python", first, rows, mark)
     sens = []
     for s in sensors:

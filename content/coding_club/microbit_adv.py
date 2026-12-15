@@ -429,7 +429,7 @@ SN_CRASH = {"a": [2260], "b": [3264, 3766, 4268]}
 SN_FAST = {"a": [2260], "b": [3219, 3676, 4118]}
 
 ADV1 = Project(
-    7, "pixel-snake", "Pixel Snake",
+    12, "pixel-snake", "Pixel Snake",
     "Steer a snake round the 25 lights with A and B: eat the food, grow longer and faster, and never bite "
     "yourself.",
     "2 to 3 hours",
@@ -593,7 +593,7 @@ The snake is a **queue**: cells join at the front and leave from the back, first
                  "00060:00000:03339:03000:03000"))
 
 ADV2 = Project(
-    8, "sky-stacker", "Sky Stacker",
+    13, "sky-stacker", "Sky Stacker",
     "Drop a sliding block on top of the tower at just the right moment: any part that hangs over falls off, and "
     "the blocks get smaller and faster.",
     "About 2 hours",
@@ -735,7 +735,7 @@ Every step shows the whole program so far, so a student who misses a session can
 RD_ROUND = {"until": 12000, "presses": {"b": [900]}, "radio": [(1500, "S")]}
 
 ADV3 = Project(
-    9, "radio-duel", "Radio Duel",
+    14, "radio-duel", "Radio Duel",
     "Play rock, paper, scissors against a friend: each micro:bit sends its choice by radio, and both work out "
     "who won.",
     "About 2 hours",

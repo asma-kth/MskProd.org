@@ -685,7 +685,7 @@ TT_H = 530
 TT_FIT = (640, 400, 130)
 
 ADV1 = Project(
-    7, "turret-town", "Turret Town",
+    12, "turret-town", "Turret Town",
     "Defend your power core from waves of marching robots: build and upgrade turrets that aim and fire by "
     "themselves, with a winding path, coins, sparks and a game over.",
     "2 to 3 hours",
@@ -2064,7 +2064,7 @@ SS_SHOT = """    ball.x = 40;
     ball.state = "flying";"""
 
 ADV2 = Project(
-    8, "sling-smash", "Sling Smash",
+    13, "sling-smash", "Sling Smash",
     "Drag back a slingshot and launch a ball at towers of crates and stone to pop every slime: gravity, a "
     "predicted flight path, bounces, toppling towers and three levels.",
     "2 to 3 hours",
@@ -2236,7 +2236,7 @@ FF_SLICE = """    state = "playing";
     sliceAlong(trail[1], trail[2]);"""
 
 ADV3 = Project(
-    9, "fruit-frenzy", "Fruit Frenzy",
+    14, "fruit-frenzy", "Fruit Frenzy",
     "Slice flying fruit with a swipe, and never touch a bomb: a glowing trail, the maths of where a line meets a "
     "circle, fruit cut in two, juice, combos and lives.",
     "2 to 3 hours",

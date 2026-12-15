@@ -346,7 +346,7 @@ GG_PLAY = [("run", 900), ("key", "Left"), ("run", 450), ("release", "Left"), ("k
            ("release", "space")]
 
 ADV1 = Project(
-    7, "galaxy-guard", "Galaxy Guard",
+    12, "galaxy-guard", "Galaxy Guard",
     "Defend the galaxy from a marching alien fleet: a fixed shooter with lasers, explosions, lives and waves, "
     "built from shapes on a tkinter canvas.",
     "2 to 3 hours",
@@ -1234,7 +1234,7 @@ RH_FLY = [("run", 300), ("key", "space"), ("drive", 9000, RH_AUTO, "space")]
 RH_FLY5 = [("drive", 7500, RH_AUTO, "space")]
 
 ADV2 = Project(
-    8, "rocket-hop", "Rocket Hop",
+    13, "rocket-hop", "Rocket Hop",
     "Steer a rocket through gaps in towers of space rock with one key: gravity, a sunset sky blended in code, a "
     "best score saved in a file, smoke trails and a rocket that tilts with trigonometry.",
     "2 to 3 hours",
@@ -1453,7 +1453,7 @@ def cs_move(g):
 
 
 ADV3 = Project(
-    9, "crystal-swap", "Crystal Swap",
+    14, "crystal-swap", "Crystal Swap",
     "Swap crystals to line up three or more: a match three puzzle with the board in a list of lists, mouse "
     "clicks, falling crystals, chain reactions, moves and a target.",
     "2 to 3 hours",

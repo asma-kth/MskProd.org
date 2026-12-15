@@ -633,9 +633,12 @@ class Tk(Misc):
         else:
             body = "min-width:%s;min-height:%s;" % (_u(150), _u(40))
             outer = 302
+            # a canvas sets the window's width, with the window's padding and its own round it
+            wx = _pads(self.options.get("padx"))
             for k in self._all_kids():
                 if isinstance(k, Canvas) and not k._dead and k._manager:
-                    outer = max(outer, int(float(k.options.get("width") or 378)) + 2)
+                    kx = _pads(k._place.get("padx")) if k._manager == "pack" else (0, 0)
+                    outer = max(outer, int(float(k.options.get("width") or 378) + wx[0] + wx[1] + kx[0] + kx[1]) + 2)
         pad = self._pad_css(0, 0) if (self.options.get("padx") or self.options.get("pady")) else ""
         inner = self._layout(live)
         return ('<div class="tk-win" style="--w:%d"><div class="tk-bar"><span class="tk-ico"></span>'

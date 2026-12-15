@@ -537,7 +537,7 @@ BL_FILES = files_at(BL_HTML, BL_CSS, BL_JS, 12, "web/beat-lab")
 BL_H = 480
 
 ADV1 = Project(
-    7, "beat-lab", "Beat Lab",
+    12, "beat-lab", "Beat Lab",
     "Build a drum machine: a grid of glowing pads made by JavaScript, drums made from nothing but numbers with "
     "the Web Audio API, a sequencer, a mixer and bars that dance to the sound.",
     "2 to 3 hours",
@@ -1838,7 +1838,7 @@ ST_FILES = files_at(ST_HTML, ST_CSS, ST_JS, 12, "web/speed-typer")
 FS_H = [500] * 7 + [560, 600, 600, 650, 710]
 
 ADV2 = Project(
-    8, "filter-studio", "Filter Studio",
+    13, "filter-studio", "Filter Studio",
     "Make a photo filter app: a sunset painted in code, filters that change every pixel, sliders, live previews "
     "on every button, before and after, frames, and your own photos.",
     "2 to 3 hours",
@@ -1994,7 +1994,7 @@ Real photo apps do exactly this, but on the graphics card, millions of pixels at
 ST_H = [430] * 11 + [570]
 
 ADV3 = Project(
-    9, "speed-typer", "Speed Typer",
+    14, "speed-typer", "Speed Typer",
     "Build a typing speed test: every letter its own span, live words a minute and accuracy, a countdown ring, "
     "a keyboard that lights up the next key, and a chart of your speed.",
     "2 to 3 hours",

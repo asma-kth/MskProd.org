@@ -379,7 +379,7 @@ sp.append(Step(
                                             "Alien": {"X": "100", "Y": "110"}, "Rock": {"X": "210", "Y": "300"}})]))
 
 ADV1 = Project(
-    7, "star-patrol", "Star Patrol",
+    12, "star-patrol", "Star Patrol",
     "A space shooter for your phone: slide to steer, tap to fire at the alien saucers, and dodge the meteors.",
     "2 to 3 hours",
     ["Upload pictures and sounds, and use them in an app", "Move ImageSprites with Speed, Heading and Interval",
@@ -729,7 +729,7 @@ gg.append(Step(
                           ["Not now", "Play again"]))]))
 
 ADV2 = Project(
-    8, "garden-golf", "Garden Golf",
+    13, "garden-golf", "Garden Golf",
     "Mini golf for your phone: flick the ball, dodge the moving wall and the pond, and sink it in as few strokes "
     "as you can.",
     "2 to 3 hours",
@@ -1103,7 +1103,7 @@ tp.append(Step(
                                   "LabelCount": {"Text": "5 to do, 7 done"}})]))
 
 ADV3 = Project(
-    9, "task-planner", "Task Planner",
+    14, "task-planner", "Task Planner",
     "Build your own to do list app: add tasks with a priority and a due date, tick them off, and keep them on "
     "the phone.",
     "2 to 3 hours",

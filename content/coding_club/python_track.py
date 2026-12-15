@@ -1,5 +1,6 @@
-"""Coding Club, Python track: four turtle projects, then two with tkinter."""
-from . import Step, Challenge, Project, Track, Thonny, Turtle, Window, python_adv
+"""Coding Club, Python track: four turtle projects, then two with tkinter;
+python_more has days 7 to 11 and python_adv the advanced projects."""
+from . import Step, Challenge, Project, Track, Thonny, Turtle, Window, python_more, python_adv
 
 # --------------------------------------------------------------- setting up
 
@@ -1417,19 +1418,21 @@ TRACK = Track(
     """
 ## Before the first session
 
-1. Check that Thonny is installed on the club's computers. It is free from [thonny.org](https://thonny.org) and comes with its own Python, so nothing else is needed. If installing is not possible, IDLE, which comes with every Python for Windows, works for all six projects.
+1. Check that Thonny is installed on the club's computers. It is free from [thonny.org](https://thonny.org) and comes with its own Python, so nothing else is needed. If installing is not possible, IDLE, which comes with every Python for Windows, works for every project.
 2. Make sure students can save to a folder they can find again, such as a Coding Club folder on the school drive.
 3. Every turtle and tkinter program on these pages has a **Run it here** button that runs it in the browser, so students can also work at home without installing anything.
 
-## How the six projects build up
+## How the projects build up
 
 Days 1 to 4 use the turtle: sequence and loops, then variables and lists, then functions with parameters, then random numbers, `while` and `if`. Days 5 and 6 use tkinter for event driven apps with buttons. Each day reuses something from the day before, but every project starts from an empty file, so a student who missed a session can still join in.
 
+Days 7 to 11 are five more projects of one session each, and each adds one new idea. Chart Maker keeps data in lists and scales it, and Fractal Forest introduces recursion, both with the turtle. Pixel Painter uses a tkinter canvas and mouse clicks, Password Power loops over the characters of a string, and Maths Racer adds a timer and `try` and `except`. Together the eleven fill a term of weekly sessions.
+
 ## The advanced projects
 
-Galaxy Guard, Rocket Hop and Crystal Swap are complete games on a tkinter canvas, each about three sessions long. They suit students who have finished the six, or a second half term. Galaxy Guard is the best one to start with, because it introduces the game loop, tags, dictionaries and collisions that the other two reuse; Crystal Swap adds lists of lists and mouse clicks, and Rocket Hop adds physics, files and trigonometry. On the page, **Run it here** plays every step's game in the browser: click the game's window first, so it hears the keys.
+Galaxy Guard, Rocket Hop and Crystal Swap are complete games on a tkinter canvas, each about three sessions long. They suit students who have finished the eleven, or a second term. Galaxy Guard is the best one to start with, because it introduces the game loop, tags, dictionaries and collisions that the other two reuse; Crystal Swap adds lists of lists and mouse clicks, and Rocket Hop adds physics, files and trigonometry. On the page, **Run it here** plays every step's game in the browser: click the game's window first, so it hears the keys.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + python_adv.ADVANCED,
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + python_more.MORE + python_adv.ADVANCED,
     ["A computer with Thonny (free from thonny.org) or IDLE",
      "A folder to save your programs in", "No account and no internet once Thonny is installed"],
     "python", "#03969D", showcase=1)

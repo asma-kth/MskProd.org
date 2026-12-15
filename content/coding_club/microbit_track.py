@@ -1,7 +1,8 @@
 """Coding Club, micro:bit track: six MicroPython projects for the BBC
 micro:bit, written in the micro:bit Python Editor and tried in its simulator
-before they go onto a real board."""
-from . import Step, Challenge, Project, Track, Microbit, Board, microbit_adv
+before they go onto a real board; microbit_more has days 7 to 11 and
+microbit_adv the advanced projects."""
+from . import Step, Challenge, Project, Track, Microbit, Board, microbit_more, microbit_adv
 from .runner import IMAGES
 
 STARTER = """# Imports go at the top
@@ -1076,18 +1077,20 @@ TRACK = Track(
 
 1. Open [python.microbit.org](https://python.microbit.org) on a club computer in **Chrome** or **Edge**, to check it is not blocked by the school's filter. Sending straight to a micro:bit needs one of these two browsers.
 2. Check each micro:bit's USB cable carries data: plug it in and look for a MICROBIT drive.
-3. A micro:bit V2 is best: it has a speaker, a microphone and a touch logo. A V1 does everything except the sounds and day 2's logo, which have notes saying what to do instead.
+3. A micro:bit V2 is best: it has a speaker, a microphone and a touch logo. A V1 does everything except the sounds, the logo in days 2 and 11 and day 8's microphone, which have notes saying what to do instead.
 4. No micro:bits at all? Every project works in the editor's simulator.
 
-## How the six projects build up
+## How the projects build up
 
 Day 1 is sequence and loops, day 2 selection with the buttons, day 3 random numbers and lists, day 4 sound and a sensor, day 5 more sensors and comparisons, and day 6 puts it all together in a game.
 
+Days 7 to 11 are five more projects of one session each, and each adds one new idea. Spirit Level turns the tilt into a position with `max()` and `min()`, and Noise Meter draws a bar graph with a function and counts how long a noise lasts. Hot Potato measures time with `running_time()`, Tug of War is a two player game with `get_presses()`, and Morse Code Machine looks letters up in a dictionary. Together the eleven fill a term of weekly sessions.
+
 ## The advanced projects
 
-Pixel Snake, Sky Stacker and Radio Duel are bigger games, each two or three sessions long, for students who have finished the six or for a second half term. Pixel Snake is the best one to start with: it introduces lists of pairs, functions and `global`, which the other two reuse. Sky Stacker adds a list of lists and a little animation. Radio Duel needs two micro:bits, so pairs play each other; give every pair its own radio group. With no micro:bits, every step works in the simulator, whose Radio panel plays the other micro:bit.
+Pixel Snake, Sky Stacker and Radio Duel are bigger games, each two or three sessions long, for students who have finished the eleven or for a second term. Pixel Snake is the best one to start with: it introduces lists of pairs, functions and `global`, which the other two reuse. Sky Stacker adds a list of lists and a little animation. Radio Duel needs two micro:bits, so pairs play each other; give every pair its own radio group. With no micro:bits, every step works in the simulator, whose Radio panel plays the other micro:bit.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + microbit_adv.ADVANCED,
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + microbit_more.MORE + microbit_adv.ADVANCED,
     ["A computer with Chrome or Edge (for sending programs to the micro:bit)",
      "A micro:bit (V2 is best) and a USB data cable, one per pair",
      "No micro:bit? The editor's simulator runs every project", "No account needed"],

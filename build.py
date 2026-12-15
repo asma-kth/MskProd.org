@@ -130,6 +130,7 @@ def _club_band():
     """The home page's way into the Coding Club, with a spiral the club's
     own turtle drew."""
     from content.coding_club import runner, draw, python_track
+    from content.coding_club import count as club_count
     rec = runner.run_turtle(python_track.D2[-1], "home page spiral")
     art = draw.turtle_svg(rec, "club-home-art").replace(
         'aria-hidden="true" focusable="false"',
@@ -141,7 +142,7 @@ def _club_band():
       <figure class="hero-figure club-home-fig">%s</figure>
       <div>
         <span class="eyebrow">%s Coding Club</span>
-        <h2>Coding Club: 30 small projects</h2>
+        <h2>Coding Club: %s step by step projects</h2>
         <p class="lead">Python, micro:bit, web pages, JavaScript games and phone apps.</p>
         <div class="btn-row" style="margin-top:1.4rem">
           <a class="btn btn-primary" href="/coding-club/">%s Open the Coding Club</a>
@@ -150,7 +151,7 @@ def _club_band():
       </div>
     </div>
   </div>
-</section>""" % (art, ico("i-club"), ico("i-play"), ico("i-web"))
+</section>""" % (art, ico("i-club"), club_count(), ico("i-play"), ico("i-web"))
 
 
 def _adventure_art():

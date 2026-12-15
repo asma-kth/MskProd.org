@@ -5,6 +5,7 @@ message, with the page and question it came from, and opens the reader's own
 email program addressed to the site's contact address.
 """
 from mskbuild import markup
+from content.coding_club import count as club_count
 from mskbuild.render import (layout, crumbs, crumbs_ld, ico, esc, write, SITE_NAME, SITE_URL,
                              CONTACT_EMAIL)
 
@@ -26,7 +27,7 @@ TEACHERS = """
 + [Assignment links](/assign/)
 + [Interactive tools](/tools/)
 + [The Python course](/python/) and [Pixel Run](/pixel-run/)
-+ [Coding Club](/coding-club/): 45 step by step projects in Python, micro:bit, web, JavaScript games and App Inventor, ready to print
++ [Coding Club](/coding-club/): {club} step by step projects in Python, micro:bit, web, JavaScript games and App Inventor, ready to print
 + [Computational Thinking Adventure](/computational-thinking/) and its [teacher mode](/computational-thinking/teacher/)
 + [How to revise](/how-to-revise/) and the [glossary](/glossary/)
 
@@ -106,7 +107,7 @@ def build(register, add_search):
       %s
     </article>
   </div>
-</div>""" % (crumbs(trail), markup.render(TEACHERS.replace("{email}", CONTACT_EMAIL)))
+</div>""" % (crumbs(trail), markup.render(TEACHERS.replace("{email}", CONTACT_EMAIL).replace("{club}", str(club_count()))))
     path = "/teachers/"
     write(path, layout(title="For Teachers: Free Computing Resources", description=lead, path=path, body=body,
                        jsonld=[crumbs_ld(trail)]))

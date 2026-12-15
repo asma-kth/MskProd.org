@@ -718,6 +718,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .cc-card-text span { color: var(--ink-3); font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { .cc-card:hover { transform: none; } }
 .cc-setup { margin-top: var(--sp-6); }
+.cc-more { margin-top: var(--sp-6); }
 .cc-adv { margin-top: var(--sp-6); }
 .cc-adv .cc-card { border-top: 5px solid var(--cc); }
 .cc-kit { margin-bottom: var(--sp-4); }
