@@ -345,6 +345,10 @@ def project_page(project, prev, nxt):
             blocks = "".join(code_block(v, (), web.LANG[k], k, "", note=False) for k, v in c.files.items())
             body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
                      % (ico("i-key"), blocks))
+        if c.pic is not None:
+            # an app's answer is a picture of its blocks
+            body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
+                     % (ico("i-key"), render_pic(c.pic, project.steps[-1], project)))
         chal.append('<li class="cc-chal"><h3><span class="cc-star" aria-hidden="true">%s</span>%s</h3>%s</li>'
                     % ("★" * (i + 1 if i < 3 else 3), inline(c.title), body))
     final = ""

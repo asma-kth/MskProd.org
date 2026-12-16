@@ -1,7 +1,8 @@
 """Coding Club, mobile apps track: six apps in MIT App Inventor, built by
 dragging components onto a phone screen and snapping blocks together, then
-tested on a real phone or tablet with the MIT AI2 Companion app."""
-from . import Step, Challenge, Project, Track, AppScreen, apps_adv
+tested on a real phone or tablet with the MIT AI2 Companion app. apps_more
+has days 7 to 11 and apps_adv the advanced apps."""
+from . import Step, Challenge, Project, Track, AppScreen, apps_more, apps_adv
 from .ai import (App, when, set_, get, call, text, num, boolean, join, rand_int, rand_item, make_list,
                  select_item, length, global_, getg, getp, setg, if_, compare, text_compare, add, colour, proc, callp)
 
@@ -783,7 +784,7 @@ The Clock's Timer is the game loop, like `setInterval` in the web track and `whi
 
 TRACK = Track(
     "apps", "Mobile apps with App Inventor", "Mobile apps",
-    "Build phone apps with blocks in MIT App Inventor, then three bigger apps.",
+    "Build eleven phone apps with blocks in MIT App Inventor, then three bigger ones.",
     "i-sparkle", "MIT App Inventor in a browser, and the free MIT AI2 Companion app on a phone",
     "https://ai2.appinventor.mit.edu",
     SETUP,
@@ -795,15 +796,17 @@ TRACK = Track(
 3. Phones or tablets need the free **MIT AI2 Companion** app, and must be on the same WiFi as the computers. School networks sometimes block the connection: test one device first. If they do, the emulator (Connect, then Emulator) works on Windows after installing aiStarter.
 4. One phone between two or three students is enough, since apps are tested in short bursts.
 
-## How the six projects build up
+## How the apps build up
 
 Day 1 introduces the Designer, events and the Companion. Day 2 adds random numbers and if then else, day 3 event parameters and drawing, day 4 lists, global variables and procedures, day 5 sensors and refactoring, and day 6 animation and a timer in a game.
 
+Days 7 to 11 are five more apps of one session each, and each adds one new idea. Bill Splitter does sums with the numbers typed into text boxes, and Number Detective makes three way decisions with else if and ends each game with a dialog. Talking Phrasebook matches positions in lists and speaks other languages, Reaction Timer measures time and keeps a best time with TinyDB, and Kaleidoscope mirrors a drawing with sums on the canvas's size. Together the eleven fill a term of weekly sessions.
+
 ## The advanced projects
 
-Star Patrol, Garden Golf and Task Planner are bigger apps, each two or three sessions long, for students who have finished the six or for a second half term, in any order. Each page links to the pictures and sounds its app needs, drawn for this site, in one zip file or one at a time: download them before the session if the network is slow, since uploading them is the first step. Star Patrol and Garden Golf are games with sprites and collisions; Task Planner is a to do list app with lists of lists and TinyDB, and suits students who prefer apps to games.
+Star Patrol, Garden Golf and Task Planner are bigger apps, each two or three sessions long, for students who have finished the eleven or for a second term, in any order. Each page links to the pictures and sounds its app needs, drawn for this site, in one zip file or one at a time: download them before the session if the network is slow, since uploading them is the first step. Star Patrol and Garden Golf are games with sprites and collisions; Task Planner is a to do list app with lists of lists and TinyDB, and suits students who prefer apps to games.
 """,
-    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + apps_adv.ADVANCED,
+    [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + apps_more.MORE + apps_adv.ADVANCED,
     ["A computer with a web browser", "A Google account, or an App Inventor revisit code",
      "An Android phone or tablet, or an iPhone or iPad, with the free MIT AI2 Companion app",
      "The phone and the computer on the same WiFi"],

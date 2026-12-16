@@ -68,8 +68,8 @@ PROPS = {
     "TextToSpeech": ["Country", "Language", "Pitch", "SpeechRate"],
     "AccelerometerSensor": ["Enabled", "LegacyMode", "MinimumInterval", "Sensitivity"],
     "Sound": ["MinimumInterval", "Source"],
-    "Slider": ["ColorLeft", "ColorRight", "Enabled", "Height", "Width", "MaxValue", "MinValue", "ThumbEnabled",
-               "ThumbPosition", "Visible"],
+    "Slider": ["ColorLeft", "ColorRight", "Width", "MaxValue", "MinValue", "ThumbEnabled", "ThumbPosition",
+               "Visible"],
     "HorizontalArrangement": ["AlignHorizontal", "AlignVertical", "BackgroundColor", "Height", "Width", "Image",
                               "Visible"],
     "VerticalArrangement": ["AlignHorizontal", "AlignVertical", "BackgroundColor", "Height", "Width", "Image",
@@ -109,9 +109,8 @@ DEFAULTS = {
     "AccelerometerSensor": {"Enabled": True, "LegacyMode": False, "MinimumInterval": "400",
                             "Sensitivity": "moderate"},
     "Sound": {"MinimumInterval": "500", "Source": "None..."},
-    "Slider": {"ColorLeft": "Orange", "ColorRight": "Gray", "Enabled": True, "Width": "Automatic",
-               "Height": "Automatic", "MaxValue": "50.0", "MinValue": "10.0", "ThumbEnabled": True,
-               "ThumbPosition": "30.0", "Visible": True},
+    "Slider": {"ColorLeft": "Orange", "ColorRight": "Gray", "Width": "Automatic", "MaxValue": "50.0",
+               "MinValue": "10.0", "ThumbEnabled": True, "ThumbPosition": "30.0", "Visible": True},
     "HorizontalArrangement": {"AlignHorizontal": "Left : 1", "AlignVertical": "Top : 1",
                               "BackgroundColor": "Default", "Width": "Automatic", "Height": "Automatic",
                               "Image": "None...", "Visible": True},
@@ -343,6 +342,8 @@ def _view(c, app, state, tap, drawing):
         bg = _colour(p.get("BackgroundColor"), "#E0E0E0")
         fg = _colour(p.get("TextColor"), "#000000")
         shape = {"rounded": " is-rounded", "rectangular": " is-rect", "oval": " is-oval"}.get(p.get("Shape"), "")
+        # a button given a height keeps its words in the middle, as on a phone
+        shape += " has-height" if h else ""
         return '<div class="aiv aiv-button%s" style="%s%s%sbackground:%s;color:%s"%s>%s</div>' % (
             shape, sz, fs, bold, bg, fg, hit, esc(p.get("Text", "")))
     if c.kind in ("TextBox", "PasswordTextBox"):
@@ -666,8 +667,19 @@ def rand_frac():
     return {"t": "randfrac"}
 
 
-def round_(a):
-    return {"t": "round", "a": a}
+def round_(a, fn="round"):
+    """Math's round block, or its ceiling or floor."""
+    return {"t": "round", "a": a, "fn": fn}
+
+
+def fmt_decimal(number, places):
+    """Math's format as decimal: a number rounded to so many decimal places."""
+    return {"t": "fmtdec", "number": number, "places": places}
+
+
+def make_colour(lst):
+    """Colors' make color, from a list of red, green and blue, each 0 to 255."""
+    return {"t": "makecolour", "list": lst}
 
 
 def is_empty(a):
@@ -895,7 +907,13 @@ def _block(b, new=False):
     if t == "randfrac":
         return '<span class="aib aib-v c-math">random fraction</span>'
     if t == "round":
-        return '<span class="aib aib-v c-math">%s %s</span>' % (_dd("round"), _sock(b["a"]))
+        return '<span class="aib aib-v c-math">%s %s</span>' % (_dd(b.get("fn", "round")), _sock(b["a"]))
+    if t == "fmtdec":
+        return ('<span class="aib aib-v c-math aib-tall"><span>format as decimal</span><span class="aib-socks">'
+                '<span class="aib-arg"><em>number</em>%s</span><span class="aib-arg"><em>places</em>%s</span></span>'
+                '</span>' % (_sock(b["number"]), _sock(b["places"])))
+    if t == "makecolour":
+        return '<span class="aib aib-v c-colors">make color %s</span>' % _sock(b["list"])
     if t == "isempty":
         return '<span class="aib aib-v c-text">is empty %s</span>' % _sock(b["a"])
     if t == "trim":
