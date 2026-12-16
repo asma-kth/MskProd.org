@@ -770,38 +770,38 @@ DAY9 = Project(
              "Prices are in pence: 40 is 40p. Whole numbers add up exactly, but money in pounds, such as 0.1 and "
              "0.2, does not always.",
              files={"style.css": TS_CSS2, "script.js": TSJ2},
-             caption="Six buttons, made by code from the data.", height=460,
+             caption="Six buttons, made by code from the data.", height=560,
              tip="Adding a seventh item to the array adds a seventh button, with no new HTML. That is the point "
                  "of building a page from data."),
         Step("Show the prices",
              "`money` turns pence into pounds for people to read. Dividing by 100 makes 40 into 0.4, and "
              "`toFixed(2)` writes it with exactly two decimal places: 0.40.",
              files={"script.js": TSJ3},
-             caption="Every item shows its price in pounds.", height=460),
+             caption="Every item shows its price in pounds.", height=560),
         Step("Into the basket",
              "`basket` starts as an empty array. Clicking an item `push`es it onto the end of the basket, then "
              "`showBasket` empties the list and makes a line, `<li>`, for each item in the basket.",
              files={"script.js": TSJ4},
-             caption="Click items to add them to the basket.", height=460,
+             caption="Click items to add them to the basket.", height=560,
              tip="`basket` is `const`, yet it changes. `const` means it is always the same array, but what is in "
                  "the array can change."),
         Step("The total",
              "`basketTotal` adds up the prices, starting from 0 and adding each one in turn, then gives back the "
              "answer with `return`. `showBasket` shows it, in pounds, under the basket.",
              files={"script.js": TSJ5},
-             caption="The total adds up as you shop.", height=500),
+             caption="The total adds up as you shop.", height=560),
         Step("Changed your mind?",
              "Give each line a Remove button. This loop counts with `i`, so each button knows its item's "
              "position. `basket.splice(i, 1)` takes 1 item out of the array at position `i`, and the basket is "
              "drawn again.",
              files={"style.css": TS_CSS6, "script.js": TSJ6},
-             caption="Remove takes an item back out, and the total drops.", height=500),
+             caption="Remove takes an item back out, and the total drops.", height=560),
         Step("A budget",
              "You have £3, which is 300 pence. Before an item goes in the basket, check it would not take the "
              "total over the budget. If it would, show a message and `return` without adding it. The money left "
              "is the budget take away the total.",
              files={"index.html": TS_HTML7, "style.css": TS_CSS7, "script.js": TSJ7},
-             caption="Try to spend more than £3: the shop says no.", height=540),
+             caption="Try to spend more than £3: the shop says no.", height=560),
         Step("Pay",
              "A Pay button thanks you, then empties the basket with `splice(0, basket.length)`: every item, from "
              "position 0. An empty basket cannot be paid for.",
@@ -1319,19 +1319,19 @@ DAY11 = Project(
              "`transform: rotateY(180deg)`, so it faces away, and `backface-visibility: hidden` hides any face "
              "that faces away. So only the front shows.",
              files={"index.html": FC_HTML1, "style.css": FC_CSS1, "script.js": ""},
-             caption="The front of a card, with a Flip button.", height=380),
+             caption="The front of a card, with a Flip button.", height=410),
         Step("Flip it",
              "Turn the whole card round to show the back. In the CSS, the card turns by 180 degrees when it has "
              "the class `flipped`, and `transition` makes the turn take 0.6 seconds instead of happening at once. "
              "`classList.toggle(\"flipped\")` adds the class if it is not there, and takes it away if it is.",
              files={"style.css": FC_CSS2, "script.js": FCJ2},
-             caption="Click the card, or press Flip, to turn it over.", height=380),
+             caption="Click the card, or press Flip, to turn it over.", height=410),
         Step("A deck of cards",
              "The cards are an array of objects, each with a `front` and a `back`, and `index` is the position of "
              "the card on show. `show` turns the card face up and writes its front. `flip` writes the back just "
              "before turning, so the next answer is never on the back of a card waiting to be seen.",
              files={"index.html": FC_HTML3, "script.js": FCJ3},
-             caption="Press Next to go through the deck.", height=380,
+             caption="Press Next to go through the deck.", height=410,
              watch="Press Next on the last card and nothing more happens: there is no card at position 8, so "
                    "`cards[index]` is `undefined`, and the browser's console shows a *TypeError*. The next step "
                    "fixes it."),
@@ -1340,30 +1340,30 @@ DAY11 = Project(
              "then back to 0, because 8 divided by 8 leaves nothing over. Previous adds `cards.length` before "
              "taking 1 away, so it never goes below 0: from card 0 it goes round to card 7.",
              files={"index.html": FC_HTML4, "script.js": FCJ4},
-             caption="Next and Previous go round and round the deck.", height=380),
+             caption="Next and Previous go round and round the deck.", height=410),
         Step("Which card?",
              "Show where you are in the deck. Positions count from 0, so add 1 for people: position 0 is card 1. "
              "`show()` now also runs once when the page opens, to fill in the counter.",
              files={"index.html": FC_HTML5, "script.js": FCJ5},
-             caption="Card 1 of 8.", height=420),
+             caption="Card 1 of 8.", height=445),
         Step("Use the keys",
              "A `keydown` event on the whole `document` hears every key pressed on the page. `event.key` says "
              "which one: the left and right arrows move through the deck, and the up and down arrows flip the "
              "card. `preventDefault()` stops those two keys scrolling the page as well.",
              files={"script.js": FCJ6},
-             caption="Click the page, then use the arrow keys.", height=420),
+             caption="Click the page, then use the arrow keys.", height=445),
         Step("Shuffle",
              "Learning cards in the same order is too easy. To shuffle, go through the deck from the last card "
              "down, and swap each card with a random card at or before it. Swapping needs a spare variable, "
              "`swap`, to hold one card while the other moves.",
              files={"index.html": FC_HTML7, "script.js": FCJ7},
-             caption="Shuffle mixes the deck, and starts from the new first card.", height=470),
+             caption="Shuffle mixes the deck, and starts from the new first card.", height=495),
         Step("Got it!",
              "When you know a card, take it out of the deck with `splice`, so only the cards you still need to "
              "learn are left. If the last card goes, `index` starts again from 0, and an empty deck says well "
              "done.",
              files={"index.html": FC_HTML8, "script.js": FCJ8},
-             caption="The finished Flashcard Flipper. Press Got it for each card you know.", height=470),
+             caption="The finished Flashcard Flipper. Press Got it for each card you know.", height=495),
     ],
     ["Clicking the card, or Flip, turns it over to show the answer.",
      "Next and Previous go round the deck in both directions.",
@@ -1424,7 +1424,7 @@ Flashcards that bring back the cards you do not know yet are how many revision a
            ("transition", "A CSS property that makes a change happen smoothly over time."),
            ("classList", "The classes an element has. `toggle` adds a class, or takes it away if it is there."),
            ("modulo", "`%`, the remainder after dividing. `8 % 8` is 0.")],
-    icon="i-layers", result=Browser("", "The Flashcard Flipper, showing its first card", files=FC_FINAL, height=470,
+    icon="i-layers", result=Browser("", "The Flashcard Flipper, showing its first card", files=FC_FINAL, height=495,
                                     scripts=True))
 
 MORE = [DAY7, DAY8, DAY9, DAY10, DAY11]
