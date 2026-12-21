@@ -86,7 +86,7 @@ GAMES = [
         ],
         bugs=[
             Bug(["The keyword def starts a function definition.",
-                 "A parameter is a value the function needs, named in its brackets."],
+                 "A parameter is a name in a function's brackets that receives a value."],
                 "The keyword return shows a value on the screen.",
                 "Return sends a value back to the code that called the function. Print is what shows it on the screen."),
             Bug(["A function can be used many times after it is written once.",

@@ -57,7 +57,7 @@ GAMES = [
             Bug(["Standard ASCII is a 7 bit code with 128 characters.",
                  "Unicode covers every writing system in current use."],
                 "Plain English text takes more space in Unicode than in ASCII.",
-                "The first 128 Unicode codes match ASCII, so plain English text costs the same in both."),
+                "The first 128 Unicode codes match ASCII, so plain English text usually costs the same in both."),
             Bug(["A 1 bit colour depth gives 2 colours.",
                  "An 8 bit colour depth gives 256 colours."],
                 "A 4 bit colour depth gives 4 colours.",

@@ -708,7 +708,9 @@ The **Central Processing Unit** does three things over and over, billions of tim
 
 This never stops while the computer is on.
 
-**Clock speed** measures how many of those cycles happen per second. 3 GHz means three billion per second.
+**Clock speed** measures how many times per second the CPU's clock ticks. The clock works like a drummer keeping the beat, so every part of the CPU moves in step. A 3 GHz clock ticks three billion times per second.
+
+A tick is not one whole fetch, decode, execute cycle. Different instructions need different numbers of ticks, so a 3 GHz CPU does not complete exactly three billion instructions each second.
 
 **Cores** are complete processing units. A quad core CPU has four, so it can work on four things at once, as long as the software is written to make use of them.
 
@@ -783,7 +785,7 @@ Sound is a wave. A computer measures the height of the wave many thousands of ti
 - **More samples per second** means a more accurate recording and a bigger file.
 - CD quality takes 44,100 measurements every second.
 
-!key The pattern to notice :: Text, images and sound are all stored as numbers, and all numbers are stored in binary. Better quality always means more numbers, which always means a bigger file.
+!key The pattern to notice :: Text, images and sound are all stored as numbers, and all numbers are stored in binary. Before any compression, better quality means more numbers, which means a bigger file.
 """),
     ],
     keyterms=[
@@ -883,8 +885,8 @@ The top level here comes from **explaining causes**, not just stating facts.
         EQ("State what the CPU does and explain what clock speed measures.", 3, [
             MP("The CPU processes instructions", ["processes", "instructions", "carries out", "executes"]),
             MP("It fetches, decodes and executes instructions repeatedly", ["fetch", "decode", "execute", "cycle"]),
-            MP("Clock speed measures how many cycles the CPU performs each second", ["cycles per second", "how many", "per second", "hertz", "speed"]),
-        ], "The CPU is the part of the computer that processes all the instructions, and it does this by repeatedly fetching the next instruction from memory, decoding it to work out what it means, and then executing it. Clock speed measures how many of these cycles the CPU carries out each second, and it is given in hertz. A processor running at 3 gigahertz completes three billion cycles every second, so a higher clock speed generally means more instructions are processed and the computer feels faster.",
+            MP("Clock speed measures how many times the CPU's clock ticks each second", ["cycles per second", "ticks per second", "ticks each second", "how many times", "how many ticks", "how many cycles", "per second", "hertz"]),
+        ], "The CPU is the part of the computer that processes all the instructions, and it does this by repeatedly fetching the next instruction from memory, decoding it to work out what it means, and then executing it. Clock speed measures how many times the CPU's clock ticks each second, and it is given in hertz. A processor running at 3 gigahertz ticks three billion times every second. An instruction can take several ticks, so this is not the number of instructions, but for the same CPU a higher clock speed means more instructions are processed each second and the computer feels faster.",
            command="State"),
     ],
 )
@@ -1181,10 +1183,12 @@ How to check a claim:
 
 If it is happening to you, or you see it happening:
 
-1. **Do not reply.** A response is what the bully wants.
-2. **Screenshot everything.** Evidence matters, and deleted posts cannot be reported.
-3. **Block and report** through the platform.
-4. **Tell an adult** you trust. A teacher, a parent or a carer.
+1. **Tell an adult you trust** straight away: a teacher, a parent or a carer. You do not have to deal with it alone.
+2. **Do not reply.** A response is what the bully wants.
+3. **Keep a record of nasty text, if it is safe.** A screenshot of an abusive text message helps the platform and the school act, because posts can be deleted.
+4. **Block and report** through the platform. Practise now: open an app you use and find its report button, so you know where it is before you need it.
+
+!warn Never copy a nude or sexual image :: If a message contains a nude or sexual image of anyone under 18, including you, do not screenshot, save or forward it, not even as evidence. Copying or sharing it is a crime and spreads the harm. Tell a trusted adult immediately and report it to the platform. If the image is of you, the Report Remove tool from Childline and the Internet Watch Foundation can help get it taken down.
 
 You are not in trouble for reporting something. The person doing it is the one with the problem.
 
@@ -1251,11 +1255,11 @@ The strongest answers here are **specific and practical**.
            "It hides your IP address"], 0,
           "The attacker would also need the second factor, usually a code sent to a device only you have."),
         Q("What should you do first if you receive abusive messages online?",
-          ["Screenshot them as evidence and do not reply",
+          ["Tell a trusted adult and do not reply",
            "Reply and defend yourself",
            "Delete your account immediately",
            "Send an abusive message back"], 0,
-          "Evidence is what allows the platform and the school to act, and replying gives the bully the reaction they want."),
+          "An adult can help you report it safely, and replying gives the bully the reaction they want. A screenshot of abusive text can help as evidence, but never copy a nude or sexual image."),
         Q("Logging into a friend's account without permission, even as a joke, breaks which law?",
           ["The Computer Misuse Act 1990", "The Data Protection Act 2018",
            "The Copyright, Designs and Patents Act 1988", "No law is broken"], 0,
@@ -1297,10 +1301,10 @@ The strongest answers here are **specific and practical**.
            command="Describe"),
         EQ("A student is being sent abusive messages by another student on social media. Describe the steps they should take.", 4, [
             MP("Do not reply to the messages", ["do not reply", "not respond", "ignore", "no reply"]),
-            MP("Take screenshots as evidence", ["screenshot", "evidence", "record", "save", "proof"]),
+            MP("If it is safe, keep screenshots of the abusive text as evidence", ["screenshot", "evidence", "record", "save", "proof"]),
             MP("Block the person and report them to the platform", ["block", "report", "platform"]),
             MP("Tell a trusted adult such as a parent or teacher", ["adult", "parent", "teacher", "tell someone", "trusted"]),
-        ], "The student should not reply to the messages, because a reaction is what the sender is looking for and responding usually makes the situation worse. They should take screenshots of every message first, because this is the evidence that allows the platform and the school to act, and messages can be deleted by the sender at any time. They should then block the person and report them through the platform's own reporting tools. Finally they should tell a trusted adult such as a parent, carer or teacher, who can help them deal with it properly. Reporting is not getting someone into trouble unfairly, and the person being bullied is never the one at fault.",
+        ], "The student should tell a trusted adult such as a parent, carer or teacher straight away, who can help them deal with it properly. They should not reply to the messages, because a reaction is what the sender is looking for and responding usually makes the situation worse. If it is safe, they should take screenshots of the abusive text, because this is the evidence that allows the platform and the school to act, and messages can be deleted by the sender at any time. If a message ever contains a nude or sexual image, they must not copy or forward it, and should tell an adult and report it at once. They should then block the person and report them through the platform's own reporting tools. Reporting is not getting someone into trouble unfairly, and the person being bullied is never the one at fault.",
            command="Describe"),
         EQ("Explain why you should use a different password for each important account.", 3, [
             MP("If one service is breached, the password becomes known to attackers", ["breach", "hacked", "leaked", "stolen", "one site"]),
@@ -1643,7 +1647,8 @@ print(area_of_rectangle(10, 2))    # 20
 ```
 
 - `def` starts the definition
-- `width` and `height` are **parameters**, the values the function needs
+- `width` and `height` are **parameters**, the names the function uses for the values it needs
+- In `area_of_rectangle(5, 3)`, the values 5 and 3 are the **arguments**, which the parameters receive
 - `return` sends an answer back
 
 Some functions do not return anything, they just do something:
@@ -1694,7 +1699,7 @@ This loops until the input is acceptable, rather than crashing.
         ("List", "A data structure that stores many values under one name, accessed by index."),
         ("Index", "The position of an item in a list, counting from 0."),
         ("Function", "A named block of code that performs a task and can be called many times."),
-        ("Parameter", "A value passed into a function so it can do its work."),
+        ("Parameter", "A variable named in a function's definition that receives a value when it is called. In def greet(name), name is the parameter; in greet(\"Sam\"), \"Sam\" is the argument."),
         ("Return", "Sending a result back from a function to the code that called it."),
         ("Validation", "Checking that input is sensible before the program uses it."),
         ("Infinite loop", "A loop whose condition never becomes false, so it never stops."),
@@ -1805,7 +1810,14 @@ Y8_SPREAD = Topic(
     fact="A spreadsheet is a program. Every formula is a small piece of code, and a spreadsheet with logic in it is a working computer model. The first one, VisiCalc, sold so many Apple II computers that it is credited with creating the personal computer market.",
     sections=[
         Section("Formulas and functions", """
-Every formula starts with an **equals sign**. Without it, the spreadsheet treats what you type as text.
+Every formula starts with an **equals sign**. Without it, the spreadsheet does not calculate anything: it stores what you type as a value. `42` is stored as a number, `12/03/2025` as a date, and `A1` or `B2+C2` as text.
+
+Try it with 7 in cell A1, typing each entry into an empty cell:
+
+| You type | The cell shows | Why |
+| `42` | 42 | A number, stored as a value |
+| `A1` | A1 | Text, because there is no equals sign |
+| `=A1` | 7 | A formula, so it fetches the value in A1 |
 
 ```text
 =B2+C2
@@ -1940,7 +1952,7 @@ The top level here comes from **explaining why a spreadsheet is the right tool**
     ],
     quiz=[
         Q("What must every formula start with?", ["=", "+", "#", "$"], 0,
-          "Without the equals sign the spreadsheet treats what you typed as ordinary text."),
+          "Without the equals sign the spreadsheet stores what you typed as a value, such as text, a number or a date, rather than working it out."),
         Q("What does `=SUM(B2:B10)` do?",
           ["Adds up all the values from B2 to B10", "Counts the cells from B2 to B10",
            "Finds the average of B2 to B10", "Finds the largest of B2 to B10"], 0,
@@ -1990,7 +2002,7 @@ The top level here comes from **explaining why a spreadsheet is the right tool**
         EQ("State what a formula in a spreadsheet must begin with, and give one example of a formula that adds cells B2 and C2.", 2, [
             MP("A formula must begin with an equals sign", ["equals", "=", "equal sign"]),
             MP("Correct example such as =B2+C2", ["=b2+c2", "b2+c2", "=sum(b2:c2)"]),
-        ], "Every formula must begin with an equals sign, which is what tells the spreadsheet that the contents of the cell should be calculated rather than treated as ordinary text. An example that adds cells B2 and C2 together is =B2+C2.",
+        ], "Every formula must begin with an equals sign, which tells the spreadsheet to calculate the contents of the cell rather than store them as a value. Without it, B2+C2 would be stored as text. An example that adds cells B2 and C2 together is =B2+C2.",
            command="State"),
         EQ("Explain the difference between a relative and an absolute cell reference, and give an example of when an absolute reference is needed.", 4, [
             MP("A relative reference changes when the formula is copied", ["changes", "adjusts", "moves", "updates", "shifts"]),
@@ -2823,9 +2835,9 @@ An **overflow error** happens when the answer needs more bits than are available
 Every character is given a number, and that number is stored in binary. The agreed list is the **character set**.
 
 - **ASCII** uses 7 bits, giving 128 characters. Enough for English.
-- **Unicode** uses 16 bits or more, giving over a million characters, covering every major writing system and emoji.
+- **Unicode** has room for over a million characters, covering every major writing system and emoji. Its most common form, **UTF-8**, stores each character in one to four bytes: A takes one byte, exactly as in ASCII, and é (code point U+00E9) takes two.
 
-Unicode's advantage is language coverage. Its cost is file size, because each character takes more bits.
+Unicode's advantage is language coverage. Its cost is that characters outside ASCII, such as é, Chinese letters or emoji, take more bytes, so text that uses them makes a bigger file.
 
 Characters are in order, so if A is 65 then D is 68. The character '5' is not the number 5: its ASCII code is 53.
 
@@ -2837,7 +2849,7 @@ An image is a grid of **pixels**, each storing a colour as a binary number.
 - **Colour depth** is the number of **bits per pixel**, and n bits gives 2^n^ colours
 - **Metadata** is data about the image such as its dimensions, needed so the computer knows how to arrange the pixels
 
-    file size in bits = colour depth x width x height
+    raw image data in bits = colour depth x width x height
 
 A 500 by 400 image at 8 bit colour depth:
 
@@ -2850,13 +2862,13 @@ Sound is a continuous wave, so it must be **sampled**: measured at regular inter
 - **Sample rate** is how many measurements per second, in hertz
 - **Bit depth** is how many bits store each measurement
 
-    file size in bits = sample rate x duration in seconds x bit depth
+    raw sound data in bits = sample rate x duration in seconds x bit depth
 
 A 60 second clip at 44,100 Hz with 16 bit depth:
 
     44100 x 60 x 16 = 42,336,000 bits = 5,292,000 bytes = about 5.3 MB
 
-!key The pattern across all three :: Better quality always means more numbers, and more numbers always means a bigger file. There is no way around that trade off.
+!key The pattern across all three :: These formulas give the raw data, before any compression or metadata. For raw data, better quality means more numbers, and more numbers means a bigger file. Compression can then make the file smaller.
 """),
     ],
     keyterms=[
@@ -2866,7 +2878,7 @@ A 60 second clip at 44,100 Hz with 16 bit depth:
         ("Overflow", "An error where a result needs more bits than are available, so the stored answer is wrong."),
         ("Character set", "The agreed list of characters and the binary code used for each."),
         ("ASCII", "A 7 bit character set representing 128 characters."),
-        ("Unicode", "A character set using 16 or more bits, representing over a million characters."),
+        ("Unicode", "A character set with room for over a million characters. UTF-8 stores each one in one to four bytes."),
         ("Resolution", "The number of pixels in an image, given as width by height."),
         ("Colour depth", "The number of bits used to store the colour of each pixel."),
         ("Sampling", "Measuring a sound wave at regular intervals and storing each measurement in binary."),
@@ -2935,7 +2947,7 @@ This topic is where careful students collect free marks and careless ones give t
             MP("Uses place values from 128 downwards", ["128", "64", "place value", "32"]),
             MP("Shows the subtraction working", ["187 - 128", "59", "subtract", "leaves"]),
             MP("Correct answer 10111011", ["10111011"]),
-        ], "Working from the largest place value: 128 fits into 187 leaving 59, so write 1. 64 does not fit into 59, write 0. 32 fits leaving 27, write 1. 16 fits leaving 11, write 1. 8 fits leaving 3, write 0 for 8 being used, so write 1. 4 does not fit into 3, write 0. 2 fits leaving 1, write 1. 1 fits leaving 0, write 1. This gives 10111011, and checking: 128 + 32 + 16 + 8 + 2 + 1 = 187.",
+        ], "Working from the largest place value: 128 fits into 187 leaving 59, so write 1. 64 does not fit into 59, write 0. 32 fits leaving 27, write 1. 16 fits leaving 11, write 1. 8 fits into 11 leaving 3, write 1. 4 does not fit into 3, write 0. 2 fits leaving 1, write 1. 1 fits leaving 0, write 1. This gives 10111011, and checking: 128 + 32 + 16 + 8 + 2 + 1 = 187.",
            command="Convert"),
         EQ("Explain why hexadecimal is often used instead of binary.", 3, [
             MP("One hexadecimal digit represents four binary digits", ["four bits", "one digit", "nibble", "quarter"]),
@@ -3075,12 +3087,12 @@ for key in student:
 ```python
 # Write, which erases anything already in the file
 with open("scores.txt", "w") as file:
-    file.write("Aisha,82\n")
-    file.write("Ben,64\n")
+    file.write("Aisha,82\\n")
+    file.write("Ben,64\\n")
 
 # Append, which adds without deleting
 with open("scores.txt", "a") as file:
-    file.write("Chloe,91\n")
+    file.write("Chloe,91\\n")
 
 # Read
 with open("scores.txt", "r") as file:
@@ -3089,11 +3101,15 @@ with open("scores.txt", "r") as file:
         print(name, "scored", score)
 ```
 
+The `\\n` at the end of each string is the newline character, so each record goes on its own line. Without it, the file would hold `Aisha,82Ben,64` on one line.
+
 Using `with open(...)` closes the file automatically, even if something goes wrong.
 
 !warn Write mode erases the file :: If you need to add a record without losing what is there, use `"a"` for append.
 
-### Putting it together
+### Extension: putting it together
+
+This extension joins subroutines, a dictionary and a file, so try it once you are confident with the sections above.
 
 ```python
 def load_scores(filename):
@@ -3110,7 +3126,7 @@ def load_scores(filename):
 def save_scores(filename, scores):
     with open(filename, "w") as file:
         for name in scores:
-            file.write(name + "," + str(scores[name]) + "\n")
+            file.write(name + "," + str(scores[name]) + "\\n")
 
 def show_top(scores):
     if len(scores) == 0:
@@ -3132,7 +3148,7 @@ This program has four clear jobs, each in its own subroutine, and it handles the
         ("Subroutine", "A named block of code that performs a task and can be called from anywhere in a program."),
         ("Function", "A subroutine that returns a value."),
         ("Procedure", "A subroutine that performs a task without returning a value."),
-        ("Parameter", "A value passed into a subroutine so it can do its work."),
+        ("Parameter", "A variable named in a subroutine's definition that receives a value when it is called. In def greet(name), name is the parameter; in greet(\"Sam\"), \"Sam\" is the argument."),
         ("Local variable", "A variable that exists only inside the subroutine where it was created."),
         ("Global variable", "A variable available throughout the whole program."),
         ("2D list", "A list of lists, forming a grid accessed by row and column."),
@@ -3712,7 +3728,9 @@ More polygons means more detail and smoother curves, and also more processing po
 This is the central trade off in 3D work:
 
 - A film can afford millions of polygons per character, because each frame is rendered once over hours
-- A game must render 60 frames every second, so models are far simpler and use clever texturing to fake detail
+- A game must draw each frame while the player plays. Many games aim for 60 frames per second, which leaves about 16.7 milliseconds per frame (1000 ÷ 60), and others target 30 or 120. So game models are far simpler and use clever texturing to fake detail
+
+Compare two animations of the same dragon. The film runs at 24 frames per second, but each frame is rendered in advance and can take hours. The game runs at 60 frames per second, so it has about 16.7 milliseconds to draw each frame.
 
 ### Modelling techniques
 
@@ -3778,7 +3796,7 @@ It is extremely demanding. A single frame of a modern animated film can take hou
 
 At 30 minutes per frame that is 720 hours, which is 30 days on one computer.
 
-!key Why games and films look different :: A film renders each frame once, slowly, so it can afford perfect lighting and millions of polygons. A game must render every frame in under a sixtieth of a second while responding to the player, so it uses simpler models and approximations. The constraint is time, not talent.
+!key Why games and films look different :: A film renders each frame once, slowly, so it can afford perfect lighting and millions of polygons. A game must render every frame in a fraction of a second, about 16.7 milliseconds at 60 frames per second, while responding to the player, so it uses simpler models and approximations. The constraint is time, not talent.
 """),
     ],
     keyterms=[
@@ -3826,7 +3844,7 @@ The top level here is about **explaining trade offs**.
            "Game artists are less skilled",
            "Game engines cannot display curves",
            "Films use only two dimensions"], 0,
-          "A film renders each frame once over hours. A game has under a sixtieth of a second per frame."),
+          "A film renders each frame once over hours. A game running at 60 frames per second has about 16.7 milliseconds per frame."),
         Q("What is a texture?",
           ["An image applied to a surface to add detail without adding geometry",
            "The number of polygons in a model",
@@ -3874,10 +3892,10 @@ The top level here is about **explaining trade offs**.
            command="State"),
         EQ("Explain why a model used in a video game usually has fewer polygons than the same character in an animated film.", 4, [
             MP("A game must render frames in real time as the player plays", ["real time", "as the player", "instantly", "live", "interactive"]),
-            MP("Around 60 frames must be produced every second", ["60", "frames per second", "fps", "every second", "fraction of a second", "sixtieth of a second", "60th of a second", "1/60"]),
+            MP("Many frames must be produced every second, often 30, 60 or 120, so each frame has only milliseconds", ["60", "frames per second", "fps", "every second", "fraction of a second", "sixtieth of a second", "60th of a second", "1/60", "milliseconds", "16.7", "split second"]),
             MP("A film renders each frame once in advance, taking as long as needed", ["in advance", "once", "hours", "not live", "pre rendered"]),
             MP("Fewer polygons means the game runs smoothly, with textures used to suggest detail", ["smooth", "performance", "runs well", "textures", "fake detail", "frame rate"]),
-        ], "A video game has to produce each frame in real time while the player is controlling the character, which means the computer typically has less than a sixtieth of a second to work out lighting, positions and surfaces for the entire scene. If a model contains too many polygons the machine cannot keep up and the frame rate drops, which makes the game feel unresponsive and unplayable. An animated film has no such constraint, because each frame is rendered once in advance and can take minutes or even hours on a render farm, so millions of polygons per character are affordable. Game artists therefore use much simpler meshes and rely on detailed textures and lighting tricks to suggest detail that is not actually modelled, which costs almost no performance while looking convincing on screen.",
+        ], "A video game has to produce each frame in real time while the player is controlling the character, and many games aim for 60 frames per second, which leaves only about 16.7 milliseconds to work out lighting, positions and surfaces for the entire scene. If a model contains too many polygons the machine cannot keep up and the frame rate drops, which makes the game feel unresponsive and unplayable. An animated film has no such constraint, because each frame is rendered once in advance and can take minutes or even hours on a render farm, so millions of polygons per character are affordable. Game artists therefore use much simpler meshes and rely on detailed textures and lighting tricks to suggest detail that is not actually modelled, which costs almost no performance while looking convincing on screen.",
            command="Explain"),
         EQ("Describe how keyframes are used to create an animation.", 3, [
             MP("The animator sets values at particular frames", ["sets", "particular frames", "important moments", "positions"]),

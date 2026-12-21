@@ -59,9 +59,9 @@ J277_01_B = Paper(
         ], "More cores only help if the work can be split up. Many programs are written to use only one core, and some tasks depend on the result of the step before, so they cannot run in parallel. Even when work is split, the cores share the cache, RAM and the bus and must coordinate, which costs time, so the speed up is less than double.",
               command="Explain", label="1(d)"),
         write("Explain how the clock speed of a CPU affects its performance.", 2, [
-            ("Clock speed is the number of fetch-decode-execute cycles per second", ["cycles per second", "cycles", "per second", "hertz", "ghz", "instructions per second"]),
-            ("A higher clock speed means more instructions are processed each second, so programs run faster", ["more instructions", "faster", "quicker", "higher", "more per second"]),
-        ], "The clock speed is the number of fetch-decode-execute cycles the CPU performs each second, measured in hertz. A higher clock speed means more instructions are carried out every second, so programs run faster.",
+            ("Clock speed is the number of clock cycles, or ticks, per second, measured in hertz", ["cycles per second", "cycles each second", "cycles a second", "ticks per second", "ticks each second", "pulses per second", "number of cycles", "how many cycles", "number of ticks", "how many ticks", "clock cycles", "clock ticks", "hertz", "ghz"]),
+            ("A higher clock speed means the same CPU processes more instructions each second, so programs run faster", ["more instructions", "faster", "quicker", "higher", "more per second"]),
+        ], "The clock speed is the number of clock cycles, or ticks, per second, measured in hertz. One instruction can take several ticks, so it is not a count of instructions, but for the same CPU a higher clock speed means more instructions are carried out every second, so programs run faster.",
               command="Explain", label="1(e)"),
         tick("Which of these is an embedded system?",
              ["A desktop computer", "*The controller in a washing machine", "A laptop", "A web server"],

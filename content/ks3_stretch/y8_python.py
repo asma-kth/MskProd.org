@@ -260,7 +260,7 @@ LESSONS = [
                   explain="double(7) returns 14, then 1 is added outside the function."),
             Blitz("In def greet(name): what is name?",
                   options=["A parameter", "A return value", "A loop", "A list"],
-                  explain="A parameter is a value the function needs, passed in when it is called."),
+                  explain="A parameter is the name in the definition that receives a value. In greet(\"Sam\"), the value \"Sam\" is the argument."),
             Blitz("Every function must return a value.", kind="tf", answer=False,
                   explain="Some functions just do something, such as printing a menu, and return nothing."),
             Blitz("Which TWO are real benefits of functions?", kind="multi", n=2,
@@ -295,9 +295,9 @@ LESSONS = [
         ],
         short=[
             Written("Explain the difference between a parameter and a return value.", 2, [
-                MP("A parameter is a value passed into a function", ["passed in", "into the function", "goes in", "input to the function", "given to the function", "sent in", "pass in", "passed to"]),
+                MP("A parameter receives a value passed into a function", ["passed in", "into the function", "goes in", "input to the function", "given to the function", "sent in", "pass in", "passed to"]),
                 MP("A return value is the result sent back out of the function", ["sent back", "comes back", "back out", "result", "output of the function", "gives back", "returns the answer", "back to"]),
-            ], "A parameter is a value passed into a function so it can do its work. A return value is the result the function sends back to the code that called it.",
+            ], "A parameter is a name in the function's definition that receives a value passed in when the function is called, such as name in def greet(name). A return value is the result the function sends back to the code that called it.",
                command="Explain"),
             Written("Give two reasons why programmers use functions.", 2, [
                 MP("Code is written once and reused", ["reuse", "reused", "use many times", "use again", "over and over", "write once", "used many times"]),
@@ -368,7 +368,7 @@ LESSONS = [
         ],
         pairs=[
             Pair("`def`", "Starts a function definition"),
-            Pair("Parameter", "A value a function needs, named in its brackets"),
+            Pair("Parameter", "A name in a function definition that receives a value"),
             Pair("`return`", "Sends an answer back from a function"),
             Pair("Presence check", "Something has been entered"),
             Pair("Range check", "The value lies between two limits"),

@@ -65,11 +65,11 @@ GAMES = [
             Bug(["The ASCII code for a space is 32.",
                  "If Z is 90 in ASCII, Y is 89."],
                 "Unicode uses fewer bits than ASCII for the same English text.",
-                "Unicode uses 16 or more bits per character, so the same English text takes more space."),
+                "In Unicode's usual encoding, English letters take one byte each, the same as 8 bit ASCII, never fewer."),
             Bug(["A character set gives each character a unique binary code.",
                  "Sender and receiver must agree on the character set."],
                 "The only point to make about Unicode is that it covers more languages.",
-                "Give the trade off too: Unicode covers far more characters, but its files are larger."),
+                "Give the trade off too: Unicode covers far more characters, but text with characters outside ASCII takes more bytes."),
         ],
     ),
     Games(

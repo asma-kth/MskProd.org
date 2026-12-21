@@ -6,7 +6,7 @@ GAMES = [
         lesson="Inside the computer",
         words=[
             Word("DECODE", "The step where the CPU works out what an instruction means."),
-            Word("CLOCK", "This speed, measured in GHz, is the number of cycles a CPU completes each second."),
+            Word("CLOCK", "This speed, measured in GHz, is how many times per second the CPU's timing signal ticks."),
             Word("CORE", "A complete processing unit inside a CPU. Some CPUs have four of these."),
         ],
         groups=[
@@ -23,10 +23,10 @@ GAMES = [
                  "Fetch means getting the next instruction from memory."],
                 "Decode means carrying out the instruction.",
                 "Decode means working out what the instruction means. Execute is the step that carries it out."),
-            Bug(["Clock speed measures how many cycles happen each second.",
-                 "A 3.5 GHz CPU completes more cycles each second than a 2.1 GHz CPU."],
-                "A clock speed of 3 GHz means three million cycles each second.",
-                "3 GHz means three billion cycles each second."),
+            Bug(["Clock speed measures how many times the clock ticks each second.",
+                 "A 3.5 GHz clock ticks more times each second than a 2.1 GHz clock."],
+                "A clock speed of 3 GHz means three million ticks each second.",
+                "3 GHz means three billion ticks each second."),
             Bug(["A quad core CPU has four cores.",
                  "Each core is a complete processing unit."],
                 "A quad core CPU always runs every program four times faster.",

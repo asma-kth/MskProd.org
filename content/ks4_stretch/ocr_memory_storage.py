@@ -345,8 +345,8 @@ LESSONS = [
             Blitz("Order these units from smallest to largest.", kind="order",
                   options=["Bit", "Nibble", "Byte", "Kilobyte", "Megabyte", "Gigabyte"],
                   explain="1 bit, 4 bits, 8 bits, then each unit is 1000 of the one before."),
-            Blitz("OCR J277 uses 1024 bytes in a kilobyte.", kind="tf", answer=False,
-                  explain="OCR uses 1000. A question will say so if it wants 1024."),
+            Blitz("OCR J277 uses 1000 bytes in a kilobyte by default.", kind="tf", answer=True,
+                  explain="1000 is the default. The specification also accepts 1024 when your working shows it, and a question may tell you which to use."),
             Blitz("What is 2.5 GB in MB?", options=["2,500 MB", "250 MB", "25,000 MB", "2.5 MB"],
                   explain="Going down a unit, multiply by 1000: 2.5 x 1000 = 2,500 MB."),
             Blitz("A 200 character message uses 8 bits per character. How many bytes is it?", kind="type",
@@ -375,10 +375,10 @@ LESSONS = [
                                                                  "0 and 1", "transistor", "transistors"]),
             ], "Computers are built from components such as transistors that have two states, on and off. Two states can be told apart reliably, so they represent 1 and 0.",
                command="Explain"),
-            Written("Calculate the size in bytes of a 250 character message stored in ASCII using 7 bits per character. Show your working.", 2, [
+            Written("A 250 character message is stored as tightly packed 7 bit ASCII codes, with no spare bits. Calculate how many whole bytes it needs. Show your working.", 2, [
                 MP("250 x 7 = 1750 bits", ["1750", "1,750"]),
-                MP("1750 / 8 = 218.75 bytes", ["218.75"]),
-            ], "250 x 7 = 1750 bits. 1750 / 8 = 218.75 bytes.",
+                MP("1750 / 8 = 218.75, so 219 whole bytes", ["218.75", "219"]),
+            ], "250 x 7 = 1750 bits. 1750 / 8 = 218.75, so the message needs 219 whole bytes, with the last byte padded.",
                command="Calculate"),
             Written("Convert 4,500,000 bytes into megabytes. Show your working.", 2, [
                 MP("Divide by 1000 twice, or by 1,000,000", ["1000", "1,000", "1000000", "1,000,000", "million"]),

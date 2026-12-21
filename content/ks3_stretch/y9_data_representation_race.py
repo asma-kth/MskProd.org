@@ -146,7 +146,7 @@ RACE = {
         ("How is a pixel's colour stored?", "As a binary number", "As a word", "As a tiny picture of a dot"),
         ("What does a character set match?", "Characters to numbers", "Pictures to sounds", "Files to folders"),
         ("What is the ASCII code of the space character?", "32", "0", "65"),
-        ("Which needs more storage: CAT in ASCII or CAT in 16 bit Unicode?", "Unicode", "ASCII", "They are the same"),
+        ("On most web pages, which takes more bytes: A or é?", "é", "A", "They are the same"),
         ("How many bits store the word HI in 8 bit ASCII?", "16", "8", "2"),
         ("How many bytes does a 100 character message take in 8 bit ASCII?", "100", "800", "12"),
         ("The sample rate is too low. How does the sound change?", "It sounds rough", "It gets louder", "It gets longer"),

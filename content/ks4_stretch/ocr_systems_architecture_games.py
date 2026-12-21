@@ -50,7 +50,7 @@ GAMES = [
             Group("Equal to 500 MHz", ["0.5 GHz", "500 million Hz", "500,000,000 Hz", "Half a billion Hz"]),
         ],
         bugs=[
-            Bug(["Clock speed is the number of fetch decode execute cycles each second.",
+            Bug(["Clock speed is the number of clock cycles, or ticks, each second.",
                  "One gigahertz is one billion cycles per second."],
                 "A quad core processor always runs a program four times as fast as a single core.",
                 "Most tasks cannot be split perfectly between cores, so the gain is usually far smaller."),

@@ -10,7 +10,7 @@ GAMES = [
             Word("OUTPUT", "Screens, printers, speakers and motors are all ... devices."),
         ],
         groups=[
-            Group("Clock speed", ["Measured in hertz", "3 billion pulses a second", "One cycle stage per pulse", "Stalled around 2005"]),
+            Group("Clock speed", ["Measured in hertz", "3 billion pulses a second", "Ticks, not instructions", "Stalled around 2005"]),
             Group("Number of cores", ["Quad means four", "Four instructions at once", "Software must split work", "Little help if sequential"]),
             Group("Cache size", ["Cuts waiting for RAM", "Recently used data", "Frequent instructions", "Close to the processor"]),
         ],

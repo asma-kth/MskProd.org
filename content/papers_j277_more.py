@@ -183,10 +183,10 @@ J277_01_C = Paper(
               model="Each letter's code is 1 more than the letter before. D is 0100 0100, so C is 0100 0011 and B is 0100 0010. G is 0100 0111, so H is 0100 1000 and I is 0100 1001.",
               figure="| Character | Binary code |\n|---|---|\n| D | 0100 0100 |\n| E | 0100 0101 |\n| F | 0100 0110 |\n| G | 0100 0111 |",
               label="6(a)", lead="A computer uses the ASCII character set. Part of the ASCII character set is shown."),
-        write("Explain why a text file is larger when it is stored using Unicode instead of ASCII.", 2, [
-            ("Unicode uses more bits for each character: up to 32, compared with 7 or 8 for ASCII", ["more bits", "16", "32", "bits per character", "more bytes", "each character"]),
-            ("Because it must represent many more characters, such as every alphabet and emoji", ["more characters", "languages", "emoji", "symbols", "alphabets", "range"]),
-        ], "Unicode uses more bits for each character, up to 32 compared with 7 or 8 in ASCII, because it represents far more characters: the alphabets of every language, symbols and emoji. More bits for every character means a larger file.",
+        write("A text file contains 100 basic Latin letters. Explain how its size in bytes compares when it is stored using UTF-8 and when it is stored using UTF-16.", 2, [
+            ("UTF-8 uses one byte for each basic Latin letter, the same as 8 bit ASCII, so 100 bytes", ["100 bytes", "one byte", "1 byte", "same as ascii", "same size as ascii"]),
+            ("UTF-16 uses two bytes for each letter, so 200 bytes, ignoring any byte order mark", ["200 bytes", "two bytes", "2 bytes", "16 bits", "twice", "double"]),
+        ], "UTF-8 stores each basic Latin letter in one byte, with the same code as 8 bit ASCII, so the file is 100 bytes. UTF-16 uses two bytes for each of these letters, so the same file is 200 bytes, ignoring any byte order mark. The UTF-16 file is twice the size even though both encodings are Unicode.",
               command="Explain", label="6(b)"),
         write("State the purpose of the Memory Address Register (MAR) and the purpose of the accumulator in a CPU.", 2, [
             ("MAR: holds the address of the memory location to be read from or written to", ["address"]),

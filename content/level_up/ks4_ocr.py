@@ -484,16 +484,16 @@ C("ks4/ocr/units-of-data",
   ideas=["2,500 x 4 MB = 10,000 MB = 10 GB.",
          "20 x 250 MB = 5,000 MB = 5 GB.",
          "10 GB + 5 GB = 15 GB, which is less than 16 GB.",
-         "J277 uses 1000: 1 GB = 1000 MB.",
+         "J277 uses 1000 by default: 1 GB = 1000 MB. Using 1024 is also accepted if your working shows it.",
          "Everything fits, with about 1 GB to spare."],
   alternatives=["Working entirely in MB, 15,000 MB against 16,000 MB, is equally correct.",
                 "Pointing out that a real stick shows slightly less usable space than its label is a thoughtful extra."],
   misconceptions=[
-      M("A gigabyte is 1024 megabytes in J277",
-        [["1024"], ["gb", "gigabyte", "mb", "megabyte", "kb"]],
-        "Check the warning in the lesson: which value does J277 use for converting between units?",
-        unless=["not", "historically", "some software", "older", "1000"],
-        example="1 GB is 1024 MB, so 16 GB is 16,384 MB."),
+      M("Adds megabytes and gigabytes without first changing them into the same unit",
+        [["10005", "10,005", "5010", "5,010"]],
+        "Check your units: can you add megabytes to gigabytes before you change them into the same unit?",
+        unless=["not 10005", "not 10,005", "not 5010", "not 5,010"],
+        example="The photos are 10,000 MB and the videos are 5 GB, so that is 10,005 altogether, which will not fit."),
       M("To change MB into GB you multiply by 1000",
         [["gb", "gigabytes"], ["multiply by 1000", "times 1000", "x 1000", "multiplied by 1000"]],
         "Going up a unit, from MB to GB, should the number get bigger or smaller? Which operation does that?",
@@ -617,8 +617,8 @@ C("ks4/ocr/character-encoding",
   ],
   scene=["sign", "led", "bus stop", "bus stops", "route"],
   ideas=["ASCII uses 7 bits per character, giving 128 characters: enough for English only.",
-         "Unicode uses 16 bits or more and covers over a million characters, including every major writing system.",
-         "The sign only shows English and has tiny memory, so ASCII's smaller codes suit it.",
+         "Unicode covers over a million characters, including every major writing system, and its usual encoding uses two to four bytes for characters outside ASCII.",
+         "The sign only shows English and has tiny memory, so ASCII's 128 characters are all it needs.",
          "The website must show customers' names and addresses in many scripts, so it needs Unicode.",
          "The first 128 Unicode codes match ASCII, so English text works in both."],
   alternatives=["Arguing the sign could use Unicode to allow other languages later is valid if the memory cost is "
@@ -643,11 +643,11 @@ C("ks4/ocr/character-encoding",
          "What is the cost of Unicode, and does it matter for each product?"],
   starters=["ASCII uses ..., whereas Unicode ...", "The bus stop sign should use ... because ...",
             "The website should use ... because ..., even though ..."],
-  model="ASCII uses 7 bits per character and has only 128 characters, whereas Unicode uses 16 bits or more and can "
+  model="ASCII uses 7 bits per character and has only 128 characters, whereas Unicode can "
         "represent over a million characters from every major writing system. The bus stop sign only shows English "
-        "route names and has very little memory, so ASCII is enough and its smaller character codes save memory. The "
+        "route names and has very little memory, so ASCII is enough, and its small set of 128 characters saves memory. The "
         "booking website should use Unicode, because customers across Europe and Asia have names and addresses in "
-        "Greek, Arabic, Chinese and many other scripts, even though each character takes more bits, so pages and data "
+        "Greek, Arabic, Chinese and many other scripts, even though characters outside ASCII take two to four bytes each in Unicode's usual encoding, so pages and data "
         "are larger. The first 128 Unicode codes are the same as ASCII, so English text works in both.",
   features=["It compares the two sets with numbers.",
             "It matches each product to a character set with a reason.",

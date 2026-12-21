@@ -121,7 +121,7 @@ RACE = {
         ("A cape keeps moving after a hero stops. Which principle is that?", "Follow through", "Anticipation", "Easing"),
         ("What is the usual frame rate for films?", "24 per second", "5 per second", "1000 per second"),
         ("What frame rate do many games aim for?", "60 per second", "6 per second", "600 per second"),
-        ("At 60 frames per second, about how long can each frame take?", "16 milliseconds", "One second", "One minute"),
+        ("At 60 frames per second, about how long can each frame take?", "16.7 milliseconds", "One second", "One minute"),
         ("Why is rendering slow?", "Light paths are complex", "Screens are small", "Files are tiny and quick"),
         ("What is ray tracing?", "Following rays of light", "Drawing rays on paper", "A camera angle from above"),
         ("Why do studios render on many computers?", "To share the work", "To save power", "For fun"),

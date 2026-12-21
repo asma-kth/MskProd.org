@@ -146,7 +146,7 @@ Y7_SUMMER = Paper(
             MP("Fetch the next instruction from memory", ["fetch", "gets the instruction", "collects", "from memory"]),
             MP("Decode it to work out what it means", ["decode", "works out what it means", "understands", "interprets"]),
             MP("Execute it, actually carrying out the instruction", ["execute", "carries it out", "does the work", "performs", "runs it"]),
-        ], "The CPU fetches the next instruction from memory, then decodes it to work out what that instruction actually means, then executes it by carrying out the work, which might be a calculation, a comparison or moving data. It then goes straight back to the beginning and fetches the next one. This cycle never stops while the computer is on, and a processor running at 3 GHz goes round it three billion times a second.", "Describe"),
+        ], "The CPU fetches the next instruction from memory, then decodes it to work out what that instruction actually means, then executes it by carrying out the work, which might be a calculation, a comparison or moving data. It then goes straight back to the beginning and fetches the next one. This cycle never stops while the computer is on, and a modern processor repeats it billions of times a second.", "Describe"),
 
         EQ("A student writes `tickets = input('How many tickets? ')` and then `total = tickets * 3`. Instead of the cost, the program prints the number typed in three times over. Explain why this happens, and how to fix it.", 3, [
             MP("input hands back text rather than a number", ["text", "string", "not a number", "always text"]),
@@ -240,9 +240,9 @@ Y8_AUTUMN = Paper(
 
         EQ("A student is receiving unkind messages in a game chat. Describe three things they should do.", 3, [
             MP("Do not reply", ["do not reply", "not respond", "ignore", "no reply"]),
-            MP("Screenshot the messages so there is evidence", ["screenshot", "evidence", "save the messages", "record", "proof"]),
+            MP("If it is safe, screenshot the unkind text so there is evidence", ["screenshot", "evidence", "save the messages", "record", "proof"]),
             MP("Block and report the account, and tell a trusted adult", ["block", "report", "tell an adult", "teacher", "parent", "trusted adult"]),
-        ], "They should not reply, because a reaction is exactly what the person sending the messages wants and replying usually makes it worse. They should take screenshots of everything first, because messages can be deleted and evidence is what makes a report worth acting on. Then they should block and report the account through the game itself, and tell an adult they trust, such as a parent or a teacher. Reporting is not telling tales and they are not the one in trouble.", "Describe"),
+        ], "They should not reply, because a reaction is exactly what the person sending the messages wants and replying usually makes it worse. If it is safe, they should screenshot the unkind text first, because messages can be deleted and evidence is what makes a report worth acting on, but they should never copy a nude or sexual image. Then they should block and report the account through the game itself, and tell an adult they trust, such as a parent or a teacher, straight away. Reporting is not telling tales and they are not the one in trouble.", "Describe"),
 
         EQ("Describe the purpose of the rectangle, the diamond and the parallelogram in a flowchart.", 3, [
             MP("Rectangle: a process, such as a calculation or an action", ["process", "action", "calculation", "step", "something is done"]),

@@ -1326,16 +1326,16 @@ A computer stores only numbers, so text is turned into numbers using a **charact
 The codes are assigned in order, which is useful:
 
 - `'A'` is 65, so `'B'` is 66 and `'Z'` is 90.
-- `'a'` is 97, so lower case is always upper case plus 32.
+- `'a'` is 97, so for the letters A to Z, lower case is upper case plus 32.
 - `'0'` is 48, so the value of a digit character is its code minus 48.
 
 !warn The character '7' is not the number 7 :: '7' is stored as the code 55. That is why anything typed at a keyboard must be converted before it can be used in arithmetic.
 
 ### Unicode
 
-ASCII has no codes for Greek, Arabic, Chinese, Hindi or emoji. **Unicode** uses more bits per character and has room for over a million codes, which covers every writing system in current use.
+ASCII has no codes for Greek, Arabic, Chinese, Hindi or emoji. **Unicode** has room for over a million codes, which covers every writing system in current use. Its most common encoding, **UTF-8**, stores each ASCII character in one byte and every other character in two, three or four bytes.
 
-The trade is storage: characters outside the basic set need more than one byte. The first 128 Unicode codes are deliberately identical to ASCII, so plain English text costs the same in both and every existing ASCII file is already valid Unicode.
+The trade is storage: characters outside ASCII need more than one byte. In UTF-8, `A` (code 65) is the single byte `01000001`, while `é` (code point U+00E9, which is 233) takes two bytes. The first 128 Unicode codes are deliberately identical to ASCII, so plain English text in UTF-8 costs the same as 8 bit ASCII and every existing ASCII file is already valid UTF-8.
 
 ### Calculating the size of a text file
 
@@ -1362,6 +1362,8 @@ A **bitmap** image is stored as a grid of **pixels**, with a binary value record
 
 **size in bits = width x height x colour depth**
 
+This gives the raw pixel data. The file also holds metadata, and compression can make it smaller.
+
 An image 1024 by 768 at 24 bit colour:
 
 ```text
@@ -1387,6 +1389,8 @@ The result is a staircase that follows the wave without exactly matching it. How
 
 **size in bits = sample rate x bit depth x seconds x channels**
 
+This gives the raw, uncompressed audio data.
+
 A 2 minute stereo recording at 44100 Hz and 16 bits:
 
 ```text
@@ -1403,7 +1407,7 @@ size in MiB   = 20 671.875 / 1024             ≈ 20.2 MiB
     keyterms=[
         ("Character set", "An agreed table giving every character a unique binary code."),
         ("ASCII", "A 7 bit character set with 128 codes covering English text and control characters."),
-        ("Unicode", "A character set using more bits per character, covering over a million characters from every writing system."),
+        ("Unicode", "A character set with room for over a million characters from every writing system. UTF-8 stores ASCII characters in one byte and others in two to four."),
         ("Bitmap", "An image stored as a grid of pixels with a colour value recorded for each."),
         ("Resolution", "The number of pixels in an image, given as width by height."),
         ("Colour depth", "The number of bits used to store the colour of each pixel."),
@@ -1710,7 +1714,7 @@ Then it repeats, billions of times a second.
         Section("What makes a processor faster", """
 ### Clock speed
 
-The clock produces pulses and one stage of the cycle happens per pulse. A 3 GHz processor produces three billion pulses a second, so a higher clock speed means more instructions completed per second. Heat and power consumption rise faster than speed does, which is why clock speeds stopped climbing around 2005.
+The clock produces pulses, often called ticks, that keep the parts of the processor in step. A 3 GHz processor produces three billion pulses a second. A pulse need not complete a whole stage of the cycle: a stage can take several pulses, and a modern processor overlaps the stages of different instructions. So for the same processor, a higher clock speed means more instructions completed per second, but the GHz figure alone cannot rank two different designs. Heat and power consumption rise faster than speed does, which is why clock speeds stopped climbing around 2005.
 
 ### Number of cores
 
@@ -1746,7 +1750,7 @@ This topic is about naming things precisely and explaining performance as throug
 
 **Use the register names inside the sentence.** "The address in the program counter is copied into the MAR, and the instruction at that address returns along the data bus into the MDR" is a full mark answer.
 
-**Say what performance actually means.** More instructions completed per second, not vaguely "faster". Cache reduces waiting. Cores allow genuine parallelism where the software supports it. Clock speed raises the rate of stages.
+**Say what performance actually means.** More instructions completed per second, not vaguely "faster". Cache reduces waiting. Cores allow genuine parallelism where the software supports it. A faster clock lets the same processor complete more work per second.
 
 **Qualify multi core claims.** Four cores are not four times faster, because sequential tasks and single threaded software cannot use them.
 """,
@@ -1983,6 +1987,15 @@ A **LAN** covers a small area on one site, with hardware the organisation owns. 
 - A **switch** joins devices on a LAN and sends each frame only to its destination.
 - A **router** joins networks together and directs packets between them.
 - A **wireless access point** allows devices to join without a cable.
+
+### Two kinds of address
+
+- A **MAC address** is used to deliver data within a local network. It is set by the manufacturer of the network interface card, but many phones and laptops use a randomised MAC address on each wireless network, for privacy.
+- An **IP address** is used to route data between networks. It can be **dynamic**, given out when a device joins, or **static**, fixed so that a server or printer can always be found at the same address.
+
+**Local delivery.** A laptop prints to a printer on the same LAN. The switch reads the printer's MAC address and sends the frame only to the printer.
+
+**Routed delivery.** The same laptop loads a web page from a server in another country. The packet carries the server's IP address, and each router uses it to choose the next hop. On each link the packet travels in a new frame with that link's MAC addresses.
 
 ### Topologies
 

@@ -442,7 +442,7 @@ LESSONS = [
             items=[
                 SortItem("3 GHz means three billion pulses a second", 0, "Clock speed counts pulses per second."),
                 SortItem("Heat and power rise faster than it does", 0, "That is why clock speeds stopped climbing."),
-                SortItem("One instruction stage happens per pulse", 0, "The clock sets the pace."),
+                SortItem("Counts ticks, not instructions", 0, "One instruction can take several clock pulses."),
                 SortItem("Measured in hertz", 0, "Hertz means per second."),
                 SortItem("A quad core chip runs four instructions at once", 1, "Each core works at the same instant."),
                 SortItem("Only helps if software splits the work", 1, "Software must be written for many cores."),

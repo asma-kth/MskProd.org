@@ -2179,7 +2179,7 @@ T_CHARS = Topic(
     icon="i-list",
     minutes=20,
     blurb="Character sets, ASCII and Unicode, why the codes for letters and digits are in order, and why the character '7' is not the number 7.",
-    fact="The ASCII code for a capital letter and its lower case partner always differ by exactly 32, which is one bit. That was deliberate: it let 1960s hardware change case by flipping a single bit rather than by looking anything up.",
+    fact="In ASCII, the codes for each capital letter A to Z and its lower case partner differ by exactly 32, which is one bit. That was deliberate: it let 1960s hardware change case by flipping a single bit rather than by looking anything up.",
     sections=[
         Section("Character sets", """
 A computer stores only numbers, so text has to be turned into numbers first. A **character set** is an agreed table giving every character a unique binary code.
@@ -2196,7 +2196,7 @@ Extended ASCII uses 8 bits and so has 256 codes, adding accented letters and box
 ### The codes are in order, and that is useful
 
 - `'A'` is 65, so `'B'` is 66 and `'Z'` is 90.
-- `'a'` is 97, so lower case is always the upper case code plus 32.
+- `'a'` is 97, so for the letters A to Z, the lower case code is the upper case code plus 32. This pattern belongs to the English letters in ASCII, not to every character.
 - `'0'` is 48, so the numeric value of a digit character is its code minus 48.
 
 Those relationships get examined, because they let you do things with arithmetic instead of a lookup table.
@@ -2213,7 +2213,7 @@ ENDIF
         Section("Unicode", """
 ASCII was designed for English. It has no code for Greek, Arabic, Chinese, Hindi, or for the symbols used in mathematics and music.
 
-**Unicode** solves this by using far more bits per character, which gives it room for well over a million codes, enough for every writing system in current use and a great many that are not.
+**Unicode** solves this by giving every character its own number, with room for well over a million codes, enough for every writing system in current use and a great many that are not. The numbers are stored using an encoding. The most common, **UTF-8**, is variable length: each of the 128 ASCII characters takes one byte, and every other character takes two, three or four bytes.
 
 | | ASCII | Unicode |
 | Bits per character | 7, or 8 for extended | Typically 8 to 32, variable |
@@ -2221,16 +2221,16 @@ ASCII was designed for English. It has no code for Greek, Arabic, Chinese, Hindi
 | Languages covered | English and a little more | Effectively all of them |
 | Storage per character | Small | Larger for characters outside the basic set |
 
-The trade off is size. A document in Unicode can take more storage than the same document in ASCII, because some characters need more bytes. The first 128 Unicode codes are deliberately identical to ASCII, so plain English text costs the same in both and older files still open correctly.
+The trade off is size. A document in Unicode can take more storage than the same document in ASCII, because some characters need more bytes. The first 128 Unicode codes are deliberately identical to ASCII, so plain English text in UTF-8 costs the same as 8 bit ASCII, one byte per character, and older files still open correctly.
 
-!exam The comparison answer :: Unicode represents far more characters, so it supports languages ASCII cannot, at the cost of using more bits per character and therefore more storage. Both halves are needed for full marks.
+!exam The comparison answer :: Unicode represents far more characters, so it supports languages ASCII cannot, at the cost of using more bits for characters outside ASCII and therefore more storage. Both halves are needed for full marks.
 """),
     ],
     keyterms=[
         ("Character set", "An agreed table giving every character a unique binary code."),
         ("ASCII", "A 7 bit character set with 128 codes, covering English letters, digits, punctuation and control characters."),
         ("Extended ASCII", "An 8 bit version of ASCII with 256 codes."),
-        ("Unicode", "A character set using more bits per character, able to represent over a million characters from every writing system."),
+        ("Unicode", "A character set able to represent over a million characters from every writing system. UTF-8 stores ASCII characters in one byte and others in two to four."),
         ("Character code", "The number a character set assigns to a particular character."),
         ("Control character", "A character code that causes an action, such as a new line, rather than printing a symbol."),
     ],
@@ -2256,7 +2256,7 @@ The examinable subtlety here is the difference between a character and the value
         Q("If 'A' has the code 65, what is the code for 'D'?", ["68", "67", "69", "97"], 0,
           "The codes for the letters run in order, so D is three places after A, giving 68."),
         Q("If 'A' is 65 and 'a' is 97, what is the difference between an upper case and lower case code?", ["32", "26", "16", "64"], 0,
-          "97 minus 65 is 32, and that gap is the same for every letter, which is why case can be changed by adding or subtracting 32."),
+          "97 minus 65 is 32, and that gap is the same for each of the 26 English letters in ASCII, which is why their case can be changed by adding or subtracting 32."),
         Q("What is the main advantage of Unicode over ASCII?", ["It can represent characters from a far wider range of languages", "It uses fewer bits per character", "It stores images as well as text", "It compresses text automatically"], 0,
           "Unicode has room for over a million codes, so it can represent writing systems that ASCII, designed for English, has no codes for."),
         Q("What is the main disadvantage of Unicode compared with ASCII?", ["Characters outside the basic set need more bits, so files can be larger", "It cannot represent English letters", "It is not supported by modern computers", "It cannot be used on the internet"], 0,
@@ -3116,7 +3116,7 @@ Three factors affect how much work a processor gets done, and questions almost a
 
 ### Clock speed
 
-The clock generates pulses, and one instruction stage happens per pulse. A 3 GHz processor produces three billion pulses a second. Doubling the clock speed roughly doubles the instructions completed per second, but power consumption and heat rise faster than the speed does, which is why clock speeds stopped climbing.
+The clock generates pulses that keep the parts of the processor in step. A 3 GHz processor produces three billion pulses a second. A pulse is not a fixed amount of work: a stage can need several pulses, and a processor may overlap the stages of different instructions. For the same processor, a faster clock completes more instructions per second, though doubling the clock speed rarely doubles real performance, because time spent waiting for memory does not shrink. Power consumption and heat rise faster than the speed does, which is why clock speeds stopped climbing.
 
 ### Number of cores
 
@@ -3157,7 +3157,7 @@ This is the topic where naming things precisely is worth the most.
 
 **Use the register names as part of the sentence.** "The address held in the Program Counter is copied into the MAR, and the instruction at that address returns along the data bus into the MDR" is a full mark answer. "The CPU gets the instruction from memory" is one mark at best.
 
-**Explain performance as work completed, not as speed.** Cache reduces waiting. More cores allow genuine parallel execution but only where the software can use it. Clock speed raises the rate of stages but costs heat.
+**Explain performance as work completed, not as speed.** Cache reduces waiting. More cores allow genuine parallel execution but only where the software can use it. A faster clock lets the same processor complete more work per second but costs heat.
 
 **Qualify the multi core claim.** A grade 9 answer says four cores do not give four times the performance because some tasks are sequential and not all software is written to use them.
 """,
@@ -3201,11 +3201,11 @@ This is the topic where naming things precisely is worth the most.
             MP("The instruction returns on the data bus into the MDR", ["data bus", "mdr", "returns", "brought back", "data register"]),
         ], "The address held in the Program Counter is copied into the Memory Address Register. The Program Counter is then incremented, so that it already holds the address of the following instruction. The address in the MAR travels out along the address bus to main memory, and the instruction stored at that address is returned along the data bus into the Memory Data Register, from where it is passed to the control unit to be decoded.", command="Describe"),
         EQ("Explain two factors that affect the performance of a CPU.", 4, [
-            MP("Clock speed determines how many instruction stages happen per second", ["clock speed", "pulses", "hertz", "per second", "cycles"]),
+            MP("Clock speed is the number of pulses the clock generates each second", ["clock speed", "pulses", "hertz", "per second", "cycles"]),
             MP("A higher clock speed means more instructions completed in the same time", ["more instructions", "faster", "more work", "per second"]),
             MP("Cache size affects how often the CPU has to wait for main memory", ["cache", "close to the cpu", "fast memory", "waiting"]),
             MP("More cache means less waiting, so more instructions are completed per second", ["less waiting", "fewer fetches", "more instructions", "improves throughput"]),
-        ], "The first factor is clock speed, which is the number of pulses the clock generates each second. One stage of the fetch execute cycle happens per pulse, so a processor running at 3 GHz gets through three billion stages a second and a faster clock means more instructions completed in the same time. The second is cache size. Cache is small, very fast memory close to the processor holding recently and frequently used data and instructions, and fetching from it takes a fraction of the time of fetching from RAM. A larger cache means more of what the processor needs is already close by, so it spends less time waiting for main memory and completes more instructions per second. Note that cache does not change the clock speed: it reduces idle time.", command="Explain"),
+        ], "The first factor is clock speed, which is the number of pulses the clock generates each second, so a processor running at 3 GHz produces three billion pulses a second. The pulses keep every part of the processor in step. An instruction may need several pulses, but the same processor completes more instructions in the same time when its clock runs faster. The second is cache size. Cache is small, very fast memory close to the processor holding recently and frequently used data and instructions, and fetching from it takes a fraction of the time of fetching from RAM. A larger cache means more of what the processor needs is already close by, so it spends less time waiting for main memory and completes more instructions per second. Note that cache does not change the clock speed: it reduces idle time.", command="Explain"),
         EQ("A manufacturer replaces a dual core processor with a quad core processor of the same clock speed. Explain why the computer may not be twice as fast.", 3, [
             MP("Not all software is written to divide work across multiple cores", ["software", "written for", "not designed", "single threaded", "cannot use"]),
             MP("Some tasks are sequential, so each step needs the result of the previous one", ["sequential", "depends on", "cannot be split", "in order", "one after another"]),

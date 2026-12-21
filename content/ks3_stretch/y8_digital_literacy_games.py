@@ -76,12 +76,12 @@ GAMES = [
         lesson="Protecting yourself",
         words=[
             Word("OFFENCE", "Logging into a friend's account without permission is a criminal one of these."),
-            Word("BLOCK", "What you do to a bully's account, along with reporting it, once you have screenshots."),
+            Word("BLOCK", "What you do to a bully's account, along with reporting it, once a trusted adult knows."),
             Word("FACTOR", "Your password is the first one. A code sent to your phone can be the second."),
         ],
         groups=[
             Group("Keeps an account secure", ["A long password", "A second factor", "A password manager", "Never sharing a password"]),
-            Group("Steps against cyberbullying", ["Do not reply", "Screenshot everything", "Block and report", "Tell a trusted adult"]),
+            Group("Steps against cyberbullying", ["Do not reply", "Save nasty text, if safe", "Block and report", "Tell a trusted adult"]),
             Group("Against the law", ["Sharing a film for free", "Copying a game for friends", "Logging in as a friend", "Hacking a network"]),
         ],
         bugs=[
@@ -89,7 +89,7 @@ GAMES = [
                  "A password manager is safer than reusing one password everywhere."],
                 "Using one strong password for every account is the safest habit.",
                 "If one site is broken into, every account is at risk. Use a different password for each important account."),
-            Bug(["Screenshots are evidence, and deleted posts cannot be reported.",
+            Bug(["A screenshot of nasty text is evidence, if it is safe to take one.",
                  "You are not in trouble for reporting cyberbullying."],
                 "The best way to stop a bully is to reply and defend yourself.",
                 "Do not reply. A response is what the bully wants, and it escalates the situation."),
@@ -103,8 +103,8 @@ GAMES = [
                 "That breaks the Copyright, Designs and Patents Act 1988, which protects music, films, games and images."),
             Bug(["A code sent to your phone can be a second factor.",
                  "You should never share a password, even with your closest friend."],
-                "You should block a bully before taking screenshots of their messages.",
-                "Screenshot first. Blocking can hide the messages you need as evidence."),
+                "You should screenshot a nude image someone sends you, as evidence.",
+                "Never screenshot, save or forward a nude image of anyone under 18. Tell a trusted adult straight away and report it."),
         ],
     ),
 ]

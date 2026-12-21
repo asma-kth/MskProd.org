@@ -16,7 +16,7 @@ GAMES = [
         ],
         bugs=[
             Bug(["Every formula starts with an equals sign.",
-                 "Without an equals sign, the spreadsheet treats what you type as text."],
+                 "Without an equals sign, a formula is stored as text, not worked out."],
                 "The formula `=B2*0.2` must be typed again whenever the value in B2 changes.",
                 "A formula that refers to a cell updates automatically when the data changes."),
             Bug(["The formula `=SUM(B2:B20)` adds up a range.",

@@ -88,7 +88,7 @@ GAMES = [
             Bug(["ASCII uses 7 bits, giving 128 characters.",
                  "Unicode covers every major writing system and emoji."],
                 "Unicode text takes less storage than ASCII text.",
-                "Unicode uses more bits for each character, so its files are bigger. Its advantage is language coverage."),
+                "Unicode never takes less: in its usual encoding, A takes one byte, the same as ASCII, and é takes two. Its advantage is language coverage."),
             Bug(["In ASCII, if A is 65 then D is 68.",
                  "The character 5 has the ASCII code 53."],
                 "In ASCII, if a is 97 then f is 103.",

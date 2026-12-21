@@ -422,9 +422,9 @@ AQA_2 = Paper(
               model="The letters have consecutive codes: A 65, B 66, C 67, D 68, E 69, F 70, G 71, H 72.",
               label="02.2"),
         write("Explain **one** advantage of using Unicode instead of ASCII.", 2, [
-            ("Unicode uses more bits per character, so it can represent far more characters", ["more bits", "16", "32", "more characters", "millions", "larger", "over a million"]),
+            ("Unicode can use more bits per character, so it can represent far more characters", ["more bits", "16", "32", "more characters", "millions", "larger", "over a million"]),
             ("so it can represent the characters of every language, and symbols such as emoji", ["language", "alphabet", "emoji", "symbols", "chinese", "arabic", "world"]),
-        ], "ASCII uses 7 bits, so it has only 128 codes, enough for English. Unicode uses more bits for each character, so it can represent over a million characters, including every writing system in the world and emoji.",
+        ], "ASCII uses 7 bits, so it has only 128 codes, enough for English. Unicode can use more bits for each character, so it can represent over a million characters, including every writing system in the world and emoji.",
               command="Explain", label="02.3"),
         calc("An image is 400 pixels wide and 300 pixels high, and has a colour depth of 8 bits. Calculate the file size of the image in kilobytes. Show your working.",
              ["120", "117.19"], 3, [
@@ -528,8 +528,8 @@ AQA_2 = Paper(
               command="Explain", label="06.3"),
         write("Explain how MAC address filtering helps to keep a wireless network secure.", 2, [
             ("Only devices whose MAC addresses are on an approved list can connect", ["approved", "allowed", "whitelist", "list", "permitted", "only devices"]),
-            ("Every device has a unique MAC address, so any unknown device is blocked", ["unique", "unknown", "blocked", "rejected", "not on the list", "denied", "refused"]),
-        ], "Every network interface has a unique MAC address. The router keeps a list of the MAC addresses that are allowed, and refuses to connect any device whose address is not on the list.",
+            ("Each device has its own MAC address, so any device not on the list is blocked", ["unique", "unknown", "blocked", "rejected", "not on the list", "denied", "refused"]),
+        ], "Each network interface has its own MAC address. The router keeps a list of the MAC addresses that are allowed, and refuses to connect any device whose address is not on the list.",
               command="Explain", label="06.4"),
         tick("Shade **one** lozenge to show an advantage of a wireless network compared with a wired network.",
              ["*Users can connect from anywhere within range, so they can move around", "Data is always transmitted faster",

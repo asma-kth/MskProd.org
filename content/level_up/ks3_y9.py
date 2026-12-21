@@ -469,9 +469,9 @@ C("data-representation/3",
   scene=["noticeboard", "school", "names", "arabic", "polish", "chinese", "emoji", "pupils", "posts"],
   ideas=["A character set gives every character a number, stored in binary.",
          "ASCII uses 7 bits, giving 128 characters, which is enough for English only.",
-         "Unicode uses 16 bits or more, covering every major writing system and emoji.",
+         "Unicode has room for over a million characters, covering every major writing system and emoji.",
          "Arabic, Polish and Chinese names and emoji need Unicode.",
-         "Unicode's cost is file size, because each character takes more bits."],
+         "Unicode's cost is file size: in its usual encoding, letters such as é, Arabic and Chinese letters, and emoji take two to four bytes each."],
   alternatives=["Saying the extra storage is small for short posts is a good way to weigh the cost."],
   misconceptions=[
       M("ASCII can show any language if the font supports it",
@@ -483,7 +483,7 @@ C("data-representation/3",
       M("Unicode files are smaller than ASCII files",
         [["unicode"], ["smaller", "less space", "less storage", "less memory", "saves space", "fewer bits",
                        "no disadvantages", "no downside"]],
-        "Check this: Unicode uses 16 bits or more per character, and ASCII uses 7. Which makes the bigger file?",
+        "Check this: in Unicode's usual encoding, English letters take one byte, the same as ASCII, but Arabic and Chinese letters and emoji take two to four bytes. Can Unicode ever make the file smaller?",
         unless=["not", "ascii is smaller", "than unicode", "more space", "more bits", "bigger", "larger",
                 "more storage", "more memory", "takes more"],
         example="Unicode is smaller than ASCII, so it saves space."),
@@ -493,11 +493,11 @@ C("data-representation/3",
          "Every choice has a cost. What does Unicode take more of?"],
   starters=["ASCII uses ..., whereas Unicode ...", "The noticeboard needs ..., so ...",
             "I recommend ... because ..., although ..."],
-  model="ASCII uses 7 bits per character, giving only 128 characters, whereas Unicode uses 16 bits or more and has "
+  model="ASCII uses 7 bits per character, giving only 128 characters, whereas Unicode has "
         "room for over a million characters. Unicode covers every major writing system and emoji. ASCII is enough for "
         "English, but it cannot store the Arabic, Polish and Chinese letters in pupils' names, or the emoji in their "
-        "posts. I recommend Unicode, because the noticeboard must show every pupil's name correctly. Each character "
-        "takes more bits, so the files will be bigger, but that cost is small for short posts, so it is worth it.",
+        "posts. I recommend Unicode, because the noticeboard must show every pupil's name correctly. Characters "
+        "outside ASCII take more bytes, which means bigger files, but that cost is small for short posts, so it is worth it.",
   features=["It compares the two sets with numbers.",
             "It names the exact characters ASCII would lose.",
             "It weighs the file size cost before deciding."],
@@ -1396,7 +1396,7 @@ C("artificial-intelligence/3",
 C("3d-modelling-and-animation/1",
   mission="One dragon, two studios",
   scenario="A studio has designed a dragon character. One team will use it in an animated film, where each frame is "
-           "rendered once over several hours. Another team will use it in a game that must draw 60 frames every "
+           "rendered once over several hours. Another team will use it in a game that aims to draw 60 frames every "
            "second on a games console.",
   question="Compare how the two teams should build the dragon's 3D model, and explain why they differ.",
   command="Compare",
@@ -1423,7 +1423,7 @@ C("3d-modelling-and-animation/1",
   ],
   scene=["dragon", "studio", "teams", "team", "console", "character"],
   ideas=["The film team can use millions of polygons, because each frame is rendered once over hours.",
-         "The game team must use far fewer, because 60 frames must be drawn every second.",
+         "The game team must use far fewer, because the game aims to draw 60 frames every second, about 16.7 milliseconds each.",
          "More polygons mean more detail and smoother curves, but need more processing power and memory.",
          "Textures can fake detail on a simpler model."],
   alternatives=["Saying the game could swap in a more detailed model for close ups and a simpler one far away is "
@@ -1450,7 +1450,7 @@ C("3d-modelling-and-animation/1",
             "The game team could use ... to ..."],
   model="The film team can build the dragon from millions of polygons, whereas the game team must use far fewer. This "
         "is because more polygons need more processing power and memory. The film renders each frame once over hours, "
-        "but the game must draw 60 frames every second. The game team could wrap detailed textures onto a simpler "
+        "but the game aims to draw 60 frames every second, so each frame has only about 16.7 milliseconds. The game team could wrap detailed textures onto a simpler "
         "model, which fakes the detail of the scales cheaply.",
   features=["It compares both teams in one sentence.",
             "It explains the time limit behind the difference.",

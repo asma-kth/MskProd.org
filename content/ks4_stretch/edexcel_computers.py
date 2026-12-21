@@ -59,7 +59,7 @@ LESSONS = [
                 MP("More pulses per second means more instructions completed each second",
                    ["more instructions", "instructions per second", "more pulses", "more cycles", "per second"]),
                 MP("Heat and power rise faster than speed", ["heat", "hot", "power", "overheat", "energy"]),
-            ], "Each clock pulse completes one stage of the cycle, so more pulses per second means more instructions completed each second. But heat and power consumption rise faster than speed, which is why clock speeds stopped climbing.",
+            ], "For the same processor, more pulses per second means more instructions completed each second, because every step of its work is paced by the clock. But heat and power consumption rise faster than speed, which is why clock speeds stopped climbing.",
                command="Explain"),
             Written("Explain how cache improves the performance of a CPU.", 2, [
                 MP("It holds frequently used data and instructions close to the processor",

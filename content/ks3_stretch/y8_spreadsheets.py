@@ -94,7 +94,7 @@ LESSONS = [
         picks=[
             Pick("Which of these will the spreadsheet calculate?",
                  "`=B2+C2`", "`B2+C2`",
-                 "Without the equals sign the spreadsheet treats what you type as text."),
+                 "Without the equals sign, B2+C2 is stored as text and not worked out."),
             Pick("Which formula finds the largest value in B2:B20?",
                  "`=MAX(B2:B20)`", "`=SUM(B2:B20)`",
                  "MAX finds the largest value. SUM adds them all up."),

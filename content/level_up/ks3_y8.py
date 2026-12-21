@@ -174,8 +174,8 @@ C("digital-literacy/3",
   ideas=["Using someone's account without permission is a crime under the Computer Misuse Act 1990, even if nothing "
          "is changed.",
          "Do not reply to a bully: a reply is what they want.",
-         "Screenshot everything as evidence, then block and report.",
-         "Tell a trusted adult.",
+         "If it is safe, screenshot the nasty text messages as evidence, then block and report.",
+         "Tell a trusted adult straight away.",
          "Log out on shared computers and use two factor authentication."],
   alternatives=["Using a password manager and long, different passwords is also good protection."],
   misconceptions=[
@@ -198,9 +198,9 @@ C("digital-literacy/3",
   starters=["Ben's joke would break the ... because ...", "Aisha should ... because ...",
             "To protect her account, ..."],
   model="Ben's joke would be a crime under the Computer Misuse Act. Using someone else's account without permission "
-        "is illegal, even if he only posts something silly, so it is not just a joke. Aisha should not reply, because "
-        "a reply is what the bully wants. She should screenshot the messages as evidence, block and report the "
-        "sender, and tell a trusted adult. Ben's friend should always log out on shared computers. She should also "
+        "is illegal, even if he only posts something silly, so it is not just a joke. Aisha should tell a trusted adult "
+        "straight away and should not reply, because a reply is what the bully wants. If it is safe, she can "
+        "screenshot the nasty text messages as evidence, then block and report the sender. Ben's friend should always log out on shared computers. She should also "
         "turn on two factor authentication, so a stolen password alone would not let anyone into her account.",
   features=["It names the law and explains why it applies.",
             "Each step for Aisha comes with a reason.",

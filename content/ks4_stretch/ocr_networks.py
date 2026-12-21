@@ -176,8 +176,8 @@ LESSONS = [
                   options=["Splits data into packets and checks they all arrive", "Routes packets using IP addresses",
                            "Encrypts web pages", "Sends email"],
                   explain="TCP handles reliability. IP handles addressing and routing."),
-            Blitz("A MAC address is assigned by the manufacturer and does not change.", kind="tf", answer=True,
-                  explain="An IP address is assigned by the network and can change."),
+            Blitz("A MAC address is set by the manufacturer, but many phones can randomise it for privacy.", kind="tf", answer=True,
+                  explain="Routing uses IP addresses, which can be dynamic or static."),
             Blitz("How many bits are in an IPv4 address?", options=["32", "48", "128", "64"],
                   explain="IPv4 is 32 bits, IPv6 is 128 bits, and a MAC address is 48 bits."),
             Blitz("Which TWO are advantages of a wired network over wireless?", kind="multi", n=2,
@@ -203,11 +203,11 @@ LESSONS = [
         ],
         short=[
             Written("Explain the difference between an IP address and a MAC address.", 2, [
-                MP("An IP address is assigned by the network, can change, and routes data between networks",
+                MP("An IP address is assigned by the network or set as static, and is used to route data between networks",
                    ["routing", "route", "between networks", "assigned by the network", "can change", "changes"]),
-                MP("A MAC address is fixed by the manufacturer and identifies the hardware, within a local network",
+                MP("A MAC address is set by the manufacturer, identifies the hardware and is used within a local network",
                    ["manufacturer", "fixed", "never changes", "doesn't change", "does not change", "hardware", "within"]),
-            ], "An IP address identifies a device on a network: it is assigned by the network, can change, and is used for routing between networks. A MAC address identifies a piece of hardware: it is set by the manufacturer, never changes, and is used to deliver data within a local network.",
+            ], "An IP address identifies a device on a network: it is usually assigned by the network, so it can change, and it is used for routing between networks. A MAC address identifies a piece of hardware: it is set by the manufacturer, usually stays the same unless the device randomises it, and is used to deliver data within a local network.",
                command="Explain"),
             Written("Describe how POP and IMAP handle email differently.", 2, [
                 MP("POP downloads email and normally deletes it from the server",

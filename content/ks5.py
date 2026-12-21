@@ -1932,7 +1932,7 @@ Example with a 6 bit mantissa and a 4 bit exponent:
 
 ### Character sets
 
-**ASCII** uses 7 bits for 128 characters. **Unicode** uses 16 or more bits for over a million, covering all major writing systems, at the cost of larger files.
+**ASCII** uses 7 bits for 128 characters. **Unicode** gives each character a **code point**, with room for over a million, covering all major writing systems. An encoding turns code points into bytes: **UTF-8** uses one byte for each ASCII character and two to four bytes for others, so English text is no larger than in 8 bit ASCII, while **UTF-16** uses two or four bytes for every character. Unicode text is larger only when it uses characters outside ASCII or a wider encoding.
 """),
         Section("Boolean algebra", """
 ### The operations

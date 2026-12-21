@@ -110,7 +110,7 @@ Then the cycle begins again.
 
 !exam How to earn full marks on a cycle question :: Use the register names, and put them in the right order. A four mark answer that says "it fetches the instruction, decodes it, then executes it" will usually get one mark. An answer that names PC, MAR, MDR, the buses and the CU in sequence gets all four.
 
-!fact Speed check :: A 3 GHz processor completes this cycle around three billion times each second. In the time it takes you to blink, roughly 300 milliseconds, it has run about 900 million cycles.
+!fact Speed check :: A 3 GHz processor's clock ticks three billion times each second. In the time it takes you to blink, roughly 300 milliseconds, that is about 900 million ticks. An instruction can take several ticks, and a modern core overlaps the stages of different instructions, so ticks and completed instructions are not the same count.
 """),
     ],
     keyterms=[
@@ -258,13 +258,17 @@ Three characteristics affect CPU performance. You must be able to explain all th
 
 ### 1. Clock speed
 
-The **clock** produces a regular electrical pulse. One pulse is one clock cycle, and roughly speaking one instruction is processed per cycle. Clock speed is measured in **hertz**.
+The **clock** produces a regular electrical pulse that keeps the parts of the CPU in step. One pulse is one clock cycle, often called a tick. **Clock speed** is the number of ticks per second, measured in **hertz**.
 
 - 1 Hz = one cycle per second
 - 1 MHz = one million cycles per second
 - 1 GHz = one billion cycles per second
 
-A 3.2 GHz processor completes 3.2 billion cycles every second. Higher clock speed means more instructions executed per second, so the computer is faster.
+A 3.2 GHz processor's clock ticks 3.2 billion times every second. A tick is not a fixed amount of work: one instruction can take several ticks, and a modern core overlaps the stages of different instructions.
+
+For the same processor running the same task, a higher clock speed means more instructions executed per second, so the task finishes sooner. Between two different designs the GHz figure alone cannot decide which is faster, because one design may get more done on each tick.
+
+!exam Exam wording :: Answers often say that a higher clock speed means more fetch decode execute cycles per second. That holds when you compare the same processor at two speeds. It does not mean that one whole cycle happens on every tick.
 
 !warn The limit :: Raising clock speed raises heat and power consumption sharply. Beyond a certain point the chip cannot be cooled reliably, which is why clock speeds have barely moved in twenty years. This is the point that earns you the higher marks.
 
@@ -297,7 +301,7 @@ Exam questions often give you two specifications and ask which is better, or ask
 
 There is no single right answer here, and the marks are for the **reasoning**.
 
-- For software that runs as a single thread, such as many older games or a simple script, **Processor A** may well feel faster, because each individual instruction stream is processed more quickly.
+- For software that runs as a single thread, such as many older games or a simple script, **Processor A** may well feel faster, because, if the two designs get a similar amount done on each tick, each individual instruction stream is processed more quickly.
 - For video rendering, compiling code or running many programs at once, **Processor B** wins comfortably, because the work can be divided across eight cores and it also has four times the cache.
 
 !exam How to answer 'which is better' :: Never just pick one. Say what each is better at, name the factor that causes it, and then commit to an answer for the specific use in the question. A justified answer with a clear conclusion scores highest.
@@ -308,7 +312,7 @@ You are not required to go deep on threading at GCSE, but you should know that a
 """),
     ],
     keyterms=[
-        ("Clock speed", "The number of fetch decode execute cycles a processor can perform each second, measured in hertz."),
+        ("Clock speed", "The number of clock cycles, or ticks, per second, measured in hertz. An instruction can take several ticks, so it is not a count of instructions."),
         ("Hertz (Hz)", "One cycle per second. A gigahertz is one billion cycles per second."),
         ("Core", "A complete processing unit within a CPU with its own ALU, control unit and registers, able to execute instructions independently."),
         ("Multi core processor", "A CPU containing two or more cores, allowing several instructions to be processed at the same time."),
@@ -323,7 +327,7 @@ Anyone can write "more cores means faster". The mark for AO2 comes from writing 
 Do the same for each factor:
 
 | Factor | The basic point | The point that gets the extra mark |
-| Clock speed | More cycles per second, so more instructions per second | Heat and power rise sharply, so clock speed cannot be raised indefinitely |
+| Clock speed | More cycles per second, so the same processor completes more instructions per second | Heat and power rise sharply, so clock speed cannot be raised indefinitely |
 | Cores | Several instructions processed simultaneously | Only if software is multi threaded, and coordination between cores adds overhead |
 | Cache | Fewer slow trips out to RAM | Diminishing returns, and larger cache is more expensive and slower to search |
 
@@ -332,15 +336,15 @@ Do the same for each factor:
 """,
     mistakes=[
         "Writing that a quad core processor is always four times faster than a single core one. It is not, because most tasks cannot be perfectly divided.",
-        "Confusing clock speed with the number of instructions. One cycle is roughly one instruction, but they are not the same thing.",
+        "Confusing clock speed with the number of instructions. Clock speed counts ticks; one instruction can take several ticks, and the stages of different instructions can overlap.",
         "Saying cache 'stores more programs'. Cache stores small amounts of frequently or recently used data and instructions, not whole programs.",
         "Giving a comparison answer with no conclusion. If the question says justify, you must commit to a choice.",
         "Using the word 'faster' with no explanation of what is actually happening.",
     ],
     quiz=[
-        Q("A processor has a clock speed of 2.5 GHz. Approximately how many cycles does it complete each second?",
+        Q("A processor has a clock speed of 2.5 GHz. How many clock cycles does it have each second?",
           ["2.5 billion", "2.5 million", "2500", "2.5 trillion"], 0,
-          "Giga means billion, so 2.5 GHz is 2.5 billion cycles per second."),
+          "Giga means billion, so 2.5 GHz is 2.5 billion clock cycles, or ticks, per second."),
         Q("Why might a quad core processor not run a program four times faster than a single core processor?",
           ["The program may be single threaded and unable to use more than one core",
            "Cores can only run at a quarter of the clock speed",
@@ -371,11 +375,11 @@ Do the same for each factor:
            "The CPU is running at 95 per cent capacity"], 0,
           "Hit rate is the proportion of requests found in cache. A high hit rate means few slow trips out to RAM."),
         Q("Which statement about clock speed is correct?",
-          ["It measures how many cycles the CPU performs per second",
+          ["It measures how many clock cycles the CPU has per second",
            "It measures how much data the CPU can store",
            "It measures how many cores the CPU has",
            "It measures the width of the data bus"], 0,
-          "Clock speed is a frequency: cycles per second, measured in hertz. It says nothing about storage or core count."),
+          "Clock speed is a frequency: clock cycles per second, measured in hertz. It says nothing about storage or core count."),
         Q("Why does adding a fourth level of cache give little benefit on most systems?",
           ["The most useful data is already cached, so returns diminish and larger cache is slower to search",
            "Processors can only physically hold three caches",
@@ -389,9 +393,9 @@ Do the same for each factor:
     ],
     exam=[
         EQ("State what is meant by the clock speed of a processor.", 2, [
-            MP("The number of cycles or instructions performed each second", ["cycles per second", "instructions per second", "number of cycles", "how many cycles"]),
+            MP("The number of clock cycles, or ticks, each second", ["cycles per second", "cycles each second", "cycles a second", "ticks per second", "ticks each second", "ticks a second", "pulses per second", "number of cycles", "how many cycles", "number of ticks", "how many ticks", "clock cycles", "clock ticks"]),
             MP("Measured in hertz, commonly gigahertz", ["hertz", "hz", "gigahertz", "ghz"]),
-        ], "Clock speed is the number of fetch decode execute cycles a processor completes each second. It is measured in hertz, and modern processors are usually quoted in gigahertz, where one gigahertz is one billion cycles per second.",
+        ], "Clock speed is the number of clock cycles, or ticks, the processor's clock produces each second. It is measured in hertz, and modern processors are usually quoted in gigahertz, where one gigahertz is one billion cycles per second. It is not a count of instructions, because one instruction can take several ticks.",
            command="State"),
         EQ("Explain why a computer with a quad core processor may not run a particular program four times faster than a computer with a single core processor of the same clock speed.", 4, [
             MP("The program must be written to divide work across multiple cores", ["written", "multi threaded", "threads", "designed to use", "programmed to use", "software support"]),
@@ -1051,7 +1055,7 @@ Ten distinguishable voltage levels for denary would be far harder to build, far 
 | Terabyte | TB | 1000 gigabytes |
 | Petabyte | PB | 1000 terabytes |
 
-!warn 1000 or 1024 :: OCR J277 uses **1000**, not 1024. Historically 1 KB meant 2^10^ = 1024 bytes, and some software still reports sizes that way, but for this specification use powers of 1000. If a question uses 1024 it will say so.
+!warn 1000 or 1024 :: OCR J277 uses **1000** as its default. Historically 1 KB meant 2^10^ = 1024 bytes, and some software still reports sizes that way. The specification (section 1.2.3) also accepts 1024, so either earns the marks when your working shows which one you used. If a question states the unit or the factor to use, follow it.
 
 ### Converting between units
 
@@ -1072,9 +1076,11 @@ Three formulas cover almost every calculation question at GCSE.
 
     file size (bits) = number of characters x bits per character
 
-A 500 character message in ASCII, which uses 7 bits per character:
+OCR exam questions store each ASCII character in 8 bits, one byte. A 500 character message in ASCII:
 
-    500 x 7 = 3500 bits = 437.5 bytes
+    500 x 8 = 4,000 bits = 500 bytes
+
+Standard ASCII has 128 codes, so each code needs only 7 bits, but a computer normally stores each character in a whole byte. Only use 7 bits when a question says the codes are packed tightly with no spare bits: 500 x 7 = 3,500 bits, and 3,500 ÷ 8 = 437.5, so the message needs 438 whole bytes, with the last byte padded.
 
 ### Images
 
@@ -1129,7 +1135,7 @@ This topic is pure technique, and technique is the easiest place to guarantee ma
 + Always finish with the unit the question asked for
 """,
     mistakes=[
-        "Using 1024 instead of 1000. OCR J277 uses 1000.",
+        "Switching between 1000 and 1024 part way through a calculation. Use 1000 unless told otherwise, and show the factor in your working.",
         "Forgetting to divide by 8 when the answer must be in bytes rather than bits.",
         "Confusing colour depth with number of colours. A colour depth of n bits gives 2 to the power n colours.",
         "Giving an answer with no unit, or with the wrong unit.",
@@ -1138,9 +1144,9 @@ This topic is pure technique, and technique is the easiest place to guarantee ma
     quiz=[
         Q("How many bits are in a byte?", ["8", "4", "16", "1000"], 0,
           "Eight bits make one byte. Four bits is a nibble."),
-        Q("According to the OCR specification, how many bytes are in a kilobyte?",
+        Q("In OCR J277 calculations, what is the default number of bytes in a kilobyte?",
           ["1000", "1024", "8", "100"], 0,
-          "J277 uses powers of 1000. The 1024 figure comes from the binary definition and is not used here unless a question states otherwise."),
+          "J277 uses powers of 1000 by default. The 1024 figure comes from the binary definition, 2 to the power 10, and is also accepted when the working shows it."),
         Q("An image is 200 by 100 pixels with a colour depth of 4 bits. What is its file size in bits?",
           ["80,000", "20,000", "800,000", "10,000"], 0,
           "4 x 200 x 100 = 80,000 bits. Multiply colour depth by width by height."),
@@ -1164,9 +1170,9 @@ This topic is pure technique, and technique is the easiest place to guarantee ma
         Q("Which is the largest of these?",
           ["1 terabyte", "900 gigabytes", "5000 megabytes", "1,000,000 kilobytes"], 0,
           "1 TB is 1000 GB. The other options work out to 900 GB, 5 GB and 1 GB respectively."),
-        Q("A text file contains 2000 characters stored in ASCII using 7 bits each. What is the size in bytes?",
+        Q("A text file holds 2000 ASCII characters as tightly packed 7 bit codes, with no spare bits. What is the size in bytes?",
           ["1750", "14,000", "2000", "875"], 0,
-          "2000 x 7 = 14,000 bits, and 14,000 divided by 8 is 1750 bytes."),
+          "2000 x 7 = 14,000 bits, and 14,000 divided by 8 is 1750 bytes. Stored the usual way, one byte per character, the file would be 2000 bytes."),
     ],
     exam=[
         EQ("Explain why data is stored in binary in a computer system.", 2, [
@@ -1507,6 +1513,8 @@ The agreement matters enormously. If the sending computer used one mapping and t
 - Covers the English alphabet in upper and lower case, digits 0 to 9, punctuation, and control characters such as carriage return
 - **Extended ASCII** uses 8 bits, giving 256 characters, which adds some accented characters and symbols
 
+!exam Seven bits or eight? :: Standard ASCII codes need only 7 bits, because there are 128 of them. Computers store each character in a whole byte, and OCR exam questions treat each ASCII character as 8 bits. A is 65, stored as `01000001`: the 7 bit code with a 0 in front. In a file size question, use 8 bits per character unless the question says otherwise.
+
 ### Useful ASCII values
 
 | Character | Denary code |
@@ -1530,20 +1538,20 @@ ASCII has 128 characters. There are thousands of writing systems in the world. C
 
 **Unicode** was created to solve this.
 
-- Uses **16 bits or more** per character, depending on the encoding
-- Can represent **over a million characters**
+- Has room for **over a million characters**, each with its own number, called a code point
 - Covers every major writing system: Latin, Cyrillic, Arabic, Greek, Hebrew, Chinese, Japanese, Korean, Devanagari, and also emoji and mathematical symbols
-- The first 128 Unicode codes are **identical to ASCII**, which means old ASCII text is still valid Unicode
+- Stores its codes using an **encoding**. **UTF-8** uses one byte for each of the 128 ASCII characters and two, three or four bytes for other characters. **UTF-16** uses two or four bytes for every character
+- The first 128 Unicode codes are **identical to ASCII**. In UTF-8, A is stored as the single byte `01000001`, exactly as in 8 bit ASCII, so old ASCII text is still valid UTF-8
 
 ### The trade off
 
 | | ASCII | Unicode |
-| Bits per character | 7, or 8 for extended | 16 or more |
+| Bits per character | 7, or 8 for extended | 8 to 32 in UTF-8; 16 or 32 in UTF-16 |
 | Number of characters | 128, or 256 extended | Over a million |
-| File size | Smaller | Larger for the same text |
+| File size | One byte per character | The same for English letters in UTF-8; larger for other characters, or in UTF-16 |
 | Language support | English and basic symbols only | Almost every written language |
 
-!key The exam answer for the disadvantage :: Unicode uses more bits per character than ASCII, so text files are larger and take up more storage and more bandwidth to transmit.
+!key The exam answer for the disadvantage :: Unicode can use more bits per character than ASCII, so text with characters outside ASCII, or text stored as UTF-16, takes up more storage and more bandwidth to transmit. Do not write that Unicode always takes more space: English text in UTF-8 is the same size as in 8 bit ASCII.
 
 ### Which to use
 
@@ -1555,7 +1563,7 @@ ASCII has 128 characters. There are thousands of writing systems in the world. C
         ("Character set", "A defined list of characters recognised by a computer, each with a unique binary code."),
         ("ASCII", "American Standard Code for Information Interchange. A 7 bit character set representing 128 characters."),
         ("Extended ASCII", "An 8 bit version of ASCII representing 256 characters."),
-        ("Unicode", "A character set using 16 or more bits per character, able to represent over a million characters from all major writing systems."),
+        ("Unicode", "A character set with room for over a million characters from all major writing systems. UTF-8 stores each character in one to four bytes, and UTF-16 in two or four."),
         ("Character code", "The unique number assigned to a particular character within a character set."),
     ],
     grade="""
@@ -1563,7 +1571,7 @@ There are only two hard marks on this topic, and they are both about **why**.
 
 **Why a character set is needed at all.** Not "so computers can store text", which is circular. The real reason: computers can only store binary, so each character must be assigned a numeric code, and the code must be agreed between systems so that text transfers correctly.
 
-**Why Unicode costs more.** Not "Unicode is bigger". The reason: Unicode uses at least 16 bits per character compared with 7 or 8 for ASCII, so the same message takes roughly double the storage and double the transmission time.
+**When Unicode costs more.** Not "Unicode is bigger". The reason: characters outside ASCII need two to four bytes in UTF-8, and UTF-16 uses at least two bytes for every character, so that text takes more storage and transmission time than one byte per character. English letters in UTF-8 still take one byte each.
 
 The application marks come from choosing correctly for a scenario. A global social network needs Unicode because users write in many languages. A tiny sensor logging English status codes into 2 KB of memory may sensibly use ASCII.
 
@@ -1577,6 +1585,7 @@ The application marks come from choosing correctly for a scenario. A global soci
         "Treating the character '7' as the number 7. Its ASCII code is 55.",
         "Saying ASCII has 256 characters. Standard ASCII is 7 bit and has 128. Extended ASCII is 8 bit with 256.",
         "Giving 'it supports more languages' as the only advantage, without mentioning the file size cost as the trade off.",
+        "Saying Unicode always doubles the file size. English letters in UTF-8 take one byte each, the same as 8 bit ASCII.",
     ],
     quiz=[
         Q("How many bits does standard ASCII use per character?",
@@ -1592,11 +1601,11 @@ The application marks come from choosing correctly for a scenario. A global soci
            "It does not need a character set"], 0,
           "Unicode was created specifically so that scripts such as Chinese, Arabic and Cyrillic could be represented, which ASCII cannot do."),
         Q("What is the main disadvantage of Unicode compared with ASCII?",
-          ["It uses more bits per character, so files are larger",
+          ["It can use more bits per character, so files can be larger",
            "It cannot store English text",
            "It is no longer supported by modern systems",
            "It cannot represent numbers"], 0,
-          "At 16 or more bits per character rather than 7 or 8, the same text takes roughly twice the storage and bandwidth."),
+          "Characters outside ASCII need two to four bytes in UTF-8, and UTF-16 uses at least two bytes for every character, so text can take more storage and bandwidth. English letters in UTF-8 still take one byte each."),
         Q("A file contains 1000 characters stored using 8 bit extended ASCII. What is its size in bytes?",
           ["1000", "8000", "125", "2000"], 0,
           "8 bits is one byte per character, so 1000 characters is 1000 bytes."),
@@ -1631,27 +1640,27 @@ The application marks come from choosing correctly for a scenario. A global soci
         EQ("Describe one advantage and one disadvantage of using Unicode rather than ASCII.", 4, [
             MP("Advantage: Unicode represents far more characters", ["more characters", "over a million", "65536", "larger set", "many more"]),
             MP("Advantage explained: it supports the writing systems of most world languages", ["languages", "chinese", "arabic", "worldwide", "international", "scripts", "emoji"]),
-            MP("Disadvantage: Unicode uses more bits per character", ["more bits", "16 bits", "larger", "more storage per character"]),
+            MP("Disadvantage: Unicode can use more bits per character", ["more bits", "16 bits", "two bytes", "2 bytes", "four bytes", "4 bytes", "32 bits", "larger", "more storage per character"]),
             MP("Disadvantage explained: files are larger, using more storage and bandwidth", ["file size", "storage", "bandwidth", "slower to transmit", "takes up more space"]),
-        ], "An advantage of Unicode is that it can represent over a million different characters rather than the 128 available in standard ASCII, which means it supports the writing systems of virtually every language including Chinese, Arabic and Cyrillic, as well as symbols and emoji. This makes it essential for any system used internationally. The disadvantage is that Unicode uses at least 16 bits per character compared with 7 or 8 bits in ASCII, so the same piece of text takes up roughly twice as much storage space and takes longer to transmit over a network.",
+        ], "An advantage of Unicode is that it can represent over a million different characters rather than the 128 available in standard ASCII, which means it supports the writing systems of virtually every language including Chinese, Arabic and Cyrillic, as well as symbols and emoji. This makes it essential for any system used internationally. The disadvantage is that Unicode can use more bits per character than ASCII: in UTF-8, characters outside ASCII take two to four bytes, and in UTF-16 every character takes at least two bytes. So text that uses those characters, or is stored as UTF-16, takes up more storage space and takes longer to transmit over a network.",
            command="Describe"),
         EQ("The ASCII code for the character 'M' is 77. State the ASCII code for the character 'Q' and explain how you worked it out.", 2, [
             MP("Correct answer 81", ["81"]),
             MP("Explains that characters are stored in sequential order, so counting forward from M gives Q", ["sequential", "order", "consecutive", "counting", "next", "one more", "n o p q"]),
         ], "The ASCII code for 'Q' is 81. Characters in ASCII are stored in sequential order, so counting forward from M at 77 gives N as 78, O as 79, P as 80 and Q as 81.",
            command="State"),
-        EQ("A text file contains 4000 characters. Calculate the difference in file size, in bytes, between storing it in 8 bit extended ASCII and storing it in 16 bit Unicode.", 3, [
+        EQ("A text file contains 4000 basic Latin letters. Calculate the difference in file size, in bytes, between storing it in 8 bit extended ASCII and storing it in UTF-16, which uses 16 bits for each of these letters.", 3, [
             MP("ASCII size calculated as 4000 bytes", ["4000 bytes", "4000 x 8", "32000 bits"]),
-            MP("Unicode size calculated as 8000 bytes", ["8000 bytes", "4000 x 16", "64000 bits"]),
+            MP("UTF-16 size calculated as 8000 bytes", ["8000 bytes", "4000 x 16", "64000 bits"]),
             MP("Difference stated as 4000 bytes", ["4000", "difference", "double", "twice"]),
-        ], "In 8 bit extended ASCII each character takes one byte, so 4000 characters take 4000 bytes. In 16 bit Unicode each character takes two bytes, so the same 4000 characters take 8000 bytes. The difference in file size is therefore 8000 minus 4000, which is 4000 bytes, meaning the Unicode version is twice the size.",
+        ], "In 8 bit extended ASCII each character takes one byte, so 4000 characters take 4000 bytes. In UTF-16 each of these letters takes two bytes, so the same 4000 characters take 8000 bytes, ignoring any byte order mark. The difference in file size is therefore 8000 minus 4000, which is 4000 bytes, meaning the UTF-16 version is twice the size. In UTF-8 these letters would take one byte each, the same as ASCII.",
            command="Calculate"),
         EQ("A company is developing a website that will be used by customers all over the world. Explain why the company should use Unicode rather than ASCII, and identify one drawback of this decision.", 4, [
             MP("Customers will write in many different languages", ["many languages", "worldwide", "international", "different countries", "global", "across the world", "around the world", "writing systems", "different languages", "other languages", "many scripts", "different scripts", "other alphabets"]),
             MP("ASCII only covers English letters, digits and basic symbols", ["ascii", "english only", "128", "limited", "latin"]),
             MP("Unicode can represent the characters of virtually all writing systems", ["unicode", "all languages", "over a million", "any script", "worldwide"]),
             MP("Drawback: larger files, so more storage and bandwidth is used", ["larger", "storage", "bandwidth", "slower", "more space", "file size"]),
-        ], "The company should use Unicode because its customers are spread across the world and will enter names, addresses and messages in many different writing systems. Standard ASCII can only represent 128 characters, which covers English letters, digits and basic punctuation, so any customer writing in Arabic, Chinese, Greek or Russian would find their text could not be stored or displayed correctly. Unicode can represent over a million characters and covers essentially every major script, so all customers are supported equally. The drawback is that Unicode uses at least 16 bits per character rather than 7 or 8, which roughly doubles the size of stored text and increases the bandwidth needed to send pages, adding to hosting costs and slightly slowing page loads.",
+        ], "The company should use Unicode because its customers are spread across the world and will enter names, addresses and messages in many different writing systems. Standard ASCII can only represent 128 characters, which covers English letters, digits and basic punctuation, so any customer writing in Arabic, Chinese, Greek or Russian would find their text could not be stored or displayed correctly. Unicode can represent over a million characters and covers essentially every major script, so all customers are supported equally. The drawback is that Unicode can use more bits per character than ASCII: characters from other writing systems take two to four bytes each in UTF-8, so stored text grows and more bandwidth is needed needed to send pages, adding to hosting costs and slightly slowing page loads.",
            command="Explain"),
     ],
 )
@@ -1722,9 +1731,9 @@ Without the width, the computer would have a long list of colour values and no i
 Metadata also increases the file size slightly, and this appears in calculation questions.
 """),
         Section("Calculating image file size", """
-    file size (bits) = colour depth x image width x image height
+    uncompressed pixel data (bits) = colour depth x image width x image height
 
-Add metadata afterwards if the question gives you a value for it.
+This gives the raw pixel data, before any compression and without metadata. Add metadata afterwards if the question gives you a value for it.
 
 ### Worked example
 
@@ -1737,7 +1746,7 @@ Add metadata afterwards if the question gives you a value for it.
 
 ### Effect of changing settings
 
-| Change | Effect on quality | Effect on file size |
+| Change | Effect on quality | Effect on uncompressed file size |
 | Double the resolution | More detail | Roughly four times larger, since both width and height double |
 | Halve the colour depth | Fewer available colours, possible banding | Half the size |
 | Increase colour depth from 8 to 24 | Far more colours, smoother gradients | Three times larger |
@@ -1758,7 +1767,7 @@ The knowledge here is straightforward. The marks come from **explaining conseque
 
 **Do not say 'better quality'.** Say what improves and why. Higher resolution means more pixels are used to represent the same area, so finer detail is captured and the image looks sharper when enlarged.
 
-**Always mention the cost.** Every quality increase costs file size. Every file size reduction costs quality. Examiners are looking for you to state both sides.
+**Always mention the cost.** Raising resolution or colour depth increases file size, and lowering them reduces quality. Lossless compression is different: it makes the file smaller without changing a single pixel. Examiners are looking for you to state both sides.
 
 **Get the arithmetic relationship right.** Doubling colour depth doubles file size. Doubling *both* dimensions quadruples it. Students routinely lose a mark by saying doubling resolution doubles the file.
 
@@ -2580,7 +2589,7 @@ T_PROTOCOLS = Topic(
     icon="i-layers",
     minutes=30,
     blurb="Wi-Fi against Ethernet, IP and MAC addressing, every protocol on the specification with what it actually does, and why layering makes the internet possible.",
-    fact="Your MAC address is burned into the network card at the factory and the first half identifies the manufacturer. Given only a MAC address, you can look up who made the device, which is why some phones now randomise it for privacy.",
+    fact="A network card's MAC address is set at the factory, and its first half identifies the manufacturer. Because a fixed address lets networks recognise the same device wherever it goes, many phones now use a randomised MAC address for each wireless network.",
     sections=[
         Section("Wired and wireless", """
 ### Wired, usually Ethernet
@@ -2610,24 +2619,35 @@ An **IP address** identifies a device **on a network** and is used to route data
 
 - **IPv4** uses 32 bits, written as four denary numbers 0 to 255, for example `192.168.1.24`
 - **IPv6** uses 128 bits, written as eight groups of hexadecimal, because IPv4 addresses have run out
-- IP addresses are **assigned by the network** and can change, for example each time you join a different Wi-Fi network
+- An IP address can be **dynamic**, given out by the network, usually by the router, and changing, for example each time you join a different wireless network
+- It can also be **static**, set to stay the same, which suits servers and printers that others need to find
 
 ### MAC address
 
-A **MAC address**, media access control, identifies a **specific piece of hardware**.
+A **MAC address**, media access control, identifies a **network interface**, the piece of hardware that connects a device to a network.
 
 - 48 bits, written as six pairs of hexadecimal digits, for example `00:1B:44:11:3A:B7`
-- **Assigned by the manufacturer** and does not change
-- Used by switches to deliver data **within** a local network
+- **Set by the manufacturer**, though it can be changed in software, and many phones and laptops use a **randomised** MAC address on each wireless network to protect privacy
+- Used by switches to deliver data **within** a local network, across one link at a time
 
 | | IP address | MAC address |
-| Identifies | A device on a network | A specific piece of hardware |
-| Assigned by | The network | The manufacturer |
-| Changes | Yes, can change | No, it is fixed |
+| Identifies | A device on a network | A network interface |
+| Set by | The network, or an administrator for a static address | The manufacturer, unless randomised or changed in software |
+| Changes | A dynamic address can change; a static one stays the same | Usually stays the same, but it can be randomised |
 | Used for | Routing between networks | Delivery within a local network |
 | Format | 192.168.1.24 or IPv6 hex | 00:1B:44:11:3A:B7 |
 
-!warn Both are needed :: A common misconception is that one replaces the other. The IP address gets the data to the right network, and the MAC address then gets it to the right device on that network.
+### Following one hop
+
+A laptop requests a web page from a server on another network.
+
+1. The packet carries the laptop's IP address as its source and the server's IP address as its destination. These stay the same for the whole journey.
+2. To reach the router, the laptop puts the packet in a frame addressed to the router's MAC address, and the switch uses that MAC address to deliver the frame across the local network.
+3. The router reads the destination IP address, chooses the next router on the route, and sends the packet on in a new frame, with the MAC addresses for that next link.
+
+!warn Both are needed :: A common misconception is that one replaces the other. The IP address gets the data to the right network, hop by hop, and MAC addresses deliver it across each local link, including the last one to the device.
+
+!exam How mark schemes usually phrase it :: Answers are usually credited for saying that an IP address is assigned by the network, can change and is used for routing between networks, while a MAC address is set by the manufacturer, identifies the hardware and is used within a local network. Say a MAC address usually stays the same rather than that it can never change.
 """),
         Section("Standards and protocols", """
 A **standard** is an agreed way of doing something, so that hardware and software from different manufacturers can work together.
@@ -2679,7 +2699,7 @@ The four layer TCP/IP model:
         ("Protocol", "A set of rules governing how data is transmitted between devices."),
         ("Standard", "An agreed specification that allows equipment from different manufacturers to work together."),
         ("IP address", "An address identifying a device on a network, used to route data between networks."),
-        ("MAC address", "A unique address assigned to network hardware by its manufacturer, used within a local network."),
+        ("MAC address", "An address set for network hardware by its manufacturer and used to deliver data within a local network. Many devices can randomise it for privacy."),
         ("TCP", "Transmission Control Protocol. Splits data into packets and guarantees they arrive and are reassembled correctly."),
         ("IP", "Internet Protocol. Addresses and routes packets across networks."),
         ("HTTPS", "The encrypted version of HTTP, protecting web traffic from being read if intercepted."),
@@ -2705,7 +2725,7 @@ The email protocols come up almost every year, and the discriminator is IMAP aga
     mistakes=[
         "Saying HTTPS 'is more secure' with no mechanism. It encrypts the data so that intercepted traffic cannot be read.",
         "Saying POP and IMAP send email. They retrieve it. SMTP sends.",
-        "Saying a MAC address can be assigned by the network. It is set by the manufacturer.",
+        "Saying a MAC address can never change. It is set by the manufacturer, but many devices randomise it for privacy and it can be changed in software.",
         "Describing layers as 'to make it faster'. Layering is about manageability and interoperability, not speed.",
         "Giving TCP the job of addressing. TCP handles packets and reliability, IP handles addressing and routing.",
     ],
@@ -2721,10 +2741,10 @@ The email protocols come up almost every year, and the discriminator is IMAP aga
           "IMAP keeps messages on the server, so any device sees the same mailbox state. POP typically downloads and deletes."),
         Q("Which statement about MAC addresses is correct?",
           ["They are assigned by the manufacturer and identify specific hardware",
-           "They are assigned by the network and change when you move",
+           "They are given out by the router each time a device joins",
            "They are used to route data between different networks",
            "They are 32 bits long"], 0,
-          "A MAC address is burned into the network interface card and is used for delivery within a local network."),
+          "A MAC address is set by the manufacturer of the network interface and is used for delivery within a local network. The router gives out IP addresses, not MAC addresses."),
         Q("What is the main advantage of HTTPS over HTTP?",
           ["Data is encrypted so it cannot be read if intercepted",
            "Web pages load faster", "It uses less bandwidth", "It works without an IP address"], 0,
@@ -2759,10 +2779,10 @@ The email protocols come up almost every year, and the discriminator is IMAP aga
            command="State"),
         EQ("Explain two differences between an IP address and a MAC address.", 4, [
             MP("An IP address identifies a device on a network, a MAC address identifies a specific piece of hardware", ["identifies", "device on a network", "hardware", "physical device", "network card"]),
-            MP("IP addresses are assigned by the network, MAC addresses by the manufacturer", ["assigned", "network", "manufacturer", "factory", "built in"]),
-            MP("An IP address can change, a MAC address is fixed", ["change", "changes", "fixed", "permanent", "does not change", "static"]),
+            MP("IP addresses are assigned by the network, MAC addresses are set by the manufacturer", ["assigned", "network", "manufacturer", "factory", "built in"]),
+            MP("An IP address can be dynamic and change, while a MAC address usually stays the same", ["change", "changes", "dynamic", "fixed", "permanent", "does not change", "usually stays", "static"]),
             MP("IP addresses route data between networks, MAC addresses deliver data within a local network", ["between networks", "routing", "within", "local network", "same network", "switch"]),
-        ], "The first difference is what they identify and who assigns them. An IP address identifies a device's position on a network and is assigned by the network itself, which means it can change, for example when a laptop joins a different Wi-Fi network. A MAC address identifies one specific piece of network hardware, is assigned by the manufacturer when the network interface card is made, and does not change. The second difference is their purpose. IP addresses are used to route data between different networks across the internet, whereas MAC addresses are used by switches to deliver data to the correct device within a single local network once it has arrived.",
+        ], "The first difference is what they identify and who assigns them. An IP address identifies a device's position on a network and is usually assigned by the network itself, so it can be dynamic and change, for example when a laptop joins a different wireless network, although a server can be given a static address. A MAC address identifies one specific piece of network hardware and is set by the manufacturer when the network interface card is made. It usually stays the same, although many phones use a randomised MAC address on each wireless network for privacy. The second difference is their purpose. IP addresses are used to route data between different networks across the internet, whereas MAC addresses are used by switches to deliver data to the correct device within a single local network, one link at a time.",
            command="Explain"),
         EQ("Explain why network protocols are organised into layers.", 4, [
             MP("It breaks a complex process into smaller self contained parts", ["complex", "smaller parts", "manageable", "self contained", "divided", "simpler"]),
@@ -4346,14 +4366,20 @@ A **constant** is a named value that is **fixed** and cannot be changed once set
 score = 0            # variable, will change
 lives = 3            # variable
 VAT_RATE = 0.20      # constant by convention in Python
-PI = 3.14159         # constant
+PI = 3.14159         # constant by convention too
+```
+
+Python has **no true constants**. Capital letters are a convention that tells other programmers not to change the value, but Python would still allow `VAT_RATE = 0.25` later in the program. OCR's exam reference language declares a constant with `const`, and the value then cannot be reassigned:
+
+```pseudo
+const VAT_RATE = 0.20
 ```
 
 ### Why use constants
 
 - The value appears **once**, so changing it means editing one line rather than hunting through the program
 - The name explains what the number means, so `VAT_RATE` is far clearer than `0.2`
-- The value **cannot be changed accidentally**, which prevents a whole class of bugs
+- Where the language enforces constants, as OCR's reference language does with `const`, the value **cannot be changed accidentally**, which prevents a whole class of bugs. In Python the capital letters only warn other programmers
 
 !key Naming matters for marks :: Use meaningful names. `totalPrice` is better than `t` in every possible way, and examiners note it as good practice.
 """),
@@ -4508,7 +4534,7 @@ Notice: a constant for the fixed value, validation before use, meaningful names,
     ],
     keyterms=[
         ("Variable", "A named location in memory holding a value that can change while the program runs."),
-        ("Constant", "A named value that is fixed and cannot be changed once it has been set."),
+        ("Constant", "A named value that is fixed and cannot be changed once it has been set. Python has no true constants: a name in capitals is only a convention."),
         ("Sequence", "Instructions carried out one after another in the order written."),
         ("Selection", "Choosing between different paths through a program based on a condition."),
         ("Iteration", "Repeating a block of instructions, either a set number of times or until a condition is met."),
@@ -4926,13 +4952,13 @@ Programs need to store data between runs, and that means reading from and writin
 ```python
 # Writing to a file
 file = open("scores.txt", "w")      # "w" overwrites the whole file
-file.write("Aisha,42\n")
-file.write("Ben,37\n")
+file.write("Aisha,42\\n")
+file.write("Ben,37\\n")
 file.close()
 
 # Appending, which adds without deleting what is there
 file = open("scores.txt", "a")
-file.write("Chris,55\n")
+file.write("Chris,55\\n")
 file.close()
 
 # Reading the whole file line by line
@@ -4944,6 +4970,15 @@ for line in file:
     print(name, "scored", score)
 file.close()
 ```
+
+The `\\n` at the end of each string is the newline character. Without it, the records would run together as `Aisha,42Ben,37`. After each step, scores.txt contains:
+
+| After this step | scores.txt contains |
+| Writing in `"w"` mode | `Aisha,42` and `Ben,37`, each on its own line |
+| Appending in `"a"` mode | `Aisha,42`, `Ben,37` and `Chris,55`, each on its own line |
+| Reading in `"r"` mode | The same three lines, because reading never changes the file |
+
+The reading loop then prints `Aisha scored 42`, `Ben scored 37` and `Chris scored 55`.
 
 ### The three modes
 
@@ -4957,6 +4992,8 @@ file.close()
 Always **close** the file when finished, so that data is properly written and the file is released.
 
 ### OCR reference language
+
+This is OCR's exam reference language, not Python, so it will not run in a Python editor. It reads one line with `readLine()`, writes one with `writeLine()`, and `endOfFile()` becomes true once every line has been read.
 
 ```pseudo
 myFile = open("scores.txt")

@@ -24,7 +24,7 @@ GAMES = [
                 "A cube has 8 faces.",
                 "A cube has 6 faces. It is the vertices that number 8."),
             Bug(["More polygons give more detail and smoother curves.",
-                 "A game must render about 60 frames every second."],
+                 "Many games aim to draw 60 frames every second."],
                 "More polygons are always better, and they cost nothing in performance.",
                 "More polygons need more processing power and memory, which matters enormously in games."),
             Bug(["Extrude pulls a face outwards to create new geometry.",
@@ -104,7 +104,7 @@ GAMES = [
             Bug(["A render farm is hundreds of computers rendering together.",
                  "A film renders each frame once, slowly."],
                 "Games look simpler than films because game artists have less talent.",
-                "The constraint is time, not talent. A game must render every frame in under a sixtieth of a second."),
+                "The constraint is time, not talent. A game must render every frame in a fraction of a second."),
         ],
     ),
 ]
