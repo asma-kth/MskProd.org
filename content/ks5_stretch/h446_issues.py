@@ -103,8 +103,8 @@ LESSONS = [
         long=[
             Written("A company uses software to monitor every keystroke made by staff working from home. Discuss the "
                     "legal and ethical issues.", 6, [
-                MP("Under the Data Protection Act 2018, monitoring must be lawful, proportionate and transparent",
-                   ["data protection", "lawful", "proportionate", "transparent", "consent"]),
+                MP("Under the UK GDPR and the Data Protection Act 2018, monitoring must be lawful, proportionate and transparent",
+                   ["data protection", "gdpr", "lawful", "proportionate", "transparent"]),
                 MP("Covert logging is likely to be unlawful, so staff must be told",
                    ["covert", "secret", "secretly", "without telling", "disclosed", "told"]),
                 MP("The employer has a legitimate interest in checking work is done",
@@ -116,7 +116,7 @@ LESSONS = [
                    ["deontology", "deontological", "consequentialism", "consequentialist", "virtue"]),
                 MP("It can damage trust and morale", ["trust", "morale", "stress", "anxiety", "relationship"]),
                 MP("Reaches a reasoned conclusion", ["conclusion", "in conclusion", "overall", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-            ], "Under the Data Protection Act 2018, monitoring must be lawful, proportionate and transparent, so covert "
+            ], "Under the UK GDPR and the Data Protection Act 2018, monitoring must be lawful, proportionate and transparent, so covert "
                "keystroke logging would almost certainly be unlawful and staff must be told. The employer has a "
                "legitimate interest in checking that work is being done, but staff have a reasonable expectation of "
                "privacy in their own homes, and keystroke logging also captures private messages, banking and medical "

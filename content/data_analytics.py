@@ -543,8 +543,10 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
 - **Hashing**: passwords are hashed and salted, never stored or encrypted
 - **Masking and redaction**: showing only the last four digits of a card
 - **Pseudonymisation**: replacing identifiers with a key held separately. Still personal data
-- **Anonymisation**: removing identifiers irreversibly. No longer personal data, and genuinely hard to achieve
+- **Anonymisation**: changing the data so that no one can be identified from it by any means reasonably likely to be used, including linking it with other data. Only then is it no longer personal data. Removing names and other direct identifiers is not enough on its own, so it is genuinely hard to achieve
 - **Backup**: the 3-2-1 rule, three copies, two media, one off site, and a restore that has actually been tested
+
+**Think about it.** A table of hospital visits is shared with names removed but postcode, date of birth and gender kept. A second table, such as a membership list, holds names with the same three fields. If the two were joined on those fields, could a person be identified? Often yes, which is why removing direct identifiers alone does not make data anonymous.
 
 ### Cloud and on-premise
 
@@ -576,7 +578,7 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
         ("Encryption in transit", "Protecting data while it moves across a network, usually with TLS."),
         ("Encryption at rest", "Protecting stored data so the files or disks are unreadable without a key."),
         ("Pseudonymisation", "Replacing identifiers with a separately held key; the data remains personal data."),
-        ("Anonymisation", "Irreversibly removing identifying information so data is no longer personal data."),
+        ("Anonymisation", "Changing data so that no one can be identified from it, even by linking it with other data; only then is it no longer personal data."),
     ],
     grade="""
 Questions here are nearly always **applied**. Name the mechanism, then say what attack or failure it prevents and what it costs. "Role-based access control, so a new analyst inherits exactly the permissions of their role rather than being granted them individually, which means access can be audited by role and removed in one change when they leave."
@@ -1300,10 +1302,10 @@ Data has weight. Moving it is often the binding constraint rather than storing o
 | Factor | Why it matters |
 | **Bandwidth** | How much data can move per second. A petabyte over a gigabit link takes months |
 | **Latency** | The delay before a response. Irreducible below the speed of light over distance |
-| **Throughput** | What is actually achieved, which is always less than the bandwidth |
+| **Throughput** | What is actually achieved, usually below the bandwidth because of protocol overheads, congestion and the slowest link on the route |
 | **Egress cost** | Cloud providers charge to move data out, which is what makes lock-in real |
 | **Congestion and contention** | Shared links slow under load, and backups compete with users |
-| **Reliability** | A transfer that fails at 94% has to be resumable, or it is worthless |
+| **Reliability** | A long transfer should be resumable. If one fails at 94% and cannot resume, it must restart from the beginning, so the time and bandwidth already spent are wasted |
 
 ### The principle that follows
 
@@ -1471,7 +1473,7 @@ B_ML = Topic(
     icon="i-brain",
     minutes=32,
     blurb="What machine learning actually is, the three kinds of learning, how a model is trained and tested, and how to tell whether it works.",
-    fact="A model that predicts a rare disease by always answering 'no' can be 99% accurate and completely useless. That single observation is why accuracy is never reported alone, and it is the most reliable exam question in this topic area.",
+    fact="A model that predicts a rare disease by always answering 'no' can be 99% accurate and completely useless. That single observation is why accuracy should not be reported alone on imbalanced data, and it is the most reliable exam question in this topic area.",
     sections=[
         Section("AI, machine learning and deep learning", """
 These three are often used as synonyms and are not.
@@ -1544,7 +1546,13 @@ For a classifier, every prediction falls into one of four cells.
 
 ### Why accuracy alone is misleading
 
-Suppose 1 in 100 transactions is fraudulent. A model that predicts "not fraud" every single time is **99% accurate** and catches nothing at all. Its recall is zero. On an imbalanced problem, accuracy measures the imbalance rather than the model, which is why precision and recall are reported together.
+Suppose 1 in 100 transactions is fraudulent. A model that predicts "not fraud" every single time gets 99 of the 100 right, because the 99 genuine transactions are all passed, so it is **99% accurate**. Yet it catches nothing at all.
+
+| Measure | Calculation | Result |
+| **Accuracy**: correct predictions out of all predictions | (0 fraud caught + 99 genuine passed) ÷ 100 | 99% |
+| **Recall** for fraud: fraud caught out of all fraud | 0 caught ÷ 1 fraudulent transaction | 0% |
+
+Accuracy can look excellent on an imbalanced problem while recall for the rare class, the one that matters, is zero. That is why precision and recall are reported alongside accuracy.
 
 ### Precision against recall is a business decision
 

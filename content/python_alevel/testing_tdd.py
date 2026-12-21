@@ -33,11 +33,24 @@ Two named stages of testing a finished product with real users:
 
 | | Black box testing | White box testing |
 | The tester knows | Only the **specification**: what goes in and what should come out | The **code**: its branches, loops and paths |
-| Test data chosen from | The requirements | The structure, so that every path is taken |
+| Test data chosen from | The requirements | The structure, so that every statement or branch is run |
 | Finds | Missing or wrong behaviour | Faulty logic, and code that was never run |
 | Example | Enter 49 and check that "Fail" is shown | Make sure a test reaches the `elif` for a pass mark |
 
-A white box test aims for **coverage**: every statement, every branch, and every path executed by at least one test. 100 per cent coverage proves the code was **run**. It does not prove that it is **right**.
+A white box test aims for **coverage**, which can be measured in different ways. **Statement coverage** means every statement runs in at least one test. **Branch coverage** means every decision has gone both ways, true and false. Testing **every path** is usually impossible once there is a loop, because each extra time round the loop makes new paths:
+
+```python
+def total_positive(numbers):
+    total = 0
+    for n in numbers:
+        if n > 0:
+            total += n
+    return total
+
+print(total_positive([5, 0]))     # 5: the if is true once and false once
+```
+
+That one test runs every statement, takes both branches of the `if`, and makes the loop both repeat and stop. But a list of 10 numbers already has 2¹⁰ = 1,024 patterns of true and false, and a list can be any length, so the paths never run out. 100 per cent coverage proves the code was **run**. It does not prove that it is **right**.
 
 ### Other words the exam uses
 
@@ -308,7 +321,7 @@ Catching the **specific** exception matters. A bare `except:` hides every bug, i
         ("Alpha testing", "Testing of software by people within the development organisation, before release to outsiders."),
         ("Beta testing", "Testing of software by a selected group of real users, in their own environment, before general release."),
         ("Black box testing", "Testing based only on the specification, without knowledge of the code."),
-        ("White box testing", "Testing designed using knowledge of the code, so that every path is exercised."),
+        ("White box testing", "Testing designed using knowledge of the code, so that chosen parts of it, such as every statement or every branch, are run."),
         ("Regression testing", "Repeating earlier tests after a change, to check that nothing has been broken."),
         ("Test-driven development", "A way of working in which a failing test is written first, then the code to pass it, then the code is tidied."),
         ("Exception", "An event that stops the normal flow of a program, raised when something cannot be done and handled elsewhere."),
@@ -347,9 +360,9 @@ Testing answers are marked on matching the term to the situation, and on tests t
            "Neither the code nor the specification"], 0,
           "Black box tests are chosen from the requirements alone, so they test what the software does, not how."),
         Q("What is the aim of white box testing?",
-          ["To make sure that every path through the code is exercised", "To check the program without looking at any of its code",
+          ["To run every statement and branch, using knowledge of the code", "To check the program without looking at any of its code",
            "To check that the customer is satisfied with the program", "To measure how fast the program runs"], 0,
-          "The tester can see the code, so tests are chosen to take every branch and loop."),
+          "The tester can see the code, so tests are chosen to cover its statements and branches. Every path is rarely possible once there is a loop."),
         Q("What is regression testing?",
           ["Repeating earlier tests after a change to check that nothing has been broken", "Testing the oldest part of a program first",
            "Testing a program on an older version of the operating system", "Testing a program only once it has been released"], 0,
@@ -375,8 +388,8 @@ Testing answers are marked on matching the term to the situation, and on tests t
             MP("In black box testing the tester does not know, or does not use, the code", ["does not know", "no knowledge", "cannot see", "not use the code"]),
             MP("Tests are chosen from the specification, checking that the right output is given for an input", ["specification", "requirements", "input and output", "expected output"]),
             MP("In white box testing the tester knows the code", ["knows the code", "can see the code", "knowledge of the code", "uses the code", "structure"]),
-            MP("Tests are chosen so that every path, branch or statement in the code is executed", ["every path", "every branch", "every statement", "all paths", "coverage", "all branches"]),
-        ], "In black box testing the tester has no knowledge of the code and chooses tests from the specification, checking that each input gives the output that the requirements say it should. In white box testing the tester can see the code, and chooses tests so that every path, branch or statement in it is executed at least once.",
+            MP("Tests are chosen so that every statement or branch in the code is executed", ["every path", "every branch", "every statement", "all paths", "coverage", "all branches"]),
+        ], "In black box testing the tester has no knowledge of the code and chooses tests from the specification, checking that each input gives the output that the requirements say it should. In white box testing the tester can see the code, and chooses tests so that every statement or branch in it is executed at least once.",
            command="Describe"),
         EQ("A company develops a new mobile app. State, with a reason, whether each of the following is an example of alpha testing, beta testing or acceptance testing. (a) Employees of the company who did not write the app use it for a week and report faults. (b) A group of 500 members of the public are given the app before its public release and report faults. (c) The client who ordered the app uses it in their own business and then signs to confirm that it does what they asked.", 3, [
             MP("(a) Alpha testing, because it is carried out within the organisation, by staff", ["alpha", "within", "employees", "inside", "staff"]),

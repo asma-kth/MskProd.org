@@ -77,7 +77,7 @@ GAMES = [
     Games(
         lesson="networks-and-web-technologies",
         words=[
-            Word("PACKET", "A small unit of data with addresses and a sequence number, routed on its own."),
+            Word("PACKET", "A small unit of data with a header holding its addresses, routed on its own."),
             Word("CRAWLER", "A program that follows links to fetch pages for a search engine's index."),
             Word("HEADER", "What each layer adds to the data as it passes down the stack."),
         ],

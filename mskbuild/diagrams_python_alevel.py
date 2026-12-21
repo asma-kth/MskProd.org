@@ -363,6 +363,50 @@ def _linked_list():
 
 # ===================================================== hash tables
 
+@diagram("py-hash-collision")
+def _hash_collision():
+    size = 5
+    first, second = "Asha", "Chloe"
+    sums = {k: sum(ord(ch) for ch in k) for k in (first, second)}
+    slot = sums[first] % size
+    assert sums[second] % size == slot, "the two keys must share a slot"
+    slot_x, top, pitch = 560, 44, 40
+    sy = top + slot * pitch + 15
+
+    body = [text(380, 20, "One collision: two different keys, one slot", 12, 650, fill=MUTED)]
+    for i in range(size):
+        y = top + i * pitch
+        hit = i == slot
+        body.append(cell(slot_x, y, 50, 30, str(i), fill=FILL2, stroke=WARN if hit else LINE,
+                         size=13, weight=700, r=4, sw=2 if hit else 1.5))
+        if hit:
+            body.append(box(slot_x + 64, y - 2, 84, 34, first, fill=TEAL_SOFT, stroke=TEAL, r=6,
+                            label_size=12))
+        else:
+            body.append(text(slot_x + 64, y + 20, "empty", 10, 500, anchor="start", fill=MUTED))
+    rows = [(first, TEAL, TEAL_SOFT, "stored in slot %d" % slot, 52, sy - 5),
+            (second, WARN, WARN_SOFT, "slot %d is already taken" % slot, 160, sy + 5)]
+    for name, tone, soft, note, y, end in rows:
+        body.append(box(24, y, 90, 34, name, fill=soft, stroke=tone, r=6, label_size=12.5))
+        body.append(text(128, y + 22, "%d MOD %d = %d" % (sums[name], size, sums[name] % size),
+                         12, 700, anchor="start", mono=True, fill=INK))
+        body.append(text(128, y + 50, note, 10, 600, anchor="start", fill=tone))
+        body.append(path("M%s %s C %s %s, %s %s, %s %s" % (248, y + 17, 400, y + 17, 440, end,
+                                                         slot_x - 6, end),
+                         stroke=tone, w=1.8, arrow=True))
+    body.append(text(380, 266, "Both keys give slot %d, so the table needs a rule for where %s goes."
+                     % (slot, second), 10.5, 600, fill=MUTED))
+    desc = ("A hash table with five slots, numbered 0 to 4. The hash function adds the "
+            "character codes of the letters in the key and takes the remainder when divided "
+            "by 5. %s adds up to %d, and %d MOD 5 is %d, so %s is stored in slot %d. %s adds "
+            "up to %d, and %d MOD 5 is also %d, so %s needs slot %d as well, but it is already "
+            "taken. That is a collision. The other four slots are empty."
+            % (first, sums[first], sums[first], slot, first, slot,
+               second, sums[second], sums[second], slot, second, slot))
+    return figure("py-hash-col", 760, 284, "".join(body), "One collision in a hash table", desc,
+                  "Two different keys, the same index: a collision.")
+
+
 @diagram("py-hash-table")
 def _hash_table():
     names = ["Asha", "Ben", "Chloe", "Dev", "Esme"]

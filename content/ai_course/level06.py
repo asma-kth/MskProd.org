@@ -290,7 +290,9 @@ Remove the activation function and each layer just multiplies by a matrix and ad
 
 However many linear layers you stack, the result is still one linear function: one straight line, one flat plane. Depth would be pointless.
 
-An activation function puts a **bend** (a non-linearity) into every neuron. Bends can be combined into curves, and curves can be combined into any shape. That is where a neural network's power comes from.
+**Two straight line layers.** Suppose the first layer computes y = 2x and the second computes z = 3y + 1. Together they give z = 6x + 1: still one straight line. Put a ReLU between them, so the second layer receives max(0, y), and the result is flat at 1 for every input below zero, then rises along 6x + 1. One bend has appeared, and no stack of straight lines can make it.
+
+An activation function puts a **bend** (a non-linearity) between one layer and the next, usually in every hidden neuron. Bends can be combined into curves, and curves can be combined into any shape. That is where a neural network's power comes from. The output layer does not always bend: a network that predicts a number, such as a house price, usually ends with a plain **linear** output, while a classifier ends with sigmoid or softmax.
 """),
         Section("The activation functions you will meet", """
 !diagram ai-activations
@@ -435,7 +437,7 @@ for i in range(9):
 """),
     ],
     keyterms=[
-        ("Non-linearity", "A bend in a function. Activation functions add one to every neuron so that layers do not collapse into one."),
+        ("Non-linearity", "A bend in a function. Activation functions add them between layers, usually in every hidden neuron, so that layers do not collapse into one."),
         ("Sigmoid", "1 ÷ (1 + e^-z^), squashing any number into the range 0 to 1."),
         ("Tanh", "The hyperbolic tangent, an S-shaped function from −1 to 1, centred on zero."),
         ("ReLU", "The rectified linear unit, max(0, z): the default activation for hidden layers."),

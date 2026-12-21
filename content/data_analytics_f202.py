@@ -1,7 +1,8 @@
-"""F202 Spreadsheet data modelling: the non-examined unit of Data Analytics.
+"""F202 Spreadsheet data modelling: a non-examined unit of Data Analytics.
 
 F202 is mandatory in both the Certificate (H019) and the Extended Certificate
-(H119). It is 75 guided learning hours, 15 of them for completing an OCR-set
+(H119); the Extended Certificate also requires optional NEA units. It is 75
+guided learning hours, approximately 15 of them for completing an OCR-set
 assignment that the centre marks and OCR moderates. The five topic areas
 follow OCR's published unit structure:
 
@@ -1187,12 +1188,12 @@ F_GUIDE = Topic(
     fact="The phrase 'garbage in, garbage out' dates from the early days of computing, and it applies in full to coursework: a beautifully built model resting on an unchecked assumption is still wrong.",
     sections=[
         Section("How F202 is assessed", """
-F202 is the **non-examined assessment** unit of the qualification, so there is no written paper. You complete an **OCR-set assignment**, your teacher **marks** it against OCR's marking criteria, and OCR **moderates** a sample of your centre's work to check that the marking matches the national standard.
+F202 is a **non-examined assessment** unit, so there is no written paper. You complete an **OCR-set assignment**, your teacher **marks** it against OCR's marking criteria, and OCR **moderates** a sample of your centre's work to check that the marking matches the national standard.
 
 | Feature | Detail |
 | **Unit** | F202 Spreadsheet data modelling |
-| **Qualifications** | Mandatory in both the Certificate (H019) and the Extended Certificate (H119) |
-| **Size** | 75 guided learning hours, 15 of them for completing the set assignment |
+| **Qualifications** | Mandatory in both the Certificate (H019) and the Extended Certificate (H119). The Extended Certificate also requires optional units, assessed as NEA. This guide covers F202 only |
+| **Size** | 75 guided learning hours (GLH) for the whole unit, which includes being taught the content. Approximately 15 of those hours are for completing the set assignment |
 | **Assessment** | OCR-set assignment, centre-assessed and OCR-moderated |
 | **The brief** | A scenario with a client, a problem and tasks, published by OCR and given to you by your teacher |
 
@@ -1321,7 +1322,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
           "The access date matters because web pages change."),
         Q("How many guided learning hours does F202 have?",
           ["75", "15", "60", "120"], 0,
-          "75 in total, of which 15 are for completing the set assignment."),
+          "75 GLH for the whole unit, of which approximately 15 hours are for completing the set assignment."),
         Q("Which of these is malpractice?",
           ["Submitting a formula an AI tool wrote as your own work",
            "Asking your teacher what a criterion means",

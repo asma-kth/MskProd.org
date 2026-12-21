@@ -179,7 +179,11 @@ for name in ["Asha", "Ben", "Chloe", "Dev"]:
 
 ### Collisions
 
-Two different keys will sometimes give the same index. That is a **collision**, and it cannot be designed away, because there are far more possible keys than slots. A hash table needs a way to cope.
+Two different keys will sometimes give the same index. That is a **collision**, and it cannot be designed away, because there are far more possible keys than slots. With a table of five slots, Asha gives 381 MOD 5 = 1 and Chloe gives 491 MOD 5 = 1, so both keys need slot 1.
+
+!diagram py-hash-collision
+
+A hash table needs a way to cope. The two usual ways are **chaining** and **linear probing**. The next diagram shows five names stored with chaining, where Ben and Dev collide as well.
 
 !diagram py-hash-table
 
@@ -262,12 +266,20 @@ Each key is 1 more than a multiple of 7, so every one of them hashes to slot 1. 
 The **load factor**, the fraction of slots in use, is what decides performance. When it passes about three quarters, real hash tables **rehash**: build a bigger table and re-insert every key, since each key's index depends on the table size.
 """),
         Section("Dictionaries, sets and JSON", r"""
-A Python **dictionary** is a hash table. Keys must be **hashable**, which in practice means immutable, because a key that could change after it was stored would no longer be in the slot its hash points to.
+A Python **dictionary** is a hash table. The rule for keys is that they must be **hashable**: Python must be able to calculate a hash for the key, and that hash must not change while the key is stored, or the key would no longer be in the slot its hash points to. Immutable built in types such as `int`, `str` and `tuple` are hashable, but a tuple only if everything inside it is hashable too. So `(1, 2)` can be a key, while `(1, [2])` cannot, because it contains a list.
 
 ```python
 # raises: TypeError
 lookup = {}
 lookup[[1, 2]] = "a list cannot be a key"
+```
+
+```python
+# raises: TypeError
+lookup = {}
+lookup[(1, 2)] = "a tuple of numbers can be a key"
+print(lookup)
+lookup[(1, [2])] = "a tuple holding a list cannot"
 ```
 
 Lookup, insertion and deletion each take, on average, **constant time**, whatever the size of the dictionary. That is why `key in some_dict` is fast and `value in some_list` is not.
@@ -389,7 +401,7 @@ These are structures you are expected to draw, trace and code. Top marks come fr
            "It is too long, and keys are limited to a fixed number of items",
            "It cannot contain numbers, which every key is required to use",
            "It is not sorted, so the table cannot work out where to put it"], 0,
-          "A key must have a hash that never changes, which means the key itself must be immutable."),
+          "A key must be hashable, with a hash that can never change. A list is mutable, so it is not hashable, and neither is a tuple that contains a list."),
     ],
     exam=[
         EQ("Describe one advantage and one disadvantage of storing a list of items in a linked list rather than in an array.", 3, [

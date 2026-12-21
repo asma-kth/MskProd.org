@@ -18,11 +18,23 @@ A **tree** is a data structure of **nodes** joined by **edges**, with one specia
 
 A **binary tree** allows each node **at most two** children, a **left** and a **right**. A **binary search tree** (BST) adds a rule that makes searching fast:
 
-!key The BST rule :: For every node, everything in its **left** subtree is **smaller** and everything in its **right** subtree is **larger**.
+!key The BST rule :: In this topic each value is stored **once**: inserting a value that is already in the tree changes nothing. With that policy, for every node, everything in its **left** subtree is **smaller** and everything in its **right** subtree is **larger**.
+
+Trees that must hold duplicates choose a policy first, such as **equal values go right**, which turns the right hand rule into larger or equal, or keeping a count in each node.
 
 !diagram py-bst
 
 Searching follows the rule. At each node, compare: if the target is smaller go left, if larger go right, and stop when you find it or run out of tree. Each step discards a whole subtree, which is why a balanced tree of a million nodes needs only about twenty comparisons.
+
+**Trace: searching the tree above for 35.**
+
+| Step | Node | Compare | Go |
+| 1 | 50 | 35 is smaller | Left |
+| 2 | 30 | 35 is larger | Right |
+| 3 | 40 | 35 is smaller | Left |
+| 4 | 35 | Equal | Found |
+
+Four comparisons, and the whole 70 side of the tree is never visited. A search for 65 goes 50, 70, 60 and then right of 60, where there is no node, so it stops: not found.
 
 ```python
 class TreeNode:
@@ -409,7 +421,7 @@ print(shortest_path(adjacency, "A", "F"))
     ],
     keyterms=[
         ("Tree", "A connected data structure of nodes and edges with a single root and no cycles."),
-        ("Binary search tree", "A binary tree in which every node's left subtree holds smaller values and its right subtree holds larger values."),
+        ("Binary search tree", "A binary tree in which, with each value stored once, every node's left subtree holds smaller values and its right subtree holds larger values."),
         ("Root", "The node at the top of a tree, which has no parent."),
         ("Leaf", "A node of a tree that has no children."),
         ("Traversal", "Visiting every node of a data structure exactly once in a defined order."),

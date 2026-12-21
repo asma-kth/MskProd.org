@@ -285,7 +285,7 @@ Imagine standing on a mountain in thick fog, trying to reach the valley floor. Y
 
 !info Gradient descent :: Repeat: parameters ← parameters − learning rate × gradient
 
-1. Start with random (or zero) parameters.
+1. Start with some parameters: zeros suit a simple model such as linear regression, but a neural network needs small random ones (see below).
 2. Calculate the loss and its gradient on the training data.
 3. Move every parameter a small step against its gradient.
 4. Repeat until the loss stops improving.
@@ -293,6 +293,10 @@ Imagine standing on a mountain in thick fog, trying to reach the valley floor. Y
 !diagram ai-descent-steps
 
 Press Play to watch it work. Far from the minimum the slope is steep, so the steps are big. Close to it the slope flattens, so the steps shrink on their own, and the ball settles gently into the bottom.
+
+**One downhill step.** Take one parameter w with the loss L = w², whose lowest point is at w = 0. Start at w = 5, where the loss is 25. The gradient there is 2w = 10, and with a learning rate of 0.1 the step is 0.1 × 10 = 1, taken downhill, so w moves from 5 to 4 and the loss falls to 16. The next gradient is 8, so the next step is only 0.8: the steps shrink as the slope flattens.
+
+**Where to start.** For linear regression the loss is a single bowl, so starting from zeros is fine, and the training code later on this page does exactly that. A neural network is different: two hidden units that start with identical weights compute the same output, get the same gradient and receive the same update, so they stay identical forever and act as one unit. Small **random** starting weights break this symmetry (Level 7).
 """),
         Section("The learning rate", """
 The **learning rate**, often written η (eta), sets the size of each step. It is the most important setting in all of deep learning.

@@ -23,7 +23,7 @@ GAMES = [
                  "A patent protects an invention."],
                 "Copyright must be registered before it protects a work.",
                 "Copyright needs no registration. It is a patent that must be applied for."),
-            Bug(["The Data Protection Act 2018 implements GDPR in UK law.",
+            Bug(["The Data Protection Act 2018 works together with the UK GDPR.",
                  "Personal data must be kept secure."],
                 "Organisations may keep personal data for as long as they like.",
                 "Personal data must not be kept for longer than necessary."),

@@ -21,12 +21,14 @@ How long a program takes depends on the computer, the language, what else is run
 1. **Drop constant factors.** Doing 3 steps per item or 5 steps per item is the same *shape* of growth.
 2. **Keep only the fastest growing term.** For large *n* the biggest term swamps the rest.
 
-So an algorithm that takes 3n² + 5n + 2 steps is **O(n²)**, said "order n squared". Big-O describes an **upper bound**, and unless it says otherwise, for the **worst case**.
+So an algorithm that takes 3n² + 5n + 2 steps is **O(n²)**, said "order n squared". Big-O gives an **upper bound** on that growth, and the bound depends on which case you mean, so say which one.
+
+**One search, two cases.** A linear search of 1,000 items makes 1 comparison if the target is first: that is its **best case**, O(1). If the target is last or missing, it makes 1,000: that is its **worst case**, O(n). When no case is stated, the worst case is meant, and the table below gives worst cases unless a row says otherwise.
 
 ### The growth classes
 
 | Class | Name | Example | Doubling n |
-| O(1) | Constant | Reading `items[5]`, a dictionary lookup | No change |
+| O(1) | Constant | Reading `items[5]`, a dictionary lookup on average | No change |
 | O(log n) | Logarithmic | Binary search | One extra step |
 | O(n) | Linear | Linear search, one loop through the data | Twice as long |
 | O(n log n) | Linearithmic | Merge sort, quick sort on average | A little over twice |

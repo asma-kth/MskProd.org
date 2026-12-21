@@ -14,16 +14,19 @@ L9_1 = Topic(
     fact="In 1957 the linguist J. R. Firth wrote, \"You shall know a word by the company it keeps.\" Sixty years later that one sentence describes exactly how word embeddings are learned: from the words that appear around them.",
     sections=[
         Section("From text to tokens", """
-A model cannot read letters. Text is first split into **tokens**, and each token is given an ID number from a fixed **vocabulary**.
+A model cannot read letters. Text is first split into **tokens**, and each token is given an ID number from a fixed **vocabulary**. A token can be a single character, a single **byte**, or a larger piece such as part of a word or a whole word; which pieces a model uses depends on its **tokeniser**.
 
 !diagram ai-tokenisation
 
 | Approach | Example: "unbelievably fast" | Problem |
 | **Characters** | u, n, b, e, l, i, … | Sequences become very long, and single letters carry little meaning |
+| **Bytes** | 17 bytes, one per character here, since this text is plain English in UTF-8 | As long as characters or longer, since é or an emoji takes 2 to 4 bytes, but nothing is ever unknown |
 | **Words** | unbelievably, fast | Hundreds of thousands of words, and any word not seen in training is unknown |
 | **Subwords** | un, believ, ably, fast | The best of both: common words stay whole, rare words split into familiar pieces |
 
-Modern language models use subword tokens, with vocabularies of roughly 30,000 to 200,000 tokens. A rule of thumb for English: a token is about three quarters of a word, so 100 tokens is roughly 75 words.
+**Same word, two segmentations.** Tokenisers with different vocabularies split the same word differently. One might split "unbelievably" into un + believ + ably, three tokens; another, which has learned "unbeliev" as a single piece, into unbeliev + ably, two tokens. Neither is wrong: each split is simply what that vocabulary allows, and it changes how many tokens the text costs.
+
+Modern language models use subword tokens, often built up from bytes so that no text is ever unknown, with vocabularies of roughly 30,000 to 200,000 tokens. A rule of thumb for English: a token is about three quarters of a word, so 100 tokens is roughly 75 words.
 
 !warn Tokens explain some strange mistakes :: A model sees "strawberry" as one or two tokens, not ten letters, which is one reason language models have struggled to count letters in words. Text in many non-English languages also splits into more tokens per word, so it costs more to process.
 """),
@@ -44,7 +47,7 @@ On a tiny corpus of "low" ×5, "lower" ×2, "newest" ×6 and "widest" ×3:
 | 4 | lo + w (7 times) | low | low, low e r |
 | 5 | n + e (6 times) | ne | ne w est |
 
-After a few merges, frequent endings like "est" and whole frequent words like "low" are single tokens, while a word the tokenizer has never seen can still be built from pieces. The hands-on section runs this algorithm.
+After a few merges, frequent endings like "est" and whole frequent words like "low" are single tokens, while a word the tokeniser has never seen can still be built from pieces. The hands-on section runs this algorithm.
 """),
         Section("Why one-hot is not enough", """
 Level 3 turned categories into **one-hot** vectors. For a 50,000-token vocabulary, each token becomes a list of 50,000 numbers with a single 1.

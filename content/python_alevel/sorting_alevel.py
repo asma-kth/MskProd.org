@@ -185,12 +185,38 @@ Read the table the program prints and compare it with the claims.
 - **Merge sort** hardly cares what order the data is in. It always splits and merges, so it is O(n log n) in every case. That consistency is its selling point.
 - **Quick sort** is fastest on random data, and worst of all on sorted data, where it matches bubble sort's worst case. That is the pivot problem from the first section.
 
+### Why the swapped flag matters
+
+Bubble sort's O(n) best case depends on the **early exit**: if a whole pass makes no swaps, the list is sorted and the loop stops. A **fixed pass** version always makes one pass fewer than there are items, so it does every comparison even on sorted data, and its best case is O(n squared). Count the passes:
+
+```python
+def bubble_passes(items, early_exit):
+    items = items[:]
+    n = len(items)
+    passes = 0
+    for p in range(n - 1):
+        passes += 1
+        swapped = False
+        for i in range(n - 1 - p):
+            if items[i] > items[i + 1]:
+                items[i], items[i + 1] = items[i + 1], items[i]
+                swapped = True
+        if early_exit and not swapped:
+            break
+    return passes
+
+for data in ([1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1]):
+    print(data, bubble_passes(data, True), bubble_passes(data, False))
+```
+
+On the sorted list, the version with the early exit stops after 1 pass, while the fixed version makes all 5. On the reversed list both need 5. Only the early exit changes the best case.
+
 ### Choosing
 
 | | Bubble | Insertion | Merge | Quick |
 | Average time | O(n squared) | O(n squared) | O(n log n) | O(n log n) |
 | Worst time | O(n squared) | O(n squared) | O(n log n) | O(n squared) |
-| Best time | O(n) | O(n) | O(n log n) | O(n log n) |
+| Best time | O(n), with the early exit | O(n) | O(n log n) | O(n log n) |
 | Extra space | O(1) | O(1) | O(n) | O(log n) for the recursion |
 | Stable | Yes | Yes | Yes | Not in the in place form |
 | Best used | Teaching | Short or nearly sorted lists | Big data, or when the worst case must be guaranteed | General purpose, in memory |

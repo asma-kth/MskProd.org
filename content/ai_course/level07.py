@@ -14,7 +14,7 @@ L7_1 = Topic(
     fact="When a phone unlocks with your face, a neural network runs a forward pass of many millions of multiplications in a few hundredths of a second, using a chip built into the phone for exactly that job.",
     sections=[
         Section("From one neuron to a network", """
-A **neural network** connects neurons in **layers**. Every neuron in one layer feeds every neuron in the next, which is called a **fully connected** or **dense** layer.
+A **neural network** connects neurons in **layers**. In the networks on this page, every neuron in one layer feeds every neuron in the next: this is a **fully connected** or **dense** layer. Not every layer works this way. In a **locally connected** layer, each neuron sees only a small patch of the layer before, such as a 3 × 3 square of pixels, so it needs far fewer weights. Convolutional layers (Level 8) are locally connected layers that also share the same weights across every patch.
 
 !diagram ai-mlp-anatomy
 

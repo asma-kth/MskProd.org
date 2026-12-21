@@ -36,7 +36,7 @@ A_PROCESSOR = Topic(
 | **ACC** Accumulator | The result of ALU operations |
 | **Status register** | Flags such as zero, negative, carry and overflow set by the last operation |
 
-!key A Level goes beyond GCSE by adding the CIR :: At GCSE the instruction sits in the MDR. At A Level it is copied from the MDR into the CIR so that the MDR is free for the data the instruction needs.
+!key The CIR is extra detail, not a different processor :: GCSE models, such as OCR J277's, name only the PC, MAR, MDR and accumulator, so the instruction appears to stay in the MDR. The processor itself behaves the same whatever the qualification. The A Level model adds the CIR: the instruction is copied from the MDR into the CIR, which frees the MDR for any data the instruction needs.
 
 ### Buses
 
@@ -44,7 +44,7 @@ A_PROCESSOR = Topic(
 - **Data bus.** Bidirectional, carrying data and instructions. Its **width determines how much data moves per transfer**, so a wider data bus increases throughput.
 - **Control bus.** Bidirectional, carrying control signals such as read, write, clock, interrupt request and bus request.
 
-A 32 bit address bus can address 2^32^ locations, which is about 4 GB. This is precisely why 32 bit systems could not use more than 4 GB of RAM.
+A 32 bit address bus can address 2^32^ locations, which is about 4 GB if each location holds one byte. This is why a system limited to 32 bit addresses can use at most about 4 GB of RAM.
 """),
         Section("The fetch decode execute cycle in full", """
 ### Fetch
@@ -54,6 +54,8 @@ A 32 bit address bus can address 2^32^ locations, which is about 4 GB. This is p
 3. The address in the MAR is placed on the **address bus** and a read signal is sent on the **control bus**.
 4. The instruction at that address is returned on the **data bus** into the **MDR**.
 5. The instruction is copied from the **MDR into the CIR**.
+
+The MDR is free again as soon as step 5 has copied the instruction into the CIR. If the instruction then needs a value from memory, as a load does, the execute stage places the operand's address in the MAR and the value arrives in the MDR, while the CIR still holds the instruction.
 
 ### Decode
 
@@ -122,7 +124,7 @@ Many real processors are **hybrid**: von Neumann in main memory, Harvard at the 
 | | RISC | CISC |
 | Instruction set | Small, simple instructions | Large, complex instructions |
 | Instruction length | Fixed | Variable |
-| Cycles per instruction | Usually one | Several |
+| Cycles per instruction, in the simple model | Usually one | Several |
 | Instructions per task | More | Fewer |
 | Pipelining | Straightforward, because instructions are uniform | Difficult, because instruction lengths vary |
 | Complexity | In the compiler and the software | In the hardware |
@@ -305,12 +307,16 @@ The central question is **where the complexity sits**: in the hardware, or in th
 | | RISC | CISC |
 | Instruction set size | Small | Large |
 | Instruction length | Fixed | Variable |
-| Cycles per instruction | Usually one | Several |
+| Cycles per instruction, in the simple model | Usually one | Several |
 | Instructions per program | More | Fewer |
 | Complexity is in | The compiler | The hardware |
 | Pipelining | Straightforward | Difficult |
 | Power consumption | Lower | Higher |
 | Registers | Many | Fewer |
+
+!info The cycle counts are a simplified model :: Mark schemes use this model, so one cycle for RISC and several for CISC earn marks. Real processors vary: modern x86 chips break CISC instructions into simpler internal steps and pipeline them, and some RISC instructions, such as division, take several cycles.
+
+**Compare the same task.** Multiply two values held in memory and store the result. A CISC processor might do it with one instruction taking 6 cycles. A RISC processor needs four simple instructions, load, load, multiply and store, at one cycle each: four times as many instructions, but only 4 cycles, so it finishes first. If the CISC instruction took 3 cycles instead, the CISC processor would finish first. These figures are illustrative. What decides is total time: the number of instructions, multiplied by the average cycles per instruction, multiplied by the time for one cycle.
 
 !key Why RISC won mobile :: Fixed length instructions pipeline cleanly, and simpler hardware draws less power. On a device running from a battery, power efficiency outweighs everything else.
 """),
@@ -474,7 +480,7 @@ Convert a real world signal into data the computer can process.
 
 ### Output devices
 
-- **LCD and OLED displays**: an LCD uses a backlight with liquid crystals controlling how much light passes each subpixel, while OLED pixels emit their own light, so black pixels are simply off and contrast is far higher
+- **LCD and OLED displays**: in a simple LCD model, a backlight stays on behind the whole screen and liquid crystals control how much light passes each subpixel, so a black pixel still lets a little light through. Many LCDs use **local dimming**, turning the backlight down zone by zone, which deepens blacks but cannot switch off a single pixel. OLED pixels emit their own light and are lit independently, so a black pixel is simply off and contrast is far higher
 - **Laser printer**: a laser draws the page as a static charge on a drum, toner sticks to the charged areas and is fused by heat
 - **Inkjet printer**: droplets are fired from nozzles onto the paper
 - **3D printer**: builds an object layer by layer, usually by extruding molten material
@@ -555,7 +561,7 @@ A laser reads pits and lands burned into a reflective layer. Cheap, portable, lo
         Q("Why does an OLED display achieve better contrast than an LCD?",
           ["OLED pixels emit their own light, so a black pixel is simply switched off",
            "OLED uses a brighter backlight", "OLED has more pixels", "OLED refreshes faster"], 0,
-          "An LCD must block light from an always on backlight, so its blacks are never fully black."),
+          "In a simple LCD the backlight stays on, so its blacks are never fully black. Local dimming helps, but it dims zones, not single pixels."),
         Q("Which storage is most appropriate for archiving 500 TB retrieved once a year?",
           ["Magnetic tape", "Solid state drives", "Optical discs", "RAM"], 0,
           "Tape has the lowest cost per terabyte and its slow serial access does not matter for a yearly retrieval."),
@@ -1678,11 +1684,15 @@ Data passes **down** the stack at the sender, gaining a header at each layer, an
 
 ### Packet switching and circuit switching
 
-**Packet switching** divides data into packets, each carrying source and destination addresses and a sequence number, routed independently and reassembled at the destination.
+**Packet switching** divides data into packets, routed independently and reassembled at the destination. Each packet's **IP header** carries the source and destination IP addresses, which routers use to forward it. IP itself does not number the data: when TCP is used, each segment's **TCP header** carries a **sequence number**, and TCP at the receiver uses these to put the data back in order and spot anything missing.
 
 - Efficient use of the network, since capacity is shared
 - Resilient, because packets route around failures
 - Variable delay, and packets may arrive out of order
+
+**Think about it.** The packets of a web page arrive out of order. Which layer puts the data back in order? The **transport layer**: TCP reads the sequence numbers in its headers and passes the data up in its original order. UDP has no sequence numbers, so an application using it must cope with the order itself.
+
+!exam Packet contents in mark schemes :: Mark schemes often list a packet as holding the source and destination addresses, a packet or sequence number, the data and a checksum. That describes the whole packet, including the TCP header inside it, so it earns the marks; just avoid claiming that IP itself numbers packets.
 
 **Circuit switching** establishes a dedicated path for the duration of the communication.
 
@@ -2411,13 +2421,13 @@ The high mark questions are levels marked, so the structure matters as much as t
 
 *An employer introduces software that monitors every keystroke made by employees working from home.*
 
-"The central tension here is between an employer's legitimate interest in verifying that work is being done and an employee's reasonable expectation of privacy in their own home. Legally the employer is not necessarily prohibited from monitoring, but under the Data Protection Act 2018 any such processing must be lawful, proportionate and transparent, which means covert keystroke logging would almost certainly be unlawful and even disclosed monitoring must be limited to what is genuinely necessary rather than gathering everything possible. Ethically, a deontological analysis is unfavourable to the employer: keystroke logging captures private messages, medical searches and banking activity conducted on the same device, and the fact that some of this is incidental does not remove the intrusion, because employees have a right to privacy that does not depend on whether the employer intends to exercise it. A consequentialist analysis is more finely balanced, since productivity gains are real, but the evidence suggests surveillance corrodes trust..."
+"The central tension here is between an employer's legitimate interest in verifying that work is being done and an employee's reasonable expectation of privacy in their own home. Legally the employer is not necessarily prohibited from monitoring, but under the UK GDPR and the Data Protection Act 2018, which work together, any such processing needs a lawful basis and must be proportionate and transparent. Covert monitoring is justified only in exceptional circumstances, such as investigating suspected crime, so covert keystroke logging here would almost certainly be unlawful, and even disclosed monitoring must be limited to what is genuinely necessary rather than gathering everything possible. Meeting those duties would make the monitoring lawful, but not necessarily right, which is the ethical question. Ethically, a deontological analysis is unfavourable to the employer: keystroke logging captures private messages, medical searches and banking activity conducted on the same device, and the fact that some of this is incidental does not remove the intrusion, because employees have a right to privacy that does not depend on whether the employer intends to exercise it. A consequentialist analysis is more finely balanced, since productivity gains are real, but the evidence suggests surveillance corrodes trust..."
 
-Notice that each sentence does work: it names the framework, applies it to this scenario, identifies the specific harm, and anticipates the counterargument.
+Notice that each sentence does work: it names the framework, applies it to this scenario, identifies the specific harm, and anticipates the counterargument. It also keeps the legal duty apart from the ethical judgement: the law sets the minimum, and the ethics asks whether even lawful monitoring is right.
 """),
     ],
     keyterms=[
-        ("Data Protection Act 2018", "UK legislation implementing GDPR and governing the processing of personal data."),
+        ("Data Protection Act 2018", "UK law that works together with the UK GDPR, adding UK rules and exemptions for processing personal data."),
         ("Computer Misuse Act 1990", "Legislation creating offences of unauthorised access to and impairment of computer systems."),
         ("Copyright, Designs and Patents Act 1988", "Legislation protecting intellectual property including software."),
         ("Regulation of Investigatory Powers Act 2000", "Legislation governing interception of communications and surveillance by public bodies."),
@@ -2922,7 +2932,7 @@ A_ALGORITHMS = Topic(
         Section("Big O and searching", """
 ### Big O notation
 
-Big O describes how the resources an algorithm requires grow as the input size n grows. It describes the **worst case** unless stated otherwise, and it discards constants and lower order terms because only the dominant behaviour matters at scale.
+Big O gives an **asymptotic upper bound**: how, at most, the resources an algorithm requires grow as the input size n grows, ignoring constants and lower order terms because only the dominant behaviour matters at scale. A bound can describe the best, average or worst case, so say which case you mean. When no case is stated, textbooks and exam questions usually mean the **worst case**.
 
 | Complexity | Name | Example | n = 1,000,000 |
 | O(1) | Constant | Array access by index, hash table lookup | 1 operation |
@@ -2937,7 +2947,7 @@ Big O describes how the resources an algorithm requires grow as the input size n
 
 ### Linear search
 
-Check each element in turn. **O(n)** worst case. Works on unsorted data, requires no preparation.
+Check each element in turn. **Best case O(1)**, when the target is the first element checked. **Worst case O(n)**, when it is the last element or not there at all. Works on unsorted data, requires no preparation.
 
 ### Binary search
 
@@ -3042,16 +3052,16 @@ At each step it selects the node with the lowest value of:
 
 where g(n) is the actual cost from the start to n, and h(n) is a heuristic **estimate** of the cost from n to the goal, commonly the straight line distance.
 
-Because it prefers nodes that appear to lead towards the goal, A star explores far fewer nodes than Dijkstra and reaches the answer much faster. It is guaranteed to find the optimal path provided the heuristic is **admissible**, meaning it never overestimates the true remaining cost.
+Because it prefers nodes that appear to lead towards the goal, A star usually explores fewer nodes than Dijkstra and reaches the answer sooner. How many fewer depends on how good the heuristic is, so this is a saving in practice, not a different Big O class from the table in the first section. It is guaranteed to find the optimal path provided the heuristic is **admissible**, meaning it never overestimates the true remaining cost.
 
 Dijkstra is A star with h(n) set to zero for every node.
 """),
     ],
     keyterms=[
-        ("Big O notation", "A description of how an algorithm's resource use grows with input size, in the worst case."),
+        ("Big O notation", "An asymptotic upper bound on how an algorithm's resource use grows with input size. State which case it describes; without one, the worst case is usually meant."),
         ("Time complexity", "How the number of operations grows as the input size increases."),
         ("Space complexity", "How the memory required grows as the input size increases."),
-        ("Linear search", "Checking each element in turn, O(n), requiring no ordering."),
+        ("Linear search", "Checking each element in turn: O(1) best case, O(n) worst case, requiring no ordering."),
         ("Binary search", "Halving a sorted range at each comparison, O(log n)."),
         ("Merge sort", "A divide and conquer sort with consistent O(n log n) time and O(n) space."),
         ("Quicksort", "A partitioning sort averaging O(n log n) with O(n squared) worst case."),
@@ -3121,9 +3131,9 @@ Dijkstra is A star with h(n) set to zero for every node.
     exam=[
         EQ("Explain what Big O notation describes and why constants are ignored.", 3, [
             MP("It describes how resource use grows as the input size increases", ["grows", "input size", "scales", "resource", "as n increases"]),
-            MP("It describes the worst case unless otherwise stated", ["worst case", "upper bound", "maximum"]),
+            MP("It gives an upper bound, usually on the worst case unless another case is stated", ["worst case", "upper bound", "maximum"]),
             MP("Constants and lower order terms are ignored because only dominant growth matters at scale", ["constants", "dominant", "large n", "lower order", "scale"]),
-        ], "Big O notation describes how the resources an algorithm requires, usually time but also memory, grow as the size of the input increases, and unless stated otherwise it describes the worst case, giving an upper bound on the behaviour. Constants and lower order terms are discarded because they become insignificant as the input grows. An algorithm taking 3n squared plus 100n plus 5000 operations is written as O(n squared), because once n is large the squared term dominates completely and the difference between 3n squared and n squared is a fixed multiple that does not change the fundamental scaling behaviour. This matters because the purpose of Big O is to compare how algorithms behave as data grows, not to predict exact runtimes on a particular machine.",
+        ], "Big O notation describes how the resources an algorithm requires, usually time but also memory, grow as the size of the input increases, giving an asymptotic upper bound on that growth; unless another case is stated, it is usually taken to describe the worst case. Constants and lower order terms are discarded because they become insignificant as the input grows. An algorithm taking 3n squared plus 100n plus 5000 operations is written as O(n squared), because once n is large the squared term dominates completely and the difference between 3n squared and n squared is a fixed multiple that does not change the fundamental scaling behaviour. This matters because the purpose of Big O is to compare how algorithms behave as data grows, not to predict exact runtimes on a particular machine.",
            command="Explain"),
         EQ("Compare merge sort and quicksort in terms of time complexity and space complexity.", 5, [
             MP("Merge sort is O(n log n) in all cases including the worst", ["n log n", "all cases", "consistent", "worst case", "guaranteed"]),

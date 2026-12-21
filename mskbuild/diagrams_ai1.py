@@ -537,7 +537,7 @@ def _train_infer():
     # inference row
     body.append(line(30, 226, 730, 226, stroke=LINE, w=1, dash="3 5"))
     body.append(text(30, 250, "INFERENCE", 11.5, 800, anchor="start", fill=tv(GREEN)))
-    body.append(text(118, 250, "fast, cheap, every time someone uses it", 9.6, 600,
+    body.append(text(118, 250, "each prediction fast and cheap, but repeated every time", 9.6, 600,
                      anchor="start", fill=MUTED))
     body.append(tint(36, 268, 120, 46, BLUE, "new input", r=10, size=10.5, op=0.16))
     body.append(arrow(160, 291, 236, 291, tv(BLUE), 2.2))
@@ -552,8 +552,9 @@ def _train_infer():
             "arrow takes the error back to nudge the parameters, repeatedly. "
             "Training is slow and costly and done once or now and then. Inference: "
             "a new input goes into the trained model, whose parameters are fixed, "
-            "and a prediction such as spam, 97 percent, comes out. Inference is fast "
-            "and cheap and happens every time someone uses the model.")
+            "and a prediction such as spam, 97 percent, comes out. Each prediction is "
+            "fast and cheap, but inference happens every time someone uses the model, "
+            "so across millions of uses its total cost can grow large.")
     return figure("ai-ti", 760, 336, "".join(body), "Training compared with inference",
                   desc, "A model is learned once, then used millions of times.")
 

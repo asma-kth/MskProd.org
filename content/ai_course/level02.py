@@ -314,7 +314,7 @@ A **model** is a function with adjustable numbers inside it, called **parameters
 
 !diagram ai-train-infer
 
-Training is slow and expensive and happens once, or now and then. Inference is quick and cheap and happens every time someone uses the model. A large language model may take months to train and then answer millions of questions a day.
+Training happens once, or now and then, and for a large model it is slow and expensive. One prediction is usually far quicker and cheaper than training, but inference happens every time someone uses the model, so its total cost depends on scale. A large language model may take months to train; if it then answers millions of questions a day, the cost of serving all those answers can add up to more than the training cost. For a small model, such as a spam filter, both are cheap.
 """),
         Section("Supervised learning: learning from labelled examples", """
 In **supervised learning**, every training example has an input and the correct output, called the **label**. The model learns to map inputs to labels.
@@ -476,7 +476,7 @@ The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over 
            "Adjusting the parameters to fit the examples",
            "Collecting and labelling the training data",
            "Deleting a model after use"], 0,
-          "Training sets the parameters. Inference uses them, quickly, every time the model is asked something."),
+          "Training sets the parameters. Inference uses them every time the model is asked something: one answer is quick, but millions add up."),
         Q("Predicting the price of a house from its size and location is an example of:",
           ["regression", "classification", "clustering", "reinforcement learning"], 0,
           "The output is a number, a price, so it is regression."),

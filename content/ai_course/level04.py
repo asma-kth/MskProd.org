@@ -307,7 +307,7 @@ A classifier sorts inputs into categories. Picture each example as a point, with
 Different algorithms draw different kinds of boundary:
 
 | Algorithm | Boundary shape | Strength | Weakness |
-| **Logistic regression** | A straight line (a hyperplane) | Fast, gives probabilities, easy to explain | Cannot bend |
+| **Logistic regression**, basic form | A straight line (a hyperplane) in its feature space | Fast, gives probabilities, easy to explain | Cannot bend unless new features, such as squares, are added |
 | **k-nearest neighbours** | Any shape, following the data | No training at all | Slow to predict, needs scaled features |
 | **Decision tree** | Boxes with edges parallel to the axes | Readable as a list of rules | Overfits if grown deep |
 """),
@@ -333,7 +333,7 @@ Despite its name, **logistic regression** classifies. It computes a linear score
 !diagram ai-sigmoid
 
 - A large positive z gives a probability near 1, a large negative z gives one near 0, and z = 0 gives exactly 0.5.
-- The model predicts the class when the probability passes a **threshold**, usually 0.5. The boundary where z = 0 is a straight line.
+- The model predicts the class when the probability passes a **threshold**, usually 0.5. The boundary where z = 0 is a straight line in the space of the features it is given, or a flat hyperplane with more features. Give it extra features, such as x₁², and the boundary can curve when drawn against the original features.
 - It is trained with **log loss** (cross-entropy), which punishes confident wrong answers severely. Level 5 explains why.
 
 Look closely and you will see a weighted sum, a bias, and a squashing function. That is exactly an **artificial neuron**, which is Level 6.
@@ -378,7 +378,7 @@ Raising the threshold makes the model more cautious: precision usually rises and
 !tool confusion-matrix
 """),
         Section("Clustering with k-means", """
-With no labels at all, **k-means** finds k groups of similar points.
+Every classifier above learned from **labelled** examples: each training point came with its answer, such as fruit or vegetable, and the model learned to predict that answer. That is supervised learning. Clustering is unsupervised: the points have **no labels**, and **k-means** finds k groups of similar points on its own. The groups come back numbered, not named, so a person decides what each one means, if anything.
 
 1. Choose k, and place k **centroids** (cluster centres), for example at k random data points.
 2. **Assign** every point to its nearest centroid.

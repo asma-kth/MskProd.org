@@ -624,8 +624,8 @@ LESSONS = [
                  "it can write."),
             Pick("Which display switches a pixel off completely to show black?",
                  "OLED", "LCD",
-                 "OLED pixels make their own light. An LCD blocks a backlight that is always on, so its black still "
-                 "glows a little."),
+                 "OLED pixels make their own light and switch off one by one. A simple LCD blocks a backlight that "
+                 "stays on, and local dimming only dims whole zones, so its black still glows a little."),
             Pick("Where are files in cloud storage really kept?",
                  "On remote servers", "In the computer's RAM",
                  "Cloud storage looks local but the files sit on someone else's servers, reached over the internet."),

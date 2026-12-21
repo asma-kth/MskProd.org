@@ -2201,12 +2201,34 @@ print(rex.breed)       # Labrador
 ### The parts
 
 - `class Dog:` defines the blueprint. Class names use CapitalCase by convention.
-- `__init__` is the **constructor**. It runs automatically whenever a new object is created, and it sets up that object's starting data.
+- `__init__` is the **initialiser**, often called the constructor. It runs automatically as soon as a new object has been created, and it sets up that object's starting data.
 - `self` refers to **this particular object**. Every method takes it as its first parameter.
 - `self.name` is an **attribute**, a piece of data belonging to this object.
 - `bark` is a **method**, a function belonging to the class.
 
 !key Why self matters :: `rex` and `bella` share the same methods but have completely separate data. When `rex.bark()` runs, `self` is `rex`, so `self.name` is Rex. The same code produces different behaviour because the data is different.
+
+### Going further: who creates the object?
+
+`Dog("Rex", "Labrador")` happens in two steps. First a special method called `__new__` **creates** a new, empty object. Then `__init__` **initialises** it, giving it its starting data. You will almost never write `__new__` yourself, but you can watch the order:
+
+```python
+class Dog:
+    def __new__(cls, name, breed):
+        print("__new__ creates the object")
+        return super().__new__(cls)       # make the empty object
+
+    def __init__(self, name, breed):
+        print("__init__ sets up its data")
+        self.name = name
+        self.breed = breed
+
+
+rex = Dog("Rex", "Labrador")
+print(rex.name)
+```
+
+Many textbooks and exam questions still call `__init__` the constructor, so recognise both words.
 """),
         Section("Building a useful class", """
 ```python
@@ -2345,14 +2367,14 @@ This gives clean syntax with full control. The validation runs every time, but t
         ("Instance", "Another word for an object created from a class."),
         ("Attribute", "A piece of data belonging to an object."),
         ("Method", "A function defined inside a class that operates on an object."),
-        ("Constructor", "The __init__ method, which runs automatically when an object is created."),
+        ("Constructor", "The usual name for __init__, strictly the initialiser: it runs automatically once a new object has been created and sets its starting data."),
         ("self", "The parameter referring to the particular object a method is operating on."),
         ("Encapsulation", "Bundling data with the methods that act on it, and controlling access from outside."),
         ("Property", "A method that is accessed like an attribute, allowing validation on assignment."),
     ],
     grade="""
 + Explain the difference between a class and an object using a concrete example
-+ Write a constructor that sets up every attribute the object needs
++ Write an initialiser, `__init__`, that sets up every attribute the object needs
 + Put validation inside the class so the object cannot be put into an invalid state
 + Add `__str__` to every class so printing an object is useful
 + Explain encapsulation as the object controlling its own data, not just as hiding
@@ -2373,7 +2395,7 @@ This gives clean syntax with full control. The validation runs every time, but t
         Q("What does `__init__` do?",
           ["Runs automatically when a new object is created and sets up its data",
            "Deletes an object", "Prints the object", "Defines a new class"], 0,
-          "It is the constructor, and its job is to give the new object its starting attributes."),
+          "It is the initialiser, often called the constructor: once the new object exists, it gives it its starting attributes."),
         Q("What does `self` refer to?",
           ["The particular object the method is being called on",
            "The class itself", "The program", "The last object created"], 0,

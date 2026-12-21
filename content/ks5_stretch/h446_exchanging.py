@@ -402,8 +402,8 @@ LESSONS = [
                   explain="UDP skips the checking and resending, so it is faster. For live video, waiting for a lost "
                           "packet would only make things worse."),
             Blitz("In packet switching, packets from one message can take different routes.", kind="tf", answer=True,
-                  explain="Each packet is routed independently and reassembled at the destination using sequence "
-                          "numbers."),
+                  explain="Each packet is routed independently. With TCP, sequence numbers in the TCP header let the "
+                          "receiver put the data back in order."),
             Blitz("Order the TCP/IP layers from the top of the stack down.", kind="order",
                   options=["Application", "Transport", "Network", "Link"],
                   explain="Data passes down through application, transport, network and link at the sender, gaining a "
