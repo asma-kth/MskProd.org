@@ -31,23 +31,23 @@ function python(code, input) {
 const ITEMS = python(`
 import json, sys
 sys.path.insert(0, ".")
-from mskbuild.markcheck import shown, typed
+from mskbuild.markcheck import shown, typed, page_leads, page_stem, page_lead
 from content import papers, stretch_page
 out = []
 def add(id, q, stem, lead, model, marks, points, quote=False):
-    out.append({"id": id, "stem": shown(stem), "lead": shown(lead or ""), "model": typed(model), "marks": marks,
+    out.append({"id": id, "stem": page_stem(stem), "lead": page_lead(lead), "model": typed(model), "marks": marks,
                 "points": [p.any for p in points], "texts": [shown(p.text) for p in points], "quote": quote})
 for name in ("ks4_cs", "aqa_gcse", "edexcel_gcse", "ks3", "ks4_imedia", "ks5", "data_analytics", "python_course", "ai_course"):
     c = __import__("content." + name, fromlist=["COURSE"]).COURSE
     for u in c.units:
         for t in u.topics:
-            for i, q in enumerate(t.exam, 1):
+            for i, (q, lead) in enumerate(zip(t.exam, page_leads(t.exam)), 1):
                 if (q.kind or "text") == "text":
-                    add("%s/%s/q%d" % (c.slug, t.slug, i), q, q.stem, q.lead, q.model, q.marks, q.points, q.quote)
+                    add("%s/%s/q%d" % (c.slug, t.slug, i), q, q.stem, lead, q.model, q.marks, q.points, q.quote)
 for p in papers.ALL_PAPERS:
-    for i, q in enumerate(p.questions, 1):
+    for i, (q, lead) in enumerate(zip(p.questions, page_leads(p.questions)), 1):
         if (q.kind or "text") == "text":
-            add("paper/%s/%s" % (p.slug, q.label or i), q, q.stem, q.lead, q.model, q.marks, q.points, q.quote)
+            add("paper/%s/%s" % (p.slug, q.label or i), q, q.stem, lead, q.model, q.marks, q.points, q.quote)
 for r in stretch_page.records():
     st = r["stretch"]
     for kind, lst in (("short", st.short), ("long", st.long)):

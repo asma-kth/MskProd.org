@@ -105,17 +105,17 @@ R093_D = Paper(
         ], "Deciding the creative vision for the whole campaign, and approving the designs before they go to the client.",
               command="Identify", label="10(b)"),
         write("Use the client brief to answer the following question. Identify **one** purpose of the marketing campaign.", 1, [
-            ("To promote Nova, raise awareness of it or persuade people to visit or book", ["promote", "awareness", "advertise", "persuade", "visit", "book", "wonder", "market"]),
-        ], "To promote the new planetarium and persuade people to visit.", command="Identify", label="11(a)(i)", lead=NOVA_BRIEF),
+            ("To promote Nova, raise awareness of it or persuade people to visit or book", ["promote", "awareness", "advertise", "persuade", "visit", "book", "wonder"]),
+        ], "To promote the new planetarium and persuade people to visit.", quote=True, command="Identify", label="11(a)(i)", lead=NOVA_BRIEF),
         write("Identify **one** timescale for the marketing campaign.", 1, [
             ("Ready by March 2027, when schools can book, or Nova opening in March 2028", ["march 2027", "2027", "march 2028", "2028"]),
-        ], "The campaign must be ready by March 2027.", command="Identify", label="11(a)(ii)"),
+        ], "The campaign must be ready by March 2027.", quote=True, command="Identify", label="11(a)(ii)"),
         write("Identify **two** examples of content that must be included in the marketing campaign.", 2, [
             ("The full dome star shows", ["star show", "dome", "show"]),
             ("The hands on science galleries", ["gallery", "hands on", "science"]),
             ("The evening stargazing events", ["stargazing", "evening", "telescope"]),
             ("The café on the roof terrace or the gift shop", ["café", "cafe", "roof", "terrace", "gift shop", "shop"]),
-        ], "The full dome star shows and the evening stargazing events.", command="Identify", label="11(a)(iii)"),
+        ], "The full dome star shows and the evening stargazing events.", quote=True, command="Identify", label="11(a)(iii)"),
         write("After reading the brief, the agency sends the client a questionnaire. Explain **one** way the questionnaire could help inform planning.", 2, [
             ("It gathers details the brief leaves out, such as the budget, the target audience or the house style", ["detail", "requirement", "budget", "audience", "house style", "colours", "logo", "clarify", "missing"]),
             ("So the plans and products meet the client's needs, and time is not wasted on work the client rejects", ["meet the brief", "meets", "needs", "waste", "reject", "accurate", "plan", "correct"]),
@@ -333,16 +333,16 @@ R093_E = Paper(
               command="Explain", label="10(d)"),
         write("Use the script to answer the following questions. Identify **one** location.", 1, [
             ("A Victorian study in London, or a London street", ["study", "victorian", "london", "street", "room"]),
-        ], "A Victorian study in London.", command="Identify", label="11(a)(i)", lead=SCRIPT_E),
+        ], "A Victorian study in London.", quote=True, command="Identify", label="11(a)(i)", lead=SCRIPT_E),
         write("Identify **one** camera shot.", 1, [
             ("A wide shot, a close up or a tracking shot", ["wide shot", "close up", "tracking shot", "wide", "close", "tracking"]),
-        ], "A close up of Ada's handwriting.", command="Identify", label="11(a)(ii)"),
+        ], "A close up of Ada's handwriting.", quote=True, command="Identify", label="11(a)(ii)"),
         write("Identify **one** special effect.", 1, [
             ("The numbers lifting off the page, glowing and turning into moving gears", ["numbers", "glow", "lift", "gears", "float", "machine"]),
-        ], "The numbers lift off the page, glow and turn into the gears of a machine.", command="Identify", label="11(a)(iii)"),
+        ], "The numbers lift off the page, glow and turn into the gears of a machine.", quote=True, command="Identify", label="11(a)(iii)"),
         write("Identify **one** example of stage direction.", 1, [
             ("Ada dips her pen in the ink and writes quickly, or stands, walks to the window and looks down at the street", ["dips", "pen", "writes", "stands", "walks", "window", "looks", "sits"]),
-        ], "Ada stands, walks to the window and looks down at the gas lamps in the street below.", command="Identify", label="11(a)(iv)"),
+        ], "Ada stands, walks to the window and looks down at the gas lamps in the street below.", quote=True, command="Identify", label="11(a)(iv)"),
         write("Explain **one** reason why a risk assessment must be carried out before filming scene 1.", 2, [
             ("To identify hazards, such as the lit candles, a fire risk, or trailing cables in a dark room", ["hazard", "candle", "fire", "cable", "dark", "trip", "risk", "danger"]),
             ("So precautions can be put in place to keep the cast and crew safe, as the law requires", ["precaution", "safe", "safety", "injur", "law", "legal", "reduce", "prevent", "insurance"]),
@@ -532,16 +532,16 @@ R093_F = Paper(
               command="Identify", label="10(b)"),
         write("Use the client brief to answer the following question. Identify **one** purpose of the campaign.", 1, [
             ("To raise money or persuade people to donate to the new animal hospital", ["raise", "money", "donat", "fund", "persuade", "£20,000", "20,000", "hospital"]),
-        ], "To persuade people to donate towards the new animal hospital.", command="Identify", label="11(a)(i)", lead=WILDSIDE_BRIEF),
+        ], "To persuade people to donate towards the new animal hospital.", quote=True, command="Identify", label="11(a)(i)", lead=WILDSIDE_BRIEF),
         write("Identify **one** constraint on the campaign.", 1, [
             ("The budget of £3,000, or the deadlines: starting by 1 March 2027 and raising the money by the end of June 2027", ["3,000", "3000", "budget", "1 march", "march 2027", "june 2027", "deadline", "start by"]),
-        ], "The budget of £3,000.", command="Identify", label="11(a)(ii)"),
+        ], "The budget of £3,000.", quote=True, command="Identify", label="11(a)(ii)"),
         write("Identify **two** examples of content that must be included in the campaign.", 2, [
             ("The animals the charity rescues", ["animal", "hedgehog", "owl", "fox", "rescue"]),
             ("The volunteers who care for them", ["volunteer"]),
             ("What a donation achieves: £10 feeds a hedgehog for a week", ["£10", "10", "feeds", "a week", "what a donation", "achieves"]),
         ], "The animals the charity rescues, and what a donation achieves: £10 feeds a hedgehog for a week.",
-              command="Identify", label="11(a)(iii)"),
+              quote=True, command="Identify", label="11(a)(iii)"),
         write("Explain **one** way a focus group of local residents could help inform the planning of the campaign.", 2, [
             ("The group can say which ideas, images or messages would persuade them to donate, and why", ["opinion", "ideas", "images", "message", "persuade", "feedback", "views", "what they think"]),
             ("So the campaign is aimed at what the target audience actually responds to, and money is not wasted on ideas that would not work", ["target audience", "responds", "effective", "waste", "budget", "work", "aimed", "better"]),

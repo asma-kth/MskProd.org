@@ -622,12 +622,29 @@
   }
 
   /* ------------------------------------------------ written answers */
-  /* The question as the student reads it: its stem, and the shared context
-     printed above the first of its parts. */
+  /* An element's text with a space wherever one block ends and the next
+     begins, so the words of two list items or paragraphs never run together:
+     "board" and "explaining" stay two words. mskbuild/markcheck.py reads the
+     question the same way (page_stem and page_lead), so the build proves the
+     marking the page gives. */
+  var BLOCK_TAG = /^(P|DIV|LI|UL|OL|PRE|TABLE|THEAD|TBODY|TR|TD|TH|BR|H[1-6]|FIGURE|FIGCAPTION|BLOCKQUOTE|DL|DT|DD)$/;
+  function blockText(el) {
+    var out = "";
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3) out += n.nodeValue;
+      else if (n.nodeType === 1) {
+        var cls = typeof n.className === "string" ? n.className : "";
+        out += BLOCK_TAG.test(n.tagName) || /(^|\s)examq-/.test(cls) ? " " + blockText(n) + " " : blockText(n);
+      }
+    }
+    return out;
+  }
+  /* The question as the page prints it: its stem, after the context printed
+     above it (its own lead, or the latest one since its section began). */
   function promptOf(examq) {
-    var stem = examq.querySelector(".examq-head .stem"), text = stem ? stem.textContent : "";
+    var stem = examq.querySelector(".examq-head .stem"), text = stem ? blockText(stem) : "";
     for (var el = examq.previousElementSibling; el; el = el.previousElementSibling) {
-      if (el.classList.contains("xq-lead")) { text = el.textContent + " " + text; break; }
+      if (el.classList.contains("xq-lead")) { text = blockText(el) + " " + text; break; }
       if (el.classList.contains("xq-section")) break;
     }
     return text;

@@ -39,13 +39,15 @@ class PaperError(Exception):
     pass
 
 
-def _check_question(paper, n, q, problems):
+def _check_question(paper, n, q, problems, lead=""):
     where = "%s question %s" % (paper.slug, q.label or n + 1)
     kind = q.kind or "text"
     if q.marks < 1:
         problems.append("%s: no marks" % where)
     if kind == "text":
-        problems.extend(p for p in markcheck.problems(where, q.marks, q.points, q.model, q.stem, q.lead, q.quote)
+        # lead: the context the page prints above this part, which may be the
+        # scenario an earlier part of the same question introduced
+        problems.extend(p for p in markcheck.problems(where, q.marks, q.points, q.model, q.stem, lead, q.quote)
                         if not p.endswith(": no marks"))
     elif kind == "choice":
         if len(q.options) < 2 or len(set(q.options)) != len(q.options):
@@ -140,8 +142,8 @@ def validate(papers):
         labels = [q.label for q in paper.questions if q.label]
         if len(labels) != len(set(labels)):
             problems.append("%s: repeated question labels" % paper.slug)
-        for n, q in enumerate(paper.questions):
-            _check_question(paper, n, q, problems)
+        for n, (q, lead) in enumerate(zip(paper.questions, markcheck.page_leads(paper.questions))):
+            _check_question(paper, n, q, problems, lead)
             if q.kind == "choice":
                 for c in q.correct:
                     letters["ABCDEFGH"[c]] += 1

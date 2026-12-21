@@ -44,6 +44,44 @@ def typed(text):
     return s
 
 
+# A tag that starts or ends a block, or one of the spans the stem's blocks sit in.
+_BLOCK_TAG = re.compile(r'<(?:/?(?:p|div|li|ul|ol|pre|table|thead|tbody|tr|td|th|br|h[1-6]|figure|figcaption'
+                        r'|blockquote|dl|dt|dd)\b|span class="examq-)[^>]*>', re.I)
+
+
+def _page_text(fragment):
+    """Rendered HTML as the browser marker reads it (blockText in quiz.js): a
+    space where a block starts or ends, every other tag removed."""
+    return html.unescape(re.sub(r"<[^>]+>", "", _BLOCK_TAG.sub(" ", fragment)))
+
+
+def page_stem(stem):
+    """A question's stem as the page prints it: list items without their
+    dashes and code without its fences, read as the browser marker reads it."""
+    from mskbuild import render
+    return _page_text(render._stem_html(str(stem or "")))
+
+
+def page_lead(lead):
+    """The context printed above a question, as the browser marker reads it."""
+    return _page_text(markup.render(str(lead))) if lead else ""
+
+
+def page_leads(questions):
+    """The context the page prints above each question in a list: the
+    question's own lead, or else the latest lead since its section began. The
+    browser marker reads the same context (promptOf in quiz.js), so a later
+    part of a question is marked with the scenario its first part introduced."""
+    out, current = [], ""
+    for q in questions:
+        if getattr(q, "section", ""):
+            current = ""
+        if getattr(q, "lead", ""):
+            current = q.lead
+        out.append(current)
+    return out
+
+
 def weak(phrase):
     """A phrasing that is a single little word, found in almost any answer."""
     if marker.STRUCTURED.match(phrase):
@@ -70,8 +108,8 @@ def problems(where, marks, points, model, stem, lead="", quote=False):
         return out
     phrases = [p.any for p in points]
     texts = [shown(p.text) for p in points]
-    question = shown(stem)
-    prompt = (shown(lead) + " " + question).strip() if lead else question
+    question = page_stem(stem)
+    prompt = (page_lead(lead) + " " + question).strip() if lead else question
 
     def score(answer):
         return min(marks, sum(marker.hits(answer, phrases, prompt, texts, quote)))
@@ -97,8 +135,8 @@ def check_courses(courses):
     for c in courses:
         for u in c.units:
             for t in u.topics:
-                for i, q in enumerate(t.exam, 1):
+                for i, (q, lead) in enumerate(zip(t.exam, page_leads(t.exam)), 1):
                     if (q.kind or "text") == "text":
                         out += problems("%s %s exam question %d" % (c.slug, t.slug, i), q.marks, q.points, q.model,
-                                        q.stem, q.lead, q.quote)
+                                        q.stem, lead, q.quote)
     return out

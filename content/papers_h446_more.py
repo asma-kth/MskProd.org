@@ -1346,10 +1346,10 @@ H046_02_A = Paper(
                     PUSH_PY + '\n\ndef addItem(item):\n    stack[0] = item\n    print("Added")\n\n\naddItem(815)\n'],
              label="3(b)(iv)", filename="stack.py"),
         write("The function pop() returns the item at the top of the stack, or `-999` if the stack is empty. Describe the steps that will be taken in the function pop().", 4, [
-            ("Check whether the stack is empty: whether top is `-1`", ["empty", "top == -1", "-1"]),
+            ("Check whether the stack is empty: whether top is `-1`", ["all: check & empty", "all: test & empty", "all: check & -1", "all: test & -1", "if top", "whether top", "top == -1", "top = -1", "top equals"]),
             ("If it is empty, return `-999`", ["-999", "999"]),
-            ("Otherwise copy the item at stack[top] into a variable", ["stack[top]", "store", "item at the top", "copy", "read"]),
-            ("Take 1 off top, then return the item", ["subtract", "decrease", "minus", "decrement", "take 1", "top - 1", "return the item"]),
+            ("Otherwise copy the item at stack[top] into a variable", ["copy", "store", "read", "saves", "into a variable", "in a variable", "retrieve", "gets the item", "takes the item", "return stack[top]", "item at stack[top]", "value at stack[top]", "= stack[top]", "item at the top"]),
+            ("Take 1 off top, then return the item", ["subtract", "decrease", "minus", "decrement", "take 1", "1 off top", "one off top", "top = top - 1", "top -= 1", "to top - 1", "return the item"]),
         ], "pop() first checks whether the stack is empty, which is when top is `-1`, and if so returns `-999`. Otherwise it copies the item at stack[top] into a variable, takes 1 off top, and returns the item.",
               command="Describe", label="3(c)"),
 
