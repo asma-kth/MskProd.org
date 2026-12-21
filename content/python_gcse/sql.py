@@ -269,7 +269,7 @@ SQL questions are about precision: one wrong keyword costs the mark, and every c
     exam=[
         EQ("State what is meant by a primary key, and why every table needs one.", 2, [
             MP("A field that holds a value that is unique to each record", ["unique", "different for every record", "no two", "identif"]),
-            MP("So that each record can be identified or found without confusion", ["identif", "find", "distinguish", "no confusion", "link", "exactly one"]),
+            MP("So that each record can be identified or found without confusion", ["identif", "find", "distinguish", "no confusion", "link", "exactly one", "identified", "identify", "identifies"]),
         ], "A primary key is a field whose value is unique to each record in the table. Every table needs one so that each record can be identified exactly, because other fields such as a name could be repeated.",
            command="State"),
         EQ("A table called Book has the fields BookID, Title, Author and Pages. Write an SQL query that displays the title of every book that has more than 300 pages, with the book with the most pages first.", 3, [

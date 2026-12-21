@@ -198,7 +198,7 @@ EDX_1 = Paper(
             ("Legal: personal data such as addresses and camera footage must be handled under the Data Protection Act; flights must follow aviation rules",
              ["data protection", "personal data", "aviation", "regulation", "law", "licence", "airspace", "caa"]),
             ("Safety and liability: who is responsible if a drone crashes or injures someone", ["crash", "injur", "safety", "liab", "responsib", "accident", "fall"]),
-            ("Reaches a balanced conclusion", ["overall", "conclusion", "on balance", "however", "therefore"]),
+            ("Reaches a balanced conclusion", ["overall", "conclusion", "on balance", "however", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Drone delivery could cut emissions, because small battery drones use far less energy per parcel than delivery vans, and they keep vans off congested roads. But the drones and their batteries must be manufactured from mined materials, charged and eventually disposed of, and hundreds of drones overhead would add noise that disturbs people and wildlife. Ethically, delivery drivers could lose their jobs, and drones carrying cameras raise privacy concerns as they fly over homes and gardens. Legally, the retailer must handle customers' addresses and any camera footage under the Data Protection Act 2018, and flights must follow aviation regulations about where and how high drones may fly. It must also be clear who is liable if a drone crashes and injures someone. On balance drones may suit light parcels in rural areas, but only with strict rules on safety, noise and privacy.",
               command="Discuss", label="5(e)"),
     ],

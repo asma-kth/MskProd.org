@@ -94,7 +94,7 @@ LESSONS = [
                 MP("A firewall blocks traffic that breaks its rules", ["firewall"]),
                 MP("Encrypt the Wi-Fi and protect it with a strong password", ["encrypt", "encryption", "wpa", "strong password", "password"]),
                 MP("Free Wi-Fi does bring customers in", ["attract", "customers stay", "more customers", "benefit", "expect", "popular"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance", "should"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Free Wi-Fi would attract more customers, but sharing the till's network is risky. A customer's laptop could carry malware that spreads across the network to the till, and a skilled attacker could try to reach the till system or intercept card payment data. The wireless signal also reaches outside the café, so anyone nearby could try to connect. These risks can be reduced by putting customers on a separate guest network that cannot reach the till, protecting the network with a firewall, and encrypting the Wi-Fi with a strong password. Overall, the café should offer Wi-Fi, but only on a separate guest network.",
                command="Discuss",
                frame=["Free Wi-Fi would", "However, sharing the till's network means", "To reduce the risks, the café could", "Overall, the café should"]),
@@ -307,7 +307,7 @@ LESSONS = [
         short=[
             Written("Explain the difference between a virus and a worm.", 2, [
                 MP("A virus attaches to a file and spreads when the file is opened or shared", ["attaches", "file", "opened", "user", "needs someone", "shared", "host"]),
-                MP("A worm spreads by itself across a network, with no user action", ["by itself", "on its own", "itself", "no user", "without", "automatically", "self-replicating", "self replicating"]),
+                MP("A worm spreads by itself across a network, with no user action", ["by itself", "on its own", "itself", "no user", "automatically", "self-replicating", "self replicating"]),
             ], "A virus attaches itself to a file and only spreads when a user opens or shares that file. A worm spreads across a network by itself, with no user action needed.",
                command="Explain"),
             Written("Why is encryption useful even though encrypted data can still be intercepted?", 2, [
@@ -346,7 +346,7 @@ LESSONS = [
                 MP("Strong passwords and two factor authentication protect accounts", ["password", "passwords", "two factor", "2fa"]),
                 MP("Software updates close security holes", ["update", "updates", "patch", "patches"]),
                 MP("Encryption and user access levels limit what can be stolen", ["encrypt", "encryption", "access levels", "user access"]),
-                MP("A conclusion: several layers of defence are needed", ["layers", "layered", "combination", "overall", "in conclusion", "therefore", "several"]),
+                MP("A conclusion: several layers of defence are needed", ["layers", "layered", "combination", "overall", "in conclusion", "several", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "A firewall is important, because it checks traffic entering and leaving the network and blocks unauthorised connections from hackers. However, it is not enough on its own. It cannot stop staff being tricked by phishing into typing their passwords into a fake page, and it does not stop malware that arrives in an email attachment or on a USB stick, so anti-malware software is needed too. Strong passwords and two factor authentication protect accounts, software updates close the security holes malware uses, and encryption and user access levels limit what an attacker could steal. Backups are essential to recover from ransomware. Overall, the claim is wrong: a company needs a combination of layers of defence, of which the firewall is just one.",
                command="Evaluate",
                frame=["A firewall helps because", "However, it cannot stop", "The company would also need", "Overall,"]),

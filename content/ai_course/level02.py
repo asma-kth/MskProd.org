@@ -519,8 +519,8 @@ The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over 
     ],
     exam=[
         EQ("Apply Mitchell's definition of learning to a program that learns to recommend films.", 3,
-           [MP("Task: recommending films a person will like", ["recommend", "suggest", "films a person"]),
-            MP("Performance: e.g. percentage of recommendations watched or rated highly", ["percentage", "watched", "rated", "clicked", "accuracy", "how often"]),
+           [MP("Task: recommending films a person will like", ["recommend", "suggest", "films a person", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
+            MP("Performance: e.g. percentage of recommendations watched or rated highly", ["percentage", "watched", "rated", "clicked", "accuracy", "how often", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             MP("Experience: records of what people watched or rated", ["history", "watched", "ratings", "records", "past", "data"])],
            "The task T is recommending films that a person will enjoy. The performance measure P could be the percentage of recommended films that people go on to watch, or rate highly. The experience E is the record of what people have watched, finished, skipped and rated. The program learns if its recommendations are watched more often as that record grows.",
            command="Apply"),

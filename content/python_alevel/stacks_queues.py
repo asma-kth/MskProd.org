@@ -460,7 +460,7 @@ push first checks whether the pointer is at the last position, and returns False
            command="Write"),
         EQ("A circular queue is held in an array of size 5. The front pointer is 3 and the queue contains 3 items. State the position of the rear pointer, and the position at which the next item will be added. Explain how the remainder operator is used when a pointer is moved.", 4, [
             MP("The rear is at position 0", ["0", "zero", "position 0"]),
-            MP("The next item will be added at position 1", ["1", "position 1", "one"]),
+            MP("The next item will be added at position 1", ["1", "position 1"]),
             MP("The pointer is increased by 1 and the remainder after division by the size of the array is taken", ["divided by 5", "mod 5", "% 5", "remainder", "size of the array", "divide"]),
             MP("So when the pointer passes the last position it wraps round to 0", ["wraps", "back to 0", "start of the array", "back to the start", "round to"]),
         ], "The items are at positions 3, 4 and 0, so the rear pointer is at position 0, and the next item is added at position (0 + 1) MOD 5, which is 1. When a pointer is moved, 1 is added and the remainder after dividing by the size of the array is taken. Since the remainder can never be 5 or more, a pointer that passes the last position wraps round to position 0 at the start of the array.",

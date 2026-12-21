@@ -83,7 +83,7 @@ LESSONS = [
                 MP("An example of application software, such as a browser or a game", ["browser", "word processor", "game", "photo editor", "spreadsheet", "chrome"]),
                 MP("Applications are chosen and installed by the user", ["install", "installed", "choose", "optional"]),
                 MP("Applications run on top of the operating system", ["run on", "runs on", "on top of", "need the operating system", "needs the operating system", "underneath"]),
-                MP("Without system software the computer could not work", ["without it", "would not work", "could not work", "cannot work", "can't work", "wouldn't work"]),
+                MP("Without system software the computer could not work", ["would not work", "could not work", "cannot work", "can't work", "wouldn't work", "without system software", "without an operating system", "not work without"]),
             ], "System software runs the computer itself, and the computer needs it to work at all. The most important example is the operating system, such as Windows or Android. Without it the computer could not work. Application software lets the user do a task, such as a web browser, a word processor or a game. You choose to install applications to get a job done, and they run on top of the operating system.",
                command="Compare",
                frame=["System software", "An example is", "Application software", "The difference is"]),
@@ -166,7 +166,7 @@ LESSONS = [
         ],
         short=[
             Written("Explain why a file should be named year7-homework-networks.docx rather than doc1.docx.", 2, [
-                MP("The name says what the file is about", ["says what", "say what", "what it is", "describes", "what is in it", "what it contains", "subject", "topic", "about"]),
+                MP("The name says what the file is about", ["says what", "say what", "what it is", "describes", "what is in it", "what it contains", "subject", "topic"]),
                 MP("So you can find it quickly later", ["find", "search", "quickly", "later", "locate"]),
             ], "The name says what the file is about, the subject and the topic, so you can find it quickly later instead of opening every file to check.",
                command="Explain"),
@@ -316,7 +316,7 @@ LESSONS = [
             Written("A student uses their dog's name as the password for every account. Explain the risks, and what they should do instead.", 4, [
                 MP("A dog's name is easy to guess, for example from social media", ["guess", "guessed", "social media", "easy to find", "people know"]),
                 MP("If one account is hacked, all the others are open too", ["other accounts", "all the others", "all of them", "one is hacked", "one leaks", "one site", "everything"]),
-                MP("Use a long password, such as three random words", ["three", "3", "random words", "long", "unrelated", "phrase"]),
+                MP("Use a long password, such as three random words", ["3", "random words", "long", "unrelated", "phrase"]),
                 MP("Use a different password for each account", ["different", "unique", "each account", "separate"]),
                 MP("Never share the password", ["never share", "keep it secret", "don't share", "do not share"]),
             ], "A dog's name is easy to guess, especially if the dog appears on social media. Because the same password is used everywhere, if one account is hacked all the other accounts are open too. Instead the student should use a long password made of three random words, and a different password for each account.",

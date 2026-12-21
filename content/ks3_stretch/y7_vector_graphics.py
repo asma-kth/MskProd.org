@@ -58,7 +58,7 @@ LESSONS = [
                command="Give"),
             Written("Why are photographs stored as bitmaps rather than vectors?", 2, [
                 MP("A photo's colour changes constantly, with lots of irregular detail", ["detail", "irregular", "changes", "constantly", "every pixel", "complex"]),
-                MP("It would need far too many shapes to describe", ["too many shapes", "too many", "cannot", "can't", "impossible", "huge"]),
+                MP("It would need far too many shapes to describe", ["too many shapes", "too many", "impossible", "huge"]),
             ], "A photograph has colour that changes constantly across it, with lots of irregular detail. Describing that with shapes would need far too many shapes, so a grid of pixels works better.",
                command="Explain"),
             Written("Name two bitmap file types and two vector file types.", 2, [

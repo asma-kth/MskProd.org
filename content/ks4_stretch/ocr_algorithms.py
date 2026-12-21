@@ -385,7 +385,7 @@ LESSONS = [
                 MP("23 is larger, so discard the lower half", ["lower half", "discard the lower", "bottom half", "left half"]),
                 MP("The next middle item is 42: 23 is smaller, so discard the upper half",
                    ["upper half", "top half", "right half", "discard the upper"]),
-                MP("Found on the third comparison", ["found", "third", "three"]),
+                MP("Found on the third comparison", ["found", "third"]),
             ], "Check the middle item, 16. 23 is larger, so discard the lower half, leaving 23, 42 and 50. The middle of those is 42. 23 is smaller, so discard the upper half, leaving 23. The middle item is now 23, so it is found, on the third comparison.",
                command="Show",
                frame=["The middle item is", "23 is larger, so", "The new middle item is", "So 23 is found"]),

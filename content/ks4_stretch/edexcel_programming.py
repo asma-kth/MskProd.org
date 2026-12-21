@@ -244,8 +244,7 @@ LESSONS = [
             Written("Explain how lists, string methods and files would be used in a program that stores a class's quiz results so they are still there next lesson.", 6, [
                 MP("A list holds many results under one name", ["one name", "many values", "index", "several values"]),
                 MP("append adds each new result", ["append"]),
-                MP("A loop works through the list, such as to total the scores", ["for", "loop", "total", "average",
-                                                                                  "sum"]),
+                MP("A loop works through the list, such as to total the scores", ["loop", "total", "average", "sum"]),
                 MP("A file makes the results persist between runs", ["persist", "saved", "save", "between runs",
                                                                      "permanent"]),
                 MP("Append mode keeps earlier results, while write mode wipes them", ["append mode", "mode a", "wipe",

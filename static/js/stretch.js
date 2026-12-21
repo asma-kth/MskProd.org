@@ -1182,7 +1182,8 @@
       area.readOnly = true;
       tools.remove();
       if (frame) frame.hidden = true;
-      var hits = window.MskMarker ? window.MskMarker.hits(skipped ? "" : area.value, w.p.map(function (p) { return p.a; })) :
+      var hits = window.MskMarker ? window.MskMarker.hits(skipped ? "" : area.value, w.p.map(function (p) { return p.a; }),
+        { prompt: stripTags(w.q), texts: w.p.map(function (p) { return stripTags(p.t); }) }) :
         w.p.map(function () { return false; });
       var got = Math.min(w.m, hits.filter(Boolean).length);
       var rec = G.written[kind][i] = { got: got, max: w.m, auto: got };
@@ -1224,6 +1225,11 @@
       gainEl.classList.toggle("is-zero", !rec.got);
       recount();
     });
+    if (kind === "long" || w.m >= 4) {
+      box.appendChild(el("p", { class: "st-provisional", text: "Provisional mark: the marker finds the points in the mark scheme, " +
+        "but it cannot judge how well an extended answer is argued. Compare yours with the mark scheme and the model answer, " +
+        "then set your own mark or ask your teacher to review it." }));
+    }
     box.appendChild(el("label", { class: "st-self" }, [el("span", { text: "Said it another way? Change your mark:" }), sel]));
     var last = i === n - 1;
     var go = el("button", { class: "st-go", type: "button", html: (last ? (kind === "short" ? "On to Round 3" : "See my results") : "Next question") + " " + ico("i-arrow-right") });

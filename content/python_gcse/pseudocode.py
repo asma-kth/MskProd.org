@@ -424,7 +424,7 @@ print(total)
 ```"""),
         EQ("A student writes age = input(\"Age: \") followed by if age >= 18:. Explain why this raises an error and show how to correct it.", 4, [
             MP("input always returns a string", ["string", "text", "str"]),
-            MP("A string cannot be compared with an integer using >=", ["compare", "comparing", "typeerror", "type error", "cannot"]),
+            MP("A string cannot be compared with an integer using >=", ["compare", "comparing", "typeerror", "type error"]),
             MP("The value must be cast to an integer", ["int(", "int", "cast", "convert", "integer"]),
             MP("Corrected code is age = int(input(\"Age: \"))", ["int input", "age int input", "int(input"]),
         ], r"""The input function always returns a string, even when the user types digits. Python cannot compare a string with the integer 18 using >=, so it raises a TypeError. The string has to be converted to an integer first, by casting it.

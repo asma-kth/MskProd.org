@@ -416,7 +416,7 @@ These problems are about choosing and justifying an approach, so the top marks a
         EQ("Explain what is meant by a greedy algorithm.", 3, [
             MP("It builds the solution one step at a time", ["step", "one at a time", "stage", "builds"]),
             MP("At each step it takes the choice that looks best at that moment", ["best", "locally", "immediate", "right now", "current"]),
-            MP("It never goes back to change a choice it has made", ["never", "back", "reconsider", "undo", "backtrack", "change"]),
+            MP("It never goes back to change a choice it has made", ["back", "reconsider", "undo", "backtrack", "change"]),
         ], "A greedy algorithm builds a solution one step at a time. At each step it makes the choice that looks best at that moment, without looking ahead, and it never goes back to change a choice it has already made. It is usually quick and simple, but it only gives the best answer when the problem is one where the locally best choice is safe.",
            command="Explain"),
         EQ("A country has coins worth 1p, 3p and 4p. A greedy algorithm gives change by always using the largest coin that fits. Show, with a worked example, that this does not always give the fewest coins.", 3, [
@@ -427,9 +427,9 @@ These problems are about choosing and justifying an approach, so the top marks a
            command="Show"),
         EQ("The table shows the fewest coins needed to make each amount from 0p to 5p using coins of 1p, 3p and 4p. Calculate the values for 6p and 7p, showing your working.", 4, [
             MP("Uses the rule best[a] = 1 + the smallest best[a - coin] over the coins", ["1 +", "smallest", "minimum", "min", "previous", "a - coin"]),
-            MP("For 6p considers best[5] + 1, best[3] + 1 and best[2] + 1", ["best[5]", "best[3]", "best[2]", "3, 1 and 2", "5p, 3p and 2p"]),
-            MP("States the value for 6p is 2", ["2"]),
-            MP("States the value for 7p is 2 (best[4] + 1 or best[3] + 1)", ["2", "best[4]", "best[3]", "3 + 4", "4 + 3"]),
+            MP("For 6p considers best[5] + 1, best[3] + 1 and best[2] + 1", ["best[5]", "best[3]", "best[2]", "3, 1 and 2", "5p, 3p and 2p", "seq: 5p & 3p & 2p"]),
+            MP("States the value for 6p is 2", ["6p needs 2", "6p is 2", "6p = 2", "best[6] = 2", "2 coins for 6p"]),
+            MP("States the value for 7p is 2 (best[4] + 1 or best[3] + 1)", ["7p needs 2", "7p is 2", "7p = 2", "best[7] = 2", "2 coins for 7p", "3 + 4", "4 + 3", "3p + 4p", "4p + 3p", "best[4]"]),
         ], "Each value is 1 plus the smallest value found by taking one coin away. For 6p, taking away a 1p coin leaves 5p, which needs 2 coins, so that gives 3. Taking away a 3p coin leaves 3p, which needs 1 coin, so that gives 2. Taking away a 4p coin leaves 2p, which needs 2 coins, so that gives 3. The smallest is 2, so 6p needs 2 coins. For 7p, taking away 1p leaves 6p, which needs 2, giving 3. Taking away 3p leaves 4p, which needs 1, giving 2. Taking away 4p leaves 3p, which needs 1, giving 2. The smallest is 2, so 7p needs 2 coins (3 + 4).",
            command="Calculate",
            figure="""```text
@@ -449,7 +449,7 @@ fewest coins:  0  1  2  1  1  2  ?  ?
             MP("A greedy method that takes items with the best value per kilogram first is fast, but may not give the best answer", ["greedy", "value per", "ratio", "not the best", "not optimal", "may not"]),
             MP("Dynamic programming builds a table of the best value for each weight limit using the first i items", ["dynamic programming", "table", "each weight", "first i", "sub-problems", "subproblems"]),
             MP("It finds the best answer in O(n x W), which is quick when the weight limit is a modest number", ["n x w", "n * w", "o(n", "quick", "efficient", "polynomial"]),
-            MP("A reasoned conclusion: dynamic programming, since it is exact and fast enough, using more memory", ["conclusion", "best choice", "dynamic programming is", "therefore", "overall", "i would", "memory"]),
+            MP("A reasoned conclusion: dynamic programming, since it is exact and fast enough, using more memory", ["conclusion", "best choice", "dynamic programming is", "overall", "i would", "memory", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Brute force would check every combination of items. With 40 items there are 2^40, over a trillion combinations, and the number doubles with each extra item, so it is not feasible. A greedy method, taking the items with the best value for their weight first, is very quick, but it can fill the lorry badly and so may not give the highest value. Dynamic programming builds a table holding the best value for each possible weight limit using the first i items, and reads the answer from the last cell. It is guaranteed to give the best answer and takes O(n x W) steps, which is fast when the weight limit is a modest number, at the cost of the memory for the table. The programmer should therefore use dynamic programming.",
            command="Discuss"),
     ],

@@ -49,7 +49,7 @@ LESSONS = [
         ],
         short=[
             Written("Explain why HTML and CSS are kept separate.", 2, [
-                MP("HTML is the structure and content, CSS is the appearance", ["structure", "content", "appearance", "style", "looks", "what it is"]),
+                MP("HTML is the structure and content, CSS is the appearance", ["structure", "content", "appearance", "style", "looks"]),
                 MP("One CSS file can restyle every page, so the look is easy to change", ["one file", "one css file", "every page", "whole site", "all pages", "restyle", "change the look", "change the design", "once"]),
             ], "HTML describes the structure and content of a page, while CSS controls its appearance. Keeping them separate means one CSS file can restyle every page of a site, so the whole look can be changed in one place.",
                command="Explain"),
@@ -75,7 +75,7 @@ LESSONS = [
                 MP("Screen reader users move around by heading, so add h1 and h2 in order", ["h1", "h2", "navigate", "jump", "in order", "structure"]),
                 MP("Images need alt text so people who cannot see them get the information", ["screen reader", "describe", "description", "blind", "visually impaired", "fails to load", "cannot see"]),
                 MP("Links should describe where they go", ["destination", "where it goes", "meaningful", "descriptive", "says where", "where they go", "describe where"]),
-                MP("The page should be accessible to everyone, including disabled people", ["accessible", "accessibility", "everyone", "disabilities", "disabled"]),
+                MP("The page should be accessible to everyone, including disabled people", ["accessible", "accessibility", "everyone", "disabilities", "disabled", "not accessible", "inaccessible", "cannot be used by"]),
             ], "The page is not accessible to everyone. Screen reader users move around a page by jumping from heading to heading, so the content needs a clear structure with an h1 and then h2 headings in order. Without alt text, a blind user gets no description of the images, so every image that carries meaning needs alt text. Links that say click here make no sense when a screen reader reads out a list of links, so each link should be descriptive and say where it goes, such as Read the trip letter.",
                command="Explain",
                frame=["Without headings,", "The images need", "Links that say click here", "Making these changes means"]),
@@ -348,7 +348,7 @@ LESSONS = [
                 MP("It must work on phones and other devices", ["phone", "mobile", "devices", "screen sizes"]),
                 MP("Large images can make it slow to load", ["slow", "speed", "large images", "loading"]),
                 MP("The content must be accurate and useful", ["content", "information", "accurate", "useful"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Looks do matter: an attractive, professional design makes a good first impression and helps people trust the site. However, a site that only looks good can fail its users. It must be accessible to everyone, including disabled people using screen readers, and easy to navigate so visitors can find things in a few clicks. Stylish choices such as pale grey text can make it hard to read because of low contrast, and huge images can make it slow to load, especially on a phone, where the layout must also still work. Above all, the content must be accurate and useful. Overall, the designer is wrong: looking good is one part of a good website, but a site must work for everyone first.",
                command="Evaluate",
                frame=["Looks matter because", "However, a website also needs to", "Some stylish choices can", "Overall,"]),

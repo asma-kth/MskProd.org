@@ -533,14 +533,14 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
            command="Describe"),
         EQ("A computer has the IP address 192.168.5.130 and the subnet mask 255.255.255.192. Calculate the network address, and the number of usable host addresses on this subnet. Show your working.", 4, [
             MP("Writes the last byte in binary: 130 = 10000010 and 192 = 11000000", ["10000010", "11000000"]),
-            MP("ANDs the address with the mask to give 10000000, which is 128, so the network address is 192.168.5.128", ["128", "192.168.5.128", "and"]),
+            MP("ANDs the address with the mask to give 10000000, which is 128, so the network address is 192.168.5.128", ["128", "192.168.5.128"]),
             MP("The mask has 6 zeros, so there are 6 host bits", ["6 host bits", "six", "6 zeros", "6 bits", "26"]),
             MP("2^6 = 64 addresses, less the network and broadcast addresses gives 62 usable hosts", ["62", "64"]),
         ], "In binary the last byte of the address is 130 = 10000010 and of the mask is 192 = 11000000. ANDing them gives 10000000, which is 128, so the network address is 192.168.5.128. The mask has 26 ones, which leaves 6 bits for the host part. That gives 2^6 = 64 addresses, and since the first (the network address) and the last (the broadcast address) cannot be used by devices there are 62 usable host addresses.",
            command="Calculate"),
         EQ("Explain how the Transmission Control Protocol (TCP) makes sure that data is delivered reliably.", 4, [
             MP("Each packet is given a sequence number so the receiver can put them in order and spot missing ones", ["sequence number", "order", "numbered"]),
-            MP("The receiver sends an acknowledgement for the packets that arrive", ["acknowledg", "ack", "confirmation"]),
+            MP("The receiver sends an acknowledgement for the packets that arrive", ["acknowledgement", "acknowledgment", "acknowledges", "acknowledge", "ack", "confirmation"]),
             MP("If the sender does not receive an acknowledgement before a timeout, it resends the packet", ["timeout", "resend", "retransmit", "sent again"]),
             MP("A checksum is used to detect damaged packets, which are discarded and so resent", ["checksum", "damaged", "corrupt", "error check"]),
         ], "TCP gives each packet a sequence number, so that the receiver can put them in the right order and tell if any are missing. The receiver sends an acknowledgement for the packets that arrive. If the sender does not receive an acknowledgement before a timeout, it assumes the packet was lost and sends it again. A checksum is used to detect packets that were damaged on the way, which are discarded and so are sent again.",

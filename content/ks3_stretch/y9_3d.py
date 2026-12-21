@@ -88,7 +88,7 @@ LESSONS = [
                 MP("Distant characters can use simpler models", ["far away", "distance", "level of detail", "distant"]),
                 MP("Faster hardware, such as graphics cards, helps", ["graphics card", "hardware", "gpu", "faster computers"]),
                 MP("A film has hours per frame, so the comparison is limited by time", ["time", "hours", "render farm"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "The studio could raise the polygon count to add detail, but a game must draw about 60 frames every second in real time, so too many polygons would make it lag. A better approach is to use detailed textures, which fake detail cheaply, along with realistic materials and lighting. Characters far away from the camera could use simpler models, saving power for the ones close up, and newer graphics cards can handle more detail each year. However, a film can spend hours on each frame using a render farm, so the limit is time, not talent. Overall, the studio can get close to film quality with clever texturing and lighting, but it cannot match a film exactly while the game still runs smoothly.",
                command="Evaluate",
                frame=["Raising the polygon count", "A better approach would be", "However, a film can", "Overall,"]),
@@ -175,7 +175,7 @@ LESSONS = [
         ],
         short=[
             Written("Explain why textures are so useful in games.", 2, [
-                MP("They add visual detail, such as bricks or wood, without extra polygons", ["without", "no extra", "detail", "fewer polygons", "geometry"]),
+                MP("They add visual detail, such as bricks or wood, without extra polygons", ["no extra", "detail", "fewer polygons", "geometry"]),
                 MP("So the game can still run quickly", ["fast", "faster", "performance", "quick", "quickly", "frame rate", "cheap", "efficient"]),
             ], "Textures add visual detail, such as brickwork or wood grain, without adding any extra polygons. That keeps the scene cheap to draw, so the game still runs quickly.",
                command="Explain"),
@@ -211,7 +211,7 @@ LESSONS = [
                 MP("A texture adds an image of wood grain", ["grain", "image", "photo", "picture"]),
                 MP("UV mapping unwraps the table flat so the image lines up", ["unwrap", "unwrapped", "unwrapping", "flat", "lines up", "line up", "fits"]),
                 MP("The grain should follow the planks without stretching", ["stretch", "stretching", "stretched", "direction", "seams", "follow"]),
-                MP("All of this adds detail without extra polygons", ["without", "polygons", "geometry", "efficient"]),
+                MP("All of this adds detail without extra polygons", ["polygons", "geometry", "efficient"]),
                 MP("Lighting reveals the surface, with soft highlights", ["lighting", "highlights", "reflections"]),
                 MP("The mesh itself can stay simple: box shapes for the top and legs", ["mesh", "box", "cube", "legs", "simple shape"]),
             ], "The table's mesh can stay simple, just box shapes for the top and legs. The material gives it a brown colour and a fairly rough, non-metallic surface, so it reflects only soft highlights rather than shining like plastic. A texture then wraps an image of real wood grain onto it, adding detail without any extra polygons. For that image to look right, UV mapping unwraps the table's surface flat so the picture lines up, with the grain following the direction of the planks instead of stretching round the corners. Finally, lighting reveals the surface, picking out the grain and the soft highlights.",

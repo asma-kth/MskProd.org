@@ -480,7 +480,7 @@ print(c)
             MP("The second call returns ['apple', 'bread']", ["['apple', 'bread']", "apple", "both"]),
             MP("The default list is created only once, when the subprogram is defined", ["once", "defined", "when the function is defined", "created when"]),
             MP("So every call that uses the default shares the same list, which keeps the earlier item", ["same list", "shared", "shares", "keeps"]),
-            MP("Rewrite with a default of None", ["none", "basket=None", "= None"]),
+            MP("Rewrite with a default of None", ["basket=None", "= None"]),
             MP("and create a new empty list inside the subprogram if the parameter is None", ["new list", "basket = []", "if basket is none", "inside", "empty list"]),
         ], r"""```python
 def add(item, basket=None):

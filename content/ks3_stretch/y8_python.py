@@ -196,10 +196,10 @@ LESSONS = [
         long=[
             Written("Explain what this program does, step by step, and state exactly what it prints.", 4, [
                 MP("It sets up a list of temperatures and an empty list", ["empty list", "empty", "two lists", "new list"]),
-                MP("It loops through every temperature", ["loop", "each temperature", "every temperature", "goes through", "for each", "each item"]),
+                MP("It loops through every temperature", ["loop", "each temperature", "every temperature", "goes through", "each item", "for temp in"]),
                 MP("Temperatures over 15 are appended to the new list", ["over 15", "above 15", "greater than 15", "more than 15", "> 15", "append", "bigger than 15"]),
                 MP("It prints the list [18, 21, 16]", ["18 21 16"]),
-                MP("and 3, the number of hot days", ["3", "three"]),
+                MP("and 3, the number of hot days", ["3"]),
             ], "The program sets up a list of five temperatures and an empty list called hot. It loops through every temperature, and if one is greater than 15 it appends it to hot. Finally it prints the hot list, [18, 21, 16], followed by its length, 3.",
                command="Explain",
                code="temps = [14, 18, 11, 21, 16]\nhot = []\nfor t in temps:\n    if t > 15:\n        hot.append(t)\nprint(hot, len(hot))",
@@ -207,7 +207,7 @@ LESSONS = [
             Written("A teacher keeps her class's test scores in a list. Explain how a program could use the list to give her useful information, with examples of code.", 6, [
                 MP("The average: sum(scores) / len(scores)", ["average", "mean", "sum"]),
                 MP("The highest and lowest scores, with max and min", ["max", "min", "highest", "lowest", "top score", "best", "worst"]),
-                MP("How many passed, using a loop and an if", ["count", "how many", "passed", "loop", "if"]),
+                MP("How many passed, using a loop and an if", ["count", "how many", "passed", "loop"]),
                 MP("The scores in order, with sorted", ["sorted", "sort", "order"]),
                 MP("New scores added with append", ["append", "add new", "new score"]),
                 MP("Searching for a particular score", ["search", "find", "in the list", "index"]),

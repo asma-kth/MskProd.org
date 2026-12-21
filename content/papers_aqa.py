@@ -152,6 +152,7 @@ AQA_1 = Paper(
              label="03.1"),
         write("Explain **one** reason why a programmer might use a named constant, such as VAT_RATE, instead of writing the value 0.2 each time it is needed.", 2, [
             ("If the value changes it only needs to be updated in one place", ["one place", "only once", "changed once", "update", "only change", "single place"]),
+            ("Explains it: the programmer does not have to find every 0.2, so none is missed", ["finding every 0.2", "every 0.2", "missing one", "every occurrence", "miss one"]),
             ("The name makes the program easier to read and understand, and the value cannot be changed by mistake while the program runs",
              ["easier to read", "readab", "understand", "meaningful", "cannot be changed", "accidental", "by mistake"]),
         ], "If the VAT rate changes, the programmer only has to update the constant in one place, rather than finding every 0.2 in the program and risking missing one.",
@@ -620,7 +621,7 @@ AQA_2 = Paper(
             ("Benefits: they help disabled, blind or elderly people, and are convenient", ["disab", "elderly", "older", "blind", "accessib", "convenien", "independen"]),
             ("Environmental: always-on devices and the data centres behind them use energy", ["energy", "electricity", "data centre", "always on", "power", "carbon"]),
             ("Manufacturing uses mined materials, and replaced devices become e-waste", ["e-waste", "waste", "landfill", "recycl", "materials", "manufactur", "mining", "rare"]),
-            ("Reaches a balanced conclusion", ["overall", "conclusion", "on balance", "however", "therefore"]),
+            ("Reaches a balanced conclusion", ["overall", "conclusion", "on balance", "however", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Smart speakers are always listening for their wake word, which raises obvious privacy concerns: recordings of private conversations can be stored on the company's servers, and the data gathered about a household can be used to target advertising. Legally, the company must follow the Data Protection Act 2018, processing personal data lawfully, keeping it secure, not keeping it for longer than needed and letting users see what is held about them. Poorly secured devices could also be hacked to listen in or to reach the rest of the home network, which is an offence under the Computer Misuse Act 1990. On the other hand, voice control is a real benefit for people who are blind, disabled or elderly, helping them live independently. Environmentally, the devices are always on, and every request is processed in energy-hungry data centres; making them uses mined materials, and old devices add to e-waste. On balance smart speakers are useful, especially for accessibility, but users should review privacy settings and companies must handle the data responsibly.",
               command="Discuss", label="09"),
     ],

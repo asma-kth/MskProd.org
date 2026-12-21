@@ -1,18 +1,9 @@
-// Checks every stretch task's marking without a browser, Key Stage 3 and Key Stage 4.
-//
-// Written answers are marked in the browser by the keyword marker in
-// static/js/quiz.js, and checked at build time by its Python twin in
-// mskbuild/stretchcheck.py. This proves the two agree, and that the browser
-// marker does what the build promised:
-//   1. both markers give the same mark points for thousands of answers: every
-//      model answer, every question, every accepted phrasing alone and with
-//      common endings, and mixtures of phrasings from other questions;
-//   2. in the browser, every model answer earns full marks, copying the
-//      question earns nothing on a short answer and at most one mark on a
-//      long one, and "I don't know" earns nothing;
-//   3. every typed game answer is accepted as written, in capitals and with
+// Checks every stretch task's typed answers and Code Word marking without a
+// browser, Key Stage 3 and Key Stage 4. Written answers are checked with every
+// other written answer on the site by tools/check_marking.mjs.
+//   1. every typed game answer is accepted as written, in capitals and with
 //      stray spaces, and a wrong answer is not;
-//   4. Code Word marks the letters of a guess the same way in the browser and
+//   2. Code Word marks the letters of a guess the same way in the browser and
 //      in the build, for every code word against thousands of guesses, and the
 //      marks obey the rules: a letter in place is always marked in place, and
 //      no letter is marked more times than the word has it.
@@ -46,41 +37,20 @@ out = []
 for r in stretch_page.records():
     st = r["stretch"]
     out.append({"key": r["key"],
-                "written": [{"kind": kind, "n": i + 1, "q": w.q, "model": w.model, "marks": w.marks,
-                             "points": [p.any for p in w.points]}
-                            for kind, items in (("short", st.short), ("long", st.long)) for i, w in enumerate(items)],
                 "typed": [{"q": b.q, "accept": b.accept} for b in st.blitz if b.kind == "type"],
                 "words": [w.word for w in st.words]})
 print(json.dumps(out))
 `);
 
-const marker = load("static/js/quiz.js").MskMarker;
 const stretch = load("static/js/stretch.js").MskStretch;
 const typedRight = stretch && stretch.typedRight, wordMarks = stretch && stretch.wordMarks;
-if (!marker || !typedRight || !wordMarks) { console.error("quiz.js or stretch.js did not expose its checker"); process.exit(1); }
+if (!typedRight || !wordMarks) { console.error("stretch.js did not expose its checker"); process.exit(1); }
 
 const problems = [];
-const cases = [];
-const allPhrases = LESSONS.flatMap((l) => l.written.flatMap((w) => w.points.flat()));
 let seed = 7;
 const rand = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
 
 for (const l of LESSONS) {
-  for (const w of l.written) {
-    const where = `${l.key} ${w.kind} answer ${w.n}`;
-    const texts = [w.model, w.q, "I don't know", "", "yes"];
-    for (const p of w.points) for (const ph of p) texts.push(ph, ph + "s", ph + "ed", ph + "ing", "It is " + ph.toUpperCase() + ".");
-    for (let k = 0; k < 12; k++) {
-      texts.push([0, 1, 2].map(() => allPhrases[rand(allPhrases.length)]).join(" and "));
-    }
-    for (const text of texts) cases.push({ where, text, points: w.points, js: marker.hits(text, w.points) });
-
-    const score = (t) => Math.min(w.marks, marker.hits(t, w.points).filter(Boolean).length);
-    if (score(w.model) < w.marks) problems.push(`${where}: in the browser the model answer earns ${score(w.model)} of ${w.marks}`);
-    const echo = score(w.q);
-    if (echo > (w.kind === "long" ? 1 : 0)) problems.push(`${where}: in the browser copying the question earns ${echo}`);
-    if (score("I don't know")) problems.push(`${where}: in the browser "I don't know" earns a mark`);
-  }
   for (const t of l.typed) {
     for (const a of t.accept) {
       for (const v of [a, a.toUpperCase(), "  " + a + " ", a + "."]) {
@@ -90,23 +60,6 @@ for (const l of LESSONS) {
     if (typedRight("zzz", t.accept) || typedRight("", t.accept)) problems.push(`${l.key}: a wrong typed answer is accepted for: ${t.q}`);
   }
 }
-
-const py = python(`
-import json, sys
-sys.path.insert(0, ".")
-from mskbuild.models import MP
-from mskbuild.stretchcheck import hits
-cases = json.load(sys.stdin)
-print(json.dumps([hits(c["text"], [MP("", p) for p in c["points"]]) for c in cases]))
-`, JSON.stringify(cases.map((c) => ({ text: c.text, points: c.points }))));
-
-let disagree = 0;
-cases.forEach((c, i) => {
-  if (JSON.stringify(c.js) !== JSON.stringify(py[i])) {
-    disagree += 1;
-    if (disagree <= 20) problems.push(`${c.where}: markers disagree on ${JSON.stringify(c.text)}: browser ${JSON.stringify(c.js)}, build ${JSON.stringify(py[i])}`);
-  }
-});
 
 // Code Word: every code word, against itself, every other code word of its
 // length, rearrangements of itself, repeated letters and random letters.
@@ -148,12 +101,10 @@ wordCases.forEach((c, i) => {
   if (JSON.stringify(c.js) !== JSON.stringify(pyWords[i])) problems.push(`Code Word ${c.w}, guess ${c.g}: browser ${JSON.stringify(c.js)}, build ${JSON.stringify(pyWords[i])}`);
 });
 
-const nWritten = LESSONS.reduce((n, l) => n + l.written.length, 0);
 const nTyped = LESSONS.reduce((n, l) => n + l.typed.length, 0);
 if (problems.length) {
-  console.error("Stretch task marking FAILED:\n  " + problems.join("\n  ") + (disagree > 20 ? `\n  ...and ${disagree - 20} more disagreements` : ""));
+  console.error("Stretch task marking FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`Stretch tasks: ${LESSONS.length} lessons, ${nWritten} written answers and ${nTyped} typed answers checked; ` +
-            `both markers agree on all ${cases.length} test answers. ` +
+console.log(`Stretch tasks: ${LESSONS.length} lessons, ${nTyped} typed answers checked. ` +
             `Code Word: ${WORDS.length} words, ${wordCases.length} guesses marked the same in the browser and the build.`);

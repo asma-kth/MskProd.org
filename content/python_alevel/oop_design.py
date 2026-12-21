@@ -429,7 +429,7 @@ Object oriented answers reward exact vocabulary tied to the code in front of you
             MP("get_speed returns the speed", ["return self._speed", "def get_speed", "return"]),
             MP("Lorry inherits from Vehicle", ["class lorry(vehicle)", "(vehicle)", "inherits"]),
             MP("Lorry constructor calls super().__init__ and sets load", ["super().__init__", "super", "self.load", "load"]),
-            MP("Lorry accelerate overrides, restricting the speed to a maximum of 60", ["60", "min(", "if", "override", "maximum", "cap"]),
+            MP("Lorry accelerate overrides, restricting the speed to a maximum of 60", ["60", "min(", "override", "maximum", "cap"]),
         ], r"""```python
 class Vehicle:
     def __init__(self, registration):
@@ -465,10 +465,10 @@ Vehicle keeps registration private and speed protected, so the subclass can use 
         ], "Polymorphism means that the same method can be called on objects of different classes and each responds in its own way. Each subclass provides its own version of the method, overriding the one in the superclass. For shapes, calling area() on a Circle object calculates pi times the radius squared and calling it on a Rectangle calculates width times height, and the program does not need to know which class it has because the object's class decides which version runs.",
            command="Explain"),
         EQ("A game has a Character class. Some characters can fly, some can swim and some can do both. Discuss whether inheritance or composition is the better way to model how a character moves.", 4, [
-            MP("Inheritance gives a fixed is-a hierarchy, and a character that can do both cannot easily inherit from two separate parents", ["fixed", "hierarchy", "both", "multiple", "is-a", "difficult", "cannot"]),
-            MP("Composition lets each ability be a separate class held as a part", ["separate class", "ability", "has-a", "part", "attribute", "held"]),
+            MP("Inheritance gives a fixed is-a hierarchy, and a character that can do both cannot easily inherit from two separate parents", ["fixed", "hierarchy", "both", "multiple", "is-a hierarchy", "is a hierarchy", "two parents", "multiple inheritance"]),
+            MP("Composition lets each ability be a separate class held as a part", ["separate class", "ability", "part", "attribute", "held", "has-a relationship", "has a relationship"]),
             MP("New abilities can be added or swapped without changing existing classes", ["add", "swap", "change", "without changing", "new ability", "flexible", "at run time"]),
-            MP("Reasoned conclusion: composition is better because the abilities vary and combine", ["better", "conclusion", "composition because", "therefore", "overall", "i would"]),
+            MP("Reasoned conclusion: composition is better because the abilities vary and combine", ["better", "conclusion", "composition because", "overall", "i would", "composition suits", "better choice", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Composition is the better choice. With inheritance, flying and swimming would each be a subclass, and a character that can do both would need to inherit from two parents or have a third class made for the combination, and every new ability would multiply the hierarchy. With composition each ability, such as Flying or Swimming, is its own class and a character holds the ones it has as attributes, so any combination is possible. A new ability can be added, or one swapped at run time, without changing any existing class, so composition suits behaviour that varies and combines.",
            command="Discuss"),
     ],

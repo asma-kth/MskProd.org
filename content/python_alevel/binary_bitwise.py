@@ -374,7 +374,7 @@ Binary questions are marks for method as well as for the answer, so write every 
            command="Calculate"),
         EQ("A byte called settings holds eight on or off options. Bit 0 is the least significant bit. Bit 3 means that sound is on. Describe how bitwise operations can be used to check whether sound is on, and to turn sound off without changing the other seven bits.", 4, [
             MP("A mask with only bit 3 set, 00001000, is used", ["00001000", "mask", "8", "bit 3 set", "1 << 3"]),
-            MP("To check, the byte is ANDed with the mask and the result is not zero if sound is on", ["and", "not zero", "non zero", "non-zero", "result"]),
+            MP("To check, the byte is ANDed with the mask and the result is not zero if sound is on", ["not zero", "non zero", "non-zero", "result"]),
             MP("To turn it off, the byte is ANDed with the inverse of the mask, 11110111", ["11110111", "inverse", "not mask", "invert", "clear"]),
             MP("This sets bit 3 to 0 and leaves the other bits as they were", ["other bits", "unchanged", "remain", "same", "not change", "leaves"]),
         ], "A mask is made with only bit 3 set, 00001000. To check whether sound is on, the byte is ANDed with the mask, and if the result is not zero then bit 3 is 1 and sound is on. To turn sound off, the byte is ANDed with the inverse of the mask, 11110111. That sets bit 3 to 0, and since every other bit is ANDed with 1, the other seven bits remain as they were.",

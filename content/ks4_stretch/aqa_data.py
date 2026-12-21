@@ -41,7 +41,7 @@ LESSONS = [
         short=[
             Written("Explain why computers use binary rather than denary.", 2, [
                 MP("Their components have two states, such as on and off",
-                   ["two states", "2 states", "on and off", "on or off", "two"]),
+                   ["two states", "2 states", "on and off", "on or off"]),
                 MP("Two states can be told apart reliably, even with noise",
                    ["reliable", "reliably", "noise", "noisy", "interference", "thresholds", "degrade"]),
             ], "Computer components, such as transistors, have two easily distinguishable states. Two states can be told apart reliably even when the signal is noisy, whereas ten states would need nine thresholds that interference could push a value across.",
@@ -457,7 +457,7 @@ LESSONS = [
             ], "The colour values are stored as one long list. The width shows where each row ends, so without it the software cannot rebuild the list into a rectangle of pixels.",
                command="Explain"),
             Written("Explain why photographs taken on a phone can be a privacy risk.", 2, [
-                MP("Their metadata records the location and time", ["location", "gps", "time", "where", "when"]),
+                MP("Their metadata records the location and time", ["location", "gps", "time"]),
                 MP("Which travels with the file when it is shared", ["shared", "share", "sent", "posted", "travels"]),
             ], "A phone usually records the exact location and time in the photo's metadata, and that information travels with the file whenever it is shared.",
                command="Explain"),

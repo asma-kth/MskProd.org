@@ -181,7 +181,7 @@ To reach the top level at Key Stage 3 on this unit, you need to do more than nam
         EQ("Name two input devices and two output devices, and state what each is used for.", 4, [
             MP("First input device named with a use", ["keyboard", "mouse", "microphone", "scanner", "camera", "sensor"]),
             MP("Second input device named with a use", ["keyboard", "mouse", "microphone", "scanner", "camera", "sensor"]),
-            MP("First output device named with a use", ["monitor", "screen", "printer", "speaker", "headphones"]),
+            MP("First output device named with a use", ["monitor", "screen", "printer", "speaker", "headphones", "motor"]),
             MP("Second output device named with a use", ["monitor", "screen", "printer", "speaker", "headphones", "motor"]),
         ], "Two input devices are a keyboard, which is used to type text and numbers into the computer, and a microphone, which is used to record sound. Two output devices are a monitor, which displays images and text so the user can see the results, and a printer, which produces a paper copy of a document.",
            command="Name"),
@@ -193,7 +193,7 @@ To reach the top level at Key Stage 3 on this unit, you need to do more than nam
            command="Explain"),
         EQ("A student has saved all their work in one folder with names like doc1, doc2 and doc3. Describe two problems this causes and suggest how they should organise their files instead.", 4, [
             MP("It is hard to find a particular file", ["find", "search", "locate", "hard to", "difficult"]),
-            MP("The names do not say what the files contain", ["do not say", "no idea", "meaningless", "unclear", "what it is"]),
+            MP("The names do not say what the files contain", ["do not say", "meaningless", "unclear", "give no information", "cannot tell what", "without opening", "no information"]),
             MP("Suggests using meaningful file names", ["meaningful", "descriptive", "sensible names", "say what"]),
             MP("Suggests using folders for different subjects or topics", ["folders", "subfolders", "subjects", "topics", "organise"]),
         ], "The first problem is that the student cannot tell what any file contains without opening it, because names like doc1 give no information at all. The second problem is that with everything in one folder, finding a particular piece of work means scrolling through a long list, and this gets worse every week as more files are added. Instead the student should give each file a meaningful name that describes it, such as year7-computing-networks-homework, and create a folder structure with a folder for each subject and subfolders inside for each topic, so that related work is grouped together and easy to find.",
@@ -393,14 +393,14 @@ The top level at Key Stage 3 is about **explaining choices**, not just making th
     exam=[
         EQ("State what is meant by sequence, selection and iteration.", 3, [
             MP("Sequence is instructions carried out in order one after another", ["order", "one after", "sequence", "step by step"]),
-            MP("Selection is choosing what to do based on a condition", ["choose", "condition", "decision", "if", "depends"]),
+            MP("Selection is choosing what to do based on a condition", ["choose", "condition", "decision", "depends"]),
             MP("Iteration is repeating instructions", ["repeat", "repeating", "loop", "again"]),
         ], "Sequence means carrying out instructions one after another in the order they are written. Selection means the program chooses between different paths depending on whether a condition is true or false, using an if block. Iteration means repeating a set of instructions, either a fixed number of times or until a condition is met.",
            command="State"),
         EQ("Explain why a variable is useful in a game, giving an example.", 3, [
             MP("A variable stores a value that can change while the program runs", ["stores", "value", "changes", "holds"]),
             MP("Gives a valid example such as score, lives or a timer", ["score", "lives", "timer", "level", "health"]),
-            MP("Explains how it is used, such as increasing the score when a target is hit", ["change by", "increase", "add", "when", "each time"]),
+            MP("Explains how it is used, such as increasing the score when a target is hit", ["change by", "increase", "add", "each time"]),
         ], "A variable is a named store that holds a value which can change while the program is running, which is exactly what a game needs to keep track of what is happening. For example, a score variable would be set to 0 when the green flag is clicked, and then changed by 1 every time the player catches a falling object. The current value can then be checked in a condition, so the game can end or move to the next level when the score reaches a target.",
            command="Explain"),
         EQ("A student's Scratch game keeps the score from the previous game when it is restarted. Explain the cause of this problem and how to fix it.", 3, [
@@ -417,7 +417,7 @@ The top level at Key Stage 3 is about **explaining choices**, not just making th
         ], "To draw a square you would use a repeat 4 block containing a move 100 steps block followed by a turn 90 degrees block. Each pass draws one side and turns the corner, and after four passes the sprite has turned through 360 degrees and returned to where it started. Using a loop is better than writing the two blocks out four times because the script is much shorter and easier to read, and more importantly it is far easier to change. If you wanted a larger square you would only have to edit one move block instead of four, and if you wanted a different shape you would only have to change the repeat number and the turn angle.",
            command="Describe"),
         EQ("A game should say 'Well done' when the score reaches 10, and 'Keep trying' otherwise. Write the blocks you would use.", 3, [
-            MP("Uses an if else block", ["if", "else", "if else"]),
+            MP("Uses an if else block", ["else", "if else"]),
             MP("Condition tests whether the score is 10 or more", ["score", "> 9", ">= 10", "= 10", "10"]),
             MP("Correct message in each branch", ["well done", "keep trying", "say"]),
         ], "if <score > 9> then\n    say \"Well done\"\nelse\n    say \"Keep trying\"\n\nThe if else block gives two paths and only one of them runs. The condition checks whether the score has reached 10, and because Scratch has a greater than block rather than a greater than or equal to block, testing for greater than 9 is the usual way to include 10 itself.",
@@ -656,9 +656,9 @@ Reaching the top level in Year 7 Python is about **explaining what your code doe
         EQ("Write a Python program that asks the user for their name and their age, then prints a message saying whether they are old enough to watch a 12 rated film.", 5, [
             MP("Asks for the name using input", ["input", "name"]),
             MP("Asks for the age and converts it to an integer", ["int(input", "age", "convert"]),
-            MP("Uses an if statement with a correct condition", ["if", ">= 12", "> 11"]),
+            MP("Uses an if statement with a correct condition", [">= 12", "> 11"]),
             MP("Prints a suitable message when old enough", ["print", "can watch", "old enough", "yes"]),
-            MP("Uses else to print a message when not old enough", ["else", "too young", "cannot", "not old enough"]),
+            MP("Uses else to print a message when not old enough", ["else", "too young", "not old enough"]),
         ], "name = input(\"What is your name? \")\nage = int(input(\"How old are you? \"))\n\nif age >= 12:\n    print(name + \", you can watch a 12 rated film.\")\nelse:\n    print(name + \", you are too young for a 12 rated film.\")\n\nThe name is read as a string, which is correct because it is text. The age is converted to an integer so it can be compared with a number. The condition uses greater than or equal to, so someone who is exactly 12 is correctly allowed.",
            command="Write"),
         EQ("State the purpose of the int() function and the str() function in Python.", 2, [
@@ -1305,13 +1305,13 @@ The strongest answers here are **specific and practical**.
         EQ("Explain why you should use a different password for each important account.", 3, [
             MP("If one service is breached, the password becomes known to attackers", ["breach", "hacked", "leaked", "stolen", "one site"]),
             MP("Attackers try that same password on other accounts", ["try", "other accounts", "same password", "reuse", "test"]),
-            MP("Using different passwords means only one account is affected", ["only one", "limits", "contained", "others safe", "still secure"]),
+            MP("Using different passwords means only one account is affected", ["only one", "limits", "contained", "others safe", "still secure", "only ever affects", "single account", "only affects", "only that account", "stay safe"]),
         ], "Companies do get hacked, and when a service is breached the usernames and passwords it stored can end up in the hands of attackers. Those attackers then automatically try the same email address and password combination on hundreds of other popular sites, because they know most people reuse passwords. If you use the same password everywhere, a breach at one small website you barely remember signing up to can give someone access to your email, your bank and your social media. Using a different password for each important account means a breach only ever affects the single account it came from.",
            command="Explain"),
         EQ("Explain two reasons why you should think carefully before posting a photograph online.", 4, [
             MP("It can be copied or screenshotted and shared beyond your control", ["screenshot", "copied", "shared", "cannot control", "saved"]),
             MP("Deleting the original does not remove copies other people have", ["delete", "copies", "still exists", "permanent", "forever"]),
-            MP("Photographs can contain metadata revealing the location", ["metadata", "location", "gps", "where", "geotag"]),
+            MP("Photographs can contain metadata revealing the location", ["metadata", "location", "gps", "geotag"]),
             MP("Future employers or universities may see it", ["employer", "university", "job", "future", "college"]),
         ], "The first reason is that once a photograph is posted you lose control of it. Anyone who can see it can screenshot it and share it anywhere, and deleting your original post does nothing about the copies that other people already have, so the picture may still exist years later. The second reason is that photographs can reveal more than you intend. Phones store metadata inside the image file, which often includes the exact GPS coordinates of where the picture was taken, so a photograph posted publicly can tell a stranger precisely where you live or where you are right now. Beyond both of these, universities and employers do look at what people have posted publicly, so a photograph posted at fourteen can still be found at twenty two.",
            command="Explain"),
@@ -1511,8 +1511,8 @@ The top level here comes from **applying the techniques to a specific problem**,
         EQ("A school wants a program to record how many students take a packed lunch each day. Describe how decomposition could be used to plan this program.", 4, [
             MP("The problem is broken into smaller sub problems", ["broken", "smaller", "split", "sub problems", "parts"]),
             MP("First sub problem such as entering the class name or date", ["class", "date", "entering", "input", "name"]),
-            MP("Second sub problem such as counting or storing the numbers", ["count", "store", "total", "record", "add"]),
-            MP("Third sub problem such as displaying or saving a report", ["display", "report", "output", "save", "show", "total"]),
+            MP("Second sub problem such as counting or storing the numbers", ["count", "store", "total", "record", "add", "display", "report", "output", "save", "show"]),
+            MP("Third sub problem such as displaying or saving a report", ["display", "report", "output", "save", "show", "total", "count", "store", "record", "add"]),
         ], "The overall problem would be broken into several smaller sub problems that can each be solved separately. One sub problem is collecting the input: asking for the date and the class, and entering how many students in that class have a packed lunch. A second is validating and storing that data, checking the number entered is sensible and saving it so it is still there tomorrow. A third is calculating totals, adding up the numbers across all the classes to get a daily figure. A fourth is producing output, displaying the daily total on screen and perhaps saving a weekly summary to a file. Each of these parts is small enough to write and test on its own, and they can then be joined together into the finished program.",
            command="Describe"),
         EQ("Complete a trace table for this algorithm: total = 0, then for i = 1 to 4, total = total + (i * 2), next i. State the final value of total.", 4, [
@@ -1523,7 +1523,7 @@ The top level here comes from **applying the techniques to a specific problem**,
         ], "When i is 1, i times 2 is 2, so total becomes 0 plus 2 which is 2. When i is 2, i times 2 is 4, so total becomes 2 plus 4 which is 6. When i is 3, i times 2 is 6, so total becomes 6 plus 6 which is 12. When i is 4, i times 2 is 8, so total becomes 12 plus 8 which is 20. The final value of total is therefore 20.",
            command="Complete"),
         EQ("Describe the purpose of the diamond and the parallelogram symbols in a flowchart.", 2, [
-            MP("The diamond represents a decision with two labelled branches", ["decision", "question", "yes", "no", "two branches"]),
+            MP("The diamond represents a decision with two labelled branches", ["decision", "question", "yes", "two branches"]),
             MP("The parallelogram represents input or output", ["input", "output", "data in", "display"]),
         ], "The diamond represents a decision. It contains a question with a true or false answer and always has exactly two exits, one labelled Yes and one labelled No, so the flow of the algorithm splits depending on the answer. The parallelogram represents input or output, meaning either data being entered into the system, such as a user typing a number, or results being displayed, such as a message shown on screen.",
            command="Describe"),
@@ -1767,7 +1767,7 @@ The top level in Year 8 Python is about **choosing the right tool and explaining
            command="State"),
         EQ("Write a Python program that asks the user for five numbers, stores them in a list, and then prints the total and the average.", 5, [
             MP("Creates an empty list", ["= []", "list", "empty"]),
-            MP("Uses a for loop to repeat five times", ["for", "range(5)", "loop", "5"]),
+            MP("Uses a for loop to repeat five times", ["range(5)", "loop", "5"]),
             MP("Takes input and converts it to a number", ["int(input", "input", "convert"]),
             MP("Adds each number to the list", ["append", "add", "store"]),
             MP("Calculates and prints the total and average", ["sum", "total", "len", "average", "print", "/ 5"]),
@@ -2013,7 +2013,7 @@ The top level here comes from **explaining why a spreadsheet is the right tool**
         ], "The first feature is that all the input values, such as the coach hire cost, the entry price per student and the number of students, are kept in their own clearly labelled cells, usually grouped together at the top or on a separate sheet. This means the model can answer what if questions instantly: changing the number of students in one cell updates every dependent calculation automatically, which is the entire point of building a model rather than working the figures out by hand. The second feature is that every formula uses cell references rather than typed numbers, so no value is buried where it cannot be seen or updated. Alongside this, sensible formatting matters: currency values formatted as currency, clear headings and borders so the structure is obvious, and conditional formatting to highlight if the total goes over budget, all of which make the model easier to read and much less likely to be misused.",
            command="Explain"),
         EQ("A spreadsheet records the temperature recorded each day for a month. Recommend a suitable chart type and justify your choice.", 3, [
-            MP("Recommends a line chart", ["line chart", "line graph"]),
+            MP("Recommends a line chart", ["line chart", "line graph", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             MP("The data shows change over time", ["over time", "each day", "trend", "time series", "days"]),
             MP("A line chart makes the trend and any patterns easy to see", ["trend", "pattern", "rise", "fall", "easy to see", "clear"]),
         ], "A line chart is the most suitable choice. The data consists of one measurement taken at regular intervals across a month, so it is a time series, and a line chart is specifically designed to show how a value changes over time. Joining the points with a line makes any trend immediately visible, so it is easy to see whether temperatures rose through the month, whether there was a cold spell, and how much the values varied day to day. A pie chart would be completely unsuitable because the daily temperatures are not parts of a single whole, and a bar chart, while readable, would make the overall trend harder to follow than a continuous line.",
@@ -2475,7 +2475,7 @@ The top level here is about **explaining why**, not just knowing which tag does 
            command="Write"),
         EQ("Explain why it is better to use an external stylesheet than to write styles inline on each element.", 3, [
             MP("One stylesheet can be linked from every page of the site", ["every page", "all pages", "one file", "shared"]),
-            MP("A style change only has to be made in one place", ["one place", "change once", "single edit", "update once"]),
+            MP("A style change only has to be made in one place", ["one place", "change once", "single edit", "update once", "made once", "one file", "every page updates", "change it once"]),
             MP("It keeps structure and appearance separate, making the code easier to read and maintain", ["separate", "structure", "appearance", "readable", "maintain", "tidier"]),
         ], "An external stylesheet is a single CSS file that every page of the website links to, so the same styles are applied consistently across the whole site. This means that if the design needs to change, for example altering the heading colour or the body font, the edit is made once in that one file and every page updates immediately, whereas inline styles would have to be found and changed on every element on every page. It also keeps the HTML focused purely on structure and content while the CSS handles appearance, which makes both files considerably shorter, easier to read and far easier to maintain.",
            command="Explain"),
@@ -2706,20 +2706,20 @@ The top level here is about **arguing, not listing**.
         ], "Organisations must use personal data fairly and lawfully, and only for the specific purpose they stated when they collected it. They must collect only data that is adequate and relevant for that purpose and not excessive, so they cannot gather extra information just in case it might be useful. They must also keep the data accurate and up to date, store it securely so it cannot be stolen or lost, and delete it once it is no longer needed for the purpose it was collected for.",
            command="State"),
         EQ("Explain what is meant by the digital divide and describe one group it affects.", 3, [
-            MP("The gap between those with reliable access to technology and those without", ["gap", "access", "without", "some people have", "divide"]),
+            MP("The gap between those with reliable access to technology and those without", ["gap", "access", "some people have", "divide"]),
             MP("Names a specific affected group", ["elderly", "older", "low income", "poorer", "rural", "disabled", "homeless"]),
-            MP("Explains a consequence for that group", ["excluded", "cannot apply", "cannot access services", "disadvantaged", "left behind", "schoolwork"]),
+            MP("Explains a consequence for that group", ["excluded", "cannot apply", "cannot access services", "disadvantaged", "left behind", "schoolwork", "fall behind", "gap widens", "cannot do homework", "miss out"]),
         ], "The digital divide is the gap between people who have reliable access to technology and the internet, along with the skills and confidence to use them, and people who do not. It matters because more and more essential services assume that everyone is online. One group strongly affected is students in low income households, who may share a single device between several family members or have no home broadband at all. When homework is set online and lessons rely on digital resources, those students fall behind not because of ability but because of access, and the gap widens over time.",
            command="Explain"),
         EQ("A council is planning to move all its services online so that residents must use a website. Discuss the advantages and disadvantages of this decision.", 8, [
             MP("Advantage: cheaper to run than staffed offices", ["cheaper", "cost", "saves money", "less expensive"]),
-            MP("Advantage: available at any time rather than only office hours", ["any time", "24 hours", "convenient", "evenings", "weekends"]),
+            MP("Advantage: available at any time rather than only office hours", ["any time", "24 hours", "convenient", "evenings", "weekends", "any hour", "at night", "working shifts", "out of hours", "all day"]),
             MP("Advantage: faster processing and easier tracking of requests", ["faster", "quicker", "track", "efficient", "automatic"]),
             MP("Disadvantage: excludes residents without internet access or devices", ["excluded", "no internet", "no device", "cannot access", "digital divide"]),
             MP("Names a specific affected group such as elderly or low income residents", ["elderly", "older", "low income", "poorer", "rural", "disabled"]),
             MP("Raises data protection responsibilities for personal data collected", ["data protection", "personal data", "secure", "gdpr", "privacy"]),
             MP("Gives both sides rather than only one", ["however", "on the other hand", "although", "but", "against this"]),
-            MP("Reaches a clear conclusion with a recommendation", ["conclusion", "overall", "therefore", "should", "recommend"]),
+            MP("Reaches a clear conclusion with a recommendation", ["conclusion", "overall", "recommend", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Moving council services online brings real advantages. Running a website costs far less than staffing offices across the borough, and those savings can be spent on other services. The site is available at any hour, so a resident working shifts can report a problem at eleven at night rather than taking time off work, and requests submitted online can be logged, tracked and processed automatically, which is quicker and less error prone than paper forms. However, the decision has serious disadvantages. Not every resident has a reliable internet connection, a suitable device, or the confidence to use one, and the people most likely to be excluded are elderly residents, people on low incomes and those in rural areas with poor broadband. These are frequently the same residents who most need council support, so a digital only service risks becoming hardest to reach for the people who depend on it most. There is also a legal dimension: the council will be collecting large amounts of personal data including addresses, financial details and information about vulnerable people, so under the Data Protection Act 2018 it must keep that data secure, use it only for the stated purpose and not retain it longer than necessary, and a breach would be both damaging and expensive. Overall the council is right to develop online services, because the cost savings and the convenience for the majority are substantial, but it would be wrong to make them the only option. The best approach is to build the website properly while keeping a telephone line and a staffed counter available, and to fund support that helps residents get online, so that nobody loses access to services they are entitled to.",
            command="Discuss"),
         EQ("Explain why using an image from a search engine in a website you publish may be illegal.", 3, [
@@ -2939,7 +2939,7 @@ This topic is where careful students collect free marks and careless ones give t
            command="Convert"),
         EQ("Explain why hexadecimal is often used instead of binary.", 3, [
             MP("One hexadecimal digit represents four binary digits", ["four bits", "one digit", "nibble", "quarter"]),
-            MP("Values are much shorter to write and read", ["shorter", "fewer characters", "compact", "less to write"]),
+            MP("Values are much shorter to write and read", ["shorter", "fewer characters", "compact", "less to write", "quarter of the length", "fewer digits", "quicker to write"]),
             MP("Shorter values are easier for people to remember and less prone to error", ["easier", "remember", "fewer mistakes", "less error", "spot"]),
         ], "Hexadecimal is used because each hexadecimal digit represents exactly four binary digits, so an eight bit value that needs eight characters in binary needs only two in hexadecimal. Values written in hexadecimal are therefore around a quarter of the length, which makes them far quicker for a person to write down and read back. Because the values are short, people make fewer transcription mistakes and any error that is made is much easier to spot, which is why colour codes, MAC addresses and memory addresses are all normally written in hexadecimal. The computer itself still works entirely in binary.",
            command="Explain"),
@@ -3232,7 +3232,7 @@ The top level in Year 9 Python is about **writing programs that survive contact 
         EQ("Write a program that asks the user for a name and a score, then adds them to a file called scores.txt without deleting the existing contents.", 5, [
             MP("Asks for the name", ["input", "name"]),
             MP("Asks for the score", ["input", "score"]),
-            MP("Opens the file in append mode", ["\"a\"", "append", "open"]),
+            MP("Opens the file in append mode", ["append", "open"]),
             MP("Writes the name and score to the file", ["write", "file.write"]),
             MP("Closes the file, or uses with open", ["close", "with open"]),
         ], "name = input(\"Enter the name: \")\nscore = input(\"Enter the score: \")\n\nwith open(\"scores.txt\", \"a\") as file:\n    file.write(name + \",\" + score + \"\\n\")\n\nprint(\"Score saved.\")\n\nThe file is opened in append mode, which is essential here because write mode would delete every score already stored. The name and score are written on one line separated by a comma so they can be split apart when the file is read back, and the newline character puts each record on its own line. Using with open means the file is closed automatically once the block finishes, even if an error occurs.",
@@ -3443,14 +3443,14 @@ The top level here is about **evidence and honesty**.
             MP("Consistency, so the same action works the same way throughout", ["consistency", "consistent", "same way", "same place", "predictable"]),
             MP("Which means the user only has to learn the app once", ["learn once", "predictable", "know what to expect", "not relearn", "familiar"]),
             MP("Feedback, so every action produces a visible response", ["feedback", "response", "confirms", "shows", "message"]),
-            MP("So the user knows their action worked and does not repeat it", ["knows it worked", "confirms", "not repeat", "reassures", "certain"]),
+            MP("So the user knows their action worked and does not repeat it", ["knows it worked", "confirms", "not repeat", "reassures", "certain", "tap registered", "cannot tell whether", "duplicate entries", "tap again"]),
         ], "The first principle is consistency. The same action should look and behave the same way everywhere in the app, so a back button always appears in the same position and a save button always looks the same. This means the user only has to learn the interface once rather than working out each screen from scratch, and they can predict what will happen before they tap. The second principle is feedback. Every action the user takes should produce a visible response, whether that is a button changing appearance when pressed, a confirmation message after saving, or a loading indicator during a delay. Without feedback the user cannot tell whether their tap registered, so they tap again, which often causes duplicate entries or leaves them stuck and frustrated.",
            command="Explain"),
         EQ("Describe how you would test an app that stores a list of tasks, including the types of test data you would use.", 6, [
             MP("Test with normal data such as a typical task title", ["normal", "typical", "ordinary", "usual"]),
             MP("Test with boundary data at the limits of what is allowed", ["boundary", "edge", "limit", "maximum", "longest"]),
             MP("Test with erroneous data such as an empty entry or wrong type", ["erroneous", "empty", "blank", "letters", "invalid", "wrong type"]),
-            MP("State an expected result for each test", ["expected", "should", "predicted"]),
+            MP("State an expected result for each test", ["expected", "predicted"]),
             MP("Test usability by watching a real user complete a task", ["usability", "real user", "watch", "someone else", "observe"]),
             MP("Test robustness, such as behaviour with an empty list or no internet", ["empty list", "no internet", "robust", "crash", "unexpected"]),
         ], "I would begin with functional testing against each requirement, using three kinds of test data. Normal data would be a typical task such as the title Maths homework with a due date next week, and the expected result is that it is added and appears in the list. Boundary data would test the edges of what is allowed, for example a title of exactly the maximum length and one character longer, where the expected result is that the first is accepted cleanly and the second is either rejected with a message or truncated without breaking the layout. Erroneous data would be an empty title or letters typed into the date field, where the expected result is a clear message asking the user to correct it rather than the app crashing. Every test needs its expected result recorded in advance, because without that there is nothing to compare the actual behaviour against. Beyond functionality, I would test robustness by trying the app with an empty task list, with a very large number of tasks and with no internet connection, since these are situations that break real apps. Finally I would test usability by giving the app to someone who has never seen it, asking them to add and complete a task, and watching without helping. Every point where they hesitate is a design fault, and this is something the developer can never find on their own because they already know where everything is.",
@@ -3662,7 +3662,7 @@ The top level here is about **thinking clearly, not having strong opinions**.
             MP("Advantage: marking is much faster", ["faster", "quicker", "instant", "speed", "immediately"]),
             MP("Advantage explained, such as students getting feedback sooner or teachers having more time", ["feedback", "sooner", "teacher time", "workload", "more time"]),
             MP("Disadvantage: it may not understand an unusual but correct answer", ["unusual", "correct but different", "does not understand", "creative", "unexpected"]),
-            MP("Disadvantage explained, such as unfair marks or students learning to write for the machine", ["unfair", "wrong mark", "write for the machine", "penalised", "narrow"]),
+            MP("Disadvantage explained, such as unfair marks or students learning to write for the machine", ["unfair", "wrong mark", "write for the machine", "penalised", "narrow", "marked down", "write for the marking system", "phrased in an unusual"]),
         ], "An advantage is speed. An AI system can mark thousands of pieces of work in the time it takes a teacher to mark a handful, which means students receive feedback while the work is still fresh in their minds rather than a fortnight later, and it frees a great deal of teacher time for actual teaching. A disadvantage is that the system does not understand the subject, it recognises patterns, so an answer that is correct but phrased in an unusual or original way may be marked down simply because it does not match what the system learned to expect. Over time this risks teaching students to write for the marking system rather than to think clearly, which is the opposite of what education is for.",
            command="Give"),
         EQ("Discuss the impact of increased automation on employment.", 8, [
@@ -3673,7 +3673,7 @@ The top level here is about **thinking clearly, not having strong opinions**.
             MP("The new jobs often need different skills from the jobs lost", ["different skills", "retraining", "qualifications", "skills gap"]),
             MP("The people who lose out are often not the people who benefit", ["not the same people", "different people", "affected", "benefit", "unequal"]),
             MP("Considers benefits such as lower prices, safer work or higher productivity", ["cheaper", "prices", "safer", "productivity", "efficient", "dangerous jobs"]),
-            MP("Reaches a supported conclusion with a suggestion such as retraining or support", ["conclusion", "overall", "retraining", "support", "government", "therefore", "should"]),
+            MP("Reaches a supported conclusion with a suggestion such as retraining or support", ["conclusion", "overall", "retraining", "support", "government", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Increased automation clearly removes some existing jobs. Self service checkouts have reduced the number of cashiers needed in supermarkets, warehouse robots have replaced pickers, and automated systems have taken over much routine work in factories and call centres. At the same time automation creates new roles, including engineers who design and build the systems, technicians who maintain them, programmers who develop the software and analysts who work with the data they produce. The overall number of jobs in an economy has historically not collapsed because of automation. The real difficulty is that the jobs created are not the same jobs, do not need the same skills and are frequently not in the same places. A supermarket cashier made redundant in a small town does not simply become a robotics technician, because that requires qualifications, training and often relocation, and the areas that lose the most routine work are often those with fewest alternative employers. So the costs fall on specific people who did nothing wrong, while the benefits go to shareholders and to consumers generally. Those benefits are genuine: automation lowers prices, increases productivity and removes people from work that is dangerous, repetitive or damaging to health, and few would argue for putting humans back into the most hazardous factory roles. Overall, automation should not be resisted, because the productivity and safety gains are real and the alternative is simply falling behind. However, it cannot be treated as automatically fine either. Governments and employers have a responsibility to fund retraining, to give reasonable notice, and to support the regions most affected, because otherwise the pattern is that society as a whole gains while a specific and largely powerless group pays for it.",
            command="Discuss"),
         EQ("Explain why an AI system that generates written answers should not be relied on as a source of factual information.", 3, [
@@ -3874,7 +3874,7 @@ The top level here is about **explaining trade offs**.
            command="State"),
         EQ("Explain why a model used in a video game usually has fewer polygons than the same character in an animated film.", 4, [
             MP("A game must render frames in real time as the player plays", ["real time", "as the player", "instantly", "live", "interactive"]),
-            MP("Around 60 frames must be produced every second", ["60", "frames per second", "fps", "every second", "fraction of a second"]),
+            MP("Around 60 frames must be produced every second", ["60", "frames per second", "fps", "every second", "fraction of a second", "sixtieth of a second", "60th of a second", "1/60"]),
             MP("A film renders each frame once in advance, taking as long as needed", ["in advance", "once", "hours", "not live", "pre rendered"]),
             MP("Fewer polygons means the game runs smoothly, with textures used to suggest detail", ["smooth", "performance", "runs well", "textures", "fake detail", "frame rate"]),
         ], "A video game has to produce each frame in real time while the player is controlling the character, which means the computer typically has less than a sixtieth of a second to work out lighting, positions and surfaces for the entire scene. If a model contains too many polygons the machine cannot keep up and the frame rate drops, which makes the game feel unresponsive and unplayable. An animated film has no such constraint, because each frame is rendered once in advance and can take minutes or even hours on a render farm, so millions of polygons per character are affordable. Game artists therefore use much simpler meshes and rely on detailed textures and lighting tricks to suggest detail that is not actually modelled, which costs almost no performance while looking convincing on screen.",
@@ -3894,7 +3894,7 @@ The top level here is about **explaining trade offs**.
            command="Calculate"),
         EQ("Explain the purpose of a texture in 3D modelling.", 3, [
             MP("A texture is an image applied to the surface of a model", ["image", "applied", "surface", "wrapped"]),
-            MP("It adds visual detail without adding polygons", ["without", "no extra polygons", "detail", "geometry"]),
+            MP("It adds visual detail without adding polygons", ["no extra polygons", "detail", "geometry"]),
             MP("This keeps the model efficient while still looking detailed", ["efficient", "performance", "faster", "looks detailed", "saves"]),
         ], "A texture is a two dimensional image that is wrapped onto the surface of a 3D model, using UV mapping to ensure it lines up correctly on a curved or complex shape. Its purpose is to add visual detail such as wood grain, brickwork, rust or fabric weave without adding any extra geometry to the model. This matters enormously for performance: modelling every individual brick in a wall would require an enormous number of polygons and slow the scene down, whereas a single flat face with a brick texture looks convincing and costs almost nothing to render.",
            command="Explain"),

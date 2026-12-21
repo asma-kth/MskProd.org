@@ -143,13 +143,13 @@ H446_01_C = Paper(
         ], "High level code is much easier and quicker to write, read and maintain, and it is portable: the same source code can be compiled for different processors, and it can use libraries of ready made functions.",
               command="State", label="1(d)(ii)"),
         write("Write a program using the Little Man Computer (LMC) instruction set to:\n\n- input a sequence of numbers until a 0 is input\n- then output the largest number that was input\n- and then output how many numbers were input, not counting the 0.\n\nYou may assume that every number input is positive.", 7, [
-            ("Inputs each number with INP inside a loop that returns with BRA", ["inp bra"]),
+            ("Inputs each number with INP inside a loop that returns with BRA", ["seq: inp & bra loop", "seq: loop inp & bra loop", "inp bra"]),
             ("Uses BRZ to leave the loop when 0 is input", ["brz"]),
             ("Adds 1 to a count for each number, using ADD with a DAT holding 1", ["add one", "add 1", "dat 1"]),
             ("Compares each number with the largest so far using SUB", ["sub"]),
             ("Uses BRP to replace the largest only when the new number is at least as big", ["brp"]),
             ("After the loop, loads and outputs the largest and then the count with OUT", ["out"]),
-            ("Stops with HLT, and declares the variables with DAT, the largest and the count starting at 0", ["hlt dat"]),
+            ("Stops with HLT, and declares the variables with DAT, the largest and the count starting at 0", ["seq: hlt & dat", "hlt dat"]),
         ], "One possible program:\n\n" + LMC_LARGEST + "\n\nBRZ leaves the loop as soon as 0 is input. SUB largest leaves a result that is zero or positive when the new number is at least as big, so BRP jumps to store it as the new largest.",
               label="1(d)(iii)"),
         write("Tessellate Software is deciding whether to release its new revision app as open source software or as closed source software.\n\n"
@@ -163,7 +163,7 @@ H446_01_C = Paper(
             ("Open source benefit: a community can find and fix bugs and add features for free", ["community", "bugs", "fix", "volunteers", "contribut"]),
             ("Open source benefit: schools can adapt it and use it without licence fees, so it spreads quickly and is trusted", ["adapt", "customis", "customiz", "no licence fee", "no cost", "free to use", "popular", "spread", "trust"]),
             ("Open source drawback: rivals can copy the code, and the company must earn money another way, such as support or donations", ["copy", "less income", "no income", "support contracts", "donation", "harder to make money", "another way"]),
-            ("A justified conclusion for this scenario", ["recommend", "should", "conclusion", "overall", "best", "therefore"]),
+            ("A justified conclusion for this scenario", ["recommend", "conclusion", "overall", "best", "should release", "should therefore release", "release it as", "release the app as", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Open source software is released with its source code, which anyone may view, change and share under the licence. Closed source software is supplied only as a compiled program; the code stays private and the licence restricts how it is used. Closed source lets Tessellate charge for licences and keeps its ideas away from rival companies, but it must pay for all development, testing and support itself. Open source lets a community of teachers and programmers find and fix bugs and add features at no cost, and schools can adapt the app and use it without licence fees, so it could spread quickly and be trusted. However, rivals could copy the code, and Tessellate would have to earn money in other ways, such as paid support, hosting or donations. Open source would help the app spread quickly in schools with tight budgets, but Tessellate is a company whose income depends on its apps. It should therefore release the app as closed source, perhaps with a free version that has fewer features, so that it can fund development and support while still reaching schools.",
               command="Discuss", label="1(e)"),
 
@@ -219,7 +219,7 @@ H446_01_C = Paper(
             ("Entity: a thing about which data is stored, such as a member, represented by a table", ["thing", "object", "about which", "table", "real world"]),
             ("Field: one item of data stored about every record, a column of a table, such as surname", ["column", "attribute", "single item", "one item", "category"]),
             ("Primary key: a field that uniquely identifies each record", ["unique", "uniquely"]),
-            ("Index: a list of key values and where each record is stored, used to find records quickly", ["quick", "quickly", "fast", "location", "where", "position", "look up", "lookup", "search"]),
+            ("Index: a list of key values and where each record is stored, used to find records quickly", ["quick", "quickly", "fast", "location", "position", "look up", "lookup", "search"]),
         ], "An entity is a thing about which data is stored, such as a member, and becomes a table. A field is one item of data stored for every record, a column such as surname. A primary key is a field whose value uniquely identifies each record. An index is a list of key values with the position of each record, so records can be found quickly.",
               command="Define", label="3(a)"),
         rows("Tick (✓) one box in each row to identify the type of relationship between each pair of tables.",
@@ -285,7 +285,7 @@ H446_01_C = Paper(
             ("Asymmetric benefit: the private key is never sent, so keys can be exchanged securely", ["never sent", "never shared", "kept secret", "secure exchange", "only the bank"]),
             ("Asymmetric drawback: it is much slower, needing more processing", ["slower", "slow", "more processing", "computational", "intensive"]),
             ("Asymmetric keys also let the bank prove its identity with digital signatures or certificates", ["signature", "certificate", "authenticat", "verify", "genuine"]),
-            ("Conclusion: use asymmetric encryption to exchange a symmetric session key, then symmetric encryption for the data, as TLS does", ["both", "session key", "hybrid", "exchange the key", "tls", "https", "combination"]),
+            ("Conclusion: use asymmetric encryption to exchange a symmetric session key, then symmetric encryption for the data, as TLS does", ["both", "session key", "hybrid", "exchange the key", "tls", "https", "combination", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Encryption uses an algorithm and a key to turn plaintext into ciphertext, which is meaningless to anyone without the key. In symmetric encryption the same key encrypts and decrypts. It is fast, which suits the large number of payments the bank handles, but both sides need the key, and if it is intercepted while being shared every message can be read. In asymmetric encryption the app encrypts with the bank's public key, and only the bank's private key, which is never sent anywhere, can decrypt it, so no secret has to be shared; the bank's keys can also sign data and certificates, so the app knows it is really talking to the bank. However, asymmetric encryption needs far more processing and is too slow for every message. The bank should use both, as TLS does: asymmetric encryption to agree a symmetric session key securely, then fast symmetric encryption with that key for the payment data.",
               command="Discuss", label="4(b)(ii)"),
 
@@ -627,7 +627,7 @@ H446_02_C = Paper(
              "condition-controlled iteration", "while", "while loop", "indefinite", "indefinite iteration"],
             model="A while loop, which is condition controlled iteration.", width=22, label="1(c)(ii)"),
         write("Describe the role of the procedure merge in the merge sort.", 3, [
-            ("It combines two adjacent sections of the array that are already sorted, low to middle and middle + 1 to high", ["two", "sorted", "sections", "halves", "sublists", "combine", "adjacent"]),
+            ("It combines two adjacent sections of the array that are already sorted, low to middle and middle + 1 to high", ["sorted", "sections", "halves", "sublists", "combine", "adjacent"]),
             ("It repeatedly compares the front items of the two sections and copies the smaller into temp", ["compare", "smaller", "front", "temp", "first item"]),
             ("It copies any items left over, then copies temp back so that the whole section is sorted", ["left over", "remaining", "copies back", "copy back", "back into", "sorted section"]),
         ], "merge takes two neighbouring sections of the array that are each already sorted. It repeatedly compares the front item of each section and copies the smaller into temp, then copies whatever is left in either section, and finally copies temp back over the two sections, which are now one sorted section.",
@@ -644,7 +644,7 @@ H446_02_C = Paper(
               "Compare the use of a linear search and a binary search in this scenario.\n\nYou should include the following in your answer:\n\n"
               "- the features and preconditions of a linear search and a binary search\n- the benefits and drawbacks of each search in this scenario\n"
               "- a conclusion justifying which search should be used.\n\nYou should refer to the Big O complexities in your answer.", 9, [
-            ("Linear search checks each record in turn from the start until the target is found or the end is reached", ["each", "in turn", "one by one", "sequential", "every record", "from the start"]),
+            ("Linear search checks each record in turn from the start until the target is found or the end is reached", ["in turn", "one by one", "sequential", "every record", "from the start"]),
             ("Linear search has no precondition: it works on data in any order", ["unsorted", "no precondition", "any order", "not sorted", "does not need"]),
             ("Binary search repeatedly checks the middle record and discards the half that cannot contain the target", ["middle", "discard", "half", "halves"]),
             ("Binary search requires the data to be sorted, which the catalogue already is", ["sorted", "precondition", "in order"]),
@@ -652,12 +652,12 @@ H446_02_C = Paper(
             ("Binary search is O(log n): at most about 25 comparisons for 30 million records", ["log", "25", "24", "logarithmic"]),
             ("Both need O(1) space, so memory does not decide between them", ["o(1)", "space", "memory", "constant"]),
             ("Drawback of binary search: each new record must be inserted in the right place to keep the array sorted", ["insert", "keep it sorted", "re sort", "resort", "sorted after", "new records", "maintain"]),
-            ("Conclusion: binary search, because searches happen many times a day and it is far faster on so many records", ["conclusion", "should use binary", "binary search should", "binary is better", "recommend", "therefore"]),
+            ("Conclusion: binary search, because searches happen many times a day and it is far faster on so many records", ["conclusion", "should use binary", "binary search should", "binary is better", "recommend", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A linear search checks each record in turn from the start until it finds the ISBN or reaches the end. It has no precondition, so it works on unsorted data, but it is O(n): in the worst case all 30 million records are checked. A binary search checks the middle record and discards the half that cannot contain the ISBN, repeating until it is found. Its precondition is that the data is sorted, which the catalogue already is, and it is O(log n): at most about 25 comparisons for 30 million records. Both use O(1) space. The drawback of binary search is that every new record must be inserted in the correct place to keep the array sorted, which takes time, but that happens weekly while searches happen many times a day. Binary search should be used, because it is millions of times faster on a catalogue of this size.",
               command="Compare", label="2(a)", figure=SEARCHES),
         write("The library wants to launch a new online search system. Describe what is meant by performance modelling.", 3, [
             ("Using mathematical or simulated models to predict how a system will behave", ["model", "simulat", "predict", "mathematical", "estimate"]),
-            ("Under different loads, such as many users at once, without having to test the real system", ["load", "many users", "stress", "without", "before", "real system", "different conditions"]),
+            ("Under different loads, such as many users at once, without having to test the real system", ["load", "many users", "stress", "before", "real system", "different conditions"]),
             ("So that problems such as bottlenecks can be found early, and the system's speed and capacity can be judged", ["bottleneck", "problem", "slow", "capacity", "response time", "speed", "early"]),
         ], "Performance modelling uses mathematical models or simulations to predict how a system will behave under different loads, such as thousands of users at once, without needing to build or risk the real system. It shows up bottlenecks early and lets the designers judge whether the system will be fast enough.",
               command="Describe", label="2(b)(i)"),
@@ -721,11 +721,11 @@ H446_02_C = Paper(
             ("Once the pipeline is full, one instruction is completed every interval, increasing throughput", ["one instruction", "every interval", "each interval", "throughput"]),
             ("A branch means the instructions already in the pipeline may be the wrong ones, so it must be flushed", ["branch", "jump", "flush", "wrong instruction"]),
             ("An instruction that needs the result of the one before may have to wait, stalling the pipeline", ["depend", "stall", "wait", "hazard", "bubble"]),
-            ("Conclusion: pipelining is worthwhile, because millions of instructions are processed, so the gain far outweighs the cost of occasional flushes", ["conclusion", "worthwhile", "justified", "outweigh", "millions", "overall"]),
+            ("Conclusion: pipelining is worthwhile, because millions of instructions are processed, so the gain far outweighs the cost of occasional flushes", ["conclusion", "worthwhile", "justified", "outweigh", "millions", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Pipelining overlaps the stages of different instructions: while one instruction is being decoded the next is being fetched, so no part of the processor is idle. In interval 1 instruction 1 is fetched; in interval 2 it is decoded while instruction 2 is fetched; by interval 4 all four stages are busy, with instruction 1 writing back, 2 executing, 3 being decoded and 4 being fetched. Instruction 5 is fetched in interval 5 and written back in interval 8, so all five finish after 8 intervals instead of the 20 needed without pipelining, and once the pipeline is full one instruction completes every interval. The gain is lost when a branch is taken, because the instructions already fetched may be the wrong ones and the pipeline must be flushed, and when an instruction needs a result that is not ready yet, which stalls it. Because this processor will handle millions of instructions, and most do not branch, pipelining greatly increases throughput and is well worth using.",
               command="Discuss", label="4"),
         write("Explain why the graph in Fig. 5 is an abstraction of the problem.", 2, [
-            ("It removes details that do not matter, such as the real positions of the depots and the drones themselves", ["remov", "ignore", "unnecessary", "detail", "position", "location", "not needed", "hide"]),
+            ("It removes details that do not matter, such as the real positions of the depots and the drones themselves", ["remov", "ignore", "unnecessary", "detail", "position", "location", "not needed", "hide", "leaves out", "does not affect the choice", "where the depots really are"]),
             ("It keeps only what is needed to find the cheapest route: depots as nodes, routes as directed edges and costs as weights", ["nodes", "edges", "weights", "costs", "only what", "keeps", "direction"]),
         ], "The graph leaves out everything that does not affect the choice of route, such as where the depots really are, the weather and the drones themselves. It keeps only what is needed: the depots as nodes, the routes as directed edges and the cost of each route as its weight.",
               command="Explain", label="5(a)", figure=ROUTES,
@@ -754,7 +754,7 @@ H446_02_C = Paper(
         ], "Syntax highlighting shows keywords, strings and variables in different colours, so the structure of the code is clear and mistakes stand out. Auto completion suggests the names of variables and functions while the student types, saving time and preventing spelling mistakes. Automatic indentation keeps every block laid out correctly, and code folding hides blocks that are not being worked on, so a long program is easier to navigate.",
               command="Identify", label="6(a)"),
         write("Explain what is meant by the scope of a variable.", 2, [
-            ("The scope is the part of the program in which the variable can be accessed", ["part of the program", "where", "accessed", "visible", "used"]),
+            ("The scope is the part of the program in which the variable can be accessed", ["part of the program", "accessed", "visible"]),
             ("A local variable's scope is the subroutine it is declared in; a global variable's scope is the whole program", ["local", "global", "subroutine", "function", "whole program"]),
         ], "The scope of a variable is the part of the program in which it can be used. A local variable can only be used inside the subroutine where it is declared, while a global variable can be used anywhere in the program.",
               command="Explain", label="6(b)(i)"),
@@ -800,7 +800,7 @@ H446_02_C = Paper(
         # ---------------------------------------------------- Section B
         write("Describe how a linked list stores its data.", 3, [
             ("Each item is stored in a node, which holds the data and a pointer to the next node", ["node", "pointer", "next", "link"]),
-            ("A head pointer holds the location of the first node, and the last node's pointer is null", ["head", "start", "first node", "null", "none", "last node"]),
+            ("A head pointer holds the location of the first node, and the last node's pointer is null", ["head", "start", "first node", "null", "last node"]),
             ("The nodes do not have to be next to each other in memory, and the list grows and shrinks as nodes are added or removed", ["anywhere in memory", "not contiguous", "not next to each other", "dynamic", "grow", "shrink", "any order"]),
         ], "Each item is stored in a node that holds the data and a pointer to the next node. A head pointer gives the first node, and the last node's pointer is null. The nodes can be anywhere in memory, and the list grows and shrinks as nodes are added and removed.",
               command="Describe", label="8(a)", section="Section B",
@@ -855,7 +855,7 @@ H446_02_C = Paper(
                     TRACK_FULL + PLAYLIST_INIT + INSERT + OUTPUT_LIST + '\n\nmyList = Playlist()\nmyList.insertTrack("Intro")\nmyList.insertTrack("Rise")\nmyList.insertTrack("Outro")\n'],
              label="8(d)", filename="playlist.py"),
         write("A new method, removeTrack, takes a title as a parameter, finds the first track with that title and removes it from the playlist. Describe the steps the method needs to follow, and the decisions it needs to make, to remove the correct track.", 5, [
-            ("If headTrack is null the playlist is empty, so there is nothing to remove", ["empty", "null", "none", "nothing to remove"]),
+            ("If headTrack is null the playlist is empty, so there is nothing to remove", ["empty", "null", "nothing to remove"]),
             ("If the head track has the title, set headTrack to the head's next track", ["head", "headtrack", "first track"]),
             ("Otherwise traverse the list, keeping a pointer to the previous track as well as the current one", ["previous", "traverse", "current", "follow", "loop"]),
             ("When the current track has the title, set the previous track's nextTrack to the current track's nextTrack, so it is bypassed", ["bypass", "skip", "point to the next", "setnexttrack", "nexttrack"]),
@@ -881,7 +881,7 @@ H446_02_C = Paper(
             ("A fixed size array may fill up or waste memory, while a linked list grows and shrinks as needed", ["fixed size", "fill up", "full", "waste", "grow", "shrink", "dynamic"]),
             ("Linked list drawback: each node needs extra memory for its pointer", ["extra memory", "more memory", "memory for the pointer", "overhead"]),
             ("The array design is simpler to write and to understand", ["simpler", "easier", "less code", "simple"]),
-            ("A justified conclusion: for frequent insertions and removals the linked list is more efficient, while an array suits a playlist that is mostly read in order or by position", ["conclusion", "more efficient", "overall", "therefore", "recommend", "best"]),
+            ("A justified conclusion: for frequent insertions and removals the linked list is more efficient, while an array suits a playlist that is mostly read in order or by position", ["conclusion", "more efficient", "overall", "recommend", "best", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "In the object oriented design each track is an object holding its title and a pointer to the next track, and the Playlist object holds a pointer to the first. The classes can be reused in other programs, for example for a queue of videos, and extended through inheritance, and because the attributes are private they can only be changed through methods, which protects the list from accidental damage. The array design stores the titles next to each other in memory, so any track can be reached directly by its index in O(1) time, which suits jumping to a track or shuffling, and it is simpler to write. However, inserting or removing a title means moving every later title along one place, which is O(n), and a fixed size array can fill up or waste memory. In the linked list, finding a position means following the pointers from the head, which is O(n), and every node needs extra memory for its pointer, but once the position is found an insertion or removal only changes one or two pointers and nothing has to be moved, and the list grows and shrinks as needed. For a program that often inserts and removes tracks, the linked list of objects is the more efficient and the more maintainable design; the array is only better for playlists that are mostly read in order or accessed by position.",
               command="Compare", label="8(g)"),
     ],
@@ -1037,7 +1037,7 @@ H046_01_A = Paper(
             ("Client server benefit: backups, security and user accounts are managed centrally in one place", ["central", "one place", "backup", "security", "user accounts", "managed"]),
             ("Client server benefit: the server can be powerful, with large storage for the video files, and the network can grow easily", ["powerful", "large storage", "scale", "grow", "add more"]),
             ("Client server drawback: the server is expensive and needs managing, and if it fails nobody can reach the files", ["expensive", "cost", "manage", "single point", "fails", "failure", "specialist"]),
-            ("A justified conclusion for 6 computers that will not grow", ["conclusion", "recommend", "should use", "overall", "therefore", "best"]),
+            ("A justified conclusion for 6 computers that will not grow", ["conclusion", "recommend", "should use", "overall", "best", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "In a peer to peer network every computer has equal status and shares its own files and devices, such as the printer, directly with the others. In a client server network a central server stores the files and provides services, and the clients send requests to it. Peer to peer is cheap and simple to set up, with no server or network manager to pay for, which suits 6 computers. However, the files are spread across the computers, so each must be backed up and secured separately, a file is unavailable when the computer holding it is off, and copying large videos slows down whoever is sharing them. Client server keeps every file, backup and user account in one place, and a powerful server with large storage would handle the videos well, but it costs more, needs managing, and if it fails no one can reach the files. With only 6 computers and no plans to grow, peer to peer would work and would cost least. However, the files are large and valuable, so they need reliable central backups and must always be available, which peer to peer cannot guarantee. The studio should therefore use a small client server network with a single file server, which is worth its extra cost.",
               command="Discuss", label="5"),
 
@@ -1059,7 +1059,7 @@ H046_01_A = Paper(
             ("Lossy compression suits the photographs and videos, which become much smaller while still looking good enough", ["photo", "image", "video", "good enough", "quality"]),
             ("Drawback: too much lossy compression makes the products look blurred or blocky, which could put customers off", ["blur", "block", "artefact", "pixelat", "poor quality", "put off", "customers"]),
             ("The CSS and JavaScript must use lossless compression, because losing a single character would stop the code working", ["code", "css", "javascript", "stop working", "every character", "must be lossless", "break"]),
-            ("Conclusion: lossy compression for the photographs and videos, lossless for the CSS and JavaScript", ["conclusion", "lossy for", "lossless for", "overall", "should use"]),
+            ("Conclusion: lossy compression for the photographs and videos, lossless for the CSS and JavaScript", ["conclusion", "lossy for", "lossless for", "overall", "should use", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Lossy compression permanently removes data that people are unlikely to notice, such as fine detail or colours that differ only slightly, giving much smaller files. Lossless compression makes files smaller without losing anything, so the original can be rebuilt exactly; run length encoding stores a repeated value once with a count, and dictionary coding replaces repeated words with short codes. Compressing the files makes the pages load faster, especially on phones, and uses less bandwidth and storage, which matters for large videos. The photographs and videos should use lossy compression, because they shrink greatly and still look good, although compressing them too much would make the products look blurred or blocky and could put customers off, so the level must be chosen carefully. The CSS and JavaScript must use lossless compression, because removing even one character would stop the code working; dictionary coding works well on code, where the same keywords appear many times. So the shop should use lossy compression for photographs and videos and lossless compression for its code.",
               command="Discuss", label="6(b)"),
 
@@ -1357,7 +1357,7 @@ H046_02_A = Paper(
         write("Compare the suitability of a binary search and a linear search for finding a parcel's record.\n\nYou should include the following in your answer:\n\n"
               "- the features of a binary search and a linear search, and any preconditions\n- the benefits and drawbacks of each search, including the preconditions, in this scenario\n"
               "- a conclusion that justifies the most appropriate algorithm for this scenario.", 9, [
-            ("Linear search checks each record in turn until the tracking number is found or the end is reached", ["each", "in turn", "one by one", "sequential", "every record", "from the start"]),
+            ("Linear search checks each record in turn until the tracking number is found or the end is reached", ["in turn", "one by one", "sequential", "every record", "from the start"]),
             ("Linear search has no precondition, so it works on this unordered array", ["unsorted", "unordered", "no precondition", "any order", "not sorted", "does not need"]),
             ("Linear search is slow here: up to 500 000 comparisons, O(n)", ["500 000", "500000", "slow", "o(n)", "every record", "worst case", "linear time"]),
             ("Binary search repeatedly checks the middle record and discards the half that cannot contain the tracking number", ["middle", "discard", "half", "halves"]),
@@ -1365,7 +1365,7 @@ H046_02_A = Paper(
             ("Sorting 500 000 records takes a long time, O(n log n), and must be repeated as new parcels are added", ["sorting takes", "time to sort", "n log n", "new parcels", "re sort", "resort", "added", "long time"]),
             ("Once the array is sorted, a binary search needs at most about 19 comparisons, O(log n)", ["19", "20", "log", "logarithmic", "few comparisons"]),
             ("With many searches, and customers entering several numbers at once, the cost of sorting is soon outweighed", ["many searches", "several", "multiple", "outweigh", "worth", "repeated"]),
-            ("A justified conclusion for this scenario", ["conclusion", "recommend", "should", "overall", "therefore", "best"]),
+            ("A justified conclusion for this scenario", ["conclusion", "recommend", "overall", "best", "should be kept sorted", "should use a binary search", "records should", "binary search is better", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A linear search checks each record in turn until it finds the tracking number or reaches the end. It has no precondition, so it works on the unordered array as it is, but it is O(n): a search may need all 500 000 comparisons, and a customer who enters several numbers waits for several full searches. A binary search checks the middle record and discards the half that cannot contain the number, repeating until it is found. It needs the array to be sorted by tracking number first, which takes O(n log n) time for 500 000 records and has to be maintained as new parcels are added. Once sorted, though, each search needs at most about 19 comparisons, O(log n). Because the company searches constantly and customers often enter several numbers, the one off cost of sorting is soon outweighed, so the records should be kept sorted and searched with a binary search.",
               command="Compare", label="4",
               lead="A delivery company stores the records of 500 000 parcels in an unordered 1 dimensional array. Each record holds 15 data items, including a unique integer tracking number. A customer enters a tracking number, and the program outputs the parcel's details or a message saying it was not found. Some customers enter several tracking numbers at once."),

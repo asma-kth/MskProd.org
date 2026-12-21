@@ -73,7 +73,7 @@ LESSONS = [
                command="Explain"),
             Written("Explain why hardware and software are each useless without the other.", 2, [
                 MP("Hardware does nothing useful without instructions from software",
-                   ["instructions", "tell it", "nothing useful", "does nothing"]),
+                   ["instructions", "tell it", "nothing useful", "does nothing useful", "useless without", "cannot do anything"]),
                 MP("Software is bits that need hardware to be held and run on",
                    ["run on", "needs hardware", "bits", "stored in", "held in"]),
             ], "Hardware does nothing useful without software to give it instructions, and software is just a pattern of bits that needs hardware to be stored in and to run on.",
@@ -245,7 +245,7 @@ LESSONS = [
                    ["toggle", "toggles", "turns on", "switch on", "comes on"]),
                 MP("With both switches in the same position, the output is 0 and the light is off", ["same", "off"]),
                 MP("OR would not work: with both inputs 1, OR leaves the light on",
-                   ["or would", "or gate", "both are 1", "stay on", "stays on"]),
+                   ["or gate", "both are 1", "stay on", "stays on"]),
             ], "XOR outputs 1 when its inputs are different. With both switches in the same position, the inputs are equal, so the output is 0 and the light is off. Flipping either switch makes the inputs differ, so the light turns on, and flipping either one again makes them the same, so it goes off. An OR gate would not work, because with both switches up both inputs are 1 and OR would leave the light on.",
                command="Explain",
                frame=["XOR outputs 1 when", "With both switches the same,", "Flipping either switch", "An OR gate would not work because"]),

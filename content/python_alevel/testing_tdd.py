@@ -372,7 +372,7 @@ Testing answers are marked on matching the term to the situation, and on tests t
     ],
     exam=[
         EQ("Describe the difference between black box testing and white box testing.", 4, [
-            MP("In black box testing the tester does not know, or does not use, the code", ["does not know", "no knowledge", "without", "cannot see", "not use the code"]),
+            MP("In black box testing the tester does not know, or does not use, the code", ["does not know", "no knowledge", "cannot see", "not use the code"]),
             MP("Tests are chosen from the specification, checking that the right output is given for an input", ["specification", "requirements", "input and output", "expected output"]),
             MP("In white box testing the tester knows the code", ["knows the code", "can see the code", "knowledge of the code", "uses the code", "structure"]),
             MP("Tests are chosen so that every path, branch or statement in the code is executed", ["every path", "every branch", "every statement", "all paths", "coverage", "all branches"]),
@@ -388,8 +388,8 @@ Testing answers are marked on matching the term to the situation, and on tests t
             MP("Imports unittest, and a class that inherits from unittest.TestCase", ["import unittest", "unittest.testcase", "testcase"]),
             MP("Test methods whose names start with test", ["def test", "test_"]),
             MP("A normal data test, such as racecar or Level, with assertTrue or assertFalse", ["racecar", "level", "asserttrue", "assertfalse", "normal"]),
-            MP("A boundary test, such as an empty string or one character", ["empty", "empty string", "one character", "single character", "boundary", "'a'"]),
-            MP("A test for erroneous or unusual data, using assertRaises or a check of the expected result", ["assertraises", "erroneous", "number", "none", "123", "expected"]),
+            MP("A boundary test, such as an empty string or one character", ["empty", "empty string", "one character", "single character", "boundary"]),
+            MP("A test for erroneous or unusual data, using assertRaises or a check of the expected result", ["assertraises", "erroneous", "number", "123", "expected"]),
         ], r"""```python
 import unittest
 

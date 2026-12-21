@@ -192,7 +192,7 @@ LESSONS = [
         long=[
             Written("A student puts =B2*E1 in C2 to add VAT using the rate in E1, then fills it down. Every row after the first shows the wrong answer. Explain what has gone wrong, and how to fix it.", 4, [
                 MP("E1 is relative, so it moves to E2, E3 and so on as the formula is copied", ["e2", "e3", "changes", "moves down", "relative"]),
-                MP("Those cells are empty, so the answer is 0", ["empty", "blank", "nothing in", "zero", "0"]),
+                MP("Those cells are empty, so the answer is 0", ["empty", "blank", "zero", "0", "nothing in them", "cells are empty", "empty cells", "blank cells", "are blank"]),
                 MP("Fix it by making E1 absolute: $E$1", ["absolute", "dollar", "lock", "locked"]),
                 MP("Then each row uses its own price but always the rate in E1", ["fill down", "copy down", "b3", "always e1", "stays e1", "same cell", "own price"]),
             ], "E1 is a relative reference, so when the formula is filled down it moves to E2, E3 and so on. Those cells are empty, so every row after the first multiplies by zero and shows 0. The fix is to make the rate absolute, =B2*$E$1, and fill it down again: each row then uses its own price, B3, B4 and so on, but always the rate in E1.",
@@ -333,7 +333,7 @@ LESSONS = [
                 MP("A model is only as good as its data and assumptions", ["assumptions", "assume", "only as good", "data put in", "inaccurate data", "estimates", "accuracy of the data"]),
                 MP("Real events such as disease, disasters or migration cannot be predicted", ["unpredictable", "disaster", "migration", "disease", "events", "can't predict", "cannot predict", "pandemic", "unexpected"]),
                 MP("A model is simplified, so some factors are left out", ["simplified", "simplify", "leaves out", "left out", "abstraction", "factors"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "A spreadsheet model is useful because formulas can apply a growth rate to the population each year, and the results recalculate automatically. Planners can change the birth or death rate to compare different what if scenarios, and a line chart can show the trend clearly. However, a model is only as good as the data and assumptions put into it, and it is a simplified version of reality, so many factors are left out. Real events such as disease, a natural disaster or people moving to or from the island cannot be predicted. Overall, the model is a useful guide to likely trends, but its predictions become less reliable the further ahead they go.",
                command="Evaluate",
                frame=["The model is useful because", "It also lets planners", "However, a model is only as good as", "Overall,"]),

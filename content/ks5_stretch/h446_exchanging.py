@@ -80,7 +80,7 @@ LESSONS = [
                 MP("Identical passwords then produce different hashes",
                    ["different hashes", "different hash", "identical passwords", "same password", "unique"]),
                 MP("Precomputed rainbow tables become useless",
-                   ["rainbow", "precomputed", "pre computed", "lookup table", "look up table", "tables of hashes"]),
+                   ["rainbow", "precomputed", "pre computed", "lookup table", "look up table", "tables of hashes", "cannot use precomputed", "cannot use rainbow", "cannot use a rainbow", "cannot look up", "cannot be looked up", "useless"]),
             ], "A random salt is added to each password, so two people with the same password get different hashes, "
                "and attackers cannot use precomputed rainbow tables to look the hashes up.",
                command="Explain"),
@@ -307,7 +307,7 @@ LESSONS = [
                frame=["In first normal form", "In second normal form", "In third normal form", "In short"]),
             Written("Explain how the ACID properties protect a bank transfer between two accounts.", 4, [
                 MP("Atomicity: the debit and the credit both happen, or neither does",
-                   ["atomicity", "all or nothing", "neither", "or none"]),
+                   ["atomicity", "all or nothing", "or none"]),
                 MP("Consistency: the database moves from one valid state to another",
                    ["consistency", "valid state", "rules", "created", "lost", "balance"]),
                 MP("Isolation: transfers running at the same time cannot interfere",

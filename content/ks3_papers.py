@@ -37,20 +37,20 @@ Y7_AUTUMN = Paper(
         ], "System software runs the computer itself. The operating system, such as Windows or Android, is the main example, and without it the computer would not work at all. Application software is installed so that the user can carry out a particular task, such as a browser for looking at web pages or a word processor for writing.", "State"),
 
         EQ("A student saves every piece of work straight onto the desktop with names like new1, new2 and new3. Describe two problems this will cause, and state one thing they should do instead.", 3, [
-            MP("The names do not say what is in the file, so work is hard to find", ["hard to find", "cannot find", "difficult to find", "does not say", "no idea what", "waste time looking"]),
+            MP("The names do not say what is in the file, so work is hard to find", ["hard to find", "cannot find", "difficult to find", "does not say", "no idea what", "waste time looking", "tell you nothing", "nothing about what is inside", "one file after another"]),
             MP("The wrong file could be handed in, or work could be overwritten by mistake", ["wrong file", "hand in", "overwrite", "lose work", "muddled", "mixed up", "save over"]),
             MP("They should use sensible file names and folders for each subject and topic", ["sensible name", "meaningful name", "folder", "subject", "organise", "hierarchy", "name that says"]),
         ], "The first problem is that names like new1 tell you nothing about what is inside the file, so finding a particular piece of work later means opening one file after another until the right one appears. The second problem is that it becomes very easy to hand in the wrong file, or to save over work that was already there, because nothing on the screen distinguishes one file from another. Instead they should give every file a name that says what it is, such as year7-networks-homework, and store files in folders arranged by subject and then by topic.", "Describe"),
 
         EQ("Give three reasons why you should log off a school computer when you have finished using it.", 3, [
-            MP("Anything done afterwards on that account looks as though you did it", ["look like you", "blamed", "appear that you", "your name", "pretend to be you", "in trouble"]),
+            MP("Anything done afterwards on that account looks as though you did it", ["look like you", "blamed", "appear that you", "your name", "pretend to be you", "in trouble", "looks exactly as though", "as though you did it", "looks as though"]),
             MP("Someone else could read, change or delete your work", ["read your files", "delete", "change your work", "see your files", "access your work", "copy your work"]),
             MP("Someone could send messages or post something as you", ["send messages", "post", "email", "message as you", "impersonate", "say things"]),
         ], "The first reason is that your account is yours, so anything done while you are still logged in looks exactly as though you did it, and you would have to explain it. The second reason is that anyone who sits down at the machine can open, change or delete your work, and a whole term of work can disappear in seconds. The third reason is that they could send messages or post things using your account, which could get you into serious trouble and would be very hard to prove was not you.", "Give"),
 
         EQ("Explain why the order of the blocks in a Scratch script matters. Use an example in your answer.", 3, [
             MP("A computer carries out instructions in the order they are given", ["in order", "one after another", "order they are given", "top to bottom", "sequence", "step by step"]),
-            MP("Swapping two blocks changes what the program actually does", ["different result", "changes what", "wrong place", "does not work", "not what you wanted", "wrong output"]),
+            MP("Swapping two blocks changes what the program actually does", ["different result", "changes what", "wrong place", "does not work", "not what you wanted", "wrong output", "different direction", "drawing is wrong", "just as wrong", "right blocks in the wrong order"]),
             MP("Gives a sensible example", ["move 100 steps", "turn 90", "sprite ends up", "draws the wrong", "says hello", "moves first", "turns first"]),
         ], "A computer is extremely literal. It carries out the blocks in exactly the order they are joined together, from the top of the script downwards, and it never works out what you meant. That means putting the right blocks in the wrong order is just as wrong as using the wrong blocks. For example, if a sprite is told to move 100 steps and then turn 90 degrees it walks along one side of a square and then faces a new direction, but if the turn block is put first the sprite turns on the spot and then walks off in a completely different direction, so the finished drawing is wrong.", "Explain"),
 
@@ -69,7 +69,7 @@ Y7_AUTUMN = Paper(
 
         EQ("A quiz sprite asks 'What colour is the sky?' and should say 'Correct' if the answer is blue, and 'Try again' if it is not. Write the blocks you would use.", 3, [
             MP("Uses an ask and wait block so the reply is stored in answer", ["ask", "answer", "ask and wait", "asks the question"]),
-            MP("Uses an if then else block with the condition answer = blue", ["if", "else", "answer = blue", "condition", "if then else"]),
+            MP("Uses an if then else block with the condition answer = blue", ["else", "answer = blue", "condition", "if then else"]),
             MP("Says Correct when true and Try again when false", ["say correct", "correct", "try again", "well done"]),
         ], "When the green flag is clicked, use an ask 'What colour is the sky?' and wait block, which stores what the player types in the answer box. Then use an if answer = blue then, else block. Inside the if part put say 'Correct' for two seconds, and inside the else part put say 'Try again' for two seconds. Only one of the two paths runs, so the sprite gives exactly one reply each time.", "Write"),
 
@@ -91,7 +91,7 @@ Y7_AUTUMN = Paper(
             MP("Check the order of the blocks", ["order", "sequence", "right order", "wrong order"]),
             MP("Check that every variable is set at the start", ["set to 0", "variable is set", "reset", "set at the start", "left over from last time"]),
             MP("Check the conditions are the right way round", ["condition", "greater than", "less than", "right way round", "wrong operator", "wrong symbol"]),
-            MP("Check the script is on the correct sprite, and click blocks one at a time to see what they do", ["right sprite", "correct sprite", "wrong sprite", "click the blocks", "one at a time", "test each block"]),
+            MP("Check the script is on the correct sprite, and click blocks one at a time to see what they do", ["right sprite", "correct sprite", "wrong sprite", "click the blocks", "one at a time", "test each block", "sprite they think", "click each block", "each block on its own", "attached to the sprite"]),
         ], "First they should read the order of the blocks, because a script with the right blocks in the wrong order is one of the most common faults. Second they should check that every variable is set at the start, since a score or a timer left over from the last game causes strange behaviour the moment the green flag is clicked. Third they should look closely at every condition, because a greater than sign where a less than sign was meant makes the program do exactly the opposite of what was intended. Fourth they should check the script is attached to the sprite they think it is, and then click each block on its own and watch what happens, which shows very quickly which block is not doing its job.", "Describe"),
     ],
 )
@@ -169,7 +169,7 @@ Y7_SUMMER = Paper(
         ], "A bitmap image is stored as a grid of pixels, with the colour of every single pixel recorded, while a vector image is stored as a list of instructions for drawing shapes, such as a circle at a certain position with a certain radius and fill colour. The second difference follows from the first. Enlarging a bitmap makes it blocky, because there is no extra detail to show and the existing pixels simply get bigger, whereas a vector stays perfectly sharp at any size because the shapes are worked out and drawn again each time. A photograph should be stored as a bitmap, because it is full of irregular detail and slight colour changes that could not sensibly be described as a set of shapes.", "Compare"),
 
         EQ("Describe two things that make a logo effective, and explain why each one matters.", 4, [
-            MP("It is simple", ["simple", "not complicated", "few shapes", "clean", "uncluttered"]),
+            MP("It is simple", ["simple", "not complicated", "few shapes", "clean", "uncluttered", "simplicity"]),
             MP("So it is still recognisable when it is very small, such as on a browser tab", ["small", "tab", "recognisable", "icon", "tiny", "far away"]),
             MP("A second feature, such as working in one colour, being distinctive, or suiting the audience", ["one colour", "black and white", "distinctive", "different from", "suits the audience", "appropriate", "scalable"]),
             MP("Explains why that second feature matters", ["stands out", "not confused", "remembered", "printed", "engraved", "photocopy", "any size", "sharp", "suits"]),
@@ -178,7 +178,7 @@ Y7_SUMMER = Paper(
         EQ("Explain how a photograph is stored on a computer, and explain why a photograph taken at a higher resolution takes up more storage space.", 4, [
             MP("The image is a grid of pixels", ["pixels", "grid", "dots", "squares"]),
             MP("The colour of each pixel is stored as a binary number", ["binary", "number", "code", "stored as numbers", "1s and 0s"]),
-            MP("A higher resolution means there are more pixels in the image", ["more pixels", "higher resolution", "more dots", "greater number"]),
+            MP("A higher resolution means there are more pixels in the image", ["more pixels", "higher resolution", "more dots", "greater number", "has more of them", "how many pixels the image contains", "doubling the number of pixels", "number of pixels"]),
             MP("Every extra pixel needs its own number, so the file is bigger", ["each pixel needs", "more numbers", "bigger file", "more data", "more storage", "larger file"]),
         ], "A photograph is stored as a grid of tiny squares called pixels, and the colour of each pixel is recorded as a binary number. The computer also stores the width and height so that it knows how to arrange the pixels back into a picture. Resolution means how many pixels the image contains, so a photograph taken at a higher resolution simply has more of them. Since every single pixel needs its own binary number to record its colour, doubling the number of pixels doubles the number of values stored, and the file gets bigger. That is why a higher quality photograph always takes up more space.", "Explain"),
 
@@ -347,7 +347,7 @@ Y8_SUMMER = Paper(
         ], "A while loop keeps running for as long as its condition is true, and the condition is only rechecked at the top of each pass. If nothing inside the loop changes the variable that the condition tests, that condition can never become false, so the loop runs forever and the same value is printed over and over. The fix is to make sure something inside the loop changes the value being tested, such as adding the line count = count + 1 inside the loop so that count eventually reaches the limit and the loop stops.", "Explain"),
 
         EQ("Write a Python program that asks the user for five numbers, stores them in a list, and then prints the largest number and the average.", 4, [
-            MP("Creates a list and uses a loop that repeats five times", ["list", "range 5", "loop", "five times", "for"]),
+            MP("Creates a list and uses a loop that repeats five times", ["list", "range 5", "loop", "five times"]),
             MP("Converts each input to a number and appends it to the list", ["int", "input", "append", "add to the list", "convert"]),
             MP("Uses max to find the largest value", ["max", "largest", "maximum"]),
             MP("Uses sum divided by len for the average and prints both results", ["sum", "len", "average", "divide", "print"]),
@@ -379,7 +379,7 @@ Y8_SUMMER = Paper(
             MP("Wired connections are more reliable, as the signal is not weakened by distance or walls", ["reliable", "interference", "walls", "distance", "signal", "drop out"]),
             MP("Wired connections are more secure, since physical access is needed", ["secure", "physical access", "plug in", "through the air", "intercept"]),
             MP("Wireless is cheaper and quicker to install and lets devices move around", ["cheaper", "no cables", "install", "move", "tablets", "laptops", "convenient"]),
-            MP("Gives a clear recommendation and justifies it for this situation", ["recommend", "should use", "therefore", "conclusion", "best", "wired because", "wireless because"]),
+            MP("Gives a clear recommendation and justifies it for this situation", ["recommend", "should use", "conclusion", "best", "wired because", "wireless because", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A wired connection is faster and far more consistent, because the data travels along a cable that nothing else is sharing, and it is more reliable since the signal is not weakened by distance, walls or interference from other equipment. It is also more secure, because an attacker would have to get into the room and physically plug in rather than simply being close enough to pick up a signal travelling through the air. Wireless has real advantages too. It is much cheaper and quicker to install because no cables have to be run through walls and floors, and it lets tablets and laptops be moved around the room or taken to another part of the school. For a room of fixed desktop computers that never move, the school should use wired connections, because speed, reliability and security matter more than mobility and the machines are staying where they are. A wireless access point should be added as well, so that visiting laptops and tablets can still connect.", "Compare"),
     ],
 )
@@ -425,7 +425,7 @@ Y9_AUTUMN = Paper(
         ], "Adding from the right: 0 plus 1 is 1, 0 plus 0 is 0, 1 plus 1 is 0 carry 1, 1 plus 0 plus the carry is 0 carry 1, 0 plus 1 plus the carry is 0 carry 1, 1 plus 1 plus the carry is 1 carry 1, 1 plus 0 plus the carry is 0 carry 1, and 0 plus 0 plus the carry is 1. The answer is 10100001, which is 161 in denary, and 108 plus 53 does equal 161. It fits into eight bits, so there is no overflow.", "Add"),
 
         EQ("Explain what is meant by overflow in binary addition.", 2, [
-            MP("The result of the addition needs more bits than are available", ["too big", "more bits", "does not fit", "exceeds", "beyond"]),
+            MP("The result of the addition needs more bits than are available", ["too big", "more bits", "does not fit", "exceeds", "beyond", "too large", "too large to fit", "no ninth bit", "ninth bit"]),
             MP("A carry comes out of the leftmost column and is lost, so the stored answer is wrong", ["carry", "leftmost", "lost", "wrong answer", "incorrect", "ninth bit"]),
         ], "Overflow happens when the answer to an addition is too large to fit into the number of bits available. A carry is produced out of the leftmost column, but with only eight bits there is no ninth bit to hold it, so the carry is lost and the value that gets stored is not the correct answer.", "Explain"),
 
@@ -462,18 +462,18 @@ Y9_AUTUMN = Paper(
 
         EQ("Describe two effects of increasing the sample rate when recording sound.", 4, [
             MP("More samples are taken every second", ["more samples", "measured more often", "higher rate", "more measurements"]),
-            MP("The digital recording is a closer match to the original analogue sound", ["closer", "more accurate", "better quality", "more like the original", "truer"]),
+            MP("The digital recording is a closer match to the original analogue sound", ["closer", "more accurate", "better quality", "more like the original", "truer", "more closely", "follows the shape", "shape of the original"]),
             MP("The file size increases", ["bigger", "larger", "more storage", "file size goes up"]),
             MP("More processing power or bandwidth is needed to play or send it", ["processing", "bandwidth", "slower", "more work", "streaming"]),
         ], "Increasing the sample rate means the height of the wave is measured more often, so the steps of the digital version are narrower and the recording follows the shape of the original analogue wave far more closely, which improves the sound quality. The cost is size. Every extra sample is another set of bits to store, so the file grows in direct proportion to the sample rate, and a larger file takes longer to send over a network and needs more processing to play back.", "Describe"),
 
         EQ("A student says that all files should be stored in the highest possible quality. Discuss whether this is a good idea, giving reasons for and against.", 6, [
             MP("Higher quality means more detail is kept, which matters for editing and for professional use", ["more detail", "quality", "editing", "professional", "better"]),
-            MP("Higher quality files are much larger", ["larger", "bigger", "more storage", "file size"]),
+            MP("Higher quality files are much larger", ["larger", "bigger", "more storage", "file size", "costs size", "doubles the file", "large files", "fill storage", "roughly doubles"]),
             MP("Large files fill storage quickly and cost more to store", ["fills storage", "runs out", "cost", "expensive", "space"]),
             MP("Large files take longer to send, upload or stream, especially on a slow connection", ["slower", "longer to send", "upload", "stream", "bandwidth", "buffering"]),
             MP("Most uses do not need the extra quality, as people cannot tell the difference on a phone screen or through earphones", ["cannot tell", "no difference", "not needed", "small screen", "earphones", "waste"]),
-            MP("Reaches a reasoned conclusion, for example match the quality to the purpose", ["depends", "purpose", "match", "conclusion", "therefore", "should"]),
+            MP("Reaches a reasoned conclusion, for example match the quality to the purpose", ["depends", "purpose", "match", "conclusion", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "There is a real argument for high quality. Keeping more detail matters when a file is going to be edited, printed large or used professionally, because quality lost at the point of capture can never be recovered afterwards. Against that, quality costs size, and the cost is not small: doubling the sample rate or the colour depth roughly doubles the file. Large files fill storage quickly, which either means paying for more or deleting things, and they take much longer to upload, download or stream, which is a serious problem on a slow or metered connection. There is also the question of whether anybody notices. On a phone screen or through cheap earphones, most people genuinely cannot tell a very high quality file from a moderate one, so the extra bits buy nothing. The sensible conclusion is to match the quality to the purpose: capture and archive at high quality when the file will be edited or printed, and store or share a smaller version for everyday use.", "Discuss"),
     ],
 )
@@ -505,7 +505,7 @@ Y9_SUMMER = Paper(
         EQ("Describe the difference between a for loop and a while loop, and give one situation where each is the better choice.", 4, [
             MP("A for loop repeats a known, fixed number of times", ["known number", "fixed", "set number", "count controlled", "how many times"]),
             MP("A while loop repeats until a condition stops being true, and may run any number of times", ["condition", "until", "unknown number", "condition controlled", "as long as"]),
-            MP("Gives a sensible use for a for loop, such as working through every item in a list", ["every item", "list", "ten times", "each of", "known length"]),
+            MP("Gives a sensible use for a for loop, such as working through every item in a list", ["every item", "list", "ten times", "known length"]),
             MP("Gives a sensible use for a while loop, such as asking for input until it is valid", ["until valid", "input", "password", "keeps asking", "not known"]),
         ], "A for loop repeats a set number of times that is known before the loop starts, so it is count controlled. A while loop keeps repeating for as long as a condition is true, and nothing decides in advance how many times that will be, so it is condition controlled. A for loop is the right choice for working through every item in a list of forty names, because the number of repeats is known. A while loop is the right choice for asking a user to enter a password until they get it right, because you cannot know in advance how many attempts they will need.", "Describe"),
 
@@ -530,9 +530,9 @@ Y9_SUMMER = Paper(
 
         EQ("An artificial intelligence system used to shortlist job applicants was found to favour male candidates. Explain how this could have happened.", 4, [
             MP("The system was trained on historic data from the organisation", ["training data", "historic", "past", "previous hires", "old data"]),
-            MP("That data reflected past decisions that were themselves biased", ["biased data", "past bias", "mostly men", "reflected", "unfair decisions"]),
+            MP("That data reflected past decisions that were themselves biased", ["biased data", "past bias", "mostly men", "reflected", "unfair decisions", "most of those people were men", "most were men", "historic decisions", "hired and promoted in the past", "past decisions"]),
             MP("The system learned the pattern in the data rather than judging fairness", ["learns the pattern", "copies", "repeats", "no understanding", "does not know"]),
-            MP("So the bias in the training data is reproduced and applied at scale", ["reproduces", "repeats it", "at scale", "amplifies", "carries on"]),
+            MP("So the bias in the training data is reproduced and applied at scale", ["reproduces", "repeats it", "at scale", "amplifies", "carries on", "applied consistently", "every single application", "larger in effect"]),
         ], "A shortlisting system is trained on data about who the organisation has hired and promoted in the past. If most of those people were men, then the pattern in the data is that successful candidates look like the men already there, and that is precisely the pattern the system learns. The system has no concept of fairness and no way of knowing that the historic decisions were themselves biased: it simply finds the statistical relationship in what it was shown and applies it. The result is that a bias which used to be one interviewer's is now applied consistently to every single application, which makes it both harder to spot and much larger in effect.", "Explain"),
 
         EQ("Describe the difference between a bitmap image and a vector image.", 3, [
@@ -559,7 +559,7 @@ Y9_SUMMER = Paper(
             MP("It is cheaper than employing human examiners", ["cheaper", "cost", "less expensive", "saves money"]),
             MP("It may not understand an unusual but correct answer", ["unusual", "creative", "different wording", "valid but", "does not understand", "misses"]),
             MP("Bias in the training data could disadvantage particular groups of students", ["bias", "unfair", "disadvantage", "training data", "certain groups"]),
-            MP("Reaches a justified conclusion, for example AI marking with human moderation", ["conclusion", "therefore", "should", "combination", "human check", "moderation", "alongside"]),
+            MP("Reaches a justified conclusion, for example AI marking with human moderation", ["conclusion", "combination", "human check", "moderation", "alongside", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The case for it is strong on practicalities. An automated marker can process thousands of scripts in the time a human takes to mark a handful, it applies exactly the same standard to the first script and the four hundredth, and it does not get tired or distracted, which removes a genuine source of unfairness in human marking. It is also far cheaper, and results could be returned much sooner. The case against rests on what marking actually is. A written answer can be correct in a way the mark scheme did not anticipate, and a system trained to recognise expected phrasing may not credit an unusual but valid response, which penalises exactly the strongest candidates. There is also a risk of bias: if the training data under represents certain groups of students, their writing may be systematically marked lower, and because the same system marks everything, that bias applies at national scale. The most defensible position is not to choose one or the other. Automated marking is reasonable for short, factual responses where the mark scheme is closed, but extended answers should still be marked or at least moderated by humans, with a sample checked every session and a clear route for a student to have a script looked at by a person.", "Evaluate"),
     ],
 )

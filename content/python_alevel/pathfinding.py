@@ -292,7 +292,7 @@ Shortest path questions are marked on method shown in a table, and on being exac
 | C to E | 10 |
 | D to E | 2 |"""),
         EQ("In an A* search, four vertices are waiting to be expanded. Their values of g and h are shown. Calculate f for each vertex and state which vertex is expanded next.", 3, [
-            MP("f is calculated as g + h", ["g + h", "g+h", "add"]),
+            MP("f is calculated as g + h", ["g + h", "g+h", "add", "g plus h", "sum of g and h", "f = g + h"]),
             MP("The values are P = 10, Q = 9, R = 12 and S = 10", ["10", "9", "12", "p = 10", "q = 9"]),
             MP("Q is expanded next, as it has the lowest f", ["q", "lowest f", "smallest f", "lowest"]),
         ], "f is g plus h, so P is 4 + 6 = 10, Q is 7 + 2 = 9, R is 3 + 9 = 12 and S is 5 + 5 = 10. The vertex with the lowest value of f is expanded next, which is Q.",

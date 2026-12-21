@@ -511,9 +511,9 @@ This topic gives practical, short questions. Show that you know which tool fits 
         ], "Removing the first item of a list means that every other item has to be moved along one place, so the time taken grows with the length of the list, which is O(n) and slow for a long queue. A deque can add and remove at either end in constant time, O(1), no matter how long it is, so it is a much better choice.",
            command="Explain"),
         EQ("The program shown is run. State the values output by each of the two print statements.", 3, [
-            MP("The first print outputs [('the', 2), ('cat', 1)]", ["the", "2", "cat", "1"]),
-            MP("The word the appears twice, and the first print shows the two most common", ["most common", "two", "twice", "2 times"]),
-            MP("The second print outputs {3: ['the', 'cat', 'sat'], 2: ['on']}", ["3:", "2:", "on", "the', 'cat', 'sat"]),
+            MP("The first print outputs [('the', 2), ('cat', 1)]", ["2", "cat", "1"]),
+            MP("The word the appears twice, and the first print shows the two most common", ["most common", "twice", "2 times"]),
+            MP("The second print outputs {3: ['the', 'cat', 'sat'], 2: ['on']}", ["3:", "2:", "the', 'cat', 'sat"]),
         ], "The first print outputs [('the', 2), ('cat', 1)] because Counter counts the words and most_common(2) gives the two commonest, the appearing twice and cat (the first of the words that appear once) after it. The second print outputs {3: ['the', 'cat', 'sat'], 2: ['on']} because the defaultdict groups the words by their length, creating a new list for each length when it is first used.",
            command="State",
            figure="""```python

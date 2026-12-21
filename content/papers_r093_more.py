@@ -156,7 +156,7 @@ R093_D = Paper(
             ("Add annotations explaining why each item was chosen", ["annotat", "label", "notes", "explain", "caption"]),
             ("Arrange the items clearly, without overlapping, so nothing is hidden", ["overlap", "arrange", "layout", "space", "clutter", "organis", "neat"]),
             ("These changes give the creative director a clear, accurate guide to the look and feel, so the team designs a campaign that matches the brief", ["look and feel", "guide", "clear", "consistent", "matches the brief", "understand", "team"]),
-            ("A judgement: as it stands the mood board is not suitable", ["not suitable", "unsuitable", "not fit", "suitable", "judgement", "overall"]),
+            ("A judgement: as it stands the mood board is not suitable", ["not suitable", "unsuitable", "not fit", "suitable", "judgement", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "As it stands the mood board is not suitable for the creative director. It has no title, so it does not say which campaign or theme it is for; a title such as Nova: a sense of wonder would make its purpose clear at a glance. Half of its images do not fit the brief: the beach at sunset and the magazine sale cutting suggest a holiday or a shop, so they should be removed before they mislead the design team. The board only hints at space through one planet and a note saying space??, and it shows the café, which is the least important content, so it should be given photographs of the three experiences the brief says must be the focus: the dome star shows, the hands on galleries and the evening stargazing. There is no colour palette, so swatches of deep blues, purples and starlight gold with their colour codes should be added, giving the creative director a palette the whole team can use consistently. Samples of fonts and textures, such as a starry night texture and a clean modern sans serif, would set the style of the text and the feel of the campaign. The items overlap, so the planet partly hides the beach, and they should be spread out with space between them, each with a short annotation explaining why it was chosen. With these changes the creative director would have a clear guide to the look and feel that matches the brief, and could brief the designers with confidence.",
               command="Discuss", label="13(a)", figure="!diagram exam-im-moodboard"),
         write("Identify **two** pieces of software that could be used to create a digital mood board.", 2, [
@@ -189,7 +189,7 @@ R093_D = Paper(
             ("Include all the content the brief needs: the three experiences, the opening date and how to book", ["content", "experiences", "date", "book", "opening", "gallery", "stargazing"]),
             ("Show the position of the logo", ["logo"]),
             ("Use clear labels and arrows linking each annotation to its element", ["label", "arrow", "annotat"]),
-            ("Explain why each choice suits the audience and the sense of wonder", ["why", "audience", "wonder", "reason", "justify", "justified", "justification"]),
+            ("Explain why each choice suits the audience and the sense of wonder", ["audience", "wonder", "reason", "justify", "justified", "justification"]),
             ("So the graphic artist knows exactly what to produce, without guessing or going back to the client", ["exactly", "guess", "clear", "understand", "accurate", "consistent", "without asking", "saves time"]),
         ], "I would add a title block giving the client, Nova, the product, a flyer, and a version number and date, so the graphic artist knows which design is current. The diagram should state the size, A5 portrait, so the artist sets up the document correctly. Each vague label needs replacing: big writing becomes the heading Nova: the night sky, up close, with its font named, a bold sans serif at 48 point, and the body font and size given too; picture becomes a description of the image, a photograph of the dome during a star show; and some info becomes the actual content the brief requires: the three experiences, the opening date and how schools can book. The colour scheme should be annotated with colour codes, a deep navy background with gold for the heading, so the colours match exactly when printed. The logo's position should be fixed rather than marked with a question mark. Every annotation should be linked to its element by an arrow and say why the choice was made, for example that the dark background suggests the night sky. With these changes the graphic artist can produce the flyer exactly as intended without guessing or going back to the client.",
               command="Improve", label="15(a)", figure="!diagram exam-im-vis"),
@@ -327,8 +327,8 @@ R093_E = Paper(
         ], "The centre of the poster shows a codebreaking machine with rotor wheels, stamped TOP SECRET. It shows the kind of object visitors will see and adds a sense of mystery that attracts them to the exhibition.",
               command="Describe", label="10(c)"),
         write("Explain **one** way the museum could legally use a photograph of a real wartime codebreaking machine on the poster.", 2, [
-            ("Get permission or buy a licence from the copyright owner, such as the photographer or an archive", ["permission", "licence", "license", "buy", "pay", "owner", "photographer", "archive"]),
-            ("Or use a photograph that is in the public domain or has a Creative Commons licence, following its conditions, or take its own photograph", ["public domain", "expired", "creative commons", "own photograph", "take its own", "conditions", "credit"]),
+            ("A legal way: get permission or buy a licence from the copyright owner, use a photograph that is in the public domain or has a Creative Commons licence, or take its own photograph", ["permission", "licence", "license", "buy", "pay", "owner", "photographer", "archive", "public domain", "expired", "creative commons", "own photograph", "take its own"]),
+            ("Explained: the copyright owner has agreed to this use, or the licence conditions, such as giving credit, are followed, so the copyright is not infringed", ["as the licence allows", "licence allows", "license allows", "only as", "conditions", "credit", "agreed", "agrees", "allowed", "allows", "infring", "not breach", "not break", "owns the copyright", "own the copyright"]),
         ], "The photograph is protected by copyright, so the museum must ask the photographer or the archive that owns it for permission, usually by buying a licence, and use it only as the licence allows.",
               command="Explain", label="10(d)"),
         write("Use the script to answer the following questions. Identify **one** location.", 1, [
@@ -408,8 +408,8 @@ R093_E = Paper(
             ("List the names and roles in the credits, in order", ["names", "roles", "credits", "presenter", "list"]),
             ("Add timings and animation notes: when each element appears and how it moves", ["timing", "seconds", "animat", "appears", "moves", "fade", "transition"]),
             ("Annotate the music cue: its style and when it starts", ["music", "cue", "soundtrack", "starts"]),
-            ("Explain how each choice suits 14 to 16 year olds", ["audience", "14 to 16", "teen", "why", "appeal", "suit"]),
-            ("A judgement: as it stands it is not suitable, but with these changes the artist could create the credits without guessing", ["not suitable", "unsuitable", "suitable", "guess", "judgement", "overall"]),
+            ("Explain how each choice suits 14 to 16 year olds", ["audience", "14 to 16", "teen", "appeal", "suit"]),
+            ("A judgement: as it stands it is not suitable, but with these changes the artist could create the credits without guessing", ["not suitable", "unsuitable", "suitable", "guess", "judgement", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "As it stands the wireframe is not suitable for the graphic artist, because almost everything on it is vague. It does not say which screen it is or give a version or date, so a title block is needed. It gives no size, so it should state 16:9 at 1920 by 1080 pixels and mark the safe area, so nothing important is cut off on a television. TITLE? should be replaced by the real title, Byte Size History, with its font, size and colour, for example a bold modern sans serif in white with a glowing outline, so the artist sets the text exactly as intended. The crossed box labelled picture should say what the image is, such as an animated Victorian calculating machine whose gears turn, and the names box should list the actual credits in order. Because title credits move, the wireframe needs timings and animation notes: when each element appears, how it enters and how long it stays on screen, and the note music somewhere? should become a clear cue saying which track starts when, so the artist can time the animation to it. A colour scheme with colour codes would keep the credits consistent with the rest of the series. Annotating why each choice appeals to 14 to 16 year olds would help the artist understand the intent. With these changes the artist could create the credits correctly first time.",
               command="Discuss", label="15(a)", figure="!diagram exam-im-wireframe"),
         write("Identify **two** pieces of software that could be used to create a wireframe.", 2, [
@@ -515,7 +515,7 @@ R093_F = Paper(
             ("A television advert", ["television", "tv"]),
             ("A magazine advert or article", ["magazine"]),
             ("Letters sent by post", ["letter", "post", "mail"]),
-        ], "A radio advert, a local newspaper advert and leaflets.", command="Identify", label="9",
+        ], "A radio advert, a local newspaper advert and leaflets.", quote=True, command="Identify", label="9",
               section="Section B", section_note=NOTE_B, lead=WILDSIDE),
         write("Describe **one** responsibility of a campaign manager.", 2, [
             ("Plans and manages the whole campaign: the schedule, the budget and the team", ["plan", "manage", "schedule", "budget", "team", "organis", "whole campaign"]),
@@ -543,7 +543,7 @@ R093_F = Paper(
         ], "The animals the charity rescues, and what a donation achieves: £10 feeds a hedgehog for a week.",
               command="Identify", label="11(a)(iii)"),
         write("Explain **one** way a focus group of local residents could help inform the planning of the campaign.", 2, [
-            ("The group can say which ideas, images or messages would persuade them to donate, and why", ["opinion", "ideas", "images", "message", "persuade", "why", "feedback", "views", "what they think"]),
+            ("The group can say which ideas, images or messages would persuade them to donate, and why", ["opinion", "ideas", "images", "message", "persuade", "feedback", "views", "what they think"]),
             ("So the campaign is aimed at what the target audience actually responds to, and money is not wasted on ideas that would not work", ["target audience", "responds", "effective", "waste", "budget", "work", "aimed", "better"]),
         ], "A focus group of local adults aged 25 to 45 could be shown draft ideas, such as the owl photograph or the line about feeding a hedgehog, and say which would make them donate and why, so the charity spends its small budget on the messages that work.",
               command="Explain", label="11(b)"),
@@ -553,8 +553,8 @@ R093_F = Paper(
         ], "Using one of the charity's own volunteers, speaking warmly and sincerely, makes the appeal sound genuine rather than like an advert, so listeners trust it and are more likely to donate.",
               command="Explain", label="11(c)"),
         write("Describe **one** way records of past donations could be used as secondary research.", 2, [
-            ("Looking at the charity's records of earlier appeals: who gave, how much and when", ["records", "who gave", "how much", "when", "previous", "past", "earlier"]),
-            ("To find out which kinds of appeal or times of year raised most, and who to target", ["most", "best", "which appeal", "time of year", "target", "trend", "who to", "successful"]),
+            ("Looking at the charity's records of earlier appeals: who gave, how much and when", ["records", "who gave", "how much", "previous", "past", "earlier"]),
+            ("To find out which kinds of appeal or times of year raised most, and who to target", ["most", "best", "which appeal", "time of year", "target", "trend", "successful"]),
         ], "The charity could look back at the records of its earlier appeals to see which raised the most and which age groups gave, so it can aim the new campaign at the people most likely to donate.",
               command="Describe", label="11(d)"),
         write("When researching fundraising campaigns, a social media post by another charity was found. Describe how colour has been used in the post.", 2, [
@@ -582,7 +582,7 @@ R093_F = Paper(
             ("Use colours or icons to group related branches", ["colour", "icon", "group", "key", "code"]),
             ("Link related ideas, such as the posts leading to the donation page", ["link", "connect", "related"]),
             ("These changes give the team a clear plan to work from, so nothing in the brief is missed", ["clear", "plan", "missed", "team", "understand", "organis", "work from"]),
-            ("A judgement: as it stands the mind map is not suitable", ["not suitable", "unsuitable", "suitable", "judgement", "overall"]),
+            ("A judgement: as it stands the mind map is not suitable", ["not suitable", "unsuitable", "suitable", "judgement", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "As it stands the mind map is not suitable for planning the campaign, because it holds almost no information. The centre just says Campaign; it should state the aim, Raise £20,000 for the new hospital, so every branch is linked to the purpose. There is no branch for the target audience, so one should be added for adults aged 25 to 45 living within 20 miles, and branches for the £3,000 budget and the deadlines of 1 March and the end of June, so the team plans something it can afford and deliver in time. The products are listed but never broken down: radio needs sub branches for the script, the voice and the music, posts for the photographs, video and captions, and website for the donation page and payments, so the team can see every task. The content the brief requires is missing entirely, so a branch for the rescued animals, the volunteers and the £10 message would make sure it is not forgotten. money? should be replaced by clear entries such as the budget and the target. Using a different colour for each group of branches, and linking related ideas such as the posts leading to the donation page, would make it quick to read. With these changes the mind map would give the whole team a clear plan that covers everything in the brief.",
               command="Discuss", label="13(a)", figure="!diagram exam-im-mindmap"),
         write("Identify **two** pieces of software that could be used to create a mind map.", 2, [
@@ -630,7 +630,7 @@ R093_F = Paper(
             model="WAV.", width=10, label="15(c)"),
         write("Explain **one** disadvantage of using radio to distribute the advert.", 2, [
             ("Radio has no pictures, so it cannot show the animals, or listeners cannot click to donate straight away", ["no pictures", "no visual", "cannot show", "see", "click", "straight away", "remember", "visual"]),
-            ("So it may be less moving, or listeners may forget the website before they can donate", ["less moving", "forget", "remember", "less effective", "fewer", "lose", "donate"]),
+            ("So it may be less moving, or listeners may forget the website before they can donate", ["less moving", "forget", "remember", "less effective", "fewer", "lose", "donate", "forgotten", "forgot", "cannot donate", "cannot click to donate", "not donate"]),
         ], "Radio has no pictures, so listeners cannot see the injured animals, and they cannot click to donate; by the time they reach a phone or computer many will have forgotten the website.",
               command="Explain", label="15(d)"),
         write("The advert will include part of a well known song. Explain **one** action needed before the song can be used.", 2, [

@@ -109,6 +109,10 @@ class EQ:
     groups: List[Tuple[str, List[int]]] = field(default_factory=list)
     working: bool = False
     code: Optional[CodeTask] = None
+    # The answer is taken from the brief printed in the question ("Identify two
+    # constraints, from the brief"), so quoting it earns marks; pasting most of
+    # the brief still earns nothing.
+    quote: bool = False
     # Paper layout: the printed question number ("1(a)", "03.2"), the shared
     # context of a question's parts, printed above it, and a section heading.
     label: str = ""

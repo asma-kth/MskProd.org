@@ -60,8 +60,7 @@ LESSONS = [
             Written("Explain why the order of these conditions is wrong, and how to fix it.", 2, [
                 MP("A mark of 70 or more also passes the first test", ["70", "80", "also", "true", "first test",
                                                                        "first condition"]),
-                MP("So Distinction is never reached: check mark >= 70 first", ["never", "most restrictive", "swap",
-                                                                               "reverse", "70 first"]),
+                MP("So Distinction is never reached: check mark >= 70 first", ["most restrictive", "swap", "reverse", "70 first"]),
             ], "Any mark of 70 or more is also true for the first test, mark >= 50, so it prints Pass and the Distinction branch is never reached. The conditions should be swapped, so mark >= 70 is checked first.",
                command="Explain",
                code='if mark >= 50:\n    print("Pass")\nelif mark >= 70:\n    print("Distinction")'),
@@ -84,7 +83,7 @@ LESSONS = [
             Written("Explain how sequence, selection and iteration are used in a program that asks for five test marks and shows how many of them are passes.", 6, [
                 MP("Sequence: steps run in order, such as setting the count before the loop", ["order", "one after another",
                                                                                               "in turn"]),
-                MP("Selection: if a mark is 50 or more, it counts as a pass", ["if", ">=", "50"]),
+                MP("Selection: if a mark is 50 or more, it counts as a pass", [">=", "50"]),
                 MP("Iteration: a loop repeats five times", ["range", "repeat", "five times", "5 times", "while"]),
                 MP("Each mark is input inside the loop", ["input"]),
                 MP("A counter goes up by 1 for each pass", ["count", "counter", "+ 1", "add 1"]),

@@ -194,7 +194,7 @@ LESSONS = [
                 MP("Use a comma inside print", ["comma"]),
                 MP("Convert the number with str() and then join with +", ["str", "convert"]),
                 MP("+ joins pieces of text together", ["join", "joins", "joining", "concatenate", "concatenation", "stick together"]),
-                MP("+ cannot join text and a number, so it gives a TypeError", ["text and a number", "number and text", "cannot", "can't", "typeerror", "type error", "mix"]),
+                MP("+ cannot join text and a number, so it gives a TypeError", ["text and a number", "number and text", "typeerror", "type error", "mix"]),
                 MP("With a comma, Python handles the types for you", ["handles", "space", "automatically", "for you"]),
             ], 'The first way is a comma: print("You scored", score), which Python handles for you, adding a space. The second way is to convert the number to text with str() and join them with +. "You scored " + score fails because + cannot join text and a number, so Python gives a TypeError.',
                command="Explain",

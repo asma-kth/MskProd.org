@@ -36,7 +36,10 @@ jobs:
       - name: Check every level of the Computational Thinking Adventure
         run: node tools/check_ct.mjs
 
-      - name: Check the marking of every stretch task
+      - name: Check the marking of every written answer
+        run: node tools/check_marking.mjs
+
+      - name: Check the typed answers and Code Word of every stretch task
         run: node tools/check_stretch.mjs
 
       - name: Check every Level Up Your Answer challenge

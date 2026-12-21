@@ -115,8 +115,7 @@ LESSONS = [
                 MP("Names and applies an ethical framework",
                    ["deontology", "deontological", "consequentialism", "consequentialist", "virtue"]),
                 MP("It can damage trust and morale", ["trust", "morale", "stress", "anxiety", "relationship"]),
-                MP("Reaches a reasoned conclusion", ["conclusion", "in conclusion", "overall", "on balance",
-                                                     "therefore"]),
+                MP("Reaches a reasoned conclusion", ["conclusion", "in conclusion", "overall", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Under the Data Protection Act 2018, monitoring must be lawful, proportionate and transparent, so covert "
                "keystroke logging would almost certainly be unlawful and staff must be told. The employer has a "
                "legitimate interest in checking that work is being done, but staff have a reasonable expectation of "

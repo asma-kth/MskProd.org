@@ -87,7 +87,7 @@ LESSONS = [
             Written("Explain how the subroutines in this program work together.", 4, [
                 MP("get_valid_mark keeps asking until a mark from 0 to 100 is entered", ["keeps asking", "loop", "while true", "until", "valid"]),
                 MP("It returns the valid mark as a whole number", ["return", "returns", "int", "integer"]),
-                MP("grade_for uses if, elif and else to choose the grade", ["if", "elif", "else", "selection"]),
+                MP("grade_for uses if, elif and else to choose the grade", ["elif", "else", "selection"]),
                 MP("The main program passes the mark into grade_for and prints the result", ["main program", "passes", "parameter", "prints", "calls"]),
                 MP("Each subroutine has one job, so the program is easy to read", ["one job", "readable", "like english", "separate"]),
             ], "get_valid_mark uses a while True loop to keep asking until the user enters a whole number from 0 to 100, then returns it as an integer. grade_for takes the mark as a parameter and uses if, elif and else to return Distinction, Pass or Fail. The main program calls get_valid_mark, passes the result into grade_for and prints the grade. Each subroutine has one job, so the main program reads almost like English.",
@@ -208,7 +208,7 @@ LESSONS = [
                 MP("The outer loop goes through each row in turn", ["each row", "outer loop", "every row", "row by row"]),
                 MP("total is reset to 0 at the start of each row", ["reset", "set to 0", "starts at 0", "back to 0", "zero"]),
                 MP("The inner loop adds every value in that row", ["inner loop", "each value", "adds", "every value", "adds up"]),
-                MP("It prints 6, then 15", ["6 15", "6 and 15"]),
+                MP("It prints 6, then 15", ["6 15", "6 and 15", "seq: print 6 & 15", "seq: output 6 & 15", "seq: display 6 & 15", "seq: = 6 & = 15"]),
             ], "The outer loop goes through each row of the grid in turn. At the start of each row, total is reset to 0. The inner loop then goes through every value in that row and adds it to total, and after the inner loop finishes the row's total is printed. So it prints 6, for 1 + 2 + 3, then 15, for 4 + 5 + 6.",
                command="Explain",
                code="grid = [[1, 2, 3],\n        [4, 5, 6]]\nfor row in grid:\n    total = 0\n    for value in row:\n        total = total + value\n    print(total)",
@@ -218,7 +218,7 @@ LESSONS = [
                 MP("With a 2D list you must remember which row belongs to which student", ["index", "remember which", "position", "row number"]),
                 MP("Dictionary: each key is a student's name and its value is a list of marks", ["key", "keys", "names as keys", "student's name"]),
                 MP("A dictionary makes it easy to look a student up by name", ["look up", "by name", "find a student", "readable"]),
-                MP("Both can be looped through to work out totals or averages", ["loop", "average", "sum", "for"]),
+                MP("Both can be looped through to work out totals or averages", ["loop", "average", "sum"]),
                 MP("A 2D list makes it easy to work down a column, such as the average for one test", ["column", "per test", "each test", "one test"]),
                 MP("A justified choice", ["i would use", "i would choose", "better because", "the best choice", "i would pick"]),
             ], "In a 2D list each row would be a student and each column a test, which makes it easy to work down a column, for example to find the average for one test. But you have to remember which row number belongs to which student. In a dictionary of lists each key is a student's name and its value is a list of their five marks, so you can look a student up by name, which is far more readable. Both can be looped through to work out totals and averages. I would use the dictionary, because the teacher will mostly be looking up individual students, and marks[\"Aisha\"] is much clearer than marks[7].",
@@ -326,7 +326,7 @@ LESSONS = [
         ],
         long=[
             Written("Explain what this code does, one line at a time.", 4, [
-                MP("It opens scores.txt in read mode, and with closes it automatically", ["read", "read mode", "opens", "closes automatically", "with"]),
+                MP("It opens scores.txt in read mode, and with closes it automatically", ["read", "read mode", "opens", "closes automatically"]),
                 MP("It loops through each line of the file", ["each line", "every line", "loop", "loops"]),
                 MP("strip removes the newline from the end of the line", ["strip", "newline", "new line", "removes"]),
                 MP("split separates the name and the score at the comma", ["split", "comma", "separates", "two parts"]),

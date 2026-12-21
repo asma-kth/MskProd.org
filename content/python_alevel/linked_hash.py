@@ -397,6 +397,7 @@ These are structures you are expected to draw, trace and code. Top marks come fr
             MP("Advantage: the list can grow and shrink one node at a time, so no size has to be fixed", ["grow", "shrink", "dynamic", "size", "fixed", "one node"]),
             MP("Disadvantage: items cannot be accessed directly by index, so each one must be reached by following pointers from the head", ["directly", "index", "traverse", "follow", "from the head", "slower", "search"]),
             MP("Disadvantage: each node needs extra memory for a pointer", ["extra memory", "more memory", "pointer takes", "space for the pointer"]),
+            MP("Explains either point, such as an array having to shift items along or the program following pointers through every earlier node", ["shifting all the other items", "array would need", "nodes before it", "every node before", "through the four nodes", "move every item", "shift the other items"]),
         ], "An advantage is that an item can be inserted or removed by changing a couple of pointers, without shifting all the other items along as an array would need to. A disadvantage is that items cannot be accessed directly by their position, so to reach the fifth item the program must follow the pointers from the head through the four nodes before it.",
            command="Describe"),
         EQ("The linked list shown is held in two arrays. The head pointer is 2, the free pointer is 1, and -1 indicates the end of a list. State the items in the list, in order. A new item, 20, is to be stored so that it comes between 17 and 23, using the first free location. State the value that must be stored in each of data[1] and next[1], the change that must be made to next[0], and the new value of the free pointer.", 5, [
@@ -433,7 +434,7 @@ These are structures you are expected to draw, trace and code. Top marks come fr
         EQ("A linked list is made of nodes. Each node has the attributes data and next, and next is None for the last node. Write a Python function called count_nodes that takes the first node, called head, of a linked list and returns the number of nodes in the list.", 4, [
             MP("Defines a function with the head as a parameter", ["def count_nodes", "def", "head"]),
             MP("A counter that starts at 0", ["count = 0", "= 0", "counter"]),
-            MP("A loop that moves to the next node until the end, which is None", ["while", "is not none", "!= none", "current", "is None"]),
+            MP("A loop that moves to the next node until the end, which is None", ["while current", "while node", "is not none", "!= none", "until none", "until the end", "current = current next", "node = node next"]),
             MP("Counts each node and returns the result", ["+= 1", "+ 1", "return count", "return"]),
         ], r"""```python
 class Node:

@@ -145,7 +145,7 @@ Getting good at Python early is mostly about habits rather than knowledge.
         ], "A comment is a note written in the code to explain something to a person reading it, such as why a particular approach was taken. It is completely ignored by Python when the program runs, so it has no effect on what the program does.",
            command="State"),
         EQ("Explain the difference between a syntax error and a runtime error, giving an example of each.", 4, [
-            MP("A syntax error breaks the rules of the language", ["rules", "syntax", "invalid", "grammar"]),
+            MP("A syntax error breaks the rules of the language", ["rules", "invalid", "grammar", "not follow the rules", "breaks the rules", "way the code is written"]),
             MP("So the program will not run at all", ["will not run", "cannot run", "does not start"]),
             MP("A runtime error occurs while the program is running", ["while running", "during", "when it runs", "crashes"]),
             MP("Gives valid examples such as a missing bracket and dividing by zero", ["missing bracket", "colon", "divide by zero", "zerodivision", "quote"]),
@@ -159,7 +159,7 @@ Getting good at Python early is mostly about habits rather than knowledge.
         EQ("Explain why printing the value of a variable is a useful way to find errors in a program.", 3, [
             MP("It shows what the variable actually contains at that point", ["shows", "actual value", "contains", "what it holds"]),
             MP("This may be different from what the programmer assumed", ["assumed", "expected", "thought", "different"]),
-            MP("It narrows down which part of the program is wrong", ["narrows", "which line", "locate", "where", "isolate"]),
+            MP("It narrows down which part of the program is wrong", ["narrows", "which line", "locate", "isolate"]),
         ], "Printing a variable shows exactly what it holds at that moment in the program, which is frequently not what the programmer assumed it held. Many bugs come from a variable containing text when a number was expected, or holding a value from an earlier iteration, and these are invisible just by reading the code. By printing values at several points, the programmer can see where the value first becomes wrong, which narrows the problem down to a small section rather than the whole program.",
            command="Explain"),
         EQ("Write a program that displays your name and your favourite subject on two separate lines, with a comment explaining what it does.", 3, [
@@ -330,7 +330,7 @@ round(3.7)       # 4, this rounds properly
            command="Explain"),
         EQ("Explain why a phone number should be stored as a string rather than an integer.", 3, [
             MP("Phone numbers often begin with a zero", ["leading zero", "starts with 0", "zero"]),
-            MP("An integer would discard the leading zero, changing the number", ["discard", "lost", "removed", "changed", "different"]),
+            MP("An integer would discard the leading zero, changing the number", ["discard", "lost", "removed", "changed", "different", "no record of leading zeros", "not the correct number", "7700900123", "leading zero is lost", "loses the leading zero", "drops the leading zero"]),
             MP("No arithmetic is ever performed on a phone number", ["no arithmetic", "never add", "not calculated", "no maths"]),
         ], "Phone numbers in the UK begin with a zero, and an integer stores only the numeric value with no record of leading zeros, so 07700900123 would be stored and displayed as 7700900123, which is not the correct number and would fail to match records held elsewhere. In addition, no arithmetic is ever carried out on a phone number, so there is no benefit at all to storing it as a number. A string preserves every character exactly as entered, which is what is needed.",
            command="Explain"),
@@ -794,7 +794,7 @@ same variable is usually clearer written this way.
            command="Explain"),
         EQ("A program checks exam marks using `if mark >= 40` followed by `elif mark >= 70`. Explain why no student is ever awarded a distinction, and state the correction.", 4, [
             MP("Python checks conditions from the top and stops at the first true one", ["first true", "top to bottom", "stops", "in order"]),
-            MP("Any mark of 70 or more also satisfies the 40 condition", ["also true", "satisfies both", "70 is above 40", "already true"]),
+            MP("Any mark of 70 or more also satisfies the 40 condition", ["also true", "satisfies both", "70 is above 40", "already true", "just as much as", "satisfies mark >= 40", "satisfies both conditions", "also satisfies"]),
             MP("So the 40 branch always runs first and the elif is never reached", ["never reached", "never runs", "skipped", "always pass"]),
             MP("Reorder so the most restrictive condition is tested first", ["reorder", "70 first", "most restrictive first", "swap"]),
         ], "Python evaluates the conditions of a selection statement in the order they are written and runs the block belonging to the first condition that is true, skipping all the others. A mark of 85 satisfies mark >= 40 just as much as it satisfies mark >= 70, so the first branch is taken and the elif below it is never even tested. Every student scoring 40 or above therefore receives the same message. The correction is to order the conditions from most restrictive to least, testing mark >= 70 first, then mark >= 50, then mark >= 40, so that each mark is caught by the highest band it qualifies for.",
@@ -804,13 +804,13 @@ same variable is usually clearer written this way.
             MP("Checks the input is numeric before converting", ["isdigit", "validate", "check", "is a number"]),
             MP("Reports the problem if it is not numeric", ["not a number", "invalid", "error message", "print"]),
             MP("Converts the valid input to an integer", ["int(", "convert", "cast"]),
-            MP("Uses selection to print the correct voting message", ["if", ">= 18", "else"]),
+            MP("Uses selection to print the correct voting message", [">= 18", "else"]),
         ], "reply = input(\"Enter your age: \")\n\nif not reply.isdigit():\n    print(\"That is not a whole number.\")\nelse:\n    age = int(reply)\n    if age >= 18:\n        print(\"You may vote.\")\n    else:\n        print(\"Not yet.\")\n\nThe input is read as a string and checked with isdigit before any conversion is attempted, so int is only ever given something it can actually convert. Without that check, typing a word would raise a ValueError and stop the program. Validating first means the program explains the problem to the user instead of crashing, which is what any real program is expected to do.",
            command="Write"),
         EQ("Explain why combining two conditions with `and` is often preferable to nesting one if statement inside another.", 3, [
             MP("Nesting adds a level of indentation for each condition", ["indentation", "level", "deeper", "nested"]),
             MP("Deeply nested code is harder to read and follow", ["harder to read", "readable", "difficult", "confusing"]),
-            MP("A single condition joined with and expresses the same logic in one level", ["one level", "flatter", "same logic", "single condition"]),
+            MP("A single condition joined with and expresses the same logic in one level", ["one level", "flatter", "same logic", "single condition", "single level", "same requirement", "one level of indentation"]),
         ], "Each nested if adds another level of indentation, and code that is three or four levels deep becomes genuinely difficult to read because the reader has to hold every enclosing condition in their head at once to know when a line will actually run. Joining the conditions with and expresses exactly the same requirement, that both must be true, while keeping the code at a single level of indentation. The nested form is only preferable when the two conditions need separate else branches, because then each if genuinely has its own alternative to handle.",
            command="Explain"),
     ],
@@ -1070,8 +1070,8 @@ while True:
            command="State"),
         EQ("Write a program that finds and prints the largest number in the list [12, -5, 33, 8, -47, 21] without using the max function.", 4, [
             MP("Initialises the largest to the first element of the list", ["numbers[0]", "first element", "first item"]),
-            MP("Loops through every item in the list", ["for", "in numbers", "loop"]),
-            MP("Compares each item with the current largest", ["if", ">", "greater", "compare"]),
+            MP("Loops through every item in the list", ["in numbers", "loop"]),
+            MP("Compares each item with the current largest", [">", "greater", "compare"]),
             MP("Updates the largest when a bigger value is found and prints the result", ["largest =", "update", "print"]),
         ], "numbers = [12, -5, 33, 8, -47, 21]\nlargest = numbers[0]\n\nfor n in numbers:\n    if n > largest:\n        largest = n\n\nprint(\"The largest number is\", largest)\n\nThe variable largest is initialised to the first element of the list rather than to 0, which matters because the list contains negative numbers and initialising to 0 would give a wrong answer if every value were negative. The loop then compares each value with the current largest and replaces it whenever a bigger one is found, so after the loop finishes largest holds the maximum.",
            command="Write"),
@@ -1322,7 +1322,7 @@ should not count, so the comparison is fair.
         EQ("Write a program that counts how many vowels are in a word entered by the user.", 4, [
             MP("Reads the word and converts it to lower case", ["input", "lower()"]),
             MP("Initialises a counter to zero", ["= 0", "count", "vowels = 0"]),
-            MP("Loops through each character in the word", ["for", "in word", "each letter"]),
+            MP("Loops through each character in the word", ["in word", "each letter"]),
             MP("Increases the counter when the character is a vowel and prints the total", ["aeiou", "in \"aeiou\"", "+= 1", "print"]),
         ], "word = input(\"Enter a word: \").lower()\nvowels = 0\n\nfor letter in word:\n    if letter in \"aeiou\":\n        vowels += 1\n\nprint(f\"{word} contains {vowels} vowels\")\n\nConverting the input to lower case means capital letters are counted too. The loop walks through the string one character at a time, and the in operator checks whether the current character appears in the string of vowels, which is much shorter than writing five separate comparisons.",
            command="Write"),
@@ -1335,7 +1335,7 @@ should not count, so the comparison is fair.
         EQ("Write a program that reads a line of text containing names separated by commas and prints each name on its own line, numbered.", 5, [
             MP("Reads the line of input", ["input", "line"]),
             MP("Splits it on commas into a list", ["split(\",\")", "split", "comma"]),
-            MP("Loops through the resulting list", ["for", "loop", "each"]),
+            MP("Loops through the resulting list", ["loop", "for name in", "for i, name in", "enumerate", "for each name", "for i in"]),
             MP("Removes surrounding spaces from each name", ["strip", "trim", "spaces"]),
             MP("Prints each name with a number", ["print", "enumerate", "number", "count"]),
         ], "line = input(\"Enter names separated by commas: \")\nnames = line.split(\",\")\n\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name.strip()}\")\n\nThe split method breaks the line into a list at every comma. Because the user is likely to type a space after each comma, strip is used to remove any surrounding whitespace from each name before it is printed. Using enumerate with start set to 1 gives a counter beginning at 1 rather than 0, which is more natural for a numbered list shown to a user.",
@@ -1539,7 +1539,7 @@ print(f"Range:  {max(marks) - min(marks)}")
         EQ("Explain the difference between `numbers.remove(3)` and `del numbers[3]`.", 3, [
             MP("remove searches for the value 3 and deletes the first match", ["value", "searches", "first match", "by value"]),
             MP("del deletes whatever item is at index 3", ["index", "position", "by position", "third"]),
-            MP("They affect different items unless the value happens to equal the index", ["different", "not the same", "unless"]),
+            MP("They affect different items unless the value happens to equal the index", ["different", "not the same", "unless", "wrong item", "deletes 40", "removes the wrong"]),
         ], "The remove method takes a value rather than a position. It searches the list from the start and deletes the first item equal to that value, raising a ValueError if no item matches. The del statement takes a position and removes whatever item currently sits at that index, raising an IndexError if the index does not exist. For the list [10, 20, 3, 40], remove(3) deletes the value 3 while del numbers[3] deletes 40, so confusing the two silently removes the wrong item.",
            command="Explain"),
         EQ("A programmer writes `copy = original` and then appends to copy. Explain why original changes as well.", 3, [
@@ -1549,7 +1549,7 @@ print(f"Range:  {max(marks) - min(marks)}")
         ], "Assigning one list to another name does not duplicate the list. It makes the new name refer to exactly the same list already held in memory, so there is only ever one list with two labels attached to it. Appending through either name therefore changes what is seen through both. To create a genuinely separate list the programmer must copy the contents, using original.copy(), list(original) or the slice original[:], each of which builds a new list containing the same items.",
            command="Explain"),
         EQ("A program uses `numbers[5]` on a list containing five items and crashes. Explain why and state the valid range of indexes.", 3, [
-            MP("List indexes start at 0", ["start at 0", "zero", "first is 0"]),
+            MP("List indexes start at 0", ["start at 0", "zero", "first is 0", "indexed from 0", "index 0", "from 0", "at index 0"]),
             MP("Five items therefore occupy indexes 0 to 4", ["0 to 4", "four", "0,1,2,3,4"]),
             MP("Index 5 is out of range so an IndexError occurs", ["out of range", "indexerror", "does not exist", "no item"]),
         ], "Python lists are indexed from 0, so the first item is at index 0 rather than index 1. A list containing five items therefore occupies indexes 0, 1, 2, 3 and 4, and there is no item at index 5. Attempting to access it raises an IndexError and the program stops. The highest valid index is always the length of the list minus one, which is why loops over a list use range(len(numbers)) rather than range(1, len(numbers) + 1).",
@@ -1829,7 +1829,7 @@ help(area_of_circle)
         ], "def convert_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n\nprint(convert_to_celsius(212))    # 100.0\n\nThe brackets around the subtraction are essential, because without them Python would multiply by 5 before subtracting 32 and give the wrong answer. The function returns the value rather than printing it, so the result can be stored, rounded, or used in a further calculation by whatever called it.",
            command="Write"),
         EQ("Explain what is meant by the scope of a variable and why local variables are usually preferred.", 4, [
-            MP("Scope is the region of the program where a variable can be accessed", ["region", "where", "accessed", "visible", "part of the program"]),
+            MP("Scope is the region of the program where a variable can be accessed", ["region", "accessed", "visible", "part of the program"]),
             MP("A local variable exists only inside its function", ["local", "inside", "only within", "function"]),
             MP("A global variable can be accessed from anywhere", ["global", "anywhere", "whole program", "everywhere"]),
             MP("Local variables cannot be changed accidentally elsewhere, so bugs are easier to avoid", ["accidentally", "cannot be changed", "protected", "bugs", "isolated", "easier to test"]),
@@ -1839,7 +1839,7 @@ help(area_of_circle)
             MP("Code that is needed more than once is written only once", ["once", "reuse", "not repeated", "duplication"]),
             MP("A change only needs to be made in one place", ["one place", "single edit", "easier to change", "maintain"]),
             MP("Each function can be tested on its own", ["test", "separately", "individually", "isolate"]),
-            MP("The program becomes easier to read and understand", ["readable", "understand", "clearer", "organised", "structure"]),
+            MP("The program becomes easier to read and understand", ["readable", "understand", "clearer", "organised", "structure", "easier to read", "well named steps", "sequence of well named"]),
         ], "The first benefit is the removal of duplication. Code that is needed in several places can be written once as a function and called wherever it is required, so the program is shorter, and crucially any correction or improvement only has to be made in one place rather than being repeated in every copy, which removes the risk of leaving an old version behind. The second benefit is that a program built from small functions is far easier to develop, test and read. Each function does one clearly defined job and can be tested independently with a range of inputs until it is known to be correct, and the main program then reads as a sequence of well named steps that describe what the program does without the reader having to follow every line of detail.",
            command="Explain"),
         EQ("Write a function that takes a list of numbers and returns the mean, and explain why it should return rather than print the result.", 4, [
@@ -2131,7 +2131,7 @@ This function cannot crash and cannot return an invalid value. That is what robu
     exam=[
         EQ("State one advantage of using a dictionary rather than a list to store a student's details.", 2, [
             MP("Values are accessed by a meaningful name rather than a numeric position", ["name", "key", "meaningful", "not position", "not index"]),
-            MP("This makes the code easier to read and less error prone", ["readable", "easier", "clearer", "less error", "no need to remember"]),
+            MP("This makes the code easier to read and less error prone", ["readable", "easier", "clearer", "less error", "no need to remember", "intention completely clear", "harder to read", "easy to get wrong"]),
         ], "A dictionary lets each value be accessed by a meaningful key, so writing student[\"mark\"] makes the intention completely clear. With a list you would have to remember that the mark happened to be stored at index 2, which is far harder to read and very easy to get wrong, especially if the order of the fields ever changes.",
            command="State"),
         EQ("Explain why the try and except structure is used, and give an example of when it would be needed.", 4, [
@@ -2150,13 +2150,13 @@ This function cannot crash and cannot return an invalid value. That is what robu
         ], "try:\n    with open(\"marks.txt\", \"r\") as file:\n        marks = [int(line.strip()) for line in file if line.strip()]\n    if len(marks) == 0:\n        print(\"The file is empty.\")\n    else:\n        print(f\"Average: {sum(marks) / len(marks):.1f}\")\nexcept FileNotFoundError:\n    print(\"marks.txt could not be found.\")\nexcept ValueError:\n    print(\"The file contains something that is not a number.\")\n\nUsing with open means the file closes automatically. Each line is stripped of its newline before being converted, and blank lines are skipped. The empty file case is checked separately, because dividing by zero would otherwise raise its own error. Two specific exceptions are caught rather than using a bare except, so genuine bugs in the code are not hidden.",
            command="Write"),
         EQ("Explain the difference between opening a file in write mode and append mode.", 3, [
-            MP("Write mode erases everything already in the file", ["erases", "deletes", "overwrites", "clears", "removes"]),
+            MP("Write mode erases everything already in the file", ["erases", "deletes", "overwrites", "clears", "removes", "empties", "is lost", "data previously stored", "wipes"]),
             MP("Append mode adds to the end and keeps existing content", ["adds to the end", "keeps", "preserves", "existing"]),
             MP("Append should be used when previous data must be kept", ["must be kept", "high scores", "records", "add a record", "preserve"]),
         ], "Opening a file in write mode empties it completely before anything is written, so every piece of data previously stored in that file is lost. Opening in append mode leaves the existing contents intact and adds anything written to the end. Write mode is appropriate when the entire contents are being replaced, such as saving a complete updated set of records. Append mode is essential whenever a single new record is being added to data that must be preserved, for example writing one more high score to a file that already contains a list of them.",
            command="Explain"),
         EQ("Explain why catching a specific exception is better than using a bare except that catches everything.", 3, [
-            MP("A bare except catches every error including ones you did not anticipate", ["every error", "all errors", "anything", "unexpected"]),
+            MP("A bare except catches every error including ones you did not anticipate", ["every error", "all errors", "anything", "unexpected", "every exception", "all exceptions", "never anticipated", "absolutely every"]),
             MP("This hides genuine bugs such as typos in variable names", ["hides", "bugs", "typo", "mistake", "namerror", "conceals"]),
             MP("Catching a specific exception means only the expected problem is handled and other errors are still reported", ["specific", "expected", "still reported", "still shown", "only that"]),
         ], "A bare except catches absolutely every exception, including ones the programmer never anticipated. That means a genuine bug elsewhere in the try block, such as a misspelled variable name raising a NameError, is silently swallowed and replaced with whatever message the except block prints. The program appears to handle the situation while actually hiding a real fault, which can take a very long time to track down. Naming the specific exception, such as except ValueError, means only the problem you actually expected is handled, and any other error still stops the program and reports itself properly so it can be found and fixed.",
@@ -2427,19 +2427,19 @@ This gives clean syntax with full control. The validation runs every time, but t
             MP("Data and the methods that operate on it are bundled together in a class", ["bundled", "together", "combined", "in one place", "data and methods"]),
             MP("Access to the data from outside is controlled", ["controlled", "restricted", "private", "not direct", "through methods"]),
             MP("The object can therefore validate any change to its data", ["validate", "checks", "rules", "invalid", "guarantee"]),
-            MP("This prevents other parts of the program putting the object into an invalid state", ["invalid state", "prevents", "cannot", "protects", "corrupt"]),
+            MP("This prevents other parts of the program putting the object into an invalid state", ["invalid state", "prevents", "protects", "corrupt", "state that should be impossible", "impossible state", "validate every change", "can refuse", "no other part"]),
         ], "Encapsulation means bundling an object's data together with the methods that operate on that data inside a single class, and controlling how the data can be accessed from outside. Rather than allowing any part of the program to change an attribute directly, changes are made through methods or properties belonging to the class. This is useful because it means the object can validate every change before accepting it, so a bank account can refuse a withdrawal that would take the balance below zero, and a temperature can refuse a value below absolute zero. Because the rule lives inside the class, it applies automatically everywhere the class is used, and no other part of the program can accidentally or deliberately put the object into a state that should be impossible.",
            command="Explain"),
         EQ("Explain the purpose of the self parameter in a Python class.", 3, [
             MP("It refers to the particular object the method is being called on", ["particular", "the object", "this object", "instance"]),
             MP("It allows the method to access that object's own attributes", ["attributes", "own data", "access", "its data"]),
-            MP("Different objects therefore produce different results from the same method", ["different objects", "different results", "own data", "separate"]),
+            MP("Different objects therefore produce different results from the same method", ["different objects", "different results", "own data", "separate", "behaving differently", "own set of attribute values", "own attribute values", "whose data"]),
         ], "The self parameter refers to the specific object on which a method has been called. When rex.bark() is executed, Python passes rex in as self, so inside the method self.name refers to rex's name rather than any other dog's. This is what allows every object created from the same class to share the same method code while behaving differently, because each one has its own set of attribute values. Without self, a method would have no way of knowing whose data it was supposed to be working with.",
            command="Explain"),
         EQ("A class stores a student's mark. Describe how you would ensure the mark can never be set to a value outside 0 to 100.", 4, [
             MP("Store the mark in a private attribute with a leading underscore", ["underscore", "private", "_mark", "internal"]),
             MP("Provide a setter method or property to change it", ["setter", "method", "property", "set_mark"]),
-            MP("Validate the value inside that method before assigning it", ["validate", "check", "if", "between", "0 and 100"]),
+            MP("Validate the value inside that method before assigning it", ["validate", "check", "between", "0 and 100"]),
             MP("Reject or raise an error for invalid values", ["reject", "raise", "error", "refuse", "message", "not accepted"]),
         ], "The mark would be stored in a private attribute such as self._mark, with the leading underscore signalling that it is internal and should not be accessed directly from outside the class. Access would then be provided through a property, with a getter that simply returns the value and a setter that checks the new value before accepting it. The setter would test whether the value is between 0 and 100 inclusive and assign it only if so, raising a ValueError otherwise. Because the check lives inside the class, every piece of code that ever sets a mark goes through it automatically, so it is impossible for any part of the program to leave a student object holding an invalid mark.",
            command="Describe"),
@@ -2750,8 +2750,8 @@ One loop updates everything, whatever it is. That is the pattern behind every ga
         ], "class Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nOverriding means defining a method in a subclass that has the same name as one in its parent class. When that method is called on an object of the subclass, Python uses the subclass version rather than the inherited one, so a Dog object returns Woof while another Animal subclass returns something different. The parent's version is not removed and can still be reached using super().speak() if the subclass wants to extend the original behaviour rather than replace it entirely.",
            command="Write"),
         EQ("Explain the difference between inheritance and composition, and state when each should be used.", 4, [
-            MP("Inheritance expresses an is a relationship", ["is a", "kind of", "type of", "inherits"]),
-            MP("Composition expresses a has a relationship, where an object contains another", ["has a", "contains", "made up of", "part of"]),
+            MP("Inheritance expresses an is a relationship", ["is a relationship", "is-a relationship", "is a kind of", "inherits", "subclass", "kind of"]),
+            MP("Composition expresses a has a relationship, where an object contains another", ["has a relationship", "has-a relationship", "contains", "made up of", "part of", "holds another", "attribute"]),
             MP("Use inheritance when the subclass genuinely is a kind of the parent", ["genuinely", "is a kind", "dog is an animal", "correct"]),
             MP("Use composition when one object simply uses or contains another", ["contains", "uses", "car has an engine", "part"]),
         ], "Inheritance expresses an is a relationship: a Dog is a kind of Animal, so making Dog a subclass of Animal makes sense and Dog inherits everything an Animal can do. Composition expresses a has a relationship, where one object holds another as an attribute: a Car has an Engine, so the Car class creates an Engine object and stores it. The test for which to use is whether the sentence with is a makes sense. A Car is not a kind of Engine, so inheriting from Engine would produce a class hierarchy that is confusing and would give Car methods that make no sense for it. Choosing the wrong one is a common source of class hierarchies that nobody can follow, so the general advice is to prefer composition unless the is a relationship is genuinely true.",

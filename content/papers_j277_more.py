@@ -113,7 +113,7 @@ J277_01_C = Paper(
               command="Describe", label="4(b)(ii)"),
         write("The library decides that the staff computers will use wired connections, while visitors will use wireless connections. Explain why wired connections are more suitable for the staff computers.", 3, [
             ("Wired connections are faster, with a higher bandwidth, and more reliable", ["faster", "bandwidth", "speed", "reliable", "stable"]),
-            ("They suffer less interference, from walls or other devices, so fewer errors occur", ["interference", "walls", "fewer errors", "signal", "obstacle"]),
+            ("They suffer less interference, from walls or other devices, so fewer errors occur", ["interference", "walls", "fewer errors", "signal", "obstacle", "not affected by interference", "no interference", "fewer packets are lost", "packets lost"]),
             ("They are more secure, because data cannot be intercepted without physical access to a cable", ["secure", "securely", "intercept", "physical", "hack", "eavesdrop"]),
         ], "Wired connections have a higher bandwidth and are more reliable, so staff can work with members' records quickly. They are not affected by interference from walls or other devices, so fewer packets are lost. They are also more secure, because data can only be intercepted by someone with physical access to the cables, which matters for personal data.",
               command="Explain", label="4(c)(i)"),
@@ -172,7 +172,7 @@ J277_01_C = Paper(
              "Each bit moves three places left and zeros fill the gaps: 0001 0110 (22) becomes 1011 0000 (176), which is 22 × 8.", label="5(d)"),
         write("Describe the binary shift that can be used to divide any number by 4.", 2, [
             ("A right shift", ["right"]),
-            ("Of 2 places", ["2 places", "two places", "2", "two"]),
+            ("Of 2 places", ["2 places", "two places", "2"]),
         ], "Shift every bit 2 places to the right. Each place right halves the number, so two places divide it by 4, and any remainder is lost.",
               command="Describe", label="5(e)"),
 
@@ -222,7 +222,7 @@ J277_01_D = Paper(
               model="FF is 15 × 16 + 15 = 255, the same as 1111 1111 in binary.", label="1(c)(ii)"),
         write("Identify the binary shift that will divide the binary value 0110 1000 by 8.", 2, [
             ("A right shift", ["right"]),
-            ("Of 3 places", ["3", "three"]),
+            ("Of 3 places", ["3"]),
         ], "A right shift of 3 places: 0110 1000 (104) becomes 0000 1101 (13), and 104 ÷ 8 = 13.",
               command="Identify", label="1(d)"),
         write("State **one** reason why programmers often use hexadecimal instead of binary.", 1, [
@@ -355,12 +355,12 @@ J277_01_D = Paper(
         ], "Cloud storage keeps files on remote servers owned by another company, which are accessed over the internet.",
               command="State", label="6(c)(i)"),
         write("Give **one** drawback of storing the video using cloud storage.", 1, [
-            ("It cannot be reached without an internet connection, or the student must trust the provider's security, or there may be a charge", ["internet connection", "internet", "offline", "security", "hack", "provider", "cost", "subscription", "pay", "privacy"]),
+            ("It cannot be reached without an internet connection, or the student must trust the provider's security, or there may be a charge", ["internet connection", "internet", "offline", "security", "hack", "provider", "cost", "subscription", "pay", "privacy", "without an internet connection", "cannot be reached without", "needs an internet connection", "no internet"]),
         ], "The video cannot be reached without an internet connection.", command="Give", label="6(c)(ii)"),
 
         # ---------------------------------------------------- 7 ethical and environmental issues
         write("Describe a privacy issue of smart doorbells.", 2, [
-            ("They record people who have not agreed to it, such as visitors, neighbours or people walking past", ["consent", "permission", "without", "agreed", "neighbour", "passers", "walking past", "visitors", "not know"]),
+            ("They record people who have not agreed to it, such as visitors, neighbours or people walking past", ["consent", "permission", "agreed", "neighbour", "passers", "walking past", "visitors", "not know"]),
             ("The recordings are stored on the company's servers, where they could be hacked, shared or sold", ["stored", "server", "hack", "shared", "sold", "company", "accessed", "leak"]),
         ], "A smart doorbell records everyone who comes near the door, including visitors and people walking past, who have not agreed to be recorded. The recordings are stored on the company's servers, where they could be hacked, shared with others or used in ways the people recorded would not expect.",
               command="Describe", label="7(a)(i)",
@@ -385,7 +385,7 @@ J277_01_D = Paper(
             ("Wired drawback: cables cost money to install, can be a trip hazard, and tie each device to one place", ["install", "trip", "fixed", "tied", "one place", "cannot move", "cost of cabl"]),
             ("Wireless benefit: laptops can be used anywhere in the room and moved freely, with no cables", ["anywhere", "mobility", "portable", "no cables", "flexible", "flexibility", "moved", "freely"]),
             ("Wireless drawback: slower and affected by interference, with 30 laptops sharing the bandwidth; signals can be intercepted", ["slower", "share", "30", "range", "walls", "intercept", "congest"]),
-            ("A justified recommendation, such as a wired connection for the teacher's desktop and wireless for the laptops", ["recommend", "both", "should use", "best", "i would", "conclusion", "overall"]),
+            ("A justified recommendation, such as a wired connection for the teacher's desktop and wireless for the laptops", ["recommend", "both", "should use", "best", "i would", "conclusion", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A wired connection uses a cable, such as Ethernet, from each device to a switch, while a wireless connection uses radio waves between each device and a wireless access point. Wired connections are faster and more reliable, because they are not affected by interference, and more secure, because data can only be intercepted by someone with physical access to a cable. However, cables are costly to install, can be a trip hazard and tie each device to one place. Wireless lets students use their laptops anywhere in the room and move them freely, with no cabling to install, but it is slower, it is affected by walls and other devices, all 30 laptops share the access point's bandwidth, and the signal could be intercepted, so it must be encrypted. I recommend using both: a wired connection for the teacher's desktop, which never moves and needs a fast, reliable link, and wireless for the laptops, so they can be used flexibly, with an access point placed in the classroom so the signal is strong.",
               command="Discuss", label="8",
               lead="A school is setting up a new classroom with 30 laptops for students and a desktop computer for the teacher. All of them need to connect to the school network and the internet."),
@@ -567,7 +567,7 @@ J277_02_C = Paper(
             ("Error 1: the condition score > 20 is false at the start, so the loop never runs", ["never run", "never start", "score > 20", "> 20", "condition", "false"]),
             ("Refinement: change the condition to while score < 20", ["< 20", "score < 20", "less than 20", "<20"]),
             ("Error 2: random(1, 5) can never give a 6", ["random 1 5", "never 6", "cannot give 6", "not include 6", "only up to 5", "1 to 5"]),
-            ("Refinement: change it to random(1, 6)", ["random 1 6", "1 to 6", "1 and 6"]),
+            ("Refinement: change it to random(1, 6)", ["random 1 6", "1 to 6", "1 and 6", "random(1, 6)", "random (1, 6)"]),
         ], "The condition score > 20 is false when score is 0, so the loop body never runs: it should be while score < 20. random(1, 5) can never give a 6: it should be random(1, 6).",
               command="Identify", label="2(a)", figure=DICE,
               lead="A dice game is being developed. Each turn, the algorithm should roll a dice by generating a random number from 1 to 6 inclusive, add it to the player's score and output the score. Turns repeat until the score is 20 or more."),

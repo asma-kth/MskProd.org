@@ -486,7 +486,7 @@ Trees and graphs are always examined as a trace, a drawing and a comparison, so 
            command="State"),
         EQ("Write a recursive Python function called count_nodes that takes the root of a binary tree and returns the number of nodes in it. An empty tree is represented by None, and each node has the attributes left and right.", 4, [
             MP("Defines a function with the node as a parameter", ["def count_nodes", "def", "node"]),
-            MP("Base case: an empty tree has 0 nodes", ["is none", "== none", "return 0", "base case"]),
+            MP("Base case: an empty tree has 0 nodes", ["node is none", "root is none", "tree is none", "if not node", "== none", "return 0", "base case", "empty tree"]),
             MP("Recursive case: counts the left subtree and the right subtree", ["count_nodes(node.left)", "count_nodes(node.right)", "left", "right"]),
             MP("Adds 1 for the current node and returns the total", ["1 +", "+ 1", "return 1", "return"]),
         ], r"""```python

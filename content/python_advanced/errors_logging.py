@@ -480,7 +480,7 @@ Error handling questions reward knowing which tool is for which job.
     ],
     exam=[
         EQ("Describe the purpose of the try, except, else and finally parts of a Python try statement.", 4, [
-            MP("try contains the code that might cause an error (raise an exception)", ["try", "might", "may cause", "could fail", "risky"]),
+            MP("try contains the code that might cause an error (raise an exception)", ["try", "may cause", "could fail", "risky"]),
             MP("except contains the code that handles a particular error if one occurs", ["except", "handles", "handle", "catch", "deals with"]),
             MP("else runs only if no exception occurred in the try block", ["else", "no exception", "no error", "only if"]),
             MP("finally always runs, whether or not an exception occurred, and is used for clean-up", ["finally", "always", "clean", "whether or not"]),
@@ -488,9 +488,9 @@ Error handling questions reward knowing which tool is for which job.
            command="Describe"),
         EQ("The subprogram divide is called three times, as shown. State the output of the program.", 4, [
             MP("The first call outputs division worked, then done with 10 2, then 5.0", ["division worked", "5.0"]),
-            MP("The second call outputs cannot divide by zero, then done with 1 0, then None", ["cannot divide by zero", "none"]),
+            MP("The second call outputs cannot divide by zero, then done with 1 0, then None", ["cannot divide by zero"]),
             MP("The finally block runs in each case, after the try or except code but before the value is returned", ["done with", "finally", "always"]),
-            MP("The third call outputs bad types, with the message about the operand types, then done with 'a' 2 and None", ["bad types", "operand", "unsupported", "'a'"]),
+            MP("The third call outputs bad types, with the message about the operand types, then done with 'a' 2 and None", ["bad types", "operand", "unsupported"]),
         ], "For divide(10, 2) the output is division worked, then done with 10 2, and then 5.0 is printed. For divide(1, 0) the output is cannot divide by zero, then done with 1 0, and then None is printed. For divide('a', 2) the output is bad types: unsupported operand type(s) for /: 'str' and 'int', then done with 'a' 2, and then None is printed. The finally block runs in every case, after the try or except code and just before the value is returned.",
            command="State",
            figure="""```python
@@ -523,7 +523,7 @@ print(divide("a", 2))
         EQ("Write a custom exception class called InvalidAgeError, and a subprogram check_age that takes an age and raises an InvalidAgeError with a suitable message if the age is less than 0 or greater than 130. Otherwise the subprogram should return the age.", 4, [
             MP("A class InvalidAgeError that inherits from Exception", ["class invalidageerror", "(exception)", "exception"]),
             MP("A subprogram check_age with a parameter", ["def check_age", "def"]),
-            MP("Tests whether the age is less than 0 or greater than 130", ["< 0", "> 130", "or", "age < 0"]),
+            MP("Tests whether the age is less than 0 or greater than 130", ["< 0", "> 130", "age < 0"]),
             MP("Raises InvalidAgeError with a message, otherwise returns the age", ["raise invalidageerror", "raise", "return age"]),
         ], r"""```python
 class InvalidAgeError(Exception):
@@ -549,7 +549,7 @@ The new class inherits from Exception. check_age tests whether the age is less t
             MP("Logging can send messages to a file or a server, so they can be reviewed after the program has run", ["file", "server", "after", "reviewed", "handler", "stored"]),
             MP("Log messages can carry formatting such as the time, level and module, which helps to find the cause of a problem", ["time", "format", "timestamp", "module", "date"]),
             MP("Disadvantage: logging takes more effort to set up than a print statement, and logs can grow large or contain sensitive data", ["effort", "set up", "setup", "large", "sensitive", "more complicated", "personal"]),
-            MP("A reasoned conclusion: logging is better for anything beyond a small, short lived program", ["conclusion", "better", "should use", "therefore", "overall", "i would"]),
+            MP("A reasoned conclusion: logging is better for anything beyond a small, short lived program", ["conclusion", "better", "should use", "overall", "i would", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The logging module gives each message a level such as debug, info, warning or error, so the programmer can change how much detail is recorded without editing the code, whereas print statements have to be found and removed when they are no longer wanted. Logging can send messages to a file or a server, so they can be reviewed after the program has run, and each message can be formatted to include the time, the level and the module, which helps in finding the cause of a problem. On the other hand it takes more effort to set up than a print statement, and log files can become large or contain sensitive data if the programmer is not careful. For anything more than a small, short lived program the programmer should therefore use logging.",
            command="Discuss"),
     ],

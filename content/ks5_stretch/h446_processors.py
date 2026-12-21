@@ -558,7 +558,7 @@ LESSONS = [
         long=[
             Written("A hospital must keep 300 TB of old scans for ten years and seldom needs to read them. Recommend a "
                     "storage medium and justify your choice.", 4, [
-                MP("Recommends magnetic tape", ["tape"]),
+                MP("Recommends magnetic tape", ["tape", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
                 MP("Very low cost per terabyte",
                    ["cheap", "cheapest", "low cost", "cost per", "inexpensive"]),
                 MP("Very high capacity for the volume of data",

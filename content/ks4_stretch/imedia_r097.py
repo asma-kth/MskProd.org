@@ -424,7 +424,7 @@ LESSONS = [
                                                             "beyond"]),
                 MP("Reflection on the process", ["process", "next time", "differently", "reflect"]),
                 MP("Evidence rather than opinion", ["of six", "of five", "opinion", "numbers"]),
-                MP("A conclusion valuing honesty", ["honest", "overall", "on balance"]),
+                MP("A conclusion valuing honesty", ["honest", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "The student should go through the brief requirement by requirement, giving evidence of where each is met, such as a screenshot or a test result. They should quote feedback from the client and testers, including the criticism, and explain the strengths and weaknesses with reasons. Each improvement should be specific, saying how it would be implemented and what effect it would have, and further development should suggest how the product could grow beyond the brief, such as new features or platforms. They should reflect on the process, saying what they would do differently next time. Every claim needs evidence rather than opinion: five of six testers finishing without help proves more than calling it easy to use. Overall, an honest review that improves things scores far higher than one that praises everything.",
                command="Evaluate",
                frame=["Against the brief", "Feedback", "Improvements", "Overall"]),

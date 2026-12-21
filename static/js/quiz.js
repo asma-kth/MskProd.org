@@ -131,11 +131,59 @@
 
      Written answers are marked against the mark scheme attached to each
      question. Every mark point carries a list of acceptable phrasings, and a
-     point is awarded when the answer contains any one of them, allowing for
-     plurals and common verb endings. The full mark scheme and a model answer
-     are always revealed afterwards, and the student can override the machine
-     mark, because a real examiner rewards correct wording the list has not
-     anticipated.
+     point is awarded when the answer says one of them. The marker reads an
+     answer as a sequence of words, numbers and operators, and keeps their
+     meaning:
+
+       Words meet across plurals and common endings (store, stores, stored,
+       storing). A negative word (not, never, cannot, without) only ever
+       matches another negative word, so "notes" is never read as "not".
+       Numbers keep their value and units stay beside them: 4,000 and 4000
+       are the same number, four is 4, 1.5 is not 1 and 5, and x * 2 is not
+       x + 2. A phrasing with a number or an operator must appear in its own
+       order with nothing between its parts but a little word or two ("the
+       output is 6"), so a list of numbers, such as the list after a sort
+       pass, must appear in exactly that order, and "4 bits" is not found in
+       "4 or 8 bits".
+       The words of any other phrasing must appear close together in one
+       sentence (at most five other words among them), in any order, so
+       "stores data" also finds "data is stored"; a negative word in a
+       phrasing must still come first.
+       A phrasing the answer denies ("never performs arithmetic") earns
+       nothing, unless the mark point itself puts it in the negative ("no
+       repeating groups").
+       Words copied from the question earn nothing: a phrasing only counts
+       when it is not part of a longer run copied from the question, so a
+       short answer may still use the question's own words. A question that
+       asks for words from its brief ("Identify two constraints, from the
+       brief") may be answered by quoting the brief, but an answer pasted
+       from most of it earns nothing.
+       Each mark needs its own evidence: a word in the answer can earn one
+       mark point only, and a point that asks for a second, different example
+       needs a different example in another part of the answer.
+       A blank answer, or one that only says the student does not know,
+       earns nothing.
+
+     A phrasing can also be a structured check, named by a keyword. Parts
+     are separated by " & " (or " ~ " for a pair), and alternatives within a
+     part by " / ":
+       pair: nibble ~ 4 bits / four bits
+           the value belongs to this thing: of everything the question's pair
+           checks name, the nearest to the value, in its sentence, is this one
+       all: sample rate & bit depth & duration / length
+           every part in one sentence, as in a formula
+       seq: fetch & decode & execute
+           the parts in this order
+
+     The full mark scheme and a model answer are always revealed afterwards,
+     and the student can set their own mark, because a real examiner rewards
+     correct wording the list has not anticipated. On an extended answer the
+     machine mark is provisional: it finds the points, but it cannot judge
+     how well they are reasoned.
+
+     mskbuild/marker.py is this marker in Python, used at build time and kept
+     line for line in step with it; tools/check_marking.mjs proves the two
+     agree on every question.
 
      Closed questions are marked exactly: tick boxes, a tick per row of a
      table, answer boxes, and programs, which are run against the mark scheme
@@ -171,74 +219,438 @@
     "quicker": ["faster", "quick", "fast", "speed"],
     "faster": ["quicker", "quick", "fast", "speed"]
   };
+  function words(list) { return new Set(list.split(" ")); }
+  // Negative words, written without apostrophes. Each only ever matches itself.
+  var NEGATORS = words("not no never cant dont doesnt didnt isnt arent wasnt werent wont wouldnt shouldnt couldnt " +
+    "mustnt hasnt havent hadnt without neither nor none nothing non");
+  // Words that end the reach of a negative word.
+  var CLAUSE = words("and but however although though whereas while whilst because so which instead rather unlike");
+  // Words that start a new part of an answer, as in a list of examples.
+  var LISTWORD = words("or also plus then another other firstly secondly thirdly finally second third");
+  // An answer made only of these says nothing.
+  var FILLER = words("i im ive id do dont did didnt not know no idea sure unsure idk dunno pass sorry cant cannot " +
+    "remember forgot forget um umm erm er uh hmm maybe skip the an a answer is it this that have has havent clue " +
+    "honestly really just guess yes yeah nope any question of to what how why me my am was learn learnt learned " +
+    "understand get ok okay help unknown n na x");
+  // Words too common to show an answer was copied from the question.
+  var STOP = words("the a an of to in on at by for with from and or is are was were be been it its this that these " +
+    "those as which what why how when where who does do can could will would should may might your you their they " +
+    "them there has have had each any all some one two three if then than so into onto about such use used using " +
+    "therefore thus hence");
+  // Number words read as numbers, so "four bits" is "4 bits".
+  var NUMBER_WORDS = { two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9",
+    ten: "10", eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15", sixteen: "16",
+    seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20", thirty: "30", forty: "40", fifty: "50",
+    sixty: "60", seventy: "70", eighty: "80", ninety: "90", hundred: "100", thousand: "1000" };
+  var STRUCTURED = /^(pair|all|seq):/;
+  var TOKEN = /[0-9]+(?:\.[0-9]+)?|[a-z][a-z0-9]*(?:'[a-z]+)?|==|!=|<=|>=|\/\/|\*\*|->|<>|[+\-*\/%^=<>]|[.!?;\n]|[,:()\[\]{}"]/g;
+  var ENDS = words(". ! ? ;");
+  // How many other words may sit among the words of a phrasing.
+  var SPAN = 5;
+  var MAX_OCCURRENCES = 8, MAX_STEPS = 20000;
 
-  function normalise(s) {
-    return (" " + String(s || "").toLowerCase()
-      .replace(/[‘’“”]/g, "'")
-      .replace(/[^a-z0-9'+\-<>=\s]/g, " ")
-      .replace(/\s+/g, " ") + " ");
+  /* A word's base form, so that plurals and common endings meet. */
+  function undouble(b) { return /(bb|gg|mm|nn|pp|rr|tt)$/.test(b) ? b.slice(0, -1) : b; }
+  function number(w) {
+    // 4,000 is joined before this, and 1.50 is 1.5. Leading zeros stay, because
+    // 00101100 is an 8 bit pattern and a phone number keeps its first 0.
+    var parts = w.split("."), frac = parts.length > 1 ? parts[1].replace(/0+$/, "") : "";
+    return frac ? parts[0] + "." + frac : parts[0];
   }
-  function stem(w) {
-    if (w.length > 5 && /(ies)$/.test(w)) return w.slice(0, -3) + "y";
-    if (w.length > 4 && /(ing|ed)$/.test(w)) return w.replace(/(ing|ed)$/, "");
-    if (w.length > 3 && /(es)$/.test(w) && !/(ss|us)$/.test(w)) return w.slice(0, -2);
-    if (w.length > 3 && /s$/.test(w) && !/(ss|us)$/.test(w)) return w.slice(0, -1);
-    /* file, files, change, changed and changing all meet at fil or chang */
-    if (w.length > 3 && /e$/.test(w)) return w.slice(0, -1);
-    return w;
+  function canon(w) {
+    if (/^[0-9]/.test(w)) return number(w);
+    if (Object.prototype.hasOwnProperty.call(NUMBER_WORDS, w)) return NUMBER_WORDS[w];
+    if (!/^[a-z]/.test(w)) return w;
+    w = w.replace(/'s$/, "");
+    if (NEGATORS.has(w.replace(/'/g, "")) || w.length <= 3) return w;
+    var b = w;
+    if (/ies$/.test(b) && b.length > 4) b = b.slice(0, -3) + "y";
+    else if (/ied$/.test(b) && b.length > 4) b = b.slice(0, -3) + "y";
+    else if (/(ss|x|z|ch|sh)es$/.test(b)) b = b.slice(0, -2);
+    else if (/s$/.test(b) && !/(ss|us|is)$/.test(b)) b = b.slice(0, -1);
+    else if (/ing$/.test(b) && b.length > 5) b = undouble(b.slice(0, -3));
+    else if (/ed$/.test(b) && b.length > 4) b = undouble(b.slice(0, -2));
+    // minimisation meets minimise, validation validate, reliability reliable
+    if (/i[sz]ation$/.test(b) && b.length > 8) b = b.slice(0, -5);
+    else if (/ation$/.test(b) && b.length > 7) b = b.slice(0, -3);
+    else if (/[ai]bility$/.test(b)) b = b.slice(0, -5) + "le";
+    if (/e$/.test(b) && b.length > 3) b = b.slice(0, -1);
+    return b;
   }
-  function stemSet(text) {
-    var set = {};
-    normalise(text).trim().split(" ").forEach(function (w) { if (w) { set[w] = 1; set[stem(w)] = 1; } });
-    return set;
-  }
-  /* Synonyms are followed one step only. loop and iteration list each other,
-     so following them further went round in a circle until the stack ran out,
-     and the question could never be marked. */
-  function containsPhrase(answerNorm, answerStems, phrase, viaSynonym) {
-    var p = normalise(phrase).trim();
-    if (!p) return false;
-    if (answerNorm.indexOf(" " + p + " ") > -1) return true;
-    var words = p.split(" ");
-    if (words.length === 1) {
-      var w = words[0];
-      if (answerStems[w] || answerStems[stem(w)]) return true;
-      var syn = viaSynonym ? null : SYNONYMS[w];
-      if (syn) { for (var i = 0; i < syn.length; i++) { if (containsPhrase(answerNorm, answerStems, syn[i], true)) return true; } }
-      return false;
+
+  /* An answer as a list of words, numbers and operators. Each knows its
+     sentence, its part (split by commas, brackets and list words), its
+     clause (where a negative word stops reaching) and its label (split by
+     colons, as in "Pass 2: 4, 6, 8"). */
+  function tokens(text) {
+    var s = String(text || "").toLowerCase()
+      .replace(/\r\n?/g, "\n").replace(/[\t\f\v\u00a0\u2000-\u200b\u202f\u205f\u3000]/g, " ")
+      .replace(/[\u2018\u2019`]/g, "'").replace(/[\u201c\u201d]/g, '"')
+      .replace(/\u00d7/g, " * ").replace(/\u00f7/g, " / ").replace(/\u2260/g, " != ")
+      .replace(/\u2264/g, " <= ").replace(/\u2265/g, " >= ").replace(/\u2212/g, "-").replace(/[\u2013\u2014]/g, " , ")
+      .replace(/\u00ac/g, " not ").replace(/\u2227/g, " and ").replace(/\u2228/g, " or ").replace(/\u2295/g, " xor ")
+      .replace(/\bper ?cent\b/g, " % ")
+      .replace(/_/g, " ")
+      .replace(/([0-9]),(?=[0-9]{3}(?![0-9]))/g, "$1")
+      .replace(/([0-9])x(?=[0-9])/g, "$1 x ")
+      .replace(/([a-z0-9])-(?=[a-z])/g, "$1 ");
+    s = s.replace(/\.(?![0-9])/g, function (m, i) { var c = s.charAt(i + 1); return c === "" || c === " " || c === "\n" ? " . " : " "; });
+    var out = [], sen = 0, seg = 0, cl = 0, co = 0, m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(s))) {
+      var t = m[0];
+      if (ENDS.has(t) || t === "\n") { sen += 1; seg += 1; cl += 1; continue; }
+      // Brackets also stay as tokens, because grouping carries meaning: a or (b and c).
+      if (/^[,:()\[\]{}"]$/.test(t)) { seg += 1; cl += 1; if (t === ":") co += 1; if (t !== "(" && t !== ")") continue; }
+      if (CLAUSE.has(t)) { seg += 1; cl += 1; }
+      else if (LISTWORD.has(t)) seg += 1;
+      var n = t.replace(/'/g, "");
+      if (n === "cannot") n = "cant";
+      var c = canon(t);
+      out.push({ raw: t, n: n, c: c, neg: NEGATORS.has(n), num: /^[0-9]/.test(c), op: !/^[a-z0-9]/.test(t),
+                 sen: sen, seg: seg, cl: cl, co: co });
     }
-    /* multi word: every word (stemmed) must be present somewhere in the answer */
-    for (var j = 0; j < words.length; j++) {
-      if (!answerStems[words[j]] && !answerStems[stem(words[j])]) return false;
-    }
-    return true;
+    /* x beside a number multiplies ("24 x 2000", "x 3000"), as do times and by
+       between two numbers ("2000 by 1500"). */
+    out.forEach(function (tk, i) {
+      var before = out[i - 1], after = out[i + 1];
+      var nb = !!before && before.num && before.seg === tk.seg, na = !!after && after.num && after.seg === tk.seg;
+      var x = tk.n === "x" && (nb || na) && (nb || !before || before.seg !== tk.seg) && (na || !after || after.seg !== tk.seg);
+      if (x || ((tk.n === "times" || tk.n === "by") && nb && na)) { tk.c = "*"; tk.op = true; }
+    });
+    return out;
   }
-  function pointHit(answer, answerStems, phrases) {
-    for (var i = 0; i < phrases.length; i++) {
-      if (containsPhrase(answer, answerStems, phrases[i])) return true;
+  /* Negative words meet each other (not, never, cannot, without) and nothing else. */
+  function same(a, p) {
+    if (a.neg || p.neg) return a.neg && p.neg;
+    // "the" in a phrasing also finds "a" and "an": "into the function" finds "into a function"
+    return a.c === p.c || (p.c === "the" && (a.c === "a" || a.c === "an"));
+  }
+  function nonAnswer(A) {
+    return A.every(function (t) { return t.op || FILLER.has(t.n); });
+  }
+
+  /* Where a phrasing appears: each place is the positions of its words. */
+  function place(A, pos) {
+    pos = pos.slice().sort(function (x, y) { return x - y; });
+    return { pos: pos, s: pos[0], e: pos[pos.length - 1], seg: A[pos[0]].seg,
+             v: pos.map(function (i) { return A[i].c; }).join(" ") };
+  }
+  /* Where a phrasing appears: word for word or, for a phrasing of several
+     words, all of them close together in one sentence. Their order may change
+     ("stores data", "data is stored") unless the phrasing has a negative word,
+     which must come first. A phrasing with a number or an operator keeps its
+     order with at most two little words between its parts, so "4 bits" is not
+     found in "4 or 8 bits", and keeps its breaks, so "2 4 6 8" is not found
+     in "pass 2: 4, 6, 8". */
+  function found(A, P) {
+    var out = [], n = P.length, i, k;
+    if (!n) return out;
+    var numeric = P.some(function (p) { return p.num || p.op; });
+    function breaks(pos) {
+      for (var j = 1; j < pos.length; j++) if (A[pos[j]].co - A[pos[0]].co !== P[j].co - P[0].co) return false;
+      return true;
+    }
+    for (i = 0; i + n <= A.length; i++) {
+      var ok = true;
+      for (k = 0; k < n && ok; k++) ok = same(A[i + k], P[k]);
+      if (ok) {
+        var run = [];
+        for (k = 0; k < n; k++) run.push(i + k);
+        if (!numeric || breaks(run)) out.push(place(A, run));
+      }
+    }
+    if (n === 1 || out.length) return out;
+    if (numeric) {
+      /* in order, with at most two little words between ("output is 6") */
+      for (i = 0; i < A.length; i++) {
+        if (!same(A[i], P[0])) continue;
+        var seq = [i], at2 = i;
+        for (k = 1; k < n; k++) {
+          var y = at2 + 1;
+          while (y < A.length && y <= at2 + 3 && A[y].sen === A[i].sen && !same(A[y], P[k]) &&
+                 !A[y].num && !A[y].op && STOP.has(A[y].n)) y++;
+          if (y < A.length && y <= at2 + 3 && A[y].sen === A[i].sen && same(A[y], P[k])) { seq.push(y); at2 = y; } else break;
+        }
+        if (seq.length === n && breaks(seq)) out.push(place(A, seq));
+      }
+      return out;
+    }
+    var ordered = P.some(function (p) { return p.neg; });
+    for (i = 0; i < A.length; i++) {
+      if (ordered ? !same(A[i], P[0]) : !P.some(function (p) { return same(A[i], p); })) continue;
+      var used = [], all = true, last = i - 1;
+      for (k = 0; k < n && all; k++) {
+        var at = -1;
+        for (var x = ordered ? last + 1 : i; x < A.length && x < i + n + SPAN && A[x].sen === A[i].sen; x++) {
+          if (used.indexOf(x) < 0 && same(A[x], P[k])) { at = x; break; }
+        }
+        if (at < 0) all = false; else { used.push(at); last = at; }
+      }
+      if (all) out.push(place(A, used));
+    }
+    return out;
+  }
+  /* "not only" and "not just" go on to agree. */
+  function affirms(A, k) {
+    var next = A[k + 1];
+    return !!next && (next.n === "only" || next.n === "just");
+  }
+  /* A phrasing is denied by a negative word among its own words, or shortly
+     before it in the same clause with at most two other content words between
+     ("never performs arithmetic or logic"). */
+  function denied(A, o) {
+    var k, content = 0;
+    for (k = o.s + 1; k < o.e; k++) if (A[k].neg && o.pos.indexOf(k) < 0 && !affirms(A, k)) return true;
+    for (k = o.s - 1; k >= 0 && k >= o.s - 6; k--) {
+      if (A[k].cl !== A[o.s].cl) return false;
+      if (A[k].neg) return !affirms(A, k);
+      if (!A[k].op && !STOP.has(A[k].n)) content += 1;
+      if (content > 2) return false;
     }
     return false;
+  }
+  /* Copied from the question: the words around the phrasing were copied
+     with it, and at least one of them is more than a common little word or
+     a bracket or symbol. */
+  function echoed(A, o, Q) {
+    if (!Q.length) return false;
+    var len = o.e - o.s + 1;
+    for (var p = 0; p + len <= Q.length; p++) {
+      var k, ok = true;
+      for (k = 0; k < len && ok; k++) ok = same(A[o.s + k], Q[p + k]);
+      if (!ok) continue;
+      var extra = 0;
+      for (k = 1; o.s - k >= 0 && p - k >= 0 && same(A[o.s - k], Q[p - k]); k++) if (!A[o.s - k].op && !STOP.has(A[o.s - k].n)) extra += 1;
+      for (k = 1; o.e + k < A.length && p + len - 1 + k < Q.length && same(A[o.e + k], Q[p + len - 1 + k]); k++) {
+        if (!A[o.e + k].op && !STOP.has(A[o.e + k].n)) extra += 1;
+      }
+      if (extra > 0) return true;
+    }
+    return false;
+  }
+  /* A phrasing the mark point itself puts in the negative ("1NF has no
+     repeating groups") is expected with a negative word, so a negative word
+     in the answer does not deny it. T is the mark scheme line. */
+  function negatedIn(T, P) {
+    return T.length > 0 && found(T, P).some(function (o) { return denied(T, o); });
+  }
+  /* Pasted from the brief: runs of four or more words copied from it cover
+     at least half of the brief's own words. */
+  function pasted(A, Q) {
+    var covered = new Set(), i, p, k, x, content = 0, hit = 0;
+    for (i = 0; i < A.length; i++) {
+      for (p = 0; p < Q.length; p++) {
+        for (k = 0; i + k < A.length && p + k < Q.length && same(A[i + k], Q[p + k]); k++);
+        if (k >= 4) for (x = 0; x < k; x++) covered.add(p + x);
+      }
+    }
+    Q.forEach(function (t, j) {
+      if (t.op || STOP.has(t.n)) return;
+      content += 1;
+      if (covered.has(j)) hit += 1;
+    });
+    return content > 0 && hit * 2 >= content;
+  }
+  function plainFound(A, phrase, T) {
+    var P = tokens(phrase), out = found(A, P);
+    if (P.length === 1 && Object.prototype.hasOwnProperty.call(SYNONYMS, P[0].raw)) {
+      SYNONYMS[P[0].raw].forEach(function (syn) { out = out.concat(found(A, tokens(syn))); });
+    }
+    var negative = P.some(function (p) { return p.neg; }) || (T ? negatedIn(T, P) : false);
+    return negative ? out : out.filter(function (o) { return !denied(A, o); });
+  }
+  function alternatives(part) {
+    return part.split(" / ").map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function partFound(A, part) {
+    var out = [];
+    alternatives(part).forEach(function (alt) { out = out.concat(plainFound(A, alt)); });
+    return out.sort(function (x, y) { return x.s - y.s || x.e - y.e; });
+  }
+  /* The things a question's pair checks name, so each value can be given to
+     the nearest of them. */
+  function pairSubjects(points) {
+    var out = [];
+    points.forEach(function (p) {
+      p.forEach(function (ph) {
+        var m = /^pair:(.*?)~/.exec(ph);
+        if (m) alternatives(m[1]).forEach(function (s) { if (out.indexOf(s) < 0) out.push(s); });
+      });
+    });
+    return out;
+  }
+  function structuredFound(A, phrase, subjects) {
+    var kind = phrase.slice(0, phrase.indexOf(":")), body = phrase.slice(phrase.indexOf(":") + 1), out = [];
+    if (kind === "pair") {
+      var sides = body.split("~"), mine = alternatives(sides[0]);
+      var mentions = [];
+      subjects.forEach(function (s) {
+        var own = mine.indexOf(s) > -1;
+        plainFound(A, s).forEach(function (o) { mentions.push({ o: o, own: own }); });
+      });
+      mine.forEach(function (s) {
+        if (subjects.indexOf(s) < 0) plainFound(A, s).forEach(function (o) { mentions.push({ o: o, own: true }); });
+      });
+      /* the value goes to the mention in its own clause, then the nearest,
+         then the one before it */
+      partFound(A, sides[1] || "").forEach(function (v) {
+        // a lone number has no unit of its own, so "4 bytes" does not give a nibble 4 bits
+        var next = A[v.e + 1];
+        if (v.pos.length === 1 && A[v.s].num && next && !next.op && !next.num && next.seg === A[v.s].seg) return;
+        var best = null, bestKey = null;
+        mentions.forEach(function (m) {
+          var o = m.o;
+          if (A[o.s].sen !== A[v.s].sen || (o.e >= v.s && o.s <= v.e)) return;
+          var before = o.e < v.s, d = before ? v.s - o.e : o.s - v.e;
+          var near = before ? A[o.e].cl === A[v.s].cl : A[o.s].cl === A[v.e].cl;
+          var key = [near ? 0 : 1, d, before ? 0 : 1];
+          if (!best || key[0] < bestKey[0] || (key[0] === bestKey[0] && (key[1] < bestKey[1] ||
+              (key[1] === bestKey[1] && key[2] < bestKey[2])))) { best = m; bestKey = key; }
+        });
+        // the value is the evidence; the thing it belongs to stays free to earn its own mark
+        if (best && best.own) out.push(place(A, v.pos));
+      });
+    } else {
+      var parts = body.split(" & ").map(partFound.bind(null, A));
+      if (parts.some(function (p) { return !p.length; })) return out;
+      if (kind === "seq") {
+        var pos = [], after = -1, ok = true;
+        parts.forEach(function (list) {
+          if (!ok) return;
+          var o = list.filter(function (x) { return x.s > after; })[0];
+          if (!o) { ok = false; return; }
+          pos = pos.concat(o.pos); after = o.e;
+        });
+        if (ok) out.push(place(A, pos));
+      } else {
+        var sentences = [];
+        parts[0].forEach(function (o) { var sn = A[o.s].sen; if (sentences.indexOf(sn) < 0) sentences.push(sn); });
+        sentences.forEach(function (sn) {
+          var pos2 = [], ok2 = true;
+          parts.forEach(function (list) {
+            var o2 = list.filter(function (x) { return A[x.s].sen === sn && x.pos.every(function (i) { return pos2.indexOf(i) < 0; }); })[0];
+            if (o2) pos2 = pos2.concat(o2.pos); else ok2 = false;
+          });
+          if (ok2) out.push(place(A, pos2));
+        });
+      }
+    }
+    return out;
+  }
+  function pointFound(A, Q, phrases, subjects, T) {
+    var out = [], seen = new Set();
+    phrases.forEach(function (ph) {
+      ph = String(ph);
+      var list = STRUCTURED.test(ph) ? structuredFound(A, ph, subjects) : plainFound(A, ph, T);
+      list.forEach(function (o) {
+        var key = o.pos.join(",");
+        if (seen.has(key) || echoed(A, o, Q)) return;
+        seen.add(key);
+        out.push(o);
+      });
+    });
+    out.sort(function (x, y) { return x.s - y.s || x.e - y.e; });
+    return out.slice(0, MAX_OCCURRENCES);
+  }
+  /* A point that asks for a second, different example. */
+  var DIFFERENT = /\b(second|third|fourth|another|different|other|further|additional|distinct)\b/i;
+  function phraseKey(ph) {
+    ph = String(ph);
+    return STRUCTURED.test(ph) ? ph : tokens(ph).map(function (t) { return t.c; }).join(" ");
+  }
+  /* Gives each point its own evidence, earning as many points as possible. */
+  function assign(occ, dist, link) {
+    var n = occ.length, pick = [], best = { k: -1, pick: [] }, steps = 0;
+    function fits(i, o) {
+      for (var j = 0; j < i; j++) {
+        var q = pick[j];
+        if (!q) continue;
+        for (var x = 0; x < o.pos.length; x++) if (q.pos.indexOf(o.pos[x]) > -1) return false;
+        if ((dist[i] || dist[j]) && link[i][j] && (q.v === o.v || q.seg === o.seg)) return false;
+      }
+      return true;
+    }
+    function go(i, k) {
+      steps += 1;
+      if (steps > MAX_STEPS || k + (n - i) <= best.k) return;
+      if (i === n) { best.k = k; best.pick = pick.slice(); return; }
+      for (var x = 0; x < occ[i].length; x++) {
+        if (fits(i, occ[i][x])) {
+          pick[i] = occ[i][x];
+          go(i + 1, k + 1);
+          pick[i] = null;
+          if (best.k === n) return;
+        }
+      }
+      pick[i] = null;
+      go(i + 1, k);
+    }
+    go(0, 0);
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(!!best.pick[i]);
+    return out;
+  }
+  /* Which mark points an answer earns. points: each point's phrasings.
+     opts.prompt: the question, so that copying it earns nothing.
+     opts.texts: each point's mark scheme line, to find points that ask
+     for a different example and phrasings the point puts in the negative.
+     opts.quote: the answer is taken from the brief in the question, so it
+     may quote it. */
+  function markHits(text, points, opts) {
+    opts = opts || {};
+    var A = tokens(text);
+    if (!A.length || nonAnswer(A)) return points.map(function () { return false; });
+    var Q = opts.prompt ? tokens(opts.prompt) : [];
+    if (opts.quote) {
+      // the answer may quote the brief, but pasting it earns nothing
+      if (pasted(A, Q)) return points.map(function () { return false; });
+      Q = [];
+    }
+    var subjects = pairSubjects(points);
+    var texts = opts.texts || [];
+    var occ = points.map(function (p, i) { return pointFound(A, Q, p, subjects, tokens(String(texts[i] || ""))); });
+    var dist = points.map(function (p, i) { return DIFFERENT.test(String(texts[i] || "")); });
+    var keys = points.map(function (p) { return p.map(phraseKey); });
+    var link = points.map(function (p, i) {
+      return points.map(function (q, j) { return i !== j && keys[i].some(function (k) { return keys[j].indexOf(k) > -1; }); });
+    });
+    return assign(occ, dist, link);
   }
   function parse(json, fallback) {
     try { return JSON.parse(json); } catch (e) { return fallback; }
   }
 
   /* ------------------------------------------------ written answers */
+  /* The question as the student reads it: its stem, and the shared context
+     printed above the first of its parts. */
+  function promptOf(examq) {
+    var stem = examq.querySelector(".examq-head .stem"), text = stem ? stem.textContent : "";
+    for (var el = examq.previousElementSibling; el; el = el.previousElementSibling) {
+      if (el.classList.contains("xq-lead")) { text = el.textContent + " " + text; break; }
+      if (el.classList.contains("xq-section")) break;
+    }
+    return text;
+  }
+  /* A mark scheme line's own words, without its tick. */
+  function lineText(li) {
+    var spans = li.querySelectorAll(":scope > span");
+    return spans.length ? spans[spans.length - 1].textContent : li.textContent;
+  }
   function markText(examq) {
     // The answer box is the one directly inside the question. A figure or a model
     // answer can hold Python blocks, and each of those has an editor textarea of
     // its own that comes earlier in the page and must not be marked instead.
     var ta = examq.querySelector(":scope > textarea");
-    var answer = normalise(ta.value);
-    var stems = stemSet(ta.value);
-    var words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    var lis = Array.prototype.slice.call(examq.querySelectorAll(".ms li"));
+    var hits = markHits(ta.value, lis.map(function (li) { return parse(li.getAttribute("data-any") || "[]", []); }),
+                        { prompt: promptOf(examq), texts: lis.map(lineText), quote: examq.hasAttribute("data-quote") });
     var awarded = 0;
-    examq.querySelectorAll(".ms li").forEach(function (li) {
-      var hit = words > 0 && pointHit(answer, stems, parse(li.getAttribute("data-any") || "[]", []));
-      li.classList.toggle("hit", hit);
-      if (hit) awarded++;
+    lis.forEach(function (li, i) {
+      li.classList.toggle("hit", hits[i]);
+      if (hits[i]) awarded++;
     });
-    return { awarded: awarded, answered: words > 0 };
+    return { awarded: awarded, answered: !!ta.value.trim() };
   }
 
   /* ------------------------------------------------ tick boxes */
@@ -335,12 +747,13 @@
         methods.forEach(function (li) { li.classList.add("hit"); });
         awarded = max;
       } else {
-        var text = working.value, ans = normalise(text), stems = stemSet(text), found = 0;
+        var text = working.value, found = 0, list = Array.prototype.slice.call(methods);
         if (text.trim()) answered = true;
-        methods.forEach(function (li) {
-          var hit = !!text.trim() && pointHit(ans, stems, parse(li.getAttribute("data-any") || "[]", []));
-          li.classList.toggle("hit", hit);
-          if (hit) found++;
+        var hits = markHits(text, list.map(function (li) { return parse(li.getAttribute("data-any") || "[]", []); }),
+                            { prompt: promptOf(examq), texts: list.map(lineText) });
+        list.forEach(function (li, i) {
+          li.classList.toggle("hit", hits[i]);
+          if (hits[i]) found++;
         });
         awarded = Math.min(max - 1, awarded + found);
       }
@@ -519,14 +932,13 @@
     });
   }
   window.MskExam = { markAll: markAll, markOne: markOne, clearOne: clearOne };
-  /* The same keyword marker for the stretch tasks' written rounds:
-     which of a list of mark points (each a list of phrasings) an answer earns.
-     mskbuild/stretchcheck.py is this marker in Python, used at build time. */
+  /* The same marker for the stretch tasks' written rounds: which of a list
+     of mark points (each a list of phrasings) an answer earns. opts.prompt
+     is the question and opts.texts the mark scheme lines, as for markHits.
+     mskbuild/marker.py is this marker in Python, used at build time. */
   window.MskMarker = {
-    hits: function (text, points) {
-      var has = !!String(text || "").trim(), a = normalise(text), s = stemSet(text);
-      return points.map(function (p) { return has && pointHit(a, s, p); });
-    }
+    hits: function (text, points, opts) { return markHits(text, points, opts); },
+    tokens: tokens
   };
 
   document.addEventListener("click", function (e) {

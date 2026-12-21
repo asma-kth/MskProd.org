@@ -61,7 +61,7 @@ LESSONS = [
             ], "A wireframe plans the layout of each screen and where everything goes. It is quick and cheap to change, so problems are found and fixed before any time is spent coding.",
                command="Explain"),
             Written("Give two questions you should ask during the analysis stage.", 2, [
-                MP("Who is the app for?", ["who is it for", "who will use", "target audience", "users", "audience", "who it is for"]),
+                MP("Who is the app for?", ["who is it for", "who will use", "target audience", "users", "audience", "who it is for", "who is the app for", "who the app is for", "who will use the app", "who is the program for"]),
                 MP("What problem does it solve?", ["problem", "solve"]),
                 MP("What must it do?", ["must do", "features", "requirements", "what should it do", "need to do", "what it should do"]),
                 MP("What limits are there, such as budget, devices or deadline?", ["budget", "devices", "deadline", "platform"]),
@@ -91,7 +91,7 @@ LESSONS = [
                 MP("Wireframes are cheap to change, but rebuilding code is expensive", ["wireframe", "wireframes", "cheap", "rebuild", "change later", "expensive"]),
                 MP("Planning the navigation makes sure the screens fit together", ["navigation", "screens", "flow", "fit together"]),
                 MP("A plan lets a team, or a client, agree and give feedback early", ["team", "feedback", "client", "agree"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "For a very small app, or a quick prototype to try out an idea, starting straight away can make sense, and you do learn by building. But for a real app the view is usually wrong. Without analysis you can spend weeks building something that does not solve the users' problem, and without requirements there is nothing to test against. Wireframes and a navigation diagram are cheap to change and show whether the screens fit together, whereas finding the same problems in finished code means expensive rebuilding. A plan also lets the team or client agree on the app and give feedback early. Overall, a little analysis and design saves far more time than it costs.",
                command="Evaluate",
                frame=["Starting straight away can work when", "However, without analysis", "Wireframes and navigation diagrams", "Overall,"]),
@@ -215,7 +215,7 @@ LESSONS = [
                 MP("Accessibility suffers", ["accessibility", "accessible", "screen reader"]),
                 MP("Better to show the main actions and tuck advanced ones into menus", ["simplicity", "simple", "menu", "hide", "settings", "main actions"]),
                 MP("Test with real users to see which features they actually use", ["test", "watch", "struggle", "hesitate"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Lots of features can make an app powerful, and expert users may appreciate having more options to hand. However, every extra button is another decision, so the app becomes cluttered, slower to use and confusing, especially for beginners and children: designers have to know their audience. On a small phone screen, crowding means tiny tap targets, which also hurts accessibility. A better approach follows the principle of simplicity: show the few main actions clearly and put advanced options in menus or settings, then test with real users and watch where they hesitate. Overall, the approach is likely to make the app worse for most people.",
                command="Evaluate",
                frame=["Lots of features can help because", "However, every extra button", "On a small screen", "Overall,"]),
@@ -326,7 +326,7 @@ LESSONS = [
         long=[
             Written("Describe three tests for an app's add task feature, and explain why each one is useful.", 4, [
                 MP("A normal test, such as adding Maths homework, which should be added", ["normal", "maths", "added", "typical"]),
-                MP("An erroneous test, such as an empty title, which should show a message", ["empty", "blank", "erroneous", "nothing", "message"]),
+                MP("An erroneous test, such as an empty title, which should show a message", ["empty", "blank", "erroneous", "message"]),
                 MP("A boundary test, such as a title at the maximum length", ["boundary", "limit", "long title", "maximum", "edge"]),
                 MP("Each test has an expected result to compare with the actual result", ["expected", "actual"]),
                 MP("The tests catch crashes and bugs before users meet them", ["crash", "crashes", "bugs", "before release"]),

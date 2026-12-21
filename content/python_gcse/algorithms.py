@@ -293,7 +293,7 @@ Sorting and searching questions reward the exact order of events, so practise tr
 | Value | 3 | 9 | 14 | 17 | 22 | 28 | 35 |"""),
         EQ("Write a Python function called linear_search that takes a list and a target and returns the position of the target in the list, or -1 if it is not in the list.", 4, [
             MP("Defines a function with two parameters, the list and the target", ["def linear_search", "def", "target"]),
-            MP("A loop that goes through the positions of the list", ["for", "range(len", "while", "loop"]),
+            MP("A loop that goes through the positions of the list", ["range(len", "while", "loop"]),
             MP("Compares each item with the target and returns the position when equal", ["==", "return i", "return the position", "equal"]),
             MP("Returns -1 after the loop, once every item has been checked", ["-1", "after the loop", "outside"]),
         ], r"""```python

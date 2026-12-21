@@ -587,6 +587,7 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 .st-model { padding: .8rem 1rem; border-radius: 14px; background: #F5F3FF; border-left: 5px solid #7C3AED; }
 .st-model b { display: block; margin-bottom: .25rem; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: #5B21B6; }
 .st-model p { margin: 0; font-size: .97rem; line-height: 1.6; }
+.st-provisional { margin: 0; font-size: .86rem; line-height: 1.55; color: var(--ink-2); }
 .st-self { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .88rem; color: var(--ink-3); }
 .st-self select { min-height: 40px; padding: .3rem .6rem; border-radius: 10px; border: 2px solid var(--border-strong); font: 700 .95rem var(--font-body); background: #fff; color: var(--ink); }
 

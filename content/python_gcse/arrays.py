@@ -449,7 +449,7 @@ for student in range(5):
             MP("Opens the file for reading and closes it", ["open", "close", "with open"]),
             MP("Reads each line using a loop until the end of the file", ["for line", "while", "readline", "loop", "each line"]),
             MP("Converts each line to an integer", ["int(", "int", "integer", "cast"]),
-            MP("Compares with the highest so far, updates it, and outputs it after the loop", ["highest", "max", "if", "greater", "print"]),
+            MP("Compares with the highest so far, updates it, and outputs it after the loop", ["highest", "max", "greater", "print"]),
         ], r"""Everything read from a file is text, so each line is cast to an integer before it is compared. The highest value is output once the whole file has been read.
 
 ```python

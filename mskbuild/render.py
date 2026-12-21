@@ -612,6 +612,11 @@ def _code_html(q: EQ, qid: str) -> tuple:
     return area, items
 
 
+# Written questions whose answer is argued at length: their machine mark is
+# labelled provisional.
+EXTENDED_COMMANDS = ("Discuss", "Evaluate", "Assess", "Justify", "Compare", "Analyse", "Recommend")
+
+
 def _examq_html(q: EQ, i: int, slug: str) -> str:
     qid = "%s-e%d" % (slug, i)
     label = q.label or str(i + 1)
@@ -636,9 +641,14 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
     model = markup.model(q.model) if q.model else ""
     if kind == "code":
         model += markup.code_block(q.code.solution.rstrip(), q.code.lang)
-    self_mark = ('<div class="self-mark"><label for="self-%s">Your mark</label><select data-self id="self-%s"></select></div>'
-                 % (qid, qid))
-    return """<div class="examq" data-kind="%s" data-marks="%d" data-exam-id="%s">
+    provisional = ""
+    if kind == "text" and (q.marks >= 4 or q.command in EXTENDED_COMMANDS):
+        provisional = ('<p class="xq-provisional">Provisional mark: the marker finds the points in the mark scheme, '
+                       'but it cannot judge how well an extended answer is argued. Compare yours with the mark scheme '
+                       'and the model answer, then set your own mark here or ask your teacher to review it.</p>')
+    self_mark = ('<div class="self-mark">%s<label for="self-%s">Your mark</label><select data-self id="self-%s"></select></div>'
+                 % (provisional, qid, qid))
+    return """<div class="examq" data-kind="%s" data-marks="%d" data-exam-id="%s"%s>
   <div class="examq-head"><span class="n">%s</span><span class="stem">%s</span><span class="marks">%d %s</span></div>
   %s%s
   %s
@@ -657,7 +667,7 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
     </div>
     <div class="examq-snap" data-snap-skip><button class="btn btn-ghost btn-sm snap-btn" type="button" data-snap data-snap-target=".examq">%s Screenshot</button></div>
   </div>
-</div>""" % (esc(kind), q.marks, esc(qid), esc(label), _stem_html(q.stem), q.marks,
+</div>""" % (esc(kind), q.marks, esc(qid), ' data-quote="1"' if q.quote else "", esc(label), _stem_html(q.stem), q.marks,
              "mark" if q.marks == 1 else "marks", cmdbadge, fig, area, ico("i-check"),
              ico("i-paper"), q.marks, items,
              ('<div class="model-answer"><b>%s</b>%s</div>' % ("Model answer" if kind != "code" else

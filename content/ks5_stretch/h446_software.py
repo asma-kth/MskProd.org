@@ -338,8 +338,7 @@ LESSONS = [
             Written("A small company is building a phone app. The client is unsure what they want and will meet the "
                     "team every week. Recommend a development methodology and justify your choice.", 4, [
                 MP("Recommends agile, or rapid application development",
-                   ["agile", "rapid application development", "rad", "scrum", "extreme programming", "prototype",
-                    "prototypes", "prototyping"]),
+                   ["agile", "rapid application development", "rad", "scrum", "extreme programming", "prototype", "prototypes", "prototyping", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
                 MP("Short iterations deliver working versions the client can try",
                    ["iteration", "iterations", "iterative", "sprint", "sprints", "short cycles", "working software",
                     "working version"]),

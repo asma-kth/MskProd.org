@@ -377,7 +377,7 @@ print(total)
 ```"""),
         EQ("Write a procedure called draw_box that takes a width and a height as parameters and displays a rectangle made of asterisks with that many columns and rows. For example, a width of 5 and a height of 3 displays three rows of five asterisks.", 4, [
             MP("Defines a subprogram with two parameters, width and height", ["def draw_box", "def", "width", "height"]),
-            MP("A loop that repeats height times, one per row", ["range(height)", "for row", "for", "height times", "loop"]),
+            MP("A loop that repeats height times, one per row", ["range(height)", "for row", "height times", "loop"]),
             MP("Displays width asterisks on each row", ["* width", "width *", "width", "inner loop"]),
             MP("Does not return a value, because it is a procedure", ["print", "no return", "does not return", "display"]),
         ], r"""```python

@@ -67,7 +67,7 @@ R093_B = Paper(
             ("Be finished in six weeks, within a budget of £4,000", ["six weeks", "6 weeks", "4,000", "4000", "budget", "deadline"]),
             ("A 60 second video for the website and social media, and a poster", ["60", "sixty", "poster", "website", "social media"]),
         ], "The products must show that the activities are exciting but safe, and they must use the centre's existing logo and its green and orange colours.",
-              command="Identify", label="11(a)", section="Section B", section_note=NOTE_B, lead=BRIEF_B),
+              quote=True, command="Identify", label="11(a)", section="Section B", section_note=NOTE_B, lead=BRIEF_B),
         write("Explain **one** way the age of the children in the target audience should affect the design of the promotional video.", 2, [
             ("A design choice, such as fast paced editing, close ups of the action, bright colours or upbeat music", ["fast", "pace", "action", "bright", "upbeat", "music", "close up", "children", "young", "excit"]),
             ("Explained: children of 8 to 14 lose interest quickly, so this keeps them engaged and makes them want to go", ["attention", "engag", "interest", "bored", "want to", "appeal", "keep them watching"]),
@@ -77,7 +77,7 @@ R093_B = Paper(
             ("A questionnaire or online survey", ["questionnaire", "survey"]),
             ("Described: for example sent to past visitors by email, with closed questions that give data that can be counted", ["email", "online", "closed", "multiple choice", "rating", "quantitative", "many people", "sent"]),
             ("An interview or focus group", ["interview", "focus group"]),
-            ("Described: a small group discuss their opinions in depth, giving reasons", ["discuss", "in depth", "opinions", "small group", "qualitative", "reasons", "why"]),
+            ("Described: a small group discuss their opinions in depth, giving reasons", ["discuss", "in depth", "opinions", "small group", "qualitative", "reasons"]),
         ], "A questionnaire could be emailed to families who have visited, using closed questions, such as rating each activity, so the answers can be counted and compared. A focus group could bring together a few parents and children to discuss in depth what made the visit exciting and what made them feel safe, which explains the reasons behind the numbers.",
               command="Describe", label="11(c)"),
         write("Explain **one** advantage to the media company of using secondary research.", 2, [
@@ -109,7 +109,8 @@ R093_B = Paper(
             ("The colours to be used", ["colour", "green", "orange"]),
             ("Given precisely, such as the green and orange of the house style as colour codes", ["code", "hex", "cmyk", "rgb", "exact", "value", "house style"]),
             ("The fonts, by name and size", ["font", "typeface", "typography"]),
-            ("The position of each element, such as the logo, images and text, with annotations explaining the choices", ["position", "layout", "logo", "image", "text", "annotat", "where"]),
+            ("The position of each element, such as the logo, images and text, with annotations explaining the choices", ["position", "layout", "logo", "image", "text"]),
+            ("Annotations explain each choice", ["annotat", "explaining each choice", "explaining the choices", "explain why"]),
         ], "The colours, given as exact values matching the centre's green and orange, so the printer reproduces them correctly. The layout, showing where the logo, the photograph of the zip line and the text will go, with annotations explaining each choice.",
               command="Describe", label="13(a)"),
         tick("Which **three** pieces of information should be shown for each frame of the storyboard for the video?",
@@ -167,7 +168,7 @@ R093_B = Paper(
             ("But the website only reaches people who already know about the centre", ["only reach", "already know", "find it", "search", "fewer people"]),
             ("Local television reaches a large local audience, including families who do not use social media", ["television", "tv", "large audience", "local", "broadcast", "older"]),
             ("But television advertising is expensive, beyond a £4,000 budget, and cannot be targeted as closely", ["expensive", "cost", "budget", "4,000", "4000", "cannot target", "not targeted"]),
-            ("A justified conclusion, such as social media and the website together", ["conclusion", "overall", "most suitable", "best", "therefore", "recommend"]),
+            ("A justified conclusion, such as social media and the website together", ["conclusion", "overall", "most suitable", "best", "recommend", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Social media is where many parents of 8 to 14 year olds already spend time, and a short, exciting video of children on the zip line is the kind of content families share, which spreads it for free. Paid posts can be targeted at families living within reach of the Lake District, and the analytics show how many people watched. However, the video has to compete with everything else in the feed, so it must grab attention in the first few seconds and make sense with the sound off, using captions. Each platform also needs its own aspect ratio, so square and vertical versions would be needed as well as the 16:9 original.\n\nThe centre's own website is free to use and reaches people who are already interested, such as parents comparing activity centres, and it can sit next to the booking button, which makes it very effective at turning interest into bookings. Its weakness is that it only reaches people who already know about the centre.\n\nLocal television would reach a large audience across the region, including grandparents and families who do not use social media, and it carries credibility. But airtime is expensive, far beyond a £4,000 budget, and it cannot be targeted at families as closely.\n\nOverall social media is the most suitable, because it reaches and targets the audience cheaply, with the website as the place where interested families watch the full video and book. Television is not realistic for this budget.",
               command="Discuss", label="16"),
         write("The company must plan the filming of the promotional video at the centre. Explain how it should plan the shoot, including the pre-production documents, the legal issues and health and safety.", 9, [
@@ -240,7 +241,7 @@ R093_C = Paper(
             ("Content: the headline acts and the ticket website must be named", ["headline", "acts", "ticket website", "website"]),
             ("The advert must use music by bands playing at the festival, and be 30 seconds long", ["music", "bands", "30 seconds", "thirty"]),
         ], "Everything must be ready eight weeks before the festival, and the products must use the festival's logo and its navy and gold colours.",
-              command="Identify", label="11(a)", section="Section B", section_note=NOTE_B, lead=BRIEF_C),
+              quote=True, command="Identify", label="11(a)", section="Section B", section_note=NOTE_B, lead=BRIEF_C),
         write("Explain **two** ways the audio advert could be designed to appeal to 16 to 25 year olds.", 4, [
             ("Use upbeat tracks by the bands who are playing", ["upbeat", "bands", "their music", "tracks", "songs", "music"]),
             ("Because the audience will recognise the music and be excited to see the bands live", ["recognise", "excite", "fans", "live", "want to see", "know"]),
@@ -260,7 +261,7 @@ R093_C = Paper(
               command="Explain", label="11(d)"),
         write("Describe the purpose of a script for the audio advert.", 2, [
             ("It sets out exactly what the voiceover will say", ["voiceover", "words", "what is said", "dialogue", "speech"]),
-            ("And when music and sound effects come in, with timings, so the advert fits 30 seconds", ["music", "sound effect", "cue", "timing", "30 seconds", "length", "when"]),
+            ("And when music and sound effects come in, with timings, so the advert fits 30 seconds", ["music", "sound effect", "cue", "timing", "30 seconds", "length"]),
         ], "The script sets out every word of the voiceover and marks when each music clip and sound effect comes in, with timings, so the voice artist and the editor produce an advert that fits exactly 30 seconds.",
               command="Describe", label="12(a)"),
         tick("Which **three** pieces of information should the script for the audio advert include?",
@@ -275,7 +276,7 @@ R093_C = Paper(
               command="Explain", label="12(c)"),
         write("The company keeps an asset log for the project. Identify **three** items of information that should be recorded for each asset.", 3, [
             ("A description or name of the asset", ["name", "description", "what it is", "title"]),
-            ("Its source, where it came from", ["source", "where it came", "url", "website", "creator", "from"]),
+            ("Its source, where it came from", ["source", "where it came", "url", "website", "creator"]),
             ("Its file format and properties, such as dimensions", ["format", "file type", "dimension", "resolution", "size", "properties"]),
             ("Its licence or permission, and whether it is cleared for use", ["licence", "license", "permission", "copyright", "cleared", "rights"]),
         ], "For each asset: what it is, where it came from, and the licence or permission that allows it to be used.",
@@ -340,7 +341,7 @@ R093_C = Paper(
             ("Local radio reaches people in the area around the festival, and an audio advert suits it", ["local", "area", "nearby", "radio", "audio"]),
             ("But fewer 16 to 25 year olds listen to local radio, and listeners cannot click through to buy", ["fewer", "older", "don't listen", "do not listen", "cannot click", "can't click", "no link"]),
             ("Radio airtime costs more and the effect is harder to measure", ["cost", "expensive", "harder to measure", "cannot measure", "no data"]),
-            ("A justified conclusion: social media should be the main platform, perhaps supported by radio", ["conclusion", "overall", "main", "best", "therefore", "recommend", "both"]),
+            ("A justified conclusion: social media should be the main platform, perhaps supported by radio", ["conclusion", "overall", "main", "best", "recommend", "both", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Social media is where most 16 to 25 year olds spend their time, so it is the most direct way to reach them. Adverts can be targeted at people of the right age who like the headline bands and live within travelling distance, so little money is wasted on the wrong audience. Posts can be shared and tagged among friends, which spreads the advert for free and suits a festival that people go to in groups. Every post can carry a link straight to the ticket website, and the analytics show how many people saw the advert and how many went on to buy.\n\nLocal radio reaches everyone in the area around the festival, including people driving or working, and it is the natural home for the audio advert the client has asked for. However, far fewer 16 to 25 year olds listen to local radio than use social media, listeners cannot click through to buy a ticket, and airtime is more expensive while its effect is harder to measure.\n\nOverall social media should be the main platform, because it reaches, targets and converts this audience best. The audio advert can still be used there and on streaming services, with a smaller amount of local radio to reach people in the town itself.",
               command="Discuss", label="15"),
         write("Explain how the company should plan the production of the audio advert, so that it is finished on time and meets the brief.", 9, [

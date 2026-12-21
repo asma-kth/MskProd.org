@@ -229,7 +229,7 @@ LESSONS = [
             Written("A greenhouse fan should turn on if it is too hot or too humid, but only when the system is switched on. Explain which gates are needed and why.", 4, [
                 MP("An OR gate for hot or humid, because either on its own is enough", ["either", "at least one"]),
                 MP("An AND gate with the switch, because both must be 1", ["both", "as well", "must also"]),
-                MP("The OR gate's output feeds into the AND gate", ["feeds", "first", "into the"]),
+                MP("The OR gate's output feeds into the AND gate", ["feeds", "first", "into the and gate", "feeds into", "goes into", "input to the and gate", "output of the or gate"]),
                 MP("Brackets make the OR happen first", ["brackets", "bracket"]),
             ], "An OR gate is needed for the temperature and humidity sensors, because either condition on its own is enough. Its output feeds into an AND gate with the on switch, because the fan should only run when both that result and the switch are 1. Brackets are needed: Fan = (Hot OR Humid) AND On, so the OR is worked out first.",
                command="Explain",

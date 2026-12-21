@@ -449,7 +449,7 @@ print(next(g))
 print(next(g))
 ```"""),
         EQ("Write a generator function called evens that takes a number, limit, and yields each of the even numbers from 0 up to but not including limit.", 3, [
-            MP("A function definition with a parameter and a loop", ["def evens", "def", "for", "while", "range"]),
+            MP("A function definition with a parameter and a loop", ["def evens", "def", "while", "range"]),
             MP("Selects the even numbers (steps of 2 or a modulus test)", ["% 2", "range(0, limit, 2)", ", 2)", "even"]),
             MP("Uses yield to produce each value", ["yield"]),
         ], r"""```python
@@ -474,7 +474,7 @@ The function loops through the numbers from 0 in steps of 2 and uses yield to pr
             MP("A generator reads and processes one line at a time, so memory use stays small whatever the size of the file", ["one line at a time", "small", "constant", "whatever the size", "one at a time"]),
             MP("The generator stops as soon as the first matching line is found, so the rest of the file is never read", ["stops", "first", "as soon as", "rest of the file", "avoids", "wasted"]),
             MP("A list would allow the lines to be used again or looked up by index, which is not needed for this task", ["again", "index", "reused", "random access", "not needed", "repeat"]),
-            MP("A reasoned conclusion: use a generator (or iterate over the file line by line)", ["conclusion", "should use", "generator", "better choice", "therefore", "overall"]),
+            MP("A reasoned conclusion: use a generator (or iterate over the file line by line)", ["conclusion", "should use", "generator", "better choice", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A program that reads the whole file into a list would need enough memory to hold every line at once. If the file is several gigabytes this might be more than the computer has, so the program could crash or become very slow. A generator reads and handles one line at a time, so the memory used stays small whatever the size of the file. It also stops as soon as the first line containing ERROR is found, so the rest of the file is never read, saving time. A list would have the advantage that the lines could be used again or looked up by position, but this task does not need that. The program should therefore process the file with a generator, for example by looping over the file line by line.",
            command="Discuss"),
     ],

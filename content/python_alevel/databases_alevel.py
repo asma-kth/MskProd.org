@@ -378,7 +378,7 @@ Database questions are about structure first and syntax second, so get the desig
 | 102 | P1 | 04/05 | C9 | B. Ali | 9 Mill Rd | Keyboard | 25.00 | 3 |"""),
         EQ("A database has the tables Customer(CustomerID, Name, City) and CustomerOrder(OrderID, CustomerID, Total). Write an SQL query that displays the Name of each customer and the sum of the Total of all their orders, but only for customers whose orders add up to more than 100.", 4, [
             MP("SELECT the name and SUM of the Total", ["select name", "sum(total)", "sum(", "select"]),
-            MP("FROM the two tables, joined ON the matching CustomerID", ["join", "customerid = ", "on", "from customer"]),
+            MP("FROM the two tables, joined ON the matching CustomerID", ["join", "customerid = ", "from customer"]),
             MP("GROUP BY the customer", ["group by"]),
             MP("HAVING SUM(Total) > 100, not WHERE", ["having", "> 100", ">100"]),
         ], r"""```text
@@ -393,13 +393,13 @@ The two tables are joined on the matching CustomerID, the orders are grouped by 
            command="Write"),
         EQ("Explain what is meant by referential integrity, and give an example of how it protects a database.", 3, [
             MP("Every foreign key value must match the primary key of an existing record in the table it refers to", ["match", "exists", "existing", "refers to", "primary key"]),
-            MP("The database refuses an action that would break this rule", ["refuse", "prevent", "stops", "rejected", "not allowed", "cannot"]),
+            MP("The database refuses an action that would break this rule", ["refuse", "prevent", "stops", "rejected", "not allowed"]),
             MP("For example, an order cannot be added for a customer who does not exist, or a customer cannot be deleted while they still have orders", ["example", "order", "customer", "does not exist", "still has"]),
         ], "Referential integrity means that every foreign key value must match the primary key of a record that really exists in the table it refers to. The database refuses any action that would break the rule. For example, it will not allow an order to be recorded for a customer number that is not in the Customer table, and it will not allow a customer to be deleted while orders that refer to them still exist, so there are never orders left pointing at nothing.",
            command="Explain"),
         EQ("A bank transfer takes money from one account and adds it to another using two SQL updates. Explain how using a transaction protects the data if the system fails after the first update, with reference to atomicity and durability.", 4, [
             MP("A transaction treats both updates as a single unit", ["single unit", "one unit", "together", "group", "both updates"]),
-            MP("Atomicity means all of the updates happen or none do", ["all or nothing", "all of", "none", "atomic", "neither"]),
+            MP("Atomicity means all of the updates happen or none do", ["all or nothing", "all of", "atomic", "either both", "both or neither", "all or none"]),
             MP("After a failure the first update is rolled back, so no money is lost", ["rolled back", "rollback", "undone", "reversed", "no money is lost"]),
             MP("Durability means that once the transaction is committed, the changes are permanent even if the system then fails", ["durab", "permanent", "committed", "survive", "even if", "crash"]),
         ], "A transaction treats the two updates as a single unit. Atomicity means that either both updates are carried out or neither is, so if the system fails after the first update the transaction is rolled back and the first update is undone, which means no money is lost or created. Durability means that once the transaction has been committed the changes are permanent, and they will still be there even if the system fails immediately afterwards.",

@@ -329,7 +329,7 @@ Recursion is examined as tracing, writing and judging. The top marks come from p
     ],
     exam=[
         EQ("State what is meant by the base case of a recursive subprogram, and explain why every recursive subprogram needs one.", 3, [
-            MP("The base case is the case where the answer is returned without a further recursive call", ["without", "no further", "no more", "does not call", "stops", "direct", "returns"]),
+            MP("The base case is the case where the answer is returned without a further recursive call", ["no further", "no more", "does not call", "stops", "direct", "returns"]),
             MP("Without a base case the subprogram would keep calling itself forever", ["forever", "never stop", "infinite", "endless", "keep calling"]),
             MP("This fills the call stack, causing a stack overflow", ["stack", "overflow", "memory", "crash", "run out"]),
         ], "The base case is the version of the problem that is small enough to be answered directly, so it returns a value without making another recursive call. Every recursive subprogram needs one because otherwise it would keep calling itself with no way to stop. Each call adds a stack frame, so the call stack would eventually be filled and the program would fail with a stack overflow.",
@@ -377,7 +377,7 @@ When the exponent is 0 the answer is 1, which is the base case. Otherwise the fu
             MP("A loop is quicker because there is no overhead of calling a subprogram repeatedly", ["quicker", "faster", "overhead", "speed", "calling"]),
             MP("A loop is simple and easy to trace and debug for this problem", ["simple", "easy", "trace", "debug", "straightforward", "readable"]),
             MP("Recursion could be shorter for a nested or tree shaped list", ["nested", "tree", "shorter", "elegant", "natural", "self similar"]),
-            MP("A reasoned conclusion: iteration is the better choice for a flat list", ["conclusion", "better choice", "should use iteration", "iteration is better", "therefore", "overall", "i would"]),
+            MP("A reasoned conclusion: iteration is the better choice for a flat list", ["conclusion", "better choice", "should use iteration", "iteration is better", "overall", "i would", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "For a simple list of numbers iteration is the better choice. A loop uses a fixed amount of memory, whereas a recursive solution adds a stack frame for each item, so a very long list could fill the call stack and cause a stack overflow. A loop is also quicker, because it avoids the overhead of making a subprogram call for every item, and it is simple to trace and debug. Recursion has the advantage of being shorter and closer to the definition of the problem, which would make it a better choice if the list were nested to unknown depth or tree shaped. Since the list here is flat, the programmer should use iteration.",
            command="Discuss"),
     ],

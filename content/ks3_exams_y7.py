@@ -211,7 +211,7 @@ SCRATCH_B = exam("programming-in-scratch", "B",
     ans("A sprite starts at y: -100 and runs this script. What is y at the end?", "50", numeric=True,
         figure="```scratch\nrepeat 5\n    change y by 30\nend\n```", model="-100 + 5 x 30 = -100 + 150 = 50.", width=4, label="11"),
     write("An enemy sprite must move towards the player for the whole game. Describe the blocks needed, in order.", 3, [
-        ("An event block such as when green flag clicked starts the script", ["green flag", "when", "event", "start"]),
+        ("An event block such as when green flag clicked starts the script", ["green flag", "event", "start"]),
         ("A forever loop so it keeps happening for the whole game", ["forever", "loop", "repeat"]),
         ("Inside the loop, point towards the player and move a few steps (or glide to the player)", ["point towards", "point to", "move", "glide", "steps", "towards"]),
     ], "Start with when green flag clicked. Under it put a forever loop, and inside the loop put point towards Player and move 3 steps, so every pass turns the enemy to face the player and moves it a little closer.",

@@ -282,7 +282,7 @@ LESSONS = [
                frame=["An array is stored", "A linked list", "To insert in the middle", "However"]),
             Written("Recommend a data structure for a contacts app that must find a contact by name instantly, and "
                     "justify it.", 4, [
-                MP("Recommends a hash table", ["hash table", "dictionary", "hash map"]),
+                MP("Recommends a hash table", ["hash table", "dictionary", "hash map", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
                 MP("A hash function maps each name to an index", ["hash function", "maps", "index"]),
                 MP("Lookup takes constant time on average, however many contacts there are",
                    ["constant time", "instant", "same time", "however many"]),

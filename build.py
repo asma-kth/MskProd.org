@@ -622,6 +622,13 @@ def main():
     _spread, _n = quizshuffle.check([m.COURSE for m in modules])
     print("Quiz answers placed, %d questions: %s" % (_n, _spread))
 
+    # Every topic exam question's mark scheme is proved before anything is
+    # written; practice papers and stretch tasks are proved as they load.
+    from mskbuild import markcheck
+    _marking = markcheck.check_courses([m.COURSE for m in modules])
+    if _marking:
+        raise SystemExit("Mark scheme problems:\n  " + "\n  ".join(_marking))
+
     # Key Stage 3 units link to their unit exams, so attach those links
     # before any topic page is written.
     from content import papers

@@ -58,7 +58,7 @@ LESSONS = [
             Written("Explain how a switch reduces unnecessary network traffic.", 2, [
                 MP("It reads the destination MAC address of the data", ["mac", "destination", "address"]),
                 MP("And sends the data only to the device it is meant for",
-                   ["only to", "intended", "correct device", "right device", "not to every", "not all"]),
+                   ["only to", "intended", "correct device", "right device", "not to every", "not to all", "not all devices", "only to the device", "only the device", "only to that device"]),
             ], "A switch reads the destination MAC address of each frame and sends it only to the device it is intended for, not to every device on the network.",
                command="Explain"),
             Written("Give two advantages of a star topology.", 2, [
@@ -258,8 +258,7 @@ LESSONS = [
                    ["intercepted", "less secure", "security", "hackers"]),
                 MP("So encryption and a password are needed", ["encryption", "encrypt", "password", "wpa"]),
                 MP("Bandwidth is shared between many customers", ["shared", "bandwidth", "more users"]),
-                MP("A justified conclusion", ["wireless is better", "wireless is the better", "best choice",
-                                              "better choice"]),
+                MP("A justified conclusion", ["wireless is better", "wireless is the better", "best choice", "better choice", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Wireless lets customers connect their own phones and laptops and move freely around the cafe, and many devices can connect easily. There is no cabling to install, so it is cheaper and quicker to set up. However, wireless is slower and less reliable than wired: the signal weakens with distance and is blocked by walls. It is also less secure, because the signal travels through the air and can be intercepted, so the cafe should use encryption and a password. With many customers the bandwidth is shared, so it can slow down. Overall, wireless is the better choice for a cafe, because customers bring their own devices and a cable to every seat is impractical.",
                command="Discuss",
                frame=["Wireless lets customers", "It is also cheaper because", "However,", "Overall,"]),

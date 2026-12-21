@@ -254,7 +254,7 @@ LESSONS = [
                    ["queue", "queues", "cheaper", "lower prices", "costs", "saves money"]),
                 MP("Some staff could be retrained to help customers or maintain the tills",
                    ["new jobs", "retrain", "retrained", "redeploy", "maintain", "maintenance"]),
-                MP("A supported conclusion", ["overall", "in conclusion", "on balance", "should"]),
+                MP("A supported conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "Ethically, staff whose jobs are removed may face redundancy, and replacing long serving employees purely to cut costs raises questions of fairness, especially where there are few other jobs locally. Some staff could be retrained to help customers or maintain the machines. Culturally, elderly customers and those with visual impairments may struggle with touchscreens, and for isolated customers a chat at the checkout may be real social contact. On the other hand, self-service tills cut queues for most shoppers and lower costs, which could keep prices down. Overall, the supermarket should keep at least one staffed checkout, so that no group of customers is shut out.",
                command="Discuss",
                frame=["Ethically,", "Culturally,", "On the other hand,", "Overall,"]),

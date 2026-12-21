@@ -5,17 +5,10 @@ meets with the clock running: a question with two right answers, a puzzle
 that cannot be solved, a written answer the marker can never award. This
 module stops the build on any of them.
 
-Written answers are marked in the browser by the keyword marker in
-static/js/quiz.js. `score()` below is the same marker in Python, kept line for
-line in step with it (tools/check_stretch.mjs runs both on every answer and
-fails if they ever disagree). Three things are proved for every written
-question:
-
-  The model answer earns full marks, so the mark points can be reached.
-  Copying the question back as the answer earns nothing on a short answer and
-  at most one mark on a long one, so no mark is given for repeating the
-  question.
-  A blank or "I don't know" answer earns nothing.
+Written answers are marked in the browser by the marker in static/js/quiz.js,
+and its mark schemes are proved by mskbuild/markcheck.py with the same marker
+in Python, mskbuild/marker.py: the model answer earns full marks, and copying
+the question, a blank answer or "I don't know" earns nothing.
 
 The two shorter tasks are checked too. Each This or That question has one
 right and one different wrong answer that fit Pixel's speech bubble and the
@@ -34,108 +27,14 @@ marking in Python, kept in step with wordMarks in static/js/stretch.js.
 import html
 import re
 
+from mskbuild import markcheck
 from mskbuild.models import Blitz, Written, Stretch
-
-# ------------------------------------------------------------------ marker
-# Mirrors SYNONYMS, normalise, stem, stemSet, containsPhrase and pointHit in
-# static/js/quiz.js.
-SYNONYMS = {
-    "cpu": ["processor", "central processing unit"],
-    "processor": ["cpu", "central processing unit"],
-    "ram": ["main memory", "primary memory", "random access memory"],
-    "rom": ["read only memory"],
-    "hdd": ["hard disk", "hard disk drive", "magnetic hard drive"],
-    "ssd": ["solid state drive", "solid state"],
-    "os": ["operating system"],
-    "gui": ["graphical user interface"],
-    "url": ["web address"],
-    "ip": ["internet protocol"],
-    "lan": ["local area network"],
-    "wan": ["wide area network"],
-    "isp": ["internet service provider"],
-    "alu": ["arithmetic logic unit"],
-    "cu": ["control unit"],
-    "mar": ["memory address register"],
-    "mdr": ["memory data register"],
-    "pc": ["program counter"],
-    "dbms": ["database management system"],
-    "sql": ["structured query language"],
-    "ide": ["integrated development environment"],
-    "nea": ["non exam assessment", "coursework"],
-    "loop": ["iteration", "repeat", "repetition"],
-    "iteration": ["loop", "repeat", "repetition"],
-    "selection": ["if statement", "condition", "conditional"],
-    "quicker": ["faster", "quick", "fast", "speed"],
-    "faster": ["quicker", "quick", "fast", "speed"],
-}
-
-
-def normalise(s):
-    s = str(s or "").lower()
-    s = re.sub(r"[‘’“”]", "'", s)
-    s = re.sub(r"[^a-z0-9'+\-<>=\s]", " ", s)
-    s = re.sub(r"\s+", " ", s)
-    return " " + s + " "
-
-
-def stem(w):
-    if len(w) > 5 and w.endswith("ies"):
-        return w[:-3] + "y"
-    if len(w) > 4 and (w.endswith("ing") or w.endswith("ed")):
-        return re.sub(r"(ing|ed)$", "", w)
-    if len(w) > 3 and w.endswith("es") and not (w.endswith("ss") or w.endswith("us")):
-        return w[:-2]
-    if len(w) > 3 and w.endswith("s") and not (w.endswith("ss") or w.endswith("us")):
-        return w[:-1]
-    if len(w) > 3 and w.endswith("e"):
-        return w[:-1]
-    return w
-
-
-def stem_set(text):
-    out = set()
-    for w in normalise(text).strip().split(" "):
-        if w:
-            out.add(w)
-            out.add(stem(w))
-    return out
-
-
-def contains_phrase(answer_norm, answer_stems, phrase, via_synonym=False):
-    p = normalise(phrase).strip()
-    if not p:
-        return False
-    if (" " + p + " ") in answer_norm:
-        return True
-    words = p.split(" ")
-    if len(words) == 1:
-        w = words[0]
-        if w in answer_stems or stem(w) in answer_stems:
-            return True
-        if via_synonym:
-            return False
-        return any(contains_phrase(answer_norm, answer_stems, s, True) for s in SYNONYMS.get(w, []))
-    return all(w in answer_stems or stem(w) in answer_stems for w in words)
-
-
-def hits(text, points):
-    """Which mark points an answer earns: a list of booleans, one per point."""
-    if not str(text or "").strip():
-        return [False] * len(points)
-    a, s = normalise(text), stem_set(text)
-    return [any(contains_phrase(a, s, ph) for ph in p.any) for p in points]
-
-
-def score(text, q):
-    return min(q.marks, sum(hits(text, q.points)))
-
 
 # -------------------------------------------------------------- validation
 KINDS = ("choice", "multi", "tf", "order", "type")
 # Options that point at other options. The game shuffles every question's
 # options, so "both of these" would end up pointing at nothing in particular.
 _POINTING = re.compile(r"^\s*(both|neither)\b|\b(all|none)\s+of\s+(the\s+)?(above|these|them)\b", re.I)
-_IDK = ("I don't know", "not sure", "yes")
 
 Q_MAX = 240          # characters in a game question, so it fits above four tiles
 OPTION_MAX = 90      # characters on a tile
@@ -215,29 +114,7 @@ def _blitz_problems(where, b):
 
 
 def _written_problems(where, w, long_answer):
-    out = []
-    if w.marks < 1:
-        out.append("%s: no marks" % where)
-    if len(w.points) < w.marks:
-        out.append("%s: %d marks but only %d mark points" % (where, w.marks, len(w.points)))
-    for p in w.points:
-        if not p.any or any(not ph.strip() for ph in p.any):
-            out.append("%s: mark point with an empty phrasing: %s" % (where, p.text))
-    if not w.model.strip():
-        out.append("%s: no model answer" % where)
-        return out
-    got = score(w.model, w)
-    if got < w.marks:
-        missed = [p.text for p, h in zip(w.points, hits(w.model, w.points)) if not h]
-        out.append("%s: the model answer earns %d of %d; it misses: %s" % (where, got, w.marks, "; ".join(missed)))
-    echo = score(w.q, w)
-    if echo > (1 if long_answer else 0):
-        found = [p.text for p, h in zip(w.points, hits(w.q, w.points)) if h]
-        out.append("%s: copying the question earns %d mark(s), from: %s" % (where, echo, "; ".join(found)))
-    for idk in _IDK:
-        if score(idk, w):
-            out.append("%s: the answer %r earns a mark" % (where, idk))
-    return out
+    return markcheck.problems(where, w.marks, w.points, w.model, w.q)
 
 
 def _plain(text):

@@ -276,7 +276,7 @@ When the real and fake distributions barely overlap, the Jensen–Shannon diverg
            [MP("A generator turns random noise into fake data", ["generator", "noise", "fake"]),
             MP("A discriminator is trained to tell real data from fakes", ["discriminator", "real", "tell apart", "classif"]),
             MP("The generator is trained to make the discriminator classify its fakes as real", ["fool", "classify as real", "say real", "think"]),
-            MP("They are trained alternately / take turns", ["altern", "turn", "then"]),
+            MP("They are trained alternately / take turns", ["altern", "turn"]),
             MP("Using the gradient of the discriminator's output with respect to the fakes", ["gradient", "backprop"]),
             MP("Ideally until fakes match the data and the discriminator outputs 0.5", ["0.5", "match", "indistinguishable", "guess"])],
            "A GAN has two networks. The generator takes random noise and turns it into fake data; the discriminator is shown both real examples and fakes and is trained to output 1 for real and 0 for fake. Training alternates between them: the discriminator takes a step to get better at spotting fakes, then the generator takes a step to make the discriminator call its fakes real, using the gradient of the discriminator's verdict, backpropagated through the discriminator into the generator. Ideally the contest continues until the fakes are distributed like the real data and the discriminator can only guess, outputting 0.5.",

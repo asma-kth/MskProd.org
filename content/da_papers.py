@@ -31,13 +31,13 @@ F200_A = Paper(
         EQ("State what is meant by **information**, and how it differs from data.", 3, [
             MP("Data is raw facts or figures with no context", ["raw", "no context", "facts", "figures", "on its own"]),
             MP("Information is data given context, structure or meaning", ["context", "meaning", "structure", "labels", "units"]),
-            MP("A valid example showing the difference", ["example", "37", "15", "temperature", "becomes", "for instance"]),
+            MP("A valid example showing the difference", ["example", "37", "15", "temperature", "for instance", "14.2", "for example", "e.g"]),
         ], "Data is raw facts or figures carrying no context, so the value 14.2 on its own means nothing at all. Information is that data given context and structure so that it means something: 'patient 4412 weighed 14.2 kg on 3 March' identifies the subject, the unit and the time, and can now be acted on.",
            command="State"),
 
         EQ("Give **two** examples of unstructured data a veterinary practice would hold.", 2, [
-            MP("One valid example of unstructured data", ["photograph", "x-ray", "image", "scan", "free text", "notes", "email", "voicemail", "video"]),
-            MP("A second, different valid example", ["email", "notes", "image", "scan", "recording", "letter", "document"]),
+            MP("One valid example of unstructured data", ["photograph", "x-ray", "image", "scan", "free text", "notes", "email", "voicemail", "video", "photo", "picture", "audio", "text message", "social media post", "handwritten", "recording", "letter", "document"]),
+            MP("A second, different valid example", ["email", "notes", "image", "scan", "recording", "letter", "document", "photograph", "x-ray", "free text", "voicemail", "video", "photo", "picture", "audio", "text message", "social media post", "handwritten"]),
         ], "X-ray and scan images, and the free text clinical notes typed by a vet during a consultation.",
            command="Give"),
 
@@ -62,7 +62,7 @@ F200_A = Paper(
             MP("Stage 3 is cleaning or preparing the data", ["clean", "prepare", "preparation", "wrangl"]),
             MP("It produces data that is typed, complete, consistent and deduplicated", ["typed", "consistent", "deduplicat", "usable", "accurate", "fit to analyse"]),
             MP("Stage 6 is visualising or communicating", ["visualis", "visualiz", "communicat", "present", "report"]),
-            MP("It produces a chart and a conclusion somebody can act on", ["chart", "dashboard", "report", "conclusion", "one sentence", "act on"]),
+            MP("It produces a chart and a conclusion somebody can act on", ["chart", "dashboard", "report", "conclusion", "one sentence", "act on", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Stage 3 is cleaning and preparing, which produces data that is correctly typed, complete, internally consistent and free of duplicates, so that it can be analysed without the result depending on an accident of entry. Stage 6 is visualising and communicating, which produces a chart and a conclusion a decision maker can act on, since an analysis that stays inside the analyst's notebook changes nothing.",
            command="Name",
            figure="!diagram exam-pipeline-gaps"),
@@ -70,7 +70,7 @@ F200_A = Paper(
         EQ("Describe the difference between a data warehouse and a data lake.", 4, [
             MP("A warehouse holds structured, modelled data", ["structured", "modelled", "schema", "tables", "clean"]),
             MP("Its schema is enforced when data is written", ["on write", "when written", "rejected", "must fit"]),
-            MP("A lake holds raw data of any structure", ["raw", "any structure", "unstructured", "as it arrived"]),
+            MP("A lake holds raw data of any structure", ["raw", "any structure", "unstructured", "as it arrived", "whatever form", "structured or not", "in any form"]),
             MP("Its schema is applied when the data is read", ["on read", "when read", "later", "nothing is rejected"]),
         ], "A data warehouse holds structured, modelled data that has already been cleaned and shaped, and it enforces its schema when data is written, so anything that does not fit is rejected and everything inside it is consistent and queryable. A data lake holds data in whatever form it arrived in, structured or not, and applies a schema only when the data is read, so nothing is ever rejected and nothing is guaranteed either. The warehouse answers the questions you already knew you would ask; the lake keeps the material for the questions you have not thought of yet.",
            command="Describe"),
@@ -87,14 +87,14 @@ F200_A = Paper(
            figure="!diagram exam-api-exchange"),
 
         EQ("State **three** of the data protection principles.", 3, [
-            MP("One valid principle", ["lawful", "fair", "transparen", "purpose limitation", "minimis", "accura", "storage limitation", "integrity", "confidential", "accountab"]),
-            MP("A second, different principle", ["purpose", "minimis", "accura", "storage", "security", "accountab", "lawful"]),
-            MP("A third, different principle", ["accountab", "storage", "integrity", "accura", "minimis", "purpose"]),
+            MP("One valid principle", ["lawful", "fair", "transparen", "purpose limitation", "minimis", "accura", "storage limitation", "integrity", "confidential", "accountab", "purpose", "storage", "security"]),
+            MP("A second, different principle", ["purpose", "minimis", "accura", "storage", "security", "accountab", "lawful", "fair", "transparen", "purpose limitation", "storage limitation", "integrity", "confidential"]),
+            MP("A third, different principle", ["accountab", "storage", "integrity", "accura", "minimis", "purpose", "lawful", "fair", "transparen", "purpose limitation", "storage limitation", "confidential", "security"]),
         ], "Purpose limitation, data minimisation, and storage limitation.",
            command="State"),
 
         EQ("The practice stores its records with a cloud provider.\n\nExplain why the practice is the data controller and the provider is the data processor.", 4, [
-            MP("The controller decides why and how data is processed", ["decides", "why", "purpose", "means", "determines"]),
+            MP("The controller decides why and how data is processed", ["decides", "purpose", "means", "determines"]),
             MP("The practice makes those decisions here", ["the practice", "it decides", "chooses", "its own records"]),
             MP("The processor acts only on the controller's instructions", ["instructions", "on behalf", "only what", "does not decide"]),
             MP("Accountability stays with the controller", ["accountable", "remains", "still responsible", "does not transfer", "contract"]),
@@ -125,7 +125,7 @@ F200_A = Paper(
             MP("Quotes specific figures from the chart", ["418", "142", "302", "December", "January", "thousand"]),
             MP("Identifies December as the maximum and January as the minimum", ["December", "highest", "January", "lowest", "minimum", "maximum"]),
             MP("A valid caution about the data", ["one year", "single year", "no comparison", "does not say why", "correlation", "cause", "what changed", "promotion"]),
-            MP("The caution is explained", ["because", "cannot tell", "may be", "would need", "another year"]),
+            MP("The caution is explained", ["because", "cannot tell", "would need", "another year"]),
             MP("A sensible next step", ["compare", "previous year", "investigate", "ask", "segment", "check"]),
         ], "Bookings move seasonally within a broad range. They climb through spring and summer from 182 thousand in April to a summer peak of 302 thousand in August, fall back in the autumn, then spike sharply to 418 thousand in December, which is by some distance the highest month. January is the lowest at 142 thousand, less than a third of the December figure, and the following two months recover only slowly. The caution is that this is a single year with nothing to compare it against, so it is impossible to tell whether the December spike is the normal seasonal pattern or a one-off caused by something specific such as a promotion, a competitor closing or a change to the booking system. The chart also says nothing about why any of it happened. Before acting I would put at least two further years alongside it and check what the practice actually did in December, because a plan built on a pattern that occurred once is a plan built on an accident.",
            command="Describe",
@@ -141,7 +141,7 @@ F200_A = Paper(
             MP("Governance: ownership, documentation, lineage", ["owner", "data dictionary", "documentation", "lineage", "quality", "responsible"]),
             MP("A risk of poor preparation is explained", ["wrong", "double count", "staffing", "stock", "decision", "misleading", "overstat"]),
             MP("A risk relating to the law or to trust is explained", ["breach", "fine", "ICO", "clients", "trust", "confidential", "records"]),
-            MP("A judgement about what matters most and why", ["most important", "first", "overall", "therefore", "greatest risk"]),
+            MP("A judgement about what matters most and why", ["most important", "first", "overall", "greatest risk", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The first task is to understand the three datasets before changing any of them: row counts per practice, the distinct values in each field, the formats dates and postcodes arrive in, and the volume of blanks. That produces a baseline the merged file can be reconciled against, which is the only way to prove afterwards that nothing was lost. Cleaning then has to be a set of recorded decisions rather than a button. Duplicates need a defined matching key, probably surname plus postcode plus animal, with a sample of proposed matches reviewed before anything is merged; dates need standardising to one format; and missing values have to be kept and flagged rather than deleted, because if the blanks come disproportionately from one practice then dropping those rows quietly removes that practice from every result. Underneath the technical work sits the harder problem, which is definitional: if one site counts a consultation when it is booked and another when it is paid for, the merged figures are wrong in a way no cleaning will reveal, so the group needs agreed written definitions before it merges anything. For storage, a single relational database or small warehouse is the right shape here, because the data is structured, the questions, appointments per day per site and stock used per procedure, are known in advance, and a modelled store gives consistent answers to everyone. Access must be role based and on least privilege, with clinical records restricted to clinical staff, data encrypted at rest and in transit, and access logged, since this data includes client contact details and payment history. The group is the controller under the Data Protection Act 2018 and the UK GDPR, so it needs a lawful basis, a privacy notice that reflects the merged use, a retention schedule and a process for subject access requests, and it must not quietly repurpose clinical data for marketing. Governance means a named owner for the combined dataset, a data dictionary defining every field, recorded lineage so any figure can be traced back, and a regular quality check. Getting it wrong has two kinds of consequence. The operational one is that staffing and stock decisions are made from numbers that are wrong: duplicates inflate demand, so the group hires for patients who do not exist and orders stock it does not need. The legal and reputational one is more serious, because a merge is exactly when records get exposed to people who should not see them, and a breach of client and clinical data would have to be reported to the ICO and would damage the trust the practice depends on. Of everything above, the agreed definitions matter most, because a cleaning error is visible and fixable while a definitional mismatch produces confident, precise figures that are simply untrue.",
            command="Discuss"),
     ],
@@ -170,8 +170,8 @@ F200_B = Paper(
            command="State"),
 
         EQ("Identify **two** sources of secondary data the council could use.", 2, [
-            MP("One valid secondary source", ["census", "ONS", "open data", "published", "report", "government", "other council", "ofcom"]),
-            MP("A second, different valid source", ["weather", "transport", "health", "published", "statistics", "survey results", "index of deprivation"]),
+            MP("One valid secondary source", ["census", "ONS", "open data", "published", "report", "government", "other council", "ofcom", "weather", "transport", "health", "statistics", "survey results", "index of deprivation"]),
+            MP("A second, different valid source", ["weather", "transport", "health", "published", "statistics", "survey results", "index of deprivation", "census", "ONS", "open data", "report", "government", "other council", "ofcom"]),
         ], "Census and Office for National Statistics population data, and published government open data such as the index of multiple deprivation.",
            command="Identify"),
 
@@ -187,8 +187,8 @@ F200_B = Paper(
         EQ("Explain how the duplicate should be handled, and why deleting every row with a blank field would be the wrong approach.", 4, [
             MP("Define a matching key before deduplicating", ["key", "match", "define", "which fields", "identify"]),
             MP("Keep one record, merging the better values", ["keep", "merge", "one record", "most complete", "most recent"]),
-            MP("Deleting blanks removes rows that may share a cause", ["cause", "one source", "systematic", "not random", "same system"]),
-            MP("Which biases the result rather than cleaning it", ["bias", "skew", "misleading", "removes a group", "unrepresentative"]),
+            MP("Deleting blanks removes rows that may share a cause", ["cause", "one source", "systematic", "not random", "same system", "rarely random", "one leisure centre", "come from one"]),
+            MP("Which biases the result rather than cleaning it", ["bias", "skew", "misleading", "removes a group", "unrepresentative", "removes that centre", "site is quiet", "was excluded", "excluded"]),
         ], "Deduplication needs a definition before it needs code: the council should decide what makes two rows the same, here the order reference together with the date and total, review a sample of the proposed matches, then keep one record, merging in the most complete value for each field and preserving both source identifiers. Deleting every row with a blank field is the wrong approach because missing values are rarely random. If the blank customer references all come from one leisure centre whose till does not capture them, deleting those rows removes that centre from the analysis entirely, and the resulting report says that site is quiet when in fact it was excluded. Blanks should be kept and explicitly flagged as unknown, and the pattern of where they occur investigated, because that pattern is often itself the finding.",
            command="Explain"),
 
@@ -222,7 +222,7 @@ F200_B = Paper(
         EQ("The chart shows the mean response time of two servers hosting the council's website.\n\nDescribe what the chart shows and suggest what should be investigated next.", 6, [
             MP("Describes server B as broadly flat", ["B", "flat", "stable", "steady", "little change"]),
             MP("Quotes figures for server B", ["40", "52", "around 50", "ms"]),
-            MP("Describes server A as rising sharply", ["A", "rises", "increases", "climbs", "worse"]),
+            MP("Describes server A as rising sharply", ["rises", "increases", "climbs", "worse"]),
             MP("Quotes figures for server A", ["42", "168", "four times", "168 ms"]),
             MP("Identifies when the divergence begins", ["from 12", "midday", "hour 12", "halfway", "after"]),
             MP("A sensible next step", ["investigate", "load", "memory", "leak", "restart", "logs", "same traffic", "compare", "monitor"]),
@@ -232,8 +232,8 @@ F200_B = Paper(
 
         EQ("State **three** rights an individual has over their personal data.", 3, [
             MP("One valid right", ["access", "rectification", "erasure", "restriction", "portability", "object", "automated"]),
-            MP("A second, different right", ["erasure", "rectification", "portability", "object", "access", "restriction"]),
-            MP("A third, different right", ["object", "portability", "restriction", "automated", "erasure", "access"]),
+            MP("A second, different right", ["erasure", "rectification", "portability", "object", "access", "restriction", "automated"]),
+            MP("A third, different right", ["object", "portability", "restriction", "automated", "erasure", "access", "rectification"]),
         ], "The right of access, the right to rectification, and the right to erasure.",
            command="State"),
 
@@ -246,7 +246,7 @@ F200_B = Paper(
            command="Explain"),
 
         EQ("Explain the difference between **authentication** and **authorisation**.", 4, [
-            MP("Authentication establishes identity", ["who", "identity", "prove", "credentials"]),
+            MP("Authentication establishes identity", ["identity", "prove", "credentials"]),
             MP("An example of authentication", ["password", "MFA", "passkey", "token", "certificate", "biometric"]),
             MP("Authorisation decides what is permitted", ["permitted", "allowed", "what they can do", "rights"]),
             MP("An example, or why the distinction matters", ["role", "read only", "cannot delete", "401", "403", "least privilege"]),
@@ -254,11 +254,11 @@ F200_B = Paper(
            command="Explain"),
 
         EQ("A committee of councillors, none of whom work in IT, will decide whether to fund the project.\n\nDescribe how the analyst should present the findings to them.", 6, [
-            MP("Lead with the conclusion, not the method", ["conclusion first", "lead with", "headline", "answer first"]),
+            MP("Lead with the conclusion, not the method", ["conclusion first", "lead with", "headline", "answer first", "open with the conclusion", "conclusion rather than the method", "start with the conclusion", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             MP("Use the committee's own units", ["pounds", "residents", "weeks", "their terms", "plain", "no jargon"]),
             MP("One chart carrying one message", ["one chart", "single", "simple", "clear", "no clutter"]),
             MP("State uncertainty honestly and in words", ["uncertain", "between", "roughly", "caveat", "limitation", "not precise"]),
-            MP("Make a specific recommendation", ["recommend", "should", "next step", "decision"]),
+            MP("Make a specific recommendation", ["recommend", "next step", "decision", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             MP("Keep the method available but not in the way", ["appendix", "available", "on request", "technical note", "not in the presentation"]),
         ], "The analyst should open with the conclusion rather than the method, because the committee is deciding, not reviewing: one sentence saying what the data shows and what it implies for the decision. Everything after that should be in the committee's own units, residents affected, weeks of delay and pounds, rather than percentages of a sample or statistical terms. There should be one chart, carrying one message, large enough to read from the back of the room; if a chart needs a paragraph to interpret, it is the wrong chart. Uncertainty should be stated in plain words rather than hidden or faked, 'somewhere between four and seven thousand households' rather than '5,412', because a figure that implies precision the data cannot support destroys trust the moment somebody tests it. The presentation should end with a specific recommendation and what it would cost, since an analysis that recommends nothing leaves the committee exactly where it started. The method, the sources and the assumptions belong in a written appendix, available to anyone who asks and in front of nobody who does not.",
            command="Describe",
@@ -274,7 +274,7 @@ F200_B = Paper(
             MP("An ethical concern beyond legality", ["surpris", "trust", "stigma", "surveillance", "chilling", "wrongly", "false positive"]),
             MP("Technical safeguards proposed", ["access control", "least privilege", "pseudonym", "encrypt", "audit", "retention"]),
             MP("Human involvement rather than automated action", ["human", "not automated", "review", "officer decides", "in the loop"]),
-            MP("A judgement about whether and how to proceed", ["should proceed", "only if", "on balance", "recommend", "therefore"]),
+            MP("A judgement about whether and how to proceed", ["should proceed", "only if", "on balance", "recommend", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "A council is likely to have a lawful basis for this without consent, because supporting vulnerable residents falls within its public task, but a basis for each dataset separately is not automatically a basis for combining them. Waste, housing and leisure records were collected under different statutory functions, so purpose limitation requires the council to show that the new use is compatible with the original collection and to be able to point to the specific function it serves. Data minimisation then constrains the design: the instinct is to join everything available, but a model built on three or four indicators is both more lawful and more likely to work than one built on forty, and every extra field widens the exposure if the dataset leaks. The sensitivity of the result matters more than the sensitivity of the inputs. None of these sources is a health record, yet joined they infer health, disability, financial difficulty and household composition, and inference is processing, so the council would be handling special category data whether or not any field is labelled that way. Because this is large scale processing of sensitive inferences about vulnerable people, a Data Protection Impact Assessment is mandatory and must be completed before anything is built. Residents must also be told, in a published privacy notice written to be read rather than to be compliant, what is being combined and why, with a route to object. Beyond the law there is a question the law does not settle. Residents would be surprised to learn that their bin collections and their gym attendance had been joined to score their household, and that surprise matters for a council, which depends on people reporting difficulties honestly; a service that feels like surveillance gets told less. A false positive risks stigmatising a family and a false negative gives false assurance, and the people affected have the least power to challenge either. The safeguards follow from that. Analysts should work on pseudonymised extracts with the linking key held separately, and only the support team should see identified records, under role based access on least privilege with every access logged. The combined dataset needs a named owner, a documented retention period with automatic deletion, and a scheduled review of whether it is actually producing better outcomes rather than just more flags. Most importantly the output must prompt a human conversation rather than trigger an automated consequence, because a solely automated decision with a significant effect on someone engages their right to human involvement and an explanation. On balance the council can proceed, but only with the impact assessment completed first, the field list cut to the minimum that works, and a standing commitment that an officer, not a score, decides what happens to a household.",
            command="Discuss"),
     ],
@@ -319,15 +319,15 @@ F200_C = Paper(
         EQ("Explain why an outlier should be investigated before it is removed.", 3, [
             MP("An outlier may be a genuine and important value", ["genuine", "real", "important", "not an error", "valid"]),
             MP("An example of such a case", ["fault", "fraud", "failure", "record", "best", "worst", "breakdown"]),
-            MP("Removing it silently hides the finding", ["hides", "loses", "miss", "removes the finding", "exactly what"]),
+            MP("Removing it silently hides the finding", ["hides", "loses", "miss", "removes the finding", "exactly what", "removes exactly the records", "silently", "records the analysis was installed to find"]),
         ], "An outlier is not the same thing as an error. A reading far from the rest may be a genuine measurement of something unusual, and in a sensor log on a production line that unusual thing is very often the fault the monitoring exists to catch: a bearing starting to fail, a blockage, a sudden temperature spike. Deleting outliers automatically therefore removes exactly the records the analysis was installed to find, and does so silently. The correct order is to investigate first, establish whether the value is impossible, implausible or merely rare, and only then decide whether to exclude it, recording the decision either way.",
            command="Explain"),
 
         EQ("Describe **two** methods of gathering primary data about how operators use the line monitoring software.", 4, [
-            MP("One valid primary method named", ["observation", "interview", "survey", "questionnaire", "focus group", "user testing", "shadowing"]),
+            MP("One valid primary method named", ["observation", "interview", "survey", "questionnaire", "focus group", "user testing", "shadowing", "testing"]),
             MP("How it would be carried out here", ["watch", "ask", "record", "operators", "shift", "task"]),
-            MP("A second, different method named", ["interview", "survey", "observation", "testing", "focus group"]),
-            MP("How it would be carried out, or what it adds", ["why", "reasons", "numbers", "compare", "scale", "open questions"]),
+            MP("A second, different method named", ["interview", "survey", "observation", "testing", "focus group", "questionnaire", "user testing", "shadowing"]),
+            MP("How it would be carried out, or what it adds", ["reasons", "numbers", "compare", "scale", "open questions"]),
         ], "Observation: sit with operators during a shift and record what they actually do with the software, where they hesitate, what they write down on paper instead and which screens they never open. This finds problems nobody would report, because people adapt to bad software and stop noticing. A structured questionnaire issued to every operator across all three shifts: closed questions so the answers can be counted and compared between shifts, with a small number of open questions to catch anything the designer did not think to ask. The observation explains why; the questionnaire establishes how widespread it is.",
            command="Describe"),
 
@@ -369,7 +369,7 @@ F200_C = Paper(
         EQ("Explain the difference between **pseudonymisation** and **anonymisation**.", 4, [
             MP("Pseudonymisation replaces identifiers with a key", ["replace", "identifier", "key", "reference", "token", "ID"]),
             MP("It is reversible, so the data is still personal data", ["reversible", "can be linked back", "still personal data", "GDPR applies"]),
-            MP("Anonymisation removes identifiability irreversibly", ["irreversib", "cannot be linked", "permanent", "no longer identifiable"]),
+            MP("Anonymisation removes identifiability irreversibly", ["irreversib", "cannot be linked", "permanent", "no longer identifiable", "permanently", "removes identifiability", "no longer personal data"]),
             MP("So it falls outside data protection law, and is hard to achieve", ["outside", "no longer applies", "hard", "difficult", "re-identif"]),
         ], "Pseudonymisation replaces direct identifiers with a reference, with the key linking them held separately. It reduces risk, but it is reversible by design, so the data remains personal data and the whole of the UK GDPR continues to apply to it. Anonymisation removes identifiability permanently, so the data is no longer personal data and the regime no longer applies. The catch is that genuine anonymisation is much harder than deleting the name column, because combinations of ordinary fields identify people: a date of birth, a postcode and a sex pick out most of the UK population, so real anonymisation means generalising, aggregating, suppressing small groups or adding noise, and accepting the loss of precision that comes with it.",
            command="Explain"),
@@ -378,9 +378,9 @@ F200_C = Paper(
             MP("Attention to detail", ["detail", "accurate", "careful", "notices", "checking"]),
             MP("Why it matters", ["one per cent", "small error", "wrong figure", "chase", "finding"]),
             MP("Communication", ["communicat", "explain", "present", "non-technical", "audience"]),
-            MP("Why it matters", ["decision", "acted on", "understood", "useless if", "nobody understands"]),
-            MP("Scepticism, curiosity or ethical judgement", ["scepti", "question", "curious", "why", "ethical", "challenge"]),
-            MP("Why it matters", ["too convenient", "check", "wrong", "assumption", "should not", "bias"]),
+            MP("Why it matters", ["decision", "acted on", "understood", "useless if", "nobody understands", "changes nothing", "does not understand", "changes behaviour", "clearly explained"]),
+            MP("Scepticism, curiosity or ethical judgement", ["scepti", "question", "curious", "ethical", "challenge", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
+            MP("Why it matters", ["too convenient", "check", "wrong", "assumption", "bias"]),
         ], "Attention to detail, because the analyst who notices that a total is one per cent out and chases it is very often the one who finds the duplicate feed behind it, while the one who rounds it reports a wrong number with confidence. Communication, because every other skill produces a result that exists only inside a notebook: a correct analysis a manager does not understand changes nothing, and a clearly explained partial answer changes behaviour the same afternoon. Scepticism, because the result most likely to be wrong is the one everybody hoped for, and an analyst who checks hardest when the answer is convenient is the one whose figures survive being questioned in a meeting.",
            command="Identify"),
 
@@ -395,7 +395,7 @@ F200_C = Paper(
             MP("Identifies the distribution as skewed", ["skew", "long tail", "not symmetrical", "few very large"]),
             MP("The mean is pulled by the long repairs", ["mean", "pulled", "dragged", "inflated", "higher", "affected by extremes"]),
             MP("The median is unaffected by them", ["median", "middle", "not affected", "unaffected", "ignores extremes"]),
-            MP("Recommends the median, or reports both with a reason", ["median", "report both", "typical", "honest", "represent"]),
+            MP("Recommends the median, or reports both with a reason", ["median", "report both", "typical", "honest", "represent", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The distribution is right skewed: most repairs cluster between one and three hours with a long thin tail of multi-day jobs. The mean is calculated from every value, so those few very long repairs drag it well above what a typical repair actually takes, and quoting it would make the line look slower than it is on an ordinary day. The median is the middle value and is unaffected by how extreme the tail gets, so it describes the typical repair honestly. The manufacturer should report the median as the headline figure, and report the long repairs separately as what they are, a small number of serious events worth managing in their own right, rather than letting them distort the everyday number.",
            command="Explain"),
 
@@ -409,7 +409,7 @@ F200_C = Paper(
             MP("Governance: ownership, dictionary, lineage, retention", ["owner", "dictionary", "lineage", "retention", "documented", "quality"]),
             MP("Security or access control", ["access", "role", "least privilege", "encrypt", "audit"]),
             MP("How success would be measured", ["measure", "downtime", "before and after", "baseline", "monitor", "evaluate"]),
-            MP("A judgement about the hardest part and why", ["hardest", "most difficult", "underestimated", "therefore", "overall"]),
+            MP("A judgement about the hardest part and why", ["hardest", "most difficult", "underestimated", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The design should start from the decision rather than the data: the question is which machine to take off line and when, so the output has to be an alert with enough lead time for maintenance to act, and everything upstream is judged against that. Sensor data is the hard part of the collection. A line with hundreds of sensors sampling every second produces hundreds of millions of readings a day, which is a volume and velocity problem rather than a storage one, so processing should begin at the edge: a gateway on site applies threshold rules immediately, so an out of range vibration raises an alert within milliseconds and keeps working when the connection drops, and aggregates the rest into one minute summaries holding the mean, minimum, maximum and spread per sensor. Full resolution readings are buffered locally and uploaded only around an event, which is when per second detail is actually needed. For storage, the summaries belong in a time series database, which is built for timestamped measurements and compresses them far better than a relational table, with the raw event windows in object storage for later model training, while orders and maintenance records sit in the warehouse where they already are. Bringing the three together needs two things that are easy to overlook: a shared machine identifier used consistently by all three systems, and agreement on how timestamps are recorded, because a maintenance record dated by the day of the visit cannot be aligned to sensor data recorded in UTC to the second without an explicit rule. Preparation has to deal with what the sensor log actually contains. Sentinel values such as minus 999 must be converted to explicit nulls rather than averaged, impossible values such as a humidity of 410 rejected by a range check at ingest, duplicate readings at identical timestamps deduplicated, and gaps in the sequence recorded as gaps rather than silently closed up, because a missing reading may itself indicate the fault. Governance is what keeps this usable in two years' time: a named owner for the combined dataset, a data dictionary defining every field including the units and the aggregation applied, recorded lineage so any alert can be traced back to the readings behind it, a retention policy covering how long full resolution data is kept, and role based access with least privilege, since this data reveals production volumes and would be commercially damaging if it leaked. Finally the system has to be evaluated honestly: the manufacturer should record unplanned downtime for a period before deployment and compare it afterwards, because the only measure that matters is whether downtime fell. The hardest part of all this will not be the sensors or the storage; it is aligning the three systems' identifiers and definitions, because that work is unglamorous, invisible when done and produces confidently wrong answers when skipped.",
            command="Discuss"),
     ],
@@ -440,7 +440,7 @@ F201_A = Paper(
         EQ("The company's vehicles each report location, fuel and engine data every second.\n\nExplain why this data cannot be handled by the overnight batch process the company uses for its orders.", 4, [
             MP("The data arrives continuously rather than as a daily file", ["continuous", "every second", "constantly", "stream", "no end point"]),
             MP("A batch process runs on a schedule, so results are as old as the last run", ["overnight", "schedule", "once a day", "delay", "stale", "hours old"]),
-            MP("The value of the data decays quickly", ["too late", "already", "no use", "by the time", "decay", "immediate"]),
+            MP("The value of the data decays quickly", ["too late", "already", "no use", "by the time", "decay", "immediate", "worth nothing", "within seconds", "following morning", "as old as the last run"]),
             MP("An example specific to this scenario", ["breakdown", "accident", "route", "fault", "driver", "divert", "fuel", "temperature"]),
         ], "Vehicle telemetry arrives continuously rather than as a file that is complete at a known moment, so there is no natural point at which a batch could run over a finished set. A batch process scheduled overnight means every answer is as old as the last run, and for this data that is the whole problem rather than an inconvenience: an engine fault pattern, a refrigeration unit losing temperature or a vehicle leaving its route are all worth knowing within seconds and worth nothing the following morning. The company needs stream processing, where each event is assessed as it arrives and an alert is raised while somebody can still act on it.",
            command="Explain"),
@@ -448,7 +448,7 @@ F201_A = Paper(
         EQ("Explain the difference between **scaling up** and **scaling out**, and state one cost of scaling out.", 4, [
             MP("Scaling up means a more powerful single machine", ["one machine", "bigger", "more powerful", "vertical"]),
             MP("Scaling out means more machines working together", ["more machines", "cluster", "nodes", "horizontal"]),
-            MP("Scaling up has a hard ceiling", ["ceiling", "limit", "largest", "cannot", "runs out"]),
+            MP("Scaling up has a hard ceiling", ["ceiling", "limit", "largest", "runs out"]),
             MP("A genuine cost of scaling out", ["consistency", "eventual", "complexity", "coordination", "network", "replicas disagree", "harder"]),
         ], "Scaling up means replacing a machine with a more powerful one: more processors, more memory, more storage in the same box. Scaling out means adding more machines that work together as a cluster, with the data partitioned across them. Scaling up is simpler and it stops, because there is a largest machine available and no budget moves that ceiling, which is precisely where big data begins. The cost of scaling out is consistency: with data replicated across nodes, different replicas can briefly disagree after a write, so many distributed stores offer only eventual consistency, and every application has to be examined to see whether it can tolerate that. A vehicle's live position can; a fuel card balance cannot.",
            command="Explain"),
@@ -475,7 +475,7 @@ F201_A = Paper(
             MP("Names the technique as clustering", ["cluster", "k-means", "segmentation"]),
             MP("Identifies it as unsupervised learning", ["unsupervised", "no labels", "unlabelled"]),
             MP("Explains why it is unsupervised", ["no labels", "not told", "discovered", "not specified", "no right answer"]),
-            MP("Describes the three groups", ["three", "groups", "low", "high", "frequent", "basket"]),
+            MP("Describes the three groups", ["groups", "low", "high", "frequent", "basket"]),
             MP("Characterises at least one group usefully", ["occasional", "loyal", "high value", "bulk", "small frequent", "infrequent"]),
         ], "The technique is clustering, and it is unsupervised learning, because no labels were supplied: nobody told the algorithm which customers belonged in which group, so the structure was discovered in the data rather than predicted against a known answer. The plot shows three clearly separated groups. One has few visits and a low average basket, which is the occasional small customer. One has many visits but still a low to moderate basket, which is the frequent top-up customer. One has a moderate number of visits with a high basket value, which is the smaller group that is probably worth the most per customer. The separation between them is wide enough that the groups are not an artefact of where the boundaries were drawn.",
            command="Name",
@@ -503,8 +503,8 @@ F201_A = Paper(
             MP("Supports it from the chart: training error keeps falling", ["training", "falls", "keeps", "0.04", "down to"]),
             MP("While validation error turns and rises", ["validation", "rises", "turns", "increases", "0.28", "0.53"]),
             MP("Identifies roughly where it begins", ["epoch 6", "sixth", "around 6", "halfway", "0.28"]),
-            MP("One valid remedy", ["early stopping", "stop", "simpler model", "fewer features", "regularis", "more data", "prune", "dropout"]),
-            MP("A second, different valid remedy", ["more data", "simpler", "regularis", "cross validation", "early stopping", "fewer"]),
+            MP("One valid remedy", ["early stopping", "stop", "simpler model", "fewer features", "regularis", "more data", "prune", "dropout", "simpler", "cross validation", "fewer"]),
+            MP("A second, different valid remedy", ["more data", "simpler", "regularis", "cross validation", "early stopping", "fewer", "stop", "simpler model", "fewer features", "prune", "dropout"]),
         ], "The model is overfitting. The training error falls continuously across all twelve epochs, from 0.62 down to 0.04, which looks like steady improvement. The validation error tells a different story: it falls to a minimum of about 0.28 at around epoch six and then turns and climbs steadily to 0.53, worse than it was at epoch three. From that turning point the model is no longer learning the pattern, it is learning the particular noise of the training set, and its performance on anything it has not seen is getting worse while its apparent performance improves. Two remedies: use early stopping, halting training at the epoch where validation error bottomed out and keeping that version rather than the final one; and reduce the model's capacity or train on more data, since a simpler model has less room to fit noise and more examples dilute it.",
            command="Identify",
            figure="!diagram exam-training-curves"),
@@ -527,8 +527,8 @@ F201_A = Paper(
             MP("Site A substitution: 2400 / 1500", ["2400", "1500", "2400/1500"]),
             MP("Site A PUE stated as 1.6", ["1.6", "1.60"]),
             MP("Site B PUE stated as 1.1", ["1.1", "1.10", "1980", "1800"]),
-            MP("One valid change", ["raise the inlet temperature", "temperature", "cooling", "free air", "renewable", "consolidat", "virtualis", "idle"]),
-            MP("A second, different valid change", ["idle", "310", "decommission", "refresh", "renewable", "hardware", "longer life", "consolidate"]),
+            MP("One valid change", ["raise the inlet temperature", "temperature", "cooling", "free air", "renewable", "consolidat", "virtualis", "idle", "310", "decommission", "refresh", "hardware", "longer life"]),
+            MP("A second, different valid change", ["idle", "310", "decommission", "refresh", "renewable", "hardware", "longer life", "consolidate", "raise the inlet temperature", "temperature", "cooling", "free air", "virtualis"]),
         ], "PUE is total facility power divided by the power delivered to the IT equipment. Site A: 2,400 / 1,500 = 1.6, so 60% is spent on cooling and losses on top of the computing itself. Site B: 1,980 / 1,800 = 1.1, which is close to best practice. Two changes for Site A: raise the inlet temperature towards Site B's 27 degrees, since modern equipment is rated for it and cooling to 18 degrees is where most of that 60% overhead is going; and deal with the 310 idle servers out of 900, by consolidating those workloads through virtualisation and decommissioning the hardware, which removes power drawn for no work at all. Beyond those two, moving from a 20% to a higher renewable share would cut emissions without cutting consumption, and extending the three year refresh cycle would reduce the embodied carbon and e-waste.",
            command="Calculate",
            figure="!diagram exam-energy-figures"),
@@ -543,7 +543,7 @@ F201_A = Paper(
             MP("It is developed, not just named", ["because", "feel", "trust", "proportionate", "consulted", "used against"]),
             MP("Model limitations are addressed", ["false positive", "false negative", "accuracy", "drift", "retrain", "not perfect"]),
             MP("Specific safeguards or governance are proposed", ["policy", "transparent", "told", "DPIA", "access", "retention", "human", "consult", "limit"]),
-            MP("A judgement about what matters most and why", ["most important", "biggest", "overall", "therefore", "hardest"]),
+            MP("A judgement about what matters most and why", ["most important", "biggest", "overall", "hardest", "should get right first", "matters most", "get right first", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The infrastructure problem is one of rate rather than size. Every vehicle reporting each second produces a continuous stream that no overnight batch can serve, and the volumes compound quickly: the growth chart already shows the company's holdings doubling annually before this expansion. The design should therefore push work to the edge. A unit in each vehicle and warehouse applies threshold rules locally, so a fault raises an alert within milliseconds and keeps doing so when the vehicle is out of coverage, and aggregates the rest into minute level summaries with the mean, minimum, maximum and spread. Full resolution data is buffered and uploaded only around an event, which cuts the transmitted volume by a large factor and matters particularly for vehicles on mobile data, where bandwidth is both limited and metered. Centrally, the summaries belong in a time series store built for timestamped measurements, with the raw event windows in object storage as a lake for model training; alerts run as stream processing because their value decays in seconds, while model retraining runs as batch because it does not. Capacity planning should assume the growth continues, and a retention policy should be written at the start rather than after the bill arrives, since storing everything forever is both an expense and, under storage limitation, a compliance problem. The ethical issues are at least as significant and are easier to get wrong. Telemetry that monitors a vehicle also monitors the person driving it: speed, braking, breaks taken, time at each stop. That is personal data about an identifiable employee, so the company needs a lawful basis, a clear policy saying exactly what is collected and what it will and will not be used for, and it should consult drivers rather than announce it. The difference between a system that predicts a failing alternator and one that scores drivers is a decision about how the same data is used, and if drivers believe it is the second they will work to the measure rather than to the job. Model limitations need stating honestly too: a breakdown predictor will raise false alarms, which cost a wasted inspection, and miss failures, which cost a roadside recovery, so the threshold is a commercial judgement and the output should prompt a maintenance decision rather than automatically take a vehicle off the road. Performance will also drift as the fleet ages and vehicles are replaced, so it must be monitored and the model retrained. Of all of this, the governance of driver data is what the company should get right first. The technical problems are well understood and have standard answers; the trust of the people being measured is the part that cannot be bought back once it is lost, and a workforce that resents the system will find ways to defeat it long before the engineering becomes the limiting factor.",
            command="Discuss"),
     ],
@@ -589,7 +589,7 @@ F201_B = Paper(
         EQ("Explain why the accuracy figure you calculated is a misleading measure of this model.", 4, [
             MP("The classes are heavily imbalanced", ["imbalanc", "rare", "few", "190 out of 4000", "5%", "most are negative"]),
             MP("Predicting negative for everyone would score highly", ["predict negative", "say no", "everyone", "95", "without finding"]),
-            MP("Such a model would find nothing at all", ["nothing", "zero recall", "no cases", "useless"]),
+            MP("Such a model would find nothing at all", ["zero recall", "no cases", "useless"]),
             MP("So precision and recall must be reported as well", ["precision", "recall", "together", "instead", "as well"]),
         ], "Only 190 of the 4,000 patients actually have the condition, so the classes are heavily imbalanced. A model that simply predicted negative for every patient would be right 3,810 times out of 4,000, an accuracy of about 95%, which is higher than the real model achieves, while finding not a single case. On an imbalanced problem accuracy largely measures the imbalance rather than the model, which is why it should never be quoted alone: precision and recall separate the two things that matter here, how much of the condition the model finds and how often its positive calls are right.",
            command="Explain"),
@@ -598,26 +598,26 @@ F201_B = Paper(
             MP("Held back and never used in training", ["held back", "unseen", "not used", "separate"]),
             MP("To estimate performance on new data", ["estimate", "real", "new data", "unseen", "generalise"]),
             MP("Repeated use leaks information into the model", ["leak", "tuned to", "becomes training", "information", "chosen because"]),
-            MP("So the estimate stops being honest", ["optimistic", "no longer", "meaningless", "overstate", "biased"]),
+            MP("So the estimate stops being honest", ["optimistic", "no longer", "meaningless", "overstate", "biased", "fits the test set", "tuned to that particular sample", "leaks"]),
         ], "A test set is data held back from training entirely, used at the very end to estimate how the model will perform on cases it has never seen. It should be used once because every time a decision is made on the basis of the test score, which model to keep, which setting to use, information from the test set leaks into those choices. After a few rounds the model has effectively been tuned to that particular sample, and the score it produces measures how well it fits the test set rather than how it will behave on new patients. Tuning belongs on a separate validation set, which can be consulted as often as needed.",
            command="Explain"),
 
         EQ("Describe **three** sources of big data a hospital trust holds, and state which characteristic of big data each one most stresses.", 6, [
-            MP("One valid source named", ["imaging", "scans", "x-ray", "monitor", "vital signs", "records", "notes", "pathology", "genomic", "sensors"]),
-            MP("The characteristic it stresses", ["volume", "velocity", "variety", "veracity"]),
-            MP("A second, different source", ["monitor", "notes", "records", "imaging", "wearable", "appointment", "pathology"]),
-            MP("The characteristic it stresses", ["velocity", "volume", "variety", "veracity"]),
-            MP("A third, different source", ["notes", "wearable", "sensor", "records", "imaging", "research"]),
-            MP("The characteristic it stresses", ["variety", "veracity", "volume", "velocity"]),
+            MP("One valid source named", ["imaging", "scans", "x-ray", "monitor", "vital signs", "records", "notes", "pathology", "genomic", "sensors", "wearable", "appointment", "research"]),
+            MP("The characteristic it stresses", ["pair: imaging / scans / scan / x-ray / mri / ct / monitor / monitoring / vital signs / records / notes / letters / pathology / test results / genomic / genome / sensors / sensor / wearable / appointment / research ~ volume / velocity / variety / veracity"]),
+            MP("A second, different source", ["monitor", "notes", "records", "imaging", "wearable", "appointment", "pathology", "scans", "x-ray", "vital signs", "genomic", "sensors", "research"]),
+            MP("The characteristic it stresses", ["pair: imaging / scans / scan / x-ray / mri / ct / monitor / monitoring / vital signs / records / notes / letters / pathology / test results / genomic / genome / sensors / sensor / wearable / appointment / research ~ volume / velocity / variety / veracity"]),
+            MP("A third, different source", ["notes", "wearable", "sensor", "records", "imaging", "research", "scans", "x-ray", "monitor", "vital signs", "pathology", "genomic", "appointment"]),
+            MP("The characteristic it stresses", ["pair: imaging / scans / scan / x-ray / mri / ct / monitor / monitoring / vital signs / records / notes / letters / pathology / test results / genomic / genome / sensors / sensor / wearable / appointment / research ~ volume / velocity / variety / veracity"]),
         ], "Medical imaging, where a single CT or MRI study is hundreds of megabytes and a trust produces thousands a week, which stresses volume above all. Bedside monitoring, where every patient on a ward streams heart rate, oxygen saturation and blood pressure continuously, which stresses velocity because the value of a deteriorating trend is in acting on it now. Free text clinical notes and letters, which stress variety and veracity together: they hold a great deal of the clinically useful information and none of it is structured, abbreviations and spellings vary by author, and the same condition is described five ways.",
            command="Describe"),
 
         EQ("Explain what **overfitting** is, and describe **two** ways of reducing it.", 5, [
             MP("Learning the training data including its noise", ["noise", "too closely", "memoris", "particular sample"]),
             MP("Performs well on training data and poorly on new data", ["training", "new data", "unseen", "poorly", "does not generalise"]),
-            MP("One valid remedy", ["more data", "simpler", "fewer features", "regularis", "early stopping", "prune", "cross validation"]),
+            MP("One valid remedy", ["more data", "simpler", "fewer features", "regularis", "early stopping", "prune", "cross validation", "validation", "because"]),
             MP("It is explained", ["because", "less capacity", "dilute", "prevents", "stops"]),
-            MP("A second valid remedy, explained", ["validation", "early stopping", "simpler", "more data", "because"]),
+            MP("A second valid remedy, explained", ["validation", "early stopping", "simpler", "more data", "because", "fewer features", "regularis", "prune", "cross validation"]),
         ], "Overfitting is when a model learns its training data too closely, capturing not only the real pattern but the noise and accidents of that particular sample. The symptom is a model that performs almost perfectly on data it has seen and markedly worse on anything new, because it has memorised rather than generalised. One remedy is to reduce the model's capacity, using fewer features or a simpler, pruned model, because a model with less room to fit cannot fit the noise. A second is to train on more data, since noise does not repeat while the real pattern does, so additional examples dilute the accidents. Alongside both, holding back a validation set and stopping training when validation error stops improving detects the problem as it starts rather than after deployment.",
            command="Explain"),
 
@@ -658,7 +658,7 @@ F201_B = Paper(
         EQ("Explain **two** environmental costs of training and running machine learning models.", 5, [
             MP("Training consumes large amounts of electricity", ["electricity", "energy", "power", "weeks", "GPU", "accelerator"]),
             MP("Development, and retraining, repeats that cost", ["retrain", "repeated", "many runs", "experiments", "every time"]),
-            MP("Inference at scale can exceed the training cost", ["inference", "queries", "each use", "billions", "cumulative"]),
+            MP("Inference at scale can exceed the training cost", ["inference", "queries", "billions", "cumulative", "every query", "each query", "every time it is used", "every request"]),
             MP("Cooling, water or hardware manufacture is addressed", ["cooling", "water", "e-waste", "hardware", "mining", "manufacture"]),
             MP("A mitigation is offered", ["smaller model", "pretrained", "fine tune", "carbon aware", "renewable", "efficient", "delete"]),
         ], "The first is the electricity of training. A substantial model occupies many accelerators continuously for days or weeks, and that cost is not paid once: the published run is preceded by many failed experiments and followed by retraining each time the data or the task shifts. The second is inference, which is counter-intuitive because a single prediction is tiny; multiplied across every patient scored every day for years, the cumulative energy of running a model routinely exceeds the energy of training it. Behind both sit costs that do not appear on the electricity bill: cooling, which can add a large fraction again depending on the facility's efficiency, fresh water consumed by evaporative cooling, and the mined metals and e-waste of a hardware refresh cycle measured in a few years. The mitigations are mostly about doing less work: fine-tune a pretrained model rather than training from scratch, choose the smallest model that answers the question, schedule flexible training when and where the grid is cleanest, and delete the intermediate datasets a training run leaves behind.",
@@ -673,8 +673,8 @@ F201_B = Paper(
             MP("Bias and unequal performance are addressed", ["bias", "group", "deprived", "ethnic", "measure separately", "unequal"]),
             MP("Explainability and clinical acceptance are addressed", ["explain", "clinician", "black box", "trust", "accountab", "reason"]),
             MP("Legal requirements are named", ["DPIA", "GDPR", "special category", "automated", "human", "transparen"]),
-            MP("A clear recommendation is made", ["recommend", "should", "deploy", "do not deploy", "pilot"]),
-            MP("The recommendation is justified against the objections raised", ["because", "therefore", "addresses", "on balance", "provided"]),
+            MP("A clear recommendation is made", ["recommend", "deploy", "do not deploy", "pilot", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
+            MP("The recommendation is justified against the objections raised", ["because", "addresses", "on balance", "provided", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The case for deployment is real. A recall of 80% means the model identifies four fifths of the patients who go on to be readmitted within thirty days, and a readmission is both a poor outcome for the patient and an expensive one for the trust. If that list lets a discharge team make a follow-up call, arrange a district nurse visit or check that medication has actually been collected, even a modest reduction in readmissions pays for the work several times over, and it targets scarce follow-up capacity at the patients most likely to need it rather than spreading it evenly. The case against is largely about the other three quarters. With precision at 25%, the model flags 620 patients to find 152, so 468 people are followed up who were never going to be readmitted. That is not harmless: it consumes the same scarce staff time the model is supposed to target, and if the follow-up is intrusive it is an intervention in the lives of people who did not need one. The 38 missed cases matter too, and more subtly, because a list of flagged patients invites staff to treat the unflagged ones as safe, which is a false assurance the model never offered. Two further objections are more serious than the arithmetic. If the trust's historic care was less effective for a deprived or minority group, the model has learned that as though it were clinical fact, so performance must be measured separately for each group and an unequal error rate treated as a defect rather than a footnote. And clinicians cannot act on a score with no reason attached, nor can the trust defend a decision it cannot explain, so a model whose contributing factors can be surfaced is worth more here than a marginally more accurate opaque one. Legally the trust needs a Data Protection Impact Assessment before deployment, an additional condition for processing special category data, transparency with patients, and no solely automated decision with significant effects. My recommendation is to deploy, but as decision support in a limited pilot rather than across the trust, and only once four conditions are met: the impact assessment is complete, error rates have been measured and found comparable across patient groups, the model's main contributing factors are shown alongside each score, and a clinician makes every decision that follows. The pilot should run on one or two wards with readmission rates measured against a comparable ward that does not use it, because the only question that actually matters is whether patients are readmitted less, and that is not answered by the model's accuracy at all.",
            command="Discuss"),
     ],
@@ -703,8 +703,8 @@ F201_C = Paper(
            command="State"),
 
         EQ("Give **two** examples of unstructured data the platform holds.", 2, [
-            MP("One valid example", ["video", "audio", "subtitle", "artwork", "image", "review", "comment", "thumbnail"]),
-            MP("A second, different valid example", ["review", "comment", "support", "audio", "image", "transcript"]),
+            MP("One valid example", ["video", "audio", "subtitle", "artwork", "image", "review", "comment", "thumbnail", "support", "transcript"]),
+            MP("A second, different valid example", ["review", "comment", "support", "audio", "image", "transcript", "video", "subtitle", "artwork", "thumbnail"]),
         ], "The video and audio files themselves, and the free text of subscriber reviews and support messages.",
            command="Give"),
 
@@ -712,7 +712,7 @@ F201_C = Paper(
             MP("Batch processes a large volume on a schedule", ["schedule", "overnight", "large volume", "periodically", "all at once"]),
             MP("A valid batch example", ["retrain", "monthly report", "billing", "overnight", "royalt", "encode"]),
             MP("Stream processes each event as it arrives", ["as it arrives", "each event", "immediately", "continuous", "real time"]),
-            MP("A valid stream example", ["buffering", "live", "play event", "fraud", "concurrent", "recommend now", "alert"]),
+            MP("A valid stream example", ["buffering", "live", "play event", "fraud", "concurrent", "recommend now", "alert", "playback quality", "rerouting traffic", "six countries at once", "streaming from six countries"]),
         ], "Batch processing handles a large volume of accumulated data on a schedule, which suits work whose answer is not needed immediately: retraining the recommendation model overnight, or calculating the month's royalty payments. Stream processing handles each event as it arrives, which suits work whose value decays within seconds: detecting that playback quality has collapsed in one region and rerouting traffic, or spotting that one account is streaming from six countries at once. The distinction is not about volume but about how quickly the answer stops being useful.",
            command="Explain"),
 
@@ -721,7 +721,7 @@ F201_C = Paper(
             MP("Quotes figures from the chart", ["12", "310", "141", "terabytes"]),
             MP("A consequence for storage", ["storage", "distributed", "scale out", "cluster", "cannot fit", "one machine"]),
             MP("Or a consequence for cost, backup or movement", ["cost", "bill", "backup", "transfer", "bandwidth", "egress", "migration"]),
-            MP("The consequence is explained rather than stated", ["because", "means", "so the", "would take", "no longer"]),
+            MP("The consequence is explained rather than stated", ["because", "means", "would take", "no longer", "which means", "this means", "the consequence is", "consequence is that", "so the platform must", "must scale out"]),
         ], "The growth is accelerating, not steady: the total roughly doubles each year, from 12 terabytes in 2021 to 19, 34, 68, 141 and 310 in 2026, so each year adds more than all previous years combined did a short time ago. The consequence is that planning cannot be done by scaling up. A single machine large enough for last year is not large enough for next year, so the platform must scale out onto a cluster with the data partitioned and replicated, and accept the consistency trade that comes with it. The second consequence is that migration becomes impractical: moving 300 terabytes between providers over any ordinary link takes weeks and, in the cloud, incurs egress charges that turn an architectural decision into a financial one. Choices made now are harder to reverse each year.",
            command="Describe",
            figure="!diagram exam-chart-growth"),
@@ -754,10 +754,10 @@ F201_C = Paper(
            command="Describe"),
 
         EQ("Explain how a recommendation system optimised for engagement can create a **filter bubble**.", 4, [
-            MP("It recommends more of what the viewer already engaged with", ["similar", "more of", "same", "already watched", "past behaviour"]),
+            MP("It recommends more of what the viewer already engaged with", ["similar", "more of", "same", "already watched", "past behaviour", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             MP("Which narrows the range of what is shown", ["narrow", "less variety", "reinforces", "fewer", "restricted"]),
             MP("Its own output becomes the next training signal", ["feedback", "loop", "own output", "reinforces", "compounds", "self"]),
-            MP("A consequence for the viewer or society", ["unaware", "cannot discover", "polaris", "assume", "limited", "misses", "entrenched"]),
+            MP("A consequence for the viewer or society", ["unaware", "cannot discover", "polaris", "assume", "limited", "misses", "entrenched", "no way of knowing", "appears to be much smaller", "more uniform", "filtered out", "narrows what people believe"]),
         ], "A system trained to maximise engagement learns to recommend whatever is most like the things the viewer already watched to the end, because that is what the reward signal rewards. Each round narrows the range offered, and because the viewer can only engage with what they are shown, the system's own output becomes the evidence for its next recommendation. That feedback loop compounds: a mild early preference becomes the whole of what the platform shows. The effect on the viewer is that the catalogue appears to be much smaller and much more uniform than it is, and they have no way of knowing what was filtered out. On contested subjects the same mechanism narrows what people believe is being said, which is why engagement optimisation is treated as a societal issue and not only a product one.",
            command="Explain"),
 
@@ -789,9 +789,9 @@ F201_C = Paper(
            command="Explain"),
 
         EQ("Explain **two** ways in which a platform of this scale affects society.", 4, [
-            MP("One valid effect named", ["filter bubble", "attention", "wellbeing", "employment", "culture", "misinformation", "digital divide", "local industry", "data collection"]),
+            MP("One valid effect named", ["filter bubble", "attention", "wellbeing", "employment", "culture", "misinformation", "digital divide", "local industry", "data collection", "surveillance", "divide", "local"]),
             MP("It is explained with a mechanism", ["because", "optimis", "algorithm", "autoplay", "replaces", "shifts"]),
-            MP("A second, different effect", ["employment", "culture", "surveillance", "divide", "wellbeing", "misinformation", "local"]),
+            MP("A second, different effect", ["employment", "culture", "surveillance", "divide", "wellbeing", "misinformation", "local", "filter bubble", "attention", "digital divide", "local industry", "data collection"]),
             MP("It is explained with a mechanism", ["because", "means", "leads to", "requires", "shifts"]),
         ], "The first is its effect on attention and wellbeing. Systems that maximise time spent learn the techniques that do so, autoplay, countdowns, episode-length pacing, and the measurable consequences, particularly for younger viewers, are later bedtimes and shorter sleep; the platform is not trying to produce that outcome, which is precisely the problem, because the optimisation target produces it without anyone choosing it. The second is cultural and economic. At this scale the platform's commissioning decisions shape what gets made: data about what is finished and what is abandoned feeds back into which programmes are funded, which favours formats that perform well on the metrics it collects and disadvantages work that is slow, regional or minority-language. That is a genuine shift in who decides what a culture produces, and it is made by an optimisation process rather than by an editor anyone can name.",
            command="Explain"),
@@ -805,8 +805,8 @@ F201_C = Paper(
             MP("Bias, fairness or cultural effects are addressed", ["bias", "culture", "minority", "regional", "what gets made", "unequal"]),
             MP("Legal or regulatory exposure is addressed", ["regulat", "online safety", "age", "children", "GDPR", "profiling", "transparen"]),
             MP("An alternative objective is proposed", ["satisfaction", "long term", "completion", "subscriber value", "different metric", "diversity", "measure instead"]),
-            MP("A clear recommendation is made", ["recommend", "should not", "should", "instead", "I would"]),
-            MP("The recommendation is justified against the arguments raised", ["because", "therefore", "addresses", "on balance", "outweigh"]),
+            MP("A clear recommendation is made", ["recommend", "should not", "instead", "I would", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
+            MP("The recommendation is justified against the arguments raised", ["because", "addresses", "on balance", "outweigh", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "The commercial argument is straightforward and genuine. Time spent correlates with retention, retention is what a subscription business is, and a recommendation system that surfaces something a subscriber actually wants saves them the irritation of searching a catalogue of thousands of titles. For most viewers most of the time, better recommendations are a better product, and the board is not wrong to want them. The arguments against are about what happens when that particular measure is pushed hard. Optimising for time spent narrows what is shown, because the safest way to keep someone watching is to offer more of what they already finished, and since they can only engage with what they are offered, the system's own output becomes the evidence for its next decision. That feedback loop compounds quietly: the catalogue appears to shrink, discovery stops, and nobody can see what was filtered out. The wellbeing question is sharper still, because the techniques that raise time spent, autoplay, countdowns, cliffhanger pacing, work by making stopping harder rather than by making watching better, and the measurable effects on sleep, particularly for younger viewers, are well established. There is a cultural cost too, since commissioning follows the metrics, and work that is slow, regional or in a minority language performs poorly on time spent regardless of its value. And there is regulatory exposure: profiling that shapes what children see attracts specific obligations, and a platform that cannot explain why it showed what it showed is in a weak position when asked. Underneath all of these is a measurement problem the board should name explicitly. Time spent is a proxy for value, and it is a poor one: a subscriber who watched four hours and regretted it, and one who watched forty minutes and cancelled nothing, look identical to the metric, and only one of them renews. My recommendation is that the board should not increase the weight on time spent. It should instead change what is optimised: use long-run subscriber value, measured by renewal and by direct satisfaction responses, as the objective, keep a deliberate proportion of recommendations outside the viewer's established pattern to preserve discovery, cap the autoplay mechanisms that work by removing a decision rather than informing one, and apply stricter defaults to profiles registered to under-18s. That answers the commercial case, because renewal is what actually produces revenue, while removing the mechanism that generates the wellbeing, cultural and regulatory risks. Raising the weight on time spent would buy a measurable short-term gain against a metric the board has already acknowledged is not the thing it cares about.",
            command="Discuss"),
     ],

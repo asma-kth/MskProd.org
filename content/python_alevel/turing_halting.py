@@ -510,7 +510,7 @@ This topic rewards precise definitions and a reason for every claim.
            command="Describe"),
         EQ("The transition table shows a Turing machine. The tape holds the symbols 1 0 1 1 followed by blanks, the head is over the first 1 and the machine is in the state S0. State the contents of the tape when the machine halts, and describe what the machine does.", 4, [
             MP("Reads 1, writes 0 and moves right, staying in S0 (and similarly for each symbol)", ["1", "0", "right", "s0"]),
-            MP("Each 0 becomes a 1 and each 1 becomes a 0 as the head moves right", ["flip", "invert", "swap", "changes", "each"]),
+            MP("Each 0 becomes a 1 and each 1 becomes a 0 as the head moves right", ["flip", "invert", "swap", "changes"]),
             MP("When the head reaches a blank the machine halts", ["blank", "halt"]),
             MP("The tape then holds 0 1 0 0", ["0100", "0 1 0 0"]),
         ], "The machine reads each symbol in turn, writes the opposite bit, moves right and stays in S0. So 1 becomes 0, 0 becomes 1, 1 becomes 0 and 1 becomes 0. When it reaches the blank at the end of the data it halts. The tape then holds 0 1 0 0. The machine inverts every bit of a binary number.",

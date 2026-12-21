@@ -343,7 +343,7 @@ while b != 0:
 print(a)
 ```"""),
         EQ("The program is meant to display the largest number in the list. Identify the error, explain what output it gives for this list, and write a corrected version of the line.", 4, [
-            MP("largest is set to 0 before the loop", ["largest = 0", "starts at 0", "set to 0", "zero", "initial"]),
+            MP("largest is set to 0 before the loop", ["largest = 0", "starts at 0", "set to 0", "zero", "initial", "starts as 0", "largest starts", "begins at 0", "initialised to 0"]),
             MP("All the numbers in the list are negative, so none is greater than 0", ["negative", "less than 0", "none is greater", "all below"]),
             MP("The program outputs 0, which is not in the list", ["outputs 0", "output is 0", "displays 0", "prints 0", "0"]),
             MP("The corrected line is largest = numbers[0]", ["numbers[0]", "first item", "first number", "first element"]),
@@ -371,7 +371,7 @@ if score = 7:
             MP("A breakpoint pauses the program at a chosen line", ["breakpoint", "pause", "stop at a line"]),
             MP("So the programmer can inspect the state, or step through one line at a time", ["step", "one line at a time", "inspect", "examine", "check the values"]),
             MP("Error diagnostics highlight the line with a fault and describe the problem", ["diagnostic", "highlight", "error message", "reports", "underline", "line number"]),
-            MP("So the programmer is taken straight to the fault without searching", ["straight to", "quickly", "find", "locate", "without searching", "where"]),
+            MP("So the programmer is taken straight to the fault without searching", ["straight to", "quickly", "find", "locate", "without searching"]),
         ], "A breakpoint pauses the program at a line chosen by the programmer, so the values of the variables can be inspected, and the program can then be stepped through one line at a time to see exactly where the values stop being what was expected. Error diagnostics highlight the line containing a fault and describe the problem, so the programmer is taken straight to where it is rather than having to search the whole program for it.",
            command="Describe"),
     ],

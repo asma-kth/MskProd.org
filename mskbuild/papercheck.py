@@ -6,12 +6,13 @@ a consistent answer key, and every programming question is marked by running
 its model solution (a program, or an SQL statement run against its database)
 through mskbuild/codemark.py, the same code the browser uses:
 the solution must score full marks, and the starter code and each listed wrong
-answer must lose at least one mark. The build stops if anything is unsound.
+answer must lose at least one mark. Every written question's mark scheme is
+proved by mskbuild/markcheck.py. The build stops if anything is unsound.
 """
 import collections
 import re
 
-from . import codemark
+from . import codemark, markcheck
 
 # (total marks, minutes allowed), from each board's specification.
 OFFICIAL = {
@@ -44,11 +45,8 @@ def _check_question(paper, n, q, problems):
     if q.marks < 1:
         problems.append("%s: no marks" % where)
     if kind == "text":
-        if len(q.points) < q.marks:
-            problems.append("%s: %d marks but only %d mark points" % (where, q.marks, len(q.points)))
-        for p in q.points:
-            if not p.any:
-                problems.append("%s: mark point with no phrasings: %s" % (where, p.text))
+        problems.extend(p for p in markcheck.problems(where, q.marks, q.points, q.model, q.stem, q.lead, q.quote)
+                        if not p.endswith(": no marks"))
     elif kind == "choice":
         if len(q.options) < 2 or len(set(q.options)) != len(q.options):
             problems.append("%s: needs at least two different options" % where)

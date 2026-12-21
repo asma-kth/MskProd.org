@@ -308,7 +308,7 @@ LESSONS = [
                 MP("File size is colour depth x width x height", ["width", "height", "multiply", "multiplied"]),
                 MP("Photos need no more pixels than the screen will display", ["screen size", "display size", "phone screen", "no bigger than", "size it is shown"]),
                 MP("Compression could also reduce the size", ["compression", "compress", "jpeg"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "File size is colour depth x width x height, so reducing either helps. A lower resolution means fewer pixels, a smaller file and faster loading, and there is no point storing more pixels than the screen will display. But too low a resolution makes photos look blocky and pixelated, especially when enlarged. A lower colour depth means fewer bits per pixel and a smaller file, but photos need many shades, so too few colours makes them look unrealistic, with visible banding. Compression could also reduce the size. Overall, the best approach is to resize each photo to the size it is actually shown at and keep a high colour depth, because photos suffer far more from too few colours than from a sensible resolution.",
                command="Evaluate",
                frame=["File size depends on", "Lowering the resolution", "Lowering the colour depth", "Overall,"]),

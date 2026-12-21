@@ -326,8 +326,8 @@ Top marks on robust program questions are for exact terms and for test data that
         EQ("Write a Python function called good_password that takes a password and returns True if it is at least 8 characters long and contains at least one digit, and False otherwise.", 4, [
             MP("Defines a function with a parameter for the password", ["def good_password", "def", "password"]),
             MP("Checks the length is 8 or more using len", ["len(", ">= 8", "len"]),
-            MP("Loops through the characters checking for a digit, such as with isdigit", ["isdigit", "for", "digit", "loop"]),
-            MP("Returns True only when both conditions are met", ["return", "and", "true"]),
+            MP("Loops through the characters checking for a digit, such as with isdigit", ["isdigit", "digit", "loop"]),
+            MP("Returns True only when both conditions are met", ["return", "true"]),
         ], r"""```python
 def good_password(password):
     has_digit = False
@@ -359,7 +359,7 @@ The loop sets a flag if any character is a digit. The function returns True only
             MP("Use meaningful names for the function, parameters and variables", ["meaningful", "descriptive", "names", "identifier", "rename"]),
             MP("So that another programmer can tell what each one is for", ["understand", "tell what", "purpose", "read", "clear", "obvious"]),
             MP("Replace 0.2 with a named constant, or add comments and white space", ["constant", "0.2", "vat", "comments", "white space", "whitespace", "indent"]),
-            MP("So the value is only changed in one place, or the reader knows why the code is there", ["one place", "change", "explain", "why", "once"]),
+            MP("So the value is only changed in one place, or the reader knows why the code is there", ["one place", "change", "explain", "once"]),
         ], "The names f, a, b, c and x say nothing about what the program does, so they should be replaced with meaningful names such as calculate_vat, price, quantity and vat, so another programmer can tell what each is for without working it out. The number 0.2 is unexplained, so it should be stored in a named constant such as VAT_RATE, which explains it and means it only has to be changed in one place if the tax rate changes. Comments and white space around the operators would also make the code easier to follow.",
            command="Explain",
            figure="""```python

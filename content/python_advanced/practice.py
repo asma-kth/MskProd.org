@@ -532,7 +532,7 @@ Professional practice questions want a practice linked to a specific benefit.
            command="Describe"),
         EQ("A student is developing a coursework project in a team of three. Explain two benefits of the team using version control.", 4, [
             MP("It keeps a history of every change, so an earlier working version can be restored if something goes wrong", ["history", "restore", "earlier version", "go back", "revert", "undo"]),
-            MP("It shows who made each change and when, and why (the commit message)", ["who", "when", "message", "record", "log"]),
+            MP("It shows who made each change and when, and why (the commit message)", ["message", "record", "log"]),
             MP("Team members can work on separate branches at the same time without overwriting each other's work", ["branch", "same time", "without overwriting", "separate", "at once"]),
             MP("Changes can then be merged, and conflicts identified, so that the work is combined safely", ["merge", "conflict", "combine", "combined"]),
         ], "Version control keeps a history of every change made to the project, so that an earlier working version can be restored if a change introduces a fault. It also records who made each change, when, and why, using the commit message. In a team, each member can work on a separate branch at the same time without overwriting anyone else's work, and the changes can later be merged, with any conflicts being identified, so the work is combined safely.",
@@ -555,7 +555,7 @@ Professional practice questions want a practice linked to a specific benefit.
             MP("It may include expert knowledge, such as security or efficiency, that the programmer does not have", ["expert", "security", "efficient", "specialist", "knowledge"]),
             MP("Disadvantage: the project depends on code written by others, which might be abandoned, change or contain security flaws", ["depends", "abandoned", "changes", "security flaw", "vulnerab", "no longer supported", "dependency"]),
             MP("Disadvantage: it may add size and complexity, and the licence may limit how the program can be used", ["licence", "license", "size", "complexity", "limit", "restrict"]),
-            MP("A reasoned conclusion: use the library for a complex task, checking its licence and keeping it up to date", ["conclusion", "should use", "overall", "therefore", "i would", "up to date"]),
+            MP("A reasoned conclusion: use the library for a complex task, checking its licence and keeping it up to date", ["conclusion", "overall", "i would", "up to date", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Using the library saves development time because the code already exists. A widely used library has been tested by many users, so it is likely to contain fewer faults than new code written by the programmer, and it may include expert knowledge, for example about security or efficiency, which the programmer does not have. However, the project then depends on code written by other people, which might be abandoned, change in ways that break the program, or contain security flaws, and the library may add size and complexity, while its licence may limit how the program can be used. For a complex task, the programmer should use the library, as long as its licence is checked and it is kept up to date.",
            command="Discuss"),
     ],

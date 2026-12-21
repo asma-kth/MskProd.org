@@ -370,8 +370,7 @@ LESSONS = [
         ],
         short=[
             Written("Explain why computers use binary.", 2, [
-                MP("Their components have two states, on and off", ["two states", "2 states", "on and off", "on or off",
-                                                                    "on off", "two"]),
+                MP("Their components have two states, on and off", ["two states", "2 states", "on and off", "on or off", "on off"]),
                 MP("Two states can reliably stand for 1 and 0", ["reliable", "reliably", "1 and 0", "1s and 0s", "1 or 0",
                                                                  "0 and 1", "transistor", "transistors"]),
             ], "Computers are built from components such as transistors that have two states, on and off. Two states can be told apart reliably, so they represent 1 and 0.",

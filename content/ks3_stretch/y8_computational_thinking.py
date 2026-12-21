@@ -61,7 +61,7 @@ LESSONS = [
             ], "Abstraction means removing detail that is not needed for the problem, so you can focus on what matters. A road map keeps the roads and junctions but leaves out details such as the colour of the buildings, the trees and the parked cars.",
                command="Explain"),
             Written("A school wants an online system for parents' evening. Decompose the problem into three smaller problems.", 3, [
-                MP("Show the times each teacher is free", ["times", "slots", "available", "timetable", "when", "free"]),
+                MP("Show the times each teacher is free", ["times", "slots", "available", "timetable", "free"]),
                 MP("Let parents choose and book a time", ["book", "booking", "choose", "select", "pick", "reserve"]),
                 MP("Stop two parents booking the same time", ["double", "already taken", "check", "clash", "same time", "same slot"]),
                 MP("Send a confirmation or a reminder", ["confirm", "confirmation", "remind", "reminder", "email", "message", "text"]),
@@ -98,7 +98,7 @@ LESSONS = [
                 MP("Pattern recognition lets you reuse a solution", ["reuse", "pattern", "same solution", "function", "repeat"]),
                 MP("Abstraction stops you wasting time on unimportant detail", ["abstraction", "unnecessary", "not needed", "detail", "focus"]),
                 MP("A plan can be shared, so others can understand it and give feedback", ["team", "share", "others", "communicate", "feedback", "other people", "explain"]),
-                MP("A reasoned conclusion", ["overall", "in conclusion", "therefore", "on balance", "i disagree", "i think"]),
+                MP("A reasoned conclusion", ["overall", "in conclusion", "on balance", "i disagree", "i think", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
             ], "For a very small or simple program the student has a point, because writing a few lines straight away can be quick, and experimenting is a good way to learn. However, for anything bigger they are wrong. Decomposition breaks a big problem into smaller parts so it becomes manageable, and abstraction keeps you focused instead of wasting time on unimportant detail. Pattern recognition lets you spot where one solution can be reused, for example as a function. Planning also catches mistakes in the logic, which are far cheaper to fix in a plan than after hundreds of lines of code, and a plan can be shared so that other people understand it and give feedback. Overall, I disagree: a few minutes of planning usually saves much more time than it costs.",
                command="Discuss",
                frame=["For a small program the student has a point, because", "However, decomposition", "Planning also catches", "Overall, I think"]),
