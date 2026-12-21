@@ -701,9 +701,9 @@ Data needing extra protection: racial or ethnic origin, political opinions, reli
 | **Integrity and confidentiality** | Kept secure against loss, damage and unauthorised access |
 | **Accountability** | You can demonstrate compliance, not merely claim it |
 
-### The six lawful bases
+### The seven lawful bases
 
-Consent, contract, legal obligation, vital interests, public task, and legitimate interests. **Consent** must be freely given, specific, informed and as easy to withdraw as to give; a pre-ticked box is not consent. Most analytics on existing customer data relies on **legitimate interests**, which requires a documented balancing test weighing the organisation's interest against the individual's rights.
+Consent, contract, legal obligation, vital interests, public task, legitimate interests, and **recognised legitimate interests**. The seventh was added by the Data (Use and Access) Act 2025 for a short list of purposes set out in the law, such as safeguarding vulnerable people, preventing crime and responding to emergencies, where no balancing test is needed. **Consent** must be freely given, specific, informed and as easy to withdraw as to give; a pre-ticked box is not consent. Most analytics on existing customer data relies on **legitimate interests**, which requires a documented balancing test weighing the organisation's interest against the individual's rights.
 
 ### Individual rights
 
@@ -714,7 +714,7 @@ Consent, contract, legal obligation, vital interests, public task, and legitimat
 | **Restriction** | Processing paused while a dispute is resolved |
 | **Portability** | Their data provided in a structured, machine readable format |
 | **Object** | Including an absolute right to object to direct marketing |
-| **Automated decisions** | Not to be subject to a solely automated decision with legal or similarly significant effects, without safeguards |
+| **Automated decisions** | Safeguards whenever a solely automated decision has legal or similarly significant effects: information about it, the chance to make representations, human intervention and a way to challenge it |
 
 ### Accountability in practice
 
@@ -726,10 +726,11 @@ A record of processing activities, a privacy notice, a **Data Protection Impact 
 | Law | What it does | Why an analyst cares |
 | **Computer Misuse Act 1990** | Makes unauthorised access to a computer system an offence, along with unauthorised modification and making or supplying tools for it | Accessing a dataset you were not granted access to is an offence even inside your own employer |
 | **Freedom of Information Act 2000** | Gives a right of access to information held by public authorities | It is where a great deal of open public data comes from, and it is why public bodies must know what they hold |
-| **Copyright, Designs and Patents Act 1988** | Protects original works, and gives database right over a database whose contents required substantial investment | Scraping or republishing somebody else's dataset is an infringement, licence or no licence to view it |
+| **Copyright, Designs and Patents Act 1988** | Protects original works, including a database whose selection or arrangement is original | Copying original text, images or code without permission can infringe copyright, but facts on their own are not protected |
+| **Copyright and Rights in Databases Regulations 1997** | Create the **database right**, separate from copyright, for a database that took substantial investment to obtain, check or present | Extracting or reusing a substantial part of someone else's database without permission can infringe it, so check the licence and the site's terms before scraping |
 | **Equality Act 2010** | Prohibits discrimination and requires reasonable adjustments | A model that disadvantages a protected group can be unlawful discrimination, however it was trained |
 | **Consumer Rights Act 2015** | Governs fairness in consumer contracts and digital content | Constrains what a terms-of-service click can be held to have agreed |
-| **Privacy and Electronic Communications Regulations** | Covers cookies, tracking and electronic marketing | Consent is needed for non-essential cookies and most marketing email |
+| **Privacy and Electronic Communications Regulations** | Covers cookies, tracking and electronic marketing | Consent is needed for most non-essential cookies and most marketing email |
 
 ### Working with a data processor
 
@@ -777,7 +778,7 @@ Re-identification is easier than it looks: a date of birth, a postcode and a gen
         ("Special category data", "Sensitive personal data such as health, biometrics, religion or sexual orientation, needing extra protection."),
         ("Data controller", "The organisation that decides why and how personal data is processed."),
         ("Data processor", "An organisation that processes personal data on a controller's behalf."),
-        ("Lawful basis", "One of six legal grounds that makes processing personal data lawful."),
+        ("Lawful basis", "One of seven legal grounds that makes processing personal data lawful."),
         ("Purpose limitation", "The principle that data collected for one purpose is not reused for an incompatible one."),
         ("Data minimisation", "Collecting only the data that is necessary for the stated purpose."),
         ("Subject access request", "A person's request to see the personal data an organisation holds about them."),
@@ -800,10 +801,10 @@ Marks come from **applying a named law to the scenario and reaching a conclusion
         "Thinking a deleted file is erased, or that deletion covers the backups.",
     ],
     quiz=[
-        Q("Which legislation implements the UK GDPR?",
+        Q("Which UK Act works alongside the UK GDPR, adding UK rules and exemptions?",
           ["The Data Protection Act 2018", "The Computer Misuse Act 1990",
            "The Freedom of Information Act 2000", "The Equality Act 2010"], 0,
-          "The 2018 Act is the UK statute that sits alongside and implements the UK GDPR."),
+          "The UK GDPR sets out the main principles and rights, and the 2018 Act adds UK detail and exemptions. The two are read together."),
         Q("Within how long must a reportable personal data breach be notified to the ICO?",
           ["72 hours", "24 hours", "7 days", "One month"], 0,
           "Without undue delay and within 72 hours where there is a risk to individuals."),
@@ -1718,7 +1719,7 @@ If a model infers that a customer is probably pregnant, has a health condition o
 
 ### Automated decision making and profiling
 
-Under the UK GDPR a person has the right not to be subject to a **solely automated decision** with legal or similarly significant effects, such as a credit refusal, an insurance price or a job rejection, unless a specific condition applies. Where such processing is permitted, the safeguards are meaningful human involvement, an explanation of the logic, and a route to contest the outcome. "The system decided" is not a defence.
+The Data (Use and Access) Act 2025 replaced the old general prohibition in the UK GDPR. A **solely automated decision** with legal or similarly significant effects, such as a credit refusal, an insurance price or a job rejection, is now allowed, but only with **safeguards**: the person must be given information about the decision, be able to make representations about it, be able to obtain human intervention, and be able to challenge it. The rules are stricter when the decision uses **special category data**, such as health information: it then needs the person's explicit consent or must meet narrow conditions, such as being required or authorised by law for reasons of substantial public interest. "The system decided" is not a defence.
 
 ### Consent at scale
 
@@ -1747,7 +1748,7 @@ Measure performance **per group**, not just overall. If recall is 88% for one gr
 - **Explainability**: can the factors behind an individual decision be stated?
 - **Interpretability**: can a person understand how the model works overall?
 - **The black box problem**: the most accurate models are often the least inspectable, which is a genuine trade-off, not a technical gap waiting to be closed
-- **The right to an explanation**: where an automated decision significantly affects someone, they are entitled to meaningful information about the logic involved
+- **Safeguards for automated decisions**: where a significant decision is made solely by automated means, the person must be told about it and be able to make representations, obtain human intervention and challenge it
 
 !key Accuracy is not the only criterion :: A slightly less accurate model whose reasoning can be explained and audited is frequently the better choice, because a decision that cannot be explained cannot be defended, corrected or appealed.
 """),
@@ -1755,7 +1756,7 @@ Measure performance **per group**, not just overall. If recall is 88% for one gr
 ### Who owns data
 
 - **Personal data** is not owned by the organisation holding it; the individual has rights over it regardless
-- **Database right** protects a database that required substantial investment to assemble, which is what makes scraping someone else's dataset an infringement
+- **Database right**, separate from copyright, protects a database that took substantial investment to obtain, check or present, so extracting or reusing a substantial part of it without permission can infringe it. Not all scraping does: facts themselves are not protected, so check the licence, the site's terms and data protection law
 - **Derived data** and models trained on other people's data raise ownership questions the law is still settling
 - **Contracts** usually decide ownership of data generated by a product in use, and customers rarely read that clause
 - **Open data licences** permit reuse on stated conditions, and those conditions are enforceable
@@ -1823,12 +1824,12 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
            "Models always discriminate", "The field is still stored elsewhere",
            "It does remove the bias"], 0,
           "Proxy variables let a model reproduce the pattern without ever seeing the attribute."),
-        Q("Under the UK GDPR, a person has the right not to be subject to:",
-          ["A solely automated decision with significant effects, without safeguards",
-           "Any automated processing at all",
-           "Having their data stored in the cloud",
-           "Being included in a training set"], 0,
-          "Where such processing is allowed, there must be human involvement, an explanation and a route to contest it."),
+        Q("Under the UK GDPR as amended in 2025, what must be in place when a significant decision is made solely by automated means?",
+          ["Safeguards: information, representations, human intervention and a way to challenge it",
+           "Nothing, as long as the model is accurate",
+           "A ban, because such decisions are never allowed",
+           "Only a privacy notice on the website"], 0,
+          "These decisions are allowed with safeguards. Decisions using special category data face stricter conditions, such as explicit consent."),
         Q("A recruitment model trained on past hiring decisions downgrades certain applicants. What is this?",
           ["Historic bias learned from the training data",
            "A programming error", "Sampling bias",
@@ -1890,7 +1891,7 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
             MP("Accuracy and the harm of a wrong inference are addressed", ["accuracy", "wrong", "incorrect", "cannot challenge", "false"]),
             MP("Specific safeguards are proposed", ["DPIA", "human review", "appeal", "explain", "audit", "per group", "minimis"]),
             MP("A judgement weighing the insurer's interest against the harm", ["legitimate", "risk pricing", "however", "on balance", "should not", "only if", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The insurer has a genuine interest here, since pricing risk accurately is what insurance is, and a model that prices more precisely can lower premiums for lower-risk customers. But the proposal has serious problems. The data was not collected for this: posts and purchases were made for social and commercial purposes, and reusing them to price insurance is a different and incompatible purpose, which engages purpose limitation and means the insurer cannot simply help itself to data that happens to be accessible. Transparency compounds it, because customers would have no realistic idea that their shopping history was affecting their premium, and a privacy notice that technically mentions it does not make the processing fair. The inferences themselves are the legal centre of the problem: shopping and social data are highly revealing, and a model will infer pregnancy, mental health, alcohol consumption and religious observance whether or not it is asked to, which means the insurer would be processing special category data and needs a specific condition for doing so. Because the outcome, a price or a refusal, has a significant effect on the individual, the rules on solely automated decision making apply, so there must be meaningful human involvement, an explanation of the logic and a route to contest the result. Discrimination is the ethical core. Removing protected characteristics from the model does not help, because postcode, store, brand and vocabulary are proxies, and under the Equality Act it is the outcome that matters: a model that prices higher for an ethnic group or a disabled customer is unlawful however innocent the feature list looks. Accuracy makes it worse rather than better, because a wrong inference, a gift bought for someone else, a parody account, produces a real financial penalty the customer cannot see, understand or appeal. The safeguards would have to be substantial: a Data Protection Impact Assessment before anything is built; the feature set cut to data the customer knowingly provided for insurance purposes; explicit exclusion of inferred special category data; testing of error and pricing rates per protected group with unequal outcomes treated as a defect; human review and a published appeal route for every adverse decision; and an audit trail allowing any individual price to be reconstructed and explained. On balance, the social media element should not proceed at all, because the purpose mismatch and the unavoidable inference of sensitive characteristics cannot be safeguarded away, while a narrow use of data the customer supplies for the policy itself can be defended provided the safeguards above are real rather than documentary.",
+           "The insurer has a genuine interest here, since pricing risk accurately is what insurance is, and a model that prices more precisely can lower premiums for lower-risk customers. But the proposal has serious problems. The data was not collected for this: posts and purchases were made for social and commercial purposes, and reusing them to price insurance is a different and incompatible purpose, which engages purpose limitation and means the insurer cannot simply help itself to data that happens to be accessible. Transparency compounds it, because customers would have no realistic idea that their shopping history was affecting their premium, and a privacy notice that technically mentions it does not make the processing fair. The inferences themselves are the legal centre of the problem: shopping and social data are highly revealing, and a model will infer pregnancy, mental health, alcohol consumption and religious observance whether or not it is asked to, which means the insurer would be processing special category data and needs a specific condition for doing so. Because the outcome, a price or a refusal, has a significant effect on the individual, the rules on solely automated decision making apply, so the customer must be given information about the decision, be able to make representations, obtain human intervention and contest the result. Discrimination is the ethical core. Removing protected characteristics from the model does not help, because postcode, store, brand and vocabulary are proxies, and under the Equality Act it is the outcome that matters: a model that prices higher for an ethnic group or a disabled customer is unlawful however innocent the feature list looks. Accuracy makes it worse rather than better, because a wrong inference, a gift bought for someone else, a parody account, produces a real financial penalty the customer cannot see, understand or appeal. The safeguards would have to be substantial: a Data Protection Impact Assessment before anything is built; the feature set cut to data the customer knowingly provided for insurance purposes; explicit exclusion of inferred special category data; testing of error and pricing rates per protected group with unequal outcomes treated as a defect; human review and a published appeal route for every adverse decision; and an audit trail allowing any individual price to be reconstructed and explained. On balance, the social media element should not proceed at all, because the purpose mismatch and the unavoidable inference of sensitive characteristics cannot be safeguarded away, while a narrow use of data the customer supplies for the policy itself can be defended provided the safeguards above are real rather than documentary.",
            command="Discuss"),
     ],
 )

@@ -425,11 +425,11 @@ def _pill(x, y, w, colour, label, h=30):
 @diagram("ai-rules-vs-learning")
 def _rules_vs_learning():
     """Rules and data give answers; data and answers give rules."""
-    body = [text(380, 22, "Turn the arrows around and you have machine learning", 12,
+    body = [text(380, 22, "Turn the arrows around and you have supervised learning", 12,
                  650, fill=MUTED)]
     rows = [(58, "Traditional programming", [(VIOLET, "Rules"), (BLUE, "Data")],
              SLATE, "Computer runs\nthe program", (GREEN, "Answers")),
-            (186, "Machine learning", [(BLUE, "Data"), (GREEN, "Answers")],
+            (186, "Supervised machine learning", [(BLUE, "Data"), (GREEN, "Answers")],
              ORANGE, "Computer\nlearns", (VIOLET, "Rules: a model"))]
     for y, title, ins, mid_col, mid_label, out in rows:
         body.append(text(30, y - 10, title, 11.5, 800, anchor="start", fill=INK))
@@ -452,12 +452,12 @@ def _rules_vs_learning():
     body.append(text(640, 302, "data it has never seen", 9.4, 600, anchor="start",
                      fill=MUTED))
     desc = ("Two rows. Traditional programming: rules and data go into a computer "
-            "that runs the program, and answers come out. Machine learning: data and "
+            "that runs the program, and answers come out. Supervised machine learning: data and "
             "answers go into a computer that learns, and rules come out, called a "
             "model. A dashed arrow shows the model then being used with new data to "
             "make predictions.")
     return figure("ai-rvl", 760, 344, "".join(body),
-                  "Traditional programming compared with machine learning", desc,
+                  "Traditional programming compared with supervised machine learning", desc,
                   "In machine learning the rules are the output, not the input.")
 
 

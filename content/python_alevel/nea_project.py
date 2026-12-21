@@ -15,7 +15,17 @@ TOPIC = Topic(
     fact="The project is worth a fifth of the A Level and is the part of the course where every student has the same chance to beat the exam: the marks are for work you can plan, and none of it is lost to nerves. The students who do best usually start it earlier than they think they need to.",
     sections=[
         Section("What the project rewards", r"""
-The programming project is **non exam assessment**: you choose a real problem, solve it by writing a program, and document the whole process. It is worth **20 per cent** of both the OCR (H446) and AQA (7517) A Levels. Check your own board's current specification for the exact mark allocation, but every board marks the same five stages.
+The programming project is **non exam assessment**: you choose a real problem, solve it by writing a program, and document the whole process. It is worth **20 per cent** of both the OCR (H446) and AQA (7517) A Levels, but the boards divide the marks differently, so always work from your own board's current marking grid: [OCR H446](https://www.ocr.org.uk/qualifications/as-and-a-level/computer-science-h046-h446-from-2015/) or [AQA 7517](https://www.aqa.org.uk/subjects/computer-science/a-level/computer-science-7517).
+
+OCR marks the project out of 70 in **four assessed sections**:
+
+| OCR H446 section | Marks | What it includes |
+| **Analysis** | 10 | The problem, stakeholders, research, requirements and success criteria |
+| **Design** | 15 | Decomposition, algorithms, usability, data structures, validation and the test plan |
+| **Development** | 25 | Iterative development, 15, and testing to inform development, 10 |
+| **Evaluation** | 20 | Testing to inform evaluation, 5, and evaluation of the solution, 15 |
+
+AQA marks its project out of 75, in five sections that include a separate one for testing. Whichever board you take, the work itself passes through these stages:
 
 | Stage | A top mark answer shows | The usual weakness |
 | **Analysis** | A clear problem, **real stakeholders** who were consulted, research into existing solutions, and success criteria that can be **measured** | A description of the program instead of the problem |

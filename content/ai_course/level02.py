@@ -65,7 +65,10 @@ This is the most important idea in the whole course.
 
 In **traditional programming**, a person writes the rules. The computer applies the rules to data and produces answers.
 
-In **machine learning**, a person supplies data **and the answers**, and the computer works out the rules. The rules it learns are called a **model**. The model is then used to produce answers for new data it has never seen.
+In **machine learning**, the computer works out the rules from data. The rules it learns are called a **model**, and the model is then used on new data it has never seen.
+
+- **In supervised learning, examples come with target answers.** A person supplies data **and the answers**, such as photos labelled "cat" or "not cat", and the computer learns rules that link the two. The diagram shows this kind.
+- In **unsupervised learning** there are no answers. The computer groups unlabelled items by similarity, such as customers who shop in similar ways, and people then decide what each group means.
 
 ### Why learn the rules?
 
@@ -222,12 +225,12 @@ Google's well-known *Rules of Machine Learning* guide opens with exactly this ad
            "AI is part of deep learning, which is part of machine learning",
            "They are separate fields with nothing in common"], 0,
           "They nest: all deep learning is machine learning, and all machine learning is AI, but not the other way round."),
-        Q("In machine learning, what goes in and what comes out of training?",
+        Q("In supervised machine learning, what goes in and what comes out of training?",
           ["Data and answers go in; rules, called a model, come out",
            "Rules and data go in; answers come out",
            "Only rules go in; data comes out",
            "Answers go in; data comes out"], 0,
-          "Traditional programming turns rules and data into answers. Machine learning turns data and answers into rules."),
+          "Traditional programming turns rules and data into answers. Supervised learning turns data and answers into rules."),
         Q("Which problem is best solved with hand-written rules rather than machine learning?",
           ["Calculating VAT at 20% on a bill",
            "Recognising handwriting", "Translating between languages",
@@ -265,7 +268,7 @@ Google's well-known *Rules of Machine Learning* guide opens with exactly this ad
             MP("The computer applies the rules to data to give answers", ["rules and data", "apply", "answers", "output"]),
             MP("In machine learning the computer is given data and answers / examples", ["data and answers", "examples", "labelled", "labels"]),
             MP("It learns the rules, the model, itself", ["learns the rules", "model", "works out", "learns"])],
-           "In traditional programming a person writes the rules, and the computer applies those rules to data to produce answers. In machine learning the person supplies data together with the correct answers, as labelled examples, and the computer works out the rules for itself. The learned rules are called a model, which is then used to produce answers for new data it has never seen.",
+           "In traditional programming a person writes the rules, and the computer applies those rules to data to produce answers. In machine learning, for example supervised learning, the person supplies data together with the correct answers, as labelled examples, and the computer works out the rules for itself. The learned rules are called a model, which is then used to produce answers for new data it has never seen.",
            command="Explain"),
         EQ("A school wants software that recognises which student is in a photo. Discuss whether it should use hand-written rules or machine learning.", 6,
            [MP("Rules for faces are very hard to write", ["hard to write", "too many rules", "exceptions", "fuzzy", "cannot describe"]),

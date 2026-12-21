@@ -46,7 +46,7 @@ GAMES = [
         ],
         groups=[
             Group("Print poster", ["CMYK", "300 ppi", "PDF or TIFF", "With bleed"]),
-            Group("Website hero image", ["RGB", "72 to 144 ppi", "JPG or WEBP", "A few hundred kilobytes"]),
+            Group("Website hero image", ["RGB", "Sized to its slot", "JPG or WEBP", "A few hundred kilobytes"]),
             Group("Logo for any use", ["SVG master", "PNG exports", "Vector paths", "Scales with no loss"]),
         ],
         bugs=[

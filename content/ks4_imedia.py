@@ -1260,7 +1260,18 @@ A work plan turns a project into something that can be tracked.
 
 ### Gantt charts
 
-Tasks down the left, time across the top, one bar per task. Overlapping bars are tasks running in parallel; bars that start where another ends are dependencies. A Gantt chart answers the two questions a client asks: what are you doing now, and will it be ready on time.
+Tasks down the left, time across the top, one bar per task. Overlapping bars are tasks running at the same time. A bar that starts where another ends shows **timing only**: it is a **dependency** only if the second task relies on the first, and Gantt charts show that with an arrow linking the two bars.
+
+```text
+Task            Day 1   Day 2   Day 3   Day 4
+Filming         [=============]
+Editing                         [=============]   linked to Filming: it needs the footage
+Poster design                   [=============]   no link: it needs nothing from filming
+```
+
+Editing and the poster design both start straight after filming ends, but only editing depends on filming. If filming overran, editing would have to wait, while the poster could still start on time.
+
+A Gantt chart answers the two questions a client asks: what are you doing now, and will it be ready on time.
 
 !key Dependency is the word that earns marks :: You cannot edit footage that has not been shot, and you cannot shoot without a location booked. Saying "editing depends on filming, so filming has to finish first" shows you understand sequencing, which is what the question is testing.
 """),
@@ -1336,7 +1347,7 @@ Answers reach the top band by being **specific to the product described**. Not "
           ["Tasks plotted against time, with their order and overlap",
            "The budget for each task", "The structure of a website",
            "The shots in a video"], 0,
-          "Bars against a timeline show sequence, parallel work and dependencies at a glance."),
+          "Bars against a timeline show sequence and parallel work, and arrows linking bars show dependencies."),
         Q("Which of these is genuine contingency planning?",
           ["Booking a reserve date in case of bad weather",
            "Planning to work faster if you fall behind",
@@ -1422,7 +1433,8 @@ M_LEGAL = Topic(
 **Copyright** protects original work automatically from the moment it is created. It covers photographs, video, music, text, artwork, software and designs. It does not have to be registered or marked.
 
 - In the UK it lasts for the **life of the author plus 70 years** for most creative work
-- The **creator** owns it, unless it was made as part of their employment, in which case the employer does
+- The **creator** usually owns it first, so a photographer owns their own photographs. Work made by an **employee as part of their job** belongs to the employer, unless they agreed otherwise. A **freelancer** usually keeps the copyright unless the contract transfers it in writing
+- Some uses are allowed without permission under **copyright exceptions**, such as fair dealing for criticism, review or quotation, reporting current events (this exception does not cover photographs), parody, and illustration for teaching. The use must be fair, and the source is usually credited
 - **Infringement** is using it without permission: copying, publishing, adapting or performing it
 
 ### The other intellectual property rights
@@ -1445,6 +1457,8 @@ M_LEGAL = Topic(
 | **Creative Commons CC0 / public domain** | No restrictions |
 | **Editorial use only** | News and comment only. Never advertising |
 
+A licence gives **permission**, not ownership. The copyright owner keeps the rights, and the **licence terms** set what you may do, where, for how long and for what purpose. Using an asset outside its terms, such as putting an image licensed for a website onto a printed poster, is infringement.
+
 !warn Two traps that catch real projects :: "Royalty free" does not mean free of charge; it means no repeat fee. And a site carrying advertising is commercial use, so a `BY-NC` asset cannot be used on it.
 """),
         Section("People, data and privacy", """
@@ -1452,13 +1466,15 @@ M_LEGAL = Topic(
 
 - A **model release** is written consent from an identifiable person to use their image
 - A **property release** is permission from an owner to film their building or land
-- **Children** require consent from a parent or guardian, and the bar is higher
+- **Children** usually need consent from a parent or guardian as well, and the bar is higher
 - **Location permission** is needed for most filming other than casual use of a public street
 - **Music** needs a licence from the rights holder, which for commercial music usually means two: the recording and the composition
 
+!warn A release is not the same as data protection :: A model release is a signed agreement recording what a person allowed their image to be used for. Data protection law applies separately whenever a person can be identified: the organisation still needs a lawful basis, must keep the images secure and must tell people how they will be used. If consent is the lawful basis, people can withdraw it later.
+
 ### Data protection
 
-The **Data Protection Act 2018**, which implements the UK GDPR, governs personal data. For a media product collecting names, emails or analytics, the examinable principles are:
+The **UK GDPR** and the **Data Protection Act 2018** work together to govern personal data: the UK GDPR sets out the main principles and rights, and the Act adds UK rules and exemptions. For a media product collecting names, emails or analytics, the examinable principles are:
 
 - Collect only what you need, for a stated purpose
 - Keep it accurate, secure and no longer than necessary
@@ -1499,7 +1515,7 @@ A rating is not applied at the end; it is designed for from the start. A film ai
         ("Royalty free", "A licence paid for once, allowing repeated use within its terms. Not free of charge."),
         ("Creative Commons", "A set of standard licences allowing reuse on stated conditions such as credit."),
         ("Model release", "Written consent from an identifiable person to use their image."),
-        ("Data Protection Act 2018", "The UK law governing how personal data is collected, stored and used."),
+        ("Data Protection Act 2018", "The UK law that works alongside the UK GDPR to govern how personal data is collected, stored and used."),
         ("BBFC", "The body that classifies film and video for age suitability in the UK."),
         ("PEGI", "The European age rating system for video games."),
         ("ASA", "The body that regulates advertising in the UK."),
@@ -1567,16 +1583,16 @@ Full marks come from **applying** a named right to the scenario rather than reci
            [MP("The image is protected by copyright automatically", ["copyright", "protected", "owned", "creator owns"]),
             MP("Permission or a licence is required", ["permission", "licence", "license", "pay", "rights"]),
             MP("The consequence of using it without permission", ["infringement", "sued", "legal action", "takedown", "fine", "damages", "withdrawn"])],
-           "Any photograph is protected by copyright from the moment it is taken, and the copyright belongs to the photographer whether or not the image carries a symbol, a watermark or a credit. Appearing in search results is not permission; it only means the image is published somewhere. Using it commercially without a licence is infringement, and the rights holder can demand payment, force the product to be withdrawn or pursue damages, which for a printed product means the whole run is wasted.",
+           "Any photograph is protected by copyright from the moment it is taken, and the copyright usually belongs to the photographer, or to their employer if it was taken as part of their job, whether or not the image carries a symbol, a watermark or a credit. Appearing in search results is not permission; it only means the image is published somewhere. Using it commercially without a licence is infringement, and the rights holder can demand payment, force the product to be withdrawn or pursue damages, which for a printed product means the whole run is wasted.",
            command="Explain"),
         EQ("A college is producing a promotional video that will feature students, including some under 16, and background music from a chart recording.\n\nIdentify the permissions the college needs and explain why each is required.", 6,
            [MP("Consent from identifiable students is required", ["consent", "release", "permission", "model release"]),
-            MP("Why it is required", ["identifiable", "image", "right to", "privacy", "object"]),
+            MP("Why it is required", ["identifiable", "image", "right to", "privacy", "object", "personal data", "lawful basis"]),
             MP("Parental or guardian consent is required for under 16s", ["parent", "guardian", "under 16", "child"]),
-            MP("Why the bar is higher for children", ["cannot consent", "safeguarding", "legally", "protection"]),
+            MP("Why the bar is higher for children, such as safeguarding or a child not fully understanding publication", ["cannot consent", "safeguarding", "legally", "protection", "understand"]),
             MP("A music licence from the rights holder is required", ["licence", "rights holder", "permission", "PRS", "label", "copyright"]),
             MP("Why, or what the alternative is", ["copyright", "two rights", "recording and composition", "expensive", "royalty free alternative", "production music"])],
-           "The college needs written consent from every student who is identifiable in the video, because an individual's image is personal data and they have a right to object to its use; consent also has to cover where the video will be shown, since agreeing to appear in an open day screening is not the same as agreeing to appear in a social media advert. For students under 16 that consent must come from a parent or guardian, because a child cannot give informed consent to publication and the college has a safeguarding duty as well as a legal one. The chart recording needs a licence from the rights holders, and in practice that means two permissions, one for the sound recording owned by the label and one for the underlying composition owned by the writer and publisher. Those licences are expensive and often refused for promotional use, so the realistic solution is production music or a Creative Commons track whose licence permits commercial use.",
+           "The college needs written consent, usually a signed release, from every student who is identifiable in the video, because an identifiable image is personal data, so the college needs a lawful basis to use it and must respect the student's privacy; the consent also has to cover where the video will be shown, since agreeing to appear in an open day screening is not the same as agreeing to appear in a social media advert. For students under 16 the college should get consent from a parent or guardian, because a younger child may not fully understand what publication means and the college has a safeguarding duty as well as a legal one. The chart recording needs a licence from the rights holders, and in practice that means two permissions, one for the sound recording owned by the label and one for the underlying composition owned by the writer and publisher. Those licences are expensive and often refused for promotional use, so the realistic solution is production music or a Creative Commons track whose licence permits commercial use.",
            command="Explain"),
         EQ("A small business is building a website that will sell products, collect customer email addresses for a newsletter, and use photographs of customers using the products.\n\nDiscuss the legal responsibilities the business has, and the consequences of failing to meet them.", 8,
            [MP("Copyright and licensing of assets is addressed", ["copyright", "licence", "images", "fonts", "music", "permission"]),
@@ -1587,7 +1603,7 @@ Full marks come from **applying** a named right to the scenario rather than reci
             MP("Advertising or consumer law is addressed", ["ASA", "misleading", "consumer protection", "claims", "accurate"]),
             MP("Consequences are specific", ["fine", "ICO", "enforcement", "sued", "damages", "takedown", "reputation", "withdraw"]),
             MP("A judgement about which duty carries the greatest risk and why", ["most serious", "greatest risk", "biggest", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The business has duties in four separate areas, and all of them apply to this one website. Every asset on the site, the photographs, the fonts, any music and any icons, must either be the business's own work or be covered by a licence that permits commercial use, since the site sells products and is therefore unambiguously commercial; a non commercial Creative Commons licence is not usable here. The customer photographs need written consent from each identifiable person, specifying that the images will be used for marketing on a commercial website, because consent for one use does not transfer to another. Collecting email addresses brings the Data Protection Act 2018 and the UK GDPR into play: the business must say in a privacy notice what it collects and why, collect only what the newsletter actually needs, store it securely, provide a working unsubscribe link, honour requests to see or delete the data, and report a serious breach to the ICO within 72 hours. Because it provides a service to the public, the Equality Act 2010 requires reasonable adjustments, which in practice means the site must be usable with a screen reader and a keyboard and must meet contrast requirements. Finally the product claims and prices must not mislead, which is enforced by the ASA and by consumer protection law. The consequences differ sharply in scale. An unlicensed image typically produces a demand for a licence fee and a takedown, which is embarrassing but survivable. An inaccessible site risks a complaint and the loss of customers who cannot use it. A data protection failure is the most serious of the four, because the ICO can impose penalties calculated against turnover, the obligation to notify makes concealment itself an offence, and the business would be publishing its own breach to the customers it depends on. The practical conclusion is that the data the site collects, rather than the content it displays, is where the greatest risk sits, so the privacy notice and the security of the mailing list deserve attention before launch rather than after.",
+           "The business has duties in four separate areas, and all of them apply to this one website. Every asset on the site, the photographs, the fonts, any music and any icons, must either be the business's own work or be covered by a licence that permits commercial use, since the site sells products and is therefore unambiguously commercial; a non commercial Creative Commons licence is not usable here. The customer photographs need written consent from each identifiable person, specifying that the images will be used for marketing on a commercial website, because consent for one use does not transfer to another. Collecting email addresses brings the Data Protection Act 2018 and the UK GDPR into play: the business must say in a privacy notice what it collects and why, collect only what the newsletter actually needs, store it securely, provide a working unsubscribe link, honour requests to see or delete the data, and report a serious breach to the ICO within 72 hours. Because it provides a service to the public, the Equality Act 2010 requires reasonable adjustments, which in practice means the site must be usable with a screen reader and a keyboard and have enough colour contrast. Finally the product claims and prices must not mislead, which is enforced by the ASA and by consumer protection law. The consequences differ sharply in scale. An unlicensed image typically produces a demand for a licence fee and a takedown, which is embarrassing but survivable. An inaccessible site risks a complaint and the loss of customers who cannot use it. A data protection failure is the most serious of the four, because the ICO can impose penalties calculated against turnover, failing to report a serious breach can itself be fined, and the business would be publishing its own breach to the customers it depends on. The practical conclusion is that the data the site collects, rather than the content it displays, is where the greatest risk sits, so the privacy notice and the security of the mailing list deserve attention before launch rather than after.",
            command="Discuss"),
     ],
 )
@@ -1658,7 +1674,7 @@ A **container** such as MP4 or MOV holds streams encoded with a **codec** such a
 ### Properties that get examined
 
 | Property | What it means | Why it matters |
-| **Resolution** | Pixels per inch, or total pixel dimensions | 72 ppi is fine on screen; print needs about 300 |
+| **Resolution** | Total pixel dimensions, or pixels per inch at a printed size | On screen the pixel dimensions matter; print needs about 300 ppi at final size |
 | **Dimensions** | Width and height in pixels or millimetres | Decides whether an image can fill its space |
 | **Colour depth** | Bits per pixel | 24 bit gives 16.7 million colours; 8 bit gives 256 |
 | **Colour mode** | RGB or CMYK | Screens are RGB; printing presses are CMYK |
@@ -1681,10 +1697,12 @@ A file is fit for purpose when its format and properties match where it is going
 
 | Destination | Needs |
 | Print poster | CMYK, 300 ppi, PDF or TIFF, with bleed |
-| Website hero image | RGB, around 72 to 144 ppi, JPG or WEBP, compressed to a few hundred kilobytes |
+| Website hero image | RGB, pixel dimensions to suit the display size, such as 2400 pixels wide for a slot 1200 CSS pixels wide on high density screens, JPG or WEBP, compressed to a few hundred kilobytes |
 | Logo for any use | SVG master, with PNG exports at the sizes needed |
 | Social video | MP4 H.264, correct aspect ratio for the platform, captions burned in or supplied |
 | Podcast | MP3 at 128 kbps mono or stereo, from a WAV master |
+
+!key Screens use pixels, not ppi :: A browser ignores the ppi value saved in an image. What matters is the pixel width compared with the space on the page. An image shown in a slot 600 CSS pixels wide might be saved 1,200 pixels wide, so it stays sharp on a high density (2×) screen, then compressed so it downloads quickly. You may see 72 ppi quoted for screen images, but that figure only describes how big the image would print. For print, check the ppi at the final printed size.
 
 !warn RGB sent to a printing press :: The colours shift, and bright greens and oranges in particular come back dull. Converting to CMYK at the start means the designer sees the real colour; converting at the end means a surprise.
 """),
@@ -1694,7 +1712,7 @@ A file is fit for purpose when its format and properties match where it is going
         ("Vector", "An image stored as mathematical paths, scalable without loss."),
         ("Lossy compression", "Compression that permanently discards data to reduce file size."),
         ("Lossless compression", "Compression that reduces size with no data lost."),
-        ("Resolution", "The pixel density of an image, measured in pixels per inch."),
+        ("Resolution", "The number of pixels in an image, given as its pixel dimensions, or its pixel density in pixels per inch when printed at a stated size."),
         ("Colour depth", "The number of bits used per pixel, which sets how many colours are possible."),
         ("Codec", "The method used to encode and decode a video or audio stream."),
         ("Container", "A file format such as MP4 that holds encoded audio and video streams."),
@@ -1769,10 +1787,10 @@ Format questions are marked on **justification**. Never give the format alone. "
            [MP("The print version needs CMYK", ["CMYK"]),
             MP("The web version needs RGB", ["RGB"]),
             MP("Print resolution of around 300 ppi is stated", ["300", "high resolution", "ppi", "dpi"]),
-            MP("Web resolution or file size is addressed", ["72", "144", "lower", "screen", "small file", "kilobytes", "loads"]),
+            MP("Web pixel dimensions or file size are addressed", ["72", "144", "lower", "screen", "small file", "kilobytes", "loads", "pixel dimensions", "pixels wide", "display size"]),
             MP("Appropriate print format is named", ["PDF", "TIFF", "press ready", "bleed"]),
             MP("Appropriate web format is named, with a reason for the difference", ["JPG", "WEBP", "PNG", "because", "loads quickly", "bandwidth"])],
-           "The print version must be CMYK, because a printing press lays down cyan, magenta, yellow and black ink and an RGB file has to be converted at some point; converting it at the start means the designer sees the colours that will actually be printed rather than being surprised by dull greens. It needs to be around 300 ppi at final size so that detail and type edges are sharp on paper, and it should be supplied as a press ready PDF with bleed and crop marks so that trimming does not leave white edges. The web version must be RGB, because screens emit red, green and blue light, and a CMYK file either will not display correctly or will be converted by the browser with unpredictable results. It only needs enough pixels for the size it is displayed at, so a far lower resolution is appropriate, and it should be exported as a compressed JPG or WEBP of a few hundred kilobytes. The properties differ because the two destinations have opposite priorities: print is a fixed, one chance process where quality cannot be recovered, while the web is a bandwidth limited medium where a slow page loses the audience before the poster is seen.",
+           "The print version must be CMYK, because a printing press lays down cyan, magenta, yellow and black ink and an RGB file has to be converted at some point; converting it at the start means the designer sees the colours that will actually be printed rather than being surprised by dull greens. It needs to be around 300 ppi at final size so that detail and type edges are sharp on paper, and it should be supplied as a press ready PDF with bleed and crop marks so that trimming does not leave white edges. The web version must be RGB, because screens emit red, green and blue light, and a CMYK file either will not display correctly or will be converted by the browser with unpredictable results. It needs pixel dimensions that match the space it fills on the page, such as 1,200 pixels wide for a slot 600 CSS pixels wide on a high density screen, rather than a particular ppi value, and it should be exported as a compressed JPG or WEBP of a few hundred kilobytes. The properties differ because the two destinations have opposite priorities: print is a fixed, one chance process where quality cannot be recovered, while the web is a bandwidth limited medium where a slow page loses the audience before the poster is seen.",
            command="Explain"),
         EQ("A media company is delivering a campaign as a printed leaflet, a social media video and a podcast episode.\n\nDiscuss the file formats and properties each deliverable requires, and justify your choices.", 8,
            [MP("A suitable print format is named with properties", ["PDF", "TIFF", "CMYK", "300"]),

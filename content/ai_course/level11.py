@@ -14,7 +14,7 @@ L11_1 = Topic(
     fact="GPT-3, released in 2020, was trained on about 300 billion tokens. Four years later, Meta trained its Llama 3 models on more than 15 trillion: fifty times as much text.",
     sections=[
         Section("What makes a model large", """
-A **large language model (LLM)** is a decoder-only transformer, exactly as in Level 10, trained to predict the next token on an enormous amount of text. "Large" describes three things at once: the number of **parameters**, the number of training **tokens**, and the **compute** needed to train it.
+A **large language model (LLM)** is a language model with a very large number of parameters, trained on an enormous amount of text. The most common design for generative LLMs, and the example studied here, is a **decoder-only transformer**, exactly as in Level 10, trained to predict the next token. Other designs exist, such as transformers with both an encoder and a decoder, like T5, and some newer models that are not transformers at all. "Large" describes three things at once: the number of **parameters**, the number of training **tokens**, and the **compute** needed to train it.
 
 | Year | Model | Parameters | Training tokens |
 | 2020 | GPT-3 | 175 billion | 300 billion |
@@ -181,7 +181,7 @@ Nobody told the reward model that correctness matters most, or that rambling is 
 """),
     ],
     keyterms=[
-        ("Large language model (LLM)", "A transformer with billions of parameters trained to predict the next token on vast amounts of text."),
+        ("Large language model (LLM)", "A language model with billions of parameters trained on vast amounts of text. Most generative LLMs are transformers that use only a decoder and predict the next token."),
         ("Pretraining", "The first and largest stage of training: next-token prediction on trillions of tokens."),
         ("Base model", "A pretrained model that continues text but has not been tuned to follow instructions."),
         ("Self-supervised learning", "Learning from labels that come from the data itself, such as the next token of a text."),

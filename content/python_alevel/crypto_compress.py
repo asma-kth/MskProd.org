@@ -137,7 +137,7 @@ print("space saved:", 100 * (8 - 3) / 8, "%")
 The rebuilt values are close but not equal, and the original can **never** be recovered. JPEG and MP3 are far more clever, discarding the detail the eye and ear are worst at noticing, but the idea is the same.
 """),
         Section("Huffman coding", r"""
-Ordinary text uses 8 bits for every character, including the rare ones. **Huffman coding** gives **short codes to common symbols and long codes to rare ones**, so the total is smaller. Because the codes have different lengths, they must be chosen so that no code is the **start** of another one (the **prefix property**). Otherwise `01` could be one letter or the first half of `011`, and the decoder could not tell.
+For the comparison here, assume each character takes **one byte**, 8 bits, as plain English letters do in ASCII and UTF-8. Text encodings vary: in UTF-8 other characters take two to four bytes, and UTF-16 uses at least two. A fixed length code like this spends the same number of bits on every character, including the rare ones. **Huffman coding** gives **short codes to common symbols and long codes to rare ones**, so the total is smaller. Because the codes have different lengths, they must be chosen so that no code is the **start** of another one (the **prefix property**). Otherwise `01` could be one letter or the first half of `011`, and the decoder could not tell.
 
 ### Building the code
 
@@ -191,11 +191,11 @@ for symbol in sorted(codes, key=lambda s: (len(codes[s]), s)):
 
 bits = "".join(codes[ch] for ch in text)
 print(bits)
-print(len(bits), "bits, against", 8 * len(text), "with 8 bit characters")
+print(len(bits), "bits, against", 8 * len(text), "at one byte per character")
 print("decoded correctly:", decode(bits, tree) == text)
 ```
 
-`A` appears five times in eleven letters, so it gets a single bit. The rare `C` and `D` get three. The whole message takes 23 bits instead of 88.
+`A` appears five times in eleven letters, so it gets a single bit. The rare `C` and `D` get three. The whole message takes 23 bits instead of 88 at one byte per character.
 
 The decoder needs the tree (or the counts to rebuild it), so that must be sent with the data. For a short message it can cost more than it saves. Huffman coding pays off on large files, and is one half of DEFLATE.
 

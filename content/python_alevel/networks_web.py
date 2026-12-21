@@ -54,12 +54,14 @@ print("the program receives:", frame)
 
 ### Packet switching
 
-A large message is not sent as one block. It is cut into **packets**, each with a header holding the source and destination **IP addresses**, a **sequence number** and a **checksum**. Each packet is passed on by **routers**, which look only at the destination and choose the next hop. Different packets of the same message may take different routes, and arrive in a different order.
+A large message is not sent as one block. It is cut into **packets**. Each packet's **IP header** holds the source and destination **IP addresses**, and the packet is passed on by **routers**, which look only at the destination and choose the next hop. IP supplies the addressing; it does not number the data. When **TCP** is used, its own header inside the packet carries a **sequence number**, which counts bytes of the stream, and a **checksum**. Different packets of the same message may take different routes, and arrive in a different order.
+
+The program below is a **simplified simulation**: it numbers whole pieces 0, 1, 2 and so on, whereas real TCP numbers the bytes it sends.
 
 ```python
 import random
 
-message = "Packets can arrive out of order, so every one carries a sequence number."
+message = "Packets can arrive out of order, so TCP numbers the data it sends."
 size = 14
 packets = [{"seq": n, "data": message[i:i + size]} for n, i in enumerate(range(0, len(message), size))]
 
@@ -71,7 +73,7 @@ rebuilt = "".join(p["data"] for p in sorted(arrived, key=lambda p: p["seq"]))
 print(rebuilt == message)
 ```
 
-The receiver puts the packets back in order using the sequence numbers. Compare it with **circuit switching**, as in an old telephone call, where a fixed path is reserved for the whole conversation, whether or not anyone is talking. Packet switching shares the links far more efficiently, and copes when a link fails.
+The receiving computer's TCP puts the data back in order using the sequence numbers. Compare it with **circuit switching**, as in an old telephone call, where a fixed path is reserved for the whole conversation, whether or not anyone is talking. Packet switching shares the links far more efficiently, and copes when a link fails.
 
 ### The domain name system
 
@@ -161,8 +163,8 @@ There are only about 4.3 billion IPv4 addresses, which have run out. **IPv6** us
         Section("Reliable delivery over an unreliable network", r"""
 The internet makes no promises. A router with a full queue simply drops packets, and wires and radio links corrupt bits. Yet when you download a file it arrives intact. The transport layer protocol **TCP** builds a reliable service on top of the unreliable one by:
 
-- numbering every packet with a **sequence number**, so they can be put in order
-- adding a **checksum**, so damaged packets can be detected and discarded
+- giving the data it sends **sequence numbers**, which count bytes, so it can be put back in order
+- adding a **checksum** to each piece it sends, called a **segment**, so damaged ones can be detected and discarded
 - having the receiver send an **acknowledgement** (ACK) for each packet it gets
 - having the sender **resend** any packet that is not acknowledged before a **timeout**
 
@@ -478,7 +480,7 @@ It is the same routing table you wrote above, using decorators to build it. You 
     grade="""
 Networking answers need the vocabulary used precisely, and a sense of what each layer or protocol is for.
 
-+ For packet switching, name the header contents: addresses, sequence number, checksum, and say that routes can differ
++ For packet switching, say what the headers hold: IP addresses in the IP header, and a sequence number and checksum in the TCP header, and say that routes can differ
 + For reliability, give all four: sequence numbers, acknowledgements, timeouts and retransmission
 + Show subnet working: write the mask and the address in binary, AND them, then count the host bits
 + For HTTP, state the method and the status code family, not just 'it sends a request'
@@ -495,7 +497,7 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
         Q("What is encapsulation in the TCP/IP model?",
           ["Each layer adds its own header to the data as it goes down the stack", "Compressing data before sending it", "Encrypting data so it cannot be read", "Joining two networks together"], 0,
           "The data is wrapped in a header by the transport, internet and link layers in turn, and the receiver unwraps them."),
-        Q("Why does each packet have a sequence number?",
+        Q("Why does TCP give the data it sends sequence numbers?",
           ["Packets can arrive out of order, so the receiver can put them back", "To show how important the packet is", "To encrypt the packet", "To tell routers which network to use"], 0,
           "Different packets may take different routes and arrive in a different order."),
         Q("What does a router use to decide where to send a packet?",
@@ -526,10 +528,10 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
     exam=[
         EQ("Describe how a large file is sent across the internet using packet switching.", 4, [
             MP("The file is split into packets", ["split", "divided", "broken", "packets"]),
-            MP("Each packet has a header with the source and destination addresses and a sequence number", ["header", "address", "sequence number", "destination"]),
+            MP("Each packet has a header with the source and destination addresses, and TCP adds a sequence number", ["header", "address", "sequence number", "destination"]),
             MP("Routers pass each packet on separately, so packets can take different routes", ["router", "different routes", "different paths", "separately", "independently"]),
             MP("At the destination the packets are put back in order using the sequence numbers, and missing ones are requested again", ["reassembled", "put back", "order", "sequence number", "resend", "requested again", "rebuilt"]),
-        ], "The file is split into small packets. Each packet has a header containing the source and destination IP addresses and a sequence number. Routers pass each packet on separately, choosing the next step towards the destination, so the packets of the same file can take different routes and arrive in a different order. At the destination the packets are put back in the correct order using their sequence numbers, and any that are missing or damaged are requested again.",
+        ], "The file is split into small packets. Each packet has an IP header containing the source and destination IP addresses, and TCP adds a sequence number so that the data can be put back in order. Routers pass each packet on separately, choosing the next step towards the destination, so the packets of the same file can take different routes and arrive in a different order. At the destination the packets are put back in the correct order using their sequence numbers, and any that are missing or damaged are requested again.",
            command="Describe"),
         EQ("A computer has the IP address 192.168.5.130 and the subnet mask 255.255.255.192. Calculate the network address, and the number of usable host addresses on this subnet. Show your working.", 4, [
             MP("Writes the last byte in binary: 130 = 10000010 and 192 = 11000000", ["10000010", "11000000"]),
@@ -539,11 +541,11 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
         ], "In binary the last byte of the address is 130 = 10000010 and of the mask is 192 = 11000000. ANDing them gives 10000000, which is 128, so the network address is 192.168.5.128. The mask has 26 ones, which leaves 6 bits for the host part. That gives 2^6 = 64 addresses, and since the first (the network address) and the last (the broadcast address) cannot be used by devices there are 62 usable host addresses.",
            command="Calculate"),
         EQ("Explain how the Transmission Control Protocol (TCP) makes sure that data is delivered reliably.", 4, [
-            MP("Each packet is given a sequence number so the receiver can put them in order and spot missing ones", ["sequence number", "order", "numbered"]),
+            MP("The data is given sequence numbers so the receiver can put it in order and spot missing parts", ["sequence number", "order", "numbered"]),
             MP("The receiver sends an acknowledgement for the packets that arrive", ["acknowledgement", "acknowledgment", "acknowledges", "acknowledge", "ack", "confirmation"]),
             MP("If the sender does not receive an acknowledgement before a timeout, it resends the packet", ["timeout", "resend", "retransmit", "sent again"]),
             MP("A checksum is used to detect damaged packets, which are discarded and so resent", ["checksum", "damaged", "corrupt", "error check"]),
-        ], "TCP gives each packet a sequence number, so that the receiver can put them in the right order and tell if any are missing. The receiver sends an acknowledgement for the packets that arrive. If the sender does not receive an acknowledgement before a timeout, it assumes the packet was lost and sends it again. A checksum is used to detect packets that were damaged on the way, which are discarded and so are sent again.",
+        ], "TCP gives the data in each segment a sequence number, so that the receiver can put it in the right order and tell if any is missing. The receiver sends an acknowledgement for the packets that arrive. If the sender does not receive an acknowledgement before a timeout, it assumes the packet was lost and sends it again. A checksum is used to detect packets that were damaged on the way, which are discarded and so are sent again.",
            command="Explain"),
         EQ("Explain the difference between client-side processing and server-side processing, giving an example of each.", 4, [
             MP("Client-side processing is carried out on the user's device, usually by the browser", ["client", "browser", "user's device", "user's computer"]),

@@ -1907,7 +1907,7 @@ Subtraction becomes addition of the negative, which is why hardware needs only a
 
 ### Floating point
 
-A number is stored as a **mantissa** and an **exponent**, both in two's complement.
+**The OCR model.** For H446, a number is stored as a **mantissa** and an **exponent**, both in two's complement, with the binary point straight after the first bit of the mantissa. Use this convention in OCR questions. Real hardware usually follows the IEEE 754 standard instead, which stores a separate sign bit and a biased exponent.
 
     value = mantissa x 2^exponent
 
@@ -1915,7 +1915,7 @@ A number is stored as a **mantissa** and an **exponent**, both in two's compleme
 
 Example with a 6 bit mantissa and a 4 bit exponent:
 
-    0.1101 0 0011   ->   mantissa 0.1101, exponent 3   ->   110.1  =  6.5
+    0.11010  0011   ->   mantissa 0.11010, exponent 3   ->   0110.10  =  6.5
 
 **The trade off.** For a fixed total number of bits, more mantissa bits give greater **precision** and more exponent bits give greater **range**. You cannot increase both.
 
@@ -3205,7 +3205,7 @@ The project is worth 70 marks and around 20 per cent of the A Level. It is marke
         Section("Development, testing and evaluation", """
 ### Development, 25 marks
 
-The largest section, and it rewards **evidence of an iterative process**, not merely a finished program.
+OCR splits this into **iterative development**, 15 marks, and **testing to inform development**, 10 marks. It is the largest section, and it rewards **evidence of an iterative process**, not merely a finished program.
 
 Work in **cycles**, and for each one:
 
@@ -3222,17 +3222,17 @@ Code quality is assessed too: meaningful identifiers, sensible modular structure
 
 !warn Evidence must be captured as you go :: Screenshots taken during development, dated review notes, and version history. Reconstructing this at the end is obvious to a moderator and takes far longer than doing it properly.
 
-### Testing, 10 marks
+### Testing, marked in two places
 
-**Testing during development** shows each component working as it was built, and is evidenced within the development cycles.
+**Testing to inform development**, part of the 25 development marks, shows each component working as it was built, and is evidenced within the development cycles.
 
-**Post development testing** tests the complete system against the test plan written during design, with evidence for every test, and follow up evidence showing that any failure was corrected.
-
-**Usability testing** involves real stakeholders using the system while you observe, recording what they struggled with and what you changed as a result.
+**Testing to inform evaluation**, part of the 20 evaluation marks, covers **post development testing**: the complete system is tested against the test plan written during design, with evidence for every test, and follow up evidence showing that any failure was corrected. It also covers **usability testing**, where real stakeholders use the system while you observe, recording what they struggled with and what you changed as a result.
 
 Cover normal, boundary and erroneous data for every input, and test the requirements, not just the code you happen to have written.
 
-### Evaluation, 10 marks
+### Evaluation, 20 marks
+
+OCR splits this into **testing to inform evaluation**, 5 marks, described above, and **evaluation of the solution**, 15 marks.
 
 **Against success criteria.** Take each criterion in turn, present the evidence, and state honestly whether it was fully met, partly met or not met.
 
@@ -3296,8 +3296,8 @@ An honest evaluation identifying real weaknesses scores far more highly than one
            "Asking a friend if it looks good"], 0,
           "Watching a genuine user reveals problems the developer cannot see, because they already know the system."),
         Q("Which section of the project carries the most marks?",
-          ["Development", "Analysis", "Testing", "Evaluation"], 0,
-          "Development is worth 25 of the 70 marks, more than any other section."),
+          ["Development", "Analysis", "Design", "Evaluation"], 0,
+          "Development is worth 25 of the 70 marks, more than any other section. Evaluation comes next, with 20."),
         Q("What makes an evaluation score highly?",
           ["Honest assessment against each success criterion, including what was not met",
            "Stating that every criterion was fully met",
