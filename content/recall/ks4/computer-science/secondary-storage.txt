@@ -1,0 +1,303 @@
+@ Why secondary storage is needed
+
+1 f def
+Q What is secondary storage?
+A **Non volatile** storage that keeps programs and data **permanently**, even when the computer is **switched off**.
+P non volatile / nonvolatile / permanently / permanent / long term / switched off / turned off / power off / keeps data / keep data / retains / not lost / doesn't lose / does not lose / stays / when the power is off
+E Files, programs and the operating system all live on secondary storage when not in use.
+X Secondary storage is not RAM. RAM is primary storage and is volatile.
+T c storage that keeps data when the power is off
+T i the memory the CPU uses directly
+
+2 c explain
+Q Give three reasons why a computer needs secondary storage.
+A **Persistence**: files must survive being switched off. **Capacity**: it gives far more space for the money than RAM. **Portability and backup**: data can be moved or kept as a safe copy.
+P non volatile / permanent / permanently / switched off / turned off / power off / keep / keeps / save / saved / persist / persistence / ram is volatile / long term
+P capacity / space / more storage / cheaper / cost / store more / large / lots of data / more data / cheap
+P portable / portability / backup / backups / back up / move / transfer / carry / share / copy
+E RAM is volatile and expensive per gigabyte, so it cannot do these jobs.
+X Speed is not a reason: secondary storage is much slower than RAM.
+T c to keep files when the power is off, to store lots of data cheaply, and to back up files
+T p to keep files when the power is off
+
+3 f term
+Q Name the three types of secondary storage.
+A **Magnetic**, **solid state** and **optical**.
+P magnetic
+P solid state / flash / ssd
+P optical
+E Each type stores binary in a completely different physical way.
+X RAM and ROM are not types of secondary storage.
+T c magnetic, optical and solid state
+T p magnetic and optical
+
+@ Magnetic storage
+
+4 f term
+Q Name a magnetic storage device.
+A A **hard disk drive** (HDD). **Magnetic tape** is another.
+P hard disk / hard drive / hdd / magnetic tape / tape / floppy
+E Magnetic devices store data by magnetising tiny regions of a surface.
+X An SSD is not magnetic. It uses flash memory.
+T c HDD
+T i SSD
+
+5 c explain
+Q Describe how a hard disk drive stores data.
+A Spinning **platters** are coated in magnetic material, and a **read write head** **magnetises tiny regions** to represent 1s and 0s.
+P magnetise / magnetised / magnetises / magnetic / magnetising / polarity / magnetic regions / magnetic field / magnet / magnetism
+P platter / platters / disk / disc / spinning / spins / head / read write head / arm
+E The head moves on an arm across the spinning surface to reach the right place.
+X A hard disk does not use a laser. Optical discs do.
+T c Spinning platters with a head that magnetises regions to store 1s and 0s.
+T p It uses magnetism.
+
+6 c adv
+Q Give two advantages of a magnetic hard disk drive.
+A **High capacity** at a **low cost per gigabyte**, and it lasts a long time if undisturbed.
+P high capacity / large capacity / capacity / lots of storage / stores a lot / store a lot / cheap / cheaper / low cost / cost per gigabyte / inexpensive / long lasting / lasts a long time / many writes / big storage
+P high capacity / large capacity / capacity / lots of storage / stores a lot / store a lot / cheap / cheaper / low cost / cost per gigabyte / inexpensive / long lasting / lasts a long time / many writes / big storage
+E HDDs remain the cheapest way to store large amounts of data on a computer.
+X Speed is not an advantage of an HDD compared with an SSD.
+T c large capacity and cheap
+T p cheap
+
+7 c adv
+Q Give two disadvantages of a magnetic hard disk drive.
+A It is **slower** than solid state, and its **moving parts** can be **damaged** if it is dropped. It is also noisy and produces heat.
+P slower / slow / moving parts / damaged / dropped / knocked / fragile / noise / noisy / heat / hot / power / heavy / bulky / large / breaks / break
+P slower / slow / moving parts / damaged / dropped / knocked / fragile / noise / noisy / heat / hot / power / heavy / bulky / large / breaks / break
+E Moving parts explain most of the disadvantages.
+X Cost is not a disadvantage of an HDD. It is cheap per gigabyte.
+T c It is slow and it can break if you drop it.
+T p It is slow.
+
+8 c explain
+Q Why is an HDD slower than an SSD?
+A An HDD has **moving parts**: the platters must **spin** and the **head must move** to the right place before data can be read.
+P moving parts / spin / spinning / move / moves / head / arm / mechanical / physically / platters
+E An SSD has no moving parts, so it reaches any data almost instantly.
+X It is not because the HDD holds more data.
+T c It has to physically move parts to find the data.
+T i It holds more data.
+
+9 s term
+Q Why is it slow to reach data at the end of a magnetic tape?
+A Access is **serial**: the tape must be **wound through everything before** the data.
+P serial / sequential / sequentially / wind / wound / winding / in order / everything before / from the start / beginning / one after another / through the whole tape / fast forward
+W random access / direct access
+E This is fine for archives, which are rarely read.
+X A tape cannot jump straight to the data the way a disk can.
+T c It has to wind through all the tape before it.
+T i It uses random access.
+
+10 c scen
+Q Why is magnetic tape still used for large archive backups?
+A It is **extremely cheap per terabyte** and holds huge amounts. Archives are rarely read, so slow serial access does not matter.
+P cheap / cheaper / cheapest / low cost / cost / inexpensive / huge capacity / large capacity / high capacity / lots of data / costs less
+E Large organisations still use tape libraries for long term backups.
+X Tape is not used because it is fast. It is slow, but cheap.
+T c It is very cheap for the amount it holds.
+T i It is fast.
+
+@ Solid state storage
+
+11 f def
+Q How does a solid state drive store data?
+A In **flash memory**, using **transistors** that hold an **electrical charge**, with **no moving parts**.
+P flash / transistors / transistor / charge / electrical charge / electrons / gates / floating gate / chips / no moving parts / electronically / microchips
+E The same technology is used in USB flash drives and memory cards.
+X An SSD does not use magnetism or a laser.
+T c It uses flash memory with transistors.
+T i It uses a laser.
+
+12 c adv
+Q An SSD has no moving parts. Give one benefit this brings.
+A It is **more durable**: it survives being **dropped or knocked**. It is also **silent** and faster.
+P durable / durability / dropped / knocked / robust / shock / less damage / not damaged / won't break / not break / doesn't break / less likely to break / silent / quiet / noise / faster / quicker / less power / less heat / reliable / tough
+E This makes SSDs ideal for laptops that are carried around.
+X No moving parts does not mean unlimited writes. Flash cells still wear out eventually.
+T c It is more durable if you drop it.
+T i It is cheaper.
+
+13 c adv
+Q Give two advantages of an SSD compared with an HDD.
+A It is much **faster**, and more **durable**. It is also silent and uses less power.
+P faster / quicker / fast / speed / durable / durability / robust / dropped / knocked / silent / quiet / less heat / less power / battery / lighter / smaller / no moving parts / reliable / quick
+P faster / quicker / fast / speed / durable / durability / robust / dropped / knocked / silent / quiet / less heat / less power / battery / lighter / smaller / no moving parts / reliable / quick
+E Speed and durability are the two biggest reasons laptops now use SSDs.
+X Higher capacity for the money is an HDD advantage, not an SSD one.
+T c faster and more durable
+T p faster
+
+14 c scen
+Q Why might a business still buy hard disk drives instead of SSDs for its file server?
+A HDDs are **cheaper per gigabyte**, so they give **more capacity for the money**.
+P cheaper / cheap / cost / costs less / less expensive / lower cost / price / per gigabyte / more capacity / larger capacity / higher capacity / more storage / store more
+E A file server needs lots of space more than it needs the fastest speed.
+X The server does not need to survive being dropped, so durability matters less.
+T c They are cheaper so they can afford more storage.
+T i They are faster.
+
+15 c term
+Q What is a write cycle, and why does it matter for an SSD?
+A One operation **writing data** to a flash memory cell. Flash supports a **large but finite** number, so cells eventually **wear out**.
+P writing data / writes data / write data / writing to / writes to / saving data / storing data
+P finite / limited / wear out / wears out / worn / limit / fail / eventually / stop working / degrade / not unlimited
+E Modern SSDs outlast typical use, but the limit still exists.
+X An SSD does not wear out from being read, only from being written to.
+T c Writing data to a cell; there is a limited number before it wears out.
+T p Writing data to a cell.
+
+16 f term
+Q Name two devices that use flash memory.
+A For example a **USB flash drive** and a **memory card**. SSDs, smartphones and cameras also use it.
+P ssd / solid state / usb / memory stick / flash drive / pen drive / memory card / sd card / smartphone / phone / camera / tablet / usb stick
+P ssd / solid state / usb / memory stick / flash drive / pen drive / memory card / sd card / smartphone / phone / camera / tablet / usb stick
+E Flash is used wherever storage must be small, light and robust.
+X A DVD does not use flash memory. It is optical.
+T c USB stick and SD card
+T p USB stick
+
+@ Optical storage
+
+17 f def
+Q How does optical storage store data?
+A As **pits and lands** on a reflective layer, read by a **laser**.
+P pits / lands / pit / land / bumps
+P laser / light / reflect / reflects / reflective / reflection
+E The laser light reflects differently from pits and lands, which gives the 1s and 0s.
+X Optical discs do not use magnetism.
+T c pits and lands read by a laser
+T p a laser
+
+18 f term
+Q Roughly how much data does a CD hold?
+A About **700 MB**.
+P 700 / 650 / 700 megabytes
+E A DVD holds about 4.7 GB and a single layer Blu ray holds about 25 GB.
+X A CD does not hold gigabytes. 700 MB is under one gigabyte.
+T c 700MB
+T i 4.7 GB
+
+19 c compare
+Q Put these in order of capacity, smallest first: Blu ray, CD, DVD.
+A **CD** (700 MB), then **DVD** (4.7 GB), then **Blu ray** (25 GB).
+P seq: cd & dvd & blu / bluray / blu ray / br
+E Each format uses a laser with a shorter wavelength to pack data more tightly.
+X A DVD holds far more than a CD, not less.
+T c CD, DVD, Blu-ray
+T i DVD, CD, Blu-ray
+
+20 c adv
+Q Give two advantages of optical discs.
+A They are **very cheap** per disc and **portable**, and read only discs **cannot be altered**.
+P cheap / cheaper / low cost / inexpensive / portable / portability / light / lightweight / small / easy to carry / easy to post / read only / cannot be changed / can't be changed / cannot be altered / can't be altered / distribute
+P cheap / cheaper / low cost / inexpensive / portable / portability / light / lightweight / small / easy to carry / easy to post / read only / cannot be changed / can't be changed / cannot be altered / can't be altered / distribute
+E These make discs good for distributing software and films.
+X Optical discs are not fast. Speed is a disadvantage.
+T c They are cheap and portable.
+T p They are cheap.
+
+21 c adv
+Q Give two disadvantages of optical discs.
+A They have a **low capacity** by modern standards, are **slow**, and are **easily scratched**.
+P low capacity / small capacity / capacity / slow / slower / scratched / scratch / scratches / damaged / fragile / need a drive / disc drive / drive / small storage / don't hold much / doesn't hold much
+P low capacity / small capacity / capacity / slow / slower / scratched / scratch / scratches / damaged / fragile / need a drive / disc drive / drive / small storage / don't hold much / doesn't hold much
+E Many laptops no longer have a disc drive at all.
+X Cost is not a disadvantage: discs are very cheap.
+T c They scratch easily and they are slow.
+T p They scratch easily.
+
+22 c scen
+Q Why is optical storage still a sensible choice for sending software to many customers?
+A Discs are **very cheap** to produce in bulk and **light** to post, and **read only** discs cannot be **altered**.
+P cheap / cheaper / low cost / inexpensive / costs little / cost
+P portable / light / post / carry / easy to send / read only / cannot be changed / can't be changed / cannot be altered / can't be altered / cannot be modified / can't be modified / small
+E A copy that cannot be modified is useful when supplying software.
+X Optical is not obsolete in exam questions about distribution.
+T c They are cheap to make and light to post.
+T p They are cheap.
+
+@ Choosing a device
+
+23 f term
+Q Name the six characteristics used to choose a storage device.
+A **Capacity**, **speed**, **portability**, **durability**, **reliability** and **cost**.
+P capacity / size
+P speed / fast
+P portability / portable
+P durability / durable
+P reliability / reliable
+P cost / price / cheap
+E Exam questions often ask for three of them, each with a justification.
+X Colour and brand are not characteristics that matter.
+T c capacity, speed, portability, durability, reliability, cost
+T p capacity, speed and cost
+
+24 f def
+Q What does durability mean for a storage device?
+A How well it **survives physical damage**, such as being **dropped**, knocked or getting wet.
+P damage / damaged / dropped / drop / knocked / knocks / shock / survive / survives / withstand / break / breaking / physical / robust / tough / wet
+E SSDs are the most durable, because they have no moving parts.
+X Durability is not how long data lasts on the device. That is closer to reliability.
+T c how well it copes with being dropped
+T i how fast it is
+
+25 f def
+Q What does portability mean for a storage device?
+A How easily it can be **carried** and **moved between computers**.
+P carried / carry / moved / move / transport / take with you / small / light / lightweight / pocket
+E USB flash drives and optical discs are highly portable.
+X Portability is not about capacity.
+T c how easy it is to carry around
+T i how much it holds
+
+26 c scen
+Q A photographer uses a laptop outdoors on location. Which type of storage should the laptop have? Justify with one characteristic.
+A An **SSD**, because it has **no moving parts**, so it is **more durable** when the laptop is carried and knocked.
+P ssd / solid state / flash
+P durable / durability / no moving parts / dropped / knocked / robust / shock / damage / damaged / faster / speed / quick / quicker / light / lighter
+E A good justification names the characteristic and links it to the situation.
+X "SSD because it is better" earns nothing without a reason.
+T c An SSD because it is more durable if dropped.
+T p SSD
+
+27 c scen
+Q A hospital must keep 500 TB of old scans for many years, and they are rarely looked at. Which storage medium suits this best, and why?
+A **Magnetic tape**, because it is **extremely cheap per terabyte** for huge capacities. Slow serial access does not matter for data rarely used.
+P tape / magnetic tape
+P cheap / cheaper / cheapest / low cost / cost / capacity / large / huge / lots of data / costs less
+E Tape is the classic choice for long term archives.
+X An SSD would be fast but far too expensive for 500 TB of rarely used data.
+T c Magnetic tape because it's cheap for that much data.
+T p magnetic tape
+
+28 c scen
+Q A teacher wants to carry lesson files between home and school. Suggest a suitable storage device and give a reason.
+A A **USB flash drive**, because it is **small and portable** and robust.
+P usb / flash drive / memory stick / pen drive / flash / ssd / external ssd / portable ssd / sd card / usb stick / external hard drive
+P portable / small / light / carry / pocket / durable / robust / no moving parts / plug in / easy to move
+E Most computers have a USB port, so the files can be opened anywhere.
+X A Blu ray disc could work, but needs a drive most computers lack.
+T c A USB stick because it is small and easy to carry.
+T p a USB stick
+
+29 s explain
+Q Give one reason why a games console might use an SSD instead of an HDD.
+A An SSD's **faster read speeds** mean games **load more quickly**. It is also quieter and produces less heat.
+P faster / quicker / speed / quickly / fast / load / loading / loads / quiet / quieter / silent / less heat / durable / no moving parts
+E Loading times are a big part of how fast a console feels.
+X Capacity is not the reason. HDDs give more capacity for the money.
+T c Games load faster.
+T i It holds more.
+
+30 s exam self exam=4
+Q A film student edits large video files on a laptop and travels between locations. Recommend a type of secondary storage and justify it using three characteristics.
+A A **solid state drive**. **Speed**: fast reading and writing suits large video files. **Durability**: no moving parts, so it survives travel. **Portability**: small and light. The trade off is **cost**: it is more expensive per gigabyte than an HDD.
+P Recommends solid state storage (an SSD)
+P Speed: fast read and write for large video files
+P Durability or portability: no moving parts, so it survives travel
+P A third characteristic, such as capacity or cost, with a reason
+E Name each characteristic and link it to the student's situation.
+X Listing characteristics without linking them to the situation earns few marks.

@@ -143,11 +143,15 @@
       if ((prev && ARITH[prev.c] && prev.seg === t.seg) || (next && ARITH[next.c] && next.seg === t.seg)) return;
       cands.push(i);
     });
+    /* Two values offered side by side: in one sentence, not split by a colon
+       ("16: 0 to 9"), with only "or", "and" and the like between them, or a
+       comma ("11, 12"). */
     for (var k = 1; k < cands.length; k++) {
-      var a = cands[k - 1], b = cands[k], between = true;
+      var a = cands[k - 1], b = cands[k], between = true, word = false;
+      if (A[a].sen !== A[b].sen || A[a].co !== A[b].co) continue;
       if (a > 0 && RANGE[A[a - 1].c]) continue;
-      for (var j = a + 1; j < b; j++) if (!HEDGE[A[j].c]) { between = false; break; }
-      if (between && !(info.acc[A[a].c] && info.acc[A[b].c])) return true;
+      for (var j = a + 1; j < b; j++) { if (!HEDGE[A[j].c]) { between = false; break; } word = true; }
+      if (between && (word || A[a].seg !== A[b].seg) && !(info.acc[A[a].c] && info.acc[A[b].c])) return true;
     }
     return false;
   }
@@ -172,7 +176,8 @@
     var h = M.hits(text, q.p, { prompt: q.qt });
     var k = h.filter(Boolean).length, need = q.nd || q.p.length;
     if (!k) return { v: "i", h: h, why: "missing" };
-    if (q.w && M.hits(text, [q.w], { prompt: q.qt, subjects: M.subjects(q.p) })[0]) {
+    /* A wrong statement counts even when it borrows the question's words. */
+    if (q.w && M.hits(text, [q.w], { subjects: M.subjects(q.p) })[0]) {
       return { v: "i", h: h, why: "wrong" };
     }
     if (hedged(q, text)) return { v: "i", h: h, why: "hedged" };

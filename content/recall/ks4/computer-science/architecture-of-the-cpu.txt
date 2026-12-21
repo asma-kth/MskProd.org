@@ -1,0 +1,310 @@
+@ What the CPU does
+
+1 f def
+Q What is the job of the CPU?
+A The CPU **processes data and instructions**. It does this by repeatedly **fetching, decoding and executing** instructions held in memory.
+P processes data / processes instructions / executes instructions / carries out instructions / runs instructions / runs programs / runs the program / fetch decode execute / follows instructions / obeys instructions
+E Everything a computer appears to do comes from the CPU carrying out a long list of very simple instructions very quickly.
+X The CPU does not store files. Storing is the job of memory and secondary storage.
+T c It carries out the instructions of a program.
+T c It fetches, decodes and executes instructions.
+T i It stores all the data and files.
+
+2 f term
+Q What does CPU stand for?
+A **Central Processing Unit**.
+P central processing unit
+E It is the component inside a computer that carries out the instructions of every program.
+X It is not the "computer processing unit". The first word is central.
+T i computer processing unit
+
+3 c explain
+Q The CPU can only do very simple things, such as adding or comparing two numbers. How can a computer still do complex tasks?
+A It carries out **millions or billions of simple instructions every second**, in the right order, so complex behaviour is built from many simple steps.
+P millions / billions / very fast / very quickly / fast / quickly / quick / speed / rapidly / huge number / so many / many instructions / thousands
+P right order / correct order / sequence / in order / combined / combining / together / one after another / step by step / steps
+E A complex program is just a very long list of simple instructions. Speed and order do the rest.
+X The CPU is not clever. It cannot understand a task as a whole; it only follows one simple instruction at a time.
+T c It does billions of simple instructions per second in the correct order.
+T p It works really fast.
+
+@ The von Neumann architecture
+
+4 f def
+Q What is the stored program concept?
+A Program **instructions and data are stored together in the same memory**, and the instructions are fetched from memory one at a time to be executed.
+P all: instructions / instruction / program / programs / code & data & same memory / together / one memory / main memory / ram / both
+E It is the defining feature of the von Neumann architecture, which almost every computer follows.
+X It is not about saving programs on a hard drive. It means instructions and data share main memory.
+T c Data and instructions are both kept in main memory.
+T i Programs are saved on the hard drive.
+
+5 c explain
+Q Why was the stored program concept such an important step?
+A Before it, a machine had to be **physically rewired** to do a new job. Now you just **load a different program** into memory, so one machine can do **many different tasks**.
+P no rewiring / without rewiring / not rewired / not need rewiring / no need to rewire / without changing the hardware / not change the hardware / no hardware changes ; all: before / previously / used to / earlier / older / old & rewire / rewired / rewiring ; physically rewired
+P load a different program / load a new program / different program / different programs / new program / change the program / many tasks / different tasks / different jobs / any task / many jobs / general purpose
+E This is why one laptop can be a word processor one minute and a games console the next.
+X It did not make computers faster. It made them flexible.
+T c You can run different programs without rewiring the machine.
+T p Computers can run many different programs.
+
+6 c misc
+Q A student says: "In the von Neumann architecture, instructions and data are kept in separate memories." Correct the statement.
+A Instructions and data are kept in the **same memory**. Keeping them separate would be a different design.
+P same memory / one memory / shared memory / share memory / same place / together / same main memory
+W separate memories / separate memory / different memories / different memory
+E One memory holds both, and the CPU fetches instructions from it one at a time.
+X Separate memories for instructions and data describe a different design, not von Neumann.
+T c They are stored in the same memory.
+T i They are in separate memory.
+
+@ The ALU and the control unit
+
+7 f term
+Q What does ALU stand for?
+A **Arithmetic Logic Unit**.
+P arithmetic logic unit / arithmetic and logic unit
+E It carries out every calculation and every comparison the CPU makes.
+X It is not the "algorithm logic unit".
+T i algorithm logic unit
+
+8 f def
+Q What does the ALU do?
+A It carries out **arithmetic** calculations, such as addition and subtraction, and **logic** operations, such as comparisons and AND, OR and NOT.
+P arithmetic / calculations / calculation / adding / addition / subtraction / maths / sums
+P logic / logical / comparisons / comparing / compares / boolean / decisions
+E Every calculation in every program you have run happened in an ALU.
+X The ALU does not decode instructions. That is the control unit's job.
+T c It does calculations and comparisons.
+T p It does the maths.
+T i It decodes instructions.
+
+9 c compare
+Q Give one example of an arithmetic operation and one example of a logic operation the ALU carries out.
+A Arithmetic: **addition** (or subtraction, or a shift). Logic: a **comparison** such as "is A greater than B", or a Boolean operation such as **AND**.
+P addition / adding / add / subtraction / subtracting / subtract / multiplication / multiply / division / divide / shift / plus / minus
+P comparison / comparing / compare / greater than / less than / equal / equals / boolean / logical / and gate / or gate / not gate / and operation / or operation / not operation / and operator / or operator
+E Arithmetic works out new values. Logic tests values and combines true and false.
+X A comparison is a logic operation even though it involves numbers.
+T c Adding two numbers, and comparing if one is bigger than another.
+
+10 f def
+Q What does the control unit do?
+A It **decodes instructions** and sends **control signals** to the other components to coordinate them, controlling the flow of data.
+P decodes / decode / decoding / works out what the instruction means / interprets
+P control signals / signals / coordinates / coordinate / manages / directs / controls the flow / tells the other components / tells the other parts / controls the other / synchronises
+E The control unit is the manager of the CPU. It keeps every part working in step with the clock.
+X The control unit does not do the calculations. The ALU does.
+T c It decodes the instructions and sends signals to control the other parts.
+T p It decodes instructions.
+T i It does calculations.
+
+11 c misc
+Q A student says: "The control unit does all the calculations in the CPU." What is wrong with this?
+A The **ALU** does the calculations. The control unit **decodes instructions** and **coordinates** the other components with control signals.
+P alu / arithmetic logic unit
+P decodes / decode / decoding / control signals / coordinates / manages / directs / controls the flow / coordinating
+E Each part has one job: the ALU calculates, the control unit manages.
+X Both are inside the CPU, but they are different components.
+T c The ALU does calculations, the CU decodes instructions.
+T p The ALU does the calculations.
+
+@ Cache
+
+12 f def
+Q What is cache?
+A A small amount of **very fast memory** inside or very close to the CPU that holds **frequently or recently used** data and instructions.
+P fast memory / quick memory / very fast / faster than ram / quickly
+P frequently / recently / often / regularly / commonly used / needed next / likely to be needed / used a lot / repeatedly used / needed soon
+E Cache stops the CPU waiting for slower RAM.
+X Cache is not secondary storage, and it is not the same as RAM.
+T c Small fast memory that holds data the CPU uses often.
+T p Fast memory near the CPU.
+
+13 c explain
+Q Explain why a larger cache usually improves CPU performance.
+A More data and instructions can be held **close to the CPU**, so there are **fewer slow trips to RAM** and the CPU spends **less time waiting**.
+P more data / more instructions / more can be stored / hold more / stores more / more space
+P fewer trips to ram / less often to ram / fewer accesses to ram / not go to ram / less waiting / less time waiting / fewer cache misses / more cache hits / ram is slower / ram is slow / slower ram / waits less / does not wait
+E RAM is slow compared with the CPU. Cache is the buffer that keeps the CPU fed.
+X More cache does not make the clock tick faster. It cuts waiting time.
+T c It can store more data so the CPU does not have to wait for slower RAM as often.
+T p It stores more data.
+
+14 f term
+Q What is a cache hit?
+A When the CPU **finds the data or instruction it needs in cache**, so it does not have to fetch it from RAM.
+P found in cache / finds it in cache / in cache / in the cache / is in cache
+W not in cache / not found / cache miss
+E A high hit rate means the CPU rarely waits for RAM.
+X A cache hit is good news. It is a cache miss that slows the CPU down.
+T c The data is found in the cache.
+T i The data is not in the cache.
+
+15 c term
+Q What happens on a cache miss?
+A The data or instruction is **not in cache**, so the CPU must **fetch it from RAM**, which is much **slower**.
+P not in cache / not found / not in the cache / isn't in cache / missing from cache / not there
+P from ram / from main memory / from memory / to ram / ram / slower / slow / takes longer / wait / waits
+E Misses are the reason cache helps: the fewer misses, the less waiting.
+X A miss does not crash the program. It only costs time.
+T c It's not in cache so it has to get it from RAM, which is slower.
+T p It isn't in the cache.
+
+16 s compare
+Q Compare L1, L2 and L3 cache.
+A **L1** is the **smallest and fastest**, on the core itself. **L2** is larger and slower. **L3** is the **largest and slowest** of the three, often **shared** between cores, but still far faster than RAM.
+P pair: l1 ~ smallest / fastest / quickest
+P pair: l3 ~ largest / biggest / slowest / shared
+E Bigger caches take longer to search, so the fastest level has to be the smallest.
+X L3 is the slowest cache, but it is still much faster than RAM.
+T c L1 is the fastest and smallest, L3 is the biggest and slowest.
+T p L1 is the fastest.
+
+@ Registers
+
+17 f def
+Q What is a register?
+A A **tiny, extremely fast storage location inside the CPU** that holds a **single value**, such as an address, an instruction or a result.
+P inside the cpu / in the cpu / part of the cpu / within the cpu / on the cpu
+P fast / fastest / quick / quickest / tiny / small / single value / one value / one piece of data
+E Registers are the fastest storage in the whole computer, faster even than cache.
+X Registers do not hold whole programs. Each holds one value for a split second.
+T c A very small fast memory location in the CPU.
+T p Something in the CPU.
+
+18 f term
+Q What does the program counter hold?
+A The **memory address** of the **next instruction** to be fetched.
+P all: address & next instruction / next instruction to be fetched
+W pair: program counter / pc ~ result / data / instruction being executed / current instruction
+E After each fetch the program counter is incremented so it points at the next instruction.
+X It does not count programs, and it does not hold the instruction itself, only its address.
+T c the address of the next instruction
+T i the next instruction itself
+T i the result of a calculation
+
+19 f term
+Q What does the MAR hold?
+A The **address** in memory that is about to be **read from or written to**.
+P address / location / addresses
+W seq: data / instruction / value & at / from / in / stored & address / location
+E MAR stands for Memory Address Register. Think of it as the postcode.
+X The MAR holds an address, never the data itself. That is the MDR.
+T c the address of the memory location being accessed
+T i the data fetched from memory
+T i the data stored at an address
+T c the address of the data
+
+20 f term
+Q What does the MDR hold?
+A The **data or instruction** that has just been **fetched from memory**, or is about to be written to memory.
+P data / instruction / instructions / value / contents
+W seq: address / location & of & data / instruction / value
+E MDR stands for Memory Data Register. If the MAR is the postcode, the MDR is the parcel.
+X The MDR holds data, not an address.
+T c the data that has been fetched from memory
+T i the address of the data
+
+21 f term
+Q Which register holds the result of a calculation carried out by the ALU?
+A The **accumulator** (ACC).
+P accumulator / acc
+E Intermediate results stay in the accumulator so the next operation can use them straight away.
+X The result does not go straight into the program counter. That only holds the next address.
+T c ACC
+T i the program counter
+
+22 s misc
+Q A student has swapped the MAR and the MDR in their notes. What does each register really hold?
+A The **MAR holds the address** of the memory location being used, and the **MDR holds the data** (or instruction) read from or written to it.
+P pair: mar / memory address register ~ address / location
+P pair: mdr / memory data register ~ data / instruction / value
+E The A in MAR stands for address and the D in MDR stands for data, which is a quick way to remember them.
+X This is the most commonly confused pair at GCSE.
+T c The MAR holds the address and the MDR holds the data.
+T p They are the wrong way round, the MAR has the address.
+
+@ Buses
+
+23 f def
+Q What is a bus?
+A A set of **parallel wires** that carries signals, such as addresses, data and control signals, **between components**.
+P wires / wire / connections / pathway / lines / channel
+P between components / between parts / between the cpu and memory / connects components / connects the cpu / carries signals / carries data / transfers data / transmits data / moves data
+E The three buses are the address bus, the data bus and the control bus.
+X A bus is not a storage location. It only carries signals.
+T c Parallel wires that carry data between components.
+T p Wires.
+
+24 c compare
+Q Compare the address bus and the data bus.
+A The **address bus** carries **memory addresses** from the CPU to memory and is **one way** (unidirectional). The **data bus** carries **data and instructions** and is **two way** (bidirectional).
+P pair: address bus ~ one way / unidirectional / one direction / addresses / address
+P pair: data bus ~ two way / two ways / bidirectional / both ways / both directions / data / instructions
+E Addresses only ever go out from the CPU, but data must travel to and from memory.
+X The data bus is the bidirectional one, not the address bus.
+T c The address bus is one way and carries addresses, the data bus goes both ways and carries data.
+T p The data bus is bidirectional.
+
+25 c term
+Q Which bus is bidirectional, and why does it need to be?
+A The **data bus**, because data must travel **both to and from** memory: the CPU **reads** data from memory and **writes** data to it.
+P data bus
+P both ways / both directions / to and from / two way / read and write / reads and writes / read from and write to / back and forth / in and out
+W pair: address bus ~ bidirectional / both ways / two way
+E The control bus also carries signals in both directions, but the data bus is the usual answer.
+X The address bus is one way: only the CPU sends addresses.
+T c The data bus, because data is read from and written to memory.
+T p data bus
+
+@ The fetch decode execute cycle
+
+26 c trace
+Q In the fetch stage, what happens straight after the address in the program counter is copied into the MAR?
+A The **program counter is incremented** so that it points at the next instruction.
+P incremented / increment / increase / increased / increases / add 1 / adds 1 / plus 1 / goes up / go up / up by one / add one / adds one / plus one / next instruction
+E Incrementing early means the program counter is ready for the next cycle while this one carries on.
+X The instruction is not executed yet. It still has to be fetched and decoded.
+T c The PC goes up by one.
+T i The instruction is executed.
+
+27 c trace
+Q During the fetch stage, which bus carries the instruction from memory to the MDR?
+A The **data bus**.
+P data bus
+W address bus / control bus
+E The address went out on the address bus. The instruction comes back on the data bus.
+X The address bus only carries addresses, never the instruction itself.
+T c the data bus
+T i the address bus
+
+28 c explain
+Q What happens in the decode stage?
+A The **control unit** works out (decodes) what the instruction in the **MDR** means: **what operation** is needed and **what data** it uses.
+P control unit / cu
+P decodes / decode / works out what / interprets / understands / what the instruction means / what to do / what operation
+E Only once the instruction is decoded can the CPU carry it out.
+X Decoding is not done by the ALU. The ALU acts in the execute stage.
+T c The CU works out what the instruction means.
+T p It is decoded.
+
+29 s trace
+Q Put these fetch stage steps in order: the instruction is copied into the MDR; the address is copied from the PC into the MAR; the address is sent along the address bus; the PC is incremented.
+A First the address is copied from the **PC into the MAR**, then the **PC is incremented**, then the address goes along the **address bus** to memory, then the instruction comes back into the **MDR**.
+P seq: mar & incremented / increment / increase / add 1 & address bus & mdr
+E The data bus carries the instruction back into the MDR, ready for the control unit to decode.
+X The MDR comes last, because the instruction cannot arrive until memory has been sent the address.
+T c PC to MAR, then PC is incremented, then address bus, then MDR.
+T i MDR, then MAR, then address bus, then increment.
+
+30 s exam self exam=4
+Q Describe the fetch stage of the fetch decode execute cycle. Use the names of the registers and buses.
+A The address in the **program counter** is copied into the **MAR**. The **program counter is incremented**. The address in the MAR is sent along the **address bus** to memory. The instruction at that address is sent back along the **data bus** into the **MDR**.
+P The address in the program counter is copied into the MAR
+P The program counter is incremented
+P The address is sent along the address bus to main memory
+P The instruction comes back along the data bus into the MDR
+E Name each register and bus, in order. Saying only "it fetches the instruction" earns one mark at most.
+X The control unit does not fetch the instruction. It decodes it in the next stage.

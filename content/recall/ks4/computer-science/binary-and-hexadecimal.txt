@@ -1,0 +1,294 @@
+@ Binary and denary
+
+1 f bin
+Q What is the denary value of the binary number 00101101?
+A 32 + 8 + 4 + 1 = **45**.
+P 45
+E Write the place values 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add those with a 1.
+X Adding the bits themselves (1 + 1 + 1 + 1 = 4) is a common slip.
+T c 45
+T i 44
+
+2 f bin
+Q Convert the binary number 01100100 to denary.
+A 64 + 32 + 4 = **100**.
+P 100
+E Only the columns with a 1 count.
+X Reading 01100100 as the denary number one million one hundred and one hundred is a classic mistake.
+T c 100
+T i 101
+
+3 c bin
+Q Convert the binary number 11110000 to denary.
+A 128 + 64 + 32 + 16 = **240**.
+P 240
+E The four 1s are all in the top four columns.
+X 11110000 is not 15. 15 would be 00001111.
+T c 240
+T i 15
+
+4 f bin
+Q Convert the denary number 37 to 8 bit binary.
+A 37 = 32 + 4 + 1, so **00100101**.
+P 00100101
+E Work down from 128: 128, 64 do not fit; 32 fits leaving 5; 4 fits leaving 1; 1 fits.
+X An 8 bit answer needs all eight bits, including the leading zeros.
+T c 00100101
+T c 0010 0101
+T i 00100110
+
+5 c bin
+Q Convert the denary number 181 to 8 bit binary.
+A 181 = 128 + 32 + 16 + 4 + 1, so **10110101**.
+P 10110101
+E Check by adding back: 128 + 32 + 16 + 4 + 1 = 181.
+X Always check your answer by converting it back to denary.
+T c 10110101
+T i 10110100
+
+6 c bin
+Q Convert the denary number 99 to 8 bit binary.
+A 99 = 64 + 32 + 2 + 1, so **01100011**.
+P 01100011
+E 128 does not fit, so the first bit is 0.
+X Starting at 99 with the 1s column gives the bits in the wrong order.
+T c 01100011
+T i 11000110
+
+7 f term
+Q What is the place value of the leftmost bit in an 8 bit binary number?
+A **128**.
+P 128
+E The place values double from the right: 1, 2, 4, 8, 16, 32, 64, 128.
+X It is not 256. 256 would need a ninth bit.
+T c 128
+T i 256
+
+8 f term
+Q What is the largest denary number that 8 bits can represent?
+A **255** (11111111).
+P 255
+E 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.
+X It is not 256. With zero included, 8 bits give 256 values, from 0 to 255.
+T c 255
+T i 256
+
+9 c term
+Q How many different values can 8 bits represent?
+A **256** different values (from 0 to 255).
+P 256
+E Each extra bit doubles the number of values: 2 to the power 8 is 256.
+X 255 is the largest value, but there are 256 values because 0 counts too.
+T c 256
+T c 256, from 0 to 255
+T i 255
+
+10 c term
+Q What is the most significant bit of a binary number?
+A The **leftmost** bit, which has the **largest place value**.
+P leftmost / left / largest place value / biggest place value / highest place value / largest value / biggest value / far left / first bit
+E In 8 bits the most significant bit is worth 128.
+X The rightmost bit is the least significant bit, worth 1.
+T c the bit on the far left
+T i the rightmost bit
+
+@ Hexadecimal
+
+11 f term
+Q How many different digits does hexadecimal use?
+A **16**: 0 to 9 and then A to F.
+P 16 / sixteen
+E Hexadecimal is base 16, just as denary is base 10.
+X Hex does not stop at 9. The letters A to F stand for 10 to 15.
+T c 16
+T i 10
+
+12 f bin
+Q What is hexadecimal B in denary?
+A **11**.
+P 11 / eleven
+E A is 10, B is 11, C is 12, D is 13, E is 14 and F is 15.
+X B is not 2. Letters in hex continue after 9.
+T c 11
+T i 12
+
+13 c bin
+Q Convert hexadecimal 7E to denary.
+A (7 x 16) + 14 = 112 + 14 = **126**.
+P 126
+E Multiply the first digit by 16, then add the second digit.
+X E is 14, not 5. Count on from A = 10.
+T c 126
+T i 125
+
+14 c bin
+Q Convert hexadecimal A3 to denary.
+A (10 x 16) + 3 = 160 + 3 = **163**.
+P 163
+E A stands for 10, so the first digit is worth 10 x 16.
+X Writing A3 as 13 treats A as 1. A is 10.
+T c 163
+T i 103
+
+15 c bin
+Q Convert the denary number 171 to hexadecimal.
+A 171 ÷ 16 = 10 remainder 11. 10 is A and 11 is B, so **AB**.
+P ab
+E The quotient gives the first digit and the remainder gives the second.
+X 1011 alone is not the answer: each hex digit must be a single symbol.
+T c AB
+T i BA
+
+16 c bin
+Q Convert the denary number 200 to hexadecimal.
+A 200 ÷ 16 = 12 remainder 8. 12 is C, so **C8**.
+P c8
+E Check: (12 x 16) + 8 = 192 + 8 = 200.
+X 128 is not the answer: that is a binary place value, not a hex conversion.
+T c C8
+T i 8C
+
+17 c bin
+Q Convert the binary number 10111100 to hexadecimal.
+A Split into nibbles: 1011 = 11 = **B** and 1100 = 12 = **C**, so **BC**.
+P bc
+E Split into groups of four bits from the right, then convert each group.
+X Converting the whole byte to denary first is slower and riskier.
+T c BC
+T i CB
+
+18 c bin
+Q Convert hexadecimal 9D to 8 bit binary.
+A 9 = 1001 and D = 13 = 1101, so **10011101**.
+P 10011101
+E Each hex digit becomes its own group of four bits.
+X D is 13, which is 1101, not 0100.
+T c 10011101
+T c 1001 1101
+T i 10010100
+
+19 c bin
+Q Convert the binary number 11011010 to hexadecimal.
+A 1101 = 13 = **D** and 1010 = 10 = **A**, so **DA**.
+P da
+E Always split from the right so every group has exactly four bits.
+X 1101 is 13, which is D, not 1 and 3 written side by side.
+T c DA
+T i AD
+
+20 c explain
+Q Give two reasons why programmers use hexadecimal instead of binary.
+A It is **shorter**, so it is **easier to read and remember** and **mistakes are easier to spot**. It also **converts easily** to and from binary.
+P shorter / short / fewer digits / less digits / compact / quarter of the length / takes up less space / smaller
+P easier to read / easier to remember / easy to read / easy to remember / easier to understand / fewer mistakes / less mistakes / errors are easier to spot / easier to spot / easier to write / readable / easier for humans / easier to convert / converts easily / easy to convert
+E One hex digit replaces four binary digits.
+X Hex does not save memory: the computer still stores binary.
+T c It is shorter and it is easier to spot mistakes.
+T p It is shorter.
+
+21 s misc need=1
+Q A student says: "Computers store large numbers in hexadecimal to save space." Correct them.
+A Computers store **everything in binary**. Hexadecimal is only a **shorthand for humans** reading or writing binary values.
+P binary / 1s and 0s / ones and zeros
+P humans / people / programmers / shorthand / easier to read / easier for us / us to read
+E Converting to hex changes nothing inside the computer.
+X Hex never saves memory.
+T c They are stored in binary. Hex is just easier for people to read.
+T c They store everything in binary.
+
+22 c term
+Q Give one place where hexadecimal is used in computing.
+A **Colour codes** in HTML and CSS. Others are MAC addresses, memory addresses and error codes.
+P colour codes / colour / colours / html / css / mac address / mac addresses / memory addresses / memory address / error codes / error code / web colours / assembly / debugging
+E Each use is a place where people need to read binary values.
+X Hex is not used for everyday arithmetic. It is a shorthand for binary.
+T c MAC addresses
+T i in calculators for adding up
+
+23 f term
+Q How many bits does a single hexadecimal digit stand for?
+A **4 bits**, one nibble.
+P 4 / four / nibble / half a byte
+E That is why a byte is exactly two hex digits.
+X One hex digit is not 8 bits. Two hex digits make a byte.
+T c 4
+T i 8
+
+@ Binary addition
+
+24 c calc
+Q Add the binary numbers 00010110 and 00100111.
+A **00111101** (22 + 39 = 61).
+P 00111101
+E Work right to left: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+X Forgetting a carry is the usual mistake. Check by converting to denary.
+T c 00111101
+T i 00110001
+
+25 c calc
+Q Add the binary numbers 01001100 and 00110110.
+A **10000010** (76 + 54 = 130).
+P 10000010
+E Several carries ripple to the left in this sum.
+X The answer still fits in 8 bits, so there is no overflow here.
+T c 10000010
+T i 01111110
+
+26 f calc
+Q In binary, what is 1 + 1?
+A **10**, which is 0 carry 1.
+P 10 / 0 carry 1 / zero carry one
+E Two in denary is 10 in binary.
+X 1 + 1 is not 2 in binary: binary only has the digits 0 and 1.
+T c 0 carry 1
+T c 10
+T i 2
+
+27 c def
+Q What is an overflow error?
+A When the result of a calculation is **too large to fit in the number of bits available**, so the extra bit is lost and the stored answer is wrong.
+P too large / too big / more bits than / needs more bits / doesn't fit / does not fit / won't fit / exceeds / bigger than 255 / greater than 255 / extra bit / ninth bit / carry is lost / not enough bits / too many bits
+E With 8 bits, any result above 255 overflows.
+X Overflow is not a syntax error in a program. It is a result that will not fit.
+T c When the result is too big to fit in the number of bits available.
+T i When the program has a syntax error.
+
+28 s calc
+Q What happens when 11001000 and 01000000 are added using 8 bits?
+A The total, 264, needs **nine bits**, so an **overflow** error occurs: the carry out of the leftmost bit is lost and 00001000 (8) is stored.
+P overflow / nine bits / 9 bits / too big / too large / doesn't fit / does not fit / ninth bit / more than 8 bits / bigger than 255 / greater than 255
+E 200 + 64 = 264, which is more than 255.
+X The stored answer is not 264. Only the lowest 8 bits are kept.
+T c It overflows because the answer needs 9 bits.
+T i 100001000
+
+@ Binary shifts
+
+29 c bin
+Q Shift the binary number 00010110 left by 2 places. Give the result in binary.
+A **01011000** (22 x 4 = 88).
+P 01011000 / 88
+E A left shift of 2 places multiplies by 4.
+X The gaps on the right fill with 0s, not 1s.
+T c 01011000
+T i 00000101
+
+30 c explain
+Q What is the effect of shifting a binary number right by 3 places?
+A It **divides by 8**, and any bits shifted off the end are **lost**, so the result is rounded down.
+P divide by 8 / divides by 8 / divided by 8 / divide by eight / divides by eight / divided by eight / halved three times / halves three times / divides it by 8 / divides the number by 8 / divides the value by 8
+P lost / lose / loses / falls off / fall off / dropped / rounded down / precision / remainder
+E Each right shift halves the value, so three shifts divide by 2 x 2 x 2 = 8.
+X A right shift does not multiply. A left shift does.
+T c It divides by 8 and bits on the right are lost.
+T p It divides it by 8.
+T i It multiplies by 8.
+
+31 s exam self exam=3
+Q Explain what happens when 00001011 is shifted right by 2 places.
+A The result is **00000010**. The value goes from 11 to 2: a right shift of 2 **divides by 4**, but 11 ÷ 4 = 2.75 and the two bits shifted off the end are **lost**, so the result is **rounded down** to 2.
+P Gives the result 00000010
+P States that a right shift by 2 divides by 4
+P Explains that the bits shifted off are lost, so the answer is rounded down (precision is lost)
+E Say both things: the division, and what happens to the bits that fall off.
+X Giving only the new binary pattern earns one mark at most.

@@ -1,0 +1,302 @@
+@ Why primary storage exists
+
+1 f def
+Q What is primary storage?
+A Memory that the **CPU can access directly**, holding the **data and instructions currently in use**.
+P access directly / directly accessed / directly / cpu can access / accessed by the cpu / cpu accesses
+P currently in use / in use / being used / currently used / currently running / running programs / data and instructions / currently needed / needed now
+E RAM, cache and registers are all primary storage.
+X Primary storage is not the same as secondary storage, which keeps files permanently.
+T c memory the CPU can access directly that holds data being used
+T p memory the CPU uses directly
+
+2 c explain
+Q Why does a program have to be copied into RAM before the CPU can run it?
+A The CPU can only fetch instructions from **primary memory**, and secondary storage is **thousands of times slower** than RAM.
+P primary / main memory / directly / only fetch / only access / only read / can't read / cannot read / can't access / cannot access
+P slower / slow / thousands of times / takes longer / faster / quicker / speed
+E Running a program straight from a disk would make a fast processor wait on every instruction.
+X The hard drive is not too small. It is too slow, and the CPU cannot access it directly.
+T c The CPU can only access primary memory directly and the hard drive is too slow.
+T p The hard drive is too slow.
+
+3 f term
+Q Put these in order from fastest to slowest: RAM, secondary storage, registers, cache.
+A **Registers**, then **cache**, then **RAM**, then **secondary storage**.
+P seq: registers / register & cache & ram / main memory & secondary / hard drive / hdd / ssd / storage / disk
+E The closer to the CPU, the faster, the smaller and the more expensive the memory.
+X Cache is fast, but registers are faster still, because they are part of the CPU itself.
+T c registers, cache, RAM, secondary storage
+T i cache, registers, RAM, secondary storage
+
+4 c explain
+Q Why is the fastest memory always the smallest?
+A Faster memory **costs more per byte**, so only a small amount of it is affordable.
+P cost / costs more / expensive / price / more expensive / dearer / costly / cost per byte
+E Speed and cost pull in opposite directions, which creates the memory hierarchy.
+X It is not that fast memory cannot be made bigger. It would be far too expensive.
+T c because it is more expensive
+T i because it is newer
+
+@ RAM
+
+5 f term
+Q What does RAM stand for?
+A **Random Access Memory**.
+P random access memory
+W read access memory / rapid access memory / random available memory
+E Random access means any location can be reached directly, in the same time.
+X It is not "read access memory".
+T i read access memory
+
+6 f def need=2
+Q What does RAM hold while a computer is switched on?
+A The **operating system**, the **applications currently running** and the **data those applications are using**.
+P operating system / os
+P programs / applications / apps / software / running / open
+P data / files / documents / work
+E RAM is the computer's main memory, where everything currently in use is kept.
+X RAM does not hold the boot program. That is in ROM.
+T c the operating system and the programs that are open
+T p programs that are running
+
+7 f explain
+Q Why is RAM described as volatile?
+A RAM **loses its contents** when the **power is switched off**.
+P all: lose / loses / lost / losing / disappear / disappears / erased / wiped / gone / cleared / deleted / forgets / empties / emptied & power / switched off / turned off / switch off / turn off / shut down / shutdown / powered off / power cut / unplugged / switches off / turns off
+W not volatile / non volatile / nonvolatile / keeps / retains / kept / retained / stays / remains / permanent
+E Volatile describes what happens to the contents when power is removed.
+X Volatile does not mean unstable or unreliable.
+T c RAM loses its contents when power is switched off.
+T c It loses all its data when the computer is turned off.
+T i RAM is not volatile.
+T i RAM keeps its contents when the power is off.
+
+8 c misc
+Q A student says that volatile memory is memory that is unstable and unreliable. What does volatile really mean?
+A Volatile memory **loses its contents** when the **power is switched off**. It has nothing to do with reliability.
+P all: lose / loses / lost / losing / disappear / disappears / erased / wiped / gone / cleared / deleted / forgets / empties / emptied & power / switched off / turned off / switch off / turn off / shut down / shutdown / powered off / power cut / unplugged / switches off / turns off
+W keeps / retains / kept / retained / stays / remains / permanent
+E This is why unsaved work disappears in a power cut.
+X RAM is volatile, but it is perfectly reliable while the power is on.
+T c It means it loses its data when the power goes off.
+T i It means it can crash.
+
+9 c explain
+Q Why is unsaved work lost in a power cut?
+A The work is held only in **RAM**, which is **volatile**, so its contents are **lost when the power goes**.
+P ram / main memory / memory / primary
+P volatile / lost / loses / lose / wiped / erased / cleared / gone / disappears
+E Saving copies the work to secondary storage, which is non volatile.
+X The work is not deleted by the program. RAM simply cannot keep it without power.
+T c It's only in RAM which is volatile.
+T p because of RAM
+
+10 c explain
+Q What happens when RAM becomes full and another program is opened?
+A The operating system uses **virtual memory**, moving data out to **secondary storage**, and the computer becomes **slower**.
+P virtual memory / swap / swapped / swapping / page file / swap file / secondary storage / hard drive / hard disk / ssd / disk
+P slower / slow / slows / slows down / lag / lags / takes longer / sluggish
+E The computer does not stop working when RAM fills. It slows down instead.
+X The computer does not crash straight away. Virtual memory keeps it running, slowly.
+T c It uses virtual memory on the hard drive so it gets slower.
+T p It uses virtual memory.
+
+11 c compare
+Q Compare RAM and ROM in terms of volatility.
+A **RAM is volatile**: it loses its contents when the power is off. **ROM is non volatile**: it keeps its contents.
+P pair: ram ~ volatile / loses / lost / lose / wiped / erased
+P pair: rom ~ non volatile / nonvolatile / not volatile / keeps / retains / kept / stays / permanent / doesn't lose / does not lose / not lost
+W pair: ram ~ non volatile / nonvolatile / not volatile / keeps / retains / kept / permanent
+W pair: rom ~ volatile / loses / lost / wiped / erased
+E Volatility explains why a computer needs both: RAM for working, ROM for starting up.
+X ROM is the one that keeps its contents. RAM forgets everything without power.
+T c RAM is volatile but ROM is non volatile.
+T c RAM loses its data when the power is off but ROM keeps it.
+T i RAM is non volatile and ROM is volatile.
+
+12 c explain
+Q Why can't the start up instructions be kept in RAM?
+A RAM is **volatile**, so it is **empty when the computer is switched on**: the instructions would have been lost.
+P volatile / empty / lost / loses / wiped / nothing in it / erased / cleared / gone / no data
+E The CPU needs instructions the instant the power comes on, and RAM has none.
+X It is not that RAM is too small. It is empty at switch on.
+T c RAM is empty when you turn the computer on.
+T i RAM is too slow.
+
+13 c explain
+Q Why can't a computer run using ROM alone?
+A ROM **cannot be written to** in normal use, but running programs constantly need to **write data**. ROM is also small.
+P cannot be written / can't be written / read only / can't write / cannot write / can't change / cannot change / can't store / cannot store / not be written / too small / small / cannot be changed / can't be changed / can't save / cannot save
+E Programs need memory they can change as they run, and that is RAM.
+X ROM is not too slow. It cannot be written to.
+T c You can't write to ROM, and programs need to store data as they run.
+T i ROM is volatile.
+
+@ ROM
+
+14 f term
+Q What does ROM stand for?
+A **Read Only Memory**.
+P read only memory
+W random only memory / rewritable only memory / random access memory
+E Read only means its contents are not changed during normal use.
+X It is not random access memory. That is RAM.
+T i random only memory
+
+15 f def
+Q What does ROM contain?
+A The **boot program** (the bootstrap or BIOS): the **start up instructions**.
+P boot / bootstrap / bios / start up / startup / booting / firmware / instructions to start / starting up / starts the computer / start the computer
+E These instructions must be ready the instant the computer is switched on.
+X ROM does not hold your documents or the programs you open. Those are in RAM while in use.
+T c the BIOS
+T c the instructions to start the computer
+T i the programs you have open
+
+16 c explain
+Q Why is the boot program stored in ROM?
+A ROM is **non volatile**, so the boot program is **still there when the computer is switched on**.
+P non volatile / nonvolatile / not volatile / keeps / kept / retains / stays / still there / permanent / doesn't lose / does not lose / not lost / never lost / doesn't get lost / remains
+W pair: rom ~ volatile / loses / lost / wiped
+E RAM is empty at switch on, so the first instructions must come from ROM.
+X ROM is not chosen because it is faster. It is chosen because it is non volatile.
+T c because ROM doesn't lose its contents when the power is off
+T i because ROM is faster
+
+17 c misc
+Q Most modern computers keep their start up firmware in flash memory. Why is it still described as ROM?
+A Because it is **not written to during normal use**. It is only rewritten during a **firmware update**.
+P not written / normal use / only rewritten / firmware update / update / updates / rarely written / not changed / not normally / read only in normal use / rarely changed / never written / isn't written / is not written
+E Flash memory is non volatile like ROM, but it can be rewritten when needed.
+X It is not called ROM because it is unchangeable. It is called ROM because it is not changed in normal use.
+T c It is not written to when the computer is being used normally.
+T i Because it is volatile.
+
+18 f term
+Q Which kind of memory holds the BIOS?
+A **ROM** (often flash memory).
+P rom / read only memory / flash
+E The BIOS starts the computer, so it must be in non volatile memory.
+X It is not RAM, which is empty at switch on.
+T c ROM
+T i RAM
+
+19 c trace
+Q Put these boot steps in order: the operating system is copied into RAM; the CPU fetches the boot program from ROM; the hardware is checked; the computer is switched on.
+A The computer is **switched on**; the CPU **fetches the boot program from ROM**; the **hardware is checked**; the operating system is **copied into RAM**.
+P seq: switched on / switch on / turned on / turn on / power on / powered on & rom / boot program / boot & checked / check / checks / post / self test / tested & copied into ram / copies / copied / loads / loaded / ram
+E The boot program checks the hardware, then loads the operating system and hands over control.
+X The operating system cannot be loaded first: the boot program in ROM has to load it.
+T c switched on, boot program from ROM, hardware checked, OS copied into RAM
+T i OS copied into RAM, switched on, boot program from ROM, hardware checked
+
+20 c trace
+Q After the hardware checks, the boot program copies the operating system. Where does it copy it from, and where to?
+A From **secondary storage** (the hard drive or SSD) into **RAM**.
+P seq: secondary / hard drive / hard disk / hdd / ssd / disk / storage & ram / main memory / memory ; seq: ram / main memory / memory & from & secondary / hard drive / hard disk / hdd / ssd / disk / storage
+E Control then passes to the operating system, which is now running from RAM.
+X It is not copied into ROM, which cannot be written to in normal use.
+T c from the hard drive into RAM
+T c into RAM from the SSD
+T i from RAM to the hard drive
+
+21 s def
+Q What does the boot program check during the power on self test?
+A That the **hardware** is present and **working properly** before the operating system is loaded.
+P hardware / components / devices / working properly / works properly / working / faults / connected / ram / keyboard
+E If a fault is found, the computer can report it before going any further.
+X The self test does not check your files for viruses.
+T c that the hardware is working
+T i that the files have no viruses
+
+@ Virtual memory
+
+22 f def
+Q What is virtual memory?
+A An area of **secondary storage** used as if it were RAM when **RAM is full**.
+P secondary storage / hard drive / hard disk / ssd / disk / storage
+P ram is full / full / extra ram / more ram / as ram / like ram / as if it were ram / extension of ram / extra memory / runs out / run out / not enough ram
+E The area used is called the swap file or page file.
+X Virtual memory is not extra RAM chips. It is part of secondary storage.
+T c Part of the hard drive used as extra RAM when RAM is full.
+T p space on the hard drive
+
+23 c trace
+Q When RAM is full and another program needs loading, which data does the operating system move out, and where does it put it?
+A Data that has **not been used recently** is moved out of RAM to the **swap file** on secondary storage.
+P not used recently / least recently used / unused / not being used / inactive / idle / not needed / not in use / hasn't been used / has not been used / used least
+P swap file / page file / secondary storage / hard drive / hard disk / disk / virtual memory / ssd / storage
+E If that data is needed again it is swapped back into RAM, which may push something else out.
+X It does not delete the data. It moves it.
+T c Data that hasn't been used recently is moved to the hard drive.
+T p It moves data to the hard drive.
+
+24 c explain
+Q Explain why a computer that relies heavily on virtual memory runs slowly.
+A Secondary storage is **much slower than RAM**, and every swap means **writing data out and reading it back in**.
+P slower than ram / slower / slow / takes longer / not as fast
+P swap / swapping / swapped / moving / moved / transferring / back and forth / writing and reading / read and write / in and out
+E Constant swapping can become disk thrashing.
+X The CPU is not slower. It is waiting for secondary storage.
+T c The hard drive is slower than RAM and data keeps being swapped in and out.
+T p The hard drive is slow.
+
+25 c term
+Q What is disk thrashing?
+A When data is **swapped** between RAM and virtual memory **so often** that the computer spends more time moving data than doing useful work.
+P swapping / swapped / swap / moving data / moved / transferring / moving / swaps
+P constantly / so often / too much / excessive / all the time / continuous / continually / repeatedly / more time / non stop / too often / keeps / frequently
+E The fix is to add more RAM, so swapping is rarely needed.
+X Thrashing does not damage the disk. It wastes time.
+T c When the computer keeps constantly swapping data between RAM and the disk.
+T p swapping data
+
+26 c adv
+Q Give one advantage and one disadvantage of virtual memory.
+A Advantage: the computer can run **more programs than its RAM can hold** without crashing. Disadvantage: it is **much slower** than RAM.
+P more programs / more applications / run more / doesn't crash / does not crash / not crash / keep running / extra memory / more memory / when ram is full / bigger programs / more software / won't crash
+P slower / slow / slows / takes longer / lag / sluggish
+E Virtual memory trades speed for the ability to keep going.
+X Virtual memory never makes a computer faster.
+T c It lets you run more programs but it is slow.
+T p It is slow.
+
+27 f scen
+Q A computer keeps using virtual memory. What is the best fix?
+A **Add more RAM**.
+P more ram / add ram / increase ram / upgrade ram / bigger ram / extra ram / upgrade the ram / more memory / more main memory / ram upgrade / buy ram
+W more cache / bigger hard drive / more storage / faster processor / bigger ssd
+E With enough RAM, virtual memory is rarely needed and swapping stops.
+X A bigger hard drive does not help: the problem is lack of RAM.
+T c Add more RAM.
+T i Get a bigger hard drive.
+
+28 c misc
+Q A student says: "Virtual memory makes a computer faster because it gives it more memory." Correct them.
+A Virtual memory makes a computer **slower**, because secondary storage is **much slower than RAM**. It only lets more programs run.
+P slower / slow / slows / takes longer / sluggish / reduces speed / less fast / slows it down
+E Its advantage is capacity, never speed.
+X More memory is not always faster memory.
+T c It makes it slower because the hard drive is slower than RAM.
+T i It does make it faster.
+
+29 s scen
+Q A student's computer has 4 GB of RAM and becomes very slow with many browser tabs open. Explain why, and suggest a fix.
+A RAM is full, so **virtual memory** is used: data is swapped to slower secondary storage. The fix is to **add more RAM**.
+P virtual memory / swap / swapping / swapped / page file / swap file / thrashing / ram is full / full / runs out / run out
+P more ram / add ram / increase ram / upgrade ram / extra ram / more memory / upgrade the ram / bigger ram
+E Fewer tabs would also help, but more RAM is the lasting fix.
+X A faster internet connection would not fix this. It is a memory problem.
+T c RAM is full so it uses virtual memory. Add more RAM.
+T p Add more RAM.
+
+30 s exam self exam=4
+Q Explain why a computer needs both RAM and ROM.
+A **RAM is volatile**, so it is empty at switch on and cannot hold the start up instructions. **ROM is non volatile**, so it still holds the **boot program**. But ROM **cannot be written to** in normal use, and running programs need memory they can **write data** to, which is RAM.
+P RAM is volatile, so it is empty at switch on
+P ROM is non volatile, so it still holds the boot program
+P ROM cannot be written to in normal use
+P Running programs and their data need memory that can be written to (RAM)
+E The answer hinges on volatility and on being able to write.
+X "RAM is for programs and ROM is for starting up" is true but earns little without the reasons.

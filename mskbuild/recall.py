@@ -71,7 +71,7 @@ MINIMUM = {
 }
 
 HEAD = re.compile(r"^(\d+) ([a-z]) ([a-z]+)((?: [a-z]+(?:=\d+)?)*)\s*$")
-FIELD = re.compile(r"^([QAPWEXR]) (.*)$")
+FIELD = re.compile(r"^([QAPWEXRT]) (.*)$")
 INCLUDE = re.compile(r"^\+ (\d+)(?:-(\d+))? = ([a-z0-9/-]+)#(\d+)(?:-(\d+))?\s*$")
 DASH = re.compile(r"[-\u2010-\u2015\u2212]")
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
@@ -96,6 +96,7 @@ class Item:
     r: str = ""
     points: list = field(default_factory=list)   # [label, phrasings text]
     wrong: list = field(default_factory=list)    # phrasings texts
+    tests: list = field(default_factory=list)    # [verdict, a student's answer]
     src: str = ""                                # "topic#n" when shared from another bank
 
     @property
@@ -196,6 +197,10 @@ def parse(path, tid):
                     problems.append("%s: q%d has two %s lines" % (where, cur.n, tag))
                 setattr(cur, name, val)
                 fld = name if tag != "R" else None
+            elif tag == "T":
+                verdict, _, answer = val.partition(" ")
+                cur.tests.append([verdict, answer])
+                fld = None
             elif tag == "P":
                 label, sep, ph = val.partition(" :: ")
                 cur.points.append([label.strip(), ph.strip()] if sep else ["", val.strip()])
@@ -279,6 +284,11 @@ def check_item(bank, it, terms=None):
     if not it.points:
         out.append("%s: no mark points" % w)
         return out
+    for verdict, answer in it.tests:
+        if verdict not in ("c", "p", "i") or not answer.strip():
+            out.append("%s: a test line is not 'T c', 'T p' or 'T i' and an answer" % w)
+        elif it.self_marked:
+            out.append("%s: a test answer on a question the student marks" % w)
     if it.self_marked:
         for label, ph in it.points:
             if not (label or ph):
@@ -312,7 +322,7 @@ def check_item(bank, it, terms=None):
         out.append("%s: the model answer earns %d of %d; it misses: %s" % (w, sum(got), k, "; ".join(missed)))
     if wrong:
         subjects = marker._pair_subjects(phr)
-        if marker.hits(model, [wrong], prompt, subjects=subjects)[0]:
+        if marker.hits(model, [wrong], "", subjects=subjects)[0]:
             out.append("%s: the model answer says one of the wrong answers" % w)
     if sum(marker.hits(prompt, phr, prompt)):
         out.append("%s: copying the question earns a mark" % w)

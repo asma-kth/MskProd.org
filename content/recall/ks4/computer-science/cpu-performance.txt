@@ -1,0 +1,292 @@
+@ Clock speed
+
+1 f def
+Q What is clock speed?
+A The number of **clock cycles (ticks) per second** the CPU's clock produces.
+P cycles per second / ticks per second / pulses per second / cycles a second / ticks a second / cycles each second / ticks each second / number of cycles / number of ticks / cycles in a second
+E The clock keeps every part of the CPU in step. One pulse is one cycle, often called a tick.
+X Clock speed is not the number of instructions per second, because an instruction can take several ticks.
+T c how many cycles the CPU's clock does each second
+T i how fast the computer is
+
+2 f term
+Q What unit is clock speed measured in?
+A **Hertz** (Hz). Modern processors are usually measured in **gigahertz** (GHz).
+P hertz / hz / ghz / gigahertz / mhz / megahertz
+W byte / bytes / gigabyte / megabyte / bits
+E One hertz is one cycle per second, and one gigahertz is one billion cycles per second.
+X Gigabytes measure storage, not clock speed.
+T c GHz
+T i gigabytes
+
+3 f calc
+Q How many clock cycles per second does a 3.6 GHz processor produce?
+A **3.6 billion** cycles per second (3,600,000,000).
+P 3.6 billion / 3600000000 / 3,600,000,000 / 3600 million
+E Giga means one billion, so 3.6 GHz is 3.6 billion cycles each second.
+X It is not 3.6 million. Mega means million; giga means billion.
+T c 3,600,000,000
+T c 3.6 billion
+T i 3.6 million
+
+4 c explain
+Q For the same processor running the same task, why does a higher clock speed make the task finish sooner?
+A There are **more cycles per second**, so **more instructions are processed each second**.
+P more cycles / more ticks / more instructions / more fetch decode execute / more operations / more processed / process more / processes more / execute more / executes more / more calculations
+E The same work takes the same number of ticks, so faster ticks finish it sooner.
+X A higher clock speed does not add cores or cache.
+T c It can process more instructions every second.
+T i It has more cores.
+
+5 s explain
+Q Why have processor clock speeds barely risen in the last twenty years?
+A Raising the clock speed sharply increases **heat** and **power consumption**. Beyond a point the chip **cannot be cooled** reliably.
+P heat / hot / too hot / hotter / overheat / overheating / temperature / cooled / cooling / power consumption / more power / energy / melt
+E This limit is why designers added more cores instead of pushing clock speeds higher.
+X It is not because faster clocks are impossible to build. They are too hot to run reliably.
+T c They would get too hot.
+T i Nobody needs faster computers.
+
+6 c misc
+Q A student says: "A 4 GHz processor is always faster than a 3 GHz processor." Why is this not always true?
+A Two different designs can do **different amounts of work on each tick**, and the **number of cores** and **cache size** also affect performance.
+P work per tick / work on each tick / per tick / per cycle / each tick / each cycle / different design / different designs / architecture / cores / core / cache
+E Clock speed only compares fairly for the same processor design.
+X Gigahertz alone cannot decide which of two different processors is faster.
+T c The 3 GHz one might have more cores or more cache.
+T i Because 4 is more than 3.
+
+7 f term
+Q What is a single pulse of the CPU clock often called?
+A A **tick** (one clock cycle).
+P tick / ticks / cycle / clock cycle
+E A 3 GHz clock ticks three billion times each second.
+X A tick is not a fixed amount of work. One instruction can take several ticks.
+T c a tick
+T i a byte
+
+8 c misc
+Q Does every instruction take exactly one clock tick?
+A **No**. An instruction can take **several ticks**, and a modern core **overlaps** the stages of different instructions.
+P several ticks / more than one / many ticks / multiple ticks / several cycles / multiple cycles / many cycles / overlap / overlaps / pipelining / pipeline / different numbers / some take longer / longer
+W yes
+E That is why ticks and completed instructions are not the same count.
+X Clock speed is not a count of instructions per second.
+T c No, some instructions take several ticks.
+T i Yes
+
+@ Cores
+
+9 f def
+Q What is a core?
+A A **complete processing unit** inside a CPU, with its own **ALU, control unit and registers**, able to execute instructions **independently**.
+P processing unit / own alu / own control unit / own registers / processor / independently / executes instructions / processes instructions / carries out instructions
+E A dual core CPU has two cores; a quad core has four.
+X A core is not a type of cache or memory.
+T c a processing unit inside the CPU that can run instructions on its own
+T i a type of cache
+
+10 f term
+Q How many cores does a quad core processor have?
+A **Four**.
+P 4 / four
+E Dual means two, quad means four and octa means eight.
+X A quad core processor does not run at four times the clock speed.
+T c 4
+T i 2
+
+11 c explain
+Q In theory, why can a quad core processor do more work each second than a single core processor of the same speed?
+A Each core can fetch, decode and execute instructions **independently at the same time**, so four instructions can be processed **simultaneously**.
+P same time / simultaneously / at once / in parallel / parallel / together / independently / four instructions / 4 instructions / each core
+E In practice the gain is smaller, because not all software can use every core.
+X More cores do not make each instruction run faster. They run more instructions at once.
+T c Each core can work on a different instruction at the same time.
+T i The clock is faster.
+
+12 s explain
+Q Give two reasons why a quad core processor does not run every program four times faster than a single core processor.
+A Not all software is written to **use multiple cores**: a single threaded program uses **one core**. Cores must also **communicate and share** cache and memory, which adds **overhead**.
+P software / programs / not all software / not all programs / some software / some programs / some applications / single thread / single threaded / not written / not designed / one core / only use one / cannot be split / can't be split / not split
+P communicate / communication / share / sharing / overhead / coordinate / coordination / shared cache / shared memory / take turns / wait for each other
+E Both reasons matter: idle cores add nothing, and coordinating busy cores costs time.
+X Four cores never make a single threaded program four times faster.
+T c Some programs can only use one core, and the cores have to communicate which takes time.
+T p Not all programs can use multiple cores.
+
+13 c term
+Q What is a thread?
+A A single **sequence of instructions** that can be scheduled onto a core.
+P sequence of instructions / list of instructions / set of instructions / series of instructions / stream of instructions / sequence / series
+E Multi threaded software splits its work into several threads, which can run on different cores.
+X A thread is not a part of the hardware. It is a sequence of instructions in software.
+T c a sequence of instructions
+T i a type of core
+
+14 c explain
+Q Why do extra cores make no difference to a single threaded program?
+A The program is **one sequence of instructions**, so it can only run on **one core** at a time. The other cores **sit idle**.
+P one core / single core / idle / unused / not used / can't be split / cannot be split / not split / one at a time / only use one / do nothing
+E Only software written to divide its work into threads can spread across several cores.
+X The extra cores do not speed up the single thread. They wait.
+T c It can only use one core so the others sit idle.
+T i The cores slow each other down.
+
+15 s scen
+Q A video editor renders films with software written to use many cores. Should they choose an 8 core or a 2 core processor of similar clock speed? Explain why.
+A The **8 core** processor, because the software can **split the work** across all **eight cores** at the same time.
+P 8 core / eight core / 8 cores / eight cores / octa core / more cores / the 8 / the eight
+P split / divide / divided / spread / across / in parallel / simultaneously / same time / at once / share the work / more work
+E Rendering divides neatly into many pieces, so each extra core adds real speed.
+X Clock speed alone would not decide this, because the speeds are similar.
+T c The 8 core, because the work can be spread across all the cores at once.
+T p 8 core
+
+@ Cache size
+
+16 f explain
+Q Why does a CPU with more cache usually spend less time waiting?
+A More data and instructions are found in **cache** instead of the **slower RAM**, so there are **fewer cache misses**.
+P ram / main memory / fewer misses / fewer cache misses / more hits / more cache hits / slower memory / less often / found in cache / closer / more data / more instructions / stores more / holds more
+E RAM is slow compared with the CPU, so every trip to RAM wastes cycles.
+X Cache does not make the clock faster. It reduces waiting.
+T c It doesn't need to go to the slower RAM as often.
+T i The clock ticks faster.
+
+17 s explain
+Q Why does doubling the size of the cache not double the performance of a CPU?
+A Beyond a point, the most useful data is **already in cache**, so each extra amount gives **smaller gains**. A larger cache is also **slower to search** and costs more.
+P already in cache / already in the cache / already stored / smaller gains / smaller improvements / diminishing / less benefit / less effect / slower to search / takes longer to search / longer to search / slower / expensive / costs more
+E Extra cache helps less and less once the data used most is already held.
+X More cache is not always better: it costs more and takes longer to search.
+T c Most of the data it needs is already in the cache.
+T i Cache is not used by the CPU.
+
+18 c term
+Q What does a cache hit rate of 90 per cent mean?
+A **90 out of every 100** requests for data or instructions are **found in cache**, so only 10 have to go to RAM.
+P found in cache / found in the cache / in cache / in the cache / 90 out of 100 / 9 out of 10 / 90 out of every 100 / nine out of ten
+E A higher hit rate means fewer slow trips to RAM.
+X It does not mean the cache is 90 per cent full.
+T c 9 out of 10 times the data is in the cache
+T i the cache is 90% full
+
+@ Comparing processors
+
+19 s scen
+Q For running many programs at once, which is better: a 4.2 GHz dual core processor or a 3.0 GHz octa core processor? Explain why.
+A The **octa core** (3.0 GHz) processor, because its **eight cores** can run different programs **at the same time**.
+P octa core / octa / 8 core / eight core / 8 cores / eight cores / 3.0 ghz / 3 ghz / more cores
+P same time / simultaneously / in parallel / different programs / each program / spread / split / divide / share / separate cores / different cores
+E Many programs at once is exactly the kind of work that spreads across cores.
+X The faster clock helps one program at a time, not many at once.
+T c The octa core, because each program can run on a different core.
+T p octa core
+
+20 c scen
+Q A student mostly plays an old game that only uses one core. Which matters more for this game: clock speed or number of cores? Explain why.
+A **Clock speed**, because the game can only use **one core**, so extra cores sit idle while a faster clock processes its instructions sooner.
+P clock speed / clock / ghz / faster clock / higher clock speed
+P one core / single core / single thread / single threaded / idle / unused / can't use / cannot use / only use one / only uses one / not use
+E Extra cores only help software written to divide its work.
+X Eight cores would not help a game that can only use one of them.
+T c Clock speed, because it can only use one core so the other cores would sit idle.
+T p clock speed
+
+21 c compare
+Q Explain when a higher clock speed helps most, and when more cores help most.
+A A higher **clock speed** helps most with **single threaded** software, a program that cannot be split up. More **cores** help most when work can be **split into threads** or many programs run **at the same time**.
+P pair: clock / clock speed / ghz ~ single threaded / single thread / one thread / one program / cannot be split / can't be split / one core / one task
+P pair: cores / core / more cores ~ many programs / several programs / multiple programs / at once / same time / multitasking / split / threads / multi threaded / in parallel / several tasks / many tasks
+E Each factor helps a different kind of work, which is why exam answers must name the use.
+X More cores do nothing for a program that cannot be split.
+T c Clock speed helps single threaded programs, and cores help when you run lots of programs at the same time.
+T p More cores help when running many programs at once.
+
+22 s exam self exam=4
+Q Processor A runs at 3.8 GHz with 2 cores and 4 MB of cache. Processor B runs at 2.9 GHz with 8 cores and 16 MB of cache. A school wants computers for video editing. Which should they choose? Justify your answer.
+A **Processor B**. Video editing software can **split its work across many cores**, so eight cores process more at the **same time**. Its **16 MB cache** also means fewer slow trips to RAM. Processor A's higher clock speed would only help software that uses one core.
+P Chooses Processor B for video editing
+P Explains that the work can be split across eight cores at the same time
+P Explains that the larger cache means fewer slow trips to RAM
+P Says when Processor A's faster clock would help (single threaded software)
+E Say what each processor is good at, name the factor, then commit to an answer for the use given.
+X Picking one without reasons earns little. The marks are for the justification.
+
+@ Factors together
+
+23 f term
+Q Name the three characteristics of a CPU that affect its performance.
+A **Clock speed**, **number of cores** and **cache size**.
+P clock speed / clock / ghz
+P cores / core
+P cache
+E Exam questions ask you to explain each one and its limits.
+X RAM size and storage are not characteristics of the CPU itself.
+T c clock speed, cores and cache size
+T p clock speed and cores
+
+24 c adv
+Q Give one disadvantage of increasing a processor's clock speed.
+A It produces more **heat** and uses more **power**, so the processor needs better **cooling** and drains batteries faster.
+P heat / hotter / overheat / overheating / temperature / cooling / power / energy / battery / electricity
+E Laptops and phones are especially limited by heat and battery life.
+X The disadvantage is not that programs stop working. It is heat and power.
+T c It uses more power and gets hotter.
+T i It runs faster.
+
+25 c adv
+Q Give one disadvantage of adding more cores to a processor.
+A Not all software can **use the extra cores**, so they may sit **idle**; more cores also cost more and use more **power**.
+P not all software / not all programs / some software / some programs / idle / unused / not used / single threaded / can't use / cannot use / power / heat / cost / expensive / overhead / communicate
+E Extra cores only pay off when software divides its work into threads.
+X More cores never slow a single threaded program down; they simply do not help it.
+T c Some programs can't use them so they would be idle.
+T i They make the clock slower.
+
+26 f term
+Q What does GHz stand for?
+A **Gigahertz**: one billion cycles per second.
+P gigahertz / giga hertz / billion cycles / billion hertz
+E Giga means billion, so 3 GHz is three billion cycles per second.
+X GHz is not gigabytes. GB is gigabytes.
+T c gigahertz
+T i gigabytes
+
+27 c calc
+Q How many clock cycles happen in one second on a 500 MHz processor?
+A **500 million** cycles (500,000,000).
+P 500 million / 500000000 / 500,000,000 / half a billion / 0.5 billion
+E Mega means million, so 500 MHz is 500 million cycles every second.
+X It is not 500 billion: that would be 500 GHz.
+T c 500,000,000
+T i 500 billion
+
+28 s explain
+Q Explain why software must be multi threaded to benefit from a multi core processor.
+A Multi threaded software splits its work into **several threads**, which the operating system can place on **different cores** to run **at the same time**. A single thread can only use one core.
+P several threads / multiple threads / many threads / split / divide / divided / threads
+P different cores / separate cores / each core / other cores / more than one core / several cores / multiple cores / same time / simultaneously / in parallel / at once
+E The operating system schedules threads onto cores; with only one thread there is nothing to share out.
+X Cores do not split a program by themselves. The software has to be written that way.
+T c It splits the work into threads that can run on different cores at the same time.
+T p It uses threads.
+
+29 c scen
+Q A user runs many applications at once and their computer slows down. Apart from the CPU, which component would most likely help if upgraded?
+A More **RAM**, so more applications can be held in memory without using slow **virtual memory**.
+P ram / memory / main memory / random access memory
+W cache / clock / cores / hard drive / ssd
+E Running out of RAM forces data to be swapped to secondary storage, which is far slower.
+X More secondary storage would not help, because the problem is memory, not space for files.
+T c more RAM
+T i a bigger hard drive
+
+30 s misc
+Q A student says: "Doubling the cores always halves the time a task takes." Give one reason this is wrong.
+A The task may be **single threaded** and use only **one core**, and cores must **communicate and share** resources, which adds **overhead**.
+P single threaded / single thread / one core / not all software / not all programs / some software / some programs / can't be split / cannot be split / communicate / share / sharing / overhead / coordinate / coordination
+E Real speed ups are always smaller than the number of cores suggests.
+X Twice the cores is twice the potential, not twice the speed.
+T c Some tasks can only use one core.
+T i It does halve the time.

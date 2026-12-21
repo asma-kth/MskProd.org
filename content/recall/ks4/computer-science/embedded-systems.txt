@@ -1,0 +1,280 @@
+@ What an embedded system is
+
+1 f def
+Q What is an embedded system?
+A A computer **built into a larger device** to carry out **one dedicated task**, or a small set of dedicated tasks.
+P built into / inside a device / part of a larger / within a device / inside another device / larger device / built in / inside a machine / inside the device / part of a device / inside an appliance
+P one task / single task / specific task / dedicated task / dedicated function / one job / single function / specific function / particular task / one purpose / small set of tasks / limited tasks / specific job / one thing / single purpose / particular job
+E The device is the product. The computer inside it exists only to run that device.
+X A laptop is not an embedded system, because it runs many programs chosen by the user.
+T c a computer inside a device that does one specific job
+T p a computer that does one specific task
+
+2 c explain
+Q A fitness tracker contains an embedded system. What makes it embedded rather than general purpose?
+A It only carries out **one dedicated task**, tracking activity, and the user **cannot install** other programs on it.
+P one task / single task / specific task / dedicated / one job / one purpose / one thing / only track / only tracks / specific job / specific function / cannot install / can't install / can't add / cannot add / not install / no other programs
+E The test is whether the user can install whatever software they like. On a fitness tracker they cannot.
+X Being small does not make a device embedded. Its single dedicated job does.
+T c It can only do one specific job and you can't install apps.
+T i It is small.
+
+3 c misc
+Q Why is a laptop not an embedded system?
+A It is a **general purpose** computer: it runs **many different programs** chosen by the user.
+P general purpose / many programs / many different programs / many tasks / different programs / install / any program / range of tasks / lots of programs / multiple programs / many things / different tasks / lots of things / many jobs / any software / different software
+E A smartphone is not embedded for the same reason.
+X Size has nothing to do with it. Embedded means one dedicated task.
+T c It can run lots of different programs.
+T i It is too big.
+
+4 f def
+Q What is a general purpose computer?
+A A computer designed to run **many different programs** chosen by the user, such as a laptop or a desktop.
+P many programs / many different / different programs / many tasks / range of tasks / variety / any program / lots of programs / multiple programs / install / different tasks / many things / lots of things / different software / any software
+E Its hardware must cope with unpredictable demands, so it has far more processing power than an embedded system.
+X It is not a computer that does one task really well. That describes an embedded system.
+T c a computer that can do lots of different tasks
+T i a computer inside a washing machine
+
+5 c scen
+Q Give one example of an embedded system found in a car.
+A The **engine management system**. Others include **anti lock brakes**, the **airbag controller** and **sat nav**.
+P engine management / engine control / engine / anti lock / abs / brakes / braking / airbag / airbags / sat nav / satnav / cruise control / parking sensors / climate control / fuel injection / satellite navigation / central locking / dashboard
+E A modern car contains dozens of embedded systems, each with one job.
+X The car itself is not the embedded system. The computer inside it is.
+T c the ABS braking system
+T i the steering wheel
+
+6 f term
+Q What is the single job an embedded system is built to do called?
+A Its **dedicated function**.
+P dedicated function / dedicated task / dedicated / specific function / single function
+E Everything about an embedded system is designed around its dedicated function.
+X It is not called its operating system. Many embedded systems have none.
+T c its dedicated function
+
+@ Embedded versus general purpose
+
+7 c compare
+Q Compare the software of an embedded system with the software of a general purpose computer.
+A An embedded system runs **firmware for one job**, held in **ROM or flash memory**, and the user **cannot install** other programs. A general purpose computer lets the user **install and remove** programs freely.
+P pair: embedded / embedded system ~ firmware / one job / one task / rom / flash / cannot install / can't install / fixed / one program / single program / dedicated
+P pair: general purpose / laptop / pc / desktop ~ install / installed / remove / many programs / any program / choose / different programs / lots of programs
+E Fixed firmware is part of why embedded systems are so reliable.
+X Embedded firmware can sometimes be updated by the maker, but not replaced by the user's own choice of programs.
+T c Embedded systems run firmware stored in ROM; on a general purpose computer you can install any program.
+T p Embedded systems use firmware in ROM.
+
+8 c adv
+Q Give two advantages of an embedded system compared with a general purpose computer.
+A It is **cheaper** to make, **smaller**, uses **less power** and is **more reliable**.
+P cheaper / cheap / cost less / costs less / lower cost / less expensive / inexpensive / smaller / small / compact / less power / low power / lower power / power efficient / energy efficient / less energy / reliable / more reliable / reliability / less heat / less likely to fail / fewer faults
+P cheaper / cheap / cost less / costs less / lower cost / less expensive / inexpensive / smaller / small / compact / less power / low power / lower power / power efficient / energy efficient / less energy / reliable / more reliable / reliability / less heat / less likely to fail / fewer faults
+E Because the job is known in advance, everything else can be stripped out.
+X Embedded systems are not faster at everything. They are matched to one job.
+T c It is cheaper and uses less power.
+T p It is cheaper.
+
+9 c adv
+Q Give one disadvantage of an embedded system.
+A It is **inflexible**: it can only do its **one task**, and the user **cannot install** new software. If its firmware is in ROM, fixing a bug may mean **replacing the chip**.
+P inflexible / not flexible / only one task / only do one / one task / one thing / can't install / cannot install / can't add / cannot add / can't be changed / cannot be changed / can't update / cannot update / hard to update / replace the chip / limited / can't change / only does one / single task / one job
+E For the manufacturer, limited flexibility is a feature: fewer possibilities mean fewer things can go wrong.
+X Cost is not a disadvantage. Embedded systems are cheap to make.
+T c It can only do one thing.
+T i It is expensive.
+
+10 c explain
+Q Why is an embedded system usually more reliable than a general purpose computer?
+A It does **one fixed, well tested task** with **minimal hardware and software**, so there is **less to go wrong**.
+P less to go wrong / fewer things to go wrong / fewer things / less can go wrong / simpler / simple / fewer parts / fewer components / one task / well tested / tested / fixed task / minimal / less complex / not complex / one job / one thing
+E The task is fixed and tested thoroughly before the device leaves the factory.
+X Reliability does not come from expensive parts. It comes from simplicity.
+T c There is less that can go wrong because it only does one thing.
+T i It is made of stronger metal.
+
+11 c explain
+Q Why does an embedded system usually use less power than a general purpose computer?
+A Its hardware is **minimal**, matched exactly to its one task, with **low processing power** and few components, so it needs far less energy.
+P minimal / only what it needs / low processing power / less processing power / slower processor / small processor / simple / less hardware / fewer components / fewer parts / matched / one task / no screen / simpler hardware / less powerful / basic hardware / only needs
+E Low power also means less heat, so no fans are needed.
+X It is not because it is switched off more. It is designed to need little power.
+T c It only has the hardware it needs for its one job.
+T i It has a bigger battery.
+
+12 f term
+Q Where is the program of an embedded system usually held?
+A In **ROM or flash memory**, as firmware.
+P rom / read only memory / flash / firmware
+E Non volatile memory keeps the program when the device is unplugged.
+X It is not loaded from a hard drive. Most embedded systems have no hard drive.
+T c in ROM
+T i on a hard drive
+
+13 c term
+Q What is firmware?
+A Software **stored permanently** in ROM or flash memory that **controls the hardware** of a device.
+P rom / flash / permanent / permanently / non volatile / built in / read only / stored on the device / stored in the device
+P controls the hardware / control hardware / runs the device / operates the device / controls the device / control the device / hardware / device
+E An embedded system's program is firmware.
+X Firmware is software, not a hardware component.
+T c software stored in ROM that controls the device
+T p software stored in ROM
+
+14 c explain
+Q Why might a manufacturer send a firmware update to an embedded device?
+A To **fix a bug** or a security problem, or to **improve** the device's dedicated function.
+P fix / fixes / fixing / bug / bugs / error / errors / improve / improvement / improves / security / new features / problem / problems / glitch / vulnerability
+E Updates need firmware kept in rewritable flash memory, not true ROM.
+X An update does not turn the device into a general purpose computer.
+T c to fix bugs
+T i to make it bigger
+
+15 s explain
+Q Why can some embedded systems not be updated without replacing a chip?
+A Their firmware is held in true **ROM**, which is written once at the factory and **cannot be rewritten**.
+P rom / read only / cannot be rewritten / can't be rewritten / cannot be changed / can't be changed / written once / not rewritable / can't be written / cannot be written / factory / permanent / permanently
+E Devices that keep firmware in flash memory can be updated instead.
+X The problem is the type of memory, not the software itself.
+T c The program is stored in ROM which can't be changed.
+
+16 c compare
+Q Compare the user interface of a typical embedded system with that of a general purpose computer.
+A An embedded system has a **very limited** interface, such as **a few buttons and lights**. A general purpose computer has a **rich** interface: keyboard, mouse, touchscreen and monitor.
+P pair: embedded / embedded system / embedded systems ~ buttons / lights / limited / simple / basic / few / small display / dial / dials / leds / small screen
+P pair: general purpose / laptop / laptops / pc / desktop / computer ~ keyboard / mouse / touchscreen / monitor / screen / rich / full / complex / lots of
+E An embedded system only needs enough controls for its one job.
+X An embedded system can have a screen, but it is small and simple.
+T c Embedded systems just have a few buttons, but a laptop has a keyboard, mouse and screen.
+T p Embedded systems have buttons.
+
+17 c term
+Q What kind of operating system does a typical embedded system have?
+A Often **none at all**, or a small **real time operating system**.
+P no operating system / no os / real time / small / simple / tiny / basic / minimal / lightweight / without an operating system / doesn't have an operating system / does not have an operating system / not have an operating system
+E A full operating system such as Windows would add cost and complexity that one task does not need.
+X Embedded systems do not run Windows or macOS.
+T c usually none, or a small real time one
+T i Windows
+
+18 c term
+Q What is a real time system?
+A A system that must **respond to inputs within a guaranteed time limit**, such as an anti lock braking system.
+P guaranteed time / time limit / within a time / immediately / instantly / straight away / respond quickly / guaranteed / deadline / set time / certain time / fixed time / no delay / without delay / instant
+E Late responses in a real time system can be dangerous, not just annoying.
+X Real time does not just mean fast. It means guaranteed to respond in time.
+T c It has to respond within a set time.
+T i It shows the time.
+
+19 s scen
+Q Why must a car's anti lock braking system be a real time system?
+A It must **respond within a guaranteed time**, because a **delay** in releasing and reapplying the brakes could cause a **crash**.
+P guaranteed time / time limit / immediately / instantly / straight away / quickly / delay / late / fast / within / milliseconds / instant / respond in time / in time
+P crash / accident / safety / dangerous / danger / skid / skidding / lives / injury / die / killed / hurt / harm
+E Safety critical systems must never miss their deadlines.
+X Speed alone is not enough. The response must be guaranteed every single time.
+T c It must react instantly or the car could crash.
+T p It must react quickly.
+
+20 f scen
+Q Name two devices in a home that contain embedded systems.
+A For example a **washing machine** and a **microwave**. Others include a dishwasher, thermostat and burglar alarm.
+P washing machine / dishwasher / microwave / thermostat / central heating / burglar alarm / alarm / fridge / oven / television / tv / smart speaker / doorbell / kettle / toaster / camera / digital camera / fitness tracker / smart meter / router / printer / remote control / tumble dryer / cooker / boiler / alarm clock / freezer / air conditioning / games console / set top box / smoke alarm
+P washing machine / dishwasher / microwave / thermostat / central heating / burglar alarm / alarm / fridge / oven / television / tv / smart speaker / doorbell / kettle / toaster / camera / digital camera / fitness tracker / smart meter / router / printer / remote control / tumble dryer / cooker / boiler / alarm clock / freezer / air conditioning / games console / set top box / smoke alarm
+E Each of these runs one dedicated program from firmware.
+X A laptop or a smartphone is not an embedded system.
+T c a microwave and a dishwasher
+T p a microwave
+
+21 c scen
+Q Is a smartphone an embedded system? Explain your answer.
+A **No**. It is a **general purpose** computer, because the user can **install many different apps**.
+P general purpose / install / many apps / different apps / many programs / different programs / many tasks / lots of apps / any app / multiple apps / lots of things / many things / different things / download apps
+W yes
+E The question to ask is whether the user can choose what software it runs.
+X A smartphone contains embedded parts, but the phone as a whole is general purpose.
+T c No, because you can install lots of different apps.
+T i Yes, it is small.
+
+22 c explain
+Q Why are embedded systems cheap to manufacture in large numbers?
+A They use **minimal hardware**, only what the task needs, often on a **single chip**, so each unit costs little to make.
+P minimal / only what / only the hardware / single chip / one chip / simple / fewer components / fewer parts / small / cheap components / less hardware / basic hardware / no screen / no keyboard / not much hardware / only needs
+E Simple hardware made in huge numbers is very cheap per unit.
+X They are not cheap because they are low quality. They are cheap because they are simple.
+T c They only need a small amount of simple hardware.
+T i They are made badly.
+
+23 s explain
+Q Explain why a washing machine controller needs far less flexibility than a laptop.
+A Its job, running wash programmes, is **known before it leaves the factory**, whereas a laptop's owner may want to run **almost any program**.
+P known / fixed / same task / one task / one job / only wash / only needs to / does not change / never changes / in advance / programmed at the factory / only washes / same job
+P any program / many programs / different programs / install / many tasks / lots of programs / anything / variety / lots of things / many things / different software / different tasks
+E Designers can strip out everything the known task does not need.
+X Less flexibility is not a weakness for a washing machine. It is what makes it cheap and reliable.
+T c Its job is always the same, but a laptop user might want to run any program.
+T p It only does one job.
+
+24 f term
+Q What is the opposite of an embedded system called?
+A A **general purpose** computer.
+P general purpose
+E A laptop, a desktop and a smartphone are general purpose computers.
+X A large computer is not the opposite of an embedded one. Purpose is what matters.
+T c general purpose computer
+
+25 c misc
+Q A student says: "Once an embedded system leaves the factory, its program can never be changed." Correct them.
+A Many embedded systems keep their firmware in **rewritable flash memory**, so the manufacturer can send a **firmware update**.
+P flash / rewritable / firmware update / update / updated / updates / patch / new firmware / rewritten / reprogrammed / reflashed / upgrade
+E Only systems with firmware in true ROM cannot be changed.
+X The user still cannot install their own programs. Only the maker updates the firmware.
+T c Some have flash memory so they can be updated.
+T i That is correct.
+
+26 c compare
+Q Compare the processing power of an embedded system with that of a general purpose computer.
+A An embedded system has **low** processing power, **matched to its one task**. A general purpose computer has **high** processing power to cope with **unpredictable demands**.
+P pair: embedded / embedded system / embedded systems ~ low / lower / less / slow / weak / limited / small / matched / just enough / only what it needs ; than an embedded / than embedded
+P pair: general purpose / laptop / laptops / pc / desktop ~ high / higher / more / powerful / more powerful / fast / faster / unpredictable / many tasks ; than a general purpose / than general purpose / than a laptop / than a pc / than a desktop
+E Extra power would cost more and use more energy for no benefit.
+X An embedded system is not weak; it has exactly what its job needs.
+T c Embedded systems have low processing power, general purpose computers have high processing power.
+T c An embedded system has much less processing power than a general purpose computer.
+
+27 s scen
+Q A pacemaker is an embedded system. Give two reasons why an embedded system suits this job.
+A It must be **very reliable**, because a failure could be fatal; it must be **small** enough to implant; and it must use **very little power** so the battery lasts for years.
+P reliable / reliability / fail / failure / small / tiny / size / little power / less power / low power / battery / energy efficient / power efficient / real time / respond / dedicated / one task / light / lightweight
+P reliable / reliability / fail / failure / small / tiny / size / little power / less power / low power / battery / energy efficient / power efficient / real time / respond / dedicated / one task / light / lightweight
+E Every advantage of embedded systems matters inside a human body.
+X A general purpose computer would be far too big, too power hungry and too risky.
+T c It is very reliable and it uses little power so the battery lasts.
+T p It is small.
+
+28 c term
+Q Give one example of a real time embedded system.
+A An **anti lock braking system**. Others include an airbag controller, a pacemaker and a traffic light controller.
+P anti lock / abs / brakes / braking / airbag / airbags / pacemaker / traffic light / traffic lights / heart monitor / autopilot / cruise control / burglar alarm / fire alarm / life support / smoke alarm
+E Each must respond within a guaranteed time to stay safe.
+X A word processor is not a real time system, and it is not embedded.
+T c an airbag controller
+
+29 c explain
+Q Why does a typical embedded system not have a keyboard and a monitor?
+A Its job needs only a **very limited interface**, such as a few **buttons and lights**, so extra hardware would only add cost, size and power use.
+P limited / few buttons / buttons / lights / simple / not needed / doesn't need / does not need / no need / unnecessary / only needs / don't need / cost / size / power
+E Every extra component adds cost, so designers leave out anything the task does not need.
+X It is not that keyboards cannot be connected. They are simply not needed.
+T c It doesn't need them because it only has a few buttons for its one job.
+
+30 s exam self exam=4
+Q A manufacturer is choosing between an embedded system and a general purpose computer to control a new microwave oven. Explain two reasons why they should choose an embedded system.
+A An embedded system is **cheaper**, because its hardware is **designed only for the one task** of running the microwave. It is also **more reliable**, because there is **less hardware and software to go wrong**, which matters in a kitchen appliance used every day.
+P Names one advantage, such as lower cost, smaller size, lower power use or higher reliability
+P Explains it: the hardware and software are designed only for the one task
+P Names a second, different advantage
+P Explains the second advantage in the context of a microwave oven
+E Each reason needs an advantage and an explanation linked to the device.
+X Saying "it is better" without a reason earns nothing.
