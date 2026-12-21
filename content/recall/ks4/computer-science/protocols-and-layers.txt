@@ -1,0 +1,300 @@
+@ Wired and wireless
+
+1 c adv
+Q Give two advantages of a wired connection over a wireless one.
+A It is **faster** and more **reliable**, and it is more **secure**, because an attacker needs physical access to the cable.
+P faster / speed / more secure / secure / security / reliable / reliability / consistent / lower latency / less latency / no interference / less interference / stable / quicker
+P faster / speed / more secure / secure / security / reliable / reliability / consistent / lower latency / less latency / no interference / less interference / stable / quicker
+E Wired connections suit gaming and video calls, where low latency matters.
+X Wired is not more convenient: devices cannot move freely.
+T c It is faster and more secure.
+T p It is faster.
+
+2 c adv
+Q Give two advantages of a wireless connection over a wired one.
+A Devices can **move freely**, and it is **cheaper and quicker to install**, because no cabling is needed.
+P convenient / convenience / move / moving / mobility / freely / cheaper / no cables / no cabling / easier to install / quicker to install / many devices / portable / anywhere / cheap
+P convenient / convenience / move / moving / mobility / freely / cheaper / no cables / no cabling / easier to install / quicker to install / many devices / portable / anywhere / cheap
+E Wireless trades some speed and security for convenience.
+X Wireless is not usually faster than wired.
+T c You can move around and there are no cables to install.
+T p You can move around.
+
+3 c explain
+Q Why is a wireless network less secure than a wired one?
+A The signal travels **through the air** and can be **intercepted** by anyone in range, so encryption is essential.
+P through the air / intercepted / intercept / anyone in range / in range / airwaves / radio waves / picked up / eavesdrop / no physical access / without physical access / anyone nearby / nearby
+E Encryption scrambles the data so intercepted signals cannot be read.
+X Wireless data is not automatically encrypted; it must be set up.
+T c The signal goes through the air so it can be intercepted.
+T i Wireless is slower.
+
+4 c term
+Q What is Bluetooth designed for?
+A A **short range** wireless connection between a **small number of devices**, such as headphones and a phone.
+P short range / short distance / close / nearby / under 10 / few devices / small number / directly / headphones / pairing / speakers / two devices
+E Bluetooth typically works under 10 metres.
+X Bluetooth is not designed to connect a whole building to a network.
+T c connecting devices over a short range, like headphones
+T i connecting a building to the internet
+
+@ IP and MAC addresses
+
+5 f def need=1
+Q What is an IP address used for?
+A To **identify a device on a network** and to **route data between networks**.
+P identify / identifies / identifying / address of a device / locate / find / unique address
+P route / routing / routed / between networks / across networks / send data to / deliver / direct data
+W identify the network card / identifies the network card / identify the hardware / identifies the hardware
+E The source and destination IP addresses stay the same for a packet's whole journey.
+X An IP address does not identify the hardware itself. That is the MAC address.
+T c to identify a device on a network
+T i to identify the network card hardware
+
+6 f term
+Q How is an IPv4 address written?
+A As **four denary numbers** from 0 to 255, separated by dots, such as 192.168.1.24.
+P four numbers / 4 numbers / four denary / 4 denary / 192.168 / dots / four parts / four groups / 4 groups / 0 to 255 / full stops
+E IPv4 addresses are 32 bits long: four lots of 8 bits.
+X IPv4 is not written in hexadecimal. IPv6 is.
+T c four numbers between 0 and 255 separated by dots
+T i six pairs of hex digits
+
+7 c calc
+Q How many bits are in an IPv6 address?
+A **128** bits.
+P 128
+E IPv6 is written as eight groups of hexadecimal.
+X 32 bits is IPv4.
+T c 128
+T i 32
+
+8 c explain
+Q Why was IPv6 introduced?
+A IPv4 addresses have **run out**, and IPv6 provides far **more addresses**.
+P run out / ran out / running out / not enough / more addresses / more devices / too many devices / exhausted / limited / more unique addresses
+E 32 bits give about 4 billion addresses, fewer than the number of connected devices.
+X IPv6 was not introduced to make addresses shorter. They are longer.
+T c IPv4 addresses ran out.
+T i to make addresses shorter
+
+9 c compare
+Q Compare a dynamic IP address and a static IP address.
+A A **dynamic** address is **given out by the network** and **can change**. A **static** address **stays the same**.
+P pair: dynamic ~ change / changes / changing / given out / assigned / temporary / different
+P pair: static ~ same / stays / permanent / fixed / doesn't change / does not change / never changes / set
+E Routers usually hand out dynamic addresses.
+X Static does not mean the address is shared.
+T c Dynamic addresses can change but static ones stay the same.
+T p Static addresses stay the same.
+
+10 c scen
+Q Why does a network printer usually have a static IP address?
+A Its address **stays the same**, so other devices can **always find it**.
+P same / stays / doesn't change / does not change / always find / find it / locate / know where / never changes / fixed
+E Servers use static addresses for the same reason.
+X A static address does not make the printer faster.
+T c so its address doesn't change and computers can find it
+T i to make it print faster
+
+11 f def
+Q What does a MAC address identify?
+A A **network interface**: the hardware that connects a device to a network.
+P network interface / network card / nic / hardware / network adapter / interface
+E Switches use MAC addresses to deliver data within a local network.
+X A MAC address is not the same as an IP address.
+T c the network interface card
+T i the network the device is on
+
+12 c term
+Q How many bits does a MAC address have, and how is it written?
+A **48 bits**, written as **six pairs of hexadecimal** digits.
+P 48
+P hexadecimal / hex / six pairs / 6 pairs / pairs
+E For example 00:1B:44:11:3A:B7.
+X A MAC address is not written as four denary numbers. That is IPv4.
+T c 48 bits in hex
+T p 48 bits
+
+13 c misc need=2
+Q A student says a device's IP address replaces its MAC address once it joins the internet. Correct them.
+A **Both are needed**: the **IP address** gets data to the right **network**, hop by hop, and **MAC addresses** deliver it across each **local link**.
+P both / need both / work together / together
+P pair: ip / ip address ~ route / routing / network / between networks / across networks / destination
+P pair: mac / mac address ~ local / within / link / each hop / deliver / switch / local network
+E Each router sends the packet on in a new frame with the MAC addresses for the next link.
+X Neither address replaces the other.
+T c Both are needed: IP routes between networks and MAC delivers within the local network.
+T p You need both.
+
+14 c trace
+Q When a packet travels across several networks, which addresses stay the same for the whole journey?
+A The **source and destination IP addresses**.
+P ip / ip address / ip addresses
+E The MAC addresses change on every link of the journey.
+X The MAC addresses do not stay the same.
+T c the IP addresses
+T i the MAC addresses
+
+15 c trace
+Q Which address does a switch use to deliver a frame across the local network?
+A The **MAC address**.
+P mac / mac address / media access control
+E A switch reads the destination MAC address of each frame.
+X Routers use IP addresses; switches use MAC addresses.
+T c the MAC address
+T i the IP address
+
+16 c misc
+Q Why do many phones use a randomised MAC address on each wireless network?
+A To protect **privacy**: it stops the device being **tracked** across networks.
+P privacy / private / tracked / tracking / track / identify you / follow / anonymous / traced / can't be tracked / cannot be tracked / not be tracked / not tracked / can't track / cannot track
+E A fixed MAC address could reveal where the same phone has been.
+X It does not make the connection faster.
+T c so the phone can't be tracked
+T i to make it faster
+
+@ Standards and protocols
+
+17 f def
+Q What is a protocol?
+A A **set of rules** governing how data is transmitted between devices.
+P set of rules / rules / agreed rules / rule
+E Without shared protocols, two computers would be talking different languages.
+X A protocol is not a piece of hardware.
+T c a set of rules for sending data
+T i a type of cable
+
+18 f def
+Q What is a standard in computing?
+A An **agreed specification** that lets hardware and software from **different manufacturers** work together.
+P agreed / agreement / specification / rules / agreed way
+P different manufacturers / different companies / work together / compatible / compatibility / interoperability / different makers
+E Standards are why any wireless device can join any wireless network.
+X A standard is not a law. It is an agreement.
+T c an agreed way of doing things so different manufacturers' devices work together
+T p an agreed way of doing things
+
+19 c term need=2
+Q What does TCP do?
+A It **splits data into packets**, **checks they all arrive** and requests any missing, then **reassembles them in the right order**.
+P splits / split / packets / breaks / divides
+P checks / arrive / arrived / missing / resend / request / reliable / guarantee / guarantees
+P reassemble / reassembles / reassembled / order / put back together / correct order
+E TCP handles the reliability of the connection.
+X TCP does not route packets. That is IP.
+T c It splits the data into packets and puts them back in order.
+T p It splits data into packets.
+
+20 c term
+Q What does IP, the Internet Protocol, do?
+A It **addresses and routes packets** across networks to the right destination.
+P route / routes / routing / addresses / address / destination / directs / delivers / delivery
+E IP handles the addressing while TCP handles reliability.
+X IP does not check that every packet arrived. TCP does.
+T c It routes packets to the right destination.
+T i It checks every packet arrived.
+
+21 f term
+Q Which protocol sends email from a client to a mail server?
+A **SMTP** (Simple Mail Transfer Protocol).
+P smtp / simple mail transfer protocol
+E SMTP also passes email between mail servers.
+X POP and IMAP retrieve email; they do not send it.
+T c SMTP
+T i POP
+
+22 c compare
+Q Compare POP and IMAP.
+A **POP downloads** email and normally **deletes it from the server**. **IMAP keeps it on the server**, so it **syncs** across devices.
+P pair: pop ~ deletes / removes / deleted / removed / one device / downloads / download
+P pair: imap ~ keeps / kept / stays / sync / syncs / synchronises / synced / multiple devices / leaves / many devices
+E IMAP suits anyone reading email on more than one device.
+X POP does not keep email synced across devices.
+T c POP deletes emails from the server but IMAP keeps them there and syncs.
+T p IMAP keeps emails on the server.
+
+23 c scen
+Q Why is IMAP better than POP for someone who checks email on three devices?
+A IMAP **keeps email on the server**, so every device **stays in sync**.
+P keeps / kept / on the server / stays / sync / synced / syncs / synchronised / same emails / all devices / every device
+E With POP, an email downloaded to one device may vanish from the others.
+X IMAP is not faster than POP; it is better for syncing.
+T c IMAP keeps emails on the server so all devices see the same emails.
+T i IMAP is faster.
+
+24 c term
+Q What does HTTP do?
+A It **requests and transfers web pages** between a browser and a web server.
+P web pages / websites / web page / webpages / browser / web server / pages / websites
+E HTTP is an application layer protocol.
+X HTTP does not send email. That is SMTP.
+T c It transfers web pages to your browser.
+T i It sends emails.
+
+25 c explain
+Q Why should a website that takes card payments use HTTPS?
+A HTTPS **encrypts** the data, so card details **cannot be read** if they are intercepted.
+P encrypt / encrypts / encrypted / encryption / secure / can't be read / cannot be read / scrambled
+E The S stands for secure.
+X HTTPS does not make the page load faster.
+T c because it encrypts the data
+T i because it is faster
+
+26 f term
+Q What does FTP stand for?
+A **File Transfer Protocol**.
+P file transfer protocol
+E FTP is used to upload files to a web server.
+X It is not "fast transfer protocol".
+T i fast transfer protocol
+
+@ Layers
+
+27 c trace
+Q List the four layers of the TCP/IP model from top to bottom.
+A **Application**, **transport**, **internet**, **link**.
+P seq: application & transport & internet / network & link / network access / data link / physical
+E Each layer only interacts with the layers directly above and below it.
+X Link is the bottom layer, where data is physically transmitted.
+T c application, transport, internet, link
+T i link, internet, transport, application
+
+28 c term
+Q Which layer of the TCP/IP model splits data into packets and ensures reliable delivery?
+A The **transport** layer.
+P transport
+E TCP works at the transport layer.
+X The application layer provides services to software; it does not split packets.
+T c transport
+T i application
+
+29 c explain
+Q Give two benefits of dividing network communication into layers.
+A It **breaks a complex problem into manageable parts**, and each layer can be **changed independently** without affecting the others. It also helps **different manufacturers' products work together**.
+P manageable / smaller parts / simpler / complex / changed independently / independently / without affecting / replace / replaced / interoperability / different manufacturers / work together / fault finding / find faults / isolate / easier to develop / easier to design / easier to understand / easier to fix
+P manageable / smaller parts / simpler / complex / changed independently / independently / without affecting / replace / replaced / interoperability / different manufacturers / work together / fault finding / find faults / isolate / easier to develop / easier to design / easier to understand / easier to fix
+E A change of cable only affects the link layer.
+X Layers do not make data travel faster.
+T c It splits a complex problem into parts, and one layer can be changed without affecting the others.
+T p It makes it simpler.
+
+30 c scen
+Q A school replaces its copper cables with fibre. Which layer changes, and why do the other layers not need to change?
+A Only the **link layer** changes. Each layer only interacts with the layers **above and below** it, so the others carry on **unchanged**.
+P link
+P independent / independently / unchanged / not affected / don't change / does not change / only interacts / separate / self contained / own job / above and below / without affecting
+E This independence is the main reason networks use layers.
+X The application layer does not need rewriting for a new cable.
+T c The link layer; the others work independently so they are unaffected.
+T p the link layer
+
+31 s exam self exam=4
+Q Explain how TCP and IP work together to send a web page across the internet.
+A **TCP** splits the page into **numbered packets**. **IP** gives each packet the **destination address** and routes it across networks; packets may take **different routes**. TCP at the receiver **checks all packets arrived**, requests any missing, and **reassembles them in order**.
+P TCP splits the data into numbered packets
+P IP addresses each packet and routes it across networks
+P Packets may take different routes to the destination
+P TCP checks all packets arrived, requests missing ones and reassembles them in order
+E TCP handles reliability; IP handles addressing.
+X Saying "they send the data" without the roles earns little.

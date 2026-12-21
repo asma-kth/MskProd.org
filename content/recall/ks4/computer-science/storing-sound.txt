@@ -1,0 +1,286 @@
+@ Sampling
+
+1 f def
+Q What is sampling?
+A Measuring the **amplitude** of an analogue sound wave at **regular intervals** and storing each measurement in binary.
+P amplitude / height of the wave / measure / measuring / measurements / measured / readings
+P regular intervals / intervals / fixed intervals / set times / regularly / every / per second / set intervals / regular times
+E The result is a long list of numbers that approximates the original wave.
+X Sampling does not record the whole wave. It records it at moments.
+T c measuring the amplitude of the wave at regular intervals
+T p measuring the sound wave
+
+2 f term
+Q Is a sound wave in the real world analogue or digital?
+A **Analogue**: a continuously varying wave.
+P analogue / continuous / continuously
+E Analogue signals have infinitely many possible values.
+X Sound only becomes digital once it has been sampled.
+T c analogue
+T i digital
+
+3 c explain
+Q Why must sound be sampled before a computer can store it?
+A Real sound is **analogue**, with **infinitely many** values, but a computer can only store a **finite list of binary numbers**.
+P analogue / continuous / infinite / infinitely / binary / digital / discrete / numbers / only store binary
+E Sampling turns a continuous wave into numbers a computer can store.
+X A computer cannot store a wave directly, however good its microphone.
+T c Sound is analogue and computers can only store binary.
+T i Sound is too loud.
+
+4 f term
+Q What hardware measures an analogue signal and outputs binary sample values?
+A An **analogue to digital converter** (ADC).
+P analogue to digital converter / adc / analogue to digital / analog to digital
+E A microphone first turns the sound wave into an electrical signal for the converter.
+X A microphone alone does not produce binary.
+T c ADC
+T i a microphone
+
+5 c misc need=1
+Q A student claims a digital recording can be a perfect copy of a live sound. Why are they wrong?
+A Samples are taken at **intervals**, so changes between samples are missed, and each value is **rounded** to the nearest available level.
+P intervals / between samples / gaps / missed / misses / not continuous / not every moment / in between
+P rounded / rounding / nearest level / approximation / approximate / levels / round
+E Digital sound is always an approximation, closer or rougher.
+X A higher sample rate gets closer, but never perfect.
+T c Values are rounded to the nearest level so it is only an approximation.
+T i It is perfect.
+
+@ Sample rate and bit depth
+
+6 f def
+Q Define sample rate.
+A The **number of samples taken per second**, measured in hertz.
+P samples per second / samples a second / samples each second / number of samples / how many samples / samples taken every second / samples every second
+W bits per sample / number of bits
+E CD quality takes 44,100 samples every second.
+X Sample rate is not the number of bits in each sample. That is bit depth.
+T c how many samples are taken each second
+T i the number of bits per sample
+
+7 f term
+Q What unit is sample rate measured in?
+A **Hertz** (Hz).
+P hertz / hz / khz / kilohertz
+W bits / bytes
+E One hertz is one sample per second here.
+X Bits measure bit depth, not sample rate.
+T c Hz
+T i bits
+
+8 f def
+Q What is bit depth?
+A The **number of bits** used to store **each sample**.
+P number of bits / bits per sample / bits for each sample / how many bits / bits used / bits in each sample
+W samples per second / samples a second / how often
+E More bits per sample means more possible amplitude levels.
+X Bit depth is not how often samples are taken. That is sample rate.
+T c how many bits are used for each sample
+T i how many samples per second
+
+9 c calc
+Q How many different amplitude levels does a bit depth of 4 allow?
+A 2 to the power 4 = **16** levels.
+P 16 / sixteen
+E Each extra bit doubles the number of levels.
+X 4 bits do not give 4 levels.
+T c 16
+T i 8
+
+10 c calc
+Q How many amplitude levels does a 16 bit depth give?
+A **65,536** levels.
+P 65536 / 65,536
+E 2 to the power 16 is 65,536, which is why 16 bit audio sounds so smooth.
+X It is not 256. That is 8 bit depth.
+T c 65536
+T i 256
+
+11 c explain
+Q Explain how increasing the sample rate improves sound quality.
+A Samples are **closer together**, so the digital version **follows the shape of the wave more closely** and captures higher frequencies.
+P closer together / more samples / more often / follows / more closely / more accurate / accurately / shape / higher frequencies / closer to the original / more detail
+W more bits / bits per sample / more levels
+E The gaps between samples shrink, so less of the wave is missed.
+X A higher sample rate does not make each sample more precise. That is bit depth.
+T c More samples are taken so it is closer to the original wave.
+T i Each sample has more bits.
+
+12 c explain
+Q Explain how increasing the bit depth improves sound quality.
+A Each sample can be recorded **more precisely**, because there are **more levels** to round to.
+P more levels / more amplitude levels / more precise / precisely / more accurate / accurately / less rounding / more values / finer / more possible values
+E Quieter details survive instead of being rounded away.
+X A higher bit depth does not take samples more often. That is sample rate.
+T c There are more levels so each sample is more accurate.
+T i It takes more samples per second.
+
+13 s compare
+Q Sample rate and bit depth are often confused. Explain the difference.
+A **Sample rate** is **how often** the wave is measured (samples per second, along the time axis). **Bit depth** is **how precisely** each measurement is recorded (bits per sample, along the amplitude axis).
+P pair: sample rate ~ how often / samples per second / per second / time / number of samples / how many samples
+P pair: bit depth ~ how precisely / bits per sample / bits / amplitude / precision / precise / accuracy / accurately / levels
+E One is about time, the other about amplitude.
+X Increasing one does not increase the other.
+T c Sample rate is how many samples per second, bit depth is how many bits per sample.
+T p Sample rate is how many samples per second.
+
+14 c misc
+Q Which does bit depth affect: how often the wave is measured, or how precisely each measurement is stored?
+A **How precisely each measurement is stored** (the amplitude).
+P how precisely each measurement is stored / how precisely / precisely / precision / how precise / how accurately / accuracy / amplitude / precise
+W how often
+E How often the wave is measured is the sample rate.
+X Bit depth has nothing to do with time.
+T c how precisely each measurement is stored
+T i how often the wave is measured
+
+15 c explain
+Q A recording's sample rate is doubled and nothing else changes. What happens to the file size?
+A It **doubles**.
+P doubles / doubled / double / twice / 2 times / two times / x 2 / times 2
+W halves / halved / quadruples / quadrupled / same
+E Twice as many samples are stored for every second.
+X The file does not quadruple: only one setting doubled.
+T c It doubles.
+T i It stays the same.
+
+16 c calc
+Q A 30 second mono clip is sampled at 8000 Hz with a bit depth of 8 bits. What is its size in bytes?
+A 8000 x 30 x 8 = 1,920,000 bits, and 1,920,000 ÷ 8 = **240,000 bytes**.
+P 240000 / 240,000
+E Sample rate x duration x bit depth gives bits; divide by 8 for bytes.
+X 1,920,000 is the size in bits.
+T c 240,000
+T i 1920000
+
+17 c calc
+Q A 5 second mono clip is sampled at 44,100 Hz with a bit depth of 16 bits. What is its size in kilobytes?
+A 44,100 x 5 x 16 = 3,528,000 bits = 441,000 bytes = **441 KB**.
+P 441
+E Bits, then bytes (÷ 8), then kilobytes (÷ 1000).
+X 3528 is kilobits, not kilobytes.
+T c 441
+T i 3528
+
+18 s calc
+Q A 1 minute stereo recording is sampled at 48,000 Hz with a bit depth of 16 bits. What is its size in megabytes?
+A 48,000 x 60 x 16 x 2 = 92,160,000 bits = 11,520,000 bytes = **11.52 MB**.
+P 11.52
+E Stereo has two channels, so multiply by 2.
+X 5.76 MB is the mono size.
+T c 11.52 MB
+T i 5.76
+
+19 c explain
+Q Why is a stereo file twice the size of the same recording in mono?
+A Stereo has **two channels**, so every sample is stored **twice**, once for each channel.
+P two channels / 2 channels / two tracks / 2 tracks / left and right / both channels / two sets / twice as many samples / two recordings / each channel
+E Each ear gets its own channel of samples.
+X Stereo does not use a higher sample rate. It uses two channels.
+T c because it has two channels
+T i because it is louder
+
+20 c term
+Q What sample rate gives CD quality sound?
+A **44,100 Hz** (44.1 kHz).
+P 44100 / 44,100 / 44.1
+E That is 44,100 measurements every second.
+X Telephone quality is about 8000 Hz, far lower.
+T c 44,100 Hz
+T i 8000
+
+21 c scen
+Q A podcast contains only speech. Why might it use a lower sample rate than a music recording?
+A A lower sample rate still sounds clear for speech, and it makes the **file smaller**, so it downloads faster.
+P smaller file / smaller / less storage / less space / file size / download faster / downloads faster / less data / quicker to download / smaller size
+E Speech does not need the high frequencies that music contains.
+X A lower sample rate does not make speech clearer. It saves space.
+T c It makes the file smaller and speech still sounds fine.
+T i It makes it louder.
+
+22 c misc
+Q A student says: "A higher sample rate makes the sound louder." Correct them.
+A Sample rate affects how **accurately the wave is reproduced**, which is quality. Loudness depends on the **amplitude** of the wave.
+P accurate / accurately / quality / closer / more samples / follows the wave / shape / detail / amplitude
+E Volume and quality are different properties of a recording.
+X Sample rate never changes the volume of a sound.
+T c It makes it more accurate, not louder.
+T i yes it does
+
+23 f term
+Q What is the amplitude of a sound wave?
+A The **height of the wave** at a given moment, which corresponds to **loudness**.
+P height / loudness / loud / volume / size of the wave / strength / how high
+E Sampling measures the amplitude at regular intervals.
+X Amplitude is not the pitch. Pitch depends on frequency.
+T c the height of the wave
+T i the pitch
+
+24 c explain
+Q Why do settings higher than CD quality give little audible benefit to most listeners?
+A Most people **cannot hear the difference** above 44,100 Hz at 16 bits, while the file keeps growing.
+P can't hear / cannot hear / not hear / hard to hear / human ear / not notice / not noticeable / can't tell / cannot tell / limits of hearing / no difference / can't notice
+E Precision rises, but human hearing has limits.
+X Higher settings are not worse. They are just not worth the extra size for most uses.
+T c People can't hear the difference.
+T i It sounds worse.
+
+25 c adv
+Q Give one advantage and one disadvantage of increasing the bit depth of a recording.
+A Advantage: **more precise** amplitudes, so better quality. Disadvantage: a **larger file**.
+P precise / accurate / quality / better sound / more levels / clearer / better / precision
+P larger / bigger / file size / more storage / more space / takes longer
+E Every quality setting trades against size.
+X Bit depth does not change how often samples are taken.
+T c better quality but a bigger file
+T p better quality
+
+26 c calc
+Q A 2 minute recording is 20 MB. What size would a 6 minute recording with the same settings be?
+A Three times as long, so three times the size: **60 MB**.
+P 60
+E At fixed settings, file size is proportional to duration.
+X It is not 40 MB: 6 minutes is three times 2 minutes.
+T c 60 MB
+T i 40
+
+27 c calc
+Q A clip uses 16 bits per sample and takes 1000 samples per second. How many bits does each second of audio use?
+A 1000 x 16 = **16,000 bits**.
+P 16000 / 16,000
+E Sample rate x bit depth gives the bits for one second.
+X 2000 is the number of bytes, not bits.
+T c 16000
+T i 2000
+
+28 s explain
+Q Explain why a sound sampled at 8000 Hz sounds duller than one sampled at 44,100 Hz.
+A With fewer samples per second, **higher frequencies cannot be captured**, and the wave's shape is reproduced **more roughly**.
+P higher frequencies / high frequencies / fewer samples / less often / roughly / less accurate / misses / missed / gaps / less detail / less accurately
+E The missing high frequencies are what make speech on a phone sound flat.
+X It is not quieter. It is less detailed.
+T c Fewer samples are taken, so high frequencies are missed.
+T i It is quieter.
+
+29 c term
+Q Which three values are multiplied together to give the size of a mono sound file in bits?
+A **Sample rate**, **duration** in seconds and **bit depth**.
+P sample rate / samples per second
+P duration / length / seconds / time
+P bit depth / bits per sample
+E For stereo, multiply by 2 as well.
+X Colour depth belongs to images, not sound.
+T c sample rate, length and bit depth
+T p sample rate and bit depth
+
+30 s exam self exam=4
+Q A 2 minute mono recording is sampled at 22,050 Hz with a bit depth of 8 bits. Calculate its size in megabytes. Show your working.
+A 2 minutes = 120 seconds. 22,050 x 120 x 8 = **21,168,000 bits**. ÷ 8 = **2,646,000 bytes**. ÷ 1000 ÷ 1000 = **2.646 MB**.
+P Converts 2 minutes to 120 seconds
+P Multiplies sample rate, duration and bit depth: 21,168,000 bits
+P Divides by 8 to get 2,646,000 bytes
+P Divides by 1000 twice to get 2.646 MB
+E Show each step with its unit; method marks survive a later slip.
+X Forgetting to convert minutes to seconds is the most common error.

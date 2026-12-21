@@ -1,0 +1,292 @@
+@ System and application software
+
+1 f def
+Q What is system software?
+A Software that **runs and maintains the computer itself**, such as the **operating system** and **utilities**.
+P runs the computer / run the computer / maintains / manages / operating system / os / utilities / utility / hardware / keeps the computer running
+E The computer needs system software to function at all.
+X A word processor is not system software.
+T c software that runs the computer like the operating system
+T i a game
+
+2 c compare
+Q What is the difference between system software and application software?
+A **System software** runs the computer itself. **Application software** lets the user **do a task**, such as browsing or writing.
+P pair: system software / system ~ runs the computer / computer itself / operating system / maintains / manages / hardware / function / run the computer
+P pair: application software / application / applications ~ task / tasks / user / word processor / browser / game / job / do things
+E Ask: does the user run it to get a job done, or does the computer need it to work?
+X A disk defragmenter is system software, even though a user can start it.
+T c System software runs the computer, application software lets the user do tasks.
+T p Application software lets you do tasks.
+
+3 f scen
+Q Is a word processor system software or application software?
+A **Application** software.
+P application software / application / app / applications
+W system software
+E It lets the user do a task: writing documents.
+X System software runs the computer; a word processor does not.
+T c application
+T c Application software.
+T i system software
+T i It is system software, not application software.
+
+@ The operating system
+
+4 f def
+Q What is an operating system?
+A System software that **manages the hardware and software** of a computer and provides an **environment for applications** to run.
+P manages hardware / manages the hardware / controls the hardware / manages software / platform / environment / run applications / manages / controls / hardware
+E Without an operating system, nothing else works.
+X An operating system is not an application such as a browser.
+T c software that manages the hardware and lets programs run
+T i a web browser
+
+5 f term
+Q What does GUI stand for?
+A **Graphical user interface**.
+P graphical user interface
+E A GUI uses windows, icons, menus and a pointer.
+X It is not "general user interface".
+T i general user interface
+
+6 c adv
+Q Why might an experienced network manager prefer a command line interface to a GUI?
+A It uses **very few resources** and is **more powerful**: commands are quick to type and tasks can be scripted.
+P few resources / fewer resources / less memory / less processing / powerful / faster / quicker / scripts / script / automate / more control / efficient
+E Experts can do in one command what takes many clicks in a GUI.
+X A command line is not easier for beginners.
+T c It is faster and more powerful for experts.
+T i It is easier to learn.
+
+7 c adv
+Q Give one disadvantage of a command line interface.
+A It has a **steep learning curve**: commands must be **memorised**, and typing mistakes are easy.
+P memorise / remember / learn / learning / hard / difficult / steep / commands / typing errors / mistakes / not user friendly
+E Beginners usually find a GUI much easier.
+X A command line does not use more memory than a GUI.
+T c You have to remember all the commands.
+T i It uses lots of memory.
+
+8 c explain
+Q Give two things the operating system does when it manages memory.
+A It **allocates memory** to each program and **keeps programs separate**, so one cannot overwrite another. It also **frees memory** when a program closes and manages virtual memory.
+P allocates / allocate / allocating / assigns / keeps separate / separate / frees / free / releases / virtual memory / decides which / which programs / overwrite / protect
+P allocates / allocate / allocating / assigns / keeps separate / separate / frees / free / releases / virtual memory / decides which / which programs / overwrite / protect
+E Separating programs stops one crashing another.
+X Memory management does not mean deleting files from the hard drive.
+T c It allocates memory to programs and frees it when they close.
+T p It allocates memory.
+
+9 c explain
+Q Explain how multitasking works on a single core CPU.
+A The operating system gives each process a **small slice of CPU time** and **switches between them** very rapidly, so they appear to run at once.
+P slice / time slice / small amount of time / turns / share the cpu / bit of time / short time
+P switch / switches / switching / rapidly / quickly / fast
+E The switching is so fast the user perceives the programs as simultaneous.
+X A single core does not truly run two programs at the same instant.
+T c It gives each program a slice of time and switches between them quickly.
+T p It switches between programs.
+
+10 f def
+Q Explain what a device driver does.
+A It **translates** operating system instructions into **commands a specific device understands**.
+P translates / converts / translate / interprets / translating
+P device / hardware / printer / commands / understands / peripheral
+E Each type of device needs its own driver.
+X A driver is software, not a cable.
+T c It translates instructions from the OS into commands the hardware understands.
+T p It translates instructions.
+
+11 c explain
+Q Why does plugging in a new printer often install software?
+A The printer needs its own **device driver**, so the operating system can **communicate** with it.
+P driver / device driver / drivers / communicate / translate / talk to
+E The driver turns print jobs into commands for that exact model.
+X The software is not a virus. It is the driver.
+T c It installs the driver.
+T i It installs a game.
+
+12 c trace
+Q Put these steps of printing in order: the driver turns the job into printer commands; the application asks the operating system to print; the printer prints; the operating system adds the job to the print queue.
+A The application **asks the operating system** to print; the OS adds the job to the **print queue**; the **driver** turns it into printer commands; the **printer prints**.
+P seq: asks / ask / request / application & queue & driver & printer prints / prints / printer
+E Applications reach the printer through the operating system and its driver.
+X The printer cannot print before the driver has translated the job.
+T c application asks the OS, the OS adds it to the queue, the driver translates it, the printer prints
+T i the printer prints, the driver translates it, the OS queues it, the application asks
+
+13 c explain
+Q Why can the same word processor print to many different printers?
+A Applications reach hardware **through the operating system and drivers**, and each printer's own **driver** handles its commands.
+P driver / drivers / operating system / os / through
+E The word processor never needs to know the printer's commands.
+X The word processor does not contain code for every printer.
+T c because each printer has its own driver
+T i because all printers are the same
+
+14 c explain
+Q Give two parts of user management carried out by the operating system.
+A **Creating and deleting accounts**, and **authenticating users** with usernames and passwords. It also sets **access levels**.
+P creating accounts / create accounts / creates accounts / deleting accounts / delete accounts / usernames / passwords / authentication / authenticating / authenticates / log in / login / access levels / permissions / access rights
+P creating accounts / create accounts / creates accounts / deleting accounts / delete accounts / usernames / passwords / authentication / authenticating / authenticates / log in / login / access levels / permissions / access rights
+E Access levels decide which files each user can reach.
+X User management is not the same as memory management.
+T c It creates accounts and checks passwords.
+T p It creates accounts.
+
+15 c explain
+Q Why does the operating system set different access levels for different users?
+A So each user can only reach the **files and settings their role needs**, protecting data from **unauthorised access** and accidental damage.
+P only access / restrict / restricted / limits / permission / permissions / protect / unauthorised / accidental / role / need / can't access / cannot access
+E A teacher might read student work but not change system settings.
+X Access levels are not about speed.
+T c so people can only access what they need
+T i to make the computer faster
+
+16 c term
+Q Give three functions of an operating system.
+A For example: providing a **user interface**, **memory management and multitasking**, and **managing peripherals** with drivers. User management and file management are others.
+P user interface / interface / gui / memory management / memory / multitasking / peripheral / peripherals / drivers / devices / user management / accounts / file management / files / folders / security
+P user interface / interface / gui / memory management / memory / multitasking / peripheral / peripherals / drivers / devices / user management / accounts / file management / files / folders / security
+P user interface / interface / gui / memory management / memory / multitasking / peripheral / peripherals / drivers / devices / user management / accounts / file management / files / folders / security
+E Each function hides the complexity of the hardware from the user and from applications.
+X Word processing is not a function of the operating system.
+T c user interface, memory management and drivers
+T p memory management
+
+@ Utility software
+
+17 f def
+Q What is utility software?
+A Software that performs **maintenance tasks** that keep a computer **running well**.
+P maintenance / maintain / maintains / keep the computer running / housekeeping / backup / defragment / compression / encryption / running well / optimise / tidy
+E Utilities are system software, but separate from the operating system.
+X A utility is not an application for a user's own task.
+T c software that does maintenance tasks
+T i software for writing essays
+
+18 f scen
+Q Give two examples of utility software.
+A **Backup** software and a **defragmenter**. Compression and encryption software are others.
+P backup / back up / defragmentation / defragmenter / defrag / defragment / compression / encryption / anti malware / antivirus / disk cleanup / firewall
+P backup / back up / defragmentation / defragmenter / defrag / defragment / compression / encryption / anti malware / antivirus / disk cleanup / firewall
+E Each keeps the computer secure, tidy or recoverable.
+X A web browser is not utility software.
+T c backup and defragmentation
+T p backup
+
+19 c explain
+Q What is fragmentation on a hard disk?
+A Parts of the same file are **stored in separate places** on the disk.
+P separate / scattered / different places / spread / pieces / parts / not together / split / broken up / all over
+E Files fragment because they are saved into whatever gaps are free.
+X Fragmentation does not damage the files themselves.
+T c parts of a file are scattered across the disk
+T i the disk is broken
+
+20 c explain
+Q Explain how defragmentation speeds up a hard disk drive.
+A It **rearranges** the parts of each file so they are stored **together**, so the **read write head moves less**.
+P together / contiguous / next to each other / rearranges / reorganises / moves / groups / in one place / back together
+P head moves less / less movement / less head movement / head / faster / quicker / less moving
+E It also gathers the free space into one area.
+X Defragmentation does not delete any files.
+T c It puts the parts of files back together so the head moves less.
+T p It puts files back together.
+
+21 c explain
+Q A user runs a defragmenter on their SSD. Why is this a bad idea?
+A An SSD has **no moving parts**, so there is **no speed benefit**, and the extra **writes shorten its life**, because flash has a finite number of write cycles.
+P no moving parts / no head / no benefit / no speed / doesn't help / does not help / not faster / no point / no improvement / doesn't speed / does not speed
+P writes / write cycles / wear / wears out / shortens / life / lifespan / damage / damages
+E Defragmenting only helps drives with moving read heads.
+X An SSD does not get slower when files are scattered.
+T c It has no moving parts so it doesn't help, and the writing wears it out.
+T p It has no moving parts so it doesn't help.
+
+22 c compare
+Q Compare a full backup with an incremental backup.
+A A **full** backup copies **every file**: slow to create but **quick to restore**. An **incremental** backup copies only **files changed since the last backup**: quick to create but **slower to restore**.
+P pair: full / full backup ~ every file / all files / everything / all the data / slow to create / quick to restore / all the files / more storage
+P pair: incremental / incremental backup ~ changed / changes / only new / since the last / quick to create / faster to create / slower to restore / less storage / only the changed
+E A weekly full backup with daily incremental backups balances the two.
+X An incremental backup alone cannot restore everything without the last full backup.
+T c A full backup copies everything, an incremental only copies files that changed.
+T p A full backup copies all the files.
+
+23 c scen
+Q Why is restoring from incremental backups slower than restoring from a full backup?
+A The **last full backup and every incremental backup since** must be **applied in order**.
+P every incremental / each incremental / all the incremental / all backups / in order / several backups / many backups / last full backup / full backup first / one after another / all of them
+E A full backup has everything in one place.
+X Incremental backups are not larger; they are more numerous.
+T c You have to restore the full backup and then every incremental one in order.
+T i Incremental backups are bigger.
+
+24 c scen
+Q Describe a typical backup strategy that balances speed of backing up with speed of restoring.
+A A **full backup weekly** and **incremental backups daily**.
+P all: full & week / weekly / sunday / weekend
+P all: incremental / incrementals & daily / day / every day / night / nightly
+E Daily incrementals are quick; the weekly full keeps restores manageable.
+X A full backup every hour would take too long and use too much storage.
+T c full backup every week and incremental every day
+T p a full backup every week
+
+25 c explain
+Q How does encryption software protect the data on a stolen laptop?
+A The data is **scrambled using a key**, so it is **unreadable** to the thief without the key.
+P scrambled / scrambles / unreadable / can't be read / cannot be read / without the key / key / useless / meaningless / can't understand
+E Full disk encryption protects every file at once.
+X Encryption does not stop the laptop being stolen.
+T c The data is scrambled so the thief can't read it.
+T i It stops the laptop being stolen.
+
+26 c explain
+Q Why is data compression counted as utility software?
+A It **reduces file sizes**, so **more can be stored** and files transfer faster: a maintenance job.
+P reduces / smaller / more can be stored / more space / store more / transfer faster / saves space / free up space / less space
+E Compression is covered in depth in the compression topic.
+X Compression software is not an application for a user's own creative task.
+T c It makes files smaller so more can be stored.
+T i It makes files bigger.
+
+27 c scen
+Q A school wants daily backups that use as little storage as possible. Which backup type suits this?
+A **Incremental** backups.
+P incremental
+E Only files that changed that day are copied.
+X A full backup every day would use far more storage.
+T c incremental
+T i full
+
+28 c compare
+Q What is the difference between the operating system and utility software?
+A **Utility software** is separate from the OS and does **maintenance tasks**. The **operating system** **manages the hardware** and runs applications.
+P pair: utility / utilities / utility software ~ maintenance / maintain / tasks / backup / separate / extra / defragment
+P pair: operating system / os ~ manages / hardware / runs applications / environment / controls / run programs
+E Both are system software.
+X The operating system is not a utility.
+T c Utilities do maintenance tasks, the operating system manages the hardware.
+T p Utilities do maintenance tasks.
+
+29 c scen
+Q Opening files on an old hard disk drive takes longer and longer. Suggest a utility and explain how it helps.
+A **Defragmentation**: it puts the parts of each file **back together**, so the head moves less and files open faster.
+P defragment / defragmentation / defragmenter / defrag
+P together / contiguous / fragmented / scattered / head / faster / less movement / quicker
+E Fragmentation builds up over time as files are saved and deleted.
+X Defragmentation would not help an SSD.
+T c Defragment it so files are stored together and the head moves less.
+T p defragmentation
+
+30 s exam self exam=4
+Q A user runs a web browser and a music player at the same time. Explain how the operating system manages memory and the processor to allow this.
+A The OS **allocates memory** to each program and **keeps them separate**, so one cannot overwrite the other. It gives each program **slices of CPU time** and **switches rapidly** between them, so both appear to run at once. If RAM fills, it uses **virtual memory**.
+P Allocates memory to each program
+P Keeps the programs' memory separate so one cannot overwrite the other
+P Gives each process slices of CPU time and switches rapidly between them
+P Uses virtual memory if RAM becomes full
+E Name the job, then explain how it helps the two programs run together.
+X "The OS runs them both" earns nothing without how.

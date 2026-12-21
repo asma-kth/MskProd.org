@@ -1,0 +1,291 @@
+@ Malware
+
+1 f def
+Q What is malware?
+A Software written to **cause harm** to a computer system or its data.
+P cause harm / harm / damage / harmful / malicious / disrupt / steal / hurt / attack
+E Viruses, worms, Trojans, ransomware and spyware are all malware.
+X Malware is not a hardware fault. It is software written on purpose.
+T c software designed to damage a computer
+T i a broken hard drive
+
+2 c compare
+Q A virus and a worm both spread. How do they spread differently?
+A A **virus attaches to a host file** and spreads when a **user opens or shares** that file. A **worm spreads by itself** across a network, **without any user action**.
+P pair: virus / viruses ~ host file / attaches / file / user opens / opened / shared / needs a user / user action / host / someone opens / open the file
+P pair: worm / worms ~ by itself / on its own / itself / without user / no user / automatically / without any user / self replicating / without anyone
+E Because a worm needs no user action, it can spread very fast.
+X A worm does not need a host file.
+T c A virus needs a host file to be opened, a worm spreads on its own.
+T p A worm spreads by itself.
+
+3 f def
+Q What is a Trojan?
+A Malware **disguised as legitimate software**, which the user **installs willingly**.
+P disguised / pretends / looks like / legitimate / genuine / real software / useful program / installs willingly / user installs / tricks / disguise / fake software
+E Once installed, it does something harmful in the background.
+X A Trojan does not spread by itself like a worm.
+T c malware that pretends to be a useful program
+T i malware that spreads by itself
+
+4 f def
+Q What does ransomware do?
+A It **encrypts the victim's files** and **demands payment** for the key.
+P encrypts / encrypt / encrypted / locks / locked / scrambles
+P payment / pay / ransom / money / demands / bitcoin
+E Good backups mean the files can be restored without paying.
+X Ransomware does not just delete files. It locks them and demands money.
+T c It encrypts your files and asks for money to unlock them.
+T p It locks your files.
+
+5 f def
+Q What does spyware do?
+A It **secretly records activity**, such as **keystrokes**, and sends it to an attacker.
+P records / monitors / spies / tracks / keystrokes / keylogger / secretly / watches / collects data / steals information / logs
+E Passwords typed on an infected machine can be captured this way.
+X Spyware does not usually announce itself or demand payment.
+T c It secretly records what you type.
+T i It encrypts your files.
+
+6 c scen
+Q A file opened from a USB stick starts infecting other files on the computer. What type of malware is this?
+A A **virus**: it needs a host file and a user to open it.
+P virus
+E Viruses spread through shared files such as USB sticks and email attachments.
+X A worm would spread across the network by itself, without anyone opening a file.
+T c a virus
+T i a worm
+
+@ Social engineering
+
+7 f def
+Q What is social engineering?
+A **Manipulating people** into revealing information or doing something that compromises security.
+P manipulating people / manipulate / manipulating / tricking people / trick / tricks / tricking / deceive / persuade / people / human / humans
+E It targets human trust rather than a software flaw.
+X Social engineering does not need any hacking software.
+T c tricking people into giving away information
+T i a virus
+
+8 f def
+Q What is phishing?
+A **Fraudulent emails or messages** pretending to be from a **legitimate organisation**, designed to trick the victim into revealing personal details.
+P email / emails / messages / message / texts / fake / fraudulent
+P pretending / pretend / pretends / legitimate / genuine / real / trusted / bank / organisation / company / password / bank details / personal details / personal information / trick
+E Phishing messages often create urgency, such as a warning that an account will close.
+X Phishing is not a virus, though a phishing link may lead to malware.
+T c fake emails pretending to be from your bank
+T p fake emails
+
+9 c def
+Q What is shouldering?
+A **Watching someone** enter a PIN or password.
+P watching / watch / looking over / look over / observing / over their shoulder / see them type / spying / looking at
+E Shielding the keypad is a simple defence.
+X Shouldering needs no technology at all.
+T c watching someone type their password
+T i guessing passwords
+
+10 c def
+Q What is blagging?
+A **Inventing a scenario** to gain trust, such as phoning someone while **pretending to be IT support**, to get information.
+P inventing / invented / made up / scenario / pretending / pretend / lie / lying / story / pretext / impersonate / impersonating
+E Staff training and checking identities defeat blagging.
+X Blagging is not a brute force attack.
+T c making up a story to get someone to tell you their password
+T i trying every password
+
+11 c explain
+Q Why are people often called the weakest point in network security?
+A A person can be **persuaded or tricked** into handing over a password, and no technical defence stops someone who has been given **valid credentials**.
+P tricked / trick / persuaded / manipulated / fooled / mistakes / give away / hand over / reveal / careless / human error / deceived
+E No firewall can stop an attacker who logs in with a real password.
+X People are not weak because they are slow. They can be deceived.
+T c People can be tricked into giving their passwords away.
+T i People type slowly.
+
+12 c scen
+Q A company's staff keep replying to fake emails that ask for their passwords. What is the best way to reduce this?
+A **Staff training**, so they can recognise phishing.
+P training / train / educate / education / teach / awareness / courses / trained
+E Training targets the human weakness that phishing exploits.
+X A firewall cannot stop someone choosing to reply to an email.
+T c train the staff to spot phishing
+T i install a firewall
+
+@ Other attacks
+
+13 f def
+Q What is a brute force attack?
+A **Trying every possible combination** of characters until the password is found.
+P every combination / every possible / all combinations / every password / all possible / trying combinations / guessing / repeatedly trying / trial and error / lots of passwords / many passwords
+E Automated tools can make millions of attempts per second.
+X Brute force does not trick a person. It is automated guessing.
+T c trying every password until one works
+T i tricking someone into giving a password
+
+14 c scen
+Q Give two ways to defend against a brute force attack.
+A Use **strong, long passwords** and **limit the number of login attempts**. Two factor authentication also helps.
+P strong passwords / strong password / long passwords / long password / complex passwords / limit attempts / limit login attempts / limiting login attempts / lock out / lockout / locked out / two factor / 2fa / captcha / delay
+P strong passwords / strong password / long passwords / long password / complex passwords / limit attempts / limit login attempts / limiting login attempts / lock out / lockout / locked out / two factor / 2fa / captcha / delay
+E Long passwords make the number of combinations enormous.
+X Anti malware does not stop brute force attempts.
+T c strong passwords and limiting the number of attempts
+T p strong passwords
+
+15 c def
+Q What is a denial of service attack?
+A **Flooding a server** with so many requests that it **cannot respond** to genuine users.
+P flood / flooding / floods / overload / overwhelm / too many requests / lots of requests / huge number of requests / bombard / spam requests
+P cannot respond / can't respond / unavailable / crash / crashes / goes down / genuine users / real users / slow / stops / offline / stop working
+E The service becomes unavailable, even though no data is stolen.
+X A denial of service attack does not usually steal data.
+T c flooding a server with requests so real users can't use it
+T p flooding a server with requests
+
+16 c compare
+Q Why is a DDoS attack harder to block than a DoS attack?
+A It uses **many compromised machines** at once, so the traffic comes from **thousands of different addresses**.
+P many computers / many machines / many devices / lots of computers / multiple computers / botnet / thousands / different addresses / many addresses / distributed / many sources / multiple sources / lots of devices
+E Blocking one address does nothing when thousands are attacking.
+X A DDoS is not simply a stronger single computer.
+T c It comes from lots of different computers.
+T i It is faster.
+
+17 c def
+Q What is SQL injection?
+A Entering **SQL code into an input field** so that an unprotected database runs it.
+P sql code / sql / code / commands / sql commands
+P input / input field / text box / search box / form / login box / login form / box
+E It can reveal, change or delete data in the database.
+X SQL injection is not a virus. It abuses badly written input handling.
+T c typing SQL code into an input box so the database runs it
+T p typing code
+
+18 c scen
+Q What is the main defence against SQL injection?
+A **Input validation** (or parameterised queries), so input is checked before it reaches the database.
+P validation / validate / validating / sanitisation / sanitise / sanitising / parameterised / prepared statements / check input / checking input / checks input
+E Never pass user input straight into a database query.
+X A firewall does not stop SQL injection through a website's own form.
+T c input validation
+T i a firewall
+
+19 c def
+Q What is data interception?
+A **Capturing data while it travels** across a network.
+P capture / captured / capturing / intercept / intercepted / steal / stolen / read / packet sniffing / sniffing / while travelling / in transit / during transmission
+E Encryption makes intercepted data useless.
+X Interception happens in transit, not on the stored disk.
+T c capturing data as it is sent across a network
+T i deleting files
+
+@ Prevention
+
+20 f def
+Q Describe penetration testing.
+A **Deliberately attacking your own system, with permission**, to **find weaknesses** before a real attacker does.
+P attack / attacking / simulated attack / hack / hacking / test the system / testing / attempt to break in
+P weaknesses / weakness / vulnerabilities / vulnerability / find problems / flaws / holes / security issues / gaps
+E The report lists vulnerabilities so they can be fixed.
+X Penetration testing is authorised. It is not a criminal attack.
+T c hacking your own system to find weaknesses
+T p testing the system
+
+21 c explain
+Q How does anti malware software work, and why must it be kept up to date?
+A It **scans files against known malware signatures** and monitors behaviour. It must be **updated** because **new malware appears constantly**.
+P scans / scan / signatures / database / known malware / compare / compares / detects / checks files / monitors
+P new malware / new viruses / new threats / appears constantly / recognise new / latest / new ones
+E Quarantined files cannot run until they are checked.
+X Anti malware cannot spot malware it has never heard of as reliably as known malware.
+T c It scans files for known viruses, and it needs updating because new viruses keep appearing.
+T p It scans files.
+
+22 f def
+Q Explain the job of a firewall.
+A It **inspects incoming and outgoing traffic** and **blocks** anything that does not meet its **rules**.
+P inspects / monitors / checks / examines / filters / scans / traffic / data
+P blocks / block / prevents / stops / rules / unauthorised / blocking
+E A firewall can block specific ports, addresses or applications.
+X A firewall does not remove viruses already on a computer.
+T c It checks traffic and blocks anything not allowed by its rules.
+T p It checks traffic.
+
+23 c explain
+Q Why should a student account have fewer permissions than an administrator account?
+A Each user can only access **what their role needs**, which **limits the damage** a compromised account or a mistake can do.
+P only access / limits / limit / damage / role / need / prevent changes / can't change / cannot change / can't access / cannot access / restricted / fewer files / protect / can't do as much / cannot do as much / not as much damage / can't do much / cannot do much / less harm
+E A student cannot see staff files or change system settings.
+X Fewer permissions do not make the account slower.
+T c so if the account is hacked it can't do as much damage
+T i so the computer runs faster
+
+24 c explain
+Q Does encryption stop data from being intercepted? Explain.
+A **No**: encryption does not stop interception, but it makes intercepted data **unreadable** without the key.
+P unreadable / useless / can't be read / cannot be read / can't understand / cannot understand / meaningless / scrambled / without the key / no key / can't use / cannot use
+W stops interception / prevents interception / stops it being intercepted / stops data being intercepted
+E This distinction is frequently tested.
+X Encryption protects the meaning of data, not the data's journey.
+T c No, but the data can't be read without the key.
+T i Yes, it stops interception.
+
+25 c def
+Q Give two features of a strong password.
+A It is **long**, and it **mixes character types** such as upper case, digits and symbols. It avoids dictionary words and personal information.
+P long / length / 8 characters / 12 characters / mix / mixture / symbols / numbers / uppercase / capital / special characters / not a dictionary word / no dictionary words / no personal information / not personal / random / unpredictable / lowercase
+P long / length / 8 characters / 12 characters / mix / mixture / symbols / numbers / uppercase / capital / special characters / not a dictionary word / no dictionary words / no personal information / not personal / random / unpredictable / lowercase
+E Every extra character multiplies the combinations a brute force attack must try.
+X A pet's name is not a strong password: it is personal and guessable.
+T c long with symbols and numbers
+T p long
+
+26 c explain
+Q How does two factor authentication improve security?
+A It adds a **second requirement**, such as a code sent to a phone, so a **stolen password alone is not enough**.
+P second / another / extra / code / phone / text / two steps / stolen password / not enough / additional / two things
+E The attacker would need the password and the phone.
+X Two factor authentication does not make passwords longer.
+T c You need a code from your phone as well as the password.
+T i It makes the password longer.
+
+27 c term
+Q Give two examples of physical security.
+A **Locked server rooms** and **keycard access**. CCTV and alarms are others.
+P locked rooms / locks / lock / locked / keycard / key card / cctv / cameras / alarms / alarm / security guards / guards / biometric / fingerprint / locked server room
+P locked rooms / locks / lock / locked / keycard / key card / cctv / cameras / alarms / alarm / security guards / guards / biometric / fingerprint / locked server room
+E Software security is useless if someone can walk out with the server.
+X A firewall is not physical security.
+T c CCTV and locked doors
+T p CCTV
+
+28 c scen
+Q Data is being intercepted on a wireless network. What is the best defence?
+A **Encryption**, so intercepted data cannot be read.
+P encrypt / encryption / encrypted / https / wpa
+E Interception pairs with encryption in exam questions.
+X A firewall does not stop someone capturing wireless signals.
+T c encryption
+T i a firewall
+
+29 c scen
+Q A login form passes whatever is typed directly to a database. Name the attack this allows and one defence.
+A **SQL injection**. Defend with **input validation** or parameterised queries.
+P sql injection / sql
+P validation / validate / sanitise / sanitisation / parameterised / prepared statements / check input / checking input
+E The database must never run text typed by a user as code.
+X Encryption does not stop SQL injection.
+T c SQL injection, use input validation
+T p SQL injection
+
+30 s exam self exam=4
+Q A small business stores customer data on its network. Describe two threats to the data and a suitable prevention for each.
+A **Phishing**: staff are tricked into giving passwords, so **train staff** to spot fake emails. **Ransomware**: files are encrypted for a ransom, so use **anti malware** and keep **backups**.
+P Names and describes a first threat, such as phishing or malware
+P Gives a matching prevention and explains how it helps
+P Names and describes a second, different threat
+P Gives a matching prevention for the second threat
+E Match each defence to its threat.
+X Listing defences without linking them to threats earns little.

@@ -1,0 +1,283 @@
+@ Bitmaps and pixels
+
+1 f def
+Q What is a bitmap image?
+A An image stored as a **grid of pixels**, where the **colour of each pixel is a binary value**.
+P grid of pixels / pixels / grid / dots / squares
+P colour / colours / binary / binary value / number / binary number
+E Put enough small pixels together and the eye sees a photograph instead of squares.
+X A bitmap is not stored as shapes and lines. That would be a vector image.
+T c a grid of pixels where each pixel's colour is stored in binary
+T p lots of pixels
+
+2 f term
+Q What does the word pixel stand for?
+A **Picture element**.
+P picture element
+E A pixel is the smallest single point in a bitmap image, holding one colour.
+X It is not "picture cell" or "pixel unit".
+T i picture cell
+
+3 f def
+Q What is the resolution of an image?
+A The **number of pixels** in the image, usually given as **width by height**, such as 1920 x 1080.
+P number of pixels / how many pixels / pixels / width by height / width and height / dimensions
+E Higher resolution means more detail and a larger file.
+X Resolution is not the number of colours. That depends on colour depth.
+T c how many pixels it has
+T i how many colours it has
+
+4 c explain
+Q Why does a higher resolution give a larger file size?
+A There are **more pixels**, and the colour of every pixel must be stored.
+P more pixels / extra pixels / pixels / more data / more colours to store
+E Each extra pixel adds as many bits as the colour depth.
+X Resolution does not change the colour depth. It changes the number of pixels.
+T c because there are more pixels to store
+T i because it has more colours
+
+5 c explain
+Q What does pixelated mean, and what causes it?
+A The image looks **blocky**, because there are **too few pixels** for the size it is shown at, so each pixel becomes a visible square.
+P blocky / squares / blurry / jagged / visible pixels / see the pixels / grainy / blocks / squares are visible
+P too few pixels / not enough pixels / low resolution / enlarged / stretched / bigger / zoomed / few pixels / blown up / made larger
+E Enlarging an image cannot add detail that was never captured.
+X Pixelation is not caused by the colour depth. It is caused by too few pixels.
+T c It looks blocky because there aren't enough pixels for the size.
+T p It looks blocky.
+
+6 f def
+Q What is colour depth?
+A The **number of bits** used to store the **colour of each pixel**.
+P number of bits / bits per pixel / bits / how many bits
+E n bits of colour depth give 2 to the power n colours.
+X Colour depth is measured in bits, not in colours.
+T c the number of bits used for each pixel's colour
+T i the number of colours
+
+7 c calc
+Q How many different colours can a colour depth of 3 bits give?
+A 2 x 2 x 2 = **8** colours.
+P 8 / eight
+E Each extra bit doubles the number of colours.
+X 3 bits do not give 3 colours, and they do not give 6.
+T c 8
+T i 6
+
+8 c calc
+Q How many colours does an 8 bit colour depth allow?
+A **256** colours (2 to the power 8).
+P 256
+E 8 bit colour is used for GIF images and older games.
+X It is not 8 colours. 8 is the number of bits.
+T c 256
+T i 8
+
+9 c calc
+Q An image must show 60 different colours. What is the smallest colour depth that allows this?
+A **6 bits**, because 5 bits give only 32 colours and 6 bits give 64.
+P 6 / six
+E Find the smallest power of 2 that is at least the number of colours needed.
+X 5 bits are not enough: 32 is fewer than 60.
+T c 6 bits
+T i 5
+
+10 c explain
+Q Why are 24 bit colours often written as three separate values?
+A The 24 bits are **8 bits each for red, green and blue**.
+P all: red & green & blue ; rgb ; 8 bits each / 8 bits for each / three channels / 3 channels
+E Mixing different amounts of red, green and blue makes over 16 million colours.
+X The three values are not hue, size and position.
+T c 8 bits for each of red, green and blue
+T i because there are three pixels
+
+11 c misc
+Q A student says a colour depth of 4 means the image can use four colours. Correct them.
+A Colour depth is measured in **bits**, so 4 bits give **16 colours** (2 to the power 4).
+P 16 / sixteen
+E 2 x 2 x 2 x 2 = 16.
+X Colour depth is never a number of colours.
+T c 4 bits gives 16 colours.
+T i 8
+
+12 c explain
+Q Why does a hexadecimal colour code such as `#FF8800` have six digits?
+A It uses **two hex digits for each of red, green and blue**: one byte per colour, 24 bits in all.
+P all: red & green & blue ; rgb ; two digits each / two per colour / three colours / 24 bits / 3 bytes / three bytes / each colour
+E FF8800 is full red, about half green and no blue, which is orange.
+X The six digits are not six separate pixels.
+T c Two digits each for red, green and blue.
+T i Because there are six colours.
+
+@ Metadata
+
+13 f def
+Q Metadata is described as data about data. Give two examples of metadata stored with an image.
+A For example the **width and height** and the **colour depth**. Others are the file format, the date created and the camera settings.
+P width / height / dimensions / colour depth / file format / format / date / time / camera / location / gps / resolution / file size / author / settings / created
+P width / height / dimensions / colour depth / file format / format / date / time / camera / location / gps / resolution / file size / author / settings / created
+E Metadata is stored alongside the pixel data in the file.
+X The pixel colours themselves are the data, not metadata.
+T c the width and the date it was taken
+T p the width
+
+14 c explain
+Q Why must an image file store its width and height as metadata?
+A Without them the computer could not **arrange the pixel values into the right grid**, so the image would be **displayed wrongly**.
+P arrange / grid / rows / displayed correctly / display correctly / display it properly / reconstruct / scrambled / where each pixel goes / how many pixels per row / layout / wrong shape / shown correctly / displayed properly / display properly / shown properly
+E The pixel data is one long list. The width says where each row ends.
+X Width and height are not there to make the file smaller.
+T c So it knows how to arrange the pixels into rows.
+T i To make it smaller.
+
+15 c misc
+Q What effect does metadata have on the size of an image file?
+A It **increases** the file size slightly.
+P increases / increase / bigger / larger / adds / more / slightly larger / slightly bigger
+W decreases / smaller / reduces
+E Calculation questions sometimes add a fixed amount for metadata.
+X Metadata does not compress the image.
+T c It makes it slightly bigger.
+T i It makes it smaller.
+
+@ File size calculations
+
+16 f term
+Q Give the formula for the size of an uncompressed image in bits.
+A **Colour depth x width x height**.
+P colour depth / bit depth / bits per pixel
+P all: width & height ; resolution ; number of pixels
+E Divide by 8 for bytes, then by 1000 for kilobytes.
+X Leaving out colour depth gives the number of pixels, not the size in bits.
+T c width x height x colour depth
+T p width x height
+
+17 c calc
+Q An image is 200 by 100 pixels with a colour depth of 8 bits. What is its size in bytes?
+A 8 x 200 x 100 = 160,000 bits, and 160,000 ÷ 8 = **20,000 bytes**.
+P 20000 / 20,000
+E Bits first, then divide by 8 for bytes.
+X 160,000 is the size in bits.
+T c 20,000
+T i 160000
+
+18 c calc
+Q An image is 1000 by 500 pixels with a colour depth of 24 bits. What is its size in megabytes?
+A 24 x 1000 x 500 = 12,000,000 bits = 1,500,000 bytes = **1.5 MB**.
+P 1.5
+E Bits, then bytes (÷ 8), then kilobytes (÷ 1000), then megabytes (÷ 1000).
+X 12 is megabits, not megabytes: you still need to divide by 8.
+T c 1.5 MB
+T i 12
+
+19 s calc
+Q An image is 400 by 300 pixels with a colour depth of 16 bits, and its metadata is 2 KB. What is the total file size in kilobytes?
+A 16 x 400 x 300 = 1,920,000 bits = 240,000 bytes = 240 KB, plus 2 KB = **242 KB**.
+P 242
+E Add the metadata only after converting the pixel data to kilobytes.
+X 240 KB leaves out the metadata.
+T c 242 KB
+T i 240
+
+20 c calc
+Q A black and white image uses 1 bit per pixel and is 50 by 40 pixels. How many bits does it use?
+A 1 x 50 x 40 = **2000 bits**.
+P 2000 / 2,000
+E With 1 bit per pixel, the number of bits equals the number of pixels.
+X 250 is the size in bytes, not bits.
+T c 2000
+T i 250
+
+21 c explain
+Q An image's width and height are both doubled. By what factor does the uncompressed file size change?
+A It becomes **four times** larger, because the number of pixels is multiplied by 2 x 2.
+P 4 times / four times / quadruple / quadruples / quadrupled / times 4 / x 4 / multiplied by 4 / factor of 4 / 4x
+E Doubling both dimensions quadruples the pixels.
+X It does not simply double. Both dimensions doubled, so the pixels went up by four.
+T c It is 4 times bigger.
+T i It doubles.
+
+22 c explain
+Q The colour depth of an image is halved and nothing else changes. What happens to the file size?
+A The file size **halves**.
+P halves / halved / half / divided by 2 / divides by 2 / 50%
+E Each pixel now takes half as many bits.
+X Halving colour depth does not halve the number of colours. It shrinks it far more.
+T c It halves.
+T i It quarters.
+
+23 c calc
+Q An uncompressed image is 600 KB with a colour depth of 8 bits. The colour depth is increased to 24 bits. What is the new size?
+A 24 is three times 8, so the size triples: **1800 KB**.
+P 1800 / 1,800 / 1.8 mb
+E File size is proportional to colour depth when the resolution stays the same.
+X It is not 1200 KB: 24 bits is three times 8 bits, not double.
+T c 1800 KB
+T i 1200
+
+24 c adv
+Q Give one advantage and one disadvantage of increasing an image's resolution.
+A Advantage: **more detail**. Disadvantage: a **larger file size**.
+P more detail / detail / sharper / clearer / better quality / higher quality / less pixelated / smoother / more detailed
+P larger file / bigger file / file size / more storage / more space / takes longer / slower / larger size / bigger size
+E Every quality improvement costs storage.
+X Resolution does not affect the number of colours available.
+T c It has more detail but the file is bigger.
+T p more detail
+
+25 s compare
+Q Compare the effect on quality of increasing the colour depth with increasing the resolution.
+A Increasing **colour depth** gives **more colours**, so gradients look smoother. Increasing **resolution** gives **more pixels**, so the image shows more detail. Both increase the file size.
+P pair: colour depth ~ more colours / colours / smoother / gradients / shades / more shades
+P pair: resolution ~ more pixels / pixels / detail / sharper / more detail
+E The two settings improve different things.
+X More pixels do not give more colours, and more colours do not give more detail.
+T c Colour depth gives more colours and resolution gives more pixels.
+T p Colour depth gives more colours.
+
+26 c term
+Q What colour depth does an image need if it only uses black and white?
+A **1 bit** per pixel: 0 for one colour and 1 for the other.
+P 1 / 1 bit / one bit / single bit
+E 1 bit gives 2 to the power 1 = 2 colours.
+X 2 bits would give 4 colours, more than needed.
+T c 1 bit
+T i 2
+
+27 c scen
+Q A website owner wants the photos on their pages to load faster. Suggest two changes to the image files.
+A **Reduce the resolution** and **reduce the colour depth**, or use **lossy compression**.
+P reduce resolution / lower resolution / smaller resolution / decrease resolution / fewer pixels / reduce colour depth / lower colour depth / decrease colour depth / fewer colours / compress / compression / lossy / jpeg / smaller dimensions / reduce the size
+P reduce resolution / lower resolution / smaller resolution / decrease resolution / fewer pixels / reduce colour depth / lower colour depth / decrease colour depth / fewer colours / compress / compression / lossy / jpeg / smaller dimensions / reduce the size
+E Each change cuts the amount of data to download.
+X A faster computer for the website owner would not help visitors.
+T c lower the resolution and compress them
+T p compress them
+
+28 s explain
+Q Why does a 24 bit image show smoother colour gradients than an 8 bit image?
+A 24 bits give over **16 million colours** instead of **256**, so neighbouring shades differ by tiny amounts instead of visible steps (banding).
+P more colours / millions / 16 million / 16777216 / 16,777,216 / more shades / banding / smaller steps / closer shades / far more colours
+E With only 256 colours, a smooth sky shows visible stripes.
+X The number of pixels is the same. The difference is the colours available.
+T c It has millions more colours, so there is less banding.
+T i It has more pixels.
+
+29 c calc
+Q How many bytes does one true colour pixel take?
+A True colour uses 24 bits, which is **3 bytes**.
+P 3 / 3 bytes / three bytes
+E 24 ÷ 8 = 3, one byte each for red, green and blue.
+X 24 is the number of bits, not bytes.
+T c 3
+T i 24
+
+30 s exam self exam=4
+Q An image is 1200 pixels wide and 800 pixels high with a colour depth of 8 bits. Calculate its size in kilobytes. Show your working.
+A 8 x 1200 x 800 = **7,680,000 bits**. 7,680,000 ÷ 8 = **960,000 bytes**. 960,000 ÷ 1000 = **960 KB**.
+P Multiplies colour depth by width and height: 7,680,000 bits
+P Divides by 8 to get 960,000 bytes
+P Divides by 1000 to get 960 KB
+P Shows units on each line of working
+E Method marks are earned for each correct step, even if a later step slips.
+X Dividing by 1024 gives a slightly different answer. Use 1000 unless told otherwise.

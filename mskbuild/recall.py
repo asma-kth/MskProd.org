@@ -276,7 +276,7 @@ def check_item(bank, it, terms=None):
     for text in prose:
         if DASH.search(_prose(text)):
             out.append("%s: a dash in the prose: %s" % (w, _prose(text).strip()[:80]))
-        if "  " in _prose(text).replace("\n", " ").strip() and "```" not in text:
+        if "  " in CODE.sub("x", str(text or "")).replace("\n", " ").strip() and "```" not in text:
             out.append("%s: a double space in: %s" % (w, text.strip()[:60]))
         bad = _american(text)
         if bad:

@@ -1,0 +1,330 @@
+@ LAN and WAN
+
+1 f def
+Q What is a computer network?
+A Two or more computers **connected together** so they can **share data and resources**.
+P connected / connect / linked / joined / connection
+P share / sharing / communicate / exchange / send data / transfer data
+E Sharing printers, files and an internet connection are the usual reasons to network.
+X One computer with a printer attached is not a network.
+T c computers linked together so they can share files
+T p computers that are connected
+
+2 f term
+Q What does LAN stand for?
+A **Local area network**.
+P local area network
+W large area network / long area network
+E A LAN covers a small area, such as one building.
+X It is not "large area network".
+T i large area network
+
+3 f term
+Q What does WAN stand for?
+A **Wide area network**.
+P wide area network
+W world area network / wireless area network
+E The internet is the biggest WAN of all.
+X It is not "wireless area network": a WAN can be wired.
+T i wireless area network
+
+4 c compare
+Q Give two differences between a LAN and a WAN.
+A A **LAN** covers a **small area** and its hardware is **owned** by the organisation. A **WAN** covers a **large area** using infrastructure the organisation **does not own**.
+P pair: lan ~ small / small area / one building / one site / small geographical ; pair: wan ~ large / large area / wide / world / country / cities / large geographical
+P pair: lan ~ owns / owned / own / ownership ; pair: wan ~ leased / lease / leases / rented / not own / doesn't own / does not own / third party / telecommunications
+E Ownership is the difference many students forget.
+X Wireless or wired is not the difference: both LANs and WANs can use either.
+T c A LAN covers a small area and the hardware is owned, a WAN covers a large area using leased lines.
+T p A LAN is small and a WAN is large.
+
+5 c explain
+Q Apart from size, what is the key difference between a LAN and a WAN?
+A **Ownership**: in a LAN the organisation **owns the hardware**. In a WAN it uses **third party infrastructure** it does not own.
+P owns / owned / ownership / own / leased / lease / third party / rented / telecommunications / doesn't own / does not own / not owned
+E A bank's WAN runs over lines leased from telecommunications companies.
+X Speed is not the key difference.
+T c Who owns the hardware.
+T i The speed.
+
+6 f scen
+Q Give an example of a WAN.
+A **The internet**. A bank connecting branches in different cities is another.
+P internet / bank branches / branches / offices in different cities / company with offices / cities / countries
+E Any network spanning a large geographical area is a WAN.
+X A school network on one site is a LAN, not a WAN.
+T c the internet
+T i a school network
+
+7 c adv
+Q Give two advantages of connecting computers in a network.
+A Users can **share files** and **share hardware** such as printers. Data can also be **backed up centrally**.
+P share files / sharing files / share data / share printers / share hardware / share internet / share an internet connection / central backup / backup / centrally managed / central management / updates / communicate / user accounts / share resources / share software / share a printer
+P share files / sharing files / share data / share printers / share hardware / share internet / share an internet connection / central backup / backup / centrally managed / central management / updates / communicate / user accounts / share resources / share software / share a printer
+E Sharing one printer between many users saves money.
+X Networking does not make each computer's processor faster.
+T c share files and share a printer
+T p share files
+
+8 c adv
+Q Give two disadvantages of a computer network.
+A It is **expensive** to set up, and **malware can spread** quickly across it. If the server fails, everyone is affected.
+P expensive / cost / costly / malware / viruses / virus / spread / server fails / server failure / network manager / staff / security risk / hacking / hackers / cabling
+P expensive / cost / costly / malware / viruses / virus / spread / server fails / server failure / network manager / staff / security risk / hacking / hackers / cabling
+E Most disadvantages come from cost and from shared risk.
+X A network does not stop computers working alone; they can still run programs.
+T c It is expensive and viruses can spread.
+T p It is expensive.
+
+@ Network hardware
+
+9 f term
+Q What does NIC stand for, and what does it do?
+A **Network interface card**: it lets a device **connect to a network**.
+P network interface card / network interface controller
+P connect / connects / join / access the network / connection / connecting
+E Every NIC has a unique MAC address.
+X A NIC does not connect separate networks together. That is a router.
+T c network interface card, it lets the computer connect to the network
+T p network interface card
+
+10 f def
+Q What does a switch do on a LAN?
+A It connects devices and sends each frame **only to the device it is meant for**, using the **MAC address**.
+P only to the correct device / correct device / intended device / right device / mac address / mac / destination / only to / recipient / specific device / device it is meant for
+E Sending data only where it is needed reduces unnecessary traffic.
+X A switch does not connect different networks together. That is a router.
+T c It sends data only to the right device using MAC addresses.
+T i It connects the LAN to the internet.
+
+11 f def
+Q What is the job of a router?
+A It connects **different networks** together and **directs data between them** using IP addresses.
+P different networks / networks together / between networks / to the internet / other networks / two networks / separate networks / lan to the internet / multiple networks / another network
+E A home router joins the home LAN to the internet.
+X A router does not send frames to devices inside a LAN by MAC address. That is a switch.
+T c It connects different networks together.
+T i It connects devices on one network.
+
+12 c misc need=1
+Q A student says a switch connects a home network to the internet. Correct them.
+A A **router** connects the home network to the internet. A switch only works **inside one network**, using MAC addresses.
+P router
+P inside / within / one network / same network / local network / lan / mac
+E Many home routers include a built in switch, which causes this confusion.
+X A switch never routes data between networks.
+T c A router does that, a switch works inside one network.
+T c It should be a router.
+
+13 f term
+Q What does WAP stand for, and what does it do?
+A **Wireless access point**: it lets devices **connect to the network without cables**.
+P wireless access point
+P without cables / no cables / wirelessly / radio / radio waves / wi fi / wifi / wireless connection / connect wirelessly
+E Laptops and phones join a network through a WAP.
+X A WAP is not the same as the internet connection itself.
+T c a wireless access point lets devices connect without cables
+T p wireless access point
+
+14 c term
+Q What are transmission media?
+A The **cables or radio waves** that carry data: copper twisted pair, fibre optic, or wireless.
+P cables / cable / wires / radio waves / fibre / copper / wireless / ethernet / twisted pair / radio
+E The medium affects speed, distance and interference.
+X A transmission medium is not a storage medium.
+T c the cables or radio waves data travels through
+T i hard drives and USB sticks
+
+15 f def
+Q What is a server?
+A A computer that **provides services or resources** to other computers.
+P provides / provide / serves / services / resources / shares resources / gives / supplies
+E File servers, print servers, web servers and mail servers are common types.
+X A server is not just any powerful computer: it is defined by serving others.
+T c a computer that provides resources to other computers
+T i a computer that plays games
+
+@ Client server and peer to peer
+
+16 f def
+Q Describe a client server network.
+A Powerful central **servers provide resources**, and **clients request** them.
+P servers provide / server provides / central server / central servers / servers / powerful computer / provides resources
+P clients request / client requests / clients / request / requests / ask
+E Most schools and businesses use client server networks.
+X In client server, the clients are not equal to the server.
+T c A central server provides files and clients request them.
+T p There is a server.
+
+17 c adv
+Q Give two advantages of a client server network over peer to peer.
+A **Central backup**, and **central management** of security, updates and user accounts. Users can also access their files from **any machine**.
+P central backup / backed up centrally / backup / backups / central management / centrally managed / security / updates / user accounts / access from any / any machine / any computer / easier to add / easy to add / more secure / managed centrally
+P central backup / backed up centrally / backup / backups / central management / centrally managed / security / updates / user accounts / access from any / any machine / any computer / easier to add / easy to add / more secure / managed centrally
+E Central control is essential when hundreds of users share a network.
+X Client server is not cheaper than peer to peer.
+T c Files are backed up centrally and security is managed centrally.
+T p central backup
+
+18 c adv
+Q Give one disadvantage of a client server network.
+A It is **expensive**, and if the **server fails** the whole network loses access.
+P expensive / cost / costly / server fails / server failure / server goes down / server crashes / bottleneck / specialist staff / network manager / single point of failure
+E The server can also become a bottleneck when demand is high.
+X Central backup is an advantage, not a disadvantage.
+T c If the server fails nobody can access anything.
+T i It has central backup.
+
+19 f def
+Q Describe a peer to peer network.
+A Every computer is **equal**, and each acts as **both client and server**, sharing files **directly** with the others.
+P equal / both client and server / client and server / directly / no server / no central server / share directly / same level / same status
+E Small home networks are often peer to peer.
+X There is no central server in a peer to peer network.
+T c All the computers are equal and share files directly.
+T i There is a central server.
+
+20 c adv
+Q Give two advantages of a peer to peer network.
+A It is **cheap**, with no server to buy, and **easy to set up**. There is also **no single point of failure**.
+P cheap / cheaper / no server / easy to set up / simple / no single point of failure / rest continue / no specialist / no network manager / less expensive / easy to install
+P cheap / cheaper / no server / easy to set up / simple / no single point of failure / rest continue / no specialist / no network manager / less expensive / easy to install
+E These suit a home or very small office.
+X Peer to peer does not offer central backup.
+T c It is cheap and easy to set up.
+T p cheap
+
+21 c scen
+Q Why might a file be unavailable on a peer to peer network?
+A It is stored on **another computer that is switched off**.
+P switched off / turned off / offline / shut down / not on / not switched on / not turned on / powered off
+E Files are spread across machines, so each owner's computer must be on.
+X The file has not been deleted. Its computer is simply off.
+T c The computer it is stored on is switched off.
+T i The server is down.
+
+22 c scen
+Q A family has three computers that share one printer. Which network model suits them, and why?
+A **Peer to peer**, because it is **cheap and simple** to set up and needs no server.
+P peer to peer / p2p
+P cheap / cheaper / simple / easy / no server / small / few computers / only three / low cost
+E Client server would be needless expense for three machines.
+X A school with hundreds of computers would need client server instead.
+T c Peer to peer because it is cheap and easy.
+T p peer to peer
+
+@ Topologies
+
+23 f def
+Q What is a network topology?
+A The **layout** of a network: how the devices are **arranged** and connected.
+P layout / arrangement / arranged / structure / shape / how devices are connected / how computers are connected / connected / laid out
+E Star and mesh are the two topologies at GCSE.
+X A topology is not a type of cable.
+T c the layout of the network
+T i the speed of the network
+
+24 f def
+Q Describe a star topology.
+A Every device connects to a **central switch** or hub.
+P central switch / central hub / central / switch / hub / middle / centre
+E Each device has its own cable to the centre.
+X Devices in a star do not connect directly to each other.
+T c every computer connects to a switch in the middle
+T i every computer connects to every other computer
+
+25 c adv
+Q Give one advantage and one disadvantage of a star topology.
+A Advantage: if **one cable fails**, only that device is affected. Disadvantage: if the **central switch fails**, the whole network fails.
+P one cable / only that device / one device / easy to add / few collisions / fast / good performance / dedicated connection / reliable / only one computer
+P central switch fails / switch fails / hub fails / whole network / entire network / lots of cable / expensive / more cable / everything fails
+E The switch is a single point of failure.
+X In a star, one broken cable does not stop the whole network.
+T c One cable failing only affects one device, but if the switch fails the whole network fails.
+T p If the switch fails the whole network fails.
+
+26 f def
+Q Describe a mesh topology.
+A Every device connects to **many other devices**, so there are **multiple routes** for data.
+P many other devices / every other device / multiple routes / many routes / several routes / each device connects / connected to each other / interconnected / other devices
+E In a full mesh every device connects to every other one.
+X A mesh does not depend on one central switch.
+T c each device is connected to lots of other devices
+T i every device connects to a central switch
+
+27 c explain
+Q If one connection in a mesh network fails, why does data still arrive?
+A Data is **rerouted** along another path, because there are **multiple routes**.
+P rerouted / reroute / another route / other routes / multiple routes / different route / alternative route / another path / other paths / many routes / different path / other way
+E Mesh has no single point of failure.
+X The data is not lost: it takes another route.
+T c It can take another route.
+T i It is lost.
+
+28 c compare
+Q Compare what happens when the central switch fails in a star network with what happens when one connection fails in a mesh network.
+A In the **star**, the **whole network fails**. In the **mesh**, data is **rerouted**, so the network keeps working.
+P pair: star ~ whole network / entire network / all devices / everything / fails / stops / goes down / all computers
+P pair: mesh ~ rerouted / reroute / another route / other routes / keeps working / still works / continues / no single point / different route
+E This is the key exam comparison between the two topologies.
+X A mesh does not fail when one link breaks.
+T c In a star the whole network fails, but in a mesh the data is rerouted.
+T p In a star the whole network fails.
+
+29 c term
+Q Define latency.
+A The **delay** between data being sent and it arriving.
+P delay / time taken / how long / lag / time it takes / time to arrive
+W amount of data / data per second
+E High latency makes video calls and games feel unresponsive.
+X Latency is not bandwidth. Bandwidth is capacity; latency is delay.
+T c the delay before data arrives
+T i the amount of data per second
+
+30 c explain
+Q A school network slows down at lunchtime when many students go online. Explain why.
+A The **bandwidth is shared**, so with **more users**, each device gets **less of it**.
+P bandwidth / shared / share / divided / split
+P more users / more devices / more people / many users / each gets less / less each / less for each / lots of users / more traffic
+E Bandwidth is like lanes on a motorway: more cars, slower traffic.
+X The cables do not become slower. Each user simply gets a smaller share.
+T c The bandwidth is shared between more users so each gets less.
+T p There are more users.
+
+31 c explain
+Q Why is fibre optic cable used for long distance links instead of copper?
+A Fibre carries **far more data** over **far greater distances**, and it is **immune to electrical interference**.
+P more data / higher bandwidth / bandwidth / faster / longer distances / long distance / greater distances / distance / interference / no interference / signal loss / degrades less / doesn't degrade / further
+E Copper is cheaper but slower and degrades over distance.
+X Fibre is not cheaper than copper.
+T c It carries more data over longer distances.
+T i It is cheaper.
+
+32 c misc
+Q A student says bandwidth is the same thing as speed. Explain the difference between bandwidth and latency.
+A **Bandwidth** is **capacity**: how much data can be carried per second. **Latency** is the **delay** before data arrives.
+P pair: bandwidth ~ capacity / amount of data / how much data / per second / data per second
+P pair: latency ~ delay / time / lag / how long
+E A satellite link can have huge bandwidth and terrible latency.
+X More bandwidth does not reduce the delay of each journey.
+T c Bandwidth is how much data per second, latency is the delay.
+T p Latency is the delay.
+
+33 c explain
+Q How do interference and transmission errors reduce network performance?
+A Errors mean data has to be **resent**, which reduces the effective speed.
+P resent / resend / resending / retransmitted / sent again / retransmit / send again / repeated
+E Wireless signals weaken with distance and are blocked by walls.
+X Errors do not delete data permanently; it is sent again.
+T c Data has to be sent again.
+T i The data is deleted.
+
+34 s exam self exam=4
+Q A school is choosing between a star and a mesh topology for its wired network. Discuss which it should choose.
+A A **star** is cheaper and simpler, and one failed cable affects only one device, but if the **central switch fails** the whole network stops. A **mesh** has **no single point of failure**, because data is rerouted, but it needs much more **cable** and is complex and **expensive**. For most schools a star is the sensible choice, with a reliable switch.
+P One advantage of a star, such as one failed cable affecting only one device
+P The star's weakness: the central switch is a single point of failure
+P The mesh's strength: data can be rerouted, no single point of failure
+P The mesh's weakness: expensive cabling and complex to set up, with a justified conclusion
+E A discuss answer weighs both sides and then commits to a conclusion.
+X Listing features without a conclusion limits the marks.
