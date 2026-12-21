@@ -370,9 +370,9 @@ J277_02_B = Paper(
         ], "The 2D list only exists in RAM while the program runs, so every booking would be lost when the program closes or the computer restarts. Saving it to a file on secondary storage keeps the bookings permanently, so they can be loaded the next time the program starts.",
               command="Explain", label="6(d)"),
         write("The cinema wants a loyalty scheme in which members earn a free ticket for every 10 tickets they buy. Identify **two** inputs and **one** output this part of the program needs.", 3, [
-            ("An input: the member's ID or name", ["member", "id", "name", "card", "number"]),
+            ("An input: the member's ID or name", ["member", "id", "name", "card", "membership number", "member number", "loyalty number"]),
             ("A second input: the number of tickets bought, now or in total", ["tickets bought", "number of tickets", "how many", "tickets"]),
-            ("An output: the number of free tickets earned (or a message saying so)", ["free tickets", "earned", "output", "message", "how many free"]),
+            ("An output: the number of free tickets earned (or a message saying so)", ["free ticket", "earned", "how many free", "message saying", "reward"]),
         ], "Inputs: the member's ID, and the number of tickets they have bought. Output: the number of free tickets they have earned.",
               command="Identify", label="7(a)"),
         prog("Complete the function freeTickets so that it returns how many free tickets have been earned for the number bought: one for every 10.",

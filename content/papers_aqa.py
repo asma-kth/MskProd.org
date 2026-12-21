@@ -280,9 +280,9 @@ AQA_1 = Paper(
              ["*random.randint(1, 6)", "random.randint(0, 6)", "random.randint(1, 7)", "random.random() * 6"],
              "randint includes both of its end values, so randint(1, 6) gives 1, 2, 3, 4, 5 or 6.", label="10.1"),
         write("Figure 10 shows a record used by a library program. Explain **one** advantage of storing the details of each book as a record rather than in four separate variables.", 2, [
-            ("All the data about one book is kept together under one name", ["together", "one name", "single", "grouped", "one variable", "one structure", "related"]),
+            ("All the data about one book is kept together under one name", ["together", "one name", "single name", "single variable", "single structure", "grouped", "one variable", "one structure", "related data", "in one place", "one place", "single place"]),
             ("so it is easier to manage: a whole book can be passed to a subroutine, or many books stored in an array of records",
-             ["array", "list", "pass", "subroutine", "many books", "easier", "manage", "each book"]),
+             ["array of records", "array", "passed to", "pass it", "pass the whole", "subroutine", "many books", "easier to manage", "each book", "one parameter", "list of records"]),
         ], "A record keeps all the related data about one book together under a single name. That makes the program easier to manage: a whole book can be passed to a subroutine in one go, and the library's books can be stored in a single array of Book records.",
               command="Explain", label="10.2",
               figure="**Figure 10**\n\n```aqa\nRECORD Book\n    title : String\n    author : String\n    pages : Integer\n    onLoan : Boolean\nENDRECORD\n```"),

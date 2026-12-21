@@ -3484,7 +3484,7 @@ The top level here is about **evidence and honesty**.
         EQ("State what a wireframe is and explain why one is produced before building an app.", 3, [
             MP("A rough sketch of a screen layout without styling", ["sketch", "rough", "layout", "without colours", "plain", "outline"]),
             MP("It allows the layout and flow to be planned and discussed early", ["plan", "discuss", "layout", "flow", "before building"]),
-            MP("Changes are far quicker and cheaper to make on a sketch than in finished code", ["quicker", "cheaper", "easier to change", "less work", "save time"]),
+            MP("Changes are far quicker and cheaper to make on a sketch than in finished code", ["quicker to change", "cheaper to change", "easier to change", "easy to change", "quicker than", "cheaper than", "cheaper to find", "takes a minute", "take hours", "less work", "save time"]),
         ], "A wireframe is a rough sketch of a screen showing where each element will go, drawn deliberately without colours, fonts or images. It is produced before building so that the layout and the flow between screens can be planned and discussed while everything is still easy to change. Redrawing a sketch takes a minute, whereas rebuilding a finished screen can take hours, so problems with the design are far cheaper to find at this stage. Keeping wireframes plain also helps discussion stay on whether the screen works, rather than on whether the colours are right.",
            command="State"),
         EQ("Write three testable requirements for an app that helps students keep track of homework.", 3, [

@@ -405,9 +405,9 @@ These are structures you are expected to draw, trace and code. Top marks come fr
     ],
     exam=[
         EQ("Describe one advantage and one disadvantage of storing a list of items in a linked list rather than in an array.", 3, [
-            MP("Advantage: an item can be inserted or deleted by changing pointers, without shifting other items", ["insert", "delete", "pointers", "without shifting", "no shifting", "change pointers"]),
-            MP("Advantage: the list can grow and shrink one node at a time, so no size has to be fixed", ["grow", "shrink", "dynamic", "size", "fixed", "one node"]),
-            MP("Disadvantage: items cannot be accessed directly by index, so each one must be reached by following pointers from the head", ["directly", "index", "traverse", "follow", "from the head", "slower", "search"]),
+            MP("Advantage: an item can be inserted or deleted by changing pointers, without shifting other items", ["insert", "delete", "changing pointers", "changing the pointers", "change the pointers", "change pointers", "without shifting", "no shifting"]),
+            MP("Advantage: the list can grow and shrink one node at a time, so no size has to be fixed", ["grow", "shrink", "dynamic", "no fixed size", "not fixed", "size does not", "one node at a time", "any size", "extra nodes"]),
+            MP("Disadvantage: items cannot be accessed directly by index, so each one must be reached by following pointers from the head", ["directly", "by index", "by position", "traverse", "follow the pointers", "following the pointers", "follow pointers", "from the head", "random access", "no direct access"]),
             MP("Disadvantage: each node needs extra memory for a pointer", ["extra memory", "more memory", "pointer takes", "space for the pointer"]),
             MP("Explains either point, such as an array having to shift items along or the program following pointers through every earlier node", ["shifting all the other items", "array would need", "nodes before it", "every node before", "through the four nodes", "move every item", "shift the other items"]),
         ], "An advantage is that an item can be inserted or removed by changing a couple of pointers, without shifting all the other items along as an array would need to. A disadvantage is that items cannot be accessed directly by their position, so to reach the fifth item the program must follow the pointers from the head through the four nodes before it.",

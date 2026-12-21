@@ -361,7 +361,7 @@ J277_01_D = Paper(
         # ---------------------------------------------------- 7 ethical and environmental issues
         write("Describe a privacy issue of smart doorbells.", 2, [
             ("They record people who have not agreed to it, such as visitors, neighbours or people walking past", ["consent", "permission", "agreed", "neighbour", "passers", "walking past", "visitors", "not know"]),
-            ("The recordings are stored on the company's servers, where they could be hacked, shared or sold", ["stored", "server", "hack", "shared", "sold", "company", "accessed", "leak"]),
+            ("The recordings are stored on the company's servers, where they could be hacked, shared or sold", ["server", "cloud", "hack", "sold", "leak", "shared with", "accessed by", "data breach", "third party", "stored by the company", "stored online", "company could"]),
         ], "A smart doorbell records everyone who comes near the door, including visitors and people walking past, who have not agreed to be recorded. The recordings are stored on the company's servers, where they could be hacked, shared with others or used in ways the people recorded would not expect.",
               command="Describe", label="7(a)(i)",
               lead="Smart doorbells contain a camera and a microphone. They record video of anyone who comes to the door and send it to an app on the owner's phone."),

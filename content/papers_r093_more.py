@@ -201,7 +201,7 @@ R093_D = Paper(
             ("A printer", ["printer"]),
         ], "For example, a graphics tablet with a stylus, and a computer.", command="Identify", label="15(b)"),
         write("Identify **one** online platform that could be used to distribute a digital version of the flyer.", 1, [
-            ("A website, social media, email or an app", ["website", "web", "social media", "email", "app", "instagram", "facebook", "online"]),
+            ("A website, social media, email or an app", ["website", "web", "social media", "email", "app", "instagram", "facebook"]),
         ], "Nova's social media accounts.", command="Identify", label="15(c)"),
         write("Explain **one** advantage of using kiosks to distribute information at Nova.", 2, [
             ("Visitors can find information or book tickets for themselves, whenever the building is open", ["themselves", "self service", "book", "touch", "interactive", "find information", "any time"]),

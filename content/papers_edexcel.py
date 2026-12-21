@@ -109,8 +109,8 @@ EDX_1 = Paper(
              ["*The controller in a microwave oven", "A laptop", "A games console", "A web server"],
              "An embedded system is a computer built into another device to do one dedicated job.", label="3(c)"),
         write("Explain why a computer needs both RAM and ROM.", 2, [
-            ("RAM holds the programs and data in use, and can be changed, but it is volatile", ["ram", "in use", "currently", "running", "volatile", "changed"]),
-            ("ROM is non-volatile, so it keeps the start-up instructions (the boot program) when the power is off", ["rom", "non-volatile", "start", "boot", "bios", "power is off", "switched off"]),
+            ("RAM holds the programs and data in use, and can be changed, but it is volatile", ["pair: ram ~ volatile / temporary / loses its contents / loses its data / in use / running / can be changed", "currently in use", "programs in use", "data in use", "currently running", "programs that are running"]),
+            ("ROM is non-volatile, so it keeps the start-up instructions (the boot program) when the power is off", ["pair: rom ~ non-volatile / non volatile / permanent / cannot be changed / read only / power is off / switched off / turned off", "boot", "bios", "start up", "startup", "start the computer", "starts the computer", "starting the computer"]),
         ], "RAM is where the programs and data currently in use are held while the computer runs, and its contents change constantly, but it is volatile. ROM is non-volatile, so it keeps the instructions needed to start the computer even when the power is off.",
               command="Explain", label="3(d)"),
         rows("Tick (✓) one box in each row to show the translator described.", ["Compiler", "Interpreter", "Assembler"],

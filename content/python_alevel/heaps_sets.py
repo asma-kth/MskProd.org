@@ -482,10 +482,10 @@ value:  2  5  4  9  7  8
         ], "In a sorted list a new item has to be put in its correct place, which means shifting every item after it along to make room. This takes O(n) time. In a heap the new item is added at the end and only moves up a single branch of the tree, which is at most log n levels, so adding is O(log n). Both structures can find the highest priority item immediately, since it is at the front of the list or the root of the heap. The heap is quicker overall because it only keeps the items partly ordered, instead of keeping all of them in order.",
            command="Explain"),
         EQ("Write a subprogram find(parent, x) for a disjoint set structure. The list parent holds the parent of each item, and an item that is the root of its group is its own parent. The subprogram must return the root of the group that x belongs to and must use path compression.", 4, [
-            MP("Subprogram takes parent and x and returns a root", ["def find", "return", "parent", "root"]),
+            MP("Subprogram takes parent and x and returns a root", ["def find", "return parent[x]", "return find", "return root", "return x"]),
             MP("Base case or loop end: x is its own parent so it is the root", ["parent[x] == x", "== x", "own parent", "is the root"]),
-            MP("Recursive call (or loop) on the parent of x", ["find(parent, parent[x])", "find(", "parent[x]", "while"]),
-            MP("Sets parent[x] to the root found (path compression)", ["parent[x] =", "compress", "root", "directly"]),
+            MP("Recursive call (or loop) on the parent of x", ["find(parent, parent[x])", "find(", "parent[x]", "while parent"]),
+            MP("Sets parent[x] to the root found (path compression)", ["parent[x] =", "compress", "straight at the root", "directly to the root", "straight to the root", "point at the root", "points to the root"]),
         ], r"""```python
 def find(parent, x):
     if parent[x] != x:

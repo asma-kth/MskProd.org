@@ -197,7 +197,7 @@ Grade 9 answers on this topic do three things that grade 5 answers do not.
     exam=[
         EQ("Describe the purpose of the Arithmetic Logic Unit within the CPU.", 2, [
             MP("Performs arithmetic operations such as addition and subtraction",
-               ["arithmetic", "addition", "add", "subtraction", "calculations", "maths"]),
+               ["arithmetic", "addition", "adding numbers", "add numbers", "adds numbers", "add two", "adds two", "subtraction", "subtract", "calculations", "maths", "multiplication"]),
             MP("Performs logical operations and comparisons such as AND, OR, NOT or greater than",
                ["logic", "logical", "comparison", "compare", "and or not", "boolean"]),
         ], "The ALU carries out all arithmetic operations, such as addition and subtraction, and all logical operations, such as comparing two values or applying AND, OR and NOT. Results produced by the ALU are placed in the accumulator.",
@@ -3257,9 +3257,9 @@ The examiner is looking for **the reason behind the task**, not just the task.
            command="Explain"),
         EQ("Explain how defragmentation software improves the performance of a magnetic hard disk drive.", 4, [
             MP("Over time files become fragmented and stored in separate parts of the disk", ["fragmented", "split", "scattered", "different parts", "not together"]),
-            MP("The read write head must move to several locations to read one file", ["read write head", "head", "move", "several locations", "seek"]),
+            MP("The read write head must move to several locations to read one file", ["read write head", "head", "head moves", "head must move", "move the head", "moving the head", "several locations", "seek"]),
             MP("Defragmentation rearranges the data so file parts are stored together", ["together", "contiguous", "next to", "rearranges", "one place", "adjacent"]),
-            MP("Less head movement is required so files are accessed more quickly", ["less movement", "faster", "quicker access", "reduces", "speeds up", "short distance", "access times fall", "access time", "less distance", "performs better", "move less", "fewer movements", "less time"]),
+            MP("Less head movement is required so files are accessed more quickly", ["less movement", "accessed faster", "load faster", "read faster", "faster access", "faster to read", "faster to load", "quicker access", "reduces", "speeds up", "short distance", "access times fall", "access time", "less distance", "performs better", "move less", "fewer movements", "less time"]),
         ], "As files are created, edited and deleted, gaps appear on the disk and new data is written wherever space is available, so parts of the same file end up stored in several separate locations, which is known as fragmentation. Because a magnetic hard disk reads data using a physical head on a moving arm, opening a fragmented file requires the head to move to each of those locations in turn, and this mechanical movement is by far the slowest part of the operation. Defragmentation software reorganises the contents of the disk so that all the parts of each file are placed together in contiguous blocks and the free space is gathered into one area. The head then only needs to move a short distance to read a whole file, so access times fall and the drive performs noticeably better.",
            command="Explain"),
         EQ("Compare a full backup and an incremental backup.", 4, [

@@ -214,7 +214,7 @@ Once the logo is settled, define the identity precisely enough that anyone could
         EQ("Explain why a mood board is produced before any design work begins.", 3,
            [MP("It gathers colours, images, type and textures capturing the intended feel", ["colours", "images", "fonts", "textures", "feel", "collect"]),
             MP("It establishes a shared understanding with the client", ["agree", "client", "direction", "shared", "same idea"]),
-            MP("It is far cheaper to change than finished artwork", ["cheaper", "quicker", "easier to change", "early", "less work", "takes an afternoon", "starting again", "start again", "two weeks of finished artwork"])],
+            MP("It is far cheaper to change than finished artwork", ["cheaper to change", "quicker to change", "easier to change", "cheaper than", "quicker than", "early stage", "early on", "less work", "saves time", "saves money", "takes an afternoon", "starting again", "start again", "two weeks of finished artwork"])],
            "A mood board gathers colours, photographs, typefaces and textures that capture the feel the identity is aiming for, which gives something concrete to discuss about a quality that is very hard to describe in words. Its real purpose is to establish a shared understanding with the client before design begins, because a client who says modern and a designer who hears modern may have completely different pictures in mind. Resolving that disagreement over a mood board takes an afternoon; discovering it after two weeks of finished artwork means starting again.",
            command="Explain"),
         EQ("Explain **two** purposes of a visual identity for a new business.", 4,
