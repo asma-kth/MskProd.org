@@ -18,7 +18,10 @@ twenty questions from the lesson's own tasks; content/city_run.py builds and
 checks them. Every lesson ends with Neon Roll: a ball rolls down an endless
 neon slope, and only right answers keep it rolling; it asks City Run's
 questions (content/neon_roll.py). Key Stage 3 lessons add Turbo Street, a
-street race whose fifty questions are its own (content/car_race.py). Results are
+street race whose fifty questions are its own (content/car_race.py). Key Stage 3,
+OCR GCSE Computer Science and OCR Creative iMedia lessons end with Code Blaster:
+a coder blasts the target with the right answer through three levels, then
+types the answer to beat each level's boss (content/code_blaster.py). Results are
 rated out of three diamonds. The games themselves are static/js/stretch.js; this module writes
 the pages, a hub for each key stage, and the links from the lessons to them.
 
@@ -41,6 +44,7 @@ from content import brain_games
 from content import city_run
 from content import neon_roll
 from content import car_race
+from content import code_blaster
 from content import level_up
 from mskbuild import levelup as lu
 
@@ -48,13 +52,39 @@ HUB = "/ks3/stretch/"
 DESC_LIMIT = 160   # characters a search result shows; a longer description is cut mid phrase
 
 
-def _desc(name, games, short):
-    """A lesson's description, naming every game when it fits in a search result."""
-    full = "%s. %s%s" % (name, games[0].upper(), games[1:])
-    return full if len(full) <= DESC_LIMIT else "%s. %s%s" % (name, short[0].upper(), short[1:])
+NUMBER = {3: "three", 4: "four", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen"}
+
+
+def _desc(name, texts):
+    """A lesson's description: the first of texts, longest first, that fits in
+    a search result after the lesson's name, or else the last and shortest."""
+    for t in texts:
+        full = "%s. %s%s" % (name, t[0].upper(), t[1:])
+        if len(full) <= DESC_LIMIT:
+            return full
+    return full
+
+
+def _games_text(r):
+    """What a lesson's description says of its games, longest first: every
+    game by name, then from the quiz to the games with bands of their own."""
+    tasks = [t for t, _ in _tasks(r)]
+    names = dict(TASKS)
+    if not r["stretch"].words:
+        return (("a quiz challenge, This or That with Pixel the cat, Memory Match and Sort It." if "sort" in tasks else
+                 "a quiz challenge, This or That with Pixel the cat, and Memory Match."),
+                "%s stretch games." % NUMBER[len(tasks)])
+    n = NUMBER[len(tasks)]
+    listed = (["a quiz"] + [names[t] for t in tasks if t not in BRAIN and t not in BANDS and t != "quiz"] +
+              (["three brain games"] if "odd" in tasks else []) + [names[t] for t in tasks if t in BANDS])
+    bands = [names[t] for t in tasks if t in BANDS]
+    return ("%s stretch games: %s." % (n, _and(listed)),
+            "%s stretch games, from a quiz to %s." % (n, _and(bands)),
+            "%s stretch games, from a quiz to %s." % (n, bands[-1]),
+            "%s stretch games." % n)
 HUB_TITLE = "Stretch tasks"
 HUB_LEAD3 = "Three tasks for every Year 7, 8 and 9 lesson."
-HUB_LEAD = "Twelve tasks for every Year 7, 8 and 9 lesson."
+HUB_LEAD = "%s tasks for every Year 7, 8 and 9 lesson."
 
 HUB4 = "/ks4/stretch/"
 HUB4_TITLE = "Key Stage 4 stretch tasks"
@@ -68,13 +98,13 @@ ROUNDS = [("Quiz Blitz", "blitz"), ("Quick Fire", "short"), ("Big Think", "long"
 # task at Key Stage 4. Code Word, Link Up and Bug Hunt follow: the fourth,
 # fifth and sixth at Key Stage 3, the fifth, sixth and seventh at Key Stage 4.
 # The three brain games come next, in a band of their own, then City Run,
-# Neon Roll and, at Key Stage 3, Turbo Street.
+# Neon Roll, at Key Stage 3 Turbo Street, and Code Blaster.
 TASKS = [("quiz", "Quiz Challenge"), ("cat", "This or That"), ("match", "Memory Match"), ("sort", "Sort It"),
          ("word", "Code Word"), ("link", "Link Up"), ("bug", "Bug Hunt"),
          ("odd", "Odd One Out"), ("flash", "Memory Flash"), ("fib", "Fact or Fib"), ("run", "City Run"),
-         ("roll", "Neon Roll"), ("race", "Turbo Street")]
-# City Run, Neon Roll and Turbo Street each have a band of their own at the end of the lobby.
-BANDS = ("run", "roll", "race")
+         ("roll", "Neon Roll"), ("race", "Turbo Street"), ("blast", "Code Blaster")]
+# City Run, Neon Roll, Turbo Street and Code Blaster each have a band of their own at the end of the lobby.
+BANDS = ("run", "roll", "race", "blast")
 GAMES = ("word", "link", "bug")
 BRAIN = ("odd", "flash", "fib")
 SKILL = {"odd": "Logic", "flash": "Memory", "fib": "Speed"}
@@ -91,7 +121,7 @@ def _tasks(r):
     run = city_run.available(r["stage"], brain)
     has = {"sort": bool(st.sort), "word": bool(st.words), "link": bool(st.groups), "bug": bool(st.bugs),
            "odd": brain, "flash": brain, "fib": brain, "run": run, "roll": neon_roll.available(r["stage"], run),
-           "race": car_race.available(r["stage"], st)}
+           "race": car_race.available(r["stage"], st), "blast": code_blaster.available(r["stage"], r.get("ckey"), run)}
     return [t for t in TASKS if has.get(t[0], True)]
 
 
@@ -105,6 +135,10 @@ def _has_race(r):
 
 def _has_roll(r):
     return any(t == "roll" for t, _ in _tasks(r))
+
+
+def _has_blast(r):
+    return any(t == "blast" for t, _ in _tasks(r))
 
 
 def _tasks_of(recs):
@@ -248,6 +282,8 @@ def _task_icon(task):
         return ('<svg viewBox="0 0 50 50" aria-hidden="true" focusable="false">%s</svg>' % BUG_ART)
     if task == "race":
         return RACE_ICON
+    if task == "blast":
+        return BLAST_ICON
     if task == "odd":
         # Three violet tiles that match, and one amber tile that does not, tipped out of line.
         same = "".join('<rect x="%d" y="%d" width="19" height="19" rx="5" fill="#7C3AED" stroke="#1E293B" stroke-width="2.2"/>'
@@ -380,6 +416,26 @@ RACE_CAR = ('<path d="M6 10.5h38" stroke="#1E293B" stroke-width="5" stroke-linec
 RACE_ICON = '<svg viewBox="0 0 50 50" aria-hidden="true" focusable="false">%s</svg>' % RACE_CAR
 RACE_TEASER = ('<svg class="st-race-teaser-car" viewBox="0 0 50 50" aria-hidden="true" focusable="false">'
                '<rect width="50" height="50" rx="25" fill="#2A1458"/><g transform="translate(5 5) scale(.8)">%s</g></svg>' % RACE_CAR)
+# Code Blaster's picture: the coder blasting code at bugs and glitch cubes
+# over the neon city, drawn by static/js/codeblaster.js itself.
+BLAST_ART = ('<img class="st-blast-shot" src="/assets/img/code-blaster.jpg" width="1440" height="772" alt="" '
+             'loading="lazy" decoding="async">')
+# A red bug caught in the cross hairs of a neon sight, for its card, its link and the hubs.
+BLAST_SIGHT = ('<rect x="1" y="1" width="48" height="48" rx="12" fill="#0B1236"/>'
+               '<circle cx="25" cy="25" r="15.5" fill="none" stroke="#22D3EE" stroke-width="2.6"/>'
+               '<circle cx="25" cy="25" r="21" fill="none" stroke="#22D3EE" stroke-opacity=".35" stroke-width="1.4" '
+               'stroke-dasharray="3 3"/>'
+               '<path d="M25 4.5v9M25 36.5v9M4.5 25h9M36.5 25h9" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round"/>'
+               '<path d="M19.6 22.2 16 20M19 26.6h-4.2M19.8 30.6 16.4 33M30.4 22.2 34 20M31 26.6h4.2M30.2 30.6l3.4 2.4" '
+               'stroke="#FCA5A5" stroke-width="1.6" stroke-linecap="round"/>'
+               '<circle cx="25" cy="19.4" r="3" fill="#B91C1C" stroke="#450A0A" stroke-width="1.1"/>'
+               '<ellipse cx="25" cy="27" rx="6" ry="7" fill="#EF4444" stroke="#450A0A" stroke-width="1.3"/>'
+               '<path d="M25 20.4v13.2" stroke="#450A0A" stroke-width="1.2"/>'
+               '<path d="M21.6 24.4h2M26.4 24.4h2M21.6 28.6h2M26.4 28.6h2" stroke="#FECACA" stroke-width="1.1" '
+               'stroke-linecap="round"/>')
+BLAST_ICON = '<svg viewBox="0 0 50 50" aria-hidden="true" focusable="false">%s</svg>' % BLAST_SIGHT
+BLAST_TEASER = ('<svg class="st-blast-teaser-sight" viewBox="0 0 50 50" aria-hidden="true" focusable="false">%s</svg>'
+                % BLAST_SIGHT)
 # The ball on its own, for the link to Neon Roll at the top of the lobby.
 ROLL_BALL = ('<svg class="st-roll-teaser-ball" viewBox="0 0 40 40" aria-hidden="true" focusable="false">'
              '<circle cx="20" cy="20" r="19" fill="#09020A"/><circle cx="20" cy="20" r="13" fill="#FF2E9A"/>'
@@ -399,7 +455,7 @@ def ks3_records():
         for n, st in enumerate(lessons, 1):
             sec = next(s for s in topic.sections if s.title == st.lesson)
             url = "%s%s/lesson-%d/" % (HUB, slug, n)
-            out.append({
+            rec = {
                 "stage": "ks3", "stretch": st, "topic": topic, "unit": unit, "n": n, "title": st.lesson,
                 "key": "%s/%d" % (slug, n), "url": url,
                 "lesson_url": "/ks3/%s/#%s" % (slug, sec.id or slugify(sec.title)),
@@ -410,23 +466,10 @@ def ks3_records():
                           (topic.title, "%s#%s" % (HUB, slug)), ("Lesson %d" % n, None)],
                 "hub": HUB, "active": "/ks3/", "level": "Key Stage 3, %s" % unit.title,
                 "course_name": ks3.COURSE.title, "course_url": "/ks3/",
-                "desc": _desc("%s (%s, lesson %d)" % (st.lesson, topic.title, n),
-                              ("twelve stretch games: a quiz, This or That, Memory Match, Code Word, Link Up, Bug Hunt, "
-                               "three brain games, City Run, Neon Roll and Turbo Street." if car_race.available("ks3", st)
-                               else "eleven stretch games: a quiz, This or That, Memory Match, Code Word, Link Up, "
-                               "Bug Hunt, three brain games, City Run and Neon Roll.") if st.words else
-                              "a quiz challenge, This or That with Pixel the cat, and Memory Match.",
-                              ("twelve stretch games, from a quiz to City Run, Neon Roll and Turbo Street."
-                               if car_race.available("ks3", st) else
-                               "eleven stretch games, from a quiz to City Run and Neon Roll.") if st.words
-                              else "three stretch games."),
-            })
+            }
+            rec["desc"] = _desc("%s (%s, lesson %d)" % (st.lesson, topic.title, n), _games_text(rec))
+            out.append(rec)
     return out
-
-
-TWELVE = ("twelve stretch games: a quiz, This or That, Memory Match, Sort It, Code Word, Link Up, "
-          "Bug Hunt, three brain games, City Run and Neon Roll.")
-TWELVE_SHORT = "twelve stretch games, from a quiz to City Run and Neon Roll."
 
 
 def _topic_records(stage, hub, courses, course_of):
@@ -445,7 +488,7 @@ def _topic_records(stage, hub, courses, course_of):
             unit, topic = topics[st.lesson]
             # A GCSE topic is named with its board; an A Level one with its specification code too
             ref = (course.board, topic.spec) if stage == "ks4" else (course.board, course.code + " " + topic.spec)
-            out.append({
+            rec = {
                 "stage": stage, "stretch": st, "topic": topic, "unit": unit, "n": n, "title": topic.title,
                 "course": course, "ckey": key, "cname": name,
                 "key": "%s/%s/%s" % (stage, key, topic.slug), "url": "%s%s/%s/" % (hub, key, topic.slug),
@@ -456,12 +499,10 @@ def _topic_records(stage, hub, courses, course_of):
                           (topic.title, None)],
                 "hub": hub, "active": "/%s/" % slug, "level": "%s, %s" % (level, name),
                 "course_name": course.title, "course_url": "/%s/" % slug,
-                "desc": _desc(topic.title if topic.title.startswith(topic.spec)
-                              else "%s (%s %s)" % ((topic.title,) + ref),
-                              TWELVE if st.words else
-                              "a quiz challenge, This or That with Pixel the cat, Memory Match and Sort It.",
-                              TWELVE_SHORT if st.words else "four stretch games."),
-            })
+            }
+            rec["desc"] = _desc(topic.title if topic.title.startswith(topic.spec)
+                                else "%s (%s %s)" % ((topic.title,) + ref), _games_text(rec))
+            out.append(rec)
     return out
 
 
@@ -502,7 +543,7 @@ def attach_links():
             if ch:
                 r["topic"].levelup_card = lu.card(ch, r["url"], heading=True)
             r["topic"].stretch_all = r["url"]
-            r["topic"].stretch_roll = _has_roll(r)
+            r["topic"].stretch_games = len(_tasks(r))
             r["course"].extra_cta = ("Stretch tasks", "%s#%s" % (r["hub"], r["ckey"]), "i-target")
     for stage, link in (("ks4", ("KS4 stretch tasks", HUB4)), ("ks5", ("A Level stretch tasks", HUB5))):
         if any(r["stage"] == stage for r in recs) and link not in render.PRACTISE_LINKS:
@@ -559,6 +600,9 @@ def check():
     race = car_race.check(records(), _has_race, ks3_stretch.RACE_COMPLETE)
     if race:
         raise SystemExit("Turbo Street failed its checks:\n  " + "\n  ".join(race))
+    blast = code_blaster.check(records(), _has_blast)
+    if blast:
+        raise SystemExit("Code Blaster failed its checks:\n  " + "\n  ".join(blast))
     return missing
 
 
@@ -674,6 +718,22 @@ def payload(r, nxt):
         # right answers that wins two and three diamonds
         d["race"] = {"q": [[markup.inline(t) for t in item] for item in st.race], "s": car_race.SPRINT,
                      "laps": car_race.LAPS, "g": list(car_race.GOALS)}
+    if _has_blast(r):
+        # Code Blaster: its look, and which of City Run's questions, Memory
+        # Flash's pairs and Fact or Fib's statements, above, fly on its targets
+        # (c: a question and the answers short enough; p: This or That's), the
+        # pairs whose term can be typed and what is accepted, the questions to
+        # type at a boss, how many levels and waves a run has, and the right
+        # answers that win two and three diamonds
+        def typed(item):
+            out = {"q": markup.inline(item["q"]), "a": item["a"], "x": markup.inline(item["x"]), "k": item["k"]}
+            if item.get("c"):
+                out["c"] = _code(item["c"], item["lang"])
+            return out
+        d["blast"] = {"t": code_blaster.theme(r), "c": [[i, fit] for i, fit in code_blaster.choices(st)],
+                      "p": code_blaster.picks(st), "k": [[i, a] for i, a in code_blaster.terms(r["key"], st)],
+                      "y": [typed(item) for item in code_blaster.typed(st)],
+                      "l": code_blaster.LEVELS, "w": code_blaster.WAVES, "g": list(code_blaster.GOALS)}
     return d
 
 
@@ -966,6 +1026,8 @@ def _lobby(r):
         "run": ("Skate through the gate with the right answer.", "%d questions, about 6 minutes" % city_run.QUESTIONS),
         "roll": ("Roll through the gate with the right answer.", "Endless, about 5 minutes"),
         "race": ("Drive under the right answer.", "%d questions" % car_race.PER_LESSON),
+        "blast": ("Blast the target with the right answer, and type the answer to beat each boss.",
+                  "%d levels, about 5 minutes" % code_blaster.LEVELS),
     }
     tasks = _tasks(r)
 
@@ -1044,6 +1106,22 @@ def _lobby(r):
                     ico("i-clock"), about["race"][1], ico("i-play"))
         link = ('\n    <a class="st-race-teaser" href="#st-race">%s<span><b>Turbo Street</b></span></a>' % RACE_TEASER)
         teaser = (teaser[:-len("</div>")] + link + "</div>") if teaser.endswith("</div>") else teaser + link
+    blast = ""
+    if any(t == "blast" for t, _ in tasks):
+        blast = """<section class="st-blast-band st-task-blast" id="st-blast" aria-labelledby="st-blast-h">
+    <div class="st-blast-art" aria-hidden="true">%s</div>
+    <div class="st-blast-body">
+      <h2 class="st-blast-tag" id="st-blast-h"><span class="st-blast-ico" data-st-art="blast">%s</span>Shooter challenge</h2>
+      <h3 id="st-t-blast">Code Blaster</h3>
+      <p class="st-task-sum">%s</p>
+      <p class="st-task-time">%s %s</p>
+      <p class="st-best" data-st-best="blast" hidden></p>
+      <button class="st-start" type="button" data-st-start="blast">%s Play<span class="sr-only"> Code Blaster</span></button>
+    </div>
+  </section>""" % (BLAST_ART, _task_icon("blast"), esc(about["blast"][0]),
+                    ico("i-clock"), about["blast"][1], ico("i-play"))
+        link = ('\n    <a class="st-blast-teaser" href="#st-blast">%s<span><b>Code Blaster</b></span></a>' % BLAST_TEASER)
+        teaser = (teaser[:-len("</div>")] + link + "</div>") if teaser.endswith("</div>") else teaser + link
     if _lu(r):
         chip = "\n    " + lu.teaser()
         teaser = ((teaser[:-len("</div>")] + chip + "</div>") if teaser.endswith("</div>")
@@ -1066,7 +1144,7 @@ def _lobby(r):
       %s
   </div>
   %s
-  %s%s%s
+  %s%s%s%s
   <div class="st-lobby-go">
     <button class="st-link" type="button" data-st-print="sheet">%s Print the questions</button>
     <button class="st-link" type="button" data-st-print="answers">%s Print with answers</button>
@@ -1074,7 +1152,8 @@ def _lobby(r):
   <p class="st-nojs">The games need JavaScript. The questions are below.</p>
 </section>""" % (BG, cat.rig(cls="px st-px"), " &middot; ".join(esc(k) for k in r["kicker"]),
                  esc(r["title"]), ico("i-timer"), ico("i-sound"), teaser, len(main), "\n      ".join(cards), band, run,
-                 ("\n  " + roll) if roll else "", ("\n  " + race) if race else "", ico("i-paper"), ico("i-check"))
+                 ("\n  " + roll) if roll else "", ("\n  " + race) if race else "", ("\n  " + blast) if blast else "",
+                 ico("i-paper"), ico("i-check"))
 
 
 def _lesson_page(r, nxt, prev):
@@ -1121,7 +1200,8 @@ def _lesson_page(r, nxt, prev):
                   ('<link rel="stylesheet" href="/assets/css/levelup.css">' if ch else ""),
                   scripts=["/assets/js/quiz.js", "/assets/js/snap.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
                   (["/assets/js/neonroll.js"] if _has_roll(r) else []) +
-                  (["/assets/js/carrace.js"] if _has_race(r) else []) + ["/assets/js/stretch.js"] +
+                  (["/assets/js/carrace.js"] if _has_race(r) else []) +
+                  (["/assets/js/codeblaster.js"] if _has_blast(r) else []) + ["/assets/js/stretch.js"] +
                   (["/assets/js/levelup.js"] if ch else []),
                   jsonld=ld)
 
@@ -1184,15 +1264,21 @@ GLYPH_ROLL = ('<symbol id="st-g-roll" viewBox="0 0 24 24"><rect x="1" y="1" widt
               '<circle cx="10.3" cy="12.5" r="1.8" fill="#FFD9EE"/></symbol>')
 
 
+# Code Blaster's mark, added to the hubs whose lessons have it.
+GLYPH_BLAST = '<symbol id="st-g-blast" viewBox="0 0 50 50">%s</symbol>' % BLAST_SIGHT
+
+
 def _glyphs(tasks):
-    extra = (GLYPH_ROLL if any(t == "roll" for t, _ in tasks) else "") + (GLYPH_RACE if any(t == "race" for t, _ in tasks) else "")
+    extra = ((GLYPH_ROLL if any(t == "roll" for t, _ in tasks) else "") +
+             (GLYPH_RACE if any(t == "race" for t, _ in tasks) else "") +
+             (GLYPH_BLAST if any(t == "blast" for t, _ in tasks) else ""))
     return GLYPHS.replace('<symbol id="st-gem"', extra + '<symbol id="st-gem"', 1) if extra else GLYPHS
 
 
 def _hub_tasks(tasks):
     """Each task's best diamonds on a hub card, filled in from this device's
-    results. The brain games take a row of their own, with City Run and Neon
-    Roll on the line under them."""
+    results. The brain games take a row of their own, with City Run, Neon
+    Roll and the other games with bands of their own on the lines under them."""
     def badge(task, name):
         return ('<span class="st-hub-task" data-st-task="%s"><svg class="st-g" aria-hidden="true" focusable="false">'
                 '<use href="#st-g-%s"></use></svg><span class="st-gems" data-st-gems aria-hidden="true">%s</span>'
@@ -1203,7 +1289,7 @@ def _hub_tasks(tasks):
     out = '<span class="st-hub-tasks%s">%s</span>' % (cls, "".join(badge(*t) for t in main))
     if brain:
         out += ('<span class="st-hub-tasks is-brain%s">%s</span>'
-                % ({5: " is-five", 6: " is-six"}.get(len(brain), ""), "".join(badge(*t) for t in brain)))
+                % ({5: " is-five", 6: " is-six", 7: " is-seven"}.get(len(brain), ""), "".join(badge(*t) for t in brain)))
     return out
 
 
@@ -1259,13 +1345,13 @@ def _hub(recs):
             years.append('<section class="section st-hub-year" id="%s"><h2>%s</h2>%s</section>'
                          % (slugify(year), year, "".join(units)))
     tasks = _tasks_of(recs)
+    n = NUMBER.get(len(tasks), str(len(tasks))).capitalize()
     # The lead is too long for a search snippet, so the description says it shorter
-    summary = (("Twelve stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run, Neon Roll "
-                "and Turbo Street, with diamonds to win." if any(t[0] == "race" for t in tasks) else
-                "Eleven stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to City Run and Neon Roll, "
-                "with diamonds to win.") if len(tasks) > 3 else "")
+    bands = [name for t, name in tasks if t in BANDS]
+    summary = ("%s stretch tasks for every Year 7, 8 and 9 lesson, from a quiz to %s, with diamonds to win."
+               % (n, _and(bands[-2:])) if len(tasks) > 3 else "")
     return _hub_page(path=HUB, title="KS3 Computing stretch tasks", h1=HUB_TITLE, summary=summary,
-                     lead=HUB_LEAD if len(tasks) > 3 else HUB_LEAD3,
+                     lead=HUB_LEAD % n if len(tasks) > 3 else HUB_LEAD3,
                      trail=[("Home", "/"), ("Key Stage 3", "/ks3/"), (HUB_TITLE, None)],
                      sections="".join(years), tasks=tasks, course_name=ks3.COURSE.title, course_url="/ks3/",
                      active="/ks3/")
@@ -1276,13 +1362,20 @@ def _and(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def _hub4_lead(courses):
-    """courses: [(name, every lesson has the games)]"""
-    courses = list(courses)
+def _hub4_lead(recs):
+    """recs: the stretch pages of a key stage where a lesson is a whole topic."""
+    courses = [(c, all(r["stretch"].words for r in recs if r["cname"] == c)) for c in dict.fromkeys(r["cname"] for r in recs)]
     names = [n for n, _ in courses]
     played = [n for n, g in courses if g]
     if played and len(played) == len(names):
-        return "Twelve tasks for every lesson."
+        mine = {c: set.intersection(*(set(t for t, _ in _tasks(r)) for r in recs if r["cname"] == c)) for c in names}
+        common = set.intersection(*mine.values())
+        lead = "%s tasks for every lesson." % NUMBER.get(len(common), str(len(common))).capitalize()
+        for task, name in TASKS:
+            having = [c for c in names if task in mine[c]]
+            if task not in common and having:
+                lead = lead[:-1] + ", and %s for every %s lesson too." % (name, _and(having))
+        return lead
     lead = "Four tasks for every lesson."
     if played:
         lead += " Lessons of %s have three more." % _and(played)
@@ -1313,7 +1406,7 @@ def _topic_hub(recs, *, path, h1, title, summary, trail):
                 % "".join('<a class="btn btn-secondary" href="#%s">%s</a>' % (k, esc(n)) for k, n in courses))
     first = recs[0]
     return _hub_page(path=path, title=title, h1=h1,
-                     lead=_hub4_lead((n, all(r["stretch"].words for r in recs if r["ckey"] == k)) for k, n in courses),
+                     lead=_hub4_lead(recs),
                      trail=trail, sections="".join(sections), tasks=_tasks_of(recs), jump=jump, summary=summary,
                      course_name=first["course_name"], course_url=first["course_url"], active=first["active"])
 
@@ -1347,13 +1440,15 @@ def _publish(recs, register, add_search):
                        ("stretch task challenge quiz game this or that pixel cat memory match pairs code word "
                         "link up bug hunt word puzzle brain games odd one out memory flash fact or fib diamonds "
                         "city run cyber city neon runner robot cat inline skates neon roll rolling ball slope "
-                        "ks3 %s %s %s" % (r["year"], r["topic"].title, r["title"])).lower())
+                        "%sks3 %s %s %s" % ("code blaster shooter targets boss " if _has_blast(r) else "", r["year"],
+                                            r["topic"].title, r["title"])).lower())
         else:
             add_search("Stretch tasks: %s" % r["title"], r["url"], "%s %s" % (r["cname"], r["topic"].spec),
                        ("stretch task challenge quiz game this or that pixel cat memory match sort it code word link up "
                         "bug hunt brain games odd one out memory flash fact or fib diamonds city run cyber city neon "
-                        "runner robot cat inline skates neon roll rolling ball slope %s %s %s %s"
-                        % ("ks4 gcse" if r["stage"] == "ks4" else "ks5 a level", r["cname"], r["topic"].spec,
+                        "runner robot cat inline skates neon roll rolling ball slope %s%s %s %s %s"
+                        % ("code blaster shooter targets boss " if _has_blast(r) else "",
+                           "ks4 gcse" if r["stage"] == "ks4" else "ks5 a level", r["cname"], r["topic"].spec,
                            r["title"])).lower())
 
 
@@ -1390,29 +1485,33 @@ def build(register, add_search):
     write(HUB, _hub(ks3r))
     register(HUB, 0.8, "weekly")
     add_search(HUB_TITLE, HUB, "Years 7, 8 and 9: %s tasks for every lesson"
-               % {3: "three", 10: "ten", 11: "eleven"}.get(len(_tasks_of(ks3r)), str(len(_tasks_of(ks3r)))),
+               % NUMBER.get(len(_tasks_of(ks3r)), str(len(_tasks_of(ks3r)))),
                "stretch tasks challenge extension fast finishers quiz game kahoot this or that pixel cat "
                "memory match pairs code word link up bug hunt word puzzle games brain games odd one out "
                "memory flash fact or fib diamonds city run cyber city neon runner robot cat inline skates "
-               "neon roll rolling ball slope ks3 year 7 year 8 year 9 lessons")
+               "neon roll rolling ball slope turbo street code blaster shooter ks3 year 7 year 8 year 9 lessons")
     if ks4r:
         for key in dict.fromkeys(r["ckey"] for r in ks4r):
             _publish([r for r in ks4r if r["ckey"] == key], register, add_search)
         write(HUB4, _hub4(ks4r))
         register(HUB4, 0.8, "weekly")
         games4 = all(r["stretch"].words for r in ks4r)
-        add_search(HUB4_TITLE, HUB4, "GCSE: %s tasks for every topic" % ("eleven" if games4 else "four"),
+        n4 = len(set.intersection(*(set(t for t, _ in _tasks(r)) for r in ks4r)))
+        add_search(HUB4_TITLE, HUB4, "GCSE: %s tasks for every topic" % NUMBER.get(n4, str(n4)),
                    "stretch tasks challenge extension fast finishers quiz game kahoot this or that pixel cat "
                    "memory match sort it ks4 gcse computer science revision games"
                    + (" code word link up bug hunt word puzzle connections brain games odd one out memory flash "
-                      "fact or fib diamonds city run cyber city neon runner robot cat inline skates" if games4 else ""))
+                      "fact or fib diamonds city run cyber city neon runner robot cat inline skates neon roll"
+                      if games4 else "")
+                   + (" code blaster shooter" if any(_has_blast(r) for r in ks4r) else ""))
     if ks5r:
         for key in dict.fromkeys(r["ckey"] for r in ks5r):
             _publish([r for r in ks5r if r["ckey"] == key], register, add_search)
         write(HUB5, _hub5(ks5r))
         register(HUB5, 0.8, "weekly")
         games5 = all(r["stretch"].words for r in ks5r)
-        add_search(HUB5_TITLE, HUB5, "A Level: %s tasks for every topic" % ("eleven" if games5 else "four"),
+        n5 = len(set.intersection(*(set(t for t, _ in _tasks(r)) for r in ks5r)))
+        add_search(HUB5_TITLE, HUB5, "A Level: %s tasks for every topic" % NUMBER.get(n5, str(n5)),
                    "stretch tasks challenge extension fast finishers quiz game kahoot this or that pixel cat "
                    "memory match sort it ks5 a level ocr h446 computer science revision games"
                    + (" code word link up bug hunt word puzzle connections brain games odd one out memory flash "
@@ -1437,3 +1536,6 @@ def build(register, add_search):
     print("Neon Roll: %d lessons" % len([r for r in recs if _has_roll(r)]))
     races = [r for r in recs if _has_race(r)]
     print("Turbo Street: %d lessons, %d race questions checked" % (len(races), sum(len(r["stretch"].race) for r in races)))
+    blasts = [r for r in recs if _has_blast(r)]
+    n_typed = sum(len(code_blaster.typed(r["stretch"])) + len(code_blaster.terms(r["key"], r["stretch"])) for r in blasts)
+    print("Code Blaster: %d lessons, %d questions to type checked" % (len(blasts), n_typed))

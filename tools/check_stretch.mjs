@@ -11,7 +11,8 @@
 //      question earns nothing on a short answer and at most one mark on a
 //      long one, and "I don't know" earns nothing;
 //   3. every typed game answer is accepted as written, in capitals and with
-//      stray spaces, and a wrong answer is not;
+//      stray spaces, and a wrong answer is not, Code Blaster's bosses included,
+//      and every boss lock can show its answer a box for each letter;
 //   4. Code Word marks the letters of a guess the same way in the browser and
 //      in the build, for every code word against thousands of guesses, and the
 //      marks obey the rules: a letter in place is always marked in place, and
@@ -41,16 +42,20 @@ function python(code, input) {
 const LESSONS = python(`
 import json, sys
 sys.path.insert(0, ".")
-from content import stretch_page
+from content import stretch_page, code_blaster
 out = []
 for r in stretch_page.records():
     st = r["stretch"]
+    blast = []
+    if stretch_page._has_blast(r):
+        blast = ([{"q": y["q"], "accept": y["a"], "k": y["k"]} for y in code_blaster.typed(st)] +
+                 [{"q": "Memory Flash pair %d" % (i + 1), "accept": a, "k": "k"} for i, a in code_blaster.terms(r["key"], st)])
     out.append({"key": r["key"],
                 "written": [{"kind": kind, "n": i + 1, "q": w.q, "model": w.model, "marks": w.marks,
                              "points": [p.any for p in w.points]}
                             for kind, items in (("short", st.short), ("long", st.long)) for i, w in enumerate(items)],
                 "typed": [{"q": b.q, "accept": b.accept} for b in st.blitz if b.kind == "type"],
-                "words": [w.word for w in st.words]})
+                "words": [w.word for w in st.words], "blast": blast})
 print(json.dumps(out))
 `);
 
@@ -88,6 +93,16 @@ for (const l of LESSONS) {
       }
     }
     if (typedRight("zzz", t.accept) || typedRight("", t.accept)) problems.push(`${l.key}: a wrong typed answer is accepted for: ${t.q}`);
+  }
+  for (const t of l.blast) {
+    for (const a of t.accept) {
+      for (const v of [a, a.toUpperCase(), a.toLowerCase(), "  " + a + " ", a + "."]) {
+        if (!typedRight(v, t.accept)) problems.push(`${l.key}: Code Blaster refuses ${JSON.stringify(v)} for: ${t.q}`);
+      }
+    }
+    if (typedRight("zzz", t.accept) || typedRight("", t.accept)) problems.push(`${l.key}: Code Blaster accepts a wrong answer for: ${t.q}`);
+    // the lock shows a box for each letter of each word of the answer shown
+    if (t.k !== "t" && !/^[A-Za-z]+( [A-Za-z]+)*$/.test(t.accept[0])) problems.push(`${l.key}: Code Blaster's lock cannot show ${JSON.stringify(t.accept[0])}`);
   }
 }
 
@@ -150,10 +165,12 @@ wordCases.forEach((c, i) => {
 
 const nWritten = LESSONS.reduce((n, l) => n + l.written.length, 0);
 const nTyped = LESSONS.reduce((n, l) => n + l.typed.length, 0);
+const nBlast = LESSONS.reduce((n, l) => n + l.blast.length, 0), blastLessons = LESSONS.filter((l) => l.blast.length).length;
 if (problems.length) {
   console.error("Stretch task marking FAILED:\n  " + problems.join("\n  ") + (disagree > 20 ? `\n  ...and ${disagree - 20} more disagreements` : ""));
   process.exit(1);
 }
 console.log(`Stretch tasks: ${LESSONS.length} lessons, ${nWritten} written answers and ${nTyped} typed answers checked; ` +
             `both markers agree on all ${cases.length} test answers. ` +
-            `Code Word: ${WORDS.length} words, ${wordCases.length} guesses marked the same in the browser and the build.`);
+            `Code Word: ${WORDS.length} words, ${wordCases.length} guesses marked the same in the browser and the build. ` +
+            `Code Blaster: ${nBlast} boss answers in ${blastLessons} lessons accepted as written and refused when wrong.`);
