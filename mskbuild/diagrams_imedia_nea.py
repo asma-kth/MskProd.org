@@ -383,7 +383,7 @@ def _properties():
     """Pixels, print size and resolution, worked out properly."""
     body = [text(380, 22, "Resolution: how many pixels a graphic needs depends "
                  "on where it is going", 12, 650, fill=MUTED)]
-    # Panel 1: A4 at 300 dpi.
+    # Panel 1: A4 at 300 ppi.
     body.append(box(24, 40, 230, 236, None, fill=FILL, stroke=LINE, r=8))
     body.append(text(139, 60, "PRINT: A4 POSTER", 10, 750, fill=TEAL))
     body.append(box(94, 74, 90, 127, None, fill=PAPER, stroke=TARMAC, r=2))
@@ -391,16 +391,16 @@ def _properties():
     body.append(text(76, 142, "297 mm", 8.8, 600, anchor="end", fill=MUTED))
     body.append(line(94, 212, 184, 212, stroke=MUTED, w=1, arrow=True))
     body.append(text(139, 226, "210 mm", 8.8, 600, fill=MUTED))
-    body.append(text(139, 246, "at 300 dpi:", 9.4, 600, fill=INK))
+    body.append(text(139, 246, "at 300 ppi:", 9.4, 600, fill=INK))
     body.append(text(139, 264, "2480 × 3508 pixels", 10.4, 750, fill=TEAL))
     # Panel 2: the photo that is too small.
     body.append(box(266, 40, 230, 236, None, fill=WARN_SOFT, stroke=WARN, r=8))
     body.append(text(381, 60, "A 1200 × 800 PHOTO", 10, 750, fill=WARN))
-    body.append(text(381, 84, "printed at 300 dpi:", 9.4, 600))
+    body.append(text(381, 84, "printed at 300 ppi:", 9.4, 600))
     body.append(text(381, 102, "102 × 68 mm", 10.4, 750, fill=INK))
     body.append(box(330, 112, 50, 34, None, fill=FILL, stroke=WARN, r=2))
     body.append(text(381, 166, "stretched to A4 width:", 9.4, 600))
-    body.append(text(381, 184, "about 145 dpi, and soft", 10.4, 750, fill=WARN))
+    body.append(text(381, 184, "about 145 ppi, and soft", 10.4, 750, fill=WARN))
     for k in range(6):
         for j in range(4):
             body.append('<rect x="%d" y="%d" width="10" height="10" fill="%s" '
@@ -420,32 +420,32 @@ def _properties():
         body.append(box(520, y, 204, 32, None, fill=LILAC_SOFT, stroke=LILAC, r=5))
         body.append(text(530, y + 20, k, 9.4, 600, anchor="start"))
         body.append(text(714, y + 20, v, 9.4, 750, anchor="end", fill=LILAC))
-    body.append(text(622, 244, "dpi means nothing on a screen:", 9.2, 600,
+    body.append(text(622, 244, "the ppi setting is ignored on screen:", 9.2, 600,
                      fill=MUTED))
     body.append(text(622, 260, "only the pixel dimensions count", 9.2, 600,
                      fill=MUTED))
     body.append(box(24, 290, 712, 52, None, fill=TEAL_SOFT, stroke=TEAL, r=8))
-    body.append(text(380, 311, "pixels needed = print size in inches × dpi    "
+    body.append(text(380, 311, "pixels needed = print size in inches × ppi    "
                      "(inches = mm ÷ 25.4)", 10.6, 750, fill=TEAL))
     body.append(text(380, 330, "Work it out at the planning stage, so you "
                      "source images big enough before you need them.", 9.8, 500,
                      fill=INK))
     desc = ("Three panels on resolution. First, print: an A4 poster is 210 by "
-            "297 millimetres, and at 300 dots per inch it needs 2480 by 3508 "
+            "297 millimetres, and at 300 pixels per inch it needs 2480 by 3508 "
             "pixels. Second, a warning: a photograph of 1200 by 800 pixels "
-            "printed at 300 dpi is only about 102 by 68 millimetres; stretched "
-            "to the full width of A4 it drops to about 145 dpi and looks soft, "
+            "printed at 300 ppi is only about 102 by 68 millimetres; stretched "
+            "to the full width of A4 it drops to about 145 ppi and looks soft, "
             "because enlarging an image cannot add detail that was never "
-            "captured. Third, screen: only pixel dimensions count, and dpi means "
-            "nothing. Typical sizes are a square social post of 1080 by 1080, a "
+            "captured. Third, screen: only pixel dimensions count, and the ppi "
+            "setting is ignored. Typical sizes are a square social post of 1080 by 1080, a "
             "story or reel of 1080 by 1920, a web banner of 1500 by 500 and a "
             "full-screen slide of 1920 by 1080. The formula: pixels needed "
-            "equals print size in inches times dpi, where inches are "
+            "equals print size in inches times ppi, where inches are "
             "millimetres divided by 25.4. Work it out at the planning stage, so "
             "that images big enough are sourced before they are needed.")
     return figure("r094-props", 760, 354, "".join(body),
                   "Resolution for print and for screen", desc,
-                  "Print is measured in millimetres and dpi. Screen is measured "
+                  "Print is measured in millimetres and ppi. Screen is measured "
                   "in pixels.")
 
 
@@ -601,7 +601,7 @@ def _exports():
     body.append(text(112, 180, "layers, masks, live text", 9, 500, fill=MUTED))
     body.append(text(112, 198, "never overwritten", 9, 650, fill=WARN))
     OUTS = [("PRINT", "spokes-poster-print-v07.pdf",
-             ["A4 plus 3 mm bleed", "CMYK, 300 dpi", "fonts embedded"]),
+             ["A4 plus 3 mm bleed", "CMYK, 300 ppi", "fonts embedded"]),
             ("SOCIAL", "spokes-poster-social-1080.jpg",
              ["1080 × 1080 pixels", "RGB, compressed", "text resized to read"]),
             ("LOGO PACK", "spokes-logo-primary.svg + .png",
@@ -626,7 +626,7 @@ def _exports():
     desc = ("One layered master file, spokes-poster-v07, with its layers, masks "
             "and live text, which is never overwritten, exported three ways. "
             "For print: spokes-poster-print-v07.pdf, A4 plus 3 millimetres of "
-            "bleed, CMYK at 300 dpi, with fonts embedded. For social media: "
+            "bleed, CMYK at 300 ppi, with fonts embedded. For social media: "
             "spokes-poster-social-1080.jpg, 1080 by 1080 pixels, RGB and "
             "compressed, with the text resized so it can be read on a phone. A "
             "logo pack: spokes-logo-primary as an SVG that works at any size and "
@@ -1322,21 +1322,21 @@ def _poster_visualisation():
     for n, (mx, my) in enumerate(MARKS, 1):
         body.append(marker(n, mx, my))
     body.append(notes(344, 64, 64, 392, [
-        ("A4 portrait, 210 \u00d7 297 mm, CMYK, 300 dpi,",
+        ("A4 portrait, 210 \u00d7 297 mm, CMYK, 300 ppi,",
          "3 mm bleed (dashed) and 5 mm safe area"),
         ("Header band Spokes Green #1F6F50, 54 mm",
          "deep; logo 30 mm wide, top left"),
         ("Headline Poppins Bold 60 pt on two lines:",
          "Tarmac #2B2F33, then Chain Orange #F28C28"),
         ("Photo: own, 4000 \u00d7 3000 px, cut out with a",
-         "mask; enough pixels for 180 mm at 300 dpi"),
+         "mask; enough pixels for 180 mm at 300 ppi"),
         ("Details Source Sans 3 Bold 18 pt: the day,",
          "the time, what to bring. Left aligned"),
         ("Address top right, in the header: the build",
          "moved it, with the reason recorded")]))
     desc = ("A visualisation diagram for the invented Spokes poster, drawn as an "
             "annotated sketch rather than finished artwork. The page is A4 "
-            "portrait, 210 by 297 millimetres, CMYK at 300 dpi, with 3 "
+            "portrait, 210 by 297 millimetres, CMYK at 300 ppi, with 3 "
             "millimetres of bleed shown dashed and a 5 millimetre safe area. A "
             "header band in Spokes Green, hex 1F6F50, 54 millimetres deep, holds "
             "the logo, 30 millimetres wide, at the top left. The headline, "
@@ -1344,7 +1344,7 @@ def _poster_visualisation():
             "lines, the first in Tarmac, hex 2B2F33, the second in Chain Orange, "
             "hex F28C28. A large box with a cross marks the student's own photo "
             "of a bike, 4000 by 3000 pixels, cut out with a mask, which has "
-            "enough pixels to print 180 millimetres wide at 300 dpi. Lines below "
+            "enough pixels to print 180 millimetres wide at 300 ppi. Lines below "
             "it show the details in Source Sans 3 Bold at 18 point, left "
             "aligned: the day, the time and what to bring. The address is "
             "planned for the top right of the header; a note says the build "

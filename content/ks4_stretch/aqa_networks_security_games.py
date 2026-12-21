@@ -10,8 +10,8 @@ GAMES = [
             Word("SPOOFED", "A MAC address can be ... by an attacker, so filtering by MAC address is weak on its own."),
         ],
         groups=[
-            Group("LAN", ["A single site", "Cables owned by the firm", "A school on one site", "An office building"]),
-            Group("WAN", ["Hired from a provider", "Spans towns or countries", "The internet", "Links two company sites"]),
+            Group("LAN", ["A single site", "A small area", "A school on one site", "An office building"]),
+            Group("WAN", ["A large area", "Spans towns or countries", "The internet", "Links two company sites"]),
             Group("Secures wireless", ["WPA2", "WPA3", "MAC address filtering", "Access point password"]),
         ],
         bugs=[
@@ -34,7 +34,7 @@ GAMES = [
             Bug(["The internet is the largest WAN of all.",
                  "A network interface card gives a device its MAC address."],
                 "A LAN is any network with fewer than 100 devices.",
-                "Size is not the test. A LAN is on one site and the organisation owns the hardware."),
+                "The number of devices is not the test. A LAN covers a small area, such as one site."),
         ],
     ),
     Games(

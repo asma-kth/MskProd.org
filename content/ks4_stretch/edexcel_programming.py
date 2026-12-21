@@ -299,7 +299,7 @@ LESSONS = [
                 SortItem("`scores.pop()`", 0, "pop removes an item from a list."),
                 SortItem("`board[1][2]`", 0, "Row then position in a 2D list."),
                 SortItem("`scores.sort()`", 0, "sort puts a list in order."),
-                SortItem("`word.upper()`", 1, "upper changes the case of a string."),
+                SortItem("`word.upper()`", 1, "upper returns a new string in capitals."),
                 SortItem('`line.split(",")`', 1, "split divides a string into a list."),
                 SortItem('`word.find("put")`', 1, "find searches a string."),
                 SortItem("`word.strip()`", 1, "strip removes whitespace from a string."),

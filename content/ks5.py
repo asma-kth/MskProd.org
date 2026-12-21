@@ -2352,7 +2352,7 @@ A_LEGAL = Topic(
         Section("Legislation", """
 ### Data Protection Act 2018
 
-Implements GDPR in UK law. Personal data must be processed lawfully, fairly and transparently, collected for specified purposes, adequate and limited to what is necessary, accurate, kept no longer than necessary, and kept secure.
+Works together with the UK GDPR, which sets out the main principles and rights, while the Act adds UK rules and exemptions. Personal data must be processed lawfully, fairly and transparently, collected for specified purposes, adequate and limited to what is necessary, accurate, kept no longer than necessary, and kept secure.
 
 Individual rights include access, rectification, erasure, restriction of processing, portability and objection. Organisations must report serious breaches to the Information Commissioner within 72 hours.
 
@@ -2438,7 +2438,7 @@ Notice that each sentence does work: it names the framework, applies it to this 
 """,
     mistakes=[
         "Listing impacts without developing any of them, which caps the answer in the bottom band.",
-        "Writing a one sided answer, which cannot reach the top band however correct it is.",
+        "Writing a one sided answer to a discuss or evaluate question, which is unlikely to reach the top band however correct it is.",
         "Confusing the Computer Misuse Act with the Copyright Act.",
         "Saying copyright must be registered. It arises automatically. Patents must be applied for.",
         "Omitting a conclusion, which loses marks even after a strong discussion.",

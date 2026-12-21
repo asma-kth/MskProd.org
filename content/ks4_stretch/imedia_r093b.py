@@ -10,7 +10,7 @@ LESSONS = [
             Blitz("Which of these is primary research?",
                   options=["A survey you write and run yourself", "A government census report", "An industry article",
                            "A competitor's published figures"],
-                  explain="Primary research is collected by you, for this project."),
+                  explain="Primary research is collected first hand, for this project."),
             Blitz("Which of these is secondary research?",
                   options=["An Ofcom report", "Your own focus group", "Your own test shoot", "Interviews you conduct"],
                   explain="Somebody else collected it, for their own reasons."),
@@ -52,11 +52,11 @@ LESSONS = [
         ],
         short=[
             Written("Explain the difference between primary and secondary research.", 2, [
-                MP("Primary is collected by you, for this project",
-                   ["yourself", "you collect", "first hand", "for this project", "your own"]),
+                MP("Primary is collected first hand for this project, by you or someone you commission",
+                   ["yourself", "you collect", "first hand", "for this project", "your own", "commission"]),
                 MP("Secondary was collected by somebody else, for their own purposes",
                    ["someone else", "somebody else", "already exists", "published", "other people"]),
-            ], "Primary research is collected by you, for this project, such as your own survey. Secondary research was collected by somebody else, for their own purposes, such as a published report.",
+            ], "Primary research is collected first hand for this project, such as your own survey or one run by a research company you pay. Secondary research was collected by somebody else, for their own purposes, such as a published report.",
                command="Explain"),
             Written("Explain why quantitative and qualitative data work best together.", 2, [
                 MP("Quantitative shows how many, and where to look",
@@ -141,7 +141,7 @@ LESSONS = [
                  "Reliable is not the same as relevant."),
         ],
         pairs=[
-            Pair("Primary research", "Data you collect yourself"),
+            Pair("Primary research", "Collected first hand for this project"),
             Pair("Secondary research", "Data collected by someone else"),
             Pair("Quantitative", "Numbers, counts and ratings"),
             Pair("Qualitative", "Opinions, reasons and descriptions"),

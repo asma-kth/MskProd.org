@@ -41,7 +41,7 @@ LESSONS = [
                   options=["Unauthorised access", "Unauthorised access with intent to commit a further offence",
                            "Unauthorised modification"],
                   explain="The maximum sentences are 2, 5 and 10 years. Damaging or changing data, or spreading malware, is treated most seriously."),
-            Blitz("In which year was the Data Protection Act that brought GDPR into UK law passed?", kind="type", accept=["2018"],
+            Blitz("In which year was the Data Protection Act that works alongside the UK GDPR passed?", kind="type", accept=["2018"],
                   explain="The Data Protection Act 2018."),
             Blitz("What does a subject access request let you do?",
                   options=["See the personal data an organisation holds about you", "Read any public body's records",

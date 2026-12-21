@@ -1606,7 +1606,7 @@ def _imedia_formats():
         step(4, _ttable(96, 56, ["Purpose", "Format", "Why"], [
                  ["Photo on a web page", "JPG", "Small, no transparency needed"],
                  ["Logo on a colour", "PNG or SVG", "Transparency, scales cleanly"],
-                 ["Print poster", "PDF, CMYK, 300dpi", "Layout and fonts preserved"],
+                 ["Print poster", "PDF, CMYK, 300 ppi", "Layout and fonts preserved"],
                  ["Social media video", "MP4 H.264", "Supported everywhere"],
                  ["Master recording", "WAV", "Lossless until the final export"],
              ], cw=190, rh=26), L[3]),

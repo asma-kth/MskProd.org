@@ -337,7 +337,7 @@ LESSONS = [
                   explain="The client picks one of the bids."),
             Blitz("Which type of brief is discussed verbally and is easy to dispute later?",
                   options=["Informal", "Formal", "Contractual", "Tender"],
-                  explain="It leaves no record of what was agreed."),
+                  explain="Unless it is written up afterwards, there is no record of what was agreed."),
             Blitz("'Deliver by 14 March' is which kind of requirement?",
                   options=["Explicit", "Implicit", "Optional", "Technical"],
                   explain="It is stated in the brief."),
@@ -395,7 +395,7 @@ LESSONS = [
         ],
         long=[
             Written("A café owner asks, in a quick phone call, for 'a nice logo' by next week. Discuss the problems with this brief and how the designer should respond.", 6, [
-                MP("It is an informal brief with no record", ["informal", "no record", "verbal", "not written"]),
+                MP("It is an informal brief with no written record yet", ["informal", "no record", "verbal", "not written"]),
                 MP("So it is easy to dispute later", ["dispute", "disagree", "argue", "never mentioned"]),
                 MP("It gives no audience, message or deliverables", ["audience", "message", "deliverables", "vague",
                                                                      "unclear"]),
@@ -406,7 +406,7 @@ LESSONS = [
                 MP("Write it up as a formal brief the owner agrees", ["formal", "email", "written", "confirm",
                                                                       "agrees"]),
                 MP("Agree sign off points", ["sign off", "approve", "approval"]),
-            ], "A phone call is an informal brief, so there is no record of what was agreed, and it will be easy to dispute later. It is also vague: it gives no target audience, no message and no deliverables, and 'nice' is a matter of taste, not a requirement. Implicit requirements must be confirmed too, such as whether the logo must work in one colour, at small sizes and in the file formats the café needs for signs and cups. The designer should ask questions, negotiate a realistic deadline and budget, then write the answers up as a formal brief that the owner agrees by email. Agreeing sign off points for the concepts and the final logo protects both sides from scope creep.",
+            ], "A phone call is an informal brief, so there is no record of what was agreed yet, and it will be easy to dispute later. It is also vague: it gives no target audience, no message and no deliverables, and 'nice' is a matter of taste, not a requirement. Implicit requirements must be confirmed too, such as whether the logo must work in one colour, at small sizes and in the file formats the café needs for signs and cups. The designer should ask questions, negotiate a realistic deadline and budget, then write the answers up as a formal brief that the owner agrees by email. Agreeing sign off points for the concepts and the final logo protects both sides from scope creep.",
                command="Discuss",
                frame=["The brief is informal", "It is also vague", "The designer should", "Sign off points"]),
             Written("Explain the six things a good client brief should contain, and why a designer needs each one.", 6, [
@@ -431,7 +431,7 @@ LESSONS = [
                  "The client expects it without saying it."),
             Pick("Which type of brief gives the least protection in a dispute?",
                  "Informal", "Contractual",
-                 "An informal brief leaves no record of what was agreed."),
+                 "An informal brief may leave no written record of what was agreed."),
             Pick("The client approaches one specific company. Which type of brief is that?",
                  "Commission", "Tender",
                  "A tender invites several companies to bid."),

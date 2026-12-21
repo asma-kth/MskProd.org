@@ -156,7 +156,7 @@ The difference between a pass and a distinction on this topic area is almost alw
             MP("A decision that follows from the purpose", ["advertisers", "content mix", "reviews", "features", "informing"]),
             MP("A consequence of being monthly rather than daily or online", ["lead time", "deadline", "cannot update", "planned in advance", "schedule"]),
             MP("A judgement that weighs the points against each other", ["most important", "overall", "the main constraint", "drives the most decisions", "most decisions", "on balance", "most significant", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The magazine sits in the publishing sector and is a print based product, and both of those shape the work. Because it is printed, every image must be supplied at around 300 dpi in CMYK rather than RGB, pages need bleed, and once the issue goes to press nothing can be corrected, so proofreading and sign off matter far more than they would online. Because it is monthly, the content has a long lead time and must be planned issue by issue; it cannot react to news in the way a website could, so the publisher will favour features and reviews over reporting. The purposes are to inform and to entertain, with a commercial purpose underneath, since the magazine is funded by advertisers who want to reach climbers, and that affects the mix of content and where adverts sit. Because the audience is experienced rather than beginner, the writing can use technical terms without explaining them, and the photography has to be credible to people who climb, since a staged or technically wrong image would lose the readers' trust. The constraint that drives the most decisions is print itself: it fixes the deadline, the colour mode and the resolution, and it removes any chance of correcting a mistake afterwards.",
+           "The magazine sits in the publishing sector and is a print based product, and both of those shape the work. Because it is printed, every image must be supplied at around 300 ppi at its printed size, in CMYK rather than RGB, pages need bleed, and once the issue goes to press nothing can be corrected, so proofreading and sign off matter far more than they would online. Because it is monthly, the content has a long lead time and must be planned issue by issue; it cannot react to news in the way a website could, so the publisher will favour features and reviews over reporting. The purposes are to inform and to entertain, with a commercial purpose underneath, since the magazine is funded by advertisers who want to reach climbers, and that affects the mix of content and where adverts sit. Because the audience is experienced rather than beginner, the writing can use technical terms without explaining them, and the photography has to be credible to people who climb, since a staged or technically wrong image would lose the readers' trust. The constraint that drives the most decisions is print itself: it fixes the deadline, the colour mode and the resolution, and it removes any chance of correcting a mistake afterwards.",
            command="Discuss"),
     ],
 )
@@ -167,10 +167,23 @@ M_ROLES = Topic(
     spec="R093 TA1",
     icon="i-user",
     minutes=26,
-    blurb="Who does what, at which stage, and the difference between being employed and being freelance. Expect to name roles and say what they are responsible for.",
+    blurb="Who does what, how the specification groups roles as creative, technical or senior, the stages they work in, and the difference between being employed and being freelance. Expect to name roles and say what they are responsible for.",
     fact="The job title 'best boy' on a film crew is the chief assistant to the gaffer, who runs the lighting department. Neither title tells you anything about the job, which is why the exam asks you to describe responsibilities rather than recognise names.",
     sections=[
         Section("Pre-production roles", """
+### Grouped by main responsibility
+
+The specification sorts job roles into three groups, by what each role is mainly responsible for.
+
+| Group | Main responsibility | Roles named in the specification |
+| **Creative** | Coming up with ideas and making the content | Animator, content creator, copywriter, graphic designer, illustrator or graphic artist, photographer, scriptwriter, web designer |
+| **Technical** | Capturing, building and finishing the product with specialist equipment and software | Audio technician, camera operator, games programmer, sound editor, video editor, web developer |
+| **Senior** | Leading the project, its people, its budget or its creative direction | Campaign manager, creative director, director, editor of a publication, production manager |
+
+Many roles span several stages of a production, and on a small project one person may take on more than one role. The tables below show the stage where each role does most of its work.
+
+### Pre-production
+
 Pre-production is everything before anything is made. These roles plan it.
 
 | Role | Responsible for |
@@ -183,6 +196,8 @@ Pre-production is everything before anything is made. These roles plan it.
 | **Researcher** | Finding facts, locations, contributors and reference material |
 
 !key Producer against director :: The producer is responsible for the project: money, people and deadlines. The director is responsible for the creative decisions: how it looks, sounds and performs. A question asking you to distinguish them is asking for exactly that split.
+
+**Following one producer.** On a short promotional video, the producer agrees the budget and deadline with the client and hires the crew in pre-production. During production they keep the shoot on schedule and solve problems such as a cancelled location. In post-production they check the edit against the brief, arrange the client's sign off and deliver the final file. One role works across all three stages; it sits under pre-production here only because planning is where most of its decisions are made.
 """),
         Section("Production and post-production roles", """
 ### Production
@@ -242,7 +257,7 @@ Top answers attach the role to the **stage** and to a **consequence**. Not "the 
     mistakes=[
         "Confusing the producer with the director. Producer is money, people and deadlines; director is creative.",
         "Describing a role by its name rather than its responsibility. 'A sound engineer does the sound' earns nothing.",
-        "Putting a role in the wrong stage, such as calling the editor a production role.",
+        "Putting a role in the wrong stage, such as calling the video editor a production role. Where a role spans stages, name the stage where its main work happens.",
         "Listing freelance advantages without saying who they are an advantage for, the worker or the company.",
     ],
     quiz=[
@@ -345,12 +360,22 @@ A **client brief** is the document that says what the client needs. Written prop
 | **Negotiated** | Client and agency discuss and agree it together, so both sides understand it |
 | **Commission** | The client approaches a specific company and asks them to produce the work |
 | **Formal** | A written, contractual document, used where the money or risk is significant |
-| **Informal** | Discussed verbally, quick but easy to dispute later |
+| **Informal** | Agreed in conversation without a formal document; quick, but easy to dispute later unless the details are written down |
 | **Contractual** | Legally binding, setting out deliverables, payment and ownership |
 | **Tender** | The client invites several companies to bid, and picks one |
 | **Cooperative** | Two or more companies work on the brief together |
 
-!key Why the type matters :: The type decides what happens when there is a disagreement. An informal brief leaves no record of what was agreed, so the client can insist they asked for something they never mentioned. Questions about brief types are really questions about risk.
+!key Why the type matters :: The type decides what happens when there is a disagreement. An informal brief agreed only in conversation leaves no record of what was agreed, so the client can insist they asked for something they never mentioned. A short email that sums up the conversation, and that the client confirms, creates a written record, although it is rarely as complete as a formal brief. Questions about brief types are really questions about risk.
+
+**Try it: what does this email still leave open?** After a phone call, a designer sends this message, and the café owner replies "Yes, that's right".
+
+```text
+Hi Sam, thanks for the call. To confirm: a logo for The Bean Stop,
+two concepts by 14 March, final files a week after you choose one.
+Fee £300. Speak soon, Priya
+```
+
+The email now records the deadline, the fee and the number of concepts. It still leaves important details uncertain: the target audience, the colours and style, the file formats needed, whether the logo must work in one colour, how many rounds of changes the fee covers, and who will own the copyright.
 """),
         Section("Explicit and implicit requirements", """
 This distinction is worth marks almost every year, and students lose them by not knowing the words.
@@ -413,10 +438,10 @@ The top band answers tie every requirement to a **consequence for the work**. A 
           ["Tender", "Commission", "Negotiated", "Cooperative"], 0,
           "A tender is put out to several companies who compete for the work."),
         Q("What is the main risk of an informal brief?",
-          ["There is no record of what was agreed",
+          ["There may be no written record of what was agreed",
            "It takes too long to write", "It is legally binding",
            "It cannot include a deadline"], 0,
-          "Verbal agreements are quick, but a dispute later has nothing to appeal to."),
+          "Agreements made only in conversation are quick, but a dispute later has nothing to appeal to unless someone wrote the details down."),
         Q("What does sign off mean?",
           ["The client formally approving a stage of the work",
            "Finishing the project", "Signing the contract",
@@ -665,7 +690,7 @@ M_RESEARCH = Topic(
 Two words, and the paper expects you to use them correctly.
 
 | | Primary research | Secondary research |
-| **Meaning** | You collect it yourself, for this project | Somebody else collected it, for their own reasons |
+| **Meaning** | Collected first hand for this project, by you or by a researcher you commission | Somebody else collected it, for their own reasons |
 | **Examples** | Surveys, interviews, focus groups, observation, user testing, your own test shoots | Books, industry reports, census data, articles, competitor products, analytics you did not set up |
 | **Advantages** | Exactly the question you need; current; you control the quality | Fast, cheap or free, often large scale and professionally conducted |
 | **Drawbacks** | Slow, costs money, small samples, easy to do badly | May be out of date, about a different audience, or biased towards whoever paid for it |
@@ -674,7 +699,9 @@ Two words, and the paper expects you to use them correctly.
 
 Real projects start with secondary research, because it is free and it shows what is already known, then use primary research to answer the questions the secondary research left open. An answer that recommends only one is weaker than one that explains the order.
 
-!key Primary is about who collected it, not what it is :: A questionnaire is primary if you wrote and ran it. The same questionnaire's published results, read by somebody else a year later, are secondary research to them.
+!key Primary is about why it was collected, not what it is :: Data is primary when it is collected first hand for this project, whether you run the questionnaire yourself or pay a research company to run it for you. The same questionnaire's published results, read by somebody else a year later, are secondary research to them.
+
+**Compare two sources.** A design team making a revision app surveys pupils at a local school. That survey is primary: it was collected first hand for this project, and it asks exactly the team's questions, but from a small sample. The team also reads published audience figures for a popular teen website. Those are secondary: another organisation collected them for its own purposes, so they cover far more people but may not answer the question the team needs answered.
 """),
         Section("Quantitative and qualitative data", """
 | | Quantitative | Qualitative |
@@ -716,7 +743,7 @@ Secondary research is only as good as its source, and the specification expects 
 """),
     ],
     keyterms=[
-        ("Primary research", "Data you collect yourself for this project."),
+        ("Primary research", "Data collected first hand for this project, by you or by a researcher you commission."),
         ("Secondary research", "Data collected by somebody else for their own purposes."),
         ("Quantitative data", "Numerical data: counts, measurements and ratings."),
         ("Qualitative data", "Non numerical data: opinions, reasons and descriptions."),
@@ -728,7 +755,7 @@ Secondary research is only as good as its source, and the specification expects 
 The mark is in the **justification of the method**. Not "I did a survey" but "I surveyed 40 Year 10 students because the product is for that age group, used closed questions so the results could be compared, and then interviewed four of them to find out why the least popular design was disliked."
 """,
     mistakes=[
-        "Mixing up primary and secondary. It depends on who collected it, not on the type of data.",
+        "Mixing up primary and secondary. It depends on whether the data was collected first hand for this project, not on the type of data.",
         "Treating quantitative and qualitative as a choice when strong projects use both.",
         "Quoting a source without checking its date, especially for platform and audience statistics.",
         "Using a sample that is convenient rather than representative.",
@@ -1830,6 +1857,8 @@ M_DIST = Topic(
 A billboard reaches people who have blocked every advert online. Packaging is the only medium that reaches a customer at the moment of choosing. Print still carries authority that a web page does not. Questions offering a choice between physical and online usually want you to recognise that the answer depends on where the audience actually is.
 
 !key The deadline is the real difference :: Online can be fixed after publication, print cannot. That single fact changes how much checking, proofing and sign off a print project needs, and it is worth saying in any comparison.
+
+**Think about it.** A band has already recorded its album. What does it cost to deliver one more copy on CD, and one more stream? The CD needs another disc, case and printed insert, plus storage, postage and the shop's share. The stream needs only a little more bandwidth, so one more copy costs almost nothing, although each stream usually earns the band very little.
 """),
         Section("Platforms and what they demand", """
 Each platform imposes its own requirements, and a product that ignores them underperforms however good it is.
@@ -1841,8 +1870,10 @@ Each platform imposes its own requirements, and a product that ignores them unde
 | **Streaming music and podcasts** | Correct loudness, episode artwork, RSS metadata, chapters |
 | **App stores** | Store artwork, screenshots, age rating, privacy declaration, review process |
 | **Email** | Small images, alt text, a plain text fallback, an unsubscribe link |
-| **Print** | CMYK, 300 ppi, bleed, trim and safe margins, press deadline |
+| **Print** | The printer's own file specification, often CMYK with images at about 300 ppi at final size, bleed, trim and safe margins, and a press deadline |
 | **Broadcast** | Technical delivery specification, loudness standards, compliance review |
+
+!info Print settings are the supplier's requirements :: Figures such as CMYK, 300 ppi and 3 mm of bleed are common, but every printer publishes its own specification. Check it before you design, rather than treating these numbers as fixed rules.
 
 ### Streaming compared with downloading
 

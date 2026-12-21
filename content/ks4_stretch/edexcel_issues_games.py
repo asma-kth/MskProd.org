@@ -50,7 +50,7 @@ GAMES = [
             Group("Copyright Act", ["Sharing a music album", "Selling software copies", "Uploading a whole film", "Copying a game's code"]),
         ],
         bugs=[
-            Bug(["The Data Protection Act 2018 is the UK's version of GDPR.",
+            Bug(["The Data Protection Act 2018 works together with the UK GDPR.",
                  "Personal data must be kept secure."],
                 "Personal data collected for one purpose may be used for any other.",
                 "It must be collected for a specified purpose and not used for an unrelated one."),

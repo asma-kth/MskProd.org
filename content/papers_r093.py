@@ -155,9 +155,9 @@ R093_B = Paper(
              marks=2, model="TIFF keeps full quality for print, JPG keeps photographs small for the web, SVG is a vector that scales, and WAV is an uncompressed recording to edit.",
              label="15(c)"),
         write("Explain **two** properties of the poster file that must be set correctly for professional printing.", 2, [
-            ("A high resolution, about 300 dpi, so it is sharp when printed", ["resolution", "dpi", "ppi", "300", "sharp", "pixelat"]),
+            ("A high resolution, about 300 ppi at the printed size, so it is sharp when printed", ["resolution", "dpi", "ppi", "300", "sharp", "pixelat"]),
             ("The right dimensions and colour mode for print, such as A3 in CMYK, with bleed", ["dimension", "size", "a3", "a4", "cmyk", "colour mode", "bleed"]),
-        ], "Its resolution must be about 300 dpi so it does not look pixelated, and its dimensions must match the printed size, such as A3, in CMYK colour with a bleed so nothing is cut off.",
+        ], "Its resolution must be about 300 ppi at the printed size so it does not look pixelated, and its dimensions must match the printed size, such as A3, in CMYK colour with a bleed so nothing is cut off.",
               command="Explain", label="15(d)"),
         write("Discuss the suitability of social media, the centre's own website and local television as ways of distributing the promotional video to the target audience.", 9, [
             ("Social media reaches parents where they already spend time, and videos can be shared by families", ["share", "parents", "facebook", "instagram", "spend time", "already", "viral"]),

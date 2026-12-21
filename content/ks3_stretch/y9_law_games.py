@@ -32,7 +32,7 @@ GAMES = [
                 "The Freedom of Information Act lets you see the personal data a shop holds about you.",
                 "That right comes from the Data Protection Act. Freedom of Information is about public bodies, not personal data."),
             Bug(["You have the right to see the data an organisation holds about you.",
-                 "The Data Protection Act 2018 brings GDPR into UK law."],
+                 "The Data Protection Act 2018 works together with the UK GDPR."],
                 "Any photo found with a search engine is free to use in work you publish.",
                 "Photos are protected by copyright. You need permission, such as a Creative Commons licence."),
         ],

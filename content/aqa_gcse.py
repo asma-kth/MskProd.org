@@ -991,22 +991,26 @@ The bit pattern `01000001` is the integer 65, the character A, or part of a real
 That is also why type errors are so common: the computer will happily do something with a value, it just may not be the thing you meant.
 """),
         Section("Variables and constants", """
-A **variable** is a named location in memory whose value can change while the program runs. A **constant** is a named value that is fixed when the program is written and cannot change while it runs.
+A **variable** is a named location in memory whose value can change while the program runs. A **constant** is a named value that is fixed when the program is written and cannot change while it runs. The difference is not where the value is kept, but whether the program is allowed to change it.
 
-```pseudo
-CONSTANT vat ← 0.2
+```aqa
+CONSTANT VAT ← 0.2
 price ← 40
-total ← price + (price * vat)
+total ← price + (price * VAT)
 OUTPUT total
 ```
+
+AQA pseudo-code declares a constant with the keyword `CONSTANT` and writes its name in capitals.
 
 ### Why constants exist at all
 
 You could simply write `0.2` everywhere it is needed. Three reasons not to:
 
-- **Readability.** `price * vat` says what is happening. `price * 0.2` does not.
+- **Readability.** `price * VAT` says what is happening. `price * 0.2` does not.
 - **One place to change.** If the rate changes, you edit one line rather than hunting through a program for every `0.2`, and you cannot miss one.
-- **Safety.** The compiler or interpreter will stop you accidentally assigning to a constant, which catches a whole class of bug before the program ever runs.
+- **Safety.** A constant must not be reassigned. Languages such as C# and VB.NET enforce this: the compiler reports an error if the code tries to assign a new value to a constant, so the mistake is caught before the program runs.
+
+!warn Python does not enforce constants :: Python has no `CONSTANT` keyword. Writing the name in capitals, such as `VAT = 0.2`, tells other programmers not to change it, but the interpreter does not check: a later `VAT = 0.25` simply replaces the value with no error. In Python the capitals are a convention, not a protection.
 
 !key Use a constant when the value is fixed for the whole run :: The test is not "does it change" but "should the program be allowed to change it". A VAT rate, the number of players in a game, the maximum length of a password: all constants.
 
@@ -1014,7 +1018,7 @@ You could simply write `0.2` everywhere it is needed. Three reasons not to:
 
 The `←` symbol in AQA pseudo-code means assignment: work out the value on the right, then store it in the name on the left. It does not mean equality.
 
-```pseudo
+```aqa
 count ← count + 1
 ```
 
@@ -1045,7 +1049,7 @@ Every one of these produces a Boolean. That is the whole point of them: they tur
 
 `AND` is true only when both sides are true. `OR` is true when at least one side is true. `NOT` reverses.
 
-```pseudo
+```aqa
 IF age ≥ 13 AND age ≤ 19 THEN
     OUTPUT 'teenager'
 ENDIF
@@ -1064,7 +1068,7 @@ Statements run in the order they are written, one after another. Order matters: 
 
 The program chooses between paths based on a condition.
 
-```pseudo
+```aqa
 IF mark ≥ 70 THEN
     grade ← 'Distinction'
 ELSE IF mark ≥ 50 THEN
@@ -1084,7 +1088,7 @@ The program repeats statements. AQA distinguishes two kinds, and the distinction
 
 **Count controlled** iteration repeats a number of times known before the loop starts.
 
-```pseudo
+```aqa
 FOR i ← 1 TO 5
     OUTPUT i * i
 ENDFOR
@@ -1092,7 +1096,7 @@ ENDFOR
 
 **Condition controlled** iteration repeats while a condition holds, and nothing decides in advance how many times that will be.
 
-```pseudo
+```aqa
 REPEAT
     password ← USERINPUT
 UNTIL password = stored
@@ -1133,7 +1137,7 @@ Top answers on this topic are precise in three ways.
         "Confusing DIV and MOD. DIV gives the whole number of times it goes in, MOD gives what is left over.",
         "Treating = as equality in an assignment. In pseudo-code AQA uses an arrow precisely to stop this confusion.",
         "Saying a WHILE loop always runs at least once. It is REPEAT UNTIL that guarantees one pass.",
-        "Calling something a constant because it does not happen to change. A constant is declared as one and cannot be changed.",
+        "Calling something a constant because it does not happen to change. A constant is declared as one, with CONSTANT in AQA pseudo-code, and must not be reassigned.",
     ],
     quiz=[
         Q("What is the result of 17 DIV 5?", ["3", "3.4", "2", "85"], 0,
@@ -1147,7 +1151,7 @@ Top answers on this topic are precise in three ways.
         Q("What does the expression n MOD 2 = 0 test?", ["Whether n is even", "Whether n is positive", "Whether n is a whole number", "Whether n is divisible by 10"], 0,
           "Dividing by 2 leaves a remainder of 0 exactly when the number is even, so n MOD 2 = 0 is the standard test for evenness."),
         Q("Why would a programmer declare the number of players in a game as a constant?", ["Because it is fixed for the whole run and giving it a name makes the code readable and safe to change", "Because constants use less memory than variables", "Because the game will run faster", "Because integers must always be constants"], 0,
-          "A constant is used when a value should be fixed for the run. It makes the code readable, it can be changed in one place, and the language will stop the program accidentally assigning to it."),
+          "A constant is used when a value should be fixed for the run. It makes the code readable and it can be changed in one place. In languages that enforce constants, such as C#, the compiler also stops the program accidentally assigning to it. Python capitals are only a convention."),
         Q("A program contains total ← total + price. What happens?", ["The current values of total and price are added and the result is stored back in total", "total is compared with total plus price", "price is copied into total", "An error occurs because total appears twice"], 0,
           "The right hand side is evaluated first using the current values, and the result is then assigned to the name on the left. Using a variable on both sides is completely normal."),
         Q("Which construct would be most appropriate for processing every item in a list of 40 names?", ["Count controlled iteration", "Condition controlled iteration", "Selection", "Sequence"], 0,
@@ -1203,7 +1207,7 @@ T_DATASTRUCT = Topic(
         Section("Arrays and records", """
 An **array** is a data structure holding many values of the **same type** under one identifier, with each value found by its **index**.
 
-```pseudo
+```aqa
 scores ← [14, 9, 21, 6, 18]
 OUTPUT scores[0]
 scores[3] ← 11
@@ -1215,7 +1219,7 @@ Indexing starts at 0, so the five items above are at positions 0, 1, 2, 3 and 4.
 
 Without an array, thirty scores means thirty separately named variables and thirty near identical lines of code. With an array, one loop handles any number of items and nothing breaks when the number changes.
 
-```pseudo
+```aqa
 total ← 0
 FOR i ← 0 TO LEN(scores) - 1
     total ← total + scores[i]
@@ -1228,18 +1232,24 @@ ENDFOR
 
 A two dimensional array is an array of arrays, useful for anything grid shaped: a seating plan, a game board, a table of results.
 
-```pseudo
-board ← [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
-OUTPUT board[1][2]
+```aqa
+seats ← [['Ava', 'Ben', 'Cai'], ['Dev', 'Eli', 'Fay']]
+OUTPUT seats[1][2]
 ```
 
-The first index selects the row, the second selects the position within it, so `board[1][2]` is 0.
+In this example each inner array is one row of desks in a classroom, so the first index chooses the row and the second chooses the seat within that row. Both count from 0, so `seats[1][2]` is row 1, seat 2, which holds `'Fay'`.
+
+| | Seat 0 | Seat 1 | Seat 2 |
+| Row 0 | Ava | Ben | Cai |
+| Row 1 | Dev | Eli | Fay |
+
+!info Row first is a convention, not a rule :: Nothing in the language says the first index is the row. The programmer decides what each index represents, then uses it the same way everywhere. An exam question will tell you which is which, so read the stem before you count.
 
 ### Records
 
 A **record** holds several values of **different** types that belong together, each with its own field name.
 
-```pseudo
+```aqa
 student.name ← 'Amira'
 student.year ← 10
 student.average ← 68.4
@@ -1266,7 +1276,7 @@ String indexes also start at 0, so in "Computing" the C is at index 0 and the g 
 
 Because the codes for the letters are in order and the gap between an upper case letter and its lower case partner is always 32, you can change case with arithmetic alone.
 
-```pseudo
+```aqa
 code ← CHAR_TO_CODE(letter)
 IF code ≥ 65 AND code ≤ 90 THEN
     letter ← CODE_TO_CHAR(code + 32)
@@ -1280,7 +1290,7 @@ That is not a curiosity. It is the sort of question AQA sets to check you unders
 
 A program that forgets everything when it closes is of limited use. Writing to a file makes data persist.
 
-```pseudo
+```aqa
 scores ← OPEN('results.txt')
 line ← scores.readLine()
 WHILE NOT scores.endOfFile()
@@ -1298,7 +1308,7 @@ Three points get marks:
 
 ### Random numbers
 
-```pseudo
+```aqa
 roll ← RANDOM_INT(1, 6)
 ```
 
@@ -1347,8 +1357,8 @@ The strongest answers here are the ones that keep types straight.
           "A text file holds characters, so a line read from it is a string. It must be cast to an integer or real before arithmetic will behave correctly."),
         Q("Why are computer generated random numbers described as pseudo-random?", ["They are produced by an algorithm from a seed, so the same seed always gives the same sequence", "They are not really numbers", "They only work for small ranges", "They repeat after exactly one hundred values"], 0,
           "A deterministic algorithm cannot produce true randomness. Given the same starting seed it produces the same sequence, which is why the numbers are called pseudo-random."),
-        Q("In a two dimensional array board, what does board[2][0] refer to?", ["The first item of the third row", "The third item of the first row", "The second row and the first column of a one based grid", "An error, since two indexes are not allowed"], 0,
-          "The first index selects the row and the second the position within it. Counting from zero, index 2 is the third row and index 0 is its first item."),
+        Q("A two dimensional array board is stored as a list of rows. What does board[2][0] refer to?", ["The first item of the third row", "The third item of the first row", "The second row and the first column of a one based grid", "An error, since two indexes are not allowed"], 0,
+          "Here each inner array is a row, so the first index selects the row and the second the position within it. Counting from zero, index 2 is the third row and index 0 is its first item."),
         Q("What is the value of CHAR_TO_CODE('B') if 'A' is 65?", ["66", "65", "97", "42"], 0,
           "The letters are given consecutive codes in the character set, so B is one more than A, which is 66."),
         Q("Why should a file be closed after a program has finished writing to it?", ["Output may be buffered, so data can be lost if the file is not closed", "Closing a file deletes it from memory", "The file cannot be read by another program until it is closed forever", "Closing a file converts it to binary"], 0,
@@ -1403,7 +1413,7 @@ A **subroutine** is a named block of code that can be called from elsewhere in a
 
 A **procedure** carries out a task and does not return a value.
 
-```pseudo
+```aqa
 SUBROUTINE greet(name)
     OUTPUT 'Hello ' + name
 ENDSUBROUTINE
@@ -1413,7 +1423,7 @@ greet('Amira')
 
 A **function** carries out a calculation and **returns** a value, which the calling code then uses.
 
-```pseudo
+```aqa
 SUBROUTINE area(width, height)
     RETURN width * height
 ENDSUBROUTINE
@@ -1434,7 +1444,7 @@ The **scope** of a variable is the region of the program in which it can be acce
 
 A **local** variable is declared inside a subroutine and exists only while that subroutine is running. A **global** variable is declared outside every subroutine and can be accessed anywhere.
 
-```pseudo
+```aqa
 SUBROUTINE tally()
     count ← 0
     count ← count + 1
@@ -2201,7 +2211,7 @@ Extended ASCII uses 8 bits and so has 256 codes, adding accented letters and box
 
 Those relationships get examined, because they let you do things with arithmetic instead of a lookup table.
 
-```pseudo
+```aqa
 code ← CHAR_TO_CODE(letter)
 IF code ≥ 65 AND code ≤ 90 THEN
     letter ← CODE_TO_CHAR(code + 32)
@@ -2349,7 +2359,9 @@ The extra metadata raises privacy questions worth knowing about. A photograph ta
         Section("Calculating image file size", """
 The formula AQA expects is:
 
-**file size in bits = width in pixels x height in pixels x colour depth**
+**size in bits = width in pixels x height in pixels x colour depth**
+
+This counts the **raw pixel data**: one colour value for every pixel, before any compression and without metadata. AQA questions call the result the file size, and this is the calculation they want. A real image file also holds metadata and is often compressed, so its size on disk can be quite different.
 
 Then convert: divide by 8 for bytes, then by 1000 for each unit upwards, since AQA uses 1000.
 
@@ -2372,6 +2384,10 @@ If the question gives a metadata size, add it after converting it to the same un
 ### Why the size grows so fast
 
 Doubling the width and the height gives four times as many pixels, so four times the file size. Adding one bit of colour depth adds one bit to every pixel in the image. Both explain why raw uncompressed images are so large, and why compression matters.
+
+### Same pixels, different files
+
+Save one photograph twice: once as an uncompressed bitmap and once with lossless compression, such as PNG. Open both and every pixel has exactly the same colour value, so the raw pixel data is identical. The compressed file is usually much smaller, because it stores the same values more efficiently. The formula gives the size of the raw pixel data, not the size of every file that holds the picture.
 """),
     ],
     keyterms=[
@@ -2798,13 +2814,22 @@ AQA names four core functions, and every one is examinable.
 
 **Memory management.** The OS allocates memory to each running program and keeps them out of one another's memory. When physical memory runs out it moves less used pages to virtual memory on the drive.
 
-**Peripheral management.** The OS talks to input and output devices through **device drivers**, so an application can simply say "print this" without knowing anything about the specific printer attached.
+**Peripheral management.** The OS talks to input and output devices through **device drivers**. Applications usually reach hardware this way, by asking the OS, so an application can simply say "print this" without knowing anything about the specific printer attached.
 
 **User management.** The OS handles accounts, logins and permissions, so different users have different files and different rights on the same machine.
 
 It also provides the user interface, whether graphical or command line, through which everything else is reached.
 
 !exam The word 'manages' is not enough :: Say what is being managed and why it matters. "Memory management allocates memory to each program and prevents one program writing into another's memory, which would crash it" is the full answer.
+
+**Try it: follow one page to the printer.** Before reading the steps, write down which piece of software you think handles the page at each stage.
+
+1. You choose Print in a photo editor. The photo editor asks the operating system to print the picture.
+2. The operating system adds the job to a print queue, so it waits behind any other jobs.
+3. The printer's device driver turns the picture into the commands that this model of printer understands.
+4. The operating system sends those commands to the printer, and passes any message, such as a paper jam, back to the user.
+
+Because the photo editor never needs the details of the printer, the same program can print on any printer that has a driver.
 """),
         Section("Utility software", """
 **Utility software** performs maintenance and housekeeping on the computer. It is system software, but it is not part of the operating system's core job.
@@ -3234,11 +3259,13 @@ T_NETWORKS = Topic(
         Section("Networks", """
 A **network** is two or more computers connected together so that they can share data and resources such as files, printers and an internet connection.
 
-A **LAN**, or local area network, covers a small geographical area on a single site, such as a school or an office. The organisation owns and maintains the cables and equipment itself.
+A **LAN**, or local area network, covers a small geographical area on a single site, such as a school or an office. It is often owned and managed by a single organisation, such as the school itself.
 
-A **WAN**, or wide area network, covers a large geographical area and connects sites that may be in different towns or countries. Because the connections cross land the organisation does not own, a WAN uses infrastructure hired from a telecommunications provider. The internet is the largest WAN of all.
+A **WAN**, or wide area network, covers a large geographical area and connects sites that may be in different towns or countries. A WAN often uses links hired from telecommunications providers, so it is often under collective or distributed ownership. The internet is the largest WAN of all.
 
-!key The distinction is geography and ownership :: A LAN is on one site and the organisation owns the hardware. A WAN spans sites and uses infrastructure it rents. Size alone is not the answer.
+!key The distinction is geography :: A LAN covers a small area, such as one site. A WAN covers a large geographical area. Who owns the links often differs too, but ownership is not what defines the type, and neither is the number of devices.
+
+**Two campuses.** A college has one campus in Leeds and another in Manchester. Each campus has its own LAN: the switches, cables and access points inside its buildings. Joining the two campuses makes a WAN. The college would usually hire that link from a provider, but if it ran the link itself, the network would still be a WAN, because it covers a large geographical area.
 
 ### Network hardware
 
@@ -3305,8 +3332,8 @@ AQA names three measures:
     ],
     keyterms=[
         ("Network", "Two or more computers connected together to share data and resources."),
-        ("LAN", "Local area network, covering a small geographical area on a single site where the organisation owns the hardware."),
-        ("WAN", "Wide area network, covering a large geographical area using infrastructure hired from a provider."),
+        ("LAN", "Local area network, covering a small geographical area such as a single site, often owned and managed by one organisation."),
+        ("WAN", "Wide area network, covering a large geographical area, often using links hired from telecommunications providers."),
         ("Topology", "The arrangement of the connections between devices on a network."),
         ("Star topology", "A layout in which every device has its own cable to a central switch."),
         ("Bus topology", "A layout in which every device connects to one shared backbone cable."),
@@ -3325,15 +3352,15 @@ Marks here come from causal links rather than lists.
 **Answer the situation in the question.** A room of fixed desktops, a building that cannot be rewired and a cafe offering guest access all have different right answers, and the marks for evaluation come from choosing on the evidence given.
 """,
     mistakes=[
-        "Defining a LAN purely by size. Ownership of the infrastructure is part of the distinction.",
+        "Defining a LAN by the number of devices. The test is the size of the area it covers. Ownership often differs too, but it does not define the type.",
         "Confusing a switch with a router. A switch connects devices within a network, a router connects networks together.",
         "Saying a star network has no single point of failure. The switch is one.",
         "Claiming MAC address filtering makes a network secure. It can be bypassed by spoofing.",
         "Saying wireless is always slower. A modern wireless standard can beat an old wired one, so the answer is about consistency and interference as much as raw speed.",
     ],
     quiz=[
-        Q("What is the main difference between a LAN and a WAN?", ["A LAN covers one site with hardware the organisation owns, a WAN spans sites using hired infrastructure", "A LAN is wireless and a WAN is wired", "A LAN has fewer than 100 devices", "A WAN cannot connect to the internet"], 0,
-          "The distinction combines geography and ownership. A WAN crosses land the organisation does not own, so it uses connections rented from a provider."),
+        Q("What is the main difference between a LAN and a WAN?", ["A LAN covers a small area such as one site, a WAN covers a large geographical area", "A LAN is wireless and a WAN is wired", "A LAN has fewer than 100 devices", "A WAN cannot connect to the internet"], 0,
+          "Geography is the defining difference. A WAN often uses links hired from a provider, but a WAN whose links the organisation runs itself is still a WAN."),
         Q("In a star topology, what happens if one cable fails?", ["Only the device on that cable is disconnected", "The whole network stops", "Data collisions increase", "The switch reroutes traffic through another device"], 0,
           "Each device has its own dedicated cable to the switch, so a break affects only that one device."),
         Q("Why does a bus network slow down as more devices are added?", ["Every device shares one cable and only one can transmit at a time", "The backbone cable gets physically longer", "Each device needs its own switch port", "Bus networks cannot use fibre optic cable"], 0,
@@ -3565,7 +3592,9 @@ T_CYBER = Topic(
 
 **Removable media.** A USB stick can carry malware straight past the firewall, because it never touches the network at all.
 
-**Unpatched or outdated software.** Most successful attacks exploit weaknesses that were fixed months earlier in an update the victim never installed.
+**Unpatched or outdated software.** When a weakness is found, the developer releases an update that fixes it. Publishing the fix also tells attackers what to look for, so a system that has not installed it stays open to an attack that is now widely known.
+
+**Think about it.** A school puts off installing an update for a month. How does the delay increase the risk, and why would a good backup not do the same job? The update closes the weakness, so the attack stops working. A backup does not stop the attack at all: it lets the school restore its files afterwards, for example after ransomware or a failed drive.
 
 !exam Name the threat precisely :: A question describing a fake email asking a user to confirm bank details is phishing. One describing a phone call from a supposed colleague is blagging. Using the general word "hacking" throws away the mark.
 """),
@@ -3630,7 +3659,7 @@ Three things lift an answer on this topic.
         Q("What distinguishes a worm from a virus?", ["A worm spreads across a network by itself without user action", "A worm encrypts files and demands payment", "A worm cannot spread between computers", "A worm only affects mobile phones"], 0,
           "A virus needs a user to open or share an infected file. A worm propagates on its own, which is why it can spread through an organisation very quickly."),
         Q("What does ransomware do?", ["Encrypts the victim's files and demands payment for the key", "Records keystrokes and sends them to an attacker", "Pretends to be legitimate software", "Redirects a user to a fake website"], 0,
-          "Ransomware makes the data unusable and sells the means to restore it, which is why good backups defeat it entirely."),
+          "Ransomware makes the data unusable and sells the means to restore it. A recent backup kept apart from the network lets the victim restore files without paying, but it cannot undo any data the attackers copied first."),
         Q("Why does encryption help even if data is stolen?", ["The stolen data cannot be read without the key", "It prevents the data being copied", "It alerts the owner that data has been taken", "It deletes the data automatically"], 0,
           "Encryption does nothing to stop theft. What it does is make the stolen copy meaningless to whoever has it."),
         Q("What is the purpose of user access levels?", ["To limit what each user can see and do, so a compromised account exposes less", "To speed up logging in", "To encrypt files automatically", "To detect malware on a network"], 0,
@@ -3659,8 +3688,8 @@ Three things lift an answer on this topic.
         EQ("Explain why keeping software up to date is an important cyber security measure.", 3, [
             MP("Updates fix known weaknesses in the software", ["fix", "patch", "close", "vulnerabilities", "weaknesses", "flaws"]),
             MP("Those weaknesses become public knowledge once a fix is released", ["public", "known", "published", "attackers learn"]),
-            MP("So unpatched systems are easier targets, and most successful attacks exploit weaknesses that were already fixed", ["unpatched", "easier target", "already fixed", "months earlier", "most attacks"]),
-        ], "Software updates exist largely to close security weaknesses that have been discovered since the software was released. Once an update is published, the existence and often the details of the weakness it fixes become public, so attackers know precisely what to look for on systems that have not applied it. That makes an unpatched system a considerably easier target than it was before the fix existed. The great majority of successful attacks do not use previously unknown flaws at all: they exploit weaknesses for which a fix had been available for months, which is why applying updates promptly, or setting them to install automatically, is one of the most effective measures available.", command="Explain"),
+            MP("So a system that has not been updated stays open to attacks that are now widely known", ["unpatched", "not been updated", "not updated", "easier target", "easy target", "widely known", "still vulnerable", "stays vulnerable", "remains vulnerable", "stays open"]),
+        ], "Software updates exist largely to close security weaknesses that have been discovered since the software was released. Once an update is published, the existence and often the details of the weakness it fixes become public, so attackers know precisely what to look for on systems that have not applied it. That makes an unpatched system a considerably easier target than it was before the fix existed: for as long as the update is delayed, the system stays open to an attack that is now widely known. That is why applying updates promptly, or setting them to install automatically, is one of the most effective measures available.", command="Explain"),
         EQ("A small business stores customer records on laptops that staff take home. Recommend three security measures the business should take, justifying each.", 6, [
             MP("Encrypt the data on the laptops", ["encrypt", "encryption", "scrambled"]),
             MP("So that if a laptop is lost or stolen the records cannot be read", ["stolen", "lost", "cannot be read", "unreadable", "useless"]),
@@ -3875,7 +3904,7 @@ T_IMPACTS = Topic(
         Section("The four Acts", """
 ### Data Protection Act 2018
 
-Governs how organisations handle personal data, implementing the UK's version of GDPR. It requires that data is:
+Governs how organisations handle personal data, working together with the **UK GDPR**, which sets out the main principles and rights while the Act adds UK rules and exemptions. Together they require that data is:
 
 - processed lawfully, fairly and transparently,
 - collected for a specified purpose and not used for another,
@@ -3885,6 +3914,13 @@ Governs how organisations handle personal data, implementing the UK's version of
 - kept secure.
 
 It also gives individuals rights: to see the data held about them, to have inaccurate data corrected, to have data erased, and to object to certain uses.
+
+**Law or ethics? A school app.** A school's homework app records when each pupil logs in and how long each task takes.
+
+- **What the law requires.** Under the UK GDPR and the Data Protection Act 2018, the school needs a lawful basis for collecting the data, must tell pupils and parents what it collects and why, must keep it secure and must not keep it longer than necessary.
+- **An ethical concern.** Should a teacher treat a late login as a sign of low effort? A pupil may share one laptop with siblings or have no internet at home. Meeting the legal requirements does not settle whether this use is fair to that pupil.
+
+The law sets out what the school must do. Ethics asks whether what it chooses to do is right.
 
 ### Computer Misuse Act 1990
 
@@ -3946,7 +3982,7 @@ The impacts question carries the largest single mark allocation on the paper, an
 4. **Say who is affected.** Different stakeholders want different things. The company, the customer, the employee and the wider public rarely agree, and naming that tension is what level three answers do.
 5. **Reach a conclusion and justify it.** A conclusion is not a summary. It is a judgement, and it must follow from what you actually wrote.
 
-!exam A conclusion is compulsory :: An answer with excellent arguments and no conclusion cannot reach the top band, because the question asked you to evaluate and you did not. One sentence beginning "On balance" is enough, provided it commits.
+!exam Evaluate means reach a conclusion :: An evaluate question asks for a judgement, so an answer with excellent arguments and no conclusion has not done what was asked and is unlikely to reach the top band. One sentence beginning "On balance" is enough, provided it commits.
 
 !key Use the named categories :: Ethical, legal, cultural, environmental and privacy. Explicitly labelling which one each of your points falls under makes the range of your answer visible to the examiner in a way that prose alone does not.
 """),
@@ -3968,13 +4004,13 @@ This topic is where the largest marks are, and where the most are thrown away.
 
 **Name the Act, do not describe it vaguely.** "This would be an offence under the Computer Misuse Act 1990, specifically unauthorised access to computer material" is precise. "It is illegal" is not.
 
-**Argue both sides even when you have a clear view.** An answer that only argues one way cannot reach the top band however well written it is, because evaluation requires weighing.
+**Argue both sides when you are asked to evaluate, even when you have a clear view.** An evaluate answer that only argues one way is unlikely to reach the top band, because evaluation requires weighing. Check the command word first: an explain question may not need both sides.
 
 **Conclude, and make the conclusion follow.** The examiner is looking for a judgement supported by your own argument, not a restatement of the question.
 """,
     mistakes=[
         "Saying open source means free of charge. It means the source code is available.",
-        "Giving one sided answers to an evaluate question, which caps the mark however good the writing is.",
+        "Giving one sided answers to an evaluate question, which usually limits the mark, because evaluating means weighing both sides.",
         "Listing impacts without developing any of them into consequences.",
         "Confusing the Acts. Personal data is the Data Protection Act, unauthorised access is the Computer Misuse Act, copying software is the Copyright Act.",
         "Ending an extended answer without a conclusion.",

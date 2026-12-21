@@ -3,7 +3,7 @@ a lesson, each (question, right answer, wrong answer, wrong answer)."""
 
 RACE = {
     "The four laws": [
-        ("Which law brought GDPR into UK law?", "Data Protection Act 2018", "Computer Misuse Act 1990", "Copyright Act 1988"),
+        ("Which law works together with the UK GDPR?", "Data Protection Act 2018", "Computer Misuse Act 1990", "Copyright Act 1988"),
         ("What does GDPR protect?", "Personal data", "Song lyrics", "The buildings of banks"),
         ("How many offences are in the Computer Misuse Act?", "Three", "Two", "Five"),
         ("Reading a classmate's emails after guessing their password breaks which law?", "Computer Misuse Act", "Copyright Act", "Freedom of Information Act"),

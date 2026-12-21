@@ -354,8 +354,8 @@ Every row completed, fonts included, because fonts are licensed software and a c
         ("Focal point", "The element that draws the eye first."),
         ("White space", "Empty space around elements, used to make the important ones stand out."),
         ("Call to action", "The part of a graphic telling the audience what to do next."),
-        ("Resolution", "The detail in an image: for print, dots per inch; for screen, the pixel dimensions."),
-        ("DPI", "Dots per inch: how many printed dots make up each inch of a printed image."),
+        ("Resolution", "The detail in an image: for print, pixels per inch at the final printed size; for screen, the pixel dimensions."),
+        ("DPI", "Dots per inch: how many dots of ink a printer places in each inch. Image detail is strictly ppi, pixels per inch, though many printers say dpi for both."),
         ("CMYK", "The colour mode for print: cyan, magenta, yellow and black ink."),
         ("RGB", "The colour mode for screens: red, green and blue light."),
         ("Vector graphic", "An image stored as shapes and paths, which scales to any size without losing quality."),
@@ -387,7 +387,7 @@ Every row completed, fonts included, because fonts are licensed software and a c
           ["As an exact value such as #1F6F50", "As 'green'",
            "As 'the same as the logo'", "It is decided later"], 0,
           "Somebody else must be able to reproduce it exactly."),
-        Q("How many pixels does an A4 page need at 300 dpi?",
+        Q("How many pixels does an A4 page need at 300 ppi?",
           ["2480 × 3508", "1080 × 1080", "1920 × 1080", "300 × 300"], 0,
           "210 mm is 8.27 inches, times 300 is 2480; 297 mm gives 3508."),
         Q("Which colour mode should a printed leaflet be designed in?",
@@ -439,11 +439,11 @@ Every row completed, fonts included, because fonts are licensed software and a c
            "A vector graphic is stored as shapes and paths described mathematically, rather than as a fixed grid of pixels. That means it can be scaled to any size and redrawn perfectly sharp every time, whereas a raster logo blurs and shows jagged edges when enlarged. A logo is used at almost every size there is, from a 16 pixel browser icon to a shop sign or the side of a van, so only a vector master can serve all of those uses from one file.",
            command="Explain"),
         EQ("A client wants an A4 poster. The photograph they supplied is 1200 by 800 pixels.\n\nExplain the problem this causes, and what the designer should do.", 4,
-           [MP("A4 at 300 dpi needs about 2480 pixels across", ["2480", "300 dpi", "A4 needs", "pixels across", "resolution"]),
+           [MP("A4 at 300 ppi needs about 2480 pixels across", ["2480", "300 ppi", "300 dpi", "A4 needs", "pixels across", "resolution"]),
             MP("The photo would print too small, or too low a resolution if stretched", ["too small", "102", "145", "low resolution", "stretch"]),
             MP("It would look blurred or pixelated", ["blur", "pixel", "soft", "jagged", "poor quality"]),
             MP("A solution: a larger original, a smaller placement, or a different image", ["larger", "higher resolution", "original", "smaller", "reshoot", "different image", "ask the client"])],
-           "Printed at the 300 dpi expected for print, A4 needs about 2480 pixels across its width, so a photograph 1200 pixels wide would only print about 10 centimetres wide. Stretched to fill the width it would drop to around 145 dpi, and because enlarging cannot add detail, it would look soft and blurred, with visible pixels in the detail. The designer should ask the client for the original, higher resolution file, or source or shoot a different image that is large enough, or redesign the layout so the photograph is used at a smaller size where its resolution is sufficient.",
+           "Printed at the 300 ppi most printers expect, A4 needs about 2480 pixels across its width, so a photograph 1200 pixels wide would only print about 10 centimetres wide. Stretched to fill the width it would drop to around 145 ppi, and because enlarging cannot add detail, it would look soft and blurred, with visible pixels in the detail. The designer should ask the client for the original, higher resolution file, or source or shoot a different image that is large enough, or redesign the layout so the photograph is used at a smaller size where its resolution is sufficient.",
            command="Explain"),
     ],
 )
@@ -515,10 +515,14 @@ Screenshots of the process, with the tool, the settings and the reason, are the 
 ### Export settings come from the destination
 
 | Destination | Format | Settings |
-| Commercial print | PDF | CMYK, 300 dpi, bleed included, fonts embedded |
+| Commercial print | PDF | The printer's specification: often CMYK, images at about 300 ppi at final size, bleed included, fonts embedded |
 | Website or app | PNG or SVG for graphics, JPG for photographs | RGB, exact pixel dimensions, compressed |
 | Social media | JPG or PNG | RGB, the platform's pixel dimensions |
 | Logo for the client | SVG, plus PNG with transparency | A full-colour and a one-colour version |
+
+!key ppi is the image, dpi is the printer :: **ppi**, pixels per inch, describes a raster image: how many of its pixels cover each inch once it is printed at a chosen size. **dpi**, dots per inch, describes the printer: how many dots of ink it places in each inch. Many people say dpi for both, but they measure different things.
+
+**Start from the print size, then choose the pixels.** Decide the final printed dimensions first. An A5 flyer is about 5.8 × 8.3 inches, so at 300 ppi it needs about 1,750 × 2,480 pixels (5.8 × 300 and 8.3 × 300). The same image printed as an A3 poster, about 11.7 × 16.5 inches, would have only about 150 ppi and would look softer.
 
 A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.svg`, and no file called "final".
 """),
@@ -589,9 +593,9 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
            "Merges two layers", "Changes a layer's colour"], 0,
           "Masking is reversible; deleting is not."),
         Q("Which export suits a poster going to a commercial printer?",
-          ["A PDF in CMYK at 300 dpi with bleed", "A JPG at 72 dpi in RGB",
+          ["A PDF in CMYK, images at 300 ppi, with bleed", "A JPG at 72 ppi in RGB",
            "A GIF", "A screenshot of the design"], 0,
-          "Print needs CMYK, high resolution, bleed and embedded fonts."),
+          "Most printers ask for CMYK, images at about 300 ppi at final size, bleed and embedded fonts. Always check the printer's own specification."),
         Q("Why open your exports on a different machine?",
           ["It reveals missing fonts and broken links", "It compresses the file",
            "It converts the colour mode", "It is required by law"], 0,
@@ -619,10 +623,10 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
            command="Explain"),
         EQ("Describe how a poster should be saved and exported for printing and for social media.", 4,
            [MP("The layered master is kept and never overwritten", ["master", "layered", "working file", "keep", "not overwrite"]),
-            MP("Print: PDF, CMYK, 300 dpi, bleed or fonts embedded", ["PDF", "CMYK", "300", "bleed", "embed"]),
+            MP("Print: PDF, CMYK, images at 300 ppi, bleed or fonts embedded", ["PDF", "CMYK", "300", "bleed", "embed"]),
             MP("Social media: JPG or PNG, RGB, the platform's pixel size", ["JPG", "PNG", "RGB", "1080", "pixels", "compressed"]),
             MP("A naming convention with version numbers", ["naming", "version", "v0", "convention", "file name"])],
-           "The layered master file is saved first and kept, so every export comes from it and it is never overwritten by a flattened copy. For printing, the poster is exported as a PDF in CMYK at 300 dpi, with the bleed included and the fonts embedded, so the printer reproduces it exactly. For social media, a separate copy is exported as a JPG or PNG in RGB at the platform's pixel dimensions, such as 1080 by 1080, and compressed so it loads quickly. Every file follows a naming convention with a version number, so it is clear which is which and nothing is ever called final.",
+           "The layered master file is saved first and kept, so every export comes from it and it is never overwritten by a flattened copy. For printing, the poster is exported as a PDF in CMYK, with images at 300 ppi at their printed size, the bleed included and the fonts embedded, so the printer reproduces it exactly. For social media, a separate copy is exported as a JPG or PNG in RGB at the platform's pixel dimensions, such as 1080 by 1080, and compressed so it loads quickly. Every file follows a naming convention with a version number, so it is clear which is which and nothing is ever called final.",
            command="Describe"),
         EQ("A student has produced a logo and delivered it only as a 600 pixel wide JPG.\n\nExplain **two** problems this will cause for the client.", 4,
            [MP("It cannot be enlarged without quality loss", ["pixelate", "blur", "quality", "enlarge", "scale", "raster"]),
@@ -1029,13 +1033,15 @@ Wireframe **every distinct screen**: the home screen, a content screen, a form, 
 
 | Requirement | What it means in practice |
 | **Contrast** | At least 4.5:1 for body text, 3:1 for large text |
-| **Text size** | Resizable, and never below about 16 pixels for body text on screen |
+| **Text size** | Resizable, with about 16 pixels as a sensible starting point for body text on screen; there is no fixed minimum, but text must still work when zoomed to 200% |
 | **Alternative text** | Every meaningful image described; decorative images marked as such |
 | **Captions and transcripts** | For all video and audio |
 | **Keyboard access** | Every control reachable and operable without a mouse |
 | **Focus visible** | It is always clear which control is selected |
 | **Not colour alone** | Meaning carried by text or shape as well as colour |
 | **Tap targets** | Around 44 pixels minimum, within thumb reach on mobile |
+
+**Try it: test it, do not assume it.** Open your kiosk screen or web page and check three things. Zoom to 200%: is all the text still there and readable? Press Tab again and again: can you always see which control is selected, and can you reach every button? Put your text and background colours into a contrast checker: does body text reach 4.5:1?
 
 ### Planning the testing before building
 
@@ -1190,9 +1196,11 @@ Styling before the structure is settled means restyling everything when it chang
 
 - A consistent naming convention, lower case, no spaces
 - Folders by asset type: `images/`, `audio/`, `video/`, `css/`
-- **Relative paths**, never absolute ones, or nothing works on another machine
+- **Relative paths** for the project's own files, such as `images/logo.png`, so the folder still works when it is copied to another machine. A local path such as `C:/Users/sam/logo.png` breaks as soon as the project moves, although a full web address such as `https://example.com/logo.png` can still work anywhere with an internet connection
 - Keep every **source file** as well as the exports
 - Back up in a second location
+
+**Try it.** Copy the whole project folder to a second device, open it there and click every link and button. Anything that breaks points at a file that only existed on the first machine.
 
 ### Skills the assessment wants evidenced
 
@@ -1258,7 +1266,7 @@ The product has to run where the client needs it, on the device and in the softw
     keyterms=[
         ("Repurposing", "Changing an asset's size, format or content so it suits the product."),
         ("Optimisation", "Reducing asset file sizes so a product loads quickly without visible quality loss."),
-        ("Relative path", "A file path given relative to the current file, so the product works on any machine."),
+        ("Relative path", "A file path given relative to the current file, such as images/logo.png, so the project still works when its folder is copied to another machine."),
         ("Hotspot", "An area of an image or screen that responds when it is selected."),
         ("Rollover", "A change in appearance when the pointer moves over an element."),
         ("Feedback", "A visible or audible response confirming that an action registered."),
@@ -1273,7 +1281,7 @@ The product has to run where the client needs it, on the device and in the softw
 """,
     mistakes=[
         "Styling before the structure is complete, which means restyling it all later.",
-        "Using absolute file paths, so nothing works on another machine.",
+        "Using local absolute paths, such as C:/Users/..., so the copied project breaks on another machine.",
         "Dropping full-size photographs and videos straight into the product.",
         "Buttons that give no feedback when pressed.",
         "Testing only inside the editing software, never the exported product.",
@@ -1284,11 +1292,11 @@ The product has to run where the client needs it, on the device and in the softw
           ["The structure and navigation, with placeholder content",
            "The visual styling", "The video content", "The home screen design"], 0,
           "Styling an unfinished structure means restyling it when the structure changes."),
-        Q("Why use relative file paths rather than absolute ones?",
-          ["The product then works on any machine",
+        Q("Why use relative paths for a project's own files rather than local absolute paths?",
+          ["The project still works when its folder is copied to another machine",
            "They load faster", "They are shorter",
            "Absolute paths are not allowed"], 0,
-          "An absolute path points at your own computer and breaks everywhere else."),
+          "A local absolute path points at a folder on your own computer, so it breaks when the project is copied. A full web address can still work anywhere online."),
         Q("What does optimising assets achieve?",
           ["Faster loading with no visible quality loss",
            "Better colour accuracy", "Easier editing", "Smaller screen sizes"], 0,

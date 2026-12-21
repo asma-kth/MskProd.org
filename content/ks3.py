@@ -217,7 +217,7 @@ Y7_SCRATCH = Topic(
     fact="Scratch was made at MIT and released in 2007. It now has over 100 million registered projects, which makes it one of the largest collections of programs ever written by children anywhere in the world.",
     sections=[
         Section("Sequence", """
-A **sequence** is a set of instructions carried out **in order**, one after another.
+A **sequence** is a set of instructions carried out **in order**, one after another, within one script.
 
 Computers are extremely literal. They do exactly what you say, in exactly the order you say it, which is why a program that seems obviously correct can still do something ridiculous.
 
@@ -296,6 +296,16 @@ An **event** starts a script when something happens.
 - `when I receive [message]`
 
 **Broadcasting** lets one sprite tell another sprite to do something, which is how sprites work together in a game.
+
+**Two sprites can respond to the same event.** Blocks in one script run in sequence, but separate scripts do not wait for each other. Predict what happens when the green flag is clicked:
+
+    Cat:  when green flag clicked
+          say "Hello!" for 2 seconds
+
+    Dog:  when green flag clicked
+          move 100 steps
+
+Both scripts start at the same moment, so the dog moves while the cat is still speaking. It does not wait for the cat to finish.
 
 ### Debugging
 
@@ -463,10 +473,15 @@ The equals sign means **put this value into this box**. It does not mean the two
 
 Rules for variable names:
 
-- Start with a letter
+- Start with a letter. Python also allows an underscore at the start, but a letter is the clearest choice
 - No spaces, use `first_name` or `firstName`
 - Case sensitive: `Score` and `score` are different variables
 - Choose names that say what they hold
+
+| Name | Allowed? | Why |
+| `score` | Yes | It starts with a letter |
+| `_score` | Yes | Python allows an underscore at the start, though programmers usually save this for special names |
+| `2score` | No | A name cannot start with a digit |
 
 ```python
 score = 0
@@ -474,7 +489,12 @@ score = score + 10     # score is now 10
 print(score)
 ```
 
-The line `score = score + 10` looks strange in maths, but in programming it means: work out `score + 10`, then put the answer back into `score`.
+The line `score = score + 10` looks strange in maths, but in programming it means: work out `score + 10`, then put the answer back into `score`. Trace it one line at a time:
+
+| Line | Code | Value of score afterwards |
+| 1 | `score = 0` | 0 |
+| 2 | `score = score + 10` | 10, because 0 + 10 is worked out first |
+| 3 | `print(score)` | Still 10, and 10 is printed |
 """),
         Section("Input and data types", """
 ### Getting input
@@ -908,7 +928,7 @@ There are two completely different ways to store a picture.
 The image is a **grid of pixels**, each with its own colour. Photographs are bitmaps.
 
 - Great for photographs, where colour changes constantly across the image
-- File size depends on the number of pixels
+- File size depends on the number of pixels, the colour depth (the bits used for each pixel's colour) and any compression
 - **Becomes blocky when enlarged**, because there is no extra detail to reveal
 - File types: JPG, PNG, GIF, BMP
 
@@ -930,6 +950,8 @@ The image is stored as a **list of instructions and mathematical shapes**: draw 
 | Typical file size | Larger | Smaller for simple images |
 
 !key The reason a vector stays sharp :: A vector file does not store a picture. It stores the instructions for drawing one, so when the size changes the shapes are simply drawn again at the new size.
+
+**Try it.** Put a small bitmap logo and a vector logo side by side, then enlarge both to fill the screen. The bitmap's pixels turn into visible squares, while the vector's edges stay smooth.
 """),
         Section("Working with vector shapes", """
 ### The tools
@@ -2085,7 +2107,7 @@ The downsides are the cost of setting it up, the fact that malware spreads quick
 1. You type `www.example.com` into a browser.
 2. Your computer asks a **DNS** server to look up the **IP address** for that name, because computers route by number, not by name.
 3. DNS replies with something like `93.184.216.34`.
-4. Your computer sends a request to that address.
+4. Your computer sends a request to that address. It goes first to your **router**, which passes it out of your home or school network, and routers across the internet pass it on towards the web server.
 5. The web server sends back the page, broken into **packets**.
 6. Packets travel by different routes and may arrive out of order.
 7. Your computer reassembles them in the right order and the browser displays the page.
@@ -2137,9 +2159,9 @@ An **IP address** identifies a device on a network. A **protocol** is a set of r
 
 !key Encryption does not prevent interception :: It makes intercepted data useless, because without the key it is meaningless. That distinction matters, and it earns marks.
 
-### The weakest point is always a person
+### People and software can both be weak points
 
-The most sophisticated firewall in the world cannot stop an employee who types their password into a convincing fake login page. This is why **training** is a genuine security measure, not an afterthought.
+Some attacks trick a **person**: a misleading message persuades an employee to type their password into a convincing fake login page, and no firewall can stop them choosing to do it. Other attacks use a **software fault**: malware gets in through a bug in an old version of a program, even if nobody clicks anything. **Training** helps with the first and **software updates** help with the second, so both are genuine security measures.
 """),
     ],
     keyterms=[
@@ -2309,8 +2331,16 @@ Y8_WEB = Topic(
 
 - Most tags come in pairs: `<p>` opens and `</p>` closes
 - Tags must be **nested** correctly. `<p><strong>text</strong></p>` is right, `<p><strong>text</p></strong>` is wrong
-- Some tags are self closing, such as `<img>` and `<br>`
+- Some elements are **void elements**, such as `<img>` and `<br>`. They have no content and **no closing tag**, so you never write `</img>` or `</br>`
 - The `alt` attribute on an image is **not optional**. Screen readers use it, and it displays if the image fails to load.
+
+Copy this tiny page into an editor and try it. Each `<p>` element is a pair, with an opening and a closing tag around its text. The `<br>` and `<img>` stand alone.
+
+```html
+<p>This paragraph has an opening tag and a closing tag.</p>
+<p>A line break goes inside it,<br>like this.</p>
+<img src="cat.jpg" alt="A ginger cat asleep on a keyboard">
+```
 
 !key Structure and style are separate jobs :: HTML says what something is. CSS says what it looks like. Keeping them separate means you can restyle an entire website by editing one CSS file.
 """),
@@ -2523,7 +2553,9 @@ Y9_DIGLIT = Topic(
         Section("The four laws", """
 ### Data Protection Act 2018
 
-Controls how organisations collect, store and use **personal data**. It brings GDPR into UK law.
+Controls how organisations collect, store and use **personal data**. It works together with the **UK GDPR**: the UK GDPR sets out the main rules and your rights, and the Act adds the UK's own details.
+
+**Scenario.** A sports club collects members' phone numbers to send match updates, then sells the list to a phone company. That breaks the rule that data is used only for the purpose it was collected for.
 
 Organisations must ensure data is:
 
@@ -2548,15 +2580,19 @@ Three offences:
 
 ### Copyright, Designs and Patents Act 1988
 
-Protects the work of creators: music, films, games, software, images, writing and designs. Copying, sharing or using someone's work without permission is illegal.
+Protects the work of creators: music, films, games, software, images, writing and designs. Copying, sharing or using someone's work without permission is usually illegal.
 
 This covers downloading films illegally, using a photograph from a search engine in a project you publish, and copying software.
 
-**Creative Commons** licences are the exception. The creator gives permission in advance, usually on the condition that you credit them.
+The law has some **exceptions** for fair uses, such as quoting a short extract in a review with a credit, or using part of a work to illustrate a point in a lesson.
+
+**Creative Commons** licences work differently: the creator gives permission in advance, usually on the condition that you credit them.
 
 ### Freedom of Information Act 2000
 
 Gives the public the right to request information held by **public bodies** such as councils, schools and the NHS. It is about transparency in public organisations, not about personal data.
+
+**Scenario.** A parent asks the council how much it spent on school buses last year. The council must normally tell them, unless an exemption applies.
 """),
         Section("How your data is used", """
 ### What is collected
@@ -2630,7 +2666,7 @@ The top level here is about **arguing, not listing**.
 
 **Name the law correctly, with its year.** Getting the Computer Misuse Act mixed up with the Copyright Act loses marks that are otherwise free.
 
-**Give both sides of every ethical question.** An answer that only says technology is bad, or only says it is good, cannot reach the top level however many points it makes.
+**Give both sides when a question asks you to discuss or evaluate.** An answer that only says technology is bad, or only says it is good, misses half of what those questions ask for, however many points it makes.
 
 **Name the specific group affected.** Not "some people", but "elderly residents in rural areas without reliable broadband".
 
@@ -3263,10 +3299,10 @@ Y9_APP = Topic(
     icon="i-web",
     minutes=24,
     blurb="How an app is designed before it is built: user interface, wireframes, the development cycle, and testing with real people.",
-    fact="The average app is deleted within three days of being installed. Almost always the reason is not a bug, it is that the user could not work out what to do in the first thirty seconds.",
+    fact="Studies of app use have found that most people stop using a new app within a few days of installing it. A confusing first screen is one common reason, which is why designers test the first thirty seconds so carefully.",
     sections=[
         Section("Designing before building", """
-The temptation is to start building immediately. Almost every failed project starts that way.
+The temptation is to start building immediately. Without a plan, it is easy to build the wrong thing, or to build it in a way that is hard to change later.
 
 ### The development cycle
 
@@ -3289,6 +3325,8 @@ Write down what the app must do, as specific testable statements:
 - Data is saved so it is still there when the app reopens
 
 "Make it good" is not a requirement. "The user can add a task in two taps" is.
+
+**Try it.** The brief says the task app must be "easy to use". Turn that into one requirement you could test, for example: "A new user can add their first task within 30 seconds without help."
 
 ### Wireframes
 
@@ -3600,7 +3638,7 @@ The top level here is about **thinking clearly, not having strong opinions**.
         "Saying AI is biased because the programmers were prejudiced. The usual cause is unrepresentative training data.",
         "Giving only negative environmental impacts.",
         "Treating an AI generated answer as a source. It is confident, not verified.",
-        "Writing a one sided answer on impact, which cannot reach the top level.",
+        "Writing a one sided answer when the question asks you to discuss an impact.",
     ],
     quiz=[
         Q("What is machine learning?",

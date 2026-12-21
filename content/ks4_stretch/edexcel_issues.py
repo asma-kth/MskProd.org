@@ -181,7 +181,7 @@ LESSONS = [
             Blitz("Which Act governs how organisations handle personal data?",
                   options=["Data Protection Act 2018", "Computer Misuse Act 1990",
                            "Copyright, Designs and Patents Act 1988", "Communications Act 2003"],
-                  explain="It is the UK's version of GDPR."),
+                  explain="It works together with the UK GDPR."),
             Blitz("An employee reads records they are not authorised to see. Which Act does this break?",
                   options=["Computer Misuse Act 1990", "Data Protection Act 2018",
                            "Copyright, Designs and Patents Act 1988", "Equality Act 2010"],

@@ -5,9 +5,10 @@ Written to the Pearson Edexcel GCSE (9 to 1) Computer Science specification
 Topics 1 to 5. Paper 2, Application of Computational Thinking, is an on screen
 practical programming examination sat in Python 3 and covers Topic 6.
 
-Two things are deliberately board specific. Pseudocode follows the Edexcel
-command set, so SET ... TO, SEND ... TO DISPLAY, RECEIVE ... FROM (TYPE)
-KEYBOARD, END IF, END WHILE and END FOR. Storage units follow the Edexcel
+Two things are deliberately board specific. 1CP2 papers show algorithms as
+flowcharts and as Python code, so code is taught in Python. The pseudocode
+examples use the older Pearson command set only as one clear style, and say
+so. Storage units follow the Edexcel
 binary prefixes, so kibibyte, mebibyte, gibibyte and tebibyte, each 1024 of
 the unit below it.
 """
@@ -72,7 +73,7 @@ The word "unnecessary" is doing all the work in that definition. Abstraction is 
 | School register | Name, tutor group, present or absent | Eye colour, favourite subject | The register only has to record attendance |
 | A racing game | Position, speed, direction, grip | Real tyre chemistry, exact engine thermodynamics | A believable feel matters more than physical accuracy, and full physics would be too slow to compute |
 
-!warn Abstraction is not compression :: Compression squeezes data so that the same information takes fewer bits. Abstraction throws information away on purpose because it was never needed. Saying "abstraction makes the file smaller" scores nothing.
+!warn Abstraction is not compression :: Compression stores data in fewer bits. **Lossless** compression keeps every detail, so the original can be rebuilt exactly. **Lossy** compression discards some detail that people are unlikely to notice. Abstraction is different: it removes detail the problem does not need, so the problem is easier to solve. A simplified route map leaves out the buildings because the traveller does not need them, not to save space. When your point depends on keeping every detail, say lossless compression. Saying "abstraction makes the file smaller" scores nothing.
 
 ### Abstraction inside a program
 
@@ -251,7 +252,7 @@ T_ALGOS = Topic(
     spec="1.2",
     icon="i-flow",
     minutes=34,
-    blurb="Reading and writing algorithms in the two forms Edexcel uses, the exact pseudocode command set the papers are written in, and how to trace a program without guessing.",
+    blurb="Reading and writing algorithms as flowcharts, pseudocode and Python, the language the papers use, and how to trace a program without guessing.",
     fact="The word algorithm comes from al-Khwarizmi, a mathematician working in Baghdad around the year 820. When his book on Indian numerals was translated into Latin, his name became algorismus, and for centuries that word simply meant doing arithmetic with the digits 0 to 9 instead of Roman numerals.",
     sections=[
         Section("What an algorithm is, and what it is not", """
@@ -293,8 +294,10 @@ An algorithm that keeps asking for a password until it is correct looks like thi
 
 Notice where the arrow returns to. If it returned to a point *below* the input the program would loop forever comparing the same wrong password. Where a loop arrow rejoins the flow is the most common place to lose a mark in a flowchart question.
 """),
-        Section("The Edexcel pseudocode command set", """
-Edexcel writes the algorithms in its papers in a specific pseudocode. You do not have to answer in it, but you absolutely have to be able to **read** it, and writing in it makes your intent unmistakable. It is not the same as the pseudocode other boards use, so material written for OCR or AQA will mislead you here.
+        Section("Pseudocode, and the older Edexcel style", """
+1CP2 papers show algorithms as flowcharts and as program code in **Python**, following Pearson's Programming Language Subset. There is no separate Edexcel pseudocode to learn. Pseudocode is still useful for planning, and when a question lets you write it, any clear and consistent style can earn the marks, because the examiner is marking the logic.
+
+The examples below use the pseudocode command set from Pearson's previous GCSE specification, which its International GCSE still uses. It is a clear style that you will meet in older textbooks and past papers, and each idea maps straight onto Python: `SET total TO 0` is `total = 0`, `SEND total TO DISPLAY` is `print(total)`, and `RECEIVE age FROM (INTEGER) KEYBOARD` is `age = int(input())`.
 
 ### Assignment, input and output
 
@@ -364,7 +367,7 @@ END PROCEDURE
 
 A **function** returns a value with `RETURN`. A **procedure** does a job but returns nothing. Indices start at zero, exactly as they do in Python, so `scores[3]` is the last element of a four element list.
 
-!warn Do not import OCR habits :: `endif`, `endwhile`, `print`, `input` and `x = 5` are OCR reference language, not Edexcel. In an Edexcel answer write `END IF`, `END WHILE`, `SEND ... TO DISPLAY`, `RECEIVE ... FROM (TYPE) KEYBOARD` and `SET x TO 5`.
+!warn Do not mix styles :: Write either clear pseudocode or Python, and keep to one for the whole answer. Python is a safe choice, because it is the language the papers use. If you write in the older style above, close each block with `END IF` or `END WHILE` rather than switching to Python halfway through.
 """),
         Section("Trace tables", """
 A **trace table** records the value of every variable after each step of an algorithm. It is how you work out what a program actually does rather than what you assume it does, and Edexcel asks for one regularly.
@@ -428,7 +431,7 @@ This topic is marked on precision, and precision is a habit rather than a talent
 
 **Trace literally.** The commonest reason a grade 7 student drops these marks is deciding what a loop "obviously" does instead of evaluating the condition with the values actually in the table. Write the condition out, write True or False next to it, then move.
 
-**Use the right dialect.** Writing `endwhile` in an Edexcel answer will usually still be accepted, because the mark scheme rewards correct logic, but reading the paper is harder if the command set is unfamiliar. Learn `SET ... TO`, `SEND ... TO DISPLAY` and `RECEIVE ... FROM (TYPE) KEYBOARD` until they are automatic.
+**Write logic the examiner can follow.** 1CP2 papers use Python, and where a question accepts pseudocode, any clear and consistent style is marked on its logic. Python is the safest choice, because it is the language you read in the papers and write in Paper 2. Whichever you choose, keep to it for the whole answer.
 
 **Know why one loop rather than another.** A `WHILE` loop can execute zero times and a `REPEAT ... UNTIL` loop always executes at least once. Menu systems and password prompts use `REPEAT` because the question has to be asked before it can be answered.
 
@@ -436,7 +439,7 @@ This topic is marked on precision, and precision is a habit rather than a talent
 
 + Be able to write a trace table for a nested loop without hesitating
 + Be able to name every flowchart symbol and what it is used for
-+ Be able to convert a flowchart into Edexcel pseudocode and back again
++ Be able to convert a flowchart into Python or pseudocode and back again
 + Be able to explain when a WHILE loop is right and when a REPEAT loop is right
 + Be able to amend a given algorithm by adding a counter, a total or a validation check
 """,
@@ -449,18 +452,18 @@ This topic is marked on precision, and precision is a habit rather than a talent
         "Confusing WHILE and REPEAT UNTIL. WHILE tests first and may run zero times, REPEAT tests last and always runs once.",
     ],
     quiz=[
-        Q("In the Edexcel pseudocode command set, how is a value assigned to a variable?",
-          ["SET total TO 0", "total = 0", "total := 0", "LET total BE 0"], 0,
-          "Edexcel uses SET followed by TO for assignment. An equals sign is used for comparison, not assignment."),
+        Q("In Python, the language 1CP2 papers use, how is 0 assigned to a variable called total?",
+          ["total = 0", "SET total TO 0", "total == 0", "LET total BE 0"], 0,
+          "Python assigns with a single equals sign. A double equals sign compares two values, and SET total TO 0 is pseudocode, not Python."),
         Q("Which flowchart symbol is used for a decision?",
           ["A diamond", "A parallelogram", "A rectangle", "A rounded rectangle"], 0,
           "A diamond holds a condition and has two labelled outputs. A parallelogram is input or output and a rectangle is a process."),
-        Q("What does RECEIVE age FROM (INTEGER) KEYBOARD do?",
-          ["Reads a value typed by the user and treats it as a whole number",
+        Q("What does age = int(input('Enter your age: ')) do?",
+          ["Reads what the user types and converts it to a whole number",
            "Outputs the value of age to the screen",
            "Sets age to the integer zero",
-           "Checks whether age is an integer and reports an error"], 0,
-          "RECEIVE reads input, and the type in brackets states how the typed characters should be interpreted, here as an integer."),
+           "Stores what the user types as a string, unchanged"], 0,
+          "input always returns what the user typed as a string. int converts that string to an integer, so age can be used in calculations."),
         Q("Which loop always executes its body at least once?",
           ["REPEAT ... UNTIL", "WHILE ... END WHILE", "FOR ... END FOR", "FOREACH ... END FOREACH"], 0,
           "REPEAT tests its condition after the body has run, so the body has already executed once by the time the test happens."),
@@ -473,12 +476,12 @@ This topic is marked on precision, and precision is a habit rather than a talent
         Q("What is output by this algorithm? SET x TO 5, WHILE x > 8 DO, SEND x TO DISPLAY, SET x TO x + 1, END WHILE",
           ["Nothing at all", "5", "5 6 7 8", "It loops forever"], 0,
           "The condition 5 > 8 is false the first time it is tested, so a WHILE loop body never runs. This is exactly why WHILE can execute zero times."),
-        Q("In Edexcel pseudocode, what does the symbol & do in SEND 'Total: ' & total TO DISPLAY?",
-          ["Joins the two values together into one string for output",
+        Q("In Python, what does + do in print('Total: ' + str(total))?",
+          ["Joins the two strings together into one string for output",
            "Adds the two values as numbers",
            "Compares the two values",
            "Marks the end of the statement"], 0,
-          "The ampersand is the append operator, so the text and the value are combined into a single string before being displayed."),
+          "With two strings, + joins them. str(total) turns the number into a string first, because Python will not join a string and a number."),
         Q("Which element of a flowchart is drawn as a parallelogram?",
           ["Input or output", "A process", "A decision", "The start of the algorithm"], 0,
           "Parallelograms are used wherever data comes in from the user or goes out to the screen."),
@@ -1830,7 +1833,9 @@ The test is purpose. Application software serves the user's job. System software
 
 **Memory management.** Allocates memory to each running program and keeps them out of one another's memory, moving less used pages to virtual memory on the drive when physical memory runs out.
 
-**Peripheral and device management.** Communicates with input and output devices through **device drivers**, so an application can say "print this" without knowing anything about the specific printer.
+**Peripheral and device management.** Communicates with input and output devices through **device drivers**. Applications usually reach hardware this way, through the operating system, so an application can say "print this" without knowing anything about the specific printer.
+
+**Think about it.** Why can the same word processor print on a laser printer at school and an inkjet printer at home? It hands the page to the operating system, and each printer's driver turns it into the commands that model understands, so the word processor itself needs no changes.
 
 **User management and security.** Handles accounts, logins and permissions, so different users have different files and different rights on one machine.
 
@@ -2181,7 +2186,7 @@ T_IMPACT = Topic(
 
 **Better efficiency elsewhere.** Smart meters, route optimisation for delivery fleets and automated building controls all reduce energy use by more than the computing they need consumes.
 
-!exam A balanced answer is required :: An evaluate question about environmental impact that gives only the costs cannot reach the top band. The genuine position is that computing has significant costs and enables significant savings, and the question is whether the savings outweigh them in the case described.
+!exam A balanced answer is required :: An evaluate question about environmental impact that gives only the costs is unlikely to reach the top band. The genuine position is that computing has significant costs and enables significant savings, and the question is whether the savings outweigh them in the case described.
 """),
         Section("Ethical, cultural and privacy issues", """
 ### Privacy
@@ -2238,7 +2243,7 @@ This is where the largest marks on Paper 1 are, and where most are lost.
 
 **Develop everything.** Never leave a claim standing on its own. "Data centres use a lot of electricity, which means the carbon cost of a service continues for as long as it runs, not just when it was built."
 
-**Argue both sides even when you have a clear view.** A one sided answer to an evaluate question cannot reach the top band however well written it is.
+**Argue both sides when you are asked to evaluate, even when you have a clear view.** A one sided answer to an evaluate question is unlikely to reach the top band, because evaluating means weighing.
 
 **Name the stakeholders.** Saying explicitly that the company benefits while the employee bears the cost is the kind of observation that separates top band answers from competent ones.
 
@@ -2312,7 +2317,7 @@ T_LAW = Topic(
         Section("The Acts", """
 ### Data Protection Act 2018
 
-Governs how organisations collect, store and use **personal data**, implementing the UK's version of GDPR. Data must be:
+Governs how organisations collect, store and use **personal data**, working together with the **UK GDPR**, which sets out the main principles and rights while the Act adds UK rules and exemptions. Data must be:
 
 - processed lawfully, fairly and transparently,
 - collected for a specified purpose and not used for an unrelated one,
@@ -2322,6 +2327,8 @@ Governs how organisations collect, store and use **personal data**, implementing
 - kept secure.
 
 It also gives individuals the right to see the data held about them, to have inaccurate data corrected, to have data erased where there is no longer good reason to keep it, and to object to certain uses.
+
+**Lawful basis or ethical judgement?** Before processing personal data, an organisation must have a lawful basis, such as consent, a contract, a legal obligation or legitimate interests. Consent is only one of these. A lawful basis settles whether the processing is allowed. It does not settle whether it is right. A fitness app may lawfully record where members run, because mapping their runs is the service they signed up for. Whether it is right to show a member's usual running route to other users, even with a lawful basis for doing so, is an ethical judgement about that member's safety.
 
 ### Computer Misuse Act 1990
 
@@ -2363,7 +2370,7 @@ Legislation sets the floor. In practice, most privacy loss happens through choic
 
 **Data collected as a by-product.** Location history, search terms and browsing are collected because the service works better with them, and then retained.
 
-**Consent that is not really a choice.** A service that is unusable without agreeing to tracking has not obtained a meaningful choice, which is why data protection law requires consent to be freely given.
+**Consent that is not really a choice.** A service that is unusable without agreeing to tracking has not obtained a meaningful choice, which is why, when an organisation relies on consent, data protection law requires it to be freely given.
 
 **Aggregation.** Individually harmless pieces of data combine into something that is not. Where you are each morning, what you buy, who you message and what you search for together identify you far more precisely than any single one of them.
 
@@ -2379,7 +2386,7 @@ Legislation sets the floor. In practice, most privacy loss happens through choic
         ("Copyright, Designs and Patents Act 1988", "Legislation protecting ownership of original work, including software."),
         ("Proprietary software", "Software supplied without source code under a licence restricting modification and redistribution."),
         ("Open source software", "Software supplied with source code under a licence permitting modification and redistribution."),
-        ("Consent", "Permission that must be freely given, specific and informed for data processing to be lawful."),
+        ("Consent", "One lawful basis for processing personal data. When an organisation relies on it, consent must be freely given, specific, informed and unambiguous."),
     ],
     grade="""
 Legislation questions are applied questions, and the marks are for applying rather than reciting.
@@ -2439,11 +2446,11 @@ Legislation questions are applied questions, and the marks are for applying rath
         EQ("A fitness app collects location data continuously and sells it, in a form the company describes as anonymous, to advertisers. Discuss the privacy issues this raises.", 6, [
             MP("Continuous location data is highly revealing about a person's life", ["revealing", "where they live", "routine", "detailed", "sensitive"]),
             MP("Users may not realise how much is collected or what it is used for", ["not realise", "unaware", "buried in terms", "did not know", "transparency", "unlikely to appreciate", "nobody reads", "did not anticipate", "buried in a long agreement", "not informed"]),
-            MP("Consent must be freely given, specific and informed to be lawful", ["consent", "freely given", "informed", "specific", "lawful"]),
+            MP("Where consent is the lawful basis, it must be freely given, specific and informed", ["consent", "freely given", "informed", "specific", "lawful"]),
             MP("Anonymised location data can often be re-identified from patterns", ["re-identified", "identify", "pattern", "home and work", "not truly anonymous"]),
             MP("The Data Protection Act requires a specified purpose and adequate security", ["data protection", "purpose", "secure", "gdpr", "principles"]),
             MP("Reaches a reasoned conclusion about what the company should do", ["conclusion", "opt in", "clear", "stop", "recommend", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "Continuous location data is among the most revealing information a person can give away. Where a phone spends every night is a home address, where it spends every weekday is a workplace or a school, and a regular visit to a particular clinic or place of worship reveals things a person may never have chosen to disclose. Users are unlikely to appreciate that when they install a fitness app, because the collection is a by-product of a feature they wanted and the resale is described in terms almost nobody reads. That matters legally as well as ethically: data protection law requires consent to be freely given, specific and informed, and consent buried in a long agreement for a purpose the user did not anticipate does not meet that standard. The company's claim that the data is anonymous deserves particular scrutiny. Stripping names from location traces does not make them anonymous, because the pattern itself identifies the person: the combination of one home and one workplace is close to unique. Data sold as anonymous can therefore be re-identified, at which point the protection the company relied on has never existed. The company should stop selling location data by default. If it wants to offer it commercially, it should be a separate, clearly explained, opt-in choice that is not required to use the app, the data should be genuinely aggregated rather than merely de-named, and the company should be able to show that it meets the requirements of purpose limitation and security under the Data Protection Act 2018.", command="Discuss"),
+        ], "Continuous location data is among the most revealing information a person can give away. Where a phone spends every night is a home address, where it spends every weekday is a workplace or a school, and a regular visit to a particular clinic or place of worship reveals things a person may never have chosen to disclose. Users are unlikely to appreciate that when they install a fitness app, because the collection is a by-product of a feature they wanted and the resale is described in terms almost nobody reads. That matters legally as well as ethically: where a company relies on consent as its lawful basis, data protection law requires that consent to be freely given, specific and informed, and consent buried in a long agreement for a purpose the user did not anticipate does not meet that standard. The company's claim that the data is anonymous deserves particular scrutiny. Stripping names from location traces does not make them anonymous, because the pattern itself identifies the person: the combination of one home and one workplace is close to unique. Data sold as anonymous can therefore be re-identified, at which point the protection the company relied on has never existed. The company should stop selling location data by default. If it wants to offer it commercially, it should be a separate, clearly explained, opt-in choice that is not required to use the app, the data should be genuinely aggregated rather than merely de-named, and the company should be able to show that it meets the requirements of purpose limitation and security under the Data Protection Act 2018.", command="Discuss"),
     ],
 )
 
@@ -2725,7 +2732,7 @@ for row in board:
     print()
 ```
 
-The first index selects the row, the second the position within it.
+Here each inner list is written as one row, so the first index selects the row and the second the position within it. That is a convention: the programmer decides what each index represents, then uses it the same way everywhere.
 """),
         Section("Strings", """
 A string is a sequence of characters, indexed from 0 just like a list.
@@ -2744,6 +2751,20 @@ print("put" in word)
 ```
 
 `word[0:3]` is a **slice**, and it gives characters 0, 1 and 2. Like `range`, a slice stops **before** the second number.
+
+### Strings cannot be changed in place
+
+Strings are **immutable**: no method changes the original string. `word.upper()` creates a new string, and nothing changes until you store that result.
+
+```python
+word = "Computing"
+original = word
+word = word.upper()
+print(word)
+print(original)
+```
+
+The third line does not change the string `"Computing"`. It makes the name `word` refer to a new string, `"COMPUTING"`. The name `original` still refers to the old string, so the last line prints `Computing`. Every string method works this way, and `word[0] = "c"` stops the program with an error.
 
 ### Splitting and joining
 
@@ -3106,7 +3127,7 @@ COURSE = Course(
     goal="Grade 9",
     icon="i-cpu",
     accent="var(--lilac-deep)",
-    blurb="All six topics of the Pearson Edexcel 1CP2 specification, written to Edexcel's own conventions: Edexcel pseudocode, binary storage prefixes, and Paper 2 taught in the Python you will actually sit it in.",
+    blurb="All six topics of the Pearson Edexcel 1CP2 specification, written to Edexcel's own conventions: binary storage prefixes, Edexcel's flowchart symbols, and code in the Python that the papers use and that you will sit Paper 2 in.",
     intro="",
     units=[
         Unit("computational-thinking", "Topic 1: Computational Thinking",

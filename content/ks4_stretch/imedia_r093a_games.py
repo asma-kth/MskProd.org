@@ -92,7 +92,7 @@ GAMES = [
             Bug(["A commission is when a client approaches one specific company.",
                  "A tender invites several companies to bid."],
                 "An informal brief gives the most protection in a dispute.",
-                "An informal brief is only discussed, so it leaves no record. A contractual brief protects both sides best."),
+                "An informal brief is agreed in conversation, so it may leave no written record. A contractual brief protects both sides best."),
             Bug(["Sign off is the client formally approving a stage.",
                  "Changes after sign off cost time and money."],
                 "Scope creep means the client cutting the budget halfway through.",

@@ -63,7 +63,7 @@ GAMES = [
                 "Numbers read from a text file can be added straight away.",
                 "Everything read from a text file is a string, so cast it to a number first."),
             Bug(["Reading past the end of a file causes an error.",
-                 "The expression `board[2][0]` picks the first item in row 2."],
+                 "If board is a list of rows, `board[2][0]` is the first item in row 2."],
                 "Computers generate truly random numbers by themselves.",
                 "They generate pseudo random numbers from a seed, so the same seed gives the same sequence."),
             Bug(["Using the same seed twice gives the same random sequence.",

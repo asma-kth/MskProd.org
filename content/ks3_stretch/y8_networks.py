@@ -297,7 +297,7 @@ LESSONS = [
                   explain="Every extra character multiplies the number of guesses needed. Length matters most."),
             Blitz("An employee types their password into a convincing fake login page. Which defence would most likely have prevented it?",
                   options=["Training staff to spot phishing", "A faster firewall", "More frequent backups", "A bigger hard drive"],
-                  explain="The weakest point is a person. Training is a real security measure."),
+                  explain="This attack tricked a person, so training is the defence that helps."),
             Blitz("User access levels mean each person can only reach the files their role needs.", kind="tf", answer=True,
                   explain="If one account is compromised, the damage is limited to what that account could reach."),
             Blitz("Malware that secretly records what you type, including passwords, is called what? One word.",
@@ -322,9 +322,9 @@ LESSONS = [
             ], "Long, strong passwords take far too long to guess, and locking the account after a few failed attempts stops the attack from trying millions of combinations.",
                command="Give"),
             Written("Explain why training staff counts as a genuine security measure.", 2, [
-                MP("People are the weakest point: many attacks, such as phishing, target them", ["weakest", "people", "human", "phishing", "tricked", "social engineering", "fake"]),
+                MP("Many attacks, such as phishing, target people rather than the technology", ["weakest", "people", "human", "phishing", "tricked", "social engineering", "fake"]),
                 MP("Trained staff can recognise and report attacks", ["recognise", "spot", "report", "notice", "aware", "avoid"]),
-            ], "People are the weakest point in any system, and many attacks, such as phishing, are designed to trick them rather than break the technology. Trained staff can recognise these attacks, avoid them and report them.",
+            ], "Many attacks, such as phishing, are designed to trick people rather than break the technology, so a person can be the weak point even when the software is secure. Trained staff can recognise these attacks, avoid them and report them.",
                command="Explain"),
         ],
         long=[

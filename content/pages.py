@@ -108,7 +108,7 @@ Do questions. Then do more questions. Then mark them honestly against the mark s
 - **Count the marks.** Four marks means four separate creditworthy points. Write four.
 - **Explain means because.** Every point needs a reason or a consequence attached.
 - **Compare means both.** Say what each one is like, not just what one is like.
-- **Discuss and evaluate mean both sides plus a conclusion.** A one sided answer is capped in the mark scheme however correct it is.
+- **Discuss and evaluate mean both sides plus a conclusion.** A one sided answer usually limits the mark, however correct it is.
 - **Show working in calculations**, with units on every line. Method marks are real marks.
 - **Answer the question in front of you**, not the similar one you revised.
 - **Leave nothing blank.** A blank is a guaranteed zero and a rough attempt frequently is not.

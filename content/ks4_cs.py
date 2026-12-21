@@ -462,7 +462,7 @@ The computer is not the product. The washing machine is the product, and the com
         Section("Embedded versus general purpose", """
 | | Embedded system | General purpose computer |
 | Purpose | One dedicated task | Many different tasks |
-| Software | Fixed, usually stored in ROM, rarely changed by the user | Installed and removed freely by the user |
+| Software | Firmware for one job, held in ROM or flash memory; the user cannot install other programs, though the maker may send firmware updates | Installed and removed freely by the user |
 | Hardware | Minimal, only what the task requires | Full range: keyboard, screen, expansion slots |
 | Processing power | Low, matched exactly to the job | High, must cope with unpredictable demands |
 | Power consumption | Very low | Comparatively high |
@@ -474,19 +474,21 @@ The computer is not the product. The washing machine is the product, and the com
 
 ### Why the differences exist
 
-Because the task never changes, the designer knows exactly what the system needs. That makes it possible to strip out everything else. The result is cheaper, smaller, uses less power, generates less heat, and is far less likely to fail, because there is far less to fail.
+Because the job is known in advance, the designer knows exactly what the system needs. That makes it possible to strip out everything else. The result is cheaper, smaller, uses less power, generates less heat, and is far less likely to fail, because there is far less to fail.
 
 !key The advantage sentence examiners want :: Because an embedded system performs only one dedicated task, its hardware and software can be designed and optimised specifically for that task, which makes it cheaper, smaller, more power efficient and more reliable than a general purpose computer doing the same job.
 
 ### The trade off
 
-The flexibility is gone. You cannot make your washing machine play music, and updating the software may be difficult or impossible without replacing the chip. For the manufacturer that is a feature, not a bug: fewer possibilities means fewer things that can go wrong.
+The flexibility is gone. You cannot make your washing machine play music. Many modern embedded systems keep their firmware in rewritable flash memory, so the manufacturer can send a **firmware update** to fix a bug or improve the dedicated function, but systems that keep it in ROM may need the chip replaced. For the manufacturer the limited flexibility is a feature, not a bug: fewer possibilities means fewer things that can go wrong.
+
+**Think about it.** Why does a washing machine controller need far less flexibility than a laptop? Its job, running wash programmes, is known before it leaves the factory, whereas a laptop's owner may want to run almost any program.
 """),
     ],
     keyterms=[
         ("Embedded system", "A computer built into a larger device to perform one dedicated task or a small set of dedicated tasks."),
         ("General purpose computer", "A computer designed to run many different programs chosen by the user, such as a laptop or desktop."),
-        ("ROM", "Read only memory. Non volatile memory holding the fixed program an embedded system runs."),
+        ("ROM", "Read only memory. Non volatile memory holding a fixed program, such as an embedded system's firmware. Many devices now use rewritable flash memory for firmware, so it can be updated."),
         ("Real time system", "A system that must respond to inputs within a guaranteed time limit, such as an anti lock braking system."),
         ("Dedicated function", "The single specific job an embedded system is built to carry out."),
     ],
@@ -527,7 +529,7 @@ This topic is short, so the marks are won on precision.
            "It uses too much electricity",
            "It is physically very large",
            "It requires a full operating system"], 0,
-          "Fixed function is the whole point, and the price of that is flexibility. Updating often means replacing hardware."),
+          "Fixed function is the whole point, and the price of that is flexibility. A firmware update can fix a bug, but it cannot turn the device into something else."),
         Q("Why is an embedded system generally more reliable than a general purpose computer doing the same job?",
           ["It runs a single, fixed, thoroughly tested program with far fewer things that can go wrong",
            "It has more RAM", "It uses a faster processor", "It is connected to the internet"], 0,
@@ -589,7 +591,7 @@ This topic is short, so the marks are won on precision.
             MP("Disadvantage: difficult or impossible for the user to update the software", ["update", "cannot be changed", "difficult to update", "fixed", "no updates", "replace the chip"]),
             MP("Disadvantage: no flexibility, the system cannot be repurposed or given new features later", ["flexibility", "cannot be repurposed", "new features", "limited", "inflexible"]),
             MP("Reaches a supported conclusion for this specific product", ["overall", "conclusion", "best choice", "recommend", "on balance", "better choice", "right choice", "best option", "better option", "strong choice", "in conclusion", "to conclude", "is justified", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "An embedded system is a strong choice here. Because a coffee machine only ever needs to run a fixed set of brewing programmes, the manufacturer can specify exactly the processing power, memory and inputs required, which makes each unit significantly cheaper to produce than fitting a general purpose computer. The reduced hardware is also physically smaller, so it fits easily inside the casing, and it draws far less power and generates less heat, which matters in an appliance that already produces heat. Reliability is the strongest argument: a single fixed program running on minimal hardware can be tested exhaustively, and there are far fewer components that could fail, so warranty returns should be low. There are drawbacks. The software is normally stored in ROM, so fixing a bug or adding a new drink option after release may require physically replacing a chip or recalling units, and the system cannot be repurposed for anything else. On balance, because the function of a coffee machine is stable and well defined, and cost and reliability matter far more to the manufacturer than future flexibility, the embedded system is the better choice, provided the design allows firmware to be updated during servicing.",
+        ], "An embedded system is a strong choice here. Because a coffee machine only ever needs to run a fixed set of brewing programmes, the manufacturer can specify exactly the processing power, memory and inputs required, which makes each unit significantly cheaper to produce than fitting a general purpose computer. The reduced hardware is also physically smaller, so it fits easily inside the casing, and it draws far less power and generates less heat, which matters in an appliance that already produces heat. Reliability is the strongest argument: a single fixed program running on minimal hardware can be tested exhaustively, and there are far fewer components that could fail, so warranty returns should be low. There are drawbacks. If the firmware is stored in ROM, fixing a bug or adding a new drink option after release may require physically replacing a chip or recalling units, although firmware held in flash memory can be updated, and the system cannot be repurposed for anything else. On balance, because the function of a coffee machine is stable and well defined, and cost and reliability matter far more to the manufacturer than future flexibility, the embedded system is the better choice, provided the design allows firmware to be updated during servicing.",
            command="Evaluate"),
     ],
 )
@@ -647,6 +649,10 @@ RAM is finite. Open enough programs and it runs out. The computer does not simpl
 - It is **read only** in normal use, so the contents cannot be accidentally overwritten.
 - It is small, typically a few megabytes at most.
 - It contains the **bootstrap** or **BIOS**: the start up instructions.
+
+Strictly, true ROM is written once at the factory and cannot be changed. Most modern computers keep their start up firmware in **flash memory** instead, which is also non volatile but can be rewritten during a firmware update. It is still described as ROM, because it is not written to during normal use.
+
+**After the power is switched off**, RAM loses everything, including any document you had not saved. The firmware in ROM or flash memory is still there, so the computer can start again next time.
 
 ### The boot process
 
@@ -1934,7 +1940,7 @@ A higher bit depth means:
         Section("Calculating sound file size", """
     file size (bits) = sample rate x duration in seconds x bit depth
 
-If the recording is in stereo, multiply by 2, because there are two channels.
+If the recording is in stereo, multiply by 2, because there are two channels. The formula gives the **raw**, uncompressed audio size, and at fixed settings it is proportional to the duration: doubling the length of the recording doubles the file.
 
 ### Worked example
 
@@ -1954,8 +1960,11 @@ In stereo that would be 31.752 MB.
 | Double the sample rate | Better representation of the wave, higher frequencies captured | Doubles the file |
 | Double the bit depth | More precise amplitudes, wider dynamic range | Doubles the file |
 | Halve the sample rate | Wave shape reproduced more roughly, sounds duller | Halves the file |
+| Double the duration, same settings | No change | Doubles the raw file |
 
 !key The answer examiners want :: Increasing the sample rate or the bit depth improves the accuracy with which the original analogue wave is reproduced, and therefore the sound quality, but it increases the file size proportionally.
+
+!info More precise is not always audibly better :: Higher settings always record the wave more precisely, but listeners cannot always hear the difference. Above CD quality, 44,100 Hz at 16 bits, most people notice little improvement, while the file keeps growing.
 """),
     ],
     keyterms=[
@@ -2190,7 +2199,7 @@ This topic is generous with marks provided you write with precision.
 
 **Justify with consequences.** The strongest scenario answers say what would go wrong with the wrong choice, not just what is good about the right one.
 
-**Know that lossy is not always worse.** For a video streaming service, lossy is not a compromise, it is the only workable option. Answers that treat lossy as simply inferior miss the point.
+**Know that lossy is not always worse.** For a video streaming service, lossy compression is the usual choice, because it makes files small enough to stream smoothly. Answers that treat lossy as simply inferior miss the point. A studio keeps two kinds of copy: a lossy **viewing copy** for streaming, and a lossless or uncompressed **editing master** that never loses quality however often it is edited.
 
 + Define both types in one sentence each, including the word permanently
 + Explain the mechanism of lossless with a short example
@@ -2291,7 +2300,7 @@ This topic is generous with marks provided you write with precision.
             MP("Some quality is permanently lost", ["quality", "lost", "permanently", "reduced", "detail removed"]),
             MP("The removed data is chosen to be least noticeable to viewers, so the impact is limited", ["not noticeable", "eye cannot", "barely", "hardly notice", "least noticeable", "least sensitive", "notice little", "little or no difference", "no noticeable", "cannot see", "hard to notice", "human eye", "not notice"]),
             MP("Concludes that lossy is appropriate here, with a caveat such as keeping lossless masters", ["appropriate", "correct decision", "justified", "master copy", "original", "conclusion", "sensible"]),
-        ], "Using lossy compression is the right decision for a streaming service. Lossy compression achieves a far greater reduction in file size than lossless could, often reducing a film to a small fraction of its original size, and this directly determines whether streaming is viable at all. Smaller files require far less bandwidth per viewer, which means films start quickly and play without buffering even on slower home connections, and it also means the service can serve many more simultaneous viewers from the same infrastructure. Storage costs fall too, since a library of thousands of films takes up a fraction of the space it otherwise would. The cost is that quality is permanently reduced and the original cannot be recovered from the compressed copy. However, lossy video compression is designed to discard the information the human visual system is least sensitive to, so on a typical television or phone screen most viewers notice little or no difference. On balance the decision is correct, because without lossy compression streaming at scale would be impossible. The service should, however, retain uncompressed or losslessly compressed master copies of each film, so that higher quality versions can be produced in future as bandwidth improves, rather than being permanently limited by today's compressed files.",
+        ], "Using lossy compression is the right decision for a streaming service. Lossy compression achieves a far greater reduction in file size than lossless could, often reducing a film to a small fraction of its original size, and this directly determines whether streaming is viable at all. Smaller files require far less bandwidth per viewer, which means films start quickly and play without buffering even on slower home connections, and it also means the service can serve many more simultaneous viewers from the same infrastructure. Storage costs fall too, since a library of thousands of films takes up a fraction of the space it otherwise would. The cost is that quality is permanently reduced and the original cannot be recovered from the compressed copy. However, lossy video compression is designed to discard the information the human visual system is least sensitive to, so on a typical television or phone screen most viewers notice little or no difference. On balance the decision is correct, because lossy compression is what makes streaming at scale practical on ordinary connections. The service should, however, retain uncompressed or losslessly compressed master copies of each film, so that higher quality versions can be produced in future as bandwidth improves, rather than being permanently limited by today's compressed files.",
            command="Evaluate"),
     ],
 )
@@ -3085,6 +3094,15 @@ The operating system controls communication with input and output devices.
 
 A **device driver** is software that translates operating system instructions into commands a specific piece of hardware understands. Each type of device needs its own driver, which is why plugging in a new printer often installs software.
 
+**Tracing one print request.** You click Print in a word processor.
+
+1. The word processor does not normally control the printer itself. It asks the operating system to print the document.
+2. The operating system adds the job to a print queue and passes it to the printer's device driver.
+3. The driver turns the job into the commands that this particular printer model understands.
+4. The printer prints, and reports problems such as running out of paper, which the operating system shows to the user.
+
+Because applications normally reach hardware through the operating system and drivers, the same word processor can print to many different printers.
+
 ### 4. User management
 
 The operating system manages accounts.
@@ -3311,7 +3329,7 @@ Four acts. You must know the name, the year and what it protects.
 
 ### Data Protection Act 2018
 
-Controls how organisations use **personal data**. It incorporates GDPR into UK law.
+Controls how organisations use **personal data**. It works together with the **UK GDPR**: the UK GDPR sets out the main principles and rights, and the Act adds UK rules and exemptions.
 
 Key principles: data must be used fairly and lawfully, collected for a specified purpose, adequate and not excessive, accurate and up to date, kept no longer than necessary, and kept secure.
 
@@ -3360,13 +3378,13 @@ The impacts question is usually the longest on Paper 1 and it is marked by **lev
 | Level | What it looks like |
 | Level 1 | A few relevant points, mostly listed, little development |
 | Level 2 | Several points developed with reasons, some balance |
-| Level 3 | A balanced discussion of several impacts, developed with reasons, reaching a supported conclusion |
+| Level 3 | A thorough, balanced discussion of several impacts, applied to the context, with relevant evaluative comments |
 
 ### A structure that reaches level 3
 
 1. **Open with the context.** One sentence naming what is being introduced and who it affects.
 2. **Two or three paragraphs, each on a different impact category.** Name the category, make the point, explain the consequence, and identify who is affected.
-3. **Give both sides.** Every paragraph should acknowledge a counterpoint. A one sided answer is capped in the mark scheme.
+3. **Match the command word and the mark scheme.** A discuss or evaluate question invites more than one side, so acknowledge counterpoints, because the higher levels reward a balanced discussion. If the question asks only for the impact on one group, answer exactly that.
 4. **Conclude with a judgement.** Say what should happen and why, based on what you have argued.
 
 !exam The single biggest mistake :: Writing eight separate points and stopping. Level 3 requires **development** and a **conclusion**. Four well developed points with a conclusion will beat eight bare assertions every time.
@@ -3398,11 +3416,11 @@ This topic separates students more than any other on Paper 1, because it is mark
 
 **Never write a list.** Lists reach level 1. Each point needs: the claim, the reason, the consequence and who is affected.
 
-**Always give both sides.** A one sided answer cannot reach the top level even if every point is correct. Use phrases like "however", "on the other hand" and "against this".
+**Read the command word.** Discuss and evaluate questions usually reward balance, so consider more than one side where the question invites it, using phrases like "however", "on the other hand" and "against this". Check what each question actually asks rather than following one fixed rule.
 
 **Name the specific group affected.** Not "people" but "elderly customers", "employees in low skilled roles", "students in households without broadband", "communities near mining sites". Specificity is what makes an answer feel expert.
 
-**Always conclude.** One or two sentences giving your judgement and the reason for it. Answers without a conclusion routinely lose the top mark even when the discussion was strong.
+**Conclude when a judgement is asked for.** For evaluate, discuss or recommend questions, one or two sentences giving your judgement and the reason for it show where your argument has led.
 
 **Learn the four acts precisely.** The name and year are worth a mark on their own, and using the wrong act for a scenario loses marks that are otherwise free.
 
@@ -4681,7 +4699,7 @@ Ask what the data actually is and what you will do with it.
 - A **phone number**: string, not integer, because it may start with 0 and you never do arithmetic on it
 - A **postcode**: string, because it contains letters
 
-!warn Phone numbers are strings :: Store 07700 900123 as an integer and the leading zero disappears. Any number you never perform arithmetic on should be a string.
+!warn Phone numbers are strings :: Store 07700 900123 as an integer and the leading zero disappears. **Identifiers** such as phone numbers, account numbers and student IDs usually suit strings, because they are labels rather than quantities. Whether you will do arithmetic is a useful guide, not a fixed rule: a year is often stored as an integer even though nobody adds years together, because it is compared and sorted as a number.
 
 ### Why the right type matters
 

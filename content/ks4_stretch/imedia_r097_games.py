@@ -40,7 +40,7 @@ GAMES = [
     Games(
         lesson="creating-and-testing-interactive-media",
         words=[
-            Word("RELATIVE", "File paths should be ..., never absolute, so the product works on another machine."),
+            Word("RELATIVE", "Paths to a project's own files should be this kind, so the folder still works on another machine."),
             Word("HOTSPOT", "An area of an image or screen that responds when it is selected."),
             Word("ROLLOVER", "A change in appearance when the pointer moves over an element."),
         ],
@@ -58,7 +58,7 @@ GAMES = [
                  "Video for the product is usually MP4 (H.264)."],
                 "A 10 MB photo shown 800 pixels wide keeps a product fast.",
                 "A product is only as fast as its biggest file. Resize to the display size, then compress."),
-            Bug(["Relative paths let the product work on another machine.",
+            Bug(["Relative paths let a copied project work on another machine.",
                  "Logos suit SVG, or PNG with transparency."],
                 "A button that gives no feedback when pressed is fine.",
                 "A tap that seems to do nothing gets tapped again. Show a pressed state, a sound, a message or a new screen."),

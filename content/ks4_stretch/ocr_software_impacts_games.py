@@ -69,7 +69,7 @@ GAMES = [
             Bug(["The digital divide is the gap between people with and without reliable internet access.",
                  "A top level impacts answer ends with a supported conclusion."],
                 "A list of many impacts with no conclusion earns the top marks.",
-                "An undeveloped list is capped at the lowest level. Develop each point, give both sides and conclude."),
+                "An undeveloped list usually stays in the lowest level. Develop each point, give both sides and conclude."),
         ],
     ),
 ]

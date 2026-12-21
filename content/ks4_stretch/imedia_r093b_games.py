@@ -5,7 +5,7 @@ GAMES = [
     Games(
         lesson="research-methods-and-sources",
         words=[
-            Word("PRIMARY", "Research you collect yourself for this project, such as your own survey."),
+            Word("PRIMARY", "Research collected first hand for this project, such as your own survey."),
             Word("LEADING", "A ... question is worded so that it suggests its own answer."),
             Word("CURRENCY", "The test of how recent a source is, since platform statistics age in months."),
         ],
