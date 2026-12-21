@@ -94,23 +94,34 @@
   /* ------------------------------------------------------------ marking */
   var ARITH = { "+": 1, "-": 1, "*": 1, "/": 1, "^": 1, "**": 1, "//": 1, "%": 1 };
   var HEDGE = { or: 1, and: 1, maybe: 1, either: 1, perhaps: 1, possibly: 1, "/": 1 };
+  /* "between 0 and 255" gives a range, not two guesses. */
+  var RANGE = { between: 1, from: 1 };
   function hexish(c) { return /^[0-9a-f]+$/.test(c) && (/[0-9]/.test(c) || (c.length === 2 && c !== "be" && c !== "ad")); }
-  /* A question whose only answer is one number (or one binary or hex value). */
+  /* A question with one mark point that accepts a single number (or binary
+     or hex value), alone or as the value in a pair ("byte ~ 8"). */
   function numericInfo(q) {
     if (q._num !== undefined) return q._num;
     q._num = null;
     if (!q.p || q.p.length !== 1) return null;
-    var acc = {}, hex = false, bin = true, ok = q.p[0].every(function (ph) {
-      if (/^(pair|all|seq):/.test(ph)) return false;
-      var t = M.tokens(ph);
-      if (t.length !== 1) return false;
-      if (!t[0].num && !hexish(t[0].c)) return false;
-      if (!t[0].num) hex = true;
-      if (!/^[01]+$/.test(t[0].c) || t[0].c.length < 4) bin = false;
-      acc[t[0].c] = 1;
-      return true;
+    /* A hex value with no digit ("ff") counts only when every phrasing is
+       one value, so a word such as "cd" in "cd / compact disc" does not. */
+    var vals = [], pure = true, acc = {}, n = 0, hex = false, bin = true;
+    q.p[0].forEach(function (ph) {
+      var m = /^pair:[^~]*~(.*)$/.exec(ph);
+      if (m) { vals = vals.concat(m[1].split(" / ")); return; }
+      var t = /^(all|seq):/.test(ph) ? [] : M.tokens(ph);
+      if (t.length !== 1 || (!t[0].num && !hexish(t[0].c))) pure = false;
+      else vals.push(ph);
     });
-    if (ok) q._num = { acc: acc, hex: hex, bin: bin };
+    vals.forEach(function (v) {
+      var t = M.tokens(v), c = t.length === 1 ? t[0].c : "";
+      if (!c || !(t[0].num || (hexish(c) && (pure || /[0-9]/.test(c))))) return;
+      if (!t[0].num) hex = true;
+      if (!/^[01]+$/.test(c) || c.length < 4) bin = false;
+      acc[c] = 1;
+      n++;
+    });
+    if (n) q._num = { acc: acc, hex: hex, bin: bin };
     return q._num;
   }
   /* "0000 1101" is one 8 bit pattern, not two numbers. */
@@ -134,6 +145,7 @@
     });
     for (var k = 1; k < cands.length; k++) {
       var a = cands[k - 1], b = cands[k], between = true;
+      if (a > 0 && RANGE[A[a - 1].c]) continue;
       for (var j = a + 1; j < b; j++) if (!HEDGE[A[j].c]) { between = false; break; }
       if (between && !(info.acc[A[a].c] && info.acc[A[b].c])) return true;
     }
