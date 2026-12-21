@@ -756,16 +756,13 @@ def _stretch_cta(href: str, n: int) -> str:
             '<span class="stretch-cta-go">Play %s</span></a>' % (href, STRETCH_SHAPES, n, ico("i-arrow-right")))
 
 
-GAME_COUNT = {4: "Four", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen"}
-
-
-def _topic_stretch(href: str, games: int = 11) -> str:
+def _topic_stretch(href: str, roll: bool = False) -> str:
     """At Key Stage 4 and A Level a whole topic is one lesson, so its stretch tasks close the page.
-    games: how many games the lesson has."""
+    roll: the lesson ends with Neon Roll."""
     return ('<h2 id="stretch-tasks">Stretch tasks</h2>'
             '<a class="stretch-cta" href="%s">%s<span class="stretch-cta-txt"><b>%s games on this topic</b></span>'
             '<span class="stretch-cta-go">Play %s</span></a>'
-            % (href, STRETCH_SHAPES, GAME_COUNT.get(games, str(games)), ico("i-arrow-right")))
+            % (href, STRETCH_SHAPES, "Twelve" if roll else "Eleven", ico("i-arrow-right")))
 
 
 # A wizard's hat with a star, for links into The Media Realms.
@@ -939,7 +936,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
              "\n".join(sec_html), fact,
              render_quiz(tid, topic.quiz),
              render_exam(tid, topic.exam, topic.exam_title)
-             + (_topic_stretch(stretch_all, getattr(topic, "stretch_games", 11)) if stretch_all else "")
+             + (_topic_stretch(stretch_all, getattr(topic, "stretch_roll", False)) if stretch_all else "")
              + lu_card
              + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else "")
              + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else ""),
