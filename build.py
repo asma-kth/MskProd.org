@@ -26,6 +26,7 @@ COURSES = []
 PAGES = []          # (path, priority, changefreq)
 SEARCH = []         # {t, u, s, k}
 MANIFEST = []       # course records for the progress dashboard
+RECALL = None       # Recall Lab: (index for the page, data files to write)
 PLACED = set()      # placement keys that matched a real topic
 
 
@@ -105,6 +106,14 @@ def _pixel_run_band():
     </div>
   </div>
 </section>""" % (ico("i-flag"), ico("i-play"), ico("i-python"))
+
+
+def _recall_band():
+    """The home page's way into Recall Lab: below the courses, above the games."""
+    from content import recall_page
+    if not RECALL or not RECALL[0]:
+        return ""
+    return recall_page.home_band(sum(t["n"] for c in RECALL[0] for t in c["topics"]))
 
 
 def _adventure_band():
@@ -249,6 +258,8 @@ def build_home():
 
 %s
 
+%s
+
 <section class="section">
   <div class="wrap">
     <div class="grid grid-2" style="align-items:center;gap:var(--sp-6)">
@@ -267,6 +278,7 @@ def build_home():
 </section>""" % (
         ico("i-play"), ico("i-paper"),
         "".join(cards),
+        _recall_band(),
         _adventure_band(),
         _pixel_run_band(),
         _club_band(),
@@ -367,7 +379,7 @@ def build_pwa():
                 "css/game.css", "js/game.js", "js/game-art.js",
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
                 "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/quiz.js", "css/quest.css",
-                "js/quest.js"):
+                "js/quest.js", "css/recall.css", "js/recall.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
             with open(f, "rb") as fh:
@@ -629,6 +641,19 @@ def main():
     if _marking:
         raise SystemExit("Mark scheme problems:\n  " + "\n  ".join(_marking))
 
+    # Recall Lab: every topic's question bank is read and proved, and each
+    # topic page links to its bank.
+    from mskbuild import recall as recall_banks
+    global RECALL
+    _rbanks, _rprobs, _rcov = recall_banks.check([m.COURSE for m in modules])
+    if _rprobs:
+        raise SystemExit("Recall Lab problems:\n  " + "\n  ".join(_rprobs))
+    RECALL = recall_banks.prepare(_rbanks, [m.COURSE for m in modules])
+    recall_banks.attach_links(_rbanks, [m.COURSE for m in modules])
+    print("Recall Lab: %d questions in %d banks; %d topics below their minimum%s"
+          % (recall_banks.total(_rbanks), len(_rbanks), len(_rcov),
+             (": " + ", ".join(_rcov[:6]) + (" and more" if len(_rcov) > 6 else "")) if _rcov else ""))
+
     # Key Stage 3 units link to their unit exams, so attach those links
     # before any topic page is written.
     from content import papers
@@ -687,6 +712,9 @@ def main():
 
     python_practice.build(register, add_search)
 
+    from content import recall_page
+    recall_page.build(register, add_search, RECALL[0], sum(t["n"] for c in RECALL[0] for t in c["topics"]))
+
     placements.check(PLACED)
     check_icons()
 
@@ -707,6 +735,8 @@ def main():
     # the pictures and sounds students upload to App Inventor, drawn by code
     from content.coding_club import aimedia
     aimedia.write(os.path.join(DIST, "assets"))
+    # each topic's Recall Lab questions, fetched by the page one topic at a time
+    recall_banks.write_files(RECALL[1])
     build_pwa()
     build_manifest()
     build_sitemap()

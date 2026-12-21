@@ -87,6 +87,44 @@ def _number(w):
     return parts[0] + "." + frac if frac else parts[0]
 
 
+# American spellings read as British, so "color" meets "colour", "analyze"
+# meets "analyse" and "fiber" meets "fibre". static/js/quiz.js has the same
+# list. Both the answer and the mark scheme pass through it.
+SPELL_WORDS = {
+    "gray": "grey", "grays": "greys", "judgment": "judgement", "judgments": "judgements",
+    "acknowledgment": "acknowledgement", "artifact": "artefact", "artifacts": "artefacts", "enroll": "enrol",
+    "enrolls": "enrols", "enrollment": "enrolment", "fulfill": "fulfil", "fulfills": "fulfils",
+    "fulfillment": "fulfilment", "installment": "instalment", "skillful": "skilful", "cypher": "cipher",
+    "cyphers": "ciphers", "programme": "program", "programmes": "programs", "practise": "practice",
+    "practised": "practiced", "practising": "practicing", "practises": "practices", "aging": "ageing",
+    "mold": "mould", "molds": "moulds", "meter": "metre", "meters": "metres", "maneuver": "manoeuvre",
+    "skeptical": "sceptical",
+}
+SPELL = [
+    (re.compile(r"^(.{2,})iz(e|es|ed|ing|er|ers|ation|ations|able)$"), lambda m: m.group(1) + "is" + m.group(2)),
+    (re.compile(r"^(.{2,})yz(e|es|ed|ing|er|ers)$"), lambda m: m.group(1) + "ys" + m.group(2)),
+    (re.compile(r"^(colo|behavio|favo|hono|labo|neighbo|flavo|humo|rumo|harbo|armo|vapo|endeavo|odo|vigo|rigo|savo)"
+                r"r(s|ed|ing|ful|ite|ites|able|al|ist|ists|hood|hoods|less)?$"),
+     lambda m: m.group(1) + "ur" + (m.group(2) or "")),
+    (re.compile(r"^(cent|fib|lit|theat|calib|spect|somb|meag|sab|lust)er(s|ed|ing)?$"),
+     lambda m: m.group(1) + {"s": "res", "ed": "red", "ing": "ring"}.get(m.group(2) or "", "re")),
+    (re.compile(r"^(licen|defen|offen|preten)s(e|es|ed|ing)$"), lambda m: m.group(1) + "c" + m.group(2)),
+    (re.compile(r"^(analo|catalo|dialo|monolo|epilo)g(s)?$"), lambda m: m.group(1) + "gue" + (m.group(2) or "")),
+    (re.compile(r"^(trave|mode|labe|cance|signa|leve|tota|fue|channe|tunne|marsha|dia|equa|pane|jewe|counse|quarre)"
+                r"l(ed|ing|er|ers)$"), lambda m: m.group(1) + "ll" + m.group(2)),
+]
+
+
+def spell(w):
+    if w in SPELL_WORDS:
+        return SPELL_WORDS[w]
+    for rx, fn in SPELL:
+        m = rx.match(w)
+        if m:
+            return fn(m)
+    return w
+
+
 def canon(w):
     """A word's base form, so that plurals and common endings meet."""
     if re.match(r"[0-9]", w):
@@ -95,7 +133,7 @@ def canon(w):
         return NUMBER_WORDS[w]
     if not re.match(r"[a-z]", w):
         return w
-    w = re.sub(r"'s$", "", w)
+    w = spell(re.sub(r"'s$", "", w))
     if w.replace("'", "") in NEGATORS or len(w) <= 3:
         return w
     b = w
@@ -514,15 +552,17 @@ def _assign(occ, dist, link):
     return [best["pick"][i] is not None for i in range(n)]
 
 
-def hits(text, points, prompt="", texts=None, quote=False):
+def hits(text, points, prompt="", texts=None, quote=False, subjects=None):
     """Which mark points an answer earns: one boolean per point.
 
     points: each point's phrasings. prompt: the question, so that copying it
     earns nothing. texts: each point's mark scheme line, to find points that
     ask for a different example and phrasings the point puts in the negative.
     quote: the answer is taken from the brief in the question, so it may
-    quote it."""
+    quote it. subjects: more things a value may belong to, beyond those the
+    points' own pair checks name."""
     points = [list(p) for p in points]
+    extra = list(subjects or [])
     A = tokens(text)
     if not A or _non_answer(A):
         return [False] * len(points)
@@ -533,6 +573,9 @@ def hits(text, points, prompt="", texts=None, quote=False):
             return [False] * len(points)
         Q = []
     subjects = _pair_subjects(points)
+    for x in extra:
+        if x not in subjects:
+            subjects.append(x)
     texts = list(texts or [])
     occ = [_point_found(A, Q, p, subjects, tokens(str(texts[i] if i < len(texts) and texts[i] else "")))
            for i, p in enumerate(points)]

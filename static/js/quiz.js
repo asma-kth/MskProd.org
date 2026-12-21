@@ -257,11 +257,38 @@
     var parts = w.split("."), frac = parts.length > 1 ? parts[1].replace(/0+$/, "") : "";
     return frac ? parts[0] + "." + frac : parts[0];
   }
+  /* American spellings read as British, so "color" meets "colour", "analyze"
+     meets "analyse" and "fiber" meets "fibre". mskbuild/marker.py has the same
+     list. Both the answer and the mark scheme pass through it. */
+  var SPELL_WORDS = { gray: "grey", grays: "greys", judgment: "judgement", judgments: "judgements",
+    acknowledgment: "acknowledgement", artifact: "artefact", artifacts: "artefacts", enroll: "enrol",
+    enrolls: "enrols", enrollment: "enrolment", fulfill: "fulfil", fulfills: "fulfils", fulfillment: "fulfilment",
+    installment: "instalment", skillful: "skilful", cypher: "cipher", cyphers: "ciphers", programme: "program",
+    programmes: "programs", practise: "practice", practised: "practiced", practising: "practicing",
+    practises: "practices", aging: "ageing", mold: "mould", molds: "moulds", meter: "metre", meters: "metres",
+    maneuver: "manoeuvre", skeptical: "sceptical" };
+  var SPELL = [
+    [/^(.{2,})iz(e|es|ed|ing|er|ers|ation|ations|able)$/, function (m, a, b) { return a + "is" + b; }],
+    [/^(.{2,})yz(e|es|ed|ing|er|ers)$/, function (m, a, b) { return a + "ys" + b; }],
+    [/^(colo|behavio|favo|hono|labo|neighbo|flavo|humo|rumo|harbo|armo|vapo|endeavo|odo|vigo|rigo|savo)r(s|ed|ing|ful|ite|ites|able|al|ist|ists|hood|hoods|less)?$/,
+      function (m, a, b) { return a + "ur" + (b || ""); }],
+    [/^(cent|fib|lit|theat|calib|spect|somb|meag|sab|lust)er(s|ed|ing)?$/,
+      function (m, a, b) { return a + (b === "s" ? "res" : b === "ed" ? "red" : b === "ing" ? "ring" : "re"); }],
+    [/^(licen|defen|offen|preten)s(e|es|ed|ing)$/, function (m, a, b) { return a + "c" + b; }],
+    [/^(analo|catalo|dialo|monolo|epilo)g(s)?$/, function (m, a, b) { return a + "gue" + (b || ""); }],
+    [/^(trave|mode|labe|cance|signa|leve|tota|fue|channe|tunne|marsha|dia|equa|pane|jewe|counse|quarre)l(ed|ing|er|ers)$/,
+      function (m, a, b) { return a + "ll" + b; }]
+  ];
+  function spell(w) {
+    if (Object.prototype.hasOwnProperty.call(SPELL_WORDS, w)) return SPELL_WORDS[w];
+    for (var i = 0; i < SPELL.length; i++) if (SPELL[i][0].test(w)) return w.replace(SPELL[i][0], SPELL[i][1]);
+    return w;
+  }
   function canon(w) {
     if (/^[0-9]/.test(w)) return number(w);
     if (Object.prototype.hasOwnProperty.call(NUMBER_WORDS, w)) return NUMBER_WORDS[w];
     if (!/^[a-z]/.test(w)) return w;
-    w = w.replace(/'s$/, "");
+    w = spell(w.replace(/'s$/, ""));
     if (NEGATORS.has(w.replace(/'/g, "")) || w.length <= 3) return w;
     var b = w;
     if (/ies$/.test(b) && b.length > 4) b = b.slice(0, -3) + "y";
@@ -596,7 +623,10 @@
      opts.texts: each point's mark scheme line, to find points that ask
      for a different example and phrasings the point puts in the negative.
      opts.quote: the answer is taken from the brief in the question, so it
-     may quote it. */
+     may quote it.
+     opts.subjects: more things a value may belong to, beyond those the
+     points' own pair checks name. Recall Lab uses it to read a wrong
+     statement ("a nibble is 8 bits") against the right subject (a byte). */
   function markHits(text, points, opts) {
     opts = opts || {};
     var A = tokens(text);
@@ -608,6 +638,7 @@
       Q = [];
     }
     var subjects = pairSubjects(points);
+    (opts.subjects || []).forEach(function (x) { if (subjects.indexOf(x) < 0) subjects.push(x); });
     var texts = opts.texts || [];
     var occ = points.map(function (p, i) { return pointFound(A, Q, p, subjects, tokens(String(texts[i] || ""))); });
     var dist = points.map(function (p, i) { return DIFFERENT.test(String(texts[i] || "")); });
@@ -955,7 +986,8 @@
      mskbuild/marker.py is this marker in Python, used at build time. */
   window.MskMarker = {
     hits: function (text, points, opts) { return markHits(text, points, opts); },
-    tokens: tokens
+    tokens: tokens,
+    subjects: function (points) { return pairSubjects(points); }
   };
 
   document.addEventListener("click", function (e) {

@@ -797,6 +797,12 @@ CODE_ART = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden="true"
             'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+def _topic_recall(href, n, tid) -> str:
+    """The way from a topic into Recall Lab, with the topic already chosen."""
+    from content.recall_page import topic_card
+    return topic_card(href, n, tid)
+
+
 def _topic_practice(links) -> str:
     """A Python course topic's practice exercises: ten to code and check, per practice topic."""
     return '<h2 id="practice">Practice exercises</h2>' + "".join(
@@ -879,6 +885,9 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     if lu_card:
         toc.append(("level-up-mission", "Level Up Your Answer"))
 
+    if getattr(topic, "recall", None):
+        toc.append(("recall-lab", "Recall Lab"))
+
     toc_html = '<div class="toc"><h2 class="toc-title">On this page</h2><ol>%s</ol></div>' % "".join(
         '<li><a href="#%s">%s</a></li>' % (i, esc(t)) for i, t in toc)
 
@@ -949,7 +958,8 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
              + (_topic_stretch(stretch_all, getattr(topic, "stretch_roll", False)) if stretch_all else "")
              + lu_card
              + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else "")
-             + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else ""),
+             + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else "")
+             + (_topic_recall(*topic.recall) if getattr(topic, "recall", None) else ""),
              _unit_exams_note(topic),
              nav_html, toc_html,
              ('<div class="aside-block">%s%s</div>' % (worksheet_link, (

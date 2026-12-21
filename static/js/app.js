@@ -17,6 +17,25 @@
   };
   window.MskStore = store;
 
+  /* Recall Lab: how many questions are due for review, on the home page card
+     and each topic's Recall Lab link. Read from this browser's own save only. */
+  (function () {
+    var els = document.querySelectorAll("[data-recall-due]");
+    if (!els.length) return;
+    var d = store.get("recall", null);
+    if (!d || !d.sr) return;
+    var now = new Date(), day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    Array.prototype.forEach.call(els, function (el) {
+      var tid = el.getAttribute("data-recall-due"), n = 0;
+      Object.keys(d.sr).forEach(function (id) {
+        if (tid && id !== tid) return;
+        var recs = d.sr[id];
+        Object.keys(recs).forEach(function (k) { if (recs[k] && recs[k][1] <= day) n++; });
+      });
+      if (n) { el.textContent = n + " due"; el.hidden = false; }
+    });
+  })();
+
   /* -------------------------------------------------------------- nav */
   var navBtn = document.getElementById("navToggle");
   var nav = document.getElementById("primaryNav");

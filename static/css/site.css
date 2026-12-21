@@ -1715,3 +1715,34 @@ h1, h2, h3, h4, h5 { overflow-wrap: break-word; }
 .snap-btn[aria-busy="true"] { cursor: progress; opacity: .75; }
 .examq-snap { margin-top: .6rem; }
 @media print { .snap-btn, .snap-msg, .examq-snap { display: none !important; } }
+
+/* ------------------------------------------------------------ Recall Lab
+   The home page card, below the courses, and the link that closes each topic.
+   The lab itself is styled in recall.css. */
+.rl-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--sp-5); align-items: center;
+  padding: var(--sp-5); border-radius: var(--r-xl); background: linear-gradient(135deg, #F3EAF7 0%, #E6F5F5 55%, #FFF8E5 100%);
+  border: 1px solid var(--glass-edge); box-shadow: var(--shadow-2); }
+.rl-home-art { margin: 0; }
+.rl-home-svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.rl-home-text h2 { margin: .3rem 0 .5rem; }
+.rl-home-text .lead { margin: 0 0 var(--sp-3); }
+.rl-home-rounds { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 var(--sp-3); }
+.rl-home-rounds li { padding: .35rem .85rem; border-radius: var(--r-pill); font-weight: 800; font-size: .92rem; border: 2px solid transparent; }
+.rl-home-rounds .rl-r1 { background: var(--bad-bg); color: var(--bad); border-color: #E9A5B4; }
+.rl-home-rounds .rl-r2 { background: var(--warn-bg); color: var(--warn); border-color: #E6C77A; }
+.rl-home-rounds .rl-r3 { background: var(--ok-bg); color: var(--ok); border-color: #8FD0B4; }
+.rl-home-meta { margin: 0 0 var(--sp-3); color: var(--ink-3); font-weight: 600; }
+.rl-due-badge { display: inline-flex; align-items: center; padding: .05rem .55rem; margin-left: .35rem; border-radius: var(--r-pill);
+  font-size: .8rem; font-weight: 800; background: var(--bad); color: #fff; }
+.rl-due-badge[hidden] { display: none; }
+.recall-cta { background: linear-gradient(120deg, #023B39 0%, #035C58 45%, #5F5478 100%); box-shadow: 0 10px 26px rgba(2, 59, 57, .26); }
+.recall-cta:hover { box-shadow: 0 14px 32px rgba(2, 59, 57, .34); }
+.recall-cta .stretch-cta-txt span { color: #CDEDEF; }
+.recall-cta .rl-due-badge { color: #fff; }
+.rl-home .rl-art-brain { transform-origin: 152px 118px; animation: rl-breathe 5s ease-in-out infinite; }
+@keyframes rl-breathe { 50% { transform: scale(1.03); } }
+@media (max-width: 800px) {
+  .rl-home { grid-template-columns: 1fr; padding: var(--sp-4); }
+  .rl-home-art { max-width: 280px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .rl-home .rl-art-brain { animation: none; } }

@@ -1,0 +1,232 @@
+! ref OCR J277 1.2.3
+
+@ Why computers use binary
+
+1 f explain
+Q Why do computers store all data as binary?
+A Their electronic components have **two states**, such as on and off, which can represent **1 and 0** reliably.
+P two states / on and off / on or off / two possible states / two voltages / high and low voltage / charged or not
+E A transistor is either conducting or not, so two states are quick and reliable to tell apart even when voltages drift slightly.
+X Binary is not used because it is easier for people to read. It suits the hardware.
+
+2 f def
+Q What is a bit?
+A A bit is a **binary digit**: a single **1 or 0**, the smallest unit of data.
+P binary digit / 1 or 0 / 0 or 1 / one or zero / zero or one / smallest unit / a 1 or a 0
+E Every piece of data a computer stores, from a letter to a film, is built from bits.
+X A bit is not a byte. A byte is a group of 8 bits.
+
+@ The units
+
+3 f term
+Q How many bits make one byte?
+A There are **8 bits** in one byte.
+P 8 / eight ; pair: byte ~ 8 / eight
+W pair: nibble / kilobyte / megabyte / gigabyte ~ 8 bits / eight bits / 8 / eight
+E A byte is the standard unit for file sizes. One byte holds one character of extended ASCII.
+X A nibble is half a byte, so a nibble has 4 bits, not 8.
+
+4 f term
+Q How many bits are there in a nibble?
+A A nibble is **4 bits**, which is half a byte.
+P 4 / four / half a byte / half of a byte ; pair: nibble ~ 4 / four
+W pair: byte / kilobyte ~ 4 bits / four bits / 4 / four
+E A nibble is half a byte. One hexadecimal digit stands for exactly one nibble.
+X A nibble is not 8 bits: that is a byte.
+
+5 f calc
+Q Using the factor OCR uses by default, how many kilobytes make one megabyte?
+A **1000** kilobytes make one megabyte.
+P 1000 / 1,000 / thousand
+E Each step up the units, from bytes to kilobytes to megabytes and beyond, is 1000 in OCR J277.
+X You never multiply by 8 between kilobytes and megabytes. The 8 is only for bits and bytes.
+
+6 f term
+Q What is the smallest unit of data a computer can store?
+A The **bit**: a single binary digit, 1 or 0.
+P bit / binary digit
+E Everything is built up from bits: 4 bits make a nibble and 8 bits make a byte.
+X A byte is not the smallest unit. It is made of 8 bits.
+
+7 f term
+Q Which unit is equal to 1000 gigabytes?
+A One **terabyte** (TB) is 1000 gigabytes.
+P terabyte / tb
+E Each unit is 1000 of the unit below it: kilobyte, megabyte, gigabyte, terabyte, petabyte.
+X A terabyte is bigger than a gigabyte, not smaller.
+
+8 c term
+Q Which unit is equal to 1000 terabytes?
+A One **petabyte** (PB) is 1000 terabytes.
+P petabyte / pb
+E Petabytes measure very large stores of data, such as a whole data centre or a streaming service's library.
+X A petabyte is the largest unit in J277, bigger than a terabyte.
+
+9 c term
+Q Put these units in order from smallest to largest: GB, KB, TB, MB.
+A **KB, MB, GB, TB**: kilobyte, megabyte, gigabyte, terabyte.
+P seq: kb / kilobyte & mb / megabyte & gb / gigabyte & tb / terabyte
+E Kilo means thousand, mega million, giga billion and tera trillion, roughly.
+X Megabytes are bigger than kilobytes, even though both are often shortened to just meg and k.
+
+10 c misc need=2
+Q A student says a kilobyte is always 1024 bytes. What does OCR J277 use by default, and is 1024 ever accepted?
+A OCR uses **1000 bytes** by default, but **1024 is also accepted** when your working shows which one you used.
+P 1000 by default :: 1000 / thousand
+P 1024 also accepted :: all: 1024 & accept / all: 1024 & allowed / all: 1024 & fine / all: 1024 & also / all: 1024 & either / all: 1024 & ok / all: 1024 & credit / all: 1024 & can / all: 1024 & yes / all: either & 1024
+E Historically a kilobyte meant 2 to the power 10, which is 1024 bytes. The specification accepts both, but uses 1000.
+X Neither value is simply wrong. Follow the question if it states the factor to use.
+
+@ Converting between units
+
+11 f calc
+Q How many bits are there in 3 bytes?
+A 3 x 8 = **24 bits**.
+P 24 / twenty four
+E Bytes to bits: multiply by 8.
+X Do not divide by 8 here. Going to a smaller unit always gives a bigger number.
+
+12 f calc
+Q Convert 6000 bytes into kilobytes.
+A 6000 ÷ 1000 = **6 KB**.
+P 6 / six
+E To go up a unit, divide by 1000.
+X Multiplying by 1000 would give 6,000,000, which is the number of bytes in 6 MB, not the answer.
+
+13 c calc
+Q Convert 3.5 MB into kilobytes.
+A 3.5 x 1000 = **3500 KB**.
+P 3500 / 3,500
+E To go down a unit, multiply by 1000.
+X Moving to a smaller unit makes the number bigger, never smaller.
+
+14 c calc
+Q Convert 12,000,000,000 bytes into gigabytes.
+A 12,000,000,000 ÷ 1000 ÷ 1000 ÷ 1000 = **12 GB**.
+P 12 / twelve
+E Bytes to kilobytes, kilobytes to megabytes, megabytes to gigabytes: three divisions by 1000.
+X Dividing by 1000 only once gives kilobytes, not gigabytes.
+
+15 c calc
+Q Convert 2 KB into bits, using 1000 bytes in a kilobyte.
+A 2 x 1000 = 2000 bytes, and 2000 x 8 = **16,000 bits**.
+P 16000 / 16,000
+E Kilobytes to bytes: multiply by 1000. Bytes to bits: multiply by 8.
+X Forgetting the 8 gives 2000, which is the answer in bytes, not bits.
+
+16 f explain
+Q To convert a number of bytes into kilobytes, what calculation do you do?
+A **Divide by 1000.**
+P all: divide & 1000 ; all: divided & 1000 ; ÷ 1000 ; all: divide & thousand
+W all: multiply & 1000 ; all: times & 1000 ; * 1000 ; x 1000
+E A kilobyte is bigger than a byte, so there are fewer of them: divide.
+X Multiplying would make the number bigger, but a bigger unit always gives a smaller number.
+
+17 f explain
+Q To convert a number of bits into bytes, what calculation do you do?
+A **Divide by 8.**
+P all: divide & 8 ; all: divided & 8 ; ÷ 8 ; all: divide & eight
+W all: multiply & 8 ; all: times & 8 ; * 8 ; x 8
+E There are 8 bits in every byte, so the number of bytes is the number of bits divided by 8.
+X Dividing by 1000 is for moving between bytes, kilobytes and megabytes, not for bits to bytes.
+
+18 c calc
+Q Convert 40,000 bits into kilobytes.
+A 40,000 ÷ 8 = 5000 bytes, and 5000 ÷ 1000 = **5 KB**.
+P 5 / five
+E Divide by 8 to get bytes first, then divide by 1000 to get kilobytes.
+X 5000 is the answer in bytes. Stopping there loses the mark.
+
+@ Text file sizes
+
+19 f term
+Q What is the formula for the size of a text file in bits?
+A File size = **number of characters x bits per character**.
+P all: characters & bits per character / all: character & bit per character / all: characters & bits for each character / all: number of characters & bits
+E Each character is stored as one code, so multiply the number of characters by the bits each code takes.
+X The number of words is not used: every letter, space and punctuation mark is a character.
+
+20 c calc
+Q A message of 250 characters is stored in 8 bit ASCII. How many bits does it take?
+A 250 x 8 = **2000 bits**.
+P 2000 / 2,000
+E Number of characters x bits per character.
+X 250 is the answer in bytes, not bits.
+
+21 s calc
+Q A message of 500 characters is stored as 7 bit codes packed tightly together. How many whole bytes does it need?
+A 500 x 7 = 3500 bits, and 3500 ÷ 8 = 437.5, so it needs **438 bytes**, with the last byte padded.
+P 438
+E Packed codes do not line up with bytes, so round up: you cannot store half a byte.
+X Rounding down to 437 would leave the last half byte of data with nowhere to go.
+
+@ Image file sizes
+
+22 f term
+Q What is the formula for the size of an image file in bits?
+A File size = **colour depth x image height x image width** (in pixels).
+P all: colour depth & height & width / all: colour depth & number of pixels / all: bit depth & height & width / all: bits per pixel & height & width / all: colour depth & resolution
+E Each pixel needs as many bits as the colour depth, and height x width gives the number of pixels.
+X The file size does not depend on what the picture shows, only on its pixels and colour depth.
+
+23 c calc
+Q An image is 100 pixels wide and 50 pixels high, with a colour depth of 2 bits. What is its size in bits?
+A 2 x 100 x 50 = **10,000 bits**.
+P 10000 / 10,000
+E Colour depth x width x height.
+X 5000 is only the number of pixels. Each pixel needs 2 bits.
+
+24 c calc
+Q An image is 800 by 600 pixels with a colour depth of 24 bits. What is its size in bytes?
+A 24 x 800 x 600 = 11,520,000 bits, and 11,520,000 ÷ 8 = **1,440,000 bytes**.
+P 1440000 / 1,440,000
+E Work out the bits first, then divide by 8 for bytes.
+X 11,520,000 is the size in bits. The question asks for bytes.
+
+25 s calc
+Q An image is 800 by 600 pixels with a colour depth of 24 bits. What is its size in megabytes?
+A 24 x 800 x 600 = 11,520,000 bits = 1,440,000 bytes = 1440 KB = **1.44 MB**.
+P 1.44
+E Bits, then bytes (÷ 8), then kilobytes (÷ 1000), then megabytes (÷ 1000).
+X Dividing by 1024 instead gives a slightly different answer. Use 1000 unless told otherwise.
+
+@ Sound file sizes
+
+26 f term
+Q What is the formula for the size of a sound file in bits?
+A File size = **sample rate x duration in seconds x bit depth**.
+P all: sample rate & duration & bit depth / all: sample rate & length & bit depth / all: sample rate & seconds & bit depth / all: sample rate & time & bit depth
+E Every second holds as many samples as the sample rate, and each sample takes as many bits as the bit depth.
+X Colour depth is for images. For sound the matching idea is bit depth.
+
+27 c calc
+Q A sound clip lasts 10 seconds, sampled at 1000 Hz with a bit depth of 8 bits. What is its size in bytes?
+A 1000 x 10 x 8 = 80,000 bits, and 80,000 ÷ 8 = **10,000 bytes**.
+P 10000 / 10,000
+E Sample rate x duration x bit depth gives bits; divide by 8 for bytes.
+X 80,000 is the size in bits, not bytes.
+
+28 s calc
+Q A 20 second clip is sampled at 48,000 Hz with a bit depth of 16 bits. What is its size in megabytes?
+A 48,000 x 20 x 16 = 15,360,000 bits = 1,920,000 bytes = **1.92 MB**.
+P 1.92
+E Bits, then bytes (÷ 8), then kilobytes and megabytes (÷ 1000 each).
+X Forgetting to divide by 8 gives 15.36, which is megabits, not megabytes.
+
+@ Exam technique
+
+29 c calc
+Q A calculation gives 96,000 bits, but the question asks for kilobytes. What is the answer in kilobytes?
+A 96,000 ÷ 8 = 12,000 bytes, and 12,000 ÷ 1000 = **12 KB**.
+P 12 / twelve
+E Always finish in the unit the question asks for. Write the unit on every line of working.
+X Leaving the answer in bits loses the mark even when the arithmetic is right.
+
+30 s exam self exam=3
+Q An image is 2000 pixels wide and 1000 pixels high with a colour depth of 8 bits. Calculate its file size in megabytes. Show your working.
+A 8 x 2000 x 1000 = **16,000,000 bits**. Then 16,000,000 ÷ 8 = **2,000,000 bytes**, and 2,000,000 ÷ 1000 ÷ 1000 = **2 MB**.
+P Multiplies colour depth by width and height to get 16,000,000 bits
+P Divides by 8 to get 2,000,000 bytes
+P Divides by 1000 twice to reach 2 MB
+E Working earns method marks even if the last step goes wrong, so show every line with its unit.
+X Dividing by 1000 once gives 2000 KB, which is right but not in megabytes.
