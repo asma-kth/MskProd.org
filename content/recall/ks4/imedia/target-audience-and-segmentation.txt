@@ -1,0 +1,311 @@
+@ Describing an audience
+
+1 f def
+Q What is a target audience?
+A The **specific group** a media product is **made for**.
+P specific group / group / people / who it is for / aimed at / made for / intended for / customers / users / viewers
+E Strong answers describe it in detail.
+X A target audience is not "everyone".
+T c the specific group a product is made for
+T c the people it is aimed at
+T i everyone
+
+2 f misc need=2
+Q Give two demographic factors.
+A **Age**, **gender**, **income** or **occupation**, **education**, **location**, **ethnicity, religion and culture**, and **family status**.
+P age
+P gender
+P income / occupation / job / jobs / salary / wealth
+P education
+P location / where they live
+P ethnicity / religion / culture
+P family status / family / parents / married
+E Demographics describe who the audience is.
+X Interests and attitudes are psychographics.
+T c age and gender
+T c income and location
+T p age
+T i interests and hobbies
+
+3 c def
+Q What are psychographics?
+A An audience's **values**, **attitudes**, **interests** and **lifestyle**.
+P values / attitudes / attitude / interests / interest / lifestyle / aspirations / beliefs / opinions / how they think / personality / hobbies
+W age / income
+E Psychographics describe how the audience thinks.
+X Age is a demographic, not a psychographic.
+T c their values, attitudes and interests
+T c how they think and their lifestyle
+T i their age
+
+4 c explain
+Q Two 30 year olds earn the same salary. What can separate them as an audience?
+A Their **psychographics**: their values, attitudes and interests.
+P psychographics / psychographic / values / attitudes / interests / lifestyle / aspirations / beliefs / hobbies / what they like / opinions
+E They can want opposite things.
+X Their demographics are the same.
+T c their psychographics
+T c their interests and values
+T i nothing
+
+5 c scen
+Q A brand sells on sustainability. Which way of describing an audience is it targeting?
+A **Psychographics**: an attitude, not an age.
+P psychographic / psychographics / attitude / attitudes / values / beliefs
+W demographic / demographics
+E People who care about sustainability come in every age group.
+X It is not targeting a demographic.
+T c psychographics
+T c an attitude
+T i demographics
+
+6 c misc
+Q Give one example of audience behaviour.
+A **How often they buy**, which **platform** they use, whether they watch with **sound on**, or **how long** they stay.
+P how often / buy / buying / purchases / platform / platforms / sound / how long / time spent / clicks / visits / device / devices
+E Behaviour describes what the audience does.
+X Age is a demographic, not behaviour.
+T c which platform they use
+T c how long they stay
+T i their age
+
+7 c explain
+Q Why does behaviour drive most real decisions online?
+A It is **measurable**.
+P measurable / measured / measure / numbers / analytics / tracked / track / facts / evidence / proof
+E You can see exactly what people do.
+X Opinions are harder to measure.
+T c it is measurable
+T c it can be tracked
+T i it is cheaper
+
+8 c term
+Q What is it called when a broad market is divided into groups that behave similarly?
+A **Segmentation**.
+P segmentation / segmenting / segments
+W demographics
+E Each group can then be addressed properly.
+X Segmentation is not the same as one demographic factor.
+T c segmentation
+T i demographics
+
+9 c explain
+Q Why does a product aimed at a segment beat one aimed at everyone?
+A It can **make choices** that **suit** that group.
+P choices / choose / decisions / decide / suit / suits / tailored / specific / targeted / focused / appeal / appeals / relevant
+E A product aimed at everyone cannot make choices.
+X Aiming at everyone does not mean more customers.
+T c it can make choices that suit that group
+T c it is tailored to them
+T i it is cheaper
+
+@ How the audience changes the product
+
+10 c scen
+Q The audience is young. Give one design decision that follows.
+A **Shorter, faster edits**, **vertical video**, an **informal tone**, or content native to the **platform**.
+P short / shorter / fast / faster / quick / vertical / informal / casual / platform / social media
+E Each audience factor leads to a decision.
+X Larger type is a decision for an older audience.
+T c shorter, faster edits
+T c an informal tone
+T i larger type
+
+11 c scen
+Q The audience is older. Give one design decision that follows.
+A **Larger type**, **higher contrast**, **clearer navigation**, and no assumed app knowledge.
+P larger type / larger text / bigger text / big text / large text / larger font / bigger font / contrast / clearer navigation / simple navigation / clear navigation / simple / clearer / no app knowledge
+E The audience may have weaker eyesight.
+X Faster edits suit a younger audience.
+T c larger type and higher contrast
+T c clearer navigation
+T i faster edits
+
+12 c scen
+Q The audience is new to the field. How should the language change?
+A **Define terms**, **avoid jargon**, use **analogy** and **build up** gradually.
+P define / defined / explain terms / explain / avoid jargon / no jargon / without jargon / simple / simpler / plain / analogy / analogies / build up / step by step / everyday
+E New readers need terms explained.
+X Technical vocabulary without explanation suits experts.
+T c define terms and avoid jargon
+T c use simpler language
+T i use lots of technical words
+
+13 c scen
+Q How should the language change for an audience of experts in the field?
+A Use **technical vocabulary** without explanation, and respect **accuracy**.
+P technical / jargon / specialist / without explanation / no need to explain / don't explain / do not explain / complex / accurate / accuracy
+E Experts find basic explanations patronising.
+X Avoiding all technical terms would frustrate experts.
+T c use technical vocabulary without explaining it
+T c specialist terms are fine
+T i explain every word
+
+14 c scen
+Q The audience will use phones. Give one design decision that follows.
+A **Thumb reach**, **one column**, **big tap targets**, and working on a **slow connection**.
+P thumb / one column / single column / tap targets / big buttons / large buttons / bigger buttons / slow connection / small file / small files / load quickly / loads quickly / portrait
+E The audience may be on the move.
+X Tiny links are hard to tap.
+T c big tap targets
+T c one column
+T i tiny links
+
+15 c scen
+Q The audience will watch in a noisy place. What must the video include, and why?
+A **Captions** and on screen text, because the **sound will be off**.
+P captions / subtitles / on screen text / text on screen / caption
+P sound off / sound will be off / sound is off / can't hear / cannot hear / muted / mute / no sound / without sound / won't hear / will not hear
+E Most social media videos are watched without sound.
+X Louder music does not help.
+T c captions, because they cannot hear the sound
+T p captions
+T i louder music
+
+16 c scen
+Q The audience is international. Give one thing to avoid.
+A **Idioms**, **culture specific humour** and local **date formats**.
+P idiom / idioms / slang / sayings / humour / humor / jokes / culture / cultural / date formats / dates
+E Content may need to be translated.
+X English is not understood the same way everywhere.
+T c idioms
+T c jokes that only work in one culture
+T i pictures
+
+17 c misc
+Q About how many people in the UK have a disability?
+A Around **one in five**.
+P one in five / 1 in 5 / 20% / 20 percent / a fifth / one fifth
+W 1 in 10 / one in ten / 1 in 100 / 1 in 3 / one in three / or 1 in
+E Designing for the audience includes them.
+X Disability is not rare.
+T c one in five
+T c 20%
+T i one in a hundred
+
+18 c misc need=2
+Q Give two accessibility features a product could include.
+A Readable **contrast**, **captions**, **alternative text** for screen readers, and controls that work **without a mouse**.
+P contrast
+P captions / subtitles
+P alt text / alternative text / screen reader / screen readers
+P keyboard / without a mouse / no mouse
+P larger text / text size / bigger text
+E Around one in five people has a disability.
+X Autoplay with sound is not an accessibility feature.
+T c captions and good contrast
+T c alt text and keyboard controls
+T p captions
+T i autoplay
+
+19 c misc
+Q Which law gives service providers a duty to make their products accessible?
+A The **Equality Act 2010**.
+P equality act / equality
+W data protection / copyright
+E It is a legal duty, not just good practice.
+X The Data Protection Act is about personal data.
+T c the Equality Act
+T i the Data Protection Act
+
+20 c explain
+Q Why does "I used a bold sans serif because it looks nice" score nothing?
+A It is **taste**: the choice is **not linked to the audience**.
+P taste / opinion / personal preference / preference / not the audience / not linked / no link / doesn't link / does not link / not justified / unjustified / no reason / doesn't explain why / does not explain why / not about the audience / no mention of the audience
+E Every choice should be traced to the audience.
+X Describing the font in more detail does not help.
+T c it is taste, not linked to the audience
+T c there is no reason linked to the audience
+T i the font is wrong
+
+21 c exam self exam=2
+Q Justify using a bold sans serif font at 18 point on a leaflet for people over 65.
+A The audience is **over 65**, and the leaflet will be read in a **waiting room**, often **without reading glasses**, so large, bold type is **easier to read**.
+P Links the choice to the audience, such as their age or eyesight
+P Explains the benefit: the text is easier to read
+E Trace the choice to the audience every time.
+X "It looks nice" scores nothing.
+
+@ Finding out who the audience is
+
+22 c misc
+Q Give one source of information about an audience.
+A **Client knowledge**, **analytics**, **surveys**, **interviews** and **focus groups**, **observation**, **competitor analysis**, or **published market research**.
+P client / analytics / surveys / survey / questionnaires / questionnaire / interviews / interview / focus groups / focus group / observation / observe / observing / user testing / competitor / competitors / market research / census / ofcom / reports
+E You are not supposed to guess.
+X Asking your family is not research.
+T c analytics
+T c a focus group
+T i guessing
+
+23 c compare
+Q What is the main drawback of surveys and questionnaires?
+A They are **shallow**: they do not reveal **reasons**.
+P shallow / no reasons / not reasons / don't show reasons / do not show reasons / don't give reasons / do not give reasons / surface / not detailed / no detail / lack detail / lacks detail / limited
+W expensive / slow / small sample
+E They are quick and cheap, with large samples.
+X Surveys are not slow or expensive.
+T c they are shallow and do not give reasons
+T c not much detail
+T i they are expensive
+
+24 c compare
+Q What is the main advantage of interviews and focus groups?
+A They **reveal reasons**: why people think something.
+P reasons / reason / detail / detailed / in depth / depth / follow up / feelings / motivations / explanations / explain
+W quick / cheap / large sample
+E They are slow and small, but reveal reasons.
+X They are not quick or cheap.
+T c they reveal the reasons behind opinions
+T c in depth detail
+T i they are cheap
+
+25 c explain
+Q Why are observation and analytics trusted over what people say about themselves?
+A What people **do** differs from what they **say**, because **memory** is unreliable.
+P memory / misremember / misremembers / inaccurate / not accurate / wrong / what they do / actually do / actual behaviour / real behaviour / differs / different / underestimate / underestimates / measured / unreliable / memories / forgetful / can't remember / cannot remember / don't remember / do not remember / forget / forgets / remember wrongly
+E People report much less time on social media than is measured.
+X People are not usually lying on purpose.
+T c what people do differs from what they say, because memory is unreliable
+T c people underestimate things
+T i people always lie
+
+26 c explain
+Q Why is asking your family not good audience research?
+A They are probably **not the actual audience**, and a few people is **not a sample**.
+P not the audience / not the target audience / not in the audience / not the actual audience / outside the audience / biased / bias / too few / too small / small sample / not representative / unrepresentative / not a sample / know you / they know you
+E Five people from the audience are worth more than fifty from outside it.
+X Asking more relatives does not fix it.
+T c they are not the actual audience
+T c they are biased because they know you
+T i families are busy
+
+27 c misc
+Q Beyond saying that you asked people, what does the exam credit?
+A Saying **who** you asked.
+P who you asked / who they were / who was asked / which people / members of the audience / from the audience / from the target audience
+E Five people from the audience is better than fifty outside it.
+X The number of people asked is not enough.
+T c who you asked
+T c that they were from the target audience
+T i how many you asked
+
+28 c def
+Q What is a focus group?
+A A **guided discussion** with a **small group** from the audience.
+P discussion / discuss / discussing / small group / guided / talk / conversation
+E It is used to find out why people think something.
+X A focus group is not an online survey.
+T c a guided discussion with a small group from the audience
+T c a small group talking about the product
+T i an online survey
+
+29 c def
+Q What are analytics?
+A **Measured data** about how **real users** behave.
+P measured / data / real users / behaviour / behavior / visits / visitors / device / devices / clicks / how long / statistics / stats / tracking / tracked
+E Analytics show who visits, on what device and for how long.
+X Analytics are not opinions.
+T c measured data about how real users behave
+T c data on who visits and for how long
+T i opinions

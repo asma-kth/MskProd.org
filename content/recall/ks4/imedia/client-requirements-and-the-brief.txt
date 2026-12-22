@@ -1,0 +1,315 @@
+@ What a client brief contains
+
+1 f def
+Q What is a client brief?
+A The **document** that says **what the client needs**: purpose, audience, message, content, deliverables and constraints.
+P document / what they need / what they want / needs / requirements / instructions / sets out / says what
+E Almost every longer exam question starts from a brief.
+X A brief is not the finished product.
+T c the document that says what the client needs
+T c a document setting out their requirements
+T i the finished product
+
+2 f misc need=3
+Q Name three things a client brief should contain.
+A The **purpose**, **target audience**, **message**, **content**, **deliverables** and **constraints**.
+P purpose
+P audience
+P message
+P content
+P deliverables / formats / sizes
+P constraints / deadline / budget / limits
+E A good brief answers six questions.
+X A brief should not leave the audience as "everyone".
+T c purpose, audience and message
+T c content, deliverables and constraints
+T p purpose and audience
+
+3 c def
+Q In a brief, what is the message?
+A The **single idea** the audience should **take away**.
+P single idea / one idea / main idea / idea / take away / takeaway / key point / main point / one thing
+E A product with a clear message is easier to remember.
+X The message is not the whole script.
+T c the single idea the audience should take away
+T c the main idea they should get
+T i the whole script
+
+4 c def
+Q In a brief, what are the deliverables?
+A Exactly what is **handed over**, in which **formats** and **sizes**.
+P handed over / hand over / given to the client / formats / format / sizes / files / final product / final products / what you give / receives / receive
+E A logo might be handed over as SVG, PNG and single colour versions.
+X A deliverable is not the same as a requirement.
+T c exactly what is handed over, in which formats and sizes
+T c the final files the client receives
+T i the budget
+
+5 c misc
+Q Give one constraint that a brief might set.
+A A **deadline**, a **budget**, a **house style**, a **platform**, **legal** limits, the **resources** available, or **technical** limits.
+P deadline / time / budget / money / cost / house style / platform / legal / law / resources / technical / file size / resolution
+E Constraints limit what can be made.
+X The purpose is not a constraint.
+T c a deadline
+T c the budget
+T i the purpose
+
+6 c explain
+Q A brief says the audience is "everyone". Why is that a problem?
+A It gives **no basis** for any **design decision**.
+P no basis / decisions / decision / choices / choose / can't design / cannot design / too broad / too vague / vague / not specific / no detail / can't target / cannot target / too general
+E A product aimed at a segment can make choices.
+X It does not make the product more popular.
+T c it gives no basis for any design decision
+T c it is too vague to make choices
+T i it makes it more popular
+
+@ Types of brief
+
+7 c term
+Q In which type of brief do the client and the agency discuss and agree it together?
+A A **negotiated** brief.
+P negotiated / negotiation / negotiate
+W commission / tender
+E Both sides understand what was agreed.
+X A tender is offered to several companies.
+T c negotiated
+T i tender
+
+8 c term
+Q A client approaches one specific company and asks it to do the work. What type of brief is this?
+A A **commission**.
+P commission / commissioned
+W tender / negotiated
+E The client chooses the company first.
+X In a tender, several companies bid.
+T c a commission
+T i a tender
+
+9 c term
+Q Which type of brief is agreed only in conversation?
+A An **informal** brief.
+P informal / verbal / spoken
+W formal / contractual / tender
+E It is quick, but easy to dispute later.
+X A formal brief is a written document.
+T c informal
+T i formal
+
+10 c explain
+Q Why can an informal brief lead to a dispute later?
+A There is **no written record** of what was agreed.
+P no record / no written record / not written / not written down / isn't written / is not written / wasn't written / was not written / nothing written / no proof / no evidence / not recorded / can't prove / cannot prove / no paper trail
+E The client can insist they asked for something they never mentioned.
+X Informal briefs are not illegal.
+T c there is no written record of what was agreed
+T c nothing was written down
+T i it is illegal
+
+11 c term
+Q Which type of brief is legally binding, setting out deliverables, payment and ownership?
+A A **contractual** brief.
+P contractual / contract
+W informal / cooperative
+E It protects both sides if something goes wrong.
+X An informal brief is not legally binding.
+T c contractual
+T i informal
+
+12 c term
+Q In which type of brief do two or more companies work on it together?
+A A **cooperative** brief.
+P cooperative / co operative / collaborative / collaboration / joint
+W tender / commission
+E The companies share the work.
+X In a tender, companies compete instead.
+T c cooperative
+T i tender
+
+13 c explain
+Q A brief was agreed over the phone. How can the designer reduce the risk of a dispute?
+A Send a short **email** summing up the call, and get the client to **confirm** it.
+P email / write it down / written / in writing / confirm / confirmed / confirmation / record / summary / sum up / sums up
+E It creates a written record, although it is rarely as complete as a formal brief.
+X Simply remembering the call is not a record.
+T c send an email summing it up and get the client to confirm it
+T c put it in writing
+T i remember it
+
+14 c misc
+Q After a phone call, an email records the deadline, the fee and the number of concepts. Give one detail it might still leave uncertain.
+A The **target audience**, the **colours and style**, the **file formats**, whether the logo must work in **one colour**, how many rounds of **changes**, and who owns the **copyright**.
+P audience / colours / colors / style / file formats / formats / one colour / single colour / changes / revisions / rounds / copyright / ownership / owns / who owns
+E A short email is rarely as complete as a formal brief.
+X The deadline is already recorded.
+T c who owns the copyright
+T c how many rounds of changes the fee covers
+T i the deadline
+
+15 c explain
+Q Why does the type of brief matter if the client and designer disagree?
+A The type decides **what happens** in a **dispute**, because it decides what was **recorded**.
+P what happens / dispute / disputes / argument / record / recorded / written / proof / evidence / who is right / legally / risk / protects / protection
+E Questions about brief types are really questions about risk.
+X The type of brief does not change the design.
+T c it decides what is recorded, so who is right in a dispute
+T c a written brief gives proof
+T i it changes the design
+
+@ Explicit and implicit requirements
+
+16 c def
+Q What is an explicit requirement?
+A Something the brief **states directly**.
+P stated / states / state / written / says / said / directly / clearly / in the brief / listed / mentioned
+W not stated / unstated / assumed / not written
+E "Deliver by 14 March" is explicit.
+X It is not something the client only expects.
+T c something the brief states directly
+T c it is written in the brief
+T i something the client assumes
+
+17 c def
+Q What is an implicit requirement?
+A Something the client **expects** without **stating** it.
+P not stated / unstated / not written / not said / not mentioned / without stating / without saying / expected / expects / expect / assumed / assumes / unsaid / implied / doesn't say / does not say / isn't stated / is not stated
+W stated directly
+E Correct spelling is an implicit requirement.
+X It is not written in the brief.
+T c something the client expects without stating it
+T c it is assumed but not written down
+T i something written in the brief
+
+18 c misc
+Q Give one example of an implicit requirement.
+A **Correct spelling**, a logo that **reads when small**, images the client has the **right to use**, accessible **contrast**, or files that **open** on the client's software.
+P spelling / spelt / typos / typo / small / pen / readable / right to use / rights / permission / copyright / contrast / accessible / accessibility / open / opens / software / phone / mobile
+W deadline / 14 march
+E Nobody writes these down, but every client expects them.
+X A deadline written in the brief is explicit.
+T c correct spelling
+T c it works on a phone
+T i the deadline
+
+19 c explain
+Q Why do implicit requirements get missed?
+A Nobody writes down what they **assume**.
+P assume / assumes / assumed / assumption / obvious / taken for granted / not written / nobody writes / no one writes / don't write / do not write / not mentioned / not stated / expect / expected
+E A client asking for a website does not say it should work on a phone.
+X The client is not hiding them on purpose.
+T c nobody writes down what they assume
+T c they think it is obvious
+T i the client hides them
+
+20 c scen
+Q A website brief never mentions phones. Why must the site still work on one?
+A It is an **implicit** requirement: **most visitors** will use a phone.
+P implicit / expected / expects / assumed / obvious / most visitors / most people / two thirds / majority / most users / visitors / users
+E If it does not work there, the job has failed.
+X The brief does not need to list everything.
+T c it is an implicit requirement, because most visitors use phones
+T c most visitors will use one
+T i it does not have to
+
+21 c explain
+Q A product meets every explicit requirement but misspells the client's name. Why does it still fail?
+A An **implicit** requirement, correct **spelling**, was not met, and the **client** will only see the mistake.
+P implicit / spelling / correct spelling / spelt correctly / client will see / client sees / client notices / they notice / only see / unprofessional / expected / expects
+E Being technically right is not the same as being right.
+X Meeting the explicit list is not enough.
+T c an implicit requirement was not met, and the client will see the mistake
+T c correct spelling was expected
+T i it does not fail
+
+@ Constraints and limitations
+
+22 c scen
+Q A brief says the video must be 9:16 for one feed. What kind of constraint is that?
+A A **platform** constraint.
+P platform / technical
+W legal / budget
+E Another platform may need 16:9 or a square crop.
+X It is not a legal constraint.
+T c platform
+T c technical
+T i legal
+
+23 c scen
+Q Give one change a small budget might force on a project.
+A Using **stock images** instead of a shoot, or **one voice actor** instead of three.
+P stock / no shoot / instead of a shoot / fewer actors / one voice actor / one actor / cheaper / simpler / free / fewer / less
+E Every constraint forces a decision.
+X Saying "the budget was limited" earns little on its own.
+T c stock images instead of a photo shoot
+T c one voice actor instead of three
+T i nothing changes
+
+24 c scen
+Q Give one change a tight deadline might force on a project.
+A **Fewer concepts**, **simpler production**, or an **earlier sign off**.
+P fewer concepts / fewer ideas / fewer / simpler / simple / earlier sign off / sign off / less / cut / cuts
+E Time is the most common constraint.
+X A deadline does not raise the budget.
+T c fewer concepts
+T c simpler production
+T i more concepts
+
+25 c def
+Q What is a house style?
+A A client's existing rules for **fonts**, **colours** and **logo** use.
+P fonts / font / colours / colors / logo / rules / existing / brand / branding / guidelines
+E It must be obeyed in everything made for the client.
+X A house style is not a type of brief.
+T c the client's rules for fonts, colours and logo
+T c the existing brand rules
+T i a type of brief
+
+26 c explain
+Q Why do projects have sign off points?
+A Once a stage is approved, **changes cost money**, so each stage is **agreed** before the next begins.
+P changes cost / cost money / costs money / cost more / charge / charged / pay / approve / approval / approved / agreed / agree / record / recorded / can't change / cannot change / locks
+E Sign off is the client formally approving a stage.
+X Sign off is not the end of the project.
+T c so each stage is approved, and later changes cost money
+T c the client agrees each stage before moving on
+T i to finish the project
+
+27 c term
+Q What term describes requirements growing after the brief was agreed?
+A **Scope creep**.
+P scope creep
+W sign off
+E More and more is asked for without more time or money.
+X It is not the same as missing a deadline.
+T c scope creep
+T i sign off
+
+28 c explain
+Q How can a designer defend against scope creep?
+A Use a **written brief** and **recorded sign off**.
+P written brief / written / in writing / sign off / signed off / record / recorded / contract / charge extra / extra cost / pay more
+E Extra requests can then be priced as extra work.
+X Agreeing to every new request is not a defence.
+T c a written brief and recorded sign off
+T c charge extra for anything new
+T i agree to everything
+
+29 c explain
+Q Why is it better to negotiate an impossible brief before work begins?
+A **Nothing is wasted**, and the plan can be changed while it is **easy and cheap**.
+P nothing wasted / nothing is wasted / no wasted / not wasted / waste / cheaper / cheap / easier to change / easy to change / plan / avoid problems / avoids problems / prevents / expectations / disappointment / no surprises
+E Negotiation is normal when a brief asks for the impossible.
+X Waiting until the first draft wastes work.
+T c nothing is wasted and the plan can still change
+T c it avoids problems later
+T i you can do it at the end
+
+30 c exam self exam=3
+Q A charity's budget will not cover a photo shoot. Explain how this constraint could affect its poster campaign.
+A The budget would not cover a **shoot**, so the campaign is built around **bold typography** and one **stock image** used under licence, which also means the design **works at any size** without recropping.
+P Names the constraint: the budget will not cover a shoot
+P States a decision that follows, such as stock images or typography
+P Explains an effect of that decision on the product
+E Name the constraint, then the decision that followed from it.
+X "The budget was limited" on its own earns little.

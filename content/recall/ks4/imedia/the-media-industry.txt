@@ -1,0 +1,314 @@
+@ The sectors
+
+1 f def
+Q What is a sector of the media industry?
+A A **group of companies** that make the **same broad kind of product**.
+P group of companies / companies / businesses / part of / area of / same kind / same type / same broad / similar products / similar product
+E Publishing and music are sectors.
+X A sector is not a product: a trailer is a product.
+T c a group of companies making the same kind of product
+T c a part of the industry
+T i a trailer
+
+2 f misc need=2
+Q Name two sectors of the media industry.
+A **Television and film**, **publishing**, **advertising and marketing**, **music**, **video games**, **web and app development**, **photography**, and **animation and visual effects**.
+P television / tv / film / films
+P publishing
+P advertising / marketing
+P music
+P video games / games / gaming
+P web / app development / apps
+P photography
+P animation / visual effects / vfx
+E Television and film counts as one sector.
+X A company name, such as a streaming service, is not a sector.
+T c publishing and music
+T c video games and photography
+T p television and film
+T i a trailer and a poster
+
+3 c scen
+Q Which sector makes books, magazines and newspapers?
+A **Publishing**.
+P publishing / publisher / publishers
+W advertising
+E Digital editions belong to publishing too.
+X Printing them is not the same as the sector.
+T c publishing
+T i advertising
+
+4 c scen
+Q Which sector makes campaigns, social media content and branding?
+A **Advertising and marketing**.
+P advertising / marketing / advertisement / advertisements
+W publishing
+E Banner adverts belong here too.
+X Branding is not its own sector.
+T c advertising and marketing
+T c marketing
+T i publishing
+
+5 c scen
+Q Which sector makes recordings, streaming releases and album covers?
+A **Music**.
+P music / record label / record labels
+W photography / publishing
+E Music videos belong to this sector too.
+X Album artwork is made for the music sector, even if a designer draws it.
+T c music
+T i photography
+
+6 c scen
+Q Which sector makes mobile apps and websites?
+A **Web and app development**.
+P web / development / developers
+W publishing / advertising
+E Web applications belong here too.
+X A website is a product; the sector is web and app development.
+T c web and app development
+T c app development
+T i publishing
+
+7 c scen
+Q Which sector makes motion graphics and the effects added to films?
+A **Animation and visual effects**.
+P animation / visual effects / vfx / cgi
+W television / tv
+E It also makes 2D and 3D animation.
+X The film itself belongs to television and film.
+T c animation and visual effects
+T c VFX
+T i television
+
+8 c scen
+Q Which sector takes commercial, editorial, product and event pictures?
+A **Photography**.
+P photography / photographer / photographers / photographs / photos
+W publishing
+E Product shots for a shop are commercial photography.
+X The pictures may appear in publishing, but taking them is photography.
+T c photography
+T i publishing
+
+9 c explain
+Q A question asks for a sector, and the answer given is "a trailer". Why does it score nothing?
+A A trailer is a **product**, not a sector.
+P product / products / thing it makes / what it makes / something made / item / made by / makes / made
+E The sector would be television and film.
+X Writing more about the trailer will not earn the mark.
+T c a trailer is a product, not a sector
+T c it is something the industry makes
+T i it is too short
+
+10 c scen
+Q A studio makes a mobile game, its launch trailer and the online shop that sells it. Name the three sectors it works in.
+A **Video games**, **television and film**, and **web and app development**.
+P video games / video game
+P television / tv / film / films
+P web development / web / app development / development
+E One company often works across several sectors.
+X A company does not belong to one sector just because of its name.
+T c video games, television and film, and web development
+T p video games and film
+T i game, trailer and shop
+
+11 c explain
+Q How should you work out which sectors a company works in?
+A Read what it **actually produces**, not what its name suggests.
+P produces / produce / makes / makes / what it makes / what it actually / products / output / creates / what it does
+E A games studio may also make trailers and websites.
+X A company name does not decide its sector.
+T c look at what it actually produces
+T c by what it makes, not its name
+T i by its name
+
+@ Types of product
+
+12 c misc
+Q Which type of product is a radio programme?
+A **Audio**.
+P audio
+W audio visual / print
+E Podcasts, music and sound effects are audio products too.
+X It has no moving image, so it is not audio visual.
+T c audio
+T i audio visual
+
+13 c misc
+Q Which type of product is a leaflet or a piece of packaging?
+A **Print based**.
+P print / printed
+W digital / audio
+E Posters, books and newspapers are print based too.
+X A leaflet is not digital, even if it was designed on a computer.
+T c print based
+T c print
+T i digital
+
+14 c misc
+Q Which type of product is an online training course that the user clicks through?
+A **Digital and interactive**.
+P digital / interactive
+W print / audio visual
+E Websites, apps and games are digital and interactive too.
+X The user takes part, so it is not just audio visual.
+T c digital and interactive
+T c interactive
+T i print based
+
+15 c def
+Q What is an audio visual product?
+A One that combines **moving image** and **sound**, such as film, television or animation.
+P moving image / moving images / moving pictures / images and sound / pictures and sound / sound and image / sound and pictures / video / film / films / television / tv / animation
+E A trailer is audio visual.
+X A podcast has no images, so it is audio.
+T c moving images and sound
+T c something like film or TV
+T i a magazine
+
+16 c def
+Q What is a multimedia product?
+A One that **combines several** media types, such as text, image, audio and video.
+P several / combines / combining / combination / combined / more than one / multiple / many / mix / mixture / different types / together
+E A museum kiosk is multimedia.
+X A single photograph is not multimedia.
+T c it combines several media types
+T c text, images, audio and video together
+T i a single photograph
+
+17 c misc
+Q A website carrying video belongs to which two product types?
+A **Digital and interactive**, and **audio visual**.
+P digital / interactive
+P audio visual / audiovisual
+E A product can belong to more than one type.
+X It is not print based just because it has text.
+T c interactive and audio visual
+T p digital and interactive
+T i print based and audio
+
+@ Purpose
+
+18 f misc need=2
+Q Name two purposes of media products.
+A To **entertain**, **inform**, **educate**, **advertise or promote**, **persuade or influence**, or **provide a service**.
+P entertain / entertainment / entertaining
+P inform / information / informing
+P educate / education / educational / teach
+P advertise / advertising / promote / promotion
+P persuade / persuasion / influence
+P service / services
+E Most products have more than one purpose.
+X A description of the product is not a purpose.
+T c entertain and inform
+T c to educate and to persuade
+T p entertain
+T i to be colourful
+
+19 c scen
+Q What is the main purpose of a news bulletin?
+A To **inform**.
+P inform / informs / informing / information / tell people / tells people
+W entertain / advertise
+E A documentary also informs.
+X A news bulletin is not mainly made to sell.
+T c to inform
+T c to give people information
+T i to entertain
+
+20 c scen
+Q What is the main purpose of a revision website?
+A To **educate**.
+P educate / educates / education / educational / teach / teaches / teaching
+W entertain / advertise
+E Training videos and online courses educate too.
+X It is not mainly made to entertain.
+T c to educate
+T c to teach
+T i to entertain
+
+21 c scen
+Q What is the main purpose of a charity appeal?
+A To **persuade**.
+P persuade / persuades / persuading / persuasion / influence / convince / donate / donations / give money
+W entertain
+E It persuades people to give.
+X It may inform, but its main job is persuading.
+T c to persuade
+T c to get people to donate
+T i to entertain
+
+22 c scen
+Q What is the main purpose of an online banking app?
+A To **provide a service**.
+P service / services
+W entertain / advertise
+E A booking app also provides a service.
+X It is not mainly made to inform.
+T c to provide a service
+T c a service
+T i to entertain
+
+23 c scen
+Q What is the main purpose of a sponsored social media post for trainers?
+A To **advertise** or **promote**.
+P advertise / advertising / advert / promote / promotion / promoting / sell / selling / marketing
+W educate
+E A poster or a trailer has the same purpose.
+X A sponsored post is not mainly made to educate.
+T c to advertise
+T c to promote the trainers
+T i to educate
+
+24 c scen
+Q What is the main purpose of a comedy podcast?
+A To **entertain**.
+P entertain / entertains / entertainment / entertaining / amuse / fun / make people laugh / laugh
+W inform / educate
+E A drama series or a game also entertains.
+X It is not mainly made to inform.
+T c to entertain
+T c to make people laugh
+T i to inform
+
+25 c explain
+Q A question worth 3 marks asks about the purpose of a charity television advert. Why is "to advertise" not enough?
+A Most products have **more than one** purpose: it also **informs** and **persuades**.
+P more than one / several / multiple / other / also / as well / inform / informs / informing / persuade / persuades / persuading / entertain / entertains
+E It entertains enough to stop you skipping it, informs you about the problem, and persuades you to donate.
+X One word does not earn three marks.
+T c it has more than one purpose, like informing and persuading
+T c it also persuades people to donate
+T i adverts are boring
+
+26 c explain
+Q How do you turn a 1 mark purpose answer into a 3 mark answer?
+A **Name** the purpose, say **which part** of the product achieves it, and say its **effect on the audience**.
+P name / names / naming / state / states / identify / identifies / give the purpose
+P which part / part of the product / feature / features / example / evidence / technique / shot
+P effect / effects / audience / viewer / viewers / impact / reaction / feel / feels
+E For example: to persuade, because the closing shot makes viewers feel responsible, so they give.
+X Writing more words does not earn marks on its own.
+T c name the purpose, say which part achieves it, and its effect on the audience
+T p name the purpose and the effect on the audience
+T i write more words
+
+27 c exam self exam=3
+Q A charity television advert ends on a shot of a child looking at the camera, with the donation number on screen. Explain the purpose of the advert.
+A To **persuade**. The **closing shot** of the child looking at the camera, with the number on screen, makes viewers **feel personally responsible**, so they are more likely to **donate**.
+P Names the purpose: to persuade
+P Says which part of the advert achieves it, such as the closing shot
+P Says the effect on the audience, such as feeling responsible so they donate
+E Purpose, then evidence, then effect.
+X "To advertise" on its own earns one mark at most.
+
+28 f def
+Q What does the purpose of a media product mean?
+A **What it is made to do**.
+P made to do / what it does / what it is for / reason / aim / why it exists / why it was made / job / goal
+E For example, to entertain or to inform.
+X The purpose is not a description of what the product looks like.
+T c what it is made to do
+T c the reason it exists
+T i what it looks like
