@@ -1,0 +1,317 @@
+@ Inside the processor
+
+1 c misc
+Q During a fetch, into which register is the address in the PC copied first?
+A The **MAR**.
+P mar / memory address register
+W mdr / cir / acc
+E The memory is then read at the address held there.
+X The MDR receives what is stored at that address.
+T c MAR
+T i MDR
+
+2 c scen
+Q An instruction has just been fetched from address 14, and it is not a branch. What does the PC hold now?
+A **15**.
+P 15
+W 14 / 13 / 0
+E It is increased during the fetch, ready for the next instruction.
+X It does not hold the address of the instruction being carried out.
+T c 15
+T i 14
+
+3 c misc
+Q Which register holds the instruction while it is decoded and carried out?
+A The **CIR**.
+P cir / current instruction register / current instruction
+W pc / mar / acc / program counter
+E It is copied there from the MDR.
+X The PC holds only an address.
+T c CIR
+T i PC
+
+4 c scen
+Q After `ADD 40` is executed, where is the answer?
+A In the **accumulator**.
+P accumulator / acc
+W mailbox 40 / mar / program counter / memory
+E An `STA` instruction is needed to keep it in memory.
+X Mailbox 40 is not changed.
+T c the accumulator
+T i mailbox 40
+
+5 c compare need=2
+Q In the Little Man Computer instruction `325`, which part is the opcode and which is the operand?
+A The **opcode** is **3** and the **operand** is **25**.
+P pair: opcode ~ 3
+P pair: operand ~ 25
+W seq: opcode & 25 & operand & 3 / 32 and 5
+E 3 means store, and 25 is the address.
+X The operand is an address here, not the number to be stored.
+T c opcode 3, operand 25
+T i 32 and 5
+
+6 s explain
+Q The number 105 is in memory. What decides whether the processor treats it as an instruction or as data?
+A Whether the **program counter** points to it: if so, it is fetched as an **instruction**.
+P pc / program counter / if it is fetched / fetched as / where it is fetched / when it is fetched / fetch stage / pointed to / points to it
+W it has a label / the colour / the size of the number
+E In a von Neumann machine, both are just numbers in the same memory.
+X Numbers in memory carry no mark that says what they are.
+T c if the program counter points to it
+T i it has a label
+
+@ Little Man Computer programs
+
+7 c misc
+Q Which LMC instruction copies the accumulator into a mailbox?
+A `STA`
+P sta / store / 3xx
+W lda / out / add / inp
+E The accumulator keeps its value as well.
+X `LDA` goes the other way, from a mailbox to the accumulator.
+T c STA
+T i LDA
+
+8 c scen
+Q What does `BRZ end` do when the accumulator holds 4?
+A **Nothing**: the program carries on with the **next instruction**.
+P next instruction / next line / carries on / carry on / continues / continue / doesn't branch / does not branch / not branch / doesn't jump / does not jump / not jump / ignored / no branch / no jump / moves on / goes on
+W jumps to end / stops / goes to end
+E It branches only when the accumulator is zero.
+X `BRP` would branch here, because 4 is positive.
+T c it doesn't branch, it goes to the next instruction
+T i jumps to end
+
+9 c trace
+Q The inputs are 9 and 4. What does this program output?
+```text
+      INP
+      STA a
+      INP
+      STA b
+      LDA a
+      SUB b
+      OUT
+      HLT
+a     DAT
+b     DAT
+```
+A **5**.
+P 5
+W 13 / -5 / minus 5 / 4 or / 9 or
+E a is 9 and b is 4, and the program works out 9 take away 4.
+X `SUB b` takes b from the accumulator, not the other way round.
+T c 5
+T i -5
+
+10 c trace
+Q What does this program output?
+```text
+      LDA n
+loop  OUT
+      SUB one
+      BRP loop
+      HLT
+n     DAT 3
+one   DAT 1
+```
+A **3, 2, 1, 0**.
+P seq: 3 & 2 & 1 & 0 / 3210
+E `BRP` also branches when the accumulator is zero, so 0 is output.
+X It stops when the accumulator becomes minus 1.
+T c 3, 2, 1, 0
+T c 3 2 1 0
+T i 3, 2, 1
+
+11 s scen
+Q A loop ends with these two lines, and the program must leave the loop when the count reaches zero. What is the missing instruction?
+```text
+      ...      done
+      BRA loop
+```
+A `BRZ`
+P brz / branch if zero / branch on zero
+W brp / hlt / sta
+E `BRZ done` leaves when the accumulator is zero, and `BRA loop` repeats otherwise.
+X `BRP` would leave at once, while the count is still positive.
+T c BRZ
+T i BRP
+
+12 c misc
+Q What is `DAT` for?
+A It **sets aside a mailbox for data**, such as a variable.
+P sets aside / set aside / reserves / reserve / variable / variables / data / store a value / holds a value / stores a value / starting value / memory location / names a mailbox
+W displays data / deletes / stops the program
+E `total DAT 0` creates a mailbox called total that starts at 0.
+X It is not an instruction that the processor carries out.
+T c it reserves a memory location for a variable
+T i displays the total
+
+13 c misc
+Q The LMC has no multiply instruction. How can a program work out 4 times 6?
+A By **adding** 6 **four times**, in a loop.
+P add / adding / adds / added / addition
+W it is impossible / it cannot / by shifting the mailboxes
+E A counter goes down by 1 on each pass, and a branch repeats the loop.
+X Real processors have hardware multipliers, which is much faster.
+T c add 6 four times using a loop
+T i it is impossible
+
+14 s scen
+Q A program must do one thing if x is less than 5. It runs `LDA x` and then `SUB five`. What must be true of the accumulator if x is less than 5?
+A It is **negative**.
+P negative / below 0 / below zero / less than 0 / less than zero / under 0 / not positive / minus number / a minus
+W zero / positive / equal to 5
+E `BRP` then branches only when x is 5 or more.
+X There is no instruction that compares two numbers directly.
+T c it is negative
+T i zero
+
+15 s output
+Q What does this program display?
+```python
+memory = [507, 107, 308, 0, 0, 0, 0, 21, 0]
+pc, acc = 0, 0
+while memory[pc] != 0:
+    op, addr = divmod(memory[pc], 100)
+    pc += 1
+    if op == 5: acc = memory[addr]
+    if op == 1: acc += memory[addr]
+    if op == 3: memory[addr] = acc
+print(memory[8], pc)
+```
+A **42 3**.
+P seq: 42 & 3
+W 21 / 0 3
+E It loads 21, adds 21, and stores 42 in mailbox 8.
+X The PC stops at 3, the address of the 0 that halts it.
+T c 42 3
+T i 21 3
+
+@ The assembler
+
+16 c explain
+Q Why use a label such as `STA total` and not the number `311`?
+A The **address may change** when lines are added, and a label is **easier to read**.
+P address may change / addresses change / address changes / address will change / address moves / addresses move / address might change / easier to read / easy to read / readable / easier to understand / easy to understand / easier to remember / easy to remember / meaningful / added / adding lines / insert / inserted / assembler works out / works out the address / don't need to know the address / makes sense
+W it runs faster / labels use less memory
+E The assembler works out the addresses again each time.
+X The processor never sees the label.
+T c because the address could change if you add lines and it's easier to read
+T i it runs faster
+
+17 c misc
+Q What does an assembler record in its symbol table during the first pass?
+A Each **label** and its **address**.
+P label / labels / symbols and addresses
+W machine code / the outputs / registers
+E The second pass looks the addresses up.
+X The machine code is produced in the second pass.
+T c labels and their addresses
+T i machine code
+
+18 c compare
+Q Compare one line of a high level language with one line of assembly language. How many machine code instructions does each usually become?
+A A high level line becomes **several**, and an assembly line becomes just **one**.
+P pair: high / python ~ many / several / lots / more than one / multiple / a few / some ; pair: assembly / assembler ~ one / 1 / single
+W seq: assembly & many / they are the same / both become one
+E That is why assembly programs are much longer.
+X Assembly is not machine code: it still has to be translated.
+T c high level becomes many and assembly becomes one
+T i they are the same
+
+19 s explain
+Q Give one reason why device drivers are sometimes written in assembly language.
+A It gives **direct control of the hardware**, and it can be **fast** and **small**.
+P hardware / registers / fast / faster / speed / quick / quicker / efficient / small / smaller / less memory / direct control / precise control / specific processor
+W it works on every computer / easier to write / portable
+E The programmer chooses every instruction.
+X It is harder to write, and it runs on only one kind of processor.
+T c it can control the hardware directly
+T i it works on every computer
+
+@ Addressing modes
+
+20 c compare
+Q Mailbox 30 holds 8. What does each of these load: `LDA #30` and `LDA 30`?
+A `LDA #30` loads **30**, and `LDA 30` loads **8**.
+P seq: 30 & 8 / all: # & 30 & 8
+W both load 30 / both load 8 / seq: 8 & 30
+E The first is immediate and the second is direct.
+X The hash sign means "this is the number itself".
+T c the first loads 30 and the second loads 8
+T i both load 8
+
+21 s trace
+Q Mailbox 5 holds 9, and mailbox 9 holds 70. What does the indirect instruction `LDA (5)` load?
+A **70**.
+P 70
+W 9 / 5 / 14 / 70 or / or 70
+E Mailbox 5 gives the address 9, and mailbox 9 holds the data.
+X Direct addressing would load 9.
+T c 70
+T i 9
+
+22 s calc
+Q An array starts at mailbox 40, and the index register holds 3. Which mailbox does the indexed instruction `LDA 40,X` read?
+A **43**.
+P 43
+W 40 / 3 / 37 / 120
+E The index is added to the base address.
+X Changing the index steps through the array without changing the instruction.
+T c 43
+T i 40
+
+@ Pipelines and architecture
+
+23 c calc
+Q A processor has 3 stages, each taking one cycle. How many cycles do 6 instructions take without a pipeline, and with one?
+A **18** without, and **8** with.
+P all: 18 & 8
+W seq: 6 & 18 / 18 and 6 / seq: 8 & without
+E With a pipeline the first takes 3 cycles, and then one finishes in every cycle: 3 + 5.
+X Each single instruction still takes 3 cycles.
+T c 18 without and 8 with
+T i 18 and 6
+
+24 s explain
+Q Why does a branch slow a pipeline down?
+A The instructions already fetched may be the **wrong ones** and are **thrown away**.
+P wrong instruction / wrong instructions / wrong ones / wrong one / thrown away / throw away / thrown out / flush / flushed / flushes / flushing / discard / discarded / cleared / emptied / not needed / aren't needed / no longer needed / fetched for nothing / start again / wasted / refill
+W a branch takes up memory / the clock stops
+E The pipeline is flushed and has to fill again.
+X The branch itself is not a slow calculation.
+T c the pipeline has to be flushed because it fetched the wrong instructions
+T i the clock stops
+
+25 c compare
+Q What is separate in a Harvard architecture that is shared in a von Neumann one?
+A The **memory** for **instructions** and for **data**, each with its own bus.
+P memory / memories / instructions and data / data and instructions / instruction and data / program and data / buses / bus
+W the alu / the registers / the screen
+E An instruction and some data can then be fetched at the same time.
+X Most desktop computers follow the von Neumann design.
+T c the memory for instructions and data
+T i the ALU
+
+26 s exam self exam=4
+Q Write a Little Man Computer program that inputs numbers and adds them up until 0 is input. It then outputs the total.
+A One answer:
+```text
+loop  INP
+      BRZ done
+      ADD total
+      STA total
+      BRA loop
+done  LDA total
+      OUT
+      HLT
+total DAT 0
+```
+P The loop inputs a number and tests it with `BRZ`
+P The number is added to a total, which is stored
+P `BRA` returns to the input
+P The total is loaded and output after the loop, and it starts at 0
+E `BRZ` tests the accumulator, so it must come straight after the `INP`.
+X Forgetting to load the total before `OUT` would output the 0 that was typed.

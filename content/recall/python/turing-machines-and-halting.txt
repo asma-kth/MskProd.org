@@ -1,0 +1,294 @@
+@ The Turing machine
+
+1 c misc need=4
+Q Name the four parts of a Turing machine.
+A A **tape**, a **read/write head**, a **state** and a **table of rules**.
+P tape
+P head / read write / reads and writes
+P state / states
+P rules / rule / table / transition / transitions / instructions
+W stack / keyboard / screen
+E The tape never runs out, which gives the machine unlimited memory.
+X It has no stack: the tape does everything.
+T c tape, head, states and a table of rules
+T p a tape and a head
+T i keyboard, screen
+
+2 c misc need=3
+Q A Turing machine rule is chosen by the state and the symbol under the head. What three things does the rule then decide?
+A What to **write**, which way to **move**, and the **next state**.
+P write / writes / written / symbol to put / replace / prints
+P move / moves / direction / left or right / which way / left / right
+P next state / new state / state next / change state / changes state / which state / state to go / state to change / state it goes / state to enter / switch state
+W how long the tape is
+E The machine repeats these steps until it reaches a halting state.
+X It moves only one cell at a time.
+T c what to write, the direction to move and the next state
+T p what to write
+T i how long the tape is
+
+3 c output
+Q What does this program display?
+```python
+tape = list("0110_")
+head = 0
+while tape[head] != "_":
+    tape[head] = "1" if tape[head] == "0" else "0"
+    head += 1
+print("".join(tape))
+```
+A **1001_**
+P 1001
+W 0110 / 1111 / 0000
+E Each 0 becomes a 1 and each 1 becomes a 0, until the blank.
+X The blank is left alone.
+T c 1001_
+T i 0110
+
+4 s output
+Q What does this program display?
+```python
+rules = {("s", "a"): ("b", 1, "s"), ("s", "b"): ("a", 1, "t"), ("t", "a"): ("a", 1, "halt")}
+tape = list("aba")
+head, state = 0, "s"
+while state != "halt":
+    write, move, state = rules[(state, tape[head])]
+    tape[head] = write
+    head += move
+print("".join(tape))
+```
+A **baa**.
+P baa
+W aba / bab / bbb
+E a becomes b, b becomes a, and then the last a stays the same.
+X After reading b, the machine is in state t, which has a different rule for a.
+T c baa
+T i bab
+
+5 c compare
+Q Why can a Turing machine check for equal numbers of a's and b's when a finite state machine cannot?
+A It can **write on its tape**, which gives it **unlimited memory**.
+P tape / unlimited memory / infinite memory / endless memory / write / can write / more memory / can remember / store / cross off / crosses off / mark / marks
+W it is faster / it has more states
+E It crosses off one a and one b at a time until both run out.
+X Having more states would not be enough.
+T c because it can write on the tape to keep track
+T i it is faster
+
+6 s scen
+Q A Turing machine is adding 1 to a binary number and moves left from the right hand end. It reads a 1. What does it write, and what does it do next?
+A It writes **0** and **moves left**, carrying the 1.
+P all: 0 & left / all: 0 & carry / all: 0 & carries / all: 0 & carrying / all: 0 & keep going / all: 0 & next / all: 0 & moves / all: zero & left / all: zero & carry / all: zero & carries
+W all: writes 1 & stops / writes 2 / halts
+E 1 + 1 is 10 in binary, so the carry moves on.
+X It stops only when it finds a 0, or the blank, to turn into a 1.
+T c it writes 0 and moves left
+T i it halts
+
+@ Universal machines and computability
+
+7 c def
+Q What does a universal Turing machine do?
+A It reads the **description of another machine** and **behaves like it**.
+P any other / any machine / any turing machine / another machine / other machine / other machines / another turing machine / other turing machines / simulate / simulates / simulating / copies the behaviour / behaves like / act like / acts like / run any program / runs any program / any program
+W works in every country / it works without electricity / solves every problem
+E The other machine's rules are held on the tape, as data.
+X It still cannot solve every problem.
+T c it can simulate any other Turing machine
+T i solves every problem
+
+8 c misc
+Q A universal machine keeps a program in memory as if it were data. What is this idea called in modern computers?
+A The **stored program concept**.
+P stored program / stored-program / von neumann
+W virtual memory / caching / harvard
+E It is why the same computer can run a game and then a word processor.
+X Before it, changing the program could mean changing the wiring.
+T c the stored program concept
+T i virtual memory
+
+9 s misc
+Q What does the Church Turing thesis claim about anything that can be computed step by step?
+A A **Turing machine can compute it**.
+P turing machine / turing machines
+W it can be computed quickly / a finite state machine can
+E It is a thesis, not a theorem, because "step by step method" is an informal idea.
+X It says nothing about how long the work takes.
+T c it can be computed by a Turing machine
+T i it can be computed quickly
+
+10 s explain
+Q A language is Turing complete. Does that make it fast? Give the reason.
+A **No**: it says **what can be computed**, not **how quickly**.
+P what can be computed / what it can compute / what it can do / what it can work out / what is possible / not how fast / not how quickly / not about speed / nothing about speed / not speed / nothing to do with speed / doesn't mean fast / does not mean fast / not how long / anything can be computed / compute anything / can compute any / only means it can / could take / may take / might take / can take a long
+W yes / it uses less memory
+E Conway's Game of Life is Turing complete and hopelessly slow for real work.
+X Speed is a separate question.
+T c no, it is about what it can compute, not speed
+T i yes
+
+@ The halting problem
+
+11 c scen
+Q A tool runs a program for 60 seconds and it has not finished. Can the tool be sure that it never will?
+A **No**: it might stop at the **next step**, or much later.
+P might stop / may stop / could stop / might finish / may finish / could finish / might end / may end / could end / next step / next second / later / just after / still stop / still finish / still halt / might halt / may halt / could halt / needs longer / take longer / longer than / slow
+W yes / it has crashed
+E A timeout is only a guess.
+X Running a program can prove that it halts, but never that it does not.
+T c no because it might finish a second later
+T i yes
+
+12 c misc
+Q Who proved that the halting problem cannot be solved for all programs?
+A **Alan Turing**, in 1936.
+P turing
+W babbage / lovelace / von neumann / church alone / dijkstra
+E This was before any modern computer existed.
+X The Turing test came later, in 1950.
+T c Alan Turing
+T i Charles Babbage
+
+13 s explain
+Q In the proof, a program called paradox asks the checker about itself. What does paradox then do?
+A The **opposite** of what the checker predicts.
+P opposite / contradicts / contradict / reverse of / the other thing / other one / disagrees / disagree / all: halts & loops / all: loops & stops / all: stop & loop / all: halt & loop / all: stops & forever / all: stops & ever
+W it does what the checker / same as the checker / agrees / nothing at all / it crashes
+E If the checker says "halts", it loops for ever, and the other way round.
+X So whatever the checker says about paradox is wrong.
+T c the opposite of what the checker says
+T i it crashes
+
+14 s explain
+Q What does the paradox program prove about halting checkers?
+A **No checker** can be right about **every program**.
+P every program / all programs / always right / always correct / always be right / always be correct / always work / always works / can't exist / cannot exist / doesn't exist / does not exist / impossible / not possible / isn't possible / none can / no perfect / not perfect / no checker / can't be made / cannot be made / can't be written / cannot be written
+W checkers are slow / no program ever halts
+E For each checker there is a program that it gets wrong.
+X Many single programs can still be checked.
+T c a perfect halting checker cannot exist
+T i checkers are slow
+
+15 c scen
+Q Is it possible to be certain that `for i in range(5): print(i)` halts?
+A **Yes**: it plainly stops after **5 repeats**.
+P 5 / five / fixed number / range / count controlled / known number / clearly stops / obviously stops / will stop / always stops / it stops / it ends / finishes / it will end / certain because
+W 5 or / or 5 / undecidable / impossible / can't be certain
+E "Undecidable" means that no method works for all programs, not that every program is a mystery.
+X The halting problem does not say that nothing can ever be decided.
+T c yes because it only repeats 5 times
+T i no
+
+16 s misc
+Q Name one practical result of the halting problem.
+A For example, no tool can find **every infinite loop**, and no virus scanner can be **perfect**.
+P infinite loop / infinite loops / endless loop / endless loops / virus / viruses / malware / harmful / antivirus / anti virus / same thing / equivalent / find every bug / find all bugs / every bug / all bugs / every error / timeout / timeouts / time limit
+W computers will get slower / no program can stop
+E Real tools find the common cases and accept that some will be missed.
+X It is not a limit of today's hardware: a faster computer would not help.
+T c you can't make a tool that finds every infinite loop
+T i computers will get slower
+
+@ Tractable and intractable
+
+17 c compare
+Q What is the difference between an undecidable problem and an intractable one?
+A An **undecidable** problem has **no algorithm** at all; an **intractable** one has an algorithm that is **too slow**.
+P pair: undecidable ~ no algorithm / can't be solved / cannot be solved / no solution / impossible / never be solved / not solvable / unsolvable / no method / no program can / not possible ; pair: intractable ~ too slow / slow / too long / long time / years / exponential / time / solvable / can be solved / solved
+W seq: undecidable & slow & intractable & no algorithm / they are the same
+E Intractable problems can be solved when the input is small.
+X They are often mixed up, and that costs marks.
+T c undecidable can't be solved by any algorithm but intractable takes too long
+T i they are the same
+
+18 c scen
+Q Which of these times belong to tractable problems: n squared, 2 to the power of n, n cubed?
+A **n squared** and **n cubed**.
+P all: squared & cubed / all: n^2 & n^3 / all: first & third / all: first & last / polynomial / all: n squared & cubed
+W all three / only n squared / 2 to the power of n is tractable
+E Both are polynomials.
+X A power with n on top is exponential, and it grows far too fast.
+T c n squared and n cubed
+T i all three
+
+19 s calc
+Q An algorithm takes 2 to the power of n steps. How many times longer does n = 30 take than n = 20?
+A About **1000** times: 1024.
+P 1024 / 1000 / 2^10 / thousand
+W 10 / 1.5 / 20 / 2 times
+E Each extra item doubles the time, and there are 10 more items.
+X It is not 1.5 times longer.
+T c 1024
+T i 10
+
+20 s scen
+Q A new computer is twice as fast. By how many items does it raise the largest n that a 2 to the power of n algorithm can handle?
+A By **1**.
+P 1 / one more / just one / only one / all: one
+W double / twice as many / 2 or / 10 / 1 or / or 1
+E One more item doubles the work, which uses up all of the extra speed.
+X The size of the problem does not double.
+T c 1
+T i twice as many
+
+21 c misc
+Q You are given a finished sudoku. Which is quicker: checking it, or solving one from the start?
+A **Checking** it.
+P checking / check / verify / verifying
+W solving / both take the same / finding
+E Problems whose answers are quick to check are called NP.
+X Nobody knows whether every such problem also has a quick way to find the answer.
+T c checking it
+T i solving it
+
+22 s misc
+Q What does the question "does P equal NP?" ask?
+A Whether every problem that is **quick to check** is also **quick to solve**.
+P all: check & solve / all: checked & solved / all: checking & solving / all: check & solved / all: checked & solve / all: check & find / all: checking & finding / all: checked & found / all: verify & solve / all: verified & solved / all: check & solving / all: check & finding
+W whether p and np are letters / whether computers are fast
+E Most experts think that the answer is no, but nobody has proved it.
+X NP does not stand for "not polynomial".
+T c whether problems that can be checked quickly can also be solved quickly
+T i whether computers are fast
+
+23 c scen
+Q A courier needs a good route through 200 addresses in a few seconds. What kind of method should be used?
+A A **heuristic**: a good answer quickly, not always the best.
+P heuristic / heuristics / approximation / approximate / estimate / rule of thumb / good enough / nearest neighbour
+W brute force / try every route / linear search
+E Checking every route would take longer than the age of the universe.
+X A heuristic does not promise the shortest route.
+T c a heuristic
+T i brute force
+
+@ Abstraction
+
+24 c scen
+Q A weather app shows a cloud picture and a temperature, not the physics. What is this called, and what has been left out?
+A **Abstraction**: the **detail** of how the weather works has been left out.
+P abstraction / abstract / abstracted / representational
+W automation / decomposition / encryption
+E Only what the user needs is kept.
+X Decomposition splits a problem up; it does not hide detail.
+T c abstraction, the physics has been left out
+T i decomposition
+
+25 c scen
+Q You call `stack.push(5)` without knowing whether a list or linked nodes are inside. Which kind of abstraction is this?
+A **Data abstraction**, a form of **information hiding**.
+P data abstraction / information hiding / hiding / encapsulation / data
+W problem abstraction / representational / procedural
+E The inside can change without breaking your code.
+X Representational abstraction is a simplified picture of a real thing.
+T c data abstraction
+T i representational
+
+26 s exam self exam=4
+Q Explain what the halting problem is, and outline how it can be proved that no program solves it.
+A The halting problem is to decide, for any program and any input, whether the program will finish or run for ever. Suppose that a checker existed which was always right. We could write a program that asks the checker about itself and then does the opposite: it loops if the checker says that it halts, and stops if the checker says that it loops. The checker is wrong about this program, which contradicts the idea that it is always right. So no such checker can exist.
+P Defines the problem for any program and any input
+P Supposes that a perfect checker exists
+P Builds a program that does the opposite of the checker's answer
+P States the contradiction, and concludes that no checker can exist
+E "Suppose it exists, then find a contradiction" is the shape of the whole proof.
+X "It would take too long" is not the reason: no amount of time would help.
