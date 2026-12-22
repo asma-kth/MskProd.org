@@ -2866,7 +2866,7 @@ tk.Button(window, text="Submit").grid(row=2, column=0, columnspan=2, pady=10)
 
 **place** positions by exact pixel coordinates. Avoid it, because the layout breaks the moment the window is resized.
 
-!key Never mix pack and grid in the same container :: tkinter will freeze with no error message. Use one or the other per frame.
+!key Never mix pack and grid in the same container :: tkinter stops with a `TclError` (very old versions froze instead). Use one or the other per frame.
 
 ### Reading and writing widget values
 
@@ -3020,7 +3020,7 @@ This program validates every input, gives clear error messages, updates its summ
     mistakes=[
         "Creating a widget but never calling pack or grid, so it never appears.",
         "Writing command=on_click() with brackets, which calls the function immediately instead of on click.",
-        "Mixing pack and grid in the same container, which freezes the program with no error.",
+        "Mixing pack and grid in the same container, which stops the program with a TclError.",
         "Forgetting that Entry.get() returns a string, then comparing it with a number.",
         "Putting code after mainloop() and wondering why it never runs.",
     ],
@@ -3041,9 +3041,9 @@ This program validates every input, gives clear error messages, updates its summ
           ["grid", "pack", "place", "mainloop"], 0,
           "grid arranges widgets in rows and columns, which is exactly the shape of a form."),
         Q("What happens if you use both pack and grid in the same container?",
-          ["The program freezes with no error message", "The last one used wins",
-           "An exception is raised immediately", "Both work fine"], 0,
-          "This is a notoriously confusing bug because there is no error to tell you what went wrong."),
+          ["A TclError is raised", "The last one used wins",
+           "The second widget is placed on top of the first", "Both work fine"], 0,
+          "Only one layout manager can control a container. Give each its own frame to use both."),
         Q("What does `entry.get()` return?", ["A string", "An integer", "A float", "A widget"], 0,
           "Just like input(), it always returns text, so convert it before doing arithmetic."),
         Q("What is a StringVar used for?",

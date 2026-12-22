@@ -1,0 +1,307 @@
+@ Models and chance
+
+1 c compare
+Q What is the difference between a model and a simulation?
+A A **model** is a **simplified version** of something real; a **simulation runs it** over time.
+P pair: model ~ simplified / simple / simpler / representation / version / abstraction / describes / copy / picture ; pair: simulation ~ run / runs / running / over time / time / happens / see what
+W they are the same / seq: simulation & simplified & model & runs
+E A model of traffic becomes a simulation when the cars start to move.
+X A model does not copy every detail.
+T c a model is a simplified version of something and a simulation runs it to see what happens
+T i they are the same
+
+2 c scen
+Q An airline trains its pilots for an engine fire in a simulator. Give two reasons.
+A It is **safe**, and far **cheaper** than using a real plane; it can also be **repeated**.
+P safe / safer / safety / dangerous / danger / risk / risky / hurt / injured / die / cheap / cheaper / cost / costs / expensive / money / fuel / repeat / repeated / repeatable / practise / practice again / again and again / as many times
+W it is more realistic / it is more fun / real planes are banned
+E The same emergency can be practised many times.
+X A simulator is less realistic than a real plane, and that is its weakness.
+T c it's safe and it's cheaper
+T i it is more fun
+
+3 c explain
+Q Give one weakness of using a simulation to make a decision.
+A It is only **as good as its model**: a wrong **assumption** or poor **data** gives a wrong answer.
+P as good as / assumption / assumptions / assume / assumes / wrong data / poor data / bad data / inaccurate / not accurate / isn't accurate / not exact / left out / leaves out / missing / simplified / not real / isn't real / not realistic / might be wrong / may be wrong / can be wrong / could be wrong / different from real / false sense / computing power / not the same as / garbage in / unexpected
+W it is dangerous / it cannot be repeated / it is always right
+E Garbage in, garbage out.
+X Being unable to repeat it is not a weakness: it can be run as often as you like.
+T c it might be inaccurate because of wrong assumptions
+T i it cannot be repeated
+
+4 c output
+Q What does this program display?
+```python
+import random
+a = random.Random(8)
+b = random.Random(8)
+print([a.random() for _ in range(3)] == [b.random() for _ in range(3)])
+```
+A **True**.
+P true
+W false
+E The same seed gives the same sequence.
+X The numbers only look random: a formula makes them.
+T c True
+T i False
+
+5 c output
+Q What does this program display?
+```python
+state = 7
+for _ in range(3):
+    state = (5 * state + 3) % 16
+    print(state, end=" ")
+```
+A **6 1 8**.
+P seq: 6 & 1 & 8
+W seq: 38 & 193 / seq: 7 & 6 & 1
+E 38 % 16 is 6, 33 % 16 is 1, and 8 % 16 is 8.
+X The seed, 7, is not displayed.
+T c 6 1 8
+T i 7 6 1
+
+6 s explain
+Q The generator above can hold only the values from 0 to 15. What must happen in the end?
+A The sequence must **repeat**.
+P repeat / repeats / repeated / repeating / loop / loops / cycle / cycles / same numbers again / start again / starts again / comes round again
+W it stops / it becomes truly random / it reaches infinity
+E Once a value comes up again, everything after it is the same too.
+X Real generators have such long cycles that nobody notices.
+T c it will repeat itself
+T i it becomes truly random
+
+@ Monte Carlo methods
+
+7 c scen
+Q 10 000 darts are thrown at a square, and 7850 land inside a quarter circle. What estimate of pi does this give?
+A **3.14**: 4 times the fraction of darts that landed inside.
+P 3.14
+W 0.785 / 7850 / 3.142 / 1.57
+E The fraction inside is about pi divided by 4.
+X 0.785 is a quarter of pi, so the last step is still needed.
+T c 3.14
+T i 0.785
+
+8 c explain
+Q Why does a Monte Carlo method use thousands of trials?
+A The **more** trials there are, the **closer** the average is to the **true answer**.
+P closer / accurate / accuracy / more accurate / true answer / true value / correct answer / reliable / better estimate / better answer / evens out / even out / average out / averages out / chance evens / less error / smaller error / error is smaller / one trial / few trials
+W to use more memory / to make it slower / to be more random
+E A few trials can easily be lucky or unlucky.
+X Even many trials give only an estimate.
+T c because more trials make the estimate more accurate
+T i to be more random
+
+9 s calc
+Q A Monte Carlo estimate has an error of about 0.1 after 1000 trials. About how many trials are needed to bring it down to 0.01?
+A About **100 000**: a hundred times as many.
+P 100000 / 100 000 / hundred times / 100 times / one hundred thousand
+W 10 000 / 10000 / 2000 / ten times
+E The error shrinks with the square root of the number of trials.
+X Ten times as many trials would make the error only about three times smaller.
+T c about 100 000
+T i 10 000
+
+10 s scen
+Q Finish this line so that it counts the rolls where two dice add up to 7:
+```python
+hits = sum(1 for _ in range(10000) if roll() + roll() ...)
+```
+A `== 7`
+P == 7 / equals 7 / is equal to 7 / equal to 7
+W = 7 / > 7 / in 7
+E The probability is then `hits / 10000`, about 0.167.
+X A single `=` assigns, and does not compare.
+T c == 7
+T i > 7
+
+11 s explain
+Q You run a random simulation once and it gives 4.2. Why should you not report 4.2 as the answer?
+A It is **one random sample**: **run it many times** and report the average.
+P one sample / single sample / random sample / one run / single run / once / many times / more times / again / several times / average / mean / vary / varies / different each time / different result / different answer / by chance / luck / lucky
+W 4.2 is too small / the computer rounds it / it must be a whole number
+E The spread of the results matters too.
+X The number itself is not wrong: it is only one of many possible results.
+T c because it's only one run and could be different next time
+T i it must be a whole number
+
+@ Walks, growth and epidemics
+
+12 c scen
+Q A random walk of 100 steps ends about 8 steps from the start on average. About how far away does a walk of 400 steps end?
+A About **16** steps: twice as far.
+P 16 / twice / double
+W 32 / 4 times / 8 or / 400
+E The distance grows with the square root of the number of steps.
+X Steps to the left and right cancel, so four times the steps is not four times the distance.
+T c 16
+T i 32
+
+13 c output
+Q What does this program display?
+```python
+s, i, r = 990, 10, 0
+caught = 0.5 * s * i / 1000
+better = 0.1 * i
+s, i, r = s - caught, i + caught - better, r + better
+print(round(s + i + r), i > 10)
+```
+A **1000 True**.
+P seq: 1000 & true
+W seq: 990 & true / seq: 1000 & false
+E About 5 people catch it and 1 recovers, but nobody leaves the total.
+X People move between the three groups; they do not vanish.
+T c 1000 True
+T i 990 True
+
+14 c explain
+Q In an epidemic model, what does "flattening the curve" do to the peak?
+A It makes it **lower** and **later**.
+P lower / smaller / less high / reduce / reduces / reduced / later / delay / delays / delayed / fewer people ill at once / fewer at once / spread out / spreads out
+W higher / earlier / it removes everybody / sharper
+E Fewer people are then ill at the same time.
+X It does not end the epidemic at once.
+T c the peak is lower and happens later
+T i higher and earlier
+
+15 s misc
+Q The logistic map has no random numbers in it, but for some settings its results cannot be predicted in practice. What is this called?
+A **Chaos**.
+P chaos / chaotic
+W emergence / overflow / a race condition / random walk
+E A tiny difference at the start grows until the results have nothing in common.
+X It is not random: the same start always gives the same result.
+T c chaos
+T i a random walk
+
+16 s explain
+Q Name one assumption that a simple epidemic model makes, and say why it is not quite true.
+A For example, that **everyone mixes equally**; in real life people mostly meet their **family, school or work**.
+P mix / mixes / mixing / immune / immunity / same chance / equally / equal / everyone is the same / everybody is the same / age / ages / no vaccine / vaccination / vaccines / nobody dies / no deaths / population stays / no travel / travel / recover / recovered
+W that the disease is real / that computers are fast
+E Better models add ages, places and vaccines.
+X A model with a false assumption can still be useful, if you know its limits.
+T c it assumes everyone mixes equally but people mostly meet friends and family
+T i that computers are fast
+
+@ The Game of Life
+
+17 c scen
+Q In the Game of Life, a live cell has 4 live neighbours. What happens to it in the next generation?
+A It **dies**, from overcrowding.
+P dies / die / dead / death
+W survives / lives / is born / splits
+E Only 2 or 3 live neighbours keep a live cell alive.
+X More neighbours are not always better.
+T c it dies
+T i it survives
+
+18 c scen
+Q A dead cell has exactly 3 live neighbours. What happens to it?
+A It **comes to life**.
+P comes to life / born / becomes alive / alive / becomes live / turns on / live cell / comes alive / lives
+W stays dead / dies / nothing happens to
+E Any other number of neighbours leaves it dead.
+X 2 neighbours keep a live cell alive, but they do not bring a dead one to life.
+T c it is born
+T i it stays dead
+
+19 s output
+Q What does this program display?
+```python
+row = [0, 1, 1, 1, 0]
+counts = [sum(row[max(0, i - 1):i + 2]) - row[i] for i in range(5)]
+print(counts)
+```
+A `[1, 1, 2, 1, 1]`
+P seq: 1 & 1 & 2 & 1 & 1
+W seq: 1 & 2 & 3 & 2 & 1
+E It counts the live neighbours of each cell and leaves out the cell itself.
+X Counting the cell itself is a common bug in the Game of Life.
+T c [1, 1, 2, 1, 1]
+T i [1, 2, 3, 2, 1]
+
+20 s explain
+Q Why must every cell in the Game of Life be updated at the same moment, and not one after another?
+A Otherwise a cell would be judged by neighbours that have **already changed**.
+P change the count / changes the count / change the counts / already changed / already been changed / already updated / already been updated / new values / new state / new states / changed neighbours / affect / affects / wrong count / wrong counts / wrong neighbours / old values / old state / old states / previous generation / next generation / mix of / mixes old
+W it would be too fast / cells would be lost / the screen would flicker
+E Programs build the next generation as a new grid or a new set.
+X Speed is not the reason.
+T c because changed cells would affect the count for their neighbours
+T i the screen would flicker
+
+@ Queues and checking a model
+
+21 c explain
+Q A simulated queue jumps from one arrival to the next, and skips the seconds in between. What does this save?
+A **Time**: it does **no work** when **nothing happens**.
+P time / faster / quicker / no work / fewer steps / less work / less processing / nothing happens / nothing is happening / processing / speed / computing
+W memory cards / customers / money for the shop
+E Nothing changes between events, so there is nothing to work out.
+X No customers are left out.
+T c time, because nothing happens in between
+T i money for the shop
+
+22 c scen
+Q The program is right, but its average wait is 2 minutes, and the real shop's is 9. Is this a failure of verification or validation?
+A **Validation**: the model does not **match the real world**.
+P validation / validate
+W verification / verify / both of them
+E Verification asks whether the program does what the model says.
+X The code has no bug, so verification was passed.
+T c validation
+T i verification
+
+23 c scen
+Q How could you verify a queue simulation?
+A Test it on a case with a **known answer**, and compare.
+P known answer / known result / known solution / exact answer / already know / already known / work out by hand / worked out by hand / by hand / calculate / calculated / theory / simple case / expected result / expected answer / test cases / unit test / unit tests / compare
+W ask the customers / open the shop / change the code until it agrees
+E For a single till, queueing theory gives the exact average wait.
+X Comparing it with the real shop is validation.
+T c try it on a simple case where you know the answer
+T i ask the customers
+
+24 s scen
+Q Changing the service time from 3 to 3.2 minutes doubles the predicted wait. What does this tell you about the service time?
+A The result is very **sensitive** to it, so it must be **measured carefully**.
+P sensitive / sensitivity / big effect / large effect / big impact / large impact / matters a lot / measured carefully / measure it carefully / accurate / accurately / important / makes a big difference / carefully / fragile
+W it does not matter / the program has a bug / it is random
+E This is sensitivity analysis.
+X A large change in the output is not proof of a bug.
+T c the model is sensitive to it so it needs to be accurate
+T i it does not matter
+
+25 c output
+Q What does this program display?
+```python
+arrivals = [0, 1, 2]
+free = 0
+waits = []
+for t in arrivals:
+    start = max(t, free)
+    waits.append(start - t)
+    free = start + 3
+print(waits)
+```
+A `[0, 2, 4]`
+P seq: 0 & 2 & 4
+W seq: 0 & 3 & 6 / seq: 0 & 1 & 2
+E Each customer takes 3 minutes, and starts when the till becomes free: at 0, 3 and 6.
+X The wait is the start time minus the arrival time.
+T c [0, 2, 4]
+T i [0, 3, 6]
+
+26 s exam self exam=5
+Q A hospital wants to know how many beds its emergency ward needs. Describe a simulation that could help, the data it needs, and how the results should be checked.
+A Patients arrive at random at an average rate that is taken from past records, and each stays for a random time that is based on real stays. The simulation keeps a list of when each bed becomes free, and records how long patients wait. It is run many times with different seeds for each number of beds, and the average and the worst waits are compared. The program is verified with a simple case that can be worked out by hand, and the model is validated by comparing it with last year's real waiting times.
+P Patients arrive, and stay for times that are based on real data
+P The program tracks the beds and records the waits
+P It is run many times for each number of beds, and the results are averaged
+P It is verified against a known case
+P It is validated against real waiting times, or its limits are stated
+E Name the data that you would collect: it shows that you have thought about the real situation.
+X One run with one number of beds is not enough to decide anything.

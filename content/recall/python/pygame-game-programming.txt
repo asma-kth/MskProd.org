@@ -1,0 +1,303 @@
+@ The game loop
+
+1 c explain
+Q Why does a game need a loop, when a quiz in the console can run from top to bottom?
+A It must keep **checking for input**, **moving things** and **redrawing** all the time.
+P keep / keeps / again and again / over and over / all the time / constantly / continuously / every frame / many times / each second / repeat / repeats / repeatedly / redraw / redraws / redrawing / update / updates / updating / moving / always
+W loops are faster / python requires it / to save memory
+E Things move even when the player does nothing.
+X A game does not wait for one answer at a time.
+T c because it has to keep updating and redrawing the screen
+T i python requires it
+
+2 c scen
+Q In which stage of the game loop does each of these belong: moving the ball, checking for a key press, `screen.blit(...)`?
+A Moving is in **update**, the key press is in **handle events**, and `blit` is in **draw**.
+P seq: update & event & draw / seq: update & events & draw / seq: update & input & draw / seq: update & events & drawing / seq: second & first & third / seq: 2 & 1 & 3
+W seq: draw & update / seq: events & update & draw
+E Input comes first, then the rules, and then the picture.
+X Drawing should not change where anything is.
+T c update, events, draw
+T i draw, update, events
+
+3 c scen
+Q A moving ball leaves a long smear across the screen. Which call is missing, and when should it happen?
+A `screen.fill(...)`, **at the start of drawing**, in every frame.
+P fill / clear / cleared / clearing
+W flip / tick / init / quit
+E It covers the old frame before the new one is drawn.
+X `flip` shows the picture; it does not clear it.
+T c screen.fill() before drawing each frame
+T i pygame.display.flip()
+
+4 c scen
+Q Everything has been drawn, but the window stays black. Which call is missing?
+A `pygame.display.flip()`
+P flip / display.update / display update
+W fill / tick / blit / caption
+E Drawing happens on a hidden surface until it is shown.
+X `screen.fill` was not the problem: the frame was never shown.
+T c pygame.display.flip()
+T i screen.fill()
+
+5 c calc
+Q The screen is 800 wide and 600 high. What are the coordinates of the bottom right corner, roughly?
+A **(800, 600)**.
+P seq: 800 & 600 / seq: 799 & 599
+W seq: 600 & 800 / 0, 0 / 800, 0
+E x grows to the right, and y grows downwards, from (0, 0) at the top left.
+X y is not 0 at the bottom, as it is on a graph in maths.
+T c (800, 600)
+T i (800, 0)
+
+6 c output
+Q What does this program display?
+```python
+y, speed = 100, 4
+for frame in range(5):
+    y -= speed
+print(y)
+```
+A **80**, so the object has moved up the screen.
+P 80
+W 120 / 96 / 20
+E Taking away from y moves something up.
+X Adding to y would move it down.
+T c 80
+T i 120
+
+7 s explain
+Q A game has no `clock.tick(60)`. Why is it too fast on a new computer?
+A The loop runs **as fast as the computer can**, so things move **more often each second**.
+P many times per second / as many times / as fast as / more frames / more times / more loops / more often / faster loop / loop runs faster / loops faster / no limit / not limited / isn't limited / nothing limits / frame rate / frames per second / fps / faster processor / faster computer runs
+W the screen is larger / the images are smaller / python is newer
+E Each time round the loop moves everything one step.
+X The size of the screen has nothing to do with it.
+T c because the loop runs as many times per second as it can
+T i the screen is larger
+
+8 s calc
+Q A player moves 5 pixels in each frame, at 60 frames a second. How far does the player move in 2 seconds?
+A **600** pixels.
+P 600
+W 300 / 120 / 10 / 60
+E 5 times 60 is 300 pixels each second.
+X 300 is the distance for only one second.
+T c 600
+T i 300
+
+@ Drawing and input
+
+9 c scen
+Q In `pygame.draw.rect(screen, RED, (50, 80, 30, 10))`, what do 30 and 10 stand for?
+A The **width** and the **height**.
+P seq: width & height / seq: wide & high / seq: wide & tall
+W seq: height & width / x and y / position / the colour
+E 50 and 80 are the position of the top left corner.
+X They are not the opposite corner.
+T c width and height
+T i x and y
+
+10 c scen
+Q Write the values of `(red, green, blue)` for pure green.
+A `(0, 255, 0)`
+P seq: 0 & 255 & 0
+W seq: 255 & 0 & 0 / seq: 0 & 0 & 255 / 0, 100, 0
+E Each value goes from 0 to 255.
+X 100 is not the largest value.
+T c (0, 255, 0)
+T i (255, 0, 0)
+
+11 c scen
+Q Which method copies an image, or some rendered text, onto the screen?
+A `blit`
+P blit
+W fill / load / render / draw.rect / flip
+E `screen.blit(player_image, (x, y))` puts it at that position.
+X `load` reads the file, but does not show it.
+T c screen.blit()
+T i load
+
+12 c scen
+Q A player walks for as long as the arrow key is held down. Which is right: `KEYDOWN`, or `pygame.key.get_pressed()`?
+A `get_pressed()`: it is checked **in every frame**.
+P get_pressed / get pressed
+W keydown / key down / keyup
+E `KEYDOWN` happens only once for each press.
+X With `KEYDOWN`, the player would move one step and stop.
+T c get_pressed()
+T i KEYDOWN
+
+13 c explain
+Q A game fires bullets with `get_pressed()`. What does the player see when the space bar is held?
+A A **stream of bullets**: one in **every frame**.
+P stream / every frame / each frame / lots of bullets / many bullets / too many bullets / 60 / sixty / constant / constantly / continuous / continuously / rapid / non stop / nonstop / machine gun / keeps firing / keep firing / line of bullets / loads of bullets
+W just one bullet / only one bullet / no bullets / the game stops
+E `KEYDOWN` would fire once for each press.
+X Holding a key counts as pressed in every frame.
+T c loads of bullets, one every frame
+T i just one bullet
+
+14 c output
+Q What does this program display?
+```python
+WIDTH, size = 400, 50
+for x in (-20, 130, 380):
+    print(max(0, min(WIDTH - size, x)), end=" ")
+```
+A **0 130 350**.
+P seq: 0 & 130 & 350
+W seq: -20 & 130 & 380 / seq: 0 & 130 & 380 / seq: 0 & 130 & 400
+E This keeps the whole player on the screen, from 0 to 400 minus 50.
+X Using `WIDTH` alone would let the player hang over the edge.
+T c 0 130 350
+T i 0 130 380
+
+@ Rects, collisions and sprites
+
+15 c output
+Q What does this program display?
+```python
+def overlap(a, b):
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    return ax < bx + bw and bx < ax + aw and ay < by + bh and by < ay + ah
+player = (10, 10, 40, 40)
+print(overlap(player, (45, 45, 20, 20)), overlap(player, (60, 10, 20, 20)))
+```
+A **True False**.
+P seq: true & false
+W seq: false & true
+E The player reaches from 10 to 50, so it meets the first one but not the second.
+X `colliderect` does this test for you.
+T c True False
+T i False True
+
+16 c scen
+Q Which `Rect` method tells you whether the mouse pointer is over a button?
+A `collidepoint`
+P collidepoint / collide point
+W colliderect / collidelist / get_pressed / kill
+E The pointer is a single point, and not a rectangle.
+X `colliderect` needs two rectangles.
+T c collidepoint
+T i colliderect
+
+17 c scen
+Q `player = pygame.Rect(0, 0, 40, 40)`, and then `player.bottom = 600`. What is `player.top` now?
+A **560**.
+P 560
+W 0 / 600 / 640 / 40
+E The height is 40, and moving the bottom edge moves the whole rectangle.
+X The rectangle is not stretched.
+T c 560
+T i 0
+
+18 c explain
+Q What does a sprite `Group` save you from writing?
+A A **loop** that updates and draws **each object**.
+P loop / loops / each one / each sprite / every sprite / each object / every object / one by one / separately / individually / list / lists / one line / all at once / all of them
+W the image files / the import line / the title
+E `enemies.update()` and `enemies.draw(screen)` deal with them all.
+X The class for each sprite must still be written.
+T c a loop to update and draw every sprite
+T i the image files
+
+19 s scen
+Q Raindrops fall off the bottom of the screen but are never removed. What happens after ten minutes, and what is the fix?
+A The game **slows down**: call `kill()` when a drop leaves the screen.
+P slow / slows / slower / slows down / lag / laggy / lags / memory / frame rate drops / kill / too many
+W the drops come back / it speeds up / the screen is wet
+E The computer still moves and draws every drop that nobody can see.
+X Being off the screen does not delete an object.
+T c it gets slower, so use kill()
+T i it speeds up
+
+20 s scen
+Q In a sprite class, which two attributes does `Group.draw` need?
+A `self.image` and `self.rect`.
+P all: image & rect
+W seq: x & y / image and score / colour and size
+E `image` says what to draw, and `rect` says where.
+X A sprite without a `rect` causes an error when the group is drawn.
+T c image and rect
+T i x and y
+
+21 s output
+Q What does this program display?
+```python
+class Coin:
+    def update(self):
+        return "spins"
+class Ghost:
+    def update(self):
+        return "drifts"
+print([thing.update() for thing in (Coin(), Ghost(), Coin())])
+```
+A `['spins', 'drifts', 'spins']`
+P seq: spins & drifts & spins
+W seq: spins & spins & drifts / error
+E Each object runs its own `update`, which is polymorphism.
+X The loop does not need to know which class each one belongs to.
+T c ['spins', 'drifts', 'spins']
+T i an error
+
+@ Making a complete game
+
+22 c output
+Q What does this program display?
+```python
+gravity, speed, y = 2, 0, 0
+for frame in range(4):
+    speed += gravity
+    y += speed
+print(speed, y)
+```
+A **8 20**.
+P seq: 8 & 20
+W seq: 2 & 8 / seq: 8 & 8 / seq: 8 & 32
+E The speeds are 2, 4, 6 and 8, and they add up to 20.
+X Gravity changes the speed, and the speed changes the position.
+T c 8 20
+T i 8 8
+
+23 c scen
+Q A ball hits the left wall. Its horizontal speed is `dx`. Which line makes it bounce?
+A `dx = -dx`
+P dx = -dx / dx *= -1 / dx = dx * -1 / dx * -1 / -dx / abs(dx) / reverse dx / negative
+W dx = 0 / dx += 1 / dy = -dy
+E Changing the sign reverses the direction and keeps the speed.
+X `dx = 0` would stop it at the wall.
+T c dx = -dx
+T i dx = 0
+
+24 s scen
+Q An enemy touches the player, and three lives are lost in a tenth of a second. Why, and how can it be fixed?
+A The **collision is true in every frame**; make the player **safe for a short time**, or move or remove the enemy.
+P every frame / each frame / many frames / several frames / keeps colliding / still touching / still colliding / more than once / many times / again and again / invincible / invincibility / cooldown / cool down / timer / delay / short time / remove the enemy / kill / move the player / reset the player
+W the enemy is too large / lives is a string / the screen is not cleared
+E At 60 frames a second, a touch of a tenth of a second is counted 6 times.
+X The test for the collision is correct: it is only acted on too often.
+T c the collision happens in every frame, so add a cooldown
+T i the enemy is too large
+
+25 c scen
+Q What must a pygame loop do when it receives the `pygame.QUIT` event?
+A **End the loop**, so that the program can close.
+P end the loop / ends the loop / stop the loop / stops the loop / leave the loop / exit the loop / break / running = false / false / close / closes / quit / stop running / stops running / exit / end the game / end the program
+W restart / ignore it / clear the screen / pause for ever
+E Usually `running = False` is set, and `pygame.quit()` follows the loop.
+X If it is ignored, the window will not close.
+T c set running to False to end the loop
+T i ignore it
+
+26 s exam self exam=5
+Q Describe how you would build a pygame game in which a player catches falling fruit. Include the classes, the update of each object, the collision, the score, and what happens to fruit that is missed.
+A A `Player` class moves left and right with `get_pressed`, and is kept on the screen. A `Fruit` class starts at a random x at the top, and its `update` adds a speed to y. All of the sprites are in a group, and the fruit is in a second group. In each frame, a collision test between the player and the fruit group removes any fruit that was caught and adds 1 to the score. A fruit that passes the bottom takes away a life and is removed with `kill()`. The loop handles events, updates, clears the screen, draws and flips, at 60 frames a second.
+P A player class with movement that is limited to the screen
+P A fruit class that starts at a random position and falls
+P A collision test that removes the fruit and changes the score
+P Fruit that is missed is removed, with a result such as losing a life
+P The order of the loop is right, with the frame rate limited
+E Say which class each rule belongs to.
+X Leaving missed fruit in the group slows the game down in the end.

@@ -1,0 +1,283 @@
+@ Windows and widgets
+
+1 c misc
+Q What is the general name for one part of an interface, such as a label, a button or a text box?
+A A **widget**.
+P widget / widgets
+W window / event / frame / pixel
+E Each one belongs to a window or to a frame inside it.
+X The window holds the widgets.
+T c a widget
+T i a window
+
+2 c scen
+Q A program makes a window and a label, packs the label, and then ends at once with nothing on the screen. Which line has been left out?
+A `window.mainloop()`
+P mainloop / main loop
+W title / geometry / pack / print
+E It keeps the window open and waits for the user.
+X `pack` was used, so the label itself is not the problem.
+T c window.mainloop()
+T i window.title()
+
+3 c scen
+Q What does `window.geometry("500x200")` set?
+A The window's size: **500 pixels wide** and **200 high**.
+P seq: 500 & wide & 200 & high / seq: 500 & width & 200 & height / seq: width & 500 & height & 200 / all: wide & high / all: width & height / size
+W the font / the number of widgets / position on the screen
+E The letter x stands between the two numbers.
+X The width comes first, and the height comes second.
+T c it is 500 wide and 200 high
+T i the font
+
+4 c scen
+Q Which widget suits each: one line for a name, and a long comment over several lines?
+A `Entry` for the name, and `Text` for the comment.
+P seq: entry & text
+W seq: text & entry / label / button
+E `Entry` has a single line only.
+X `Label` shows text, but the user cannot type in it.
+T c Entry and Text
+T i Text and Entry
+
+5 c scen
+Q Which widget lets the user tick "I agree"?
+A `Checkbutton`
+P checkbutton / check button / checkbox / check box / tick box / tickbox
+W button only / radiobutton / entry / label
+E Its value is kept in a variable, which can be read later.
+X A `Button` does something when it is clicked, but does not stay ticked.
+T c Checkbutton
+T i Entry
+
+6 s scen
+Q The user must choose exactly one size: small, medium or large. Which widget is made for this?
+A A group of `Radiobutton` widgets.
+P radio / radiobutton / radiobuttons / radio buttons / option menu / optionmenu / dropdown / drop down / combobox
+W check / checkbutton / entry / label
+E They all share one variable, so choosing one clears the others.
+X Any number of check buttons can be ticked at once.
+T c radio buttons
+T i check buttons
+
+@ Layout
+
+7 c scen
+Q In `grid(row=2, column=0)`, where does the widget go?
+A In the **third row**, in the **first column**.
+P all: third & first / all: 3rd & 1st / all: third & left / all: 3rd & left / all: row 3 & column 1
+W second row / 2nd row / second column
+E Rows and columns are counted from 0.
+X Row 2 is not the second row.
+T c third row, first column
+T i second row
+
+8 c scen
+Q A form has four labels, with a text box beside each. Which layout manager do you use, and why?
+A `grid`: it lines things up in **rows and columns**.
+P grid
+W pack / place
+E Each label goes in column 0, and its text box goes in column 1.
+X `pack` puts widgets one after another, so they would not line up.
+T c grid because it has rows and columns
+T i pack
+
+9 c explain
+Q Why is `place(x=120, y=45)` a poor choice for most windows?
+A The layout **breaks when the window is resized**.
+P resize / resized / resizes / resizing / changes size / change size / size changes / bigger window / window is bigger / different size / different sizes / different screen / different screens / other screens / overlap / overlaps / fixed position / fixed / exact / doesn't adjust / does not adjust / doesn't move / does not move
+W it is not in tkinter / it only works with buttons / it is slower
+E The positions are fixed in pixels.
+X It works, but it does not adapt.
+T c because it doesn't adjust when the window is resized
+T i it is not in tkinter
+
+10 s scen
+Q A label uses `pack`, and the button beside it in the same window uses `grid`. The program stops with a `TclError`. How do you fix it?
+A Use **the same one** for both, or put them in **separate frames**.
+P same one / same layout / same manager / same method / only one / just one / use one / separate frame / separate frames / different frame / different frames / own frame / both use / both to / grid for both / pack for both / all grid / all pack / not mix / don't mix / change the label / change the button
+W remove mainloop / add a third layout / use a bigger window
+E The two managers cannot share a container.
+X Nothing is wrong with either one by itself.
+T c use grid for both of them
+T i remove mainloop
+
+@ Reading and changing widgets
+
+11 c scen
+Q `age = age_entry.get()` runs, and then `age + 1` causes a `TypeError`. What is the reason?
+A `get()` gives a **string**: it must be converted with `int`.
+P string / str / text / int / integer / convert / converted / cast
+W the box is too small / age is a reserved word / get is spelled wrongly
+E Convert it inside a `try`, in case the user did not type a number.
+X It makes no difference that the user typed digits.
+T c because get returns a string and it needs to be an int
+T i the box is too small
+
+12 c scen
+Q Write the line that changes the text of a label called `status` to "Done".
+A `status.config(text="Done")`
+P all: status.config & done / all: status & config & text & done / all: status & configure & text & done / all: status & text & = & done
+W status = done / print done / status.get
+E `status["text"] = "Done"` works as well.
+X `status = "Done"` would replace the variable, and the screen would not change.
+T c status.config(text="Done")
+T i print("Done")
+
+13 c scen
+Q What does `name_entry.delete(0, tk.END)` do?
+A It **clears** the text box.
+P clear / clears / cleared / empty / empties / deletes everything / deletes all / deletes the text / removes everything / removes all / removes the text / erases / wipes / all the text
+W it closes the window / it removes the box / it deletes the first letter only
+E 0 is the first character, and `tk.END` is the end of the text.
+X The box itself stays on the screen.
+T c it clears the text in the entry
+T i it closes the window
+
+14 s scen
+Q `score` is an `IntVar`. How do you add 1 to it?
+A `score.set(score.get() + 1)`
+P all: score.set & score.get & 1 / all: set & get & 1
+W score += 1 / score = score + 1 / score.add(1)
+E Every widget that uses the variable is updated by itself.
+X `score += 1` does not work, because score is an object and not a number.
+T c score.set(score.get() + 1)
+T i score = score + 1
+
+15 s explain
+Q What is the advantage of `textvariable=message` over calling `config` each time the message changes?
+A **Every widget** that uses the variable is updated **automatically**.
+P automatic / automatically / by itself / by themselves / itself / on its own / every widget / all the widgets / all widgets / several widgets / more than one widget / without calling / don't have to call / no need to call / updates everywhere / update everywhere / changes everywhere
+W it uses colours / it is safer from hackers / it makes the window larger
+E Change it in one place, and the screen follows.
+X `config` works too, but you must remember to call it.
+T c the label updates automatically when the variable changes
+T i it makes the window larger
+
+@ Events
+
+16 c scen
+Q A button is made with `command=save()`. When does `save` run?
+A **At once**, when the button is **created**, and not when it is clicked.
+P at once / created / create / made / straight away / immediately / before it is clicked / before the click / when the program starts / when it starts / when the line runs / as soon as
+W when it is clicked / when the button is clicked / never at all / when the window closes
+E The brackets call the function there and then.
+X Without the brackets, it would wait for the click.
+T c straight away when the button is made
+T i when it is clicked
+
+17 c scen
+Q Two buttons must call `add_score(1)` and `add_score(5)`. What do you write for the second button's command?
+A `lambda: add_score(5)`
+P all: lambda & add_score(5) / all: lambda & 5 / all: partial & 5
+W add_score(5) alone / add_score only / command(5)
+E The `lambda` makes a small function that is called only on the click.
+X `command=add_score(5)` would run it at once.
+T c lambda: add_score(5)
+T i add_score only
+
+18 c output
+Q What does this program display?
+```python
+log = []
+def show(n):
+    log.append(n)
+buttons = [lambda: show(1), lambda: show(2)]
+buttons[1]()
+buttons[1]()
+print(log)
+```
+A `[2, 2]`
+P seq: 2 & 2
+W seq: 1 & 2 / seq: 1 & 1
+E Calling an item of the list is like clicking that button.
+X Making the two functions did not run either of them.
+T c [2, 2]
+T i [1, 2]
+
+19 c scen
+Q Pressing Enter should do the same as clicking Submit. Which method links a key to a function?
+A `bind`
+P bind / binding / window.bind
+W command / pack / mainloop / config
+E For example, `window.bind("<Return>", lambda event: submit())`.
+X `command` belongs to buttons and does not listen for keys.
+T c bind
+T i command
+
+20 s explain
+Q Why does the function given to `bind` need a parameter, when a button's command does not?
+A `bind` passes it an **event object**, which describes what happened.
+P event / events / which key / which button was / where the mouse / details of / information about / what happened
+W it is only a habit / bind is older / it returns a number
+E The event says which key was pressed, or where the mouse was.
+X Leaving the parameter out causes an error when the key is pressed.
+T c because bind passes an event object to it
+T i it is only a habit
+
+21 c scen
+Q Which `messagebox` function asks "Delete this record?" and gives back True or False?
+A `askyesno`
+P askyesno / ask yes no / askokcancel
+W showinfo / showerror / showwarning / input
+E It suits an `if`: the record is deleted only when the answer is True.
+X `showinfo` only gives a message.
+T c messagebox.askyesno
+T i showinfo
+
+@ A complete app
+
+22 c scen
+Q A mark must be from 0 to 100. The user types "abc" and clicks Add. What should the program do?
+A Show a **clear error message**, and **not crash** or save it.
+P show an error / shows an error / display an error / error message / message / messagebox / showerror / warning / tell the user / tells the user / ask again / asks again / try again / not crash / not save / reject / rejects / refuse / refuses / catch the error / except
+W crash / save it / close the window / use 0
+E Convert it in a `try`, and use `showerror` in the `except ValueError`.
+X Turning it into 0 would hide the mistake.
+T c show an error message and ask them to try again
+T i save it
+
+23 s explain
+Q Why put a tkinter app inside a class?
+A Its widgets and data are **kept together** as **attributes**, with **no global variables**.
+P together / attributes / attribute / self / no global / not global / without global / avoid global / avoids global / fewer global / global variables / globals / organised / organise / tidy / tidier / share / shared / reuse / reused / methods can / every method / easier to manage / easier to maintain
+W it runs faster / tkinter requires it / it hides the window
+E Every method can reach `self.entry` and `self.marks`.
+X tkinter works without a class, but larger programs become untidy.
+T c so the widgets are attributes and you don't need global variables
+T i tkinter requires it
+
+24 s explain
+Q A button starts a calculation that takes 20 seconds. Why does the whole window stop responding?
+A The **event loop is busy** running that function, so it cannot **handle anything else**.
+P event loop / mainloop / main loop / busy / one thing at a time / can't handle / cannot handle / can't respond / cannot respond / waiting for the function / waits for the function / until it finishes / until the function finishes / until it has finished / blocked / blocks / blocking / same thread / only one thread
+W the window is too small / the button is broken / there is a virus
+E A long job can go in a thread, or be cut into short pieces.
+X The program has not crashed: it is busy.
+T c because the mainloop is busy until the function finishes
+T i the button is broken
+
+25 c scen
+Q What is wrong here, if nothing appears in the window?
+```text
+label = tk.Label(window, text="Welcome")
+window.mainloop()
+```
+A The label was never **placed**: it needs `label.pack()` or `label.grid(...)`.
+P pack / packed / grid / placed / place / layout
+W the text is too long / label is spelled wrongly / mainloop comes first
+E Creating a widget does not show it.
+X `mainloop` is in the right place, at the end.
+T c label.pack() is missing
+T i the text is too long
+
+26 s exam self exam=5
+Q Describe the design of a tkinter window that converts miles to kilometres. Name each widget, the layout manager, the event, and how a wrong input is dealt with.
+A A label says "Miles", and an `Entry` beside it takes the number. A button labelled "Convert" is under them, and a second label shows the answer. `grid` puts the label and the entry side by side. The button's `command` is a function that reads the entry with `get`, converts it with `float`, multiplies it by 1.609 and changes the answer label with `config`. The conversion is inside a `try`, and `except ValueError` shows an error message.
+P Names suitable widgets for the input, the action and the output
+P Chooses a layout manager, with a reason or positions
+P The button's `command` is a function, given without brackets
+P The text is read with `get` and converted to a number
+P A wrong input is caught, and the user sees a clear message
+E Sketching the window first makes the grid positions easy to choose.
+X Printing the answer in the console does not make it an interface.

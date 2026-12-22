@@ -1,0 +1,292 @@
+@ What learning means
+
+1 c compare
+Q In ordinary programming, people write the rules. Where do the rules come from in machine learning?
+A The program **works them out from data**.
+P data / examples / example / training
+W from the user / the programmer writes them / from the internet at random / from the keyboard
+E The data usually includes the right answers.
+X Nobody types the rules in.
+T c from the data
+T i the programmer writes them
+
+2 c scen
+Q A program is given 5000 emails, each marked "spam" or "not spam". Which kind of learning is this?
+A **Supervised** learning.
+P supervised / labelled / labels
+W unsupervised / reinforcement
+E Every example comes with its correct answer.
+X Unsupervised learning has no answers to learn from.
+T c supervised
+T i unsupervised
+
+3 c scen
+Q A shop groups its customers by what they buy, with no groups decided beforehand. Which kind of learning is this?
+A **Unsupervised** learning.
+P unsupervised / clustering
+W reinforcement / classification / regression
+E The program has to find the groups for itself.
+X There are no labels, so it is not supervised.
+T c unsupervised
+T i reinforcement
+
+4 c scen
+Q Classification or regression: predicting tomorrow's temperature in degrees?
+A **Regression**: the answer is a **number**.
+P regression
+W classification
+E Predicting "rain" or "dry" would be classification.
+X The word "predict" fits both kinds.
+T c regression
+T i classification
+
+5 c scen
+Q A model guesses the price of a house from its size and its number of bedrooms. Which are the features, and which is the label?
+A The **features** are the size and the bedrooms; the **label** is the price.
+P seq: size & bedrooms & label & price / seq: price & label / pair: label ~ price ; pair: features ~ size / bedrooms
+W seq: features & price & label & size
+E Features go in, and the label is the answer.
+X The price is what the model has to find.
+T c the features are size and bedrooms and the label is the price
+T i the features are the price and the label is the size
+
+6 c scen
+Q A model gets 100% on its training data and 62% on new data. What has gone wrong?
+A It has **overfitted**: it **memorised** the training data.
+P overfit / overfitted / overfitting / over fitting / over fitted / memorised / memorise / memorising / learned by heart / learnt by heart / doesn't generalise / does not generalise / not generalise
+W underfitting / the test is unfair / too much training data / nothing is wrong
+E It learned the noise as well as the pattern.
+X A perfect training score is a warning, not a success.
+T c it is overfitting
+T i nothing is wrong
+
+7 s scen
+Q In a test set, 70 of 100 fruits are apples. A model scores 68%. Is it any good?
+A **No**: always answering "apple" would score **70%**.
+P 70 / always / baseline / guess / guessing / worse than / no better than / every time
+W yes / 68 is over half so it is good / 70 or / or 70
+E That simple score is called the baseline.
+X More than half is not good enough when the classes are uneven.
+T c no because always saying apple gets 70%
+T i yes
+
+@ Nearest neighbours
+
+8 c scen
+Q With k = 5, the nearest neighbours of a new item are: cat, dog, dog, cat, dog. What is the prediction?
+A **Dog**: three votes to two.
+P dog
+W cat
+E The most common label wins.
+X The very nearest one, a cat, does not decide it alone unless k is 1.
+T c dog
+T i cat
+
+9 c output
+Q What does this program display?
+```python
+import math
+points = {"red": (1, 1), "blue": (4, 5), "green": (2, 6)}
+new = (4, 1)
+print(min(points, key=lambda name: math.dist(points[name], new)))
+```
+A **red**.
+P red
+W blue / green
+E The distances are 3, 4 and about 5.4.
+X The blue point has the same first value as the new one, but it is further away.
+T c red
+T i blue
+
+10 c explain
+Q One feature is a salary in pounds, and another is a number of children. Why must both be scaled before measuring distances?
+A The salary's **large values would swamp** the other feature.
+P doesn't dominate / does not dominate / don't dominate / not dominate / swamp / dominate / dominates / dominated / larger / bigger / large / big / huge / thousands / same scale / same range / similar range / similar scale / more effect / more influence / outweigh / outweighs / equal weight / equally / ignored / fair / fairly
+W children are not numbers / salaries are private / it makes the program faster
+E After scaling, both can affect which neighbours are nearest.
+X Speed is not the reason.
+T c because the salary numbers are much bigger so they would dominate
+T i it makes the program faster
+
+11 s explain
+Q Why does a nearest neighbour model with k = 1 always score 100% on its own training data?
+A Each item's **nearest neighbour is itself**.
+P itself / the same item / same item / own nearest / distance 0 / distance of 0 / zero distance / distance is zero / distance is 0 / identical / exact same / already has / already stored
+W it is a perfect model / one is the best k / the data is easy
+E That is why the training score says nothing about new data.
+X It does not show that the model is good.
+T c because the closest item is itself
+T i it is a perfect model
+
+12 s explain
+Q Nearest neighbours needs no training. What is the price of this?
+A Each **prediction is slow**: the new item is compared with **every stored item**.
+P slow / slower / every stored / every item / every training / all the training / all the data / all the items / all of the data / each item / store all / stores all / memory / storage / long time / takes longer / takes long
+W it needs labels to be deleted / it can only be used once
+E It suits small sets of data.
+X Being slow to train is what other models pay.
+T c predictions are slow because it compares with all the data
+T i it can only be used once
+
+@ Gradient descent
+
+13 c output
+Q What does this program display?
+```python
+xs, ys = [1, 2, 3], [3, 5, 9]
+m, c = 2, 1
+errors = [m * x + c - y for x, y in zip(xs, ys)]
+print(errors, sum(e * e for e in errors))
+```
+A `[0, 0, -2] 4`
+P seq: 0 & 0 & -2 & 4
+W seq: 0 & 0 & -2 & -2 / seq: 0 & 0 & 2 & 2
+E The line gives 3, 5 and 7, and the last true value is 9.
+X Squaring makes the error positive.
+T c [0, 0, -2] 4
+T i [0, 0, 2] 2
+
+14 c explain
+Q Give one reason why the errors are squared before they are averaged.
+A Negative errors **cannot cancel** positive ones; and **large errors count more**.
+P cancel / cancels / cancelling / negative / positive / minus / large errors / big errors / larger errors / bigger errors / bigger mistakes / big mistakes / punish / punishes / penalise / penalises / count more
+W to make the numbers smaller / squares are easier to draw / to find the mean
+E Errors of 5 and minus 5 would otherwise look like a perfect score.
+X Squaring does not make large errors smaller.
+T c so negative and positive errors don't cancel out
+T i to make the numbers smaller
+
+15 c scen
+Q In gradient descent, the slope of the cost is positive at your present value of m. Should m go up or down?
+A **Down**: move **against** the slope.
+P down / decrease / decreases / decreased / smaller / lower / reduce / reduced / against / opposite / less / subtract / left
+W up / increase / larger / stay the same
+E A positive slope means that the cost rises as m rises.
+X Going up would climb the hill.
+T c down
+T i up
+
+16 c output
+Q What does this program display?
+```python
+x = 10.0
+for _ in range(3):
+    x = x - 0.25 * (2 * x)
+print(x)
+```
+A **1.25**.
+P 1.25
+W 2.5 / 5 / 0.0
+E The value halves each time: 5, 2.5, 1.25.
+X Three steps bring it close to 0, but not to 0.
+T c 1.25
+T i 2.5
+
+17 s scen
+Q After 500 steps of gradient descent, the cost is still falling very slowly. What would you change?
+A Make the **learning rate larger**, or take **more steps**.
+P larger learning rate / higher learning rate / bigger learning rate / increase the learning rate / raise the learning rate / learning rate larger / learning rate higher / learning rate bigger / learning rate up / increase the rate / bigger steps / larger steps / more steps / more iterations / more epochs / run it for longer / train for longer / longer
+W smaller learning rate / lower learning rate / decrease the learning rate / fewer steps
+E Too large a rate would make the cost grow, so change it a little at a time.
+X A smaller rate would make it slower still.
+T c increase the learning rate
+T i decrease the learning rate
+
+@ Neurons and networks
+
+18 c calc
+Q A perceptron has the weights 2 and `-1` and a bias of `-3`. The inputs are 4 and 1. What is the total, and what is the output?
+A The total is **4**, so the output is **1**.
+P seq: 4 & 1
+W seq: 4 & output is 0 / seq: 8 & 1 / seq: 10 & 1
+E 2 times 4, minus 1 times 1, minus 3 is 4, which is above zero.
+X The bias must be added before the total is tested.
+T c the total is 4 and the output is 1
+T i the total is 10 and the output is 1
+
+19 c output
+Q What does this program display?
+```python
+def neuron(a, b):
+    return 1 if a + b - 1.5 > 0 else 0
+print([neuron(a, b) for a in (0, 1) for b in (0, 1)])
+```
+A `[0, 0, 0, 1]`
+P seq: 0 & 0 & 0 & 1
+W seq: 0 & 1 & 1 & 1 / seq: 0 & 1 & 1 & 0
+E This neuron works as AND: only 1 + 1 is more than 1.5.
+X A bias of minus 0.5 would turn it into OR.
+T c [0, 0, 0, 1]
+T i [0, 1, 1, 1]
+
+20 s misc
+Q What is added to a network so that it can learn XOR?
+A A **hidden layer** of neurons.
+P hidden layer / hidden layers / hidden / another layer / extra layer / more layers / second layer
+W more data / a larger bias / a faster computer / one more input
+E Each hidden neuron draws its own line, and the next layer combines them.
+X More training does not help a single neuron with XOR.
+T c a hidden layer
+T i more data
+
+21 s misc
+Q In backpropagation, in which direction is the error passed, and what is changed as a result?
+A **Backwards**, from the output, and the **weights** are changed.
+P weight / weights
+W forwards / the inputs are changed / the labels are changed
+E Each weight is nudged by how much it added to the error.
+X The training data is never changed.
+T c backwards, and the weights are adjusted
+T i the inputs are changed
+
+@ Measuring and being fair
+
+22 c calc
+Q A detector flags 50 items, and 40 of them are really faulty. What is its precision?
+A **0.8**, or 80%.
+P 0.8 / 80 / 80% / 40/50 / 4/5 / 40 out of 50
+W 0.4 / 40% / 1.25 / 10
+E Precision looks only at the items that were flagged.
+X Recall would need to know how many faulty items there were in all.
+T c 80%
+T i 1.25
+
+23 c calc
+Q There are 60 faulty items, and the detector finds 45 of them. What is its recall?
+A **0.75**, or 75%.
+P 0.75 / 75 / 75% / 45/60 / 3/4 / 45 out of 60
+W 0.45 / 1.33 / 15 / 25%
+E Recall is the share of the real cases that were found.
+X False alarms do not affect recall.
+T c 75%
+T i 45%
+
+24 c scen
+Q A machine screens X rays for a serious disease. Which matters more: high precision or high recall? Give the reason.
+A **Recall**: **missing** a real case is worse than a false alarm.
+P recall
+W precision
+E A doctor can check the false alarms.
+X For a spam filter, precision may matter more.
+T c recall because missing someone who is ill is dangerous
+T i precision
+
+25 s scen
+Q A face recognition model is right 98% of the time overall. What should be checked before it is used on the public?
+A How well it does for **each group** of people **separately**.
+P each group / every group / different groups / separate groups / separately / group separately / each age / skin / race / ethnic / ethnicity / gender / men and women / women / minority / minorities / bias / biased / fair / fairness / who is in the data / training data / representative / represented
+W its colour / 98 is enough / the speed only / nothing more
+E An average can hide a group that it serves badly.
+X A high overall score does not prove that it is fair.
+T c whether it works equally well for different groups
+T i 98 is enough
+
+26 s exam self exam=4
+Q A classifier is tested on 100 messages. It flags 20 as spam, and 15 of these are spam. There are 25 spam messages in all. Work out the precision, the recall and the accuracy, and say what each one tells you.
+A Precision is 15 out of 20, which is 75%: three quarters of the messages that it flagged were spam. Recall is 15 out of 25, which is 60%: it found 60% of the spam. It wrongly flagged 5 and missed 10, so 85 out of 100 were right, and the accuracy is 85%.
+P Precision is 75%, with its meaning
+P Recall is 60%, with its meaning
+P The false positives are 5 and the false negatives are 10
+P Accuracy is 85%
+E Draw the confusion matrix first: the rest is reading from it.
+X 85% accuracy hides the fact that 40% of the spam got through.
