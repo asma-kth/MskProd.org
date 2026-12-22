@@ -12,6 +12,7 @@ points is each point's list of phrasings, prompt is the question as the
 student reads it and texts are the mark scheme lines.
 """
 import re
+from functools import lru_cache
 
 SYNONYMS = {
     "cpu": ["processor", "central processing unit"],
@@ -125,6 +126,7 @@ def spell(w):
     return w
 
 
+@lru_cache(maxsize=65536)
 def canon(w):
     """A word's base form, so that plurals and common endings meet."""
     if re.match(r"[0-9]", w):
@@ -180,7 +182,14 @@ def _full_stop(m):
 
 def tokens(text):
     """An answer as a list of words, numbers and operators."""
-    s = str(text or "").lower()
+    return list(_tokens(str(text or "")))
+
+
+@lru_cache(maxsize=8192)
+def _tokens(text):
+    """The work of tokens(), remembered: every answer to a question meets the
+    same phrasings. Nothing changes a Tok once it is made."""
+    s = text.lower()
     s = re.sub(r"\r\n?", "\n", s)
     s = re.sub("[\t\f\v\u00a0\u2000-\u200b\u202f\u205f\u3000]", " ", s)
     s = re.sub("[\u2018\u2019`]", "'", s)
@@ -189,6 +198,13 @@ def tokens(text):
     s = s.replace("\u2264", " <= ").replace("\u2265", " >= ").replace("\u2212", "-")
     s = re.sub("[\u2013\u2014]", " , ", s)
     s = s.replace("\u00ac", " not ").replace("\u2227", " and ").replace("\u2228", " or ").replace("\u2295", " xor ")
+    # powers and Big O, however they are typed: n squared, O(n log n), n factorial
+    s = s.replace("\u00b2", " squared ").replace("\u00b3", " cubed ").replace("\u207f", "^n")
+    s = re.sub(r"\bn ?\^ ?2\b", "n squared", s, flags=re.A)
+    s = re.sub(r"\bo ?\( ?n2 ?\)", "o(n squared)", s, flags=re.A)
+    s = re.sub(r"\bn!(?!=)", "n factorial", s, flags=re.A)
+    s = re.sub(r"\bnlog", "n log", s, flags=re.A)
+    s = re.sub(r"\blogn\b", "log n", s, flags=re.A)
     s = re.sub(r"\bper ?cent\b", " % ", s, flags=re.A)
     s = s.replace("_", " ")
     s = re.sub(r"([0-9]),(?=[0-9]{3}(?![0-9]))", r"\1", s)
@@ -232,7 +248,7 @@ def tokens(text):
         if x or (tk.n in ("times", "by") and nb and na):
             tk.c = "*"
             tk.op = True
-    return out
+    return tuple(out)
 
 
 def _same(a, p):
@@ -444,9 +460,11 @@ def _structured_found(A, phrase, subjects):
         # the value goes to the mention in its own clause, then the nearest,
         # then the one before it
         for v in _part_found(A, sides[1] if len(sides) > 1 else ""):
-            # a lone number has no unit of its own, so "4 bytes" does not give a nibble 4 bits
+            # a lone number has no unit of its own, so "4 bytes" does not give a nibble 4 bits,
+            # but "4 for a nibble" does
             nxt = A[v.e + 1] if v.e + 1 < len(A) else None
-            if len(v.pos) == 1 and A[v.s].num and nxt is not None and not nxt.op and not nxt.num and nxt.seg == A[v.s].seg:
+            if (len(v.pos) == 1 and A[v.s].num and nxt is not None and not nxt.op and not nxt.num
+                    and nxt.n not in STOP and nxt.seg == A[v.s].seg):
                 continue
             best, best_key = None, None
             for m in mentions:

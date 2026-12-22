@@ -1,0 +1,557 @@
+@ The project
+
+1 f misc
+Q About what percentage of the A Level is the programming project worth?
+A About **20 per cent**.
+P 20 / fifth
+E It is a large share of the final grade, earned before the exams.
+X It is worth 70 marks, not 70 per cent.
+T c 20%
+T c a fifth
+T i 70%
+
+2 f misc
+Q Name the four sections of the project, in order.
+A **Analysis**, **design**, **development** and **evaluation**.
+P seq: analysis & design / designing & development / developing & evaluation / evaluating
+E Each one builds on the section before it.
+X Testing is marked inside development and evaluation.
+T c analysis, design, development, evaluation
+T i design, analysis, evaluation, development
+
+3 c misc
+Q How many marks is the analysis section worth?
+A **10** marks.
+P 10
+E It is the smallest section, but every later one relies on it.
+X Design is worth 15.
+T c 10
+T i 25
+
+4 c misc
+Q How many marks is the design section worth?
+A **15** marks.
+P 15
+E Development is worth 25 and evaluation 20.
+X Analysis is worth 10.
+T c 15
+T i 10
+
+5 c misc
+Q How many marks is the evaluation section worth?
+A **20** marks.
+P 20
+E 5 are for testing to inform evaluation and 15 for the evaluation of the solution.
+X Development is worth 25.
+T c 20
+T i 25
+
+@ Analysis
+
+6 f def
+Q In the project, what is a stakeholder?
+A Someone who will **use** the solution or be **affected** by it.
+P will use / uses / use it / use the / using it / using the / user / users / affected / affects / interest in
+E Name real people and describe what each one needs.
+X It is not only the person who writes the program.
+T c someone who will use the system
+T c a person affected by it
+T i the programmer only
+
+7 c misc need=2
+Q What two things should the analysis say about its stakeholders?
+A **Who** they are, described specifically, and **how the solution meets** their needs.
+P who they are / who will use / names / named / described / describe / specific / specifically / age / job / role
+P needs / need / requirements / what they want / how it helps / how it will help / meets
+E "Students" is too vague to design for.
+X A list of job titles alone is generic.
+T c who they are and what they need
+T p their needs
+T i how much they will pay
+
+8 c misc need=2
+Q What should research into an existing solution find out?
+A What it **does well** and where it **falls short**.
+P does well / good / strengths / strength / works well / advantages / best features / useful features / positives
+P falls short / weaknesses / weakness / bad / missing / lacks / limitations / disadvantages / problems / doesn't do / does not do / negatives / improved
+E Both help to decide what your own solution needs.
+X Copying its code is not research.
+T c its strengths and weaknesses
+T p what it does well
+T i how to copy its code
+
+9 c misc need=2
+Q What evidence should an interview with a stakeholder leave in the write up?
+A The **questions** asked and the **answers** given.
+P questions / question / what was asked / what you asked
+P answers / answer / responses / response / replies / what they said / notes / transcript / recording
+E It shows that the requirements came from a real person.
+X Saying that an interview took place proves nothing.
+T c the questions and the answers
+T p what they said
+T i a photo of the room
+
+10 c misc need=2
+Q Give two qualities of a well written requirement.
+A It is **specific**, **measurable** and **testable**.
+P specific / precise / exact / clear / detailed
+P measurable / measured / measure / number / numbers
+P testable / tested / test
+E "The system stores up to 500 bookings" is all three.
+X A long requirement is not always a good one.
+T c specific and measurable
+T c clear and testable
+T p measurable
+T i long and impressive
+
+11 c explain
+Q Why is "the system will look modern" a poor success criterion?
+A It **cannot be tested**: it is only an **opinion**.
+P cannot be tested / can't be tested / can't test / cannot test / not testable / cannot be measured / can't be measured / can't measure / cannot measure / not measurable / no way to test / no way to measure / opinion / opinions / subjective / vague / not specific / different people
+E Two people could disagree and neither could prove it.
+X Its length is not the problem.
+T c it can't be measured
+T c it is a matter of opinion
+T i it is too short
+
+12 c scen
+Q Rewrite "the search will be fast" so that it can be tested.
+A For example: search results appear within **two seconds**.
+P second / seconds / minute / minutes / milliseconds
+E A stopwatch can now show whether it was met.
+X "Very fast" is still an opinion.
+T c results appear in under 2 seconds
+T c the search takes less than one second
+T i the search will be very fast
+
+13 c explain
+Q Why are success criteria written before the program is built?
+A The finished system is **evaluated** against them, and they show what to **build**.
+P evaluate / evaluated / evaluation / judge / judged / measured against / compare / compared / checked against / check against / know what to build / what to build / what is needed / aim / aims / goal / goals / target / targets
+E Criteria written afterwards would only describe what was made.
+X They are not a summary of the code.
+T c so the final system can be evaluated against them
+T c so you know what to build
+T i to describe the finished code
+
+@ Design
+
+14 c misc
+Q Which kind of diagram shows how the problem was broken into parts?
+A A **structure diagram**, or hierarchy chart.
+P structure diagram / structure chart / hierarchy chart / hierarchy diagram / hierarchy / top down diagram / decomposition diagram
+W flowchart / flow chart / entity relationship
+E Each box is a smaller part of the box above.
+X A flowchart shows the steps of one algorithm.
+T c a structure diagram
+T c a hierarchy chart
+T i a flowchart
+
+15 f misc
+Q In what two forms can the key algorithms be presented in the design?
+A **Pseudocode** or **flowcharts**.
+P pseudocode / pseudo code / flowchart / flowcharts / flow chart / flow charts
+E Both can be followed without knowing the final language.
+X Screenshots of finished code belong in development.
+T c pseudocode and flowcharts
+T c as a flowchart
+T i screenshots of the finished code
+
+16 c misc
+Q How detailed should an algorithm in the design be?
+A Detailed enough for **another programmer** to build it.
+P another programmer / other programmer / another person / someone else / somebody else / other people / other person / third party / anyone / a stranger / without asking / without help
+E Nothing important should be left to guess.
+X A single sentence is not enough.
+T c someone else could write the code from it
+T i one sentence is enough
+
+17 c misc
+Q What do top band designs give for every decision?
+A A **justification**, linked to the requirements.
+P justification / justify / justified / justifies / justifying / reason / reasons / explanation / explained / explain
+E Say which requirement or user each choice serves.
+X More screens without reasons do not earn more marks.
+T c a justification
+T c the reason for it
+T i more screenshots
+
+18 c scen
+Q A design uses large buttons because the users are young children. Why does this score well?
+A The choice is **justified** by the **needs of specific users**.
+P justified / justify / justification / reason / needs / need / specific users / stakeholder / stakeholders / linked to the users / suits / suit / suitable / explains why
+E Every screen should be explained in this way.
+X Big buttons are not better for everyone.
+T c it is justified by what the users need
+T c it links to the stakeholders
+T i big buttons are always best
+
+19 c misc
+Q Against what should the choice of a data structure be justified?
+A The **operations** it must support.
+P operation / operations / what it needs to do / what it has to do / how it will be used / how it is used / searching / adding / removing / requirements / tasks
+E A dictionary suits looking up by key; a queue suits serving in order.
+X Being easy to spell is not a reason.
+T c the operations it needs to do
+T c how it will be used
+T i its name
+
+20 c misc
+Q Which inputs need validation planned in the design?
+A **Every** input.
+P every input / all inputs / all input / all of them / each input / every one / each one / any input / everything the user / every field / all fields
+W only the / just the
+E One unchecked box can crash the whole program.
+X Choosing only the main inputs leaves gaps.
+T c all of them
+T c every input
+T i only the password
+
+21 f misc need=3
+Q Name the three types of test data to plan.
+A **Normal**, **boundary** and **erroneous**.
+P normal / typical / valid
+P boundary / extreme / borderline
+P erroneous / invalid / incorrect / wrong
+E Each input should be tested with all three.
+X Testing only normal data proves little.
+T c normal, boundary and erroneous
+T p normal and boundary
+T i fast and slow
+
+22 c misc
+Q An age box accepts 11 to 18. Which type of test data is 18?
+A **Boundary** data.
+P boundary / extreme / borderline
+W normal / erroneous / invalid
+E It is the very edge of what is accepted.
+X 14 would be normal data.
+T c boundary
+T i normal
+T i erroneous
+
+23 c misc
+Q An age box accepts 11 to 18. Which type of test data is the word `ten`?
+A **Erroneous** data.
+P erroneous / invalid
+W normal / boundary / extreme
+E It is the wrong type, so it should be rejected.
+X Boundary data sits at the edge of the range.
+T c erroneous
+T i boundary
+
+24 c explain
+Q Why must the expected result be written before a test is run?
+A So the actual result can be **compared** with it.
+P compare / compared / comparison / check against / checked against / know if / know whether / see if / see whether / tell if / tell whether / passed / pass or fail / pass or failed / match / matches
+E Without it, any output can look right.
+X It is not just to save time later.
+T c to compare it with the actual result
+T c so you know whether the test passed
+T i to save time
+
+@ Development
+
+25 c misc
+Q Development is worth 25 marks. How many of them are for testing to inform development?
+A **10** marks.
+P 10
+E The other 15 are for iterative development.
+X 15 is the share for iterative development.
+T c 10
+T i 15
+
+26 c def
+Q What is iterative development?
+A Building the program in repeated **cycles**, each one built, tested and reviewed.
+P cycle / cycles / repeated / repeat / repeating / repeatedly / in stages / stage by stage / step by step / again and again / versions / prototypes / build test
+W all at once / in one go
+E Each review decides what the next cycle improves.
+X Writing it all and then testing once is not iterative.
+T c building it in cycles
+T c build, test, review, and repeat
+T i writing it all in one go
+
+27 c misc
+Q What should each development cycle begin by stating?
+A **What** is being built, and **why** it comes next.
+P being built / be built / will build / going to build / are building / will be made / aim / aims / goal / goals / objective / objectives / plan / what you will do / comes next
+E It shows the work was planned.
+X The review comes at the end of the cycle.
+T c what is being built and why
+T c the aim of the cycle
+T i the review of the cycle
+
+28 c misc
+Q What should annotations on your code explain?
+A The **technique** used and **why** it was chosen.
+P technique / techniques / why it was chosen / why you chose / why i chose / why it was used / why you used / how it works / how the code works / reason / reasons / what it does / purpose
+E Code pasted in with no comment shows less understanding.
+X The date alone does not explain the code.
+T c the technique and why it was chosen
+T c how the code works
+T i the date it was written
+
+29 c misc need=2
+Q What two things should a screenshot of a working feature show?
+A The **input** used and the **output** it gave.
+P input / inputs / data entered / what was entered / what was typed / test data
+P output / outputs / result / results / came out / comes out / what it gave / what it showed / what was shown / what it displayed / response
+E An output alone could have come from anywhere.
+X A tidy desktop proves nothing.
+T c the input and the output
+T p the output
+T i the whole desktop
+
+30 c misc need=2
+Q What should the review at the end of each cycle say?
+A What **worked**, what **did not**, and what was **changed**.
+P what worked / went well / success / successes / successful / strengths / good
+P did not work / didn't work / went wrong / not working / problem / problems / failed / fail / errors / bugs / weaknesses
+P change / changed / changes / improve / improved / improvements / fixed / fix / next / refined
+E It proves that the next cycle was a response to this one.
+X Saying only that all is well shows no iteration.
+T c what worked and what went wrong
+T c what went wrong and how it was fixed
+T p what went well
+T i the time it took
+
+31 c misc need=2
+Q Give two features of a program that show technical skill.
+A **Complex data structures**, **recursion**, **files or databases**, **object oriented programming** and **effective algorithms**.
+P data structure / data structures / stack / queue / tree / linked list / dictionary / 2d array
+P recursion / recursive
+P file / files / database / databases / sql
+P object oriented / oop / classes / inheritance / objects
+P algorithm / algorithms / searching / sorting / merge sort
+E They must fit the problem, not be added for show.
+X A colourful interface is not a technical skill.
+T c recursion and a database
+T c classes and complex data structures
+T p file handling
+T i bright colours
+
+32 c explain
+Q A tiny calculator works perfectly. Why can it not reach the top band?
+A Marks are **capped by the difficulty** of what is attempted.
+P difficulty / difficult / capped / cap / limited by / too easy / too simple / not complex / complexity / not challenging / challenging / technical / skill / skills / depth / trivial
+E Working code is only part of what is marked.
+X It is not because calculators are banned.
+T c it is too simple to show skill
+T c the marks are capped by its difficulty
+T i calculators are not allowed
+
+33 c misc need=2
+Q Give two signs of good code quality.
+A **Meaningful names**, a **modular** structure, **comments** that explain why, a **consistent** style and **no repeated code**.
+P meaningful / sensible names / clear names / good names / names / naming / identifiers
+P modular / modules / subroutines / functions / procedures / structured
+P comment / comments / commented / annotated
+P consistent / style / indentation / indented / layout / neat
+P no repeated / not repeated / no duplication / no duplicate / not duplicated / without repetition / reused / reuse
+E They make the code easier to maintain.
+X Long programs are not better quality.
+T c meaningful names and comments
+T c uses functions and is indented
+T p comments
+T i it has lots of lines
+
+34 c misc
+Q When should evidence of development be captured?
+A **As you go**, during each cycle.
+P as you go / as it happens / during / at the time / each cycle / every cycle / straight away / immediately / while / as you work / as you develop / throughout / when it happens / continuously / all the way through / regularly
+W at the end / afterwards / after it is finished / when it is finished / last week
+E A moderator can tell when it was made up later.
+X Rebuilding it at the end takes longer and scores less.
+T c as you go
+T c during each cycle
+T i at the end
+
+35 c misc need=2
+Q Give two kinds of evidence to keep during development.
+A **Screenshots**, **dated review notes** and a **version history**.
+P screenshot / screenshots / screen shot / screen shots / screen recording / photos / video
+P notes / review / reviews / diary / log / journal
+P version / versions / version history / version control / backups / saved copies
+P test results / test table / test tables / tests
+E Dates prove the order in which things happened.
+X A finished program alone does not show the process.
+T c screenshots and dated notes
+T p screenshots
+T i the finished program
+
+@ Testing
+
+36 c misc need=2
+Q What is tested in post development testing, and against what?
+A The **complete system**, against the **test plan** from the design.
+P complete / whole / finished / final / entire / full / all of
+P plan / design / success criteria / criteria / requirements
+E It checks that the parts work together.
+X Testing one part as it is built belongs to development.
+T c the whole system against the test plan
+T p the finished system
+T i one function against another
+
+37 s misc
+Q In which section are the marks for post development testing given?
+A **Evaluation**.
+P evaluation
+W development section / in development / design section / analysis
+E It is called testing to inform evaluation, worth 5 marks.
+X Testing each part as it is built is marked in development.
+T c evaluation
+T i in development
+
+38 c misc
+Q A final test fails. What should the write up show next?
+A That the fault was **fixed** and the test **run again**.
+P fix / fixed / fixes / fixing / correct / corrected / correction / solved / repaired / retest / retested / tested again / test again / run again
+W delete the test / hide / ignore
+E A failure that is found and fixed earns credit.
+X Leaving the failure out looks dishonest.
+T c how it was fixed
+T c evidence of it being retested
+T i nothing, delete the test
+
+39 c misc
+Q While a stakeholder tries the system, what should the developer do?
+A **Watch** and **write down** where they struggle, without helping.
+P watch / watches / watching / observe / observes / observing / observation / record / records / recording / note / notes / write down / take notes
+W help them / show them how / explain how
+E Helping would hide the problem.
+X Showing them what to press spoils the test.
+T c observe them and take notes
+T c write down what they find hard
+T i show them how to use it
+
+40 s explain
+Q Why should the final tests cover the requirements, and not just the code that was written?
+A Code can work well and still **leave out** something that was asked for.
+P leave out / leaves out / left out / missing / miss / missed / forgot / forgotten / not included / not do what / doesn't do what / does not do what / not meet / not be met / not built / incomplete / something was asked for / was needed
+E A missing feature has no code to test.
+X Tests of the code are still needed as well.
+T c something might be missing
+T c the code may work but not meet the needs
+T i the code is always wrong
+
+@ Evaluation
+
+41 c misc need=2
+Q How should each success criterion be dealt with in the evaluation?
+A Give the **evidence**, then say whether it was **fully met, partly met or not met**.
+P evidence / proof / prove / test results / screenshot / screenshots / results
+P met / achieved / not met / partly / partially / fully / passed / success / successful / how well / extent
+E Work through them one at a time.
+X One sentence covering them all is too vague.
+T c show evidence and say if it was met
+T p say whether it was met
+T i copy it out again
+
+42 c misc
+Q Evaluation is worth 20 marks. How many of them are for testing to inform evaluation?
+A **5** marks.
+P 5
+E The other 15 are for the evaluation of the solution.
+X 15 is the share for evaluating the solution.
+T c 5
+T i 15
+
+43 c explain
+Q Why should negative feedback from users be included?
+A It shows the evaluation is **honest**, and what could be **improved**.
+P honest / honesty / genuine / real / realistic / believable / credible / trust / improve / improved / improvement / improvements / better / balanced / fair / fix / weaknesses
+E Say what you changed because of it.
+X It does not lose marks.
+T c it shows it is honest
+T c it shows what needs improving
+T i because it loses marks
+
+44 c scen
+Q An evaluation says that every criterion was fully met and everyone loved it. Why does this score badly?
+A It shows **no weaknesses**, so it is **not believable**.
+P no weakness / no weaknesses / no limitations / no criticism / no faults / no problems / no improvements / not believable / unbelievable / not credible / not honest / dishonest / isn't honest / unrealistic / not realistic / too good to be true / no evidence / not genuine / biased
+E Real projects always have something to improve.
+X Being positive is fine when the evidence supports it.
+T c it has no weaknesses, so it isn't believable
+T c it is unrealistic
+T i it is too honest
+
+45 c misc need=2
+Q What two things about the finished system should the end of the evaluation describe?
+A Its **limitations** and realistic **further developments**.
+P limitation / limitations / weakness / weaknesses / shortcomings / what it can't do / what it cannot do / problems / faults
+P further development / further developments / future / improvement / improvements / improve / new features / next version / extend / extended / extensions
+E Explain how each development would be built.
+X The code does not need repeating here.
+T c its limitations and how it could be improved
+T p future improvements
+T i the code and the comments
+
+46 c scen
+Q A student writes: "In future I would add a mobile app." What must be added for this to score well?
+A **How** it would be implemented, and why it is needed.
+P how it would / how it could / how i would / how you would / how they would / how to / implement / implemented / implementation / explain how / explanation / method / details / detail / technologies / why it is needed / reason
+E Name the tools, data and changes it would need.
+X A longer list of ideas does not add depth.
+T c how it would be implemented
+T c details of how they would do it
+T i more ideas
+
+@ Costly mistakes
+
+47 c misc need=2
+Q Give two of the most costly mistakes in the project.
+A A problem that is **too simple**, **no real stakeholder**, **evidence gathered at the end**, criteria that **cannot be tested**, or a **dishonest evaluation**.
+P too simple / too easy / simple problem / easy problem / trivial / not complex / not challenging
+P no real stakeholder / no real stakeholders / no stakeholder / no stakeholders / invented stakeholder / made up stakeholder / fake stakeholder / no real user / no real users
+P evidence at the end / evidence gathered at the end / evidence left / leaving evidence / no evidence / not enough evidence / missing evidence / collecting evidence at the end
+P cannot be tested / can't be tested / not testable / can't be measured / cannot be measured / vague criteria / not measurable
+P dishonest / not honest / everything worked / everything was perfect / no weaknesses
+E All five can be avoided in the first month.
+X Using a school computer is not a mistake.
+T c a problem that is too simple and no real stakeholder
+T c leaving evidence until the end and a dishonest evaluation
+T p no real users
+T i using a school computer
+
+48 s misc need=2
+Q Which sections lose marks if there is no real stakeholder?
+A **Analysis**, **evaluation** and the **usability** work in the design.
+P analysis / requirements / research
+P evaluation / feedback
+P design / usability / interface
+E There is no one to interview, observe or ask.
+X The stakeholder does not write the code.
+T c analysis and evaluation
+T p analysis
+T i none of them
+
+49 s exam self exam=3
+Q Write three testable success criteria for a program that lends out library books.
+A 1. A librarian can lend a book in **under 30 seconds**. 2. The system **refuses a fourth loan** when a reader already has three books. 3. A search by title lists every matching book within **two seconds**.
+P Each criterion is about the library program
+P Each can be answered yes or no by a test
+P At least one includes a measurement, such as a time or a number
+E Ask of each one: what test would prove it?
+X "It will be easy to use" cannot be tested.
+
+50 s exam self exam=4
+Q A student finishes the program, then writes up all the development evidence in the last week. Explain why this loses marks.
+A Development rewards the **process**: cycles of building, testing and reviewing. Screenshots of a finished program **cannot show earlier versions**, mistakes or the changes made in response. Reviews written from memory are **vague**, and a moderator can **see that they were made up later**.
+P Development marks reward the process, not only the finished program
+P Earlier versions, faults and fixes can no longer be shown
+P Reviews written later are vague or inaccurate
+P A moderator can tell that evidence was put together at the end
+E Take a screenshot each time something works, or fails.
+X Neat presentation does not replace real evidence.
+
+51 s exam self exam=4
+Q Describe what a top band design section contains.
+A The problem is **broken down** in a structure diagram. Key **algorithms** are given in enough detail for someone else to build. **Screens** are explained by the needs of specific users. **Data structures and validation** are justified. A **test plan** gives normal, boundary and erroneous data with expected results.
+P Decomposition, shown as a structure diagram
+P Algorithms in pseudocode or flowcharts, detailed enough to build from
+P Interface, data structures and validation, each justified
+P A test plan with types of test data and expected results
+E Every decision is tied to a requirement.
+X Pictures of screens with no reasons stay in the lower bands.

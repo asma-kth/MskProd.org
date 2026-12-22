@@ -15,12 +15,13 @@
 //   3. the answers in the cases below earn exactly the marks given: wrong
 //      answers, misconceptions, paraphrases and alternative methods.
 // Run from the repository root: node tools/check_marking.mjs
-import fs from "fs";
-import path from "path";
-import vm from "vm";
-import { spawnSync } from "child_process";
-
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+// The test answers are shared between threads (tools/marking_marks.mjs) and
+// then between Python processes, so that every one is marked but the check
+// waits less.
+import os from "os";
+import { spawn, spawnSync } from "child_process";
+import { Worker } from "worker_threads";
+import { ROOT, browserMarker } from "./marking_marks.mjs";
 
 function python(code, input) {
   const py = spawnSync("python3", ["-c", code], { cwd: ROOT, encoding: "utf8", input: input || "", maxBuffer: 1 << 29 });
@@ -56,12 +57,7 @@ for r in stretch_page.records():
 print(json.dumps(out))
 `);
 
-const doc = { addEventListener() {}, querySelectorAll() { return []; }, querySelector() { return null; }, getElementById() { return null; } };
-const ctx = vm.createContext({ console, setTimeout, clearTimeout, Math, JSON, Date, document: doc });
-ctx.window = ctx;
-vm.runInContext(fs.readFileSync(path.join(ROOT, "static/js/quiz.js"), "utf8"), ctx, { filename: "quiz.js" });
-const marker = ctx.MskMarker;
-if (!marker) { console.error("quiz.js did not expose its marker"); process.exit(1); }
+const marker = browserMarker();
 
 const byId = new Map(ITEMS.map((it) => [it.id, it]));
 const promptOf = (it) => (it.lead + " " + it.stem).trim();
@@ -81,6 +77,9 @@ const CASES = [
   ["ks4/computer-science/units-of-data/q4", "A nibble is 4 bytes and a byte is 8 bits", 1],
   ["ks4/computer-science/units-of-data/q4", "A nibble is 8 bits", 0],
   ["ks4/computer-science/units-of-data/q4", "4 and 8", 0],
+  ["ks4/computer-science/units-of-data/q4", "4 for a nibble and 8 for a byte", 2],
+  ["ks4/computer-science/units-of-data/q4", "8 for a nibble and 4 for a byte", 0],
+  ["ks4/computer-science/units-of-data/q4", "4 bytes for a nibble and 8 bits for a byte", 1],
   // A denial earns nothing.
   ["ks4/computer-science/architecture-of-the-cpu/q1", "The ALU never performs arithmetic or logic.", 0],
   ["ks4/computer-science/architecture-of-the-cpu/q1", "It does calculations like addition and compares values", 2],
@@ -114,6 +113,16 @@ const CASES = [
   // A mark point put in the negative is met by a negative answer.
   ["stretch/ks5/ocr/databases/long1", "1NF has no repeating groups.", 1],
   ["stretch/ks4/edexcel/networks-and-network-security/short3", "It cannot stop interception, but the data is useless without the key.", 2],
+  // Big O is the same however it is typed, and one class is never taken for another.
+  ["ks5/algorithms-and-complexity/q5", "It is O(n).", 1],
+  ["ks5/algorithms-and-complexity/q5", "It is O(n\u00b2).", 0],
+  ["ks5/algorithms-and-complexity/q5", "It is O(n^2).", 0],
+  ["ks5/algorithms-and-complexity/q5", "It is O(n!).", 0],
+  ["ks5/algorithms-and-complexity/q5", "Binary search is O(logn).", 1],
+  ["ks5/algorithms-and-complexity/q2", "Quicksort can fall to O(n\u00b2).", 1],
+  ["ks5/algorithms-and-complexity/q2", "Quicksort can fall to O(n^2).", 1],
+  ["ks5/algorithms-and-complexity/q2", "Quicksort can fall to O(n squared).", 1],
+  ["ks5/algorithms-and-complexity/q2", "Merge sort is always O(nlogn).", 1],
   // Words from the brief may be quoted when the question asks for them, but pasting the brief earns nothing.
   ["paper/r093-paper-c/11(a)", "Everything must be ready eight weeks before the festival. They must use the navy and gold colours.", 2],
 ];
@@ -151,26 +160,58 @@ for (const it of ITEMS) {
   for (let k = 0; k < 3; k++) texts.push([0, 1, 2].map(() => allPhrases[rand(allPhrases.length)]).join(rand(2) ? ", and " : " not "));
   for (const t of texts) cases.push({ id: it.id, text: t, points: it.points, prompt: promptOf(it), texts: it.texts, quote: it.quote });
 }
-const js = cases.map((c) => marker.hits(c.text, c.points, { prompt: c.prompt, texts: c.texts, quote: c.quote }));
-const tmp = path.join(ROOT, ".marking-cases.json");
-fs.writeFileSync(tmp, JSON.stringify(cases.map((c) => ({ text: c.text, points: c.points, prompt: c.prompt, texts: c.texts, quote: c.quote }))));
-let py;
-try {
-  py = python(`
+// Every answer to a question goes to the same share.
+const threads = Math.max(1, Math.min(4, os.availableParallelism()));
+const itemNo = new Map(ITEMS.map((it, i) => [it.id, i]));
+const shares = Array.from({ length: threads }, () => ({ items: [], answers: [], where: [] }));
+ITEMS.forEach((it, i) => shares[i % threads].items.push({ points: it.points, prompt: promptOf(it), texts: it.texts, quote: it.quote }));
+cases.forEach((c, k) => {
+  const i = itemNo.get(c.id), share = shares[i % threads];
+  share.answers.push([Math.floor(i / threads), c.text]);
+  share.where.push(k);
+});
+function inThread({ items, answers }) {
+  return new Promise((resolve, reject) => {
+    const w = new Worker(new URL("./marking_marks.mjs", import.meta.url), { workerData: { markingShare: { items, answers } } });
+    w.on("message", resolve);
+    w.on("error", reject);
+    w.on("exit", (code) => { if (code) reject(new Error("a marking thread stopped with code " + code)); });
+  });
+}
+const PY_MARKS = `
 import json, sys
 sys.path.insert(0, ".")
 from mskbuild.marker import hits
-cases = json.load(open(".marking-cases.json"))
-print(json.dumps([hits(c["text"], c["points"], c["prompt"], c["texts"], c["quote"]) for c in cases]))
-`);
-} finally {
-  fs.unlinkSync(tmp);
+share = json.load(sys.stdin)
+items = share["items"]
+out = []
+for i, text in share["answers"]:
+    it = items[i]
+    out.append(json.dumps(hits(text, it["points"], it["prompt"], it["texts"], it["quote"]), separators=(",", ":")))
+print(json.dumps(out))
+`;
+function inPython({ items, answers }) {
+  return new Promise((resolve, reject) => {
+    const p = spawn("python3", ["-c", PY_MARKS], { cwd: ROOT, stdio: ["pipe", "pipe", "inherit"] });
+    let out = "";
+    p.stdout.setEncoding("utf8").on("data", (x) => { out += x; });
+    p.on("error", reject);
+    p.on("close", (code) => { if (code === 0) resolve(JSON.parse(out)); else reject(new Error("the Python marker stopped with code " + code)); });
+    p.stdin.end(JSON.stringify({ items, answers }));
+  });
 }
+function together(results) {
+  const all = new Array(cases.length);
+  results.forEach((r, s) => r.forEach((marks, k) => { all[shares[s].where[k]] = marks; }));
+  return all;
+}
+const js = together(await Promise.all(shares.map(inThread)));
+const py = together(await Promise.all(shares.map(inPython)));
 let disagree = 0;
 cases.forEach((c, i) => {
-  if (JSON.stringify(js[i]) !== JSON.stringify(py[i])) {
+  if (js[i] === undefined || js[i] !== py[i]) {
     disagree += 1;
-    if (disagree <= 20) problems.push(`${c.id}: markers disagree on ${JSON.stringify(c.text).slice(0, 160)}: browser ${JSON.stringify(js[i])}, build ${JSON.stringify(py[i])}`);
+    if (disagree <= 20) problems.push(`${c.id}: markers disagree on ${JSON.stringify(c.text).slice(0, 160)}: browser ${js[i]}, build ${py[i]}`);
   }
 });
 

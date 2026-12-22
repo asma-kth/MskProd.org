@@ -316,6 +316,10 @@
       .replace(/\u00d7/g, " * ").replace(/\u00f7/g, " / ").replace(/\u2260/g, " != ")
       .replace(/\u2264/g, " <= ").replace(/\u2265/g, " >= ").replace(/\u2212/g, "-").replace(/[\u2013\u2014]/g, " , ")
       .replace(/\u00ac/g, " not ").replace(/\u2227/g, " and ").replace(/\u2228/g, " or ").replace(/\u2295/g, " xor ")
+      // powers and Big O, however they are typed: n squared, O(n log n), n factorial
+      .replace(/\u00b2/g, " squared ").replace(/\u00b3/g, " cubed ").replace(/\u207f/g, "^n")
+      .replace(/\bn ?\^ ?2\b/g, "n squared").replace(/\bo ?\( ?n2 ?\)/g, "o(n squared)")
+      .replace(/\bn!(?!=)/g, "n factorial").replace(/\bnlog/g, "n log").replace(/\blogn\b/g, "log n")
       .replace(/\bper ?cent\b/g, " % ")
       .replace(/_/g, " ")
       .replace(/([0-9]),(?=[0-9]{3}(?![0-9]))/g, "$1")
@@ -522,9 +526,10 @@
       /* the value goes to the mention in its own clause, then the nearest,
          then the one before it */
       partFound(A, sides[1] || "").forEach(function (v) {
-        // a lone number has no unit of its own, so "4 bytes" does not give a nibble 4 bits
+        // a lone number has no unit of its own, so "4 bytes" does not give a nibble 4 bits,
+        // but "4 for a nibble" does
         var next = A[v.e + 1];
-        if (v.pos.length === 1 && A[v.s].num && next && !next.op && !next.num && next.seg === A[v.s].seg) return;
+        if (v.pos.length === 1 && A[v.s].num && next && !next.op && !next.num && !STOP.has(next.n) && next.seg === A[v.s].seg) return;
         var best = null, bestKey = null;
         mentions.forEach(function (m) {
           var o = m.o;

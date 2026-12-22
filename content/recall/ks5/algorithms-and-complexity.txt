@@ -1,0 +1,572 @@
+@ Big O notation
+
+1 c def
+Q What does Big O notation describe?
+A How the time or memory an algorithm needs **grows** as the **input size** grows.
+P grows / grow / growth / increases / increase / scales / scale / as the input / input size / more data / number of items
+E It compares how algorithms scale, not exact times.
+X It does not give a time in seconds.
+T c how the time grows as the input grows
+T c how it scales with more data
+T i the exact time in seconds
+
+2 c misc
+Q What does `O(1)` mean?
+A **Constant** time: the same however large the input.
+P constant / same time / same amount of time / doesn't change / does not change / doesn't depend / does not depend / regardless of / however large / no matter how
+E Reading `scores[5]` takes one step in any size of array.
+X It does not mean the algorithm takes one second.
+T c constant time
+T c it takes the same time whatever the size of the input
+T i it takes one second
+
+3 c misc
+Q What is the time complexity of reading an array element by its index?
+A `O(1)`, constant time.
+P o(1) / constant
+E Its address is calculated directly.
+X The length of the array makes no difference.
+T c O(1)
+T c constant time
+T i O(n)
+
+4 c misc
+Q Put these in order, most efficient first: linear, constant, quadratic, logarithmic.
+A **Constant**, **logarithmic**, **linear**, **quadratic**.
+P seq: constant & logarithmic / log & linear & quadratic / polynomial
+E In symbols: `O(1)`, `O(log n)`, `O(n)`, `O(n^2)`.
+X Logarithmic is better than linear, not worse.
+T c constant, logarithmic, linear, quadratic
+T i constant, linear, logarithmic, quadratic
+
+5 c misc
+Q Two loops, one inside the other, each run n times. What is the time complexity?
+A `O(n^2)`: the inner loop runs n times for each pass of the outer one.
+P n squared / o(n^2) / quadratic / polynomial / n * n / n times n
+W o(n) / o(2n) / linear
+E n lots of n steps is n squared.
+X Loops one after the other would be `O(n)`.
+T c O(n^2)
+T c n squared
+T i O(n)
+T i O(2n)
+
+6 s misc
+Q A program loops through n items once, and then loops through them again in a separate loop. What is its time complexity?
+A `O(n)`: 2n steps, with the constant ignored.
+P o(n) / linear
+W n squared / o(n^2) / quadratic / o(2n)
+E The loops are not nested, so the steps are added.
+X Only nested loops multiply to give n squared.
+T c O(n)
+T c linear
+T i O(n^2)
+T i O(2n)
+
+7 c calc
+Q An algorithm takes `5n + 200` steps. What is its time complexity in Big O?
+A `O(n)`.
+P o(n) / linear
+W n squared / o(1) / o(5n)
+E The 5 and the 200 do not affect how it grows.
+X Constants are dropped in Big O.
+T c O(n)
+T c linear
+T i O(5n)
+T i O(1)
+
+8 c explain
+Q Why does Big O drop constants and smaller terms?
+A For **large inputs**, only the **fastest growing** term matters.
+P large / fastest growing / dominant / dominates / biggest term / largest term / highest / insignificant / negligible / very little difference / hardly matter / at scale / growth
+E In `3n + 5`, the 5 soon makes no difference.
+X They are not dropped because they are wrong.
+T c only the dominant term matters for large inputs
+T c they become insignificant
+T i they are always zero
+
+9 c misc
+Q If no case is stated, which case does a Big O complexity usually describe?
+A The **worst** case.
+P worst
+W best / average
+E It is a promise that things get no worse.
+X The best case can be far quicker, but it cannot be relied on.
+T c the worst case
+T i the best case
+
+10 c misc
+Q Checking every possible route in the travelling salesman problem has which kind of complexity?
+A **Factorial**: `O(n!)`.
+P factorial / o(n!)
+W linear / constant / logarithmic
+E Ten cities already give over three million orders.
+X It grows even faster than exponential.
+T c factorial
+T c O(n!)
+T i linear
+
+11 s explain
+Q Why does an `O(2^n)` algorithm soon become unusable?
+A Each extra item **doubles** the work.
+P doubles / double / doubling / doubled / twice / grows too fast / grows too quickly / grows very quickly / grows so fast / exponential / exponentially / explodes / too long / too slow
+E Thirty items need over a billion steps.
+X It has nothing to do with memory size alone.
+T c each extra item doubles the work
+T c it grows exponentially
+T i it runs out of numbers
+
+12 f misc
+Q What does space complexity measure?
+A How the **memory** needed grows with the input.
+P memory / storage / ram
+E Time complexity measures the steps.
+X It is not the size of the program's code.
+T c how much memory it needs as the input grows
+T i how long it takes
+
+@ Searching
+
+13 f misc
+Q What is the worst case time complexity of a linear search?
+A `O(n)`.
+P o(n) / proportional to n / proportional to the number of items
+W log n / n squared / o(1)
+E The target may be last, or missing.
+X Halving the list each time is binary search.
+T c O(n)
+T i O(log n)
+T i O(1)
+
+14 c misc
+Q When does a linear search find its target in `O(1)` time?
+A When the target is the **first** item checked.
+P first / at the start / at the beginning / position 0 / index 0
+W last / sorted
+E That is the best case.
+X Sorted data does not speed up a linear search like this.
+T c when it is the first item
+T c the item is at the start of the list
+T i when it is last
+
+15 c explain
+Q Why is a binary search `O(log n)`?
+A Each comparison **halves** the items left to search.
+P halves / halve / halved / halving / half / divides by two / divided by two / cut in two / splits in two
+E Doubling the list adds only one more comparison.
+X It does not check every item.
+T c each comparison halves the list
+T c it throws away half every time
+T i it checks every item
+
+16 c calc
+Q About how many comparisons does a binary search of 1,000,000 sorted items need at most?
+A About **20**.
+P 20
+E Halving a million about 20 times leaves one item.
+X A linear search could need a million.
+T c 20
+T c about 20
+T i 1000000
+T i 500000
+
+17 s calc
+Q A sorted list doubles in length. How many extra comparisons does a binary search need, at most?
+A Just **1**.
+P all: 1 / one
+W double / doubles / twice / 1 or / or 1
+E The first comparison removes the extra half.
+X The work does not double.
+T c 1
+T c one more
+T i twice as many
+
+18 c explain
+Q Why does a binary search fail on an unsorted list?
+A It throws away half the list because of the **order**, so the target may be in the **half it discarded**.
+P order / discard / discards / discarded / throw away / throws away / thrown away / wrong half / which half / other half / ignored half
+E Without order, the middle item says nothing about the rest.
+X It is not just slower: it can miss the target.
+T c it might discard the half that contains the target
+T c it relies on the order of the items
+T i it would just be slower
+
+19 c misc
+Q When is a linear search a better choice than a binary search?
+A When the data is **unsorted**, or the list is **short**.
+P unsorted / not sorted / isn't sorted / not in order / no order / short / small / few items / only searched once / searched once
+E Sorting first would cost more than it saves.
+X On a long sorted list, binary search wins.
+T c when the list is not sorted
+T c for a small list
+T i when the list is long and sorted
+
+20 c misc
+Q When is it worth sorting a list so that it can be searched faster?
+A When it will be searched **many times**.
+P many times / often / frequently / repeatedly / again and again / more than once / many searches / lots of searches / lots of times / multiple times / multiple searches / regularly
+W once only / only once
+E The sort is paid for once; every search is then quicker.
+X For a single search, a linear search is cheaper.
+T c when it is searched many times
+T c if there will be lots of searches
+T i when it is searched only once
+
+21 c trace
+Q A binary search looks for 25 in this sorted list: 3, 8, 12, 19, 25, 31, 40. Which item is checked second?
+A **31**: 19 is checked first, and 25 is larger.
+P 31
+W 31 or / or 31
+E Positions 4 to 6 remain, and the middle one holds 31.
+X 25 is found on the third check.
+T c 31
+T i 25
+T i 19
+
+22 c misc
+Q In a binary search the target is larger than the middle item. What does `low` become?
+A `mid + 1`.
+P mid + 1 / one more than mid / one above mid / mid plus 1 / mid plus one / one after the middle / just after the middle
+W mid - 1
+E The middle item is already ruled out.
+X `high` becomes `mid - 1` when the target is smaller.
+T c mid + 1
+T c one more than mid
+T i mid - 1
+
+@ Sorting
+
+23 c trace
+Q What is the order of 7, 3, 9, 2 after one pass of an ascending bubble sort?
+A **3, 7, 2, 9**.
+P seq: 3 & 7 & 2 & 9
+E 7 and 3 swap, 7 and 9 stay, 9 and 2 swap.
+X One pass only puts the largest item in place.
+T c 3, 7, 2, 9
+T i 2, 3, 7, 9
+T i 3, 7, 9, 2
+
+24 c trace
+Q An ascending insertion sort has just placed the second item of 6, 4, 9, 1. What is the list now?
+A **4, 6, 9, 1**.
+P seq: 4 & 6 & 9 & 1
+E The 4 moves in front of the 6; the rest wait.
+X The whole list is not sorted yet.
+T c 4, 6, 9, 1
+T i 1, 4, 6, 9
+
+25 c misc
+Q How can a bubble sort finish an already sorted list in `O(n)` time?
+A A **swap flag** stops it after a pass with **no swaps**.
+P swap flag / flag / no swaps / no swap / without swaps / without any swaps / nothing swapped / nothing was swapped / no items swapped / didn't swap / did not swap / stop early / stops early / ends early
+E One pass is enough to prove the list is sorted.
+X Without a flag it repeats every pass.
+T c a flag stops it when there are no swaps
+T c it stops early if nothing was swapped
+T i it halves the list
+
+26 c misc
+Q For what kind of list is an insertion sort a good choice?
+A A **small** or **nearly sorted** one.
+P small / short / nearly sorted / almost sorted / mostly sorted / partly sorted / partially sorted / already sorted / few items / stream
+W large / very long / huge
+E It barely moves items that are nearly in place.
+X On a long random list it is `O(n^2)`.
+T c a small list
+T c one that is almost sorted
+T i a very large list
+
+27 c misc
+Q What is the main strength of a merge sort?
+A It is `O(n log n)` in **every case**.
+P every case / all cases / any case / consistent / consistently / always / guaranteed / guarantee / worst case / reliable / predictable / n log n
+W o(1) / n squared
+E The data can never slow it down.
+X Its weakness is the extra memory it needs.
+T c it is always O(n log n)
+T c its speed is consistent
+T i it needs no extra memory
+
+28 c compare need=2
+Q Compare the extra memory needed by a merge sort and a bubble sort.
+A A **merge sort** needs **more**, `O(n)`, to store its sub lists; a **bubble sort** needs almost **none**, `O(1)`.
+P pair: merge ~ more / o(n) / sub lists / sublists / a lot / extra / lots / higher / grows
+P pair: bubble ~ none / o(1) / less / constant / little / in place / no extra / lower / hardly any
+E Speed is paid for with memory.
+X A bubble sort swaps items inside the same list.
+T c merge sort needs O(n) and bubble sort needs O(1)
+T c merge sort uses more memory and bubble sort uses hardly any
+T p merge sort uses more
+T i bubble sort needs more and merge sort needs none
+
+29 c misc
+Q What does the partition step of a quicksort do?
+A Moves items **smaller** than the pivot to one side and **larger** ones to the other.
+P all: smaller / less / lower / below & larger / greater / bigger / higher / more / above / other side
+E The pivot is then in its final place.
+X It does not split the list into equal halves.
+T c puts smaller values on one side of the pivot and larger on the other
+T i splits the list into two equal halves
+
+30 c misc
+Q Which choice of pivot makes a quicksort fall to `O(n^2)`?
+A One that is always the **smallest** or **largest** item.
+P smallest / largest / biggest / lowest / highest / minimum / maximum / extreme / first item of a sorted / already sorted
+W middle / median
+E Each partition then removes only one item.
+X A pivot near the middle value splits the list well.
+T c the smallest or largest item
+T i the median item
+
+31 c explain
+Q Memory is limited. Why might a quicksort be chosen over a merge sort?
+A It sorts **in place**, needing only about `O(log n)` extra space.
+P in place / less memory / less space / less extra / log n / no extra list / no extra lists / doesn't need extra / does not need extra / no sub lists / without copying
+E A merge sort needs `O(n)` space for its sub lists.
+X Its worst case time is worse, not better.
+T c it sorts in place
+T c it uses less memory
+T i its worst case is faster
+
+32 c trace
+Q Two sorted lists, 2 and 7, and 3 and 5, are merged. Which value is placed third?
+A **5**: the merged list is 2, 3, 5, 7.
+P 5
+W 5 or / or 5
+E The smaller front item is taken each time.
+X The lists are not simply joined end to end.
+T c 5
+T i 7
+T i 3
+
+33 c scen
+Q Readings arrive one at a time and must always stay in order. Which sort suits this best?
+A An **insertion sort**.
+P insertion
+W merge / quicksort / quick / bubble
+E Each new reading is placed straight into position.
+X A merge sort needs the whole list first.
+T c insertion sort
+T i merge sort
+
+34 c scen
+Q A hospital system must never take longer than expected to sort a long list. Which sort suits this best?
+A A **merge sort**.
+P merge
+W quicksort / quick sort / bubble / insertion
+E It is `O(n log n)` even in the worst case.
+X A quicksort can fall to `O(n^2)`.
+T c merge sort
+T i quicksort
+
+@ Trees and graphs
+
+35 f misc
+Q Which data structure does a depth first search use?
+A A **stack**.
+P stack / recursion / call stack
+W queue
+E The last node found is explored next.
+X A queue gives a breadth first search.
+T c a stack
+T i a queue
+
+36 c def
+Q How does a depth first search explore a graph?
+A It goes **as deep as possible** along one path, then **backtracks**.
+P deep / deeper / as far as / one path / one branch / one route / backtrack / backtracks / to the end / dead end
+W level by level / all neighbours first
+E This suits solving a maze.
+X Visiting level by level is breadth first.
+T c it goes as deep as it can before backtracking
+T c follow one path to the end, then go back
+T i level by level
+
+37 c misc
+Q What does a breadth first search find in an unweighted graph?
+A The **shortest path**: the one with the fewest edges.
+P shortest / fewest edges / fewest steps / fewest nodes / nearest / closest / quickest
+W longest
+E It reaches every node by the fewest steps.
+X With weights, use Dijkstra's algorithm.
+T c the shortest path
+T i the longest path
+
+38 c misc
+Q In what order does a pre order traversal visit a node and its subtrees?
+A **Node**, **left**, **right**.
+P seq: node / root / parent & left & right
+E It is used to copy a tree.
+X Left, node, right is in order.
+T c node, left, right
+T c root, left, right
+T i left, node, right
+
+39 c misc
+Q In what order does a post order traversal visit a node and its subtrees?
+A **Left**, **right**, **node**.
+P seq: left & right & node / root / parent
+E It is used to delete a tree, because the children go first.
+X Node, left, right is pre order.
+T c left, right, node
+T c left, right, root
+T i node, left, right
+
+40 s trace
+Q The numbers 50, 30, 70, 20, 40 are inserted in that order into an empty binary search tree. What does a post order traversal output?
+A **20, 40, 30, 70, 50**.
+P seq: 20 & 40 & 30 & 70 & 50
+E 30 has children 20 and 40, and 50 has children 30 and 70.
+X Ascending order would be an in order traversal.
+T c 20, 40, 30, 70, 50
+T i 20, 30, 40, 50, 70
+T i 50, 30, 20, 40, 70
+
+@ Dijkstra and A star
+
+41 c misc need=2
+Q What distance does each node start with in Dijkstra's algorithm?
+A **Zero** for the **source** and **infinity** for every **other** node.
+P pair: source / start node / starting node / first node / start point / starting point ~ 0 / zero
+P pair: other / others / every other / all other / rest / remaining ~ infinity / infinite / unknown
+W every node starts at 0 / all nodes start at 0 / every node is 0 / all nodes are 0 / all of them are 0
+E Nothing else has been reached yet.
+X The others do not start at zero.
+T c the source is 0 and the others are infinity
+T p the start node is 0
+T i the source is infinity and the others are 0
+
+42 c misc
+Q Which node does Dijkstra's algorithm visit next?
+A The **unvisited** node with the **smallest** distance.
+P smallest / shortest / lowest / least / minimum / closest / nearest
+W largest / longest / furthest
+E Its shortest distance is now certain.
+X It is not simply the next neighbour in the list.
+T c the unvisited node with the smallest distance
+T c the closest unvisited node
+T i the node furthest away
+
+43 c misc
+Q In Dijkstra's algorithm, when is a node's recorded distance replaced?
+A When a **shorter** route to it is found.
+P shorter / smaller / less / lower / better / quicker / improved
+W longer / larger / greater
+E The previous node is updated too.
+X A longer route is ignored.
+T c when a shorter route is found
+T i when a longer route is found
+
+44 c explain
+Q Why does Dijkstra's algorithm record each node's previous node?
+A So the **route** can be rebuilt by working **backwards** from the destination.
+P route / path / backwards / trace back / work back / rebuild / reconstruct / retrace / how it got there
+E The distances alone do not say which way to go.
+X It is not to count the nodes.
+T c so the route can be worked out backwards
+T c to trace back the path
+T i to count the nodes
+
+45 c calc
+Q These roads join four towns: A to B is 4, A to C is 1, C to B is 2, B to D is 5. What is the shortest distance from A to D?
+A **8**: A to C, C to B, then B to D, which is 1 + 2 + 5.
+P 8
+E Going through C reaches B in 3, not 4.
+X A to B to D is 9, which is longer.
+T c 8
+T i 9
+T i 12
+
+46 c misc
+Q Which edge weights make Dijkstra's algorithm unreliable?
+A **Negative** ones.
+P negative / below 0 / less than 0 / under 0 / minus
+W positive / non negative
+E A later negative edge could shorten a finished route.
+X Large positive weights cause no problem.
+T c negative weights
+T i positive weights
+
+47 c misc
+Q In A star, what does `g(n)` stand for?
+A The **actual cost** from the **start** to node n.
+P from the start / from start / cost so far / so far / actual cost / actual distance / already travelled / distance travelled / real cost
+W estimate / estimated / heuristic / to the goal
+E It is known exactly, not guessed.
+X The estimate still to come is `h(n)`.
+T c the actual cost from the start
+T c the distance travelled so far
+T i the estimated cost to the goal
+
+48 c misc
+Q In A star, what does `h(n)` stand for?
+A The **estimated** cost from node n to the **goal**.
+P estimate / estimated / estimates / heuristic / to the goal / to the destination / to the end / remaining / still to go / left to go
+W from the start / actual cost
+E The straight line distance is a common choice.
+X The cost so far is `g(n)`.
+T c an estimate of the cost to the goal
+T c the heuristic
+T i the actual cost from the start
+
+49 c calc
+Q In A star, one node has g = 6 and h = 5, and another has g = 4 and h = 8. What is the f value of the node chosen next?
+A **11**: 6 + 5 = 11 is lower than 4 + 8 = 12.
+P 11
+W 12 is lower / chooses 12
+E A star expands the node with the lowest f.
+X The lowest g alone does not decide it.
+T c 11
+T i 12
+
+50 c misc
+Q What value of `h(n)` turns A star into Dijkstra's algorithm?
+A **0** for every node.
+P 0 / zero
+W infinity / infinite
+E With no estimate, only the cost so far matters.
+X An infinite estimate would stop the search.
+T c 0
+T c zero
+T i infinity
+
+51 c explain
+Q Why does A star usually visit fewer nodes than Dijkstra's algorithm?
+A Its heuristic guides the search **towards the goal**.
+P towards the goal / toward the goal / towards the destination / towards the target / guides / guided / guide / directs / directed / right direction / direction of the goal / focuses / focused / away from the goal
+E Dijkstra spreads out in every direction.
+X It does not skip nodes at random.
+T c the heuristic guides it towards the goal
+T c it searches in the right direction first
+T i it skips nodes at random
+
+52 s misc
+Q What can go wrong if A star's heuristic overestimates the remaining cost?
+A It may **not** find the **shortest** path.
+P not find the shortest / not the shortest / not be the shortest / not optimal / not be optimal / isn't the shortest / isn't optimal / suboptimal / miss / misses / wrong route / wrong path / longer route / longer path / no longer guaranteed / not guaranteed / not find the best / not the best / not be the best / worse route
+E A good node can look too expensive to try.
+X An underestimate only costs a little time.
+T c it may not find the shortest path
+T c the route might be longer than it needs to be
+T i it always finds the shortest path
+
+53 s exam self exam=4
+Q A bubble sort and a merge sort both sort 1,000,000 records. Explain, using Big O, which is suitable.
+A A **bubble sort** is `O(n^2)`, about a **million million** steps, which is far too slow. A **merge sort** is `O(n log n)`, about **20 million** steps, so it is suitable, provided there is room for its `O(n)` **extra memory**.
+P Bubble sort is `O(n^2)`, with a reason such as nested passes
+P Merge sort is `O(n log n)`, with a reason such as halving then merging
+P Compares the size of the numbers of steps for a million records
+P Chooses merge sort, noting its `O(n)` extra memory
+E Justify each complexity, then decide.
+X Naming the complexities with no reasons earns only part of the marks.
+
+54 s exam self exam=5
+Q Four places are joined by these roads: A to B is 4, A to C is 1, C to B is 2, B to D is 5, C to D is 9. Show how Dijkstra's algorithm finds the shortest route from A to D.
+A Start: A is 0, the rest are infinity. **Visit A**: B becomes 4 and C becomes 1. **Visit C**, the smallest: B improves to **3** through C, and D becomes 10. **Visit B**: D improves to **8** through B. **Visit D** and stop. Working backwards, the route is **A, C, B, D**, with length 8.
+P A starts at 0 and the others at infinity
+P Visits C before B, because 1 is smaller than 4
+P B is updated from 4 to 3, through C
+P D is updated from 10 to 8, through B
+P Works backwards to give A, C, B, D
+E A table of distances and previous nodes makes this easy to follow.
+X Going straight from C to D gives 10, which is not the shortest.

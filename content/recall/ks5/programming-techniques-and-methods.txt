@@ -1,0 +1,531 @@
+@ Recursion
+
+1 f def
+Q What is recursion?
+A A subroutine that **calls itself**.
+P calls itself / call itself / calling itself / invokes itself / called within itself / called inside itself / calls the same function / calls the same subroutine / function calls its own
+E Each call works on a smaller version of the same problem.
+X A loop repeats code without calling the subroutine again.
+T c a function that calls itself
+T i a loop that repeats
+
+2 c misc
+Q What must be true of the value passed on in the general case of a recursive subroutine?
+A It must move **closer to the base case**.
+P closer / nearer / towards / smaller / simpler / approach / approaches
+E For example, `factorial(n - 1)` moves towards 1.
+X If it never gets closer, the calls never stop.
+T c it moves towards the base case
+T c it gets smaller each time
+T i it must stay the same
+
+3 c explain
+Q A recursive subroutine has no base case. What happens when it runs?
+A It **never stops** calling itself, until the **stack overflows**.
+P never stops / never ends / doesn't stop / does not stop / infinite / infinitely / forever / overflow / overflows / crash / crashes / runs out of memory / run out of memory / keeps calling / runs out of stack
+E Nothing tells it to return.
+X It does not simply return nothing.
+T c a stack overflow
+T c it calls itself forever
+T i it returns nothing
+
+4 f trace
+Q What does `factorial(4)` return?
+```python
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+```
+A **24**, because 4 x 3 x 2 x 1 = 24.
+P 24
+E Each call multiplies n by the factorial of the number below it.
+X It multiplies; it does not add to give 10.
+T c 24
+T i 10
+T i 4
+
+5 c trace
+Q What does `count(8)` return?
+```pseudo
+function count(n)
+    if n == 0 then
+        return 0
+    endif
+    return 1 + count(n DIV 2)
+endfunction
+```
+A **4**: the calls use 8, 4, 2 and 1, and each adds 1.
+P 4
+W 3 or / or 3
+E The call with 0 is the base case and adds nothing.
+X It counts the calls before 0, so it is not 8.
+T c 4
+T i 8
+T i 3
+
+6 c misc
+Q Which condition is the base case here?
+```python
+def power(b, e):
+    if e == 0:
+        return 1
+    return b * power(b, e - 1)
+```
+A `e == 0`, where it returns 1 without calling itself.
+P e == 0 / e is 0 / e equals 0 / e = 0 / when e is zero / exponent is 0
+E Every other call has an exponent one smaller.
+X The line that calls `power` again is the general case.
+T c e == 0
+T c when e is 0
+T i e - 1
+
+7 c misc
+Q What is added to the call stack each time a subroutine is called?
+A A **stack frame**.
+P stack frame / frame / activation record
+E It is removed when the call returns.
+X The base case is part of the code, not something stored.
+T c a stack frame
+T i a base case
+
+8 c misc need=2
+Q Name two things a stack frame holds.
+A The **parameters**, the **local variables** and the **return address**.
+P parameters / parameter / arguments / argument
+P local variables / local variable / locals / variables
+P return address / where to return / address to return to / return point
+E This lets each call keep its own values.
+X Global variables are stored elsewhere.
+T c parameters and the return address
+T c local variables and arguments
+T p the return address
+T i the compiler and the editor
+
+9 c compare need=2
+Q Compare the memory used by recursion and by iteration.
+A **Recursion** adds a stack frame per call, so memory **grows** with depth; **iteration** uses a **constant** amount.
+P pair: recursion / recursive ~ more / grows / increases / stack frame / frame / frames / each call / every call / higher / a lot
+P pair: iteration / iterative / loop / loops ~ constant / less / same / fixed / little / lower / doesn't grow / does not grow
+E A deep recursion can use up the stack.
+X A loop does not add a stack frame each time round.
+T c recursion uses more memory and iteration uses a constant amount
+T c recursion adds a stack frame for each call but a loop uses the same memory
+T p recursion uses more memory
+T i iteration uses more memory and recursion uses less
+
+10 f misc
+Q Which usually runs faster, recursion or iteration?
+A **Iteration**.
+P iteration / iterative / loop / loops / looping
+W recursion or / or iteration / recursion is faster / recursive is faster
+E It avoids the cost of each subroutine call.
+X Recursion is often clearer, not faster.
+T c iteration
+T c a loop
+T i recursion
+
+11 c explain
+Q Why is recursion usually slower than a loop?
+A Each call has an **overhead**: a stack frame must be created and removed.
+P overhead / stack frame / frames / function call / function calls / subroutine call / each call / every call / calling / pushing / extra work
+E A loop simply jumps back to the start.
+X It does not do more useful work.
+T c each call has an overhead
+T c a stack frame is created every time
+T i because it has no base case
+
+12 c misc need=2
+Q Give two problems that suit recursion.
+A **Tree traversal**, **merge sort**, **quicksort**, **depth first search** and the **Tower of Hanoi**.
+P tree / trees
+P merge sort / mergesort
+P quicksort / quick sort
+P depth first / graph / graphs / maze / mazes
+P hanoi
+P factorial / factorials / fibonacci
+P binary search / divide and conquer
+E Each is made of smaller copies of itself.
+X Printing a list once suits a loop.
+T c tree traversal and merge sort
+T c factorials and quicksort
+T p walking through a tree
+T i printing a list once
+
+13 c misc
+Q Badly written recursion can overflow the stack. What is the matching risk of a badly written loop?
+A An **infinite loop**.
+P infinite / infinitely / never ends / never stops / doesn't stop / does not stop / forever / endless / never end
+E The condition to stop is never met.
+X A loop does not use up the stack.
+T c an infinite loop
+T c it runs forever
+T i a syntax error
+
+14 s scen
+Q A recursive function that adds the numbers from 1 to n crashes when n is 100000. How could it be fixed?
+A Rewrite it with a **loop**, which uses constant memory.
+P loop / loops / iteration / iterative / iteratively / formula / n * (n + 1)
+E One stack frame is enough for a loop.
+X More parameters would only make each frame bigger.
+T c use a loop instead
+T c write it iteratively
+T i add more parameters
+
+@ Parameters, scope and lifetime
+
+15 f misc
+Q What is passed to a subroutine when a parameter is passed by value?
+A A **copy** of the data.
+P copy / copied / copies / duplicate
+W address
+E Changes to the copy are lost when the subroutine ends.
+X Passing by reference sends the address.
+T c a copy of the value
+T i the memory address
+
+16 f misc
+Q What is passed to a subroutine when a parameter is passed by reference?
+A The **memory address** of the data.
+P address / memory location / location in memory / pointer / where it is stored
+W copy of
+E The subroutine works on the original.
+X Passing by value sends a copy.
+T c the memory address
+T c a pointer to the original
+T i a copy of the data
+
+17 c output
+Q What does this program output?
+```pseudo
+procedure addOne(x:byVal)
+    x = x + 1
+endprocedure
+
+num = 5
+addOne(num)
+print(num)
+```
+A **5**: only the copy changed.
+P 5
+W 5 or / or 5
+E `byVal` passes a copy, so `num` is untouched.
+X It would be 6 only if `x` were passed `byRef`.
+T c 5
+T i 6
+
+18 c output
+Q What does this program output?
+```pseudo
+procedure addOne(x:byRef)
+    x = x + 1
+endprocedure
+
+num = 5
+addOne(num)
+print(num)
+```
+A **6**: the original was changed.
+P 6
+E `byRef` passes the address, so the procedure changes `num` itself.
+X It would be 5 only if `x` were passed `byVal`.
+T c 6
+T i 5
+
+19 c explain
+Q Why is a very large array usually passed by reference?
+A Only the **address** is passed, so nothing is **copied**, saving time and memory.
+P address / no copy / not copied / isn't copied / nothing is copied / without copying / avoid copying / avoids copying / doesn't copy / does not copy / saves memory / save memory / less memory / uses less
+E Copying a million items would be slow.
+X It is not done to protect the array.
+T c the array is not copied
+T c only the address is passed
+T i to protect the array from changes
+
+20 c misc
+Q What is the danger of passing a parameter by reference?
+A The subroutine can **change the original** unexpectedly: a **side effect**.
+P side effect / side effects / change the original / changes the original / original can be changed / original could be changed / original is changed / original data changed / original may be changed / overwrite / overwritten / accidentally / unexpectedly / by accident
+E The caller may not expect its data to change.
+X It does not use more memory.
+T c side effects
+T c the original could be changed by accident
+T i it uses more memory
+
+21 c compare need=2
+Q What is the difference between the scope and the lifetime of a variable?
+A **Scope** is **where** it can be accessed; **lifetime** is **how long** it exists in memory.
+P pair: scope ~ where / accessed / access / used / part of the program / region / parts
+P pair: lifetime ~ how long / long / when / exists / time / duration
+E A local variable has a small scope and a short lifetime.
+X Scope is about place, lifetime about time.
+T c scope is where it can be used, lifetime is how long it exists
+T p scope is where it can be accessed
+T i scope is how long it exists and lifetime is where it can be used
+
+22 f misc
+Q Where can a local variable be used?
+A Only **inside the subroutine** that declares it.
+P in the subroutine / in the function / in the procedure / function it was / subroutine it was / inside the subroutine / within the subroutine / inside its subroutine / within its subroutine / in its own subroutine / in that subroutine / only in the subroutine / inside the function / within the function / in its function / in that function / only in the function / inside the procedure / where it is declared / where it was declared / where it is created
+E Other subroutines cannot see it.
+X A global variable can be used anywhere.
+T c only inside the subroutine that declares it
+T c within the function where it was created
+T i anywhere in the program
+
+23 c misc
+Q When does the lifetime of a local variable end?
+A When its subroutine **returns**.
+P returns / return / ends / end / finishes / finish / finished / completes / exits / stops running / terminates
+W program ends / program finishes
+E Its memory is freed with the stack frame.
+X A global variable lasts until the program ends.
+T c when the subroutine ends
+T c when the function returns
+T i when the program ends
+
+24 c misc need=2
+Q Give two reasons to prefer local variables to global ones.
+A They **cannot be changed from elsewhere**, faults are **easier to trace**, the subroutine can be **tested on its own**, and their **memory is freed** when it ends.
+P cannot be changed / can't be changed / can't change / cannot change / not changed by / only changed / other parts cannot / protected / no side effects / can't be altered / cannot be altered
+P easier to trace / easier to find / easier to debug / easier to test / easier to understand / debugging / tested on its own / in isolation / testing
+P memory is freed / memory freed / frees memory / less memory / saves memory / released
+P same name / names / reuse / reused / no clash / modular
+E Each subroutine can be understood by itself.
+X Local variables do not last longer.
+T c they can't be changed by other subroutines and it is easier to debug
+T p they save memory
+T i they last for the whole program
+
+25 c scen
+Q Two subroutines each use a local variable called `total`. Why do they not clash?
+A Each `total` has its own **scope**: it exists only inside its own subroutine.
+P scope / separate / own subroutine / own function / different subroutine / different subroutines / only exists in / only exists inside / local to / independent
+E Two local variables can share a name safely.
+X The program does not rename them.
+T c they have different scope
+T c each one only exists inside its own subroutine
+T i the computer renames one
+
+@ IDE features
+
+26 f def
+Q What does a breakpoint do?
+A It **pauses** the program at a chosen line.
+P pause / pauses / paused / stop / stops / stopped / halt / halts / freeze
+W deletes / fixes
+E The variables can then be inspected.
+X It does not fix the fault for you.
+T c it pauses the program at a chosen line
+T i it fixes the error
+
+27 c def
+Q What does stepping let a programmer do?
+A Run the program **one line at a time**.
+P one line at a time / line by line / one line / each line / single line / one instruction at a time / one statement at a time / one at a time
+E The path taken can be followed exactly.
+X It does not run the whole program at once.
+T c run the code line by line
+T c run one line at a time
+T i skip to the end of the program
+
+28 c def
+Q What does a variable watch show?
+A The **value** of a variable as the program runs.
+P value / values / contents / what is stored / what it holds
+E A wrong value shows where the fault begins.
+X It does not list the errors.
+T c the value of a variable while the program runs
+T i a list of errors
+
+29 c scen need=2
+Q A program runs but gives the wrong total. Name two IDE debugging tools that would help find out why.
+A **Breakpoints**, **stepping** and **variable watches**.
+P breakpoint / breakpoints / break point / break points
+P stepping / step / step through / line by line
+P watch / watches / variable watch / watch window / trace
+E This is a logic error, so the translator reports nothing.
+X Error diagnostics find syntax errors, not logic errors.
+T c breakpoints and variable watches
+T c stepping through and setting a breakpoint
+T p a breakpoint
+T i syntax highlighting
+
+30 f misc
+Q How does syntax highlighting help a programmer?
+A It shows keywords, strings and comments in different **colours**, so mistakes stand out.
+P colour / colours / coloured / stand out / easier to read / easy to read / readable / spot mistakes / spot errors
+E An unclosed string changes the colour of everything after it.
+X It does not run the program.
+T c it colours the keywords
+T c it makes the code easier to read
+T i it runs the code
+
+31 f misc
+Q How does auto complete save time?
+A It **suggests** the rest of a name as it is typed.
+P suggests / suggest / suggestion / suggestions / finishes / completes the / predicts / predict / fills in / less typing / fewer typing / fewer mistakes / fewer errors
+E It also avoids spelling a name wrongly.
+X It does not write the whole program.
+T c it suggests the rest of the word
+T c there is less typing
+T i it tests the program
+
+32 c misc need=2
+Q What two things do error diagnostics tell a programmer?
+A The **line** where the error is, and the **type** of error.
+P line / location / position
+P type / kind / what is wrong / what went wrong / description / reason / cause
+E They report errors the translator finds.
+X They do not correct the error.
+T c the line number and the type of error
+T p which line it is on
+T i how to write an algorithm
+
+@ Computational methods
+
+33 c misc need=2
+Q Give two things that make a problem suitable for a computational solution.
+A It can be **defined precisely**, the **data is available**, the **rules can be stated**, and it can be solved in an **acceptable time**.
+P defined / precise / precisely / clearly defined / clear
+P data is available / data available / available data / enough data / data needed
+P rules / steps / algorithm / logical
+P acceptable time / reasonable time / enough time / time / resources / memory
+E Choosing the most beautiful painting fails the first test.
+X Being difficult does not make it suitable.
+T c it can be defined precisely and the data is available
+T p the rules can be written down
+T i it must be difficult
+
+34 c misc need=2
+Q Describe the two main stages of the divide and conquer approach.
+A **Split** the problem into smaller versions of itself, then **combine** their solutions.
+P split / splits / splitting / smaller / halves / halve / halving / break down / breaks down / breaking / sub problems
+P combine / combines / combining / combined / merge / merges / merging / put back together / join / joined
+E The small versions are solved in between.
+X It does not try every possible answer.
+T c split it into smaller problems, then combine the answers
+T p break it into smaller parts
+T i try every possible answer
+
+35 f misc
+Q Which search uses divide and conquer, binary or linear?
+A **Binary** search.
+P binary
+W linear is / linear search is / or linear
+E It halves the range at each step.
+X A linear search checks every item in turn.
+T c binary search
+T i linear search
+
+36 c scen
+Q A sudoku program places a 7, then finds that no number fits the next square. What does backtracking make it do?
+A **Go back** to the last choice and try a **different** number.
+P go back / goes back / going back / return / returns / undo / undoes / undoing / remove the 7 / removes the 7 / last choice / last decision / previous / try another / tries another / try a different / tries a different / different number
+E It gives up a path as soon as that path fails.
+X It does not start the whole puzzle again.
+T c it goes back to the last choice and tries another number
+T c undo the 7
+T i it guesses at random
+
+37 c scen
+Q A supermarket searches years of receipts to find products often bought together. Which computational method is this?
+A **Data mining**.
+P data mining / mining
+W heuristic / heuristics / backtracking / pipelining
+E The pattern was not known before.
+X A normal query answers a question you already have.
+T c data mining
+T i backtracking
+
+38 c misc
+Q What does a heuristic give up in return for speed?
+A The **guarantee** that the answer is the best one: **optimality**.
+P optimal / not optimal / isn't optimal / optimality / guarantee / no guarantee / guaranteed / not guaranteed / isn't guaranteed / not the best / not be the best / may not be best / isn't the best / accuracy / perfect / perfection / certainty
+W always finds the best / memory
+E Good enough now can beat perfect too late.
+X It does not give up memory.
+T c the guarantee of the best answer
+T c accuracy
+T i memory
+
+39 c scen
+Q Why does a satnav use a heuristic rather than checking every possible route?
+A There are **too many** routes, so checking them all would take **too long**.
+P too many / too long / too slow / so many / millions / takes ages / impractical / takes too much time / would take a long time / quicker / faster / time
+E A driver needs a good route in seconds.
+X The other routes are known; there are just too many.
+T c checking them all would take too long
+T c there are too many routes
+T i it does not know the roads
+
+40 c scen
+Q An airline simulates a million customers booking at once, before launching its new site. Which computational method is this?
+A **Performance modelling**.
+P performance modelling / performance modeling / performance model / modelling / modeling
+W data mining / visualisation / pipelining
+E It predicts how the system copes under load.
+X Data mining looks for patterns in existing data.
+T c performance modelling
+T i data mining
+
+41 c misc need=2
+Q How does pipelining let more work be finished in the same time?
+A The process is split into **stages**, and different items are at different stages **at the same time**.
+P stages / stage / steps / parts
+P at the same time / simultaneously / at once / in parallel / overlap / overlapping / overlaps / concurrently / while
+E One item no longer waits for another to finish completely.
+X Each item still takes as long as before.
+T c it is split into stages and different items are worked on at the same time
+T p it is split into stages
+T i each item is done twice
+
+42 c scen
+Q One load is washed while the last dries and the one before is ironed. Which computational method is this?
+A **Pipelining**.
+P pipelining / pipeline / pipelines
+W backtracking / heuristic / data mining / recursion
+E Each stage works on a different item.
+X Backtracking undoes a choice that failed.
+T c pipelining
+T i backtracking
+
+43 c scen
+Q A scientist turns ten thousand temperature readings into a line graph. Which computational method is this?
+A **Visualisation**.
+P visualisation / visualising / visualise / visualization
+W data mining / modelling
+E A trend is far easier to see in a graph.
+X Data mining would search for the pattern by program.
+T c visualisation
+T i performance modelling
+
+44 c explain
+Q Why present data as a chart rather than a table of figures?
+A People **spot patterns** in a picture far faster.
+P pattern / patterns / trend / trends / easier to see / easier to understand / easier to read / easy to understand / spot / quicker to understand / faster to understand / at a glance
+E Ten thousand rows hide what one line shows.
+X A chart does not make the data more accurate.
+T c patterns are easier to see
+T c it is easier to understand
+T i it makes the data more accurate
+
+45 s exam self exam=4
+Q Write a recursive function `sumTo(n)` that returns the total of the whole numbers from 1 to n.
+A When n is 1 it returns 1 and stops: `if n == 1 then return 1`. Otherwise it returns n plus the total of the numbers below it: `return n + sumTo(n - 1)`. Each call is one closer to 1, so it always stops.
+P A function called `sumTo` with one parameter
+P A base case that returns a value without calling itself, such as n equal to 1
+P A general case that calls `sumTo(n - 1)`
+P Adds n to the result of that call, and returns it
+E Check it by hand: `sumTo(3)` is 3 + 2 + 1 = 6.
+X A loop inside the function would be iteration, not recursion.
+
+46 s exam self exam=4
+Q A city plans a new network of tram lines. Explain how performance modelling and visualisation could help.
+A **Performance modelling** could simulate rush hour passengers on each route, showing where trams would be **overcrowded** before anything is built, which is **cheaper and safer** than building first. **Visualisation** could show the results as a **coloured map**, so planners **see the busiest stops at a glance** instead of reading tables.
+P Modelling: simulates passengers or trams under different loads
+P Modelling: cheaper or safer than building first and finding out
+P Visualisation: shows the results as a map or chart
+P Visualisation: patterns, such as the busiest stops, are seen quickly
+E Link each method to the trams, not only to its definition.
+X Two definitions with no trams would earn little.
