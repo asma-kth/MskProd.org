@@ -66,7 +66,7 @@ T c a tick
 T i a byte
 
 8 c misc
-Q Does every instruction take exactly one clock tick?
+Q Does every instruction take exactly one clock tick? Explain.
 A **No**. An instruction can take **several ticks**, and a modern core **overlaps** the stages of different instructions.
 P several ticks / more than one / many ticks / multiple ticks / several cycles / multiple cycles / many cycles / overlap / overlaps / pipelining / pipeline / different numbers / some take longer / longer
 W yes

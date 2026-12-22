@@ -1,0 +1,338 @@
+@ Linear search
+
+1 f def
+Q How does a linear search find an item?
+A It checks **each item in turn**, from the start, until it finds the target or reaches the end.
+P each item / every item / each element / every element / one by one / in turn / one at a time / item by item / sequentially / in order / goes through / go through / through the list / start to the end / from the start / from the beginning
+E It needs no preparation, but on a long list it can take many checks.
+X It does not halve the list: that is binary search.
+T c it checks each item in turn until it finds the target
+T c it looks at every element one by one
+T i it halves the list each time
+
+2 f term
+Q What kind of list can a linear search be used on?
+A **Any list**, sorted or unsorted.
+P unsorted / not sorted / sorted or unsorted / sorted and unsorted / any order / no order / whatever order / doesn't matter / does not matter / not need sorting / not have to be sorted / not need to be sorted / any list / any kind / any type / every list / all lists
+W must be sorted / need to be sorted / needs to be sorted / has to be sorted / sorted lists only
+E It checks every item in turn, so the order does not matter.
+X Only binary search needs a sorted list.
+T c any list, sorted or unsorted
+T c unsorted ones too
+T c any list, it doesn't need to be sorted
+T i only sorted lists
+
+3 c explain
+Q In the worst case, which items does a linear search check?
+A **Every item**, when the target is last or not in the list at all.
+P every item / each item / every element / each element / whole list / entire list / everything / every one / all items / all elements / full list
+E On a list of n items, the worst case is n comparisons.
+X The worst case is not half the list: it is all of it.
+T c every item in the list
+T c the whole list
+T i half the list
+
+4 c explain
+Q When is a linear search a sensible choice?
+A When the list is **unsorted** or **small**, or it is only searched once.
+P unsorted / not sorted / isn't sorted / not in order / small / short / few items / searched once / only once / one search
+E Sorting a list just to search it once can cost more than the search saves.
+X Linear search is not always worse: on a small or unsorted list it is often the best choice.
+T c when the list is unsorted
+T c when the list is small
+T i when the list is huge and sorted
+
+5 c scen need=2
+Q An unsorted list is searched only once. Which search should be used, and why?
+A **Linear search**, because **binary search needs a sorted list**, and sorting first would cost more than it saves.
+P linear
+P sorted / sort / sorting / in order / ordered
+E Linear search can start straight away on the list as it is.
+X Binary search is faster only once the list is sorted.
+T c linear search, because binary search needs the list to be sorted
+T p linear search
+T i binary search
+
+@ Binary search
+
+6 f term
+Q Which search algorithm needs the list to be sorted?
+A **Binary search**.
+P binary
+E It decides which half to discard by comparing the target with the middle item, which only works if the list is in order.
+X Linear search works on any list, sorted or not.
+T c binary search
+T c binary
+T i linear search
+
+7 c explain need=2
+Q How does a binary search find an item?
+A It checks the **middle item**, then **discards the half** the target cannot be in, and repeats.
+P middle / midpoint / centre / mid / median
+P discard / discards / half / halves / halving / halved / throw away / ignore / eliminate / remove / cut / split
+E Each comparison halves what is left to search.
+X It does not check items one by one: that is linear search.
+T c look at the middle item and discard the half the target cannot be in
+T p it looks at the middle
+T i it checks every item in turn
+
+8 c explain
+Q Why is binary search faster than linear search on a large sorted list?
+A Each comparison **removes half** of the remaining items, whereas linear search removes only one.
+P half / halves / halving / halved / halfway
+E A million items need at most 20 binary search comparisons.
+X Binary search is not faster on an unsorted list: it cannot be used on one at all.
+T c each comparison gets rid of half of the list
+T c it halves the search area every time
+T i it checks every item
+
+9 s calc
+Q What is the most comparisons a binary search needs to find an item in 1000 sorted items?
+A **10**, because 2 to the power 10 is 1024, which is more than 1000.
+P 10
+E Each comparison halves the list, so ten halvings take 1000 items down to one.
+X It is nowhere near 500: halving is far faster than checking items one by one.
+T c 10
+T c ten
+T i 500
+T i 1000
+
+10 c trace
+Q A binary search looks for 31 in the sorted list [4, 7, 9, 14, 20, 31, 44]. How many items does it check?
+A **2**: first the middle item 14, then 31.
+P 2
+E 31 is larger than 14, so the lower half is discarded and the middle of 20, 31 and 44 is 31.
+X It does not check 4, 7 or 9: binary search starts in the middle.
+T c 2
+T c two
+T i 6
+T i 1
+
+11 f term
+Q Which item does a binary search check first?
+A The **middle item** of the list.
+P middle / midpoint / centre / mid / median
+E Comparing the target with the middle item tells it which half to keep.
+X It does not start at the first item: that is linear search.
+T c the middle item
+T c the one in the middle
+T i the first item
+
+12 c explain
+Q In a binary search, the target is smaller than the middle item. Which half is searched next: the lower half or the upper half?
+A The **lower half**: the upper half is discarded.
+P lower half / lower / left / first half / bottom half / smaller half
+E Every item in the upper half is larger than the middle item, so the target cannot be there.
+X Searching the upper half would mean looking where the target cannot be.
+T c the lower half
+T c lower
+T i the upper half
+
+@ Bubble sort
+
+13 f def need=2
+Q How does bubble sort work?
+A It compares **adjacent items** and **swaps** them if they are in the wrong order, passing through the list again and again.
+P adjacent / next to each other / neighbouring / neighbours / pairs / pair / side by side / next item / two items / each other
+P swap / swaps / swapping / swapped / switch / switches / exchange / change places / swop
+E After each pass, the largest remaining value has moved to the end.
+X It does not split the list: that is merge sort.
+T c it compares adjacent items and swaps them if they are in the wrong order
+T p it swaps items
+T i it splits the list in half
+
+14 c explain
+Q What is guaranteed after one full pass of bubble sort?
+A The **largest value** has moved to its correct place at the **end** of the list.
+P largest / biggest / highest / greatest / maximum / max
+E Each pass carries the largest unsorted value up to the end, like a bubble rising.
+X One pass does not usually sort the whole list.
+T c the largest item is at the end
+T c the biggest value is in the right place
+T i the list is sorted
+
+15 c trace
+Q Bubble sort is used on [7, 3, 9, 2]. What is the list after the first pass?
+A **[3, 7, 2, 9]**: 7 and 3 swap, 7 and 9 stay, then 9 and 2 swap.
+P 3, 7, 2, 9 / 3 7 2 9
+E The largest value, 9, has reached the end.
+X One pass is not a full sort: 2 is still out of place.
+T c [3, 7, 2, 9]
+T c 3 7 2 9
+T i [2, 3, 7, 9]
+T i [3, 7, 9, 2]
+
+16 c explain
+Q How does bubble sort know when to stop?
+A When a full pass makes **no swaps**, the list is sorted.
+P no swaps / no swap / zero swaps / not swap / not swapped / not any swaps / nothing swapped / nothing is swapped / without swapping / without a swap / swapped is false / no changes / nothing changes
+E The swapped flag stays false for a whole pass only when every pair is in order.
+X It does not stop after a fixed number of passes.
+T c when a pass makes no swaps
+T c it stops when nothing is swapped in a whole pass
+T i after one pass
+
+17 c adv need=2
+Q Give one advantage and one disadvantage of bubble sort.
+A It is **simple to write** and uses **little memory**, but it is **very slow on large lists**.
+P simple / easy / easier / straightforward / little memory / less memory / in place / no extra memory / small memory
+P slow / slower / inefficient / long time / many passes / lots of passes / large lists / big lists / time consuming
+E It sorts in place, but it may need many passes over the list.
+X Bubble sort does not use lots of memory: merge sort does.
+T c it is simple to code but slow on large lists
+T p it is easy to understand
+T i it uses lots of memory
+
+@ Merge sort
+
+18 f term
+Q Which sorting algorithm keeps splitting a list in half until every part holds one item?
+A **Merge sort**, which uses divide and conquer.
+P merge
+E It then merges the parts back together in order.
+X Bubble sort and insertion sort do not split the list.
+T c merge sort
+T c merge
+T i bubble sort
+
+19 c explain need=2
+Q Describe the two phases of merge sort.
+A **Split** the list in half again and again until every list has **one item**, then **merge** the lists back together **in order**.
+P split / splits / splitting / divide / divides / dividing / break / halves / halve / halving / single items / one item / individual items
+P merge / merges / merging / merged / combine / combines / combining / join / joins / joining / put back together / back together
+E A list of one item is already sorted, so merging builds sorted lists from the bottom up.
+X Merge sort does not swap adjacent items: that is bubble sort.
+T c split the list until each part has one item, then merge the parts back together in order
+T p it splits the list in half
+T i it swaps adjacent items
+
+20 c compare
+Q Merge sort is much faster than bubble sort on large lists. What does it need more of?
+A More **memory**, because the sub lists are stored separately.
+P memory / storage / space / ram
+E Bubble sort and insertion sort work in place, so they need almost no extra memory.
+X The cost of merge sort is memory, not time.
+T c memory
+T c it needs extra memory for the sub lists
+T i time
+
+21 c def
+Q What does it mean when a sorting algorithm sorts in place?
+A It rearranges the items **within the same list**, using only a **small amount of extra memory**.
+P same list / original list / within the list / inside the list / little extra memory / small amount of memory / no extra memory / not need extra memory / little memory / no extra list / no new list / no second list / no copies / without copying / without extra
+E Bubble sort and insertion sort sort in place; merge sort does not.
+X In place does not mean the list is already sorted.
+T c it rearranges the items inside the same list
+T c it uses no extra memory
+T i the list is already sorted
+
+22 s trace
+Q The sorted lists [3, 9] and [1, 5, 7] are merged. What is the result?
+A **[1, 3, 5, 7, 9]**: compare the first item of each list and take the smaller each time.
+P 1, 3, 5, 7, 9 / 1 3 5 7 9
+E 1 beats 3, 3 beats 5, 5 beats 9, 7 beats 9, then 9 is left.
+X Merging does not just join the lists end to end.
+T c [1, 3, 5, 7, 9]
+T c 1 3 5 7 9
+T i [3, 9, 1, 5, 7]
+
+@ Insertion sort
+
+23 f def
+Q How does insertion sort work?
+A It takes each item in turn and puts it into its **correct place** in a **sorted section** at the start of the list.
+P correct place / right place / correct position / right position / proper place / where it belongs / sorted part / sorted section / sorted list / sorted side / insert / inserts / inserting
+E It is how most people sort a hand of playing cards.
+X It does not compare only adjacent pairs and swap: that is bubble sort.
+T c it takes each item and puts it in the right place in the sorted part
+T c it inserts each item where it belongs in the sorted section
+T i it splits the list in half
+
+24 c scen
+Q Which sorting algorithm is most efficient on a list that is already nearly sorted?
+A **Insertion sort**, because most items need little or no movement.
+P insertion
+E Each item is checked against the sorted section and usually stays where it is.
+X Merge sort does the same amount of work however sorted the list already is.
+T c insertion sort
+T c insertion
+T i merge sort
+
+25 c trace
+Q Insertion sort is used on [6, 4, 8, 3]. What is the list after 4 has been inserted into the sorted section?
+A **[4, 6, 8, 3]**: 4 is smaller than 6, so it goes in front of it.
+P 4, 6, 8, 3 / 4 6 8 3
+E 8 and 3 have not been looked at yet.
+X The list is not fully sorted after one insertion.
+T c [4, 6, 8, 3]
+T c 4 6 8 3
+T i [3, 4, 6, 8]
+
+26 c term need=2
+Q Name two sorting algorithms that sort in place.
+A **Bubble sort** and **insertion sort**.
+P bubble
+P insertion
+E Merge sort needs extra memory for its sub lists.
+X Merge sort is faster on large lists, but it does not sort in place.
+T c bubble sort and insertion sort
+T p bubble sort
+T i merge sort
+
+@ Choosing an algorithm
+
+27 c scen need=2
+Q A list of 2 million sorted records needs searching. Which search should be used, and why?
+A **Binary search**, because the list is **sorted** and **very large**.
+P binary
+P sorted / in order / large / big / huge / millions / halves / half / faster / quicker / efficient / fewer comparisons
+E Binary search needs at most about 21 comparisons for 2 million items.
+X Linear search would work, but it could take 2 million comparisons.
+T c binary search, because the list is sorted and very large
+T p binary search
+T i linear search
+
+28 c scen need=2
+Q Data must be sorted on a device with very little memory. Which sort would you avoid, and why?
+A **Merge sort**, because it needs **extra memory** for the sub lists.
+P merge
+P memory / sub lists / sublists / space / storage / ram
+E Bubble sort and insertion sort sort in place instead.
+X Avoiding merge sort here is about memory, not speed.
+T c merge sort, because it needs extra memory
+T p merge sort
+T i bubble sort
+
+29 c scen
+Q A huge dataset must be sorted as fast as possible. Which sorting algorithm should be used?
+A **Merge sort**: it stays fast on large lists, although it needs more memory.
+P merge
+E Bubble sort and insertion sort slow down badly as the list grows.
+X Bubble sort is simple, but it is far too slow for a huge dataset.
+T c merge sort
+T c merge
+T i bubble sort
+
+30 s exam exam=3 need=3
+Q Compare linear search and binary search.
+A **Binary search is faster** on a large list because it **halves** the list with each comparison, whereas **linear search checks one item at a time**. But binary search **needs a sorted list**, while **linear search works on any list**.
+P pair: binary ~ faster / quicker / more efficient / fewer comparisons / less time / better
+P half / halves / halving / halved
+P pair: linear ~ each item / every item / one by one / in turn / one at a time / one item / slower / slow
+P pair: binary ~ sorted / in order / ordered
+P pair: linear ~ any list / unsorted / not sorted / doesn't need / does not need / not need
+E The mark comes from linking each algorithm to how it works and what the data must be like.
+X Binary search is not always better: it cannot be used on an unsorted list.
+T c Binary search is faster because it halves the list each time, but binary search needs the list to be sorted. Linear search works on any list.
+T p binary search is faster
+T i they are the same
+
+31 c misc
+Q A student says binary search can be used on any list. Why are they wrong?
+A Binary search only works on a **sorted** list.
+P sorted / in order / ordered / sort / sorting
+E Discarding half the list only makes sense if the items are in order.
+X Linear search is the one that works on any list.
+T c it only works if the list is sorted
+T c the list has to be in order first
+T i it is slower

@@ -1,0 +1,372 @@
+@ Flowcharts
+
+1 f term
+Q Which flowchart symbol shows a decision?
+A A **diamond**.
+P diamond / diamonds / rhombus
+E A decision asks a question, and the diamond has one exit for yes and one for no.
+X A rectangle is a process, such as a calculation, not a decision.
+T c a diamond
+T c diamond shape
+T i a rectangle
+T i an oval
+
+2 f term
+Q What does a parallelogram show in a flowchart?
+A **Input or output**, such as reading what the user types or displaying a result.
+P input / inputs / output / outputs / display / displaying / print / printing / reading / entering / enter
+E Any step that takes data in or shows data out is drawn as a parallelogram.
+X A decision is a diamond, not a parallelogram.
+T c input or output
+T c where data is entered or displayed
+T i a decision
+T i a calculation
+
+3 f term
+Q What does a rounded rectangle show in a flowchart?
+A The **start** or **stop** of the algorithm.
+P start / starts / stop / stops / end / begin / beginning / finish / terminal / terminator
+E It is called the terminal symbol, and every flowchart begins and ends with one.
+X A plain rectangle with square corners is a process, not the start or stop.
+T c start or stop
+T c the beginning or end of the flowchart
+T i a calculation
+
+4 c term
+Q Which flowchart symbol shows a calculation or an assignment, such as `total = total + 1`?
+A A **rectangle**, called the process symbol.
+P rectangle / rectangular / process / square box / square corners
+E Any step that does something to data, such as working out a value, goes in a process box.
+X A parallelogram is for input or output, not for a calculation.
+T c a rectangle
+T c the process box
+T i a diamond
+T i a parallelogram
+
+5 c explain
+Q What must both arrows out of a decision diamond have?
+A A **label**: **yes** on one and **no** on the other.
+P label / labels / labelled / labelling / yes / true / named
+E Without labels, nobody can tell which way the algorithm goes.
+X An unlabelled decision is ambiguous, and in the exam it loses the mark.
+T c labels
+T c one says yes and the other says no
+T c true and false labels
+T i arrowheads
+
+6 c explain
+Q How does a flowchart show a loop?
+A An arrow goes **back to an earlier step**, so those steps are repeated.
+P back / earlier / previous / goes up / upwards / return to / returns to / loops round / higher up
+E The loop usually starts at a decision that checks whether to go round again.
+X A loop is not a special symbol: it is an arrow pointing back up the flowchart.
+T c an arrow that goes back to an earlier step
+T c a line pointing back up to a previous box
+T i a diamond
+T i a parallelogram
+
+7 c term
+Q What does a rectangle with double lines down each side show in a flowchart?
+A A call to a **sub program** (a subroutine), such as a function or a procedure.
+P sub program / subprogram / sub programs / subroutine / subroutines / sub routine / function / procedure / predefined process / module / call
+E The sub program is drawn as its own flowchart somewhere else.
+X It is not a decision or an input: those are a diamond and a parallelogram.
+T c a subroutine
+T c it calls a function
+T i a decision
+T i an input
+
+@ Pseudocode
+
+8 f def
+Q What is pseudocode?
+A A way of writing an algorithm in **structured English**, **without the strict syntax** of a real programming language.
+P english / words / structured / readable / plain language / human language / statements / sentences
+P not a real / not real / no strict / not strict / without strict / no syntax / without syntax / not exact / not follow / any language / independent / not tied / not specific / not a programming language / not actual code / not proper code / cannot be run / can't be run / not executed / not run / loose syntax / no rules
+E It lets you plan the logic without worrying about the exact rules of one language.
+X Pseudocode is not a programming language, so it cannot be run as it is.
+T c structured English that is not tied to a real programming language
+T c writing the steps in English without strict syntax
+T p an English description of an algorithm
+T i a real programming language
+T i a type of flowchart
+
+9 c explain
+Q Why should you use the OCR reference language in written exam answers?
+A The **mark schemes are written around it**, so examiners can follow your answer.
+P mark scheme / mark schemes / examiner / examiners / markers / marking / marked / exam board expects / expected
+E Any clear pseudocode can earn marks, but the reference language matches what the mark scheme expects.
+X It is not used because it runs faster: pseudocode does not run at all.
+T c because the mark schemes are written in it
+T c the examiners expect it
+T i because it runs faster
+
+10 f compare
+Q What does a function do that a procedure does not?
+A A function **returns a value** to the code that called it.
+P return / returns / returning / gives back / give back / sends back / hands back / passes back / outputs a value / produces a value
+E The returned value can be stored in a variable or used in a calculation.
+X A procedure carries out a task but does not return a value.
+T c it returns a value
+T c a function gives a value back to the code that called it
+T i it repeats a block of code
+T i it doesn't return anything
+
+11 c output
+Q What is printed?
+```pseudo
+name = "Computer"
+print(name.length)
+```
+A **8**, the number of characters in "Computer".
+P 8
+E `.length` counts every character in the string.
+X The length is 8, not 7: counting from 0 is for positions, not for length.
+T c 8
+T c eight
+T i 7
+
+12 s output
+Q What is printed?
+```pseudo
+word = "Keyboard"
+print(word.substring(3, 5))
+```
+A **board**: 5 characters, starting at position 3.
+P board
+E The positions are K 0, e 1, y 2, b 3, so 5 characters from position 3 give board.
+X The second number is how many characters to take, not the position to stop at.
+T c board
+T c "board"
+T i bo
+T i yboa
+
+13 c misc
+Q An array is declared as `array scores[5]`. What happens if the program uses `scores[5]`?
+A An **error**: the indexes run from **0 to 4**, so `scores[5]` is **out of range**.
+P error / crash / crashes / out of range / out of bounds / doesn't exist / does not exist / not exist / invalid / outside the array / too high / too big / 0 to 4 / up to 4 / highest index is 4 / last index is 4 / only goes to 4
+E Arrays start at index 0, so the last index is one less than the size.
+X An array of 5 elements has no index 5: this is the most common array mistake.
+T c an error, because it is out of range
+T c it crashes because the last index is 4
+T i it gets the fifth item
+
+14 f output
+Q How many times does `for i = 3 to 7` run?
+A **5** times: 3 and 7 are both included.
+P 5
+E A for loop includes both the start value and the end value.
+X Subtracting 7 minus 3 gives 4, which misses one pass.
+T c 5
+T c five times
+T i 4
+
+15 c explain need=2
+Q When is `switch` with `case` a good choice instead of `if` with `elseif`?
+A When **one variable** is compared against **many fixed values**.
+P variable / single value / same value / one thing
+P many values / several values / lots of values / multiple values / different values / fixed values / many options / lots of options / several options / many cases / lots of cases / many possible / list of values / many choices / lots of choices
+E Each case lists one value, which is tidier than a long chain of elseif.
+X A switch does not repeat code: it is selection, not a loop.
+T c when one variable is compared with lots of different values
+T p when there are many options
+T i when you need to repeat code
+
+16 c compare
+Q Which loop always runs at least once: `while` or `do` with `until`?
+A **do...until**, because it checks its condition **at the end**.
+P until / do until / repeat until
+E The body runs first and the condition is checked afterwards.
+X A while loop checks first, so it might not run at all.
+T c do until
+T c the do...until loop
+T i while
+
+17 c explain
+Q Why might a `while` loop run zero times?
+A It checks its condition **at the start**, so if the condition is **already false**, the body never runs.
+P start / beginning / before / first / top of the loop / already false / false to begin / false at first / false from the start
+E The condition is tested before every pass, including the first.
+X A while loop does not check at the end: that is do...until.
+T c it checks the condition at the start, which might already be false
+T c the condition is tested before the loop body runs
+T i it checks the condition at the end
+
+18 f term
+Q Is a `for` loop count controlled or condition controlled?
+A **Count controlled**: it runs a set number of times.
+P count controlled / count / counted / counting / set number / fixed number / number of times / known number / specific number
+E It is used when you know how many times the loop must run.
+X while and do...until are the condition controlled loops.
+T c count controlled
+T c it runs a set number of times
+T i condition controlled
+
+@ Trace tables
+
+19 f def
+Q What is a trace table?
+A A table that records the **value of each variable** after **each step** of an algorithm.
+P variable / variables / values / value
+P each step / every step / each line / every line / step by step / line by line / runs / each stage / every stage / each iteration / every iteration / each pass / changes / every time
+E It shows what an algorithm actually does, one step at a time.
+X It is not a table of test data: it follows the values while the algorithm runs.
+T c a table that shows the value of each variable after every step
+T c it records how the variables change as the algorithm runs
+T p a table of variables
+T i a table of results
+
+20 c explain
+Q Why is a trace table useful?
+A It shows **what the algorithm actually does**, so you can **find logic errors**.
+P errors / error / mistakes / mistake / bugs / bug / debug / debugging / what it does / what the algorithm does / what it actually does / work out the output / predict the output / find the output / check the output / check it works / test
+E Running it by hand shows where the values stop matching what you expected.
+X A trace table does not make the program faster: it helps you understand it.
+T c to find logic errors
+T c to work out what the algorithm actually outputs
+T i to make the code faster
+
+21 c trace
+Q What is printed?
+```pseudo
+total = 0
+for i = 2 to 5
+    total = total + i
+next i
+print(total)
+```
+A **14**, because 2 + 3 + 4 + 5 = 14.
+P 14
+E total goes 2, 5, 9 and then 14.
+X The loop starts at 2, not 1, so 1 is never added.
+T c 14
+T c fourteen
+T i 15
+T i 10
+
+22 s trace
+Q What is printed?
+```pseudo
+x = 1
+while x < 20
+    x = x * 3
+endwhile
+print(x)
+```
+A **27**. After 9, which is still below 20, the loop runs once more and x becomes 27.
+P 27
+E The condition is checked before each pass: 9 is below 20, so the loop runs once more and x becomes 27.
+X The loop does not stop at 9, because 9 is still less than 20.
+T c 27
+T i 9
+T i 81
+
+23 c trace
+Q What is printed?
+```pseudo
+count = 0
+for i = 0 to 9
+    if i MOD 3 == 0 then
+        count = count + 1
+    endif
+next i
+print(count)
+```
+A **4**, because i MOD 3 is 0 when i is 0, 3, 6 and 9.
+P 4
+E MOD gives the remainder, and 0, 3, 6 and 9 leave no remainder when divided by 3.
+X 0 counts too: 0 MOD 3 is 0.
+T c 4
+T c four
+T i 3
+
+24 c misc
+Q A student wants a loop to run 10 times and writes `for i = 0 to 10`. What is wrong?
+A It runs **11 times**, one too many: use `for i = 0 to 9` or `for i = 1 to 10`.
+P 11 / too many / extra / 0 to 9 / 1 to 10
+E A for loop includes both ends, and 0 to 10 is eleven values.
+X This is an off by one error, the most common loop mistake.
+T c it runs 11 times
+T c it runs one time too many, so it should be 0 to 9
+T i it runs 9 times
+T i it runs 10 times
+
+@ Finding and correcting errors
+
+25 c term
+Q What is an off by one error?
+A A loop that runs **one time too many or too few**, or an array index that is **one out**.
+P too many / too few / extra iteration / extra time / index out / index is out / wrong number of times / once too many / once too few / off by
+E It often comes from mixing up < and <=, or from forgetting that indexes start at 0.
+X It is a logic error, not a syntax error: the program still runs.
+T c the loop runs one time too many or too few
+T c an array index is one out
+T i a syntax error
+
+26 c explain
+Q A `while` loop never stops. What is the most likely cause?
+A The variable in its condition is **never changed inside the loop**, so the condition **never becomes false**.
+P never changed / never changes / not changed / not change / not updated / not update / never updated / stays the same / always true / never false / never becomes false / not incremented / never incremented / unchanged / not altered
+E Something inside the loop must move the variable towards making the condition false.
+X Adding more lines inside the loop does not fix it unless one of them changes that variable.
+T c the variable in the condition is never changed
+T c the condition is always true
+T i the loop has a syntax error
+T i the condition is not always true
+
+27 s scen need=2
+Q An algorithm should award a pass for a score of 50 or more, but it uses `if score > 50 then`. What is wrong, and how would you fix it?
+A A score of **exactly 50 fails**; change `>` to **`>=`**.
+P exactly 50 / 50 fails / 50 fail / 50 failed / 50 would fail / 50 gets a fail / 50 itself / 50 not pass / not pass / not get a pass / boundary / not include / not included / excludes / excluded / leaves out / misses out / not counted / not count / only greater than / strictly greater
+P >= / greater than or equal / equal to or greater / at least
+E Boundary values are where exam questions on errors are aimed.
+X Changing 50 to 49 also works for whole numbers, but >= says what the rule means.
+T c a score of exactly 50 fails, so change > to >=
+T c 50 fails when it should pass; use greater than or equal to
+T p use >= instead
+T i the loop is wrong
+
+28 c explain
+Q Give one way to make a linear search more efficient.
+A **Stop as soon as the item is found**, instead of checking the rest of the list.
+P stop / stops / stopping / exit / break / quit / halt / end the search / end the loop / finish early / return as soon as
+E Checking the rest of the list after a match wastes steps.
+X Binary search is faster, but it is a different algorithm and needs sorted data.
+T c stop when the item is found
+T c break out of the loop as soon as it finds the target
+T i check each item twice
+
+29 c explain
+Q A loop recalculates `tax = rate * 1.2` on every pass, but rate never changes. How would you refine it?
+A **Move the calculation before the loop**, so it is done only **once**.
+P move / moving / outside / before the loop / out of the loop / above the loop / once
+E The result is the same, with fewer steps.
+X Adding another loop does not help: the aim is fewer repeated steps.
+T c move it outside the loop
+T c calculate it once before the loop starts
+T i add another loop
+
+30 c def
+Q What does it mean for an algorithm to be more efficient?
+A It produces the same output using **fewer steps**, **less memory**, or both.
+P fewer steps / less steps / fewer operations / fewer instructions / less time / faster / quicker / less memory / less storage / less processing / fewer resources / less resources
+E When you refine an algorithm, say which of the two you have improved.
+X Shorter code is not always more efficient: a short loop can still take many steps.
+T c it uses fewer steps
+T c it uses less memory
+T i it is shorter to write
+
+31 s exam exam=2 need=2
+Q Give two ways to refine an algorithm so that it is more efficient or more robust.
+A Any two: **replace repeated code with a loop or a subroutine**, **stop searching once the item is found**, **validate input before it is used**, **move unchanging calculations out of a loop**, or **use a more efficient algorithm**, such as binary search on sorted data.
+P loop / loops / subroutine / subroutines / function / procedure / repeated code
+P stop / stops / break / exit / once found / as soon as
+P validate / validation / validating / check the input / check input / input check / sanitise
+P outside the loop / out of the loop / before the loop / move the calculation / unchanging
+P binary search / better algorithm / more efficient algorithm / faster algorithm / different algorithm
+E Efficient means fewer steps or less memory; robust means the program copes with unexpected input.
+X Adding comments makes code easier to read, but it does not make it more efficient or robust.
+T c use a loop instead of repeated code and validate the input
+T c stop the search once the item is found, and use binary search on sorted data
+T p validate the input
+T i add comments
