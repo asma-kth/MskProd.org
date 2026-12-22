@@ -1,0 +1,242 @@
+@ Categories of impact
+
++ 1-12 = ks4/computer-science/ethical-legal-cultural-environmental#1-12
+
+13 c def
+Q What is a privacy issue in computing?
+A Who can **see, collect or share personal data** about someone, and whether they **agreed** to it.
+P personal data / personal information / who can see / collect / collected / collecting / share / shared / sharing / track / tracked / tracking / monitor / monitored / surveillance / consent / agreed / permission
+E Wearables, cloud storage and location tracking all raise privacy issues.
+X Privacy is not the same as being secret from everyone: it is about control over your own data.
+T c who can see or share someone's personal data
+T c whether people agreed to their data being collected
+T i making software free
+
+@ Legislation
+
++ 14-16 = ks4/computer-science/ethical-legal-cultural-environmental#13-15
+
+17 c term
+Q Which regulation works together with the Data Protection Act 2018?
+A The **UK GDPR**.
+P gdpr / general data protection regulation / uk gdpr
+W computer misuse / copyright
+E The UK GDPR sets out the main principles and rights; the Act adds UK rules and exemptions.
+X The Computer Misuse Act covers hacking, not personal data.
+T c the UK GDPR
+T c GDPR
+T i the Computer Misuse Act
+
+18 c scen
+Q A shop collects email addresses for receipts, then sells them to advertisers. Which data protection principle does this break?
+A Data must be collected for a **specified purpose** and **not used for another**.
+P specified purpose / specific purpose / stated purpose / purpose / not used for another / another purpose / different purpose / other purposes / only for the reason / reason it was collected
+E Selling the data is a use the customers never agreed to.
+X The problem is not that the data is out of date.
+T c data must only be used for the specified purpose it was collected for
+T c it is being used for a different purpose
+T i the data is not accurate
+
+19 c explain
+Q A school app meets every legal requirement for the data it collects. Why can its use of that data still be unfair?
+A The law sets out what the school **must do**; **ethics** asks whether what it chooses to do is **right**, for example judging a pupil who shares a laptop.
+P ethics / ethical / ethically / right / wrong / fair / unfair / fairness / not always fair / not necessarily fair / not always right / not necessarily right / not make it right / not make it fair / doesn't make it right / doesn't make it fair / does not make it right / does not make it fair / still be unfair / share a laptop / shares a laptop / no internet / circumstances / judge / judged / judging
+W legal it must be fair / legal so it is fair / legal so it must be fair / legal means fair / legal means it is fair / legal then it is fair
+E Meeting the law does not settle whether a use is fair to each pupil.
+X Being legal does not make every use fair.
+T c the law says what is required, but ethics asks whether it is right
+T c a pupil may share a laptop and be judged unfairly
+T c being legal does not make it right
+T c even if it is legal, it is not always fair
+T i if it is legal it must be fair
+
++ 20 = ks4/computer-science/ethical-legal-cultural-environmental#16
+
+21 c explain
+Q Which single word does the work in all three Computer Misuse Act offences?
+A **Unauthorised**.
+P unauthorised / unauthorized / without permission / no permission / not authorised / not authorized / without authorisation / without authorization
+E It is why penetration testing with written permission is lawful.
+X Hacking is not one of the words in the Act.
+T c unauthorised
+T c without permission
+T i hacking
+
+22 c scen
+Q A security firm attacks a company's network with the company's written permission. Is this a crime under the Computer Misuse Act?
+A **No**: it is **authorised**, so it is lawful penetration testing.
+P authorised / authorized / permission / allowed / lawful / legal / penetration testing / pen testing / consent / agreed
+W yes it is / it is a crime / illegal
+E The same actions without permission would be an offence.
+X Being a professional firm is not what makes it legal: the permission is.
+T c No, because it is authorised
+T c no, they have permission, so it is penetration testing
+T i yes, it is illegal
+
++ 23-25 = ks4/computer-science/ethical-legal-cultural-environmental#17-19
++ 26 = ks4/computer-science/ethical-legal-cultural-environmental#20
+
+27 c explain
+Q Why do software licence terms have legal force?
+A Software is protected by **copyright** as a **literary work**.
+P copyright / literary work / literary / protected / protects / cdpa / copyright designs and patents
+E Copying or adapting it without permission is an infringement.
+X It is not because software is expensive.
+T c software is protected by copyright as a literary work
+T c copyright law covers software
+T i software is expensive
+
+@ Software licences
+
++ 28-33 = ks4/computer-science/ethical-legal-cultural-environmental#21-26
+
+34 c misc
+Q A student says open source means free of charge. Correct them.
+A Open source means the **source code is open**. Some open source software is **sold**, and much free software is not open source.
+P source code / source / code is open / code is available / see the code / modify / sold / paid / costs / can cost / not always free / not free
+E Cost and openness are separate questions.
+X Free of charge is common, but it is not what open source means.
+T c it means the source code is available; some open source software is sold
+T c open source can still cost money, it just means you get the code
+T i yes, it is always free
+
+35 c compare need=2
+Q Where does support come from for proprietary software and for open source software?
+A Proprietary support comes from the **vendor**; open source support comes from the **community**.
+P pair: proprietary ~ vendor / company / developer / developers / manufacturer / seller / business / firm / creator
+P pair: open source ~ community / users / volunteers / forums / online / other users / anyone
+E Vendor support is often guaranteed; community support is not.
+X Open source software is not always unsupported: the community helps.
+T c proprietary comes from the vendor and open source from the community
+T p proprietary support comes from the company
+T i open source has no support
+
+@ Technologies and their impacts
+
+36 c explain
+Q Give one disadvantage of mobile technology for workers.
+A The **expectation** of being **permanently available**, even outside working hours.
+P permanently available / always available / always on / always online / always contactable / never switch off / can't switch off / cannot switch off / out of hours / outside working hours / work at home / expectation / expected
+E Mobile technology also brings flexibility and contact from anywhere.
+X The disadvantage is not that phones are too small.
+T c they are expected to be permanently available
+T c work never switches off
+T i phones are too small
+
+37 c explain
+Q How does uneven wireless coverage add to the digital divide?
+A People in **poorer or rural areas** get a **worse service**.
+P rural / countryside / remote / poorer / poor / low income / villages / worse service / worse coverage / slower / no signal / weaker signal / left behind / not everyone
+E They miss out on services others take for granted.
+X It is not only about people who choose not to use technology.
+T c people in rural areas get a worse service
+T c poorer or remote areas have weaker signal
+T i some people do not like phones
+
+38 c explain
+Q Give one privacy concern about cloud storage.
+A Personal data sits with a **company**, possibly in **another country** under **different laws**.
+P company / companies / provider / another country / other countries / abroad / different laws / other laws / someone else / third party / who can see / access / hacked / breach / breached
+E Cloud storage is convenient and backed up, but control moves to the provider.
+X The concern is not that files take up space on the device.
+T c the data is held by a company in another country under different laws
+T c someone else controls your data
+T i files take up space on your device
+
+39 c explain
+Q Give one practical disadvantage of cloud storage.
+A It is **unusable without an internet connection**.
+P internet / connection / offline / no connection / without a connection / without internet / wifi / signal / network
+E Files stored locally can still be opened offline.
+X Cloud files are usually backed up, so data loss is not the main drawback.
+T c it is unusable without an internet connection
+T c you need internet to reach your files
+T i it cannot be backed up
+
+40 c explain
+Q Give one concern about wearable technology and computer based implants.
+A They create a **continuous record of a person's body**, raising questions of **who may see it**, how long it is kept, and what happens if it is **breached** or the **device fails**.
+P continuous record / record / health data / body / who may see / who can see / privacy / kept / stored / breach / breached / hacked / device fails / fails / failure / stops working / malfunction
+E A smart insulin pump can improve health enormously, which is why failure matters.
+X The concern is not that wearables are unfashionable.
+T c they record health data, and who may see it is unclear
+T c the device could fail
+T i they are unfashionable
+
+41 c adv
+Q Give one benefit of autonomous vehicles.
+A **Fewer collisions** caused by human error, and **mobility** for people who **cannot drive**.
+P fewer collisions / fewer crashes / fewer accidents / less crashes / less accidents / human error / safer / safety / mobility / cannot drive / can't drive / unable to drive / disabled / elderly / independence
+W liability / lose jobs / job losses
+E Most road collisions are caused by human error.
+X Autonomous vehicles still have costs and risks.
+T c fewer collisions caused by human error
+T c people who cannot drive can travel
+T i drivers lose their jobs
+
+42 c explain
+Q Give one ethical or legal concern about autonomous vehicles.
+A **Who is liable** when one crashes, the **loss of driving jobs**, and how it should behave when **harm is unavoidable**.
+P liable / liability / responsible / responsibility / who is to blame / blame / jobs / job / unemployment / drivers / unavoidable / harm / decide who / programmed / moral / dilemma
+W fewer collisions / fewer crashes / safer
+E No law yet settles every one of these questions.
+X Fuel use is not the main ethical concern.
+T c who is liable when one crashes
+T c drivers could lose their jobs
+T i they use more fuel
+
+43 c explain
+Q Why do data centres use so much electricity?
+A For **power** and for **cooling** the servers.
+P cooling / cool / cooled / heat / hot / power / powering / servers / always on / run all the time / 24 hours / constantly
+E Cloud services depend on data centres.
+X Data centres do not use electricity for printing.
+T c for power and for cooling the servers
+T c the servers run all the time and must be cooled
+T i for printing
+
+44 c explain
+Q What often happens to electronic waste that is exported?
+A It is **dismantled unsafely**, releasing **toxic material**.
+P unsafely / unsafe / dangerous / toxic / poison / poisonous / pollution / polluting / harmful / burned / burnt / dumped / landfill / workers / health
+E Recycling properly at home reduces this harm.
+X Most exported waste is not carefully recycled.
+T c it is dismantled unsafely, releasing toxic material
+T c it is dumped and pollutes
+T i it is always recycled safely
+
+@ Writing the extended answer
+
+45 c explain
+Q What does an "evaluate" question require that a list of points does not?
+A A **justified conclusion**: a **judgement** that follows from what you wrote.
+P conclusion / conclude / judgement / judgment / decision / decide / verdict / on balance / opinion / justified / justify
+E One sentence beginning "On balance" is enough, provided it commits.
+X A summary of the points is not a conclusion.
+T c a justified conclusion
+T c a judgement, such as on balance
+T i more points
+
+46 c explain
+Q Turn "it is convenient" into a developed point.
+A Add a **consequence**: it is convenient, **which means** staff can work from home.
+P which means / means that / meaning that / meaning / leads to / consequence / as a result / result / so staff / so they can / so people can / so workers / therefore staff / therefore they / because
+E Each developed point says what follows from it.
+X Repeating the point in other words does not develop it.
+T c add a consequence, such as which means staff can work from home
+T c it is convenient, so staff can work from home
+T i it is very convenient
+
+47 c explain
+Q Why should an extended answer say who is affected?
+A **Different stakeholders** want different things, and naming that **tension** is what top level answers do.
+P stakeholders / stakeholder / different people / different groups / different things / different views / tension / disagree / customers / employees / company / public
+E The company, the customer, the employee and the public rarely agree.
+X It is not to make the answer longer.
+T c different stakeholders want different things
+T c to show the tension between groups
+T i to make it longer
+
++ 48 = ks4/computer-science/ethical-legal-cultural-environmental#27
++ 49 = ks4/computer-science/ethical-legal-cultural-environmental#28
++ 50 = ks4/computer-science/ethical-legal-cultural-environmental#30

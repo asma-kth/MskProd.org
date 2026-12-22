@@ -1,0 +1,303 @@
+@ Relational database structure
+
+1 f def
+Q What is a database?
+A An **organised**, persistent **store of data**.
+P organised / organized / store / stored / collection / persistent / structured / kept
+E A relational database keeps its data in linked tables.
+X A database is not a spreadsheet formula.
+T c an organised store of data
+T c a structured collection of data that is kept
+T i a spreadsheet formula
+
+2 f def
+Q What is a relational database?
+A A database that stores data in **tables linked** to one another by **keys**.
+P tables / table / linked / link / links / keys / key / related / relationships
+E A foreign key in one table links to a primary key in another.
+X A relational database is not one big table.
+T c data stored in tables linked by keys
+T c several linked tables
+T i one big list
+
+3 c def
+Q What is a table in a database?
+A A set of data about **one type of thing**, such as Students or Books.
+P one type / type of thing / one kind / kind of thing / one entity / about one / set of data / records / rows and columns / fields and records
+E Each table is made of records and fields.
+X A table does not hold a single value.
+T c a set of data about one type of thing
+T c records and fields about one kind of thing
+T i a single value
+
+4 f def
+Q What is a record?
+A One **row** of a table, describing one instance of the thing.
+P row / one row / one instance / one item / one thing / one person / entry
+W column
+E One student's details form one record.
+X A column is a field, not a record.
+T c one row of a table
+T c all the data about one item
+T i one column
+
+5 f def
+Q What is a field?
+A One **column** of a table, holding one **attribute**.
+P column / one column / attribute / category / heading
+W row
+E Surname and year group are fields.
+X A row is a record, not a field.
+T c one column of a table
+T c one attribute such as surname
+T i one row
+
+6 c explain
+Q Why must a primary key be unique?
+A So that **each record can be identified** without confusion.
+P identify / identifies / identified / find / tell apart / distinguish / one record / exactly one / no two / no duplicates / without confusion / pick out
+E A student ID is a typical primary key.
+X A primary key is not there to sort the table.
+T c so each record can be identified
+T c no two records can be confused
+T i so it sorts the table
+
+7 c explain
+Q How does a foreign key link two tables?
+A It holds the **primary key** of a record in the **other table**.
+P primary key / matches / match / same value / holds the key / refers / points / other table / another table
+E A loan holds the borrower's ID, which is the primary key of the Borrowers table.
+X A foreign key does not encrypt anything.
+T c it holds the primary key of a record in the other table
+T c its value matches a primary key in another table
+T i it encrypts the link
+
+@ Why data is split across tables
+
+8 c def
+Q What is data redundancy?
+A The same data being **stored more than once**.
+P more than once / repeated / duplicated / duplicate / duplicates / copies / stored twice / many times / again
+E It wastes space and risks inconsistent data.
+X In databases, redundant does not mean no longer needed.
+T c the same data stored more than once
+T c duplicated data
+T i data that is no longer needed
+
+9 c explain
+Q What is an update anomaly?
+A When repeated data changes, a copy is **missed**, leaving **contradictory** values.
+P inconsistent / inconsistency / contradictory / contradict / contradicts / two different / miss one / missed / every copy / all copies / many places / each copy / out of date / mismatch
+E A borrower's new address changed in some rows but not others is an update anomaly.
+X The database does not delete itself.
+T c a copy is missed when data changes, leaving contradictory values
+T c data becomes inconsistent
+T i the database deletes itself
+
+10 c explain
+Q A library keeps borrowers and loans in one table. Why can a new borrower with no loans not be recorded?
+A There is **no row** to put them in, because every row is a loan.
+P no row / no record / nowhere / no place / insertion / needs a / need a / without a / every row
+E Splitting the data into separate tables solves this.
+X The table is not full: the design is the problem.
+T c there is no row to put them in
+T c nowhere to record them without a loan
+T i the table is full
+
+11 c explain
+Q Why does storing each fact in only one place prevent inconsistent data?
+A There is only **one copy to change**.
+P one copy / only one copy / single copy / changed once / one edit / no other copies / nothing else to update / one change
+E The tables are linked by keys instead of repeating data.
+X Speed is not the reason: consistency is.
+T c there is only one copy to change
+T c a change needs only one edit
+T i it makes the database faster
+
+@ SQL: retrieving data
+
+12 f def
+Q What is SQL?
+A **Structured Query Language**, used to retrieve and change data in a relational database.
+P structured query language / query / queries / querying / retrieve / search / modify / manage
+E SELECT, INSERT, UPDATE and DELETE are SQL statements.
+X SQL is not a language for making games.
+T c Structured Query Language
+T c a language for querying databases
+T i a programming language for games
+
+13 f term
+Q Which SQL keyword lists the fields to return?
+A **SELECT**.
+P select
+E `SELECT *` returns every field.
+X WHERE filters records; it does not choose fields.
+T c SELECT
+T i WHERE
+
+14 f term
+Q In an SQL query, what does the FROM clause give?
+A The **table** the data comes from.
+P table / tables
+E For two tables, list both after FROM.
+X The fields come after SELECT, not FROM.
+T c the table
+T c which table the data comes from
+T i the fields
+
++ 15 = ks4/computer-science/additional-programming-techniques#25
++ 16 = ks4/computer-science/additional-programming-techniques#26
++ 17 = ks4/computer-science/additional-programming-techniques#27
+
+18 c term
+Q Which SQL clause sorts the results?
+A **ORDER BY**.
+P order by / order
+E ASC sorts ascending and DESC sorts descending.
+X There is no SORT keyword in SQL.
+T c ORDER BY
+T i SORT
+
+19 c term
+Q In ORDER BY, what do ASC and DESC mean?
+A **Ascending** and **descending**.
+P seq: ascending & descending
+E ASC puts the smallest or A first; DESC puts the largest or Z first.
+X ASC does not mean alphabetical only: numbers sort too.
+T c ascending and descending
+T c ASC means ascending and DESC means descending
+T i descending and ascending
+
+20 c output
+Q Which book comes first in the results?
+```text
+SELECT * FROM Books ORDER BY price DESC
+```
+A The **most expensive** book.
+P most expensive / highest price / dearest / priciest / biggest price / costs the most / largest price
+W cheapest / lowest / least expensive
+E DESC puts the largest value first.
+X ASC, not DESC, would put the cheapest book first.
+T c the most expensive book
+T c the one with the highest price
+T i the cheapest book
+
+21 c output
+Q What does `WHERE title LIKE '%computing%'` match?
+A Any title **containing** computing **anywhere** in it.
+P contain / containing / contains / anywhere / includes / including / include / part of / somewhere / in the title
+W exactly / only titles equal
+E % is a wildcard standing for any characters.
+X It does not match only titles exactly equal to computing.
+T c any title containing computing anywhere
+T c titles that include the word computing
+T i only titles exactly equal to computing
+
+22 c term
+Q In a LIKE comparison, what does % stand for?
+A **Any sequence of characters**: it is a wildcard.
+P anything / wildcard / any characters / any character / any number of characters / any letters / any text / zero or more / sequence of characters
+W percent / percentage
+E `'%art'` matches any value ending in art.
+X % does not mean per cent in SQL.
+T c any sequence of characters
+T c a wildcard
+T i percent
+
+23 c output
+Q Which students' surnames does this query return?
+```text
+SELECT surname FROM Students WHERE yearGroup = 11 AND mark >= 70
+```
+A Those in **year 11** with a mark of **70 or more**.
+P all: 11 & 70
+W below 70 / under 70 / less than 70 / year 11 or / 11 or with / either condition
+E AND means both conditions must be true.
+X A student in year 11 with a mark of 65 is not returned.
+T c students in year 11 with a mark of 70 or more
+T c year 11 students who scored at least 70
+T i students in year 11 or with a mark of 70
+
+24 c explain
+Q In a query on Borrowers and Loans, what does `WHERE Borrowers.borrowerID = Loans.borrowerID` do?
+A It **joins** the tables, **matching** each loan to its borrower through the primary and foreign keys.
+P join / joins / joining / matches / match / matching / links / link / pairs each / each loan / its borrower / primary key / foreign key
+E Leave it out and every borrower is paired with every loan.
+X It does not delete duplicate borrowers.
+T c it joins the tables by matching each loan to its borrower
+T c it matches the primary key to the foreign key
+T i it deletes duplicate borrowers
+
++ 25 = ks4/computer-science/additional-programming-techniques#28
+
+@ SQL: changing data
+
+26 f term
+Q Which SQL statement changes existing records?
+A **UPDATE**.
+P update
+W insert / delete / select
+E For example, `UPDATE Students SET yearGroup = 11 WHERE yearGroup = 10` moves year 10 into year 11.
+X INSERT adds new records; it does not change existing ones.
+T c UPDATE
+T i INSERT
+
+27 f term
+Q Which SQL statement removes records from a table?
+A **DELETE**.
+P delete / delete from
+W drop
+E For example, `DELETE FROM Students WHERE studentID = 4102` removes one student.
+X Always include a WHERE clause.
+T c DELETE
+T c DELETE FROM
+T i REMOVE
+
+28 c term
+Q `INSERT INTO Students(studentID, firstName)` is followed by which keyword before the data?
+A **VALUES**.
+P values
+E The values must be in the same order as the fields.
+X SET belongs to UPDATE, not INSERT.
+T c VALUES
+T i WHERE
+
+29 c explain
+Q What does `DELETE FROM Students` do, with no WHERE clause?
+A It deletes **every record** in the table.
+P every record / all records / all the records / every row / all rows / everything / whole table / all students / every student / all the students / empties
+W first record / one record / only one
+E It is valid SQL and runs instantly, so the WHERE clause matters most.
+X It does not delete just the first record.
+T c it deletes every record in the table
+T c all the students are deleted
+T i it deletes the first record only
+
+30 c explain
+Q In an INSERT statement, what must be true of the list of fields and the list of values?
+A They must be in the **same order**, with **matching types**.
+P same order / match / matching / matches / correspond / same number / line up
+W alphabetical
+E `(studentID, firstName)` matches `(4102, 'Amira')`.
+X The values do not go in alphabetical order.
+T c they must be in the same order with matching types
+T c each value must match its field
+T i the values must be in alphabetical order
+
+31 c misc
+Q Write an SQL statement to delete the record with studentID 4102 from the Students table.
+A `DELETE FROM Students WHERE studentID = 4102`
+P seq: delete & from & students & where & studentid & 4102
+E The WHERE clause limits the delete to one record.
+X Without WHERE, every student would be deleted.
+T c DELETE FROM Students WHERE studentID = 4102
+T i DELETE FROM Students
+
+32 s misc
+Q Write an SQL statement that moves every student in year 10 into year 11, in the Students table with the field yearGroup.
+A `UPDATE Students SET yearGroup = 11 WHERE yearGroup = 10`
+P seq: update & students & set & yeargroup & 11 & where & yeargroup & 10
+E SET gives the new value; WHERE picks the records to change.
+X Without WHERE, every student would be put into year 11.
+T c UPDATE Students SET yearGroup = 11 WHERE yearGroup = 10
+T i UPDATE Students SET yearGroup = 11

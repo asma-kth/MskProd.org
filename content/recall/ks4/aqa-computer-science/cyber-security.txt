@@ -1,0 +1,173 @@
+@ Cyber security and social engineering
+
+1 f def
+Q What is cyber security?
+A The processes, practices and technologies used to **protect** networks, computers, programs and data from **attack**, damage and **unauthorised access**.
+P protect / protects / protecting / protection / defend / defending / keep safe / keeping safe / attack / attacks / unauthorised access / unauthorized access / damage
+E It covers people and procedures as well as technology.
+X Cyber security is not a type of malware.
+T c protecting networks, computers and data from attack and unauthorised access
+T c keeping systems safe from attack
+T i a type of virus
+
++ 2-7 = ks4/computer-science/network-security#7-12
+
+8 f def
+Q What is pharming?
+A **Redirecting** a user to a **fake website**, even when they type the correct address.
+P fake website / fake site / fake web page / redirect / redirected / redirects / redirecting / wrong website / spoof website / dns / correct address / right address
+W email / emails / phone call
+E It works by altering the DNS or the host file.
+X Pharming is not a fake email: that is phishing.
+T c redirecting users to a fake website even when they type the right address
+T c sending people to a fake site by changing the DNS
+T i sending fake emails
+
+9 c compare need=2
+Q How does pharming differ from phishing?
+A **Phishing** tricks the user with a **message or link**; **pharming** **redirects** them to a fake site even when they type the **correct address**.
+P pair: pharming ~ redirect / redirects / redirected / redirecting / dns / correct address / right address / typed / type
+P pair: phishing ~ email / emails / message / messages / link / links / text
+E Pharming needs no mistake by the user at all.
+X They are not the same: the route to the fake site differs.
+T c phishing uses fake emails, but pharming redirects you to a fake site even when you type the right address
+T p pharming redirects you to a fake website
+T i they are the same
+
+10 c explain
+Q Why does social engineering get past firewalls and encryption?
+A It targets the **person**, not the technology: once someone **hands over** the password, the technical controls cannot help.
+P person / people / human / humans / user / users / staff / not the technology / tricks / tricked / persuade / persuaded / hand over / hands over / give away / gives away / giving away
+E Encryption and firewalls protect data from attackers who do not have the password.
+X Firewalls are not switched off: they are simply bypassed.
+T c it targets people rather than the technology
+T c the person hands over the password themselves
+T i firewalls are always switched off
+
+@ Malicious code
+
++ 11-13 = ks4/computer-science/network-security#1-3
++ 14-15 = ks4/computer-science/network-security#5-6
+
+@ Other weaknesses
+
++ 16-17 = ks4/computer-science/network-security#13-14
+
+18 c explain
+Q Why are misconfigured access rights a threat?
+A Users have **more permission than they need**, so one **compromised account** exposes far more than it should.
+P more permission / more permissions / more access / too much access / too many permissions / more than they need / more than needed / compromised account / one account / stolen account / exposes / expose / more damage / more data
+E Each user should have only the permissions their role requires.
+X The problem is not long passwords: it is too much access.
+T c users have more permission than they need, so one stolen account exposes more
+T c too much access means more damage if an account is compromised
+T i the passwords are too long
+
+19 c explain
+Q Why is removable media, such as a USB stick, a threat?
+A It can carry **malware straight past the firewall**, because it never touches the network.
+P past the firewall / bypass / bypasses / firewall / malware / virus / viruses / infected / infect / never touches the network / doesn't go through the network / does not go through the network
+E Anti malware software should scan removable media.
+X USB sticks are not a threat because they are slow.
+T c a USB stick can carry malware past the firewall
+T c it can bring in viruses
+T i USB sticks are slow
+
+20 s explain
+Q Why does publishing a security update increase the risk for anyone who has not installed it?
+A It **tells attackers** which weakness to **look for**.
+P tells attackers / attackers know / attackers find out / reveals / reveal / shows / known / widely known / what to look for / which weakness / advertises
+E The weakness stays open until the update is installed.
+X The danger is not that the update slows the computer.
+T c it tells attackers which weakness to look for
+T c the weakness becomes widely known
+T i the update slows the computer down
+
+21 c explain
+Q Why can a good backup not replace installing a security update?
+A A backup **does not stop the attack**: it only lets you **restore** files afterwards.
+P doesn't stop / does not stop / not stop / won't stop / afterwards / after the attack / restore / restores / recover / recovers / weakness stays / still open / stays open
+E The update closes the weakness, so the attack stops working.
+X Cost is not the reason: the two do different jobs.
+T c a backup does not stop the attack, it only lets you restore afterwards
+T c the weakness stays open
+T i backups are too expensive
+
+@ Detecting and preventing attacks
+
+22 c explain
+Q How do biometric measures help security?
+A They use a **physical characteristic**, such as a **fingerprint**, which **cannot be guessed** or easily shared.
+P fingerprint / fingerprints / face / iris / physical / body / characteristic / can't be guessed / cannot be guessed / not guessed / can't be shared / cannot be shared / unique
+E They are common on mobile devices.
+X Biometrics do not make passwords longer.
+T c they use a fingerprint, which cannot be guessed or shared
+T c they use a unique physical feature
+T i they make passwords longer
+
+23 c explain
+Q How does limiting the number of failed login attempts help?
+A It stops **brute force** attacks: an attacker cannot **keep guessing**.
+P brute force / guessing / guesses / guess / guessed / cannot keep guessing / can't keep guessing / cannot keep trying / can't keep trying / cannot guess / can't guess / stops guessing / automated / repeated attempts / trying every / keep trying / locks / locked / lockout
+E The account is locked after a few wrong attempts.
+X It does not change the length of the password.
+T c it stops brute force attacks
+T c attackers cannot keep guessing
+T i it makes the password longer
+
+24 c explain
+Q What kind of attack does a CAPTCHA block?
+A **Bulk automated attacks** run by scripts or bots.
+P automated / automation / bots / bot / scripts / script / bulk / programs / computers / robots
+E A CAPTCHA tells a human apart from an automated script.
+X A CAPTCHA does not scan USB sticks for viruses.
+T c bulk automated attacks by scripts
+T c bots
+T i viruses on USB sticks
+
+25 c explain
+Q Why does a website send an email when someone creates an account?
+A To check that the person **controls that email address**.
+P controls / control / owns / own / access to / real / genuine / belongs / verify / verifies / identity / their address / their email
+E It confirms the user's identity before the account is used.
+X The email is not just for sending adverts.
+T c to check the person controls that email address
+T c to verify the email belongs to them
+T i to send adverts
+
+26 c explain
+Q Why are automatic software updates better for security than relying on users to update?
+A Weaknesses are closed **promptly**, without relying on anyone **remembering**.
+P promptly / quickly / quicker / immediately / straight away / as soon as / sooner / remember / remembering / forget / forgets / forgetting / without relying / nobody / no one
+E Attackers target known weaknesses that have not been patched.
+X Automatic updates are not smaller downloads.
+T c weaknesses are fixed straight away without anyone having to remember
+T c people might forget to update
+T i automatic updates are smaller
+
++ 27 = ks4/computer-science/network-security#20
+
+28 c term
+Q Which law makes the same actions as penetration testing a crime when they are not authorised?
+A The **Computer Misuse Act**.
+P computer misuse act / computer misuse / cma
+W data protection / copyright
+E Penetration testing is legal only because the owner has given permission.
+X The Data Protection Act covers personal data, not unauthorised access.
+T c the Computer Misuse Act
+T c Computer Misuse
+T i the Data Protection Act
+
++ 29-36 = ks4/computer-science/network-security#21-28
+
+37 c explain
+Q What is meant by defence in depth?
+A Using **several measures**, each covering a **different route in**, because **no single measure** is enough.
+P several / many / multiple / more than one / layers / layered / different routes / each covering / no single / combination / combine / combined
+E A firewall does not stop a phished password, and encryption does not stop a trojan.
+X One very strong firewall is not enough on its own.
+T c using several measures, each covering a different route in
+T c no single measure is enough, so combine them
+T i a very strong firewall
+
++ 38 = ks4/computer-science/network-security#30
