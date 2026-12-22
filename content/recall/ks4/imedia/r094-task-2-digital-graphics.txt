@@ -1,0 +1,302 @@
+@ What Task 2 asks you to do
+
+1 c calc
+Q How many of R094's 50 marks does Task 2 carry?
+A **30**.
+P all: 30
+W 30 or / or 30 / 20 or / or 20 / 50 or / or 50
+E Task 1 carries the other 20.
+X Task 2 is not worth all 50.
+T c 30
+T i 20
+
+2 c misc
+Q Task 2 assesses Topic Area 3. What does it apply from Topic Area 2?
+A The **properties of digital graphics**.
+P properties / technical properties / file formats / formats / resolution / colour mode / color mode
+E Size, resolution, colour mode and formats.
+X It does not reassess the visual identity research.
+T c the properties of digital graphics
+T c resolution and colour mode
+T i the research
+
+3 c misc need=2
+Q Which two Task 1 documents do you build the Task 2 graphic from?
+A The **visualisation diagram** and the **asset table**.
+P visualisation / visualization / diagram
+P asset table / assets / asset
+E Keep the plan beside you while you build.
+X The mood board is not the main plan for building.
+T c the visualisation diagram and the asset table
+T p the visualisation diagram
+T i the mood board
+
+4 c misc need=2
+Q Give two technical properties you should confirm before you start building.
+A The **size**, the **resolution**, the **colour mode**, and the **export formats**.
+P size / dimensions / millimetres / pixels
+P resolution / ppi
+P colour mode / color mode / cmyk / rgb
+P formats / format / export / exports
+E They come from the product and its destination.
+X The font colour is a design choice, not a technical property.
+T c the size and the colour mode
+T c resolution and export formats
+T p the resolution
+T i the font colour
+
+5 c explain
+Q What should you do with an asset whose licence you could not clear?
+A **Replace** it.
+P replace / replaced / swap / don't use / do not use / remove / leave it out / find another / another one / alternative / your own
+W use it anyway / keep it
+E Every asset must be cleared.
+X Using it anyway is infringement.
+T c replace it
+T c find another one
+T i use it anyway
+
+6 c explain
+Q Why keep your plan beside you while you build?
+A To **follow** it, and to **note every change** with its **reason**.
+P follow / following / stick to / note changes / note every change / note the changes / record changes / record every change / record the changes / reasons for changes / reason for each change / check / compare / refer
+E A change with a reason shows judgement.
+X The plan is not just for Task 1.
+T c to follow it and note every change with a reason
+T c to check against it
+T i to copy it out
+
+@ Creating, step by step
+
+7 c misc need=2
+Q When you set up the document, which settings come from the plan?
+A The **size**, **resolution**, **colour mode** and **bleed**.
+P size / dimensions
+P resolution / ppi
+P colour mode / color mode / cmyk / rgb
+P bleed
+E Set them before you start, not at export.
+X Leaving them as the software's defaults risks the wrong output.
+T c size and colour mode
+T c resolution and bleed
+T p bleed
+T i the default settings
+
+8 c misc need=2
+Q Give two vector techniques used to build a logo.
+A **Shapes**, **paths**, **node editing** and **Boolean operations**.
+P shapes / shape
+P paths / path / pen
+P node editing / nodes / node / points
+P boolean / union / difference / intersection / exclusion
+E Keep an editable version.
+X Layer masks are a raster technique.
+T c node editing and Boolean operations
+T c shapes and paths
+T p Boolean operations
+T i layer masks
+
+9 c explain
+Q Why keep an editable version of the logo?
+A So it can be **changed later**.
+P change / changed / edit / edited / editable / later / mistakes / revise / fix
+E Text converted to paths cannot be edited as text.
+X A flattened export cannot be changed properly.
+T c so it can be changed later
+T c to fix mistakes
+T i to make it bigger
+
+10 c misc need=2
+Q Give two things done to photographs in raster software.
+A **Crop**, **adjust**, and **remove backgrounds** with masks, non destructively.
+P crop / cropped / cropping
+P adjust / adjustments / adjusted / levels / curves / colour correct / brightness / contrast
+P remove backgrounds / remove the background / background / masks / mask
+E Original pixels are never overwritten.
+X Boolean operations are a vector technique.
+T c crop and adjust
+T c crop it and remove the background with a mask
+T p remove the background with a mask
+T p crop
+T i Boolean operations
+
+11 c explain
+Q Why remove a photograph's background with a layer mask rather than the eraser?
+A The background can be **restored** if the crop needs to change.
+P restore / restored / bring back / get back / recover / undo / change later / not deleted / doesn't delete / does not delete / hides / hidden / non destructive
+E A mask hides pixels; the eraser deletes them.
+X The eraser cannot bring pixels back.
+T c the background can be restored later
+T c a mask hides it instead of deleting it
+T i the eraser is slower
+
+12 c scen
+Q In the Spokes example, why was the mask edge refined at a 2 pixel radius?
+A So the wheels do **not look cut out**.
+P doesn't look cut out / does not look cut out / not look cut out / don't look cut out / do not look cut out / not cut out / natural / smooth / smoother / soft / softer / blend / blends / realistic / less harsh
+W sharper / harsher
+E A hard edge makes a cut out look fake.
+X Refining the edge is not about the file size.
+T c so the wheels do not look cut out
+T c so the edge looks natural
+T i to make the file smaller
+
+13 c explain
+Q How should the graphic be assembled?
+A On a **grid**, following the **visualisation diagram**, applying the identity **consistently**.
+P grid / visualisation / visualization / diagram / plan / consistently / consistent / identity
+E Changes from the plan are explained.
+X Guessing positions by eye ignores the plan.
+T c on a grid, following the visualisation diagram
+T c consistently with the identity
+T i by eye
+
+14 c misc need=2
+Q Give two ways to check the graphic before you finish.
+A View it at **100%**, at its **final size**, as a printed **proof**, and **against the brief**.
+P 100% / 100 percent / actual size
+P final size / final physical size
+P proof / print / printed
+P brief / against the brief / client requirements
+E Explain any change from the plan.
+X Looking at it zoomed in only is not enough.
+T c print a proof and check it against the brief
+T c view it at 100% and at final size
+T p print a proof
+T i zoom in
+
+15 c explain
+Q What should you save before you export?
+A The **layered master**.
+P layered master / master / layered / working file / layers / source file
+E Every export is made from it.
+X An export is not a master.
+T c the layered master
+T c the working file with layers
+T i a JPG
+
+16 c misc need=2
+Q Give two things that screenshots of a technique should show.
+A The **tool**, the **settings**, the **result**, and the **reason**.
+P tool / tools
+P settings / setting / values
+P result / outcome / after
+P reason / reasons / purpose / explain / explanation
+E This is the evidence that you used the technique and understood it.
+X The finished graphic alone does not show the technique.
+T c the tool and the settings
+T c the result and the reason
+T p the tool
+T i the date
+
+17 c explain
+Q Why include before and after images of edited photographs?
+A They **show what the editing changed**.
+P what changed / what you changed / what was changed / the change / the changes / difference / what you did / what was done / improvement / improved / effect / compare / comparison
+E They are part of the evidence of your process.
+X The after image alone hides the work.
+T c they show what the editing changed
+T c to show the difference
+T i to fill pages
+
+18 c explain
+Q Why keep your versions in the Task 2 evidence?
+A So the **development** is **visible**.
+P development / developed / develop / progress / process / how it changed / how it developed / changes / decisions
+E Each version shows a decision.
+X Only the final version hides the process.
+T c so the development is visible
+T c to show how it changed
+T i to save space
+
+19 c explain
+Q Why does a range of techniques show more skill than one tool used over and over?
+A Each tool is **chosen for the job**.
+P chosen for the job / right tool / right one / suits / each job / variety / different tools / knowledge / choose / chosen / appropriate / understand / understanding
+E Say why each was the right one.
+X Using more tools for no reason does not help.
+T c each tool is chosen for the job
+T c it shows a variety of skills
+T i it takes longer
+
+20 c scen need=2
+Q In the Spokes poster, the address competed with the logo. What was done, and why?
+A It was **moved** into an orange pill under the details, where it **completes the call to action**.
+P moved / move / moving / relocated
+P call to action / completes / finishes / eye finishes / under the details / attention / stand out / clash / clashing
+E A change with a reason shows the design is being judged.
+X Deleting the address would break the brief.
+T c it was moved under the details, where it completes the call to action
+T p it was moved
+T i it was deleted
+
+21 c misc
+Q How should exported files be named?
+A With a **naming convention** that includes **version numbers**.
+P naming convention / convention / version numbers / version / versions / numbered / number
+W final
+E Never call a file "final".
+X "poster FINAL new" is not a convention.
+T c with a naming convention and version numbers
+T c with a version number
+T i final
+
+22 c explain
+Q Why export a separate version for each destination?
+A Each destination needs its own **format** and **settings**.
+P format / formats / settings / file type / file types / dimensions / resolution / colour mode / color mode / rgb / cmyk / print / web / screen
+E Print, web and social media each need their own.
+X One export does not suit every use.
+T c each destination needs its own format and settings
+T c print and web need different formats
+T i to have more files
+
+23 c misc
+Q What must be true of every asset in the finished graphic?
+A It is in your **asset table**, with its source and licence.
+P asset table / in the table / recorded / source / licence / license / cleared / permission
+E Replace anything you could not clear.
+X An asset found at the last minute still needs recording.
+T c it is in the asset table
+T c its licence is recorded
+T i nothing
+
+24 c explain
+Q Why is the finished graphic on its own weak evidence for Task 2?
+A It shows no **process**: no tools, settings or reasons.
+P no process / doesn't show the process / does not show the process / doesn't show how / does not show how / can't see how / cannot see how / no tools / no settings / no reasons / no evidence / no screenshots / only shows / shows only / just shows / only the result / only the end / not the process / process is assessed / process is marked
+E The process is assessed, not just the product.
+X A good final graphic does not prove how it was made.
+T c it shows no process
+T c there are no tools, settings or reasons
+T i it is too small
+
+25 c misc
+Q Which kind of software prepares photographs?
+A **Raster** software, such as GIMP or Photopea.
+P raster / gimp / photoshop / photopea / affinity photo / bitmap
+W vector / inkscape / illustrator
+E Photographs are grids of pixels.
+X Vector software is for logos.
+T c raster software
+T c GIMP
+T i vector software
+
+26 c misc
+Q Name one program suitable for building a logo.
+A **Inkscape**, **Illustrator** or **Affinity Designer**.
+P inkscape / illustrator / affinity designer / vector
+W gimp / photoshop / photopea
+E The logo is built as a vector.
+X Raster software is for photographs.
+T c Inkscape
+T c Illustrator
+T i Photoshop
+
+27 c exam self exam=2
+Q Explain why you would remove a photograph's background with a layer mask.
+A A layer mask **hides** the background **rather than deleting** it, so it can be **restored** if the crop or layout changes later.
+P States that a mask hides rather than deletes
+P Explains the benefit: the background can be restored later
+E Name the technique and the reason.
+X "It is easier" earns nothing.

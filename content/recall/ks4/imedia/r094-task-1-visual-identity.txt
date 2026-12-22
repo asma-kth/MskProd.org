@@ -1,0 +1,310 @@
+@ What Task 1 asks you to do
+
+1 c misc
+Q How is R094 assessed?
+A By an **OCR set assignment**: a brief from a fictional client, **marked by your teacher** and **moderated** by OCR.
+P set assignment / assignment / brief / fictional client / coursework / teacher marks / marked by your teacher / moderated / moderation / nea
+W exam / written paper / test
+E Its wording, tasks and marking grid are what you are assessed against.
+X R094 is not a written exam.
+T c an OCR set assignment marked by the teacher
+T c coursework from a brief
+T i a written exam
+
+2 c misc
+Q What share of the qualification is R094 worth?
+A A **quarter**.
+P quarter / 25% / 25 percent / one quarter
+W half / third
+E It is one of the units completed in school.
+X It is not half of the qualification.
+T c a quarter
+T c 25%
+T i half
+
+3 c def
+Q What is moderation?
+A OCR **checking a sample** of a school's marking against the **national standard**.
+P checking / checks / check / sample / national standard / standard / fair / fairly / consistent / consistently
+E It makes sure marks mean the same in every school.
+X Moderation is not a second exam.
+T c OCR checking a sample of the marking against the national standard
+T c checking the school's marking is fair
+T i a second exam
+
+4 c misc
+Q Which documents decide what Task 1 is assessed against?
+A The current **assignment**: its wording, tasks and **marking grid**.
+P assignment / marking grid / grid / mark scheme / wording
+E Read them first and keep them open while you work.
+X An old assignment is not what you are marked against.
+T c the current assignment and its marking grid
+T c the mark scheme
+T i last year's work
+
+5 c calc
+Q How many of R094's 50 marks does Task 1 carry?
+A **20**.
+P all: 20
+W 20 or / or 20 / 30 or / or 30 / 50 or / or 50
+E Task 2 carries the other 30.
+X Task 1 is not worth half the unit.
+T c 20
+T i 30
+
+6 c misc need=2
+Q Name two of the three criteria Task 1 is marked on.
+A How **suitable the design concepts** are, how well you **justify** that they are fit for purpose, and the **planning documentation**.
+P suitable / suitability / design concepts / concepts
+P justify / justification / justifying / fit for purpose
+P planning / documentation / documents / plans
+E These match the parts of the task.
+X Speed of working is not a criterion.
+T c suitable concepts and the justification
+T c the planning documentation and the justification
+T p the planning
+T i speed
+
+7 c misc
+Q Task 1 assesses Topic Area 1 and which part of Topic Area 2?
+A The **planning**.
+P planning / plan / plans / visualisation / visualization / asset table
+W creating / exporting
+E Task 2 then builds the graphic from the plan.
+X Creating the graphic belongs to Task 2.
+T c the planning
+T c the visualisation diagram and asset table
+T i creating the graphic
+
+@ Step by step
+
+8 c explain
+Q Why read the brief twice?
+A To highlight what the client **wants**, what they **imply**, and the **constraints**.
+P imply / implies / implied / implicit / constraints / what they want / wants / don't miss / do not miss / not miss / won't miss / will not miss / highlight
+E Implied needs are the ones students miss.
+X Reading it once quickly misses the implied needs.
+T c to find what they want, what they imply and the constraints
+T c so you do not miss implied requirements
+T i to memorise it
+
+9 c explain
+Q Why is copying the brief back out worth nothing?
+A It shows no **understanding**: explaining the needs in your **own words**, including what is implied, is the evidence.
+P no understanding / doesn't show understanding / does not show understanding / doesn't show you understand / does not show you understand / shows nothing / own words / interpret / interpretation / implied / implies / explain
+E Your own words, all the way through.
+X Copying neatly does not earn marks.
+T c it shows no understanding; your own words are the evidence
+T c you have to interpret it in your own words
+T i it takes too long
+
+10 c misc need=2
+Q Give two client requirements you should write in your own words.
+A The **business type**, **brand values**, **target audience**, **purpose**, and what **must appear**.
+P business type / business
+P brand values / values
+P target audience / audience
+P purpose
+P must appear / content / name / slogan
+E Include what the brief only implies.
+X Your own favourite colour is not a client requirement.
+T c the brand values and the target audience
+T c the business type and the purpose
+T p the audience
+T i my favourite colour
+
+11 c explain need=2
+Q What should your comment on each competitor say?
+A What its identity **communicates**, and what **gap** that leaves for your client.
+P communicates / says / message / shows / suggests / conveys / looks
+P gap / gaps / opportunity / leaves / space / missing / different
+E Analysis, not collection, earns the marks.
+X A screenshot alone earns nothing.
+T c what it communicates and what gap it leaves
+T p what it communicates
+T i nothing
+
+12 c explain
+Q Why is each colour, image and typeface on your mood board annotated?
+A To **explain why** it is there.
+P explain / explains / reason / reasons / purpose / justify / justifies / intention / chosen
+E An unannotated mood board is a scrapbook.
+X Labelling the colour's name is not enough.
+T c to explain why it is there
+T c to give the reason for each choice
+T i to name the colours
+
+13 c misc
+Q After at least six quick thumbnails, how many genuinely different concepts should you develop?
+A **3**.
+P all: 3
+W 3 or / or 3 / 1 or / or 1 / 6 or / or 6
+E Three versions of one idea do not count.
+X One polished concept limits the marks.
+T c 3
+T c three
+T i 1
+
+14 c explain
+Q How should you choose between your concepts?
+A **Judge them against the brief**.
+P brief / against the brief / client / requirements / audience / brand values / fit for purpose
+W favourite / like best / prettiest
+E Then refine the chosen one.
+X Choosing your favourite is not a justification.
+T c judge them against the brief
+T c see which suits the client and audience
+T i pick my favourite
+
+15 c explain
+Q How do you know your chosen logo is refined enough?
+A It works **small** and in **one colour**.
+P small / smallest / one colour / single colour / tiny / favicon
+E Simplify until it does.
+X Adding more detail makes small sizes worse.
+T c it works small and in one colour
+T c it still works when tiny
+T i it has lots of detail
+
+16 c misc need=2
+Q Give two things the defined identity must include.
+A The **logo** and its versions, the **palette** as exact values, the **typefaces** with their licences, and the **slogan**.
+P logo / versions
+P palette / colours / colors / exact values / hex
+P typefaces / typeface / fonts / font
+P slogan / strapline
+E Anyone should be able to apply it consistently.
+X A test plan is not part of the identity.
+T c the logo and the palette
+T c the typefaces and the slogan
+T p the palette
+T i a test plan
+
+17 c explain
+Q What should every design decision be justified from?
+A The **brief**: the business, the values and the audience.
+P brief / business / values / brand values / audience / client / research
+W taste / looks nice / i like
+E Taste is never a justification.
+X "It looks nice" earns nothing.
+T c the brief
+T c the client's values and audience
+T i what looks nice
+
+18 c explain
+Q What do your rejected logo concepts prove to the moderator?
+A That you **explored alternatives**.
+P explored / explore / exploring / alternatives / alternative / options / ideas / considered / development / process
+E Exploring alternatives is part of what is assessed.
+X Rejected work is not wasted work.
+T c that you explored alternatives
+T c that you considered other ideas
+T i nothing
+
+@ The worked example and strong evidence
+
+19 c scen
+Q Spokes is a community bike workshop. Why must its identity feel welcoming rather than expert?
+A Most bike shops look **technical and expensive**, which would **put off** the **families and students** it wants to reach.
+P families / students / put off / puts off / expensive / technical / intimidating / scare / scary / audience / friendly / approachable
+E The brand values are friendly, sustainable and practical.
+X Looking expert is not always a strength.
+T c bike shops look technical and expensive, which would put off families and students
+T c it needs to feel friendly to its audience
+T i experts like blue
+
+20 c scen
+Q The Spokes logo must work on a shop sign, on stickers and on social media. What does that require?
+A It must read at **a few centimetres** across and in **one colour**.
+P small / few centimetres / tiny / one colour / single colour / legible / readable
+E A logo has to work at both extremes.
+X Working only on a big sign is not enough.
+T c it must read small and in one colour
+T c it has to be legible when tiny
+T i lots of colours
+
+21 c scen
+Q In the Spokes identity, why is the orange used only for calls to action?
+A So on every poster, orange **means "do this"**.
+P do this / signals / signal / stands out / consistent / consistency / attention / meaning / means / tells people / recognise / recognize / act / take action / click / book
+E The green carries the environmental message.
+X Using orange everywhere would lose its meaning.
+T c so orange always means do this
+T c so it stands out and means act
+T i orange is cheaper
+
+22 c scen
+Q Why were Poppins Bold headings chosen for Spokes?
+A Its **round** letters feel **friendly** and stay **legible** on a sign at a **distance**.
+P friendly / round / rounded / legible / readable / distance / far away / sign
+E The body text uses a typeface clear at small sizes.
+X A font is not chosen because it is popular.
+T c its round letters feel friendly and are legible at a distance
+T c it is friendly and readable
+T i it is popular
+
+23 c explain
+Q Why are the Spokes typefaces' licences recorded in the asset table?
+A Fonts are software with **licences**, and the project needs one that allows **commercial use**.
+P commercial / permission / allowed / legal / legally / copyright / prove / proof / evidence
+E Both are free for commercial use under the SIL Open Font Licence.
+X Free to download does not always mean free to use commercially.
+T c fonts have licences, and commercial use must be allowed
+T c to prove they are allowed to use them
+T i to show the file size
+
+24 c misc need=2
+Q Give two things the visualisation diagram for the Task 1 graphic must give.
+A Exact **sizes**, **colour values**, **fonts** and **positions**, each with a **reason**.
+P sizes / size / dimensions
+P colour values / colours / colors / hex
+P fonts / font / typefaces
+P positions / position / placement
+P reasons / reason / explained / annotations
+E Task 2 then builds the graphic from it.
+X "A poster, blue, big title" is not a plan.
+T c sizes and colour values
+T c fonts and positions
+T p sizes
+T i blue and big
+
+25 c explain
+Q Why must you not copy the Spokes examples?
+A Your **client is different**, and it is **your own decisions** that are assessed.
+P different client / client is different / your decisions / own decisions / own work / not my own / not your own / not be my own / not be your own / isn't my own / is not my own / malpractice / cheating / plagiarism / your own / my own
+E The examples show the quality of evidence, not your answers.
+X Changing the name of Spokes does not make it your work.
+T c my client is different and my own decisions are assessed
+T c it would not be my own work
+T i they are too good
+
+26 c misc
+Q What is stronger evidence than a page of competitor screenshots?
+A Each example **analysed**: what it communicates, and what that means for this client.
+P analysed / analysis / analyse / analyze / analyzed / comment / comments / what it communicates / explained / explain
+E Analysis earns marks; collection does not.
+X More screenshots are not stronger evidence.
+T c each example analysed
+T c screenshots with comments on what they communicate
+T i more screenshots
+
+27 c misc need=2
+Q What must the asset table record for every asset that is not your own?
+A Its **source** and its **licence**.
+P source / where from / where it came from / origin
+P licence / license / permission / rights
+E Fonts are included.
+X The file name alone is not enough.
+T c its source and licence
+T p its source
+T i its file name
+
+28 c explain
+Q What must you do with anything you used from elsewhere?
+A **Acknowledge** it.
+P acknowledge / acknowledged / credit / credited / reference / referenced / cite / record / source / sources
+E The work must be your own.
+X Using it quietly is malpractice.
+T c acknowledge it
+T c credit the source
+T i nothing
