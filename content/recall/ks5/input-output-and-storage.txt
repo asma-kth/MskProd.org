@@ -1,0 +1,444 @@
+@ Input devices
+
+1 c explain
+Q How does a keyboard turn a key press into data?
+A Each key **closes a circuit**, producing a **scan code** that the **driver** translates.
+P closes a circuit / circuit / scan code / scancode / code / driver / switch
+E The operating system then turns the code into a character.
+X A keyboard does not photograph the keys.
+T c each key closes a circuit and sends a scan code
+T c it produces a scan code
+T i it takes a photo
+
+2 c explain
+Q An optical mouse has an LED and a tiny camera. How do they detect movement?
+A The camera **photographs the surface** many times a second and **compares successive images**.
+P compares / compare / comparing / successive images / images / photos / photographs / pictures / snapshots / differences / changes between
+E The shift between images gives direction and speed.
+X Optical mice have no rolling ball.
+T c it photographs the surface and compares successive images
+T c it compares pictures to see the change
+T i a ball rolls
+
+3 c explain
+Q How does a barcode scanner read a code?
+A A **laser** sweeps the code and a sensor measures **reflected light**: black **absorbs**, white **reflects**.
+P reflected / reflects / reflect / reflection / absorbs / absorb / absorbed / black and white
+E The pattern of reflections gives the bars' widths.
+X It does not read the printed numbers.
+T c a laser sweeps it and a sensor measures reflected light
+T c black absorbs and white reflects
+T i it reads the numbers
+
+4 c explain
+Q How does a microphone produce digital data?
+A A **diaphragm vibrates**, producing a **varying voltage** that an **analogue to digital converter** samples.
+P diaphragm / vibrates / vibration / vibrations / voltage / electrical signal / analogue to digital / adc / converter / samples / sampled / sampling
+E The samples become binary values.
+X A microphone does not record MP3 files by itself.
+T c a diaphragm vibrates, making a voltage that an ADC samples
+T c an analogue to digital converter samples the signal
+T i it records MP3s directly
+
+5 c def
+Q What does an analogue to digital converter do?
+A It **samples** a **continuous** signal and outputs **binary values**.
+P samples / sample / sampling / binary / numbers / numeric / measures / measurements / values / bits
+E Microphones and sensors need one.
+X It does not amplify sound.
+T c samples a continuous signal and outputs binary
+T c measures the signal at intervals and gives numbers
+T i amplifies sound
+
+6 c misc
+Q What does a sensor convert a physical quantity into?
+A A **measurable electrical value**.
+P electrical / electric / voltage / current / signal / value / data / number / resistance
+E Temperature, pressure, light and motion sensors all do this.
+X The physical quantity itself is not stored.
+T c an electrical value
+T c a voltage
+T i light
+
+@ Output devices
+
+7 c explain
+Q In a simple LCD, why does a black pixel still let a little light through?
+A The **backlight stays on** behind the whole screen, and the liquid crystals cannot block all of it.
+P backlight / back light / light behind / stays on / always on / can't block / cannot block / blocks most / not fully / leaks / leak
+E OLED avoids this because each pixel makes its own light.
+X The pixel is not broken.
+T c the backlight stays on and the crystals cannot block all of it
+T c light leaks from the backlight
+T i the pixel is broken
+
+8 c explain
+Q On an OLED screen, why is a black pixel truly black?
+A OLED pixels **emit their own light**, so a black pixel is simply **off**.
+P emit their own light / own light / emit / emits / self lit / lit independently / turned off / switched off / is off / off / no backlight
+E Contrast is far higher than on an LCD.
+X It is not painted black.
+T c each pixel emits its own light, so black is off
+T c there is no backlight
+T i it is painted black
+
+9 c explain need=2
+Q What does local dimming do on an LCD, and what can it not do?
+A It turns the backlight **down zone by zone**, deepening blacks, but it **cannot switch off a single pixel**.
+P zone / zones / areas / regions / dims / dimming / turns down / sections
+P can't switch off a single pixel / cannot switch off a single pixel / can't turn off a single pixel / cannot turn off a single pixel / not a single pixel / not individual pixels / not each pixel / not per pixel / can't control each pixel / cannot control each pixel / not pixel by pixel
+E Only OLED lights each pixel independently.
+X Local dimming does not turn pixels off individually.
+T c it dims the backlight zone by zone but cannot switch off a single pixel
+T p it dims zones of the backlight
+T i it turns pixels off individually
+
+10 c explain need=2
+Q In a laser printer, what does the laser do, and how is the toner fixed?
+A The laser draws the page as a **static charge** on a **drum**; toner sticks to the charged areas and is **fused by heat**.
+P static / charge / charged / electrostatic / drum
+P heat / heated / fused / fuse / fuser / melted / melt
+E Laser printers are fast and cheap per page.
+X Laser printers do not spray ink.
+T c it draws a static charge on a drum, and the toner is fused by heat
+T p it charges a drum
+T i it sprays ink
+
+11 c explain
+Q How does an inkjet printer print?
+A **Droplets** of ink are **fired from nozzles** onto the paper.
+P droplets / drops / nozzles / sprays / spray / fires / fired / squirts / jets
+E It suits occasional colour printing.
+X Toner is used by laser printers.
+T c fires droplets from nozzles
+T c it sprays tiny drops of ink
+T i it uses toner
+
+12 c explain
+Q How does a 3D printer build an object?
+A **Layer by layer**, usually by **extruding molten** material.
+P layer by layer / layers / layer / extruding / extrudes / extrude / molten / melted / melts / filament
+E Each layer bonds to the one below.
+X It does not carve a block.
+T c layer by layer by extruding molten plastic
+T c in layers
+T i it carves a block
+
+13 c scen
+Q Why does a laser printer suit a busy office?
+A Low **cost per page** over **high volumes**, and it is **fast**.
+P cost per page / cheap per page / cheaper per page / low running cost / running costs / high volume / high volumes / lots of pages / large volumes / fast / quick / speed
+E Justify a device by the property the scenario needs.
+X Photo quality is an inkjet strength.
+T c low cost per page at high volume, and fast
+T c it is quick and cheap to run for lots of pages
+T i it prints photos best
+
+14 c scen
+Q Why might an inkjet suit occasional photo printing at home?
+A Its **initial cost is low** and its **colour quality** is good.
+P initial cost / cheap to buy / low price / cheaper to buy / buy cheaply / colour quality / color quality / photo quality / good colour / quality
+E Its cost per page is high, but that matters less for occasional use.
+X A low cost per page is a laser strength.
+T c it is cheap to buy and has good colour quality
+T c good photo quality
+T i the cost per page is low
+
+@ Storage
+
+15 c explain
+Q How does a hard disk drive store data?
+A A read write **head** on an actuator arm **magnetises regions** of spinning **platters**.
+P magnetises / magnetizes / magnetic / magnetised / magnet / platters / platter / head / spinning / spins
+E Each region represents a bit.
+X Trapped charge is how flash works.
+T c a head magnetises regions of spinning platters
+T c magnetic platters spin under a head
+T i trapped charge in transistors
+
+16 c explain
+Q Why is a hard disk slower than solid state storage?
+A Access needs a physical **seek** and **rotation**: there are **moving parts**.
+P seek / rotation / rotate / spin / spinning / moving parts / mechanical / physical movement / head has to move / move / moves / wait for
+E Solid state access time is uniform.
+X Capacity has nothing to do with speed.
+T c access needs physical seek and rotation
+T c it has moving parts
+T i it has more capacity
+
+17 c explain
+Q Why might dropping a running hard disk destroy data?
+A The head hovers **nanometres above** the fast spinning surface and can **crash** into it.
+P nanometres / nanometers / close / tiny gap / hovers / crash / crashes / scratch / scratches / touch / touches / hits / moving parts / head
+E Solid state drives have excellent shock resistance.
+X Magnets do not fall off.
+T c the head hovers nanometres above the platter and can crash into it
+T c the head could scratch the disk
+T i magnets fall off
+
+18 c misc
+Q Which storage is cheapest per terabyte for archives?
+A **Magnetic tape**.
+P tape / magnetic tape
+W ssd / solid state / flash / optical
+E It is still standard for archives.
+X SSDs cost far more per byte.
+T c magnetic tape
+T i SSD
+
+19 c misc
+Q What kind of access does magnetic tape give?
+A **Serial** access.
+P serial / sequential / in order / one after another
+W random / direct
+E To reach data, the tape winds past everything before it.
+X Tape is not random access.
+T c serial
+T c sequential
+T i random access
+
+20 c explain
+Q How does flash storage hold data?
+A As **charge trapped** in **floating gate transistors**, arranged in NAND cells.
+P charge / charges / electrons / trapped / floating gate / transistors / transistor / nand / cells
+E There are no moving parts.
+X Magnetised regions are how hard disks work.
+T c charge trapped in floating gate transistors
+T c electrons stored in transistors
+T i magnetised regions
+
+21 c misc need=2
+Q Give two advantages of solid state over magnetic storage.
+A **No moving parts**, so access is uniform and **shock resistance** is excellent; **faster**; **lower power**.
+P no moving parts / doesn't have moving parts / does not have moving parts / nothing moves / no mechanical / shock / robust / durable / drop
+P faster / quicker / speed / access time / quick
+P power / energy / battery / heat / quiet / silent / lighter / smaller
+E It costs more per byte.
+X It is not cheaper per gigabyte.
+T c faster and shock resistant
+T c lower power and no moving parts
+T p faster
+T i cheaper per gigabyte
+
+22 c misc
+Q Give one disadvantage of solid state compared with magnetic storage.
+A More **expensive per byte**, and a **finite** number of program and erase cycles.
+P expensive / cost / costs more / price / pricier / finite / limited / wear / wears out / write cycles / erase cycles / fewer writes / lower capacity
+E Wear levelling manages the finite cycles.
+X It is not slower.
+T c more expensive per byte
+T c cells wear out after many writes
+T i it is slower
+
+23 c explain
+Q Why does a flash drive's controller spread writes across the whole drive?
+A Each cell survives only a **finite number of writes**, so spreading them stops some cells **wearing out early**.
+P wear out / wears out / wearing out / wear / finite / limited / cells die / last longer / lifespan / life / evenly / even / same cells
+E This is wear levelling.
+X It is not mainly to make the drive faster.
+T c each cell has a finite number of writes, so it stops some wearing out early
+T c to make the drive last longer
+T i to make it faster
+
+24 c explain
+Q How does an optical disc store data?
+A As **pits and lands** in a reflective layer, read by a **laser**.
+P pits / pit / lands / land / laser / reflective / reflect / reflection / burned / burnt
+E The changes in reflection give the bits.
+X Optical discs are not magnetic.
+T c pits and lands read by a laser
+T c a laser reads the reflection
+T i magnetic regions
+
+25 c misc need=2
+Q Give two properties of optical media.
+A **Cheap**, **portable**, **low capacity**, **easily scratched**, and read only formats **cannot be altered**.
+P cheap / low cost / inexpensive
+P portable / light / lightweight
+P low capacity / small capacity / not much space / little space / limited capacity
+P scratched / scratch / scratches / fragile / damaged
+P read only / can't be altered / cannot be altered / can't be changed / cannot be changed / permanent
+E CDs, DVDs and Blu ray discs are optical.
+X Optical media are not very fast.
+T c cheap and portable
+T c low capacity and easily scratched
+T p portable
+T i very fast
+
+26 c misc
+Q Which storage type uses a laser to read pits and lands?
+A **Optical** storage.
+P optical / cd / dvd / blu ray / blu-ray / disc
+W magnetic / solid state / flash
+E The laser measures reflection.
+X Hard disks use a magnetic head.
+T c optical
+T i magnetic
+
+27 c misc
+Q Which type of storage has a finite number of program and erase cycles per cell?
+A **Flash**, solid state storage.
+P flash / solid state / ssd / nand / usb
+W magnetic / hdd / optical / tape
+E Wear levelling spreads the writes.
+X Magnetic storage does not wear out this way.
+T c flash
+T c SSD
+T i magnetic
+
+@ RAM and ROM
+
+28 c misc
+Q Which type of RAM is used for main memory?
+A **DRAM**, dynamic RAM.
+P dram / dynamic ram / dynamic
+W sram / static
+E It must be refreshed constantly.
+X SRAM is used for cache.
+T c DRAM
+T i SRAM
+
+29 c compare need=2
+Q How does SRAM differ from DRAM?
+A **SRAM** is **faster**, needs **no refresh**, and is used for **cache**. **DRAM** must be **refreshed** and is used for **main memory**.
+P pair: sram ~ faster / no refresh / not refreshed / doesn't need refreshing / does not need refreshing / cache / expensive
+P pair: dram ~ slower / refreshed / refresh / refreshing / main memory / cheaper
+W pair: dram ~ faster
+W pair: sram ~ slower
+E SRAM is more expensive per bit.
+X DRAM is not the faster type.
+T c SRAM is faster and used for cache; DRAM must be refreshed and is used for main memory
+T p SRAM is faster
+T i DRAM is faster and used for cache, SRAM is used for main memory
+
+30 c misc
+Q What does ROM typically hold?
+A **Firmware** such as the **bootstrap**.
+P firmware / bootstrap / boot / bios / uefi / start up / startup / boot loader
+E It is needed before the operating system loads.
+X Open documents are held in RAM.
+T c firmware such as the bootstrap
+T c the BIOS
+T i open documents
+
+31 c misc
+Q What happens to the contents of ROM when the power is switched off?
+A They are **kept**: ROM is **non volatile**.
+P kept / keeps / stay / stays / remain / remains / retained / retains / non volatile / nonvolatile / non-volatile / not lost / isn't lost / is not lost / aren't lost / are not lost / nothing is lost / not erased / still there
+W lost / erased / wiped / deleted / disappear
+E RAM, by contrast, is volatile.
+X ROM does not lose its contents.
+T c they are kept
+T c nothing is lost, it is non volatile
+T i they are lost
+
+32 c misc
+Q Which kinds of ROM allow firmware to be updated?
+A **EEPROM** and **flash**.
+P eeprom / flash / electrically erasable
+W dram / sram
+E Firmware updates rewrite them.
+X DRAM is RAM, not ROM.
+T c EEPROM
+T c flash
+T i DRAM
+
+33 c misc
+Q What does RAM hold while the computer runs?
+A The **operating system**, **running programs** and their **data**.
+P operating system / os / programs / running programs / applications / apps / data / files in use / open files
+W bios / bootstrap
+E Its contents are lost when the power goes off.
+X The bootstrap is held in ROM.
+T c the operating system and running programs
+T c programs and data in use
+T i the BIOS
+
+@ Virtual storage
+
+34 c def
+Q What is virtual memory?
+A **Secondary storage** used as an **extension of RAM** when physical memory is full.
+P secondary storage / hard disk / hard drive / disk / ssd / storage / extension of ram / extends ram / when ram is full / ram is full / page file / swap
+W ram chips / extra chips
+E Pages not recently used are moved there.
+X It is not extra RAM chips.
+T c secondary storage used as an extension of RAM
+T c part of the disk used when RAM is full
+T i extra RAM chips
+
+35 c explain
+Q When RAM fills, what happens to pages that have not been used recently?
+A They are **written to the page file** on secondary storage, **freeing** physical memory.
+P page file / pagefile / swap / swapped / written to disk / moved to disk / secondary storage / hard drive / disk / storage / freeing / free up / frees
+W deleted
+E They are read back when needed.
+X They are not deleted.
+T c written to the page file, freeing RAM
+T c moved to the disk
+T i deleted
+
+36 c def
+Q What is disk thrashing?
+A **Excessive paging**: the system spends more time **moving pages** than **executing instructions**.
+P excessive paging / too much paging / paging / swapping / moving pages / pages / more time moving / constantly swapping
+E Secondary storage is far slower than RAM.
+X It is not a physical fault in the disk.
+T c excessive paging, so more time moving pages than executing
+T c constantly swapping pages in and out
+T i a broken disk
+
+37 c explain
+Q How can disk thrashing be reduced?
+A Add more **RAM**, or run fewer programs.
+P more ram / add ram / increase ram / extra ram / bigger ram / upgrade ram / fewer programs / close programs / close applications / run less
+E More RAM means less paging.
+X Defragmenting does not stop paging.
+T c add more RAM
+T c close some programs
+T i defragment
+
+38 c misc need=2
+Q Give two advantages of cloud storage.
+A Access from **any device**, **offsite backup**, and easy **sharing**.
+P any device / anywhere / any location / multiple devices / remote access / access from
+P backup / back up / offsite / off site / disaster
+P share / sharing / collaborate / scalable / more space
+E Files appear local but are held on remote servers.
+X It does need an internet connection.
+T c access from any device and offsite backup
+T c share files and access anywhere
+T p backup
+T i no internet needed
+
+39 c misc need=2
+Q Give two disadvantages of cloud storage.
+A It needs a **connection**, and data is under **someone else's control**.
+P connection / internet / online / network / wifi
+P someone else / third party / control / privacy / security / hacked / provider
+P subscription / cost / fees / monthly
+E Cloud storage is a form of virtual storage.
+X Set up time is not the main drawback.
+T c needs internet and data is controlled by a third party
+T c privacy and subscription cost
+T p needs internet
+T i it is slow to set up
+
+40 s exam self exam=4
+Q A photographer needs storage for working files on a laptop and an archive of years of old shoots. Recommend storage for each and justify it.
+A **Solid state** in the laptop: **fast** to open large files, **shock resistant** when carried, and **low power** for the battery. **Magnetic** storage for the archive, hard disks or **tape**: **cheap per byte** at very high capacity, and speed matters less for files opened rarely.
+P Recommends solid state for the laptop
+P Justifies it: fast, shock resistant, low power
+P Recommends magnetic storage, such as tape or hard disks, for the archive
+P Justifies it: low cost per byte at high capacity; speed matters less
+E Recommend, then justify each from the scenario.
+X Naming devices without reasons earns little.
+
+41 s exam self exam=3
+Q Explain what virtual memory is and why using too much of it slows a computer.
+A Virtual memory is **secondary storage used as an extension of RAM**. Pages not recently used are **moved to the page file**. Secondary storage is **much slower than RAM**, so heavy use leads to **disk thrashing**: more time moving pages than executing instructions.
+P Secondary storage used as an extension of RAM
+P Pages are swapped between RAM and the page file
+P Secondary storage is much slower, causing disk thrashing
+E Define it, then explain the slowdown.
+X "It uses up the disk" is not the reason.

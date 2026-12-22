@@ -1,0 +1,357 @@
+@ RISC and CISC
+
+1 c explain
+Q How does a CISC processor carry out a complex instruction internally?
+A Using **microcode**, which breaks it into simpler internal steps.
+P microcode / micro code / micro instructions / microinstructions / internal steps / simpler steps / smaller steps / breaks it down / broken down
+W compiler
+E The hardware, not the compiler, does the breaking down.
+X In CISC the complexity is in the hardware, not the compiler.
+T c with microcode
+T c it breaks it into smaller internal steps
+T i the compiler splits it
+
+2 c explain
+Q Why did CISC's shorter programs matter so much historically?
+A **Memory was scarce** and expensive.
+P memory was scarce / scarce / expensive memory / memory was expensive / little memory / less memory / limited memory / small memory / save memory / saves memory / saved memory
+E Fewer instructions per task meant smaller programs.
+X It was not about screen size.
+T c memory was scarce
+T c it saved memory
+T i screens were small
+
+3 c misc
+Q Which design typically has more registers?
+A **RISC**.
+P risc
+W cisc
+E Simple load and store instructions work on many registers.
+X CISC usually has fewer registers.
+T c RISC
+T i CISC
+
+4 c misc
+Q In the simple model, how many cycles does a RISC instruction usually take?
+A **One**.
+P all: 1 / one
+W 1 or / or 1 / one or / or one / several / many
+E CISC instructions take several in the same model.
+X Real processors vary; mark schemes use this model.
+T c one
+T c 1
+T i several
+
+5 c misc
+Q Which design needs more instructions per program?
+A **RISC**.
+P risc
+W cisc
+E Simple instructions build complex operations step by step.
+X CISC does more in each instruction, so needs fewer.
+T c RISC
+T i CISC
+
+6 c explain need=2
+Q Which design is harder to pipeline, and why?
+A **CISC**, because instruction **lengths and durations vary**.
+P cisc
+P vary / varies / variable / different lengths / different durations / not uniform / irregular / different sizes
+E RISC instructions all take the same shape and time.
+X RISC pipelines extremely well.
+T c CISC, because instruction lengths vary
+T p CISC
+T i RISC
+
+7 c misc
+Q Which design has the larger instruction set?
+A **CISC**.
+P cisc
+W risc
+E It has many powerful, specialised instructions.
+X RISC means a reduced instruction set.
+T c CISC
+T i RISC
+
+8 c misc
+Q Which family of processors is used in most desktop and laptop computers?
+A **x86**, a CISC design.
+P x86 / intel / amd / cisc
+W arm
+E Phones mostly use ARM.
+X ARM is a RISC design.
+T c x86
+T i ARM
+
+9 c misc
+Q Which design uses more power?
+A **CISC**.
+P cisc
+W risc
+E Complex hardware draws more power.
+X RISC is the more power efficient design.
+T c CISC
+T i RISC
+
+10 c calc
+Q A CISC instruction takes 6 cycles. The RISC version needs load, load, multiply and store at one cycle each. How many cycles does the RISC version take?
+A **4**.
+P all: 4 / four
+W 4 or / or 4 / four or / or four / 6 or / or 6
+E Four times as many instructions, but fewer cycles in total.
+X More instructions does not always mean more time.
+T c 4
+T c four cycles
+T i 6
+
+11 c explain
+Q A complex instruction takes 3 cycles and replaces four simple one cycle instructions. Which approach finishes first?
+A The **CISC** approach: 3 cycles against 4.
+P cisc / complex instruction set
+W risc
+E Total time decides, not the number of instructions.
+X The figures are illustrative; either can win.
+T c CISC
+T c the CISC one
+T i RISC
+
+12 c explain
+Q Modern x86 chips are CISC. How do they still pipeline well?
+A They **break** CISC instructions into **simpler internal steps** and pipeline those.
+P break / breaks / broken / split / splits / simpler steps / internal steps / smaller steps / micro operations / micro ops / microcode
+E The cycle counts in mark schemes are a simplified model.
+X They do not simply run slower.
+T c they break instructions into simpler internal steps
+T c micro operations
+T i they run slower
+
+13 c explain
+Q Does every RISC instruction really take one cycle?
+A No: some, such as **division**, take **several cycles**.
+P division / divide / several cycles / more cycles / multiple cycles / some take longer / not always / simplified / simple model
+E Mark schemes use the simple model anyway.
+X The one cycle figure is a model, not a law.
+T c no, division takes several cycles
+T c it is a simplified model
+T i yes, always
+
+14 c explain
+Q Why does power efficiency outweigh almost everything else on a phone?
+A It runs from a **battery**.
+P battery / batteries / charge / charging / runs out / last longer / heat / portable
+E RISC's simple hardware draws less power.
+X Phones are not cheap because of RISC.
+T c it runs from a battery
+T c so the battery lasts
+T i phones are cheap
+
+@ GPUs and parallel systems
+
+15 c term
+Q Applying one operation to many data items at once is called what?
+A **SIMD**: single instruction, multiple data.
+P simd / single instruction multiple data / single instruction, multiple data / vector processing
+W mimd
+E GPUs are built around it.
+X MIMD runs different instructions on different data.
+T c SIMD
+T c single instruction multiple data
+T i MIMD
+
+16 c misc need=2
+Q Give two tasks well suited to a GPU.
+A **Graphics rendering**, **machine learning**, **scientific simulation**, **image and video processing**, and **cryptographic** work.
+P graphics / rendering / games / 3d
+P machine learning / ai / neural / training / matrix
+P simulation / simulations / scientific / modelling / weather
+P image / video / photo editing / video editing
+P cryptographic / cryptography / password cracking / cracking / mining / hashing
+E Each applies the same operation to huge amounts of data.
+X Running the operating system suits a CPU.
+T c graphics and machine learning
+T c video editing and password cracking
+T p rendering
+T i running the operating system
+
+17 c misc need=2
+Q Give two kinds of task a GPU is poorly suited to.
+A Tasks with **complex branching**, **sequential** tasks where each step depends on the last, and **operating system** work.
+P branching / branches / different code paths / decisions / if statements
+P sequential / depends on the previous / dependent / each step depends / in order / one after another
+P operating system / os / general purpose
+E A CPU's few powerful cores handle these better.
+X Graphics is what GPUs do best.
+T c complex branching and sequential tasks
+T c running the operating system and tasks with lots of branching
+T p sequential tasks
+T i graphics
+
+18 c explain
+Q Why is machine learning such a good fit for a GPU?
+A It is dominated by **matrix multiplication**: the **same operation** on huge amounts of data.
+P matrix / matrices / same operation / same calculation / same instruction / at once / simultaneously / lots of data / huge amounts
+E Thousands of simple cores work on it at once.
+X It is not because of a fast clock.
+T c it is mostly matrix multiplication, the same operation on lots of data
+T c many identical calculations at once
+T i it needs a fast clock
+
+19 c explain
+Q Why does graphics rendering suit a GPU?
+A The **same lighting calculation** applies to **millions of pixels**.
+P same calculation / same operation / millions of pixels / every pixel / each pixel / pixels / at once / simultaneously
+E Each pixel can be worked out in parallel.
+X It is not because graphics files are small.
+T c the same calculation applies to millions of pixels
+T c every pixel can be done at once
+T i graphics are small
+
+20 c compare need=2
+Q How do CPU cores and GPU cores differ?
+A A **CPU** has **few powerful** cores for complex sequential work; a **GPU** has **many simple** cores for uniform work.
+P pair: cpu ~ few / powerful / complex / sequential / branch / branching
+P pair: gpu ~ many / thousands / simple / uniform / same operation
+E They are complementary, not competing.
+X A GPU does not have a few powerful cores.
+T c a CPU has a few powerful cores, a GPU has thousands of simple ones
+T p a GPU has many simple cores
+T i a CPU has thousands of simple cores and a GPU has a few powerful ones
+
+21 c def
+Q What is a multicore processor?
+A Several **complete processing units** on **one chip**, each able to run a **separate thread**.
+P several cores / many cores / multiple cores / more than one core / two or more / processing units / complete processors / one chip / single chip / separate threads / separate thread / each core / independent
+E Each core can execute independently.
+X A fast clock does not make a processor multicore.
+T c several complete cores on one chip
+T c more than one processing unit on a chip
+T i a processor with a fast clock
+
+22 c def
+Q What is parallel processing?
+A **Dividing** a task so parts run **simultaneously** on **different processors**.
+P dividing / divided / divide / split / splitting / simultaneously / at the same time / at once / different processors / multiple processors / several processors / cores
+E The speedup depends on how much can be divided.
+X Processing in order is sequential.
+T c dividing a task so parts run at the same time on different processors
+T c splitting a task across cores
+T i processing in order
+
+23 c misc need=2
+Q Give two limits on parallel speedup.
+A **Amdahl's law**, **data dependencies**, **communication overhead** and **software support**.
+P amdahl / sequential / serial
+P dependencies / dependency / depends / dependent / previous result
+P overhead / communication / coordination / coordinating / sharing data / synchronisation / synchronization
+P software / multi threaded / multi-threaded / multithreaded / threads / not written
+E A strong answer covers several of these.
+X The colour of the chip is not a limit.
+T c Amdahl's law and data dependencies
+T c communication overhead and software support
+T p Amdahl's law
+T i the colour of the chip
+
+24 s calc
+Q A task is 25% sequential. What is the maximum possible speedup with unlimited processors?
+A **4** times: 1 divided by 0.25.
+P all: 4 / four
+W 4 or / or 4 / four or / or four / infinite / infinity
+E The sequential part sets the ceiling.
+X Unlimited processors do not give unlimited speedup.
+T c 4 times
+T c four
+T i infinite
+
+25 s calc
+Q A task is 5% sequential. What is the most it can be sped up?
+A **20** times: 1 divided by 0.05.
+P all: 20 / twenty
+W 20 or / or 20 / 95 or / or 95 / infinite / infinity
+E Even 5% sequential caps the speedup at 20.
+X Adding processors cannot remove the sequential part.
+T c 20 times
+T c twenty
+T i 95
+
+26 c explain
+Q A step needs the result of the previous step. Why does this limit parallel speedup?
+A It **cannot start early**: it must **wait** for that result.
+P can't start / cannot start / must wait / has to wait / wait / waits / waiting / in order / one after another / sequential
+E This is a data dependency.
+X It is not about memory size.
+T c it cannot start until the previous result is ready
+T c it has to wait
+T i it uses more memory
+
+27 c explain
+Q Why does adding processors add overhead?
+A **Coordinating** them and **sharing data** costs time that **grows** with their number.
+P coordinating / coordination / coordinate / sharing data / share data / communication / communicating / synchronising / synchronisation / synchronization / messages
+E Eventually the overhead outweighs the gain.
+X Heat is a separate issue.
+T c coordinating them and sharing data takes time
+T c more communication between them
+T i they get hotter
+
+28 c explain
+Q What happens to code that is not written to be multi threaded on a multicore processor?
+A It uses **only one core**.
+P one core / single core / only one / one processor / other cores idle / idle / unused / no faster / not faster / doesn't speed up / does not speed up
+E Software support is one of the limits on parallel speedup.
+X It does not spread across all cores by itself.
+T c it only uses one core
+T c the other cores sit idle
+T i it runs on all cores
+
+29 c def
+Q What is a co processor?
+A A **secondary processor** that handles **specific tasks** to **relieve** the main processor.
+P secondary / second / extra / additional / specific tasks / specialised / specialized / particular tasks / relieve / takes work off / work off / offload / takes load
+E A GPU or a floating point unit are examples.
+X It is not the main processor.
+T c a secondary processor that handles specific tasks
+T c an extra chip that takes work off the CPU
+T i the main processor
+
+30 c misc
+Q Give an example of a co processor.
+A A **GPU**, or a **floating point unit**.
+P gpu / graphics / floating point / fpu / dsp / encryption
+E It handles one kind of work for the CPU.
+X RAM is memory, not a processor.
+T c a GPU
+T c a floating point unit
+T i RAM
+
+31 s exam self exam=4
+Q Explain why doubling the number of cores in a processor will not halve the time a program takes.
+A Part of the task is **sequential** and cannot be split, which caps the speedup (**Amdahl's law**). Some steps need **earlier results** and must wait. **Coordinating** the cores and sharing data costs time. Software that is **not multi threaded** uses one core.
+P Amdahl's law: the sequential part cannot be split, so it caps the speedup
+P Data dependencies: steps that need earlier results must wait
+P Overhead: coordinating cores and sharing data costs time
+P Software support: code not written to be multi threaded uses one core
+E A full answer needs more than one reason.
+X "It does not work like that" earns nothing.
+
+32 s exam self exam=4
+Q Compare RISC and CISC processors for a battery powered device.
+A **RISC** uses simple, **fixed length** instructions that **pipeline** easily, with simpler hardware that draws **less power**, so the battery lasts longer. **CISC** needs fewer instructions per task but has complex hardware, variable length instructions that pipeline badly, and **higher power use**. RISC suits the device better.
+P RISC: simple fixed length instructions, easy to pipeline
+P RISC: simpler hardware, lower power, longer battery life
+P CISC: fewer instructions per task, but complex hardware and variable lengths
+P A justified conclusion for the battery powered device
+E Compare both, then decide.
+X Describing only one design earns at most half.
+
+33 s exam self exam=3
+Q Explain how instruction count, cycles per instruction and clock speed together decide how long a program takes.
+A Total time is the **number of instructions** multiplied by the **average cycles per instruction** multiplied by the **time for one cycle**. RISC uses more instructions but fewer cycles each; CISC the reverse. Whichever product is smaller finishes first.
+P Total time is instructions times average cycles per instruction times cycle time
+P RISC: more instructions but fewer cycles each; CISC: fewer instructions but more cycles each
+P The design with the smaller total finishes first, whatever its instruction count
+E State the formula, then apply it.
+X Counting instructions alone does not decide speed.
+
++ 34-38 = ks5/structure-and-function-of-the-processor#47-51
++ 39 = ks5/structure-and-function-of-the-processor#52
++ 40 = ks5/structure-and-function-of-the-processor#53
