@@ -1,6 +1,6 @@
 @ What loss is
 
-1 c def
+1 f def
 Q What does a loss function tell you about a model?
 A How **wrong** its predictions are, as **one number**.
 P wrong / error / errors / far off / far away / how bad / how badly / mistakes / difference / inaccurate / accuracy / accurate / close to the right / how good / how well
@@ -52,7 +52,7 @@ T i it ignores all errors
 
 @ Cross entropy
 
-6 c misc
+6 f misc
 Q Cross entropy looks at just one of the probabilities that a classifier gives. Which one?
 A The probability given to the **correct answer**.
 P correct answer / right answer / correct class / right class / true class / true answer / correct one / right one / actual class / actual answer
@@ -108,7 +108,7 @@ T i it is a larger model
 
 @ The landscape
 
-11 c def
+11 f def
 Q In a loss landscape, what does the height at a point tell you, and what does the lowest point stand for?
 A The height is the **loss**, and the lowest point is the **best model**.
 P seq: loss & best / seq: error & best / seq: wrong & best / seq: loss & least / seq: loss & smallest / seq: loss & lowest loss / seq: loss & minimum / seq: error & smallest / seq: error & least / seq: wrong & least
@@ -118,7 +118,7 @@ X The high places are the bad models.
 T c the height is the loss and the lowest point is the best parameters
 T i the number of examples
 
-12 c misc
+12 f misc
 Q For a straight line model, the landscape has one simple shape. What is it?
 A A **bowl**, with a single lowest point.
 P bowl / bowl shaped / u shape / u shaped / valley / parabola / cup / one minimum / single minimum / one lowest
@@ -140,7 +140,7 @@ T i the same weight
 
 @ Slopes
 
-14 c calc
+14 f calc
 Q What is the derivative of `x^2` when `x = 6`?
 A **12**.
 P 12
@@ -218,7 +218,7 @@ T i it gives the wrong sign
 
 @ The gradient
 
-21 c def
+21 f def
 Q What is a gradient, when a model has many parameters?
 A A **list of slopes**: one for **each parameter**.
 P slope / slopes / partial derivative / partial derivatives / derivative / derivatives / rate / vector / how the loss changes / direction / steepest
@@ -228,7 +228,7 @@ X It is not one single number.
 T c a vector of the slopes for every parameter
 T i the lowest point
 
-22 c misc
+22 f misc
 Q Which way does the gradient point: towards a higher loss or a lower one? So which way should you step?
 A It points **uphill**, to a higher loss, so step the **opposite** way.
 P opposite / against / other way / away from / negative gradient / minus the gradient / down / downhill / reverse / other direction / lower

@@ -36,7 +36,7 @@ T i it would overheat
 
 + 4-6 = ks4/computer-science/systems-software#1-3
 
-7 c misc
+7 f misc
 Q Utility software belongs to which of the two categories of software?
 A **System software**.
 P system
@@ -50,7 +50,7 @@ T i application software
 
 + 8 = ks4/computer-science/systems-software#4
 
-9 c misc
+9 f misc
 Q Give the four management functions of an operating system.
 A **Processor** management, **memory** management, **peripheral** management and **user** management.
 P all: processor / cpu / process & memory & peripheral / peripherals / devices / input and output / drivers & user / users / accounts
@@ -60,7 +60,7 @@ T c processor, memory, peripheral and user management
 T c managing the CPU, memory, devices and users
 T i memory, storage, printing and games
 
-10 c explain
+10 s explain
 Q What does processor management do?
 A It decides **which process** gets the processor and **for how long**, switching fast enough that they appear to run at once.
 P which process / which program / decides / schedules / scheduling / for how long / how long / switches / switching / turns / takes turns / at once / appear
@@ -72,7 +72,7 @@ T i it makes the processor faster
 
 + 11 = ks4/computer-science/systems-software#9
 
-12 c explain
+12 s explain
 Q Without processor management, what would happen once one program started running?
 A It would **occupy the machine until it finished**, and no other program could run.
 P until it finished / until it ends / until it is done / until it finishes / occupy / hog / take over / block / blocks / others wait / other programs wait / no other / only one / one at a time / can't run / cannot run
@@ -84,7 +84,7 @@ T i it would crash immediately
 
 + 13 = ks4/computer-science/systems-software#8
 
-14 c explain
+14 s explain
 Q What does the operating system do when physical memory runs out?
 A It moves less used pages to **virtual memory** on the drive.
 P virtual memory / virtual / moves / swap / swaps / paging / pages / secondary storage / hard drive / drive / disk
@@ -95,20 +95,20 @@ T c it moves less used pages to virtual memory on the drive
 T c it uses virtual memory
 T i it deletes programs
 
-15 c explain
+15 s explain
 Q Why does memory management keep each program out of the memory used by others?
 A So one program cannot **overwrite** another program's data and **crash** it.
-P overwrite / overwrites / overwriting / write into / writing into / corrupt / corrupting / interfere / crash / crashes / damage / change another / changing another / security / steal / read
+P overwrite / overwrites / overwriting / write into / writing into / corrupt / corrupting / interfere / crash / crashes / damage / change another / changing another / security / steal / read ; can't change / cannot change / can't crash / cannot crash / can't affect / cannot affect / can't damage / cannot damage / doesn't affect / does not affect / can't interfere / cannot interfere / not overwritten / don't overwrite / do not overwrite
 E The operating system allocates memory to each program separately.
 X It is not done to make programs smaller.
 T c so one program cannot overwrite another's data and crash it
 T c to stop programs corrupting each other
 T i to make programs smaller
 
-16 c explain
+16 f explain
 Q What does peripheral management do?
 A It controls **input and output devices** through **device drivers**.
-P drivers / driver / devices / device / input and output / input / output / printers / keyboards
+P drivers / driver / devices / device / input and output / input / output / printers / keyboards ; mouse / keyboard / printer / monitor / scanner / hardware / communicates with / talks to / buffer / buffers
 W users / accounts / logins
 E Applications reach the hardware by asking the operating system.
 X Peripheral management is not the same as user management.
@@ -118,10 +118,10 @@ T i it manages users
 
 + 17-20 = ks4/computer-science/systems-software#10-13
 
-21 c explain
+21 s explain
 Q How does an application usually reach hardware such as a printer?
 A It **asks the operating system**, which uses the printer's **device driver**.
-P operating system / os / asks / ask / request / driver / drivers / through
+P operating system / os / asks / ask / request / driver / drivers / through ; system call / sends it to / passes / pass / tells / api
 W directly
 E The application can say "print this" without knowing the printer's details.
 X Applications do not usually control the hardware directly.
@@ -145,7 +145,7 @@ T i a word processor
 
 + 25-29 = ks4/computer-science/systems-software#17-21
 
-30 c explain
+30 f explain
 Q Which kind of drive benefits from defragmentation?
 A A **mechanical**, magnetic hard disk drive.
 P mechanical / magnetic / hard disk / hdd / spinning / moving parts / moving head
@@ -159,7 +159,7 @@ T i a solid state drive
 31 c explain
 Q What does encryption software do?
 A It **scrambles** data so it is **unreadable without the key**.
-P scrambles / scramble / scrambled / unreadable / can't be read / cannot be read / without the key / key / encodes / encode
+P scrambles / scramble / scrambled / unreadable / can't be read / cannot be read / without the key / key / encodes / encode ; turns it into code / into code / secret code / ciphertext / cipher text / jumbles / jumble / mixes up / makes it secure / can't read / cannot read / not readable / isn't readable / only people with / only someone with
 E It protects data if a device is stolen or intercepted.
 X Encryption does not remove viruses.
 T c it scrambles data so it can't be read without the key
@@ -178,7 +178,7 @@ T c it copies files to a separate location
 T c it makes a second copy you can restore from
 T i it compresses files
 
-34 c scen
+34 s scen
 Q Why does backup software help a school recover from a ransomware attack?
 A The files can be **restored** from a **copy kept elsewhere**, without paying the attackers.
 P restore / restored / recover / recovered / copy / copies / kept elsewhere / separate / without paying / don't pay / do not pay / not pay
@@ -188,7 +188,7 @@ T c the files can be restored from a copy kept elsewhere
 T c you can recover the data without paying
 T i it stops the ransomware spreading
 
-35 c explain
+35 f explain
 Q What does anti malware software do?
 A It **scans** for malicious software and **removes** it.
 P scans / scan / scanning / detects / detect / finds / removes / remove / deletes / quarantine / quarantines / blocks / stops

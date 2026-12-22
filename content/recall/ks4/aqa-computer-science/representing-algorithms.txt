@@ -40,7 +40,7 @@ T c OUTPUT
 T c output
 T i USERINPUT
 
-5 c term
+5 f term
 Q Which AQA pseudo code keyword closes a REPEAT loop?
 A **UNTIL**, followed by the condition.
 P all: until
@@ -60,7 +60,7 @@ T c ENDIF
 T c end if
 T i UNTIL
 
-7 c term
+7 f term
 Q What kind of iteration is `FOR i ← 1 TO 10`?
 A **Definite** iteration: it repeats a **known number of times**.
 P definite / count controlled / count / fixed number / set number / known number / certain number / known amount
@@ -71,7 +71,7 @@ T c definite iteration
 T c count controlled
 T i indefinite
 
-8 c explain
+8 s explain
 Q Why does a `REPEAT ... UNTIL` loop always run at least once?
 A Its condition is checked at the **end** of the loop, after the body has run.
 P end / after / bottom / last / afterwards
@@ -186,7 +186,7 @@ T i it prints the total
 
 + 20-22 = ks4/computer-science/designing-algorithms#1-3
 
-23 c term
+23 f term
 Q Which flowchart symbol is used for a calculation such as `total ← total + 1`?
 A A **rectangle**, the process symbol.
 P rectangle / process / box
@@ -201,14 +201,14 @@ T i a diamond
 27 c explain
 Q What must every decision diamond contain?
 A A **question** that can only be answered **Yes or No**.
-P yes or no / yes no / yes and no / true or false / true and false / question / condition / comparison
+P yes or no / yes no / yes and no / true or false / true and false / question / condition / comparison ; two answers / true or it is false / yes or a no / test / decision to make / comparison
 E `total > 100` is a proper decision; `total` on its own is not.
 X A decision is not a calculation or a variable name.
 T c a question that can only be answered yes or no
 T c a condition
 T i a calculation
 
-28 c explain
+28 s explain
 Q A decision diamond contains only the word `total`. Why is this wrong?
 A It is **not a yes or no question**: it needs a **condition**, such as `total > 100`.
 P question / condition / yes or no / yes no / true or false / comparison / compare / not a question / no question / greater than / less than / >
@@ -218,10 +218,10 @@ T c it is not a yes or no question
 T c it needs a condition like total > 100
 T i it should be in capitals
 
-29 c explain
+29 s explain
 Q When turning a flowchart into pseudo code, how can you tell that a decision is a loop rather than an IF?
 A An **arrow comes back** to the decision from **below**.
-P back / backwards / returns to / loops back / goes back / comes back / below / up
+P back / backwards / returns to / loops back / goes back / comes back / below / up ; arrow going to / arrow goes to / arrow to a previous / earlier / previous / repeats / repeated / arrow up / loop round / loops round / joins above
 E If both exits carry on down and meet again, it is an IF instead.
 X The shape of the diamond is the same for loops and IFs: the arrows show which it is.
 T c an arrow comes back to it from below
@@ -263,7 +263,7 @@ T c running the loop one extra time
 T c going round the loop once too often
 T i adding up wrong
 
-35 c trace
+35 s trace
 Q What is output?
 ```aqa
 total ← 0
@@ -313,7 +313,7 @@ T i guess what the algorithm does
 38 c explain
 Q When is the best time to work out the purpose of an algorithm you are tracing?
 A **At the end**, after tracing it, by looking at the output.
-P after / afterwards / at the end / end / finished / last / looking at the output / from the output
+P after / afterwards / at the end / end / finished / last / looking at the output / from the output ; once you have / when you have / finish / finished tracing / complete / completed / once it is / final output / see the output / see what it outputs / see the results
 W before / at the start / first
 E Trace mechanically first, then ask what the output means.
 X Guessing the purpose at the start often leads to tracing errors.

@@ -149,7 +149,7 @@ X It does start at 1.
 T c it stops at 9
 T i it starts at 0
 
-11 c output
+11 s output
 Q This program should display the mean of 4, 6 and 8. What does it really display?
 ```python
 marks = [4, 6, 8]
@@ -176,7 +176,7 @@ X Deleting the line would cause a NameError.
 T c put total = 0 before the loop
 T i change the 3
 
-13 c output
+13 s output
 Q This should display the largest number. What does it really display?
 ```python
 numbers = [-5, -2, -9]
@@ -257,7 +257,7 @@ X They do not fix anything themselves.
 T c they show you what the variables are
 T i they fix the fault
 
-20 c output
+20 s output
 Q What does this program display?
 ```python
 def double(n):
@@ -317,7 +317,7 @@ X Changing many things at once can hide the cause.
 T c so you know which change fixed it
 T i to save memory
 
-25 c scen
+25 s scen
 Q A total is 1 too small, so a student adds 1 at the end. Why is this a poor fix?
 A It hides the **symptom** and leaves the **cause**: it will be wrong for **other data**.
 P cause / symptom / other data / other numbers / other values / other inputs / other tests / different data / different numbers / different inputs / different values / real problem / real fault / real error / actual problem / actual fault / actual error / still there / not always / not fix / doesn't fix / does not fix / hides / hide / cover / covers / only works for
@@ -327,7 +327,7 @@ X One correct answer does not mean that it is fixed.
 T c it doesn't fix the real problem
 T i adding is slow
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q This function should return how many marks are 50 or more, but `count_passes([50, 80, 20])` returns 0. Find both faults and correct them.
 ```python
 def count_passes(marks):

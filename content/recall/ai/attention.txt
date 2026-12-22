@@ -24,7 +24,7 @@ T i it deletes the word
 Q Two related words are 60 words apart. How does the way that attention joins them differ from a recurrent network?
 A Attention joins them **directly**, in **one step**; a recurrent network must pass the information through **every word between**.
 P direct / directly / one step / single step / straight / any distance / no matter how far / however far / same time / at once / every word between / step by step / one at a time / one by one / fades / faded
-W attention is slower / they work in the same way / attention forgets
+W attention is slower / they work in the same way / attention forgets ; seq: attention & through every / one word at a time / every word between & recurrent / rnn & directly / one step ; seq: recurrent / rnn & directly / one step & attention & through every / one word at a time / every word between
 E So nothing fades on the way.
 X The distance makes no difference to attention.
 T c attention connects them directly in one step
@@ -32,7 +32,7 @@ T i they work in the same way
 
 @ Query, key and value
 
-4 c def
+4 f def
 Q In a library, you type words into the search box, and compare them with the labels on the books. Which is the query, and which are the keys?
 A The **search words** are the query, and the **labels** are the keys.
 P seq: query & keys & labels / pair: search / type / typed / box ~ query ; pair: label / labels / books ~ key / keys
@@ -42,7 +42,7 @@ X In attention, every token has all three.
 T c the search words are the query and the labels are the keys
 T i the labels are the query and the search words are the keys
 
-5 c misc
+5 f misc
 Q Which of a token's three vectors holds the information that is passed on to the others?
 A The **value**.
 P value / values
@@ -52,7 +52,7 @@ X The key is used for matching, and is not passed on.
 T c the value
 T i the key
 
-6 c misc
+6 f misc
 Q Where do the numbers in the query, key and value matrices come from?
 A They are **learned in training**.
 P learn / learned / learnt / training / trained / backpropagation / gradient descent
@@ -64,7 +64,7 @@ T i a person writes them
 
 @ The calculation
 
-7 c misc
+7 f misc
 Q Put the four steps in order: softmax, blend the values, score, scale.
 A **Score**, **scale**, **softmax**, **blend**.
 P seq: score & scale & softmax & blend / seq: 3 & 4 & 1 & 2 / seq: third & fourth & first & second
@@ -94,7 +94,7 @@ X The others still get a little attention.
 T c the first because it has the highest score
 T i the last
 
-10 c misc
+10 f misc
 Q What does the softmax do to the scores?
 A It turns them into **weights** between 0 and 1 that **add up to 1**.
 P add up to 1 / adds up to 1 / add to 1 / sum to 1 / total 1 / total of 1 / between 0 and 1 / probability / probabilities / weights / shares / percentages
@@ -152,7 +152,7 @@ T i 0.75
 
 @ All the tokens together
 
-15 c calc
+15 f calc
 Q A sentence has 6 tokens. How many weights are in its attention matrix?
 A **36**.
 P 36
@@ -172,7 +172,7 @@ X None of the tokens is left out.
 T c because it's matrix multiplication done in parallel
 T i it skips most words
 
-17 c def
+17 f def
 Q What does a causal mask stop a token from doing?
 A Looking at the tokens that **come after** it.
 P after / future / later / ahead / next words / next word / next token / next tokens / following / peek / peeking

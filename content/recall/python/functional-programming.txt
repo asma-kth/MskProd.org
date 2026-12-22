@@ -23,12 +23,12 @@ A The first stores the **function itself**; the second stores the **result** of 
 P function itself / the function / stores the function / copies the function / whole function / another name
 P result / answer / return value / returned value / calls / call / 12 / runs
 E Brackets mean "call it now".
-W both call / they are the same
+W both call / they are the same ; seq: first / 1st & result / calls / runs / 12 & second / 2nd & function itself ; seq: second / 2nd & function itself & first / 1st & result / calls / runs / 12
 X They are not the same.
 T c the first stores the function and the second stores the result of calling it
 T i they are the same
 
-3 c output
+3 f output
 Q What does this program display?
 ```python
 jobs = [len, str.upper]
@@ -42,7 +42,7 @@ X `jobs[0]("hi")` would give 2.
 T c HI
 T i 2
 
-4 c def
+4 f def
 Q What makes a function a higher order function?
 A It **takes a function** as an argument, or **returns** one.
 P takes a function / takes in a function / takes another function / takes functions / function as an argument / function as a parameter / function as input / functions as arguments / functions as parameters / returns a function / returns another function / gives back a function / passed a function / given a function / accepts a function / uses another function / uses a function
@@ -90,7 +90,7 @@ T i bool → str
 
 @ Map, filter and reduce
 
-8 c output
+8 f output
 Q What does this program display?
 ```python
 print(list(map(lambda n: n + 10, [1, 5, 8])))
@@ -103,7 +103,7 @@ X The list keeps the same length.
 T c [11, 15, 18]
 T i [1, 5, 8, 10]
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 print(list(filter(lambda w: len(w) > 3, ["cat", "horse", "dog", "goat"])))
@@ -116,7 +116,7 @@ X It gives the words themselves, not True or False.
 T c ['horse', 'goat']
 T i [False, True, False, True]
 
-10 c output
+10 f output
 Q What does this program display?
 ```python
 from functools import reduce
@@ -241,7 +241,7 @@ X It is not about reading the code more easily.
 T c swap the call for 12
 T i see through the code
 
-20 c misc
+20 f misc
 Q Which is immutable in Python: a list, a dictionary or a tuple?
 A A **tuple**.
 P tuple
@@ -261,7 +261,7 @@ X It does not cause more bugs.
 T c it uses more memory
 T i more bugs
 
-22 c misc
+22 f misc
 Q What is the tail of the list `[8, 3, 6]`?
 A `[3, 6]`
 P 3 6 / 3, 6 / 3 and 6
@@ -325,7 +325,7 @@ X `make_adder(7)` returns a function, not a number.
 T c 10
 T i 7
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q A list called `prices` holds numbers. Using `map` and `filter`, write code that makes a list of the prices over 10 with 20 per cent added to each.
 A For example:
 ```python

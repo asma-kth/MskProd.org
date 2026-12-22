@@ -56,7 +56,7 @@ T c ENDSUBROUTINE
 T c end subroutine
 T i ENDIF
 
-8 c def
+8 f def
 Q What is a return value?
 A The value a function **sends back** to the code that called it.
 P sends back / send back / sent back / gives back / give back / passes back / pass back / back to / caller / called it / result
@@ -70,7 +70,7 @@ T i a value typed by the user
 
 + 9 = ks4/computer-science/additional-programming-techniques#31
 
-10 c term
+10 f term
 Q In `size ← area(4, 7)`, what are 4 and 7?
 A **Arguments**: the actual values passed in when the subroutine is called.
 P argument / arguments
@@ -117,7 +117,7 @@ T c 12
 T c twelve
 T i 6
 
-14 c output
+14 s output
 Q What is output?
 ```aqa
 total ← 10
@@ -136,7 +136,7 @@ T i 15
 
 @ Scope
 
-15 c def
+15 f def
 Q What is the scope of a variable?
 A The **region of the program** in which it can be **accessed**.
 P region / part of the program / parts of the program / area / section / accessed / access / can be used / visible / seen
@@ -153,6 +153,7 @@ Q When is a local variable created, and when is it destroyed?
 A It is created when the subroutine **starts** and destroyed when the subroutine **ends**.
 P start / starts / started / called / begins / begin / runs / run
 P end / ends / ended / finishes / finished / returns / stops / is over / done
+W seq: created / made & ends / finishes / finished / returns & destroyed / deleted / removed / gone & starts / begins / called ; seq: destroyed / deleted / removed / gone & starts / begins / called & created / made & ends / finishes / finished / returns
 E That is why its memory is reclaimed as soon as the subroutine finishes.
 X A local variable does not last for the whole program.
 T c created when the subroutine starts and destroyed when it ends
@@ -177,7 +178,7 @@ T c 1
 T c one, because count starts at 0 every time
 T i 3
 
-19 c explain
+19 s explain
 Q Give one reason why local variables are a better default than global variables.
 A They cannot be changed **accidentally** by other parts of the program, their **memory is freed** when the subroutine ends, and they keep the subroutine **self contained**.
 P interfere / interference / accidental / accidentally / by accident / changed by / other parts / other subroutines / memory / reclaimed / freed / free / self contained / independent / reuse / reused / test / tested / safer / same name
@@ -199,7 +200,7 @@ T i for a loop counter inside one subroutine
 
 @ Structured programming
 
-21 c def
+21 f def
 Q What is structured programming?
 A Building a program from **separate, self contained subroutines** with defined inputs and outputs.
 P subroutines / subroutine / modules / functions / procedures / separate / self contained / parts / pieces / inputs and outputs
@@ -223,7 +224,7 @@ T i it does not need testing
 23 c explain
 Q Why is a structured program easier to maintain?
 A A change is made in **one subroutine**, not in every place the code was repeated.
-P one subroutine / one place / once / only one / single place / one part / not everywhere / just one / one function / one module
+P one subroutine / one place / once / only one / single place / one part / not everywhere / just one / one function / one module ; just change / only change / change it once / change one / only need to change / only have to change / only have to edit / fix it once / find the part / find where / easier to find / easy to find / each part / one block / no need to change it everywhere
 E Because the subroutine is self contained, the change is unlikely to break anything else.
 X Being easier to maintain does not mean it never needs changing.
 T c a change only has to be made in one subroutine
@@ -233,7 +234,7 @@ T i it never needs changing
 24 c explain
 Q How does structured programming help two programmers work on the same program?
 A They can write **different subroutines** at the **same time** without colliding.
-P different / same time / at once / parallel / split / share / separate / simultaneously / together
+P different / same time / at once / parallel / split / share / separate / simultaneously / together ; each write / each do / each work / own part / own subroutine / one each / one subroutine each / work separately / divide / divided / without affecting / own section / separately
 E Each subroutine has defined inputs and outputs, so the parts fit together.
 X Two programmers cannot safely edit the same long block of code at once.
 T c they can work on different subroutines at the same time

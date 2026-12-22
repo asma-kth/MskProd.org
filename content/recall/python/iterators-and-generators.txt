@@ -1,6 +1,6 @@
 @ Iterators
 
-1 c misc
+1 f misc
 Q Which built in function gets an iterator from a list, and which one asks it for an item?
 A `iter`, and then `next`.
 P seq: iter & next
@@ -25,7 +25,7 @@ X An iterator does not start again for each call.
 T c u
 T i s
 
-3 c misc
+3 f misc
 Q Which exception does an iterator raise when it has no more items?
 A `StopIteration`
 P stopiteration / stop iteration
@@ -35,7 +35,7 @@ X An `IndexError` comes from asking a list for an index that it does not have.
 T c StopIteration
 T i IndexError
 
-4 c output
+4 f output
 Q What does this program display?
 ```python
 it = iter([4, 5, 6])
@@ -49,7 +49,7 @@ X A list could be added up twice, but an iterator cannot.
 T c 15 0
 T i 15 15
 
-5 c misc need=2
+5 f misc need=2
 Q Which two methods must a class have to be an iterator?
 A `__iter__` and `__next__`.
 P iter
@@ -187,7 +187,7 @@ X It makes no difference how many items it could produce.
 T c because generators don't store their items so they can't be indexed
 T i it has fewer than 3 items
 
-14 c misc
+14 f misc
 Q How do you turn the list comprehension `[n * n for n in data]` into a generator expression?
 A Use **round brackets** in place of the square ones.
 P round / round brackets / parentheses / curved / (n * n for n in data)
@@ -255,7 +255,7 @@ T i 3
 
 @ The itertools module
 
-18 c output
+18 f output
 Q What does this program display?
 ```python
 from itertools import islice, count
@@ -283,7 +283,7 @@ X It does not pair them up, as `zip` does.
 T c ['a', 'b', 1, 2]
 T i ['ab', 1, 2]
 
-20 c calc
+20 f calc
 Q How many pairs does `combinations("ABCD", 2)` produce?
 A **6**.
 P 6 / six

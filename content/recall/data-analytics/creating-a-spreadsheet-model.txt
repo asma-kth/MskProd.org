@@ -98,7 +98,7 @@ X `FV` gives a future value of savings.
 T c PMT
 T i FV
 
-11 c calc
+11 s calc
 Q A shop's fixed costs are £900. Each item sells for £10 and costs £4 to make. How many items must be sold to break even?
 A **150**: each item brings in £6 more than it costs, and 900 ÷ 6 = 150.
 P 150
@@ -166,7 +166,7 @@ X It cannot search the last column.
 T c the first column
 T i the last column
 
-18 c misc
+18 f misc
 Q Which function looks along a row of headings instead of down a column?
 A `HLOOKUP`.
 P hlookup
@@ -201,7 +201,7 @@ T i it is slow to type
 21 c misc
 Q What does an input message on a validated cell do?
 A It tells the user **what to enter**, **before** they make a mistake.
-P what to enter / what to type / what can be entered / what they can enter / what you can enter / what they can type / what you can type / what is allowed / the rule / the rules / before / guide / guides / instructions / instruction / explains / explain / help / helps / hint
+P what to enter / what to type / what can be entered / what they can enter / what you can enter / what they can type / what you can type / what is allowed / the rule / the rules / before / guide / guides / instructions / instruction / explains / explain / help / helps / hint ; what they should type / what they should enter / what you should type / what you should enter / what should be typed / what should be entered / what to put / what kind of data
 E An error message appears only afterwards.
 X It does not reject the value itself.
 T c tells the user what to type in
@@ -295,7 +295,7 @@ X Goal Seek gives one answer to one question.
 T c Scenario Manager
 T i Goal Seek
 
-31 c explain
+31 s explain
 Q Raising demand by 10% moves profit by £1,350. Raising costs by 10% moves it by £135. What should be checked most carefully?
 A The **demand** figure, because profit is **most sensitive** to it.
 P demand
@@ -334,6 +334,7 @@ T i because zero is a good number
 Q A client relies on a total every day. Why is `SUMIFS` safer than a pivot table?
 A `SUMIFS` **always recalculates**; a pivot table must be **refreshed**.
 P recalculate / recalculates / updates / update / updated / don't update / doesn't update / does not update / do not update / not updated / automatic / automatically / refresh / refreshed / refreshing / out of date / old figures / up to date
+W seq: sumifs & refreshed / refresh & pivot & always / automatically ; seq: pivot & always / automatically & sumifs & refreshed / refresh
 E A pivot table can show yesterday's figures without a warning.
 X The pivot table does not add up wrongly.
 T c a pivot table has to be refreshed

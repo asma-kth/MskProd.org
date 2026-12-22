@@ -10,7 +10,7 @@ X Depth is useless without a bend between the layers.
 T c the same as one layer because it's all linear
 T i very powerful
 
-2 c calc
+2 f calc
 Q The first layer gives `y = 2x`, and the second gives `z = 5y + 3`. What single line do they make together?
 A `z = 10x + 3`
 P 10x + 3 / 10 x + 3 / 10*x + 3 / 3 + 10x
@@ -20,7 +20,7 @@ X The 3 is added only once, at the end.
 T c 10x + 3
 T i 7x + 3
 
-3 c def
+3 f def
 Q What does an activation function add to a network?
 A A **bend**, or **non linearity**, so that it can follow **curves**.
 P bend / bends / curve / curves / curved / non linear / non linearity / nonlinear / nonlinearity / not linear / isn't linear / more complex / complicated patterns / complex patterns
@@ -32,7 +32,7 @@ T i more data
 
 @ The functions
 
-4 c calc
+4 f calc
 Q What does ReLU give for `-7`, and for `4`?
 A **0**, and **4**.
 P seq: 0 & 4
@@ -57,11 +57,11 @@ X The list keeps its length: nothing is removed.
 T c [0, 0, 3, 0]
 T i [2, 0, 3, 1]
 
-6 c misc
+6 f misc
 Q Between which two values does the sigmoid's output lie, and between which two does tanh's?
 A Sigmoid: **0 and 1**. Tanh: `-1` and `1`.
 P seq: 0 & 1 & -1 & 1 / seq: 0 & 1 & minus 1 & 1 / seq: 0 & 1 & negative 1 & 1 / seq: -1 & 1 & 0 & 1 / seq: tanh & -1 & 1
-W seq: sigmoid & -1 & 1 & tanh & 0
+W seq: sigmoid & -1 & 1 & tanh & 0 ; seq: sigmoid & `-1` / minus 1 & tanh & 0 and 1 / 0 to 1 ; seq: tanh & 0 and 1 / 0 to 1 & sigmoid & `-1` / minus 1
 E Tanh is centred on 0.
 X Neither of them can give a number as large as 5.
 T c sigmoid is 0 to 1 and tanh is -1 to 1
@@ -109,7 +109,7 @@ X It does not give a probability.
 T c because it is fast and the gradient doesn't vanish
 T i it gives probabilities
 
-11 c def
+11 f def
 Q What is a dead neuron in a ReLU network?
 A One that **always gives 0**, so it **never learns** again.
 P always 0 / always zero / always gives 0 / always gives zero / always outputs 0 / always outputs zero / only 0 / only zero / outputs 0 / outputs zero / gives 0 / gives zero / never learns / never learn / stops learning / can't learn / cannot learn / not learn / doesn't learn / never recover / can't recover
@@ -158,7 +158,7 @@ T i that bends help
 
 @ Vanishing gradients
 
-15 c calc
+15 f calc
 Q A learning signal passes back through 3 layers, and each multiplies it by 0.2. What fraction is left?
 A **0.008**.
 P 0.008 / 1/125 / 0.8%
@@ -206,7 +206,7 @@ X Sigmoid suits questions where the answer is yes or no.
 T c softmax
 T i ReLU
 
-19 c misc
+19 f misc
 Q What do the outputs of softmax always add up to?
 A **1**.
 P 1 / 100% / one whole / total of one
@@ -267,7 +267,7 @@ T i softmax is right
 Q Give one difference between a score that goes into softmax and a probability that comes out.
 A A score can be **any number**, even **negative**; a probability is **between 0 and 1**.
 P any number / negative / any value / below 0 / above 1 / more than 1 / between 0 and 1 / 0 to 1 / 0 and 1 / add up to 1 / adds up to 1 / add to 1 / sum to 1
-W they are the same / a score is always smaller
+W they are the same / a score is always smaller ; seq: score / scores & between 0 and 1 / adds up to 1 / add up to 1 & probability / probabilities & any number / negative ; seq: probability / probabilities & any number / negative & score / scores & between 0 and 1 / adds up to 1 / add up to 1
 E The raw scores are called logits.
 X A score of 3 does not mean 3%.
 T c the score can be any number but the probability is between 0 and 1

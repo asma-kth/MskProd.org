@@ -10,7 +10,7 @@ T c a collage of colours, images and fonts showing the look and feel
 T c pictures and textures that set the style
 T i a list of tasks
 
-2 c explain
+2 s explain
 Q How does a mood board save time on a project?
 A It exposes **disagreements** about the look and feel **early**, before any finished artwork.
 P disagreement / disagreements / agree / agreement / early / earlier / look and feel / expectations / misunderstanding / same page / before any / before design
@@ -20,7 +20,7 @@ T c it shows disagreements about the look early
 T c the client and designer agree the style before design starts
 T i it is quicker to make than a poster
 
-3 c explain
+3 s explain
 Q Why is an unannotated mood board just a scrapbook?
 A The **annotations** explain **why** each element is there, which makes it a planning document.
 P explain / explains / explaining / reasons / reason / why each / annotation / annotations / notes / justify / justifies / purpose / intention / no reasons / no reason / no explanation / not explained / doesn't explain / does not explain / no annotations / no notes
@@ -30,7 +30,7 @@ T c the annotations explain why each element is there
 T c there are no reasons for the choices
 T i it needs more pictures
 
-4 c def
+4 f def
 Q What is a mind map?
 A A **branching** diagram from a **central idea**.
 P branching / branches / branch / central idea / centre / center / middle / central
@@ -112,10 +112,10 @@ X A storyboard shows shots, not every line in full.
 T c a script
 T i a storyboard
 
-12 c explain
+12 s explain
 Q Which mistake with pre production documents costs the most marks?
 A Using the **wrong document** for the product, such as a storyboard for a poster.
-P wrong document / storyboard for a poster / visualisation for a video / wrong one / wrong type / mismatch / doesn't match / does not match / wrong kind
+P wrong document / storyboard for a poster / visualisation for a video / wrong one / wrong type / mismatch / doesn't match / does not match / wrong kind ; doesn't suit / does not suit / doesn't fit / does not fit / not suitable / isn't suitable / unsuitable / incorrect document / not the right / isn't the right / choosing the wrong / picking the wrong / different document / for a poster / for a website
 E Static means visualisation diagram; moving image means storyboard.
 X Messy handwriting is not the costly mistake.
 T c using the wrong document, such as a storyboard for a poster
@@ -134,7 +134,7 @@ T i a storyboard
 
 @ Visualisation diagrams and storyboards
 
-14 c explain
+14 s explain
 Q Why is "teal" not good enough on a visualisation diagram?
 A Colours must be **exact values**, such as a hex code, because a name means **different shades** to different people.
 P exact / exact value / value / values / hex / hex code / code / codes / cmyk / rgb / precise / specific / vague / different shades / different things
@@ -171,10 +171,10 @@ T c fonts and annotations
 T p dimensions
 T i camera angles
 
-17 c explain
+17 s explain
 Q How can you tell that a visualisation diagram is detailed enough?
 A **Another designer** could produce the graphic from it **without asking a question**.
-P another designer / someone else / another person / without asking / no questions / without questions / not ask / produce it / make it from it / build it from
+P another designer / someone else / another person / without asking / no questions / without questions / not ask / produce it / make it from it / build it from ; somebody else / anyone could / other people / a stranger / other designer / different designer / different person / without help / without any help / without needing to ask / recreate / make the product / make it exactly / follow it / has annotations / annotations
 E That means exact sizes, colours, fonts and positions.
 X Looking neat does not make it detailed enough.
 T c another designer could make it without asking a question
@@ -198,7 +198,7 @@ T c camera movement and sound
 T p duration
 T i colour values
 
-19 c misc
+19 f misc
 Q Give one camera movement a storyboard might note.
 A **Pan**, **tilt**, **track**, **dolly**, **zoom** or **static**.
 P pan / tilt / track / tracking / dolly / zoom / static / crane / handheld
@@ -209,7 +209,7 @@ T c pan
 T c zoom
 T i close up
 
-20 c misc
+20 f misc
 Q Give one transition a storyboard might note.
 A **Cut**, **fade**, **dissolve** or **wipe**.
 P cut / fade / dissolve / wipe
@@ -220,7 +220,7 @@ T c cut
 T c dissolve
 T i pan
 
-21 c misc
+21 f misc
 Q Give one camera angle a storyboard might note.
 A **High**, **low**, **eye level** or **Dutch**.
 P high / low / eye level / dutch / overhead / birds eye
@@ -268,7 +268,7 @@ T c a route back from every screen and nothing too deep
 T p no dead ends
 T i the colours
 
-25 c term
+25 f term
 Q What do you call a screen from which the user cannot continue or return?
 A A **dead end**.
 P dead end / dead ends
@@ -364,17 +364,17 @@ T c so nobody builds from an out of date copy
 T c to know which is the latest
 T i it looks professional
 
-33 c explain
+33 s explain
 Q How can you test whether your planning document is a document rather than a drawing?
 A Give it to **somebody who was not in the room**: can they tell what it is for and what to build **without asking**?
-P somebody else / someone else / not in the room / without asking / no questions / without questions / another person / stranger / understand it without
+P somebody else / someone else / not in the room / without asking / no questions / without questions / another person / stranger / understand it without ; other people / other person / different person / a friend / a colleague / ask someone / ask somebody / show it to / show someone / give it to / hand it to
 E If yes, it is a document.
 X Neat drawing alone does not make it a document.
 T c see if someone who was not in the room can use it without asking
 T c give it to someone else and see if they have questions
 T i check it looks neat
 
-34 c misc
+34 f misc
 Q In a script for moving image, what goes in the column beside the visuals?
 A The **audio**.
 P audio / sound / dialogue / speech

@@ -44,14 +44,14 @@ T i it runs exactly 10 times
 5 c compare
 Q When should you use a while loop rather than a for loop?
 A When you **do not know how many** repetitions are needed.
-P don't know how many / do not know how many / not know how many / unknown / not known / not fixed / don't know in advance / until
+P don't know how many / do not know how many / not know how many / unknown / not known / not fixed / don't know in advance / until ; unsure how many / not sure how many / no idea how many / how many times it will / while a condition / condition is true / condition is met / not certain
 E Keep asking until the input is valid.
 X A for loop is better when you know the number of repeats.
 T c when you do not know how many repetitions are needed
 T c when the number of repeats is unknown
 T i when you know how many times
 
-6 c def
+6 f def
 Q What is an infinite loop?
 A A loop whose condition never becomes false, so it **never stops**.
 P never stops / never ends / forever / runs forever / doesn't stop / does not stop / won't stop / never becomes false / always true / endless
@@ -64,14 +64,14 @@ T i a loop that runs once
 7 c explain
 Q How do you stop a while loop running forever?
 A Make sure something inside the loop **changes** the value being tested.
-P change / changes / changed / update / updates / alter / becomes false / become false / make the condition false
+P change / changes / changed / update / updates / alter / becomes false / become false / make the condition false ; add 1 / add one / increase / increases / counter / break / false eventually / turn false / condition false
 E The condition must be able to become false.
 X Adding print statements does not stop the loop.
 T c something inside the loop must change the value being tested
 T c the condition must be able to become false
 T i add more print statements
 
-8 c output
+8 s output
 Q When does this loop stop?
 ```python
 password = ""
@@ -87,7 +87,7 @@ T c when the user types letmein
 T c when the right password is entered
 T i after one try
 
-9 c scen
+9 s scen
 Q A game must keep running until the player quits. Which kind of loop suits it?
 A A **while** loop.
 P while
@@ -128,10 +128,10 @@ X 78 is at index 3.
 T c 20
 T i 78
 
-13 c explain
+13 s explain
 Q A list has 5 items. Why is there no index 5?
 A Indexes **start at 0**, so they go from 0 to 4.
-P start at 0 / starts at 0 / start at zero / starts at zero / from 0 / from zero / 0 to 4 / zero to four / last index is 4 / first is 0
+P start at 0 / starts at 0 / start at zero / starts at zero / from 0 / from zero / 0 to 4 / zero to four / last index is 4 / first is 0 ; begins at 0 / begin at 0 / starts with 0 / starts from 0 / first item is 0 / first one is 0 / last one is 4 / last item is 4 / ends at 4 / count from 0 / counts from 0 / counting from 0 / starts counting at 0
 E The first item is at index 0.
 X The list is not broken: indexes just begin at 0.
 T c indexes start at 0, so they go from 0 to 4
@@ -161,7 +161,7 @@ T i it changes the first item
 16 s explain
 Q `scores = [12, 3, 45]`. What does `scores.remove(3)` remove?
 A The **value 3**, not the item at index 3.
-P value 3 / the value / number 3 / 3 itself / the 3
+P value 3 / the value / number 3 / 3 itself / the 3 ; 3 from the list / the 3 / item that is 3 / item 3 itself / element 3 itself / value of 3 / value is 3
 W index 3 / fourth / position 3
 E `del scores[0]` removes by index instead.
 X There is no index 3 in this list.
@@ -223,7 +223,7 @@ T c a named block of code you can use over and over
 T c a piece of code with a name that you can call again
 T p a block of code
 
-22 c term
+22 f term
 Q In `def area_of_rectangle(width, height):`, what are `width` and `height`?
 A **Parameters**.
 P parameter / parameters
@@ -246,17 +246,17 @@ X It does not return 8: the code multiplies.
 T c 15
 T i 8
 
-24 c explain
+24 s explain
 Q Why does a function make fixing a bug easier?
 A The code is in **one place**, so you fix it **once** instead of in every copy.
-P one place / once / only once / one fix / single place / instead of ten / not repeated / every copy
+P one place / once / only once / one fix / single place / instead of ten / not repeated / every copy ; one time / one change / change it once / change one / only have to fix / only need to fix / only have to change / only need to change / all fixed / one function
 E Write the code once and use it many times.
 X A function does not stop bugs happening.
 T c the code is in one place, so you fix it once
 T c you only change it once
 T i functions never have bugs
 
-25 c term
+25 f term
 Q Which validation check makes sure something has been entered?
 A A **presence check**.
 P presence
@@ -266,7 +266,7 @@ X A range check tests limits, not whether anything was typed.
 T c a presence check
 T i a range check
 
-26 c term
+26 f term
 Q Which validation check makes sure an age is between 0 and 120?
 A A **range check**.
 P range
@@ -276,7 +276,7 @@ X A length check counts characters.
 T c a range check
 T i a length check
 
-27 c output
+27 s output
 Q What does this code do when the user types abc?
 ```python
 age = input("Enter your age: ")

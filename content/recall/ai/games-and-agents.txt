@@ -1,6 +1,6 @@
 @ Games as search
 
-1 c def
+1 f def
 Q In a game tree, what do the branches stand for?
 A The **moves** that are allowed.
 P move / moves
@@ -20,7 +20,7 @@ X A faster computer would not solve this.
 T c there are too many possible games
 T i chess has no rules
 
-3 c calc
+3 f calc
 Q In a game, there are always 3 moves to choose from. How many positions are there after 4 moves?
 A **81**.
 P 81
@@ -32,7 +32,7 @@ T i 12
 
 @ Minimax
 
-4 c misc
+4 f misc
 Q In minimax, which score is passed up when it is MAX's turn, and which when it is MIN's?
 A The **highest** for MAX, and the **lowest** for MIN.
 P seq: highest & lowest / seq: high & low / seq: largest & smallest / seq: biggest & smallest / seq: maximum & minimum / seq: higher & lower
@@ -52,7 +52,7 @@ X Hoping for the 9 means hoping for a mistake.
 T c A is worth 3 and B is worth 5, so choose B
 T i A is worth 9 and B is worth 6, so choose A
 
-6 c output
+6 f output
 Q What does this program display?
 ```python
 tree = [[4, 8], [7, 6], [2, 9]]
@@ -121,7 +121,7 @@ T i AlphaGo
 
 @ Learning to play
 
-12 c misc
+12 f misc
 Q Put the four phases of Monte Carlo tree search in order: simulation, expansion, passing the result back, selection.
 A **Selection**, **expansion**, **simulation**, **passing back**.
 P seq: selection & expansion & simulation / seq: 4 & 2 & 1 & 3 / seq: select & expand & simulate / seq: fourth & second & first & third
@@ -163,7 +163,7 @@ T i by reading chess books
 
 @ AI agents
 
-16 c misc
+16 f misc
 Q Put the loop of an AI agent in order: observe the result, think about the next step, act with a tool.
 A **Think**, **act**, **observe**; then repeat.
 P seq: think & act & observe / seq: 2 & 3 & 1 / seq: second & third & first / seq: thinks & acts & observes / seq: think & tool & observe
@@ -183,7 +183,7 @@ X It may use the same language model inside.
 T c it can use tools and take several steps to reach a goal
 T i it has a face
 
-18 c calc
+18 f calc
 Q Each step of a task works 90% of the time. How likely is it that all 3 steps work, as a decimal?
 A **0.729**.
 P 0.729 / 0.73 / 72.9% / 73%

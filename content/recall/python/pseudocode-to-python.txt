@@ -20,7 +20,7 @@ X `range(1, 8)` would miss the 8.
 T c for i in range(1, 9):
 T i for i in range(1, 8):
 
-3 c scen
+3 s scen
 Q An exam loop is `for i = 0 to 30 step 10`. Which values does `i` take?
 A **0, 10, 20 and 30**.
 P 0 10 20 30 / 0, 10, 20, 30 / 0, 10, 20 and 30
@@ -53,7 +53,7 @@ X 0 is the end value, so it is not displayed.
 T c 12, 8, 4
 T i 12, 8, 4, 0
 
-6 c compare need=2
+6 s compare need=2
 Q What is the difference between a count controlled loop and a condition controlled loop?
 A A **count** controlled loop repeats a **set number of times**; a **condition** controlled loop repeats **while or until** something is true.
 P pair: count ~ set number / fixed number / known number / certain number / number of times / how many times
@@ -73,7 +73,7 @@ X It does not depend on the condition being true at first.
 T c the test is at the bottom
 T i the test is at the top
 
-8 c output
+8 s output
 Q What does this program display?
 ```python
 total = 0
@@ -91,7 +91,7 @@ X The adding happens before the test, so it passes 10.
 T c 12
 T i 8
 
-9 c scen
+9 s scen
 Q Translate the end of this loop: `until total > 50`. What goes inside `while True:`?
 A `if total > 50: break`
 P all: total > 50 & break / all: > 50 & break
@@ -268,7 +268,7 @@ T i 28
 
 @ Whole algorithms
 
-25 c explain
+25 s explain
 Q An exam asks you to find the largest item. Why should you not just write `max(numbers)`?
 A It **hides the algorithm**: the marks are for the **loop and comparison**.
 P hides / hide / algorithm / loop / marks are for / mark scheme / comparison / compare / show how / shows how / how it works / your working / steps
@@ -278,7 +278,7 @@ X `max` does work in Python.
 T c you need to show the algorithm
 T i max does not work
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Translate this algorithm into Python.
 ```pseudo
 count = 0

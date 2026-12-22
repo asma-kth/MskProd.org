@@ -1,6 +1,6 @@
 @ Class members and access
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 class Pupil:
@@ -32,7 +32,7 @@ X An instance attribute would store it again in every object.
 T c class attribute
 T i instance attribute
 
-3 c misc
+3 f misc
 Q What is the first parameter of a method marked `@classmethod`?
 A `cls`, the **class**.
 P cls / class / the class
@@ -90,7 +90,7 @@ X They are not deleted or encrypted.
 T c they are just renamed so you can still access them
 T i they are encrypted
 
-8 c output
+8 f output
 Q What does this program display?
 ```python
 class Playlist:
@@ -167,7 +167,7 @@ X It does not give a default answer.
 T c so every shape has to have its own area method
 T i because area is always 0
 
-13 c misc
+13 f misc
 Q An abstract class also has an ordinary method with working code. What do its subclasses do with that method?
 A They **inherit** it, and can use it as it is.
 P inherit / inherits / inherited / use it / can use / uses it / get it / gets it / passed down / share / shared / call it / as it is
@@ -190,7 +190,7 @@ X Both are "has a" relationships.
 T c in aggregation the parts can exist without the whole and in composition they can't exist without it
 T i in composition the parts can exist without the whole and in aggregation they can't exist without it
 
-15 c scen
+15 f scen
 Q A school closes, but its teachers still exist. Which "has a" relationship is this?
 A **Aggregation**.
 P aggregation / aggregate
@@ -200,7 +200,7 @@ X Composition would mean the teachers disappear too.
 T c aggregation
 T i composition
 
-16 c scen
+16 f scen
 Q An order is deleted, and its order lines are deleted with it. Which relationship is this?
 A **Composition**.
 P composition
@@ -272,7 +272,7 @@ T i make a nice screen
 
 @ UML
 
-21 c misc need=3
+21 f misc need=3
 Q A class in a UML diagram is a box with three parts. What are they, from top to bottom?
 A **Name**, **attributes**, **methods**.
 P name / class name / title

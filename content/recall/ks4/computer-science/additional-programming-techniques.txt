@@ -117,14 +117,14 @@ T i 1
 12 c explain
 Q When finding the largest value in an array, why should `highest` start as the first element rather than 0?
 A If every value is **negative**, none is greater than 0, so the program would wrongly report 0.
-P negative / negatives / minus / below 0 / below zero / less than 0 / less than zero / under 0 / under zero
+P negative / negatives / minus / below 0 / below zero / less than 0 / less than zero / under 0 / under zero ; all negative / smaller than 0 / smaller than zero / never bigger than 0 / not bigger than 0 / no number is bigger than 0 / none are bigger than 0
 E The first element is always a real value from the array.
 X Starting at 0 only works when at least one value is positive.
 T c because all the values might be negative
 T c if every number is below zero it gives the wrong answer
 T i because 0 is too big
 
-13 c def
+13 f def
 Q What is a 2D array?
 A An **array of arrays**: a **grid** of values with **rows and columns**.
 P array of arrays / grid / table / rows and columns / rows / columns / matrix / list of lists / arrays in an array / arrays inside an array
@@ -189,7 +189,7 @@ T c it deletes everything already in the file
 T c the old data is overwritten
 T i it adds to the end
 
-19 c term
+19 f term
 Q Which file mode leaves the file exactly as it was?
 A **Read** mode ("r"): it only reads the file.
 P read / reading / r
@@ -318,7 +318,7 @@ T i they are the same
 31 c compare need=2
 Q How does a parameter differ from an argument?
 A A **parameter** is the variable in the **definition**; an **argument** is the actual **value passed in** when it is called.
-P pair: parameter / parameters ~ definition / defined / define / declared / declaration / header / variable / def / brackets in the definition
+P pair: parameter / parameters ~ definition / defined / define / declared / declaration / header / variable / def / brackets in the definition ; pair: parameter / parameters ~ name / names / placeholder / in the subroutine / in the function / receives
 P pair: argument / arguments ~ value passed / passed / pass / actual value / value given / given / called / call / when it is called / sent
 E In def area(w, h), w and h are parameters; in area(5, 3), 5 and 3 are arguments.
 X The two words are not interchangeable in the exam.
@@ -337,7 +337,7 @@ T c a local variable only exists inside its subroutine but a global variable can
 T p a global variable can be used anywhere
 T i a local variable can be used anywhere
 
-33 c explain
+33 s explain
 Q Give one benefit of using subroutines.
 A Any one: code is **written once and reused**, it is **easier to test** and **maintain**, it **avoids repetition** and it is **easier to read**.
 P reuse / reused / reusable / once / repetition / repeat / repeated / duplicate / duplication / test / testing / tested / maintain / maintenance / fix / debug / read / readable / readability / understand / decomposition / break down / smaller / organised / organise / structure / share / teams

@@ -32,7 +32,7 @@ T c start or stop
 T c the beginning or end of the flowchart
 T i a calculation
 
-4 c term
+4 f term
 Q Which flowchart symbol shows a calculation or an assignment, such as `total = total + 1`?
 A A **rectangle**, called the process symbol.
 P rectangle / rectangular / process / square box / square corners
@@ -57,7 +57,7 @@ T i arrowheads
 6 c explain
 Q How does a flowchart show a loop?
 A An arrow goes **back to an earlier step**, so those steps are repeated.
-P back / earlier / previous / goes up / upwards / return to / returns to / loops round / higher up
+P back / earlier / previous / goes up / upwards / return to / returns to / loops round / higher up ; returns / loops back / loop back / up to a / to the start / to the top / higher step / step before / step above / points up
 E The loop usually starts at a decision that checks whether to go round again.
 X A loop is not a special symbol: it is an arrow pointing back up the flowchart.
 T c an arrow that goes back to an earlier step
@@ -65,7 +65,7 @@ T c a line pointing back up to a previous box
 T i a diamond
 T i a parallelogram
 
-7 c term
+7 f term
 Q What does a rectangle with double lines down each side show in a flowchart?
 A A call to a **sub program** (a subroutine), such as a function or a procedure.
 P sub program / subprogram / sub programs / subroutine / subroutines / sub routine / function / procedure / predefined process / module / call
@@ -94,7 +94,7 @@ T i a type of flowchart
 9 c explain
 Q Why should you use the OCR reference language in written exam answers?
 A The **mark schemes are written around it**, so examiners can follow your answer.
-P mark scheme / mark schemes / examiner / examiners / markers / marking / marked / exam board expects / expected
+P mark scheme / mark schemes / examiner / examiners / markers / marking / marked / exam board expects / expected ; get marks / gets marks / easier to mark / understand it / clear to the / what they expect / what is expected / used in the exam / used in exams / in the exam / exam uses / lose marks
 E Any clear pseudocode can earn marks, but the reference language matches what the mark scheme expects.
 X It is not used because it runs faster: pseudocode does not run at all.
 T c because the mark schemes are written in it
@@ -164,7 +164,7 @@ T i 4
 15 c explain need=2
 Q When is `switch` with `case` a good choice instead of `if` with `elseif`?
 A When **one variable** is compared against **many fixed values**.
-P variable / single value / same value / one thing
+P variable / single value / same value / one thing ; lots of options / many options / several options / lots of values / many values / fixed values / set values / several values / lots of possible / many possible / menu / list of options / more than two options / neater / easier to read
 P many values / several values / lots of values / multiple values / different values / fixed values / many options / lots of options / several options / many cases / lots of cases / many possible / list of values / many choices / lots of choices
 E Each case lists one value, which is tidier than a long chain of elseif.
 X A switch does not repeat code: it is selection, not a loop.
@@ -185,7 +185,7 @@ T i while
 17 c explain
 Q Why might a `while` loop run zero times?
 A It checks its condition **at the start**, so if the condition is **already false**, the body never runs.
-P start / beginning / before / first / top of the loop / already false / false to begin / false at first / false from the start
+P start / beginning / before / first / top of the loop / already false / false to begin / false at first / false from the start ; not met / isn't met / isn't true / is not true / not true / before it runs / before the code / before running / never true / false straight away / condition is false
 E The condition is tested before every pass, including the first.
 X A while loop does not check at the end: that is do...until.
 T c it checks the condition at the start, which might already be false
@@ -226,7 +226,7 @@ T c to find logic errors
 T c to work out what the algorithm actually outputs
 T i to make the code faster
 
-21 c trace
+21 s trace
 Q What is printed?
 ```pseudo
 total = 0
@@ -261,7 +261,7 @@ T c 27
 T i 9
 T i 81
 
-23 c trace
+23 s trace
 Q What is printed?
 ```pseudo
 count = 0
@@ -293,7 +293,7 @@ T i it runs 10 times
 
 @ Finding and correcting errors
 
-25 c term
+25 f term
 Q What is an off by one error?
 A A loop that runs **one time too many or too few**, or an array index that is **one out**.
 P too many / too few / extra iteration / extra time / index out / index is out / wrong number of times / once too many / once too few / off by
@@ -346,7 +346,7 @@ T c move it outside the loop
 T c calculate it once before the loop starts
 T i add another loop
 
-30 c def
+30 f def
 Q What does it mean for an algorithm to be more efficient?
 A It produces the same output using **fewer steps**, **less memory**, or both.
 P fewer steps / less steps / fewer operations / fewer instructions / less time / faster / quicker / less memory / less storage / less processing / fewer resources / less resources

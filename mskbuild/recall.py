@@ -69,6 +69,7 @@ MINIMUM = {
     "ks4/edexcel-computer-science": 30, "ks4/imedia": 25, "ks5": 40,
     "data-analytics": 30, "python": 25, "ai": 25,
 }
+EACH_LEVEL = 5
 
 HEAD = re.compile(r"^(\d+) ([a-z]) ([a-z]+)((?: [a-z]+(?:=\d+)?)*)\s*$")
 FIELD = re.compile(r"^([QAPWEXRT]) (.*)$")
@@ -433,6 +434,12 @@ def check(courses):
                 problems.append("%s q%d: the same question as the knowledge check" % (tid, it.n))
         if not bank.subs:
             problems.append("%s: no subtopics" % tid)
+        # a student may choose any difficulty, and Quick Recall asks five
+        if len(bank.items) >= MINIMUM.get(c.slug, 20):
+            for d, name in DIFFS.items():
+                k = sum(1 for it in bank.items if it.diff == d)
+                if k < EACH_LEVEL:
+                    problems.append("%s: only %d %s questions, and it needs %d" % (tid, k, name, EACH_LEVEL))
     for tid, (c, t) in by_tid.items():
         n = len(banks[tid].items) if tid in banks else 0
         least = MINIMUM.get(c.slug, 20)

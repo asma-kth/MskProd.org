@@ -35,7 +35,7 @@ T c 1020
 T i 1016
 T i 1005
 
-4 c def
+4 f def
 Q What is a record?
 A A fixed set of **named fields**, possibly of **different types**.
 P named fields / fields / field / different types / different data types / mixed types / several types
@@ -45,7 +45,7 @@ T c a fixed set of named fields of different types
 T c a row made of fields
 T i a list of items of one type
 
-5 c def
+5 f def
 Q What is special about a tuple?
 A It is **immutable**: it cannot be changed once created.
 P immutable / cannot be changed / can't be changed / cannot change / can't change / unchangeable / read only / not mutable
@@ -68,7 +68,7 @@ T i an array can grow but a list is fixed
 
 @ Stacks
 
-7 c def
+7 f def
 Q In what order does a stack remove items?
 A **Last in, first out**.
 P last in first out / lifo / last in / most recent / newest
@@ -157,7 +157,7 @@ T i print spooling
 
 @ Queues
 
-15 c def
+15 f def
 Q In what order does a queue remove items?
 A **First in, first out**.
 P first in first out / fifo / oldest first / oldest / order they arrived / order of arrival / arrival order
@@ -298,7 +298,7 @@ T i a fixed size
 
 @ Graphs
 
-28 c def
+28 f def
 Q What is a graph, as a data structure?
 A A set of **vertices** connected by **edges**.
 P all: vertices / vertex / nodes / node / points & edges / edge / arcs / arc / connections / lines / links
@@ -319,7 +319,7 @@ T c directed and weighted
 T p weighted
 T i coloured
 
-30 c def
+30 f def
 Q What is an adjacency matrix?
 A A **two dimensional array** where entry (i, j) records an **edge from i to j**.
 P two dimensional / 2d / grid / table / rows and columns
@@ -329,7 +329,7 @@ T c a two dimensional array recording the edges
 T c a grid showing which vertices connect
 T i a list of neighbours
 
-31 c def
+31 f def
 Q What is an adjacency list?
 A Each vertex stores a **list of its neighbours**.
 P neighbours / neighbour / adjacent vertices / connected vertices / connections / connected to
@@ -387,7 +387,7 @@ T i sorting numbers
 
 @ Trees
 
-36 c def
+36 f def
 Q What is a tree, as a data structure?
 A A **connected** graph with **no cycles**, and a **root**.
 P connected acyclic / acyclic / no cycles / no loops / root / hierarchy / hierarchical / parent / child / children
@@ -397,7 +397,7 @@ T c a connected graph with no cycles
 T c a hierarchy with a root
 T i a graph with cycles
 
-37 c def
+37 f def
 Q What is a leaf node?
 A A node with **no children**.
 P no children / no child / doesn't have children / does not have children / without children / childless / at the bottom / at the end
@@ -488,7 +488,7 @@ T c the values in ascending order
 T c the values sorted
 T i the root first
 
-46 c trace
+46 s trace
 Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its in order traversal?
 A **20, 30, 40, 50, 70**.
 P seq: 20 & 30 & 40 & 50 & 70
@@ -497,7 +497,7 @@ X 50 is the root, but in order does not visit it first.
 T c 20, 30, 40, 50, 70
 T i 50, 30, 20, 40, 70
 
-47 c trace
+47 s trace
 Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its pre order traversal?
 A **50, 30, 20, 40, 70**.
 P seq: 50 & 30 & 20 & 40 & 70
@@ -506,7 +506,7 @@ X 20, 30, 40, 50, 70 is in order.
 T c 50, 30, 20, 40, 70
 T i 20, 30, 40, 50, 70
 
-48 c trace
+48 s trace
 Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its post order traversal?
 A **20, 40, 30, 70, 50**.
 P seq: 20 & 40 & 30 & 70 & 50
@@ -557,7 +557,7 @@ X Deadlock is a database problem.
 T c clustering
 T i deadlock
 
-53 c def
+53 f def
 Q How is a hash table's load factor calculated?
 A The number of **items stored** divided by the number of **slots**.
 P all: items / entries / stored / records / keys & slots / size / capacity / spaces

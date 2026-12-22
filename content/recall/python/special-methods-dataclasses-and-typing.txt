@@ -1,6 +1,6 @@
 @ Special methods
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 class Bag:
@@ -39,7 +39,7 @@ X A list shows its items with `__repr__`, not with `__str__`.
 T c str is for the user and repr is for the programmer
 T i str is for the programmer and repr is for the user
 
-4 c output
+4 f output
 Q What does this program display?
 ```python
 class Card:
@@ -128,7 +128,7 @@ X A method called `set_age` would work, but every line that uses `age` would hav
 T c make it a property with a setter
 T i make it global
 
-10 c output
+10 f output
 Q What does this program display?
 ```python
 class Robot:
@@ -248,7 +248,7 @@ T i a dataclass
 
 @ Type hints and modern Python
 
-19 c output
+19 f output
 Q What does this program display?
 ```python
 def join(a: int, b: int) -> int:
@@ -273,7 +273,7 @@ X Hints do not make the program run faster.
 T c a type checker like mypy
 T i the processor
 
-21 c misc
+21 f misc
 Q What does the hint `dict[str, int]` say?
 A A dictionary whose **keys are strings** and **values are integers**.
 P all: key & string & value & integer / all: keys & strings & values & integers / all: keys & str & values & int / all: keys & strings & values & numbers / all: keys & strings & values & ints / seq: string & integer / seq: strings & integers / seq: text & numbers / seq: string & int / seq: text & integers
@@ -283,7 +283,7 @@ X It does not limit how many items there are.
 T c the keys are strings and the values are integers
 T i a list of strings
 
-22 c output
+22 f output
 Q What does this program display?
 ```python
 first, *rest, last = [3, 6, 9, 12, 15]
@@ -297,7 +297,7 @@ X The star does not mean multiply.
 T c 3 15
 T i 4 15
 
-23 c output
+23 f output
 Q What does this program display?
 ```python
 if (n := len("python")) > 5:

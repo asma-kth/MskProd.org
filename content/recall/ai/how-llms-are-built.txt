@@ -1,6 +1,6 @@
 @ What makes it large
 
-1 c def
+1 f def
 Q What is "large" about a large language model?
 A Its number of **parameters**, and the amount of **text** that it was trained on.
 P parameter / parameters / weights / text / training data / data / billions
@@ -10,7 +10,7 @@ X It is not about the length of its answers.
 T c it has billions of parameters and was trained on lots of text
 T i the answers
 
-2 c misc
+2 f misc
 Q Put the three stages of building a chat assistant in order: learning from people's preferences, pretraining, instruction tuning.
 A **Pretraining**, **instruction tuning**, **preferences**.
 P seq: pretraining & instruction & preferences / seq: pretraining & instruction & preference / seq: pretraining & tuning & preferences / seq: 2 & 3 & 1 / seq: second & third & first / seq: pretraining & fine tuning & feedback / seq: pretrain & instruction & preferences
@@ -22,7 +22,7 @@ T i preferences, pretraining, instruction tuning
 
 @ Pretraining
 
-3 c def
+3 f def
 Q What does a base model learn to do in pretraining?
 A **Predict the next token**, in a huge amount of text.
 P next token / next word / what comes next / predict the next / predicts the next
@@ -90,7 +90,7 @@ T i the text must be typed in
 
 @ Scaling laws
 
-9 c def
+9 f def
 Q What does a scaling law show?
 A The loss **falls predictably** as the **parameters, data and computing power grow**.
 P bigger / larger / grows / grow / more data / more parameters / more compute / more computing / increase / increases / size / predict / predictable / predictably / scale
@@ -164,7 +164,7 @@ X It may well know that the answer is Rome.
 T c it is just continuing the text like a list of questions
 T i it does not know the answer
 
-16 c def
+16 f def
 Q What is instruction tuning?
 A **More training**, on **example conversations** with **good answers**.
 P example conversations / examples / example / conversations / good answers / ideal answers / ideal response / right answers / more training / further training / fine tuning / fine tune / trained further / questions and answers / prompts and answers / prompt and response
@@ -176,7 +176,7 @@ T i writing a better prompt
 
 @ Learning from preferences
 
-17 c misc
+17 f misc
 Q Put these steps in order: a reward model learns to predict people's choices, people compare answers, the language model is trained to score highly.
 A **People compare**, the **reward model learns**, the **language model is trained**.
 P seq: compare & reward & trained / seq: compare & reward & language / seq: people & reward & language / seq: 2 & 1 & 3 / seq: second & first & third / seq: compare & reward & score / seq: people & reward & trained
@@ -218,7 +218,7 @@ T i write short answers
 
 @ Making things up
 
-21 c def
+21 f def
 Q What do we call it when a language model states something false with confidence?
 A A **hallucination**.
 P hallucination / hallucinations / hallucinate / hallucinates / hallucinating

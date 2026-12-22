@@ -11,7 +11,7 @@ T c implementation
 T c building it
 T i testing
 
-2 c explain
+2 s explain
 Q Why do real apps go round the development cycle many times?
 A To **fix problems** and **add features**, which is why apps update constantly.
 P fix / fixes / fixing / improve / improvements / new features / add features / updates / update / feedback / problems / bugs
@@ -21,7 +21,7 @@ T c to fix problems and add new features
 T c so they can keep improving it
 T i because they forgot a step
 
-3 c def
+3 f def
 Q What is a requirement?
 A A **specific, testable** statement of something the app **must do**.
 P testable / test / tested / specific / must do / statement / what it must do / measurable / check
@@ -34,14 +34,14 @@ T i a nice idea
 4 c explain
 Q Why is "make it good" not a requirement?
 A It **cannot be tested**: it is not specific.
-P can't be tested / cannot be tested / not testable / untestable / not specific / vague / can't measure / cannot measure / not measurable / opinion
+P can't be tested / cannot be tested / not testable / untestable / not specific / vague / can't measure / cannot measure / not measurable / opinion ; no way to test / no way of testing / how would you know / people disagree / different people / too general / not clear / unclear / not detailed / means different things / not enough detail
 E "The user can add a task in two taps" can be tested.
 X Wanting a good app is fine; it just needs to be measurable.
 T c it cannot be tested
 T c it is too vague
 T i it is too long
 
-5 c exam self exam=1
+5 s exam self exam=1
 Q Turn the brief "easy to use" into one requirement that you could test.
 A For example: "A new user can add their first task within 30 seconds without help."
 P It names a user and a task, and has something measurable, such as a time limit or a number of taps.
@@ -51,14 +51,14 @@ X "It should be easy" is still not testable.
 6 c explain
 Q Why is a wireframe deliberately ugly?
 A So discussion stays on **layout and flow**, not on colours.
-P layout / flow / where things go / structure / not colours / not the colours / not colour / not colors / focus
+P layout / flow / where things go / structure / not colours / not the colours / not colour / not colors / focus ; not on the colours / instead of the colours / not distracted / don't get distracted / distracted / distract / where everything goes / where everything is / position / how it works / not how it looks
 E Nobody argues about the shade of blue at this stage.
 X A wireframe is not the finished design.
 T c so people focus on the layout, not the colours
 T c to show where things go
 T i because designers cannot draw
 
-7 c term
+7 f term
 Q Which diagram shows which buttons lead to which screens?
 A A **navigation diagram**.
 P navigation diagram / navigation / nav diagram / flow diagram / site map
@@ -70,7 +70,7 @@ T i a wireframe
 
 @ User interface design
 
-8 c term
+8 f term
 Q Which design principle means every action produces a visible response?
 A **Feedback**.
 P feedback
@@ -83,7 +83,7 @@ T i consistency
 9 c explain
 Q Why is a button labelled "Save changes" better than one labelled "OK"?
 A It **says what it does**.
-P says what it does / says what / clear / clearer / clarity / describes / tells you / explains / know what will happen / specific
+P says what it does / says what / clear / clearer / clarity / describes / tells you / explains / know what will happen / specific ; tells the user / tells users / tells people / tells them / know exactly / knows what will / know what it / says exactly
 E This principle is clarity.
 X Shorter is not always clearer.
 T c it says what it does
@@ -93,7 +93,7 @@ T i it is longer
 10 c explain
 Q What does forgiveness mean in interface design?
 A Mistakes can be **undone**, and destructive actions ask for **confirmation**.
-P undo / undone / undoing / reverse / go back / fix mistakes / mistakes / confirmation / confirm / recover
+P undo / undone / undoing / reverse / go back / fix mistakes / mistakes / confirmation / confirm / recover ; change your mind / are you sure / asks before / ask before / put right / correct mistakes / correct a mistake / fix a mistake / fix errors / get back / restore
 E Deleting everything should ask "Are you sure?".
 X Forgiveness does not mean ignoring errors.
 T c mistakes can be undone
@@ -125,20 +125,20 @@ T c big buttons and good contrast
 T c labels for screen readers and larger text
 T p good contrast
 
-13 c scen
+13 s scen
 Q An app is for young children. Give one design feature it needs.
 A **Large simple controls**, **few words** and **instant feedback**.
-P large / big / simple / few words / fewer words / pictures / icons / instant feedback / feedback / sounds
+P large / big / simple / few words / fewer words / pictures / icons / instant feedback / feedback / sounds ; bright / colourful / colours / images / easy to use / easy to press / easy buttons / voice / read aloud / audio / symbols
 E An app for professionals can assume expertise instead.
 X Dense menus suit experts, not young children.
 T c large simple buttons
 T c few words and pictures
 T i lots of small menus
 
-14 c explain
+14 s explain
 Q How should you test whether an interface works?
 A Give it to someone who has **never seen it**, say nothing, and **watch** where they hesitate.
-P watch / watching / someone new / someone else / never seen it / hesitate / hesitates / say nothing / observe
+P watch / watching / someone new / someone else / never seen it / hesitate / hesitates / say nothing / observe ; other people / ask people / ask someone / ask users / real users / let someone / get someone / see where they / see if they / without helping / test it on / try it
 E Wherever they hesitate is a design problem.
 X Using it yourself cannot show this.
 T c give it to someone new and watch where they hesitate
@@ -158,7 +158,7 @@ T i the user's fault
 
 @ Testing and evaluation
 
-16 c misc
+16 f misc
 Q Other than functionality, give one thing to test in an app.
 A **Usability**, **compatibility** or **robustness**.
 P usability / usable / compatibility / compatible / different screens / devices / robustness / robust / no internet / offline / empty list / silly input
@@ -171,7 +171,7 @@ T i the icon colour
 17 c explain
 Q What does usability testing check?
 A Whether a **real person** can complete the task **without help**.
-P real person / real user / without help / on their own / easily / easy / complete / user can
+P real person / real user / without help / on their own / easily / easy / complete / user can ; people can use / users can use / people find / users find / how easy / simple to use / user friendly / struggle / finish the task / do the task / completes the task / complete tasks
 E Watch someone try it.
 X It does not check whether the code compiles.
 T c whether a real person can do the task without help
@@ -181,14 +181,14 @@ T i whether the code compiles
 18 c explain
 Q What does compatibility testing check?
 A Whether it works on **different screen sizes** and **devices**.
-P different screen / screen sizes / screens / devices / phones / tablets / different devices / operating systems
+P different screen / screen sizes / screens / devices / phones / tablets / different devices / operating systems ; different phones / different computers / different browsers / browser / browsers / android / iphone / all devices / every device / other devices / tablet
 E A layout can break on a small phone.
 X It is not about whether users like it.
 T c whether it works on different screen sizes and devices
 T c it works on phones and tablets
 T i whether users like it
 
-19 c explain
+19 s explain
 Q In a test plan, why are tests like an empty title and a 200 character title the useful ones?
 A They find where the app **breaks**.
 P break / breaks / crash / crashes / problems / bugs / errors / go wrong / goes wrong / find / found
@@ -198,7 +198,7 @@ T c they find where it breaks
 T c they find bugs
 T i they always pass
 
-20 c misc
+20 f misc
 Q In a test plan, what is recorded next to the expected result?
 A The **actual result**.
 P actual result / actual / what happened / what really happened
@@ -208,7 +208,7 @@ T c the actual result
 T c what really happened
 T i the test date
 
-21 c misc
+21 f misc
 Q For a task title, what type of test data is an empty title?
 A **Erroneous**: it should be rejected politely.
 P erroneous
@@ -218,10 +218,10 @@ X An empty title is not typical data.
 T c erroneous
 T i normal
 
-22 c explain
+22 s explain
 Q How should you start evaluating an app?
 A Go back to the **original requirements** and check them **one at a time**.
-P requirements / requirement / original / check them / one at a time / brief
+P requirements / requirement / original / check them / one at a time / brief ; what it was meant to / what it was supposed to / supposed to do / meant to do / success criteria / what the client / what the user asked / user needs / aims / goals
 E Then decide which are fully met, partly met or not met.
 X Evaluation is not just saying it is good.
 T c check the original requirements one at a time

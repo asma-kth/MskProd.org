@@ -11,7 +11,7 @@ T c answers business questions using data
 T c analyses data and writes reports
 T i builds the pipelines
 
-2 c def
+2 f def
 Q What does a data scientist do that a data analyst usually does not?
 A Builds **models** to **predict** what will happen.
 P model / models / modelling / predict / predicts / predicting / prediction / predictions / machine learning / experiment / experiments
@@ -21,7 +21,7 @@ T c predict the future using models
 T c machine learning
 T i make charts
 
-3 c scen
+3 s scen
 Q Every morning the sales data must arrive clean and on time. Which role makes sure of this?
 A The **data engineer**.
 P data engineer / engineer
@@ -103,7 +103,7 @@ X It does not make the queries run faster.
 T c so you can see what changed and go back
 T i so they run faster
 
-11 c explain
+11 s explain
 Q Why should an analyst use Python rather than a spreadsheet for a weekly task?
 A It can be **automated**, so it runs the **same way** each time.
 P automate / automated / automation / automatic / automatically / repeat / repeated / repeatable / same way / consistent / saves time / save time / faster / quicker / fewer mistakes / fewer errors / reusable
@@ -165,7 +165,7 @@ X A median needs data that can be ordered.
 T c the mode
 T i the mean
 
-17 c scen
+17 s scen
 Q A charity quotes the mean income of an area with a few very rich residents. Which average would be fairer?
 A The **median**.
 P median
@@ -227,7 +227,7 @@ X It does not mean being good at selling.
 T c commercial awareness
 T i patience
 
-23 c explain
+23 s explain
 Q Why does a data analyst need patience?
 A Most of the work is **cleaning**, and many ideas turn out to be **wrong**.
 P cleaning / clean / wrong / takes a long time / takes time / slow / repetitive / boring / fail / fails / don't work / do not work / try again

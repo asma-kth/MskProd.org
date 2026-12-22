@@ -40,7 +40,7 @@ X `int` does not check that the age is sensible.
 T c input gives a string and you need a number
 T i it is faster
 
-5 c scen
+5 s scen
 Q A user must enter a price such as 2.75. Which function should convert it?
 A `float`.
 P float
@@ -50,7 +50,7 @@ X `int` works only for whole numbers in text.
 T c float
 T i int
 
-6 c scen
+6 s scen
 Q `age = int(input("Age: "))`. What happens if the user types twelve in letters?
 A The program **crashes** with a **ValueError**.
 P valueerror / value error / crash / crashes / error / stops
@@ -162,7 +162,7 @@ X It is not 0.
 T c 3
 T i 0
 
-17 c scen
+17 s scen
 Q `minutes` holds 135. Which expression gives the number of whole hours?
 A `minutes // 60`
 P minutes // 60 / // 60 / 135 // 60 / integer division
@@ -172,7 +172,7 @@ X `minutes % 60` gives the 15 minutes left over.
 T c minutes // 60
 T i minutes % 60
 
-18 c scen
+18 s scen
 Q Every tenth customer wins a prize. Write a condition that is true for customers 10, 20, 30 and so on.
 A `customer % 10 == 0`
 P % 10 == 0 / %10==0 / % 10 / mod 10 / remainder
@@ -244,7 +244,7 @@ X It does not remove the numbers.
 T c False
 T i True
 
-25 c scen
+25 s scen
 Q Write a condition that is true when `age` is under 5 or over 65.
 A `age < 5 or age > 65`
 P all: age < 5 & age > 65
@@ -254,7 +254,7 @@ X With `and` it could never be true.
 T c age < 5 or age > 65
 T i age < 5 and age > 65
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a program that asks for a number of sweets and a number of children, then displays how many sweets each child gets and how many are left over.
 A For example:
 ```python

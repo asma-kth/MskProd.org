@@ -79,7 +79,7 @@ X It does not check 26 on the way.
 T c 20, 31
 T i 20, 26, 31
 
-8 c output
+8 s output
 Q What does this program display?
 ```python
 low = 8
@@ -125,7 +125,7 @@ X For many searches, sorting once is worth it.
 T c you would have to sort it first for a binary search
 T i linear is always faster
 
-12 c output
+12 s output
 Q What does this program display?
 ```python
 def search(items, target):
@@ -201,7 +201,7 @@ X The smallest moves only one place in each pass.
 T c the largest
 T i the smallest
 
-17 c output
+17 s output
 Q How many passes does this bubble sort make?
 ```python
 a = [1, 3, 2, 4]
@@ -276,7 +276,7 @@ X The lists are not just joined end to end.
 T c [2, 3, 5, 7]
 T i [2, 7, 3, 5]
 
-23 c output
+23 s output
 Q What does this program display?
 ```python
 left = [1, 6]
@@ -317,7 +317,7 @@ X It more than doubles.
 T c it takes four times as long
 T i it doubles
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a function `count_item(items, target)` that uses a linear search to return how many times the target appears in the list.
 A For example:
 ```python

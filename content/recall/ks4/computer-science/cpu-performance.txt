@@ -114,7 +114,7 @@ X Four cores never make a single threaded program four times faster.
 T c Some programs can only use one core, and the cores have to communicate which takes time.
 T p Not all programs can use multiple cores.
 
-13 c term
+13 f term
 Q What is a thread?
 A A single **sequence of instructions** that can be scheduled onto a core.
 P sequence of instructions / list of instructions / set of instructions / series of instructions / stream of instructions / sequence / series
@@ -162,7 +162,7 @@ X More cache is not always better: it costs more and takes longer to search.
 T c Most of the data it needs is already in the cache.
 T i Cache is not used by the CPU.
 
-18 c term
+18 f term
 Q What does a cache hit rate of 90 per cent mean?
 A **90 out of every 100** requests for data or instructions are **found in cache**, so only 10 have to go to RAM.
 P found in cache / found in the cache / in cache / in the cache / 90 out of 100 / 9 out of 10 / 90 out of every 100 / nine out of ten

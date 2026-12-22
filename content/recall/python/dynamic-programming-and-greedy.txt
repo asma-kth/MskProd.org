@@ -1,6 +1,6 @@
 @ Greedy algorithms
 
-1 c def
+1 f def
 Q What makes an algorithm greedy?
 A It takes the **best looking choice now**, and **never goes back** on it.
 P best choice / best looking / best option / best at that / best at each / best now / best right now / best available / looks best / seems best / never goes back / never reconsiders / doesn't go back / does not go back / doesn't reconsider / not go back / local best / locally best / biggest first / largest first
@@ -10,7 +10,7 @@ X It does not try every possibility.
 T c it picks the best option at each step and doesn't go back
 T i it tries everything
 
-2 c output
+2 f output
 Q What does this program display?
 ```python
 amount = 30
@@ -49,7 +49,7 @@ X Taking the shortest meeting first can block two others.
 T c the one which ends first
 T i the shortest
 
-5 c output
+5 f output
 Q What does this program display?
 ```python
 jobs = [("A", 1, 4), ("B", 3, 5), ("C", 4, 7), ("D", 6, 8)]
@@ -81,7 +81,7 @@ T i yes it is always wrong
 
 @ Dynamic programming
 
-7 c def
+7 f def
 Q What is the main idea of dynamic programming?
 A Solve **smaller pieces once**, **store** the answers, and **reuse** them.
 P store / stores / stored / storing / remember / remembers / remembered / remembering / save / saves / saved / saving / reuse / reuses / reused / once / table / cache / smaller problems / smaller pieces / not solved twice / never solved twice / don't solve twice / not repeat
@@ -101,7 +101,7 @@ X Both can be written with recursion.
 T c Fibonacci repeats the same calculations but merge sort's halves are separate
 T i merge sort is recursive
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 table = [0, 1]
@@ -117,7 +117,7 @@ X This fills a table from the smallest case up, with no recursion.
 T c 34
 T i 21
 
-10 s scen
+10 c scen
 Q Coins are worth 1p and 3p. The fewest coins for 5p, 6p and 7p are 3, 2 and 3. What is the fewest for 8p?
 A **4**: one more than the stored answer for 7p.
 P 4
@@ -137,7 +137,7 @@ X Bottom up has no risk of a deep call stack.
 T c top down uses recursion with a cache and bottom up fills in a table using loops
 T i top down starts with sorting and bottom up starts with searching
 
-12 s output
+12 c output
 Q What does this program display?
 ```python
 ways = [1] + [0] * 6
@@ -166,7 +166,7 @@ T i accuracy
 
 @ The knapsack problem
 
-14 s misc
+14 c misc
 Q In the 0/1 knapsack problem, what does the 0/1 mean?
 A Each item is **taken whole or left**: no part of an item can be taken.
 P whole / left behind / leave it / take it or / taken or not / taken or left / in or out / all or nothing / either take / either taken / not part / can't take part / cannot take part / no parts / not taken / not split / can't split / cannot split / can't be split / cannot be split / can't cut / cannot cut
@@ -176,7 +176,7 @@ X It does not mean that only one item fits.
 T c you either take the whole item or leave it
 T i the bag holds one item
 
-15 s output
+15 c output
 Q A bag holds 10 kg. The items are P (6 kg, value 60), Q (5 kg, value 45) and R (5 kg, value 45). What does this program display as the best value?
 ```python
 from itertools import combinations
@@ -258,7 +258,7 @@ X It does not choose the word that is first in the alphabet.
 T c it suggests the words with the smallest edit distance
 T i alphabetical order
 
-22 s scen
+22 c scen
 Q What is the longest common subsequence of `MARKET` and `BASKET`?
 A **AKET**.
 P aket
@@ -270,7 +270,7 @@ T i KET
 
 @ Choosing a strategy
 
-23 c scen
+23 f scen
 Q A PIN has 4 digits, and a safe allows any number of tries. Which strategy is enough?
 A **Brute force**: there are only 10 000 PINs.
 P brute force / try every / try them all / try all / every possibility / every combination / all combinations / all possibilities / every pin / exhaustive
@@ -280,7 +280,7 @@ X Two more digits would make it 100 times slower.
 T c brute force
 T i greedy
 
-24 c misc
+24 f misc
 Q Which strategy do merge sort and binary search share?
 A **Divide and conquer**.
 P divide and conquer / divide

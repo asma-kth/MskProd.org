@@ -1,6 +1,6 @@
 @ What Task 1 asks you to do
 
-1 c misc
+1 f misc
 Q How is R094 assessed?
 A By an **OCR set assignment**: a brief from a fictional client, **marked by your teacher** and **moderated** by OCR.
 P set assignment / assignment / brief / fictional client / coursework / teacher marks / marked by your teacher / moderated / moderation / nea
@@ -11,7 +11,7 @@ T c an OCR set assignment marked by the teacher
 T c coursework from a brief
 T i a written exam
 
-2 c misc
+2 f misc
 Q What share of the qualification is R094 worth?
 A A **quarter**.
 P quarter / 25% / 25 percent / one quarter
@@ -22,7 +22,7 @@ T c a quarter
 T c 25%
 T i half
 
-3 c def
+3 f def
 Q What is moderation?
 A OCR **checking a sample** of a school's marking against the **national standard**.
 P checking / checks / check / sample / national standard / standard / fair / fairly / consistent / consistently
@@ -32,7 +32,7 @@ T c OCR checking a sample of the marking against the national standard
 T c checking the school's marking is fair
 T i a second exam
 
-4 c misc
+4 f misc
 Q Which documents decide what Task 1 is assessed against?
 A The current **assignment**: its wording, tasks and **marking grid**.
 P assignment / marking grid / grid / mark scheme / wording
@@ -65,7 +65,7 @@ T c the planning documentation and the justification
 T p the planning
 T i speed
 
-7 c misc
+7 f misc
 Q Task 1 assesses Topic Area 1 and which part of Topic Area 2?
 A The **planning**.
 P planning / plan / plans / visualisation / visualization / asset table
@@ -88,7 +88,7 @@ T c to find what they want, what they imply and the constraints
 T c so you do not miss implied requirements
 T i to memorise it
 
-9 c explain
+9 s explain
 Q Why is copying the brief back out worth nothing?
 A It shows no **understanding**: explaining the needs in your **own words**, including what is implied, is the evidence.
 P no understanding / doesn't show understanding / does not show understanding / doesn't show you understand / does not show you understand / shows nothing / own words / interpret / interpretation / implied / implies / explain
@@ -113,11 +113,11 @@ T c the business type and the purpose
 T p the audience
 T i my favourite colour
 
-11 c explain need=2
+11 s explain need=2
 Q What should your comment on each competitor say?
 A What its identity **communicates**, and what **gap** that leaves for your client.
-P communicates / says / message / shows / suggests / conveys / looks
-P gap / gaps / opportunity / leaves / space / missing / different
+P communicates / says / message / shows / suggests / conveys / looks ; what it does well / what works / strengths / strength / good / effective / how it looks / brand / feels / feel / tells
+P gap / gaps / opportunity / leaves / space / missing / different ; weakness / weaknesses / what it does badly / could do better / do better / do differently / stand out / not doing / don't do / doesn't do / your client could / our client could / learn from / use for / avoid
 E Analysis, not collection, earns the marks.
 X A screenshot alone earns nothing.
 T c what it communicates and what gap it leaves
@@ -134,7 +134,7 @@ T c to explain why it is there
 T c to give the reason for each choice
 T i to name the colours
 
-13 c misc
+13 f misc
 Q After at least six quick thumbnails, how many genuinely different concepts should you develop?
 A **3**.
 P all: 3
@@ -159,7 +159,7 @@ T i pick my favourite
 15 c explain
 Q How do you know your chosen logo is refined enough?
 A It works **small** and in **one colour**.
-P small / smallest / one colour / single colour / tiny / favicon
+P small / smallest / one colour / single colour / tiny / favicon ; black and white / any size / different sizes / every size / all sizes / simple / without colour / recognisable / clear when / grayscale / greyscale
 E Simplify until it does.
 X Adding more detail makes small sizes worse.
 T c it works small and in one colour
@@ -183,7 +183,7 @@ T i a test plan
 17 c explain
 Q What should every design decision be justified from?
 A The **brief**: the business, the values and the audience.
-P brief / business / values / brand values / audience / client / research
+P brief / business / values / brand values / audience / client / research ; what the client / target market / customers / requirements / scenario
 W taste / looks nice / i like
 E Taste is never a justification.
 X "It looks nice" earns nothing.
@@ -203,7 +203,7 @@ T i nothing
 
 @ The worked example and strong evidence
 
-19 c scen
+19 s scen
 Q Spokes is a community bike workshop. Why must its identity feel welcoming rather than expert?
 A Most bike shops look **technical and expensive**, which would **put off** the **families and students** it wants to reach.
 P families / students / put off / puts off / expensive / technical / intimidating / scare / scary / audience / friendly / approachable
@@ -213,17 +213,17 @@ T c bike shops look technical and expensive, which would put off families and st
 T c it needs to feel friendly to its audience
 T i experts like blue
 
-20 c scen
+20 s scen
 Q The Spokes logo must work on a shop sign, on stickers and on social media. What does that require?
 A It must read at **a few centimetres** across and in **one colour**.
-P small / few centimetres / tiny / one colour / single colour / legible / readable
+P small / few centimetres / tiny / one colour / single colour / legible / readable ; any size / different sizes / every size / all sizes / scalable / scale / vector / resize / resized / simple / clear / easy to read / black and white / recognisable / versatile
 E A logo has to work at both extremes.
 X Working only on a big sign is not enough.
 T c it must read small and in one colour
 T c it has to be legible when tiny
 T i lots of colours
 
-21 c scen
+21 s scen
 Q In the Spokes identity, why is the orange used only for calls to action?
 A So on every poster, orange **means "do this"**.
 P do this / signals / signal / stands out / consistent / consistency / attention / meaning / means / tells people / recognise / recognize / act / take action / click / book
@@ -233,10 +233,10 @@ T c so orange always means do this
 T c so it stands out and means act
 T i orange is cheaper
 
-22 c scen
+22 s scen
 Q Why were Poppins Bold headings chosen for Spokes?
 A Its **round** letters feel **friendly** and stay **legible** on a sign at a **distance**.
-P friendly / round / rounded / legible / readable / distance / far away / sign
+P friendly / round / rounded / legible / readable / distance / far away / sign ; welcoming / warm / fun / easy to read / clear / seen from / stand out / stands out / bold / soft / wheel / wheels / bicycle / approachable
 E The body text uses a typeface clear at small sizes.
 X A font is not chosen because it is popular.
 T c its round letters feel friendly and are legible at a distance
@@ -246,7 +246,7 @@ T i it is popular
 23 c explain
 Q Why are the Spokes typefaces' licences recorded in the asset table?
 A Fonts are software with **licences**, and the project needs one that allows **commercial use**.
-P commercial / permission / allowed / legal / legally / copyright / prove / proof / evidence
+P commercial / permission / allowed / legal / legally / copyright / prove / proof / evidence ; use them / used in a business / used by a business / sell / sued / illegal / show that / shows that / licence allows / license allows / rights / have the right
 E Both are free for commercial use under the SIL Open Font Licence.
 X Free to download does not always mean free to use commercially.
 T c fonts have licences, and commercial use must be allowed
@@ -278,7 +278,7 @@ T c my client is different and my own decisions are assessed
 T c it would not be my own work
 T i they are too good
 
-26 c misc
+26 f misc
 Q What is stronger evidence than a page of competitor screenshots?
 A Each example **analysed**: what it communicates, and what that means for this client.
 P analysed / analysis / analyse / analyze / analyzed / comment / comments / what it communicates / explained / explain

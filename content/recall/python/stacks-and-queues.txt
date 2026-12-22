@@ -59,7 +59,7 @@ X If it were 0, there would seem to be one item in the stack.
 T c -1
 T i zero
 
-6 c misc need=2
+6 f misc need=2
 Q A push is made onto a stack held in an array. What is checked first, and which way does the pointer then move?
 A That the stack is **not full**; the pointer then moves **up by one**.
 P not full / isn't full / is full / it's full / if full / full or not / space / room / overflow / free place / capacity
@@ -71,7 +71,7 @@ T c check it is not full and the pointer moves up by 1
 T p check that it is not full
 T i check it is empty and move the pointer down
 
-7 c misc
+7 f misc
 Q Which error happens when you push onto a full stack?
 A Stack **overflow**.
 P overflow
@@ -125,7 +125,7 @@ Q A word processor has undo and redo. How do two stacks do this?
 A Undo **pops** the last action and **pushes** it onto a second stack; **redo** takes it back from there.
 P pop / pops / popped / removes / remove / takes / taken / last action / latest action / most recent
 P push / pushes / pushed / second stack / redo stack / other stack / moves / moved / onto the
-W uses a queue / two queues
+W uses a queue / two queues ; seq: redo & pushes it onto / pushes onto & undo & takes it back / puts it back ; seq: undo & takes it back / puts it back & redo & pushes it onto / pushes onto
 E Redo works because the undone action is kept.
 X One stack alone could undo, but not redo.
 T c undo pops the last action and pushes it on to the redo stack
@@ -180,7 +180,7 @@ X It does not search for the item.
 T c all the other items have to shift along
 T i it searches the list
 
-16 c calc
+16 f calc
 Q A circular queue has 8 places, 0 to 7, and the rear pointer is at 7. Where does the next item go?
 A Position **0**.
 P 0 / zero / first position / first place / start / beginning

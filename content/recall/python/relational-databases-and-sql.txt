@@ -20,7 +20,7 @@ X A deletion anomaly loses a fact that you wanted to keep.
 T c insertion anomaly
 T i deletion anomaly
 
-3 c def
+3 f def
 Q What is a composite key?
 A A primary key made from **two or more attributes** together.
 P two or more / more than one / two attributes / two fields / two columns / several attributes / several fields / multiple attributes / multiple fields / multiple columns / combination / combined / combines / made of two / made up of two / joined together
@@ -50,7 +50,7 @@ X A many to many relationship cannot be stored directly.
 T c with a link table containing both foreign keys
 T i a list in each cell
 
-6 c output
+6 f output
 Q What does this program display?
 ```python
 import sqlite3
@@ -95,7 +95,7 @@ X A transitive dependency does not involve part of the key.
 T c partial dependency
 T i transitive dependency
 
-9 c scen
+9 f scen
 Q In a Student table with the key StudentID, TutorRoom depends on TutorName. What kind of dependency is this?
 A A **transitive** dependency.
 P transitive / non key attribute / non-key attribute / not on the key / not the key
@@ -105,7 +105,7 @@ X It is not partial, because the key has only one part.
 T c transitive dependency
 T i partial dependency
 
-10 c misc
+10 f misc
 Q Complete the saying about third normal form: every attribute depends on the key, the whole key, and ...
 A ... **nothing but the key**.
 P nothing but / only the key / nothing except / nothing else
@@ -171,7 +171,7 @@ X Without `ON`, every pet would be paired with every owner.
 T c JOIN Owner ON Pet.OwnerID = Owner.OwnerID
 T i WHERE Pet = Owner
 
-15 c output
+15 f output
 Q What does this program display?
 ```python
 import sqlite3
@@ -212,7 +212,7 @@ X `WHERE COUNT(*) > 5` is an error.
 T c HAVING COUNT(*) > 5
 T i WHERE COUNT(*) > 5
 
-18 c misc
+18 f misc
 Q Which aggregate function gives the mean of a column?
 A `AVG`
 P avg / average
@@ -255,7 +255,7 @@ X It is not mainly about speed.
 T c so you don't pay without getting a seat because it's all or nothing
 T i it is faster
 
-21 c misc need=4
+21 f misc need=4
 Q What do the four letters of ACID stand for?
 A **Atomicity**, **consistency**, **isolation** and **durability**.
 P atomicity / atomic

@@ -1,6 +1,6 @@
 @ The idea
 
-1 c misc
+1 f misc
 Q What did the transformer of 2017 throw away, that earlier translators depended on?
 A **Recurrence**: reading the words **one at a time**.
 P recurrence / recurrent / one at a time / one by one / rnn / rnns / lstm / lstms / reading in order / word by word / step by step
@@ -20,7 +20,7 @@ X It does know which words are there.
 T c because it ignores word order
 T i the sentences mean the same
 
-3 c misc
+3 f misc
 Q What is added to each embedding, so that the model knows where a word stands?
 A A **positional encoding**.
 P positional / position
@@ -42,7 +42,7 @@ T i a ruler
 
 @ Inside a block
 
-5 c misc
+5 f misc
 Q What are the two main parts of every transformer block?
 A **Attention**, and a **feed forward network**.
 P attention
@@ -131,7 +131,7 @@ T i in the feed forward part
 
 @ Choosing the next word
 
-13 c misc
+13 f misc
 Q After the last block, the model gives a score to every token in the vocabulary. What turns the scores into probabilities?
 A **Softmax**.
 P softmax / soft max
@@ -141,7 +141,7 @@ X The probabilities of all the tokens add up to 1.
 T c softmax
 T i ReLU
 
-14 c calc
+14 f calc
 Q A vocabulary has 50 000 tokens, and each has an embedding of 768 numbers. How many parameters is this, in millions?
 A **38.4** million.
 P 38.4 / 38 400 000 / 38400000 / 38 / 38 million
@@ -217,7 +217,7 @@ X They are not smaller, and they do not need less data.
 T c they process all the words in parallel so they train faster
 T i they need no data
 
-21 c calc
+21 f calc
 Q A text grows from 1000 tokens to 3000. How many times larger does the attention matrix become?
 A **9** times.
 P 9 / nine
@@ -247,7 +247,7 @@ X The photo is not described in words first.
 T c patches of the image
 T i captions
 
-24 c output
+24 f output
 Q What does this program display?
 ```python
 size, patch = 224, 16

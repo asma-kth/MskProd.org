@@ -1,6 +1,6 @@
 @ Heaps
 
-1 c def
+1 f def
 Q What must be true of every parent in a min heap?
 A It is **less than or equal to** both of its **children**.
 P less than / smaller / <= / lower / not bigger / not larger / not greater / no bigger / no larger / no greater / isn't bigger / isn't larger / isn't greater
@@ -20,7 +20,7 @@ X A heap does not have to be in sorted order.
 T c yes because every parent is smaller than its children
 T i no it is not sorted
 
-3 c calc
+3 f calc
 Q A heap is stored from index 0. What is the index of the left child of the item at index 4?
 A **9**.
 P 9
@@ -30,7 +30,7 @@ X 2 times 4 would work only if the list began at index 1.
 T c 9
 T i 8
 
-4 c calc
+4 f calc
 Q A heap is stored from index 0. What is the index of the parent of the item at index 10?
 A **4**.
 P 4
@@ -60,7 +60,7 @@ X The smaller child moves up later, during the sifting.
 T c the last item
 T i left child
 
-7 c output
+7 f output
 Q What does this program display?
 ```python
 import heapq
@@ -140,7 +140,7 @@ T i [2, 5, 7]
 
 @ Tries
 
-13 c def
+13 f def
 Q What does one node of a trie stand for?
 A **One letter**: the path from the root spells a prefix.
 P letter / character / char
@@ -244,7 +244,7 @@ T i to sort the items
 
 @ Minimum spanning trees
 
-22 c calc
+22 f calc
 Q Six towns are joined by a spanning tree of roads. How many roads does it have?
 A **5**.
 P 5 / five
@@ -254,7 +254,7 @@ X A sixth road would make a cycle.
 T c 5
 T i 6
 
-23 c def
+23 f def
 Q What does a minimum spanning tree minimise?
 A The **total weight** of its edges, while **joining every vertex**.
 P total weight / total cost / total length / total distance / sum of the weights / sum of weights / sum of the edges / overall cost / overall weight / overall length / total of the

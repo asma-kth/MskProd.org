@@ -14,7 +14,7 @@ T i python requires it
 Q In which stage of the game loop does each of these belong: moving the ball, checking for a key press, `screen.blit(...)`?
 A Moving is in **update**, the key press is in **handle events**, and `blit` is in **draw**.
 P seq: update & event & draw / seq: update & events & draw / seq: update & input & draw / seq: update & events & drawing / seq: second & first & third / seq: 2 & 1 & 3
-W seq: draw & update / seq: events & update & draw
+W seq: draw & update / seq: events & update & draw ; seq: moving & draw / events / handle & key & update / draw ; seq: key & update / draw & moving & draw / events / handle
 E Input comes first, then the rules, and then the picture.
 X Drawing should not change where anything is.
 T c update, events, draw
@@ -30,7 +30,7 @@ X `flip` shows the picture; it does not clear it.
 T c screen.fill() before drawing each frame
 T i pygame.display.flip()
 
-4 c scen
+4 f scen
 Q Everything has been drawn, but the window stays black. Which call is missing?
 A `pygame.display.flip()`
 P flip / display.update / display update
@@ -40,7 +40,7 @@ X `screen.fill` was not the problem: the frame was never shown.
 T c pygame.display.flip()
 T i screen.fill()
 
-5 c calc
+5 f calc
 Q The screen is 800 wide and 600 high. What are the coordinates of the bottom right corner, roughly?
 A **(800, 600)**.
 P seq: 800 & 600 / seq: 799 & 599
@@ -50,7 +50,7 @@ X y is not 0 at the bottom, as it is on a graph in maths.
 T c (800, 600)
 T i (800, 0)
 
-6 c output
+6 f output
 Q What does this program display?
 ```python
 y, speed = 100, 4
@@ -108,7 +108,7 @@ X 100 is not the largest value.
 T c (0, 255, 0)
 T i (255, 0, 0)
 
-11 c scen
+11 f scen
 Q Which method copies an image, or some rendered text, onto the screen?
 A `blit`
 P blit
@@ -138,7 +138,7 @@ X Holding a key counts as pressed in every frame.
 T c loads of bullets, one every frame
 T i just one bullet
 
-14 c output
+14 f output
 Q What does this program display?
 ```python
 WIDTH, size = 400, 50
@@ -155,7 +155,7 @@ T i 0 130 380
 
 @ Rects, collisions and sprites
 
-15 c output
+15 f output
 Q What does this program display?
 ```python
 def overlap(a, b):
@@ -244,7 +244,7 @@ T i an error
 
 @ Making a complete game
 
-22 c output
+22 f output
 Q What does this program display?
 ```python
 gravity, speed, y = 2, 0, 0

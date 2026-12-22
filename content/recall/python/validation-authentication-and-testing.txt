@@ -106,7 +106,7 @@ X This is sanitising, and not a check.
 T c Sam
 T i title
 
-11 c def
+11 f def
 Q What does sanitising input mean?
 A **Cleaning** it so that it is **safe** and **consistent**.
 P clean / cleaning / cleans / cleaned / remove / removes / removing / safe / strip / fix the case / tidy / tidying / unwanted characters
@@ -128,7 +128,7 @@ X Validation checks data, not people.
 T c that a user is who they say they are
 T i that the data is sensible
 
-13 c explain
+13 s explain
 Q Why is a password plus a code sent to a phone safer than a password alone?
 A A stolen password is **not enough**: the attacker also needs the **phone**.
 P not enough / isn't enough / needs the phone / need the phone / needs your phone / need your phone / have the phone / have your phone / both / two things / second / two steps / also need / also needs / without the phone / without your phone / not have the phone / not have your phone / no phone
@@ -138,7 +138,7 @@ X The password itself has not become stronger.
 T c they would need your phone as well
 T i the password is longer
 
-14 c output
+14 s output
 Q How many tries does this program count?
 ```python
 tries = 0
@@ -159,7 +159,7 @@ T i 4
 15 c explain
 Q Why does a login lock after three wrong passwords?
 A To stop someone **guessing** again and again: a **brute force** attack.
-P guess / guesses / guessing / brute force / trying lots / trying many / try lots / try many / trying every / try every / keep trying / unlimited
+P guess / guesses / guessing / brute force / trying lots / trying many / try lots / try many / trying every / try every / keep trying / unlimited ; can't keep guessing / cannot keep guessing / can't guess / cannot guess / stop guessing / not guess / brute forcing
 W to save memory / to annoy
 E A program could otherwise try thousands a second.
 X It can also lock out the real user.
@@ -245,7 +245,7 @@ X The code itself follows the rules of the language.
 T c runtime error
 T i syntax error
 
-23 c output
+23 s output
 Q This function should say whether someone is 18 or over. What does it display for an age of 18?
 ```python
 def is_adult(age):
@@ -261,7 +261,7 @@ X Ages of 17 and 30 would both look correct.
 T c False
 T i True
 
-24 c scen need=2
+24 s scen need=2
 Q A game allows 2 to 6 players. Give the two valid boundary values.
 A **2** and **6**.
 P 2
@@ -282,7 +282,7 @@ X Invalid data is the right type but out of range, such as 9.
 T c erroneous
 T i normal
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a program that asks for a number of tickets from 1 to 8 and keeps asking until the entry is acceptable. Letters must not crash it.
 A For example:
 ```python

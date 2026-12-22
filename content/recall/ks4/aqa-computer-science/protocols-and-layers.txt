@@ -12,7 +12,7 @@ T c both follow the same agreed protocols
 T c they use the same standards
 T i they use the same language
 
-4 c term
+4 f term
 Q What are Ethernet and WiFi?
 A Families of **protocols** for **LANs**: Ethernet for wired networks and WiFi for wireless ones.
 P protocols / protocol / families / family / standards / standard / rules
@@ -26,7 +26,7 @@ T i types of cable
 
 + 5-6 = ks4/computer-science/protocols-and-layers#19-20
 
-7 c term
+7 f term
 Q What does UDP do?
 A It sends packets **without checking** that they arrive: nothing is acknowledged, resent or reordered.
 P no checking / doesn't check / does not check / without checking / not checked / no acknowledgement / not acknowledged / no reassembly / not reordered / not resent / doesn't resend / does not resend / without resending / unreliable / no guarantee / not guaranteed
@@ -36,7 +36,7 @@ T c it sends packets without checking that they arrive
 T c nothing is acknowledged or resent
 T i it encrypts the data
 
-8 c explain
+8 s explain
 Q How does TCP make sure every packet arrives?
 A It **numbers** each packet, waits for the receiver to **acknowledge** it, and **resends** any that do not arrive.
 P acknowledge / acknowledges / acknowledged / acknowledgement / acknowledgment / ack / resend / resends / resent / retransmit / numbers / numbered / sequence numbers / confirm / confirms / confirmed
@@ -46,7 +46,7 @@ T c it waits for each packet to be acknowledged and resends any that are missing
 T c it numbers the packets and resends lost ones
 T i it sends each packet twice
 
-9 c scen
+9 s scen
 Q Name one use of TCP.
 A Loading a **web page**, **downloading a file**, sending an **email** or making a **bank transfer**.
 P web / website / web page / download / downloading / file / files / email / bank / transfer / transfers
@@ -71,7 +71,7 @@ T i downloading a program
 11 c explain
 Q In a live video call, why would resending a lost frame be useless?
 A It would arrive **too late**: the moment it belonged to would already have **passed**.
-P too late / late / after the moment / moment has passed / already passed / passed / out of date / delay / lag
+P too late / late / after the moment / moment has passed / already passed / passed / out of date / delay / lag ; call has moved on / moved on / carried on / by then / no longer needed / not needed any more / not needed anymore / already gone / missed / real time
 E Waiting for it would also add delay to the whole call.
 X "UDP is faster" alone does not explain why resending is pointless.
 T c it would arrive too late to be useful
@@ -82,7 +82,7 @@ T i it would be encrypted
 
 + 12 = ks4/computer-science/protocols-and-layers#21
 
-13 c term
+13 f term
 Q What does IMAP do?
 A It **retrieves** email, leaving it **on the server** so it stays in step across devices.
 P retrieves / retrieve / retrieving / receive / receives / read / reading / download / downloads / fetch / fetches / collect / collects / on the server / sync / syncs / synchronise / synchronises
@@ -93,7 +93,7 @@ T c it retrieves email and leaves it on the server
 T c it is used to read email from the server
 T i it sends email
 
-14 c scen
+14 s scen
 Q Why does IMAP suit someone who reads email on both a phone and a laptop?
 A The messages **stay on the server**, so **every device** shows the same mailbox.
 P on the server / server / sync / syncs / synced / synchronise / synchronised / same / every device / all devices / both devices
@@ -119,7 +119,7 @@ T i SMTP
 
 @ Layers
 
-19 c trace
+19 s trace
 Q List the four layers of the networking model, from top to bottom.
 A **Application**, **transport**, **network**, **link**.
 P seq: application & transport & network / internet & link / data link
@@ -128,7 +128,7 @@ X The link layer is at the bottom, where data goes over the physical medium.
 T c application, transport, network, link
 T i link, network, transport, application
 
-20 c term
+20 f term
 Q Which layer of the four layer model does IP belong to?
 A The **network** layer.
 P network / internet
@@ -139,7 +139,7 @@ T c the network layer
 T c network
 T i transport
 
-21 c term
+21 f term
 Q Which layer do Ethernet and WiFi belong to?
 A The **link** layer.
 P link
@@ -150,7 +150,7 @@ T c the link layer
 T c link
 T i the application layer
 
-22 c term
+22 f term
 Q Which layer do TCP and UDP belong to?
 A The **transport** layer.
 P transport
@@ -163,7 +163,7 @@ T i application
 
 + 23 = ks4/computer-science/protocols-and-layers#28
 
-24 c term
+24 f term
 Q What does the application layer do?
 A It provides **services to the user's software**, using protocols such as HTTP and SMTP.
 P services / service / user's software / user / software / programs / http / https / smtp / imap / ftp / browser / email / web
@@ -173,7 +173,7 @@ T c it provides services to the user's software
 T c it is where HTTP and email work
 T i it sends bits along the cable
 
-25 c trace
+25 s trace
 Q When data arrives, in what order are the layer headers removed?
 A In the **reverse order**: from the link layer up to the application layer.
 P reverse / reversed / opposite / backwards / link first / bottom up / from the bottom / upwards / bottom to top ; seq: link & application
@@ -199,7 +199,7 @@ T i because layers are slow
 29 s scen
 Q A website loads when typed as its IP address but not by its name. Where is the problem?
 A In **name resolution**, the DNS, not in the cable.
-P name resolution / dns / domain name system / domain name / name server / resolving / resolution / looking up the name / translating the name
+P name resolution / dns / domain name system / domain name / name server / resolving / resolution / looking up the name / translating the name ; web address into / name into / convert the name / converting the name / turn the name / turning the name / finding the ip / find the ip / url into / looking up / look up / lookup
 W cable / link layer / physical
 E Layering makes faults like this easier to isolate.
 X The cable must be working, because the IP address loads.

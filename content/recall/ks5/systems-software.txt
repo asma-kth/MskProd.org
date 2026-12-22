@@ -1,6 +1,6 @@
 @ Memory management
 
-1 c def
+1 f def
 Q How does paging divide up memory?
 A Into **fixed size** pages, placed in equally sized **frames**.
 P fixed size / fixed sized / fixed / equal size / equal sized / same size / frames / frame
@@ -11,7 +11,7 @@ T c fixed size pages in equal frames
 T c fixed sized blocks
 T i variable sized segments
 
-2 c def
+2 f def
 Q How does segmentation divide up memory?
 A Into **variable sized** segments that reflect the **logical structure** of the program.
 P variable / variable sized / different sizes / logical / logical structure / function / functions / module / modules / array / arrays / structure of the program
@@ -22,7 +22,7 @@ T c variable sized segments reflecting the program's structure
 T c chunks matching functions or modules
 T i fixed size blocks
 
-3 c explain
+3 s explain
 Q Why need the pages of one process not be stored next to each other?
 A **Any page can go in any frame**, and the **page table** records where each one is.
 P any frame / any page / page table / mapped / mapping / maps / records where / anywhere
@@ -100,7 +100,7 @@ T c maximise throughput and keep the processor busy
 T p fair
 T i use more memory
 
-10 c def
+10 f def
 Q How does round robin scheduling work?
 A Each process gets a **fixed time slice** in **turn**.
 P time slice / time slices / quantum / fixed time / set time / turn / turns / in turn / rotation
@@ -120,7 +120,7 @@ T c it ignores priority
 T c urgent jobs wait like the rest
 T i it is unfair
 
-12 c def
+12 f def
 Q How does first come first served work?
 A Processes run in **arrival order** until they **finish or block**.
 P arrival order / order of arrival / order they arrive / arrive / arrived / queue / first in first out / fifo
@@ -161,7 +161,7 @@ T c it needs run times in advance and can starve long jobs
 T p it can starve long jobs
 T i it is unfair to short jobs
 
-16 c def
+16 f def
 Q What is starvation?
 A A process **never getting processor time** because others are **continually prioritised**.
 P never gets / never get / never runs / never run / doesn't get / does not get / no processor time / waits forever / wait forever / indefinitely / continually / always prioritised / always skipped / keeps being skipped / left waiting
@@ -192,7 +192,7 @@ T c very responsive but high overhead
 T p responsive
 T i fair to everyone
 
-19 c def
+19 f def
 Q How do multi level feedback queues work?
 A **Several queues** of differing **priority**, with processes **moved between them** based on behaviour.
 P several queues / multiple queues / many queues / different queues / priority / priorities / moved between / moves between / move between / behaviour / behavior / promoted / demoted
@@ -202,7 +202,7 @@ T c several queues of different priority, with processes moved between them
 T c processes move between priority levels
 T i one queue in arrival order
 
-20 c def
+20 f def
 Q What is a pre emptive scheduler?
 A One that can **interrupt** a running process to give the processor to **another**.
 P interrupt / interrupts / interrupted / stop / stops / pause / pauses / takes the processor / take the processor / switch / switches / swap
@@ -237,7 +237,7 @@ T i round robin
 
 @ Types of operating system
 
-23 c def
+23 f def
 Q What is a distributed operating system?
 A One system **spread across multiple networked machines**, appearing to the user as a **single system**.
 P multiple machines / several machines / many machines / multiple computers / several computers / networked / network / spread / shared across / single system / appears as one
@@ -262,7 +262,7 @@ T c minimal and stored in ROM
 T p reliable
 T i runs many apps
 
-25 c def
+25 f def
 Q How does a multi tasking operating system make processes appear to run at once?
 A By **rapid context switching** between them.
 P context switching / context switch / switching / switches / time slices / rapidly / quickly between
@@ -282,7 +282,7 @@ T c scheduling and access control
 T c permissions for each user
 T i a bigger screen
 
-27 c scen
+27 s scen
 Q Why does an anti lock braking system need a real time operating system?
 A It needs a **guaranteed maximum response time**: a **late answer is a wrong answer**.
 P guaranteed / guarantee / maximum response time / response time / deadline / deadlines / late / too late / on time / immediately / instant
@@ -294,7 +294,7 @@ T i it needs lots of storage
 
 @ Other functions and booting
 
-28 c explain
+28 s explain
 Q Why can one operating system support thousands of different printers?
 A **Device drivers** translate generic operating system instructions into **commands each device understands**.
 P device driver / device drivers / driver / drivers / translate / translates / translation
@@ -375,7 +375,7 @@ T i the BIOS
 
 @ Virtual machines
 
-35 c def
+35 f def
 Q What is a virtual machine?
 A A **software implementation** of a computer.
 P software / emulation / emulates / emulated / simulated / simulates / computer in software / implementation
@@ -385,7 +385,7 @@ T c a software implementation of a computer
 T c a computer emulated in software
 T i a very fast computer
 
-36 c explain
+36 s explain
 Q Why is Java compiled to bytecode rather than machine code?
 A The **same compiled code runs on any platform** with a suitable virtual machine.
 P any platform / any machine / any computer / any device / any os / cross platform / portable / portability / runs anywhere / different platforms / same code

@@ -25,7 +25,7 @@ T c purpose, audience and message
 T c content, deliverables and constraints
 T p purpose and audience
 
-3 c def
+3 f def
 Q In a brief, what is the message?
 A The **single idea** the audience should **take away**.
 P single idea / one idea / main idea / idea / take away / takeaway / key point / main point / one thing
@@ -35,7 +35,7 @@ T c the single idea the audience should take away
 T c the main idea they should get
 T i the whole script
 
-4 c def
+4 f def
 Q In a brief, what are the deliverables?
 A Exactly what is **handed over**, in which **formats** and **sizes**.
 P handed over / hand over / given to the client / formats / format / sizes / files / final product / final products / what you give / receives / receive
@@ -67,7 +67,7 @@ T i it makes it more popular
 
 @ Types of brief
 
-7 c term
+7 f term
 Q In which type of brief do the client and the agency discuss and agree it together?
 A A **negotiated** brief.
 P negotiated / negotiation / negotiate
@@ -77,7 +77,7 @@ X A tender is offered to several companies.
 T c negotiated
 T i tender
 
-8 c term
+8 f term
 Q A client approaches one specific company and asks it to do the work. What type of brief is this?
 A A **commission**.
 P commission / commissioned
@@ -87,7 +87,7 @@ X In a tender, several companies bid.
 T c a commission
 T i a tender
 
-9 c term
+9 f term
 Q Which type of brief is agreed only in conversation?
 A An **informal** brief.
 P informal / verbal / spoken
@@ -107,7 +107,7 @@ T c there is no written record of what was agreed
 T c nothing was written down
 T i it is illegal
 
-11 c term
+11 f term
 Q Which type of brief is legally binding, setting out deliverables, payment and ownership?
 A A **contractual** brief.
 P contractual / contract
@@ -117,7 +117,7 @@ X An informal brief is not legally binding.
 T c contractual
 T i informal
 
-12 c term
+12 f term
 Q In which type of brief do two or more companies work on it together?
 A A **cooperative** brief.
 P cooperative / co operative / collaborative / collaboration / joint
@@ -127,7 +127,7 @@ X In a tender, companies compete instead.
 T c cooperative
 T i tender
 
-13 c explain
+13 s explain
 Q A brief was agreed over the phone. How can the designer reduce the risk of a dispute?
 A Send a short **email** summing up the call, and get the client to **confirm** it.
 P email / write it down / written / in writing / confirm / confirmed / confirmation / record / summary / sum up / sums up
@@ -159,7 +159,7 @@ T i it changes the design
 
 @ Explicit and implicit requirements
 
-16 c def
+16 f def
 Q What is an explicit requirement?
 A Something the brief **states directly**.
 P stated / states / state / written / says / said / directly / clearly / in the brief / listed / mentioned
@@ -170,7 +170,7 @@ T c something the brief states directly
 T c it is written in the brief
 T i something the client assumes
 
-17 c def
+17 f def
 Q What is an implicit requirement?
 A Something the client **expects** without **stating** it.
 P not stated / unstated / not written / not said / not mentioned / without stating / without saying / expected / expects / expect / assumed / assumes / unsaid / implied / doesn't say / does not say / isn't stated / is not stated
@@ -202,7 +202,7 @@ T c nobody writes down what they assume
 T c they think it is obvious
 T i the client hides them
 
-20 c scen
+20 s scen
 Q A website brief never mentions phones. Why must the site still work on one?
 A It is an **implicit** requirement: **most visitors** will use a phone.
 P implicit / expected / expects / assumed / obvious / most visitors / most people / two thirds / majority / most users / visitors / users
@@ -212,7 +212,7 @@ T c it is an implicit requirement, because most visitors use phones
 T c most visitors will use one
 T i it does not have to
 
-21 c explain
+21 s explain
 Q A product meets every explicit requirement but misspells the client's name. Why does it still fail?
 A An **implicit** requirement, correct **spelling**, was not met, and the **client** will only see the mistake.
 P implicit / spelling / correct spelling / spelt correctly / client will see / client sees / client notices / they notice / only see / unprofessional / expected / expects
@@ -235,7 +235,7 @@ T c platform
 T c technical
 T i legal
 
-23 c scen
+23 s scen
 Q Give one change a small budget might force on a project.
 A Using **stock images** instead of a shoot, or **one voice actor** instead of three.
 P stock / no shoot / instead of a shoot / fewer actors / one voice actor / one actor / cheaper / simpler / free / fewer / less
@@ -248,14 +248,14 @@ T i nothing changes
 24 c scen
 Q Give one change a tight deadline might force on a project.
 A **Fewer concepts**, **simpler production**, or an **earlier sign off**.
-P fewer concepts / fewer ideas / fewer / simpler / simple / earlier sign off / sign off / less / cut / cuts
+P fewer concepts / fewer ideas / fewer / simpler / simple / earlier sign off / sign off / less / cut / cuts ; shorter / smaller / quicker / reduce / reduced / reducing / drop / remove / removed / leave out / more staff / more people / overtime / stock / templates / template / not as many / skip / fewer features / lower quality
 E Time is the most common constraint.
 X A deadline does not raise the budget.
 T c fewer concepts
 T c simpler production
 T i more concepts
 
-25 c def
+25 f def
 Q What is a house style?
 A A client's existing rules for **fonts**, **colours** and **logo** use.
 P fonts / font / colours / colors / logo / rules / existing / brand / branding / guidelines
@@ -275,7 +275,7 @@ T c so each stage is approved, and later changes cost money
 T c the client agrees each stage before moving on
 T i to finish the project
 
-27 c term
+27 f term
 Q What term describes requirements growing after the brief was agreed?
 A **Scope creep**.
 P scope creep
@@ -295,7 +295,7 @@ T c a written brief and recorded sign off
 T c charge extra for anything new
 T i agree to everything
 
-29 c explain
+29 s explain
 Q Why is it better to negotiate an impossible brief before work begins?
 A **Nothing is wasted**, and the plan can be changed while it is **easy and cheap**.
 P nothing wasted / nothing is wasted / no wasted / not wasted / waste / cheaper / cheap / easier to change / easy to change / plan / avoid problems / avoids problems / prevents / expectations / disappointment / no surprises
@@ -305,7 +305,7 @@ T c nothing is wasted and the plan can still change
 T c it avoids problems later
 T i you can do it at the end
 
-30 c exam self exam=3
+30 s exam self exam=3
 Q A charity's budget will not cover a photo shoot. Explain how this constraint could affect its poster campaign.
 A The budget would not cover a **shoot**, so the campaign is built around **bold typography** and one **stock image** used under licence, which also means the design **works at any size** without recropping.
 P Names the constraint: the budget will not cover a shoot

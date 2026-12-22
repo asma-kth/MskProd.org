@@ -82,7 +82,7 @@ X The very nearest one, a cat, does not decide it alone unless k is 1.
 T c dog
 T i cat
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 import math
@@ -130,7 +130,7 @@ T i it can only be used once
 
 @ Gradient descent
 
-13 c output
+13 f output
 Q What does this program display?
 ```python
 xs, ys = [1, 2, 3], [3, 5, 9]
@@ -166,7 +166,7 @@ X Going up would climb the hill.
 T c down
 T i up
 
-16 c output
+16 f output
 Q What does this program display?
 ```python
 x = 10.0
@@ -194,7 +194,7 @@ T i decrease the learning rate
 
 @ Neurons and networks
 
-18 c calc
+18 f calc
 Q A perceptron has the weights 2 and `-1` and a bias of `-3`. The inputs are 4 and 1. What is the total, and what is the output?
 A The total is **4**, so the output is **1**.
 P seq: 4 & 1
@@ -204,7 +204,7 @@ X The bias must be added before the total is tested.
 T c the total is 4 and the output is 1
 T i the total is 10 and the output is 1
 
-19 c output
+19 f output
 Q What does this program display?
 ```python
 def neuron(a, b):
@@ -241,7 +241,7 @@ T i the inputs are changed
 
 @ Measuring and being fair
 
-22 c calc
+22 f calc
 Q A detector flags 50 items, and 40 of them are really faulty. What is its precision?
 A **0.8**, or 80%.
 P 0.8 / 80 / 80% / 40/50 / 4/5 / 40 out of 50
@@ -251,7 +251,7 @@ X Recall would need to know how many faulty items there were in all.
 T c 80%
 T i 1.25
 
-23 c calc
+23 f calc
 Q There are 60 faulty items, and the detector finds 45 of them. What is its recall?
 A **0.75**, or 75%.
 P 0.75 / 75 / 75% / 45/60 / 3/4 / 45 out of 60

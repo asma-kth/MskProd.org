@@ -338,7 +338,7 @@
   syncArts();
   window.addEventListener("resize", syncArts);
   window.addEventListener("load", syncArts);
-  var tools = document.querySelectorAll(".tool");
+  var tools = document.querySelectorAll(".tool, .rl-app");
   if (tools.length && "MutationObserver" in window) {
     var syncQueued = false;
     var toolWatch = new MutationObserver(function () {

@@ -91,17 +91,17 @@ X The pictures may appear in publishing, but taking them is photography.
 T c photography
 T i publishing
 
-9 c explain
+9 s explain
 Q A question asks for a sector, and the answer given is "a trailer". Why does it score nothing?
 A A trailer is a **product**, not a sector.
-P product / products / thing it makes / what it makes / something made / item / made by / makes / made
+P product / products / thing it makes / what it makes / something made / item / made by / makes / made ; type of product / not an industry / isn't an industry / a thing / a video / industry is / belongs to a sector / sector is film / film is the sector / not a part of the industry
 E The sector would be television and film.
 X Writing more about the trailer will not earn the mark.
 T c a trailer is a product, not a sector
 T c it is something the industry makes
 T i it is too short
 
-10 c scen
+10 s scen
 Q A studio makes a mobile game, its launch trailer and the online shop that sells it. Name the three sectors it works in.
 A **Video games**, **television and film**, and **web and app development**.
 P video games / video game
@@ -116,7 +116,7 @@ T i game, trailer and shop
 11 c explain
 Q How should you work out which sectors a company works in?
 A Read what it **actually produces**, not what its name suggests.
-P produces / produce / makes / makes / what it makes / what it actually / products / output / creates / what it does
+P produces / produce / makes / makes / what it makes / what it actually / products / output / creates / what it does ; what they do / what they sell / what they make / what they produce / what it sells / what it creates / what it is known for / look at its work / their work / its website / services
 E A games studio may also make trailers and websites.
 X A company name does not decide its sector.
 T c look at what it actually produces
@@ -125,7 +125,7 @@ T i by its name
 
 @ Types of product
 
-12 c misc
+12 f misc
 Q Which type of product is a radio programme?
 A **Audio**.
 P audio
@@ -157,7 +157,7 @@ T c digital and interactive
 T c interactive
 T i print based
 
-15 c def
+15 f def
 Q What is an audio visual product?
 A One that combines **moving image** and **sound**, such as film, television or animation.
 P moving image / moving images / moving pictures / images and sound / pictures and sound / sound and image / sound and pictures / video / film / films / television / tv / animation
@@ -167,7 +167,7 @@ T c moving images and sound
 T c something like film or TV
 T i a magazine
 
-16 c def
+16 f def
 Q What is a multimedia product?
 A One that **combines several** media types, such as text, image, audio and video.
 P several / combines / combining / combination / combined / more than one / multiple / many / mix / mixture / different types / together
@@ -250,7 +250,7 @@ T c to provide a service
 T c a service
 T i to entertain
 
-23 c scen
+23 s scen
 Q What is the main purpose of a sponsored social media post for trainers?
 A To **advertise** or **promote**.
 P advertise / advertising / advert / promote / promotion / promoting / sell / selling / marketing
@@ -272,7 +272,7 @@ T c to entertain
 T c to make people laugh
 T i to inform
 
-25 c explain
+25 s explain
 Q A question worth 3 marks asks about the purpose of a charity television advert. Why is "to advertise" not enough?
 A Most products have **more than one** purpose: it also **informs** and **persuades**.
 P more than one / several / multiple / other / also / as well / inform / informs / informing / persuade / persuades / persuading / entertain / entertains
@@ -282,19 +282,19 @@ T c it has more than one purpose, like informing and persuading
 T c it also persuades people to donate
 T i adverts are boring
 
-26 c explain
+26 s explain
 Q How do you turn a 1 mark purpose answer into a 3 mark answer?
 A **Name** the purpose, say **which part** of the product achieves it, and say its **effect on the audience**.
 P name / names / naming / state / states / identify / identifies / give the purpose
-P which part / part of the product / feature / features / example / evidence / technique / shot
-P effect / effects / audience / viewer / viewers / impact / reaction / feel / feels
+P which part / part of the product / feature / features / example / evidence / technique / shot ; how the product / how it does / how it is done / how the poster / how the video / how it achieves / how it achieved / detail from / quote / colours / colour / camera
+P effect / effects / audience / viewer / viewers / impact / reaction / feel / feels ; makes them / makes people / make people / make them / persuades / encourages / encourage / persuade / why it works / why it is effective / target market / customers / people will
 E For example: to persuade, because the closing shot makes viewers feel responsible, so they give.
 X Writing more words does not earn marks on its own.
 T c name the purpose, say which part achieves it, and its effect on the audience
 T p name the purpose and the effect on the audience
 T i write more words
 
-27 c exam self exam=3
+27 s exam self exam=3
 Q A charity television advert ends on a shot of a child looking at the camera, with the donation number on screen. Explain the purpose of the advert.
 A To **persuade**. The **closing shot** of the child looking at the camera, with the number on screen, makes viewers **feel personally responsible**, so they are more likely to **donate**.
 P Names the purpose: to persuade

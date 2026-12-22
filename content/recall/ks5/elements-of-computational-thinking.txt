@@ -1,6 +1,6 @@
 @ Thinking abstractly
 
-1 c def
+1 f def
 Q What is abstraction?
 A **Removing detail** that is not relevant to the problem.
 P removing detail / remove detail / removes detail / hiding detail / hide detail / ignoring detail / ignore detail / unnecessary detail / irrelevant detail / not relevant / only what is needed / only the important / simplify / simplifying / simplified
@@ -10,7 +10,7 @@ T c removing detail that is not relevant
 T c keeping only what is needed
 T i splitting a problem into parts
 
-2 c def
+2 f def
 Q What is representational abstraction?
 A Removing detail until **only what is needed** remains.
 P only what is needed / only the necessary / removing detail / remove detail / removes detail / reduce detail / reducing detail / until only / simplified / tube map
@@ -50,7 +50,7 @@ T c it is simpler than reality
 T c it lets you test ideas cheaply
 T i it is identical to reality
 
-6 c scen
+6 s scen
 Q A traffic simulation assumes every driver behaves rationally. Why might its predictions be wrong?
 A The model is **simpler than reality**: real drivers do **not always behave rationally**.
 P simpler / simplified / not realistic / unrealistic / real drivers / not always rational / not always act rationally / don't always act / do not always act / not act rationally / irrational / irrationally / don't behave / do not behave / not always behave / assumption / assumptions / missing detail / left out
@@ -83,7 +83,7 @@ T c the data must be sorted
 T c the list must be in order
 T i the data must be unsorted
 
-9 c misc
+9 f misc
 Q What does caching trade?
 A **Memory** for **speed**.
 P all: memory / storage / space & speed / time / faster / quicker
@@ -93,7 +93,7 @@ T c memory for speed
 T c it uses more storage to be faster
 T i speed for security
 
-10 c misc
+10 f misc
 Q Caching, precomputation and lookup tables all show which element of computational thinking?
 A **Thinking ahead**.
 P thinking ahead / ahead / planning ahead
@@ -113,7 +113,7 @@ T c they can be used again in future projects
 T c it saves time later
 T i they make the program longer
 
-12 c explain
+12 s explain
 Q Why should a subroutine's preconditions be stated precisely?
 A So it is **only called when it will work correctly**, and the caller knows what to check.
 P work correctly / works correctly / correct results / correctly / caller knows / know what to check / avoid errors / prevent errors / prevents errors / no errors / reliable
@@ -125,7 +125,7 @@ T i it makes the code shorter
 
 @ Thinking procedurally
 
-13 c def
+13 f def
 Q What is decomposition?
 A Breaking a problem into **smaller sub problems**.
 P smaller / sub problems / subproblems / parts / pieces / break down / breaking down / breaks down / split / splitting / divide / dividing
@@ -156,7 +156,7 @@ T c top down splits the whole problem, bottom up assembles small components
 T p top down starts with the whole problem
 T i top down builds small parts first and bottom up splits the whole problem
 
-16 c misc
+16 f misc
 Q Do real projects use top down or bottom up design?
 A **Both**.
 P both / combination / mixture / mix
@@ -199,7 +199,7 @@ T i flowcharts
 
 @ Thinking concurrently
 
-20 c def
+20 f def
 Q What does thinking concurrently identify?
 A Which parts of a problem can happen **at the same time**, and which cannot because they **depend on earlier results**.
 P same time / simultaneously / in parallel / parallel / at once / depend / depends / dependent / dependency / dependencies
@@ -248,7 +248,7 @@ T c it is harder to debug and some steps depend on others
 T p deadlock
 T i it uses less memory
 
-24 c scen
+24 s scen
 Q Two threads update a shared total at the same time, and the result varies from run to run. What is this fault called?
 A A **race condition**.
 P race / race condition
@@ -318,7 +318,7 @@ T c they only appear under particular timings
 T c they are hard to reproduce
 T i concurrent code has no faults
 
-31 c scen
+31 s scen
 Q A program downloads a large file. How does concurrency keep its interface responsive?
 A The download runs in the **background** while the interface keeps responding.
 P background / separate thread / another thread / own thread / at the same time / simultaneously

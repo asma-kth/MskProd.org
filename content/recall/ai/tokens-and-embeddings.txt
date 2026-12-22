@@ -1,6 +1,6 @@
 @ Tokens
 
-1 c def
+1 f def
 Q What does a tokeniser do to a piece of text?
 A It **splits** it into **tokens**, and gives each one an **ID number**.
 P split / splits / breaks / break / cuts / divides / divide / pieces / chunks / id / ids / number / numbers
@@ -32,7 +32,7 @@ X It does not have to be told the meaning of the new word.
 T c it splits it into smaller pieces that it knows
 T i it skips it
 
-4 c calc
+4 f calc
 Q A token is about three quarters of an English word. About how many words is 2000 tokens?
 A About **1500**.
 P 1500 / 1 500
@@ -52,7 +52,7 @@ X It is not a sign that the model cannot do any arithmetic.
 T c because it sees tokens instead of letters
 T i they cannot count to ten
 
-6 c misc
+6 f misc
 Q In byte pair encoding, which pair of neighbours is joined at each step?
 A The **most frequent** pair.
 P most frequent / most common / most often / highest count / happens most / appears most / occurs most / most times / biggest count
@@ -103,7 +103,7 @@ X People know that the words are related, but the vectors do not show it.
 T c the same distance
 T i kitten is closer
 
-10 c calc
+10 f calc
 Q A vocabulary has 30 000 tokens. How many 0s are there in the one hot vector of one token?
 A **29 999**.
 P 29999 / 29 999
@@ -115,7 +115,7 @@ T i 30 000
 
 @ Embeddings
 
-11 c def
+11 f def
 Q What is an embedding?
 A A **list of numbers** that stands for the **meaning** of a token.
 P list of numbers / vector / vectors / numbers that represent / numbers representing / represents the meaning / represent the meaning / meaning / dense
@@ -159,12 +159,12 @@ X Nobody taught the model what a capital is.
 T c Rome, the direction means capital city
 T i Milan
 
-15 c misc
+15 f misc
 Q Cosine similarity is 1 for two vectors. What does this tell you? And what if it is 0?
 A 1: they point in the **same direction**, and are very similar. 0: they are **unrelated**.
 P same direction / same way / very similar / similar / identical / alike / same meaning / parallel
 P unrelated / not related / aren't related / no relation / nothing in common / right angle / right angles / 90 / perpendicular / not similar / aren't similar / different
-W seq: 1 & opposite / seq: 1 & unrelated & 0 & same
+W seq: 1 & opposite / seq: 1 & unrelated & 0 & same ; seq: 1 & unrelated / nothing in common & 0 & same / similar ; seq: 0 & same / similar & 1 & unrelated / nothing in common
 E Minus 1 would mean that they are opposite.
 X 0 does not mean that they are equal.
 T c 1 means the same direction and 0 means unrelated
@@ -203,7 +203,7 @@ X Nobody labelled them as animals.
 T c they appear in the same kinds of sentences
 T i they are both three letters long
 
-19 c misc
+19 f misc
 Q Word2vec learned good embeddings from ordinary text. What was it trained to predict?
 A The **words nearby**, or the **missing word** in the middle.
 P nearby / neighbouring / neighbour / neighbours / surrounding / around / next to / missing word / middle / context / next word
@@ -238,7 +238,7 @@ Q Compare the size of a one hot vector with that of an embedding, for a vocabula
 A One hot: **50 000 numbers**, nearly all 0. Embedding: a few **hundred or thousand** numbers, all useful.
 P 50000 / 50 000 / much longer / far longer / longer / much bigger / bigger / larger / huge
 P hundred / hundreds / few hundred / thousand / 768 / much shorter / shorter / smaller / far fewer / fewer
-W seq: embedding & 50000 & one hot & hundred / they are the same size
+W seq: embedding & 50000 & one hot & hundred / they are the same size ; seq: one hot & few hundred / small / smaller / short & embedding / embeddings & 50 000 / 50000 / bigger / huge ; seq: embedding / embeddings & 50 000 / 50000 / bigger / huge & one hot & few hundred / small / smaller / short
 E Fewer numbers, and each of them carries some meaning.
 X The embedding is not a shortened list of 0s and 1s.
 T c one hot has 50000 numbers but an embedding only has a few hundred

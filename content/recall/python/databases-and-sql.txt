@@ -101,7 +101,7 @@ X SQL uses one equals sign, not two.
 T c Author = 'Khan'
 T i Title = 'Khan'
 
-11 c output
+11 s output
 Q How many rows does this program display?
 ```python
 import sqlite3
@@ -160,7 +160,7 @@ X `ASC`, which is the default, puts the youngest first.
 T c ORDER BY Age DESC
 T i ORDER BY Age ASC
 
-16 c output
+16 s output
 Q What does this program display?
 ```python
 import sqlite3
@@ -221,7 +221,7 @@ X Without it, every member would move to Leeds.
 T c WHERE MemberID = 12
 T i WHERE Town = 'Leeds'
 
-21 c output
+21 s output
 Q What does this program display?
 ```python
 import sqlite3
@@ -241,7 +241,7 @@ X Tia is 9, so the `WHERE` leaves Tia out.
 T c 5 9 3
 T i 5 10 3
 
-22 c scen need=2
+22 s scen need=2
 Q An INSERT statement is `INSERT INTO Pet (Name, Age) VALUES (Rex, 4)`. What is wrong, and how is it fixed?
 A **Rex** is text, so it needs **quotation marks**: `'Rex'`.
 P quotation / quotations / quote / quotes / speech marks / quote marks / inverted commas / apostrophe / apostrophes / string marks
@@ -254,7 +254,7 @@ T i the 4 needs quotation marks
 
 @ SQL and Python
 
-23 c def
+23 f def
 Q What is SQL injection?
 A Typing **SQL code** into an **input box** so that the program **runs it**.
 P typing code / types code / typed code / typing sql / types sql / typed sql / enters sql / entering sql / sql into / code into / input box / text box / form / runs it / run as / malicious
@@ -284,7 +284,7 @@ X No member is really called x.
 T c because 1 = 1 is always true
 T i because x is a name
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q A table called Film has FilmID, Title, Year and Rating. Write a query that shows the title and rating of films made after 2015 with a rating of 8 or more, best first.
 A `SELECT Title, Rating FROM Film WHERE Year > 2015 AND Rating >= 8 ORDER BY Rating DESC`
 P `SELECT Title, Rating` with a comma between the fields

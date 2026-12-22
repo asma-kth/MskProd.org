@@ -21,7 +21,7 @@ T c a value that cannot change while the program runs
 T c a fixed value
 T i a value that changes
 
-3 c explain
+3 s explain
 Q Why is `VAT_RATE` better than typing 0.2 all through a program?
 A The value is set in **one place**, so changing it means **editing one line**, and the **name explains** what the number means.
 P one place / once / one line / single place / easy to change / easier to change / easy to update / easier to update / name explains / meaningful / clear / clearer / readable / easier to read / easier to understand / what the number means / by accident / accidentally
@@ -41,7 +41,7 @@ T c it tells other programmers not to change it
 T c it is just a convention, Python still lets you change it
 T i it locks the value so it cannot change
 
-5 c term
+5 f term
 Q Which keyword declares a constant in the OCR reference language?
 A **const**, as in `const VAT_RATE = 0.20`.
 P const
@@ -61,7 +61,7 @@ T c it makes the code easier to read
 T c you can tell what the variable holds
 T i it runs faster
 
-7 c scen need=2
+7 s scen need=2
 Q A game starts every player with 3 lives, and they lose a life when they are hit. Should `lives` be a variable or a constant?
 A A **variable**, because its value **changes** while the program runs.
 P variable
@@ -172,7 +172,7 @@ T c because the first condition is already true, so the elif is skipped
 T c the conditions are in the wrong order
 T i because 80 is less than 70
 
-17 c term
+17 f term
 Q What is a nested loop?
 A A **loop inside another loop**.
 P inside / within / in another / inside another / loop in a loop / one loop in another
@@ -206,7 +206,7 @@ T c five
 T i 5.75
 T i 3
 
-20 c explain need=2
+20 s explain need=2
 Q How can MOD be used to test whether a number is even?
 A `number MOD 2` is **0** when the number is even.
 P mod 2 / % 2 / divided by 2 / divide by 2 / divisible by 2
@@ -228,7 +228,7 @@ T c it checks whether two values are equal
 T c it compares two values
 T i it stores a value in a variable
 
-22 c term
+22 f term
 Q What does the comparison operator `!=` mean?
 A **Not equal to**.
 P not equal / isn't equal / not the same / doesn't equal / does not equal / unequal / different
@@ -251,7 +251,7 @@ T i false
 24 c explain
 Q When is `A OR B` true?
 A When **at least one** of A and B is true.
-P at least one / either / any one / either one / at least 1
+P at least one / either / any one / either one / at least 1 ; one of them / one of the two / one is true / one or both / or both / any of them / A is true or B is true
 E OR is false only when both are false.
 X OR does not need both to be true: that is AND.
 T c when at least one of them is true

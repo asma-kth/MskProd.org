@@ -2,7 +2,7 @@
 
 + 1-7 = ks4/computer-science/computational-thinking#8-14
 
-8 c explain
+8 s explain
 Q How does decomposition help with reusing code?
 A A subprogram written for one task, such as **validating a date**, can be **used again** in other programs that need it.
 P reuse / reused / reusing / used again / use again / used in other programs / other programs / other systems / same subprogram / again and again / more than once
@@ -12,7 +12,7 @@ T c a subprogram for one task can be used again in other programs
 T c a date validation subprogram can be reused
 T i the whole program is copied
 
-9 c explain
+9 s explain
 Q Why does decomposition make a program cheaper to maintain?
 A A change is made in **one subprogram**, not hunted for across the whole program.
 P one subprogram / one sub program / one part / one place / one module / one function / only that part / just that part / not the whole program / not hunting / small part / single part
@@ -22,7 +22,7 @@ T c a change is made in one subprogram only
 T c you only edit one part instead of the whole program
 T i the program never needs changing
 
-10 c scen need=2
+10 s scen need=2
 Q Give two sub problems for a program that runs a school library.
 A Store **book details**, store **borrower details**, **issue** a book, **return** a book, calculate **fines** for overdue books, **search** the catalogue.
 P book details / books / book / catalogue / borrower / borrowers / members / issue / issuing / lend / lending / loan / loans / borrow / borrowing / return / returns / returning / fine / fines / overdue / late / search / searching / find / login / log in
@@ -38,7 +38,7 @@ T p calculate fines
 + 11-17 = ks4/computer-science/computational-thinking#1-7
 + 18-20 = ks4/aqa-computer-science/computational-thinking#21-23
 
-21 c term
+21 f term
 Q Abstraction removes which kind of detail?
 A **Unnecessary** detail: detail the problem does not need.
 P unnecessary / not necessary / irrelevant / not relevant / not needed / unneeded / unimportant / not important / doesn't need / does not need / useless / extra
@@ -58,7 +58,7 @@ T c it does not store or calculate details nobody uses
 T c there is less data to store and process
 T i it compresses the data
 
-23 c scen
+23 f scen
 Q Why can a school register program leave out each pupil's eye colour?
 A It does not affect **recording attendance**.
 P attendance / present / absent / register / not needed / not relevant / irrelevant / unnecessary / doesn't affect / does not affect / doesn't matter / does not matter / no use / not useful / nothing to do with
@@ -68,7 +68,7 @@ T c it does not affect recording attendance
 T c it is not needed to take the register
 T i it is private
 
-24 c scen
+24 s scen
 Q Why would full engine physics be left out of a racing game?
 A It would be **too slow to compute**, and a **believable feel** matters more than accuracy.
 P too slow / slow / slower / lag / processing / compute / computing / calculate / calculations / believable / feel / fun / playable / not needed / unnecessary / doesn't matter / does not matter
@@ -78,7 +78,7 @@ T c it would be too slow to compute
 T c a believable feel matters more than real physics
 T i players dislike cars
 
-25 c misc
+25 f misc
 Q A student writes "abstraction makes the file smaller". Why does this score nothing?
 A That describes **compression**. Abstraction removes detail the **problem does not need**, to make it **easier to solve**.
 P compression / compress / compressing / easier to solve / solve the problem / easier to understand / problem does not need / problem doesn't need / not needed for the problem / unnecessary detail / irrelevant detail
@@ -88,7 +88,7 @@ T c that is compression; abstraction removes detail the problem does not need
 T c abstraction makes the problem easier to solve, not the file smaller
 T i because the file gets bigger
 
-26 c explain
+26 f explain
 Q In `total = calculate_fine(days_late)`, what detail is hidden from the code that calls the subprogram?
 A **How** the fine is worked out.
 P how the fine / how it is worked out / how it works / how it is calculated / how the calculation / how the subprogram / method / calculation / the working / the steps / the code inside / inside the subprogram / implementation / workings / formula
@@ -98,7 +98,7 @@ T c how the fine is worked out
 T c the steps of the calculation
 T i the answer
 
-27 c adv
+27 s adv
 Q Give one benefit of using subprograms.
 A Code can be **reused**, each part can be **tested separately**, the program is **easier to read**, and a **team** can share the work.
 P reuse / reused / reusable / used again / test / tested / testing / separately / easier to read / readable / easier to understand / team / share / shared / several programmers / maintain / maintenance / less code / shorter / repeat / repeated / duplication / fewer errors / debug
@@ -108,7 +108,7 @@ T c code can be reused
 T c each part can be tested separately
 T i the program can never have errors
 
-28 c def
+28 f def
 Q What is a model, in computational thinking?
 A A **simplified representation** of a real system that keeps only the features **relevant** to the problem.
 P simplified / simple / representation / represents / representing / version / relevant / only the features / only what is needed / needed / real system / real world
@@ -131,7 +131,7 @@ T i the program will not compile
 
 @ Using both in an exam answer
 
-30 c misc need=2
+30 f misc need=2
 Q What two steps make a strong scenario answer about abstraction?
 A Give the **definition**, then **apply** it to the scenario, naming the **specific details** kept and removed.
 P definition / define / defining / definitions / meaning
@@ -141,7 +141,7 @@ X A definition on its own is worth about one mark.
 T c define it, then apply it to the scenario by naming what is kept and removed
 T p give the definition
 
-31 c scen
+31 s scen
 Q An app finds the safest cycling route across a city. Give one detail it should keep.
 A **Junctions**, **road lengths**, whether there is a **cycle lane**, or each road's **accident history**.
 P junction / junctions / road length / road lengths / length / lengths / distance / distances / cycle lane / cycle lanes / accident / accidents / accident history / traffic / speed limit / speed limits / hills / crossings / lights
@@ -152,7 +152,7 @@ T c whether each road has a cycle lane
 T c the accident history of each road
 T i the names of the shops
 
-32 c misc
+32 f misc
 Q A shopping basket stores only each product's code, quantity and price. Which technique is this?
 A **Abstraction**.
 P abstraction / abstract / abstracting

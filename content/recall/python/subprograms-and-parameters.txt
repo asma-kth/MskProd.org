@@ -90,7 +90,7 @@ X b holds the 8.
 T c 3
 T i 8
 
-8 c output
+8 s output
 Q What does this program display?
 ```python
 def add_up(n):
@@ -151,7 +151,7 @@ X It is not limited to one function.
 T c a variable that can be used anywhere in the program
 T i a variable made inside a function
 
-13 c output
+13 s output
 Q What does this program display?
 ```python
 score = 10
@@ -172,7 +172,7 @@ X Without `global` it would crash.
 T c 20
 T i 10
 
-14 c output
+14 s output
 Q What does this program display?
 ```python
 def bonus(score):
@@ -298,7 +298,7 @@ X `area(6, 3)` alone would lose the answer.
 T c a = area(6, 3)
 T i def area(6, 3)
 
-25 c output
+25 s output
 Q What does this program display?
 ```python
 def grade(mark):
@@ -318,7 +318,7 @@ X The letters are returned one call at a time.
 T c B B C
 T i A B C
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a function `count_passes(marks)` that takes a list of marks and returns how many are 40 or more.
 A For example:
 ```python

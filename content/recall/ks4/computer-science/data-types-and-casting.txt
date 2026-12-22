@@ -35,6 +35,7 @@ Q What is the difference between the character and string data types?
 A A character holds **one single character**; a string holds a **sequence of characters**.
 P single / one character / 1 character / just one / only one / a letter / 1 letter / 1 symbol / 1 digit / one letter / one symbol / one digit
 P sequence / several / many / multiple / more than one / series / group / collection / lots of / any number / word / words
+W seq: character / char & many / more than one / several / multiple / sequence / group & string / strings & single / only one / just one ; seq: string / strings & single / only one / just one & character / char & many / more than one / several / multiple / sequence / group
 E "A" is a character; "Hello" is a string.
 X A string can hold digits too: "CS123" is a string.
 T c a character is a single character but a string is a sequence of characters
@@ -51,7 +52,7 @@ T c integer
 T c int
 T i string
 
-6 c scen
+6 s scen
 Q A shop stores the cost of each item in pounds and pence. Which data type suits it?
 A **Real** (float), because the cost has a decimal part.
 P real / float / floating point
@@ -154,8 +155,8 @@ T c float
 T i string
 
 16 c output
-Q What does `str(42)` produce?
-A The **string** "42".
+Q What data type does `str(42)` produce?
+A A **string**, "42".
 P string / str / text
 E str() is needed before joining a number to text with +.
 X The result is not the number 42 any more, so it cannot be used in arithmetic.
@@ -173,7 +174,7 @@ T c a string
 T c str
 T i an integer
 
-18 c explain
+18 s explain
 Q `age = input("Age: ")` is followed by `if age > 18:`. Why does this cause an error?
 A age is a **string**, and a string cannot be compared with a number: cast it with `int()` first.
 P string / str / text / not a number / isn't a number / int / integer / cast / convert / casting
@@ -193,7 +194,7 @@ T c you need str(10) to join it to the text
 T c you can't join a string and an integer
 T i the brackets are wrong
 
-20 c term
+20 f term
 Q What is concatenation?
 A **Joining** two strings together into one longer string.
 P join / joins / joining / joined / combine / combines / combining / adding strings / put together / putting together / attach / stick together / sticking together
@@ -203,7 +204,7 @@ T c joining strings together
 T c putting two strings together to make one
 T i adding two numbers
 
-21 c output
+21 f output
 Q What does `bool(1)` produce?
 A **True**.
 P true
@@ -274,7 +275,7 @@ T c non numeric input is rejected
 T c it won't accept letters
 T i it makes input faster
 
-28 c scen
+28 s scen
 Q Which data type suits a single answer letter in a quiz, such as A, B, C or D?
 A **Character**, because it is one single character.
 P character / char / string

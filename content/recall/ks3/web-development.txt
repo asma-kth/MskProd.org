@@ -20,7 +20,7 @@ X It is not a programming language like Python.
 T c HyperText Markup Language
 T i High Tech Modern Language
 
-3 c term
+3 f term
 Q Which tag makes the most important heading?
 A **h1**.
 P h1
@@ -31,7 +31,7 @@ T c h1
 T c <h1>
 T i h6
 
-4 c term
+4 f term
 Q Which tag shows a picture on a web page?
 A **img**.
 P img
@@ -41,7 +41,7 @@ T c img
 T c <img>
 T i pic
 
-5 c term
+5 f term
 Q Which two tags make a bulleted list and its items?
 A **ul** and **li**.
 P all: ul & li
@@ -51,7 +51,7 @@ X The list items use li in both kinds of list.
 T c ul and li
 T i ol and li
 
-6 c term
+6 f term
 Q Which tag makes a numbered list?
 A **ol**.
 P ol
@@ -72,7 +72,7 @@ T c pairs
 T c an opening and a closing tag
 T i threes
 
-8 c explain
+8 s explain
 Q Why is `<p><strong>text</p></strong>` wrong?
 A The tags are **not nested** correctly: the strong must **close first**.
 P nested / nesting / not nested / aren't nested / isn't nested / wrongly nested / incorrectly nested / wrong order / order / close first / closed first / closes first / overlap / overlapping / strong should close / strong must close / inside
@@ -82,7 +82,7 @@ T c the tags are not nested correctly
 T c strong should close before p
 T i strong is not a real tag
 
-9 c explain
+9 s explain
 Q What is special about a void element, such as `<img>` or `<br>`?
 A It has **no content** and **no closing tag**.
 P no closing tag / no closing / no end tag / doesn't close / does not close / doesn't need closing / does not need closing / no content / stands alone / on its own / self closing / not closed
@@ -92,7 +92,7 @@ T c it has no closing tag
 T c it stands alone with no content
 T i it is invisible
 
-10 c explain
+10 s explain
 Q Why is the alt attribute on an image not optional?
 A **Screen readers** use it, and it shows if the image **fails to load**.
 P screen reader / screen readers / blind / visually impaired / fails to load / doesn't load / does not load / not load / accessibility / accessible / describes / description
@@ -113,7 +113,7 @@ T c the address the link goes to
 T c where the link goes
 T i the text shown
 
-12 c def
+12 f def
 Q What is an attribute in HTML?
 A **Extra information** inside a tag, such as href or src.
 P extra information / extra info / more information / inside a tag / inside the tag / setting / settings / property / properties / detail / details
@@ -128,14 +128,14 @@ T i a closing tag
 13 c compare
 Q When should you use a class rather than an id?
 A When **several elements** share the same style.
-P several / many / multiple / more than one / lots of / share / shared / same style / group
+P several / many / multiple / more than one / lots of / share / shared / same style / group ; a few / lots / different elements / different parts / reuse / used again / re used / the same look / more than once / multiple times
 E Use an id for exactly one element on the page.
 X An id should not be used for many elements.
 T c when several elements share a style
 T c when more than one thing needs the same look
 T i when there is only one element
 
-14 c term
+14 f term
 Q What does the CSS property `color` set?
 A The **text** colour.
 P text / font colour / font color / writing / words
@@ -157,7 +157,7 @@ T c the space outside an element
 T c space around it
 T i the space inside
 
-16 c explain
+16 s explain
 Q Why should inline CSS be avoided?
 A It **mixes structure with style** and **cannot be reused**.
 P mixes / mixing / mix / structure with style / can't be reused / cannot be reused / not reusable / reuse / every tag / each tag / one at a time / repeat / repeated / messy / harder to change / hard to change
@@ -177,7 +177,7 @@ T c inside style tags in the head
 T c in the head
 T i in a separate file
 
-18 c term
+18 f term
 Q What does the C in CSS stand for?
 A **Cascading**.
 P cascading / cascade
@@ -186,10 +186,10 @@ X It does not stand for computer.
 T c Cascading
 T i Computer
 
-19 c explain
+19 s explain
 Q Why keep HTML and CSS separate?
 A You can **restyle a whole website** by editing **one CSS file**.
-P one file / one css file / whole site / whole website / every page / all pages / restyle / change the look / easier to change / once
+P one file / one css file / whole site / whole website / every page / all pages / restyle / change the look / easier to change / once ; one place / single file / one change / same style / same look / all the pages / whole site changes / tidier / tidy / easier to update / easier to read / easier to edit / change the style / change the design / neater
 E Structure and style are separate jobs.
 X Keeping them separate does not make pages load from a different server.
 T c one CSS file can restyle the whole website
@@ -244,10 +244,10 @@ T c check every link works
 T c view it on a phone
 T i look at it yourself
 
-24 c explain
+24 s explain
 Q Why should you not judge your own website?
 A You already **know where everything is**, because you **built it**.
-P know where / already know / built it / made it / designed it / created it / familiar / biased / bias
+P know where / already know / built it / made it / designed it / created it / familiar / biased / bias ; know how it works / know how to use / know how / made by you / you think it is good / own work / easy for you / obvious to you / someone else / fresh eyes / miss mistakes / miss problems
 E Watching one other person teaches you more than an hour of looking yourself.
 X Your opinion is not useless: you just cannot see it as a new user does.
 T c you know where everything is because you built it

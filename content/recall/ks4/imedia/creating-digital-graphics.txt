@@ -1,6 +1,6 @@
 @ Vector techniques
 
-1 c term
+1 f term
 Q Which Boolean operation joins shapes into one?
 A **Union**.
 P union / unite / combine / merge
@@ -10,7 +10,7 @@ X Intersection keeps only the overlap.
 T c union
 T i intersection
 
-2 c term
+2 f term
 Q Which Boolean operation keeps only the overlap?
 A **Intersection**.
 P intersection / intersect
@@ -20,7 +20,7 @@ X Exclusion keeps everything except the overlap.
 T c intersection
 T i exclusion
 
-3 c term
+3 f term
 Q Which Boolean operation keeps everything except the overlap?
 A **Exclusion**.
 P exclusion / exclude / xor
@@ -41,7 +41,7 @@ T c it cuts the top shape out of the one beneath
 T c it subtracts one shape from another
 T i it joins them
 
-5 c def
+5 f def
 Q What is node editing in vector software?
 A Moving, adding and removing **points** to shape a **curve** precisely.
 P points / point / anchors / anchor / moving / adding / removing / shape a curve / curves / curve
@@ -54,7 +54,7 @@ T i resizing the whole shape
 6 c explain
 Q Why use Bezier curves?
 A To control a curve with **handles** rather than by eye.
-P handles / handle / control / precise / precisely / accurate / exact / smooth / smoother
+P handles / handle / control / precise / precisely / accurate / exact / smooth / smoother ; perfect curves / neat curves / curves are smooth / smooth curves / edit the curve / change the curve / adjust / adjusted / adjusting / anchor points / anchor point / accurately / neat / shape the curve
 E Handles set the direction and strength of the curve.
 X Drawing freehand is less precise.
 T c to control the curve with handles
@@ -71,7 +71,7 @@ T c to make spacing exact
 T c so the gaps are even
 T i to change the colours
 
-8 c explain
+8 s explain
 Q What problem does converting text to paths prevent at the printer?
 A A printer without your **font** would **substitute** another and change the logo.
 P missing font / font missing / doesn't have the font / does not have the font / don't have the font / substitute / substitutes / different font / wrong font / font changes / changes the logo / not installed / font
@@ -84,7 +84,7 @@ T i the file is too big
 9 c explain
 Q Why keep an editable version after converting text to paths?
 A Paths **cannot be edited as text**.
-P can't edit / cannot edit / can't be edited / cannot be edited / not editable / no longer editable / edit the text / change the text / changes later / typo / typos
+P can't edit / cannot edit / can't be edited / cannot be edited / not editable / no longer editable / edit the text / change the text / changes later / typo / typos ; can't change / cannot change / can't be changed / cannot be changed / need to change / fix a mistake / correct a mistake / change it later / edit it later
 E Convert before delivery, not before you are finished.
 X Paths are not easier to edit.
 T c paths cannot be edited as text
@@ -103,7 +103,7 @@ T i to make it look better
 
 @ Raster techniques
 
-11 c term
+11 f term
 Q Which way of editing means the original pixels are never overwritten?
 A **Non destructive** editing.
 P non destructive / nondestructive / non-destructive
@@ -112,7 +112,7 @@ X Saving often is not the same thing.
 T c non destructive editing
 T i saving often
 
-12 c explain
+12 s explain
 Q Why use an adjustment layer rather than changing the pixels directly?
 A The change can be **altered or removed later**.
 P altered / alter / change later / changed later / removed / remove / undo / undone / reversible / edit later / adjust later
@@ -122,7 +122,7 @@ T c the change can be altered or removed later
 T c you can undo it later
 T i it is stronger
 
-13 c term
+13 f term
 Q What hides part of a layer without deleting it?
 A A **layer mask**.
 P mask / layer mask / masks
@@ -142,7 +142,7 @@ T c lasso
 T c magic wand
 T i crop
 
-15 c misc
+15 f misc
 Q Which raster technique corrects exposure and contrast properly?
 A **Levels and curves**.
 P levels / curves
@@ -164,7 +164,7 @@ T c clone and healing tools, used sparingly
 T p clone and healing tools
 T i filters, used a lot
 
-17 c explain
+17 s explain
 Q Why apply a filter on its own layer?
 A So its **opacity** can be judged and it can be **changed or removed**.
 P opacity / change / changed / remove / removed / undo / adjust / adjusted / editable / turn off / original
@@ -187,10 +187,10 @@ T i the date
 
 @ Saving and exporting
 
-19 c explain
+19 s explain
 Q Why keep the layered working file of a graphic?
 A It is the only version that can be **meaningfully changed**.
-P changed / change / edit / edited / editable / layers / revise / revised / changes later
+P changed / change / edit / edited / editable / layers / revise / revised / changes later ; go back and / fix / correct / separately / each layer / different layers / layers separate / move things / make changes / flattened / flat / can't change a jpeg / cannot change a jpeg / adapt / update / alter
 E Every export comes from it.
 X A flattened export cannot easily be changed.
 T c it is the only version that can be changed properly
@@ -200,7 +200,7 @@ T i it is smaller
 20 c explain
 Q Why keep every version of a graphic, numbered?
 A So a **rejected** direction can be **recovered**.
-P recover / recovered / go back / rejected / earlier / previous / older / undo / restore
+P recover / recovered / go back / rejected / earlier / previous / older / undo / restore ; return to / get back / look back / old version / old versions / last version / one before / change your mind / changes their mind / show the development / show development / shows development / shows how / evidence / compare / lose work / lost work / mistake / something goes wrong
 E Clients sometimes ask for an earlier idea back.
 X Overwriting loses earlier work.
 T c so a rejected direction can be recovered
@@ -249,7 +249,7 @@ T c an SVG in full colour and one colour
 T p an SVG
 T i a JPG
 
-24 c compare need=2
+24 s compare need=2
 Q What is the difference between ppi and dpi?
 A **ppi** describes an **image**: pixels per inch when printed. **dpi** describes the **printer**: dots of ink per inch.
 P pair: ppi ~ image / pixels / picture / raster / photo
@@ -271,10 +271,10 @@ T c 1740
 T c about 1,750
 T i 300
 
-26 c explain
+26 s explain
 Q An image made for an A5 flyer at 300 ppi is printed as an A3 poster. Why does it look softer?
 A The same pixels are **spread over a bigger area**, giving only about **150 ppi**.
-P 150 / fewer pixels per inch / lower ppi / spread / stretched / bigger area / larger area / same pixels / not enough pixels / lower resolution
+P 150 / fewer pixels per inch / lower ppi / spread / stretched / bigger area / larger area / same pixels / not enough pixels / lower resolution ; made bigger / been enlarged / enlarged / enlarge / scaled up / scale up / blown up / pixels are bigger / pixels are larger / pixels get bigger / bigger pixels / larger pixels / lower than 300 / less than 300 / spread out / too few pixels / resolution is too low / resolution drops / ppi drops / ppi goes down
 E Decide the final printed size first.
 X The printer is not at fault.
 T c the same pixels are spread over a bigger area, so the ppi drops

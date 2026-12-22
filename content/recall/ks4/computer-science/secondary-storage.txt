@@ -9,7 +9,7 @@ X Secondary storage is not RAM. RAM is primary storage and is volatile.
 T c storage that keeps data when the power is off
 T i the memory the CPU uses directly
 
-2 c explain
+2 s explain
 Q Give three reasons why a computer needs secondary storage.
 A **Persistence**: files must survive being switched off. **Capacity**: it gives far more space for the money than RAM. **Portability and backup**: data can be moved or kept as a safe copy.
 P non volatile / permanent / permanently / switched off / turned off / power off / keep / keeps / save / saved / persist / persistence / ram is volatile / long term
@@ -55,7 +55,7 @@ T p It uses magnetism.
 6 c adv
 Q Give two advantages of a magnetic hard disk drive.
 A **High capacity** at a **low cost per gigabyte**, and it lasts a long time if undisturbed.
-P high capacity / large capacity / capacity / lots of storage / stores a lot / store a lot / cheap / cheaper / low cost / cost per gigabyte / inexpensive / long lasting / lasts a long time / many writes / big storage
+P high capacity / large capacity / capacity / lots of storage / stores a lot / store a lot / cheap / cheaper / low cost / cost per gigabyte / inexpensive / long lasting / lasts a long time / many writes / big storage ; hold a lot / holds a lot / large amounts of data / lots of data / high storage
 P high capacity / large capacity / capacity / lots of storage / stores a lot / store a lot / cheap / cheaper / low cost / cost per gigabyte / inexpensive / long lasting / lasts a long time / many writes / big storage
 E HDDs remain the cheapest way to store large amounts of data on a computer.
 X Speed is not an advantage of an HDD compared with an SSD.
@@ -75,7 +75,7 @@ T p It is slow.
 8 c explain
 Q Why is an HDD slower than an SSD?
 A An HDD has **moving parts**: the platters must **spin** and the **head must move** to the right place before data can be read.
-P moving parts / spin / spinning / move / moves / head / arm / mechanical / physically / platters
+P moving parts / spin / spinning / move / moves / head / arm / mechanical / physically / platters ; needle / rotate / rotates / rotating / physical parts / parts that move / wait for the disk / find the right place / seek ; no moving parts / ssds don't have to / ssd doesn't have to
 E An SSD has no moving parts, so it reaches any data almost instantly.
 X It is not because the HDD holds more data.
 T c It has to physically move parts to find the data.
@@ -139,7 +139,7 @@ X The server does not need to survive being dropped, so durability matters less.
 T c They are cheaper so they can afford more storage.
 T i They are faster.
 
-15 c term
+15 f term
 Q What is a write cycle, and why does it matter for an SSD?
 A One operation **writing data** to a flash memory cell. Flash supports a **large but finite** number, so cells eventually **wear out**.
 P writing data / writes data / write data / writing to / writes to / saving data / storing data
@@ -212,7 +212,7 @@ T p They scratch easily.
 22 c scen
 Q Why is optical storage still a sensible choice for sending software to many customers?
 A Discs are **very cheap** to produce in bulk and **light** to post, and **read only** discs cannot be **altered**.
-P cheap / cheaper / low cost / inexpensive / costs little / cost
+P cheap / cheaper / low cost / inexpensive / costs little / cost ; low price / cost less / costs less / not expensive / light / small / easy to post / can't be changed / cannot be changed / can't be altered / cannot be altered / read only
 P portable / light / post / carry / easy to send / read only / cannot be changed / can't be changed / cannot be altered / can't be altered / cannot be modified / can't be modified / small
 E A copy that cannot be modified is useful when supplying software.
 X Optical is not obsolete in exam questions about distribution.
@@ -253,17 +253,17 @@ X Portability is not about capacity.
 T c how easy it is to carry around
 T i how much it holds
 
-26 c scen
+26 s scen
 Q A photographer uses a laptop outdoors on location. Which type of storage should the laptop have? Justify with one characteristic.
 A An **SSD**, because it has **no moving parts**, so it is **more durable** when the laptop is carried and knocked.
 P ssd / solid state / flash
-P durable / durability / no moving parts / dropped / knocked / robust / shock / damage / damaged / faster / speed / quick / quicker / light / lighter
+P durable / durability / no moving parts / dropped / knocked / robust / shock / damage / damaged / faster / speed / quick / quicker / light / lighter ; won't break / will not break / doesn't break / does not break / less likely to break / not easily damaged / won't be damaged / harder to break / survive / survives / tough / strong / battery / silent / quiet
 E A good justification names the characteristic and links it to the situation.
 X "SSD because it is better" earns nothing without a reason.
 T c An SSD because it is more durable if dropped.
 T p SSD
 
-27 c scen
+27 s scen
 Q A hospital must keep 500 TB of old scans for many years, and they are rarely looked at. Which storage medium suits this best, and why?
 A **Magnetic tape**, because it is **extremely cheap per terabyte** for huge capacities. Slow serial access does not matter for data rarely used.
 P tape / magnetic tape

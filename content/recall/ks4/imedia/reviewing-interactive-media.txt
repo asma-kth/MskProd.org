@@ -11,7 +11,7 @@ T c the plan
 T c the test plan and the brief
 T i what I built
 
-2 c term
+2 f term
 Q Which test type checks that every button, link and interactive element does what it should?
 A **Functionality** testing.
 P functionality / functional / function
@@ -21,7 +21,7 @@ X Usability testing watches a real user.
 T c functionality
 T i usability
 
-3 c term
+3 f term
 Q Testing a kiosk app on three tablets and two browsers is which type of testing?
 A **Compatibility** testing.
 P compatibility / compatible / cross browser / cross platform / cross device
@@ -31,7 +31,7 @@ X Functionality testing checks what each control does.
 T c compatibility
 T i usability
 
-4 c term
+4 f term
 Q Which test type measures how fast the product loads on a slow connection?
 A **Performance** testing.
 P performance / speed test
@@ -41,7 +41,7 @@ X Usability testing watches a user complete a task.
 T c performance
 T i usability
 
-5 c term
+5 f term
 Q Which test type watches a real user complete a task without help?
 A **Usability** testing.
 P usability / user testing / user test / user acceptance / ux
@@ -78,7 +78,7 @@ T c contrast and zooming to 200%
 T p contrast
 T i spelling
 
-8 c misc
+8 f misc
 Q What does a media test check?
 A Video and audio **play**, at a **sensible level**, on every screen.
 P play / plays / playing / level / levels / volume / loud / quiet / sound / audio / video
@@ -109,12 +109,12 @@ T c otherwise there is nothing to compare the actual result with
 T c so you can't change it to match
 T i it is quicker
 
-11 c explain need=2
+11 s explain need=2
 Q A test fails. What should the test log record?
 A The **failure**, the **fix**, and the **retest**.
 P failure / failed / fail / actual result / what happened / problem
-P fix / fixed / action taken / action / change / changed / solution
-P retest / retested / test again / tested again / rerun
+P fix / fixed / action taken / action / change / changed / solution ; what you did / what was done / how you / how it was / correction / corrected / solve / solved / repair / amended / improvement
+P retest / retested / test again / tested again / rerun ; second test / tested it again / test it again / testing again / tested after / test after / result after / now works / now passes / works now / passes now / then tested / new result
 E Record the fix, then show it passes.
 X Deleting a failed test hides the evidence.
 T c the failure and the fix
@@ -132,7 +132,7 @@ T c it suggests only the working parts were tested
 T c every product has some bugs
 T i failures are bad
 
-13 c misc
+13 f misc
 Q In usability testing, what should the user be given?
 A A **task**, not a tour.
 P task / tasks / job / goal / scenario / something to do / mission / find out / to find / to complete
@@ -175,7 +175,7 @@ T c five
 T c about 5
 T i 50
 
-17 c explain
+17 s explain
 Q Why can you not usability test your own product?
 A You **know where everything is**, so you **cannot experience being lost** in it.
 P know where / knows where / where everything is / already know / familiar / made it / built it / designed it / biased / bias / can't experience / cannot experience / can't get lost / cannot get lost / won't get lost / will not get lost
@@ -216,7 +216,7 @@ T i the colours
 20 c explain
 Q How should a review check the product against the brief?
 A **Requirement by requirement**, with **evidence** of where each is met.
-P requirement by requirement / each requirement / every requirement / one by one / point by point / evidence / proof / examples / screenshots
+P requirement by requirement / each requirement / every requirement / one by one / point by point / evidence / proof / examples / screenshots ; each part of the brief / each point / every point / go through / list / tick / tick off / one at a time / each thing / each of the / compare it with / compare each / what the client asked / met or not / has it met / requirements
 E Evidence every claim.
 X A general comment is not a check.
 T c requirement by requirement with evidence
@@ -233,18 +233,18 @@ T c it makes the review honest and shows what to improve
 T c it is balanced
 T i it looks bad
 
-22 c explain need=2
+22 s explain need=2
 Q A strong improvement says two things besides what to change. What are they?
 A **How** it would be implemented and what **effect** it would have.
-P how it would / how to / how you would / how i would / implemented / implement / implementation / method / steps
-P effect / impact / benefit / result / difference / outcome / improves / better for
+P how it would / how to / how you would / how i would / implemented / implement / implementation / method / steps ; how you do it / how you will / how i will / how it can be / how it could be / how it should be / how it will be / way to do it / tools / software / what you would do
+P effect / impact / benefit / result / difference / outcome / improves / better for ; better / improve / improvement / help the / helps the / user would / users would / audience / make it easier / makes it easier / what it would do / what would happen
 E For example, a references panel collapsed by default so it does not compete with the text.
 X "I would add more content" says neither.
 T c how it would be implemented and what effect it would have
 T p how it would be implemented
 T i that it is good
 
-23 c def
+23 f def
 Q In a review, what does further development describe?
 A How the product could **grow beyond the brief**: new **features**, **content** or **platforms**.
 P beyond the brief / grow / extend / extended / new features / features / more content / new content / platforms / platform / future / next version
@@ -265,7 +265,7 @@ T c what I would plan differently and why
 T c what I would do next time
 T i nothing went wrong
 
-25 c scen
+25 s scen
 Q A student writes "The navigation worked well." How can it be made strong?
 A Add **evidence**: how many testers reached a screen, in how many taps, and what the **failures** show.
 P evidence / data / numbers / statistics / how many / testers / results / taps / figures / proof / specific / measured
@@ -285,10 +285,10 @@ T c test results such as how many testers completed the task
 T c numbers from user testing
 T i saying it again
 
-27 c scen need=2
+27 s scen need=2
 Q A student styled screens before the navigation was finished and had to restyle three. What should the reflection say?
 A What **went wrong**, styling too early wasted time, and what they would do **next time**: leave styling until the structure is signed off.
-P wasted time / waste of time / wastes time / too early / redo / redoing / extra work / mistake
+P wasted time / waste of time / wastes time / too early / redo / redoing / extra work / mistake ; should have / should not have / shouldn't have / wait / waited / finish the navigation / structure first / navigation first / plan / next time / earlier / order / before styling / longer than / took longer / done again / do it again
 P next time / would leave / leave styling / style last / styling last / at the end / after the structure / signed off / structure first / finish the navigation first / plan
 E Name the decision, its effect, and the change.
 X "It all went to plan" earns nothing.
@@ -296,7 +296,7 @@ T c styling too early wasted time, so next time I would style last
 T p it wasted time
 T i nothing
 
-28 c exam self exam=4
+28 s exam self exam=4
 Q Evaluate how well a museum kiosk met its brief, using test evidence.
 A The brief asked for opening times to be easy to find. **Four of five testers** found them in two taps; the fifth looked for a search box, so the menu label is a **weakness**. I would add a search button to the header so every visitor can reach the times in one tap.
 P Judges the product against a requirement of the brief

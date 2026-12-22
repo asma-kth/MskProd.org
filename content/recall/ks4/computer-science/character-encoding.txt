@@ -22,7 +22,7 @@ T i The computer would crash.
 3 c explain
 Q Why can a computer not store the letter A directly?
 A A computer can **only store binary**, so each character is given a **number** that is stored in binary.
-P binary / 1s and 0s / ones and zeros / numbers / number / code / codes / 0s and 1s
+P binary / 1s and 0s / ones and zeros / numbers / number / code / codes / 0s and 1s ; understand binary / only binary / 1 and 0 / 0 and 1 / a number for / numerical / digits / bits
 E A is given the number 65 in ASCII, and 65 is stored as 01000001.
 X The computer does not store a picture of the letter. It stores a code.
 T c Computers can only store binary, so A is given a number.
@@ -95,7 +95,7 @@ T i 89
 11 c explain
 Q Why is the code for B exactly one more than the code for A?
 A Characters are stored in a **logical order**, so consecutive letters have **consecutive codes**.
-P order / logical order / sequence / alphabetical / consecutive / in order / one after another / alphabet
+P order / logical order / sequence / alphabetical / consecutive / in order / one after another / alphabet ; next letter / comes after / follow on / follows on / go up by one / goes up by one / go up in ones / increase by 1 / increase by one
 E This lets programs sort text and work out codes by counting.
 X It is not random. The order was chosen deliberately.
 T c They are in alphabetical order.
@@ -186,7 +186,7 @@ X The extra size only appears for other characters, or in `UTF-16`.
 T c English letters are still one byte each in UTF-8.
 T i It is always bigger.
 
-21 c term
+21 f term
 Q Roughly how many characters can Unicode represent?
 A **Over a million**.
 P million / 1000000 / 1,000,000 / 1 million / 1.1 million
@@ -195,7 +195,7 @@ X Unicode is not limited to 256 characters.
 T c over a million
 T i 256
 
-22 c term
+22 f term
 Q The first 128 Unicode codes are identical to which other character set?
 A **ASCII**.
 P ascii
@@ -203,7 +203,7 @@ E So in `UTF-8`, A is stored as 01000001, exactly as in 8 bit ASCII.
 X They match ASCII, not extended ASCII's extra symbols.
 T c ASCII
 
-23 c scen
+23 s scen
 Q A school website must display pupils' names written in Polish, Urdu and Chinese. Which character set should it use, and why?
 A **Unicode**, because ASCII has only 128 characters and **cannot represent these alphabets**, while Unicode covers almost every writing system.
 P unicode
@@ -253,7 +253,7 @@ T p Unicode has over a million characters.
 28 s explain
 Q Why is old ASCII text still valid `UTF-8` text?
 A The first **128 Unicode codes are identical to ASCII**, and `UTF-8` stores them in the **same single byte**.
-P same / identical / first 128 / one byte / single byte / 128 / matches / match
+P same / identical / first 128 / one byte / single byte / 128 / matches / match ; includes ascii / contains ascii / ascii is part / ascii is included / ascii is a subset / subset / backwards compatible / compatible / haven't changed / have not changed / didn't change / did not change
 E No conversion is needed: an ASCII file can be read as `UTF-8` unchanged.
 X It is not because `UTF-8` is smaller. It is because the codes match.
 T c The first 128 codes are the same as ASCII.

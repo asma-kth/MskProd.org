@@ -36,7 +36,7 @@
 + 42-46 = ks4/computer-science/network-security#1-5
 + 47-49 = ks4/computer-science/network-security#7-9
 
-50 c def
+50 f def
 Q What is pretexting?
 A **Inventing a scenario** to persuade someone to hand over information.
 P invent / invents / inventing / invented / made up / make up / makes up / fake story / false story / scenario / pretend / pretends / pretending / lie / lies / lying
@@ -49,7 +49,7 @@ T i watching someone type their password
 
 + 51 = ks4/computer-science/network-security#11
 
-52 c explain
+52 f explain
 Q Against a brute force attack, why does a longer password help so much?
 A Each extra character **multiplies** the number of **combinations** to try.
 P combinations / possibilities / possible passwords / multiplies / multiplied / many more / far more / more to try / longer to crack / longer to guess / takes longer / exponentially

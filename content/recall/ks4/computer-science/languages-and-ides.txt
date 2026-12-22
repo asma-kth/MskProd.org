@@ -30,7 +30,7 @@ T c binary instructions the CPU runs directly
 T c 1s and 0s
 T i a language close to English
 
-4 c def
+4 f def
 Q What is assembly language?
 A A low level language that uses short **mnemonics** such as LDA and ADD, with about **one instruction per machine code instruction**.
 P mnemonic / mnemonics / short codes / short words / abbreviations / lda / sto / one to one / one instruction / each instruction
@@ -50,7 +50,7 @@ T c it is easier to read and write
 T c it is portable
 T i it gives full control of the hardware
 
-6 c explain
+6 s explain
 Q Give one advantage of a low level language over a high level language.
 A **Complete control** over the hardware, and code that can be **highly optimised** for speed and memory.
 P control / optimise / optimised / optimize / optimized / efficient / efficiency / faster / quicker / less memory / smaller / speed / direct / directly
@@ -81,7 +81,7 @@ T c because the processor only understands machine code
 T c the CPU can only run binary
 T i to make it shorter
 
-9 c scen
+9 s scen
 Q Give one situation where a low level language would be used.
 A **Device drivers**, **embedded systems** with very little memory, or **performance critical** parts of an operating system.
 P device driver / device drivers / driver / drivers / embedded / microcontroller / operating system / kernel / limited memory / little memory / small memory / tiny memory / performance / speed critical / controlling hardware / control hardware / washing machine / microwave / thermostat
@@ -156,7 +156,7 @@ T c because it is already in machine code
 T c no translation happens while it runs
 T i because compilers are newer
 
-16 c explain
+16 s explain
 Q Why can a company sell a compiled program without giving away its source code?
 A The **executable** runs on its own, so the **source code is not needed** to run it.
 P executable / exe / runs on its own / standalone / stand alone / not needed / doesn't need / does not need / no source code / without the source / without source / machine code / already translated / compiled file
@@ -169,14 +169,14 @@ T i compilers delete the source code
 17 c explain
 Q Why does an interpreted program need the interpreter whenever it is run?
 A It is **translated every time** it runs, line by line.
-P every time / each time / translated as it runs / translates as it runs / while it runs / while running / when it runs / no executable / line by line
+P every time / each time / translated as it runs / translates as it runs / while it runs / while running / when it runs / no executable / line by line ; not saved / isn't saved / no machine code / not translated in advance / not translated beforehand / not stored / isn't stored / one line at a time / translates each line / translates it line / as it goes / no exe / nothing is saved
 E No separate machine code file is produced.
 X The interpreter does not store a translated copy.
 T c because it is translated every time it runs
 T c there is no executable, so it is translated each time
 T i because the interpreter stores the program
 
-18 c explain
+18 s explain
 Q Give one advantage of an interpreter while a program is being developed.
 A It **stops at the first error** and reports it straight away, so errors are **easier to find and fix**.
 P first error / stops at / stops when / stops on / straight away / immediately / at once / instantly / easier to find / easier to fix / easier to debug / easy to debug / easier debugging / which line / line of the error / test as you go / test straight away
@@ -186,7 +186,7 @@ T c it stops at the first error so it is easier to debug
 T c errors are reported straight away
 T i it runs faster
 
-19 c explain
+19 s explain
 Q Give one disadvantage of a compiler while a program is being developed.
 A **All errors are reported together at the end**, which can be **overwhelming**, and the program must be **recompiled** after each change.
 P all errors / all the errors / list of errors / at the end / together / overwhelming / recompile / recompiled / compile again / every change / each change / wait / slow to test / takes time to compile
@@ -196,7 +196,7 @@ T c it reports all the errors at the end
 T c you have to recompile after every change
 T i it runs too fast
 
-20 c term
+20 f term
 Q Which translator produces an executable file?
 A A **compiler**.
 P compiler / compilers
@@ -221,7 +221,7 @@ T i interpreters are faster
 Q Which translator would you use to sell a finished game to the public, and why?
 A A **compiler**, because the executable **runs fast** and **hides the source code**.
 P compiler / compiled / compile
-P fast / faster / quick / quicker / speed / hide / hides / hidden / source code / protect / protects / copy / copied / steal / stolen / standalone / executable
+P fast / faster / quick / quicker / speed / hide / hides / hidden / source code / protect / protects / copy / copied / steal / stolen / standalone / executable ; can't see the code / cannot see the code / can't see your code / cannot see your code / can't read the code / cannot read the code / can't change the code / cannot change the code / exe / no translator / don't need a translator / do not need a translator / doesn't need a translator / does not need a translator / without an interpreter / run without
 E Players only need the executable, not the source or a translator.
 X An interpreter would mean giving away the source code.
 T c a compiler, because it runs faster and hides the source code
@@ -268,7 +268,7 @@ T i it deletes a line of code
 26 c explain
 Q What does stepping through a program do?
 A It runs the program **one line at a time** so the flow can be watched.
-P one line at a time / line by line / each line / a line at a time / single line / one at a time / one step at a time / 1 line at a time / slowly
+P one line at a time / line by line / each line / a line at a time / single line / one at a time / one step at a time / 1 line at a time / slowly ; step by step / each step / every line / every step / each instruction / one instruction / go through
 E It shows exactly which path the program takes.
 X Stepping does not run the whole program at full speed.
 T c it runs one line at a time
@@ -309,7 +309,7 @@ T i it writes the whole program
 30 c explain
 Q Why are line numbers useful in an IDE's editor?
 A **Error messages refer to them**, so the error can be **found quickly**.
-P error messages / errors / error / find / found / locate / which line
+P error messages / errors / error / find / found / locate / which line ; where the mistake / where the problem / where a mistake / where a problem / debug / debugging / know where / go to the line / mistakes / refer to
 E A message such as "line 12: syntax error" leads straight to the problem.
 X Line numbers do not change how the program runs.
 T c error messages give the line number so you can find the error

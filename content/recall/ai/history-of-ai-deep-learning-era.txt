@@ -1,6 +1,6 @@
 @ The 2012 breakthrough
 
-1 c misc
+1 f misc
 Q What was the name of the deep network that won the ImageNet challenge in 2012?
 A **AlexNet**.
 P alexnet / alex net
@@ -85,7 +85,7 @@ X It is the learning, and not the rules, that it did alone.
 T c it started with just the rules and played itself
 T i a list of openings
 
-9 c misc
+9 f misc
 Q What did AlphaFold 2 predict in 2020?
 A The **shapes of proteins**.
 P protein / proteins
@@ -95,7 +95,7 @@ X It did not invent the proteins.
 T c the 3D shapes of proteins
 T i the weather
 
-10 c misc
+10 f misc
 Q In word2vec, what happens to the word "king" if you take away "man" and add "woman"?
 A You land near the word **queen**.
 P queen
@@ -105,7 +105,7 @@ X The program was never told what a queen is.
 T c queen
 T i prince
 
-11 c misc
+11 f misc
 Q Which kind of network was introduced in 2017, and is behind today's large language models?
 A The **transformer**.
 P transformer / transformers
@@ -149,7 +149,7 @@ X This is not the same as training.
 T c no, it wasn't trained again, it learned from the prompt
 T i yes
 
-15 c misc
+15 f misc
 Q What made ChatGPT spread so quickly in November 2022, when language models already existed?
 A It was a **simple chat window** that **anyone could use**.
 P chat window / chat / simple / easy / anyone / everyone / everybody / anybody / free / accessible / public / user friendly / no code / interface / conversation
@@ -159,7 +159,7 @@ X It was not the first language model.
 T c it was easy for anyone to use through a chat
 T i it was the first language model
 
-16 c misc
+16 f misc
 Q In November 2023, governments met at Bletchley Park. What were they worried about?
 A The **risks of advanced AI**.
 P risk / risks / safety / safe / danger / dangers / dangerous / harm / harms / ai / artificial intelligence
@@ -240,7 +240,7 @@ X More data and more chips are examples of size.
 T c the invention of attention
 T i bigger computers
 
-23 c misc
+23 f misc
 Q Put these in order, earliest first: ChatGPT is released, AlexNet wins, the transformer paper.
 A **AlexNet** (2012), the **transformer** (2017), **ChatGPT** (2022).
 P seq: alexnet & transformer & chatgpt / seq: 2012 & 2017 & 2022

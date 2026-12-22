@@ -68,7 +68,7 @@ X A command line does not use more memory than a GUI.
 T c You have to remember all the commands.
 T i It uses lots of memory.
 
-8 c explain
+8 s explain
 Q Give two things the operating system does when it manages memory.
 A It **allocates memory** to each program and **keeps programs separate**, so one cannot overwrite another. It also **frees memory** when a program closes and manages virtual memory.
 P allocates / allocate / allocating / assigns / keeps separate / separate / frees / free / releases / virtual memory / decides which / which programs / overwrite / protect
@@ -78,11 +78,11 @@ X Memory management does not mean deleting files from the hard drive.
 T c It allocates memory to programs and frees it when they close.
 T p It allocates memory.
 
-9 c explain
+9 s explain
 Q Explain how multitasking works on a single core CPU.
 A The operating system gives each process a **small slice of CPU time** and **switches between them** very rapidly, so they appear to run at once.
-P slice / time slice / small amount of time / turns / share the cpu / bit of time / short time
-P switch / switches / switching / rapidly / quickly / fast
+P slice / time slice / small amount of time / turns / share the cpu / bit of time / short time ; a little time / a short amount / part of the time / divides the time / divided between / shares the cpu / shares time / shares the time / splits the time / each program gets / each process gets / each app gets
+P switch / switches / switching / rapidly / quickly / fast ; swap / swaps / swapping / really fast / very fast / so fast / moves between / jumps between / goes between / alternates / one to the next
 E The switching is so fast the user perceives the programs as simultaneous.
 X A single core does not truly run two programs at the same instant.
 T c It gives each program a slice of time and switches between them quickly.
@@ -101,13 +101,13 @@ T p It translates instructions.
 11 c explain
 Q Why does plugging in a new printer often install software?
 A The printer needs its own **device driver**, so the operating system can **communicate** with it.
-P driver / device driver / drivers / communicate / translate / talk to
+P driver / device driver / drivers / communicate / translate / talk to ; so the computer can use / know how to use / knows how to use / know how to control / knows how to control / work with the printer / understand the printer / control the printer / recognise
 E The driver turns print jobs into commands for that exact model.
 X The software is not a virus. It is the driver.
 T c It installs the driver.
 T i It installs a game.
 
-12 c trace
+12 s trace
 Q Put these steps of printing in order: the driver turns the job into printer commands; the application asks the operating system to print; the printer prints; the operating system adds the job to the print queue.
 A The application **asks the operating system** to print; the OS adds the job to the **print queue**; the **driver** turns it into printer commands; the **printer prints**.
 P seq: asks / ask / request / application & queue & driver & printer prints / prints / printer
@@ -144,7 +144,7 @@ X Access levels are not about speed.
 T c so people can only access what they need
 T i to make the computer faster
 
-16 c term
+16 f term
 Q Give three functions of an operating system.
 A For example: providing a **user interface**, **memory management and multitasking**, and **managing peripherals** with drivers. User management and file management are others.
 P user interface / interface / gui / memory management / memory / multitasking / peripheral / peripherals / drivers / devices / user management / accounts / file management / files / folders / security
@@ -179,7 +179,7 @@ T p backup
 19 c explain
 Q What is fragmentation on a hard disk?
 A Parts of the same file are **stored in separate places** on the disk.
-P separate / scattered / different places / spread / pieces / parts / not together / split / broken up / all over
+P separate / scattered / different places / spread / pieces / parts / not together / split / broken up / all over ; not next to each other / not in one place / not all in one place / gaps / different parts / different areas / different sectors / different locations / separated / broken into / split up / split into / all around
 E Files fragment because they are saved into whatever gaps are free.
 X Fragmentation does not damage the files themselves.
 T c parts of a file are scattered across the disk
@@ -188,18 +188,18 @@ T i the disk is broken
 20 c explain
 Q Explain how defragmentation speeds up a hard disk drive.
 A It **rearranges** the parts of each file so they are stored **together**, so the **read write head moves less**.
-P together / contiguous / next to each other / rearranges / reorganises / moves / groups / in one place / back together
-P head moves less / less movement / less head movement / head / faster / quicker / less moving
+P together / contiguous / next to each other / rearranges / reorganises / moves / groups / in one place / back together ; puts them back / joined / joins / side by side / in order / one place / same place / reorders / organises / one after another / closer / close to each other
+P head moves less / less movement / less head movement / head / faster / quicker / less moving ; doesn't have to move / does not have to move / not move as / moves less / less time / less distance / doesn't need to move / does not need to move / one go / without moving / read in one
 E It also gathers the free space into one area.
 X Defragmentation does not delete any files.
 T c It puts the parts of files back together so the head moves less.
 T p It puts files back together.
 
-21 c explain
+21 s explain
 Q A user runs a defragmenter on their SSD. Why is this a bad idea?
 A An SSD has **no moving parts**, so there is **no speed benefit**, and the extra **writes shorten its life**, because flash has a finite number of write cycles.
 P no moving parts / no head / no benefit / no speed / doesn't help / does not help / not faster / no point / no improvement / doesn't speed / does not speed
-P writes / write cycles / wear / wears out / shortens / life / lifespan / damage / damages
+P writes / write cycles / wear / wears out / shortens / life / lifespan / damage / damages ; use it up / uses it up / limited number of writes / number of writes / written to / write to / die sooner / fail sooner / breaks it / break it / shorter life / reduces its life / reduce its life / reduces the life / last as long / lasts less
 E Defragmenting only helps drives with moving read heads.
 X An SSD does not get slower when files are scattered.
 T c It has no moving parts so it doesn't help, and the writing wears it out.
@@ -237,7 +237,7 @@ T p a full backup every week
 25 c explain
 Q How does encryption software protect the data on a stolen laptop?
 A The data is **scrambled using a key**, so it is **unreadable** to the thief without the key.
-P scrambled / scrambles / unreadable / can't be read / cannot be read / without the key / key / useless / meaningless / can't understand
+P scrambled / scrambles / unreadable / can't be read / cannot be read / without the key / key / useless / meaningless / can't understand ; code / coded / only someone with / only the owner / password / decrypt / can't read / cannot read / can't access / cannot access / makes no sense / jumbled / mixed up / not understand / gibberish
 E Full disk encryption protects every file at once.
 X Encryption does not stop the laptop being stolen.
 T c The data is scrambled so the thief can't read it.
@@ -246,7 +246,7 @@ T i It stops the laptop being stolen.
 26 c explain
 Q Why is data compression counted as utility software?
 A It **reduces file sizes**, so **more can be stored** and files transfer faster: a maintenance job.
-P reduces / smaller / more can be stored / more space / store more / transfer faster / saves space / free up space / less space
+P reduces / smaller / more can be stored / more space / store more / transfer faster / saves space / free up space / less space ; less storage / file smaller / files smaller / smaller files / frees up / saves storage / save space / save storage / manages files / manage files / maintenance / looks after
 E Compression is covered in depth in the compression topic.
 X Compression software is not an application for a user's own creative task.
 T c It makes files smaller so more can be stored.
@@ -271,11 +271,11 @@ X The operating system is not a utility.
 T c Utilities do maintenance tasks, the operating system manages the hardware.
 T p Utilities do maintenance tasks.
 
-29 c scen
+29 s scen
 Q Opening files on an old hard disk drive takes longer and longer. Suggest a utility and explain how it helps.
 A **Defragmentation**: it puts the parts of each file **back together**, so the head moves less and files open faster.
 P defragment / defragmentation / defragmenter / defrag
-P together / contiguous / fragmented / scattered / head / faster / less movement / quicker
+P together / contiguous / fragmented / scattered / head / faster / less movement / quicker ; side by side / next to each other / in one place / same place / joined up / quicker to read / quicker to open / faster to read / faster to open / quickly / doesn't move as / does not move as
 E Fragmentation builds up over time as files are saved and deleted.
 X Defragmentation would not help an SSD.
 T c Defragment it so files are stored together and the head moves less.

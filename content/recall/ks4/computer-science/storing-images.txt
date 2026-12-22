@@ -36,11 +36,11 @@ X Resolution does not change the colour depth. It changes the number of pixels.
 T c because there are more pixels to store
 T i because it has more colours
 
-5 c explain
+5 s explain
 Q What does pixelated mean, and what causes it?
 A The image looks **blocky**, because there are **too few pixels** for the size it is shown at, so each pixel becomes a visible square.
 P blocky / squares / blurry / jagged / visible pixels / see the pixels / grainy / blocks / squares are visible
-P too few pixels / not enough pixels / low resolution / enlarged / stretched / bigger / zoomed / few pixels / blown up / made larger
+P too few pixels / not enough pixels / low resolution / enlarged / stretched / bigger / zoomed / few pixels / blown up / made larger ; not enough detail / too small / made bigger / zoom / zooming / zoomed in / scaled up / enlarge / enlarging / low number of pixels / increased in size / larger
 E Enlarging an image cannot add detail that was never captured.
 X Pixelation is not caused by the colour depth. It is caused by too few pixels.
 T c It looks blocky because there aren't enough pixels for the size.
@@ -218,8 +218,9 @@ T i 1200
 24 c adv
 Q Give one advantage and one disadvantage of increasing an image's resolution.
 A Advantage: **more detail**. Disadvantage: a **larger file size**.
-P more detail / detail / sharper / clearer / better quality / higher quality / less pixelated / smoother / more detailed
-P larger file / bigger file / file size / more storage / more space / takes longer / slower / larger size / bigger size
+P more detail / detail / sharper / clearer / better quality / higher quality / less pixelated / smoother / more detailed ; finer detail / looks better / better looking / better image / good quality / quality is better / quality goes up / improves the quality / improves quality / crisper / zoom in
+P larger file / bigger file / file size / more storage / more space / takes longer / slower / larger size / bigger size ; bigger files / larger files / bigger storage / more memory / uses more / takes up more / slow to load / slower to load / longer to load / longer to send
+W seq: advantage & larger file / bigger file / more storage & disadvantage & more detail / sharper / clearer ; seq: disadvantage & more detail / sharper / clearer & advantage & larger file / bigger file / more storage
 E Every quality improvement costs storage.
 X Resolution does not affect the number of colours available.
 T c It has more detail but the file is bigger.
@@ -235,7 +236,7 @@ X More pixels do not give more colours, and more colours do not give more detail
 T c Colour depth gives more colours and resolution gives more pixels.
 T p Colour depth gives more colours.
 
-26 c term
+26 f term
 Q What colour depth does an image need if it only uses black and white?
 A **1 bit** per pixel: 0 for one colour and 1 for the other.
 P 1 / 1 bit / one bit / single bit
@@ -244,7 +245,7 @@ X 2 bits would give 4 colours, more than needed.
 T c 1 bit
 T i 2
 
-27 c scen
+27 s scen
 Q A website owner wants the photos on their pages to load faster. Suggest two changes to the image files.
 A **Reduce the resolution** and **reduce the colour depth**, or use **lossy compression**.
 P reduce resolution / lower resolution / smaller resolution / decrease resolution / fewer pixels / reduce colour depth / lower colour depth / decrease colour depth / fewer colours / compress / compression / lossy / jpeg / smaller dimensions / reduce the size

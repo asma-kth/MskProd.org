@@ -32,7 +32,7 @@ X Arrows with no words do not explain much.
 T c to explain what it shows
 T i to make it colourful
 
-4 c scen
+4 s scen
 Q A formula is correct, but its answer is wrong. How can Trace Precedents help?
 A It shows **where its values come from**, so each one can be **checked**.
 P where its values / where the values / values come from / numbers come from / cells it uses / cells the formula uses / cells used / cells that feed / feed into / inputs / which cells / arrows / check each / wrong cell / wrong value
@@ -74,7 +74,7 @@ X It does not mean that the answer is zero.
 T c it tried to divide by zero
 T i the answer is zero
 
-8 c misc
+8 f misc
 Q What does `#N/A` usually mean after a lookup?
 A The value was **not found**.
 P not found / wasn't found / couldn't find / could not find / can't find / cannot find / didn't find / did not find / not available / not in the table / isn't in the table / no match / found nothing / doesn't exist / does not exist / missing
@@ -93,7 +93,7 @@ X An empty cell would count as 0 and give no error.
 T c text
 T i a large number
 
-10 c scen
+10 s scen
 Q A formula returns `#NUM!`. What does this tell you?
 A The calculation gives an **impossible number**, with no valid answer.
 P impossible / no valid / not valid / invalid / no answer / not possible / too big / too large / too small / can't be calculated / cannot be calculated / can't calculate / cannot calculate / no solution
@@ -186,7 +186,7 @@ T c it gives a decision, the figures and the risks
 T p it has figures from the model
 T i it lists the features
 
-19 c scen
+19 s scen
 Q £25 earns £75 less than the best price, but loses less if few people come. Why might it be the better recommendation?
 A It carries **less risk**.
 P less risk / lower risk / less risky / not as risky / safer / safe / loses less / lose less / smaller loss / worst case / if demand is weak / if demand is low / few people come / fewer people come / pessimistic
@@ -195,7 +195,7 @@ X It does not make the most profit in the expected case.
 T c it is less risky
 T i it makes more profit
 
-20 c scen
+20 s scen
 Q A client is busy and wants a decision. What should they be given?
 A A **one screen dashboard** with a **short written recommendation**.
 P dashboard / summary / short / recommendation / one page / brief
@@ -227,7 +227,7 @@ X The user guide would give them to everyone.
 T c in the technical documentation
 T i in the user guide
 
-23 c misc
+23 f misc
 Q How many actions should each numbered step in a user guide hold?
 A **One**.
 P all: 1 / one / single
@@ -289,7 +289,7 @@ X The whole workbook does not need to be described.
 T c what was changed
 T i the weather
 
-29 c scen
+29 s scen
 Q A test log shows 20 tests, all passed first time. Why might a reader doubt it?
 A Real testing nearly always **finds faults**; the tests may have been **chosen to pass**.
 P finds faults / find faults / finds errors / find errors / finds problems / some fail / some would fail / should fail / failed / failures / chosen to pass / easy tests / only easy / not realistic / unrealistic / not believable / unlikely / too good / made up / fake / no mistakes / no errors / no failures

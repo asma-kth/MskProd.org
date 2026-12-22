@@ -2,10 +2,10 @@
 
 @ Why computers use binary
 
-1 f explain
+1 c explain
 Q Why do computers store all data as binary?
 A Their electronic components have **two states**, such as on and off, which can represent **1 and 0** reliably.
-P two states / on and off / on or off / two possible states / two voltages / high and low voltage / charged or not
+P two states / on and off / on or off / two possible states / two voltages / high and low voltage / charged or not ; 2 states / two values / only two / either on or off / transistor / transistors / switch / switches / electricity / voltage
 E A transistor is either conducting or not, so two states are quick and reliable to tell apart even when voltages drift slightly.
 X Binary is not used because it is easier for people to read. It suits the hardware.
 
@@ -55,14 +55,14 @@ P terabyte / tb
 E Each unit is 1000 of the unit below it: kilobyte, megabyte, gigabyte, terabyte, petabyte.
 X A terabyte is bigger than a gigabyte, not smaller.
 
-8 c term
+8 f term
 Q Which unit is equal to 1000 terabytes?
 A One **petabyte** (PB) is 1000 terabytes.
 P petabyte / pb
 E Petabytes measure very large stores of data, such as a whole data centre or a streaming service's library.
 X A petabyte is the largest unit in J277, bigger than a terabyte.
 
-9 c term
+9 f term
 Q Put these units in order from smallest to largest: GB, KB, TB, MB.
 A **KB, MB, GB, TB**: kilobyte, megabyte, gigabyte, terabyte.
 P seq: kb / kilobyte & mb / megabyte & gb / gigabyte & tb / terabyte
@@ -176,7 +176,7 @@ P 10000 / 10,000
 E Colour depth x width x height.
 X 5000 is only the number of pixels. Each pixel needs 2 bits.
 
-24 c calc
+24 s calc
 Q An image is 800 by 600 pixels with a colour depth of 24 bits. What is its size in bytes?
 A 24 x 800 x 600 = 11,520,000 bits, and 11,520,000 ÷ 8 = **1,440,000 bytes**.
 P 1440000 / 1,440,000
@@ -199,7 +199,7 @@ P all: sample rate & duration & bit depth / all: sample rate & length & bit dept
 E Every second holds as many samples as the sample rate, and each sample takes as many bits as the bit depth.
 X Colour depth is for images. For sound the matching idea is bit depth.
 
-27 c calc
+27 s calc
 Q A sound clip lasts 10 seconds, sampled at 1000 Hz with a bit depth of 8 bits. What is its size in bytes?
 A 1000 x 10 x 8 = 80,000 bits, and 80,000 ÷ 8 = **10,000 bytes**.
 P 10000 / 10,000

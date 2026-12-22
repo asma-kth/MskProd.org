@@ -28,7 +28,7 @@ X It is not to choose the best student.
 T c to make sure marking is fair
 T i to pick the best student
 
-4 c def
+4 f def
 Q What does the brief for the assignment contain?
 A A **scenario** with a **client**, a **problem** and **tasks**.
 P scenario / client / problem / task / tasks / what to do / situation
@@ -38,7 +38,7 @@ X It does not contain the answers.
 T c a client and a problem to solve
 T i the answers
 
-5 c misc
+5 f misc
 Q About how many of the unit's 75 hours are for completing the set assignment?
 A About **15**.
 P 15
@@ -49,7 +49,7 @@ T i 75
 
 @ Each stage
 
-6 c scen
+6 s scen
 Q A student starts by copying the brief out word for word. What should they do instead?
 A Explain it in their **own words**, and draw out the needs it only **implies**.
 P own words / summarise / summary / explain / implies / implied / needs / identify / who the client / notes
@@ -101,7 +101,7 @@ X Adding a technique with no purpose earns little.
 T c to show a range of skills
 T i to make the file bigger
 
-11 c scen
+11 s scen
 Q Every test in a student's log passed first time, and no fixes are recorded. What is the marker likely to think?
 A That the testing was **not honest**, or **not thorough**.
 P not honest / isn't honest / dishonest / not thorough / isn't thorough / not real / isn't real / not realistic / unrealistic / not believable / don't believe / doubt / suspicious / made up / fake / easy tests / too easy / not enough testing / not tested properly / wasn't tested properly / cheated / unlikely / didn't test it properly / did not test it properly
@@ -142,7 +142,7 @@ X A model answer to the assignment is not allowed.
 T c explain what the criteria mean
 T i correct your work
 
-15 c scen
+15 s scen
 Q A friend asks to see your finished model "just for ideas". What should you do?
 A **Refuse**: sharing your work can be **malpractice** for both of you.
 P refuse / say no / don't share / do not share / not share / not let / don't let / don't show / not show / malpractice / against the rules / cheating / not allowed / isn't allowed
@@ -198,7 +198,7 @@ T c to give credit to the author
 T c so people can check where it came from
 T i to make it longer
 
-20 c misc
+20 f misc
 Q Which of these need a reference: a data set, a photo, an idea from a book?
 A **All of them**.
 P all of them / all three / all of these / every one / each of them / everything / all need
@@ -244,7 +244,7 @@ T i in the title
 
 @ Before you hand in
 
-24 c scen
+24 s scen
 Q A formula contains the number 4000 for fixed costs. What should be changed before handing in?
 A Put 4000 in a **labelled input cell** and **refer to it**.
 P cell / input / named / named range / reference / refer / separate
@@ -264,7 +264,7 @@ X You already know what each step means.
 T c someone who hasn't seen the model before
 T i me
 
-26 c explain
+26 s explain
 Q A student has one file, saved over each day. Why is this risky?
 A If it is **lost** or **damaged**, there is **no earlier version** to go back to.
 P lost / lose / loses / damaged / corrupt / corrupted / corrupts / deleted / no earlier / no older / no previous / no old / no backup / can't go back / cannot go back / go back / not go back / no evidence / can't show / cannot show / mistake / mistakes

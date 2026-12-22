@@ -1,6 +1,6 @@
 @ Compression
 
-1 c def
+1 f def
 Q What does lossy compression do?
 A It **permanently discards** data judged least **perceptible**.
 P permanently / discards / discard / removes / remove / loses / lost / throws away / deleted / least noticeable / perceptible / can't be restored / cannot be restored / no way back
@@ -11,7 +11,7 @@ T c permanently discards data that is least noticeable
 T c removes data so it cannot be restored
 T i encodes data more efficiently
 
-2 c def
+2 f def
 Q What does lossless compression do?
 A It encodes data **more efficiently**, so the original is **restored exactly**.
 P restored exactly / exact / exactly / original / identical / no data lost / nothing lost / no loss / more efficiently / efficient / encodes / encoding / reversible
@@ -84,7 +84,7 @@ T c data with long runs, such as simple graphics
 T c images with big blocks of one colour
 T i natural language text
 
-9 c def
+9 f def
 Q How does dictionary encoding compress data?
 A **Repeated sequences** are replaced with **references to an index**, stored with the data.
 P repeated / sequences / words / references / reference / index / indexes / numbers / codes / table
@@ -113,7 +113,7 @@ X Dictionary encoding is lossless.
 T c the dictionary itself takes space
 T i it is lossy
 
-12 c misc
+12 f misc
 Q Which file formats use dictionary encoding?
 A **ZIP** and **PNG**.
 P zip / png / gif / lzw
@@ -124,7 +124,7 @@ T c ZIP
 T c PNG
 T i JPEG
 
-13 c scen need=2
+13 s scen need=2
 Q Which compression method suits natural language text, and why?
 A **Dictionary encoding**: text is full of **repeated words** that are **not adjacent**.
 P dictionary
@@ -137,7 +137,7 @@ T i run length encoding
 
 @ Encryption
 
-14 c def
+14 f def
 Q What is symmetric encryption?
 A The **same key** encrypts and decrypts.
 P same key / one key / single key / shared key
@@ -177,7 +177,7 @@ X Not 90: each key is shared by two people.
 T c 45
 T i 90
 
-18 c def
+18 f def
 Q In asymmetric encryption, which key may be shared freely?
 A The **public key**.
 P public / public key
@@ -226,7 +226,7 @@ X Sending the key securely is the symmetric problem.
 T c it is much slower
 T i the key must be sent securely
 
-23 c explain need=2
+23 s explain need=2
 Q In HTTPS, what is asymmetric encryption used for, and why is the data then sent symmetrically?
 A Asymmetric encryption **exchanges a symmetric session key** securely; symmetric encryption is **far faster** for the data.
 P session key / exchange / exchanges / key exchange / send the key / sending the key / share the key
@@ -258,7 +258,7 @@ X The recipient's own private key is not used.
 T c decrypts it with the sender's public key, hashes the message and compares
 T i decrypts it with their own private key
 
-26 c explain need=2
+26 s explain need=2
 Q If the two hashes match, what is proved?
 A The message is **unaltered**, and it came from the **holder of that private key**.
 P unaltered / not altered / unchanged / not changed / not tampered / integrity / same message / hasn't changed / has not changed
@@ -291,7 +291,7 @@ T i viruses
 
 @ Hashing
 
-29 c def
+29 f def
 Q What does a hash function do?
 A It produces a **fixed size output** from an input of **any size**, and is designed to be **one way**.
 P fixed size / fixed length / fixed / one way / irreversible / can't be reversed / cannot be reversed / any size / any length / digest
@@ -306,7 +306,7 @@ Q Give two properties of a good hash function.
 A **Deterministic**, **fast**, **one way**, the **avalanche effect**, and **collision resistant**.
 P deterministic / same input same output / same output / always the same
 P fast / quick
-P one way / irreversible / can't reverse / cannot reverse / infeasible
+P one way / irreversible / can't reverse / cannot reverse / infeasible ; work backwards / work back / go backwards / reversed / turned back / get the original ; can't work backwards / cannot work backwards / can't go backwards / cannot go backwards / can't be reversed / cannot be reversed / can't get the original / cannot get the original / can't be turned back / cannot be turned back
 P avalanche / tiny change / small change
 P collision / collisions / unique
 E A good hash has all of them.

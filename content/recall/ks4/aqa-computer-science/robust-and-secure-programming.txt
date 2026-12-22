@@ -10,7 +10,7 @@
 
 + 10-11 = ks4/computer-science/producing-robust-programs#15-16
 
-12 c misc need=2
+12 f misc need=2
 Q Give two ways to make a username and password system stronger.
 A Any two: a **minimum length** with a **mixture of character types**, **locking the account** after a number of failed attempts, asking for **specific characters** of a memorable word, and **two factor authentication**.
 P minimum length / length / long / longer / mixture / mix / character types / symbols / numbers / capitals / special characters
@@ -23,7 +23,7 @@ T c a minimum length and locking the account after three failed attempts
 T p two factor authentication
 T i let users pick any password
 
-13 c explain need=2
+13 s explain need=2
 Q Two factor authentication combines which two kinds of thing?
 A Something you **know**, such as a password, and something you **have**, such as a phone.
 P know / knowledge / password / pin / passcode
@@ -35,7 +35,7 @@ T c something you know and something you have
 T p a password
 T i two passwords
 
-14 c explain
+14 f explain
 Q Why should a program check permission before doing anything sensitive?
 A Otherwise an **unauthorised** user could carry out the action before anything stops them.
 P unauthorised / unauthorized / not allowed / anyone / wrong person / someone else / before / too late / already done / damage / prevent / stop
@@ -49,7 +49,7 @@ T i to make the program faster
 
 + 15-16 = ks4/computer-science/producing-robust-programs#1-2
 
-17 c explain
+17 f explain
 Q What does it mean for a program to fail helpfully?
 A It shows a **message** saying **what was wrong** and **what to do**, instead of crashing.
 P message / error message / tell / tells / telling / explain / explains / what was wrong / what went wrong / what to do / recover / instead of crashing / not crash / doesn't crash / does not crash
@@ -61,7 +61,7 @@ T i it hides the error
 
 + 18-22 = ks4/computer-science/producing-robust-programs#18-22
 
-23 c explain
+23 s explain
 Q Why does `count ← count + 1` not need a comment saying that it adds one?
 A It is **obvious** from the code: comments should explain **why**, not what.
 P obvious / clear / already clear / self explanatory / easy to see / code shows / code says / why not what / all: why
@@ -75,7 +75,7 @@ T i comments are not allowed in pseudo code
 
 + 24-26 = ks4/computer-science/producing-robust-programs#25-27
 
-27 c explain
+27 f explain
 Q What does a translator usually give when it reports a syntax error?
 A The **line number** where the error was found.
 P line number / which line / the line / line
@@ -85,7 +85,7 @@ T c the line number
 T c which line the error is on
 T i the correct code
 
-28 c misc
+28 f misc
 Q Give one example of a runtime error.
 A **Dividing by zero**, **reading past the end of an array**, or **opening a file that does not exist**.
 P divide by zero / dividing by zero / division by zero / divide by 0 / dividing by 0 / divided by zero / divided by 0 / past the end / out of range / out of bounds / missing file / file not found / doesn't exist / does not exist / deleted file / index error
@@ -95,7 +95,7 @@ T c dividing by zero
 T c opening a file that doesn't exist
 T i a missing bracket
 
-29 c explain
+29 f explain
 Q Why are logic errors more expensive to find than syntax errors?
 A **Nothing reports them**: the program runs normally and quietly gives the wrong answer.
 P nothing reports / not reported / no error message / no message / not detected / no warning / runs normally / still runs / wrong answer / quietly / unnoticed / not noticed / translator doesn't / no one tells / not flagged
@@ -111,11 +111,12 @@ T i they stop the program running
 
 + 32 = ks4/computer-science/producing-robust-programs#23
 
-33 c explain need=2
+33 s explain need=2
 Q Why are both iterative testing and final testing needed?
 A **Iterative testing** finds faults **cheaply** as each part is written; **final testing** proves the **whole program** meets the original requirements.
-P cheap / cheaply / early / as you go / during / small / each part / each module / while writing
-P whole / requirements / complete / finished / does the job / everything / all of it / at the end
+P cheap / cheaply / early / as you go / during / small / each part / each module / while writing ; as it is made / as it is written / while you write / while you are writing / while it is being / while developing / during development / as it is being / part by part / bit by bit / each section / each stage / each subroutine
+P whole / requirements / complete / finished / does the job / everything / all of it / at the end ; works together / all together / all parts / all the parts / finished program / final program / full program / entire program / completed / as a whole / what the client / what the user
+W seq: iterative & whole / requirements / finished & final & each part / each module / while writing / as you go ; seq: final & each part / each module / while writing / as you go & iterative & whole / requirements / finished
 E Each one catches problems the other would miss.
 X Final testing alone finds faults late, when they cost more to fix.
 T c iterative testing finds faults early and final testing checks the whole program meets the requirements
@@ -124,7 +125,7 @@ T i one of them is enough
 
 + 34-37 = ks4/computer-science/producing-robust-programs#30-33
 
-38 c misc
+38 f misc
 Q An age must be between 0 and 120. What type of test data is 3.5?
 A **Erroneous** data: the program should reject it, because an age must be a whole number.
 P erroneous / wrong type / not a whole number / isn't a whole number / decimal / should be rejected / reject / rejected
@@ -145,10 +146,10 @@ T c minus 1 and 121
 T p 121
 T i 0 and 120
 
-40 c explain
+40 s explain
 Q A program that should accept ages from 0 to 120 is tested only with 35, and passes. Why might it still be faulty?
 A The **boundaries** were never tested, and almost every off by one error shows up only at a boundary.
-P boundary / boundaries / edge / edges / limits / limit / off by one / extreme / extremes
+P boundary / boundaries / edge / edges / limits / limit / off by one / extreme / extremes ; 0 and 120 / 0 or 120 / normal data / only normal / invalid data / not tested with / hasn't been tested with / has not been tested with / other values / erroneous
 E It might reject every newborn and accept 121 without anyone noticing.
 X Passing one normal test does not prove the validation is right.
 T c the boundary values were not tested

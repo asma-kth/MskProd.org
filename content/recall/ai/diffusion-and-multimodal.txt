@@ -1,6 +1,6 @@
 @ From noise to picture
 
-1 c misc
+1 f misc
 Q In a diffusion model, what does the forward process do, and what does the reverse process do?
 A The **forward** process **adds noise**, and the **reverse** process **removes** it.
 P pair: forward ~ add / adds / adding / destroys / noisier ; pair: reverse ~ remove / removes / removing / takes away / clean / cleans / repairs / undo / undoes
@@ -20,7 +20,7 @@ X The forward process only follows a fixed recipe.
 T c the reverse one because adding noise is easy
 T i both
 
-3 c misc
+3 f misc
 Q What does the network predict at each step?
 A The **noise** in the image.
 P noise
@@ -30,7 +30,7 @@ X It does not try to draw the whole picture in one go.
 T c the noise that was added
 T i the label
 
-4 c misc
+4 f misc
 Q Put the steps of training in order: compare the prediction with the real noise, add noise to a photo, let the network predict the noise.
 A **Add noise**, **predict** it, **compare**.
 P seq: add & predict & compare / seq: 2 & 3 & 1 / seq: second & third & first
@@ -60,7 +60,7 @@ X Fine detail would be useless before the layout is known.
 T c first the layout, then the fine details
 T i first the fine details, then the layout
 
-7 c output
+7 f output
 Q What does this program display?
 ```python
 image, noise = 10, -4
@@ -121,7 +121,7 @@ T i 5
 
 @ Making it faster
 
-12 c calc
+12 f calc
 Q How many numbers are there in a colour image of 512 by 512 pixels?
 A **786 432**.
 P 786432 / 786 432
@@ -146,7 +146,7 @@ Q Diffusion models took over from GANs. Give one thing that diffusion does bette
 A Diffusion is **steadier to train** and gives **more variety**; a GAN is **faster**, because it needs only **one step**.
 P easier to train / steadier / stable / more stable / reliable / variety / varied / quality / better images / more detail / mode collapse / follow the prompt / follows the prompt / realistic
 P faster / quicker / fast / quick / speed / one step / single step / less time / one go
-W GANs are slower / GANs need more steps
+W GANs are slower / GANs need more steps ; seq: diffusion & faster / one step / quicker & gan / gans & steadier / variety / stable ; seq: gan / gans & steadier / variety / stable & diffusion & faster / one step / quicker
 E Many steps are the price of the better pictures.
 X Neither of them needs labels to learn what images look like.
 T c diffusion is more stable but GANs are faster
@@ -155,7 +155,7 @@ T i neither of them needs noise
 
 @ Pictures and words together
 
-15 c def
+15 f def
 Q What was CLIP trained to do with millions of pictures and captions?
 A To give a picture and **its own caption** vectors that are **close together**, and to push the others apart.
 P match / matches / matching / close / closer / close together / similar / same space / together / pair / pairs / which caption / belong / go with / goes with
@@ -191,7 +191,7 @@ X The scores are in the order in which the captions were written.
 T c [2, 0, 1] a dog
 T i [2, 1, 0] a dog
 
-18 c def
+18 f def
 Q What does "multimodal" mean?
 A It works with **more than one kind of data**, such as text and images.
 P more than one kind / more than one type / different kinds / different types / several kinds / several types / many kinds / many types / multiple types / multiple kinds / two kinds / two types / text and images / images and text / text and sound / audio / pictures and

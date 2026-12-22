@@ -10,7 +10,7 @@ X The bias is like how easily the cell fires.
 T c a weight
 T i the bias
 
-2 c misc
+2 f misc
 Q Put these steps of an artificial neuron in order: activation function, add the bias, multiply each input by its weight.
 A **Multiply** by the weights, **add the bias**, **activation function**.
 P seq: multiply & bias & activation / seq: weight & bias & activation / seq: weights & bias & activation / seq: third & second & first / seq: 3 & 2 & 1
@@ -32,7 +32,7 @@ T i they are exactly the same
 
 @ Working it out
 
-4 c calc
+4 f calc
 Q The inputs are 3 and 2, the weights are 0.5 and 1, and the bias is `-1`. What is the weighted sum?
 A **2.5**.
 P 2.5
@@ -42,7 +42,7 @@ X 3.5 is the total before the bias has been added.
 T c 2.5
 T i 3.5
 
-5 c output
+5 f output
 Q What does this program display?
 ```python
 def neuron(inputs, weights, bias):
@@ -90,7 +90,7 @@ T i 7
 
 @ Drawing a line
 
-9 c misc
+9 f misc
 Q A neuron has two inputs. What shape is the border between its "yes" and its "no"?
 A A **straight line**.
 P straight / line
@@ -179,7 +179,7 @@ X The rule does not reward a right answer.
 T c they stay the same
 T i they increase
 
-17 c calc
+17 f calc
 Q The target is 0, but the output was 1. What is the error in the perceptron rule?
 A `-1`
 P -1 / minus 1 / negative 1
@@ -209,7 +209,7 @@ X The other weights and the bias do change.
 T c because the change is multiplied by the input which is 0
 T i the weight is broken
 
-20 c output
+20 f output
 Q What does this program display?
 ```python
 w1 = w2 = b = 0
@@ -261,7 +261,7 @@ X Three neurons side by side, with nothing to combine them, would not be enough.
 T c two of them draw lines and the third combines them
 T i they take turns
 
-24 c misc
+24 f misc
 Q What was missing until 1986, so that networks with hidden layers could not be used well?
 A A good way to **train the hidden neurons**: **backpropagation**.
 P train / training / backpropagation / back propagation / learn the weights / adjust the weights / find the weights / set the weights / learning

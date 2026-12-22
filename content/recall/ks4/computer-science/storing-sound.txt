@@ -19,10 +19,10 @@ X Sound only becomes digital once it has been sampled.
 T c analogue
 T i digital
 
-3 c explain
+3 s explain
 Q Why must sound be sampled before a computer can store it?
 A Real sound is **analogue**, with **infinitely many** values, but a computer can only store a **finite list of binary numbers**.
-P analogue / continuous / infinite / infinitely / binary / digital / discrete / numbers / only store binary
+P analogue / continuous / infinite / infinitely / binary / digital / discrete / numbers / only store binary ; only 1s and 0s / 1s and 0s / 0s and 1s / smooth / wave / convert / converted / can't store a wave / cannot store a wave
 E Sampling turns a continuous wave into numbers a computer can store.
 X A computer cannot store a wave directly, however good its microphone.
 T c Sound is analogue and computers can only store binary.
@@ -110,7 +110,7 @@ T i Each sample has more bits.
 12 c explain
 Q Explain how increasing the bit depth improves sound quality.
 A Each sample can be recorded **more precisely**, because there are **more levels** to round to.
-P more levels / more amplitude levels / more precise / precisely / more accurate / accurately / less rounding / more values / finer / more possible values
+P more levels / more amplitude levels / more precise / precisely / more accurate / accurately / less rounding / more values / finer / more possible values ; more accuracy / more precision / closer to the original / closer to the real / closer to the true / more detail / more detailed / wider range / bigger range / greater range / amplitude more
 E Quieter details survive instead of being rounded away.
 X A higher bit depth does not take samples more often. That is sample rate.
 T c There are more levels so each sample is more accurate.
@@ -182,7 +182,7 @@ X Stereo does not use a higher sample rate. It uses two channels.
 T c because it has two channels
 T i because it is louder
 
-20 c term
+20 f term
 Q What sample rate gives CD quality sound?
 A **44,100 Hz** (44.1 kHz).
 P 44100 / 44,100 / 44.1
@@ -191,10 +191,10 @@ X Telephone quality is about 8000 Hz, far lower.
 T c 44,100 Hz
 T i 8000
 
-21 c scen
+21 s scen
 Q A podcast contains only speech. Why might it use a lower sample rate than a music recording?
 A A lower sample rate still sounds clear for speech, and it makes the **file smaller**, so it downloads faster.
-P smaller file / smaller / less storage / less space / file size / download faster / downloads faster / less data / quicker to download / smaller size
+P smaller file / smaller / less storage / less space / file size / download faster / downloads faster / less data / quicker to download / smaller size ; high frequencies / fewer frequencies / lower frequencies / narrow range / narrower range / smaller range / range of frequencies / simpler sound / less detail / quality is less important / quality matters less / quality doesn't matter / quality does not matter / don't need as much quality / do not need as much quality / doesn't need high quality / does not need high quality / still be understood / still understand ; not have as many high / not as many high / doesn't have as many high / doesn't have high / does not have high / no high frequencies / doesn't go as high / does not go as high
 E Speech does not need the high frequencies that music contains.
 X A lower sample rate does not make speech clearer. It saves space.
 T c It makes the file smaller and speech still sounds fine.
@@ -231,7 +231,8 @@ T i It sounds worse.
 Q Give one advantage and one disadvantage of increasing the bit depth of a recording.
 A Advantage: **more precise** amplitudes, so better quality. Disadvantage: a **larger file**.
 P precise / accurate / quality / better sound / more levels / clearer / better / precision
-P larger / bigger / file size / more storage / more space / takes longer
+P larger / bigger / file size / more storage / more space / takes longer ; more memory / more data / slower to download / longer to download / uses more / takes up more
+W seq: advantage & larger / bigger / more storage & disadvantage & quality / precise / accurate ; seq: disadvantage & quality / precise / accurate & advantage & larger / bigger / more storage
 E Every quality setting trades against size.
 X Bit depth does not change how often samples are taken.
 T c better quality but a bigger file
@@ -264,7 +265,7 @@ X It is not quieter. It is less detailed.
 T c Fewer samples are taken, so high frequencies are missed.
 T i It is quieter.
 
-29 c term
+29 f term
 Q Which three values are multiplied together to give the size of a mono sound file in bits?
 A **Sample rate**, **duration** in seconds and **bit depth**.
 P sample rate / samples per second

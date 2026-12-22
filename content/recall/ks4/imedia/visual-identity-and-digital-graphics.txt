@@ -21,7 +21,7 @@ X Selling more is a result, not one of the three purposes.
 T c recognition, values and loyalty
 T p recognition and loyalty
 
-3 c scen
+3 s scen
 Q People know a business from its van across the road before they read the name. Which purpose of visual identity is this?
 A Brand **recognition**.
 P recognition / recognise / recognize / recognisable / recognizable
@@ -44,7 +44,7 @@ T i brand recognition
 5 c explain
 Q How does a consistent visual identity build brand loyalty?
 A Consistency builds **familiarity**, and familiarity builds **trust**.
-P familiarity / familiar / trust / trusted / trusts / used to it / know it
+P familiarity / familiar / trust / trusted / trusts / used to it / know it ; recognise / recognised / recognisable / recognition / recognize / remember / remembers / reliable / rely / professional / comfortable / memorable / know what to expect / knows what to expect
 E Customers come back to what they recognise and trust.
 X Changing the look often does not build loyalty.
 T c consistency builds familiarity, and familiarity builds trust
@@ -77,7 +77,7 @@ T c single colour
 T c icon only
 T i rainbow colours
 
-8 c def
+8 f def
 Q What is a slogan or strapline?
 A A **short line** that expresses the brand's **promise** or **personality**.
 P short line / short phrase / phrase / line / catchphrase / promise / personality / sentence / tagline / words
@@ -99,7 +99,7 @@ T i dark green
 
 @ Logo types
 
-10 c term
+10 f term
 Q What is a logo made from the organisation's name, styled distinctively, called?
 A A **wordmark**.
 P wordmark / word mark / logotype
@@ -109,7 +109,7 @@ X A lettermark uses initials only.
 T c a wordmark
 T i a lettermark
 
-11 c term
+11 f term
 Q Which logo type uses initials, such as BBC?
 A A **lettermark**.
 P lettermark / letter mark / monogram
@@ -119,7 +119,7 @@ X A wordmark uses the whole name.
 T c a lettermark
 T i a wordmark
 
-12 c term
+12 f term
 Q Which logo type is a shape with no literal meaning?
 A An **abstract mark**.
 P abstract
@@ -129,7 +129,7 @@ X A pictorial mark shows a recognisable object.
 T c an abstract mark
 T i a pictorial mark
 
-13 c term
+13 f term
 Q Which logo type shows a recognisable object, such as a shell?
 A A **pictorial mark**.
 P pictorial / pictorial mark / picture mark
@@ -139,7 +139,7 @@ X An abstract mark has no literal meaning.
 T c a pictorial mark
 T i an abstract mark
 
-14 c explain
+14 s explain
 Q Why is a combination mark the safest logo type for a new brand?
 A The **name** sits beside the symbol, so people **learn** the symbol, which can **later stand alone**.
 P name / with the name / shows the name / learn / learns / learned / associate / connect / link / later stand alone / stand alone / on its own / recognise / recognize
@@ -202,14 +202,14 @@ T i its opening hours
 19 c explain
 Q Why research the conventions of a sector?
 A To know what the audience **already expects** from that kind of organisation.
-P expects / expect / expectations / expected / already used to / used to / familiar / norms / what similar
+P expects / expect / expectations / expected / already used to / used to / familiar / norms / what similar ; common / usual / normally / usually / typical / typically / look for / looks like / look like / what works / fit in / fits in / other companies / other businesses / competitors / recognise / recognised / similar businesses / similar companies / know what
 E Breaking a convention should be deliberate.
 X Conventions are not rules you must copy.
 T c to know what the audience already expects
 T c to see what people are used to
 T i to copy them exactly
 
-20 c explain
+20 s explain
 Q A blue palette with a geometric sans suits a lab. Why might it feel wrong for a children's nursery?
 A It looks **clinical**, which feels **unwelcoming** for young children and parents.
 P clinical / unwelcoming / not welcoming / unfriendly / not friendly / serious / scary / sterile / formal / medical / cold
@@ -243,7 +243,7 @@ T c 3
 T c three
 T i 1
 
-23 c explain
+23 s explain
 Q Why is developing only one idea the most expensive mistake in this unit?
 A Exploring **alternatives** is **assessed**, and the **first idea** is rarely the best.
 P alternatives / alternative / assessed / marks / limits / first idea / rarely the best / not the best / worse work / explore / exploring / compare / options
@@ -266,7 +266,7 @@ T i add more detail
 25 c explain
 Q Why keep every version of the logo in your portfolio?
 A It shows the **development**, and **why** each version **changed**.
-P development / developed / shows how / progress / why it changed / changes / changed / decisions / process
+P development / developed / shows how / progress / why it changed / changes / changed / decisions / process ; how it changed / how it has changed / how you got / how it got / improved / improvements / improvement / evolved / evolution / journey / evidence / thinking / design process / stages / how your ideas / prove / developed it
 E Development is part of what is assessed.
 X Only the final logo does not show your process.
 T c it shows the development and why it changed
@@ -288,7 +288,7 @@ T c the typefaces and the rules
 T p the colour palette
 T i the software
 
-27 c term
+27 f term
 Q What is the empty margin kept around a logo in any layout called?
 A **Clear space**.
 P clear space / clearspace / exclusion zone / safe area / breathing space
@@ -308,7 +308,7 @@ T c so anyone can apply it consistently
 T c to keep it consistent
 T i to look nice
 
-29 c explain
+29 s explain
 Q Why is "I chose green because I like it" a weak justification?
 A It is **taste**: it is not traced to the **brief**, the **audience** or the research.
 P taste / personal / opinion / preference / not linked / no link / not traced / brief / audience / research / client
@@ -318,7 +318,7 @@ T c it is taste, not linked to the brief or audience
 T c it is just a personal opinion
 T i green is a bad colour
 
-30 c exam self exam=3
+30 s exam self exam=3
 Q Justify a deep green and warm orange palette for a community bike workshop that wants to feel sustainable and friendly.
 A **Green** carries the **environmental** message the client wants. **Orange** adds the **energy and friendliness** of a volunteer run project. Together they avoid the **black and grey** of most cycle shops, which would read as **expensive and specialist**.
 P Links the green to the sustainable brand value

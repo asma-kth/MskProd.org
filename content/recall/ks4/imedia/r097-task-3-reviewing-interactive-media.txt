@@ -1,6 +1,6 @@
 @ What Task 3 asks you to do
 
-1 c misc
+1 f misc
 Q Task 3 of R097 covers which stage of the product?
 A **Testing and reviewing** it: Topic Area 3.
 P testing / test / reviewing / review / evaluating / evaluate / topic area 3 / ta3
@@ -13,7 +13,7 @@ T i creating
 
 @ Testing, step by step
 
-2 c misc
+2 f misc
 Q What must be written before each test in your test plan is run?
 A The **expected result**.
 P expected / expected result / expected outcome / prediction / what should happen
@@ -66,11 +66,11 @@ T c contrast and captions
 T p contrast
 T i spelling
 
-6 c explain need=2
+6 s explain need=2
 Q In a usability test, who should the users be, and what should they be given?
 A Users **from the audience**, given a **task**.
-P audience / target audience / target users / real users / representative
-P task / tasks / job / goal / scenario / something to do
+P audience / target audience / target users / real users / representative ; people like the / people who would / people who will / typical users / intended users / same age / not friends / haven't seen it / have not seen it / never seen it / actual users / real people
+P task / tasks / job / goal / scenario / something to do ; things to do / something to find / something to complete / challenge / find something / instructions / list of
 E Then watch without helping.
 X Friends given a tour find nothing.
 T c users from the audience given a task
@@ -118,7 +118,7 @@ T c a log with no failures is not believable
 T c the fixes are evidence
 T i failures lose marks
 
-11 c explain
+11 s explain
 Q Why test on other screen sizes as well as the target device?
 A The product may be **used elsewhere**, and layouts can **break** at other sizes.
 P break / breaks / broken / different devices / other devices / layout / look different / display / fit / people use / phones / tablets / compatible / compatibility
@@ -128,7 +128,7 @@ T c layouts can break on other screens
 T c people use different devices
 T i it looks nice
 
-12 c explain
+12 s explain
 Q What does a keyboard only test show?
 A Whether users who **cannot use a mouse or touchscreen** can still use the product.
 P can't use a mouse / cannot use a mouse / without a mouse / no mouse / mouse / touchscreen / disabled / disability / disabilities / motor / accessible / accessibility
@@ -140,7 +140,7 @@ T i the colours work
 
 @ Reviewing, step by step
 
-13 c misc
+13 f misc
 Q What is the first step of the review for each requirement?
 A **Quote** the requirement from the brief.
 P quote / quoting / quoted / state / list / write out / copy
@@ -163,7 +163,7 @@ T c the time taken and the number of users
 T p a quote
 T i my opinion
 
-15 c misc
+15 f misc
 Q Besides met and not met, what judgement can a requirement get?
 A **Partly met**.
 P partly / partially / part / half / in part
@@ -208,7 +208,7 @@ T c an improvement fixes a weakness, further development goes beyond the brief
 T p an improvement fixes a weakness
 T i further development fixes weaknesses and improvements go beyond the brief
 
-19 c scen
+19 s scen
 Q For a garden kiosk, a QR code so visitors can take event details home is an example of what?
 A **Further development**.
 P further development / development / beyond the brief / extension / extend / new feature / future
@@ -218,7 +218,7 @@ X It does not fix a weakness.
 T c further development
 T i an improvement
 
-20 c misc
+20 f misc
 Q What should the reflection on your process say?
 A What you would **plan differently** next time.
 P differently / different / next time / instead / learned / learnt / lesson / lessons / would do / mistakes
@@ -228,7 +228,7 @@ T c what I would plan differently next time
 T c lessons learned
 T i nothing
 
-21 c explain
+21 s explain
 Q Why judge every requirement in the brief, not just the ones that went well?
 A The review must be **honest** and **complete**; the weaknesses lead to **improvements**.
 P honest / honesty / complete / balanced / fair / every requirement / all requirements / weaknesses / improvements / improve / believable / credible
@@ -248,7 +248,7 @@ T c it is opinion without evidence
 T c there are no numbers
 T i it is too long
 
-23 c misc
+23 f misc
 Q What should you do with a tester's time in a review?
 A Use it as **evidence** for the judgement.
 P evidence / proof / support / supports / back up / backs up / judge / judgement / judgment / compare
@@ -268,7 +268,7 @@ T c the brief
 T c the evidence from testing
 T i my opinion
 
-25 c misc
+25 f misc
 Q Whose words should the review be in?
 A Your **own**.
 P own / my own / your own / myself
@@ -278,7 +278,7 @@ X Words from an AI tool are not your own.
 T c my own
 T i AI's words
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q A kiosk brief says visitors must find event times quickly. Review this requirement.
 A **Requirement**: visitors must find event times quickly. **Evidence**: four of five testers found the events in two taps; one looked under Visit. **Judgement**: partly met. **Improvement**: rename the button "What's on" so every visitor finds it first time.
 P Quotes or states the requirement

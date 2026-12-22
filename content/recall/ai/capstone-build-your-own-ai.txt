@@ -10,7 +10,7 @@ X An important aim does not make a project possible.
 T c the second because it is small enough to finish
 T i the first
 
-2 c misc
+2 f misc
 Q Name two things that you should have before you begin to build.
 A **Data** that you can get, a **measure of success**, and a **baseline** to beat.
 P data / dataset / examples
@@ -34,7 +34,7 @@ T i it makes training faster
 
 @ Milestones
 
-4 c misc
+4 f misc
 Q Put these in order: improve the model, build a baseline, collect the data, make a first simple model.
 A **Collect the data**, **baseline**, **first model**, **improve**.
 P seq: data & baseline & first & improve / seq: 3 & 2 & 4 & 1 / seq: third & second & fourth & first / seq: data & baseline & simple & improve / seq: collect & baseline & model & improve / seq: data & baseline & model & improve
@@ -44,7 +44,7 @@ X You cannot improve something that does not run yet.
 T c collect the data, baseline, first simple model, improve it
 T i improve the model, baseline, collect data
 
-5 c calc
+5 f calc
 Q Of 50 test messages, 35 are genuine. What does the baseline "always say genuine" score, as a percentage?
 A **70%**.
 P 70 / 0.7
@@ -91,7 +91,7 @@ T i more layers 0.17
 
 @ A spam filter from nothing
 
-9 c scen
+9 s scen
 Q A message is turned into a list with a 1 for each known word that it contains, and a 0 for the others. What is lost?
 A The **order** of the words, and any word that is **not on the list**.
 P order / position / grammar / meaning / context / unknown / not on the list / aren't on the list / isn't on the list / new words / how many times / how often / sentence / sentences
@@ -101,7 +101,7 @@ X It is a simple idea, but it works well enough for spam.
 T c the order of the words
 T i the labels
 
-10 c calc
+10 f calc
 Q A model has the weights 2 for "win", 1.5 for "free" and `-1` for "homework", and a bias of `-1`. What is the score of "win free homework"?
 A **1.5**.
 P 1.5
@@ -121,7 +121,7 @@ X A weight near 0 would mean that the word hardly matters.
 T c free suggests spam and tomorrow suggests a genuine message
 T i free suggests a genuine message and tomorrow suggests spam
 
-12 c calc
+12 f calc
 Q Of 8 real spam messages, the filter caught 6. It also flagged 2 genuine ones. What are its precision and its recall?
 A Precision **0.75**, and recall **0.75**.
 P 0.75 / 75% / 3/4 / 6/8 / three quarters
@@ -133,7 +133,7 @@ T i 0.6 and 0.8
 
 @ Learning from mistakes
 
-13 c def
+13 f def
 Q A pupil reads every message that the filter got wrong, and looks for a pattern. How does this help?
 A It shows **what to improve next**: this is called **error analysis**.
 P error analysis / what to improve / what needs improving / improve / improves / improved / fix / better / next step / weakness / weaknesses / struggles / cause / causes / why it
@@ -205,7 +205,7 @@ X It is not a reason to be ashamed: every model has limits.
 T c in the model card as a limitation
 T i keep it a secret
 
-20 c misc
+20 f misc
 Q Name one question from a responsible AI check.
 A For example: **who could be harmed**? Does it work for **everybody**? Which **personal data** does it use? **Who can overrule** it?
 P harm / harmed / hurt / affected / affect / affects / everybody / everyone / groups / group / fair / equally / bias / biased / personal / private / privacy / overrule / override / misuse / misused / explain / wrong / attack / safe

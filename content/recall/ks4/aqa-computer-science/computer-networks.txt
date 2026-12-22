@@ -13,7 +13,7 @@ T c the size of the geographical area it covers
 T c how big an area it spans
 T i who owns it
 
-5 c scen
+5 s scen
 Q A college runs its own link between its campuses in two different cities. What type of network joins the campuses?
 A A **WAN**, because it covers a large geographical area.
 P wan / wide area
@@ -50,17 +50,17 @@ T i the users themselves
 17 c explain
 Q Why is a star network fast?
 A Each device has a **dedicated connection** that nothing else is using.
-P dedicated / own cable / own connection / its own / not shared / isn't shared / nothing else / no collisions / fewer collisions / separate
+P dedicated / own cable / own connection / its own / not shared / isn't shared / nothing else / no collisions / fewer collisions / separate ; only sends data to / only to the device / straight to the device / directly to the device / few collisions / less collisions / not many collisions
 E On a bus, every device competes for one shared cable.
 X The speed does not come from fibre optic cable.
 T c each device has its own dedicated connection
 T c the cables are not shared
 T i it uses fibre optic cable
 
-18 c explain
+18 s explain
 Q Why does a star network need more cable than a bus network?
 A **Every device** needs **its own cable** to the central switch.
-P own cable / its own / separate cable / each device / every device / one cable each / dedicated / individual
+P own cable / its own / separate cable / each device / every device / one cable each / dedicated / individual ; separate wire / own wire / one wire each / all need a cable / all need cables / all have a cable / all have their own / bus only has one / bus only uses one / own connection / separate cables / individually
 E A bus uses one shared backbone cable instead.
 X The cables in a star are not thicker.
 T c every device needs its own cable to the switch
@@ -80,7 +80,7 @@ T c all devices connect to one shared backbone cable
 T c a single main cable with terminators at each end
 T i every device connects to a central switch
 
-21 c adv
+21 s adv
 Q Give one advantage of a bus topology.
 A It is **cheap**, because it uses **less cable** and needs **no central device**; it is also **simple to set up** for a few devices.
 P cheap / cheaper / inexpensive / less cable / little cable / fewer cables / no switch / no central / simple / easy to set up / easy to install / quick to set up
@@ -90,7 +90,7 @@ T c it is cheap because it uses less cable
 T c it is simple to set up
 T i it is fast when busy
 
-22 c explain
+22 f explain
 Q What happens to a bus network if its backbone cable breaks?
 A The **whole network stops**.
 P whole network / entire network / all devices / everything / every device / all computers / network stops / network fails / goes down / stops working
@@ -101,7 +101,7 @@ T c the whole network stops
 T c every device loses its connection
 T i only one device is affected
 
-23 c term
+23 f term
 Q What is the single point of failure in a bus network?
 A The **backbone** cable.
 P backbone / main cable / shared cable / single cable / the cable
@@ -112,7 +112,7 @@ T c the backbone cable
 T c the main shared cable
 T i the switch
 
-24 c def
+24 f def
 Q What is a single point of failure?
 A One part whose failure **stops the whole network**.
 P whole network / entire network / whole system / entire system / everything / brings down / all devices / every device
@@ -122,17 +122,17 @@ T c one part whose failure stops the whole network
 T c if it breaks, everything stops
 T i a password that is easy to guess
 
-25 c explain
+25 s explain
 Q Why do data collisions happen on a bus network?
 A Two devices **transmit at the same time** on the shared cable.
-P same time / at once / simultaneously / both transmit / both send / together / two devices
+P same time / at once / simultaneously / both transmit / both send / together / two devices ; when two / more than one / both / one cable / same cable / shared cable / share the cable / share a cable / share one / all use
 E Only one device can transmit at a time on a bus.
 X Collisions are not caused by the cable being too long.
 T c two devices transmit at the same time
 T c they send data at once on the shared cable
 T i the cable is too long
 
-26 c explain
+26 f explain
 Q What must the devices do after a collision on a bus network?
 A **Wait and try again**.
 P wait / waits / try again / retry / resend / resends / retransmit / send again / again
@@ -145,7 +145,7 @@ T i delete the data
 27 c explain
 Q Why is a bus network less secure than a star network?
 A **Every frame travels past every device** on the shared cable.
-P every device / all devices / past every / everyone / passes / travels past / every computer / all computers / shared / share
+P every device / all devices / past every / everyone / passes / travels past / every computer / all computers / shared / share ; same cable / one cable / goes past / goes to all / sent to all / sent to every / seen by all / see all / see the data / read the data / everybody / anyone on the / any device
 E In a star, the switch sends each frame only to the device it is meant for.
 X Bus networks can still use passwords: the weakness is the shared cable.
 T c every frame travels past every device
@@ -154,7 +154,7 @@ T i bus networks have no passwords
 
 @ Wired and wireless
 
-28 c adv
+28 s adv
 Q Give one advantage of a wired connection over a wireless one.
 A It is **faster and more consistent**, **more reliable**, and **more secure**, because an attacker needs physical access to the cable.
 P faster / quicker / speed / consistent / reliable / reliability / interference / secure / security / physical access / stable
@@ -165,7 +165,7 @@ T c it is faster and more consistent
 T c it is more secure because the cable must be physically accessed
 T i devices can move around
 
-29 c adv
+29 s adv
 Q Give one advantage of a wireless connection over a wired one.
 A Devices can **move freely**, **no cabling** is needed, and it is **cheap and quick to install**.
 P move / moving / mobile / mobility / freely / anywhere / no cables / no cabling / without cables / cheap / cheaper / quick to install / quicker to install / easy to install / convenient / convenience
@@ -179,14 +179,14 @@ T i it is more secure
 30 c explain
 Q Why does a wireless network suffer from interference?
 A **Other networks and equipment** use the **same radio frequencies**.
-P other networks / other devices / other equipment / same frequencies / same frequency / radio / microwaves / neighbours / overlap / nearby
+P other networks / other devices / other equipment / same frequencies / same frequency / radio / microwaves / neighbours / overlap / nearby ; walls / thick walls / other wifi / other wi fi / wi fi networks / wifi networks / other signals / signals / same channel / waves / bluetooth / phones
 E Walls and distance weaken the signal as well.
 X Loose cables cannot cause interference on a wireless link.
 T c other networks and equipment use the same radio frequencies
 T c nearby wifi networks
 T i the cables are loose
 
-31 c misc
+31 f misc
 Q Name the three ways AQA lists to secure a wireless network.
 A **Encryption**, **MAC address filtering** and a **strong password** on the access point.
 P all: encryption / encrypt / encrypted / wpa / wpa2 / wpa3 & mac & password / passwords / passphrase

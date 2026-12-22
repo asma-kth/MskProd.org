@@ -22,7 +22,7 @@ T i which model is the largest
 
 @ The layers
 
-3 c def
+3 f def
 Q What does the gateway of an AI application do?
 A It checks **who is asking**, and **limits how many requests** they can make.
 P who is asking / who's asking / logged in / login / log in / identity / authentication / authenticates / password / account / rate limit / rate limits / limit / limits / how many requests / too many requests / usage / access
@@ -32,7 +32,7 @@ X It does not decide what the model says.
 T c it checks who the user is and limits requests
 T i it trains the model
 
-4 c misc
+4 f misc
 Q A user asks a question. Put these in order: the guardrails check the answer, the matching documents are found, the model writes an answer.
 A **Find the documents**, the **model writes**, the **guardrails check**.
 P seq: documents & model & guardrails / seq: 2 & 3 & 1 / seq: second & third & first / seq: documents & writes & check / seq: find & model & guardrails / seq: find & writes & check / seq: documents & model & check
@@ -54,7 +54,7 @@ T i the model's weights
 
 @ Speed
 
-6 c calc
+6 f calc
 Q An answer has 240 tokens, at 40 tokens per second. The first token takes 1 second to arrive. How long is it until the whole answer is there?
 A About **7** seconds.
 P 7 / seven
@@ -100,7 +100,7 @@ T i each user gets a better answer
 
 @ Cost
 
-10 c calc
+10 f calc
 Q A model costs £2 for a million input tokens. There are 100 000 requests a month, with 1000 input tokens each. What do the input tokens cost?
 A **£200**.
 P 200
@@ -125,7 +125,7 @@ X The 200 output tokens cost as much as the 1000 input tokens.
 T c 300.0
 T i 150.0
 
-12 c def
+12 f def
 Q Most questions are easy, and a few are hard. How does a model cascade save money?
 A A **small model** answers the **easy** questions, and passes the **hard** ones to a **large** model.
 P small model / smaller model / small one / cheap model / cheaper model / easy / easier / simple questions / hard ones / harder ones / passes / pass on
@@ -189,7 +189,7 @@ T i there is no danger
 
 @ Keeping it safe
 
-18 c def
+18 f def
 Q What does a guardrail do?
 A It **checks what goes in or comes out**, and **blocks** what is harmful or private.
 P check / checks / block / blocks / filter / filters / stop / stops / prevent / prevents / screen / screens / harmful / unsafe / private / personal data
@@ -241,7 +241,7 @@ T i a larger model
 
 @ Testing it
 
-23 c def
+23 f def
 Q What is a golden test set?
 A **Real questions** with **checked answers**, which are **run again after every change**.
 P checked answers / real questions / correct answers / known answers / right answers / questions with answers / questions and answers / after every change / each change / every time / regression / regressions / examples

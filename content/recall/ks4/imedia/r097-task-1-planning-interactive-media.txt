@@ -1,6 +1,6 @@
 @ What Task 1 asks you to do
 
-1 c misc
+1 f misc
 Q What share of the qualification is R097 worth?
 A **35%**.
 P all: 35
@@ -21,7 +21,7 @@ X R094 has 50 marks.
 T c 70
 T i 50
 
-3 c misc
+3 f misc
 Q How many tasks does the R097 assignment have?
 A **3**.
 P all: 3 / three
@@ -31,7 +31,7 @@ X R094 has two tasks.
 T c three
 T i two
 
-4 c misc
+4 f misc
 Q Task 1 of R097 covers which stage of the product?
 A **Planning**: Topic Area 1.
 P planning / plan / plans / topic area 1 / ta1
@@ -118,7 +118,7 @@ T c clear labels and accessibility
 T p feedback
 T i bright colours
 
-11 c misc
+11 f misc
 Q At what point does accessibility belong in an interactive product?
 A **From the start**, in the planning documents.
 P start / beginning / from the start / planning / plan / first / early / straight away
@@ -152,7 +152,7 @@ T i a poster
 
 @ The worked example
 
-14 c scen
+14 s scen
 Q Castle Hill Community Garden wants a touchscreen guide in a visitor hut. Which structure did the worked example choose?
 A **Hub and spoke**.
 P hub / spoke / hub and spoke / star
@@ -162,7 +162,7 @@ X A hierarchical site would bury the content.
 T c hub and spoke
 T i hierarchical
 
-15 c scen
+15 s scen
 Q Why does hub and spoke suit the garden kiosk?
 A Visitors stand there **briefly** with **no instructions**, so every section is **one tap from Home**.
 P briefly / short time / minute or two / quick / quickly / no instructions / without instructions / one tap / home / easy / simple / can't get lost / cannot get lost / don't get lost
@@ -172,17 +172,17 @@ T c visitors stay briefly with no instructions, so every section is one tap from
 T c it is quick and simple to use
 T i it has more screens
 
-16 c scen
+16 s scen
 Q The garden kiosk returns to its first screen after a minute of no use. Why?
 A So the **next visitor** starts at the **beginning**.
-P next visitor / next person / next user / new visitor / beginning / fresh / home screen / home
+P next visitor / next person / next user / new visitor / beginning / fresh / home screen / home ; next people / another visitor / another person / new person / new user / someone new / someone else / the start / from the start / starts again / start again / resets / reset / left it / walked away / gone / everyone starts
 E A kiosk is shared by one visitor after another.
 X It is not to save power.
 T c so the next visitor starts at the beginning
 T c so a new person starts fresh
 T i to save power
 
-17 c scen
+17 s scen
 Q Why would a hierarchical site with sub menus suit the garden kiosk badly?
 A It would **bury the content** these visitors want most.
 P bury / buried / too deep / deep / hidden / hard to find / too many taps / too many steps / too many levels / lost / confusing
@@ -192,7 +192,7 @@ T c it would bury the content they want
 T c too many taps to find things
 T i it is too colourful
 
-18 c misc
+18 f misc
 Q The garden's hedgehog photograph was taken by the student. What licence does it need?
 A **None**: it is **own work**.
 P own work / my own / your own / their own / they took it / took it / no licence needed / no licence / not needed / doesn't need / does not need / none needed
@@ -225,7 +225,7 @@ T c there is no justification
 T c it does not say why
 T i it is too short
 
-21 c misc
+21 f misc
 Q What must a strong navigation diagram include besides the main screens?
 A The **error states** and the **timeout**.
 P error / errors / error states / timeout / time out / reset
@@ -235,7 +235,7 @@ T c the error states and the timeout
 T c the error states
 T i the colours
 
-22 c misc
+22 f misc
 Q How many screens need an annotated wireframe?
 A **Every distinct** screen.
 P every distinct / every screen / every one / each screen / each one / each distinct / all screens / all the screens / all of them / all distinct / every different
@@ -246,10 +246,10 @@ T c every distinct screen
 T c all of them
 T i only the home screen
 
-23 c explain
+23 s explain
 Q Why must the brief be interpreted rather than copied out?
 A Interpreting it, including the **device**, the **setting** and the audience's **needs**, shows **understanding**.
-P understanding / understand / own words / device / setting / needs / implied / explain / shows nothing / no understanding
+P understanding / understand / own words / device / setting / needs / implied / explain / shows nothing / no understanding ; know what it means / knows what it means / what it means / what the client means / what the client wants / what the client needs / your own / own ideas / thought about / think about / work out / no marks / doesn't show / does not show / hidden / between the lines / audience
 E Copying the brief out shows nothing.
 X Being shorter is not the reason.
 T c it shows understanding of the device, setting and audience
@@ -259,7 +259,7 @@ T i it is shorter
 24 c explain
 Q What does the attract loop on a kiosk do?
 A It plays while **idle**, **inviting** the next visitor to start.
-P idle / not in use / unused / invite / inviting / invites / draw / draws / catch / catches / next visitor
+P idle / not in use / unused / invite / inviting / invites / draw / draws / catch / catches / next visitor ; nobody is using / no one is using / attract people / attracts people / get people to / gets people to / people to come / attention / grab / grabs / encourage people / encourages people
 E It runs while nobody is using the kiosk.
 X It is not a power saving mode.
 T c plays while idle to invite the next visitor
@@ -276,7 +276,7 @@ T c anything I used from elsewhere
 T c the sources I used
 T i nothing
 
-26 c exam self exam=3
+26 s exam self exam=3
 Q Justify a navigation structure for a touchscreen guide in a visitor hut.
 A **Hub and spoke**: visitors stay a minute or two with **no instructions**, so every section should be **one tap from Home**. A Home button on every screen and a **reset after a minute** mean nobody gets lost and the next visitor starts fresh.
 P Names a suitable structure, such as hub and spoke

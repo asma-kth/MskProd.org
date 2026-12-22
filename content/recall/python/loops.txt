@@ -88,7 +88,7 @@ X It is not 3 Wed, unless `start=1` is given.
 T c 2 Wed
 T i 3 Wed
 
-8 c output
+8 s output
 Q How many stars does this program display?
 ```python
 for row in range(2):
@@ -174,7 +174,7 @@ X A `while` loop does not have to run once.
 T c Done
 T i Loop
 
-14 c scen
+14 s scen
 Q Why does this loop never end, and what is the fix?
 ```python
 i = 0
@@ -236,7 +236,7 @@ X It does not skip only the 0.
 T c 4 7
 T i 4 7 9
 
-19 c output
+19 s output
 Q What does this program display?
 ```python
 for n in [4, 7, 0, 9]:
@@ -280,7 +280,7 @@ X It displays once, after the loop has finished.
 T c 30
 T i 15
 
-22 c output
+22 s output
 Q What does this program display?
 ```python
 count = 0
@@ -307,7 +307,7 @@ X 100 would never be beaten.
 T c the first mark in the list
 T i set to 0
 
-24 c scen
+24 s scen
 Q `print(total)` is indented by mistake, so it is inside the loop. What will the user see?
 A The total **after every pass**, not once at the end.
 P every pass / each pass / every time / each time / many times / several times / more than once / multiple times / running total / over and over / repeatedly / every number / each number / lots of totals / many totals / every iteration / each iteration
@@ -327,7 +327,7 @@ X With `and`, the condition could never be true.
 T c mark < 0 or mark > 100
 T i mark < 0 and mark > 100
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a program that asks for five temperatures and displays how many were below zero.
 A For example:
 ```python

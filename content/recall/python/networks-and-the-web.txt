@@ -1,6 +1,6 @@
 @ Layers and packets
 
-1 c misc
+1 f misc
 Q Put the four TCP/IP layers in order from the top: transport, link, application, internet.
 A **Application**, **transport**, **internet**, **link**.
 P seq: application & transport & internet & link
@@ -30,7 +30,7 @@ X Headers are added on the way down, at the sender.
 T c each layer strips off its header and passes the rest up
 T i each layer adds another
 
-4 c output
+4 f output
 Q What does this program display?
 ```python
 arrived = [(2, "RK"), (0, "NE"), (1, "TWO")]
@@ -66,7 +66,7 @@ T i the whole transfer fails
 
 @ Addresses
 
-7 c output
+7 f output
 Q What does this program display?
 ```python
 address = [10, 0, 5, 77]
@@ -81,7 +81,7 @@ X This is the network address, not a device's address.
 T c 10.0.5.0
 T i 10.0.5.77
 
-8 c calc
+8 f calc
 Q A subnet has 4 host bits. How many devices can have an address on it?
 A **14**.
 P 14
@@ -153,7 +153,7 @@ X It does not repair the data: the segment is thrown away and sent again.
 T c to check if the data has been corrupted
 T i to encrypt it
 
-15 c scen
+15 f scen
 Q A video call can lose a few packets, but it cannot wait. TCP or UDP?
 A **UDP**.
 P udp
@@ -194,13 +194,13 @@ T i False
 Q In `https://shop.example.org:8443/shoes?size=7`, what are the port and the path?
 A The port is **8443** and the path is **/shoes**.
 P all: 8443 & shoes
-W https is the port / size is the path / 7 is the port
+W https is the port / size is the path / 7 is the port ; seq: port & /shoes / shoes & path & 8443 ; seq: path & 8443 & port & /shoes / shoes
 E The part after the question mark is the query.
 X The host is `shop.example.org`.
 T c port 8443, path /shoes
 T i the port is 7
 
-19 c misc
+19 f misc
 Q Which HTTP method sends a new record to a server to be added?
 A `POST`
 P post
@@ -220,7 +220,7 @@ X 404 is not a server failure.
 T c the server's because it starts with 5
 T i the user
 
-21 c output
+21 f output
 Q What does this program display?
 ```python
 import json

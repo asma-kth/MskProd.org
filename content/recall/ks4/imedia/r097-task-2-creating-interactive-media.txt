@@ -1,6 +1,6 @@
 @ What Task 2 asks you to do
 
-1 c misc
+1 f misc
 Q Task 2 of R097 covers which stage of the product?
 A **Creating** it: Topic Area 2.
 P creating / create / creation / build / building / making / make / topic area 2 / ta2
@@ -61,7 +61,7 @@ T c click through it end to end
 T c test every link
 T i style it
 
-6 c misc
+6 f misc
 Q In the build order, what comes straight after building the structure?
 A Adding the **content**.
 P content / text / images / media / real content
@@ -82,7 +82,7 @@ T c the plan
 T c the wireframes and script
 T i the colour scheme
 
-8 c misc
+8 f misc
 Q A hotspot, a button and a quiz answer must all give the user what?
 A **Feedback**.
 P feedback / response / confirmation / message / pressed state / sound / visible change / reaction
@@ -92,7 +92,7 @@ T c feedback
 T c a visible response
 T i a delay
 
-9 c misc
+9 f misc
 Q When is styling applied in Task 2?
 A **Last**, using the colours, fonts and layout from the plan.
 P last / at the end / final / finally / after the content / after content / after the structure / once the structure
@@ -113,7 +113,7 @@ T c faults are found while they are cheap to fix
 T c problems are caught early
 T i it is required
 
-11 c misc
+11 f misc
 Q After exporting, where must the exported version be tested?
 A On the **client's device**: the target device.
 P client's device / target device / device / their device / kiosk / tablet / phone / where it will run / where it runs
@@ -123,7 +123,7 @@ T c on the client's device
 T c on the target device
 T i in the editor
 
-12 c explain
+12 s explain
 Q Why keep the source project as well as the export?
 A The source is the only version that can be **edited** properly.
 P edit / edited / editing / editable / change / changes / fix / fixes / update / updates / improve / later
@@ -133,7 +133,7 @@ T c it is the only version that can be edited properly
 T c so you can make changes later
 T i it is smaller
 
-13 c explain
+13 s explain
 Q Why compress video before adding it to the product?
 A So the product **loads quickly** and plays **smoothly** on the device.
 P loads quickly / load quickly / faster / quicker / quickly / smaller / smaller files / less storage / smooth / smoothly / lag / buffering / speed / performance
@@ -167,10 +167,10 @@ T c the file sizes and the settings used
 T p the file sizes
 T i nothing
 
-16 c explain
+16 s explain
 Q What does the before and after evidence for a compressed image prove?
 A That the file got **smaller** with **no visible loss** of quality.
-P smaller / reduced / fewer kb / file size / no visible loss / no loss / same quality / looks the same / still looks good
+P smaller / reduced / fewer kb / file size / no visible loss / no loss / same quality / looks the same / still looks good ; less space / less storage / lower file / loads faster / load faster / loads quicker / load quicker / compressed without / quality is the same / quality stayed / quality hasn't / quality has not / still clear / still sharp / as good / no difference / can't see a difference / cannot see a difference / optimised
 E Compare the file sizes and check by eye.
 X It does not prove the image is better.
 T c the file got smaller with no visible loss
@@ -213,11 +213,11 @@ T c audio editing and optimisation
 T p accessibility
 T i the colours
 
-20 c scen need=2
+20 s scen need=2
 Q The wireframe put the Listen button under the text, but shorter visitors could not see it. What was done, and how was it checked?
 A It was **moved** beside the photograph, and the first **tester found it** straight away.
-P moved / move / beside / next to / relocated / higher
-P tester / testers / tested / test / found it / user found / checked
+P moved / move / beside / next to / relocated / higher ; put it / placed / place / lower / lowered / next to the photo / side of the photo / by the photo
+P tester / testers / tested / test / found it / user found / checked ; user test / user testing / usability / someone tried / tried it / asked / watched / visitor found / person found / straight away / immediately / quickly
 E A change with a reason and a test is strong evidence.
 X Deleting the button would lose the feature.
 T c it was moved beside the photo and a tester found it straight away
@@ -237,7 +237,7 @@ T i nothing
 
 @ Before you hand in
 
-22 c misc
+22 f misc
 Q What must be true of every screen from the navigation diagram before you hand in?
 A It **exists**, and **every link works**.
 P exists / exist / built / every link works / links work / working links / linked / reachable
@@ -247,7 +247,7 @@ T c it exists and every link works
 T c it is built and linked
 T i it is coloured
 
-23 c misc
+23 f misc
 Q What does consistency mean for the design in Task 2?
 A The look from the plan applied the **same way on every screen**.
 P same / same way / every screen / all screens / every page / matching / match / uniform
@@ -272,7 +272,7 @@ T c contrast and keyboard access
 T p captions
 T i bright colours
 
-25 c explain
+25 s explain
 Q Why is a feature that gives no feedback a problem?
 A Users **tap again**, thinking it did nothing, and break things.
 P tap again / taps again / tapped again / press again / click again / clicks again / twice / repeat / break / breaks / broken / confused / unsure / not sure it worked / think it is broken / think it's broken / thinks it is broken
@@ -282,7 +282,7 @@ T c users tap again and break things
 T c they think it is broken
 T i it is too loud
 
-26 c exam self exam=3
+26 s exam self exam=3
 Q Explain how you would evidence the repurposing of a photograph for a kiosk screen.
 A Show the **original and the result** side by side, with the **tool and settings** used: crop, resize to the display width, compress. Give the **file sizes** before and after, and explain why each step was needed.
 P Shows before and after images

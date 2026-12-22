@@ -75,7 +75,7 @@ T c 8%
 T c about 8 percent
 T i 50%
 
-8 c def
+8 f def
 Q What is a serif?
 A A **small stroke** on the ends of letters.
 P small strokes / small stroke / strokes / stroke / lines on the ends / ends of letters / tails / feet / little lines / flicks / extra lines
@@ -86,7 +86,7 @@ T c small strokes on the ends of letters
 T c little lines at the ends
 T i a handwriting style
 
-9 c term
+9 f term
 Q Which typeface class is clean, modern and the default on screen?
 A **Sans serif**.
 P sans serif / sans
@@ -96,7 +96,7 @@ X Serif type is used more for long print text.
 T c sans serif
 T i script
 
-10 c term
+10 f term
 Q Which typeface class has every character the same width?
 A **Monospace**.
 P monospace / monospaced / fixed width
@@ -109,14 +109,14 @@ T i display
 11 c explain
 Q Why is a script typeface poor for long passages?
 A It is **hard to read** in quantity.
-P hard to read / difficult to read / harder to read / legibility / legible / readability / readable / hard to follow / tiring
+P hard to read / difficult to read / harder to read / legibility / legible / readability / readable / hard to follow / tiring ; not easy to read / isn't easy to read / can't read / cannot read / struggle to read / slow to read / slower to read / takes longer to read / strain / fancy / joined up / swirly / letters join
 E Script suits short personal or luxury touches.
 X Script is not poor everywhere, only in quantity.
 T c it is hard to read in quantity
 T c poor legibility
 T i it is too modern
 
-12 c term
+12 f term
 Q What is kerning?
 A The space between **two specific letters**.
 P two letters / two specific letters / pair of letters / between letters / letter pair / between two / 2 letters
@@ -127,7 +127,7 @@ T c the space between two specific letters
 T c the gap between a pair of letters
 T i the space between lines
 
-13 c compare need=2
+13 s compare need=2
 Q What is the difference between kerning and tracking?
 A **Kerning** is the space between **two specific letters**; **tracking** is letter spacing across a **whole run** of text.
 P pair: kerning ~ two letters / two specific letters / pair / pairs / individual / specific / 2 letters
@@ -138,7 +138,7 @@ T c kerning is between two letters, tracking is across the whole text
 T p kerning is between two letters
 T i kerning is across the whole text and tracking is between two letters
 
-14 c explain
+14 s explain
 Q Why should a product use only two typefaces?
 A Used **consistently**, one for headings and one for body, they make it look **designed** rather than assembled.
 P consistent / consistency / consistently / looks designed / designed / professional / not messy / less messy / tidy / clean / headings and body / one for headings / unified / system
@@ -151,7 +151,7 @@ T i it is cheaper
 15 c explain
 Q What does leading that is too tight harm?
 A **Legibility**: the text becomes hard to read.
-P legibility / legible / readability / readable / hard to read / harder to read / difficult to read / cramped
+P legibility / legible / readability / readable / hard to read / harder to read / difficult to read / cramped ; not easy to read / isn't easy to read / can't read / cannot read / squashed / squished / too close / lines touch / lines overlap / overlap / how easy it is to read
 E It is the most common legibility error.
 X It does not change the colour.
 T c legibility
@@ -160,7 +160,7 @@ T i the colour
 
 @ Layout and composition
 
-16 c def
+16 f def
 Q What is a grid in layout?
 A **Columns and gutters** that every element **aligns** to.
 P columns / column / gutters / align / aligns / aligned / alignment / lines up / line up / structure / guides
@@ -180,7 +180,7 @@ T c it is more dynamic
 T c it looks more interesting
 T i it uses less space
 
-18 c def
+18 f def
 Q What is lead room?
 A Space **in front of** a moving or looking subject.
 P space in front / in front / room in front / ahead / direction they are looking / where they are looking / direction of movement / space ahead
@@ -211,7 +211,7 @@ T c it creates focus and looks premium
 T c it makes things stand out
 T i it wastes space
 
-21 c def
+21 f def
 Q What does proximity mean in layout?
 A Elements **near each other** are read as **belonging together**.
 P belong together / belonging together / related / grouped / group / together / near each other / close together / close
@@ -286,7 +286,7 @@ X Genre is not a type of media code.
 T c technical, symbolic and written
 T p technical and symbolic
 
-28 c scen
+28 s scen
 Q Which type of media code is the costume a character wears?
 A A **symbolic** code.
 P symbolic
@@ -296,7 +296,7 @@ X A costume is not a technical code.
 T c symbolic
 T i technical
 
-29 c scen
+29 s scen
 Q Which type of media code is editing pace?
 A A **technical** code.
 P technical
@@ -360,7 +360,7 @@ T c energy
 T c excitement
 T i calm
 
-35 c explain
+35 s explain
 Q What happens when a product contradicts the codes its genre's audience expects?
 A The audience **misreads** what the product is, so it **fails**.
 P confused / confuses / confusing / misread / misreads / wrong idea / doesn't fit / does not fit / fails / fail / won't recognise / will not recognise / not recognise / mislead / misleads / misleading / wrong message
@@ -370,7 +370,7 @@ T c the audience misreads what it is, so it fails
 T c it confuses the audience
 T i it looks more original
 
-36 c exam self exam=2
+36 s exam self exam=2
 Q Analyse the effect of a low angle shot of a villain.
 A The low angle makes the figure **fill the frame** and **look down** at the viewer, which makes them appear **threatening** before any dialogue.
 P Describes what the shot does, such as the figure looking down at the viewer

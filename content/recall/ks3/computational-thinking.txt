@@ -22,7 +22,7 @@ X Abstraction removes detail; decomposition splits the problem up.
 T c decomposition
 T i abstraction
 
-3 c def
+3 f def
 Q What is abstraction?
 A **Removing detail** that does not matter, so you can focus on what does.
 P removing detail / remove detail / removes detail / removing details / leave out / leaving out / ignore / ignoring / hiding detail / unnecessary / not needed / irrelevant / doesn't matter / does not matter / unimportant / focus on what matters
@@ -104,7 +104,7 @@ X A rounded rectangle is for Start and Stop.
 T c a rectangle
 T i a diamond
 
-11 c term
+11 f term
 Q Which flowchart shape is used for input and output?
 A A **parallelogram**.
 P parallelogram / slanted / sloping
@@ -114,7 +114,7 @@ X A diamond is for decisions.
 T c a parallelogram
 T i a rectangle
 
-12 c term
+12 f term
 Q Which flowchart shape is used for Start and Stop?
 A A **rounded rectangle**.
 P rounded / oval / terminal / pill
@@ -138,7 +138,7 @@ T i arrows to Stop
 14 c explain
 Q How does a flowchart show a loop?
 A An **arrow going back up** to an earlier step.
-P arrow back / arrow going back / back up / goes back / going back / back to / earlier / previous / arrow pointing back
+P arrow back / arrow going back / back up / goes back / going back / back to / earlier / previous / arrow pointing back ; up to an earlier / to an earlier / to the start / to a step before / back again / line that goes / goes to a previous / up to a previous
 E The algorithm repeats the steps the arrow points back to.
 X A loop is not a new shape.
 T c an arrow going back up to an earlier step
@@ -155,7 +155,7 @@ T c Start and Stop
 T c start, end
 T i stop and start
 
-16 c output
+16 s output
 Q For the number 7, what does this flowchart output?
 ```text
 Start
@@ -178,7 +178,7 @@ T i Even
 17 f explain
 Q Why will pseudocode not run on a computer?
 A It is **not a real programming language**: it is structured plain English.
-P not a real / isn't a real / not real / not a programming language / isn't a programming language / plain english / english / no syntax / not code / isn't code / just a plan
+P not a real / isn't a real / not real / not a programming language / isn't a programming language / plain english / english / no syntax / not code / isn't code / just a plan ; for people / for humans / people to read / humans to read / no exact rules / no strict rules / no set rules / no fixed rules / doesn't understand / does not understand / can't understand / cannot understand
 E It lets you plan the logic without worrying about syntax.
 X Pseudocode is not broken code.
 T c it is not a real programming language
@@ -195,7 +195,7 @@ T c mistakes are cheaper to fix on paper
 T c it works in any language
 T i the program runs faster
 
-19 c trace
+19 s trace
 Q What is `total` at the end?
 ```pseudo
 total = 0
@@ -210,7 +210,7 @@ X It is not 3: each value of i is added.
 T c 6
 T i 3
 
-20 c output
+20 s output
 Q How many numbers does this algorithm ask for?
 ```pseudo
 total = 0
@@ -272,8 +272,8 @@ T i it is the easiest to type
 25 s explain need=2
 Q Some GCSE courses call 200 invalid, rather than erroneous, for an age field of 0 to 120. Why?
 A It is the **right type**, but it is **outside the range**.
-P right type / correct type / is a number / whole number / integer / right data type
-P outside the range / out of range / too big / too high / above / over 120 / not in range
+P right type / correct type / is a number / whole number / integer / right data type ; still a number / a number / correct data type / it is an integer / valid type
+P outside the range / out of range / too big / too high / above / over 120 / not in range ; bigger than / higher than / more than 120 / larger than / too large / over the limit / past the limit / not between
 E Those courses keep erroneous for the wrong type, such as "hello".
 X 200 is not the wrong type: it is a number.
 T c it is the right type but outside the range

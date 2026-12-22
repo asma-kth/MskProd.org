@@ -16,7 +16,7 @@ T i largest to smallest
 3 f explain
 Q In an ascending bubble sort, when are two adjacent items swapped?
 A When the first is **bigger** than the second, so they are in the **wrong order**.
-P bigger / larger / greater / higher / wrong order / out of order / more than / wrong way round
+P bigger / larger / greater / higher / wrong order / out of order / more than / wrong way round ; one on the left is bigger / not in order / not in the right order / not in the correct order / isn't in order / wrong place / wrong places / less than the first / smaller than the first
 E `IF items[i] > items[i + 1]` is the test that decides each swap.
 X Items that are already in order are left alone.
 T c when the first is bigger than the second
@@ -53,7 +53,7 @@ T c it is already in its final position
 T c the biggest value is already there
 T i it was deleted
 
-7 c trace
+7 s trace
 Q Bubble sort is used on [6, 2, 9, 4]. What is the list after the first pass?
 A **[2, 6, 4, 9]**: 6 and 2 swap, 6 and 9 stay, then 9 and 4 swap.
 P 2, 6, 4, 9 / 2 6 4 9
@@ -63,7 +63,7 @@ T c [2, 6, 4, 9]
 T c 2 6 4 9
 T i 2, 4, 6, 9
 
-8 c explain
+8 s explain
 Q Why does the AQA bubble sort set `swapped ← False` at the start of each pass?
 A So it can tell whether the pass made **any swaps**: if none were made, the list is **sorted** and it **stops**.
 P any swaps / no swaps / a swap / swap was made / swaps were made / sorted / stop / stops / finish / finishes / end / ends / detect / check / tell
@@ -73,7 +73,7 @@ T c so it can tell if any swaps were made, and stop when none are
 T c to check whether the list is sorted
 T i to undo the swaps
 
-9 c misc
+9 f misc
 Q After the second pass of an ascending bubble sort, which items are certain to be in their final places?
 A The **two largest** items, at the end of the list.
 P two largest / 2 largest / two biggest / 2 biggest / largest two / biggest two / last two / two highest / 2 highest / two at the end / 2 at the end
@@ -83,7 +83,7 @@ T c the two largest
 T c the last two items
 T i the smallest item
 
-10 c misc
+10 f misc
 Q What is the most passes a bubble sort can need for a list of n items?
 A **n minus 1**: once n minus 1 items are in place, the last one has nowhere else to go.
 P n minus 1 / n - 1 / one less than n / 1 less than n / one fewer than n / 1 fewer than n / n take away 1 / n subtract 1
@@ -108,7 +108,7 @@ T i 10
 13 c explain
 Q Why can a bubble sort be quick on a list that is nearly sorted already?
 A **Few swaps** are needed, and a pass with **no swaps** stops it **early**.
-P few swaps / little swapping / no swaps / not many swaps / early / stops early / finishes early / few passes / one pass / quickly
+P few swaps / little swapping / no swaps / not many swaps / early / stops early / finishes early / few passes / one pass / quickly ; few changes / little to do / not much to / not many passes / less swaps / fewer swaps / fewer passes / less passes / hardly any / only a few / flag / can stop / ends early / end early / stop early
 E A sorted list needs just one pass to confirm it.
 X Bubble sort is not always slow: it depends on the list.
 T c few swaps are needed so it stops early
@@ -129,7 +129,7 @@ T c it is already sorted
 T c a single item is always in order
 T i it is empty
 
-17 c explain
+17 f explain
 Q When does the actual sorting happen in a merge sort?
 A During the **merging**.
 P merge / merging / merged / merges / combining / combine / joining / join / putting back together / put back together
@@ -173,7 +173,7 @@ T i it quadruples
 21 c explain
 Q Why is a merge sort harder to write than a bubble sort?
 A It is **more complex**, and it is usually **recursive**.
-P recursive / recursion / complex / complicated / more steps / more code / longer / two phases / split and merge / harder logic
+P recursive / recursion / complex / complicated / more steps / more code / longer / two phases / split and merge / harder logic ; calls itself / harder to understand / harder to follow / not as simple / isn't as simple / split up and / splitting and merging / splitting / more lines / difficult / lots of steps / many steps
 E Bubble sort needs only a few lines of code.
 X A merge sort is not harder to run: it is harder to write.
 T c it is more complex and usually recursive
@@ -194,7 +194,7 @@ T c it halves the problem instead of passing over the whole list each time
 T c it splits the list so it needs fewer comparisons
 T i it uses less memory
 
-26 c scen
+26 s scen
 Q Give one situation where a bubble sort is a sensible choice.
 A A **very small list**, a list that is **nearly sorted**, or a device with **little memory**.
 P small / short / few items / tiny / nearly sorted / almost sorted / mostly sorted / little memory / low memory / limited memory / small memory / not much memory

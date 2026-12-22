@@ -10,11 +10,12 @@ T c computers connected so they can share data
 T c linked computers
 T i one computer
 
-2 c compare need=2
+2 s compare need=2
 Q How is a LAN different from a WAN?
 A A LAN covers a **small area**, such as one school; a WAN covers a **large area**, such as a country.
-P small / one building / one school / one house / local / one site
-P large / big / wide / country / countries / world / city / cities / long distances
+P small / one building / one school / one house / local / one site ; short distance / one place / one area / close together / one location / home / office / single building / single site
+P large / big / wide / country / countries / world / city / cities / long distances ; far apart / long distance / whole world / globe / global / miles / different places / many places
+W seq: lan & large / big / wide / country / countries / world / bigger / larger & wan & small / smaller / one building / one school / one house / single site / home ; seq: wan & small / smaller / one building / one school / one house / single site / home & lan & large / big / wide / country / countries / world / bigger / larger
 E The internet is the largest WAN.
 X A LAN is not slower because it is small.
 T c a LAN covers a small area and a WAN covers a large area
@@ -51,7 +52,7 @@ T c malware can spread quickly
 T c if the server fails everyone is affected
 T i you can share files
 
-6 c term
+6 f term
 Q Which device connects devices within one network, sending data only to the right device?
 A A **switch**.
 P switch
@@ -61,7 +62,7 @@ X A switch does not connect to the internet by itself.
 T c a switch
 T i a router
 
-7 c term
+7 f term
 Q What does a NIC let a device do?
 A **Connect to a network** at all.
 P connect / connection / join / joins / access the network / on the network / network
@@ -71,7 +72,7 @@ T c connect to a network
 T c join the network
 T i store files
 
-8 c term
+8 f term
 Q Which device lets devices connect to a network without cables?
 A A **wireless access point**.
 P wireless access point / access point / wap
@@ -82,7 +83,7 @@ T c a wireless access point
 T c WAP
 T i a switch
 
-9 c def
+9 f def
 Q What is a server?
 A A powerful computer that **provides** files, web pages or other **services**.
 P provides / provide / serves / services / service / files / web pages / stores / powerful / shares
@@ -103,10 +104,10 @@ T c devices can move around freely
 T c no cables
 T i it is faster
 
-11 c explain
+11 s explain
 Q Why is wireless less secure than wired?
 A The signal travels **through the air**, so it can be **picked up** by anyone nearby.
-P through the air / air / intercepted / intercept / anyone nearby / nearby / pick up / picked up / overheard / outside the building
+P through the air / air / intercepted / intercept / anyone nearby / nearby / pick up / picked up / overheard / outside the building ; radio waves / anyone close / people close / close by / hacked from outside / no cable / no wire / broadcast / anyone can connect / people outside
 E Wired connections need physical access.
 X Wireless is not less secure because it is slower.
 T c the signal travels through the air and can be intercepted
@@ -126,10 +127,10 @@ T c email
 T c online gaming
 T i websites
 
-13 c explain
+13 s explain
 Q Why does your computer need a DNS server when you type a web address?
 A Computers route by **number**, so DNS looks up the **IP address** for the name.
-P ip address / ip / number / numbers / look up / looks up / converts / translate / translates
+P ip address / ip / number / numbers / look up / looks up / converts / translate / translates ; find the ip / turn the name into / turns the name into / change the name into / changes the name into / changes it into / turns it into
 E DNS replies with something like 93.184.216.34.
 X DNS does not encrypt anything.
 T c DNS looks up the IP address for the name
@@ -162,7 +163,7 @@ T p the destination address
 16 c explain
 Q If one packet is lost, what has to be resent?
 A **Only that packet**, not the whole file.
-P only that packet / that packet / just that packet / just the lost one / only the lost / the lost packet / missing packet / that one
+P only that packet / that packet / just that packet / just the lost one / only the lost / the lost packet / missing packet / that one ; only the missing / just the missing / the missing one / only the one / just the one / just that one / only that one / just that part / only that part
 W whole file / everything / all of it / all the packets
 E Splitting data up saves resending everything.
 X The whole file does not need resending.
@@ -170,7 +171,7 @@ T c only that packet
 T c just the lost one
 T i the whole file
 
-17 c def
+17 f def
 Q What is a protocol?
 A A **set of rules** for how data is sent.
 P rules / rule / set of rules / standard / standards / agreed
@@ -200,10 +201,10 @@ X SMTP is for email.
 T c HTTPS
 T i SMTP
 
-20 c explain
+20 s explain
 Q What does TCP/IP do?
 A It **splits** data into **packets**, addresses them and makes sure they all **arrive**.
-P packets / split / splits / addresses / address / arrive / arrives / delivered / delivery / reassemble
+P packets / split / splits / addresses / address / arrive / arrives / delivered / delivery / reassemble ; breaks data / breaks it into / rules / send data / sends data / gets there / get there / right place / order / resends
 E It is the set of protocols that the internet runs on.
 X TCP/IP does not encrypt web pages: HTTPS does that.
 T c splits data into packets and makes sure they arrive
@@ -215,24 +216,24 @@ T i it encrypts data
 21 c explain
 Q How does a worm spread?
 A Across a network **by itself**, with **no user action** needed.
-P by itself / on its own / itself / automatically / no user / without the user / without anyone / no action / across the network
+P by itself / on its own / itself / automatically / no user / without the user / without anyone / no action / across the network ; copies itself / copy itself / replicates / self replicating / from computer to computer / through the network / through networks / across networks / over the network / over a network / without being opened / don't need to open / do not need to open / no one has to
 E A virus needs someone to open or share a file.
 X A worm does not wait for a file to be opened.
 T c across the network by itself
 T c automatically, with no user action
 T i when someone opens a file
 
-22 c def
+22 f def
 Q What is a Trojan?
 A Malware that **pretends to be useful** software, so the user **installs it** willingly.
-P pretends / pretending / disguised / disguise / looks like / useful / fake / real software / installs it / install it / willingly / tricked
+P pretends / pretending / disguised / disguise / looks like / useful / fake / real software / installs it / install it / willingly / tricked ; looks safe / looks harmless / looks real / looks normal / seems safe / seems harmless / appears safe / appears harmless / looks legitimate / legitimate
 E It might pretend to be a free game.
 X A Trojan does not spread by itself like a worm.
 T c malware pretending to be useful software
 T c it is disguised as a real program
 T i it spreads by itself
 
-23 c def
+23 f def
 Q What is spyware?
 A Malware that **secretly records** what you do, including **what you type**.
 P records / record / recording / watches / watching / monitors / tracks / secretly / what you type / keystrokes / keys
@@ -242,7 +243,7 @@ T c it secretly records what you do
 T c it tracks what you type
 T i it speeds up your computer
 
-24 c def
+24 f def
 Q What is a brute force attack?
 A **Trying millions** of password **combinations** automatically.
 P trying / tries / try / every combination / combinations / millions / many passwords / lots of passwords / guessing / guesses / guess / all possible
@@ -252,7 +253,7 @@ T c trying millions of password combinations
 T c guessing every possible password
 T i sending a fake email
 
-25 c def
+25 f def
 Q What does a DoS attack do?
 A It **floods** a server with requests so real users **cannot get through**.
 P floods / flood / flooding / overloads / overload / too many requests / requests / traffic / crash / crashes / can't get through / cannot get through / can't access / cannot access
@@ -262,7 +263,7 @@ T c it floods a server with requests
 T c it overloads the server so users cannot get in
 T i it steals passwords
 
-26 c explain
+26 s explain
 Q Why must anti malware software be kept updated?
 A It checks against **known threats**, and **new threats** appear all the time.
 P new threats / new malware / new viruses / latest / known threats / recognise / recognize / up to date / newest / keep up / new ones
@@ -272,7 +273,7 @@ T c new threats appear all the time
 T c so it can recognise the latest malware
 T i to make the computer faster
 
-27 c explain
+27 s explain
 Q Encryption does not stop data being intercepted. What does it do?
 A It makes intercepted data **useless**, because it cannot be read **without the key**.
 P useless / unreadable / can't be read / cannot be read / can't read / cannot read / meaningless / scrambled / scrambles / key / without the key / can't understand / cannot understand
@@ -295,7 +296,7 @@ T i they stop the ransomware getting in
 29 c explain
 Q What do user access levels do?
 A Each person can only reach what their **role needs**.
-P role / roles / what they need / need / permission / permissions / restrict / restricts / limit / limits / certain files / some files / only allowed
+P role / roles / what they need / need / permission / permissions / restrict / restricts / limit / limits / certain files / some files / only allowed ; what each person can / what each user can / what people can / what users can / what someone can / who can open / who can see / who can change / who can access / what you can
 E A student cannot open staff files.
 X Access levels are not passwords.
 T c each person can only reach what their role needs

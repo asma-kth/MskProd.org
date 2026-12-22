@@ -113,7 +113,7 @@ X The last call, with 1, is counted too.
 T c 5
 T i 16
 
-8 c misc
+8 f misc
 Q What does a stack frame hold?
 A The call's **parameters**, **local variables** and **return address**.
 P parameter / parameters / argument / arguments / local variable / local variables / locals / return address / where to return / place to return / where to go back
@@ -149,7 +149,7 @@ X Having a base case is not enough on its own.
 T c n gets bigger so it never reaches 0
 T i there is no base case
 
-11 c misc
+11 f misc
 Q Which error does Python raise when recursion goes too deep?
 A A **RecursionError**.
 P recursionerror / recursion error / recursion
@@ -198,7 +198,7 @@ X `fib(6)` is 8.
 T c 13
 T i 8
 
-14 c def
+14 f def
 Q What is memoisation?
 A **Storing** each result so that it is **not worked out again**.
 P store / stores / storing / stored / save / saves / saving / saved / remember / remembers / remembering / remembered / cache / caches / caching / cached / keep / keeps / keeping
@@ -286,7 +286,7 @@ X This counts the moves for the Tower of Hanoi.
 T c 7
 T i 8
 
-21 c misc
+21 f misc
 Q A maze solver reaches a dead end. What does backtracking make it do?
 A **Undo** the last choice and **try another**.
 P undo / undoes / go back / goes back / going back / step back / steps back / try another / tries another / try a different / tries a different / try different / return to / returns to / previous
@@ -344,7 +344,7 @@ X Neither one is always the better choice.
 T c recursion is better for trees and a loop is better for simple repetition
 T i recursion is always better
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a recursive function `digits(n)` that returns how many digits a positive whole number has.
 A For example:
 ```python

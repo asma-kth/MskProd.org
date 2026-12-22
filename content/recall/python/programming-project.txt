@@ -1,6 +1,6 @@
 @ Analysis
 
-1 c misc
+1 f misc
 Q Name one thing that belongs in the analysis section of a programming project.
 A For example, the **problem**, the **stakeholders**, the **research**, the **requirements** or the **success criteria**.
 P problem / stakeholder / stakeholders / research / requirement / requirements / success criteria / success criterion / existing solutions / similar programs / interview / interviews / questionnaire / questionnaires / survey / users / client
@@ -30,7 +30,7 @@ X A stakeholder is a person or a group, not a part of the system.
 T c the patients, who want to book easily
 T i the database
 
-4 c explain
+4 f explain
 Q Why look at existing programs during the research?
 A To find **features worth using**, and **weaknesses to avoid**.
 P features / ideas / idea / what works / works well / weakness / weaknesses / strengths / good and bad / good points / bad points / limitations / problems with / improve / improvement / improvements / missing / avoid / what users like / learn from / inspiration
@@ -52,7 +52,7 @@ T i it should be very easy
 
 @ Design
 
-6 c misc
+6 f misc
 Q Which pseudocode comes first in a good project: the pseudocode or the Python?
 A The **pseudocode**, during the **design**.
 P pseudocode / pseudo code / design
@@ -62,7 +62,7 @@ X Pseudocode written from finished code is easy for a marker to spot.
 T c the pseudocode
 T i the Python
 
-7 c scen
+7 f scen
 Q In a project's design, a large box labelled "Revision app" splits into "add card", "review" and "summary". What technique is this?
 A **Decomposition**.
 P decomposition / decompose / decomposed / decomposing / structure diagram / top down / top-down
@@ -144,7 +144,7 @@ X A copy on the same laptop would have gone too.
 T c backing it up to the cloud
 T i a stronger password
 
-15 c output
+15 f output
 Q What does this program display?
 ```python
 INTERVALS = {1: 1, 2: 2, 3: 4, 4: 8, 5: 16}
@@ -198,7 +198,7 @@ T i more colours
 
 @ Testing and evaluation
 
-19 c misc
+19 f misc
 Q A test table has columns for the test, the data and the expected result. Name one other column that it needs.
 A The **actual result**, or whether it **passed**, or the **action taken**.
 P actual / pass / passed / pass or fail / fail / outcome / what happened / action / evidence / screenshot / fix / purpose / reason
@@ -258,7 +258,7 @@ X Modules are for people; they do not make a program faster by themselves.
 T c they can change one module without affecting the others
 T i it runs twice as fast
 
-25 c misc
+25 f misc
 Q Which one is NOT a stage of the project: analysis, design, advertising, evaluation?
 A **Advertising**.
 P advertising / advert / third

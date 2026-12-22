@@ -19,7 +19,7 @@ X Testing is marked inside development and evaluation.
 T c analysis, design, development, evaluation
 T i design, analysis, evaluation, development
 
-3 c misc
+3 f misc
 Q How many marks is the analysis section worth?
 A **10** marks.
 P 10
@@ -261,7 +261,7 @@ X 15 is the share for iterative development.
 T c 10
 T i 15
 
-26 c def
+26 f def
 Q What is iterative development?
 A Building the program in repeated **cycles**, each one built, tested and reviewed.
 P cycle / cycles / repeated / repeat / repeating / repeatedly / in stages / stage by stage / step by step / again and again / versions / prototypes / build test

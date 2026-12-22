@@ -15,7 +15,7 @@ T i assembly language
 
 + 4 = ks4/computer-science/languages-and-ides#4
 
-5 c explain
+5 s explain
 Q Why is assembly language classed as a low level language?
 A Each mnemonic becomes **one machine code instruction**, so it is **close to the hardware**.
 P one to one / one machine instruction / one machine code instruction / one instruction / each mnemonic / close to the hardware / close to hardware / close to machine code / near the hardware / specific processor / one processor / hardware
@@ -27,7 +27,7 @@ T i because it uses English words
 
 + 6 = ks4/computer-science/languages-and-ides#10
 
-7 c explain
+7 f explain
 Q One line of high level code usually becomes how many machine code instructions?
 A **Many**.
 P many / lots / several / more than one / multiple / a lot
@@ -41,7 +41,7 @@ T i one or many
 
 + 8-9 = ks4/computer-science/languages-and-ides#5-6
 
-10 c explain
+10 f explain
 Q In which kind of language must the programmer manage memory themselves?
 A A **low level** language.
 P low level / assembly / machine code
@@ -64,10 +64,10 @@ T i it runs faster
 
 + 12 = ks4/computer-science/languages-and-ides#7
 
-13 c explain
+13 s explain
 Q Why might an assembly language program written for one processor not run on a different family of processor?
 A Each processor family has its **own instruction set**, so the program is **specific** to one family.
-P instruction set / own instructions / different instructions / different instruction / machine code / specific / not portable / isn't portable / opcodes / own set
+P instruction set / own instructions / different instructions / different instruction / machine code / specific / not portable / isn't portable / opcodes / own set ; different processors have different / different machine code / own machine code / own language / own assembly / different architecture / architecture / unique to / doesn't understand / does not understand / only works on
 E A high level program can be translated again for the new processor instead.
 X Assembly does not fail because it is too slow.
 T c each processor family has its own instruction set
@@ -77,17 +77,17 @@ T i assembly is too slow
 + 14 = ks4/computer-science/languages-and-ides#8
 + 15 = ks4/computer-science/languages-and-ides#9
 
-16 c explain
+16 f explain
 Q Why might a device driver be written in a low level language?
 A It must control **specific hardware registers directly**.
-P hardware / registers / register / directly / direct control / control the / access
+P hardware / registers / register / directly / direct control / control the / access ; talk to the hardware / communicate with the hardware / speed / fast / efficient / memory addresses / memory locations / precise control / full control / more control
 E A driver lets the operating system talk to one particular piece of hardware.
 X Portability is not the reason: a driver is written for one device.
 T c it must access the hardware registers directly
 T c to control the hardware directly
 T i so it is portable
 
-17 c explain
+17 s explain
 Q Why are low level languages used in embedded systems with very little memory?
 A The code can be made **compact and efficient**: every **byte** matters, and the programmer has precise control.
 P compact / small / smaller / less memory / fewer bytes / every byte / bytes / efficient / optimise / optimised / optimize / optimized / precise / control / tight
@@ -107,7 +107,7 @@ T c they only have the machine code
 T c the source code is not available
 T i malware is always written in Python
 
-19 c explain
+19 f explain
 Q Who decides how efficient the machine code produced from a high level program is?
 A The **translator**, usually a compiler.
 P translator / compiler / compilers / translators
@@ -138,7 +138,7 @@ T i compiler and interpreter
 26 c explain
 Q Why does a loop in an interpreted program run slowly?
 A Each line is **translated again every time** round the loop.
-P every time / each time / again / every iteration / each iteration / repeatedly / over and over / translated again / translates again / every pass
+P every time / each time / again / every iteration / each iteration / repeatedly / over and over / translated again / translates again / every pass ; re translated / retranslated / keeps translating / keep translating / has to translate / translates it each / more than once / many times / several times / multiple times / line by line
 E A compiled loop was translated once, before the program ran.
 X Loops are allowed in interpreted programs: they are just slower.
 T c each line is translated again every time round the loop
@@ -147,7 +147,7 @@ T i loops are not allowed in interpreted programs
 
 + 27-28 = ks4/computer-science/languages-and-ides#16-17
 
-29 c explain
+29 f explain
 Q When does a compiler report the errors in a program?
 A **All together** at the **end** of compilation.
 P all together / together / at the end / all at once / at once / after / once it has finished / all the errors / every error / in one go
@@ -172,7 +172,7 @@ T c it only runs on the type of processor it was compiled for
 T c the processor type
 T i the size of the screen
 
-34 c explain
+34 s explain
 Q Why must the users of an interpreted program be given its source code?
 A The interpreter **translates the source code every time** the program runs: there is **no executable**.
 P translates / translate / translated / translating / every time / each time / whenever / no executable / not compiled / isn't compiled / no machine code / reads the source / needs the source / need the source / needs it / runs from

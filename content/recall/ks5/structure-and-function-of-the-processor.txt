@@ -11,7 +11,7 @@ T c arithmetic and logical operations
 T c calculations and comparisons
 T i it decodes instructions
 
-2 c def
+2 f def
 Q What does the Control Unit do?
 A It **decodes** instructions, generates **control signals**, **synchronises** components to the clock and directs **data flow**.
 P decodes / decode / decoding / control signals / signals / coordinates / coordinate / synchronises / synchronizes / directs / manages / data flow
@@ -22,7 +22,7 @@ T c it decodes instructions and sends control signals
 T c coordinates the other components
 T i it does the arithmetic
 
-3 c def
+3 f def
 Q What are registers?
 A Extremely **fast** storage **inside the processor** holding values **currently in use**.
 P inside the processor / in the processor / inside the cpu / in the cpu / on the processor / fastest / currently in use / in use / being used / being processed
@@ -32,7 +32,7 @@ T c fast storage inside the processor holding values in use
 T c tiny memory locations in the CPU
 T i the hard drive
 
-4 c def
+4 f def
 Q What is cache?
 A Small, very fast memory holding **recently and frequently accessed** instructions and data.
 P recently / frequently / often used / commonly used / most used / regularly used / faster than ram / quicker than ram / between ram and / between the processor and
@@ -42,7 +42,7 @@ T c small fast memory holding frequently used data
 T c memory faster than RAM that stores recently used instructions
 T i permanent storage
 
-5 c def
+5 f def
 Q What does the clock do?
 A It generates the regular **pulse** that **synchronises** all operations.
 P pulse / pulses / tick / ticks / synchronise / synchronises / synchronize / synchronizes / in step / coordinates
@@ -84,7 +84,7 @@ X The MAR holds the address.
 T c MDR
 T i MAR
 
-9 c term
+9 f term
 Q Which register holds the result of ALU operations?
 A The **accumulator**.
 P accumulator / acc
@@ -245,7 +245,7 @@ X The instruction is not split into address and data buses.
 T c opcode and operand
 T i address and data
 
-24 c def
+24 f def
 Q What is an operand?
 A The **data**, or the **address** of the data, that the instruction uses.
 P data / address / value / number / location
@@ -256,7 +256,7 @@ T c the data or the address of the data
 T c the value to use
 T i the operation to perform
 
-25 c def
+25 f def
 Q What is an opcode?
 A The part of an instruction identifying **which operation** to perform.
 P operation / which operation / command / what to do / type of instruction / add / load / store
@@ -288,7 +288,7 @@ T i the clock
 
 @ Interrupts
 
-28 c def
+28 f def
 Q What is an interrupt?
 A A **signal** from a device or program **requesting the processor's attention**.
 P signal / request / requests / requesting / attention / needs the processor / needs the cpu
@@ -329,7 +329,7 @@ T c pushed onto the stack, then popped back
 T c saved first, then restored afterwards
 T i popped, then pushed
 
-32 c def
+32 f def
 Q What is an interrupt service routine?
 A The **code** executed in **response** to a particular interrupt.
 P code / program / instructions / handles / handler / deals with / respond / response / responds
@@ -403,7 +403,7 @@ T i more cores
 
 @ Pipelining
 
-39 c def
+39 f def
 Q What is pipelining?
 A **Overlapping** the fetch, decode and execute of consecutive instructions.
 P overlap / overlapping / overlaps / at the same time / simultaneously / while / next is fetched / next instruction
@@ -481,6 +481,7 @@ T i general purpose PCs
 Q How are many real processors a hybrid of von Neumann and Harvard?
 A **Von Neumann** in main memory, **Harvard** at the **cache** level, with separate instruction and data caches.
 P cache / caches / separate caches / split cache
+W seq: von neumann & cache / caches & harvard & main memory ; seq: harvard & main memory & von neumann & cache / caches
 E Level 1 cache is often split into instruction and data caches.
 X They do not use two clocks.
 T c von Neumann main memory with separate instruction and data caches
@@ -502,6 +503,7 @@ T i RISC is complex and CISC is simple
 Q Why is pipelining easier on RISC than on CISC?
 A RISC instructions are **uniform**, the **same length**; CISC lengths **vary**.
 P uniform / same length / fixed length / fixed / same size / predictable / regular / vary / varies / variable / different lengths
+W seq: risc & vary / varies / different lengths / variable & cisc & uniform / same length / fixed length ; seq: cisc & uniform / same length / fixed length & risc & vary / varies / different lengths / variable
 E Uniform instructions move through the stages in step.
 X RISC does not have more instruction types.
 T c RISC instructions are all the same length

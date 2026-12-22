@@ -40,7 +40,7 @@ T i a computer inside a washing machine
 5 c scen
 Q Give one example of an embedded system found in a car.
 A The **engine management system**. Others include **anti lock brakes**, the **airbag controller** and **sat nav**.
-P engine management / engine control / engine / anti lock / abs / brakes / braking / airbag / airbags / sat nav / satnav / cruise control / parking sensors / climate control / fuel injection / satellite navigation / central locking / dashboard
+P engine management / engine control / engine / anti lock / abs / brakes / braking / airbag / airbags / sat nav / satnav / cruise control / parking sensors / climate control / fuel injection / satellite navigation / central locking / dashboard ; air bag / air bags / parking sensor / heated seats / windscreen wipers / electric windows / radio / infotainment / reversing camera / lane assist / tyre pressure / navigation system / GPS
 E A modern car contains dozens of embedded systems, each with one job.
 X The car itself is not the embedded system. The computer inside it is.
 T c the ABS braking system
@@ -56,7 +56,7 @@ T c its dedicated function
 
 @ Embedded versus general purpose
 
-7 c compare
+7 s compare
 Q Compare the software of an embedded system with the software of a general purpose computer.
 A An embedded system runs **firmware for one job**, held in **ROM or flash memory**, and the user **cannot install** other programs. A general purpose computer lets the user **install and remove** programs freely.
 P pair: embedded / embedded system ~ firmware / one job / one task / rom / flash / cannot install / can't install / fixed / one program / single program / dedicated
@@ -112,7 +112,7 @@ X It is not loaded from a hard drive. Most embedded systems have no hard drive.
 T c in ROM
 T i on a hard drive
 
-13 c term
+13 f term
 Q What is firmware?
 A Software **stored permanently** in ROM or flash memory that **controls the hardware** of a device.
 P rom / flash / permanent / permanently / non volatile / built in / read only / stored on the device / stored in the device
@@ -149,7 +149,7 @@ X An embedded system can have a screen, but it is small and simple.
 T c Embedded systems just have a few buttons, but a laptop has a keyboard, mouse and screen.
 T p Embedded systems have buttons.
 
-17 c term
+17 f term
 Q What kind of operating system does a typical embedded system have?
 A Often **none at all**, or a small **real time operating system**.
 P no operating system / no os / real time / small / simple / tiny / basic / minimal / lightweight / without an operating system / doesn't have an operating system / does not have an operating system / not have an operating system
@@ -158,7 +158,7 @@ X Embedded systems do not run Windows or macOS.
 T c usually none, or a small real time one
 T i Windows
 
-18 c term
+18 f term
 Q What is a real time system?
 A A system that must **respond to inputs within a guaranteed time limit**, such as an anti lock braking system.
 P guaranteed time / time limit / within a time / immediately / instantly / straight away / respond quickly / guaranteed / deadline / set time / certain time / fixed time / no delay / without delay / instant
@@ -253,7 +253,7 @@ X A general purpose computer would be far too big, too power hungry and too risk
 T c It is very reliable and it uses little power so the battery lasts.
 T p It is small.
 
-28 c term
+28 f term
 Q Give one example of a real time embedded system.
 A An **anti lock braking system**. Others include an airbag controller, a pacemaker and a traffic light controller.
 P anti lock / abs / brakes / braking / airbag / airbags / pacemaker / traffic light / traffic lights / heart monitor / autopilot / cruise control / burglar alarm / fire alarm / life support / smoke alarm

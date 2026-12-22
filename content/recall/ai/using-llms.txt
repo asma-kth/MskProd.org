@@ -1,6 +1,6 @@
 @ Choosing the next token
 
-1 c def
+1 f def
 Q What does greedy decoding always do?
 A It takes the **most likely** token.
 P most likely / highest probability / most probable / highest / likeliest / top token / biggest probability
@@ -30,7 +30,7 @@ X A high temperature would sometimes give the wrong date.
 T c low, then high
 T i high, then low
 
-4 c calc
+4 f calc
 Q The probabilities are 0.5, 0.3, 0.15 and 0.05. With top p of 0.75, how many of these tokens are kept?
 A **2**.
 P 2 / all: two
@@ -78,7 +78,7 @@ X The model cannot guess what you have in mind.
 T c say how long it should be and who it is for
 T i write it in capitals
 
-8 c def
+8 f def
 Q What is few shot prompting?
 A Putting a **few worked examples** of the task in the prompt.
 P example / examples / show it / shows it / demonstrate / samples
@@ -110,7 +110,7 @@ T i a friendly letter
 
 @ The context window
 
-11 c def
+11 f def
 Q What is the context window?
 A **Everything that the model can see at once**, measured in **tokens**.
 P see at once / can see / sees at once / remember at once / tokens / amount of text / how much text / how much it can / limit / maximum / prompt and / conversation / input
@@ -142,7 +142,7 @@ T i it makes the weights change
 
 @ Looking things up
 
-14 c misc
+14 f misc
 Q Put the steps of retrieval augmented generation in order: put the passages in the prompt, find the passages that match the question, turn the documents into embeddings.
 A **Turn the documents into embeddings**, **find** the matching passages, **put them in the prompt**.
 P seq: embeddings & find & prompt / seq: 3 & 2 & 1 / seq: third & second & first / seq: documents & find & prompt / seq: embeddings & find & put / seq: embed & find & prompt / seq: embeddings & match & prompt
@@ -182,7 +182,7 @@ X A search for the word "phone" would find nothing.
 T c because embeddings compare the meaning not the words
 T i it corrects the spelling
 
-18 c misc
+18 f misc
 Q A model needs today's weather. How does function calling let it find out?
 A It **asks the program to run a tool**, and the **result is put back** into its context.
 P tool / tools / function / functions / api / program runs / asks the program / calls / call / request / requests
@@ -204,7 +204,7 @@ X The model itself does not get smaller.
 T c it freezes the weights and trains a small update
 T i it deletes half of the weights
 
-20 c calc
+20 f calc
 Q A model has 7 billion parameters. How many gigabytes do they need with 16 bits each, and with 4 bits each?
 A **14** GB, and **3.5** GB.
 P seq: 14 & 3.5

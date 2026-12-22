@@ -2,7 +2,7 @@
 
 + 1-2 = ks4/computer-science/additional-programming-techniques#10-11
 
-3 c misc
+3 f misc
 Q An array holds 9 items. What is the index of the last one?
 A **8**, because the indexes start at 0.
 P all: 8 ; eight
@@ -13,7 +13,7 @@ T c 8
 T c eight
 T i 9
 
-4 c explain
+4 s explain
 Q Why should a loop over an array not run `FOR i ← 0 TO LEN(scores)`?
 A It runs **one step too far**: the last index is LEN minus 1, so `scores[LEN(scores)]` is **out of range**.
 P one too far / one step too far / too far / one too many / once too many / out of range / out of bounds / last index / doesn't exist / does not exist / error / off by one / len minus 1 / len(scores) - 1 / one extra
@@ -23,7 +23,7 @@ T c it runs one step too far and goes out of range
 T c the last index is LEN minus 1
 T i it misses the first item
 
-5 c explain
+5 s explain
 Q Why is an array better than 30 separate variables for 30 scores?
 A **One loop** can handle **any number of items**, instead of 30 names and 30 near identical lines.
 P loop / one loop / any number / fewer variables / one name / one identifier / less code / fewer lines / shorter / repeated code / repetition
@@ -47,7 +47,7 @@ T c Ben
 T c 'Ben'
 T i Dev
 
-10 c def need=2
+10 f def need=2
 Q What is a record?
 A A data structure holding several related values of **different data types**, each in a **named field**.
 P different / mixed / various / different types / different data types / not the same type
@@ -69,7 +69,7 @@ T c an array holds values of the same type but a record holds different types
 T p a record holds different types
 T i they are the same
 
-12 c term
+12 f term
 Q In `student.year ← 10`, what is `year`?
 A A **field** of the record `student`.
 P field / fields / attribute / property
@@ -91,7 +91,7 @@ T c 9
 T c nine
 T i 8
 
-14 c output
+14 s output
 Q What is `POSITION('Computing', 'u')`?
 A **4**: C is 0, o is 1, m is 2, p is 3 and u is 4.
 P 4 / four
@@ -121,7 +121,7 @@ T c the integer 25
 T c 25 as a number
 T i the string '25'
 
-17 c output
+17 f output
 Q What does `INT_TO_STRING(25)` give?
 A The **string** '25'.
 P string / text / str / characters
@@ -228,7 +228,7 @@ T c a random whole number from 1 to 6
 T c like a dice roll
 T i always 6
 
-30 c def
+30 f def
 Q What is a seed for random numbers?
 A The **starting value** the algorithm uses to produce its sequence.
 P starting value / start value / starting number / start number / initial value / first value / starting point / start point / where it starts / begins

@@ -40,7 +40,7 @@ X A calculation would be functional.
 T c non-functional
 T i functional
 
-5 c def
+5 f def
 Q What does a functional requirement describe?
 A Something the model must **do**.
 P what it must do / what the model must do / what it does / what it should do / what the model does / what the model should do / what it has to do / something it does / something it must do / something the model must do / must do / a task / tasks / an action / calculate
@@ -97,7 +97,7 @@ X Annotation is not decoration.
 T c to explain the reasons for each choice
 T i to fill the page
 
-10 c scen
+10 s scen
 Q A formula contains `*5`, where 5 is the cost per person. Which design rule does this break?
 A **No typed numbers in formulas**: the 5 belongs in a **labelled cell**.
 P no typed / no numbers / not typed / no hard coded / not hard coded / never type / don't type / do not type / shouldn't type / should not type / shouldn't be typed / should not be typed / own cell / labelled cell / separate cell / cell reference / refer to a cell / hard coded
@@ -107,7 +107,7 @@ T c no numbers typed into formulas
 T c the 5 should be in its own cell
 T i formulas must be long
 
-11 c misc
+11 f misc
 Q A label says "Capacity". What is missing from it?
 A Its **unit**: "Capacity (people)".
 P unit / units / people / measured in / what it is measured in
@@ -125,7 +125,7 @@ X It does not change the results of a correct formula.
 T c it stops mistakes
 T i it uses more memory
 
-13 c misc
+13 f misc
 Q Which part of `festival-model-v03.xlsx` shows good version control?
 A `v03`, the **version number**.
 P v03 / version number / version / 03 / number
@@ -154,7 +154,7 @@ T c name, data type and validation
 T p name and type
 T i the colour of the sheet
 
-15 c scen
+15 s scen
 Q A number of tickets must be whole and from 1 to 400. Write a suitable validation rule in words.
 A A **whole number** from **1 to 400**.
 P all: whole / integer & 400
@@ -186,7 +186,7 @@ T c is it up to date and from a reliable source
 T p the date
 T i the font
 
-18 c scen
+18 s scen
 Q A survey of 10 friends is used to predict demand for a whole town. What is wrong with this data?
 A The sample is **too small** and **not representative**.
 P too small / small sample / too few / not enough / not representative / unrepresentative / representative / biased / bias / only friends / not random / only ten / only 10
@@ -212,7 +212,7 @@ T c duplicates and missing values
 T p blanks
 T i too many colours
 
-20 c misc
+20 f misc
 Q A name has extra spaces in front of it and behind it. Which spreadsheet function removes them?
 A `TRIM`.
 P trim
@@ -222,7 +222,7 @@ X `LEN` only counts the characters.
 T c TRIM
 T i LEN
 
-21 c scen
+21 s scen
 Q A booking list will hold names and phone numbers. Which law must the plan consider?
 A **UK GDPR** or the **Data Protection Act 2018**.
 P gdpr / data protection
@@ -253,7 +253,7 @@ X 480 people cannot fit in the field.
 T c 400
 T i 480
 
-24 c misc
+24 f misc
 Q A decision has several outcomes. What kind of diagram makes it clear in a design?
 A A **flowchart**, or a decision tree.
 P flowchart / flow chart / flow diagram / decision tree

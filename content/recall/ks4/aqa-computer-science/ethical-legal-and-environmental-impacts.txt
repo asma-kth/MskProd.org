@@ -2,7 +2,7 @@
 
 + 1-12 = ks4/computer-science/ethical-legal-cultural-environmental#1-12
 
-13 c def
+13 f def
 Q What is a privacy issue in computing?
 A Who can **see, collect or share personal data** about someone, and whether they **agreed** to it.
 P personal data / personal information / who can see / collect / collected / collecting / share / shared / sharing / track / tracked / tracking / monitor / monitored / surveillance / consent / agreed / permission
@@ -16,7 +16,7 @@ T i making software free
 
 + 14-16 = ks4/computer-science/ethical-legal-cultural-environmental#13-15
 
-17 c term
+17 f term
 Q Which regulation works together with the Data Protection Act 2018?
 A The **UK GDPR**.
 P gdpr / general data protection regulation / uk gdpr
@@ -27,7 +27,7 @@ T c the UK GDPR
 T c GDPR
 T i the Computer Misuse Act
 
-18 c scen
+18 s scen
 Q A shop collects email addresses for receipts, then sells them to advertisers. Which data protection principle does this break?
 A Data must be collected for a **specified purpose** and **not used for another**.
 P specified purpose / specific purpose / stated purpose / purpose / not used for another / another purpose / different purpose / other purposes / only for the reason / reason it was collected
@@ -37,7 +37,7 @@ T c data must only be used for the specified purpose it was collected for
 T c it is being used for a different purpose
 T i the data is not accurate
 
-19 c explain
+19 s explain
 Q A school app meets every legal requirement for the data it collects. Why can its use of that data still be unfair?
 A The law sets out what the school **must do**; **ethics** asks whether what it chooses to do is **right**, for example judging a pupil who shares a laptop.
 P ethics / ethical / ethically / right / wrong / fair / unfair / fairness / not always fair / not necessarily fair / not always right / not necessarily right / not make it right / not make it fair / doesn't make it right / doesn't make it fair / does not make it right / does not make it fair / still be unfair / share a laptop / shares a laptop / no internet / circumstances / judge / judged / judging
@@ -52,7 +52,7 @@ T i if it is legal it must be fair
 
 + 20 = ks4/computer-science/ethical-legal-cultural-environmental#16
 
-21 c explain
+21 f explain
 Q Which single word does the work in all three Computer Misuse Act offences?
 A **Unauthorised**.
 P unauthorised / unauthorized / without permission / no permission / not authorised / not authorized / without authorisation / without authorization
@@ -62,7 +62,7 @@ T c unauthorised
 T c without permission
 T i hacking
 
-22 c scen
+22 s scen
 Q A security firm attacks a company's network with the company's written permission. Is this a crime under the Computer Misuse Act?
 A **No**: it is **authorised**, so it is lawful penetration testing.
 P authorised / authorized / permission / allowed / lawful / legal / penetration testing / pen testing / consent / agreed
@@ -90,7 +90,7 @@ T i software is expensive
 
 + 28-33 = ks4/computer-science/ethical-legal-cultural-environmental#21-26
 
-34 c misc
+34 f misc
 Q A student says open source means free of charge. Correct them.
 A Open source means the **source code is open**. Some open source software is **sold**, and much free software is not open source.
 P source code / source / code is open / code is available / see the code / modify / sold / paid / costs / can cost / not always free / not free
@@ -143,17 +143,17 @@ T c the data is held by a company in another country under different laws
 T c someone else controls your data
 T i files take up space on your device
 
-39 c explain
+39 f explain
 Q Give one practical disadvantage of cloud storage.
 A It is **unusable without an internet connection**.
-P internet / connection / offline / no connection / without a connection / without internet / wifi / signal / network
+P internet / connection / offline / no connection / without a connection / without internet / wifi / signal / network ; hacked / hack / hackers / security / privacy / subscription / monthly / pay / cost / costs / company could / lose access / slow
 E Files stored locally can still be opened offline.
 X Cloud files are usually backed up, so data loss is not the main drawback.
 T c it is unusable without an internet connection
 T c you need internet to reach your files
 T i it cannot be backed up
 
-40 c explain
+40 s explain
 Q Give one concern about wearable technology and computer based implants.
 A They create a **continuous record of a person's body**, raising questions of **who may see it**, how long it is kept, and what happens if it is **breached** or the **device fails**.
 P continuous record / record / health data / body / who may see / who can see / privacy / kept / stored / breach / breached / hacked / device fails / fails / failure / stops working / malfunction
@@ -163,7 +163,7 @@ T c they record health data, and who may see it is unclear
 T c the device could fail
 T i they are unfashionable
 
-41 c adv
+41 f adv
 Q Give one benefit of autonomous vehicles.
 A **Fewer collisions** caused by human error, and **mobility** for people who **cannot drive**.
 P fewer collisions / fewer crashes / fewer accidents / less crashes / less accidents / human error / safer / safety / mobility / cannot drive / can't drive / unable to drive / disabled / elderly / independence
@@ -174,7 +174,7 @@ T c fewer collisions caused by human error
 T c people who cannot drive can travel
 T i drivers lose their jobs
 
-42 c explain
+42 s explain
 Q Give one ethical or legal concern about autonomous vehicles.
 A **Who is liable** when one crashes, the **loss of driving jobs**, and how it should behave when **harm is unavoidable**.
 P liable / liability / responsible / responsibility / who is to blame / blame / jobs / job / unemployment / drivers / unavoidable / harm / decide who / programmed / moral / dilemma
@@ -185,7 +185,7 @@ T c who is liable when one crashes
 T c drivers could lose their jobs
 T i they use more fuel
 
-43 c explain
+43 f explain
 Q Why do data centres use so much electricity?
 A For **power** and for **cooling** the servers.
 P cooling / cool / cooled / heat / hot / power / powering / servers / always on / run all the time / 24 hours / constantly
@@ -227,7 +227,7 @@ T c add a consequence, such as which means staff can work from home
 T c it is convenient, so staff can work from home
 T i it is very convenient
 
-47 c explain
+47 s explain
 Q Why should an extended answer say who is affected?
 A **Different stakeholders** want different things, and naming that **tension** is what top level answers do.
 P stakeholders / stakeholder / different people / different groups / different things / different views / tension / disagree / customers / employees / company / public

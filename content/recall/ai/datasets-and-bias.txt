@@ -10,7 +10,7 @@ X A cleverer model does not repair bad data.
 T c if you give it bad data it will give bad answers
 T i the computer needs cleaning
 
-2 c misc
+2 f misc
 Q What is synthetic data?
 A Data that has been **made by a computer**, and not collected from the real world.
 P made by a computer / computer generated / generated / artificial / simulated / simulation / made up / created by / not real / isn't real / fake / made by a model / made by another model
@@ -92,7 +92,7 @@ X The scans are different, but they are not independent.
 T c because the model could recognise the patient instead of the illness
 T i to save space
 
-10 c calc
+10 f calc
 Q There are 2000 photos, split into 70% training, 15% validation and 15% test. How many are in the test set?
 A **300**.
 P 300
@@ -134,7 +134,7 @@ X Saving space is only a small benefit.
 T c because the same item could be in the training and the test set
 T i they are illegal
 
-14 c output
+14 f output
 Q What does this program display?
 ```python
 rows = [("Ava", 15), ("Ben", None), ("Ava", 15), ("Cai", 16)]
@@ -164,7 +164,7 @@ X A high accuracy can hide a useless model.
 T c 99.5% but it's useless as it never catches fraud
 T i 50%
 
-16 c scen
+16 f scen
 Q There are 40 real cases of fraud, and a model finds 30 of them. What is its recall?
 A **75%**.
 P 75% / 75 / 0.75 / 3/4 / 30/40 / three quarters
@@ -186,7 +186,7 @@ T i delete the rare ones
 
 @ Bias
 
-18 c def
+18 f def
 Q What is sampling bias?
 A The data **does not represent** the people whom the system will serve.
 P not represent / doesn't represent / does not represent / isn't representative / not representative / unrepresentative / represent / representative / missing groups / missing people / left out / some groups / one group / certain groups / only some / not everyone / not diverse / isn't diverse / too few
@@ -226,7 +226,7 @@ X More recorded crime is not always more crime.
 T c a feedback loop because its own decisions make the data
 T i a virus
 
-22 c output
+22 f output
 Q What does this program display?
 ```python
 right = {"A": (90, 100), "B": (5, 10)}

@@ -1,6 +1,6 @@
 @ Two's complement
 
-1 c misc
+1 f misc
 Q In 8 bit two's complement, what is the place value of the leftmost bit?
 A `-128`
 P -128 / minus 128 / negative 128
@@ -10,7 +10,7 @@ X In unsigned binary it is worth 128.
 T c -128
 T i +128
 
-2 c calc
+2 f calc
 Q What denary number is `11111110` in 8 bit two's complement?
 A `-2`
 P -2 / minus 2 / negative 2
@@ -20,7 +20,7 @@ X 254 would be right for unsigned binary.
 T c -2
 T i 254
 
-3 c calc
+3 f calc
 Q Write minus 12 in 8 bit two's complement.
 A **11110100**.
 P 11110100 / 1111 0100
@@ -55,7 +55,7 @@ T c flip all the bits then add 1
 T p flip all the bits
 T i put a 1 at the front
 
-6 c calc
+6 f calc
 Q What is the range of 5 bit two's complement?
 A `-16` to **15**.
 P all: -16 & 15 / all: minus 16 & 15 / all: negative 16 & 15
@@ -85,7 +85,7 @@ X Both methods use the same number of bits.
 T c because there is only one zero and you can subtract by adding
 T i it uses fewer bits
 
-9 c calc
+9 f calc
 Q What is the hexadecimal for `11010111`?
 A **D7**.
 P d7
@@ -97,7 +97,7 @@ T i 7D
 
 @ Bitwise operations
 
-10 c calc
+10 f calc
 Q What is `1101 AND 1011`?
 A **1001**.
 P 1001
@@ -107,7 +107,7 @@ X 1111 would be the OR.
 T c 1001
 T i 1111
 
-11 c calc
+11 f calc
 Q What is `1101 XOR 1011`?
 A **0110**.
 P 0110 / 110

@@ -21,7 +21,7 @@ T c memory was scarce
 T c it saved memory
 T i screens were small
 
-3 c misc
+3 f misc
 Q Which design typically has more registers?
 A **RISC**.
 P risc
@@ -42,7 +42,7 @@ T c one
 T c 1
 T i several
 
-5 c misc
+5 f misc
 Q Which design needs more instructions per program?
 A **RISC**.
 P risc
@@ -52,7 +52,7 @@ X CISC does more in each instruction, so needs fewer.
 T c RISC
 T i CISC
 
-6 c explain need=2
+6 s explain need=2
 Q Which design is harder to pipeline, and why?
 A **CISC**, because instruction **lengths and durations vary**.
 P cisc
@@ -83,7 +83,7 @@ X ARM is a RISC design.
 T c x86
 T i ARM
 
-9 c misc
+9 f misc
 Q Which design uses more power?
 A **CISC**.
 P cisc
@@ -147,7 +147,7 @@ T i phones are cheap
 
 @ GPUs and parallel systems
 
-15 c term
+15 f term
 Q Applying one operation to many data items at once is called what?
 A **SIMD**: single instruction, multiple data.
 P simd / single instruction multiple data / single instruction, multiple data / vector processing
@@ -217,7 +217,7 @@ T c a CPU has a few powerful cores, a GPU has thousands of simple ones
 T p a GPU has many simple cores
 T i a CPU has thousands of simple cores and a GPU has a few powerful ones
 
-21 c def
+21 f def
 Q What is a multicore processor?
 A Several **complete processing units** on **one chip**, each able to run a **separate thread**.
 P several cores / many cores / multiple cores / more than one core / two or more / processing units / complete processors / one chip / single chip / separate threads / separate thread / each core / independent
@@ -227,7 +227,7 @@ T c several complete cores on one chip
 T c more than one processing unit on a chip
 T i a processor with a fast clock
 
-22 c def
+22 f def
 Q What is parallel processing?
 A **Dividing** a task so parts run **simultaneously** on **different processors**.
 P dividing / divided / divide / split / splitting / simultaneously / at the same time / at once / different processors / multiple processors / several processors / cores
@@ -303,7 +303,7 @@ T c it only uses one core
 T c the other cores sit idle
 T i it runs on all cores
 
-29 c def
+29 f def
 Q What is a co processor?
 A A **secondary processor** that handles **specific tasks** to **relieve** the main processor.
 P secondary / second / extra / additional / specific tasks / specialised / specialized / particular tasks / relieve / takes work off / work off / offload / takes load

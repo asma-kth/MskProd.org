@@ -10,7 +10,7 @@ T c a sequence of steps that can be followed to complete a task
 T c a series of steps to complete a task
 T i a computer program
 
-2 c misc
+2 f misc
 Q Give an example of an algorithm that does not involve a computer.
 A A **recipe**, or the **instructions for changing a tyre**.
 P recipe / recipes / instructions / directions / tyre / tire / knitting / flat pack / furniture / route / dance / routine / origami / manual / guide / fire drill / getting dressed / making / brushing
@@ -20,7 +20,7 @@ T c a recipe
 T c directions to get to school
 T i a laptop
 
-3 c explain
+3 f explain
 Q How is a computer program related to an algorithm?
 A A program is an **implementation** of an algorithm, written in a **programming language**.
 P pair: program / programs ~ implementation / implements / implemented / implementing / written in code / coded / code / programming language / language / version
@@ -31,7 +31,7 @@ T c a program is an implementation of an algorithm
 T c the program is the algorithm written in a programming language
 T i an algorithm is an implementation of a program
 
-4 c misc need=2
+4 f misc need=2
 Q Give two ways an algorithm can be written down in an AQA answer.
 A Any two: **pseudo code**, **program code** or a **flowchart**.
 P pseudo code / pseudocode / pseudo
@@ -43,7 +43,7 @@ T c pseudo code and a flowchart
 T p a flowchart
 T i a spreadsheet
 
-5 c explain
+5 f explain
 Q What can you check about an algorithm before writing any code?
 A That it **works**, by **tracing** it on paper.
 P works / work / correct / correctness / trace / tracing / traced / errors / mistakes / logic / bugs
@@ -65,7 +65,7 @@ T i how fast the computer is
 
 @ Abstraction
 
-21 c misc
+21 f misc
 Q Give one detail that the London Underground map leaves out.
 A The **real distances** between stations, and the real **geography**, such as the bends of the lines and the river.
 P real distances / distances / distance / geography / real positions / exact positions / exact locations / real locations / scale / river / bends / curves / streets / roads / buildings / landmarks
@@ -75,7 +75,7 @@ T c the real distances between stations
 T c the streets above ground
 T i the station names
 
-22 c scen
+22 s scen
 Q A bus fare program keeps each passenger's age, the zones travelled and whether they hold a pass. Give one detail about the passenger it leaves out.
 A Any detail the fare does not depend on, such as their **name**, **hair colour** or **home address**.
 P name / hair / shoe / band / music / address / eye / height / weight / clothes / phone / email / hobby / hobbies / favourite / pet / school / job
@@ -85,7 +85,7 @@ T c their hair colour
 T c their name
 T i their age
 
-23 c adv
+23 f adv
 Q Give one benefit of using abstraction in a program.
 A The program is **simpler to write**, **uses less memory** and runs **faster**, is **easier to understand**, and is **more general**.
 P simpler / simple / easier / faster / quicker / less memory / less data / less storage / understand / maintain / general / reuse / reused / works for other

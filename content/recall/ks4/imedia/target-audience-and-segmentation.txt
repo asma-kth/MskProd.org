@@ -27,7 +27,7 @@ T c income and location
 T p age
 T i interests and hobbies
 
-3 c def
+3 f def
 Q What are psychographics?
 A An audience's **values**, **attitudes**, **interests** and **lifestyle**.
 P values / attitudes / attitude / interests / interest / lifestyle / aspirations / beliefs / opinions / how they think / personality / hobbies
@@ -79,7 +79,7 @@ T c it is measurable
 T c it can be tracked
 T i it is cheaper
 
-8 c term
+8 f term
 Q What is it called when a broad market is divided into groups that behave similarly?
 A **Segmentation**.
 P segmentation / segmenting / segments
@@ -101,17 +101,17 @@ T i it is cheaper
 
 @ How the audience changes the product
 
-10 c scen
+10 s scen
 Q The audience is young. Give one design decision that follows.
 A **Shorter, faster edits**, **vertical video**, an **informal tone**, or content native to the **platform**.
-P short / shorter / fast / faster / quick / vertical / informal / casual / platform / social media
+P short / shorter / fast / faster / quick / vertical / informal / casual / platform / social media ; bright / colourful / fun / slang / influencer / influencers / tiktok / youtube / instagram / phone / mobile / music / animation / cartoon / cartoons / memes / simple language / easy words / big text
 E Each audience factor leads to a decision.
 X Larger type is a decision for an older audience.
 T c shorter, faster edits
 T c an informal tone
 T i larger type
 
-11 c scen
+11 s scen
 Q The audience is older. Give one design decision that follows.
 A **Larger type**, **higher contrast**, **clearer navigation**, and no assumed app knowledge.
 P larger type / larger text / bigger text / big text / large text / larger font / bigger font / contrast / clearer navigation / simple navigation / clear navigation / simple / clearer / no app knowledge
@@ -121,7 +121,7 @@ T c larger type and higher contrast
 T c clearer navigation
 T i faster edits
 
-12 c scen
+12 s scen
 Q The audience is new to the field. How should the language change?
 A **Define terms**, **avoid jargon**, use **analogy** and **build up** gradually.
 P define / defined / explain terms / explain / avoid jargon / no jargon / without jargon / simple / simpler / plain / analogy / analogies / build up / step by step / everyday
@@ -134,14 +134,14 @@ T i use lots of technical words
 13 c scen
 Q How should the language change for an audience of experts in the field?
 A Use **technical vocabulary** without explanation, and respect **accuracy**.
-P technical / jargon / specialist / without explanation / no need to explain / don't explain / do not explain / complex / accurate / accuracy
+P technical / jargon / specialist / without explanation / no need to explain / don't explain / do not explain / complex / accurate / accuracy ; advanced / formal / complicated / detailed / more detail / in depth / professional / industry terms / industry words / subject words / subject specific / proper terms / higher level / scientific / key words / keywords
 E Experts find basic explanations patronising.
 X Avoiding all technical terms would frustrate experts.
 T c use technical vocabulary without explaining it
 T c specialist terms are fine
 T i explain every word
 
-14 c scen
+14 s scen
 Q The audience will use phones. Give one design decision that follows.
 A **Thumb reach**, **one column**, **big tap targets**, and working on a **slow connection**.
 P thumb / one column / single column / tap targets / big buttons / large buttons / bigger buttons / slow connection / small file / small files / load quickly / loads quickly / portrait
@@ -151,7 +151,7 @@ T c big tap targets
 T c one column
 T i tiny links
 
-15 c scen
+15 s scen
 Q The audience will watch in a noisy place. What must the video include, and why?
 A **Captions** and on screen text, because the **sound will be off**.
 P captions / subtitles / on screen text / text on screen / caption
@@ -172,7 +172,7 @@ T c idioms
 T c jokes that only work in one culture
 T i pictures
 
-17 c misc
+17 f misc
 Q About how many people in the UK have a disability?
 A Around **one in five**.
 P one in five / 1 in 5 / 20% / 20 percent / a fifth / one fifth
@@ -218,7 +218,7 @@ T c it is taste, not linked to the audience
 T c there is no reason linked to the audience
 T i the font is wrong
 
-21 c exam self exam=2
+21 s exam self exam=2
 Q Justify using a bold sans serif font at 18 point on a leaflet for people over 65.
 A The audience is **over 65**, and the leaflet will be read in a **waiting room**, often **without reading glasses**, so large, bold type is **easier to read**.
 P Links the choice to the audience, such as their age or eyesight
@@ -290,7 +290,7 @@ T c who you asked
 T c that they were from the target audience
 T i how many you asked
 
-28 c def
+28 f def
 Q What is a focus group?
 A A **guided discussion** with a **small group** from the audience.
 P discussion / discuss / discussing / small group / guided / talk / conversation
@@ -300,7 +300,7 @@ T c a guided discussion with a small group from the audience
 T c a small group talking about the product
 T i an online survey
 
-29 c def
+29 f def
 Q What are analytics?
 A **Measured data** about how **real users** behave.
 P measured / data / real users / behaviour / behavior / visits / visitors / device / devices / clicks / how long / statistics / stats / tracking / tracked

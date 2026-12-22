@@ -57,7 +57,7 @@ X It was needed once, but it no longer is.
 T c storage limitation
 T i accuracy
 
-6 c scen
+6 s scen
 Q Customer records are left on an unlocked laptop on a train. Which data protection principle does this break?
 A **Integrity and confidentiality**: data must be kept secure.
 P integrity / confidentiality / security / secure / kept safe
@@ -68,7 +68,7 @@ T c integrity and confidentiality
 T c it must be kept secure
 T i accuracy
 
-7 c def
+7 f def
 Q What does the accountability principle require?
 A Being able to **show** that you comply.
 P show / prove / demonstrate / evidence / records / proof / document / documented
@@ -138,7 +138,7 @@ T i a signed consent form
 
 @ Rights
 
-13 c misc
+13 f misc
 Q Within how long must an organisation answer a subject access request?
 A **One month**.
 P one month / a month / 1 month / 30 days
@@ -169,7 +169,7 @@ T c the right to erasure
 T c the right to be forgotten
 T i the right to portability
 
-16 c misc
+16 f misc
 Q Which kind of processing does a person have an absolute right to stop?
 A **Direct marketing**.
 P marketing / advertising / adverts
@@ -178,7 +178,7 @@ X A tax record cannot simply be objected to.
 T c direct marketing
 T i tax records
 
-17 c scen need=2
+17 s scen need=2
 Q A loan is refused by a computer with no human involved. What two things can the applicant ask for?
 A To be **told about** the decision, to have a **human** involved, to **give their views** and to **challenge** it.
 P human / person / someone / manager / staff
@@ -228,7 +228,7 @@ X Not every breach has to be announced to everyone.
 T c when there is a high risk to them
 T i never
 
-21 c def
+21 f def
 Q What is a Data Protection Impact Assessment?
 A A check of the **risks to people**, made **before** high risk processing begins.
 P risk / risks / before processing / before the project / before it starts / harm / privacy
@@ -239,7 +239,7 @@ T i a report after a breach
 
 @ Other laws
 
-22 c scen
+22 s scen
 Q A police analyst looks up a relative on a police database out of curiosity. They used their own login. Why is this still an offence?
 A They were **not authorised** to use it for that: **having a login is not permission**.
 P not authorised / unauthorised / not permission / no permission / without permission / not allowed / didn't have permission / no authority / not part of / no work reason / not for work / no reason
@@ -269,7 +269,7 @@ X A list of facts anyone could type quickly may not qualify.
 T c the database right
 T i a patent
 
-25 c misc
+25 f misc
 Q What should be checked before scraping data from someone else's website?
 A Its **licence** and **terms of use**.
 P licence / license / terms / terms of use / terms and conditions / permission / allowed / copyright / database right
@@ -289,7 +289,7 @@ X Not intending to discriminate is no defence by itself.
 T c the Equality Act 2010
 T i the Computer Misuse Act
 
-27 c misc
+27 f misc
 Q Which rules say that most cookies which are not essential need consent?
 A The **Privacy and Electronic Communications Regulations**.
 P privacy and electronic communications / electronic communications / pecr

@@ -163,7 +163,7 @@ X 01011111 forgets a carry.
 T c 10011111
 T i 01011111
 
-18 c def
+18 f def
 Q What is an overflow error?
 A When a result needs **more bits** than are available, so the stored answer is wrong.
 P more bits / too many bits / not enough bits / too big / too large / doesn't fit / does not fit / won't fit / bigger than 255 / over 255 / above 255 / extra bit / carry is lost / lost carry
@@ -184,7 +184,7 @@ T i 256
 
 @ Text, images and sound
 
-20 c term
+20 f term
 Q How many bits does ASCII use for each character?
 A **7**, giving 128 characters.
 P 7
@@ -211,17 +211,17 @@ X The code for '5' is not 5.
 T c 53
 T i 5
 
-23 c explain
+23 s explain
 Q What is Unicode's main advantage over ASCII?
 A It covers **every major writing system** and **emoji**.
-P languages / language / writing systems / emoji / emojis / more characters / million / every character / all characters / symbols
+P languages / language / writing systems / emoji / emojis / more characters / million / every character / all characters / symbols ; chinese / arabic / other alphabets / different alphabets / all alphabets / more letters / bigger range / wider range / larger range / anywhere in the world / whole world / all over the world
 E It has room for over a million characters.
 X Unicode is not smaller than ASCII.
 T c it covers every language and emoji
 T c it has many more characters
 T i it uses fewer bits
 
-24 c def
+24 f def
 Q What is the resolution of an image?
 A The **number of pixels**, written width by height.
 P number of pixels / pixels / width by height / width and height / how many pixels / dimensions
@@ -240,7 +240,7 @@ X 3 bits do not give 3 or 6 colours.
 T c 8
 T i 6
 
-26 c calc
+26 s calc
 Q An image is 100 by 50 pixels, with 2 bit colour depth. How many bits of raw data is that?
 A **10,000**: 2 times 100 times 50.
 P 10000
@@ -250,7 +250,7 @@ T c 10000
 T c 10,000
 T i 5000
 
-27 c def
+27 f def
 Q What is the metadata of an image?
 A **Data about the image**, such as its dimensions.
 P data about / information about / dimensions / width / height / date / camera / location / resolution
@@ -260,7 +260,7 @@ T c data about the image, such as its dimensions
 T c information like the width and height
 T i the colours of the pixels
 
-28 c def
+28 f def
 Q What is bit depth in sound?
 A How many bits store **each sample**.
 P each sample / each measurement / per sample / per measurement / bits per sample / for each sample / every sample / every measurement
@@ -271,7 +271,7 @@ T c how many bits store each sample
 T c bits per measurement
 T i samples per second
 
-29 c calc
+29 s calc
 Q A 10 second clip is recorded at 1000 Hz with 8 bit depth. How many bits of raw data is that?
 A **80,000**: 1000 times 10 times 8.
 P 80000
@@ -281,20 +281,20 @@ T c 80000
 T c 80,000
 T i 10000
 
-30 c explain
+30 s explain
 Q How is a sound wave turned into binary?
 A It is **sampled**: measured at **regular intervals**, with each measurement stored as a number.
-P sampled / sampling / samples / measured / measures / measurements / regular intervals / intervals
+P sampled / sampling / samples / measured / measures / measurements / regular intervals / intervals ; height of the wave / heights / every so often / equal intervals / many times a second / many times per second / thousands of times / analogue to digital / amplitude
 E The sample rate is how many measurements per second.
 X The wave is not stored as a picture.
 T c it is sampled at regular intervals
 T c the wave is measured many times a second
 T i it is drawn as a picture
 
-31 c explain
+31 s explain
 Q Before compression, why does better quality mean a bigger file?
 A Better quality means **more numbers** to store.
-P more numbers / more data / more bits / more samples / more pixels / more information
+P more numbers / more data / more bits / more samples / more pixels / more information ; more detail / more colours / extra data / more to store / more info / more binary / more values
 E More pixels, more colours or more samples all add bits.
 X Quality does not come for free.
 T c more numbers have to be stored

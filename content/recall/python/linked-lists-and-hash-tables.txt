@@ -1,6 +1,6 @@
 @ Linked lists
 
-1 c misc need=2
+1 f misc need=2
 Q What are the two parts of a node in a linked list?
 A The **data** and a **pointer** to the next node.
 P data / value / item / element / contents
@@ -12,7 +12,7 @@ T c data and a pointer
 T p the data
 T i index
 
-2 c misc
+2 f misc
 Q What does a head pointer do?
 A It points to the **first node**, where the list starts.
 P first node / first item / first element / start / starts / beginning / front
@@ -159,7 +159,7 @@ X The keys are not kept in order.
 T c the position is calculated so you don't search
 T i it is sorted
 
-13 c calc
+13 f calc
 Q A hash table has 10 slots and uses key MOD 10. Which slot does the key 47 go in?
 A Slot **7**.
 P 7
@@ -169,7 +169,7 @@ X 4 would be 47 DIV 10.
 T c 7
 T i 4
 
-14 c calc
+14 f calc
 Q The keys 15 and 27 go into a table of 12 slots, using key MOD 12. What happens?
 A A **collision**: both give slot **3**.
 P collision / collide / collides / clash / same slot / same index / same place / both 3 / both give 3 / both go in 3 / 3
@@ -232,7 +232,7 @@ T c more collisions so you make a bigger table and rehash
 T p there are more collisions
 T i it is sorted
 
-19 c misc need=2
+19 f misc need=2
 Q Give two qualities of a good hash function.
 A Any two of: it always gives the **same index for the same key**, it is **fast**, it **spreads keys evenly**.
 P same index / same result / same value / same output / same answer / same hash / deterministic / consistent
@@ -277,7 +277,7 @@ X A list can change, so it raises a TypeError.
 T c the tuple because it can't be changed
 T i the list
 
-23 c output
+23 f output
 Q What does this program display?
 ```python
 a = {1, 2, 3}
@@ -302,7 +302,7 @@ X A set is not faster because it is sorted.
 T c a set uses a hash table
 T i sets are sorted
 
-25 c output
+25 f output
 Q What does this program display?
 ```python
 import json

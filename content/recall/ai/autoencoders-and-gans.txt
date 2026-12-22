@@ -22,7 +22,7 @@ T i discriminative
 
 @ Autoencoders
 
-3 c misc
+3 f misc
 Q What does each half of an autoencoder do?
 A The **encoder squeezes** the input into a small code, and the **decoder rebuilds** the input from it.
 P pair: encoder ~ squeeze / squeezes / compress / compresses / shrinks / shrink / code / smaller / small / reduces ; pair: decoder ~ rebuild / rebuilds / reconstruct / reconstructs / recreates / recreate / original / back
@@ -42,7 +42,7 @@ X Some detail is always lost.
 T c so it can't just copy and has to learn the important features
 T i to give it more room
 
-5 c calc
+5 f calc
 Q An image of 28 by 28 grey pixels is squeezed into 49 numbers. How many times smaller is the code?
 A **16** times.
 P 16 / sixteen
@@ -52,7 +52,7 @@ X 28 divided by 49 leaves out one side of the image.
 T c 16
 T i 735
 
-6 c misc
+6 f misc
 Q What is an autoencoder's target output?
 A Its own **input**.
 P input / same as the input / the original / original image / same image / itself
@@ -62,7 +62,7 @@ X The useful part is the code in the middle, and not the copy.
 T c the input itself
 T i a label
 
-7 c output
+7 f output
 Q What does this program display?
 ```python
 original = [3, 8, 5]
@@ -100,7 +100,7 @@ T i the input is clean and the target is noisy
 
 @ Latent space
 
-10 c def
+10 f def
 Q What is a latent space?
 A The space made by all the **codes**, in which **similar inputs lie close together**.
 P code / codes / similar / close together / near each other / close to each other / compressed / hidden / map
@@ -142,7 +142,7 @@ T i it deletes the codes
 
 @ A contest between two networks
 
-14 c misc
+14 f misc
 Q Name the two networks in a GAN, and say which one is like a forger.
 A The **generator** and the **discriminator**: the **generator** is the forger.
 P generator
@@ -154,7 +154,7 @@ T c the generator is the forger and the other is the discriminator
 T p the generator
 T i the encoder and the decoder
 
-15 c def
+15 f def
 Q What goes into the generator, and what comes out?
 A **Random noise** goes in, and a **fake example** comes out.
 P seq: noise & fake / seq: noise & image / seq: noise & example / seq: random & fake / seq: random & image / seq: noise & picture / seq: noise & data / seq: random & picture

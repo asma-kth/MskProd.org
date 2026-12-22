@@ -50,7 +50,7 @@ X Calling it on a line of its own suggests no value comes back.
 T c a procedure
 T i a function
 
-6 c term
+6 f term
 Q In `size = area(4, 7)`, what are 4 and 7?
 A **Arguments**: the values passed in.
 P argument / arguments
@@ -83,7 +83,7 @@ T c the same code can work on different values each time
 T c you can pass in any numbers
 T i it runs faster
 
-9 c explain
+9 s explain
 Q Give one benefit of putting a task in a subprogram.
 A It is written **once** and **called wherever needed**, changed in **one place**, **tested on its own**, and makes the main program **easier to read**.
 P once / one place / no repetition / not repeated / don't repeat / do not repeat / don't have to repeat / avoid repeating / avoids repetition / less repetition / reuse / reused / reusable / call it again / called again / called many times / tested on its own / test it on its own / tested separately / test separately / easier to test / easier to read / readable / easier to follow / easier to understand / easier to change / easier to maintain / named steps
@@ -110,7 +110,7 @@ T i Hello name
 
 @ Scope
 
-11 c def
+11 f def
 Q What is a local variable?
 A A variable created **inside a subprogram**: it exists only **while that subprogram runs** and **cannot be seen** from outside.
 P inside / within / in the subprogram / in a subprogram / in a function / in a procedure / only while / while it runs / only exists / exists only / only be used / only used / cannot be seen / can't be seen / not visible / only visible / only accessed / can't be accessed / cannot be accessed
@@ -148,7 +148,7 @@ T c two subprograms can use the same name without interfering
 T c they can't be changed by accident elsewhere
 T i they are quicker to type
 
-14 c explain need=2
+14 s explain need=2
 Q When is a local variable created, and when does it disappear?
 A It is created when the subprogram **is called** and disappears when the subprogram **ends**.
 P called / call / starts / start / begins / begin / runs / is run
@@ -159,7 +159,7 @@ T c when the subprogram is called, and when it ends
 T c it is made when the function starts and removed when it finishes
 T p when it is called
 
-15 c term
+15 f term
 Q What name is given to the part of a program where a variable can be used?
 A Its **scope**.
 P scope
@@ -186,7 +186,7 @@ T p comments
 
 + 17-18 = ks4/computer-science/producing-robust-programs#20-21
 
-19 c explain
+19 s explain
 Q Why are comments best written as you go?
 A At the end, under **time pressure**, they tend to **restate the code**; written as you go, they explain the **decision** you were making.
 P time pressure / rushed / rush / rushing / hurry / short of time / restate / repeat the code / repeats the code / forget / forgotten / remember / still remember / decision / decisions / reasons / reason / fresh in your mind
@@ -200,7 +200,7 @@ T i so the program runs faster
 
 + 20 = ks4/computer-science/producing-robust-programs#3
 
-21 c explain
+21 s explain
 Q A user is 43 but types 34 as their age. Why does validation not catch this?
 A Validation checks that data is **reasonable**, not that it is **true**: 34 is a sensible age.
 P reasonable / sensible / realistic / possible / plausible / allowed / acceptable / in range / within range / within the range / valid age / only checks / not true / not whether it is true / not that it is true / can't check if / cannot check if / can't tell if / cannot tell if / not correct / not accurate
@@ -212,7 +212,7 @@ T i validation would reject it
 
 + 22-27 = ks4/computer-science/producing-robust-programs#7-12
 
-28 c term
+28 f term
 Q Which validation check does `if len(password) >= 8:` carry out?
 A A **length check**.
 P length
@@ -232,7 +232,7 @@ T c whether every character is a digit
 T c if it is a whole number
 T i whether the number is between 0 and 100
 
-30 c explain
+30 s explain
 Q In this validation loop, why is `mark` set to negative 1 before the loop?
 ```python
 mark = -1
@@ -268,8 +268,9 @@ T i to make it faster
 35 c compare need=2
 Q How is authentication different from validation?
 A Validation checks that data is **reasonable**; authentication checks that the user is **who they claim to be**.
-P reasonable / sensible / data / input / inputs / valid / acceptable / makes sense
-P who they claim / who they say / who they are / identity / identify / genuine / real user / the user / users
+P reasonable / sensible / data / input / inputs / valid / acceptable / makes sense ; format / range / type / presence / length / rules / allowed / follows the rules / correct type / right type
+P who they claim / who they say / who they are / identity / identify / genuine / real user / the user / users ; person / password / passwords / login / log in / logging in / username / fingerprint / right person / allowed to access / access ; who you are / who you say you are / really you / prove it is you / proves it is you
+W seq: validation & who they / identity / who the user / right person & authentication & reasonable / sensible / range / format / right type / correct type ; seq: authentication & reasonable / sensible / range / format / right type / correct type & validation & who they / identity / who the user / right person
 E Validation asks "is that a sensible thing to type"; authentication asks "who are you".
 X They are different jobs: a password in a valid format does not prove who typed it.
 T c validation checks data is sensible, authentication checks the user is who they say

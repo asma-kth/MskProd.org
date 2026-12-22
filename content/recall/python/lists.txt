@@ -48,7 +48,7 @@ X Index 8 is out of range.
 T c 0 and 7
 T i 1 and 8
 
-5 c scen
+5 s scen
 Q Which error does this program cause?
 ```python
 marks = [6, 9]
@@ -172,7 +172,7 @@ X The sorted copy is in m.
 T c [3, 1, 2]
 T i [1, 2, 3]
 
-14 c output
+14 s output
 Q What does this program display?
 ```python
 a = [1, 2]
@@ -319,7 +319,7 @@ X Rows come first and then columns.
 T c 3
 T i 2
 
-25 c output
+25 s output
 Q What does this program display?
 ```python
 evens = []
@@ -336,7 +336,7 @@ X The list starts empty and grows in the loop.
 T c [2, 4, 6]
 T i [2, 4, 6, 8]
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a program that keeps asking for scores until the user types `done`, then displays the scores in order, highest first.
 A For example:
 ```python

@@ -32,7 +32,7 @@ T c 1.5
 T i 0.67
 T i 10
 
-4 c misc
+4 f misc
 Q Which is better, a PUE of 1.1 or a PUE of 2.0?
 A **1.1**.
 P all: 1.1
@@ -84,7 +84,7 @@ T c mining for metals and toxic waste
 T p it ends up in landfill
 T i it uses up the internet
 
-9 c explain
+9 s explain
 Q The same job runs in two countries. Why might it release much more carbon in one of them?
 A Their **electricity** is made differently: one may burn **coal**, the other use **wind** or hydro.
 P coal / fossil / gas / wind / hydro / solar / nuclear / renewable / renewables / electricity is made / electricity is generated / grid / energy source / power source / cleaner / clean energy
@@ -93,7 +93,7 @@ X The computers may be identical.
 T c one country might use coal and the other uses wind
 T i one country is bigger
 
-10 c scen
+10 s scen
 Q A flexible job is delayed until a windy night. How does this help the environment?
 A More of the **electricity is renewable** then, so less **carbon** is released.
 P renewable / from wind / from the wind / wind power / wind energy / wind turbines / clean / cleaner / green energy / less carbon / lower carbon / fewer emissions / lower emissions / less co2 / turbines
@@ -103,7 +103,7 @@ X The job uses the same energy; the source is cleaner.
 T c more of the electricity comes from wind
 T i computers run faster at night
 
-11 c scen
+11 s scen
 Q A firm says its data has no environmental impact because it is all in the cloud. Why is this wrong?
 A The cloud is **real data centres** that use **power**, water and hardware.
 P data centre / data centres / servers / computers / power / electricity / energy / physical / uses water / use water / water for cooling
@@ -114,7 +114,7 @@ T i clouds are made of water
 
 @ Green computing
 
-12 c def
+12 f def
 Q What does virtualisation do?
 A Runs **several virtual machines** on **one physical** machine.
 P several / many / multiple / more than one / one physical / one machine / one computer / one server / fewer servers / fewer machines / share
@@ -152,7 +152,7 @@ X Refreshing more often would waste even more.
 T c refresh it once a day
 T i refresh it every minute
 
-16 c misc
+16 f misc
 Q Why does reusing a pretrained model save energy?
 A The **most costly training** has **already been done**.
 P already / already been trained / already trained / no need to train / not train / don't need to train / do not need to train / less training / from scratch / training is done / avoid training / skips
@@ -183,7 +183,7 @@ T i the efficiency is fake
 
 @ Work
 
-19 c misc
+19 f misc
 Q Give an example of routine work that is being automated.
 A **Data entry**, **basic reporting**, **first line support** or **routine document checks**.
 P data entry / typing / reporting / reports / support / customer service / customer questions / answering questions / simple questions / call centre / chatbot / chatbots / document / documents / checking / filing / invoices / checkout / checkouts / factory
@@ -193,7 +193,7 @@ T c data entry
 T c answering simple customer questions
 T i nursing
 
-20 c misc
+20 f misc
 Q Give an example of a job created by big data.
 A **Data engineer**, **data scientist**, **data analyst** or **AI ethics** officer.
 P data engineer / data scientist / data analyst / analyst / machine learning engineer / ethics / governance / data officer / ai engineer
@@ -289,7 +289,7 @@ X The other companies have not broken any rule.
 T c people stop trusting all companies that use data
 T i the other companies use the same office
 
-30 c misc
+30 f misc
 Q What should the last part of a strong answer on big data and society do?
 A Reach a **judgement**, with the **condition** that would make it worth doing.
 P judgement / conclusion / conclude / decide / decision / verdict / opinion with / condition / overall / weigh

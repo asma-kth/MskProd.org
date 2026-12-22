@@ -72,7 +72,7 @@ X A game is not needed for the computer to work.
 T c system software
 T i application software
 
-8 c scen
+8 s scen
 Q You install a program to edit photos. What kind of software is it?
 A **Application software**: it does a task for you.
 P application / applications / app / apps
@@ -202,7 +202,7 @@ T c .png
 T c jpg
 T i .mp3
 
-20 c explain
+20 s explain
 Q Why is `doc1.docx` a poor file name?
 A It does **not say what the file is**, so it is hard to find later.
 P doesn't say / does not say / not say what / no idea what / not descriptive / not meaningful / meaningless / not clear / unclear / vague / doesn't describe / does not describe / doesn't tell / does not tell / hard to find / difficult to find / can't find / cannot find
@@ -225,7 +225,7 @@ T i one big folder
 22 c compare
 Q What does Save do to the file you already have?
 A It **overwrites** it with the new version.
-P overwrites / overwrite / overwritten / replaces / replace / replaced / writes over / updates / updated
+P overwrites / overwrite / overwritten / replaces / replace / replaced / writes over / updates / updated ; saves over / save over / old version is lost / old one is lost / old one is gone / gets rid of the old
 W new copy / new name / copy
 E Save As makes a new copy with a new name instead.
 X Save does not keep the old version.
@@ -233,7 +233,7 @@ T c it overwrites it
 T c it replaces the old version
 T i it makes a new copy
 
-23 c explain
+23 s explain
 Q Why is a USB stick riskier than the school network for important work?
 A Network files are usually **backed up**; a USB stick is not, and it is easy to **lose**.
 P backed up / backup / back up / backups / not backed up / isn't backed up / aren't backed up / no backup / no back up / lost / lose / losing / easy to lose / broken / break / breaks / damaged / stolen / corrupt / corrupted
@@ -258,7 +258,7 @@ T c long and hard to guess
 T c three random words and not your name
 T p long
 
-25 c explain
+25 s explain
 Q Why should you never use the same password for two important accounts?
 A If one password is **found out**, the **other account** can be opened too.
 P other account / other accounts / both accounts / all your accounts / every account / all of them / both of them / get into both / into the other / found out / stolen / leaked / hacked / cracked / guessed
@@ -271,14 +271,14 @@ T i it is hard to remember
 26 c explain
 Q Why does a school watch what students do on its network?
 A To keep students **safe**: it is **safeguarding**, not spying.
-P safeguarding / safe / safety / protect / protects / protecting / protection / keep you safe / keep students safe / keep us safe
+P safeguarding / safe / safety / protect / protects / protecting / protection / keep you safe / keep students safe / keep us safe ; dangerous / danger / harmful / bullying / look after
 E Your school can see what you do on its network.
 X It is not to catch people out for fun.
 T c to keep students safe
 T c safeguarding
 T i to spy on students
 
-27 c explain
+27 s explain
 Q Why should you think carefully before you post something online?
 A It can be **screenshotted** and **kept forever**, even on apps that promise otherwise.
 P screenshot / screenshots / screenshotted / forever / permanent / permanently / kept / saved / copied / shared / spread / can't delete / cannot delete / can't be deleted / cannot be deleted / never goes away / can't take it back / cannot take it back / can't be undone / cannot be undone
@@ -288,7 +288,7 @@ T c it can be screenshotted and kept forever
 T c you can never take it back
 T i it can always be deleted
 
-28 c scen
+28 s scen
 Q Something online makes you uncomfortable. What should you do?
 A **Tell an adult** you trust.
 P tell an adult / tell a teacher / tell a parent / tell my parents / tell your parents / tell someone / tell a trusted adult / trusted adult / report / report it / talk to / speak to / adult / teacher / parent / parents / carer

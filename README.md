@@ -7,7 +7,8 @@ Written to the OCR specifications, with a full explanation, key terms, flashcard
 a ten question knowledge check and five auto marked exam-style questions for every
 topic, plus original full length practice papers with mark schemes.
 
-No accounts, no cookies, no adverts, no tracking.
+No accounts. Progress stays in the student's own browser. Adverts are served by Google, as the
+privacy policy on the site sets out.
 
 ## What is in it
 
@@ -95,6 +96,8 @@ static/
   css/site.css        Design system
   js/app.js           Navigation, search, progress
   js/quiz.js          Quiz engine and exam answer auto marker
+  js/recall.js        Recall Lab: rounds, marking, spaced repetition, badges, the PDF
+  css/recall.css      Recall Lab styles
   js/certificate.js   The AI certificate: unlocking, the student's details, printing
   css/certificate.css The certificate page, and the print rules that put it on one A4 page
   js/tools/, css/tools/  One script and stylesheet per interactive tool, bundled at build time
@@ -107,6 +110,13 @@ static/
   js/ct-pages.js      The adventure's teacher mode and certificate
   img/                Logo, favicon, mascot, icon sprite, share image
 ```
+
+## Recall Lab
+
+`/recall-lab/` is active recall and spaced repetition for every topic on the site: answer from
+memory, review, then answer again. The questions are plain text files, one per topic, in
+`content/recall/`. `docs/RECALL_LAB.md` explains how it works and how to add questions and topics,
+`docs/recall-lab-report.md` is the testing report, and `docs/RECALL_LAB_CHECKLIST.md` lists every topic.
 
 ## Exam papers
 

@@ -32,7 +32,7 @@ T i the column should be printed
 
 @ What is fair
 
-4 c calc
+4 f calc
 Q In group A, 60 of 100 people are approved. In group B, 30 of 120 are. Give each rate, and say whether the shares approved are equal.
 A **60%** and **25%**: they are **not equal**.
 P seq: 60 & 25 / seq: 0.6 & 0.25
@@ -42,7 +42,7 @@ X The counts cannot be compared, because the groups have different sizes.
 T c 60% and 25%, not equal
 T i 60% and 30%
 
-5 c def
+5 f def
 Q What does "equal opportunity" compare between two groups?
 A Of the people who **deserve** to be approved, the **share that is approved**.
 P deserve / deserves / deserving / qualified / should be approved / should have been approved / would repay / true positive / good enough / suitable / correctly approved / recall / who would succeed
@@ -52,7 +52,7 @@ X It does not compare everybody who applied.
 T c of the people who deserve approval, how many get it
 T i everyone who applied
 
-6 c calc
+6 f calc
 Q In group A, 45 of the 50 good applicants are accepted. In group B, 12 of 20 are. What are the two true positive rates, as percentages?
 A **90%** and **60%**.
 P seq: 90 & 60 / seq: 0.9 & 0.6
@@ -62,7 +62,7 @@ X 45 and 12 are counts, and not rates.
 T c 90% and 60%
 T i 45% and 12%
 
-7 c output
+7 f output
 Q What does this program display?
 ```python
 groups = {"A": (8, 10), "B": (6, 12)}
@@ -131,7 +131,7 @@ T i it understands wolves
 
 @ Privacy
 
-13 c def
+13 f def
 Q What is data minimisation?
 A **Collecting and keeping only** the personal data that you **really need**.
 P only what you need / only what is needed / only the data / only collect / only collecting / only keep / only keeping / only store / only storing / only use / only needed / as little / least amount / minimum / no more than / not collect / don't collect / not keep / don't keep / necessary / needed
@@ -195,7 +195,7 @@ X It is not enough to say that stickers are against the law.
 T c use other sensors and maps as well
 T i drive faster
 
-19 c def
+19 f def
 Q What does "alignment" mean for AI?
 A Making a system do **what people really intend**, and not only what it was told or rewarded for.
 P intend / intended / intends / intention / intentions / really want / actually want / really wants / actually wants / what people want / what humans want / what we want / human values / values / goals / meant
@@ -217,7 +217,7 @@ T i the user is right
 
 @ The law
 
-21 c misc
+21 f misc
 Q The AI Act of the European Union sorts systems by one thing. What?
 A By their **risk**.
 P risk / risks / danger / dangerous / how risky / harm
@@ -231,7 +231,7 @@ T i price
 Q Under this law, how is each treated: a system that chooses job applicants, a spam filter, a government that gives every citizen a social score?
 A The first is **high risk**, the second is **minimal risk**, and the third is **banned**.
 P seq: high & minimal & banned / seq: high & low & banned / seq: high & minimal & unacceptable / seq: high & low & unacceptable / seq: high & none & banned / seq: strict & few & banned / seq: high & minimal & forbidden / seq: high & low & forbidden / seq: high & low & not allowed / seq: high & minimal & not allowed / seq: high & minimal & illegal / seq: high & low & illegal
-W seq: banned & high / seq: low & high / seq: minimal & high / seq: high & banned & low
+W seq: banned & high / seq: low & high / seq: minimal & high / seq: high & banned & low ; seq: first / applicants / job & minimal / banned & second / spam & high risk / banned ; seq: second / spam & high risk / banned & first / applicants / job & minimal / banned
 E High risk systems are allowed, but must be tested, recorded and watched by people.
 X High risk does not mean banned.
 T c high risk, minimal risk, banned

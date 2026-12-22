@@ -126,7 +126,7 @@ X A WAP is not the same as the internet connection itself.
 T c a wireless access point lets devices connect without cables
 T p wireless access point
 
-14 c term
+14 f term
 Q What are transmission media?
 A The **cables or radio waves** that carry data: copper twisted pair, fibre optic, or wireless.
 P cables / cable / wires / radio waves / fibre / copper / wireless / ethernet / twisted pair / radio
@@ -156,7 +156,7 @@ X In client server, the clients are not equal to the server.
 T c A central server provides files and clients request them.
 T p There is a server.
 
-17 c adv
+17 s adv
 Q Give two advantages of a client server network over peer to peer.
 A **Central backup**, and **central management** of security, updates and user accounts. Users can also access their files from **any machine**.
 P central backup / backed up centrally / backup / backups / central management / centrally managed / security / updates / user accounts / access from any / any machine / any computer / easier to add / easy to add / more secure / managed centrally
@@ -184,7 +184,7 @@ X There is no central server in a peer to peer network.
 T c All the computers are equal and share files directly.
 T i There is a central server.
 
-20 c adv
+20 s adv
 Q Give two advantages of a peer to peer network.
 A It is **cheap**, with no server to buy, and **easy to set up**. There is also **no single point of failure**.
 P cheap / cheaper / no server / easy to set up / simple / no single point of failure / rest continue / no specialist / no network manager / less expensive / easy to install
@@ -197,17 +197,17 @@ T p cheap
 21 c scen
 Q Why might a file be unavailable on a peer to peer network?
 A It is stored on **another computer that is switched off**.
-P switched off / turned off / offline / shut down / not on / not switched on / not turned on / powered off
+P switched off / turned off / offline / shut down / not on / not switched on / not turned on / powered off ; not running / is off / turn off / turns off / switches off / disconnected / not connected / not online / asleep / crashed / broken
 E Files are spread across machines, so each owner's computer must be on.
 X The file has not been deleted. Its computer is simply off.
 T c The computer it is stored on is switched off.
 T i The server is down.
 
-22 c scen
+22 s scen
 Q A family has three computers that share one printer. Which network model suits them, and why?
 A **Peer to peer**, because it is **cheap and simple** to set up and needs no server.
 P peer to peer / p2p
-P cheap / cheaper / simple / easy / no server / small / few computers / only three / low cost
+P cheap / cheaper / simple / easy / no server / small / few computers / only three / low cost ; cheapest / not many / only 3 / small number / few devices / don't need a server / do not need a server / doesn't need a server / does not need a server / without a server / not expensive / setup / no technician / no expert
 E Client server would be needless expense for three machines.
 X A school with hundreds of computers would need client server instead.
 T c Peer to peer because it is cheap and easy.
@@ -233,11 +233,11 @@ X Devices in a star do not connect directly to each other.
 T c every computer connects to a switch in the middle
 T i every computer connects to every other computer
 
-25 c adv
+25 s adv
 Q Give one advantage and one disadvantage of a star topology.
 A Advantage: if **one cable fails**, only that device is affected. Disadvantage: if the **central switch fails**, the whole network fails.
-P one cable / only that device / one device / easy to add / few collisions / fast / good performance / dedicated connection / reliable / only one computer
-P central switch fails / switch fails / hub fails / whole network / entire network / lots of cable / expensive / more cable / everything fails
+P one cable / only that device / one device / easy to add / few collisions / fast / good performance / dedicated connection / reliable / only one computer ; rest still work / rest keep working / others still work / others keep working / other devices still / other computers still / other devices are not affected / rest of the network / the rest are fine / more secure / easy to find faults / easy to find a fault / no collisions / simple to add
+P central switch fails / switch fails / hub fails / whole network / entire network / lots of cable / expensive / more cable / everything fails ; switch breaks / switch goes down / switch stops / if the switch / whole system / single point of failure / all fail / all go down / everything goes down / everything stops / all devices / cost of the switch / costs more
 E The switch is a single point of failure.
 X In a star, one broken cable does not stop the whole network.
 T c One cable failing only affects one device, but if the switch fails the whole network fails.
@@ -265,13 +265,13 @@ T i It is lost.
 Q Compare what happens when the central switch fails in a star network with what happens when one connection fails in a mesh network.
 A In the **star**, the **whole network fails**. In the **mesh**, data is **rerouted**, so the network keeps working.
 P pair: star ~ whole network / entire network / all devices / everything / fails / stops / goes down / all computers
-P pair: mesh ~ rerouted / reroute / another route / other routes / keeps working / still works / continues / no single point / different route
+P pair: mesh ~ rerouted / reroute / another route / other routes / keeps working / still works / continues / no single point / different route ; pair: mesh ~ go another way / another path / different path / other path / alternative route / alternative path / redirected / not affected
 E This is the key exam comparison between the two topologies.
 X A mesh does not fail when one link breaks.
 T c In a star the whole network fails, but in a mesh the data is rerouted.
 T p In a star the whole network fails.
 
-29 c term
+29 f term
 Q Define latency.
 A The **delay** between data being sent and it arriving.
 P delay / time taken / how long / lag / time it takes / time to arrive
@@ -281,11 +281,11 @@ X Latency is not bandwidth. Bandwidth is capacity; latency is delay.
 T c the delay before data arrives
 T i the amount of data per second
 
-30 c explain
+30 s explain
 Q A school network slows down at lunchtime when many students go online. Explain why.
 A The **bandwidth is shared**, so with **more users**, each device gets **less of it**.
-P bandwidth / shared / share / divided / split
-P more users / more devices / more people / many users / each gets less / less each / less for each / lots of users / more traffic
+P bandwidth / shared / share / divided / split ; only so much / limited / same connection / use up / using up / splits / not enough bandwidth
+P more users / more devices / more people / many users / each gets less / less each / less for each / lots of users / more traffic ; too many people / too many users / too many devices / lots of people / lots of students / lots of users / lots of devices / more students / many students / many people / many devices / everyone / traffic / congestion / congested / less for everyone
 E Bandwidth is like lanes on a motorway: more cars, slower traffic.
 X The cables do not become slower. Each user simply gets a smaller share.
 T c The bandwidth is shared between more users so each gets less.
@@ -313,7 +313,7 @@ T p Latency is the delay.
 33 c explain
 Q How do interference and transmission errors reduce network performance?
 A Errors mean data has to be **resent**, which reduces the effective speed.
-P resent / resend / resending / retransmitted / sent again / retransmit / send again / repeated
+P resent / resend / resending / retransmitted / sent again / retransmit / send again / repeated ; try again / sent twice / sent more than once / resends / retransmission / more than once / duplicate
 E Wireless signals weaken with distance and are blocked by walls.
 X Errors do not delete data permanently; it is sent again.
 T c Data has to be sent again.

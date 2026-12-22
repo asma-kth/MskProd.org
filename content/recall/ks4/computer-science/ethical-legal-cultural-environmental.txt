@@ -20,7 +20,7 @@ X A legal issue is not a matter of opinion.
 T c something covered by the law
 T i whether it is right or wrong
 
-3 c def
+3 f def
 Q What is a cultural issue in computing?
 A How technology changes the way **groups of people live, work and interact**.
 P groups / society / people / communities / culture / how people live / way people live / interact / socialise / lifestyle / communicate / relationships
@@ -49,10 +49,10 @@ X No law forbids using an algorithm for this, so it is not mainly legal.
 T c ethical
 T i legal
 
-6 c explain
+6 s explain
 Q Explain the digital divide.
 A The **gap** between people who have reliable **access to technology and the internet** and those who do not.
-P gap / difference / unequal / inequality / split between / between those / between people
+P gap / difference / unequal / inequality / split between / between those / between people ; have access and / have access to technology and / some people have / some people don't / some people do not / not everyone has / not everyone can / without access / don't have access / do not have access / can't afford / cannot afford / haves and have nots
 P access / internet / technology / devices / computers / afford / online / broadband / connection / without the internet / without internet / without access / no internet / no access / without devices / without a computer / without computers / can't afford / cannot afford / not online / no broadband / no connection / do not have internet / do not have access
 E The divide can be between rich and poor, young and old, or city and countryside.
 X It is not about how fast computers are.
@@ -68,7 +68,7 @@ X Having no internet does not mean a person is less able.
 T c they can't access online banking or apply for jobs
 T i they spend too long online
 
-8 c explain
+8 s explain
 Q Give two environmental problems caused by making and using computers.
 A **Mining** rare earth metals destroys habitats and causes pollution, and **data centres** use huge amounts of **electricity**. Discarded devices also create **toxic electronic waste**.
 P mining / mined / rare earth / metals / habitat / habitats / pollution / pollutes / electricity / energy / power / carbon / emissions / e waste / electronic waste / toxic / landfill / lead / mercury / raw materials / data centres / water / plastic
@@ -78,7 +78,7 @@ X Screen time is a cultural concern, not an environmental one.
 T c Mining metals causes pollution and data centres use lots of electricity.
 T p It uses electricity.
 
-9 c def
+9 f def
 Q What is electronic waste, and why is it harmful?
 A **Discarded** electronic equipment. It contains **toxic substances** such as lead and mercury.
 P discarded / thrown away / old / unwanted / broken / dumped / disposed / throw away / get rid / scrapped
@@ -138,7 +138,7 @@ X The act does not ban collecting personal data. It controls how it is used.
 T c used fairly, kept accurate and kept secure
 T p kept secure
 
-15 c term
+15 f term
 Q Give two rights a person has over the data an organisation holds about them.
 A The right to **see** the data held about them, to have **errors corrected**, and to have data **erased** in some circumstances.
 P see / access / view / copy / request / find out / correct / corrected / correction / errors / mistakes / changed / updated / erased / deleted / removed / forgotten / object / stop
@@ -148,7 +148,7 @@ X People cannot demand to see anyone else's data.
 T c to see their data and have mistakes corrected
 T p to see it
 
-16 c term
+16 f term
 Q The Computer Misuse Act 1990 created three offences. Name them.
 A **Unauthorised access** to computer material; unauthorised access **with intent** to commit a further offence; **unauthorised modification** of computer material.
 P unauthorised access / access without permission / accessing without permission / hacking / gaining access
@@ -260,16 +260,16 @@ T i it is free
 
 @ Writing about impacts
 
-27 c scen
+27 s scen
 Q A supermarket replaces its staffed checkouts with self service tills. Give one ethical issue this raises.
 A **Workers may lose their jobs** to machines purely to cut costs, which raises questions of **fairness**.
-P jobs / job / unemployment / unemployed / redundant / redundancy / workers / employees / lose their jobs / fairness / fair / unfair / replaced by machines
+P jobs / job / unemployment / unemployed / redundant / redundancy / workers / employees / lose their jobs / fairness / fair / unfair / replaced by machines ; find them hard / hard to use / difficult to use / struggle / older people / old people / elderly / disabled / excluded / left out / accessibility / human contact / loneliness / lonely / talk to
 E The company is not legally obliged to keep the staff, so it is an ethical question.
 X Using more electricity is environmental, not ethical.
 T c staff could lose their jobs
 T i it uses more electricity
 
-28 c scen
+28 s scen
 Q The same self service tills could disadvantage some customers. Give one cultural issue they raise.
 A **Elderly customers** or people with **visual impairments** may find touchscreens **hard to use**, and isolated customers **lose social contact**.
 P elderly / older / old people / disabled / disabilities / visual impairments / visually impaired / blind / partially sighted / touchscreens / hard to use / difficult / social contact / talk / lonely / isolated / interaction / conversation / human contact
@@ -278,10 +278,10 @@ X Saving the shop money is not a cultural issue.
 T c elderly people may find them hard to use
 T i they cost a lot
 
-29 c explain
+29 s explain
 Q Impact questions worth eight marks are marked by levels. What do the highest levels reward?
 A A **balanced** discussion with **developed** points applied to the context, and a **conclusion**.
-P balanced / both sides / counterpoints / counterarguments / for and against / pros and cons / advantages and disadvantages / other side
+P balanced / both sides / counterpoints / counterarguments / for and against / pros and cons / advantages and disadvantages / other side ; two sides / different sides / different points of view / different viewpoints / positives and negatives / good and bad / arguments / discussion / conclusion / justified / developed / well developed / linked to the context
 P developed / development / explained / explain / conclusion / judgement / context / applied / evaluate / evaluation / detail / detailed / consequences
 E Four well developed points with a conclusion beat eight bare assertions.
 X Simply listing many points does not reach the top level.

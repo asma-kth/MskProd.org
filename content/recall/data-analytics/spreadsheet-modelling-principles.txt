@@ -11,7 +11,7 @@ T c a simplified version of a real situation
 T c lets you see what happens when you change something
 T i a picture of a spreadsheet
 
-2 c scen
+2 s scen
 Q A sheet lists last year's sales and nothing else. Is it a model? Explain why.
 A **No**: it only **records** what happened, and nothing can be **changed** to see an effect.
 P record / records / recorded / already happened / the past / history / no inputs / no formulas / can't change / cannot change / nothing to change / not calculated / no outputs / doesn't predict / does not predict
@@ -101,7 +101,7 @@ X They do not give the same kind of answer.
 T c what if changes the input to see the output, goal seeking works backwards from a target
 T i goal seeking changes the input to see what happens and what if works backwards from a target
 
-11 c def
+11 f def
 Q What is a scenario in a model?
 A A **named set of input values**.
 P set of input / set of inputs / set of values / group of inputs / group of input / group of values / collection of inputs / collection of values / pessimistic / optimistic / best case / worst case / named set
@@ -111,7 +111,7 @@ T c a set of input values with a name
 T c best case and worst case
 T i one formula
 
-12 c def
+12 f def
 Q What is optimisation?
 A Finding the **input** that gives the **best output**, often within **limits**.
 P best / most profit / maximum / highest / maximise / minimise / lowest cost / ideal / optimal
@@ -167,7 +167,7 @@ T i it can store millions of rows
 
 @ Limits and risks
 
-17 c scen
+17 s scen
 Q A company needs live reports for hundreds of staff. Which kind of tool suits this better than a spreadsheet?
 A A **business intelligence** tool, such as **Power BI** or **Tableau**.
 P business intelligence / bi tool / power bi / tableau / looker
@@ -177,7 +177,7 @@ X A shared spreadsheet quickly goes out of date.
 T c Power BI
 T i a bigger spreadsheet
 
-18 c scen
+18 s scen
 Q Huge data files must be processed in exactly the same way every night. Which tool suits this better than a spreadsheet?
 A A **program**, written in a language such as **Python** or **R**.
 P python / r / program / programming / code / script / scripts
@@ -246,7 +246,7 @@ X The dollar sign holds the row, not the column.
 T c =B2*C$1
 T i =A2*B$1
 
-25 c trace
+25 s trace
 Q Cell `C4` contains `=$A4+1`. What does it become when copied one column to the right?
 A `=$A4+1`: it **does not change**.
 P $a4+1 / not change / doesn't change / does not change / stays the same / same / unchanged

@@ -10,7 +10,7 @@ X A neural network is a tool, and not an aim.
 T c the first because it says what decision will be made
 T i the second
 
-2 c def
+2 f def
 Q What is a baseline?
 A A **simple method** that the model **has to beat**.
 P simple / simplest / beat / compare / comparison / most common / minimum / basic
@@ -30,7 +30,7 @@ X A high accuracy does not make it useful.
 T c 98% and it finds none of them
 T i 98% and it finds all of them
 
-4 c calc
+4 f calc
 Q A model flags 40 payments, and 30 of them are fraud. There were 60 frauds in all. Work out the precision and the recall.
 A Precision is **0.75**, and recall is **0.5**.
 P seq: 0.75 & 0.5 / seq: 75% & 50% / seq: 3/4 & 1/2 / seq: 30/40 & 30/60
@@ -52,7 +52,7 @@ T i worrying a healthy one
 
 @ Data
 
-6 c def
+6 f def
 Q What is data leakage in machine learning?
 A The model is trained with **information that it will not have** when it is really used.
 P won't have / will not have / not have / wouldn't have / would not have / not available / isn't available / from the test set / test data / test set / future / after the outcome / cheating / gives away the answer / the answer
@@ -94,7 +94,7 @@ T i ten is too few
 
 @ Experiments
 
-10 c def
+10 f def
 Q Some settings of a network are chosen by people before training begins. What are they called? Give one example.
 A **Hyperparameters**, such as the **learning rate** or the **number of layers**.
 P hyperparameter / hyperparameters / hyper parameters / hyper parameter
@@ -106,7 +106,7 @@ T c hyperparameters, like the learning rate
 T p the learning rate
 T i the weights and the biases
 
-11 c calc
+11 f calc
 Q A grid search tries 4 learning rates with 3 batch sizes and 2 depths. How many models must be trained?
 A **24**.
 P 24
@@ -232,7 +232,7 @@ X Watching only whether the server is running would miss most problems.
 T c its accuracy on new data
 T i the logo
 
-23 c output
+23 f output
 Q What does this program display?
 ```python
 weekly_accuracy = [0.91, 0.90, 0.92, 0.84, 0.79]
@@ -247,7 +247,7 @@ X The list holds the numbers of the weeks, and not the scores.
 T c [4, 5]
 T i [3, 4]
 
-24 c misc
+24 f misc
 Q Name one thing that a model card should say.
 A What the model is **for**, how it was **trained**, how well it works for **different groups**, or its **limits**.
 P limit / limits / limitation / limitations / intended / purpose / what it is for / what it's for / what it does / groups / group / performance / accuracy / how well / trained / training data / data / risk / risks / should not be used / shouldn't be used / not for / mistakes / bias / ethical

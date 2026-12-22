@@ -22,7 +22,7 @@ T c streaming
 T c social media
 T i a DVD
 
-3 c explain
+3 s explain
 Q Why does a print project need more checking than an online one?
 A Print **cannot be corrected** once produced; online can be fixed at any time.
 P can't be corrected / cannot be corrected / can't be changed / cannot be changed / can't be fixed / cannot be fixed / can't update / cannot update / can't be updated / cannot be updated / permanent / once printed / no corrections / can't edit / cannot edit / mistakes stay
@@ -87,7 +87,7 @@ T c people who block online adverts
 T c people who use ad blockers
 T i nobody
 
-8 c explain
+8 s explain
 Q Why is packaging still important to a brand?
 A It reaches the customer at the **moment of choosing**.
 P moment of choosing / choosing / chooses / point of sale / in the shop / in store / when they buy / when buying / decide / deciding / on the shelf / shelf
@@ -97,7 +97,7 @@ T c it reaches the customer at the moment of choosing
 T c it is there on the shelf when they decide
 T i it keeps the product dry
 
-9 c compare need=2
+9 s compare need=2
 Q A band has recorded its album. How does the cost of one more CD compare with the cost of one more stream?
 A One more **CD** needs another **disc, case and insert**, plus **storage, postage** and the shop's share; one more **stream** costs **almost nothing**.
 P pair: cd / cds ~ disc / case / insert / postage / storage / shop / manufacturing / costs more / expensive / money / materials / more
@@ -108,7 +108,7 @@ T c a CD needs a disc and postage, a stream costs almost nothing
 T p a CD costs more
 T i they cost the same
 
-10 c misc
+10 f misc
 Q Which kind of distribution gives detailed analytics about its audience?
 A **Online** distribution.
 P online / digital / internet / websites / streaming
@@ -118,7 +118,7 @@ X A printed leaflet cannot report who read it.
 T c online
 T i physical
 
-11 c explain
+11 s explain
 Q Why might an online product not last as long as a physical object?
 A It depends on a **service** continuing to **exist**.
 P service / platform / company / server / servers / continue / continuing / shut down / shuts down / closes / disappear / disappears / exist / exists / power / electricity
@@ -145,7 +145,7 @@ T c accessibility and HTTPS
 T p fast loading
 T i bleed
 
-13 c term
+13 f term
 Q What is a layout that adapts to the screen it is viewed on called?
 A **Responsive** design.
 P responsive
@@ -169,7 +169,7 @@ T c make the point in the first seconds and upload natively
 T p captions
 T i a link to another site
 
-15 c def
+15 f def
 Q What is a native upload?
 A Posting a video **directly to a platform** rather than **linking** to it elsewhere.
 P directly / straight to / onto the platform / on the platform / not a link / not linking / instead of a link / rather than a link / upload it there / upload to the platform / uploaded there
@@ -208,7 +208,7 @@ T c a privacy declaration and store artwork
 T p an age rating
 T i bleed
 
-18 c explain
+18 s explain
 Q Why should a designer check the printer's own specification before designing?
 A **Every printer** publishes **its own** requirements; common figures such as 300 ppi are not fixed rules.
 P own specification / own requirements / every printer / each printer / different / differ / differs / varies / vary / not fixed / not the same / their own
@@ -261,7 +261,7 @@ X Downloaded files can be used offline.
 T c streaming
 T i downloading
 
-23 c misc
+23 f misc
 Q Which delivery method suits offline use and repeat listening?
 A **Downloading**.
 P downloading / download / downloads / downloaded
@@ -271,7 +271,7 @@ X Streaming needs a continuous connection.
 T c downloading
 T i streaming
 
-24 c misc
+24 f misc
 Q When media is streamed, who keeps the file?
 A The **platform**.
 P platform / service / company / provider / server / servers
@@ -300,7 +300,7 @@ T i which platform is newest
 26 c explain
 Q Why choose a platform where the audience already is?
 A Reaching them there is **cheaper** than **moving them**.
-P cheaper / cheap / easier / less effort / costs less / moving them / move them / already there / don't have to move / do not have to move
+P cheaper / cheap / easier / less effort / costs less / moving them / move them / already there / don't have to move / do not have to move ; they already use / they are already / already use / already on / more people will see / more people see / reach more / reaches more / see it / will see it / will find it / find it / saves money / saves time / don't need to find / do not need to find / no need to persuade / don't have to persuade / do not have to persuade / bigger reach
 E The audience will not move platform for one product.
 X The newest platform is not always the best.
 T c reaching them is cheaper than moving them
@@ -342,7 +342,7 @@ T c the justification
 T c the reasons you give
 T i the choice
 
-30 c exam self exam=4
+30 s exam self exam=4
 Q A local bakery wants to promote a new delivery service to people in its town. Recommend one platform and justify it.
 A **A local community social media group**: the audience is **already there** and checks it daily. The post must make its point in the **first seconds** with a clear **call to action** to order. Reach is limited to members, so a **leaflet** through local doors would back it up.
 P Names a platform

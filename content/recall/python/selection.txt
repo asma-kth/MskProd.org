@@ -61,7 +61,7 @@ X A is not displayed.
 T c B
 T i A
 
-6 c output
+6 s output
 Q What does this program display?
 ```python
 temp = 18
@@ -102,6 +102,7 @@ T i Bigger
 Q What is the difference between `elif` and a second `if`?
 A `elif` is tested **only when the conditions above were false**; a second `if` is **always tested**.
 P always / only when / only if / were false / was false / is false / are false / isn't true / wasn't true / not true / skipped / skips / skip / independent / separate / separately / both can run / both could run / more than one can run
+W seq: elif & always & second if / second & only when / only if / only tested ; seq: second if / second & only when / only if / only tested & elif & always
 E Only one branch of an `if` and `elif` chain runs.
 X They do not mean the same thing.
 T c elif only runs if the one above was false
@@ -236,7 +237,7 @@ T i no output
 
 @ Patterns
 
-20 c def
+20 f def
 Q What is nested selection?
 A An `if` **inside** another `if`.
 P inside / within / if in an if / if in another if / if statement in another / in another if
@@ -246,7 +247,7 @@ X Two `if`s one after the other are not nested.
 T c an if inside another if
 T i one if after another
 
-21 c output
+21 s output
 Q What does this program display?
 ```python
 logged_in = True
@@ -316,7 +317,7 @@ X Only one message is displayed.
 T c Large odd
 T i Small odd
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q A cinema charges £5 for under 16s, £6 for over 65s and £9 for everyone else. Write a program that asks for an age and displays the price.
 A For example:
 ```python

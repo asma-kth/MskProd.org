@@ -82,7 +82,7 @@ X ELIZA was a program that chatted.
 T c perceptron
 T i ELIZA
 
-9 c scen
+9 s scen
 Q ELIZA replied "Why do you need a holiday?" to somebody who typed "I need a holiday". How did it do this?
 A It **matched a pattern** in the words, and put them into a **ready made question**.
 P pattern / patterns / matched / match / matches / matching / template / templates / rule / rules / ready made / swapped / rearranged / reused the words / repeated the words / keyword / keywords / turned it into a question / turns it into a question
@@ -92,7 +92,7 @@ X It had no idea what a holiday is.
 T c it matched the pattern "I need" and filled in a question
 T i it understood the person
 
-10 c def
+10 f def
 Q What is the ELIZA effect?
 A People **believe that a program understands them** when it does not.
 P understands / understand / understanding / understood / human like / like a human / real person / has feelings / feelings / emotions / intelligent / conscious
@@ -117,7 +117,7 @@ X The program does not know what the words mean.
 T c How long have you been worried about maths?
 T i How long have you been I am worried about maths?
 
-12 c misc
+12 f misc
 Q Which simple logic function did Minsky and Papert show that a perceptron with one layer cannot learn?
 A **XOR**: exclusive or.
 P xor / exclusive or / eor
@@ -127,7 +127,7 @@ X AND and OR can both be learned by one layer.
 T c XOR
 T i addition
 
-13 c def
+13 f def
 Q Researchers speak of an "AI winter". What gets colder?
 A **Funding and interest**: they fall after too many **promises**.
 P funding / money / investment / interest / research stopped / research slowed / less research
@@ -169,7 +169,7 @@ X They did not learn anything from data.
 T c someone had to update all the rules by hand
 T i they learned the wrong things
 
-17 c misc
+17 f misc
 Q What did backpropagation make possible in 1986?
 A Training networks with **hidden layers**.
 P hidden layer / hidden layers / multilayer / multi layer / more layers / many layers / several layers / more than one layer / deeper / deep networks / layers

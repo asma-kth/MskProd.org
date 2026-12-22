@@ -1,6 +1,6 @@
 @ Formulas and functions
 
-1 c explain
+1 s explain
 Q You type `A1` into a cell, without an equals sign. What does the spreadsheet store?
 A **Text**: it shows exactly what you typed and calculates nothing.
 P text / as text / just text / words / letters / not a formula / isn't a formula / no calculation / doesn't calculate / does not calculate / what you typed
@@ -20,7 +20,7 @@ X It does not show the letters A1.
 T c 7
 T i A1
 
-3 c explain
+3 s explain
 Q Why is `=B2*0.2` better than `=45*0.2`?
 A It refers to a **cell**, so it **updates automatically** when the data changes.
 P updates / update / updated / automatically / recalculates / cell reference / refers to a cell / reference / when the data changes / if the data changes / answer changes / changes too / changes as well / don't have to retype / doesn't need retyping
@@ -111,7 +111,7 @@ X Nested IFs give more than two outcomes.
 T c Fail
 T i Merit
 
-12 c def
+12 f def
 Q What is a range, such as `B2:B20`?
 A A **block of cells**, from the top left to the bottom right.
 P block of cells / group of cells / cells between / all the cells / every cell / set of cells / cells from / column of cells
@@ -133,7 +133,7 @@ X Copying right would change the column instead.
 T c B3
 T i C2
 
-14 c explain
+14 s explain
 Q What do the dollar signs in `$B$2` do?
 A They **lock** the reference, so it **never changes** when the formula is copied.
 P lock / locks / locked / fixed / fix / doesn't change / does not change / won't change / never changes / stays the same / same cell / absolute
@@ -143,7 +143,7 @@ T c they lock it so it does not change when copied
 T c it stays the same cell
 T i they show money
 
-15 c scen
+15 s scen
 Q A VAT rate is stored once, in E1. Why should the formula use `$E$1`?
 A So **every row** refers to the **same cell** when the formula is copied down.
 P same cell / every row / all rows / doesn't change / does not change / won't move / not move / stays / locked / lock / fixed
@@ -163,7 +163,7 @@ X That is wrong for a VAT rate stored only in E1.
 T c =B3*E2
 T i =B3*E1
 
-17 c term
+17 f term
 Q What does the reference `$B2` lock?
 A The **column**, but not the row.
 P column / col
@@ -177,7 +177,7 @@ T i the row
 18 s explain
 Q A formula works in the first row, but gives nonsense when copied down. What is the most likely cause?
 A A reference that should have been **absolute** moved: it needed **dollar signs**.
-P absolute / dollar / dollar signs / $ / locked / lock / should not have moved / shouldn't have moved / moved
+P absolute / dollar / dollar signs / $ / locked / lock / should not have moved / shouldn't have moved / moved ; reference changed / references changed / cell changed / cell reference moved / relative / absolute reference / not fixed / wasn't fixed / was not fixed / F4
 E Check which reference should have stayed fixed.
 X The data is probably fine: the reference is the problem.
 T c it needed an absolute reference
@@ -186,7 +186,7 @@ T i the numbers are wrong
 
 @ Modelling, charts and good design
 
-19 c def
+19 f def
 Q What is a spreadsheet model?
 A A spreadsheet that represents a **real situation** so you can ask **what if** questions.
 P real situation / real life / real world / represents / simulation / what if / predict / predictions / test changes
@@ -199,14 +199,14 @@ T i a chart
 20 c explain
 Q Why is a model useful for working out the effect of a price rise?
 A You change **one input** and every figure **updates instantly**.
-P updates / update / instantly / automatically / one input / change one / recalculates / quickly / quick / one keystroke
+P updates / update / instantly / automatically / one input / change one / recalculates / quickly / quick / one keystroke ; change the price / changes automatically / by itself / straight away / works it out / works out / recalculated / calculates / what if
 E It takes one keystroke rather than an hour with a calculator.
 X The model does not guess: it recalculates from the inputs.
 T c you change one input and everything updates instantly
 T c it recalculates automatically
 T i it makes prices go up
 
-21 c misc
+21 f misc
 Q Which chart type is best for comparing separate categories?
 A A **bar** or **column** chart.
 P bar / column
@@ -216,7 +216,7 @@ X A line chart is for change over time.
 T c a bar chart
 T i a line chart
 
-22 c misc
+22 f misc
 Q Which chart type shows whether two things are related?
 A A **scatter** graph.
 P scatter / scattergraph
@@ -251,7 +251,7 @@ T p a title
 25 c explain
 Q What does data validation do in a spreadsheet?
 A It **restricts** what can be typed into a cell.
-P restricts / restrict / limits / limit / only allows / only allow / stops / prevents / blocks / controls what
+P restricts / restrict / limits / limit / only allows / only allow / stops / prevents / blocks / controls what ; wrong data / invalid data / incorrect data / checks what / checks the data / checks that / only lets / only let / doesn't let / does not let / not allow / doesn't allow / does not allow / drop down
 E A mark cell could accept only whole numbers from 0 to 100.
 X Data validation does not change the colour of a cell.
 T c it restricts what can be typed into a cell
@@ -268,7 +268,7 @@ T c so it stays visible while scrolling
 T c you can always see the headings
 T i so nobody can edit it
 
-27 c misc
+27 f misc
 Q Which feature colours every mark below 40 in red automatically?
 A **Conditional formatting**.
 P conditional formatting / conditional

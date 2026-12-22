@@ -1,6 +1,6 @@
 @ Binary search trees
 
-1 c def
+1 f def
 Q What is the root of a tree?
 A The node at the **top**, which has **no parent**.
 P top / no parent / without a parent / doesn't have a parent / does not have a parent / first node / starting node / start of the tree
@@ -10,7 +10,7 @@ X A node with no children is a leaf.
 T c the top node
 T i the bottom node
 
-2 c misc
+2 f misc
 Q How many children can a node in a binary tree have, at most?
 A **2**.
 P 2 / two children / two nodes / two branches / all: two
@@ -50,7 +50,7 @@ X This is not true if the tree is unbalanced.
 T c each step removes half of the tree
 T i it is small
 
-6 c output
+6 f output
 Q What does this program display?
 ```python
 tree = (6, (2, None, None), (9, None, None))
@@ -75,14 +75,14 @@ Q A tree has root 6, left child 2 and right child 9. Give its pre order and post
 A Pre order: **6, 2, 9**. Post order: **2, 9, 6**.
 P 6 2 9 / 6, 2, 9
 P 2 9 6 / 2, 9, 6
-W 2, 6, 9 / 2 6 9
+W 2, 6, 9 / 2 6 9 ; seq: pre order / pre / preorder & 2 9 6 / 2, 9, 6 & post order / post / postorder & 6 2 9 / 6, 2, 9 ; seq: post order / post / postorder & 6 2 9 / 6, 2, 9 & pre order / pre / preorder & 2 9 6 / 2, 9, 6
 E Pre order visits the root first, and post order visits it last.
 X 2, 6, 9 is the in order traversal.
 T c pre order 6, 2, 9 and post order 2, 9, 6
 T p 6, 2, 9
 T i 2, 6, 9
 
-8 c misc
+8 f misc
 Q Which traversal gives the values of a binary search tree from smallest to largest?
 A **In order**.
 P in order / inorder / in-order
@@ -105,7 +105,7 @@ T i pre order
 10 s scen
 Q You delete a node with two children from a binary search tree. Which value can take its place?
 A The **smallest** value in its **right subtree**.
-P smallest in the right / smallest value in the right / smallest on the right / smallest from the right / lowest in the right / minimum of the right / minimum in the right / smallest right / in order successor / inorder successor / successor / next largest / next biggest / largest in the left / largest value in the left / largest on the left / predecessor
+P smallest in the right / smallest value in the right / smallest on the right / smallest from the right / lowest in the right / minimum of the right / minimum in the right / smallest right / in order successor / inorder successor / successor / next largest / next biggest / largest in the left / largest value in the left / largest on the left / predecessor ; biggest in the left / biggest value in the left / biggest from the left / highest in the left / biggest on the left
 W smallest in the left / largest in the right / its left child / its parent
 E Everything on the left is still smaller, and everything on the right is still larger.
 X The largest value on the left would also work.
@@ -155,7 +155,7 @@ X A graph may contain loops.
 T c a tree has no cycles
 T i tree has loops
 
-14 c misc
+14 f misc
 Q On a map stored as a graph, what could the weight of an edge be?
 A The **distance**, or the time or cost of the journey.
 P distance / length / miles / kilometres / km / time / cost / price / how far / how long / speed / toll / traffic
@@ -175,7 +175,7 @@ X Undirected edges can be used in both directions.
 T c directed because it goes one way
 T i undirected
 
-16 c output
+16 f output
 Q What does this program display?
 ```python
 graph = {"A": ["B", "C"], "B": ["A"], "C": ["A", "D"], "D": ["C"]}
@@ -192,7 +192,7 @@ X There are 6 entries, but only 3 edges.
 T c 3
 T i 6
 
-17 c calc
+17 f calc
 Q How many cells does an adjacency matrix need for 30 vertices?
 A **900**.
 P 900

@@ -20,7 +20,7 @@ X Constants such as the 4 are dropped.
 T c O(n^2)
 T i O(4n^2)
 
-3 c misc
+3 f misc
 Q What is the best case for a linear search of n items?
 A The target is the **first** item: `O(1)`.
 P first / o(1) / one comparison / 1 comparison / at the start / at the beginning / constant
@@ -58,7 +58,7 @@ X It does not take 32 steps.
 T c 6
 T i 32
 
-6 c calc
+6 f calc
 Q A binary search of 1000 items needs at most 10 comparisons. About how many does it need for 2000?
 A **11**.
 P 11 / one more / 1 more / one extra / 1 extra
@@ -68,7 +68,7 @@ X The number of steps does not double.
 T c 11
 T i 20
 
-7 c calc
+7 f calc
 Q An `O(n^2)` algorithm takes 3 seconds for some data. About how long will it take for twice as much data?
 A **12 seconds**.
 P 12
@@ -90,7 +90,7 @@ T i quadratic
 
 @ Reading code
 
-9 c misc
+9 f misc
 Q What is the time complexity of this function for a list of n items?
 ```python
 def show(items):
@@ -107,7 +107,7 @@ X They are not nested, so it is not n squared.
 T c O(n)
 T i O(n^2)
 
-10 c misc
+10 f misc
 Q What is the time complexity of this function for a list of n items?
 ```python
 def pairs(items):
@@ -139,7 +139,7 @@ X A loop inside a loop is not always n squared.
 T c O(n)
 T i O(n^2)
 
-12 c misc
+12 f misc
 Q What is the time complexity of this function?
 ```python
 def halve(n):
@@ -216,7 +216,7 @@ X For one check of a short list, it would hardly matter.
 T c a set
 T i in a list
 
-18 c def
+18 f def
 Q What does the space complexity of an algorithm tell you?
 A How the **memory** an algorithm needs **grows** with the size of the input.
 P memory / storage / ram / extra space

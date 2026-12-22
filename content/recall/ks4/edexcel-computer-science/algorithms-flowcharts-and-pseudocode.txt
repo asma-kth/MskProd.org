@@ -10,7 +10,7 @@ T c a precise sequence of steps that solves a problem
 T c a set of instructions to complete a task
 T i a computer
 
-2 c term need=2
+2 f term need=2
 Q Which two things make an algorithm precise?
 A Every step is **unambiguous**, and the algorithm **always finishes**.
 P unambiguous / clear / one meaning / only one meaning / no ambiguity / not ambiguous / exact / no confusion
@@ -23,7 +23,7 @@ T p every step is clear
 3 c explain
 Q How is a program different from an algorithm?
 A A program is an algorithm **written in a programming language** so a **computer can run** it.
-P programming language / language / python / coded / code / computer can run / run / runs / executed / execute
+P programming language / language / python / coded / code / computer can run / run / runs / executed / execute ; steps / plan / written in / written using / works on a computer / computer understands / computer can understand / syntax / implementation / implements / implemented
 E "Write an algorithm" asks for correct logic, not perfect Python syntax.
 X A program is not always longer: it is the same logic in a language.
 T c a program is the algorithm written in a language a computer can run
@@ -57,7 +57,7 @@ T i which one has more lines
 13 c explain
 Q Why is `add one to count` wrong inside a decision diamond?
 A It is a **statement**; a decision must contain a **question or condition**.
-P question / condition / statement / instruction / not a question / yes or no / true or false / process / rectangle
+P question / condition / statement / instruction / not a question / yes or no / true or false / process / rectangle ; asks / ask / isn't a question / is not a question / not a condition / isn't a condition / action / process box / answer / two outcomes / compare / comparison
 E `count > 10` is a correct decision.
 X A decision diamond never holds an instruction.
 T c it is a statement, but a decision must hold a question or condition
@@ -89,7 +89,7 @@ T i the password is accepted
 
 + 16 = ks4/computer-science/designing-algorithms#8
 
-17 c term
+17 f term
 Q Which language do 1CP2 papers use for program code?
 A **Python**, following Pearson's Programming Language Subset.
 P python / programming language subset / pls
@@ -139,10 +139,10 @@ T c it joins the values together
 T c concatenation
 T i it adds numbers
 
-22 c explain
+22 s explain
 Q Why can a `WHILE` loop run zero times?
 A It tests its condition **before** the body, so if it is **already false**, the body never runs.
-P before / at the start / first / beginning / already false / false at the start / top
+P before / at the start / first / beginning / already false / false at the start / top ; not true / isn't true / is not true / false straight away / false immediately / never met / not met / isn't met / condition is false / start of the loop
 E The condition is tested before every pass, including the first.
 X A `REPEAT ... UNTIL` loop tests at the end instead.
 T c it tests the condition before the body, which may already be false
@@ -160,7 +160,7 @@ T c it tests its condition after the body
 T c the check is at the end
 T i it tests before the body
 
-24 c term
+24 f term
 Q What kind of iteration does a `FOR` loop give?
 A **Count controlled**: it runs a set number of times.
 P count / counted / counting / set number / fixed number / number of times / definite
@@ -187,7 +187,7 @@ T i it repeats forever
 
 + 27-28 = ks4/computer-science/designing-algorithms#19-20
 
-29 c explain
+29 s explain
 Q Why should you never overwrite a value in a trace table?
 A The **history** of values is the point: write a **new row** whenever a value changes.
 P history / record / previous / earlier / old value / old values / every change / each change / see the changes / track / new row / working
@@ -197,7 +197,7 @@ T c the history is the point, so write a new row
 T c you need to see every change
 T i it saves space
 
-30 c explain
+30 s explain
 Q Why fill in every row of a trace table, even if you know the final answer?
 A The **rows earn the marks**: one slip can still leave credit for the rest.
 P rows / marks / marked / working / method / credit / slip / mistake / error / partial / still get marks
@@ -207,7 +207,7 @@ T c the rows earn the marks, so one slip still leaves credit
 T c the working is marked
 T i it looks neater
 
-31 c trace
+31 s trace
 Q What is printed?
 ```python
 total = 0
@@ -224,7 +224,7 @@ X 6 is the total after only three passes.
 T c 10
 T i 6
 
-32 c trace
+32 s trace
 Q In that loop, what value does `count` finish on?
 ```python
 total = 0
@@ -240,7 +240,7 @@ X It does not finish on 4: the last pass adds one more.
 T c 5
 T i 4
 
-33 c trace
+33 s trace
 Q How many times does the body of this loop run?
 ```python
 x = 10
@@ -316,7 +316,7 @@ T c a value that cannot change while the program runs
 T c a fixed named value
 T i a value that changes
 
-42 c def
+42 f def
 Q What is selection?
 A **Choosing** which instructions run, based on whether a **condition** is true.
 P choose / chooses / choosing / choice / decision / decide / decides / condition / branch / branches / which path / true or false
@@ -326,7 +326,7 @@ T c choosing which instructions run based on a condition
 T c a decision between paths
 T i repeating instructions
 
-43 c def
+43 f def
 Q What is iteration?
 A **Repeating** a set of instructions, a fixed number of times or while a condition holds.
 P repeat / repeats / repeating / repeated / repetition / loops / looping / again / over and over / more than once

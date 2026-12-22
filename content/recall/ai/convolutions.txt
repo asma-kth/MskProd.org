@@ -32,7 +32,7 @@ T i it has a separate kernel for each side
 
 @ How it works
 
-4 c def
+4 f def
 Q What is a kernel?
 A A **small grid of weights** that **slides over** the image.
 P grid / weights / filter / small matrix / slides / slide / moves over / moves across / small window / 3 by 3 / 3 x 3 / 3x3
@@ -42,7 +42,7 @@ X The word has another meaning in operating systems.
 T c a small grid of weights that slides over the image
 T i the core of the operating system
 
-5 c misc
+5 f misc
 Q At each position, what does the kernel do with the pixels under it? Give both steps in order.
 A **Multiply** each pixel by its weight, and then **add up** the results.
 P seq: multiply & add / seq: multiplies & adds / seq: multiply & sum / seq: multiplies & sums / seq: multiplied & added / seq: times & add / seq: product & sum / seq: products & add / seq: multiply & total / dot product / weighted sum
@@ -52,7 +52,7 @@ X Taking the largest value is pooling.
 T c multiply each pixel by the weight and add them up
 T i finds the largest
 
-6 c calc
+6 f calc
 Q A 3 by 3 patch is all 2s, and the kernel is all 1s. What number comes out?
 A **18**.
 P 18
@@ -97,7 +97,7 @@ X The output is shorter than the row, because the kernel must fit inside it.
 T c [9, 9, 0, -9]
 T i [0, 9, 9, 0]
 
-10 c def
+10 f def
 Q One kernel has slid over the whole image. What do we call the grid of its results, and what does it show?
 A A **feature map**: it shows **where the kernel's pattern appears**.
 P feature map / feature maps / activation map
@@ -141,7 +141,7 @@ T i a vertical edge
 
 @ Stride and padding
 
-14 c def
+14 f def
 Q What does a stride of 2 mean?
 A The kernel **moves 2 pixels** at a time.
 P 2 pixels / two pixels / moves 2 / moves two / moves by 2 / jumps 2 / jumps two / jump of 2 / jump of two / skips / every other / every second / steps of 2 / steps of two
@@ -151,7 +151,7 @@ X It is not the size of the kernel.
 T c it moves 2 pixels each time
 T i the kernel is 2 wide
 
-15 c calc
+15 f calc
 Q A 3 by 3 kernel slides over an 8 by 8 image, with stride 1 and no padding. How wide is the output?
 A **6**.
 P 6 / 6 by 6 / 6x6 / six
@@ -198,7 +198,7 @@ T i to make it prettier
 
 @ Colours and many filters
 
-19 c calc
+19 f calc
 Q How many weights does one 3 by 3 kernel have for a colour image, not counting the bias?
 A **27**.
 P 27 / 3 x 3 x 3 / 3*3*3

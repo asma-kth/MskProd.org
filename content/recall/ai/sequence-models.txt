@@ -1,6 +1,6 @@
 @ Predicting the next word
 
-1 c def
+1 f def
 Q What is the main job of a language model?
 A To say **how likely** each possible **next token** is.
 P next word / next token / what comes next / what word comes / probability / probabilities / how likely / likely
@@ -10,7 +10,7 @@ X It does not look up its answers in a list.
 T c to predict the next word
 T i to look up answers
 
-2 c misc
+2 f misc
 Q Put the steps of writing text in order: add it to the text, find the probabilities, choose one token.
 A **Find the probabilities**, **choose** one token, **add** it to the text; then repeat.
 P seq: probabilities & choose & add / seq: probability & choose & add / seq: 2 & 3 & 1 / seq: second & third & first / seq: find & choose & add
@@ -110,7 +110,7 @@ T i 0.125
 
 @ Recurrent networks
 
-11 c def
+11 f def
 Q What is the hidden state of a recurrent network?
 A Its **memory** of **everything read so far**, kept as a list of numbers.
 P memory / remembers / remember / so far / previous words / earlier words / what it has read / what came before / what it has seen / summary
@@ -168,7 +168,7 @@ T i it learns too fast
 
 @ LSTMs
 
-16 c misc
+16 f misc
 Q What did the LSTM add to a recurrent network, so that it could remember for longer?
 A A separate **memory line**, the **cell state**, controlled by **gates**.
 P cell state / gate / gates / memory line / memory cell / separate memory / long term memory / extra memory
@@ -182,7 +182,7 @@ T i a second language
 Q Match each to its LSTM gate: erasing old memory, and writing new information.
 A Erasing is the **forget gate**, and writing is the **input gate**.
 P seq: forget & input
-W seq: input & forget / seq: output & input / seq: forget & output
+W seq: input & forget / seq: output & input / seq: forget & output ; seq: erasing / erase & input & writing / write & forget ; seq: writing / write & forget & erasing / erase & input
 E The output gate decides what is passed on now.
 X The input gate does not remove anything.
 T c the forget gate and the input gate
@@ -200,7 +200,7 @@ T i it is let through
 
 @ From one sequence to another
 
-19 c misc
+19 f misc
 Q In a translator made of two recurrent networks, what does the encoder do, and what does the decoder do?
 A The **encoder reads** the sentence, and the **decoder writes** the translation.
 P pair: encoder ~ reads / read / source / input / understands / original / squeezes / vector ; pair: decoder ~ writes / write / translation / output / generates / produces / creates
@@ -220,7 +220,7 @@ X A short sentence fits into the vector well.
 T c the whole sentence had to be squeezed into one vector
 T i the decoder was too fast
 
-21 c misc
+21 f misc
 Q In 2014, a new idea let the decoder look back at every word of the source sentence. What is it called?
 A **Attention**.
 P attention
@@ -250,7 +250,7 @@ X It does not know whom you are writing to.
 T c they are the most likely words to come next
 T i it uses alphabetical order
 
-24 c misc
+24 f misc
 Q Put these in order, from the earliest to the latest: LSTM, transformer, attention for translation.
 A **LSTM** (1997), **attention** (2014), **transformer** (2017).
 P seq: lstm & attention & transformer / seq: 1997 & 2014 & 2017 / seq: first & third & second / seq: 1 & 3 & 2

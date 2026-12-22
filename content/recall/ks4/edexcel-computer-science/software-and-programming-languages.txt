@@ -8,7 +8,7 @@
 
 + 21-28 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#28-35
 
-29 c term
+29 f term
 Q What does disk clean up software do?
 A It removes **temporary and unnecessary files** to **free up space**.
 P temporary / temp / unnecessary / unneeded / not needed / junk / unused / old files / leftover / cache / reclaim / reclaims / free up / frees up / freeing up / space

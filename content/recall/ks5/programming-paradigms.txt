@@ -1,6 +1,6 @@
 @ Paradigms
 
-1 c def
+1 f def
 Q What is a programming paradigm?
 A An **approach** to structuring and thinking about a program.
 P approach / style / way of / structuring / structure / thinking / method / model
@@ -10,7 +10,7 @@ T c an approach to structuring a program
 T c a style of programming
 T i a programming language
 
-2 c def
+2 f def
 Q How does the procedural paradigm structure programs?
 A As **sequences of instructions** grouped into **procedures and functions**.
 P sequence / sequences / instructions / steps / functions / subroutines
@@ -43,7 +43,7 @@ T c data and the code that acts on it are separate
 T c the data is not bundled with the code
 T i it has no loops
 
-5 c def
+5 f def
 Q What does object oriented programming bundle together?
 A **Data** and the **methods** that operate on it, into **objects** created from **classes**.
 P all: data / attributes / properties / state & methods / procedures / functions / behaviour / behavior
@@ -52,7 +52,7 @@ X Variables and loops are not what is bundled.
 T c data and the methods that act on it
 T i variables and loops
 
-6 c def
+6 f def
 Q What is encapsulation?
 A An object **controls its own state** and can guarantee it **stays valid**.
 P controls its own / own state / own data / hides / hidden / private / protects / protected / access through methods / only through methods / getters / setters / valid
@@ -135,7 +135,7 @@ T c device drivers
 T c embedded systems
 T i web pages
 
-14 c def
+14 f def
 Q What does a declarative language let the programmer specify?
 A **What** is wanted, rather than **how** to compute it.
 P what is wanted / what you want / what is needed / what result / the result / the outcome / not how / rather than how / instead of how / not the steps
@@ -158,7 +158,7 @@ T i Python
 16 c explain
 Q Why do functional languages make concurrency safer?
 A They **avoid changing state**.
-P avoid changing state / no state / don't change state / do not change state / immutable / no side effects / state doesn't change / state does not change / no shared state / stateless
+P avoid changing state / no state / don't change state / do not change state / immutable / no side effects / state doesn't change / state does not change / no shared state / stateless ; can't change / cannot change / never changes / unchangeable / can't interfere / cannot interfere / no race conditions
 E Behaviour becomes more predictable.
 X It is not because they run faster.
 T c they avoid changing state
@@ -269,7 +269,7 @@ T c it halts the program, code 000
 T p it stops the program
 T i outputs
 
-27 c trace
+27 s trace
 Q The inputs are 7, then 5. What is output?
 ```assembly
 INP
@@ -287,7 +287,7 @@ X The program adds; it does not subtract.
 T c 12
 T i 2
 
-28 c trace
+28 s trace
 Q What does this program output?
 ```assembly
 loop  LDA count
@@ -309,7 +309,7 @@ T c 3, 2, 1
 T i 3, 2, 1, 0
 T i 1, 2, 3
 
-29 c trace
+29 s trace
 Q The inputs are 8, then 3. What is in the accumulator just after `SUB first` runs?
 ```assembly
       INP
@@ -336,7 +336,7 @@ T c -5
 T c minus 5
 T i 5
 
-30 c trace
+30 s trace
 Q The accumulator holds 0. Name every LMC branch instruction that would branch.
 A **BRZ**, **BRP** and **BRA**.
 P all: brz & brp & bra
@@ -379,7 +379,7 @@ X Direct addressing would add the contents of 60 itself.
 T c indirect
 T i immediate
 
-34 c def
+34 f def
 Q What is indexed addressing?
 A The value's address is the **operand plus** the contents of an **index register**.
 P all: operand / base & register
@@ -429,7 +429,7 @@ T c only the index register changes between elements
 T c the same instruction works with the index incremented
 T i arrays are small
 
-39 c def
+39 f def
 Q What does an addressing mode determine?
 A **How the operand is interpreted**.
 P how the operand / interpreted / interpret / meaning of the operand / what the operand means / value or address / where the data is

@@ -42,7 +42,7 @@ X Managing is not a technical skill here.
 T c senior
 T i technical
 
-5 c def
+5 f def
 Q What are senior roles mainly about?
 A **Leading** the project, its **people**, its **budget** or its creative **direction**.
 P leading / lead / leads / leadership / manage / manages / managing / management / in charge / budget / direction / oversee / overseeing / overseeing
@@ -52,7 +52,7 @@ T c leading the project and its budget
 T c being in charge of the people
 T i being the oldest
 
-6 c def
+6 f def
 Q What do technical roles mainly do?
 A **Capture, build and finish** the product with **specialist equipment and software**.
 P equipment / software / capture / capturing / build / building / finish / finishing / editing / filming / recording / programming / specialist / tools / technology / cameras
@@ -64,7 +64,7 @@ T i they decide the budget
 
 @ Pre production roles
 
-7 c term
+7 f term
 Q Who commissions the work and defines what is needed?
 A The **client**.
 P client / customer
@@ -74,7 +74,7 @@ X The producer runs the project; the client asks for it.
 T c the client
 T i the producer
 
-8 c term
+8 f term
 Q Who draws the planned shots so everyone can see the intention?
 A The **storyboard artist**.
 P storyboard / storyboards / storyboarder
@@ -84,7 +84,7 @@ X A concept artist draws early ideas for characters and places, not shots.
 T c the storyboard artist
 T i the concept artist
 
-9 c term
+9 f term
 Q Who produces early visual ideas for characters, locations and style?
 A The **concept artist**.
 P concept
@@ -94,7 +94,7 @@ X A storyboard artist draws the planned shots.
 T c the concept artist
 T i the storyboard artist
 
-10 c term
+10 f term
 Q Who finds facts, locations, contributors and reference material?
 A The **researcher**.
 P researcher / researchers / research
@@ -104,7 +104,7 @@ X The producer manages; the researcher finds.
 T c the researcher
 T i the producer
 
-11 c term
+11 f term
 Q Which pre production role produces the dialogue?
 A The **scriptwriter**.
 P scriptwriter / script writer / screenwriter / writer / writers
@@ -114,7 +114,7 @@ X The director directs the performance of the lines.
 T c the scriptwriter
 T i the director
 
-12 c compare need=2
+12 s compare need=2
 Q What is the difference between the producer and the director?
 A The **producer** is responsible for the project: **money, people and deadlines**. The **director** is responsible for the **creative decisions**.
 P pair: producer / producers ~ budget / money / schedule / deadlines / deadline / hiring / people / staff / project / organising / organises / business / costs / time
@@ -125,7 +125,7 @@ T c the producer handles the budget and deadlines, the director makes the creati
 T p the producer handles the budget
 T i the director handles the budget and the producer makes the creative decisions
 
-13 c scen
+13 s scen
 Q On a short promotional video, who agrees the budget and deadline with the client?
 A The **producer**.
 P producer
@@ -135,7 +135,7 @@ X The director makes the creative decisions.
 T c the producer
 T i the director
 
-14 c scen
+14 s scen
 Q In post production on a promotional video, give one job the producer still does.
 A **Checks the edit against the brief**, arranges the **client's sign off** or **delivers the final file**.
 P brief / sign off / signoff / signs off / approval / approve / deliver / delivers / delivering / final file / check the edit / checks the edit / client
@@ -147,7 +147,7 @@ T i nothing
 
 @ Production and post production roles
 
-15 c term
+15 f term
 Q Who captures clean audio on location or in a studio?
 A The **sound engineer**.
 P sound engineer / sound engineers / sound recordist / sound technician / engineer
@@ -157,7 +157,7 @@ X The sound editor works in post production.
 T c the sound engineer
 T i the sound editor
 
-16 c term
+16 f term
 Q Who uses lamps on set to make a scene bright or moody?
 A The **lighting technician**.
 P lighting / lighting technician / gaffer / electrician
@@ -167,7 +167,7 @@ X The camera operator frames the shot but does not light it.
 T c the lighting technician
 T i the camera operator
 
-17 c term
+17 f term
 Q Who films the shots that the director asks for?
 A The **camera operator**.
 P camera operator / camera / cameraman / camerawoman / cinematographer
@@ -177,7 +177,7 @@ X The director does not usually operate the camera.
 T c the camera operator
 T i the director
 
-18 c term
+18 f term
 Q Who creates moving images from drawings, models or rigs?
 A The **animator**.
 P animator / animators / animation
@@ -187,7 +187,7 @@ X An illustrator makes still images.
 T c the animator
 T i the illustrator
 
-19 c term
+19 f term
 Q Who assembles the footage into the finished sequence?
 A The **video editor**.
 P video editor / editor / film editor
@@ -198,7 +198,7 @@ T c the video editor
 T c the editor
 T i the sound editor
 
-20 c term
+20 f term
 Q In post production, who mixes the audio and adds effects and music?
 A The **sound editor**.
 P sound editor / sound designer / sound mixer / mixer
@@ -219,7 +219,7 @@ T c adds visual effects and composites elements together
 T c adds explosions and green screen backgrounds
 T i grades the colour
 
-22 c term
+22 f term
 Q Who makes the colour of every shot consistent and intentional?
 A The **colourist**.
 P colourist / colorist / grader / colour grader / color grader
@@ -229,10 +229,10 @@ X A graphic designer chooses colours for layouts, not footage.
 T c the colourist
 T i the graphic designer
 
-23 c explain
+23 s explain
 Q Why does a game need a quality assurance tester?
 A To **find faults** before the product reaches the audience.
-P faults / fault / bugs / bug / errors / problems / glitches / before release / before it is released / before players
+P faults / fault / bugs / bug / errors / problems / glitches / before release / before it is released / before players ; mistakes / mistake / crashes / crash / issues / issue / works properly / works correctly / make sure it works / test the game / quality / find things wrong / anything wrong / before it comes out / before it goes out / before people / before release
 E Testers play the game systematically, looking for problems.
 X A tester does not design the game.
 T c to find faults before it is released
@@ -252,12 +252,12 @@ T c per job or per day
 T c for each job they do
 T i a regular salary
 
-25 c misc need=2
+25 s misc need=2
 Q Give two disadvantages of working freelance.
 A **No holiday pay**, **no sick pay**, **less security** with gaps between jobs, having to **find their own work**, buying their own **equipment**, and doing their own **tax**.
 P no holiday pay / no holiday / not paid for holidays / without holiday pay / holiday pay / holidays / holiday
 P no sick pay / not paid when ill / not paid when sick / no pay when ill / no pay when sick / sick pay / sick / ill
-P less security / less secure / insecure / not secure / lack of security / job security / gaps / find their own work / find work / finding work / no steady work / not steady / unsteady / irregular / not guaranteed / no guaranteed / uncertain
+P less security / less secure / insecure / not secure / lack of security / job security / gaps / find their own work / find work / finding work / no steady work / not steady / unsteady / irregular / not guaranteed / no guaranteed / uncertain ; not regular / unreliable / unpredictable / no regular income
 P own equipment / buy their own / equipment
 P tax / self assessed / self assessment
 E A freelancer who is ill for a week earns nothing that week.
@@ -279,7 +279,7 @@ T c varied projects and they can choose when they work
 T p variety
 T i sick pay
 
-27 c explain
+27 s explain
 Q Why do media productions often hire freelancers instead of employing staff?
 A Work is **project based**, so a team is needed **only for a period**.
 P project based / project / projects / only for a period / short time / short term / temporary / weeks / a few weeks / not needed afterwards / not needed after / only when needed / when needed / finishes / ends
@@ -289,7 +289,7 @@ T c work is project based, so people are only needed for a while
 T c the team is only needed for a few weeks
 T i freelancers are cheaper to train
 
-28 c term
+28 f term
 Q Which contract type is ongoing, with no end date?
 A **Permanent**.
 P permanent
@@ -312,7 +312,7 @@ T i to save money
 30 c compare
 Q How does a freelancer pay tax, compared with an employee?
 A A freelancer's tax is **self assessed**, unlike an employee's.
-P self assessed / self assessment / themselves / pay it themselves / own tax / their own
+P self assessed / self assessment / themselves / pay it themselves / own tax / their own ; on their own / by themselves / fill in a tax return / tax return / not taken / isn't taken / not automatically / no employer / work it out / works it out / hmrc / own taxes
 W deducted automatically / automatically / employer pays
 E Self assessment means filling in a tax return; an employee's tax is taken from their pay before they receive it.
 X A freelancer's tax is not taken from a salary.

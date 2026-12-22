@@ -18,7 +18,7 @@ X Minimisation does not ban machine learning.
 T c models work better with more data
 T i models do not need data
 
-3 c def
+3 f def
 Q What is inferred data?
 A Information **worked out** about a person, which they **never gave**.
 P worked out / works out / derived / deduced / guessed / guess / predicted / predicts / concluded / never gave / not given / never told / didn't tell / did not tell / not disclosed / never disclosed
@@ -27,7 +27,7 @@ X It is still personal data.
 T c something a model works out about you
 T i data typed into a form
 
-4 c scen
+4 s scen
 Q A model guesses a customer's religion from purchases. Does data protection law still apply?
 A **Yes**: inferred data is still **personal data**, and religion is **special category**.
 P yes / it does / still applies / still personal / special category / special
@@ -37,7 +37,7 @@ X "They never told us" is not a defence.
 T c yes, it is still personal data
 T i no it was only guessed
 
-5 c def
+5 f def
 Q What is profiling?
 A **Automatically** evaluating or **predicting** things about a person.
 P automatic / automatically / automated / predict / predicting / predicts / evaluate / evaluating / build a picture / building a picture / behaviour / analyse / analysing
@@ -68,7 +68,7 @@ T i storage limitation
 
 @ Bias
 
-8 c scen
+8 s scen
 Q Police data records where arrests were made, and a model treats it as where crime happens. Which kind of bias is this?
 A **Measurement** bias: arrests are only a **proxy** for crime.
 P measurement / proxy
@@ -88,7 +88,7 @@ X The camera is not the cause.
 T c sampling bias
 T i label bias
 
-10 c def
+10 f def
 Q What is a feedback loop in a biased model?
 A The model's **own output** becomes its **next training data**, so the bias **grows**.
 P own output / output becomes / its output / own results / own decisions / own predictions / training data / trained on itself / grows / worse / gets worse / reinforces / reinforce / compounds / repeats
@@ -107,7 +107,7 @@ X The training data may have been fair for adults.
 T c deployment bias
 T i historic bias
 
-12 c def
+12 f def
 Q What is a proxy variable?
 A A field that **stands in** for a protected characteristic.
 P stands in / stand in / stand for / stands for / represents / represent / linked to / correlates / correlated / reveals / reveal / hints / in place of / instead of / indirectly / substitute
@@ -147,7 +147,7 @@ T i the computer is too slow
 
 @ Explaining decisions
 
-16 c def
+16 f def
 Q What does explainability mean?
 A Being able to say **why** a model made a **particular decision**.
 P why a / why it / why the / reason / reasons / factors / explain a decision / explain the decision / explain how / how it decided / how a decision
@@ -156,7 +156,7 @@ X It is not a user guide to the software.
 T c you can say why it made a decision
 T i there is a user manual
 
-17 c def
+17 f def
 Q What is a black box model?
 A One whose **inner reasoning cannot be seen** or understood.
 P cannot be seen / can't be seen / cannot see / can't see / not visible / hidden / cannot be understood / can't be understood / cannot be inspected / can't be inspected / hard to understand / nobody knows how / no one knows how / don't know how / can't explain / cannot explain / can't be explained / cannot be explained / not transparent / unknown reasoning
@@ -174,7 +174,7 @@ X It is not only because it is cheaper.
 T c its decisions can be explained
 T i it has a nicer name
 
-19 c def
+19 f def
 Q What does "human in the loop" mean for an important automated decision?
 A A **person** can **review** or **change** it.
 P review / reviews / check / checks / checked / approve / approves / override / overrule / change it / changes it / can change / has a say / final decision / final say / makes the decision / involved in the decision
@@ -256,7 +256,7 @@ X Dark mode is only a colour theme.
 T c a dark pattern
 T i dark mode
 
-27 c def
+27 f def
 Q What is the chilling effect of surveillance?
 A People **change their behaviour** because they think they are **watched**.
 P change their behaviour / change how / behave differently / act differently / changes behaviour / watched / observed / afraid / scared / careful / self censor / stop saying / don't say / less free

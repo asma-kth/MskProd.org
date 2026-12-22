@@ -10,7 +10,7 @@ X Changing all the weights by the same amount would not work.
 T c which weights caused the error and by how much
 T i who wrote the code
 
-2 c def
+2 f def
 Q What does backpropagation calculate?
 A The **gradient of the loss** for **every weight**.
 P gradient / gradients / slope / slopes / derivative / derivatives / how the loss changes / how much each weight / how much the loss changes / contribution of each / effect of each / effect of every
@@ -24,7 +24,7 @@ T i the predictions
 Q Backpropagation and gradient descent work together. Which one finds the gradients, and which one uses them to change the weights?
 A **Backpropagation finds** them, and **gradient descent uses** them.
 P seq: backpropagation & gradient descent / seq: backprop & gradient descent / pair: backpropagation / backprop ~ finds / find / calculates / works out / first ; pair: gradient descent ~ uses / changes / change / updates / update / second
-W seq: gradient descent & backpropagation / seq: descent finds & backpropagation / they are the same
+W seq: gradient descent & backpropagation / seq: descent finds & backpropagation / they are the same ; seq: backpropagation / backprop & uses / moves / updates & gradient descent & finds / calculates ; seq: gradient descent & finds / calculates & backpropagation / backprop & uses / moves / updates
 E They are two different steps of one loop.
 X Backpropagation is not another kind of gradient descent.
 T c backpropagation finds them and gradient descent uses them
@@ -52,7 +52,7 @@ X Adding them would give 9.
 T c 20
 T i 9
 
-6 c calc
+6 f calc
 Q `dy/du = 3` and `du/dx = -2`. What is `dy/dx`?
 A `-6`
 P -6 / minus 6 / negative 6
@@ -62,7 +62,7 @@ X The minus sign is kept.
 T c -6
 T i 1
 
-7 c def
+7 f def
 Q State the chain rule in words, for y that depends on u, when u depends on x.
 A **Multiply** the rate of y with respect to u **by** the rate of u with respect to x.
 P multiply / multiplied / multiplying / times / product
@@ -74,7 +74,7 @@ T i you add the two derivatives
 
 @ Forward, then backward
 
-8 c misc
+8 f misc
 Q Put these steps of training in order: update the weights, forward pass, backward pass, work out the loss.
 A **Forward pass**, **loss**, **backward pass**, **update**.
 P seq: forward & loss & backward & update / seq: 2 & 4 & 3 & 1 / seq: second & fourth & third & first
@@ -84,7 +84,7 @@ X The weights are changed only after the gradients are known.
 T c forward pass, loss, backward pass, update the weights
 T i update the weights, forward, backward, loss
 
-9 c misc
+9 f misc
 Q In the backward pass, where does the calculation begin, and which way does it travel?
 A At the **loss**, or **output**, and it travels back **towards the input**.
 P seq: loss & input / seq: output & input / seq: loss & back / seq: output & back / seq: end & start / seq: end & beginning / seq: last & first / seq: loss & first / right to left
@@ -142,7 +142,7 @@ X They are not needed once the weights have been updated.
 T c they are needed to calculate the gradients in the backward pass
 T i to print them
 
-14 c calc
+14 f calc
 Q A sigmoid neuron's output is 0.5. What is its local slope, `a * (1 - a)`?
 A **0.25**.
 P 0.25 / 1/4 / a quarter
@@ -194,7 +194,7 @@ X NaN means "not a number", and is not a very good score.
 T c exploding gradients
 T i vanishing gradients
 
-19 c misc
+19 f misc
 Q What does gradient clipping do?
 A It **limits the size** of the gradients.
 P limit / limits / cap / caps / maximum / too large / too big / cut / cuts / smaller / shrink / shrinks / restrict / restricts / reduce / reduces

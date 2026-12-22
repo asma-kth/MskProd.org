@@ -30,7 +30,7 @@
     standard: { n: 10, icon: "\ud83e\udde0", name: "Standard", blurb: "10 questions" },
     deep: { n: 20, icon: "\ud83d\ude80", name: "Deep", blurb: "20 questions" },
     mastery: { n: 30, icon: "\ud83c\udfaf", name: "Mastery", blurb: "Everything not yet mastered" },
-    mixed: { n: 10, icon: "\ud83d\udd00", name: "Mixed", blurb: "10 questions across the course" },
+    mixed: { n: 10, icon: "\ud83d\udd00", name: "Mixed", blurb: "10 questions from the topics you choose" },
     daily: { n: 10, icon: "\ud83d\udd25", name: "Daily Challenge", blurb: "Due and weak questions" },
     timed: { n: 10, icon: "\u23f1\ufe0f", name: "Timed", blurb: "10 questions against the clock" },
     exam: { n: 5, icon: "\ud83d\udcdd", name: "Exam Recall", blurb: "5 longer exam style questions" }
@@ -374,7 +374,6 @@
     var tpl = document.getElementById("rl-pixel-art");
     return '<div class="rl-pixel">' + (tpl ? tpl.innerHTML : "") + '<p>' + esc(msg) + '</p></div>';
   }
-  function cat(msg) { if (window.MskCat) window.MskCat.say(msg, "Pixel says"); }
   function focusHead() {
     var h = root.querySelector("[data-focus]");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -444,7 +443,8 @@
 
   /* ------------------------------------------------------------ setup */
   var params = new URLSearchParams(location.search);
-  var choice = { course: COURSES[0].slug, topic: "", sub: "", mode: "standard", diff: "a" };
+  // off: topics the student has left out of Mixed mode
+  var choice = { course: COURSES[0].slug, topic: "", sub: "", mode: "standard", diff: "a", off: {} };
   (function () {
     var tid = params.get("topic");
     if (tid && TOPICS[tid]) { choice.course = TOPICS[tid].course.slug; choice.topic = tid; }
@@ -492,7 +492,7 @@
       html += '<label class="rl-mode" for="' + id + '"><input type="radio" name="rl-mode" id="' + id + '" value="' + k + '"' + (choice.mode === k ? " checked" : "") + '>' +
         '<span class="rl-mode-icon" aria-hidden="true">' + m.icon + '</span><b>' + esc(m.name) + '</b><span>' + esc(m.blurb) + '</span></label>';
     });
-    html += '</div></fieldset>';
+    html += '</div></fieldset>' + mixList(course);
     html += '<fieldset class="rl-diffs"><legend>Difficulty</legend><div class="rl-seg">';
     Object.keys(DIFFS).forEach(function (k) {
       var id = "rl-diff-" + k;
@@ -528,6 +528,16 @@
     }).join("");
     return '<details class="rl-topics"><summary>Your progress in ' + esc(course.t) + '</summary><ul>' + rows + '</ul></details>';
   }
+  /* Mixed mode asks about the topics ticked here: all of them at first. */
+  function mixList(course) {
+    return '<details class="rl-mix" id="rl-mix" hidden><summary>Choose the topics to mix (<span id="rl-mix-n"></span>)</summary>' +
+      '<div class="rl-row"><button type="button" class="rl-btn rl-quiet" data-mix="1">Tick all</button>' +
+      '<button type="button" class="rl-btn rl-quiet" data-mix="0">Clear all</button></div>' +
+      '<ul class="rl-mix-list">' + course.topics.map(function (t) {
+        return '<li><label class="rl-check"><input type="checkbox" data-mixtopic="' + esc(t.id) + '"' + (choice.off[t.id] ? "" : " checked") + '> ' + esc(t.t) + '</label></li>';
+      }).join("") + '</ul></details>';
+  }
+  function mixTopics() { return courseOf(choice.course).topics.filter(function (t) { return !choice.off[t.id]; }); }
   function badgeList() {
     return '<h3 class="rl-h3">Badges</h3><ul class="rl-badges">' + BADGES.map(function (b) {
       var got = DATA.bd[b[0]];
@@ -541,6 +551,11 @@
       var el = document.getElementById(id);
       if (el) { el.disabled = cross; el.closest(".rl-field").classList.toggle("is-off", cross); }
     });
+    var mix = document.getElementById("rl-mix");
+    if (mix) {
+      mix.hidden = choice.mode !== "mixed";
+      document.getElementById("rl-mix-n").textContent = mixTopics().length + " of " + courseOf(choice.course).topics.length;
+    }
     var c = document.getElementById("rl-course");
     if (c) { c.disabled = choice.mode === "daily"; c.closest(".rl-field").classList.toggle("is-off", choice.mode === "daily"); }
   }
@@ -587,11 +602,14 @@
   }
   function beginMixed() {
     var course = courseOf(choice.course), day = dayOf();
-    var topics = shuffle(course.topics.slice()).sort(function (a, b) { return dueCount(b.id) - dueCount(a.id); }).slice(0, 10);
+    if (!mixTopics().length) { renderSetup("Tick at least one topic to mix."); return; }
+    var topics = shuffle(mixTopics()).sort(function (a, b) { return dueCount(b.id) - dueCount(a.id); }).slice(0, MODES.mixed.n);
     Promise.all(topics.map(function (t) { return loadTopic(t.id); })).then(function (all) {
       var items = [];
-      all.forEach(function (data) {
-        var one = choose(data.qs, function (q) { return recOf(data.id, q.n); }, { n: 1, day: day, diff: choice.diff, perf: lastPerf(scopeKey()) });
+      all.forEach(function (data, k) {
+        // ten questions shared out as evenly as they can be
+        var n = Math.floor(MODES.mixed.n / all.length) + (k < MODES.mixed.n % all.length ? 1 : 0);
+        var one = choose(data.qs, function (q) { return recOf(data.id, q.n); }, { n: n, day: day, diff: choice.diff, perf: lastPerf(scopeKey()) });
         one.forEach(function (q) { items.push({ tid: data.id, q: q, terms: data.terms, topic: data.t }); });
       });
       startSession(shuffle(items).slice(0, MODES.mixed.n), course.t + ": mixed topics");
@@ -697,7 +715,8 @@
     S.order.forEach(function (i) {
       var it = S.items[i];
       res[i] = mark(it.q, a[i] || "", it.terms);
-      if (S.idk && S.idk[r + ":" + i]) res[i].idk = 1;
+      // an answer typed after pressing "I don't know yet" replaces it
+      if (S.idk && S.idk[r + ":" + i] && !String(a[i] || "").trim()) res[i].idk = 1;
     });
     if (r === 1) S.res[1] = res;
     else if (r === 3) S.res[3] = res;
@@ -924,7 +943,7 @@
       '</div></div></div>';
     html += '<dl class="rl-grid">' +
       cell("Initial score", r1.c + " of " + n) + cell("Final score", fin.c + " of " + n) +
-      cell("Improvement", gain >= 0 ? "+" + gain + " points" : "Down " + (0 - gain) + " points") + cell("Mastered this session", String(fin.c)) +
+      cell("Improvement", gain ? (gain > 0 ? "+" + gain : "Down " + (0 - gain)) + " percentage points" : "No change") + cell("Mastered this session", String(fin.c)) +
       cell("Needing practice", String(revisit)) + cell("Accuracy", fin.pct + "%") +
       cell("Time spent", minutes(Date.now() - S.start)) + cell("Next review", next === Infinity ? "Not set" : dateText(next)) +
       cell("Personal best", Math.max(pb[1], fin.pct) + "%" + (newBest ? " (new!)" : "")) + cell("XP earned", "+" + S.xp + " XP") +
@@ -949,7 +968,6 @@
     animateRings();
     say("Session complete. Final score " + fin.c + " out of " + n + ".");
     tone([523, 659, 784, 1047]);
-    cat(finalWord(fin, gain, revisit));
   }
   function cell(k, v) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; }
   function chipText(r) {
@@ -974,8 +992,28 @@
 
   /* ------------------------------------------------------------ download */
   function pdfText(s) {
-    return String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u2192/g, "to")
-      .replace(/[\u2013\u2014]/g, ", ").replace(/[^\x20-\x7e\xa0-\xff]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+    return String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\u2192/g, "->")
+      .replace(/\u2190/g, "<-").replace(/\u2264/g, "<=").replace(/\u2265/g, ">=").replace(/\u2260/g, "!=")
+      .replace(/\u2212/g, "-").replace(/\u2026/g, "...").replace(/[\u2013\u2014]/g, ", ").replace(/[^\x20-\x7e\xa0-\xff]/g, "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+  }
+  /* A question or answer as PDF rows: paragraphs wrap, and code keeps its
+     lines and its indentation. */
+  function pdfRows(lead, html, style) {
+    var d = document.createElement("div"), rows = [];
+    d.innerHTML = html;
+    Array.prototype.forEach.call(d.childNodes, function (el) {
+      var pre = el.nodeType === 1 && (el.tagName === "PRE" ? el : el.querySelector("pre"));
+      if (pre) {
+        pre.textContent.replace(/\s+$/, "").split("\n").forEach(function (l) { rows.push({ t: l, m: 1, s: 9, i: 24 }); });
+        return;
+      }
+      var text = el.nodeType === 1 ? plain(el.outerHTML) : String(el.textContent).trim();
+      if (text) rows.push({ t: text, b: style.b, i: style.i });
+    });
+    if (!rows.length || rows[0].m) rows.unshift({ t: "", b: style.b, i: style.i });
+    rows[0].t = (lead + rows[0].t).trim();
+    rows[rows.length - 1].g = style.g || 0;
+    return rows;
   }
   function wrap(text, width) {
     var words = String(text).split(/\s+/), lines = [], line = "";
@@ -990,11 +1028,11 @@
   function makePdf(rows) {
     var pages = [], cur = [], y = 792;
     rows.forEach(function (row) {
-      var size = row.s || 10.5, lh = size * 1.4, width = Math.floor(495 / (size * 0.52));
-      wrap(row.t, width).forEach(function (part) {
+      var size = row.s || 10.5, lh = size * 1.4, width = Math.floor((495 - (row.i || 0)) / (size * (row.m ? 0.6 : 0.52)));
+      (row.m ? row.t.match(new RegExp(".{1," + width + "}", "g")) || [""] : wrap(row.t, width)).forEach(function (part) {
         if (y - lh < 56) { pages.push(cur); cur = []; y = 792; }
         y -= lh;
-        cur.push("BT /" + (row.b ? "F2" : "F1") + " " + size + " Tf " + (50 + (row.i || 0)) + " " + y.toFixed(1) + " Td (" + pdfText(part) + ") Tj ET");
+        cur.push("BT /" + (row.m ? "F3" : row.b ? "F2" : "F1") + " " + size + " Tf " + (50 + (row.i || 0)) + " " + y.toFixed(1) + " Td (" + pdfText(part) + ") Tj ET");
       });
       y -= row.g || 0;
     });
@@ -1003,10 +1041,11 @@
     objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
     objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
     objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    objs[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>";
     pages.forEach(function (lines, k) {
-      var pn = 5 + k * 2, cn = pn + 1, stream = lines.join("\n");
+      var pn = 6 + k * 2, cn = pn + 1, stream = lines.join("\n");
       kids.push(pn + " 0 R");
-      objs[pn] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + cn + " 0 R >>";
+      objs[pn] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " + cn + " 0 R >>";
       objs[cn] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream";
     });
     objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + kids.length + " >>";
@@ -1030,9 +1069,9 @@
       { t: "Time spent: " + minutes(Date.now() - S.start) + ".", g: 12 }, { t: "Questions", s: 13, b: 1, g: 4 }];
     S.items.forEach(function (it, i) {
       var a = S.res[1][i], b = S.final[i];
-      rows.push({ t: (i + 1) + ". " + plain(it.q.q), b: 1 });
+      rows = rows.concat(pdfRows((i + 1) + ". ", it.q.q, { b: 1 }));
       rows.push({ t: "Round 1: " + (VERDICT[a.v] ? VERDICT[a.v].text : "") + ". Final: " + (VERDICT[b.v] ? VERDICT[b.v].text : "") + (b.s ? " (marked by me)." : "."), i: 12 });
-      rows.push({ t: "Model answer: " + plain(it.q.a), i: 12, g: 8 });
+      rows = rows.concat(pdfRows("Model answer: ", it.q.a, { i: 12, g: 8 }));
     });
     rows.push({ t: "Made on this device by mskprod.org/recall-lab, with no name or answers stored.", s: 8.5, g: 0 });
     var msg = root.querySelector(".rl-dl-msg");
@@ -1062,6 +1101,8 @@
       choice.mode = el.value; syncModes();
     } else if (el.name === "rl-diff") {
       choice.diff = el.value;
+    } else if (el.hasAttribute("data-mixtopic")) {
+      choice.off[el.getAttribute("data-mixtopic")] = !el.checked; syncModes();
     } else if (el.getAttribute("data-set") === "snd") {
       DATA.pf.snd = el.checked ? 1 : 0; save(); if (el.checked) tone([660]);
     } else if (el.getAttribute("data-set") === "session") {
@@ -1079,6 +1120,12 @@
       if (choice.mode === "mixed" || choice.mode === "daily") choice.mode = "standard";
       renderSetup(); var sel = document.getElementById("rl-topic"); if (sel) sel.focus();
       return;
+    }
+    if (t.hasAttribute("data-mix")) {
+      root.querySelectorAll("[data-mixtopic]").forEach(function (b) {
+        b.checked = t.getAttribute("data-mix") === "1"; choice.off[b.getAttribute("data-mixtopic")] = !b.checked;
+      });
+      syncModes(); return;
     }
     if (t.hasAttribute("data-go")) { go(Number(t.getAttribute("data-go"))); return; }
     if (t.hasAttribute("data-self")) { selfMark(Number(t.getAttribute("data-self")), t.getAttribute("data-v")); return; }

@@ -71,7 +71,7 @@ X Only one of the two methods runs.
 T c Quack
 T i the dots
 
-6 c def
+6 f def
 Q What does overriding a method mean?
 A A **child class** gives its **own version** of a method that the **parent** already has.
 P own version / new version / different version / redefine / redefines / redefining / redefined / replace / replaces / replacing / rewrite / rewrites / rewriting / same name / changes the method / changing the method / changes a method / changing a method / instead of the parent
@@ -156,7 +156,7 @@ T i it is faster
 
 @ Polymorphism
 
-12 c def
+12 f def
 Q What does polymorphism mean in object oriented programming?
 A Objects of **different classes** respond to the **same method call** in their **own way**.
 P own way / different ways / different way / differently / same method / same call / same name / same message / many forms / different classes / different objects
@@ -237,7 +237,7 @@ T i error
 
 @ Abstract classes and composition
 
-17 c def
+17 f def
 Q What is an abstract class for?
 A To be **inherited from**: it cannot be used to make objects itself.
 P inherited / inherit / parent / only for children / subclasses / subclass / child classes / child class / can't make objects / cannot make objects / can't be instantiated / cannot be instantiated / can't create objects / cannot create objects / not make an object / template / must have / must provide / must define
@@ -271,7 +271,7 @@ T i it makes a shape
 Q Should a `Phone` class inherit from a `Battery` class? Give the reason.
 A **No**: a phone **has a** battery, so use **composition**.
 P has a / has got / not a battery / isn't a battery / not a type of / isn't a type of / not a kind of / isn't a kind of / composition / contains / contain / part of / isn't one
-W yes / a phone is a battery
+W yes
 E Inheritance is only for "is a".
 X A phone is not a kind of battery.
 T c no, a phone has a battery
@@ -287,7 +287,7 @@ X Composition is for "has a".
 T c inherit because a lorry is a vehicle
 T i composition
 
-21 c output
+21 s output
 Q What does this program display?
 ```python
 class Engine:
@@ -353,7 +353,7 @@ X It does not have to be made directly from `Animal`.
 T c True because Dog inherits from Animal
 T i False
 
-26 c exam self exam=5
+26 s exam self exam=5
 Q A class `Employee` has a name and a `pay()` method that returns 2000. Write a subclass `Manager` that also stores a bonus, and whose `pay()` returns the normal pay plus the bonus.
 A For example:
 ```python

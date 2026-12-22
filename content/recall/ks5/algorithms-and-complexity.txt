@@ -1,6 +1,6 @@
 @ Big O notation
 
-1 c def
+1 f def
 Q What does Big O notation describe?
 A How the time or memory an algorithm needs **grows** as the **input size** grows.
 P grows / grow / growth / increases / increase / scales / scale / as the input / input size / more data / number of items
@@ -95,7 +95,7 @@ X The best case can be far quicker, but it cannot be relied on.
 T c the worst case
 T i the best case
 
-10 c misc
+10 f misc
 Q Checking every possible route in the travelling salesman problem has which kind of complexity?
 A **Factorial**: `O(n!)`.
 P factorial / o(n!)
@@ -371,7 +371,7 @@ X A queue gives a breadth first search.
 T c a stack
 T i a queue
 
-36 c def
+36 f def
 Q How does a depth first search explore a graph?
 A It goes **as deep as possible** along one path, then **backtracks**.
 P deep / deeper / as far as / one path / one branch / one route / backtrack / backtracks / to the end / dead end
@@ -477,7 +477,7 @@ T c 8
 T i 9
 T i 12
 
-46 c misc
+46 f misc
 Q Which edge weights make Dijkstra's algorithm unreliable?
 A **Negative** ones.
 P negative / below 0 / less than 0 / under 0 / minus

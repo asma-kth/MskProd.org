@@ -1,6 +1,6 @@
 @ Purpose and conventions of digital graphics
 
-1 c scen
+1 s scen
 Q What is the main purpose of an infographic?
 A To **inform**: to get facts across clearly and quickly.
 P inform / informs / information / informing / facts / explain
@@ -36,7 +36,7 @@ T i to inform
 4 c explain
 Q An advert's main purpose is to promote. What does its layout lead with?
 A The **offer** and the **call to action**.
-P offer / call to action / cta / deal / price / what to do
+P offer / call to action / cta / deal / price / what to do ; what is on offer / discount / sale / product / headline / what they are selling / what is being sold / benefit / buy / book now / buy now / slogan / main message / what you want people to do
 E An information graphic leads with clarity instead.
 X An advert does not lead with small print.
 T c the offer and the call to action
@@ -53,7 +53,7 @@ T c the layout
 T c what comes first in the design
 T i the file format
 
-6 c def
+6 f def
 Q What is hierarchy in a graphic?
 A Ordering elements by **size and strength** so the **most important** is read **first**.
 P most important / read first / seen first / noticed first / looked at first / order of importance / size / bigger / largest / strongest / strength
@@ -63,7 +63,7 @@ T c ordering elements so the most important is read first
 T c the biggest thing is seen first
 T i the layer order
 
-7 c def
+7 f def
 Q What is a focal point?
 A The element that **draws the eye** first.
 P draws the eye / eye / attention / stands out / catches / main element / first
@@ -73,7 +73,7 @@ T c the element that draws the eye first
 T c the thing that catches your attention
 T i the bottom corner
 
-8 c def
+8 f def
 Q What is a call to action?
 A The part of a graphic telling the audience **what to do next**.
 P what to do next / what to do / do next / next step / tells them / book now / buy now / visit / sign up / call now / instruction
@@ -93,7 +93,7 @@ T c so they stand out
 T c it makes them clearer
 T i to save ink
 
-10 c explain
+10 s explain
 Q Why group related information together on a poster?
 A Things close together are read as **belonging together**, so it is **easier to read**.
 P belong together / belonging together / read together / easier to read / easier to find / organised / organized / connected / makes sense / clearer / proximity
@@ -115,7 +115,7 @@ T i it is easier
 
 @ Technical properties of digital graphics
 
-12 c misc
+12 f misc
 Q Which colour mode suits a social media graphic?
 A **RGB**.
 P rgb
@@ -125,10 +125,10 @@ X CMYK is for print.
 T c RGB
 T i CMYK
 
-13 c explain
+13 s explain
 Q When should the colour mode of a graphic be decided?
 A At the **start**, from the **destination**, not at export.
-P start / beginning / first / destination / early / planning / at the start / before designing / before you start
+P start / beginning / first / destination / early / planning / at the start / before designing / before you start ; before you design / before you begin / before you make / before making / before creating / before starting / when you set up / when setting up / setting up / when you create the / new document / before anything / print or screen / where it will be used / how it will be used
 W at export / at the end
 E CMYK for print, RGB for screens.
 X Changing at export causes colour surprises.
@@ -157,7 +157,7 @@ X The logo should be vector.
 T c photographs
 T i the logo
 
-16 c misc
+16 f misc
 Q Which format suits photographs on screen?
 A **JPG**.
 P jpg / jpeg
@@ -188,7 +188,7 @@ T c it embeds fonts and keeps vectors
 T c it looks the same on any machine
 T i it is the smallest
 
-19 c calc
+19 f calc
 Q How many pixels wide must an image be to print 10 inches wide at 300 ppi?
 A **3,000** pixels.
 P all: 3000
@@ -199,7 +199,7 @@ T c 3000
 T c 3,000 pixels
 T i 300
 
-20 c def
+20 f def
 Q Strictly, what does DPI describe?
 A How many **dots of ink** a **printer** places in each inch.
 P printer / ink / dots of ink / dots / printing
@@ -233,7 +233,7 @@ X "A bold font" is not enough.
 T c name, weight and size
 T p name and size
 
-23 c explain
+23 s explain
 Q Why do fonts need a row in the asset table?
 A Fonts are **software** with a **licence**, so commercial use needs **permission**.
 P software / licence / license / commercial use / commercial / permission / copyright
@@ -246,7 +246,7 @@ T i they look nice
 24 c explain
 Q When should you record an asset's source and licence?
 A **As you find it**, not at the end.
-P as you find it / when you find it / straight away / immediately / at the time / as you go / when you download / when you use it
+P as you find it / when you find it / straight away / immediately / at the time / as you go / when you download / when you use it ; when you get it / when you save it / when you collect / when you find / when you first / when finding / as soon as / right away / at that moment / there and then / during / while you are / while you / before you use / when it is downloaded / when it is found
 W at the end
 E Tracking sources down later is slow and often fails.
 X Leaving it to the end risks a missing licence.
@@ -264,17 +264,17 @@ T c their permission
 T c a model release
 T i nothing
 
-26 c explain
+26 s explain
 Q Why is using an image without permission still infringement in a school project?
 A Copyright protects it **automatically**, and a school project does not give **permission**.
-P automatically / protected / copyright / still applies / no permission / without permission / not allowed / owner / owns
+P automatically / protected / copyright / still applies / no permission / without permission / not allowed / owner / owns ; still copyrighted / still protected / still belongs / didn't ask / did not ask / haven't asked / have not asked / need permission / needs permission / need to ask / someone else / creator / not yours / isn't yours / law applies / applies to everyone / still the law
 E Copyright starts the moment a work is created.
 X A school project is not an exception by itself.
 T c copyright protects it automatically and there is no permission
 T c the owner has not given permission
 T i it is not
 
-27 c explain
+27 s explain
 Q Why can another organisation's trade mark not be used in your client's graphic?
 A It **belongs to** that organisation and cannot be used **as if it were** your client's.
 P belongs to / belong to / owned / owns / their brand / someone else / another organisation / mislead / misleading / confuse / confusing / pretend / as if

@@ -1,6 +1,6 @@
 @ What counts as AI
 
-1 c def
+1 f def
 Q What is artificial intelligence, in everyday words?
 A Computer systems that do tasks which would **need intelligence if a person did them**.
 P need intelligence / needs intelligence / require intelligence / requires intelligence / human intelligence / like a human / like humans / a human would / humans would / a person would / people would / intelligent / smart / clever / think like / patterns
@@ -14,7 +14,7 @@ T i any computer program
 Q A legal definition says that an AI system "infers" its outputs. How is that different from what a calculator does?
 A The calculator **follows a fixed formula**; an AI system **works out how** to produce its output, usually from **examples**.
 P fixed / formula / programmed / same steps / set rules / set of rules / rules it was given / works out / work out / figures out / learn / learned / learns / examples / data / patterns
-W a calculator is faster / a calculator is more expensive / they are the same
+W a calculator is faster / a calculator is more expensive / they are the same ; seq: calculator & works out how / from examples / learns & ai & fixed ; seq: ai & fixed & calculator & works out how / from examples / learns
 E That is why a pocket calculator is not called AI.
 X Being correct is not what makes something AI.
 T c a calculator uses a fixed formula but AI works out how from data
@@ -30,7 +30,7 @@ X Being the best in the world at one thing does not make it general.
 T c narrow AI
 T i general AI
 
-4 c def
+4 f def
 Q What would a machine have to be able to do to count as artificial general intelligence?
 A **Almost any** intellectual task that a **person** can do, including learning new ones.
 P any task / any intellectual / almost any / almost anything / anything a human / anything a person / everything a human / everything a person / all tasks / most tasks / wide range / many different tasks / as well as a human / as well as a person / same as a human / human level / learn new tasks / learn any
@@ -62,7 +62,7 @@ X Not all AI learns.
 T c it is AI but not machine learning because it doesn't learn
 T i both of them
 
-7 c def
+7 f def
 Q What does generative AI do that a spam filter does not?
 A It **creates new content**, such as text or images.
 P create / creates / creating / generate / generates / generating / make new / makes new / produce / produces / new content / new text / new images / writes / draws / new things
@@ -87,7 +87,7 @@ Q Which field of AI does each of these belong to: translating a letter, and sugg
 A Translating is **natural language processing**, and suggesting is **recommendation**.
 P language / nlp
 P recommendation / recommendations / recommender / recommending
-W robotics / computer vision
+W robotics / computer vision ; seq: translating / translation / first & recommendation / recommender & suggesting / video / second & natural language / language processing / nlp ; seq: suggesting / video / second & natural language / language processing / nlp & translating / translation / first & recommendation / recommender
 E Each field is named after its task, and not after its method.
 X Both of them can use the same kind of network.
 T c natural language processing and recommendation
@@ -126,7 +126,7 @@ X The computer can read the pixels without trouble.
 T c because cats all look different and there are too many exceptions
 T i cats move too fast
 
-13 c def
+13 f def
 Q In machine learning, what is a model?
 A What the training produces: the **learned rules**, which are then used on **new data**.
 P learned rules / learnt rules / rules it learned / rules it learns / rules it has learned / rules learned / rules / patterns / learned / trained / training / predict / predicts / predictions / makes predictions / new data
@@ -164,7 +164,7 @@ T i eight is plenty
 
 @ Agents
 
-16 c def
+16 f def
 Q In AI, what is an agent?
 A Something that **senses its surroundings** and **acts** to reach a goal.
 P sense / senses / perceive / perceives / environment / surroundings / sensors / observes / detects
@@ -188,7 +188,7 @@ T c a camera and the brakes
 T p a camera
 T i the driver and the seat
 
-18 c scen
+18 s scen
 Q Which kind of agent is each of these: a thermostat, and a satnav that plans a whole route?
 A The thermostat is a **simple reflex** agent, and the satnav is **goal based**.
 P reflex
@@ -222,7 +222,7 @@ T i have a camera
 
 @ Strengths and limits
 
-21 c def
+21 f def
 Q What is a hallucination, when we speak of a chatbot?
 A A **confident answer that is false**, or made up.
 P false / made up / makes up / makes things up / invented / invents / wrong / incorrect / not true / isn't true / untrue / fake / inaccurate

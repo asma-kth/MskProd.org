@@ -1,6 +1,6 @@
 @ Structure and keys
 
-1 c def
+1 f def
 Q In database design, what is an entity?
 A Something **data is stored about**, such as a student; it becomes a **table**.
 P stored about / store data about / data about / real world / person / object / thing / becomes a table / stored as a table / implemented as a table
@@ -10,7 +10,7 @@ T c something data is stored about
 T c a real world thing that becomes a table
 T i a single field
 
-2 c def
+2 f def
 Q In database design, what is an attribute?
 A A **property** of an entity, which becomes a **field**.
 P property / properties / characteristic / characteristics / field / fields / column / columns
@@ -20,7 +20,7 @@ T c a property of an entity, which becomes a field
 T c a column in a table
 T i a row in a table
 
-3 c def
+3 f def
 Q What is a record, also called a tuple?
 A One **row** of a table.
 P row / rows / one entry / single entry / one instance / single instance
@@ -30,7 +30,7 @@ T c one row of a table
 T c a single entry
 T i a column
 
-4 c def
+4 f def
 Q What is a primary key?
 A An attribute that **uniquely identifies** each record.
 P unique / uniquely / no two / no duplicates / never repeated / never repeats / different for every / different for each
@@ -40,7 +40,7 @@ T c a field that uniquely identifies each record
 T c no two records share the same value
 T i a field that links to another table
 
-5 c def
+5 f def
 Q What is a composite key?
 A A primary key made of **two or more attributes** together.
 P two or more / more than one / multiple / several / combination / combined / combining / combines / two attributes / two fields
@@ -50,7 +50,7 @@ T c a primary key made of two or more attributes
 T c a key that combines several fields
 T i a key from another table
 
-6 c def
+6 f def
 Q What is a foreign key?
 A An attribute in one table that is the **primary key of another** table, creating a **link**.
 P primary key of another / primary key in another / primary key from another / another table's primary key / primary key of a different / link / links / linked / linking / relationship / connects / joins
@@ -60,7 +60,7 @@ T c the primary key of another table, creating a link
 T c a field that links two tables
 T i a field that uniquely identifies each record
 
-7 c def
+7 f def
 Q What is a secondary key?
 A An additional **indexed** field used for **searching**.
 P indexed / index / searching / search / searched / searches / look up / lookup / sort / sorting
@@ -113,7 +113,7 @@ T i a single primary key
 
 @ Normalisation
 
-12 c def
+12 f def
 Q What does first normal form require?
 A **No repeating groups**, and every field holds a single **atomic** value.
 P no repeating groups / no repeating / no repeated / without repeating / not repeating / atomic / single value / single values / indivisible / one value per field / one value in each
@@ -123,7 +123,7 @@ T c no repeating groups and atomic values
 T c each field holds a single value
 T i no partial dependencies
 
-13 c def
+13 f def
 Q What does second normal form add to first normal form?
 A Every non key attribute depends on the **whole** primary key, not just **part** of a composite key.
 P whole key / whole primary key / whole of the key / entire key / entire primary key / full key / removes partial / remove partial / removing partial / eliminates partial / eliminate partial / no partial dependencies
@@ -133,7 +133,7 @@ T c every non key attribute depends on the whole key
 T c it removes partial dependencies
 T i it removes transitive dependencies
 
-14 c def
+14 f def
 Q What does third normal form add to second normal form?
 A No non key attribute depends on **another non key attribute**: there are **no transitive dependencies**.
 P no transitive / removes transitive / remove transitive / removing transitive / without transitive / another non key / other non key / on a non key / on non key / only on the key / directly on the key / just the key
@@ -143,7 +143,7 @@ T c there are no transitive dependencies
 T c non key attributes depend only on the key
 T i no partial dependencies
 
-15 c def
+15 f def
 Q What is a transitive dependency?
 A A non key attribute depending on **another non key attribute** rather than **directly on the key**.
 P another non key / other non key / on a non key / on non key / another attribute / another field / other field / other attribute / indirectly / indirect / through another / via another
@@ -153,7 +153,7 @@ T c a non key attribute depending on another non key attribute
 T c a field that depends on another field instead of the key
 T i depending on part of a composite key
 
-16 c scen
+16 s scen
 Q A table has the fields OrderID, which is the key, CustomerID and CustomerName. Which normal form does it break?
 A **Third normal form**: CustomerName depends on CustomerID, which is not the key.
 P third / 3nf / 3rd
@@ -164,7 +164,7 @@ T c third normal form
 T c 3NF
 T i second normal form
 
-17 c scen
+17 s scen
 Q A table's key is StudentID with CourseID together, and it also stores StudentName. Which normal form does it break?
 A **Second normal form**: StudentName depends on only **part** of the key.
 P second / 2nf / 2nd
@@ -175,7 +175,7 @@ T c second normal form
 T c 2NF, because StudentName depends on part of the key
 T i third normal form
 
-18 c scen
+18 s scen
 Q A Students table has a Subjects field holding "Maths, Physics, Art". Which normal form does it break?
 A **First normal form**: the field holds more than one value, so it is not **atomic**.
 P first / 1nf / 1st
@@ -201,7 +201,7 @@ T c insertion and deletion anomalies
 T p redundancy
 T i faster queries
 
-20 c def
+20 f def
 Q What is an insertion anomaly?
 A A record **cannot be added** without **unrelated data** being supplied.
 P cannot be added / can't be added / cannot add / can't add / unable to add / cannot insert / can't insert / cannot be inserted / can't be inserted / not able to add / without unrelated / without other data / without having
@@ -211,7 +211,7 @@ T c a record cannot be added without unrelated data
 T c you can't add a new course until a student enrols
 T i changing one copy leaves the others wrong
 
-21 c def
+21 f def
 Q What is a deletion anomaly?
 A Deleting a record **destroys unrelated information**.
 P destroys / destroy / destroyed / lose / loses / lost / losing / unrelated / other information / other data / also deleted / also removed / also lost / goes too / go too
@@ -374,7 +374,7 @@ T i the names of Year 11 students
 
 @ Indexing
 
-37 c def
+37 f def
 Q What is an index in a database?
 A A separate structure **mapping field values** to the **locations** of matching records.
 P maps / mapping / map / mapped / locations / location / points to / pointer / pointers / lookup / look up / positions / position / find records quickly / find them quickly
@@ -427,7 +427,7 @@ T i the primary key
 
 @ Transactions and concurrency
 
-42 c def
+42 f def
 Q What is a database transaction?
 A A group of operations treated as a **single indivisible unit**.
 P unit / indivisible / all or nothing / as a whole / succeed or fail together / fail together / succeed together / single operation / one operation
@@ -447,7 +447,7 @@ X Durability protects committed changes, and this one never committed.
 T c atomicity
 T i durability
 
-44 c def
+44 f def
 Q In ACID, what does consistency guarantee?
 A The database moves from **one valid state to another**, with every **rule and constraint** satisfied.
 P valid state / valid / rules / rule / constraints / constraint / integrity
@@ -457,7 +457,7 @@ T c it moves from one valid state to another
 T c all the constraints are satisfied
 T i committed changes survive a crash
 
-45 c def
+45 f def
 Q In ACID, what does isolation guarantee?
 A Concurrent transactions **do not interfere**; the result matches some **sequential** order.
 P don't interfere / do not interfere / not interfere / no interference / without interfering / without interference / sequential / sequentially / one after another / one after the other / as if alone / independently / separately / in turn
@@ -517,7 +517,7 @@ T c some transactions are restarted
 T c some have to start again
 T i deadlock
 
-51 c def
+51 f def
 Q What does serialisation ensure about concurrent transactions?
 A Their outcome matches **some sequential execution** of them.
 P sequential / sequentially / one after another / one after the other / in sequence / in series / in turn / consecutively / consecutive

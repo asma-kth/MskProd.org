@@ -30,7 +30,7 @@ T c POST then DELETE
 T p POST
 T i GET and PUT
 
-4 c misc
+4 f misc
 Q Which file format does an API response body usually use?
 A **JSON**.
 P json
@@ -81,7 +81,7 @@ X Codes from 400 mean the request was at fault.
 T c the server
 T i the client
 
-9 c scen
+9 s scen
 Q An API holds 5,000 orders, but a program only ever saves 100. What has the programmer probably forgotten?
 A **Paging**: large results arrive in **pages**, and only the first was read.
 P paging / pagination / pages / page / next page / first page
@@ -117,7 +117,7 @@ T i files are illegal
 
 @ Interoperability
 
-12 c def
+12 f def
 Q What is interoperability?
 A The ability of **different systems** to **exchange** data and **use** it.
 P exchange / share / work together / communicate / talk to each other / swap / pass data
@@ -135,7 +135,7 @@ X Agreeing on only one level is not enough.
 T c technical, syntactic, semantic
 T i fast, medium, slow
 
-14 c scen
+14 s scen
 Q A shared file cannot be opened at all by the other system. Which level of interoperability has failed?
 A **Technical**.
 P technical
@@ -237,7 +237,7 @@ X Two passwords are still one kind of proof.
 T c a code sent to your phone
 T i a second password
 
-24 c def
+24 f def
 Q In role based access control, what are permissions attached to?
 A **Roles**, which are then given to people.
 P role / roles / job / jobs / job role

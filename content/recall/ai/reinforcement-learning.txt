@@ -10,7 +10,7 @@ X Nobody tells it which action was right.
 T c a reward
 T i a label
 
-2 c misc
+2 f misc
 Q A robot vacuum cleaner is learning. Match each to its name: where it is now, "turn left", plus 1 for each crumb.
 A **State**, **action**, **reward**.
 P seq: state & action & reward
@@ -20,7 +20,7 @@ X The state is the situation, and not something that the robot does.
 T c state, action, reward
 T i action, state, reward
 
-3 c def
+3 f def
 Q What is a policy?
 A The agent's **rule** for **choosing an action** in each state.
 P rule / rules / strategy / plan / how it chooses / how it decides / choosing / chooses / choose / decides / decide / which action / what to do / what action
@@ -42,7 +42,7 @@ T i chess has no rewards
 
 @ Rewards in the future
 
-5 c calc
+5 f calc
 Q With a discount of 0.9, the next rewards are 0, 10. What are they worth together now, if the first counts in full?
 A **9**.
 P 9 / 9.0 / nine
@@ -71,7 +71,7 @@ T i 6
 Q What does the agent care about, if its discount factor is close to 0? And if it is close to 1?
 A Close to 0: only the **reward that comes next**. Close to 1: the **far future** as well.
 P seq: next & future / seq: immediate & future / seq: now & future / seq: now & later / seq: short term & long term / seq: soon & future / seq: next & later / seq: immediate & long / seq: now & long / seq: immediate & later / seq: next & long
-W seq: future & next / seq: future & now / seq: long term & short term / seq: later & now
+W seq: future & next / seq: future & now / seq: long term & short term / seq: later & now ; seq: close to 0 / 0 & future / long term & close to 1 / 1 & next / short term ; seq: close to 1 / 1 & next / short term & close to 0 / 0 & future / long term
 E A low value makes a short sighted agent.
 X The factor does not change the size of the rewards themselves.
 T c near 0 it only cares about the next reward and near 1 it cares about the future too
@@ -79,7 +79,7 @@ T i near 0 it cares about the future and near 1 only about now
 
 @ Values
 
-8 c def
+8 f def
 Q What does the value of a state tell the agent?
 A **How much reward it can expect** from there onwards.
 P expect / expected / total reward / future reward / future rewards / how good / how much reward / return / from there / later rewards / long term
@@ -131,7 +131,7 @@ X Both of them need rewards.
 T c learn from experience without knowing the rules
 T i work without rewards
 
-13 c calc
+13 f calc
 Q The old Q value is 4, the target is 10 and the learning rate is 0.5. What is the new Q value?
 A **7**.
 P 7 / seven
@@ -189,7 +189,7 @@ X It is not enough that the present plan works.
 T c it might never discover a better option
 T i it learns too fast
 
-18 c calc
+18 f calc
 Q An agent takes a random action with a probability of 0.05. In 2000 moves, about how many are random?
 A About **100**.
 P 100 / one hundred
@@ -221,7 +221,7 @@ X Most screens would never be seen twice.
 T c there are too many possible screens
 T i games have no states
 
-21 c misc
+21 f misc
 Q In DQN, what replaced the table?
 A A **neural network** that **estimates** the values.
 P network / neural / deep learning

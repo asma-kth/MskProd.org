@@ -10,10 +10,10 @@ X Primary storage is not the same as secondary storage, which keeps files perman
 T c memory the CPU can access directly that holds data being used
 T p memory the CPU uses directly
 
-2 c explain
+2 s explain
 Q Why does a program have to be copied into RAM before the CPU can run it?
 A The CPU can only fetch instructions from **primary memory**, and secondary storage is **thousands of times slower** than RAM.
-P primary / main memory / directly / only fetch / only access / only read / can't read / cannot read / can't access / cannot access
+P primary / main memory / directly / only fetch / only access / only read / can't read / cannot read / can't access / cannot access ; can't get / cannot get / doesn't have access / does not have access / can't run from / cannot run from / can only use / can only get / only works with / closest
 P slower / slow / thousands of times / takes longer / faster / quicker / speed
 E Running a program straight from a disk would make a fast processor wait on every instruction.
 X The hard drive is not too small. It is too slow, and the CPU cannot access it directly.
@@ -96,7 +96,7 @@ T p because of RAM
 Q What happens when RAM becomes full and another program is opened?
 A The operating system uses **virtual memory**, moving data out to **secondary storage**, and the computer becomes **slower**.
 P virtual memory / swap / swapped / swapping / page file / swap file / secondary storage / hard drive / hard disk / ssd / disk
-P slower / slow / slows / slows down / lag / lags / takes longer / sluggish
+P slower / slow / slows / slows down / lag / lags / takes longer / sluggish ; slowing / slowed / performance drops / performance decreases / performance is reduced / less responsive / freeze / freezes / crash
 E The computer does not stop working when RAM fills. It slows down instead.
 X The computer does not crash straight away. Virtual memory keeps it running, slowly.
 T c It uses virtual memory on the hard drive so it gets slower.
@@ -118,7 +118,7 @@ T i RAM is non volatile and ROM is volatile.
 12 c explain
 Q Why can't the start up instructions be kept in RAM?
 A RAM is **volatile**, so it is **empty when the computer is switched on**: the instructions would have been lost.
-P volatile / empty / lost / loses / wiped / nothing in it / erased / cleared / gone / no data
+P volatile / empty / lost / loses / wiped / nothing in it / erased / cleared / gone / no data ; disappear / disappears / vanish / forgets / forget / not there / wouldn't be there / would not be there / turned off / switched off / power goes / no power
 E The CPU needs instructions the instant the power comes on, and RAM has none.
 X It is not that RAM is too small. It is empty at switch on.
 T c RAM is empty when you turn the computer on.
@@ -182,7 +182,7 @@ X It is not RAM, which is empty at switch on.
 T c ROM
 T i RAM
 
-19 c trace
+19 s trace
 Q Put these boot steps in order: the operating system is copied into RAM; the CPU fetches the boot program from ROM; the hardware is checked; the computer is switched on.
 A The computer is **switched on**; the CPU **fetches the boot program from ROM**; the **hardware is checked**; the operating system is **copied into RAM**.
 P seq: switched on / switch on / turned on / turn on / power on / powered on & rom / boot program / boot & checked / check / checks / post / self test / tested & copied into ram / copies / copied / loads / loaded / ram
@@ -222,7 +222,7 @@ X Virtual memory is not extra RAM chips. It is part of secondary storage.
 T c Part of the hard drive used as extra RAM when RAM is full.
 T p space on the hard drive
 
-23 c trace
+23 s trace
 Q When RAM is full and another program needs loading, which data does the operating system move out, and where does it put it?
 A Data that has **not been used recently** is moved out of RAM to the **swap file** on secondary storage.
 P not used recently / least recently used / unused / not being used / inactive / idle / not needed / not in use / hasn't been used / has not been used / used least
@@ -235,14 +235,14 @@ T p It moves data to the hard drive.
 24 c explain
 Q Explain why a computer that relies heavily on virtual memory runs slowly.
 A Secondary storage is **much slower than RAM**, and every swap means **writing data out and reading it back in**.
-P slower than ram / slower / slow / takes longer / not as fast
-P swap / swapping / swapped / moving / moved / transferring / back and forth / writing and reading / read and write / in and out
+P slower than ram / slower / slow / takes longer / not as fast ; slower than main memory / longer to access / longer to read / not as quick / slower to access / slower to read
+P swap / swapping / swapped / moving / moved / transferring / back and forth / writing and reading / read and write / in and out ; transfer / transferred / keeps moving / keep moving / copied / copying / disk thrashing / thrashing / constantly
 E Constant swapping can become disk thrashing.
 X The CPU is not slower. It is waiting for secondary storage.
 T c The hard drive is slower than RAM and data keeps being swapped in and out.
 T p The hard drive is slow.
 
-25 c term
+25 f term
 Q What is disk thrashing?
 A When data is **swapped** between RAM and virtual memory **so often** that the computer spends more time moving data than doing useful work.
 P swapping / swapped / swap / moving data / moved / transferring / moving / swaps
@@ -256,7 +256,8 @@ T p swapping data
 Q Give one advantage and one disadvantage of virtual memory.
 A Advantage: the computer can run **more programs than its RAM can hold** without crashing. Disadvantage: it is **much slower** than RAM.
 P more programs / more applications / run more / doesn't crash / does not crash / not crash / keep running / extra memory / more memory / when ram is full / bigger programs / more software / won't crash
-P slower / slow / slows / takes longer / lag / sluggish
+P slower / slow / slows / takes longer / lag / sluggish ; slowed / slowing / wear / wears / thrashing / not as fast / reduces the speed
+W seq: advantage & slower / slow & disadvantage & more programs / more apps ; seq: disadvantage & more programs / more apps & advantage & slower / slow
 E Virtual memory trades speed for the ability to keep going.
 X Virtual memory never makes a computer faster.
 T c It lets you run more programs but it is slow.

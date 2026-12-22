@@ -21,7 +21,7 @@ X "Good" and "bad" do not say whether it was met.
 T c fully met, partly met and not met
 T i good, bad and ugly
 
-3 c misc
+3 f misc
 Q After the verdict and the evidence, what is the third part of a strong evaluation point?
 A An **improvement**.
 P improvement / improvements / improve / improved / what you would change / what to change / what could be better / suggestion / suggestions / recommendation
@@ -106,7 +106,7 @@ T c they might be too nice
 T c they won't use the model themselves
 T i they cannot use computers
 
-11 c misc
+11 f misc
 Q Why is "Is it nice?" a poor question to ask a user?
 A It gets a **yes or no** and gives you **nothing to improve**.
 P yes or no / yes / closed / one word / nothing to improve / not specific / isn't specific / vague / opinion / too general / not useful / isn't useful / doesn't tell you / does not tell you / doesn't say what / does not say what / doesn't help / does not help / not detailed / no detail / polite
@@ -125,7 +125,7 @@ X It is not to check that they are working hard.
 T c you can see where they get stuck
 T i to make sure they work hard
 
-13 c misc
+13 f misc
 Q A user criticises your model. What should you do with the comment?
 A **Record** it, and say what you **did about it**.
 P record / recorded / write it down / write down / include / included / keep / note / respond / act on / did about / change / changed / fix / improve / use it
@@ -166,7 +166,7 @@ X The formulas can be right and the picture still wrong.
 T c weekends are busier
 T i the price of the café
 
-17 c scen
+17 s scen
 Q One extra guard is needed for each 100 people. A model charges security at a flat rate per person. What is wrong with this?
 A The real cost rises in **steps**, not smoothly.
 P steps / can't hire half / cannot hire half / can't have half / cannot have half / step / jumps / jump / jumps up / not smooth / not smoothly / every 100 / each 100 / per 100 / whole guard / whole guards / half a guard / part of a guard / 101
@@ -218,7 +218,7 @@ T c exactly what would change and what it would achieve
 T p the reason
 T i the word "really"
 
-22 c scen
+22 s scen
 Q A model ignores rainy days. Suggest a specific improvement.
 A Add a **drop down** of weather types that **lowers demand** by a set percentage.
 P drop down / dropdown / list / input / scenario / scenarios / lookup / option / percentage / lower demand / reduce demand / reduces demand / fewer people / fewer visitors / fewer customers / weather
@@ -236,7 +236,7 @@ X Having more time is not the point.
 T c it doesn't say which features
 T i features are bad
 
-24 c misc
+24 f misc
 Q After making an improvement for a user, what should you do?
 A **Test it again**, with the **same users** if possible.
 P test / tested / testing / retest / same users / same user / check / ask them again / try it again / try again

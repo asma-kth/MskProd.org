@@ -10,7 +10,7 @@ X Task 2 is not worth all 50.
 T c 30
 T i 20
 
-2 c misc
+2 f misc
 Q Task 2 assesses Topic Area 3. What does it apply from Topic Area 2?
 A The **properties of digital graphics**.
 P properties / technical properties / file formats / formats / resolution / colour mode / color mode
@@ -56,7 +56,7 @@ T c replace it
 T c find another one
 T i use it anyway
 
-6 c explain
+6 s explain
 Q Why keep your plan beside you while you build?
 A To **follow** it, and to **note every change** with its **reason**.
 P follow / following / stick to / note changes / note every change / note the changes / record changes / record every change / record the changes / reasons for changes / reason for each change / check / compare / refer
@@ -68,7 +68,7 @@ T i to copy it out
 
 @ Creating, step by step
 
-7 c misc need=2
+7 f misc need=2
 Q When you set up the document, which settings come from the plan?
 A The **size**, **resolution**, **colour mode** and **bleed**.
 P size / dimensions
@@ -82,7 +82,7 @@ T c resolution and bleed
 T p bleed
 T i the default settings
 
-8 c misc need=2
+8 f misc need=2
 Q Give two vector techniques used to build a logo.
 A **Shapes**, **paths**, **node editing** and **Boolean operations**.
 P shapes / shape
@@ -120,7 +120,7 @@ T p remove the background with a mask
 T p crop
 T i Boolean operations
 
-11 c explain
+11 s explain
 Q Why remove a photograph's background with a layer mask rather than the eraser?
 A The background can be **restored** if the crop needs to change.
 P restore / restored / bring back / get back / recover / undo / change later / not deleted / doesn't delete / does not delete / hides / hidden / non destructive
@@ -130,7 +130,7 @@ T c the background can be restored later
 T c a mask hides it instead of deleting it
 T i the eraser is slower
 
-12 c scen
+12 s scen
 Q In the Spokes example, why was the mask edge refined at a 2 pixel radius?
 A So the wheels do **not look cut out**.
 P doesn't look cut out / does not look cut out / not look cut out / don't look cut out / do not look cut out / not cut out / natural / smooth / smoother / soft / softer / blend / blends / realistic / less harsh
@@ -144,7 +144,7 @@ T i to make the file smaller
 13 c explain
 Q How should the graphic be assembled?
 A On a **grid**, following the **visualisation diagram**, applying the identity **consistently**.
-P grid / visualisation / visualization / diagram / plan / consistently / consistent / identity
+P grid / visualisation / visualization / diagram / plan / consistently / consistent / identity ; follow the plan / following the plan / follow the design / following the design / planned / layout / guides / rulers / aligned / alignment / house style / brand guidelines / layers / layer by layer
 E Changes from the plan are explained.
 X Guessing positions by eye ignores the plan.
 T c on a grid, following the visualisation diagram
@@ -219,18 +219,18 @@ T c each tool is chosen for the job
 T c it shows a variety of skills
 T i it takes longer
 
-20 c scen need=2
+20 s scen need=2
 Q In the Spokes poster, the address competed with the logo. What was done, and why?
 A It was **moved** into an orange pill under the details, where it **completes the call to action**.
-P moved / move / moving / relocated
-P call to action / completes / finishes / eye finishes / under the details / attention / stand out / clash / clashing
+P moved / move / moving / relocated ; put it in / put in / put into / placed / place / lower down / below / underneath / bottom / pill / orange
+P call to action / completes / finishes / eye finishes / under the details / attention / stand out / clash / clashing ; compete / competing / competes / distract / distracting / distracts / logo stands out / where to go / know where / next to the details / with the details / near the details / hierarchy / last thing / end
 E A change with a reason shows the design is being judged.
 X Deleting the address would break the brief.
 T c it was moved under the details, where it completes the call to action
 T p it was moved
 T i it was deleted
 
-21 c misc
+21 f misc
 Q How should exported files be named?
 A With a **naming convention** that includes **version numbers**.
 P naming convention / convention / version numbers / version / versions / numbered / number
@@ -251,7 +251,7 @@ T c each destination needs its own format and settings
 T c print and web need different formats
 T i to have more files
 
-23 c misc
+23 f misc
 Q What must be true of every asset in the finished graphic?
 A It is in your **asset table**, with its source and licence.
 P asset table / in the table / recorded / source / licence / license / cleared / permission
@@ -261,7 +261,7 @@ T c it is in the asset table
 T c its licence is recorded
 T i nothing
 
-24 c explain
+24 s explain
 Q Why is the finished graphic on its own weak evidence for Task 2?
 A It shows no **process**: no tools, settings or reasons.
 P no process / doesn't show the process / does not show the process / doesn't show how / does not show how / can't see how / cannot see how / no tools / no settings / no reasons / no evidence / no screenshots / only shows / shows only / just shows / only the result / only the end / not the process / process is assessed / process is marked
@@ -271,7 +271,7 @@ T c it shows no process
 T c there are no tools, settings or reasons
 T i it is too small
 
-25 c misc
+25 f misc
 Q Which kind of software prepares photographs?
 A **Raster** software, such as GIMP or Photopea.
 P raster / gimp / photoshop / photopea / affinity photo / bitmap
@@ -282,7 +282,7 @@ T c raster software
 T c GIMP
 T i vector software
 
-26 c misc
+26 f misc
 Q Name one program suitable for building a logo.
 A **Inkscape**, **Illustrator** or **Affinity Designer**.
 P inkscape / illustrator / affinity designer / vector
@@ -293,7 +293,7 @@ T c Inkscape
 T c Illustrator
 T i Photoshop
 
-27 c exam self exam=2
+27 s exam self exam=2
 Q Explain why you would remove a photograph's background with a layer mask.
 A A layer mask **hides** the background **rather than deleting** it, so it can be **restored** if the crop or layout changes later.
 P States that a mask hides rather than deletes

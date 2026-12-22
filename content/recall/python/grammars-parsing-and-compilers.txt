@@ -11,7 +11,7 @@ X A program can have perfect syntax and do the wrong thing.
 T c syntax is the rules of how it is written and semantics is what it means
 T i semantics is the rules and syntax is the meaning
 
-2 c misc
+2 f misc
 Q In BNF, what does the symbol `|` between two items tell you?
 A There is a **choice**: one **or** the other.
 P alternative / alternatives / alternatively / choice / either / choose / one or the other / this or that / means or / all: or / it is or / it's or
@@ -22,7 +22,7 @@ T c or
 T c a choice between them
 T i one after the other
 
-3 c misc
+3 f misc
 Q In `<greeting> ::= hello <name>`, which part is a non terminal on the right of the rule?
 A `<name>`, because another rule defines it.
 P name
@@ -89,7 +89,7 @@ T i translation
 
 @ The stages of compilation
 
-9 c misc
+9 f misc
 Q Put these stages in order: code generation, lexical analysis, syntax analysis.
 A **Lexical analysis**, **syntax analysis**, **code generation**.
 P seq: lexical & syntax & code / seq: lexical & syntax & generation / seq: lexical & syntax
@@ -109,7 +109,7 @@ X Spaces are thrown away, and `15` is one token.
 T c 5
 T i 6
 
-11 c misc
+11 f misc
 Q What does the lexer do with comments and spaces?
 A It **removes** them.
 P remove / removes / removed / discard / discards / discarded / throw away / throws away / throws them away / thrown away / delete / deletes / deleted / ignore / ignores / ignored / strips / strip / gets rid / get rid / skips / skip / not kept / doesn't keep / leaves out / leaves them out
@@ -139,7 +139,7 @@ X It is not a syntax error, because the structure is correct.
 T c semantic analysis
 T i syntax analysis
 
-14 c misc
+14 f misc
 Q What does the syntax analysis stage build?
 A An **abstract syntax tree**.
 P tree / ast / parse tree
@@ -185,7 +185,7 @@ X The first operator in the text is not always the first one worked out.
 T c the minus, so it is done last
 T i multiplication is at the top
 
-18 c output
+18 f output
 Q What does this program display?
 ```python
 stack = []
@@ -242,7 +242,7 @@ T i 24.5
 Q A program has a syntax error on its last line. What is the difference between what a compiler and a line by line interpreter do?
 A A **compiler** reports it and **runs nothing**; an **interpreter** runs the lines **before** it first.
 P pair: interpreter / interpreted ~ runs until / until / before / first / earlier / reaches / gets to / other lines / rest of / starts / runs / ; pair: compiler / compiled / compile ~ nothing / not run / doesn't run / won't run / before running / before it runs / none / at all / not start / doesn't start / won't start / straight away
-W the compiler ignores it / both ignore it
+W the compiler ignores it / both ignore it ; seq: compiler & lines before / one line at a time / line by line & interpreter & nothing ; seq: interpreter & nothing & compiler & lines before / one line at a time / line by line
 E The compiler checks the whole program before any of it runs.
 X Python checks the syntax of a whole file first, so it behaves like the compiler here.
 T c the compiler won't run at all but the interpreter runs until it gets to the error
@@ -258,7 +258,7 @@ X An interpreter needs the source code on the user's computer.
 T c a compiler
 T i an interpreter
 
-24 c misc
+24 f misc
 Q What kind of code does an assembler translate?
 A **Assembly language**, in which each **mnemonic** stands for one instruction.
 P assembly / mnemonics / mnemonic

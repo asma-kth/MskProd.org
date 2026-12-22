@@ -10,7 +10,7 @@ X The best route may use more edges, not fewer.
 T c the route with the smallest total weight
 T i most edges
 
-2 c misc
+2 f misc
 Q At the start of Dijkstra's algorithm, what distance is given to the start vertex?
 A **0**.
 P 0 / zero
@@ -30,7 +30,7 @@ X It does not mean that they can never be reached.
 T c because no route has been found yet
 T i they are very far away
 
-4 c scen
+4 f scen
 Q The vertices not yet fixed have distances P 12, Q 7 and R 9. Which does Dijkstra's algorithm fix next?
 A **Q**, with the smallest distance.
 P q / 7
@@ -40,7 +40,7 @@ X It does not take them in alphabetical order.
 T c Q
 T i P
 
-5 c scen
+5 f scen
 Q Vertex C is fixed at 9. The edge from C to D has weight 5, and D now has a distance of 16. What is D's new distance?
 A **14**.
 P 14
@@ -70,7 +70,7 @@ X F, D, B, A is the route backwards.
 T c A, B, D, F
 T i F, D, B, A
 
-8 c misc
+8 f misc
 Q What must be true of every edge weight for Dijkstra's algorithm to work?
 A It must **not be negative**.
 P not be negative / not negative / isn't negative / aren't negative / can't be negative / cannot be negative / never negative / no negative / non negative / non-negative / positive / zero or more / 0 or more / not below 0 / not less than 0 / not below zero / greater than 0
@@ -136,7 +136,7 @@ T i when g is first seen
 
 @ A* search
 
-13 c misc
+13 f misc
 Q In `A*`, which two values are added to give f?
 A **g**, the cost so far, and **h**, the estimate of the cost still to go.
 P g h / g and h / g + h / g plus h / all: g & h / all: so far & estimate / all: so far & heuristic / all: from the start & estimate / all: from the start & heuristic
@@ -166,7 +166,7 @@ X The straight line distance would be shorter, about 5.4.
 T c 7
 T i 10
 
-16 c explain
+16 f explain
 Q What does h tell `A*` that Dijkstra's algorithm does not know?
 A Roughly **how far it still is to the goal**.
 P to the goal / from the goal / goal is / how close / how near / to the end / to the target / to the destination / still to go / left to go / remaining / direction of the goal / towards the goal / where the goal is
@@ -233,7 +233,7 @@ T i R
 
 @ Choosing an algorithm
 
-22 c scen
+22 f scen
 Q Every edge in a graph counts as 1, and you want the shortest path. Which simpler search is enough?
 A **Breadth first** search.
 P breadth / bfs

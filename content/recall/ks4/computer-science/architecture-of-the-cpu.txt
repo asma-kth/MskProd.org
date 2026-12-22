@@ -18,11 +18,11 @@ E It is the component inside a computer that carries out the instructions of eve
 X It is not the "computer processing unit". The first word is central.
 T i computer processing unit
 
-3 c explain
+3 s explain
 Q The CPU can only do very simple things, such as adding or comparing two numbers. How can a computer still do complex tasks?
 A It carries out **millions or billions of simple instructions every second**, in the right order, so complex behaviour is built from many simple steps.
 P millions / billions / very fast / very quickly / fast / quickly / quick / speed / rapidly / huge number / so many / many instructions / thousands
-P right order / correct order / sequence / in order / combined / combining / together / one after another / step by step / steps
+P right order / correct order / sequence / in order / combined / combining / together / one after another / step by step / steps ; combine / combines / built from / built up / add up / made up of / broken down / break down / small steps / many small / lots of small / lots of simple / many simple
 E A complex program is just a very long list of simple instructions. Speed and order do the rest.
 X The CPU is not clever. It cannot understand a task as a whole; it only follows one simple instruction at a time.
 T c It does billions of simple instructions per second in the correct order.
@@ -39,7 +39,7 @@ X It is not about saving programs on a hard drive. It means instructions and dat
 T c Data and instructions are both kept in main memory.
 T i Programs are saved on the hard drive.
 
-5 c explain
+5 s explain
 Q Why was the stored program concept such an important step?
 A Before it, a machine had to be **physically rewired** to do a new job. Now you just **load a different program** into memory, so one machine can do **many different tasks**.
 P no rewiring / without rewiring / not rewired / not need rewiring / no need to rewire / without changing the hardware / not change the hardware / no hardware changes ; all: before / previously / used to / earlier / older / old & rewire / rewired / rewiring ; physically rewired
@@ -84,7 +84,8 @@ T i It decodes instructions.
 Q Give one example of an arithmetic operation and one example of a logic operation the ALU carries out.
 A Arithmetic: **addition** (or subtraction, or a shift). Logic: a **comparison** such as "is A greater than B", or a Boolean operation such as **AND**.
 P addition / adding / add / subtraction / subtracting / subtract / multiplication / multiply / division / divide / shift / plus / minus
-P comparison / comparing / compare / greater than / less than / equal / equals / boolean / logical / and gate / or gate / not gate / and operation / or operation / not operation / and operator / or operator
+P comparison / comparing / compare / greater than / less than / equal / equals / boolean / logical / and gate / or gate / not gate / and operation / or operation / not operation / and operator / or operator ; logic is and / logic is or / logic is not / logical is and / logic and / logic or / logic not / and or not
+W seq: arithmetic & and gate / comparison / comparing / greater than & logic / logical & addition / adding / add / subtraction / subtract ; seq: logic / logical & addition / adding / add / subtraction / subtract & arithmetic & and gate / comparison / comparing / greater than
 E Arithmetic works out new values. Logic tests values and combines true and false.
 X A comparison is a logic operation even though it involves numbers.
 T c Adding two numbers, and comparing if one is bigger than another.
@@ -125,7 +126,7 @@ T p Fast memory near the CPU.
 13 c explain
 Q Explain why a larger cache usually improves CPU performance.
 A More data and instructions can be held **close to the CPU**, so there are **fewer slow trips to RAM** and the CPU spends **less time waiting**.
-P more data / more instructions / more can be stored / hold more / stores more / more space
+P more data / more instructions / more can be stored / hold more / stores more / more space ; store more / stores more / holds more / can hold / more is kept / more kept / keep more / keeps more / more frequently used / more often used / bigger amount
 P fewer trips to ram / less often to ram / fewer accesses to ram / not go to ram / less waiting / less time waiting / fewer cache misses / more cache hits / ram is slower / ram is slow / slower ram / waits less / does not wait
 E RAM is slow compared with the CPU. Cache is the buffer that keeps the CPU fed.
 X More cache does not make the clock tick faster. It cuts waiting time.
@@ -142,7 +143,7 @@ X A cache hit is good news. It is a cache miss that slows the CPU down.
 T c The data is found in the cache.
 T i The data is not in the cache.
 
-15 c term
+15 f term
 Q What happens on a cache miss?
 A The data or instruction is **not in cache**, so the CPU must **fetch it from RAM**, which is much **slower**.
 P not in cache / not found / not in the cache / isn't in cache / missing from cache / not there
@@ -284,7 +285,7 @@ T i the address bus
 Q What happens in the decode stage?
 A The **control unit** works out (decodes) what the instruction in the **MDR** means: **what operation** is needed and **what data** it uses.
 P control unit / cu
-P decodes / decode / works out what / interprets / understands / what the instruction means / what to do / what operation
+P decodes / decode / works out what / interprets / understands / what the instruction means / what to do / what operation ; worked out / figures out / translates / splits / split into opcode / opcode / breaks it down
 E Only once the instruction is decoded can the CPU carry it out.
 X Decoding is not done by the ALU. The ALU acts in the execute stage.
 T c The CU works out what the instruction means.

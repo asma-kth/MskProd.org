@@ -50,7 +50,7 @@ X `print(marks[i])` would display the marks.
 T c 0 1 2
 T i 60 45 72
 
-5 c output
+5 s output
 Q What does this program display?
 ```python
 marks = [60, 45, 72, 38]
@@ -78,7 +78,7 @@ X One item that does not match proves nothing.
 T c after the loop
 T i it should be inside the loop
 
-7 c output
+7 s output
 Q What does this program display?
 ```python
 def find(items, target):
@@ -244,7 +244,7 @@ X It is not mainly about speed.
 T c each person's data stays together
 T i it is faster
 
-20 c scen need=2
+20 s scen need=2
 Q In a database table, what matches one record, and what matches one field?
 A A record is a **row**; a field is a **column**.
 P pair: record ~ row / rows
@@ -266,7 +266,7 @@ X A file is not faster than a variable.
 T c so the data is kept when the program ends
 T i it runs faster
 
-22 c output
+22 s output
 Q How many lines are in the file after this program has run?
 ```python
 with open("log.txt", "w") as f:
@@ -308,7 +308,7 @@ X A comma separates fields and does not end the line.
 T c \n
 T i a comma
 
-25 c misc
+25 f misc
 Q A program opens a file with `open` and does not use `with`. What must it do at the end?
 A **Close** the file.
 P close / closed / closing
@@ -318,7 +318,7 @@ X `with` would have closed it automatically.
 T c close the file
 T i delete the file
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q `scores.txt` holds lines such as `Asha,56`. Write a program that displays the names of everyone who scored 50 or more.
 A For example:
 ```python

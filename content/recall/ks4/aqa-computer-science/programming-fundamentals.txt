@@ -41,7 +41,7 @@ T i VAR
 
 + 15 = ks4/computer-science/programming-fundamentals#4
 
-16 c explain
+16 s explain
 Q In Python, a program sets `VAT = 0.2` and a later line sets `VAT = 0.25`. What happens?
 A The value is simply **replaced**, with **no error**: Python does not enforce constants.
 P replaced / replaces / changes / changed / overwritten / overwrites / updated / new value / no error / not an error / allowed / lets you / becomes 0.25 / now 0.25
@@ -63,7 +63,7 @@ T i only when a user finds a bug
 
 + 18-19 = ks4/computer-science/programming-fundamentals#6-7
 
-20 c output
+20 f output
 Q What does `total ← total * 2` do?
 A It **doubles** total: the new value is stored back in total.
 P double / doubles / doubled / doubling / times 2 / multiplied by 2 / multiplies by 2 / multiply by 2 / multiplies total by 2 / multiply total by 2 / total by 2 / twice
@@ -118,7 +118,7 @@ T c the seconds left over
 T c the remaining seconds
 T i the number of minutes
 
-27 c explain
+27 f explain
 Q What does `n MOD 10` give?
 A The **last digit** of n.
 P last digit / final digit / units digit / ones digit / units / last number / end digit
@@ -128,7 +128,7 @@ T c the last digit
 T c the units digit
 T i the first digit
 
-28 c calc
+28 f calc
 Q What is `150 DIV 60`?
 A **2**: 60 goes into 150 twice.
 P 2
@@ -138,7 +138,7 @@ T c 2
 T c two
 T i 2.5
 
-29 c calc
+29 f calc
 Q What is `150 MOD 60`?
 A **30**, the remainder after 2 × 60 = 120.
 P 30 / thirty
@@ -148,7 +148,7 @@ T c 30
 T c thirty
 T i 2
 
-30 c output
+30 f output
 Q What type of value does every relational operator, such as `≥`, produce?
 A A **Boolean**: True or False.
 P boolean / bool / true or false / true false / true and false
@@ -158,7 +158,7 @@ T c a Boolean
 T c true or false
 T i an integer
 
-31 c explain
+31 f explain
 Q What does `≠` mean in AQA pseudo code?
 A **Not equal to**.
 P not equal / isn't equal / not the same / doesn't equal / does not equal / unequal / different
@@ -184,7 +184,7 @@ T i IF grade = 'A' OR 'B' THEN
 
 + 35-39 = ks4/computer-science/programming-fundamentals#8-12
 
-40 c trace
+40 s trace
 Q A mark of 80 meets `mark ≥ 70`, `mark ≥ 50` and `mark ≥ 40` in an IF ... ELSE IF chain. Why does it get Distinction, the first branch?
 A The Distinction test **comes first**: once one condition is true, the **rest are skipped**.
 P first / comes first / checked first / tested first / top / before / skips / skipped / rest are skipped / only one branch / not checked / never checked / order

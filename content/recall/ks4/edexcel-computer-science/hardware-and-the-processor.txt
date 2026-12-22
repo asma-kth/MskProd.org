@@ -30,7 +30,7 @@ T p a printer
 
 + 34-39 = ks4/aqa-computer-science/systems-architecture#32-37
 
-40 c explain
+40 f explain
 Q Why did processor clock speeds stop climbing around 2005?
 A **Heat** and **power consumption** rise faster than speed does.
 P heat / hot / hotter / overheat / overheating / power / energy / electricity / cooling / temperature

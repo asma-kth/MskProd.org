@@ -19,7 +19,7 @@ X More data alone does not give meaning.
 T c context
 T i more data
 
-3 c def
+3 f def
 Q How does knowledge go beyond information?
 A It adds **experience** and **interpretation**.
 P experience / interpretation / interpret / interpreted / interpreting / understanding / expertise
@@ -29,7 +29,7 @@ T c it is combined with experience
 T c someone interprets it
 T i it has more numbers
 
-4 c def
+4 f def
 Q In the chain from data to wisdom, what is wisdom?
 A Knowledge **applied** to **judge what to do**.
 P applied / apply / applying / judgement / judge / decide / decision / what to do / action
@@ -103,7 +103,7 @@ T i continuous
 
 @ Levels of measurement
 
-11 c def
+11 f def
 Q What is nominal data?
 A Named **categories** with **no order**.
 P no order / not in order / not ordered / no inherent order / no particular order / unordered / can't be ordered / cannot be ordered / can't be ranked / cannot be ranked
@@ -112,7 +112,7 @@ X Categories with an order are ordinal.
 T c categories that have no order
 T i categories in order
 
-12 c def
+12 f def
 Q What makes data ordinal rather than nominal?
 A Its categories have an **order**.
 P order / ordered / ranked / rank / ranking / sequence
@@ -173,7 +173,7 @@ X Free text has no fixed structure.
 T c data in rows and columns
 T i images and videos
 
-18 c def
+18 f def
 Q What makes data semi structured?
 A It has **tags or markers** but **no fixed schema**.
 P tags / tag / markers / marker / no fixed schema / no fixed structure / labels / flexible / partly / some structure
@@ -272,7 +272,7 @@ T c it has no data types and breaks on commas
 T p it cannot hold nested data
 T i nothing can open it
 
-27 c scen
+27 s scen
 Q A finished model with formulas is to be used by a manager. Which file format suits it best?
 A **XLSX**.
 P xlsx / excel / spreadsheet
@@ -302,7 +302,7 @@ X Both can hold the same data.
 T c row stores keep each record together and column stores keep each field together
 T i row stores keep each field together and column stores keep each record together
 
-30 c scen
+30 s scen
 Q A date `03/04/2026` is imported from a CSV. What could go wrong?
 A It could be read as **3 April** or **4 March**: the day and month may be **swapped**.
 P swapped / swap / wrong way round / mixed up / march / april / american / us format / month first / ambiguous / day and month / misread
@@ -312,7 +312,7 @@ T c the day and month could be swapped
 T c it might be read as 4 March
 T i the file will not open
 
-31 c explain
+31 s explain
 Q Why does it matter that most organisational data is unstructured?
 A Most **analysis uses structured** data, so much of it is **not used** without extra work.
 P not used / unused / not analysed / hard to analyse / harder to analyse / difficult to analyse / can't be analysed / needs processing / extra work / converted / extract / most analysis / structured data

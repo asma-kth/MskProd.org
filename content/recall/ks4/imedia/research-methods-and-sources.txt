@@ -22,7 +22,7 @@ T c data collected by somebody else for their own purposes
 T c research that already exists
 T i data you collect yourself
 
-3 c scen
+3 s scen
 Q A team making a revision app surveys pupils at a local school. What kind of research is that?
 A **Primary** research.
 P primary
@@ -42,7 +42,7 @@ X Reading data is not the same as collecting it.
 T c secondary
 T i primary
 
-5 c scen
+5 s scen
 Q You pay a research company to run a questionnaire for your project. What kind of research is it?
 A **Primary**: it is collected first hand for this project.
 P primary
@@ -52,7 +52,7 @@ X Paying someone else does not make it secondary.
 T c primary
 T i secondary
 
-6 c explain
+6 s explain
 Q A questionnaire's published results are read by a different team a year later. Why are they secondary research to that team?
 A **Somebody else** collected them, for **their own purposes**.
 P someone else / somebody else / other people / didn't collect / did not collect / not collected by them / not first hand / for their own / other purposes / different purpose / another project / not for them / not for their project
@@ -114,7 +114,7 @@ T i it is slow
 11 c explain
 Q Why do real projects usually start with secondary research?
 A It is **free** and shows **what is already known**.
-P free / cheap / cheaper / already known / what is known / existing / background / quick / fast / overview
+P free / cheap / cheaper / already known / what is known / existing / background / quick / fast / overview ; already exists / already out there / already been done / saves time / save time / save money / saves money / doesn't cost / does not cost / no cost / easy / easier / background information / what others have / what other people / what is out there / other people have found
 E Primary research then answers the questions left open.
 X Starting with primary research wastes time on what is already known.
 T c it is free and shows what is already known
@@ -124,7 +124,7 @@ T i it is always more accurate
 12 c explain
 Q After the secondary research, what is primary research used for?
 A To answer the questions the secondary research **left open**.
-P left open / unanswered / gaps / gap / questions left / missing / specific questions / your own questions / not answered / fill in
+P left open / unanswered / gaps / gap / questions left / missing / specific questions / your own questions / not answered / fill in ; didn't answer / did not answer / couldn't answer / could not answer / hasn't answered / has not answered / doesn't answer / does not answer / not covered / isn't covered / wasn't covered / find out more / own questions / own project / specific to / what you still need / still need to know / up to date
 E An answer that explains the order is stronger than one that picks only one.
 X Primary research does not just repeat the secondary research.
 T c to answer the questions it left open
@@ -209,11 +209,12 @@ T c it does not say why they leave
 T c you do not know the reason
 T i 70% is too low
 
-20 c explain need=2
+20 s explain need=2
 Q Why do you need quantitative and qualitative data together?
 A The number shows **where to look**; the words show **what to fix**.
-P where to look / where the problem is / which page / find the problem / shows the problem / what is happening / how many
-P what to fix / how to fix / reason / reasons / explains / explain / cause / causes
+P where to look / where the problem is / which page / find the problem / shows the problem / what is happening / how many ; how much / how often / statistics / figures / numbers show / numbers tell / shows what / tells you what / amount / measure
+P what to fix / how to fix / reason / reasons / explains / explain / cause / causes ; why people / opinions / opinion / feelings / reasons why / shows why / tells you why / say why / words tell / words explain / how people feel / what people think
+W seq: quantitative & feelings / opinions / why / reasons & qualitative & statistics / how many / numbers / figures ; seq: qualitative & statistics / how many / numbers / figures & quantitative & feelings / opinions / why / reasons
 E They are a pair, not a choice.
 X Neither kind is enough on its own.
 T c the numbers show where to look and the words explain what to fix
@@ -232,7 +233,7 @@ T c small samples swing wildly
 T c it is too small to be reliable
 T i ten is plenty
 
-22 c def
+22 f def
 Q What is a representative sample?
 A A group whose makeup **resembles the audience** being studied.
 P resembles / like the audience / matches / match / same as the audience / similar / reflects / mirrors / typical
@@ -245,14 +246,14 @@ T i a very large group
 23 c explain
 Q Why is choosing who to ask by convenience a problem?
 A It builds in **bias** before the first question.
-P bias / biased / not random / not representative / unrepresentative / skews / skewed / same kind of people / people like you / only certain people
+P bias / biased / not random / not representative / unrepresentative / skews / skewed / same kind of people / people like you / only certain people ; not a fair / isn't fair / not fair / unfair / similar people / same people / same age / friends / similar opinions / same opinions / not everyone / wrong audience / doesn't represent / does not represent / not reliable / unreliable / isn't reliable / inaccurate / not accurate / not the target audience / one sided
 E Choosing at random avoids this.
 X Convenience sampling does not save the results.
 T c it builds in bias
 T c the sample is not representative
 T i it is too slow
 
-24 c explain
+24 s explain
 Q Why are the wrong fifty people worse than the right five?
 A The sample must **represent the audience**; the wrong people give **misleading** answers.
 P not the audience / not representative / wrong audience / don't represent / do not represent / misleading / mislead / misleads / not relevant / irrelevant / resemble / represent / representative / not the target audience
@@ -290,7 +291,7 @@ T c usage changes within months
 T c trends change all the time
 T i they do not
 
-27 c term
+27 f term
 Q A study paid for by an industry rarely harms that industry. Which source of bias is that?
 A **Funded research**.
 P funded / funding / funder / sponsored / sponsorship / conflict of interest
@@ -300,7 +301,7 @@ X The study may still be accurate, but you should note its funder.
 T c funded research
 T i self selection
 
-28 c def
+28 f def
 Q What is a leading question?
 A A question worded so that it **suggests its own answer**.
 P suggests / suggest / suggesting / pushes / push / steers / steer / implies / answer it wants / wanted answer / expected answer / leads you / influence / influences / own answer
@@ -310,7 +311,7 @@ T c a question worded so it suggests its own answer
 T c it pushes you towards an answer
 T i a hard question
 
-29 c term
+29 f term
 Q Which kind of bias happens when people decide for themselves whether to take part?
 A **Self selection**.
 P self selection / self selecting / volunteer / volunteers
@@ -320,7 +321,7 @@ X It is not caused by the wording of the questions.
 T c self selection
 T i a leading question
 
-30 c term
+30 f term
 Q What is quoting the one favourable figure from a mixed report called?
 A **Cherry picking**.
 P cherry picking / cherry pick / cherry picked / cherrypicking
@@ -330,7 +331,7 @@ X It is not lying about the figure, but it misleads.
 T c cherry picking
 T i self selection
 
-31 c explain
+31 s explain
 Q Ofcom data is very reliable. Why might it still not help your project?
 A It may be about a **different audience** or a **different year**: reliable is not the same as **relevant**.
 P different audience / wrong audience / different age / different age group / different year / out of date / old / not relevant / irrelevant / relevant / not your audience / doesn't fit / does not fit

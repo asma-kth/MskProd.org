@@ -3,7 +3,7 @@
 + 1-3 = ks4/computer-science/ethical-legal-cultural-environmental#13-15
 + 4-6 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#17-19
 
-7 c misc need=2
+7 f misc need=2
 Q Name two lawful bases for processing personal data.
 A **Consent**, a **contract**, a **legal obligation** or **legitimate interests**.
 P consent / contract / contracts / legal obligation / law requires / required by law / legitimate interest / legitimate interests / vital interests / public task
@@ -14,7 +14,7 @@ T c consent and a contract
 T c a legal obligation and legitimate interests
 T p consent
 
-8 c misc need=2
+8 f misc need=2
 Q Give two examples of personal data.
 A A **name**, **address**, **date of birth**, **photo** or **location**.
 P name / names
@@ -32,7 +32,7 @@ T c a name and an address
 T c date of birth and a photo
 T p a name
 
-9 c explain
+9 s explain
 Q A fitness app lawfully records where members run. Why is showing a member's usual route to other users still an ethical question?
 A A lawful basis settles whether it is **allowed**, not whether it is **right**: it could put the member's **safety** at risk.
 P safety / safe / unsafe / danger / dangerous / risk / at risk / stalk / stalked / stalking / followed / found / track them / right / ethical / not whether it is right / harm
@@ -47,7 +47,7 @@ T i it is illegal
 + 10 = ks4/computer-science/ethical-legal-cultural-environmental#16
 + 11-12 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#21-22
 
-13 c explain
+13 f explain
 Q Why does spreading malware break the Computer Misuse Act?
 A It is **unauthorised modification** of computer material.
 P modification / modify / modifies / modifying / changes / changing / alters / altering / deleting / deletes / damage / damaging
@@ -59,7 +59,7 @@ T i it breaks copyright
 
 + 14 = ks4/computer-science/ethical-legal-cultural-environmental#17
 
-15 c explain
+15 s explain
 Q Why does "it is illegal" earn nothing for a question about a hacking scenario?
 A The Act must be **named and applied**: say which **offence** it is and **why**, such as access **without authorisation**.
 P name the act / names the act / which act / computer misuse / apply / applied / applying / which offence / offence / no authorisation / without authorisation / unauthorised / without permission / scenario
@@ -79,7 +79,7 @@ T i because it is not illegal
 + 20-25 = ks4/computer-science/ethical-legal-cultural-environmental#21-26
 + 26-27 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#34-35
 
-28 c term
+28 f term
 Q Give one restriction a proprietary licence usually places on users.
 A No **source code**, no **modifying** or **redistributing**, and a **limited number of installations**.
 P source code / no code / can't modify / cannot modify / not modify / can't change / cannot change / can't redistribute / cannot redistribute / not redistribute / can't share / cannot share / can't copy / cannot copy / installations / number of computers / number of machines / limited
@@ -89,7 +89,7 @@ T c you cannot modify or redistribute it
 T c it can only be installed on a limited number of machines
 T i you can change the code
 
-29 c scen
+29 f scen
 Q Give one reason a school might choose open source software.
 A It is usually **free of charge** and can be installed on **any number of machines**.
 P free / free of charge / cost / costs nothing / no cost / cheap / cheaper / any number / as many / many machines / every computer / all computers / unlimited / modify / adapt / customise / customize
@@ -100,7 +100,7 @@ T c it is free and can go on any number of machines
 T c it costs nothing
 T i it has guaranteed support
 
-30 c scen
+30 f scen
 Q Why might a hospital choose proprietary software for its critical systems?
 A A **support contract** guarantees faults are **fixed within a set time**.
 P support / contract / guaranteed / guarantee / guarantees / response time / response times / fixed quickly / fixed fast / set time / vendor / company / responsible / accountable
@@ -112,7 +112,7 @@ T i it never has bugs
 
 @ Privacy in practice
 
-31 c misc
+31 f misc
 Q Name the three questions worth asking about the privacy of any system.
 A **What data** is collected, **who can see** it, and what happens when it **leaks**.
 P all: collected / collect / collects / what data & who can see / see it / access / who has & leak / leaks / leaked / breach / breached / stolen / lost
@@ -122,7 +122,7 @@ T c what is collected, who can see it, and what happens when it leaks
 T c what data, who has access, and what if it is stolen
 T i how fast it is
 
-32 c explain
+32 s explain
 Q Why does most privacy loss happen without breaking any law?
 A Legislation **sets the floor**: data is collected lawfully as a **side effect** of use, through **consent**, and by **combining** harmless pieces.
 P floor / minimum / lawful / lawfully / legal / by-product / by product / side effect / consent / agreed / agree / combine / combined / combining / aggregation / together / choices

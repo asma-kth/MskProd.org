@@ -62,10 +62,10 @@ T c so each record can be identified
 T c no two records can be confused
 T i so it sorts the table
 
-7 c explain
+7 s explain
 Q How does a foreign key link two tables?
 A It holds the **primary key** of a record in the **other table**.
-P primary key / matches / match / same value / holds the key / refers / points / other table / another table
+P primary key / matches / match / same value / holds the key / refers / points / other table / another table ; links to / link to / connects to / connect to / id of / unique id / key from the / key of the other / same key / identifies a record / identifies the record
 E A loan holds the borrower's ID, which is the primary key of the Borrowers table.
 X A foreign key does not encrypt anything.
 T c it holds the primary key of a record in the other table
@@ -74,7 +74,7 @@ T i it encrypts the link
 
 @ Why data is split across tables
 
-8 c def
+8 f def
 Q What is data redundancy?
 A The same data being **stored more than once**.
 P more than once / repeated / duplicated / duplicate / duplicates / copies / stored twice / many times / again
@@ -87,17 +87,17 @@ T i data that is no longer needed
 9 c explain
 Q What is an update anomaly?
 A When repeated data changes, a copy is **missed**, leaving **contradictory** values.
-P inconsistent / inconsistency / contradictory / contradict / contradicts / two different / miss one / missed / every copy / all copies / many places / each copy / out of date / mismatch
+P inconsistent / inconsistency / contradictory / contradict / contradicts / two different / miss one / missed / every copy / all copies / many places / each copy / out of date / mismatch ; only one copy / one copy gets changed / one copy is changed / only one place / not all copies / not every copy / don't match / do not match / doesn't match / does not match / more than one place / not updated everywhere / some copies
 E A borrower's new address changed in some rows but not others is an update anomaly.
 X The database does not delete itself.
 T c a copy is missed when data changes, leaving contradictory values
 T c data becomes inconsistent
 T i the database deletes itself
 
-10 c explain
+10 s explain
 Q A library keeps borrowers and loans in one table. Why can a new borrower with no loans not be recorded?
 A There is **no row** to put them in, because every row is a loan.
-P no row / no record / nowhere / no place / insertion / needs a / need a / without a / every row
+P no row / no record / nowhere / no place / insertion / needs a / need a / without a / every row ; have to have a loan / has to have a loan / must have a loan / needs a loan / need a loan / until they borrow / until they have / haven't borrowed / have not borrowed / hasn't borrowed / has not borrowed / blank / empty / nothing to put / not borrowed anything
 E Splitting the data into separate tables solves this.
 X The table is not full: the design is the problem.
 T c there is no row to put them in
@@ -107,7 +107,7 @@ T i the table is full
 11 c explain
 Q Why does storing each fact in only one place prevent inconsistent data?
 A There is only **one copy to change**.
-P one copy / only one copy / single copy / changed once / one edit / no other copies / nothing else to update / one change
+P one copy / only one copy / single copy / changed once / one edit / no other copies / nothing else to update / one change ; only change it / change it once / only have to change / only need to change / only have to update / only need to update / update once / updated once / updated in one / change it in one / can't have two / cannot have two / no duplicates / not duplicated / isn't duplicated / can't disagree / cannot disagree / no other version / only one version / one version
 E The tables are linked by keys instead of repeating data.
 X Speed is not the reason: consistency is.
 T c there is only one copy to change
@@ -149,7 +149,7 @@ T i the fields
 + 16 = ks4/computer-science/additional-programming-techniques#26
 + 17 = ks4/computer-science/additional-programming-techniques#27
 
-18 c term
+18 f term
 Q Which SQL clause sorts the results?
 A **ORDER BY**.
 P order by / order
@@ -158,7 +158,7 @@ X There is no SORT keyword in SQL.
 T c ORDER BY
 T i SORT
 
-19 c term
+19 f term
 Q In ORDER BY, what do ASC and DESC mean?
 A **Ascending** and **descending**.
 P seq: ascending & descending
@@ -193,7 +193,7 @@ T c any title containing computing anywhere
 T c titles that include the word computing
 T i only titles exactly equal to computing
 
-22 c term
+22 f term
 Q In a LIKE comparison, what does % stand for?
 A **Any sequence of characters**: it is a wildcard.
 P anything / wildcard / any characters / any character / any number of characters / any letters / any text / zero or more / sequence of characters
@@ -204,7 +204,7 @@ T c any sequence of characters
 T c a wildcard
 T i percent
 
-23 c output
+23 s output
 Q Which students' surnames does this query return?
 ```text
 SELECT surname FROM Students WHERE yearGroup = 11 AND mark >= 70
@@ -218,7 +218,7 @@ T c students in year 11 with a mark of 70 or more
 T c year 11 students who scored at least 70
 T i students in year 11 or with a mark of 70
 
-24 c explain
+24 s explain
 Q In a query on Borrowers and Loans, what does `WHERE Borrowers.borrowerID = Loans.borrowerID` do?
 A It **joins** the tables, **matching** each loan to its borrower through the primary and foreign keys.
 P join / joins / joining / matches / match / matching / links / link / pairs each / each loan / its borrower / primary key / foreign key
@@ -253,7 +253,7 @@ T c DELETE
 T c DELETE FROM
 T i REMOVE
 
-28 c term
+28 f term
 Q `INSERT INTO Students(studentID, firstName)` is followed by which keyword before the data?
 A **VALUES**.
 P values
@@ -273,10 +273,10 @@ T c it deletes every record in the table
 T c all the students are deleted
 T i it deletes the first record only
 
-30 c explain
+30 s explain
 Q In an INSERT statement, what must be true of the list of fields and the list of values?
 A They must be in the **same order**, with **matching types**.
-P same order / match / matching / matches / correspond / same number / line up
+P same order / match / matching / matches / correspond / same number / line up ; right order / correct order / line up with / one value for each / each field has a value / each value goes / equal number / equal numbers / equal amount / same amount / same length
 W alphabetical
 E `(studentID, firstName)` matches `(4102, 'Amira')`.
 X The values do not go in alphabetical order.

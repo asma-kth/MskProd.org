@@ -1,6 +1,6 @@
 @ Windows and widgets
 
-1 c misc
+1 f misc
 Q What is the general name for one part of an interface, such as a label, a button or a text box?
 A A **widget**.
 P widget / widgets
@@ -40,7 +40,7 @@ X `Label` shows text, but the user cannot type in it.
 T c Entry and Text
 T i Text and Entry
 
-5 c scen
+5 f scen
 Q Which widget lets the user tick "I agree"?
 A `Checkbutton`
 P checkbutton / check button / checkbox / check box / tick box / tickbox
@@ -114,7 +114,7 @@ X It makes no difference that the user typed digits.
 T c because get returns a string and it needs to be an int
 T i the box is too small
 
-12 c scen
+12 f scen
 Q Write the line that changes the text of a label called `status` to "Done".
 A `status.config(text="Done")`
 P all: status.config & done / all: status & config & text & done / all: status & configure & text & done / all: status & text & = & done
@@ -124,7 +124,7 @@ X `status = "Done"` would replace the variable, and the screen would not change.
 T c status.config(text="Done")
 T i print("Done")
 
-13 c scen
+13 f scen
 Q What does `name_entry.delete(0, tk.END)` do?
 A It **clears** the text box.
 P clear / clears / cleared / empty / empties / deletes everything / deletes all / deletes the text / removes everything / removes all / removes the text / erases / wipes / all the text
@@ -176,7 +176,7 @@ X `command=add_score(5)` would run it at once.
 T c lambda: add_score(5)
 T i add_score only
 
-18 c output
+18 f output
 Q What does this program display?
 ```python
 log = []
@@ -195,7 +195,7 @@ X Making the two functions did not run either of them.
 T c [2, 2]
 T i [1, 2]
 
-19 c scen
+19 f scen
 Q Pressing Enter should do the same as clicking Submit. Which method links a key to a function?
 A `bind`
 P bind / binding / window.bind
@@ -215,7 +215,7 @@ X Leaving the parameter out causes an error when the key is pressed.
 T c because bind passes an event object to it
 T i it is only a habit
 
-21 c scen
+21 f scen
 Q Which `messagebox` function asks "Delete this record?" and gives back True or False?
 A `askyesno`
 P askyesno / ask yes no / askokcancel

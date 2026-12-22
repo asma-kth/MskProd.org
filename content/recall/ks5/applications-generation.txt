@@ -1,6 +1,6 @@
 @ Translators
 
-1 c def
+1 f def
 Q What does an assembler do?
 A Translates **assembly language** into **machine code**, essentially **one to one**.
 P machine code / one to one / mnemonics / binary / object code
@@ -11,7 +11,7 @@ T c translates assembly language into machine code, one to one
 T c turns mnemonics into binary
 T i translates Python
 
-2 c def
+2 f def
 Q How does a compiler translate a program?
 A It translates the **entire source** into machine code **before execution**, producing an **executable**.
 P entire / whole / all at once / all of it / before execution / before running / before it runs / executable / exe / in one go
@@ -22,7 +22,7 @@ T c the whole source before execution, producing an executable
 T c all at once into an exe
 T i line by line
 
-3 c def
+3 f def
 Q How does an interpreter translate a program?
 A It translates and executes **one statement at a time**, every time the program runs.
 P one statement at a time / line by line / one line at a time / statement by statement / each line / each statement / one at a time
@@ -56,7 +56,7 @@ T c a separate build for each platform
 T c errors are only reported at the end
 T i it runs slowly
 
-6 c explain
+6 s explain
 Q Why does an interpreter make development easier?
 A It **stops at the first error**, so mistakes are found where they happen.
 P stops at the first error / first error / stops at / error straight away / immediately / where the error is / line of the error / test as you go
@@ -109,7 +109,7 @@ X The syntax tree is built in the next stage.
 T c the symbol table
 T i the syntax tree
 
-11 c def
+11 f def
 Q What is a token?
 A A **categorised unit** of source code, such as a **keyword**, **identifier** or **operator**.
 P keyword / keywords / identifier / identifiers / operator / operators / unit / category / categorised / categorized / constant / literal
@@ -189,7 +189,7 @@ T i the program runs slower
 
 @ Linkers, loaders and libraries
 
-18 c def
+18 f def
 Q What is a library?
 A A collection of **pre compiled**, **pre tested** subroutines that can be **reused**.
 P pre compiled / precompiled / pre-compiled / pre tested / pretested / pre-tested / reused / reuse / reusable / ready made / subroutines / functions / routines
@@ -221,7 +221,7 @@ T c combines object code with library code
 T c joins the program to its libraries
 T i copies it into memory
 
-21 c compare need=2
+21 s compare need=2
 Q How does static linking differ from dynamic linking?
 A **Static** linking **copies** the library code **into the executable**; **dynamic** linking stores a **reference** and **loads the library at run time**.
 P pair: static ~ copies / copied / into the executable / included / inside / bigger / larger / self contained
@@ -319,7 +319,7 @@ T c inflexible, and the client sees nothing until late
 T p inflexible
 T i too much customer involvement
 
-30 c def
+30 f def
 Q What is agile development?
 A **Iterative** development delivering **working software** in **short cycles**, with **continuous customer involvement**.
 P iterative / iterations / short cycles / sprints / increments / incremental / working software / customer involvement / customer feedback / continuous
@@ -361,7 +361,7 @@ T c one writes and the other reviews continuously
 T c one types while the other checks
 T i they work on separate tasks
 
-34 c def
+34 f def
 Q What is test driven development?
 A **Tests are written before the code**.
 P tests before / tests first / before the code / write tests first / tests are written first / test first
@@ -421,7 +421,7 @@ X Agile's light documentation suits regulation badly.
 T c waterfall
 T i agile
 
-40 c scen
+40 s scen
 Q A startup's requirements will keep changing, and its customer is available every week. Which methodology suits it?
 A **Agile**.
 P agile / extreme programming / xp / scrum
@@ -441,7 +441,7 @@ X Waterfall does not assess risk in every cycle.
 T c spiral
 T i waterfall
 
-42 c scen
+42 s scen
 Q An app is interface heavy and its users are unsure what they need. Which methodology suits it?
 A **Rapid application development**.
 P rapid application development / rad / prototyping / prototypes

@@ -14,7 +14,7 @@ T i RAM
 2 f explain
 Q What does RAM hold?
 A The programs and data being used **right now**.
-P right now / being used / in use / currently / at the moment / using now / used now / open / running
+P right now / being used / in use / currently / at the moment / using now / used now / open / running ; programs that are running / what you are using / you are using / working on / open programs / short term
 E RAM is fast, but it is wiped when the power goes.
 X RAM does not keep files after the computer is switched off.
 T c the programs and data being used right now
@@ -42,7 +42,7 @@ T c it stores files permanently
 T c it keeps files when the computer is off
 T i it does the calculating
 
-5 c term
+5 f term
 Q Which part is the main circuit board that everything plugs into?
 A The **motherboard**.
 P motherboard / mother board / main board / mainboard
@@ -51,7 +51,7 @@ X The CPU sits on the motherboard; it is not the board itself.
 T c the motherboard
 T i the CPU
 
-6 c term
+6 f term
 Q Which part converts mains electricity to the low voltages the other parts need?
 A The **power supply**.
 P power supply / psu / power unit
@@ -60,7 +60,7 @@ X The motherboard carries power, but it does not convert it.
 T c the power supply
 T i the motherboard
 
-7 c term
+7 f term
 Q Which part handles images and video, and matters most in games?
 A The **graphics card**.
 P graphics card / graphics / gpu / video card
@@ -84,7 +84,7 @@ T p fetch and execute
 9 c explain
 Q What happens at the decode step?
 A The CPU **works out what the instruction means**.
-P works out / what it means / meaning / understand / understands / interprets / figures out / figure out
+P works out / what it means / meaning / understand / understands / interprets / figures out / figure out ; decodes what / translates / reads what / what to do / what the instruction is / what it has to do
 E Fetch gets the instruction, decode works it out, and execute does it.
 X Decode is not when the work is done: that is execute.
 T c it works out what the instruction means
@@ -94,7 +94,7 @@ T i it saves the instruction
 10 c explain
 Q What does clock speed measure?
 A How many times per second the CPU's clock **ticks**.
-P ticks / tick / times per second / cycles per second / per second / how fast / beats
+P ticks / tick / times per second / cycles per second / per second / how fast / beats ; how quickly / how many instructions / number of cycles / speed of the cpu / speed of the processor / each second / every second / in a second
 E A 3 GHz clock ticks three billion times per second.
 X Clock speed is not the size of the memory.
 T c how many times per second the clock ticks
@@ -141,10 +141,10 @@ T c the software must be written to use all the cores
 T c it might only use one core
 T i the cores are too small
 
-15 c explain
+15 s explain
 Q A computer is slow because it does not have enough RAM. Why will buying more storage not help?
 A Storage is **not RAM**: the computer needs **more RAM**.
-P more ram / need more ram / needs more ram / not the same / different / not ram / isn't ram / storage is not / storage isn't / doesn't add ram / does not add ram
+P more ram / need more ram / needs more ram / not the same / different / not ram / isn't ram / storage is not / storage isn't / doesn't add ram / does not add ram ; all: storage & ram holds / ram stores / ram keeps / ram is for / ram runs
 E RAM is temporary and fast; storage is permanent and slower.
 X Storage and RAM are different jobs.
 T c storage is not RAM, so it needs more RAM
@@ -162,10 +162,10 @@ X Binary does not use 2.
 T c 0 and 1
 T i 1 and 2
 
-17 c explain
+17 s explain
 Q Why are circuits easier to build for binary than for our ten digits?
 A A circuit is either **on or off**, and two states are **easy to tell apart**.
-P on or off / on and off / on off / off or on / two states / 2 states / easy to tell apart / switch / switches
+P on or off / on and off / on off / off or on / two states / 2 states / easy to tell apart / switch / switches ; only two / just two / 2 options / on or it is off / electricity flows / current flows / true or false
 E Ten different voltage levels would be far harder to build.
 X Binary is not used because it is shorter: it is longer than denary.
 T c a circuit is either on or off
@@ -230,7 +230,7 @@ X A nibble is half a byte.
 T c 4
 T i 8
 
-24 c term
+24 f term
 Q Which unit is 1000 megabytes?
 A A **gigabyte**.
 P gigabyte / gigabytes / gb
@@ -241,7 +241,7 @@ T c a gigabyte
 T c GB
 T i a terabyte
 
-25 c explain need=2
+25 s explain need=2
 Q How is text stored in a computer?
 A Each character is given a **number**, and that number is stored in **binary**.
 P number / numbers / code / codes / value
@@ -252,7 +252,7 @@ T c each character has a number stored in binary
 T c as binary codes
 T p as numbers
 
-26 c term
+26 f term
 Q What is the agreed list of characters and their numbers called?
 A A **character set**.
 P character set / ascii / unicode

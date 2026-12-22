@@ -10,7 +10,7 @@ X First come first served could run them as X, Y, Z.
 T c Y, Z, X
 T i X, Y, Z
 
-2 c calc
+2 f calc
 Q Jobs with burst times 6, 2 and 4 all arrive at time 0 and run in that order. What is the average waiting time?
 A About **4.67**: the waits are 0, 6 and 8.
 P 4.67 / 4.7 / 4.66 / 14/3 / 14 / 3 / 4.6
@@ -20,7 +20,7 @@ X The first job waits 0 units, not 6.
 T c 4.67
 T i 12
 
-3 c calc
+3 f calc
 Q A process arrives at time 3, needs 4 units, and finishes at time 15. What is its turnaround time?
 A **12**.
 P 12
@@ -50,7 +50,7 @@ X It has nothing to do with guessing what comes next.
 T c it can interrupt a process before it has finished
 T i predicts the future
 
-6 c output
+6 f output
 Q What does this program display?
 ```python
 queue = [("A", 3), ("B", 1), ("C", 2)]
@@ -166,7 +166,7 @@ X They are not caught by checking the syntax.
 T c because they only happen sometimes depending on the timing
 T i they are syntax errors
 
-15 c def
+15 f def
 Q What is a critical section?
 A A part of the code that **only one task at a time** may run, because it uses **shared data**.
 P one task at a time / one thread at a time / one process at a time / only one task / only one thread / only one process / one at a time / shared data / shared resource / shared memory / shared variable / same data / must not be interleaved / mustn't be interrupted / must not be interrupted
@@ -209,7 +209,7 @@ T i 0 False
 Q How does a semaphore differ from a lock?
 A A semaphore is a **counter** that lets **up to n** tasks in; a lock lets in **one**.
 P counter / count / counts / up to n / more than one / several / many tasks / a number of / limited number / set number / fixed number / multiple / n tasks
-W it is faster / it is for one task only
+W it is faster / it is for one task only ; seq: semaphore & only one / lets in one / one at a time / just one / one task & lock & several / many / counter / up to n / more than one ; seq: lock & several / many / counter / up to n / more than one & semaphore & only one / lets in one / one at a time / just one / one task
 E For example, it can allow 5 connections to a database at once.
 X A semaphore set to 1 behaves much like a lock.
 T c it lets more than one task in at a time
@@ -217,7 +217,7 @@ T i it is faster
 
 @ Deadlock
 
-18 c scen
+18 f scen
 Q Task 1 holds the printer and wants the scanner. Task 2 holds the scanner and wants the printer. What is this called?
 A **Deadlock**.
 P deadlock / deadlocked / dead lock
@@ -227,7 +227,7 @@ X Starvation is one task never having its turn while others carry on.
 T c deadlock
 T i starvation
 
-19 c misc need=2
+19 f misc need=2
 Q Four conditions are needed for deadlock. One is mutual exclusion. Name two of the others.
 A **Hold and wait**, **no preemption** and **circular wait** are the other three.
 P hold and wait / hold & wait / holding and waiting / holding one / holds one / all: hold & wait
@@ -262,7 +262,7 @@ T i they are the same
 
 @ Threads, processes and speed
 
-22 c compare
+22 f compare
 Q Do two threads of one process share memory? Do two processes? State both.
 A **Threads share** memory; **processes do not**.
 P threads share / threads do / threads can share / thread shares / threads yes / shared by threads / shared between threads / processes don't / processes do not / processes have their own / processes don't share / processes do not share / separate memory

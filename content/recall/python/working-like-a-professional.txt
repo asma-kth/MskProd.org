@@ -1,6 +1,6 @@
 @ Readable code
 
-1 c scen
+1 f scen
 Q Under PEP 8, how should the class `shoppingbasket` and the constant `maxlives` be written?
 A `ShoppingBasket` and `MAX_LIVES`.
 P seq: shoppingbasket & max_lives / seq: pascalcase & upper / seq: pascal & upper / seq: capital & upper / seq: pascal & capitals / all: max_lives
@@ -40,7 +40,7 @@ X Python runs repeated code without complaint.
 T c because if you fix one you might forget the others
 T i python refuses to run it
 
-5 c def
+5 f def
 Q Where does a docstring go, and what does it describe?
 A On the **first line inside** a function, class or module; it says **what it does**.
 P first line / inside / top / start / beginning / under the def / below the def / after the def / what it does / what the function does / what it is for / what they do / purpose / what it takes / what it returns / arguments
@@ -62,7 +62,7 @@ T i the function is corrected
 
 @ Modules and environments
 
-7 c scen
+7 f scen
 Q After `import math`, how do you call its square root function on 9?
 A `math.sqrt(9)`
 P math.sqrt
@@ -102,7 +102,7 @@ X Installing both into one Python would replace one of them.
 T c use a virtual environment for each project
 T i install both together
 
-11 c misc
+11 f misc
 Q What is `requirements.txt` for?
 A It lists the **libraries and versions** that a project needs, so that others can **install** them.
 P libraries / library / packages / package / dependencies / modules / versions / install / needed to run
@@ -124,7 +124,7 @@ T i a small fix
 
 @ Git
 
-13 c misc
+13 f misc
 Q Put these Git steps in order: commit, add, push.
 A **add**, **commit**, **push**.
 P seq: add & commit & push
@@ -176,7 +176,7 @@ T i one of them is deleted
 
 @ Performance
 
-18 c misc
+18 f misc
 Q A program is too slow. What should you do before changing any code?
 A **Measure** it, to find the **bottleneck**.
 P measure / measured / measuring / profile / profiler / profiling / time it / timing / bottleneck / find out which part / find which part / find the slow / which part is slow / where the time
@@ -228,7 +228,7 @@ T i it will not run
 
 @ Tools and documentation
 
-23 c scen
+23 f scen
 Q A command line program finishes with the exit code 1. What does this tell another script?
 A That it **failed**.
 P failed / fail / failure / error / went wrong / problem / not successful / wasn't successful / unsuccessful / didn't work / did not work

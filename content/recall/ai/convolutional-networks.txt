@@ -1,6 +1,6 @@
 @ Pooling
 
-1 c calc
+1 f calc
 Q Max pooling is used on the block with the rows `2, 9` and `4, 1`. What is the result?
 A **9**.
 P 9
@@ -56,7 +56,7 @@ T i the largest value
 
 @ The shape of a network
 
-6 c misc
+6 f misc
 Q Put these in the usual order: dense layers with softmax, pooling, convolution with ReLU.
 A **Convolution** with ReLU, **pooling**, **dense layers** with softmax.
 P seq: convolution & pooling & dense / seq: conv & pooling & dense / seq: convolution & pooling & softmax / seq: third & second & first / seq: 3 & 2 & 1 / seq: convolution & pool & dense
@@ -76,7 +76,7 @@ X The number of channels is the number of kernels in the last layer.
 T c the size gets smaller and there are more channels
 T i the size grows and the channels shrink
 
-8 c calc
+8 f calc
 Q A feature volume is 4 by 4 by 10. How long is the list after it has been flattened?
 A **160**.
 P 160
@@ -98,7 +98,7 @@ T i to sort the numbers
 
 @ What each layer learns
 
-10 c def
+10 f def
 Q What is a value's receptive field?
 A The **part of the original image** that it **depends on**.
 P part of the image / part of the original / patch of the image / patch of the original / area of the image / area of the original / region of the image / region of the original / section of the image / pixels it depends / pixels that it depends / pixels that affect / pixels it can see / how much of the image / what it can see / can see
@@ -108,7 +108,7 @@ X It is a part of the image, and not a part of the network.
 T c the area of the original image it can see
 T i the number of layers
 
-11 c calc
+11 f calc
 Q Two 3 by 3 convolutions are stacked, with stride 1. How wide a patch of the image does one value in the second layer depend on?
 A **5** pixels.
 P 5 / five / 5 by 5 / 5x5
@@ -118,7 +118,7 @@ X Adding 3 and 3 forgets that the patches overlap.
 T c 5
 T i 6
 
-12 c misc
+12 f misc
 Q Put these in order, from the first layer to the last: a wheel, an edge, a whole car.
 A An **edge**, a **wheel**, a **whole car**.
 P seq: edge & wheel & car / seq: 2 & 1 & 3 / seq: second & first & third
@@ -212,7 +212,7 @@ X Flipping works well for cats, because a flipped cat is still a cat.
 T c because it could change the meaning like left and right arrows
 T i flipping is slow
 
-21 c def
+21 f def
 Q What does dropout do during training?
 A It **switches off some neurons at random** at each step.
 P switches off / switch off / turns off / turn off / off some / removes some / remove some / ignores some / ignore some / drops some / disables / disable / random neurons / neurons at random

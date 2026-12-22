@@ -70,8 +70,9 @@ T i It removes random data.
 8 c adv
 Q Give one advantage and one disadvantage of lossy compression.
 A Advantage: a **much greater size reduction**. Disadvantage: some **quality is lost permanently**.
-P smaller / much smaller / greater reduction / bigger reduction / more reduction / reduces more / large reduction / greatly reduces / much more compression
-P quality / lost / permanent / permanently / can't get back / cannot recover / can't be recovered / worse
+P smaller / much smaller / greater reduction / bigger reduction / more reduction / reduces more / large reduction / greatly reduces / much more compression ; small files / small file / smaller size / reduces the file size / reduce the file size / less storage / less space / faster to send / quicker to send / faster to download / quicker to download / loads faster / uploads faster
+P quality / lost / permanent / permanently / can't get back / cannot recover / can't be recovered / worse ; lose data / loses data / data is removed / removes data / can't undo / cannot undo / can't be undone / cannot be undone / not the original / lower resolution / less detail / detail is removed / no longer the same
+W seq: advantage & lost / worse & disadvantage & smaller / less storage ; seq: disadvantage & smaller / less storage & advantage & lost / worse
 E Lossy is ideal when small size matters more than perfect quality.
 X Lossy files are not always bad quality: small losses are often unnoticeable.
 T c Files are much smaller but quality is lost.
@@ -147,6 +148,7 @@ Q Give one advantage and one disadvantage of lossless compression.
 A Advantage: **no data is lost**, so quality is unchanged. Disadvantage: a **smaller size reduction** than lossy.
 P no data lost / no data is lost / nothing is lost / no loss / quality / original / restored / identical / exact / perfect / keeps all
 P less reduction / smaller reduction / less compression / bigger file / larger file / not as small / still large / less effective / bigger files / larger files / doesn't reduce as much / does not reduce as much
+W seq: advantage & larger / bigger / less reduction & disadvantage & unchanged / same quality / exact ; seq: disadvantage & unchanged / same quality / exact & advantage & larger / bigger / less reduction
 E Lossless is the only choice when every byte matters.
 X Lossless files are not always small: images and audio stay quite large.
 T c No data is lost but the files are bigger than lossy.
@@ -154,7 +156,7 @@ T p No data is lost.
 
 @ Choosing a method
 
-17 c scen
+17 s scen
 Q A streaming service sends films to phones. Should it use lossy or lossless compression? Explain why.
 A **Lossy**, because it makes the files **much smaller**, so they **stream quickly** using less data, and viewers will not notice the lost detail.
 P lossy
@@ -166,7 +168,7 @@ T c Lossy, because the files are much smaller so they stream faster.
 T p lossy
 T i Use lossless so the quality is perfect.
 
-18 c scen
+18 s scen
 Q An archive of legal documents must be compressed. Should it use lossy or lossless compression? Explain why.
 A **Lossless**, because every word must be kept **exactly**. Lossy compression would permanently remove data and could change the meaning.
 P lossless
@@ -178,7 +180,7 @@ T c Lossless because no data can be lost.
 T p lossless
 T i Use lossy to make them smaller.
 
-19 c scen
+19 s scen
 Q A photographer keeps master copies of photos to edit later. Should they use lossy or lossless compression? Explain why.
 A **Lossless**, so the photos can be edited later without any **loss of quality** building up.
 P lossless
@@ -189,11 +191,11 @@ X Repeatedly editing a lossy copy degrades it further each time.
 T c Lossless so no quality is lost when they edit them.
 T p lossless
 
-20 c scen
+20 s scen
 Q A photograph is going on a web page. Should it use lossy or lossless compression? Explain why.
 A **Lossy**, because small files **load quickly**, and visitors will not notice the small loss of quality.
 P lossy
-P load / loads / loading / faster / quicker / smaller / bandwidth / won't notice / not notice / less data
+P load / loads / loading / faster / quicker / smaller / bandwidth / won't notice / not notice / less data ; visitors can't tell / can't see the difference / cannot see the difference / can't tell the difference / cannot tell the difference / smaller file / small file / small files / reduces the file size / reduce the file size / quickly / less storage
 W seq: use / choose / pick / should be / would be / best & lossless
 E Page speed matters more than perfect detail on a web page.
 X A huge lossless image would slow the page down.
@@ -243,7 +245,8 @@ T i No, some data is lost.
 25 c scen
 Q Why might a music producer keep master recordings as FLAC rather than MP3?
 A **FLAC is lossless**, so **no audio data is lost**. MP3 is lossy and removes data permanently.
-P lossless / no data lost / nothing lost / no loss / quality / exact / original / identical / all the data / keeps all
+P lossless / no data lost / nothing lost / no loss / quality / exact / original / identical / all the data / keeps all ; best quality / full quality / high quality / highest quality / nothing is removed / nothing removed / no data removed / no data is removed / nothing is lost / doesn't lose / does not lose / not lose / without losing / edit it later / edit later / edited later
+W seq: flac & lossy / loses / removes & mp3 & lossless / keeps all ; seq: mp3 & lossless / keeps all & flac & lossy / loses / removes
 E The master can be converted to MP3 for listeners whenever needed.
 X MP3 is not lossless.
 T c FLAC is lossless so no data is lost.
@@ -258,7 +261,7 @@ X A few missing values are not "unnoticeable" in a spreadsheet.
 T c Some values would be lost or changed.
 T i To make it smaller.
 
-27 c term
+27 f term
 Q Name one lossy image format and one lossless image format.
 A Lossy: **JPEG**. Lossless: **PNG** (or GIF).
 P pair: lossy ~ jpeg / jpg / webp / heic
@@ -271,13 +274,13 @@ T i lossy PNG, lossless JPEG
 28 c explain
 Q How can compression reduce costs for a business?
 A Compressed files need **less storage** and use **less bandwidth**, so the business pays for fewer drives and less data.
-P less storage / less bandwidth / fewer drives / less data / cheaper / storage costs / data costs / less space / less to store / less to send
+P less storage / less bandwidth / fewer drives / less data / cheaper / storage costs / data costs / less space / less to store / less to send ; less storage space / smaller files / smaller drives / smaller servers / fewer servers / cheaper hosting / buy less / pay less / pay for less / less memory / faster to send / time is money / send faster / quicker to send
 E Cost savings grow with the amount of data a business handles.
 X Compression does not make staff work faster.
 T c They need less storage space.
 T i Staff work faster.
 
-29 c scen
+29 s scen
 Q An email service limits attachments to 10 MB. How could someone send a 25 MB folder of photos?
 A **Compress** the photos, for example by zipping them or saving them as smaller JPEGs, to reduce the total size.
 P compress / compression / zip / zipped / lossy / reduce the size / smaller / jpeg / reduce file size / shrink

@@ -161,7 +161,7 @@ T i it displays Rex
 
 @ Useful classes
 
-12 c output
+12 s output
 Q What does this program display?
 ```python
 class Account:
@@ -236,7 +236,7 @@ X `width * height` would cause a NameError.
 T c return self.width * self.height
 T i return width * height
 
-17 c output
+17 s output
 Q What does this program display?
 ```python
 class Team:
@@ -263,7 +263,7 @@ T i 3 3
 
 @ Encapsulation
 
-18 c def need=2
+18 f def need=2
 Q What are the two parts of encapsulation?
 A Keeping **data and its methods together**, and **controlling access** to the data from outside.
 P together / bundle / bundles / bundled / bundling / one unit / same class / one class / in a class / group / grouped / combine / combined / combining / inside a class / inside the class
@@ -295,7 +295,7 @@ X The size of the number is not the real problem.
 T c anyone can change it without any checks
 T i the number is too big
 
-21 c output
+21 s output
 Q What does this program display?
 ```python
 class Oven:
@@ -374,7 +374,7 @@ X `b = a` does not make a second object.
 T c 9
 T i 1
 
-26 c exam self exam=5
+26 s exam self exam=5
 Q Write a class called `Tank` with a capacity and a level that starts at 0. Its `fill(litres)` method adds water, but the level must never go above the capacity.
 A For example:
 ```python

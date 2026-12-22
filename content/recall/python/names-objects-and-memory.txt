@@ -1,6 +1,6 @@
 @ Names and objects
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 x = ["red"]
@@ -16,7 +16,7 @@ X `y = x` does not make a copy.
 T c 2
 T i 1
 
-2 c output
+2 f output
 Q What does this program display?
 ```python
 p = [5]
@@ -48,7 +48,7 @@ X No new list is made here.
 T c [5, 6]
 T i just 5
 
-4 c output
+4 f output
 Q What does this program display?
 ```python
 a = [7, 8]
@@ -90,11 +90,11 @@ T i goal goal
 
 @ Mutable and immutable
 
-7 c misc
+7 f misc
 Q Sort these into mutable and immutable: list, tuple, string, dictionary.
 A **Mutable**: list and dictionary. **Immutable**: tuple and string.
 P seq: list & dictionary & tuple & string / seq: dictionary & list & tuple & string / seq: list & dictionary & string & tuple / seq: dictionary & list & string & tuple / seq: immutable & tuple & string & mutable & list & dictionary / seq: immutable & string & tuple & mutable & list & dictionary
-W seq: tuple & string & list & dictionary / seq: tuple & string & dictionary & list
+W seq: tuple & string & list & dictionary / seq: tuple & string & dictionary & list ; seq: immutable & list / dictionary & mutable & tuple / string ; seq: mutable & tuple / string & immutable & list / dictionary
 E Sets are mutable too, and numbers are immutable.
 X A string method such as `upper` returns a new string.
 T c mutable: list, dictionary; immutable: tuple, string
@@ -118,7 +118,7 @@ X The first assignment stores nothing: it raises a `TypeError`.
 T c ['door']
 T i ['wall']
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 t = ([1, 2], "x")
@@ -181,7 +181,7 @@ T i [1, 2] 5
 
 @ Copies
 
-13 c misc
+13 f misc
 Q `a` is a list. What does `b = a[:]` give you that `b = a` does not?
 A A **new list**: a shallow **copy**.
 P copy / copies / copied / new list / different list / separate list / own list / another list / second list / separate object / new object / different object
@@ -218,7 +218,7 @@ X `copy.copy` would still share the rows.
 T c copy.deepcopy
 T i copy.copy
 
-16 c output
+16 f output
 Q What does this program display?
 ```python
 board = [["-"] * 2] * 3

@@ -2,7 +2,7 @@
 
 + 1-3 = ks4/computer-science/storing-sound#1-3
 
-4 c def
+4 f def
 Q What does a single sample measure?
 A The **amplitude**, or height, of the sound wave at that instant.
 P amplitude / height / level / loudness / size of the wave / value of the wave
@@ -15,7 +15,7 @@ T i the frequency
 
 + 5 = ks4/computer-science/storing-sound#23
 
-6 c explain
+6 s explain
 Q After sampling, what shape does the digital version of a smooth sound wave have?
 A A **staircase** that follows the shape of the wave without ever exactly matching it.
 P staircase / steps / stairs / step / stepped / blocky / jagged
@@ -29,7 +29,7 @@ T i a smooth curve
 7 c explain
 Q What is the error introduced when a sample is digitised?
 A The **difference** between the true height of the wave and the **level it is rounded to**.
-P difference / rounding / rounded / nearest level / true height / gap / not exact
+P difference / rounding / rounded / nearest level / true height / gap / not exact ; rounds / round / closest level / closest value / nearest value / not accurate / inaccurate / inaccuracy / real value / actual value / actual height / real height / how far
 E More sample resolution means more levels, so smaller rounding errors.
 X The error is not a fault in the file: it comes from rounding.
 T c the difference between the true height and the recorded level
@@ -131,7 +131,7 @@ T c there are more levels, so each height is rounded less
 T c each sample is recorded more precisely
 T i more samples are taken each second
 
-21 c misc
+21 f misc
 Q Which kind of detail does the sample rate control?
 A **Detail across time**: how often the wave is measured.
 P across time / over time / time / how often / often / frequent / frequently
@@ -200,7 +200,7 @@ T c 80000
 T c 80,000
 T i 18000
 
-29 c calc
+29 s calc
 Q A 2 minute mono recording uses a sample rate of 8000 Hz and a sample resolution of 8 bits. What is its size in bytes?
 A 8000 × 8 × 120 = 7680000 bits; ÷ 8 = **960000** bytes.
 P 960000 / 960,000
@@ -232,7 +232,7 @@ T i 441
 
 + 32 = ks4/computer-science/storing-sound#26
 
-33 c explain
+33 s explain
 Q Why is almost all music distributed in a compressed form?
 A Uncompressed audio files are **very large**: a few minutes of CD quality runs to tens of megabytes.
 P large / big / huge / size / megabytes / storage / space / download / bandwidth / smaller / faster / quicker

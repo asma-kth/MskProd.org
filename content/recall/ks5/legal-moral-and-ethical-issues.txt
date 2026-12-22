@@ -41,7 +41,7 @@ T c to have errors corrected and to object
 T p access
 T i free internet
 
-4 c misc
+4 f misc
 Q Within how long must a serious data breach be reported to the Information Commissioner?
 A **72 hours**.
 P all: 72 / three days / 3 days
@@ -52,7 +52,7 @@ T c 72 hours
 T c within three days
 T i 24 hours
 
-5 c misc
+5 f misc
 Q Who enforces data protection law in the UK?
 A The **Information Commissioner's Office**.
 P information commissioner / ico / commissioner
@@ -64,7 +64,7 @@ T i the police
 
 @ Computer misuse
 
-6 c misc
+6 f misc
 Q Which act makes unauthorised access to computer material an offence?
 A The **Computer Misuse Act 1990**.
 P computer misuse / misuse act / cma
@@ -86,7 +86,7 @@ T c unauthorised access, access with intent to commit further offences, and acts
 T p unauthorised access and impairing a computer
 T i stealing a laptop and copying music
 
-8 c scen
+8 s scen
 Q A student spreads malware that slows a school's network. Which offence of the Computer Misuse Act is this?
 A The **third**: unauthorised acts with intent to **impair** a computer's operation.
 P third / impair / impairing / impairment / section 3 / offence 3
@@ -96,7 +96,7 @@ T c the third offence, impairing a computer
 T c intent to impair
 T i the first offence
 
-9 c scen
+9 s scen
 Q Someone guesses a colleague's password and reads their email, intending only to look. Which act have they broken?
 A The **Computer Misuse Act 1990**: unauthorised access.
 P computer misuse / misuse act / cma / unauthorised access
@@ -106,7 +106,7 @@ X Nothing was copied, so copyright is not the issue.
 T c the Computer Misuse Act
 T i the Copyright, Designs and Patents Act
 
-10 c explain
+10 s explain
 Q Why was the Computer Misuse Act passed in 1990?
 A Hackers who broke into **Prestel** were acquitted because **no existing law covered** what they had done.
 P no law / no existing law / not illegal / wasn't illegal / was not illegal / law did not cover / law didn't cover / acquitted / loophole / gap in the law / prestel
@@ -173,7 +173,7 @@ T c derived works must stay open
 T c modified versions must use the same licence
 T i you must pay for it
 
-16 c misc
+16 f misc
 Q What does a proprietary licence usually let users do?
 A Only **run** the compiled program.
 P run / runs / running / execute / install / use it / use the program / use the software
@@ -235,7 +235,7 @@ T i Copyright Act, Data Protection Act, Computer Misuse Act
 
 @ Ethical frameworks
 
-22 c def
+22 f def
 Q How does consequentialism judge an action?
 A By its **outcomes**: whether the benefit exceeds the harm.
 P outcomes / outcome / results / benefit / benefits / harm / greatest good / most people
@@ -255,7 +255,7 @@ T c outcomes are uncertain
 T c it can justify harming a minority
 T i it ignores outcomes
 
-24 c def
+24 f def
 Q How does deontology judge an action?
 A Against **duties and rights**, regardless of outcome.
 P duties / duty / rights / rules / principles / regardless of outcome / regardless of the outcome / whatever the outcome
@@ -265,7 +265,7 @@ T c against duties and rights
 T c by rules, whatever the outcome
 T i by its outcomes
 
-25 c scen
+25 s scen
 Q Reading employees' messages would improve security. Why would a deontologist still object?
 A It breaks a **right to privacy**, which is wrong **whatever the outcome**.
 P privacy / rights / consent / not consented / no consent / without consent / not agreed / regardless / whatever the outcome / no matter the outcome
@@ -275,7 +275,7 @@ T c it breaks a right to privacy whatever the outcome
 T c the employees have not consented
 T i security matters more
 
-26 c def
+26 f def
 Q What does virtue ethics ask?
 A What a **person of good character** would do.
 P good character / good person / character / honest / honesty / responsible / responsibility / care / caring
@@ -353,6 +353,7 @@ Q Give an environmental cost and an environmental benefit of computing.
 A Costs: **manufacturing**, **energy use** and **electronic waste**. Benefits: **less travel** and **more efficient** systems.
 P manufacturing / mining / energy / electricity / power / waste / landfill / emissions / carbon
 P less travel / reduced travel / travel less / video calls / remote working / efficient / efficiency / smart / paperless / less paper
+W seq: cost / costs & less travel / efficient & benefit / benefits & electronic waste / manufacturing / energy use ; seq: benefit / benefits & electronic waste / manufacturing / energy use & cost / costs & less travel / efficient
 E Both sides should be weighed.
 X Faster processors are not an environmental point.
 T c electronic waste, but less travel thanks to video calls

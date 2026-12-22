@@ -1,6 +1,6 @@
 @ Quick sort
 
-1 c misc
+1 f misc
 Q After one partition of a quick sort, which item is sure to be in its final position?
 A The **pivot**.
 P pivot
@@ -22,7 +22,7 @@ T c 2 and 1 on the left, 8 and 7 on the right
 T p 2 and 1
 T i 5 on the left
 
-3 c output
+3 f output
 Q What does this program display?
 ```python
 items = [6, 9, 3, 7, 2]
@@ -39,7 +39,7 @@ X One partition does not sort the whole list.
 T c [3, 2, 6, 9, 7]
 T i [2, 3, 6, 7, 9]
 
-4 c misc
+4 f misc
 Q What is the base case of a quick sort?
 A A part with **one item or none**.
 P one item / 1 item / single item / one or none / one element / 1 element / single element / empty list / empty / length 1 / length of 1 / one or zero / 0 or 1 / 1 or 0 / one or fewer / 1 or fewer / only one / already sorted
@@ -64,7 +64,7 @@ Q What is the time complexity of a quick sort on average, and in the worst case?
 A On average `O(n log n)`; in the worst case `O(n^2)`.
 P o(n log n) / n log n
 P o(n^2) / n squared / quadratic
-W o(1) / o(log n)
+W o(1) / o(log n) ; seq: average & n^2 / n squared & worst & n log n ; seq: worst & n log n & average & n^2 / n squared ; seq: n^2 / n squared & average & n log n & worst
 E Good pivots split the list in half.
 X It is not `O(n log n)` in every case: merge sort is.
 T c O(n log n) on average and O(n^2) in the worst case
@@ -114,7 +114,7 @@ T i [1, 4, 5, 6, 9]
 
 @ Comparing sorts
 
-10 c scen
+10 f scen
 Q A list is already nearly in order. Which simple sort suits it, because few items have to move?
 A **Insertion sort**.
 P insertion
@@ -179,7 +179,7 @@ X Being stable is a different idea.
 T c it always does the same splits and merges
 T i it uses a pivot
 
-15 c def
+15 f def
 Q What is an in place sort?
 A One that **rearranges the items within the same list**, using almost **no extra memory**.
 P same list / original list / within the list / inside the list / no extra memory / little extra memory / not need extra memory / doesn't need extra memory / without extra memory / no extra space / little extra space / not use extra memory / doesn't use extra memory / no new list / doesn't make a new list / not make a new list / without making a new list / without a new list / swaps
@@ -232,7 +232,7 @@ X The more important key comes last, not first.
 T c by name
 T i town first
 
-19 c output
+19 f output
 Q What does this program display?
 ```python
 people = [("Cy", 2), ("Ann", 1), ("Bo", 2)]
@@ -246,7 +246,7 @@ X The names are not sorted: only the number is the key.
 T c ['Ann', 'Cy', 'Bo']
 T i ['Ann', 'Bo', 'Cy']
 
-20 c scen
+20 f scen
 Q Write the call that gives the words in `words` from longest to shortest.
 A `sorted(words, key=len, reverse=True)`
 P all: key = len & reverse = true / all: len & reverse / all: key = & len & -

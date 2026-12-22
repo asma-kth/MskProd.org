@@ -25,7 +25,7 @@ T i the weather
 3 c scen
 Q Give one detail a satnav leaves out, and say why it can be left out.
 A **What the buildings look like**: it does **not help** to find the route.
-P buildings / weather / who lives / colour / colours / trees / scenery / shop names / people / houses
+P buildings / weather / who lives / colour / colours / trees / scenery / shop names / people / houses ; shops / what they look like / parks / gardens / names of people / scenery / fields / buildings look / pavements / lamp posts / traffic lights / cars parked / houses look
 P not help / doesn't help / does not help / irrelevant / unnecessary / not needed / not affect / doesn't affect / does not affect / no effect / not important / unimportant / no use / useless / doesn't change the route
 E Including such details would make the problem enormous and slow.
 X Roads and junctions are kept, not removed.
@@ -35,7 +35,7 @@ T p the weather
 4 c explain
 Q Why does abstraction make a problem quicker to solve?
 A There is **less detail** to deal with, so the problem is **simpler** and smaller.
-P simpler / less to / fewer details / less detail / smaller / less complex / easier / only the essential / only what matters / less information / less data / focus / less to think about
+P simpler / less to / fewer details / less detail / smaller / less complex / easier / only the essential / only what matters / less information / less data / focus / less to think about ; only have to think about / only think about / only the important / only important / just the important / important details / important parts / ignore
 E The solver concentrates only on what affects the answer.
 X Abstraction does not make the computer itself run faster.
 T c there is less detail to think about
@@ -60,7 +60,7 @@ X Repeating the word simplify adds nothing.
 T c say what detail is removed and why it is not needed
 T p say what is removed
 
-7 c scen
+7 s scen
 Q A chess program uses abstraction. Give one detail it keeps and one detail it removes.
 A It **keeps the position of each piece**, and it **removes what the pieces are made of**.
 P pair: keeps / keep / kept / keeping / needs / uses ~ position / positions / where each piece is / where the pieces are / whose turn / legal moves / moves / rules / squares
@@ -93,7 +93,7 @@ X Decomposition does not make the finished program run faster.
 T c parts can be tested separately and different people can work on them
 T p different people can work on it
 
-10 c scen
+10 s scen
 Q A programmer decomposes a quiz game. Give three sub problems they might identify.
 A **Load the questions**, **display a question**, **check the answer**, **keep the score** and **show the final result**.
 P load / loading / questions / display / show / input / answer / answers / validate / check / checking / score / scores / scoring / result / results / next question / timer / menu / save / lives / levels / options
@@ -155,7 +155,7 @@ X It is not the same as writing code in a particular language.
 T c working out the steps and putting them in the right order
 T p working out the steps
 
-16 c term
+16 f term
 Q An algorithm must be unambiguous. What does this mean?
 A **Every step has exactly one meaning**.
 P one meaning / only one meaning / single meaning / exactly one meaning / clear / not confusing / no confusion / can't be misunderstood / cannot be misunderstood / only one way / one way / precise / not vague / no doubt
@@ -164,7 +164,7 @@ X Unambiguous does not mean short.
 T c each step has only one meaning
 T i it must stop
 
-17 c term
+17 f term
 Q What does it mean for an algorithm to be complete?
 A **No steps are missing**.
 P no missing / no steps missing / no steps are missing / nothing missing / nothing is missing / not missing / all the steps / every step / all steps / nothing left out / no gaps / everything needed / all the instructions
@@ -173,7 +173,7 @@ X Complete does not mean the algorithm stops. That is finite.
 T c it has all the steps it needs
 T i it stops
 
-18 c term
+18 f term
 Q Give the four properties an algorithm must have.
 A **Unambiguous**, **correctly ordered**, **complete** and **finite**.
 P unambiguous / clear / one meaning / precise
@@ -204,7 +204,7 @@ X They are not two names for the same technique.
 T c Decomposition splits the problem into parts, abstraction removes detail that isn't needed.
 T i Decomposition removes detail and abstraction splits the problem up.
 
-21 c def
+21 f def
 Q What is a sub problem?
 A One of the **smaller parts** a problem has been broken into.
 P smaller / part / parts / piece / pieces / section / chunk / broken into / split / smaller problem
@@ -213,7 +213,7 @@ X A sub problem is not a harder problem. It is a smaller one.
 T c a smaller part of a bigger problem
 T i a hard problem
 
-22 c def
+22 f def
 Q What is computational thinking?
 A Approaching a problem in a way that lets a **computer** solve it, using **abstraction**, **decomposition** and **algorithmic thinking**.
 P computer / computers / abstraction / decomposition / algorithmic / algorithms / algorithm / logically / logical / step by step
@@ -232,7 +232,7 @@ X It is not abstraction: no detail has been removed.
 T c decomposition, each part can be tested separately
 T p decomposition
 
-24 c scen
+24 s scen
 Q A cycling map shows hills and cycle lanes but not shop names. Which technique is this, and why are shop names left out?
 A **Abstraction**: shop names **do not help** a cyclist choose a route.
 P abstraction / abstract / abstracted
@@ -242,7 +242,7 @@ X It is not decomposition: nothing has been split into parts.
 T c abstraction, because shop names don't help plan a route
 T p abstraction
 
-25 c trace
+25 s trace
 Q An algorithm to make buttered toast reads: 1 Butter the bread. 2 Put the bread in the toaster. 3 Toast the bread. Which step is in the wrong place, and where should it go?
 A **Step 1**: buttering should come **after** toasting, as the **last** step.
 P seq: butter / buttering / buttered & after / last / end / third / final ; seq: step 1 / first step & last / end / after / third / final
@@ -270,7 +270,7 @@ X The problem is not the sugar itself. It is the unclear amount.
 T c it is ambiguous because it doesn't say how much
 T i sugar is unhealthy
 
-28 c explain
+28 s explain
 Q How do decomposition, abstraction and algorithmic thinking work together?
 A **Decomposition** breaks the problem into **parts**, **abstraction** strips each part to **what matters**, and **algorithmic thinking** works out the **ordered steps** for each part.
 P pair: decomposition ~ breaks / breaking / break / parts / split / splits / splitting / smaller

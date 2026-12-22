@@ -23,7 +23,7 @@ T c redirecting users to a fake website even when they type the right address
 T c sending people to a fake site by changing the DNS
 T i sending fake emails
 
-9 c compare need=2
+9 s compare need=2
 Q How does pharming differ from phishing?
 A **Phishing** tricks the user with a **message or link**; **pharming** **redirects** them to a fake site even when they type the **correct address**.
 P pair: pharming ~ redirect / redirects / redirected / redirecting / dns / correct address / right address / typed / type
@@ -34,7 +34,7 @@ T c phishing uses fake emails, but pharming redirects you to a fake site even wh
 T p pharming redirects you to a fake website
 T i they are the same
 
-10 c explain
+10 s explain
 Q Why does social engineering get past firewalls and encryption?
 A It targets the **person**, not the technology: once someone **hands over** the password, the technical controls cannot help.
 P person / people / human / humans / user / users / staff / not the technology / tricks / tricked / persuade / persuaded / hand over / hands over / give away / gives away / giving away
@@ -53,7 +53,7 @@ T i firewalls are always switched off
 
 + 16-17 = ks4/computer-science/network-security#13-14
 
-18 c explain
+18 s explain
 Q Why are misconfigured access rights a threat?
 A Users have **more permission than they need**, so one **compromised account** exposes far more than it should.
 P more permission / more permissions / more access / too much access / too many permissions / more than they need / more than needed / compromised account / one account / stolen account / exposes / expose / more damage / more data
@@ -63,7 +63,7 @@ T c users have more permission than they need, so one stolen account exposes mor
 T c too much access means more damage if an account is compromised
 T i the passwords are too long
 
-19 c explain
+19 s explain
 Q Why is removable media, such as a USB stick, a threat?
 A It can carry **malware straight past the firewall**, because it never touches the network.
 P past the firewall / bypass / bypasses / firewall / malware / virus / viruses / infected / infect / never touches the network / doesn't go through the network / does not go through the network
@@ -76,14 +76,14 @@ T i USB sticks are slow
 20 s explain
 Q Why does publishing a security update increase the risk for anyone who has not installed it?
 A It **tells attackers** which weakness to **look for**.
-P tells attackers / attackers know / attackers find out / reveals / reveal / shows / known / widely known / what to look for / which weakness / advertises
+P tells attackers / attackers know / attackers find out / reveals / reveal / shows / known / widely known / what to look for / which weakness / advertises ; see what the weakness / see the weakness / know the weakness / know what the weakness / know about the weakness / know the vulnerability / know about the vulnerability / learn about the / hackers know / hackers can see / hackers find out / criminals know / attack people who have not updated / target people who
 E The weakness stays open until the update is installed.
 X The danger is not that the update slows the computer.
 T c it tells attackers which weakness to look for
 T c the weakness becomes widely known
 T i the update slows the computer down
 
-21 c explain
+21 s explain
 Q Why can a good backup not replace installing a security update?
 A A backup **does not stop the attack**: it only lets you **restore** files afterwards.
 P doesn't stop / does not stop / not stop / won't stop / afterwards / after the attack / restore / restores / recover / recovers / weakness stays / still open / stays open
@@ -105,7 +105,7 @@ T c they use a fingerprint, which cannot be guessed or shared
 T c they use a unique physical feature
 T i they make passwords longer
 
-23 c explain
+23 f explain
 Q How does limiting the number of failed login attempts help?
 A It stops **brute force** attacks: an attacker cannot **keep guessing**.
 P brute force / guessing / guesses / guess / guessed / cannot keep guessing / can't keep guessing / cannot keep trying / can't keep trying / cannot guess / can't guess / stops guessing / automated / repeated attempts / trying every / keep trying / locks / locked / lockout
@@ -115,7 +115,7 @@ T c it stops brute force attacks
 T c attackers cannot keep guessing
 T i it makes the password longer
 
-24 c explain
+24 f explain
 Q What kind of attack does a CAPTCHA block?
 A **Bulk automated attacks** run by scripts or bots.
 P automated / automation / bots / bot / scripts / script / bulk / programs / computers / robots
@@ -125,7 +125,7 @@ T c bulk automated attacks by scripts
 T c bots
 T i viruses on USB sticks
 
-25 c explain
+25 f explain
 Q Why does a website send an email when someone creates an account?
 A To check that the person **controls that email address**.
 P controls / control / owns / own / access to / real / genuine / belongs / verify / verifies / identity / their address / their email
@@ -135,7 +135,7 @@ T c to check the person controls that email address
 T c to verify the email belongs to them
 T i to send adverts
 
-26 c explain
+26 f explain
 Q Why are automatic software updates better for security than relying on users to update?
 A Weaknesses are closed **promptly**, without relying on anyone **remembering**.
 P promptly / quickly / quicker / immediately / straight away / as soon as / sooner / remember / remembering / forget / forgets / forgetting / without relying / nobody / no one
@@ -147,7 +147,7 @@ T i automatic updates are smaller
 
 + 27 = ks4/computer-science/network-security#20
 
-28 c term
+28 f term
 Q Which law makes the same actions as penetration testing a crime when they are not authorised?
 A The **Computer Misuse Act**.
 P computer misuse act / computer misuse / cma

@@ -2,7 +2,7 @@
 
 + 1 = ks4/computer-science/binary-and-hexadecimal#26
 
-2 c def
+2 f def
 Q What is a carry in binary addition?
 A A **1 passed into the next column to the left** when a column's total is too large for one bit.
 P next column / column to the left / to the left / passed / moved / carried over / too large / too big / bigger than 1 / more than 1 / doesn't fit / does not fit / won't fit
@@ -63,7 +63,7 @@ T c add the first two, then add the third to the result
 T c do it in two stages
 T i add the biggest digits first
 
-10 c explain
+10 s explain
 Q Why should you always write the carry row in a binary addition?
 A It earns **method marks**: the examiner can **see where** a correct method went wrong.
 P method / marks / mark / working / examiner / examiners / see where / see your / shows / show / mistakes / errors / keep track / forget / remember
@@ -200,14 +200,14 @@ T i 110000000
 24 c explain
 Q A left shift moves a 1 off the left hand end. What has happened to the value?
 A It is now **wrong**: this is **overflow**.
-P overflow / overflows / wrong / incorrect / too big / too large / not correct / isn't correct
+P overflow / overflows / wrong / incorrect / too big / too large / not correct / isn't correct ; lost / not enough bits / doesn't fit / does not fit / too many bits / not accurate / not right / isn't right / inaccurate
 E The pattern of doubling holds only until a 1 falls off the end.
 X The value is not still doubled correctly.
 T c it is now wrong, because of overflow
 T c overflow
 T i it is still multiplied by 2 correctly
 
-25 c bin
+25 f bin
 Q Shift 00110100 right by 2 places. Give the result in binary.
 A **00001101**: 52 becomes 13.
 P 00001101
@@ -227,7 +227,7 @@ T c 12
 T c 00001100
 T i 12.5
 
-27 c bin
+27 f bin
 Q Shift 10110000 right by 4 places. Give the 8 bit result.
 A **00001011**: 176 becomes 11.
 P 00001011
@@ -238,7 +238,7 @@ T i 00001010
 
 + 28 = ks4/computer-science/binary-and-hexadecimal#30
 
-29 c explain
+29 s explain
 Q Why can a right shift lose precision?
 A The bits shifted off the right hand end are **lost**, so any **remainder** is thrown away.
 P lost / lose / loses / discarded / thrown away / falls off / fall off / remainder / fraction / decimal / rounded down / round down / integer division / nowhere / no room
@@ -248,7 +248,7 @@ T c the bits shifted off the end are lost, so the remainder is lost
 T c there is nowhere to store the half
 T i the number gets bigger
 
-30 c explain
+30 s explain
 Q Why do compilers replace multiplying by a power of two with a shift?
 A A shift is a **single hardware operation**, so it is much **faster** than a general multiply.
 P single / one operation / one step / single operation / faster / quicker / speed / fewer steps / less work / efficient / cheaper

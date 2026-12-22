@@ -1,6 +1,6 @@
 @ The Turing machine
 
-1 c misc need=4
+1 f misc need=4
 Q Name the four parts of a Turing machine.
 A A **tape**, a **read/write head**, a **state** and a **table of rules**.
 P tape
@@ -14,7 +14,7 @@ T c tape, head, states and a table of rules
 T p a tape and a head
 T i keyboard, screen
 
-2 c misc need=3
+2 f misc need=3
 Q A Turing machine rule is chosen by the state and the symbol under the head. What three things does the rule then decide?
 A What to **write**, which way to **move**, and the **next state**.
 P write / writes / written / symbol to put / replace / prints
@@ -27,7 +27,7 @@ T c what to write, the direction to move and the next state
 T p what to write
 T i how long the tape is
 
-3 c output
+3 f output
 Q What does this program display?
 ```python
 tape = list("0110_")
@@ -87,7 +87,7 @@ T i it halts
 
 @ Universal machines and computability
 
-7 c def
+7 f def
 Q What does a universal Turing machine do?
 A It reads the **description of another machine** and **behaves like it**.
 P any other / any machine / any turing machine / another machine / other machine / other machines / another turing machine / other turing machines / simulate / simulates / simulating / copies the behaviour / behaves like / act like / acts like / run any program / runs any program / any program
@@ -97,7 +97,7 @@ X It still cannot solve every problem.
 T c it can simulate any other Turing machine
 T i solves every problem
 
-8 c misc
+8 f misc
 Q A universal machine keeps a program in memory as if it were data. What is this idea called in modern computers?
 A The **stored program concept**.
 P stored program / stored-program / von neumann
@@ -139,7 +139,7 @@ X Running a program can prove that it halts, but never that it does not.
 T c no because it might finish a second later
 T i yes
 
-12 c misc
+12 f misc
 Q Who proved that the halting problem cannot be solved for all programs?
 A **Alan Turing**, in 1936.
 P turing
@@ -231,7 +231,7 @@ X The size of the problem does not double.
 T c 1
 T i twice as many
 
-21 c misc
+21 f misc
 Q You are given a finished sudoku. Which is quicker: checking it, or solving one from the start?
 A **Checking** it.
 P checking / check / verify / verifying

@@ -107,7 +107,7 @@ T c it only has 256 colours
 T c not enough colours
 T i it is lossy
 
-11 c misc
+11 f misc
 Q What is GIF still used for?
 A Simple **animation**.
 P animation / animations / animated / moving
@@ -192,7 +192,7 @@ X MKV is less widely supported by browsers.
 T c MP4
 T i AVI
 
-19 c explain
+19 s explain
 Q Two MP4 files both have the right extension, but one will not play. Why can that happen?
 A MP4 is a **container**: the streams inside can use **different codecs**.
 P codec / codecs / encoded differently / different encoding / container / inside / streams
@@ -202,7 +202,7 @@ T c MP4 is a container and the codecs inside can differ
 T c it uses a different codec
 T i one file is too big
 
-20 c term
+20 f term
 Q In a video file, what kind of thing is H.264?
 A A **codec**.
 P codec / encoding / compression method
@@ -234,7 +234,7 @@ T i JPG
 
 @ Properties and compression
 
-23 c misc
+23 f misc
 Q Which colour mode do screens use?
 A **RGB**.
 P rgb
@@ -265,10 +265,10 @@ T c 300
 T c about 300 ppi
 T i 72
 
-26 c explain
+26 s explain
 Q Why does the ppi value saved in a screen image not matter?
 A A browser **ignores** it: what matters is the **pixel width** compared with the space on the page.
-P ignores / ignored / pixel width / pixel dimensions / number of pixels / width / dimensions / space on the page / display size
+P ignores / ignored / pixel width / pixel dimensions / number of pixels / width / dimensions / space on the page / display size ; screens use pixels / screen uses pixels / only pixels matter / pixels matter / amount of pixels / only for print / only for printing / only matters for print / print / printing / printed / total pixels / resolution in pixels / size in pixels / not used on screen / doesn't use it / does not use it
 E An image for a slot 600 CSS pixels wide might be saved 1,200 pixels wide.
 X Saving at 72 ppi does not make a screen image sharper.
 T c the browser ignores it and uses the pixel width
@@ -312,17 +312,17 @@ T i 24
 Q What sample rate is CD quality?
 A **44.1 kHz**.
 P 44.1 / 44100 / 44 100
-W 44.1 or / or 44.1 / 48 or / or 48
+W 44.1 or / or 44.1 / 48 or / or 48 ; MHz / 44.1 Hz / megahertz
 E Audio bit depth is 16 bit for delivery.
 X 44.1 kHz is not the bit depth.
 T c 44.1 kHz
 T c 44,100 Hz
 T i 16 bit
 
-31 c explain
+31 s explain
 Q Why does lowering the bit rate make a video file smaller?
 A **Less data** is used **per second**, which also lowers the **quality**.
-P less data / fewer bits / data per second / per second / less information / lower quality / quality
+P less data / fewer bits / data per second / per second / less information / lower quality / quality ; less to store / less being stored / not as much data / less detail / less stored / each second / every second / fewer data / smaller amount / more compressed / more compression
 E Bit rate is the main control over quality and size.
 X It does not change the number of frames.
 T c less data is used per second, so quality drops too
@@ -352,7 +352,7 @@ T c nothing is discarded, so the original can be restored exactly
 T c no data is lost
 T i data is thrown away
 
-34 c explain
+34 s explain
 Q Why should you edit the master file rather than the exported JPG?
 A Lossy compression is **generational**: **each save** of a JPG discards **more detail**.
 P each save / every save / every time / each time / save again / saves again / discards more / loses more / more detail / generational / quality drops / gets worse / worse each time / degrades
@@ -376,7 +376,7 @@ T c a PDF with bleed
 T p CMYK
 T i RGB
 
-36 c def
+36 f def
 Q What makes a file fit for purpose?
 A Its **format and properties match** where it is going.
 P match / matches / matching / suits / suitable / right for / where it is going / destination / correct format / right format
@@ -386,7 +386,7 @@ T c its format and properties match where it is going
 T c it suits its destination
 T i it is the biggest file
 
-37 c scen
+37 s scen
 Q Which audio format should a podcast be delivered in?
 A **MP3**, exported from an uncompressed master.
 P mp3 / aac

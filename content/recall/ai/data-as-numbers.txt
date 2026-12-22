@@ -4,13 +4,13 @@
 Q A table describes 200 houses. What does each row stand for, and what does each column stand for?
 A A row is **one house**, or **example**; a column is one **feature**.
 P seq: house & feature / seq: house & property / seq: house & measurement / seq: house & fact / seq: example & feature / seq: example & property / seq: sample & feature / seq: feature & house / seq: house & information / seq: house & characteristic / seq: house & detail / seq: house & size
-W seq: row & feature & column & house
+W seq: row & feature & column & house ; seq: row / rows & feature / features & column / columns & house / houses / example / examples ; seq: column / columns & house / houses / example / examples & row / rows & feature / features
 E So this table has 200 rows.
 X A row is not a feature.
 T c a row is one house and a column is one feature
 T i a row is a feature and a column is a house
 
-2 c misc
+2 f misc
 Q The table is used to predict prices. What is the special name for the price column?
 A The **label**.
 P label / labels / target
@@ -52,7 +52,7 @@ T i numbers look better
 
 @ Images, sound and text
 
-6 c calc
+6 f calc
 Q A greyscale image is 20 pixels wide and 30 high. How many numbers describe it?
 A **600**.
 P 600
@@ -72,11 +72,11 @@ X 10 000 is the number of pixels.
 T c 30 000
 T i 10 000
 
-8 c misc
+8 f misc
 Q In a greyscale image, what do the values 0 and 255 stand for?
 A 0 is **black**, and 255 is **white**.
 P seq: 0 & black & 255 & white / seq: black & white / seq: 255 & white & 0 & black / seq: darkest & brightest / seq: dark & light
-W seq: 0 & white & 255 & black / seq: white & black
+W seq: 0 & white & 255 & black / seq: white & black ; seq: 0 & white & 255 & black ; seq: 255 & black & 0 & white
 E The values between them are shades of grey.
 X A larger number is brighter, and not darker.
 T c 0 is black and 255 is white
@@ -138,7 +138,7 @@ X The position matters, and not the size of the number.
 T c [0, 0, 1, 0]
 T i [1, 1, 0, 1]
 
-14 c calc
+14 f calc
 Q A feature has 8 possible countries. How many columns does one hot encoding give it?
 A **8**.
 P 8 / eight
@@ -180,7 +180,7 @@ X Leaving out the 3 would describe greyscale images.
 T c (16, 64, 64, 3)
 T i (64, 64, 3, 16)
 
-18 c calc
+18 f calc
 Q What is the dot product of `[1, 4, 2]` and `[3, 0, 5]`?
 A **13**.
 P 13

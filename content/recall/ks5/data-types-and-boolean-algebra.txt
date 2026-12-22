@@ -41,7 +41,7 @@ T c 11111010
 T i 11111001
 T i 10000110
 
-5 c misc
+5 f misc
 Q What is the largest positive number in 8 bit two's complement?
 A **127**.
 P all: 127
@@ -138,7 +138,7 @@ T c minus 3
 T i 3
 T i -0.75
 
-14 c misc
+14 f misc
 Q A normalised mantissa begins 10. Is the number positive or negative?
 A **Negative**.
 P negative
@@ -211,7 +211,7 @@ T c it is faster
 T c the accuracy is the same everywhere
 T i it has a larger range
 
-21 c explain
+21 s explain
 Q Why can floating point not store 0.1 exactly?
 A 0.1 is a **recurring** fraction in binary, just as one third is in denary.
 P recurring / repeating / repeats / infinite / never ends / goes on forever / powers of two / powers of 2 / cannot be made / can't be made / cannot be written / can't be written / cannot be represented / can't be represented / one third / a third / rounded / rounding
@@ -221,7 +221,7 @@ T c it is a recurring fraction in binary
 T c it cannot be made from powers of two
 T i it is too small
 
-22 c explain
+22 s explain
 Q Why do financial systems often store money as a whole number of pence?
 A To avoid floating point **rounding errors**, since values like 0.1 cannot be stored exactly.
 P rounding / rounded / errors / error / inaccurate / inaccuracy / not exact / approximate / approximation / exactly / precise / precision
@@ -281,7 +281,7 @@ X XOR is not OR.
 T c 01001001
 T i 11111111
 
-28 c explain
+28 s explain
 Q Why does XOR make a simple reversible cipher?
 A XORing with the **same key again** gives back the **original**: `(x XOR k) XOR k = x`.
 P same key / again / twice / original / undo / undoes / restores / gives back / get back / gets back
@@ -334,7 +334,7 @@ T c 7 bits for 128 characters
 T p 7 bits
 T i 8 bits for 256 characters
 
-33 c def
+33 f def
 Q What does Unicode give each character?
 A A **code point**: a unique number.
 P code point / codepoint / unique number / unique code / number / code
@@ -344,7 +344,7 @@ T c a code point
 T c a unique number
 T i 7 bits
 
-34 c misc
+34 f misc
 Q How many bytes does `UTF-8` use for an ASCII character?
 A **One**.
 P all: 1 / one / single
@@ -443,7 +443,7 @@ T c C
 T i C + D
 T i C.D
 
-44 c misc
+44 f misc
 Q Which Boolean law gives `A + A.B = A`?
 A **Absorption**.
 P absorption / absorb / absorbs
@@ -463,7 +463,7 @@ X The identity law leaves A unchanged.
 T c null
 T i identity
 
-46 c misc
+46 f misc
 Q Which Boolean law gives `A + A = A`?
 A **Idempotent**.
 P idempotent / idempotence
@@ -538,7 +538,7 @@ T c less heat and a shorter propagation delay
 T p cheaper
 T i a bigger truth table
 
-53 c def
+53 f def
 Q What is propagation delay?
 A The **time** a signal takes to **pass through** a circuit's gates.
 P time / how long / pass through / passes through / travel / travels / through the gates / through each gate

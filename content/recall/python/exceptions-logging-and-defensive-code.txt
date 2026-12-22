@@ -1,6 +1,6 @@
 @ The try statement
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 try:
@@ -20,7 +20,7 @@ X `else` is not a second kind of `except`.
 T c BC
 T i AC
 
-2 c output
+2 f output
 Q What does this program display?
 ```python
 try:
@@ -108,7 +108,7 @@ T i it clears the error
 
 @ Custom exceptions
 
-8 c scen
+8 f scen
 Q Write the first line of a class for your own exception, called `OutOfStock`.
 A `class OutOfStock(Exception):`
 P outofstock(exception) / seq: class & exception / seq: outofstock & exception
@@ -192,7 +192,7 @@ X `assert` is for things that can be false only if the programmer made a mistake
 T c if and raise, because assertions can be turned off
 T i use assert
 
-15 c output
+15 f output
 Q What does this program display?
 ```python
 def share(total, people):
@@ -246,7 +246,7 @@ T i later
 
 @ Logging
 
-19 c misc
+19 f misc
 Q Put these logging levels in order, starting with the least serious: ERROR, DEBUG, WARNING, INFO.
 A **DEBUG, INFO, WARNING, ERROR**.
 P seq: debug & info & warning & error
@@ -256,7 +256,7 @@ X INFO is more serious than DEBUG.
 T c DEBUG, INFO, WARNING, ERROR
 T i INFO, DEBUG, WARNING, ERROR
 
-20 c output
+20 f output
 Q What does this program display?
 ```python
 import logging, sys
@@ -315,7 +315,7 @@ X Line 30 only called the function that failed.
 T c KeyError on line 12
 T i ValueError on line 30
 
-24 c misc
+24 f misc
 Q A user reports a bug. What is the first thing to do before you change any code?
 A **Reproduce it**: make it happen yourself.
 P reproduce / repeat / recreate / re-create / make it happen / see it happen / see it fail / get it to happen / get the same / same error / replicate / copy what they did / follow the same steps

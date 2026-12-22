@@ -10,7 +10,7 @@ T c application, transport, network, link
 T c application, transport, internet, data link
 T i link, network, transport, application
 
-2 c misc
+2 f misc
 Q Which TCP/IP layer splits data into segments and adds port numbers?
 A The **transport** layer.
 P transport
@@ -58,7 +58,7 @@ T c FTP and DNS
 T p HTTP
 T i TCP and UDP
 
-6 c misc
+6 f misc
 Q Which two protocols work at the transport layer?
 A **TCP** and **UDP**.
 P all: tcp / transmission control & udp / user datagram
@@ -67,7 +67,7 @@ X HTTP and FTP are application layer protocols.
 T c TCP and UDP
 T i HTTP and FTP
 
-7 c misc
+7 f misc
 Q As data passes down the stack at the sender, what does each layer add?
 A A **header**.
 P header / headers
@@ -113,7 +113,7 @@ T c TCP guarantees delivery and order, while UDP is faster with no guarantee
 T p TCP is reliable
 T i UDP is reliable and TCP is faster
 
-11 c scen
+11 s scen
 Q An online game sends player positions many times a second. Should it use TCP or UDP?
 A **UDP**: a **late packet is worse than a missing one**, and UDP is faster.
 P udp
@@ -136,7 +136,7 @@ T i UDP
 
 @ Packet and circuit switching
 
-13 c def
+13 f def
 Q How does packet switching send data?
 A Data is split into **packets**, **routed independently**, and **reassembled** at the destination.
 P all: packets / split / divided / broken & independently / separately / different routes / own route / any route / reassembled / reordered / put back together
@@ -146,7 +146,7 @@ T c split into packets that are routed independently and reassembled
 T c broken up and sent by different routes
 T i a dedicated path is set up for the whole call
 
-14 c def
+14 f def
 Q How does circuit switching send data?
 A A **dedicated path** is set up for the **whole communication**.
 P dedicated / reserved / fixed path / same path / single path / one path / set up a path / established path / whole communication / whole call / for the duration
@@ -220,7 +220,7 @@ T i the network layer
 
 @ DNS and network security
 
-21 c misc
+21 f misc
 Q What does DNS do?
 A It **resolves domain names** into **IP addresses**.
 P all: domain / name / names / url / web address / website address & ip / ip address / ip addresses / numeric address / numerical address
@@ -437,7 +437,7 @@ T c a vote for the page
 T c an endorsement
 T i a penalty
 
-41 c misc
+41 f misc
 Q What is the typical value of the PageRank damping factor?
 A **0.85**.
 P all: 0.85 / 85%
@@ -447,7 +447,7 @@ X 0.15 is one minus the damping factor.
 T c 0.85
 T i 0.15
 
-42 c explain
+42 s explain
 Q A page links to a thousand others. Why does each receive little rank from it?
 A A page's votes are **divided** among all the pages it links to.
 P divided / divide / split / shared / spread / share
@@ -467,7 +467,7 @@ T c a user eventually stops following links
 T c the chance someone gives up clicking
 T i the speed of the network
 
-44 c explain
+44 s explain
 Q How is PageRank calculated?
 A **Iteratively**: every page starts with an **equal rank**, and the formula is applied **repeatedly until the values converge**.
 P iterative / iteratively / repeatedly / repeated / repeat / iterations / over and over / converge / converges / settle / stop changing

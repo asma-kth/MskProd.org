@@ -41,7 +41,7 @@ T c 5
 T c -1
 T i 6
 
-5 c scen
+5 s scen
 Q Which error does this program cause?
 ```python
 word = "cat"
@@ -105,7 +105,7 @@ X It does not give the first two characters.
 T c ace
 T i ab
 
-11 c explain
+11 s explain
 Q Why can `word[-1]` be better than `word[len(word) - 1]`?
 A It is **shorter** and gives the **last character** whatever the length.
 P shorter / simpler / easier / clearer / any length / whatever the length / don't need the length / do not need the length / doesn't need the length / no need to know / don't have to know / less code / quicker to write / less to type / easier to read
@@ -128,7 +128,7 @@ T c HELLO
 T c capital letters
 T i lower case
 
-13 c output
+13 s output
 Q Why does this program still display ann in small letters?
 ```python
 name = "ann"
@@ -215,7 +215,7 @@ X Neither changes the original value.
 T c split turns a string into a list and join turns a list into a string
 T i join turns a string into a list and split turns a list into a string
 
-21 c scen
+21 s scen
 Q A user may type Yes, YES or yes. Write a condition that accepts all three.
 A `reply.lower() == "yes"`
 P lower / upper / casefold / capitalize / title / in ["yes" / all: yes & or
@@ -251,7 +251,7 @@ X Without the `f`, the braces would be displayed.
 T c Sam is 12
 T i name is age
 
-24 c output
+24 s output
 Q What does this program display?
 ```python
 price = 4.5
@@ -279,7 +279,7 @@ X It does not display the word.
 T c True
 T i False
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write a program that asks for a full name such as `ada lovelace` and displays the initials in capitals: AL.
 A For example:
 ```python

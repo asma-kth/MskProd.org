@@ -45,7 +45,7 @@ T c 24
 T i 10
 T i 4
 
-5 c trace
+5 s trace
 Q What does `count(8)` return?
 ```pseudo
 function count(n)
@@ -195,7 +195,7 @@ T c the memory address
 T c a pointer to the original
 T i a copy of the data
 
-17 c output
+17 s output
 Q What does this program output?
 ```pseudo
 procedure addOne(x:byVal)
@@ -214,7 +214,7 @@ X It would be 6 only if `x` were passed `byRef`.
 T c 5
 T i 6
 
-18 c output
+18 s output
 Q What does this program output?
 ```pseudo
 procedure addOne(x:byRef)
@@ -319,7 +319,7 @@ X It does not fix the fault for you.
 T c it pauses the program at a chosen line
 T i it fixes the error
 
-27 c def
+27 f def
 Q What does stepping let a programmer do?
 A Run the program **one line at a time**.
 P one line at a time / line by line / one line / each line / single line / one instruction at a time / one statement at a time / one at a time
@@ -329,7 +329,7 @@ T c run the code line by line
 T c run one line at a time
 T i skip to the end of the program
 
-28 c def
+28 f def
 Q What does a variable watch show?
 A The **value** of a variable as the program runs.
 P value / values / contents / what is stored / what it holds

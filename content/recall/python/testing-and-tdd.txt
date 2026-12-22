@@ -1,6 +1,6 @@
 @ Levels of testing
 
-1 c misc
+1 f misc
 Q Put these in the order in which they are normally done: system, unit, acceptance, integration.
 A **Unit**, **integration**, **system**, **acceptance**.
 P seq: unit & integration & system & acceptance
@@ -20,7 +20,7 @@ X System testing checks the whole program against its requirements.
 T c integration testing
 T i unit testing
 
-3 c scen
+3 f scen
 Q 200 volunteers use an app at home for a month before it goes on sale. Which kind of testing is this?
 A **Beta** testing.
 P beta
@@ -40,7 +40,7 @@ X It is not beta testing, because no outside users are involved.
 T c alpha testing
 T i beta testing
 
-5 c compare
+5 f compare
 Q Which kind of tester chooses test data by reading the code: black box or white box?
 A **White box**.
 P white / white box / glass box
@@ -82,7 +82,7 @@ T i it cannot have a fault
 
 @ Unit tests in Python
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 import unittest
@@ -105,7 +105,7 @@ X One lucky test does not prove that the function works.
 T c 2 1
 T i 2 0
 
-10 c misc
+10 f misc
 Q How must the name of a method begin for `unittest` to run it as a test?
 A With `test`.
 P test
@@ -115,7 +115,7 @@ X The class name does not decide it.
 T c test
 T i check
 
-11 c scen
+11 f scen
 Q `average([])` should raise a `ValueError`. Which assertion checks this?
 A `assertRaises`
 P assertraises / assert raises / raises
@@ -280,7 +280,7 @@ X `/` gives a real number, so the first answer is not 4.
 T c 4.5 -1
 T i 4 -1
 
-24 c misc
+24 f misc
 Q Who decides whether the finished system passes acceptance testing?
 A The **customer**.
 P customer / client / customers / clients / person who ordered / people who ordered / buyer / who asked for it

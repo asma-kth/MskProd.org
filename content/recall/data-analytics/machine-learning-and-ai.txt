@@ -20,7 +20,7 @@ X It does not mean a machine that teaches people.
 T c it learns from data instead of being given rules
 T i it is written in a faster language
 
-3 c def
+3 f def
 Q What makes a neural network "deep"?
 A It has **many layers**.
 P layers / layer
@@ -64,7 +64,7 @@ T c labels
 T c the correct answers
 T i no labels
 
-7 c def
+7 f def
 Q What does unsupervised learning look for?
 A **Structure** in unlabelled data, such as **groups** or **oddities**.
 P structure / groups / group / clusters / cluster / clustering / patterns / anomalies / anomaly / oddities / unusual / similar
@@ -74,7 +74,7 @@ X It is not learning without a computer.
 T c groups in the data
 T i the correct labels
 
-8 c def
+8 f def
 Q What guides a reinforcement learning system?
 A **Rewards** and penalties for its **actions**.
 P reward / rewards / rewarded / penalty / penalties / punished / trial and error / feedback / points
@@ -116,7 +116,7 @@ T i clustering
 
 @ The vocabulary of a model
 
-12 c def
+12 f def
 Q In a model, what is a feature?
 A An **input** variable that the model uses.
 P input / inputs / variable / variables / column / attribute / characteristic

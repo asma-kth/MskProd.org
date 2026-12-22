@@ -16,7 +16,7 @@ X 1000 bytes is a kilobyte, which Edexcel does not use.
 T c 1024
 T i 1000
 
-8 c term
+8 f term
 Q Which unit is 1024 GiB?
 A A **tebibyte** (TiB).
 P tib / tebibyte / tebibytes
@@ -27,7 +27,7 @@ T c a tebibyte
 T c TiB
 T i a mebibyte
 
-9 c misc
+9 f misc
 Q Put these units in order from smallest to largest: GiB, KiB, TiB, MiB.
 A **KiB**, **MiB**, **GiB**, **TiB**.
 P seq: kib / kibibyte & mib / mebibyte & gib / gibibyte & tib / tebibyte
@@ -36,7 +36,7 @@ X GiB is not the largest: a TiB is 1024 GiB.
 T c KiB, MiB, GiB, TiB
 T i TiB, GiB, MiB, KiB
 
-10 c calc
+10 f calc
 Q A file is 3 MiB. How many KiB is that?
 A **3072** KiB: 3 times 1024.
 P 3072 / 3,072
@@ -45,7 +45,7 @@ X 3000 comes from multiplying by 1000.
 T c 3072
 T i 3000
 
-11 c calc
+11 f calc
 Q Convert 5120 bytes into KiB.
 A **5** KiB: 5120 divided by 1024.
 P 5 / five
@@ -54,7 +54,7 @@ X 5.12 comes from dividing by 1000.
 T c 5
 T i 5.12
 
-12 c calc
+12 s calc
 Q Convert 16384 bits into KiB.
 A **2** KiB: 16384 bits is 2048 bytes, and 2048 divided by 1024 is 2.
 P 2
@@ -63,7 +63,7 @@ X 16 comes from forgetting to divide by 8.
 T c 2
 T i 16
 
-13 c explain
+13 s explain
 Q Why is a kibibyte 1024 bytes rather than 1000?
 A Memory is addressed in **binary**, and 1024 is **2 to the power 10**, the nearest **power of two** to 1000.
 P binary / power of two / power of 2 / powers of two / powers of 2 / 2 to the power 10 / 2 to the power of 10 / 2 ^ 10 / 2 ** 10
@@ -75,7 +75,7 @@ T i someone rounded 1000 wrongly
 
 @ Primary and secondary storage
 
-14 c explain
+14 s explain
 Q What does it mean that RAM is volatile?
 A It **loses its contents** when the **power is removed**.
 P loses its contents / loses contents / contents are lost / loses data / loses its data / loses everything / data is lost / everything is lost / lost when / wiped / erased / cleared / disappears / forgets
@@ -96,7 +96,7 @@ T i it keeps its data when switched off
 
 @ Choosing storage
 
-29 c misc
+29 f misc
 Q Name the four things to ask about when choosing secondary storage.
 A **Capacity**, **access speed**, whether it will be **carried around**, and the **budget**.
 P all: capacity / how much & speed / fast / access & carried / carry / portable / portability / moved / travel & budget / cost / price / money / afford
@@ -106,7 +106,7 @@ T c capacity, speed, portability and budget
 T c how much it holds, how fast it is, whether it is carried around and the cost
 T i colour and brand
 
-30 c scen need=2
+30 s scen need=2
 Q A company archives ten years of CCTV recordings. Which type of secondary storage suits it, and why?
 A **Magnetic** storage, because it has the **lowest cost per terabyte** at large capacities.
 P magnetic / hdd / hard disk / hard disc / hard drive / hard drives
@@ -127,7 +127,7 @@ T p magnetic hard drives
 + 41-42 = ks4/computer-science/compression#11-12
 + 43 = ks4/computer-science/compression#15
 
-44 c bin
+44 f bin
 Q Encode `W W W B B B B W` using run length encoding.
 A **3W 4B 1W**.
 P seq: 3 w / w 3 / w3 / 3 white & 4 b / b 4 / b4 / 4 black & 1 w / w 1 / w1 / 1 white
@@ -137,7 +137,7 @@ T c 3W 4B 1W
 T c W3 B4 W1
 T i 4W 4B
 
-45 c explain
+45 s explain
 Q Which sounds does MP3 compression remove?
 A **Frequencies** most people **cannot hear**, and quiet sounds **masked** by louder ones.
 P cannot hear / can't hear / unable to hear / inaudible / not heard / can't be heard / cannot be heard / masked / masking / hidden / drowned out / covered up / frequencies / quiet sounds / quieter
@@ -161,7 +161,7 @@ T i nothing at all
 + 48-49 = ks4/computer-science/compression#19-20
 + 50-52 = ks4/computer-science/compression#24-26
 
-53 c explain
+53 s explain
 Q Why is "lossless" alone only half the answer for compressing a spreadsheet?
 A The choice must be **justified from the file type**: losing **any value** would make the **figures wrong**.
 P justify / justified / justification / reason / file type / figures wrong / figures would be wrong / values wrong / any value / every value / every figure / corrupt / corrupted / incorrect / inaccurate

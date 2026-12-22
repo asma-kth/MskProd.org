@@ -10,7 +10,7 @@ T c how many steps it takes to solve a problem
 T c how much time it uses
 T i whether it gives the right answer
 
-2 c term
+2 f term
 Q What is counted to compare the efficiency of two searching algorithms?
 A The number of **comparisons** each one makes.
 P comparison / comparisons / compare / compares / steps / checks
@@ -20,10 +20,10 @@ T c the number of comparisons
 T c how many checks it makes
 T i the number of lines of code
 
-3 c explain
+3 s explain
 Q Changing from linear search to binary search makes a program faster on the same computer. Why is no faster hardware needed?
 A The algorithm does **less work**: it makes **fewer comparisons**, rather than doing the same work faster.
-P less work / fewer steps / less steps / fewer comparisons / less comparisons / fewer operations / does less / less to do / fewer checks
+P less work / fewer steps / less steps / fewer comparisons / less comparisons / fewer operations / does less / less to do / fewer checks ; less comparing / not as many / halves / half the list / half of the list / doesn't check every / does not check every / checks fewer / checks less / less instructions / fewer instructions / more efficient
 E This is the sentence to write when asked why the choice of algorithm matters.
 X A more efficient algorithm does not need a faster processor.
 T c because it does less work
@@ -33,14 +33,14 @@ T i because the processor speeds up
 4 c explain
 Q How can you compare the efficiency of two searching algorithms without any maths?
 A **Count the comparisons** each one makes on the **same data**, in the **worst case**.
-P count / counting / comparisons / comparison / steps / worst case / same data
+P count / counting / comparisons / comparison / steps / worst case / same data ; how many times / how many checks / number of checks / number of times / how long each / same list / same computer / run them both / time them
 E The one making fewer comparisons as the list grows is more efficient.
 X Timing them once on a tiny list tells you very little.
 T c count the comparisons each makes in the worst case
 T c count the steps on the same data
 T i see which program is shorter
 
-5 c explain
+5 s explain
 Q On a list of 10 items, why does the choice of search algorithm hardly matter?
 A The list is so **small** that both finish almost **instantly**: the difference only grows with the size of the data.
 P small / short / few items / not many / tiny / little data / instant / instantly / both fast / quick anyway / hardly any / bigger lists / large lists / grows
@@ -54,7 +54,7 @@ T i because both use the same algorithm
 
 + 6-7 = ks4/computer-science/searching-and-sorting#1-2
 
-8 c explain
+8 f explain
 Q What is the best case for a linear search?
 A The target is the **first** item in the list.
 P first / start / beginning / front / 1st
@@ -74,7 +74,7 @@ T c the item is last or not in the list
 T c it isn't there at all
 T i the item is first
 
-10 c misc
+10 f misc
 Q In the worst case, how many of the items does a linear search compare with the target?
 A **Every item**: a list of n items needs n comparisons.
 P every item / all of them / all items / all the items / each item / every one / whole list / entire list / n
@@ -84,7 +84,7 @@ T c every item
 T c all of them, so n comparisons
 T i half of them
 
-11 c trace
+11 s trace
 Q A linear search looks for 15 in [8, 1, 9, 15, 6]. How many comparisons does it make?
 A **4**: it checks 8, 1, 9 and then finds 15.
 P 4 / four
@@ -142,7 +142,7 @@ T c 3
 T c three
 T i 6
 
-24 c trace
+24 s trace
 Q A binary search looks for 70 in [10, 20, 30, 40, 50, 60, 70]. Which items are compared, in order?
 A **40**, then **60**, then **70**.
 P seq: 40 & 60 & 70
@@ -152,7 +152,7 @@ T c 40, 60, 70
 T c 40 then 60 then 70
 T i 10, 20, 30, 40, 50, 60, 70
 
-25 c explain
+25 f explain
 Q What happens when a binary search has no items left to check?
 A The target is **not in the list**.
 P not in the list / not there / isn't in / isn't there / not found / doesn't exist / does not exist / absent / missing / not present
@@ -162,7 +162,7 @@ T c the target is not in the list
 T c it isn't there
 T i it starts again
 
-26 c calc
+26 f calc
 Q Roughly how many comparisons does a binary search need in the worst case for a million sorted items?
 A About **20**.
 P 20 / twenty
@@ -184,7 +184,7 @@ T i binary search is always better
 
 @ Choosing a search
 
-28 c misc need=2
+28 f misc need=2
 Q What two questions should you ask about a scenario when choosing between linear and binary search?
 A **Is the data sorted?** and **How big is it?**
 P sorted / sort / order / ordered

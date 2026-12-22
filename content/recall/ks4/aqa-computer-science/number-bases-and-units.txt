@@ -2,7 +2,7 @@
 
 + 1-2 = ks4/computer-science/units-of-data#1-2
 
-3 c explain
+3 s explain
 Q Why would a computer that stored ten different voltage levels be less reliable than one that uses two?
 A The levels would be **close together**, so a little **interference** could push a voltage across one of the **thresholds** and change the digit.
 P interference / noise / noisy / threshold / thresholds / misread / mistaken / confused / wrong value / wrong digit / harder to tell apart / hard to tell apart / harder to distinguish / close together / closer together / small change
@@ -44,7 +44,7 @@ T c 0 to 9 and A to F
 T c 0-9 then A-F
 T i 0 to 15
 
-7 c term
+7 f term
 Q What do the hexadecimal digits A to F stand for in denary?
 A **10 to 15**: A is 10 and F is 15.
 P all: 10 & 15 ; ten to fifteen
@@ -54,7 +54,7 @@ T c 10 to 15
 T c A is 10 and F is 15
 T i 1 to 6
 
-8 c term
+8 f term
 Q What are the place values of the three rightmost columns in hexadecimal?
 A **1, 16 and 256**.
 P all: 1 & 16 & 256
@@ -133,7 +133,7 @@ X 411 is not the answer: 11 must be written as B.
 T c 4B
 T i B4
 
-34 c explain
+34 s explain
 Q Why is it sensible to go through binary when converting between denary and hexadecimal?
 A You then only need **two conversion methods** rather than six.
 P two conversions / two conversion / two methods / two ways / only two / fewer conversions / fewer methods / less to learn / fewer to learn / fewer to remember / less to remember / one method
@@ -147,10 +147,10 @@ T i binary is faster
 
 + 35-38 = ks4/computer-science/binary-and-hexadecimal#20-23
 
-39 c explain
+39 s explain
 Q Why is one byte always exactly two hexadecimal digits?
 A One hex digit stands for **four bits**, and a byte is eight bits.
-P four bits / 4 bits / nibble / nibbles / half a byte / 2 to the power 4 / 2 to the power of 4
+P four bits / 4 bits / nibble / nibbles / half a byte / 2 to the power 4 / 2 to the power of 4 ; 2 nibbles / two nibbles / 8 bits / eight bits / split into two / splits into two / half of a byte
 E Sixteen is two to the power of four.
 X It is not because hexadecimal is shorter in general: the four bit fit is exact.
 T c each hex digit is four bits and a byte is eight bits
@@ -171,7 +171,7 @@ T c 4 bits
 T c half a byte
 T i 8 bits
 
-42 c calc
+42 s calc
 Q How many nibbles are in a byte?
 A **2**: a byte is 8 bits and a nibble is 4 bits.
 P 2
@@ -204,7 +204,7 @@ T c work out the bits, divide by 8, then divide by 1000 for each unit
 T c bits, then divide by 8, then by 1000
 T i divide by 1024 then by 8
 
-49 c calc
+49 s calc
 Q A file is 3,200,000 bytes. What is its size in megabytes, using AQA's convention?
 A 3,200,000 ÷ 1000 ÷ 1000 = **3.2 MB**.
 P 3.2
@@ -214,7 +214,7 @@ T c 3.2
 T c 3.2 MB
 T i 3200
 
-50 c calc
+50 s calc
 Q Convert 2 gigabytes into megabytes, using AQA's convention.
 A 2 × 1000 = **2000 MB**.
 P 2000

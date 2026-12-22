@@ -48,11 +48,11 @@ X 8 is the number of vertices.
 T c 12
 T i 8
 
-6 c explain need=2
+6 s explain need=2
 Q What is the trade off with polygon count?
 A More polygons give more **detail**, but need more **processing power** and **memory**.
 P detail / detailed / smoother / smooth / realistic / quality
-P processing / processing power / memory / slower / slow / performance / lag / computer power
+P processing / processing power / memory / slower / slow / performance / lag / computer power ; longer to render / takes longer / longer to load / render time / rendering time / more power / bigger file / file size / harder for the computer / graphics card / gpu
 E This is the central trade off in 3D work.
 X More polygons are not free.
 T c more detail, but more processing power and memory
@@ -70,10 +70,10 @@ T c 16.7
 T c about 17
 T i 60
 
-8 c explain
+8 s explain
 Q Why can a film afford millions of polygons per character?
 A Each frame is **rendered once**, in **advance**, over hours.
-P rendered once / once / in advance / ahead / beforehand / hours / not live / not in real time / pre rendered / prerendered
+P rendered once / once / in advance / ahead / beforehand / hours / not live / not in real time / pre rendered / prerendered ; before it is shown / before you watch / before anyone / rendered before / already rendered / already made / as long as it needs / long time / one time / only once / days
 E A game must draw each frame while the player plays.
 X Film studios do not have magic computers: they have time.
 T c each frame is rendered once in advance, over hours
@@ -90,7 +90,7 @@ T c a cube
 T c a sphere
 T i a dragon
 
-10 c term
+10 f term
 Q Which modelling technique pulls a face outwards to create new geometry?
 A **Extrude**.
 P extrude / extrusion / extruding
@@ -100,7 +100,7 @@ X Subdivide splits faces instead.
 T c extrude
 T i subdivide
 
-11 c term
+11 f term
 Q Which technique splits faces into smaller ones to add detail?
 A **Subdivide**.
 P subdivide / subdivision / subdividing
@@ -143,7 +143,7 @@ T i deleted
 
 @ Materials, lighting and cameras
 
-15 c def
+15 f def
 Q What does a material describe in 3D?
 A How a surface **behaves with light**: its **colour**, how **shiny** or **rough** it is.
 P light / colour / color / shiny / shininess / rough / roughness / transparent / metallic / how it looks
@@ -153,7 +153,7 @@ T c how the surface behaves with light, like colour and shininess
 T c how shiny or rough it is
 T i the shape
 
-16 c explain
+16 s explain
 Q Why is a brick wall often one flat face with a brick texture?
 A It adds detail **without adding geometry**, which is far **cheaper** than modelling every brick.
 P cheaper / cheap / less geometry / fewer polygons / less processing / faster / quicker / no extra geometry / without adding / saves / efficient / less memory
@@ -163,7 +163,7 @@ T c it adds detail without adding geometry
 T c it needs fewer polygons
 T i bricks cannot be modelled
 
-17 c term
+17 f term
 Q Which light radiates in all directions from one spot, like a bulb?
 A A **point light**.
 P point
@@ -173,7 +173,7 @@ X A spot light is a cone.
 T c a point light
 T i a spot light
 
-18 c term
+18 f term
 Q Which light gives parallel rays, as if from very far away?
 A A **sun** or **directional** light.
 P sun / directional
@@ -184,7 +184,7 @@ T c a directional light
 T c sun
 T i a point light
 
-19 c term
+19 f term
 Q Which light makes a cone, like a stage light?
 A A **spot light**.
 P spot / spotlight
@@ -205,10 +205,10 @@ X A spot light is a type of light, not one of the three roles.
 T c key, fill and back
 T p key and fill
 
-21 c explain
+21 s explain
 Q What does the fill light do in three point lighting?
 A It **lifts the shadows** on the other side.
-P shadows / shadow / softer / soften / lift / lifts / other side
+P shadows / shadow / softer / soften / lift / lifts / other side ; less dark / dark side / dark areas / darkness / opposite side / less harsh / brightens / reduces the contrast / fills in
 E It is softer than the key light.
 X It does not separate the subject from the background: the back light does.
 T c it lifts the shadows on the other side
@@ -228,7 +228,7 @@ T i it looks small
 
 @ Animation and rendering
 
-23 c def
+23 f def
 Q What is interpolation, or tweening?
 A The software **calculating the frames between** keyframes.
 P frames between / in between / between keyframes / between the keyframes / calculates / generates / works out / automatically
@@ -247,7 +247,7 @@ X It is not 48: the two keyframes are set by the animator.
 T c 46
 T i 48
 
-25 c def
+25 f def
 Q What is anticipation in animation?
 A A small movement in the **opposite direction** before the main action.
 P opposite direction / opposite way / backwards / before the main / before the action / wind up / small movement / prepares / preparation / crouch / crouching / crouches / before a jump / before jumping / before moving / before it moves
@@ -257,7 +257,7 @@ T c a small movement the opposite way before the main action
 T c crouching before a jump
 T i moving after stopping
 
-26 c def
+26 f def
 Q What is follow through in animation?
 A Parts **keep moving** after the main body stops.
 P keep moving / keeps moving / carry on / carries on / continue / continues / after the main / after it stops / after stopping
@@ -267,7 +267,7 @@ T c parts keep moving after the main body stops
 T c the hair carries on moving
 T i a movement before the action
 
-27 c explain
+27 s explain
 Q Why do studios use render farms?
 A One frame can take **hours** to render, so **hundreds of computers** share the work.
 P hours / long time / slow / demanding / share / shared / split / many computers / hundreds of computers / faster / speed up / at the same time / in parallel
@@ -286,10 +286,10 @@ X 34 adds instead of multiplying.
 T c 240
 T i 34
 
-29 c explain
+29 s explain
 Q Why do games and films look different?
 A **Time**: a game must render every frame in a **fraction of a second**, while a film can take hours per frame.
-P time / fraction of a second / real time / milliseconds / live / every frame / quickly / fast
+P time / fraction of a second / real time / milliseconds / live / every frame / quickly / fast ; 60 times a second / per second / instantly / as you play / while you play / straight away / beforehand / in advance / hours / render time / pre rendered
 E The constraint is time, not talent.
 X Game artists are not less skilled.
 T c games must render each frame in a fraction of a second

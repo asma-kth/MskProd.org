@@ -24,7 +24,7 @@ X 14 is the value.
 T c "Ann"
 T i 14
 
-3 c output
+3 s output
 Q What does this program display?
 ```python
 stock = {"pen": 3}
@@ -40,7 +40,7 @@ X There are not two entries for pen.
 T c {'pen': 4, 'ruler': 5}
 T i {'pen': 3, 'ruler': 5}
 
-4 c scen
+4 s scen
 Q Which error does this program cause?
 ```python
 stock = {"pen": 3}
@@ -78,7 +78,7 @@ X A list can hold the same data, less clearly.
 T c you look values up by name
 T i it takes less space
 
-7 c output
+7 s output
 Q What does this program display?
 ```python
 marks = {"Ann": 7, "Bo": 9}
@@ -123,7 +123,7 @@ X A list would have 6 items.
 T c 3
 T i 6
 
-10 c scen
+10 s scen
 Q Which error does this program cause?
 ```python
 point = (3, 7)
@@ -182,7 +182,7 @@ X `strip` does not split the line into parts.
 T c to remove the newline
 T i to split it into words
 
-15 c misc
+15 f misc
 Q A line of a file is `"Ann,92"`. Which method separates the name from the mark?
 A `split(",")`
 P split
@@ -192,7 +192,7 @@ X `strip` only removes characters from the ends.
 T c split(",")
 T i strip()
 
-16 c misc
+16 f misc
 Q What does CSV stand for?
 A **Comma separated values**.
 P comma separated values / comma separated value
@@ -231,7 +231,7 @@ X Good is never reached.
 T c Not a number
 T i Good
 
-19 c output
+19 s output
 Q What does this program display?
 ```python
 try:
@@ -289,7 +289,7 @@ X The text is the right type for `int`, but the wrong value.
 T c except ValueError:
 T i except TypeError:
 
-24 c def
+24 f def
 Q What makes a program robust?
 A It **does not crash** when something **unexpected** happens.
 P not crash / doesn't crash / does not crash / won't crash / never crashes / keeps running / unexpected / handles errors / handle errors / deals with errors / deal with errors / bad input / wrong input / invalid input / copes / cope
@@ -309,7 +309,7 @@ X One `try` on its own asks only once.
 T c put it in a while loop
 T i use an if
 
-26 c exam self exam=4
+26 s exam self exam=4
 Q Write code that adds a name and a score to the end of `scores.txt`, one record on each line, without losing what is already there.
 A For example:
 ```python

@@ -23,7 +23,7 @@ T c exclusive OR
 T c exclusive
 T i extra OR
 
-13 c explain
+13 s explain
 Q In which row of a two input truth table do OR and XOR give different outputs?
 A The row where **both inputs are 1**: OR gives 1, XOR gives 0.
 P both 1 / both are 1 / both inputs are 1 / 1 and 1 / both true / bottom / last row / both on / both inputs 1
@@ -35,7 +35,7 @@ T i when both inputs are 0
 
 + 14-16 = ks4/computer-science/boolean-logic#11-13
 
-17 c output
+17 f output
 Q What is `1 XOR 0`?
 A **1**: the inputs are different.
 P all: 1 ; all: true ; all: one ; 1 xor 0 = 1 / 1 xor 0 is 1 / 1 xor 0 gives 1 / 1 xor 0 equals 1
@@ -86,7 +86,7 @@ T i 6
 
 + 25 = ks4/computer-science/boolean-logic#18
 
-26 c misc
+26 f misc
 Q In a three input truth table, how should the right hand input column be filled?
 A It **alternates**: 0, 1, 0, 1 and so on.
 P alternate / alternating / alternates / 0 1 0 1 / every other / every row / changes each row / swaps each row
@@ -99,10 +99,10 @@ T i all 0s then all 1s
 
 + 27 = ks4/computer-science/boolean-logic#19
 
-28 c explain
+28 s explain
 Q Why fill each column of a truth table completely before starting the next?
 A You apply **one rule at a time**, so it is much **harder to make a mistake**.
-P one rule / one gate / one at a time / fewer mistakes / less likely / mistakes / errors / harder to get wrong / accurate / concentrate
+P one rule / one gate / one at a time / fewer mistakes / less likely / mistakes / errors / harder to get wrong / accurate / concentrate ; don't get confused / do not get confused / avoid confusion / less confusing / less confusion / get mixed up / mix up / stay organised / easier / one operation / one operator / one thing at a time / one column at a time
 E Working across a row means holding several rules in your head at once.
 X Filling by columns is not about speed: it is about accuracy.
 T c you apply one rule at a time, so you make fewer mistakes
@@ -111,7 +111,7 @@ T i it is faster to write
 
 + 29-30 = ks4/computer-science/boolean-logic#20-21
 
-31 c output
+31 s output
 Q In the truth table for `Q = (A AND B) OR (NOT C)`, what is Q when A, B and C are all 0?
 A **1**: A AND B is 0, NOT C is 1, and 0 OR 1 is 1.
 P 1 / true / not 0 = 1 / not 0 is 1 / not 0 gives 1 / not 0 equals 1 / not 0 makes 1 / not 0 becomes 1
@@ -123,7 +123,7 @@ T i 0
 
 @ Logic circuits
 
-32 c def
+32 f def
 Q What is a logic circuit?
 A Two or more gates **joined together**, with the **output of one feeding the input** of another.
 P joined / connected / combined / linked / output of one / feeds / feeding / two or more gates / several gates / more than one gate / gates together
@@ -133,7 +133,7 @@ T c two or more gates joined so one's output feeds another
 T c several gates connected together
 T i a single gate
 
-33 c def
+33 f def
 Q What is a Boolean expression?
 A A **written form** of a logic circuit, using NOT, AND, OR and XOR with brackets.
 P written / writing / words / equation / formula / describes a circuit / represents a circuit / form of a circuit / statement
@@ -145,17 +145,17 @@ T i a truth table
 
 + 34-38 = ks4/computer-science/boolean-logic#22-26
 
-39 c explain
+39 s explain
 Q Why do the brackets matter in `(A AND B) OR C` and `A AND (B OR C)`?
 A They make **different circuits** with **different truth tables**.
-P different circuits / different circuit / different truth tables / different outputs / different results / different answers / change the answer / changes the answer / which gate first / order
+P different circuits / different circuit / different truth tables / different outputs / different results / different answers / change the answer / changes the answer / which gate first / order ; done first / comes first / worked out first / different result / different output / different answer / different meaning / change the meaning / changes the meaning / change the result / changes the result / change the output / changes the output / not the same / aren't the same
 E With A = 0, B = 1 and C = 1, the first gives 1 and the second gives 0.
 X Brackets are part of the answer, not decoration.
 T c they make different circuits with different truth tables
 T c the brackets change which gate comes first
 T i brackets are just decoration
 
-40 c output
+40 s output
 Q For `(NOT A) OR B`, what is the output when A and B are both 0?
 A **1**: NOT A is 1, and 1 OR 0 is 1.
 P 1 / true / not 0 = 1 / not 0 is 1 / not 0 gives 1 / not 0 equals 1 / not 0 makes 1 / not 0 becomes 1
@@ -165,7 +165,7 @@ T c 1
 T c true
 T i 0
 
-41 c term
+41 f term
 Q Two circuits give the same output for every combination of inputs. What are they called?
 A **Equivalent** circuits.
 P equivalent / equivalence / equal

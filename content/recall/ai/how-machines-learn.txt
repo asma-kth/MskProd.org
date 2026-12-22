@@ -4,13 +4,13 @@
 Q A chess program gets better with practice. In Mitchell's definition, what are its experience and its performance measure?
 A **Experience**: the **games it has played**. **Performance**: the **share of games that it wins**.
 P seq: games & win / seq: games & wins / seq: games & won / seq: playing & win / seq: playing & wins / seq: playing & won / seq: played & won / seq: played & win / seq: win & games / seq: won & games
-W the board and the pieces
+W the board and the pieces ; seq: experience & share / wins / percentage & performance & games it has played / games played / practice ; seq: performance & games it has played / games played / practice & experience & share / wins / percentage
 E It learns if its wins go up as it plays more.
 X Playing chess is the task.
 T c experience is the games it played and performance is how many it wins
 T i the board and the pieces
 
-2 c def
+2 f def
 Q What happens to a model's parameters during training?
 A They are **adjusted**, until the outputs **match the examples** well.
 P adjust / adjusted / adjusts / change / changed / changes / updated / update / updates / tuned / tweaked / altered / nudged / improved / set
@@ -20,7 +20,7 @@ X People do not type them in.
 T c they are adjusted to fit the examples
 T i they stay the same
 
-3 c scen
+3 f scen
 Q Is this training or inference: a finished model reads one new email and says "spam"?
 A **Inference**.
 P inference
@@ -40,7 +40,7 @@ X A single prediction is still far cheaper than training.
 T c because millions of people use it so it adds up
 T i training is free
 
-5 c misc
+5 f misc
 Q A model is given the size, age and location of a house. What are these three inputs called?
 A **Features**.
 P feature / features
@@ -52,7 +52,7 @@ T i labels
 
 @ Supervised learning
 
-6 c def
+6 f def
 Q What must every training example have in supervised learning, besides its input?
 A The **correct answer**: a **label**.
 P label / labels / labelled / correct answer / right answer / correct output / answer / target
@@ -82,7 +82,7 @@ X A number on the label does not make it regression.
 T c no it's classification because there are ten categories
 T i yes
 
-9 c explain
+9 f explain
 Q Why is supervised learning often expensive?
 A **People must label** every example.
 P label / labels / labelling / labelled / mark every / by hand / people have to / humans have to / someone has to / workers / experts / time consuming / takes a long time
@@ -180,7 +180,7 @@ T i exploit
 Q How is a reward different from a label?
 A A reward says **how good** the result was; a label gives the **right answer**.
 P how good / how well / good or bad / how bad / score / right answer / correct answer / not the answer / doesn't tell it the / does not tell it the / not tell it what / doesn't say what
-W they are the same / a label is a prize / a reward is money
+W they are the same / a label is a prize / a reward is money ; seq: reward & right answer / correct answer & label & how good ; seq: label & how good & reward & right answer / correct answer
 E "7 points" does not tell you what you should have done.
 X In supervised learning, the answer is supplied each time.
 T c a label gives the correct answer but a reward only says how good it was
@@ -228,7 +228,7 @@ X Purely supervised learning would have to ignore the 10 000.
 T c semi supervised learning
 T i reinforcement learning
 
-23 c output
+23 f output
 Q What does this program display?
 ```python
 data = [(1, 0), (2, 0), (3, 1), (4, 0), (5, 1), (6, 1)]
@@ -244,7 +244,7 @@ X Trying every limit and keeping the best one is a small kind of training.
 T c 5 4
 T i 6 4
 
-24 c output
+24 f output
 Q What does this program display?
 ```python
 fruit = [(150, "apple"), (120, "orange"), (175, "melon")]

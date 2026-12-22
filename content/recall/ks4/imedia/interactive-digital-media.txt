@@ -1,6 +1,6 @@
 @ Types of interactive product and their structures
 
-1 c def
+1 f def
 Q What makes a product interactive?
 A The **user's choices** change **what happens next**.
 P choices / choose / chooses / decisions / decide / input / controls / what happens next / responds / respond / reacts / react
@@ -28,7 +28,7 @@ T c a kiosk and a quiz
 T p an app
 T i a poster
 
-3 c term
+3 f term
 Q Which navigation structure shows one screen after another?
 A **Linear**.
 P linear / sequential
@@ -48,7 +48,7 @@ T c frustrating if you want to skip ahead
 T c you can't skip
 T i too many links
 
-5 c term
+5 f term
 Q Which navigation structure has a home screen, sections and sub sections?
 A **Hierarchical**.
 P hierarchical / hierarchy / tree
@@ -68,7 +68,7 @@ T c content buried too deep
 T c too many clicks to find things
 T i a fixed order
 
-7 c term
+7 f term
 Q Which structure has a centre with branches that return to it?
 A **Hub and spoke**.
 P hub / spoke / hub and spoke / star
@@ -88,7 +88,7 @@ T c the hub becomes crowded
 T c too many options on the main screen
 T i a fixed order
 
-9 c term
+9 f term
 Q Which structure links many screens many ways, like a wiki?
 A **Networked**.
 P networked / network / web / mesh
@@ -158,7 +158,7 @@ T i the navigation
 
 @ Navigation diagrams and wireframes
 
-15 c def
+15 f def
 Q In a navigation diagram, what is an orphan screen?
 A A screen that **nothing links to**, so it can **never be reached**.
 P nothing links to / no links to / no link to / not linked / unlinked / can't be reached / cannot be reached / never be reached / never reached / unreachable / can't get to / cannot get to / no way to get to / no way in
@@ -168,7 +168,7 @@ T c a screen nothing links to
 T c it can never be reached
 T i a screen with no content
 
-16 c def
+16 f def
 Q In a navigation diagram, what is a dead end?
 A A screen that **nothing links out of**, so the user is **stuck**.
 P nothing links out / no links out / no link out / no way out / no way back / no route back / stuck / trapped / can't leave / cannot leave / can't go back / cannot go back / can't get out / cannot get out / no exit
@@ -181,14 +181,14 @@ T i a screen nothing links to
 17 c explain
 Q Why keep navigation routes short?
 A More than **three or four** steps and **people give up**.
-P give up / gives up / leave / quit / frustrated / frustrating / lose interest / bored / too many steps / too many clicks
+P give up / gives up / leave / quit / frustrated / frustrating / lose interest / bored / too many steps / too many clicks ; get bored / gets bored / annoyed / annoying / get lost / gets lost / confused / confusing / quicker / quickly / find what they / easier to find / too long / takes too long / impatient / stop using / go somewhere else / close it / stop looking
 E Check the depth on the diagram.
 X Short routes are not about saving storage.
 T c people give up after three or four steps
 T c users get frustrated
 T i it saves storage
 
-18 c explain
+18 s explain
 Q Why check a navigation diagram for dead ends and orphan screens?
 A They are **obvious on a diagram** and **invisible** in a half built product.
 P obvious / easy to see / easy to spot / easy to find / invisible / hard to see / hard to spot / hidden / harder to fix / cheaper / easier to fix / fix early / fix them early
@@ -223,7 +223,7 @@ T c a form and a confirmation
 T p the home screen
 T i the logo
 
-21 c explain
+21 s explain
 Q What turns a wireframe from a picture into a specification?
 A **Annotating the interactions**: what each button does and which screen it leads to.
 P annotate / annotating / annotations / annotation / what each button does / button does / leads to / interactions / labels / notes / explain
@@ -235,7 +235,7 @@ T i colour
 
 @ Interface design and accessibility
 
-22 c term
+22 f term
 Q Which interface principle means every action produces a visible response?
 A **Feedback**.
 P feedback / confirmation / confirm
@@ -245,7 +245,7 @@ X Consistency is about elements looking the same everywhere.
 T c feedback
 T i consistency
 
-23 c term
+23 f term
 Q Which principle means things that can be tapped look tappable?
 A **Affordance**.
 P affordance / affordances / afford
@@ -255,7 +255,7 @@ X Feedback comes after the action.
 T c affordance
 T i feedback
 
-24 c term
+24 f term
 Q Which principle means the same element looks and behaves the same everywhere?
 A **Consistency**.
 P consistency / consistent
@@ -314,7 +314,7 @@ T c alt text and keyboard access
 T p captions
 T i bright colours
 
-29 c explain
+29 s explain
 Q Why must meaning not be carried by colour alone?
 A Some users **cannot tell colours apart**, such as people who are **colour blind**.
 P colour blind / color blind / colour blindness / colourblind / can't tell / cannot tell / can't see colours / cannot see colours / can't distinguish / cannot distinguish / can't see the difference / cannot see the difference / can't tell the difference / cannot tell the difference / visually impaired / visual impairment / see colour differently
@@ -337,7 +337,7 @@ T i 10 pixels
 31 c explain
 Q Why is the test plan written during planning, not after the build?
 A Tests written afterwards only test **what already works**.
-P what already works / already works / only test what works / only tests what works / biased / bias / unbiased / objective / fair
+P what already works / already works / only test what works / only tests what works / biased / bias / unbiased / objective / fair ; what you know works / know works / make it pass / makes it pass / sure to pass / fit the tests / tests to fit / miss things / miss something / forget / know what to test / what needs testing / what it should do / what it is meant to / what it is supposed to / against the requirements / cheat / only check what / think it works
 E Each test lists what is tested, the data, the expected result and the actual result.
 X It is not about saving time.
 T c otherwise you only test what already works
@@ -360,10 +360,10 @@ T i the colour
 
 @ Planning the assets and the build
 
-33 c explain
+33 s explain
 Q How should the software for an interactive product be chosen?
 A From what the **client needs** and the **device** it will run on.
-P client / client needs / brief / device / devices / runs on / run on / platform / requirements / audience
+P client / client needs / brief / device / devices / runs on / run on / platform / requirements / audience ; what it needs to do / needs to do / what the product needs / what the product has to / features it needs / where it will be used / where it will run / what it will run / purpose / skills / budget / screen / kiosk / website or app
 W favourite / most popular / looks cool
 E Say why it is the right choice.
 X Choosing your favourite is not a reason.
@@ -385,7 +385,7 @@ T c format and duration
 T p source
 T i the colour
 
-35 c explain
+35 s explain
 Q Why plan the folder structure of an interactive product?
 A So the product **still works when it is moved** to another machine.
 P moved / move / another machine / another computer / other computers / still works / works anywhere / links work / don't break / do not break / doesn't break / not break / organised / organized / find files / tidy
@@ -406,7 +406,7 @@ T c the navigation
 T c navigation first
 T i styling first
 
-37 c exam self exam=4
+37 s exam self exam=4
 Q A museum wants a touch screen kiosk for families. Recommend a navigation structure and justify it.
 A **Hub and spoke**: a home screen with clear branches that always return, so families **cannot get lost**. Keep it **shallow** so nobody gives up, with **large tap targets** and a **home button** on every screen.
 P Recommends a suitable structure, such as hub and spoke

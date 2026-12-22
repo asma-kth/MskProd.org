@@ -35,7 +35,7 @@ X The old value, 20, is replaced.
 T c 15
 T i 20
 
-4 c output
+4 s output
 Q What does this program display?
 ```python
 a = 3
@@ -51,7 +51,7 @@ X Changing a later does not change b.
 T c 3
 T i 10
 
-5 c output
+5 s output
 Q What does this program display?
 ```python
 total = 4
@@ -76,7 +76,7 @@ X `lives =- 1` would set lives to minus 1.
 T c lives -= 1
 T i lives =- 1
 
-7 c output
+7 s output
 Q What happens when this program runs?
 ```python
 print(score)
@@ -204,7 +204,7 @@ X No one does arithmetic with a postcode.
 T c string
 T i integer
 
-19 c explain
+19 s explain
 Q A bank card number has only digits. Why store it as a string?
 A You never do **arithmetic** with it, and a **leading zero** would be lost.
 P arithmetic / maths / never do maths / don't do maths / do not do maths / not do maths / no maths / never add / don't add / not add / never calculate / don't calculate / not calculate / calculate / calculations / calculation / leading zero / zero / zeros / start with 0 / starts with 0
@@ -281,7 +281,7 @@ X It does not cause an error.
 T c hahaha
 T i ha3
 
-25 c scen
+25 s scen
 Q `age` holds the number 14. Which change makes `"Age: " + age` work?
 A Use `str(age)`.
 P str / string
@@ -291,7 +291,7 @@ X `int(age)` would leave it as a number.
 T c "Age: " + str(age)
 T i int(age)
 
-26 c exam self exam=3
+26 s exam self exam=3
 Q A program stores a ticket price of £4.50 and a number of tickets. Write code that works out the total and displays it with a label.
 A For example:
 ```python

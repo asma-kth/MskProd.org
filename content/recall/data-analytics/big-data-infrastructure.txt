@@ -31,7 +31,7 @@ T i there is no more space
 
 @ Storage
 
-4 c def
+4 f def
 Q How does a distributed file system store a huge file?
 A It **splits** it into **blocks**, **copied** across many machines.
 P split / splits / blocks / block / chunks / parts / pieces / many machines / several machines / copies / replicated
@@ -60,7 +60,7 @@ X A key value store cannot follow links.
 T c a graph database
 T i a key value store
 
-7 c scen
+7 s scen
 Q A website must fetch a user's session in an instant, using only its ID. Which kind of store suits this?
 A A **key value store**.
 P key value / key and value
@@ -90,7 +90,7 @@ X A relational table needs the same columns for each row.
 T c a document store
 T i a relational database
 
-10 c def
+10 f def
 Q What does a lakehouse combine?
 A The **querying of a warehouse** with the **storage of a lake**.
 P all: warehouse & lake
@@ -99,7 +99,7 @@ X It is not two separate systems side by side.
 T c a data warehouse and a data lake
 T i two databases
 
-11 c def
+11 f def
 Q What is a data swamp?
 A A data lake that is **undocumented**, expensive and **not used**.
 P undocumented / not documented / no documentation / unused / not used / nobody uses / messy / disorganised / unorganised / no policy / can't find / cannot find / neglected / badly managed / not managed / poorly managed
@@ -120,7 +120,7 @@ X Partitioning alone does not protect against failure.
 T c partitioning splits data so it can be processed in parallel, replication keeps copies in case one fails
 T i partitioning keeps copies and replication splits the data
 
-13 c def
+13 f def
 Q What does eventual consistency mean?
 A Copies **may differ for a moment**, but will **agree in time**.
 P in time / eventually / later / in the end / after a while / briefly / temporarily / for a moment / for a while / short time / soon
@@ -129,7 +129,7 @@ X It does not mean the copies never agree.
 T c the copies will agree after a while
 T i the copies never match
 
-14 c scen
+14 s scen
 Q Is eventual consistency acceptable for a bank balance? Explain why.
 A **No**: a balance that is briefly wrong could let someone **spend money they do not have**.
 P spend / overspend / overdrawn / twice / wrong balance / wrong amount / incorrect / money / must be exact / has to be exact / exactly right / must be correct / has to be correct / has to be right / must be accurate / has to be accurate / must be right / always correct / always right
@@ -189,7 +189,7 @@ X Moving data in is often free.
 T c it costs too much to move the data out
 T i the data cannot be read
 
-20 c explain
+20 s explain
 Q A petabyte must be searched. Why send the query to the data, not the data to the query?
 A Moving the data would take **far too long**; only the **small result** needs to travel.
 P too long / takes months / weeks / months / too slow / slower / small result / small answer / only the result / only the answer / less data / smaller / bandwidth / faster / quicker / data is too big / data is too large / too much data
@@ -199,7 +199,7 @@ T c moving the data would take too long
 T c only the small result has to be sent
 T i the query is too large to move
 
-21 c scen
+21 s scen
 Q A security camera uploads only the clips that show movement. How does edge processing help here?
 A Far **less data** is sent, so it needs **less bandwidth**.
 P less data / not as much data / doesn't need to send / does not need to send / less bandwidth / bandwidth / fewer clips / smaller / reduces the data / reduce the data / not all the video / saves data / only important / works offline / without a connection / without internet
@@ -271,7 +271,7 @@ T i a GPU is for general purpose work and a CPU does thousands of identical calc
 
 @ The cloud and resilience
 
-28 c def
+28 f def
 Q What does elasticity mean in cloud computing?
 A Capacity can be **added and removed on demand**.
 P on demand / added and removed / add and remove / up and down / when needed / as needed / grow and shrink / grows and shrinks / increase and decrease / increased and decreased / expand
@@ -304,7 +304,7 @@ T c copies of the data and automatic failover
 T p backups
 T i one very good machine
 
-31 c def
+31 f def
 Q What does checkpointing let a failed job do?
 A **Resume** from where it stopped, not from the start.
 P resume / resumes / continue / carry on / where it stopped / where it left off / not start again / without starting again / last checkpoint / last saved

@@ -2,7 +2,7 @@
 
 + 1-6 = ks4/computer-science/architecture-of-the-cpu#1-6
 
-7 c explain
+7 f explain
 Q Before the stored program concept, how was a computer's task changed?
 A By **physically rewiring** the machine.
 P rewiring / rewire / rewired / wiring / wires / physically / plugboard / cables / plugs
@@ -12,7 +12,7 @@ T c by physically rewiring it
 T c changing the wires
 T i by installing an app
 
-8 c def
+8 f def
 Q What is the von Neumann bottleneck?
 A Instructions and data **share one bus** to memory, so they **compete** for it and the processor **waits**.
 P share / shared / sharing / one bus / same bus / single bus / compete / competing / wait / waits / waiting / queue
@@ -26,7 +26,7 @@ T i the CPU overheats
 
 + 9-13 = ks4/computer-science/architecture-of-the-cpu#7-11
 
-14 c term
+14 f term
 Q Which part of the CPU decodes an instruction?
 A The **control unit**.
 P control unit / cu
@@ -59,7 +59,7 @@ T i the address of the next instruction
 
 @ The fetch execute cycle
 
-24 c trace
+24 s trace
 Q What is the first step of the fetch stage?
 A The address in the **PC** is copied into the **MAR**.
 P seq: pc / program counter & mar / memory address register ; seq: mar / memory address register & from the pc / from the program counter
@@ -81,7 +81,7 @@ T c so a jump's new address is not overwritten
 T c it is ready, pointing at the next instruction
 T i to save electricity
 
-31 c trace
+31 s trace
 Q When a jump instruction is executed, what happens to the PC?
 A A **new address** is written into it.
 P new address / changed / changes / overwritten / replaced / set to / loaded / jumps to / different address / address of the
@@ -96,7 +96,7 @@ T i it is reset to zero
 + 32-35 = ks4/computer-science/cpu-performance#1-4
 + 36 = ks4/computer-science/cpu-performance#6
 
-37 c explain
+37 f explain
 Q Why does doubling the clock speed rarely double real performance?
 A Time spent **waiting for memory** does not shrink.
 P waiting / wait / waits / memory / ram / bottleneck / does not shrink / doesn't shrink / other parts / slower parts / bus
@@ -110,7 +110,7 @@ T i the clock stops working
 
 + 38-41 = ks4/computer-science/cpu-performance#9-12
 
-42 c explain
+42 f explain
 Q Why do some tasks gain nothing from extra cores?
 A They are **sequential**: each step needs the **result of the last**.
 P sequential / sequence / each step needs / previous result / result of the last / result of the previous / depends on / depend on / in order / one after another / can't be split / cannot be split / not split
@@ -125,7 +125,7 @@ T i the cores are too small
 + 43-44 = ks4/computer-science/architecture-of-the-cpu#12-13
 + 45-46 = ks4/computer-science/cpu-performance#16-17
 
-47 c explain
+47 s explain
 Q Cache does not make the processor itself faster. How does it improve performance?
 A It **reduces the time spent waiting** for data, so more instructions are completed each second.
 P waiting / wait / waits / less time / close by / closer / nearby / quicker to fetch / faster to fetch / faster access / quicker access / more instructions
@@ -136,7 +136,7 @@ T c it reduces the time spent waiting for data
 T c data is fetched from close by
 T i it increases the clock speed
 
-48 c explain
+48 f explain
 Q Why is a CPU not simply given much more cache?
 A Cache is **expensive** per byte.
 P expensive / cost / costs / costly / price / pricey
@@ -157,10 +157,10 @@ T i cache cannot hold instructions
 + 55-59 = ks4/computer-science/embedded-systems#2-6
 + 60-63 = ks4/computer-science/embedded-systems#8-11
 
-64 c explain
+64 s explain
 Q Why can an embedded system use a much less powerful processor than a laptop?
 A Its **task is fixed** and simple: it only ever does **one job**.
-P fixed / one task / single task / dedicated / one job / single job / simple / only does / specific / one thing
+P fixed / one task / single task / dedicated / one job / single job / simple / only does / specific / one thing ; doesn't need to do much / does not need to do much / doesn't do much / does not do much / not many tasks / few tasks / small task / basic / limited / doesn't run lots / does not run lots / never changes / certain task / particular task / not general purpose / isn't general purpose
 E That also makes it cheaper and more power efficient.
 X Having no screen is not the reason.
 T c its task is fixed and simple

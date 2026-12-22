@@ -1,6 +1,6 @@
 @ Inside the processor
 
-1 c misc
+1 f misc
 Q During a fetch, into which register is the address in the PC copied first?
 A The **MAR**.
 P mar / memory address register
@@ -20,7 +20,7 @@ X It does not hold the address of the instruction being carried out.
 T c 15
 T i 14
 
-3 c misc
+3 f misc
 Q Which register holds the instruction while it is decoded and carried out?
 A The **CIR**.
 P cir / current instruction register / current instruction
@@ -63,7 +63,7 @@ T i it has a label
 
 @ Little Man Computer programs
 
-7 c misc
+7 f misc
 Q Which LMC instruction copies the accumulator into a mailbox?
 A `STA`
 P sta / store / 3xx
@@ -138,7 +138,7 @@ X `BRP` would leave at once, while the count is still positive.
 T c BRZ
 T i BRP
 
-12 c misc
+12 f misc
 Q What is `DAT` for?
 A It **sets aside a mailbox for data**, such as a variable.
 P sets aside / set aside / reserves / reserve / variable / variables / data / store a value / holds a value / stores a value / starting value / memory location / names a mailbox
@@ -148,7 +148,7 @@ X It is not an instruction that the processor carries out.
 T c it reserves a memory location for a variable
 T i displays the total
 
-13 c misc
+13 f misc
 Q The LMC has no multiply instruction. How can a program work out 4 times 6?
 A By **adding** 6 **four times**, in a loop.
 P add / adding / adds / added / addition
@@ -201,7 +201,7 @@ X The processor never sees the label.
 T c because the address could change if you add lines and it's easier to read
 T i it runs faster
 
-17 c misc
+17 f misc
 Q What does an assembler record in its symbol table during the first pass?
 A Each **label** and its **address**.
 P label / labels / symbols and addresses
@@ -237,7 +237,7 @@ T i it works on every computer
 Q Mailbox 30 holds 8. What does each of these load: `LDA #30` and `LDA 30`?
 A `LDA #30` loads **30**, and `LDA 30` loads **8**.
 P seq: 30 & 8 / all: # & 30 & 8
-W both load 30 / both load 8 / seq: 8 & 30
+W both load 30 / both load 8 / seq: 8 & 30 ; seq: first & 8 & second & 30 ; seq: second & 30 & first & 8
 E The first is immediate and the second is direct.
 X The hash sign means "this is the number itself".
 T c the first loads 30 and the second loads 8
@@ -265,7 +265,7 @@ T i 40
 
 @ Pipelines and architecture
 
-23 c calc
+23 f calc
 Q A processor has 3 stages, each taking one cycle. How many cycles do 6 instructions take without a pipeline, and with one?
 A **18** without, and **8** with.
 P all: 18 & 8

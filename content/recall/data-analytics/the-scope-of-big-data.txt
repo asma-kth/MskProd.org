@@ -30,7 +30,7 @@ X It does not mean data from many customers.
 T c different types of data
 T i lots of customers
 
-4 c def
+4 f def
 Q In big data, what does veracity mean?
 A How **accurate** or trustworthy the data is.
 P accurate / accuracy / trustworthy / trust / reliable / reliability / quality / uncertain / uncertainty / correct / truth / true / noise / bias
@@ -41,7 +41,7 @@ T c how accurate it is
 T c whether you can trust it
 T i how fast it is
 
-5 c def
+5 f def
 Q In big data, what does value mean?
 A The **usefulness** or business worth that can be drawn from it.
 P useful / usefulness / worth / benefit / benefits / insight / insights / profit / business
@@ -81,7 +81,7 @@ X Variety breaks the schema.
 T c volume
 T i variety
 
-9 c explain
+9 s explain
 Q Why is "a lot of data" a weak definition of big data?
 A It does not say that **ordinary tools on one machine cannot** process it.
 P can't process / cannot process / can't be processed / cannot be processed / unable to process / can't handle / cannot handle / conventional / ordinary / normal tools / one machine / single machine / single computer / one computer / distributed / velocity / variety
@@ -131,7 +131,7 @@ X It is not another name for the web.
 T c devices connected to the internet that send data
 T i a list of websites
 
-14 c def
+14 f def
 Q What is telemetry?
 A **Automatic** measurements of how a system or product is **used**.
 P automatic / automatically / measurements / measure / how it is used / usage / how a system / tracking / recorded / remote
@@ -150,7 +150,7 @@ T c people post things that aren't true
 T c there are fake accounts
 T i there is not enough of it
 
-16 c scen
+16 s scen
 Q A shop joins its sales to a weather feed. What new kind of question can it answer?
 A Whether the **weather affects** what people **buy**.
 P weather / rain / hot / cold / sunny / temperature
@@ -169,7 +169,7 @@ T c together they answer questions they couldn't answer alone
 T c you can see links between them
 T i it makes the files smaller
 
-18 c scen
+18 s scen
 Q Which big data source raises the greatest privacy risk by recording where a person is all day?
 A A **mobile phone**: its **location** data.
 P phone / phones / mobile / smartphone / location / gps
@@ -186,7 +186,7 @@ T i the weather feed
 Q Give two ways big data can benefit an organisation.
 A **Better decisions**, **personalisation**, **efficiency**, **predictive maintenance**, **new products** and **fraud detection**.
 P decision / decisions
-P personalisation / personalise / personalised / recommendations / recommend / tailored / targeted
+P personalisation / personalise / personalised / recommendations / recommend / tailored / targeted ; what customers want / what customers like / what people want / customer needs / understand customers / understanding customers / know their customers / customer behaviour
 P efficiency / efficient / save money / saves money / reduce costs / lower costs / optimise
 P maintenance / before it breaks / before they fail
 P new products / new services / sell / selling
@@ -245,7 +245,7 @@ T i more data is always better
 
 @ Impact on people and society
 
-24 c def
+24 f def
 Q What is a filter bubble?
 A Being shown only content that **matches what you already like or believe**.
 P already like / already believe / already agree / same views / same opinions / own views / own opinions / agree with / similar / only see / only shown / only what you / one side
@@ -269,7 +269,7 @@ T c loss of privacy and being charged more
 T p being tracked
 T i free apps
 
-26 c scen
+26 s scen
 Q Two people see different prices for the same flight, based on their browsing. What is this called?
 A **Price discrimination**, or dynamic, personalised pricing.
 P price discrimination / personalised pricing / dynamic pricing / personalised prices / discrimination

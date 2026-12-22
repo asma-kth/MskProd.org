@@ -73,7 +73,7 @@ X It is not 256. With zero included, 8 bits give 256 values, from 0 to 255.
 T c 255
 T i 256
 
-9 c term
+9 f term
 Q How many different values can 8 bits represent?
 A **256** different values (from 0 to 255).
 P 256
@@ -83,7 +83,7 @@ T c 256
 T c 256, from 0 to 255
 T i 255
 
-10 c term
+10 f term
 Q What is the most significant bit of a binary number?
 A The **leftmost** bit, which has the **largest place value**.
 P leftmost / left / largest place value / biggest place value / highest place value / largest value / biggest value / far left / first bit
@@ -130,7 +130,7 @@ X Writing A3 as 13 treats A as 1. A is 10.
 T c 163
 T i 103
 
-15 c bin
+15 s bin
 Q Convert the denary number 171 to hexadecimal.
 A 171 ÷ 16 = 10 remainder 11. 10 is A and 11 is B, so **AB**.
 P ab
@@ -176,10 +176,10 @@ X 1101 is 13, which is D, not 1 and 3 written side by side.
 T c DA
 T i AD
 
-20 c explain
+20 s explain
 Q Give two reasons why programmers use hexadecimal instead of binary.
 A It is **shorter**, so it is **easier to read and remember** and **mistakes are easier to spot**. It also **converts easily** to and from binary.
-P shorter / short / fewer digits / less digits / compact / quarter of the length / takes up less space / smaller
+P shorter / short / fewer digits / less digits / compact / quarter of the length / takes up less space / smaller ; not as long / fewer characters / less characters / less space / less to write / less to type / quicker to write / quicker to type / fewer symbols
 P easier to read / easier to remember / easy to read / easy to remember / easier to understand / fewer mistakes / less mistakes / errors are easier to spot / easier to spot / easier to write / readable / easier for humans / easier to convert / converts easily / easy to convert
 E One hex digit replaces four binary digits.
 X Hex does not save memory: the computer still stores binary.
@@ -196,7 +196,7 @@ X Hex never saves memory.
 T c They are stored in binary. Hex is just easier for people to read.
 T c They store everything in binary.
 
-22 c term
+22 f term
 Q Give one place where hexadecimal is used in computing.
 A **Colour codes** in HTML and CSS. Others are MAC addresses, memory addresses and error codes.
 P colour codes / colour / colours / html / css / mac address / mac addresses / memory addresses / memory address / error codes / error code / web colours / assembly / debugging
@@ -273,7 +273,7 @@ X The gaps on the right fill with 0s, not 1s.
 T c 01011000
 T i 00000101
 
-30 c explain
+30 s explain
 Q What is the effect of shifting a binary number right by 3 places?
 A It **divides by 8**, and any bits shifted off the end are **lost**, so the result is rounded down.
 P divide by 8 / divides by 8 / divided by 8 / divide by eight / divides by eight / divided by eight / halved three times / halves three times / divides it by 8 / divides the number by 8 / divides the value by 8

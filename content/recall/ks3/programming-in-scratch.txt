@@ -10,17 +10,17 @@ T c instructions carried out in order
 T c one after another
 T i repeating instructions
 
-2 c explain
+2 s explain
 Q Why can a program that looks right still do something silly?
 A Computers do **exactly** what you say, in exactly the **order** you say it.
-P exactly / literally / literal / exactly what you say / order / wrong order / only what you tell / what you tell it / do what you say / does what you say
+P exactly / literally / literal / exactly what you say / order / wrong order / only what you tell / what you tell it / do what you say / does what you say ; every instruction / follow instructions / follows instructions / follow the instructions / follows the instructions / can't think / cannot think / don't think / do not think / doesn't think / what you wrote
 E The right steps in the wrong order are just as wrong as the wrong steps.
 X The computer does not guess what you meant.
 T c computers do exactly what you say, in the order you say it
 T c the blocks might be in the wrong order
 T i the computer is broken
 
-3 c output
+3 s output
 Q How far does the sprite move in total?
 ```text
 when green flag clicked
@@ -100,7 +100,7 @@ T c the score carries over from the last game
 T c it does not reset
 T i the game will not start
 
-10 c output
+10 s output
 Q What is `lives` at the end?
 ```text
 set lives to 3
@@ -190,7 +190,7 @@ T i move 10 steps
 18 c explain
 Q Why do games use broadcasting?
 A So one sprite can **tell another sprite** to do something.
-P tell another / tells another / other sprites / another sprite / other sprite / communicate / talk to / work together / signal
+P tell another / tells another / other sprites / another sprite / other sprite / communicate / talk to / work together / signal ; send a message / sends a message / send messages / sends messages / other characters / another character / at the same time / start other scripts / trigger
 E `when I receive` starts a script when a broadcast arrives.
 X Broadcasting does not save the project.
 T c so one sprite can tell another sprite to do something

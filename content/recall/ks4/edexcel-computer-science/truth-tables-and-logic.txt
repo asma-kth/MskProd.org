@@ -2,7 +2,7 @@
 
 + 1-13 = ks4/computer-science/boolean-logic#1-13
 
-14 c def
+14 f def
 Q What does a logical operator do to Boolean values?
 A It **combines** them, or **inverts** them.
 P combine / combines / combining / combined / joins / join / invert / inverts / inverting / flips / flip / reverses / opposite
@@ -17,7 +17,7 @@ T i a plus sign
 + 15-21 = ks4/computer-science/boolean-logic#14-20
 + 22 = ks4/computer-science/boolean-logic#21
 
-23 c calc
+23 f calc
 Q How many rows does a truth table with n inputs have?
 A **2 to the power n**.
 P 2 to the power n / 2 to the power of n / 2 ^ n / 2 ** n / two to the power n / two to the power of n / 2 raised to n / 2 raised to the power n
@@ -28,7 +28,7 @@ T c 2 to the power n
 T c 2^n
 T i 2n
 
-24 c misc
+24 f misc
 Q In a three input truth table, how does the first input column change?
 A **Four 0s, then four 1s**.
 P four 0s / 4 0s / four zeros / 4 zeros / fours / groups of four / blocks of four / sets of four / 0000 / first four / top half / bottom half / half
@@ -38,7 +38,7 @@ T c four 0s, then four 1s
 T c it changes in blocks of four
 T i 0, 1, 0, 1
 
-25 c explain
+25 s explain
 Q How are the marks in a truth table question usually awarded?
 A **Per column**, so a correct working column earns its mark even if the final column has a slip.
 P per column / each column / every column / by column / column / columns / working column / working columns / intermediate
@@ -52,7 +52,7 @@ T i only the final answer counts
 
 + 26-27 = ks4/computer-science/boolean-logic#24-25
 
-28 c explain
+28 f explain
 Q `age >= 13 and has_consent or is_supervised` has no brackets. Who does it let in that `age >= 13 and (has_consent or is_supervised)` would not?
 A **Any supervised child, however young**.
 P however young / any age / under 13 / younger than 13 / younger / too young / young children / young child / any child / whatever their age / no matter their age / regardless of age / of any age
@@ -67,7 +67,7 @@ T i nobody
 + 29-31 = ks4/computer-science/boolean-logic#26-28
 + 32-35 = ks4/computer-science/boolean-logic#29-32
 
-36 c exam self exam=2
+36 s exam self exam=2
 Q A fire door unlocks if the fire Alarm sounds, or if the manual Release is pressed and the building is not in Lockdown. Write a Boolean expression for Unlock.
 A `Unlock = Alarm OR (Release AND NOT Lockdown)`
 P Joins Alarm to the rest with OR
@@ -75,7 +75,7 @@ P Has Release AND NOT Lockdown, kept together in brackets
 E Translate one clause at a time, then check it against sense.
 X `(Alarm OR Release) AND NOT Lockdown` would keep the door locked during a fire in a lockdown.
 
-37 c explain
+37 f explain
 Q For `Unlock = Alarm OR (Release AND NOT Lockdown)`, what happens to the door whenever the Alarm is sounding?
 A It **unlocks**, whatever the other inputs are.
 P unlock / unlocks / unlocked / opens / open / outputs 1 / gives 1 / output is 1 / true / regardless / whatever / no matter / always
@@ -86,7 +86,7 @@ T c it unlocks whatever the other inputs are
 T c it always opens
 T i it stays locked
 
-38 c scen
+38 f scen
 Q For that fire door, there is no alarm, the building is in lockdown, and someone presses the manual release. Does the door unlock?
 A **It stays locked**: NOT Lockdown is 0, so the AND gives 0.
 P stays locked / remains locked / still locked / is locked / locked / does not unlock / doesn't unlock / won't unlock / will not unlock / not unlock / does not open / doesn't open / won't open / will not open
@@ -97,7 +97,7 @@ T c it stays locked
 T c no, it does not unlock
 T i it unlocks
 
-39 c def
+39 f def
 Q What is a condition, in a program?
 A A **Boolean expression** that is tested to decide which instructions run next.
 P boolean / true or false / true / false / test / tested / tests / expression / decide / decides / decision / which instructions / which code

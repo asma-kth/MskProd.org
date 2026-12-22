@@ -29,7 +29,7 @@ X Archived data has not been deleted.
 T c it is moved to cheaper storage
 T i it is deleted
 
-4 c scen
+4 s scen
 Q A firm still holds customer records from fifteen years ago that it no longer needs. Which stage of the lifecycle has it missed?
 A **Destroy**: the data is past its **retention period**.
 P destroy / destroyed / destruction / delete / deleted / deletion / disposal
@@ -61,7 +61,7 @@ X A large amount of data is not a reason by itself.
 T c a decision that depends on it
 T i lots of data
 
-7 c misc
+7 f misc
 Q Put these pipeline steps in order: analyse, clean, visualise, collect.
 A **Collect**, **clean**, **analyse**, **visualise**.
 P seq: collect / collecting & clean / cleaning & analyse / analysing / analysis & visualise / visualising / visualisation
@@ -70,7 +70,7 @@ X A chart drawn before cleaning may mislead.
 T c collect, clean, analyse, visualise
 T i collect, analyse, clean, visualise
 
-8 c misc
+8 f misc
 Q What should follow once a decision has been made from an analysis?
 A **Monitor** whether it **worked**.
 P monitor / monitoring / measure / measured / check / review / evaluate / whether it worked / if it worked
@@ -81,7 +81,7 @@ T i delete the data
 
 @ Gathering data
 
-9 c misc
+9 f misc
 Q What do interviews give that sales records cannot?
 A The **reasons** behind what people did.
 P reason / reasons / why people / why they / why customers / why something / why it / opinions / feelings / motives / motivation / thoughts
@@ -102,7 +102,7 @@ T c people might lie and few people reply
 T p leading questions
 T i they produce sound files
 
-11 c misc
+11 f misc
 Q Why might people act differently during user observation?
 A They **know they are being watched**.
 P watched / observed / being watched / watching them / aware / know
@@ -148,7 +148,7 @@ T c a warehouse has structured data and a lake has raw data
 T p a lake holds raw data
 T i a warehouse has raw data and a lake has structured data
 
-15 c def
+15 f def
 Q What is a data mart?
 A A **slice of a warehouse** for **one subject or team**.
 P slice / part / subset / section / one team / one department / single team / one subject / smaller
@@ -205,7 +205,7 @@ T c validation checks it is sensible and verification checks it is correct
 T p verification checks it is correct
 T i validation checks it is correct and verification checks it is sensible
 
-20 c scen
+20 s scen
 Q An age is typed as 25 instead of 52. Why does a range check not catch it?
 A 25 is still **within the allowed range**: it is **reasonable but wrong**.
 P within / in the range / inside the range / valid / reasonable / sensible / allowed / acceptable / plausible / possible age
@@ -227,7 +227,7 @@ T c double entry
 T c comparing it with the paper form
 T i range check
 
-22 c scen
+22 s scen
 Q A quarter of the rows have no postcode, and all of them came from one warehouse. Why would deleting those rows be a mistake?
 A It would **bias** the result, because a whole warehouse would be **left out**.
 P bias / biased / skew / skewed / left out / leaves out / missing warehouse / not represented / unrepresentative / misleading / one warehouse / same warehouse / lose
@@ -280,7 +280,7 @@ X Nothing is missing, so it is not completeness.
 T c uniqueness
 T i timeliness
 
-27 c scen
+27 s scen
 Q Dates arrive as 3/4/26, 2026 04 03 and 3rd April. How should they be cleaned?
 A **Standardise** them into **one format**.
 P standardise / standard / one format / same format / single format / iso / consistent format / convert / converted
@@ -292,7 +292,7 @@ T i delete them
 
 @ Assurance and governance
 
-28 c def
+28 f def
 Q What does data lineage record?
 A **Where data came from** and **what was done to it**.
 P where it came from / where data came from / where the data came from / origin / source / what was done / changes made / transformations / transformed / history
@@ -301,7 +301,7 @@ X It does not record who owns the data.
 T c where the data came from and what happened to it
 T i how large the data is
 
-29 c def
+29 f def
 Q What does an audit trail show?
 A **Who** changed **what**, and **when**.
 P who changed / who edited / who made / who did / what was changed / changes / when it was changed / record of changes / history of changes

@@ -1,6 +1,6 @@
 @ Wired and wireless
 
-1 c adv
+1 s adv
 Q Give two advantages of a wired connection over a wireless one.
 A It is **faster** and more **reliable**, and it is more **secure**, because an attacker needs physical access to the cable.
 P faster / speed / more secure / secure / security / reliable / reliability / consistent / lower latency / less latency / no interference / less interference / stable / quicker
@@ -10,7 +10,7 @@ X Wired is not more convenient: devices cannot move freely.
 T c It is faster and more secure.
 T p It is faster.
 
-2 c adv
+2 s adv
 Q Give two advantages of a wireless connection over a wired one.
 A Devices can **move freely**, and it is **cheaper and quicker to install**, because no cabling is needed.
 P convenient / convenience / move / moving / mobility / freely / cheaper / no cables / no cabling / easier to install / quicker to install / many devices / portable / anywhere / cheap
@@ -29,7 +29,7 @@ X Wireless data is not automatically encrypted; it must be set up.
 T c The signal goes through the air so it can be intercepted.
 T i Wireless is slower.
 
-4 c term
+4 f term
 Q What is Bluetooth designed for?
 A A **short range** wireless connection between a **small number of devices**, such as headphones and a phone.
 P short range / short distance / close / nearby / under 10 / few devices / small number / directly / headphones / pairing / speakers / two devices
@@ -91,7 +91,7 @@ T p Static addresses stay the same.
 10 c scen
 Q Why does a network printer usually have a static IP address?
 A Its address **stays the same**, so other devices can **always find it**.
-P same / stays / doesn't change / does not change / always find / find it / locate / know where / never changes / fixed
+P same / stays / doesn't change / does not change / always find / find it / locate / know where / never changes / fixed ; constant / permanent / doesn't move / does not move / always know / know the address / same address / won't change / will not change / not change / connect to it / recognise it
 E Servers use static addresses for the same reason.
 X A static address does not make the printer faster.
 T c so its address doesn't change and computers can find it
@@ -106,7 +106,7 @@ X A MAC address is not the same as an IP address.
 T c the network interface card
 T i the network the device is on
 
-12 c term
+12 f term
 Q How many bits does a MAC address have, and how is it written?
 A **48 bits**, written as **six pairs of hexadecimal** digits.
 P 48
@@ -127,7 +127,7 @@ X Neither address replaces the other.
 T c Both are needed: IP routes between networks and MAC delivers within the local network.
 T p You need both.
 
-14 c trace
+14 s trace
 Q When a packet travels across several networks, which addresses stay the same for the whole journey?
 A The **source and destination IP addresses**.
 P ip / ip address / ip addresses
@@ -175,7 +175,7 @@ X A standard is not a law. It is an agreement.
 T c an agreed way of doing things so different manufacturers' devices work together
 T p an agreed way of doing things
 
-19 c term need=2
+19 f term need=2
 Q What does TCP do?
 A It **splits data into packets**, **checks they all arrive** and requests any missing, then **reassembles them in the right order**.
 P splits / split / packets / breaks / divides
@@ -186,7 +186,7 @@ X TCP does not route packets. That is IP.
 T c It splits the data into packets and puts them back in order.
 T p It splits data into packets.
 
-20 c term
+20 f term
 Q What does IP, the Internet Protocol, do?
 A It **addresses and routes packets** across networks to the right destination.
 P route / routes / routing / addresses / address / destination / directs / delivers / delivery
@@ -223,7 +223,7 @@ X IMAP is not faster than POP; it is better for syncing.
 T c IMAP keeps emails on the server so all devices see the same emails.
 T i IMAP is faster.
 
-24 c term
+24 f term
 Q What does HTTP do?
 A It **requests and transfers web pages** between a browser and a web server.
 P web pages / websites / web page / webpages / browser / web server / pages / websites
@@ -235,7 +235,7 @@ T i It sends emails.
 25 c explain
 Q Why should a website that takes card payments use HTTPS?
 A HTTPS **encrypts** the data, so card details **cannot be read** if they are intercepted.
-P encrypt / encrypts / encrypted / encryption / secure / can't be read / cannot be read / scrambled
+P encrypt / encrypts / encrypted / encryption / secure / can't be read / cannot be read / scrambled ; private / protects / protected / protect / safe / hackers can't / hackers cannot / can't steal / cannot steal / can't be stolen / cannot be stolen / stolen / coded
 E The S stands for secure.
 X HTTPS does not make the page load faster.
 T c because it encrypts the data
@@ -260,7 +260,7 @@ X Link is the bottom layer, where data is physically transmitted.
 T c application, transport, internet, link
 T i link, internet, transport, application
 
-28 c term
+28 f term
 Q Which layer of the TCP/IP model splits data into packets and ensures reliable delivery?
 A The **transport** layer.
 P transport
@@ -269,7 +269,7 @@ X The application layer provides services to software; it does not split packets
 T c transport
 T i application
 
-29 c explain
+29 s explain
 Q Give two benefits of dividing network communication into layers.
 A It **breaks a complex problem into manageable parts**, and each layer can be **changed independently** without affecting the others. It also helps **different manufacturers' products work together**.
 P manageable / smaller parts / simpler / complex / changed independently / independently / without affecting / replace / replaced / interoperability / different manufacturers / work together / fault finding / find faults / isolate / easier to develop / easier to design / easier to understand / easier to fix
@@ -279,7 +279,7 @@ X Layers do not make data travel faster.
 T c It splits a complex problem into parts, and one layer can be changed without affecting the others.
 T p It makes it simpler.
 
-30 c scen
+30 s scen
 Q A school replaces its copper cables with fibre. Which layer changes, and why do the other layers not need to change?
 A Only the **link layer** changes. Each layer only interacts with the layers **above and below** it, so the others carry on **unchanged**.
 P link

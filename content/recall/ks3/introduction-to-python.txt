@@ -26,6 +26,7 @@ Q What is the difference between `print(42)` and `print("42")`?
 A The first prints a **number**; the second prints **text**.
 P number / integer / int / numbers
 P text / string / str / words
+W seq: first / 1st / one without / without quotes & text / string / words & second / 2nd / one with / with quotes & number / integer / int ; seq: second / 2nd / one with / with quotes & number / integer / int & first / 1st / one without / without quotes & text / string / words
 E Both look the same on screen, but Python treats them differently.
 X Quotation marks turn the digits into text.
 T c the first is a number and the second is text
@@ -43,7 +44,7 @@ T c it stores a value under a name
 T c a named box that holds a value
 T p it stores data
 
-5 c explain
+5 s explain
 Q In Python, what does the equals sign in `age = 12` mean?
 A **Put** the value 12 into the variable `age`; it does not mean the two sides are equal.
 P put / puts / store / stores / stored / assign / assigns / assigned / give / gives / sets / set / saves / into the variable / into the box
@@ -85,7 +86,7 @@ T c they are different variables
 T c they are not the same
 T i they are the same variable
 
-9 c output
+9 s output
 Q What is printed?
 ```python
 score = 0
@@ -100,7 +101,7 @@ X The program prints the value of score, not the word score.
 T c 10
 T i 0
 
-10 c trace
+10 s trace
 Q What is the value of `x` at the end?
 ```python
 x = 5
@@ -127,7 +128,7 @@ T c text
 T c a string
 T i a number
 
-12 c explain
+12 s explain
 Q `age = input("How old are you? ")` is followed by `print(age + 1)`. Why does this cause an error?
 A `age` holds **text**, and you cannot add a number to text.
 P text / string / str / not a number / isn't a number / can't add / cannot add / can't add a number to text
@@ -208,13 +209,14 @@ Q What is the difference between `=` and `==` in Python?
 A `=` **puts** a value into a variable; `==` **compares** two values.
 P assign / assigns / put / puts / store / stores / sets / give / gives
 P compare / compares / comparing / check / checks / test / tests / is equal to / equal to / the same as
+W seq: = / one equals / single equals & compare / compares / checks / check / equal to & == / two equals / double equals & assign / assigns / put / puts / store / stores / sets ; seq: == / two equals / double equals & assign / assigns / put / puts / store / stores / sets & = / one equals / single equals & compare / compares / checks / check / equal to
 E `if age == 13:` compares; `age = 13` stores.
 X Using one equals sign in an if is a common error.
 T c = puts a value in, == compares
 T c one assigns and two checks if equal
 T p == compares
 
-20 c term
+20 f term
 Q What does `!=` mean?
 A **Is not equal to**.
 P not equal / not equal to / isn't equal / not the same / different / doesn't equal / does not equal
@@ -234,7 +236,7 @@ X The comparison gives a Boolean, not a number.
 T c True
 T i False
 
-22 c output
+22 s output
 Q What is printed?
 ```python
 mark = 55
@@ -253,7 +255,7 @@ X Only one branch runs.
 T c Good
 T i Excellent
 
-23 c explain
+23 s explain
 Q Why must the most restrictive condition come first in an `if ... elif` chain?
 A Python runs the **first true** condition and **skips the rest**.
 P first true / first one that is true / first condition / stops at the first / skips the rest / skips / rest are skipped / never reached / never checked / wouldn't be checked / only runs one / only one runs

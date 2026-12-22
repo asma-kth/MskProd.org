@@ -40,7 +40,7 @@ T c a diaphragm vibrates, making a voltage that an ADC samples
 T c an analogue to digital converter samples the signal
 T i it records MP3s directly
 
-5 c def
+5 f def
 Q What does an analogue to digital converter do?
 A It **samples** a **continuous** signal and outputs **binary values**.
 P samples / sample / sampling / binary / numbers / numeric / measures / measurements / values / bits
@@ -62,7 +62,7 @@ T i light
 
 @ Output devices
 
-7 c explain
+7 s explain
 Q In a simple LCD, why does a black pixel still let a little light through?
 A The **backlight stays on** behind the whole screen, and the liquid crystals cannot block all of it.
 P backlight / back light / light behind / stays on / always on / can't block / cannot block / blocks most / not fully / leaks / leak
@@ -82,7 +82,7 @@ T c each pixel emits its own light, so black is off
 T c there is no backlight
 T i it is painted black
 
-9 c explain need=2
+9 s explain need=2
 Q What does local dimming do on an LCD, and what can it not do?
 A It turns the backlight **down zone by zone**, deepening blacks, but it **cannot switch off a single pixel**.
 P zone / zones / areas / regions / dims / dimming / turns down / sections
@@ -93,7 +93,7 @@ T c it dims the backlight zone by zone but cannot switch off a single pixel
 T p it dims zones of the backlight
 T i it turns pixels off individually
 
-10 c explain need=2
+10 s explain need=2
 Q In a laser printer, what does the laser do, and how is the toner fixed?
 A The laser draws the page as a **static charge** on a **drum**; toner sticks to the charged areas and is **fused by heat**.
 P static / charge / charged / electrostatic / drum
@@ -176,7 +176,7 @@ T c the head hovers nanometres above the platter and can crash into it
 T c the head could scratch the disk
 T i magnets fall off
 
-18 c misc
+18 f misc
 Q Which storage is cheapest per terabyte for archives?
 A **Magnetic tape**.
 P tape / magnetic tape
@@ -186,7 +186,7 @@ X SSDs cost far more per byte.
 T c magnetic tape
 T i SSD
 
-19 c misc
+19 f misc
 Q What kind of access does magnetic tape give?
 A **Serial** access.
 P serial / sequential / in order / one after another
@@ -230,10 +230,10 @@ T c more expensive per byte
 T c cells wear out after many writes
 T i it is slower
 
-23 c explain
+23 s explain
 Q Why does a flash drive's controller spread writes across the whole drive?
 A Each cell survives only a **finite number of writes**, so spreading them stops some cells **wearing out early**.
-P wear out / wears out / wearing out / wear / finite / limited / cells die / last longer / lifespan / life / evenly / even / same cells
+P wear out / wears out / wearing out / wear / finite / limited / cells die / last longer / lifespan / life / evenly / even / same cells ; no block wears out / no cell wears out / no blocks wear out / no cells wear out / don't wear out / do not wear out / doesn't wear out / does not wear out / won't wear out / will not wear out / wear levelling
 E This is wear levelling.
 X It is not mainly to make the drive faster.
 T c each cell has a finite number of writes, so it stops some wearing out early
@@ -265,7 +265,7 @@ T c low capacity and easily scratched
 T p portable
 T i very fast
 
-26 c misc
+26 f misc
 Q Which storage type uses a laser to read pits and lands?
 A **Optical** storage.
 P optical / cd / dvd / blu ray / blu-ray / disc
@@ -288,7 +288,7 @@ T i magnetic
 
 @ RAM and ROM
 
-28 c misc
+28 f misc
 Q Which type of RAM is used for main memory?
 A **DRAM**, dynamic RAM.
 P dram / dynamic ram / dynamic
@@ -356,7 +356,7 @@ T i the BIOS
 
 @ Virtual storage
 
-34 c def
+34 f def
 Q What is virtual memory?
 A **Secondary storage** used as an **extension of RAM** when physical memory is full.
 P secondary storage / hard disk / hard drive / disk / ssd / storage / extension of ram / extends ram / when ram is full / ram is full / page file / swap
@@ -378,7 +378,7 @@ T c written to the page file, freeing RAM
 T c moved to the disk
 T i deleted
 
-36 c def
+36 f def
 Q What is disk thrashing?
 A **Excessive paging**: the system spends more time **moving pages** than **executing instructions**.
 P excessive paging / too much paging / paging / swapping / moving pages / pages / more time moving / constantly swapping

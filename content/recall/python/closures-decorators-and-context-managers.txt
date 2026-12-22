@@ -1,6 +1,6 @@
 @ Closures
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 def make_adder(n):
@@ -51,7 +51,7 @@ X Reading an outer variable needs no `nonlocal`; assigning to it does.
 T c it causes an error because n is treated as a local variable
 T i it works the same
 
-4 c misc need=4
+4 f misc need=4
 Q Python looks for a name in four scopes. What do the letters LEGB stand for?
 A **Local**, **enclosing**, **global**, **built in**.
 P local
@@ -113,7 +113,7 @@ T i use global i
 
 @ Decorators
 
-8 c def
+8 f def
 Q What does a decorator take in, and what does it give back?
 A It takes a **function** and returns a **function**, usually a wrapped one.
 P all: function & function / all: function & returns / all: function & return / all: function & gives back / all: function & wrapper / all: function & wrapped / all: function & new version / all: function & new one / all: function & extra / all: function & adds
@@ -123,7 +123,7 @@ X It does not have to change the code of the original.
 T c it takes a function and returns a new function
 T i it takes a string
 
-9 c output
+9 f output
 Q What does this program display?
 ```python
 def loud(func):
@@ -153,7 +153,7 @@ X `timed(load())` would call the function and pass on its result.
 T c load = timed(load)
 T i timed = load
 
-11 c output
+11 f output
 Q What does this program display?
 ```python
 def twice(func):
@@ -285,7 +285,7 @@ X The error itself still carries on, unless it is caught.
 T c the file gets closed
 T i the error is ignored
 
-19 c output
+19 f output
 Q What does this program display?
 ```python
 class Door:
@@ -369,7 +369,7 @@ X `command=save()` would run it at once and pass on its result.
 T c because it should be called later when the button is pressed
 T i brackets are optional
 
-24 c output
+24 f output
 Q What does this program display?
 ```python
 from functools import partial

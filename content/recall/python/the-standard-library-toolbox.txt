@@ -1,6 +1,6 @@
 @ Containers and ordering
 
-1 c output
+1 f output
 Q What does this program display?
 ```python
 from collections import Counter
@@ -59,7 +59,7 @@ X The new item is not refused.
 T c ['news', 'sport']
 T i ['home', 'news']
 
-5 c output
+5 f output
 Q What does this program display?
 ```python
 import bisect
@@ -106,7 +106,7 @@ T i 11
 
 @ Text and data formats
 
-8 c output
+8 f output
 Q What does this program display?
 ```python
 import re
@@ -131,7 +131,7 @@ X `json.dump`, without the s, writes to a file.
 T c dumps turns Python into JSON text and loads turns JSON text into Python
 T i loads turns Python into text
 
-10 c output
+10 f output
 Q What does this program display?
 ```python
 import json
@@ -192,13 +192,13 @@ T i 2024-02-30
 Q Why is a price better kept as a `Decimal` than as a float?
 A A `Decimal` is **exact** in base ten; a float has tiny **rounding errors**.
 P exact / exactly / rounding / rounded / accurate / accurately / accuracy / inaccurate / not accurate / precise / tiny error / tiny errors / small error / small errors / errors / wrong total / pennies / penny
-W it is faster / it uses less memory / it adds a pound sign
+W it is faster / it uses less memory / it adds a pound sign ; seq: decimal & rounding errors / inexact / not exact & float / floats & exact ; seq: float / floats & exact & decimal & rounding errors / inexact / not exact
 E Small errors add up over thousands of sales.
 X `Decimal` is slower than a float, but for money it must be right.
 T c because floats are not exact and give rounding errors
 T i it is faster
 
-15 c output
+15 f output
 Q What does this program display?
 ```python
 import math
@@ -212,7 +212,7 @@ X `isqrt` gives a whole number, and not 7.07.
 T c 12 7
 T i 12 7.07
 
-16 c output
+16 f output
 Q What does this program display?
 ```python
 import statistics as st
@@ -248,7 +248,7 @@ T i it is too slow
 
 @ Files, command lines and databases
 
-19 c output
+19 f output
 Q What does this program display?
 ```python
 from pathlib import PurePosixPath

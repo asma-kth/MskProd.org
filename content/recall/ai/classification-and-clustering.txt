@@ -1,6 +1,6 @@
 @ Boundaries and neighbours
 
-1 c def
+1 f def
 Q A classifier's map shows a red region and a blue region. What is the decision boundary on it?
 A The **edge between** the two regions, where the predicted **class changes**.
 P edge / line between / line that separates / line which separates / line separating / border / boundary between / separates / separate / separating / divides / divide / dividing / splits / where the class changes / where the prediction changes
@@ -69,7 +69,7 @@ T i 3
 
 @ Logistic regression
 
-7 c misc
+7 f misc
 Q In spite of its name, what does logistic regression do?
 A It **classifies**: it gives the **probability** of a class.
 P classify / classifies / classification / classifier / probability / probabilities / category / categories / yes or no / class
@@ -79,7 +79,7 @@ X It is not used for predicting an amount.
 T c it does classification
 T i it predicts a price
 
-8 c misc
+8 f misc
 Q What does the sigmoid function do to any score, however large or small?
 A It squashes it to **between 0 and 1**.
 P between 0 and 1 / between zero and one / 0 to 1 / from 0 to 1 / 0 and 1 / probability
@@ -127,7 +127,7 @@ X No more questions are asked after a leaf.
 T c the final prediction
 T i a question
 
-12 c calc
+12 f calc
 Q A group holds 4 cats and no dogs. What is its Gini impurity?
 A **0**.
 P 0 / zero
@@ -199,7 +199,7 @@ X "Positive" does not mean that it is good.
 T c false positive
 T i false negative
 
-19 c calc
+19 f calc
 Q A filter flags 50 emails, and 45 of them are really spam. What is its precision?
 A **90%**.
 P 90% / 90 / 0.9 / 45/50 / 9/10
@@ -235,7 +235,7 @@ T i refusing the owner
 
 @ Clustering
 
-22 c misc
+22 f misc
 Q Put the steps of k means in order: move the centroids, choose k and place the centroids, assign each point.
 A **Choose k and place** the centroids, **assign** each point to the nearest, **move** the centroids; then repeat.
 P seq: choose & assign & move / seq: place & assign & move / seq: 2 & 3 & 1 / seq: second & third & first / seq: choose & assign & update / seq: pick & assign & move
@@ -245,7 +245,7 @@ X The centroids cannot be moved before they have any points.
 T c choose k, assign the points, move the centroids
 T i move, choose, assign
 
-23 c output
+23 f output
 Q What does this program display?
 ```python
 points = [(1, 2), (3, 4), (5, 9)]

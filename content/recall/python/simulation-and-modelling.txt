@@ -30,7 +30,7 @@ X Being unable to repeat it is not a weakness: it can be run as often as you lik
 T c it might be inaccurate because of wrong assumptions
 T i it cannot be repeated
 
-4 c output
+4 f output
 Q What does this program display?
 ```python
 import random
@@ -46,7 +46,7 @@ X The numbers only look random: a formula makes them.
 T c True
 T i False
 
-5 c output
+5 f output
 Q What does this program display?
 ```python
 state = 7
@@ -139,7 +139,7 @@ X Steps to the left and right cancel, so four times the steps is not four times 
 T c 16
 T i 32
 
-13 c output
+13 f output
 Q What does this program display?
 ```python
 s, i, r = 990, 10, 0
@@ -156,7 +156,7 @@ X People move between the three groups; they do not vanish.
 T c 1000 True
 T i 990 True
 
-14 c explain
+14 f explain
 Q In an epidemic model, what does "flattening the curve" do to the peak?
 A It makes it **lower** and **later**.
 P lower / smaller / less high / reduce / reduces / reduced / later / delay / delays / delayed / fewer people ill at once / fewer at once / spread out / spreads out
@@ -188,7 +188,7 @@ T i that computers are fast
 
 @ The Game of Life
 
-17 c scen
+17 f scen
 Q In the Game of Life, a live cell has 4 live neighbours. What happens to it in the next generation?
 A It **dies**, from overcrowding.
 P dies / die / dead / death
@@ -198,7 +198,7 @@ X More neighbours are not always better.
 T c it dies
 T i it survives
 
-18 c scen
+18 f scen
 Q A dead cell has exactly 3 live neighbours. What happens to it?
 A It **comes to life**.
 P comes to life / born / becomes alive / alive / becomes live / turns on / live cell / comes alive / lives
@@ -275,7 +275,7 @@ X A large change in the output is not proof of a bug.
 T c the model is sensitive to it so it needs to be accurate
 T i it does not matter
 
-25 c output
+25 f output
 Q What does this program display?
 ```python
 arrivals = [0, 1, 2]

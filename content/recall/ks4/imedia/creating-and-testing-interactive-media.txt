@@ -57,7 +57,7 @@ T c a consistent convention in lower case
 T p lower case
 T i capital letters
 
-6 c misc
+6 f misc
 Q Give one folder an interactive product's assets should be sorted into.
 A `images/`, `audio/`, `video/` or `css/`.
 P images / image / pictures / audio / sound / sounds / video / videos / css / styles / fonts
@@ -87,11 +87,11 @@ T c it breaks when the project moves
 T c the file won't be found on another computer
 T i it is too long
 
-9 c explain need=2
+9 s explain need=2
 Q Besides the exports, what else should you keep, and where?
 A Every **source file**, backed up in a **second location**.
-P source / source files / source file / project file / originals / original / working file
-P second location / backup / back up / backed up / another location / cloud / usb / external / two places
+P source / source files / source file / project file / originals / original / working file ; assets / raw files / unexported / editable / layered / master / psd / working copy / project files / all the files
+P second location / backup / back up / backed up / another location / cloud / usb / external / two places ; somewhere else / different place / different location / different drive / two locations / onedrive / google drive / hard drive / another drive / separate / another device / different device / online / server / network
 E Exports cannot be edited properly.
 X Keeping only the exports loses the editable work.
 T c the source files, backed up in a second location
@@ -191,7 +191,7 @@ T i bright colours
 
 @ Preparing and optimising assets
 
-17 c def
+17 f def
 Q What is repurposing an asset?
 A Changing its **size**, **format** or **content** so it **suits the product**.
 P size / resize / resizing / format / convert / converting / content / crop / cropping / trim / trimming / compress / compressing / suits / suit / adapt / adapting / change / changing / edit / editing
@@ -211,7 +211,7 @@ X SVG is for logos and icons.
 T c JPG
 T i SVG
 
-19 c misc
+19 f misc
 Q Which format suits narration and sound effects?
 A **MP3** or **AAC**.
 P mp3 / aac / m4a
@@ -232,18 +232,18 @@ X AVI files are large and less widely supported.
 T c MP4
 T i AVI
 
-21 c explain need=2
+21 s explain need=2
 Q Why are captions included with video in an interactive product?
 A For **accessibility**, and for viewers with the **sound off**.
-P accessibility / accessible / deaf / hard of hearing / hearing impaired / hearing / disabilities / disabled
-P sound off / muted / mute / no sound / quiet / without sound / noisy / public
+P accessibility / accessible / deaf / hard of hearing / hearing impaired / hearing / disabilities / disabled ; can't hear / cannot hear / hard to hear / struggle to hear / everyone can / other languages / disability / different language / inclusive / different needs
+P sound off / muted / mute / no sound / quiet / without sound / noisy / public ; volume / loud / sound is off / turned off / sound turned down / without audio / no audio / headphones / library / on a bus / on the train / silent / silently
 E Captions can be a text track or burned in.
 X Captions are not decoration.
 T c for deaf viewers and people with the sound off
 T p for deaf viewers
 T i to look nice
 
-22 c scen
+22 s scen
 Q A 10 MB photograph makes every screen sluggish. What two steps fix it, in order?
 A **Resize** it to the display size, **then compress** it.
 P seq: resize / resized / resizing / scale down / scale it down & compress / compressed / compressing / compression / optimise / optimize
@@ -264,7 +264,7 @@ T i big files look better
 
 @ Making it interactive
 
-24 c term
+24 f term
 Q What is an area of an image that responds when it is selected?
 A A **hotspot**.
 P hotspot / hotspots / hot spot / hot spots
@@ -274,7 +274,7 @@ X A rollover changes appearance on hover.
 T c a hotspot
 T i a rollover
 
-25 c term
+25 f term
 Q What is a change in appearance when the pointer moves over an element?
 A A **rollover**.
 P rollover / rollovers / hover / hover state / mouseover
@@ -285,7 +285,7 @@ T c a rollover
 T c a hover effect
 T i a hotspot
 
-26 c explain
+26 s explain
 Q Why should a tap appear to do something straight away?
 A A tap that seems to do nothing **gets tapped again**, which is how users **break things**.
 P tapped again / tap again / taps again / press again / click again / clicks again / twice / double / repeat / break / breaks / broken / confused / unsure / know it worked / knows it worked
@@ -295,7 +295,7 @@ T c otherwise they tap again and break things
 T c so users know it worked
 T i to look good
 
-27 c misc
+27 f misc
 Q Where should the navigation bar appear?
 A In the **same place** on every screen.
 P same place / same position / same spot / consistent / consistently / every screen / every page / always there / always in
@@ -329,7 +329,7 @@ T c feedback and a score
 T p a score
 T i a picture
 
-30 c explain
+30 s explain
 Q Why should sound and video not play automatically?
 A **Autoplay with sound** is **unexpected**: users should **choose** when it plays, with **visible controls**.
 P unexpected / surprise / surprising / startle / annoying / choose / choice / control / controls / in control / when they want / their choice / disturb / disturbing / loud / embarrassing / screen reader
@@ -342,7 +342,7 @@ T i it saves battery
 31 c explain
 Q When extra content is revealed with a show and hide control, what must it not do?
 A **Move other content unexpectedly**.
-P move / moves / moving / shift / shifts / jump / jumps / push / pushes / unexpectedly / layout / not move / doesn't move / don't move / not shift / not jump / not push / shouldn't move / should not move / must not move
+P move / moves / moving / shift / shifts / jump / jumps / push / pushes / unexpectedly / layout / not move / doesn't move / don't move / not shift / not jump / not push / shouldn't move / should not move / must not move ; cover / covers / hide other / overlap / overlaps
 E The control should be clear too.
 X Loading speed is not the main concern.
 T c move other content unexpectedly
@@ -351,7 +351,7 @@ T i load too fast
 
 @ Saving, exporting and publishing
 
-32 c misc
+32 f misc
 Q A website product is opened from which file?
 A `index.html`.
 P index / index.html / home page / homepage
@@ -392,7 +392,7 @@ T c it runs without the editor
 T c it works on its own
 T i it is in the editor
 
-36 c exam self exam=3
+36 s exam self exam=3
 Q Explain why an interactive product should be built structure first, then content, then styling.
 A Building the **structure first** makes the product clickable end to end early, so navigation problems show while they are cheap to fix. **Content** goes in once the screens are fixed, and **styling last** avoids restyling everything each time the structure changes.
 P Structure first: the navigation works end to end before anything looks finished

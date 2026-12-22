@@ -274,7 +274,7 @@ T i positive and negative
 
 @ Applying logic
 
-27 c exam self exam=2
+27 s exam self exam=2
 Q A garden light turns on if it is dark AND movement is detected. Write a Boolean expression for the light.
 A `Light = Dark AND Movement`
 P Uses Dark and Movement as the two inputs
@@ -282,7 +282,7 @@ P Joins them with AND
 E The word "and" in the description maps straight onto an AND gate.
 X OR would turn the light on in the dark even without movement.
 
-28 c exam self exam=2
+28 s exam self exam=2
 Q A school bell rings if it is break time OR the fire button is pressed. Write a Boolean expression for the bell.
 A `Bell = Break OR Fire`
 P Uses Break and Fire as the two inputs

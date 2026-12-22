@@ -43,7 +43,7 @@ T c there is no extra detail, so the pixels just get bigger
 T c the same pixels are stretched
 T i the computer runs out of memory
 
-5 c explain
+5 s explain
 Q What happens to a vector logo when you enlarge it to fill the screen?
 A It stays **sharp**: the shapes are redrawn at the new size.
 P sharp / smooth / clear / same quality / no loss / doesn't lose / does not lose / doesn't go blocky / does not go blocky / not blocky / crisp / redrawn
@@ -75,7 +75,7 @@ T c PNG
 T c jpeg
 T i SVG
 
-8 c scen
+8 s scen
 Q Which kind of image suits a company logo?
 A **Vector**: it must stay sharp at every size.
 P vector
@@ -110,8 +110,9 @@ T p the number of pixels
 11 c compare need=2
 Q How is editing a vector different from editing a bitmap?
 A In a vector you move and edit **whole shapes**; in a bitmap you change **individual pixels**.
-P shapes / whole shapes / each shape / objects / shape
+P shapes / whole shapes / each shape / objects / shape ; paths / path / lines / curves / nodes
 P pixels / individual pixels / each pixel / pixel
+W seq: vector / vectors & pixel / pixels & bitmap / bitmaps & shape / shapes / object / objects ; seq: bitmap / bitmaps & shape / shapes / object / objects & vector / vectors & pixel / pixels
 E Every vector shape can be selected and edited afterwards.
 X A bitmap does not remember which pixels made a circle.
 T c vectors edit whole shapes, bitmaps edit individual pixels
@@ -171,7 +172,7 @@ T c it separates the shapes again
 T c each shape moves on its own
 T i it deletes the shapes
 
-17 c term
+17 f term
 Q Which operation merges shapes into one?
 A **Union**.
 P union
@@ -181,7 +182,7 @@ X Intersection keeps only the overlap.
 T c union
 T i intersection
 
-18 c term
+18 f term
 Q Which operation keeps only the overlapping part of two shapes?
 A **Intersection**.
 P intersection / intersect
@@ -191,7 +192,7 @@ X Exclusion does the opposite: it removes the overlap.
 T c intersection
 T i exclusion
 
-19 c term
+19 f term
 Q Which operation keeps everything except the overlap?
 A **Exclusion**.
 P exclusion / exclude
@@ -211,7 +212,7 @@ T c one circle is cut out of the other with difference
 T c subtract one circle from the other
 T i join them with union
 
-21 c explain
+21 s explain
 Q Why use the align and distribute tools rather than dragging shapes by eye?
 A They place shapes **exactly**, which makes a design look **professional**.
 P exact / exactly / precise / precisely / accurate / accurately / perfectly / properly / centred / centered / even / evenly / neat / neater / professional / lined up
@@ -223,7 +224,7 @@ T i it is more fun
 
 @ Designing a good logo
 
-22 c explain
+22 s explain
 Q Why must a logo be simple?
 A It must be **recognisable** at **16 pixels** on a browser tab, as well as on a poster.
 P recognisable / recognizable / recognise / recognize / small / tiny / 16 pixels / browser tab / any size / still work / still be seen / easy to remember / memorable
@@ -236,7 +237,7 @@ T i so it is quick to draw
 23 c explain
 Q Why should a logo be distinctive?
 A So it does **not look like** other logos in the same industry.
-P doesn't look like / does not look like / not look like / don't look like / other logos / stand out / stands out / different / unique / memorable / not confused / confused / mistaken
+P doesn't look like / does not look like / not look like / don't look like / other logos / stand out / stands out / different / unique / memorable / not confused / confused / mistaken ; remember / remembers / recognise / recognises / recognised / recognisable / not mix it up / don't mix it up / do not mix it up / not get mixed up / know it is you / know it is them / easy to spot
 E People should know whose logo it is at a glance.
 X Copying the style of a famous logo makes it forgettable.
 T c so it does not look like other logos

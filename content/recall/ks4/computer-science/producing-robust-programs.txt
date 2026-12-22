@@ -51,7 +51,7 @@ T c ask the user to type it twice
 T c make them confirm it
 T i check it is at least 8 characters long
 
-6 c explain
+6 s explain
 Q A date of birth of 01/01/1900 passes validation. Why might it still be wrong?
 A Validation only checks that it is **sensible**, not that it is **correct**: the user may have **typed the wrong date**.
 P not correct / not right / wrong date / typed wrong / typed it wrong / typo / mistake / mistyped / not the real / not their real / not accurate / incorrect / not true / lying / lie / made up / accident / accidentally / sensible but / possible but / valid but / only checks
@@ -81,7 +81,7 @@ T c presence check
 T c a presence check
 T i range check
 
-9 c term
+9 f term
 Q Which validation check makes sure an email address contains an at sign?
 A A **format check**.
 P format / pattern
@@ -91,7 +91,7 @@ T c format check
 T c it checks the pattern
 T i length check
 
-10 c term
+10 f term
 Q Which validation check makes sure an age is entered as a whole number?
 A A **type check**.
 P type / data type
@@ -111,7 +111,7 @@ T c range check
 T c a range check
 T i presence check
 
-12 c scen
+12 s scen
 Q A form only accepts the sizes Small, Medium or Large. Which validation check suits it?
 A A **look up check**: the value must be one of a permitted list.
 P look up / lookup / list / permitted / allowed values
@@ -121,7 +121,7 @@ T c a look up check
 T c check it against a list
 T i range check
 
-13 c explain
+13 s explain
 Q Why should a program ask for input again when it fails validation, rather than stopping?
 A So the program **keeps running** instead of **crashing**, and the user gets **another chance** to enter valid data.
 P crash / crashing / crashes / keeps running / keep running / keeps going / still works / continues / another chance / try again / tries again / second chance / re enter / doesn't stop / not stop / not end
@@ -151,7 +151,7 @@ T c a password
 T c fingerprint scanning
 T i a range check
 
-16 c explain
+16 s explain
 Q How does two factor authentication make an account safer?
 A A **second check**, such as a **code sent to a separate device**, is needed, so a **stolen password alone** is not enough.
 P second / code / phone / device / another / extra / separate / password alone / not enough / both / two things / 2 things / steal / stolen
@@ -208,7 +208,7 @@ T c why the code does something
 T c the reason for a tricky part
 T i every single line
 
-21 c explain
+21 s explain
 Q A program uses the variable names `x1`, `x2` and `x3`. Why does this make it harder to maintain?
 A The names **do not explain what each variable stores**, so another programmer has to work it out.
 P not explain / don't explain / doesn't explain / meaningless / not meaningful / not descriptive / no meaning / unclear / not clear / confusing / hard to understand / hard to read / don't know what / not know what / can't tell / cannot tell / what they store / what they hold / what each / mix up / mixed up
@@ -260,7 +260,7 @@ T c an error that breaks the rules of the language
 T c a mistake like a missing colon so the code won't run
 T i the program gives the wrong answer
 
-26 c def
+26 f def
 Q What is a logic error?
 A The program **runs**, but gives the **wrong result**.
 P wrong / incorrect / unexpected / not what was intended / not what you wanted / not the right / not correct / not expected
@@ -271,7 +271,7 @@ T c the program runs but gives the wrong result
 T c it gives an incorrect answer
 T i the code breaks the rules so it won't run
 
-27 c def
+27 f def
 Q What is a runtime error?
 A An error that makes the program **crash while it is running**.
 P crash / crashes / crashing / stops / stop / halts / freezes / fails while / while running / when running / as it runs / during

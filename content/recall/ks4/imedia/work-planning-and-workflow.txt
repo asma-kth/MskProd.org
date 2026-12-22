@@ -10,7 +10,7 @@ T c a schedule of tasks and durations
 T c a timeline of the tasks
 T i a mood board
 
-2 c def
+2 f def
 Q What makes one task dependent on another?
 A It **cannot start until** the other **finishes**.
 P can't start until / cannot start until / not start until / until / relies on / relies / needs / waits / wait / finished first / finish first
@@ -30,7 +30,7 @@ X Starting at the same moment does not make both dependent.
 T c editing
 T i the poster design
 
-4 c explain
+4 s explain
 Q Editing depends on filming, but the poster design does not. Filming overruns. What happens to the poster design?
 A It can still **start on time**, because it **needs nothing** from filming.
 P on time / start on time / starts on time / still start / not affected / unaffected / needs nothing / doesn't need / does not need / independent / carry on / carries on / doesn't have to wait / does not have to wait / no need to wait / not wait / doesn't wait / does not wait / not delayed / isn't delayed / is not delayed / won't be delayed / will not be delayed
@@ -41,7 +41,7 @@ T c it can still start on time
 T c it is not affected
 T i it is delayed
 
-5 c term
+5 f term
 Q A client sign off date marked in a plan is an example of what?
 A A **milestone**.
 P milestone / milestones
@@ -51,7 +51,7 @@ X A milestone is not a task with a duration.
 T c a milestone
 T i a dependency
 
-6 c def
+6 f def
 Q What is contingency in a work plan?
 A **Spare time** deliberately built in for **problems**.
 P spare time / extra time / buffer / backup plan / back up plan / plan b / just in case / in case / problems / alternative
@@ -61,7 +61,7 @@ T c spare time built in for problems
 T c a backup plan in case something goes wrong
 T i working faster
 
-7 c term
+7 f term
 Q What sets the shortest possible length of a project?
 A The **critical path**: the chain of dependent tasks.
 P critical path / dependent tasks / chain / dependencies
@@ -87,7 +87,7 @@ T c locations and software
 T p people
 T i the logo
 
-9 c def
+9 f def
 Q In a work plan, what is a task?
 A One unit of work with a **clear finish**.
 P unit / piece of work / job / one thing / clear finish / clear end / step / activity
@@ -153,7 +153,7 @@ T i how much it costs
 
 @ Workflow and the production phases
 
-15 c misc
+15 f misc
 Q In which phase does filming happen?
 A **Production**.
 P production
@@ -184,7 +184,7 @@ T c a risk assessment
 T c booking locations
 T i editing
 
-18 c explain
+18 s explain
 Q Why do teams that skip pre production lose time later?
 A Every missing **decision** has to be made **late**, with less information and more already built on top.
 P decisions / decision / made late / late / later / less information / built on top / redo / rework / mistakes / problems / fix / fixing / changes
@@ -247,7 +247,7 @@ T c the layered working file
 T c the original project file
 T i nothing
 
-24 c explain
+24 s explain
 Q Why is one copy of your work not a backup?
 A If it is **lost** or **corrupted**, there is nothing to recover from: keep a copy in a **second location**.
 P second location / second copy / another location / another copy / elsewhere / two copies / lost / lose / corrupted / corrupt / broken / fails / off site / cloud
@@ -259,10 +259,10 @@ T i it is fine
 
 @ Risk, contingency and resources
 
-25 c scen
+25 s scen
 Q Give one contingency for equipment failure on a shoot.
 A A **spare battery**, a **spare card**, or a **second camera**.
-P spare / spares / second camera / backup camera / back up / backup / extra battery / extra / another camera
+P spare / spares / second camera / backup camera / back up / backup / extra battery / extra / another camera ; second one / two cameras / other camera / another one / borrow / hire / rent / replacement / replace / phone / more than one / test it before / check it before / check equipment
 E Equipment fails at the worst moment.
 X Hoping it works is not contingency.
 T c a spare battery
@@ -279,17 +279,17 @@ T c a reserve date
 T c an indoor alternative
 T i film anyway
 
-27 c scen
+27 s scen
 Q Give one contingency for a contributor pulling out.
 A A **reserve** interviewee, or shooting the **flexible material first**.
-P reserve / backup / another person / replacement / replace / someone else / substitute / flexible material / flexible
+P reserve / backup / another person / replacement / replace / someone else / substitute / flexible material / flexible ; different person / other person / second person / stand in / stand by / standby / another interviewee / other people / extra person / extra people / another contributor / another actor / understudy / change the order / film something else / shoot something else / film other / reschedule
 E Plan for people being unavailable.
 X Cancelling the project is not contingency.
 T c a reserve interviewee
 T c have a replacement ready
 T i cancel the project
 
-28 c explain
+28 s explain
 Q Why is "I would work faster" not contingency?
 A Contingency names a **specific risk**, an **alternative**, and puts **spare time** in the plan.
 P specific risk / risk / alternative / plan b / spare time / extra time / buffer / in the plan / not a plan / no plan / wishful / optimism / optimistic / not realistic / unrealistic / hope
@@ -302,7 +302,7 @@ T i it is a good plan
 29 c explain
 Q A plan finishes exactly on the deadline. What is wrong with it?
 A It has **no contingency**: no spare time for problems.
-P no contingency / contingency / no spare time / no extra time / no buffer / no room / no time for problems / nothing spare / no slack
+P no contingency / contingency / no spare time / no extra time / no buffer / no room / no time for problems / nothing spare / no slack ; something goes wrong / anything goes wrong / things go wrong / goes wrong / if there is a problem / any problem / no extra days / no spare / nothing extra / no leeway / no time left / no gap / delay / delays / will be late / would be late / could be late / overrun / not realistic
 E Contingency days go before the deadline, not after.
 X Finishing on the deadline is not good planning.
 T c it has no contingency
@@ -323,7 +323,7 @@ T i disk space
 31 c explain
 Q Why should asset licences be cleared before production, not after?
 A An unlicensed asset found late means **rework**, or the product **cannot be published**.
-P can't use / cannot use / can't publish / cannot publish / redo / rework / replace / replaced / wasted / waste / copyright / illegal / legal / sued / fined / late
+P can't use / cannot use / can't publish / cannot publish / redo / rework / replace / replaced / wasted / waste / copyright / illegal / legal / sued / fined / late ; make it again / start again / do it again / redo it / remake / refused / say no / permission is not given / permission not given / may not get permission / might not get permission / do not get permission / delay / delays / waste of time / cost more
 E Clear licences before production, not after.
 X Licences are not just paperwork.
 T c finding out late means rework or it cannot be published

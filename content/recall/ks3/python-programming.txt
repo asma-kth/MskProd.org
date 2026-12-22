@@ -4,7 +4,7 @@
 Q What is a subroutine?
 A A **named block of code** you can **call** whenever you need it.
 P named / name / block of code / section of code / piece of code / chunk of code
-P call / called / calling / whenever / reuse / used again / any time
+P call / called / calling / whenever / reuse / used again / any time ; use again / use it again / used many times / used over and over / use many times
 E `grade_for(mark)` calls a subroutine.
 X A subroutine is part of a program, not a separate program.
 T c a named block of code you can call whenever you need it
@@ -21,7 +21,7 @@ X `print` shows a value; it does not send it back.
 T c return
 T i print
 
-3 c output
+3 s output
 Q What does `grade_for(40)` return?
 ```python
 def grade_for(mark):
@@ -43,7 +43,7 @@ T i Distinction
 4 c explain
 Q Why does a well structured main program read almost like English?
 A The work is done in **subroutines with meaningful names**.
-P named / names / subroutines / functions / meaningful / descriptive / each job / steps
+P named / names / subroutines / functions / meaningful / descriptive / each job / steps ; function names / sensible names / good names / clear names / names say / names tell / names explain / names describe / split into / broken into
 E `mark = get_valid_mark("Enter the mark: ")` says what it does.
 X It is not because Python is English.
 T c the work is in subroutines with meaningful names
@@ -61,7 +61,7 @@ T c only inside the subroutine that created it
 T c within the function
 T i everywhere in the program
 
-6 c def
+6 f def
 Q What is a global variable?
 A A variable that exists **everywhere** in the program.
 P everywhere / whole program / entire program / anywhere / all of the program / throughout
@@ -139,7 +139,7 @@ T c at the start
 T c at index 0
 T i at the end
 
-13 c output
+13 f output
 Q `grid = [[3, 8, 1], [6, 2, 9]]`. What is `grid[1][2]`?
 A **9**.
 P all: 9
@@ -169,7 +169,7 @@ X It does not give the key itself.
 T c 9
 T i 82
 
-16 c explain
+16 s explain
 Q Why is a dictionary often more readable than a list for a student record?
 A Each value has a **meaningful key**, instead of a numbered index.
 P key / keys / name / names / label / labels / meaningful / not a number / instead of a number / instead of an index / no index / don't need to remember
@@ -203,10 +203,10 @@ T c it erases it
 T c it deletes everything
 T i it adds to the end
 
-19 c explain
+19 s explain
 Q What is the `\n` at the end of each line written to a file for?
 A It is the **newline**, so each record goes on **its own line**.
-P new line / newline / next line / own line / separate line / line break
+P new line / newline / next line / own line / separate line / line break ; start a line / starts a line / different line / different lines / each on a line / line by itself / separates the lines / separate the lines / enter / go down a line / moves down
 E Without it, the file would hold everything on one line.
 X It is not a backslash to print.
 T c a newline, so each record is on its own line
@@ -216,14 +216,14 @@ T i it ends the file
 20 c explain
 Q Why use `with open(...)` to open a file?
 A It **closes the file automatically**, even if something goes wrong.
-P closes / close / closed / automatically
+P closes / close / closed / automatically ; shuts / shut / don't have to close / do not have to close / don't need to close / do not need to close / no need to close / don't forget to close
 E You do not have to remember to call `close()`.
 X It does not make the file bigger.
 T c it closes the file automatically
 T c the file is always closed
 T i it reads faster
 
-21 c output
+21 f output
 Q `name, score = "Ben,64".split(",")`. What data type is `score`?
 A A **string**.
 P string / str / text
@@ -234,7 +234,7 @@ T c a string
 T c text
 T i an integer
 
-22 c explain
+22 s explain
 Q Why does a program use `try` and `except FileNotFoundError` when it loads a file?
 A So it **does not crash** when the file **does not exist yet**.
 P doesn't crash / does not crash / not crash / won't crash / without crashing / file doesn't exist / file does not exist / missing file / not there / first time / start fresh / starting fresh / handle / handles
@@ -254,7 +254,7 @@ X It gives the key, not the value 9.
 T c Ben
 T i Ann
 
-24 c term
+24 f term
 Q In `def greet(name):`, what is `name`?
 A A **parameter**.
 P parameter
@@ -264,7 +264,7 @@ X The value itself, such as "Sam", is the argument.
 T c a parameter
 T i an argument
 
-25 c term
+25 f term
 Q In `greet("Sam")`, what is `"Sam"`?
 A An **argument**.
 P argument

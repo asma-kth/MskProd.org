@@ -10,7 +10,7 @@ X Sorting into groups is classification.
 T c a number
 T i yes or no
 
-2 c calc
+2 f calc
 Q A model says: score = 6 times hours, plus 30. What score does it predict for 5 hours?
 A **60**.
 P 60
@@ -32,7 +32,7 @@ T c each extra hour adds 6 marks and with no revision you get 30
 T p each extra hour adds 6 marks
 T i they are both hours
 
-4 c misc
+4 f misc
 Q What are the two parameters of a straight line model, and what does training do to them?
 A The **weight** and the **bias**; training **finds the values** that fit the data best.
 P seq: weight & bias / seq: slope & intercept / seq: gradient & intercept / seq: w & b / seq: m & c / seq: bias & weight / seq: intercept & slope / seq: weight & intercept / seq: slope & bias
@@ -44,7 +44,7 @@ T i hours and score
 
 @ Measuring the error
 
-5 c calc
+5 f calc
 Q A student scored 58, and the model predicted 65. What is the residual?
 A `-7`, since `58 - 65` is below zero.
 P -7 / minus 7 / negative 7
@@ -54,7 +54,7 @@ X A negative residual means that the prediction was too high.
 T c -7
 T i 123
 
-6 c calc
+6 f calc
 Q The residuals are `3`, `-1` and `2`. What is the mean squared error, to one decimal place?
 A **4.7**.
 P 4.7 / 4.67 / 4.66 / 4.667 / 14/3
@@ -106,7 +106,7 @@ T i MAE
 
 @ Fitting the best line
 
-11 c def
+11 f def
 Q What makes the least squares line better than every other straight line for the same data?
 A It has the **smallest mean squared error**.
 P smallest error / lowest error / least error / smallest mean squared / lowest mean squared / smallest mse / lowest mse / smallest squared / lowest squared / minimum error / minimises / minimise / minimum / smallest total / smallest sum / closest
@@ -186,7 +186,7 @@ X The model is not wrong: it is our comparison that is unfair.
 T c because the features are in different units and scales
 T i weights are random
 
-18 c calc
+18 f calc
 Q A model has 12 features. How many weights and how many biases does it have?
 A **12** weights and **1** bias.
 P seq: 12 & 1 / seq: twelve & one / seq: 12 & one

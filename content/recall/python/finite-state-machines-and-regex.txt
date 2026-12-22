@@ -1,6 +1,6 @@
 @ Finite state machines
 
-1 c misc need=4
+1 f misc need=4
 Q Name the four things that describe a finite state machine.
 A Its **states**, its **start state**, its **inputs** and its **transitions**.
 P states / set of states / list of states
@@ -24,7 +24,7 @@ X It is not left open: the last push locks it behind the person.
 T c locked
 T i unlocked
 
-3 c output
+3 f output
 Q What does this program display?
 ```python
 table = {("A", "0"): "A", ("A", "1"): "B", ("B", "0"): "C", ("B", "1"): "B",
@@ -110,7 +110,7 @@ T i it remembers everything
 
 @ Regular expressions
 
-10 c misc
+10 f misc
 Q Which of these does the pattern `ca*t` match in full: `ct`, `cat`, `caat`?
 A **All three**.
 P all three / all of them / every one / all: ct & cat & caat / all match / each of them / all 3 / they all
@@ -120,7 +120,7 @@ X The star does not mean "one or more"; that is `+`.
 T c all of them
 T i only cat
 
-11 c misc
+11 f misc
 Q Which quantifier means "one or more"?
 A `+`
 P + / plus / plus sign
@@ -130,7 +130,7 @@ X `*` allows none at all.
 T c +
 T i *
 
-12 c misc
+12 f misc
 Q In the pattern `colou?r`, what does the question mark do to the u?
 A It makes it **optional**: zero or one u.
 P optional / may be missing / can be missing / might be missing / may or may not / might or might not / can be there or not / there or not / zero or one / 0 or 1 / once or not at all / not needed / doesn't need to be / does not need to be / doesn't have to be / does not have to be / isn't needed / with or without
@@ -141,7 +141,7 @@ T c it's optional
 T c the u can be there or not
 T i one or more
 
-13 c output
+13 f output
 Q What does this program display?
 ```python
 import re
@@ -240,7 +240,7 @@ T i aabb
 
 @ Regular languages and their limits
 
-21 c misc
+21 f misc
 Q What are the languages called that a finite state machine can accept and a regular expression can describe?
 A **Regular** languages.
 P regular language / regular languages / all: regular / they are regular

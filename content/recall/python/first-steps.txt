@@ -121,7 +121,7 @@ X The word Hidden never appears.
 T c Shown
 T i Hidden Shown
 
-11 c explain
+11 s explain
 Q Why is `x = x + 1  # add one to x` a poor comment?
 A It only **repeats the code** and does not say **why**.
 P repeats / repeat / repeating / already says / already clear / already tells / obvious / says the same / same as the code / reason / not why / doesn't say why / does not say why / doesn't explain why / does not explain why / no new information / not useful / isn't useful / not helpful / isn't helpful / unnecessary / can see
@@ -142,7 +142,7 @@ X The top line often shows only where the program started.
 T c the last line
 T i the first line
 
-13 f scen
+13 c scen
 Q This program will not start. Which kind of error does it contain?
 ```python
 print("Hello"
@@ -155,7 +155,7 @@ X A runtime error happens only once a program is running.
 T c SyntaxError
 T i NameError
 
-14 f scen
+14 c scen
 Q Which error does this program cause?
 ```python
 name = "Sam"
@@ -169,7 +169,7 @@ X The syntax is correct, so it is not a syntax error.
 T c NameError
 T i SyntaxError
 
-15 c scen
+15 s scen
 Q Which error does this program cause?
 ```python
 print("Age: " + 15)
@@ -192,7 +192,7 @@ X `int("10")` would work.
 T c ValueError
 T i TypeError
 
-17 f scen
+17 c scen
 Q Which error does this program cause?
 ```python
 print(10 / 0)
@@ -205,7 +205,7 @@ X The answer is not 0.
 T c ZeroDivisionError
 T i SyntaxError
 
-18 c scen
+18 s scen
 Q Which error does this program cause?
 ```python
 if 5 > 3:
@@ -229,7 +229,7 @@ X A program with a syntax error does not run at all.
 T c a syntax error is found before it runs and a runtime error happens while it is running
 T i a runtime error is found before it runs and a syntax error happens during running
 
-20 c output
+20 s output
 Q How many lines are displayed before this program stops with an error?
 ```python
 print("One")
@@ -277,7 +277,7 @@ X Changing the code at random hides the problem.
 T c print it
 T i guess
 
-24 c scen
+24 s scen
 Q A student writes 50 lines before running any of them, and it fails. What should they do next time?
 A Run it **every few lines**.
 P every few lines / few lines / more often / regularly / as they go / as you go / small / smaller / after each / bit by bit / little by little / step by step / one part at a time / test each / earlier / sooner
@@ -287,7 +287,7 @@ X Writing less code overall is not the point.
 T c run it more often
 T i write 100 lines
 
-25 f scen
+25 c scen
 Q This line should display Hello, but it causes an error. What is missing? `print(Hello)`
 A **Quotation marks** around Hello.
 P quotation marks / quotes / quotation / speech marks / inverted commas / quote marks / apostrophes
@@ -298,7 +298,7 @@ T c quotation marks
 T c speech marks around Hello
 T i a colon
 
-26 c exam self exam=3
+26 s exam self exam=3
 Q Write a program that displays the name of your school on one line and your year group on the next. Include a useful comment.
 A For example:
 ```python
