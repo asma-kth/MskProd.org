@@ -1,0 +1,295 @@
+@ Heaps
+
+1 c def
+Q What must be true of every parent in a min heap?
+A It is **less than or equal to** both of its **children**.
+P less than / smaller / <= / lower / not bigger / not larger / not greater / no bigger / no larger / no greater / isn't bigger / isn't larger / isn't greater
+W greater than / larger than / bigger than / equal to twice
+E So the smallest item of all is at the root.
+X In a max heap, the parent is the larger one.
+T c it is smaller than its children
+T i it is larger than its children
+
+2 c scen
+Q Is `[2, 7, 4, 9, 8, 5]` a valid min heap, stored in a list?
+A **Yes**: each parent is no larger than its children.
+P it is a valid / valid min / it is valid / yes it is / yes because / yes each / yes every / each parent / every parent / all parents / smaller than its children / smaller than their children
+W no it / not valid / isn't valid / not a heap / isn't a heap / not in order / isn't in order / not sorted
+E 2 is over 7 and 4; 7 is over 9 and 8; 4 is over 5.
+X A heap does not have to be in sorted order.
+T c yes because every parent is smaller than its children
+T i no it is not sorted
+
+3 c calc
+Q A heap is stored from index 0. What is the index of the left child of the item at index 4?
+A **9**.
+P 9
+W 8 / 10 / 5
+E 2 times 4, plus 1.
+X 2 times 4 would work only if the list began at index 1.
+T c 9
+T i 8
+
+4 c calc
+Q A heap is stored from index 0. What is the index of the parent of the item at index 10?
+A **4**.
+P 4
+W 5 / 9
+E (10 minus 1) DIV 2 is 4.
+X 10 DIV 2 would give 5, which is wrong here.
+T c 4
+T i 5
+
+5 c scen
+Q A new item is added to a min heap. Where is it placed first?
+A At the **end** of the list, before it is sifted up.
+P end / last / bottom / next free / next empty / final / back
+W root / top / front / first / middle
+E This keeps the tree complete.
+X It does not go straight to the root.
+T c at the end
+T i at the root
+
+6 c scen
+Q The root is removed from a heap. Which item takes its place before sifting down?
+A The **last item** in the heap.
+P last / end / final / bottom
+W smallest child / left child / second item / next smallest
+E The tree then stays complete.
+X The smaller child moves up later, during the sifting.
+T c the last item
+T i left child
+
+7 c output
+Q What does this program display?
+```python
+import heapq
+h = [9, 4, 7, 1]
+heapq.heapify(h)
+heapq.heappop(h)
+print(h[0])
+```
+A **4**.
+P 4
+W 1 / 7 / 9 / 4 or / or 4
+E 1 is removed, so 4 is now the smallest.
+X The first item of the original list is not used.
+T c 4
+T i 1
+
+8 c explain
+Q Why is a heap not the same as a sorted list?
+A Only the **root** is sure to be the **smallest**; the rest is **partly ordered**.
+P only the root / only the first / only the top / only guarantees the / only guarantee / partly / partially / rest is not / rest isn't / rest are not / rest aren't / not fully / isn't fully / not completely / isn't completely / others are not / others aren't / other items are not / not all in order / second item may / siblings / only parent / only parents
+W a heap is slower / a heap is bigger
+E The second item in the list may not be the second smallest.
+X Pop the items to get them in order.
+T c only the first item is guaranteed to be the smallest
+T i a heap is slower
+
+9 s compare need=2
+Q How long does it take to look at the smallest item in a min heap, and to remove it? Use Big O.
+A Looking is `O(1)`; removing is `O(log n)`.
+P o(1) / constant
+P o(log n) / logarithmic / log n
+W o(n) / linear / o(n log n)
+E After removing the root, an item may be sifted down the whole height of the tree.
+X Removing is not constant, because the heap must be repaired.
+T c looking is O(1) and removing is O(log n)
+T p O(1)
+T i O(n)
+
+10 s explain
+Q Why does a heap keep the height of its tree small?
+A It is a **complete** tree: every level is **filled** before the next begins.
+P complete / filled / full / fills / fill / no gaps / without gaps / balanced / level by level
+W it is sorted / it removes items
+E A million items need only about 20 levels.
+X A binary search tree can become one long line, but a heap cannot.
+T c every level is full before the next one starts
+T i it is sorted
+
+11 s scen
+Q You need the 10 highest scores from a stream of a million. Why keep a min heap of 10 and not sort everything?
+A It holds only **10 scores** at a time, so it needs far less **memory** and work.
+P memory / space / storage / only 10 / only ten / just 10 / just ten / holds 10 / holds ten / stores 10 / stores ten / less work / faster / quicker / fewer comparisons / not store all / don't store all / not need to store / don't need to store / not sort all / don't sort all
+W sorting is impossible / it is more accurate
+E A new score matters only if it beats the root, the weakest of the 10.
+X Both methods give the same answer.
+T c it only stores 10 scores so it uses less memory
+T i it is more accurate
+
+12 s output
+Q What does this program display?
+```python
+import heapq
+best = []
+for score in [5, 9, 2, 8, 7]:
+    heapq.heappush(best, score)
+    if len(best) > 3:
+        heapq.heappop(best)
+print(sorted(best))
+```
+A `[7, 8, 9]`
+P 7 8 9 / 7, 8, 9
+W 2, 5, 7 / 5, 7, 8, 9 / 2 5 7
+E The smallest is thrown out whenever there are more than 3.
+X It keeps the three largest and not the three smallest.
+T c [7, 8, 9]
+T i [2, 5, 7]
+
+@ Tries
+
+13 c def
+Q What does one node of a trie stand for?
+A **One letter**: the path from the root spells a prefix.
+P letter / character / char
+W word / whole word / number
+E Words with the same beginning share nodes.
+X A node does not hold a whole word.
+T c a letter
+T i a whole word
+
+14 c scen
+Q `cart` and `card` are stored in a trie. How many letter nodes do they share?
+A **3**: c, a and r.
+P 3 / three letters / three nodes / all: three / all: c & a & r
+W 4 / 8 / 2
+E Only the last letters are different.
+X The shared letters are stored once and not twice.
+T c 3
+T i 4
+
+15 c explain
+Q Why does a trie need a marker at the end of a word?
+A To tell a **whole word** from a **prefix** of a longer one.
+P whole word / real word / complete word / full word / actual word / prefix / part of a word / part of a longer / beginning of / where a word ends / where the word ends / word ends / end of the word / word has ended / word finishes / is a word / not a word
+W to save space / to count letters
+E Without it, `ca` would seem to be a word because `cat` is stored.
+X It does not make the trie smaller.
+T c so it knows if it's a whole word or just the start of one
+T i to count letters
+
+16 c scen
+Q A phone suggests words as you type. Why does a trie suit this better than a hash table?
+A It finds every word with a **given prefix**: a hash table needs the **whole key**.
+P prefix / prefixes / beginning / start with / starts with / starting with / begin with / begins with / first letters / letters typed / so far / whole key / whole word / exact / check every key / check every word
+W hash tables are slow / tries use less memory
+E Follow the letters typed so far, and collect everything below.
+X A trie often uses more memory, not less.
+T c a trie can find all the words that start with those letters
+T i tries use less memory
+
+17 s misc
+Q Does looking up a word in a trie take longer if a million more words are stored?
+A **No**: it depends on the **length of the word**.
+P no it is / no it's / no it depends / length of the word / length of that word / word length / number of letters / letters in the word / one step per letter / step for each letter / how long the word / each letter / one per letter / same number of steps / same time / stays the same
+W yes / longer because
+E `care` always takes four steps.
+X The number of stored words does not matter.
+T c no, it depends on the length of the word
+T i yes
+
+@ Disjoint sets
+
+18 s def
+Q In a union find structure, what do two items in the same group have in common?
+A The same **root**: `find` gives the same **representative**.
+P root / representative / same find / find gives the same / same leader / same top / same answer from find / same ancestor
+W same size / same value / same parent always
+E Each group is a tree.
+X They need not have the same direct parent.
+T c they have the same root
+T i same size
+
+19 s misc
+Q In union find, `union(a, b)` is called. What happens?
+A The **two groups** holding a and b are **merged into one**.
+P merge / merged / merges / join / joined / joins / combine / combined / combines / become one / becomes one / one group / same group / connected / connects
+W split / separated / deleted / compared
+E One root is made to point to the other.
+X Nothing is removed from either group.
+T c the groups are joined together
+T i the groups are split
+
+20 s output
+Q What does this program display?
+```python
+parent = [0, 0, 1, 3, 3]
+
+def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+print(find(2), find(4))
+```
+A **0 3**.
+P seq: 0 & 3
+W 1 3 / 2 4
+E 2 leads to 1 and then to 0. 4 leads to 3.
+X `find` does not stop at the first parent.
+T c 0 3
+T i 1 3
+
+21 s explain
+Q Why hang the smaller tree under the larger one when two groups are joined?
+A It keeps the trees **shallow**, so `find` stays **fast**.
+P shallow / short / shorter / not tall / not too tall / less tall / flat / flatter / low height / small height / fast / faster / quick / quicker / fewer steps / less steps / not deep / less deep / not get tall / doesn't get tall / height
+W to save memory / to sort the items
+E This is called union by size.
+X It does not use less memory.
+T c so the tree doesn't get too deep and find is quick
+T i to sort the items
+
+@ Minimum spanning trees
+
+22 c calc
+Q Six towns are joined by a spanning tree of roads. How many roads does it have?
+A **5**.
+P 5 / five
+W 6 / 15 / 7
+E It always has one fewer edge than vertices.
+X A sixth road would make a cycle.
+T c 5
+T i 6
+
+23 c def
+Q What does a minimum spanning tree minimise?
+A The **total weight** of its edges, while **joining every vertex**.
+P total weight / total cost / total length / total distance / sum of the weights / sum of weights / sum of the edges / overall cost / overall weight / overall length / total of the
+W number of vertices / route from one / shortest path between
+E Laying cable between offices is an example.
+X It is not the shortest route between two places.
+T c the total weight of the edges
+T i shortest path between two places
+
+24 s compare need=2
+Q How do Prim's and Kruskal's algorithms differ in the way they grow?
+A **Prim** grows **one tree** outwards; **Kruskal** joins **separate trees** by taking the cheapest edge anywhere.
+P pair: prim / prim's ~ one tree / single tree / from one vertex / from a vertex / from one node / start vertex / starting vertex / outwards / outward / connected tree / next to the tree
+P pair: kruskal / kruskal's ~ separate / forest / several trees / many trees / anywhere / sorted edges / sorts the edges / sorts all the edges / cheapest edge overall / smallest edge / sorted by weight / whole graph
+E Both give a tree with the same total weight.
+X Both of them are greedy algorithms.
+T c Prim's grows one tree from a starting vertex and Kruskal's takes the smallest edge anywhere and joins separate trees
+T i they grow in the same way
+
+25 s scen
+Q Kruskal's algorithm is offered the edges AB 3, BC 4, AC 5 and CD 6, in that order. Which edge is rejected?
+A **AC**: A and C are already joined through B, so it would make a **cycle**.
+P ac / a to c / a c / cycle / the 5 / edge 5
+W ab / bc / cd / cb
+E AB, BC and CD connect all four vertices.
+X The dearest edge, CD, is needed to reach D.
+T c AC because it makes a cycle
+T i CD
+
+26 s exam self exam=4
+Q Explain how an item is removed from a min heap, and why the time taken is `O(log n)`.
+A The root, which is the smallest item, is taken out. The last item is moved into its place. It is then swapped with its smaller child, again and again, until both children are larger or it has no children. It moves down at most one level at a time, and a complete tree of n items has about log n levels.
+P The root is removed because it is the smallest item
+P The last item is moved to the root, to keep the tree complete
+P It is swapped with its smaller child until the heap property holds
+P The number of swaps is at most the height of the tree, which is about log n
+E Use the words sift down in your answer.
+X Swapping with the larger child would break the heap property.

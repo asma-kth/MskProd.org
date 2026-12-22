@@ -1,0 +1,326 @@
+@ Binary search trees
+
+1 c def
+Q What is the root of a tree?
+A The node at the **top**, which has **no parent**.
+P top / no parent / without a parent / doesn't have a parent / does not have a parent / first node / starting node / start of the tree
+W bottom / no children / last
+E Every search starts there.
+X A node with no children is a leaf.
+T c the top node
+T i the bottom node
+
+2 c misc
+Q How many children can a node in a binary tree have, at most?
+A **2**.
+P 2 / two children / two nodes / two branches / all: two
+W 1 / 3 / any number / unlimited
+E They are called the left child and the right child.
+X A general tree can have more.
+T c 2
+T i any number
+
+3 c scen
+Q The values 8, 3 and 10 are added, in that order, to an empty binary search tree. Where does 5 go next?
+A To the **right of 3**.
+P right of 3 / right of the 3 / right child of 3 / right child of the 3 / 3's right / under 3 on the right / below 3 on the right / right side of 3 / to the right under 3
+W left of 3 / left of 10 / right of 8 / left of 8
+E 5 is less than 8, so go left. It is greater than 3, so go right.
+X It does not go directly under the root.
+T c right of 3
+T i left of 10
+
+4 c scen
+Q A binary search tree has 50 at the root. You are searching for 72. Which way do you go first?
+A **Right**, because 72 is larger.
+P right
+W left
+E Everything on the right is larger than the root.
+X The left side can be ignored completely.
+T c right
+T i left
+
+5 c explain
+Q Why is searching a balanced binary search tree fast?
+A Each comparison **discards** about **half** of what is left.
+P half / halves / halved / halving / discard / discards / discarded / ignore / ignores / ignored / removes a whole / whole subtree / whole side / rules out / throws away / eliminates / not check every / doesn't check every / log n
+W it is stored in order / it is small
+E A million nodes need only about 20 comparisons.
+X This is not true if the tree is unbalanced.
+T c each step removes half of the tree
+T i it is small
+
+6 c output
+Q What does this program display?
+```python
+tree = (6, (2, None, None), (9, None, None))
+
+def walk(node):
+    if node is None:
+        return ""
+    return walk(node[1]) + str(node[0]) + walk(node[2])
+
+print(walk(tree))
+```
+A **269**.
+P 269 / 2 6 9 / 2, 6, 9
+W 629 / 6, 2, 9 / 6 2 9
+E Left, root, right: this is an in order traversal.
+X The root is not visited first.
+T c 269
+T i 629
+
+7 c scen need=2
+Q A tree has root 6, left child 2 and right child 9. Give its pre order and post order traversals.
+A Pre order: **6, 2, 9**. Post order: **2, 9, 6**.
+P 6 2 9 / 6, 2, 9
+P 2 9 6 / 2, 9, 6
+W 2, 6, 9 / 2 6 9
+E Pre order visits the root first, and post order visits it last.
+X 2, 6, 9 is the in order traversal.
+T c pre order 6, 2, 9 and post order 2, 9, 6
+T p 6, 2, 9
+T i 2, 6, 9
+
+8 c misc
+Q Which traversal gives the values of a binary search tree from smallest to largest?
+A **In order**.
+P in order / inorder / in-order
+W pre / post / breadth
+E It visits everything smaller, then the node, then everything larger.
+X Pre order starts with the root.
+T c in order
+T i pre order
+
+9 s misc
+Q Which traversal of an expression tree gives Reverse Polish notation?
+A **Post order**.
+P post order / postorder / post-order / post
+W pre / in order because / inorder
+E The operator is visited after its two operands.
+X In order gives the usual infix form.
+T c post order
+T i pre order
+
+10 s scen
+Q You delete a node with two children from a binary search tree. Which value can take its place?
+A The **smallest** value in its **right subtree**.
+P smallest in the right / smallest value in the right / smallest on the right / smallest from the right / lowest in the right / minimum of the right / minimum in the right / smallest right / in order successor / inorder successor / successor / next largest / next biggest / largest in the left / largest value in the left / largest on the left / predecessor
+W smallest in the left / largest in the right / its left child / its parent
+E Everything on the left is still smaller, and everything on the right is still larger.
+X The largest value on the left would also work.
+T c the smallest value in the right subtree
+T i its parent
+
+11 s explain need=2
+Q The numbers 1 to 1000 are added in order to a binary search tree. What shape does it have, and how does this affect a search?
+A It becomes **one long line**, like a **linked list**, so a search may visit **every node**.
+P line / linked list / chain / one side / all right / to the right / right side / unbalanced / not balanced / isn't balanced / straight / tall / diagonal
+P every node / each node / all the nodes / all nodes / slow / slower / linear / o(n) / 1000 / one at a time / takes longer / long time / inefficient
+W balanced tree / faster
+E Each value is larger than the last, so it always goes right.
+X Sorted data is the worst case, not the best.
+T c it is a line like a linked list so searching is slow
+T p it is unbalanced
+T i it is balanced and faster
+
+12 s output
+Q What does this program display?
+```python
+def height(node):
+    if node is None:
+        return 0
+    return 1 + max(height(node[1]), height(node[2]))
+
+leaf = (1, None, None)
+print(height((5, (3, leaf, None), (8, None, None))))
+```
+A **3**.
+P 3
+W 4 / 2 / 3 or / or 3
+E The longest path is 5, 3, 1.
+X It counts levels, and not the number of nodes.
+T c 3
+T i 4
+
+@ Graphs
+
+13 c compare
+Q Give one way that a tree differs from a graph in general.
+A A tree has **no cycles**, and it has a **root**.
+P no cycles / no cycle / no loops / no loop / without cycles / without loops / can't have cycles / cannot have cycles / can't have loops / cannot have loops / doesn't have cycles / doesn't have loops / root / one path / only one path / hierarchy / parent
+W a tree has cycles / a graph has a root / tree has loops
+E Every tree is a graph, but not every graph is a tree.
+X A graph may contain loops.
+T c a tree has no cycles
+T i tree has loops
+
+14 c misc
+Q On a map stored as a graph, what could the weight of an edge be?
+A The **distance**, or the time or cost of the journey.
+P distance / length / miles / kilometres / km / time / cost / price / how far / how long / speed / toll / traffic
+W colour / name of the town / heavy
+E A graph with such values is called weighted.
+X It is not how heavy the road is.
+T c the distance between two towns
+T i the name of the town
+
+15 c scen
+Q On a social network, you can follow someone who does not follow you. Is the graph directed or undirected?
+A **Directed**: an edge goes **one way**.
+P one way / directed because / is directed / a directed / one direction / not both / only one / all: directed
+W undirected
+E Friendship that always goes both ways would be undirected.
+X Undirected edges can be used in both directions.
+T c directed because it goes one way
+T i undirected
+
+16 c output
+Q What does this program display?
+```python
+graph = {"A": ["B", "C"], "B": ["A"], "C": ["A", "D"], "D": ["C"]}
+edges = 0
+for v in graph:
+    edges += len(graph[v])
+print(edges // 2)
+```
+A **3**.
+P 3
+W 6 / 4 / 3 or / or 3
+E Each edge is stored twice, once from each end.
+X There are 6 entries, but only 3 edges.
+T c 3
+T i 6
+
+17 c calc
+Q How many cells does an adjacency matrix need for 30 vertices?
+A **900**.
+P 900
+W 60 / 30 / 435
+E 30 rows of 30 columns.
+X It does not depend on the number of edges.
+T c 900
+T i 60
+
+18 c compare need=2
+Q When does an adjacency matrix suit a graph, and when does an adjacency list?
+A A **matrix** suits a **dense** graph, with many edges; a **list** suits a **sparse** one, with few.
+P pair: matrix ~ dense / many edges / lots of edges / most vertices joined / nearly full / full
+P pair: list ~ sparse / few edges / not many edges / fewer edges / little edges
+E A list stores only the edges that exist.
+X A large matrix for a sparse graph is mostly zeros.
+T c a matrix for dense graphs and a list for sparse graphs
+T i a list for dense graphs and a matrix for sparse graphs
+
+19 s explain
+Q Why is the adjacency matrix of an undirected graph symmetrical?
+A An edge from **A to B** is also an edge from **B to A**.
+P b to a / both ways / both directions / either way / either direction / two way / same in both / works both / goes back / each edge appears twice / stored twice / recorded twice / no direction
+W all edges have weight 1 / it is square
+E Row A, column B always equals row B, column A.
+X Being square is not the reason: every adjacency matrix is square.
+T c because the edges go both ways
+T i it is square
+
+@ Traversing a graph
+
+20 c explain
+Q Why does a graph traversal keep a record of visited vertices?
+A A graph can have **cycles**, so it could go **round for ever**.
+P cycle / cycles / loop / loops / for ever / forever / again and again / twice / infinite / infinitely / never end / never ends / never stop / never stops / revisit / revisits / revisiting / visit again / visited again / repeat / repeats / repeating / same vertex / same node / going round
+W to count them / to sort them
+E A tree has no cycles, so it does not need this.
+X It is not mainly for counting.
+T c so it doesn't go round in a loop forever
+T i to sort them
+
+21 c compare need=2
+Q Which data structure does each traversal use: depth first, and breadth first?
+A **Depth** first uses a **stack**; **breadth** first uses a **queue**.
+P pair: depth / dfs ~ stack / recursion / recursive
+P pair: breadth / bfs ~ queue
+E Recursion is a stack in disguise.
+X Swapping the two changes the order of the visits.
+T c depth first uses a stack and breadth first uses a queue
+T i depth first uses a queue and breadth first uses a stack
+
+22 c output
+Q What does this program display?
+```python
+from collections import deque
+graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+seen = ["A"]
+q = deque(["A"])
+while q:
+    v = q.popleft()
+    for n in graph[v]:
+        if n not in seen:
+            seen.append(n)
+            q.append(n)
+print("".join(seen))
+```
+A **ABCD**.
+P abcd / a b c d / a, b, c, d
+W abdc / a, b, d, c / a b d c
+E Both neighbours of A are visited before D: this is breadth first.
+X A depth first traversal would give ABDC.
+T c ABCD
+T i ABDC
+
+23 c output
+Q What does this program display?
+```python
+graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+
+def visit(v, seen):
+    seen.append(v)
+    for n in graph[v]:
+        if n not in seen:
+            visit(n, seen)
+    return seen
+
+print("".join(visit("A", [])))
+```
+A **ABDC**.
+P abdc / a b d c / a, b, d, c
+W abcd / a, b, c, d / a b c d
+E It goes as deep as it can through B to D, and then backs up to C.
+X This is depth first, not breadth first.
+T c ABDC
+T i ABCD
+
+24 c scen
+Q You want the route with the fewest changes of train. Which traversal finds it?
+A **Breadth first**.
+P breadth / bfs
+W depth / dfs
+E It reaches everything one step away before anything two steps away.
+X Depth first finds a route, but perhaps not the shortest.
+T c breadth first
+T i depth first
+
+25 s explain
+Q Why does breadth first search not always find the cheapest route in a weighted graph?
+A It counts **edges** and **ignores the weights**.
+P ignores the weights / ignore the weights / ignores weights / ignore weights / not use the weights / doesn't use the weights / doesn't use weights / not consider / doesn't consider / does not consider / not look at / doesn't look at / fewest edges / number of edges / counts edges / counts the edges / fewer edges / least edges / fewest steps / not the weights
+W it is slow / it uses a stack
+E Dijkstra's algorithm uses the weights.
+X Two short roads can be cheaper than one long one.
+T c it ignores the weights
+T i it is slow
+
+26 s exam self exam=4
+Q Write a recursive function `total(node)` that returns the sum of the values in a binary tree. Each node has `value`, `left` and `right`, and a missing child is None.
+A For example:
+```python
+def total(node):
+    if node is None:
+        return 0
+    return node.value + total(node.left) + total(node.right)
+```
+P The base case checks for None
+P The base case returns 0
+P It calls itself on the left child and on the right child
+P It adds the node's own value to both results and returns the sum
+E An empty tree has a total of 0.
+X Stopping at leaves only would crash on a node with one child.

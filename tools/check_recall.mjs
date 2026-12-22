@@ -124,6 +124,14 @@ const CASES = [
   ["ks4/computer-science/units-of-data", "number of bytes into kilobytes", [
     ["divide by 1000", "c"], ["Divide it by a thousand.", "c"], ["multiply by 1000", "i"],
     ["divide by 1000 or multiply by 1000", "i"]]],
+  // a reply word is not a denial, but a real denial still is
+  ["python/dijkstra-and-a-star", "Is h = 25 admissible", [
+    ["no it is too high", "c"], ["No, it is too high.", "c"], ["no it is not too high", "i"], ["yes it is too high", "i"]]],
+  // an answer that is only a symbol
+  ["python/pseudocode-to-python", "Which Python operator does the job of MOD", [
+    ["%", "c"], ["`%`", "c"], ["//", "i"], ["/", "i"]]],
+  ["python/arrays-records-and-files", "What must you add when you use Python's", [
+    ["\\n", "c"], ["a new line", "c"], [",", "i"]]],
 ];
 let cases = 0, skipped = 0;
 for (const [tid, text, list] of CASES) {

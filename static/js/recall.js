@@ -172,11 +172,16 @@
     if (s.length > 1) s = s.replace(/\.$/, "");
     return s && !/[\p{L}\p{N}]/u.test(s) ? s : "";
   }
+  /* "no it is too high" opens with a reply, not a denial of what follows, so
+     it is read as "no, it is too high". */
+  function replyWord(text) {
+    return text.replace(/^(\s*(?:no|nope|yes|yeah|yep))\s+(?=(?:it|its|it['\u2019]s|they|they['\u2019]re|he|she|you|we|because|since|as|the|a|an|this|that|there|each|both)\b)/i, "$1, ");
+  }
   /* Marks one answer. Returns v: "c" correct, "p" partially correct, "i" not
      yet, "self" (the student marks it) or "check" (the student checks it);
      h: which mark points it earned; why: a short reason for a wrong answer. */
   function mark(q, text, terms) {
-    text = String(text == null ? "" : text);
+    text = replyWord(String(text == null ? "" : text));
     if (q.self) return { v: "self", h: [] };
     var info = numericInfo(q);
     if (info && info.bin) text = joinBinary(text);

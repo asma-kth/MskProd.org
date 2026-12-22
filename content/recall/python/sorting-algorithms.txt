@@ -1,0 +1,338 @@
+@ Quick sort
+
+1 c misc
+Q After one partition of a quick sort, which item is sure to be in its final position?
+A The **pivot**.
+P pivot
+W smallest / largest / first / last / middle
+E Everything smaller is on its left, and everything else is on its right.
+X The two parts still have to be sorted.
+T c the pivot
+T i the smallest
+
+2 c scen need=2
+Q A quick sort uses the first item, 5, of `[5, 8, 2, 7, 1]` as its pivot. Which items go on its left, and which on its right?
+A Left: **2 and 1**. Right: **8 and 7**.
+P 2 1 / 2, 1 / 2 and 1 / 1, 2 / 1 2 / 1 and 2
+P 8 7 / 8, 7 / 8 and 7 / 7, 8 / 7 8 / 7 and 8
+W 5 on the left
+E Each item is compared with 5.
+X The parts are not yet in order.
+T c 2 and 1 on the left, 8 and 7 on the right
+T p 2 and 1
+T i 5 on the left
+
+3 c output
+Q What does this program display?
+```python
+items = [6, 9, 3, 7, 2]
+pivot = items[0]
+left = [x for x in items[1:] if x < pivot]
+right = [x for x in items[1:] if x >= pivot]
+print(left + [pivot] + right)
+```
+A `[3, 2, 6, 9, 7]`
+P 3 2 6 9 7 / 3, 2, 6, 9, 7
+W 2, 3, 6, 7, 9 / 2 3 6 7 9
+E 6 is now in its final place, but the two sides are not sorted yet.
+X One partition does not sort the whole list.
+T c [3, 2, 6, 9, 7]
+T i [2, 3, 6, 7, 9]
+
+4 c misc
+Q What is the base case of a quick sort?
+A A part with **one item or none**.
+P one item / 1 item / single item / one or none / one element / 1 element / single element / empty list / empty / length 1 / length of 1 / one or zero / 0 or 1 / 1 or 0 / one or fewer / 1 or fewer / only one / already sorted
+W two items / pivot is found / when it is swapped
+E Such a part is already in order.
+X Two items may still be in the wrong order.
+T c when the list has one item or is empty
+T i two items
+
+5 c explain
+Q In a quick sort with the first item as pivot, why is a list that is already sorted the worst case?
+A One side is always **empty**, so each partition removes only the **pivot**.
+P empty / nothing smaller / no smaller / nothing on the left / one side / unbalanced / uneven / not split / doesn't split / not halved / isn't halved / doesn't halve / only removes the pivot / only removes one / only one item / one smaller each time / n levels / smallest item / always the smallest
+W it has no pivot / it is sorted so it stops
+E There are n levels of recursion, which gives `O(n^2)`.
+X A sorted list does not make it stop early.
+T c because one side is always empty
+T i it is sorted so it stops
+
+6 s misc need=2
+Q What is the time complexity of a quick sort on average, and in the worst case?
+A On average `O(n log n)`; in the worst case `O(n^2)`.
+P o(n log n) / n log n
+P o(n^2) / n squared / quadratic
+W o(1) / o(log n)
+E Good pivots split the list in half.
+X It is not `O(n log n)` in every case: merge sort is.
+T c O(n log n) on average and O(n^2) in the worst case
+T p O(n log n)
+T i O(1)
+
+7 s explain
+Q Give one way to choose a pivot that avoids the worst case on sorted data.
+A Choose it at **random**, or use the **median of three**.
+P random / randomly / median / middle item / middle value / middle one / the middle / middle element
+W first item / last item / smallest / largest
+E The median of the first, middle and last items is often used.
+X The last item is just as bad as the first on sorted data.
+T c pick a random item
+T i last item
+
+8 c compare need=2
+Q Where is the hard work done in a merge sort, and in a quick sort?
+A **Merge sort** does it when **joining** the parts; **quick sort** does it when **splitting** them.
+P pair: merge ~ join / joining / joins / combine / combining / combines / putting back / back together / merging / putting together / puts together
+P pair: quick ~ split / splitting / splits / partition / partitioning / partitions / dividing / divide
+E A quick sort has nothing to do after its parts are sorted.
+X Both are divide and conquer algorithms.
+T c merge sort does the work joining and quick sort does it when partitioning
+T i merge sort does the work when it stops and quick sort when it starts
+
+9 s output
+Q What does this program display?
+```python
+a = [4, 9, 1, 6, 5]
+pivot = a[4]
+edge = 0
+for i in range(4):
+    if a[i] < pivot:
+        a[i], a[edge] = a[edge], a[i]
+        edge += 1
+a[edge], a[4] = a[4], a[edge]
+print(a)
+```
+A `[4, 1, 5, 6, 9]`
+P 4 1 5 6 9 / 4, 1, 5, 6, 9
+W 1, 4, 5, 6, 9 / 4, 9, 1, 6, 5
+E 4 and 1 are moved to the front, and then the pivot, 5, is placed after them.
+X This is one partition, done in the same list.
+T c [4, 1, 5, 6, 9]
+T i [1, 4, 5, 6, 9]
+
+@ Comparing sorts
+
+10 c scen
+Q A list is already nearly in order. Which simple sort suits it, because few items have to move?
+A **Insertion sort**.
+P insertion
+W merge / quick
+E Its best case is `O(n)`.
+X Merge sort does the same amount of splitting and merging whatever the order.
+T c insertion sort
+T i merge sort
+
+11 c scen
+Q You must sort huge files, and a slow worst case is not acceptable. Which divide and conquer sort suits?
+A **Merge sort**: it is `O(n log n)` in every case.
+P merge
+W quick
+E Quick sort can fall to `O(n^2)`.
+X Merge sort's cost is its extra memory.
+T c merge sort
+T i quick sort
+
+12 c compare need=2
+Q Which needs more extra memory, merge sort or bubble sort, and why?
+A **Merge sort**, because it builds **new lists** as it merges.
+P merge / merge sort
+P new lists / new list / copies / copy / temporary lists / separate lists / extra lists / sub lists / sublists / splits / o(n) / smaller lists / other list / another list
+W bubble needs more / bubble sort because
+E Bubble sort swaps items in the same list.
+X Being faster does not mean using less memory.
+T c merge sort because it makes new lists
+T p merge sort
+T i bubble sort because it swaps
+
+13 c output
+Q How many comparisons does this program count?
+```python
+a = [1, 2, 3, 4, 5, 6]
+comparisons = 0
+swapped = True
+while swapped:
+    swapped = False
+    for i in range(len(a) - 1):
+        comparisons += 1
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swapped = True
+print(comparisons)
+```
+A **5**.
+P 5
+W 6 / 25 / 15 / 30
+E The list is already sorted, so one pass of 5 comparisons is enough.
+X Without the flag, it would keep making passes.
+T c 5
+T i 25
+
+14 s explain
+Q A merge sort takes about the same time on sorted, random and reversed lists. Why?
+A It always **splits and merges** in the same way, whatever the order.
+P always splits / always split / splits and merges / split and merge / same way / same steps / same splits / same number of splits / whatever the order / regardless of the order / doesn't check / does not check / no early exit / doesn't depend / does not depend / not depend / same work / same amount of work
+W it is stable / it uses a pivot
+E It is `O(n log n)` in its best and worst cases.
+X Being stable is a different idea.
+T c it always does the same splits and merges
+T i it uses a pivot
+
+15 c def
+Q What is an in place sort?
+A One that **rearranges the items within the same list**, using almost **no extra memory**.
+P same list / original list / within the list / inside the list / no extra memory / little extra memory / not need extra memory / doesn't need extra memory / without extra memory / no extra space / little extra space / not use extra memory / doesn't use extra memory / no new list / doesn't make a new list / not make a new list / without making a new list / without a new list / swaps
+W a sort at home / new list / a copy of
+E Bubble sort and insertion sort are examples.
+X A sort that builds a new list is not in place.
+T c it sorts within the same list and needs no extra memory
+T i it makes a copy of the list
+
+16 s output
+Q What does this program display?
+```python
+a = [7, 2, 5]
+for i in range(1, 3):
+    current = a[i]
+    j = i - 1
+    while j >= 0 and a[j] > current:
+        a[j + 1] = a[j]
+        j -= 1
+    a[j + 1] = current
+    print(a)
+```
+A `[2, 7, 5]`, then `[2, 5, 7]`.
+P seq: 2, 7, 5 / 2 7 5 & 2, 5, 7 / 2 5 7
+W 7, 2, 5 & 2, 5, 7
+E First 2 is inserted before 7, and then 5 goes between them.
+X This is an insertion sort, so no neighbours are swapped.
+T c [2, 7, 5] then [2, 5, 7]
+T i [2, 5, 7] then [2, 7, 5]
+
+@ Stability
+
+17 s def
+Q What does a stable sort do with items that are equal?
+A It keeps them in their **original order**.
+P original order / same order / order they were / order they started / keeps their order / keep their order / keeps the order / keep the order / order is kept / not swap / doesn't swap / does not swap / not change their order / doesn't change their order / stay in order / stays in order / starting order
+W deletes them / reverses them / does not crash / puts them at the end
+E This makes it possible to sort by two keys.
+X Stable does not mean that the program never crashes.
+T c keeps them in the same order as before
+T i does not crash
+
+18 s scen
+Q You want people sorted by town, and by name within each town. With a stable sort, which sort do you do first?
+A By **name**: the sort by town comes second.
+P name first / names first / by name / the name / names / all: name
+W town first / seq: town & then & name
+E The second sort keeps the names in order within each town.
+X The more important key comes last, not first.
+T c by name
+T i town first
+
+19 c output
+Q What does this program display?
+```python
+people = [("Cy", 2), ("Ann", 1), ("Bo", 2)]
+people.sort(key=lambda p: p[1])
+print([p[0] for p in people])
+```
+A `["Ann", "Cy", "Bo"]`
+P seq: ann & cy & bo
+E Cy and Bo tie on 2, so they keep their original order.
+X The names are not sorted: only the number is the key.
+T c ['Ann', 'Cy', 'Bo']
+T i ['Ann', 'Bo', 'Cy']
+
+20 c scen
+Q Write the call that gives the words in `words` from longest to shortest.
+A `sorted(words, key=len, reverse=True)`
+P all: key = len & reverse = true / all: len & reverse / all: key = & len & -
+W reverse the letters
+E `key=len` compares lengths, and `reverse=True` puts the longest first.
+X `sorted(words)` alone would use alphabetical order.
+T c sorted(words, key=len, reverse=True)
+T i sorted(words)
+
+21 s misc
+Q Python's own sort finds runs that are already in order, and merges them. What is its name?
+A **Timsort**.
+P timsort / tim sort
+W quick sort / bubble sort / heap sort / merge sort only
+E It is a mixture of merge sort and insertion sort.
+X It is stable, unlike most quick sorts.
+T c Timsort
+T i quick sort
+
+@ Searching sorted data
+
+22 c explain
+Q When is it worth sorting a list before searching it?
+A When you will **search it many times**.
+P many times / many searches / lots of times / lots of searches / more than once / again and again / often / repeatedly / several times / several searches / multiple times / multiple searches / a lot / frequently
+W only once / when it is short
+E Sorting costs time once, and then every search can be a binary search.
+X For a single search, a linear search is quicker.
+T c when you need to search it lots of times
+T i only once
+
+23 s output
+Q What does this program display?
+```python
+from bisect import bisect_left
+print(bisect_left([10, 20, 30, 40], 25))
+```
+A **2**.
+P 2
+W 1 / 3 / 25 / 30
+E 25 belongs at index 2, between 20 and 30.
+X It gives a position, and not a value.
+T c 2
+T i 3
+
+24 s calc
+Q About how many levels of splitting does a merge sort need for 64 items?
+A **6**.
+P 6 / six
+W 32 / 64 / 8 / 63
+E 64 halves to 1 in six steps: 32, 16, 8, 4, 2, 1.
+X It does not split one item off at a time.
+T c 6
+T i 32
+
+25 c explain
+Q Why should a real program call `sorted` and not a sort you wrote yourself?
+A It is **faster**, already **tested**, and less likely to have **bugs**.
+P faster / quicker / fast / tested / fewer bugs / no bugs / less bugs / bug / bugs / fewer errors / fewer mistakes / reliable / optimised / efficient / less code / simpler / saves time / already written
+W your own is illegal / sorted is not a function
+E In an exam that asks for the algorithm, write it out.
+X It is still worth knowing how each sort works.
+T c it is faster and has been tested
+T i your own is illegal
+
+26 s exam self exam=5
+Q Write a function `merge(left, right)` that takes two sorted lists and returns one sorted list.
+A For example:
+```python
+def merge(left, right):
+    result = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i = i + 1
+        else:
+            result.append(right[j])
+            j = j + 1
+    return result + left[i:] + right[j:]
+```
+P An empty result list and a position for each list
+P The loop runs while both lists still have items
+P The front items are compared, and the smaller is added to the result
+P Only the position of the list that was used moves on
+P The items left over at the end are added
+E Using `<=` keeps the merge stable.
+X Forgetting the leftovers loses the largest items.

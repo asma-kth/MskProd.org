@@ -1,0 +1,313 @@
+@ Counting steps
+
+1 c explain
+Q Why is complexity measured in steps and not in seconds?
+A Seconds depend on the **computer**; the number of steps depends on the **algorithm**.
+P depends on the computer / depend on the computer / different computers / computer / computers / processor / hardware / machine / machines / other programs / language
+W steps are smaller / seconds are too long
+E A faster computer does not make the algorithm any better.
+X It is not about seconds being hard to measure.
+T c because some computers are faster than others
+T i steps are smaller
+
+2 c calc
+Q An algorithm takes `4n^2 + 9n + 7` steps. What is its Big O?
+A `O(n^2)`: only the fastest growing term is kept.
+P o(n^2) / n squared / quadratic
+W o(n) / o(4n^2) / linear / o(9n)
+E The 4, the 9n and the 7 hardly matter when n is large.
+X Constants such as the 4 are dropped.
+T c O(n^2)
+T i O(4n^2)
+
+3 c misc
+Q What is the best case for a linear search of n items?
+A The target is the **first** item: `O(1)`.
+P first / o(1) / one comparison / 1 comparison / at the start / at the beginning / constant
+W last / missing / middle / o(n)
+E Only one comparison is needed.
+X The worst case is when it is last or missing.
+T c when the item is first
+T i when the item is last
+
+4 c scen
+Q An exam asks for "the time complexity of a linear search" and says no more. Which case should you give?
+A The **worst** case: `O(n)`.
+P worst / o(n) / linear time
+W best / average / o(1)
+E If another case is wanted, the question will say so.
+X Giving the best case would be misleading.
+T c the worst case
+T i the best case
+
+5 c output
+Q What does this program display?
+```python
+n = 64
+steps = 0
+while n > 1:
+    n = n // 2
+    steps += 1
+print(steps)
+```
+A **6**.
+P 6
+W 32 / 64 / 7
+E 64, 32, 16, 8, 4, 2, 1. This is logarithmic growth.
+X It does not take 32 steps.
+T c 6
+T i 32
+
+6 c calc
+Q A binary search of 1000 items needs at most 10 comparisons. About how many does it need for 2000?
+A **11**.
+P 11 / one more / 1 more / one extra / 1 extra
+W 20 / 10 or / double / twice
+E Doubling the list adds only one step.
+X The number of steps does not double.
+T c 11
+T i 20
+
+7 c calc
+Q An `O(n^2)` algorithm takes 3 seconds for some data. About how long will it take for twice as much data?
+A **12 seconds**.
+P 12
+W 6 / 9
+E Doubling n makes the work four times as large.
+X 6 seconds would be right for an `O(n)` algorithm.
+T c 12 seconds
+T i 6 seconds
+
+8 c scen
+Q Which grows faster as n increases: `O(2^n)` or `O(n^2)`?
+A `O(2^n)`, which is **exponential**.
+P exponential / 2^n / first / o(2^n)
+W n^2 / quadratic / second / polynomial
+E For n = 20, 2 to the power 20 is over a million, and 20 squared is 400.
+X The two are easy to mix up, but they are very different.
+T c exponential
+T i quadratic
+
+@ Reading code
+
+9 c misc
+Q What is the time complexity of this function for a list of n items?
+```python
+def show(items):
+    for x in items:
+        print(x)
+    for x in items:
+        print(x * 2)
+```
+A `O(n)`.
+P o(n) / linear
+W n squared / o(n^2) / o(2n) / quadratic
+E The loops follow each other, so the steps add up to 2n, and the 2 is dropped.
+X They are not nested, so it is not n squared.
+T c O(n)
+T i O(n^2)
+
+10 c misc
+Q What is the time complexity of this function for a list of n items?
+```python
+def pairs(items):
+    for a in items:
+        for b in items:
+            print(a, b)
+```
+A `O(n^2)`.
+P o(n^2) / n squared / quadratic
+W o(n) / linear / o(2n) / o(n log n)
+E The inner loop runs n times for each of the n passes of the outer loop.
+X The loops are nested, so the steps multiply.
+T c O(n^2)
+T i O(2n)
+
+11 s misc
+Q What is the time complexity of this function for a list of n items?
+```python
+def first_ten(items):
+    for a in items:
+        for i in range(10):
+            print(a, i)
+```
+A `O(n)`.
+P o(n) / linear
+W n squared / o(n^2) / o(10n) / quadratic
+E The inner loop always runs 10 times, whatever n is, so there are 10n steps.
+X A loop inside a loop is not always n squared.
+T c O(n)
+T i O(n^2)
+
+12 c misc
+Q What is the time complexity of this function?
+```python
+def halve(n):
+    while n > 1:
+        n = n // 2
+```
+A `O(log n)`.
+P o(log n) / logarithmic / log n
+W o(n) / linear / o(n log n) / o(n^2)
+E The problem halves on every pass.
+X A single loop is not always `O(n)`.
+T c O(log n)
+T i O(n)
+
+13 s misc
+Q A function sorts n items by adding each one to a heap, which takes `O(log n)` each time. What is the total?
+A `O(n log n)`.
+P n log n / o(n log n) / linearithmic
+W o(n^2) / quadratic / o(n + log n)
+E n items, each costing log n.
+X The costs multiply; they do not add.
+T c O(n log n)
+T i O(n^2)
+
+14 s output
+Q What does this program display?
+```python
+def count(n):
+    steps = 0
+    for i in range(n):
+        for j in range(i):
+            steps += 1
+    return steps
+
+print(count(5))
+```
+A **10**.
+P 10
+W 25 / 20 / 15 / 5
+E 0 + 1 + 2 + 3 + 4. This is still `O(n^2)`, because it is about half of n squared.
+X The inner loop does not run 5 times every time.
+T c 10
+T i 25
+
+15 c scen
+Q When is a bubble sort with a `swapped` flag at its quickest?
+A When the list is **already sorted**: one pass is enough.
+P already sorted / is sorted / sorted already / in order / sorted list / already ordered
+W reversed / reverse / random
+E Its best case is then `O(n)`.
+X A reversed list is its worst case.
+T c when the list is already in order
+T i when the list is reversed
+
+@ Python operations and space
+
+16 c compare
+Q Which is quicker for a long list: `items.append(x)` or `items.insert(0, x)`? Give the reason.
+A `append`: `insert(0, x)` must **move every other item** along.
+P append / shift / shifts / shifted / move / moves / moved / end of the list / o(1)
+W insert is quicker / insert is faster
+E Append takes constant time, but inserting at the front is `O(n)`.
+X Putting an item first is not quicker.
+T c append because insert has to move everything along
+T i insert is quicker
+
+17 c scen
+Q A program asks "is this username taken?" thousands of times. Should it hold the usernames in a list or in a set?
+A In a **set**: each check is `O(1)` on average.
+P set / hash / o(1)
+W in a list / list because / a list is
+E Checking a list looks at the items one by one.
+X For one check of a short list, it would hardly matter.
+T c a set
+T i in a list
+
+18 c def
+Q What does the space complexity of an algorithm tell you?
+A How the **memory** an algorithm needs **grows** with the size of the input.
+P memory / storage / ram / extra space
+W time / seconds / size of the code / disk drive
+E A merge sort needs extra space for its merged lists.
+X It does not measure how long the program is.
+T c how much memory it needs as the input grows
+T i seconds
+
+19 s misc
+Q What is the extra space needed by a bubble sort, in Big O?
+A `O(1)`: it swaps items **in the same list**.
+P o(1) / constant / no extra / same list / in place
+W o(n) / linear / n squared / o(n^2)
+E It needs only a temporary variable.
+X Its time is `O(n^2)`, but its space is not.
+T c O(1)
+T i O(n)
+
+20 s explain
+Q Why does a recursive factorial use `O(n)` space when the loop version uses `O(1)`?
+A Each unfinished **call** keeps its own **stack frame**.
+P stack / frame / frames / each call / every call / calls are waiting / waiting calls / calls wait / unfinished calls / n calls / call stack
+W it stores a list / it multiplies more
+E n calls are waiting at the deepest point.
+X Both versions do about the same number of multiplications.
+T c each call needs a stack frame
+T i it stores a list
+
+21 s explain
+Q Memoised Fibonacci is `O(n)` in time and not `O(2^n)`. What has been traded for this?
+A **Memory**: every result is stored.
+P memory / space / storage / stores / stored / storing
+W accuracy / time is / readability
+E This is a common exchange: more space for less time.
+X The answers are exactly the same.
+T c memory
+T i accuracy
+
+@ Problems that are too hard
+
+22 s compare need=2
+Q What makes a problem tractable, and what makes it intractable?
+A **Tractable**: solved in **polynomial** time. **Intractable**: the only known methods take **exponential** time or worse.
+P pair: tractable ~ polynomial / reasonable time / useful time / n squared / o(n^2) / quick enough / manageable
+P pair: intractable ~ exponential / factorial / too long / not polynomial / unreasonable / not in reasonable / not in a reasonable / can't be solved in / cannot be solved in / no polynomial / never finish
+E Trying every route for the travelling salesman is `O(n!)`.
+X An intractable problem can still be solved for very small inputs.
+T c tractable means solved in polynomial time and intractable means it takes exponential time
+T i tractable means easy to type and intractable means hard to type
+
+23 s explain
+Q A company buys a computer that is 1000 times faster. Why does this hardly help with an exponential problem?
+A Each extra item **doubles** the work, so it gains only about **10 more items**.
+P double / doubles / doubling / few more / 10 more / ten more / little more / slightly larger / slightly bigger / only a few / grows too fast / grows so fast / grows too quickly / grows so quickly / grows faster / still too long / still take too long / still take years / still exponential
+W computers can't add / it helps a lot / 1000 more items
+E 2 to the power of 10 is about 1000.
+X It does not let you handle 1000 times as much data.
+T c the work doubles for every extra item so it only gets a few more
+T i 1000 more items
+
+24 s def
+Q What is a heuristic?
+A A method that gives a **good enough** answer in a **reasonable time**, but not always the best.
+P good enough / not always the best / not necessarily the best / may not be the best / might not be the best / not the best / isn't always the best / not perfect / approximate / approximation / near the best / close to the best / rule of thumb / estimate / educated guess / reasonable time / not guaranteed / not optimal / fairly good
+W always the best / perfect answer / a sorting algorithm
+E "Go to the nearest unvisited city" is one for the travelling salesman.
+X It does not promise the best answer.
+T c a method that finds a good answer but not always the best one
+T i always the best answer
+
+25 s output
+Q Two methods look for a duplicate among n items. One compares every pair and the other uses a set. How many pairs are there when n is 100?
+```python
+n = 100
+print(n * (n - 1) // 2)
+```
+A **4950**.
+P 4950
+W 10000 / 100 / 9900
+E The set version looks at each item only once, so it makes about 100 checks.
+X Each pair is counted once, so it is half of 9900.
+T c 4950
+T i 100
+
+26 s exam self exam=4
+Q Function A is `O(n^2)` and function B is `O(n log n)`. In a test with 10 items, A was quicker. Explain how this is possible, and which one you would choose for a million items.
+A Big O describes how the work grows, and ignores constants. For 10 items the extra work that B does for each step can outweigh its slower growth. For a million items A needs about a million million steps, but B only about 20 million, so B is the better choice.
+P Big O describes growth, and not the actual time
+P The constants or extra work that it ignores matter for small inputs
+P For large inputs the fastest growing term dominates
+P Chooses B for a million items, with a comparison such as `n^2` against `n log n`
+E Always say how large n is when you compare algorithms.
+X A result with 10 items does not show that Big O is wrong.

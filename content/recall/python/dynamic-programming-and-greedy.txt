@@ -1,0 +1,311 @@
+@ Greedy algorithms
+
+1 c def
+Q What makes an algorithm greedy?
+A It takes the **best looking choice now**, and **never goes back** on it.
+P best choice / best looking / best option / best at that / best at each / best now / best right now / best available / looks best / seems best / never goes back / never reconsiders / doesn't go back / does not go back / doesn't reconsider / not go back / local best / locally best / biggest first / largest first
+W it uses too much memory / it tries everything
+E It is quick and simple.
+X It does not try every possibility.
+T c it picks the best option at each step and doesn't go back
+T i it tries everything
+
+2 c output
+Q What does this program display?
+```python
+amount = 30
+given = []
+for coin in [25, 10, 1]:
+    while amount >= coin:
+        given.append(coin)
+        amount -= coin
+print(len(given))
+```
+A **6**.
+P 6
+W 3 / 2 / 5
+E It gives one 25 and five 1s.
+X Three 10s would be better, but a greedy method never tries them.
+T c 6
+T i 3
+
+3 c scen
+Q Coins are worth 1p, 5p and 8p. What is the fewest coins that make 10p, and what does a greedy algorithm give?
+A The fewest is **2** (5 and 5), but greedy gives **3** (8, 1 and 1).
+P all: 2 & 3 / all: 5 and 5 & 8, 1 / all: two & three
+W seq: 3 & fewest / both 2 / both 3
+E Taking the 8 first looks best, but it leads to a worse answer.
+X Greedy is not always wrong: it depends on the coins.
+T c the fewest is 2 but greedy gives 3
+T i both 3
+
+4 c explain
+Q You have a room and a list of meeting times. Which meeting should a greedy algorithm take first to fit in the most?
+A The one that **finishes earliest**.
+P finishes earliest / finishes first / ends earliest / ends first / earliest finish / earliest end / earliest finishing / finishes soonest / ends soonest / earliest to finish / first to finish / first to end
+W starts first / starts earliest / shortest / longest
+E It leaves the most time for the rest.
+X Taking the shortest meeting first can block two others.
+T c the one which ends first
+T i the shortest
+
+5 c output
+Q What does this program display?
+```python
+jobs = [("A", 1, 4), ("B", 3, 5), ("C", 4, 7), ("D", 6, 8)]
+free = 0
+chosen = []
+for name, start, end in sorted(jobs, key=lambda j: j[2]):
+    if start >= free:
+        chosen.append(name)
+        free = end
+print(chosen)
+```
+A `["A", "C"]`
+P seq: a & c
+W a, b / a, d / b, d
+E B starts before A has finished, and D starts before C has finished.
+X Four meetings cannot all fit.
+T c ['A', 'C']
+T i ['A', 'B', 'C', 'D']
+
+6 s misc
+Q Is a greedy algorithm wrong for every problem? Give an example to support your answer.
+A **No**: for example, **Dijkstra's**, **Kruskal's**, **Prim's** and **Huffman coding** are greedy and correct.
+P dijkstra / dijkstra's / kruskal / kruskal's / prim / prim's / huffman / british coins / uk coins / choosing meetings / meetings
+W yes it is always wrong / fibonacci / knapsack
+E For these, the greedy choice has been proved to be safe.
+X It fails for the 0/1 knapsack problem.
+T c no, Dijkstra's algorithm is greedy and it works
+T i yes it is always wrong
+
+@ Dynamic programming
+
+7 c def
+Q What is the main idea of dynamic programming?
+A Solve **smaller pieces once**, **store** the answers, and **reuse** them.
+P store / stores / stored / storing / remember / remembers / remembered / remembering / save / saves / saved / saving / reuse / reuses / reused / once / table / cache / smaller problems / smaller pieces / not solved twice / never solved twice / don't solve twice / not repeat
+W choose the biggest / memory changes / try everything
+E No piece is ever solved twice.
+X It is more than recursion: storing the results is the point.
+T c solve small problems once and save the answers
+T i try everything
+
+8 s explain
+Q Fibonacci suits dynamic programming but merge sort does not. What is the difference?
+A Fibonacci's smaller problems **overlap**; the halves in a merge sort are **separate**.
+P overlap / overlaps / overlapping / same values again / same calculation / same calculations / same smaller / same problem again / repeated / repeats / repeat / separate / independent / nothing in common / share nothing / don't share / do not share / again and again / nothing to remember / nothing to reuse / never the same
+W merge sort is recursive / fibonacci is shorter
+E Where nothing is repeated, there is nothing worth remembering.
+X Both can be written with recursion.
+T c Fibonacci repeats the same calculations but merge sort's halves are separate
+T i merge sort is recursive
+
+9 c output
+Q What does this program display?
+```python
+table = [0, 1]
+for i in range(2, 10):
+    table.append(table[i - 1] + table[i - 2])
+print(table[9])
+```
+A **34**.
+P 34
+W 21 / 55 / 9
+E The values are 0, 1, 1, 2, 3, 5, 8, 13, 21, 34.
+X This fills a table from the smallest case up, with no recursion.
+T c 34
+T i 21
+
+10 s scen
+Q Coins are worth 1p and 3p. The fewest coins for 5p, 6p and 7p are 3, 2 and 3. What is the fewest for 8p?
+A **4**: one more than the stored answer for 7p.
+P 4
+W 4 or / or 4 / 8 / 2 coins
+E Adding a 1p to 7p, or a 3p to 5p, takes one more coin than the 3 already stored.
+X Use the stored answers and do not start again.
+T c 4
+T i 5
+
+11 s compare need=2
+Q How do top down and bottom up dynamic programming differ?
+A **Top down** uses **recursion with a cache**; **bottom up** fills a **table** with **loops**.
+P pair: top down / top-down / memoisation ~ recursion / recursive / cache / calls itself / starts with the question / starts from the question / only what is needed
+P pair: bottom up / bottom-up / tabulation ~ table / loop / loops / smallest / iteration / iterative / fills
+E Both store their results.
+X Bottom up has no risk of a deep call stack.
+T c top down uses recursion with a cache and bottom up fills in a table using loops
+T i top down starts with sorting and bottom up starts with searching
+
+12 s output
+Q What does this program display?
+```python
+ways = [1] + [0] * 6
+for coin in [1, 2, 5]:
+    for a in range(coin, 7):
+        ways[a] += ways[a - coin]
+print(ways[6])
+```
+A **5**.
+P 5
+W 6 / 3 / 1
+E 5+1, 2+2+2, 2+2+1+1, 2+1+1+1+1 and six 1s.
+X It counts the ways, not the coins.
+T c 5
+T i 3
+
+13 s explain
+Q What is the price of storing every sub answer?
+A It uses more **memory**.
+P memory / space / storage / ram
+W time / accuracy / money
+E Time is saved in exchange.
+X It does not make the answer less accurate.
+T c more memory
+T i accuracy
+
+@ The knapsack problem
+
+14 s misc
+Q In the 0/1 knapsack problem, what does the 0/1 mean?
+A Each item is **taken whole or left**: no part of an item can be taken.
+P whole / left behind / leave it / take it or / taken or not / taken or left / in or out / all or nothing / either take / either taken / not part / can't take part / cannot take part / no parts / not taken / not split / can't split / cannot split / can't be split / cannot be split / can't cut / cannot cut
+W the bag holds one item / binary weights
+E You cannot take half a tent.
+X It does not mean that only one item fits.
+T c you either take the whole item or leave it
+T i the bag holds one item
+
+15 s output
+Q A bag holds 10 kg. The items are P (6 kg, value 60), Q (5 kg, value 45) and R (5 kg, value 45). What does this program display as the best value?
+```python
+from itertools import combinations
+items = [(6, 60), (5, 45), (5, 45)]
+best = 0
+for n in range(4):
+    for group in combinations(items, n):
+        if sum(kg for kg, v in group) <= 10:
+            best = max(best, sum(v for kg, v in group))
+print(best)
+```
+A **90**: Q and R.
+P 90
+W 60 / 105 / 150
+E Greedy takes P first for its value per kilogram, and then nothing else fits.
+X P and Q together weigh 11 kg, which is too much.
+T c 90
+T i 60
+
+16 s calc
+Q Brute force for the knapsack problem tries every subset. How many subsets do 10 items have?
+A **1024**.
+P 1024 / 2^10 / 2 to the power of 10
+W 100 / 20 / 10 or
+E Each item is in or out, so it is 2 to the power of 10.
+X One more item would double it.
+T c 1024
+T i 100
+
+17 s calc
+Q A knapsack table has one row for each of 20 items and one column for each of 100 weights. About how many cells are filled?
+A About **2000**.
+P 2000 / 20 * 100
+W 120 / 1000000
+E Brute force would need over a million subsets.
+X The numbers are multiplied, not added.
+T c 2000
+T i 120
+
+18 s scen
+Q In one row of the knapsack table, leaving the item gives 70 and taking it gives 85. What goes in the cell?
+A **85**, the larger.
+P 85
+W 70 / 155 / 15 / 85 or / or 85
+E Each cell holds the best value possible.
+X The two values are not added together.
+T c 85
+T i 155
+
+@ Comparing strings
+
+19 s calc
+Q What is the edit distance between `cat` and `cart`?
+A **1**: insert an r.
+P 1 / one edit / one change / one letter / one insertion / all: one
+W 2 / 3 / 4 / 0
+E Each insertion, deletion or substitution counts as one.
+X It is not the number of letters that match.
+T c 1
+T i 3
+
+20 s calc
+Q What is the edit distance between `house` and `mouse`?
+A **1**: change h to m.
+P 1 / one edit / one change / one letter / one substitution / all: one
+W 2 / 4 / 5
+E A substitution is a single edit.
+X Deleting h and inserting m would take two edits, so it is not the fewest.
+T c 1
+T i 2
+
+21 s scen
+Q A spell checker finds that `recieve` is not in its dictionary. How can edit distance help?
+A It offers the dictionary words with the **smallest distance**: the **closest** words.
+P smallest / closest / nearest / lowest / fewest / most similar / least / shortest distance / similar words / similar word / few changes / small distance
+W largest distance / alphabetical / longest
+E `receive` is only two edits away.
+X It does not choose the word that is first in the alphabet.
+T c it suggests the words with the smallest edit distance
+T i alphabetical order
+
+22 s scen
+Q What is the longest common subsequence of `MARKET` and `BASKET`?
+A **AKET**.
+P aket
+W ket / arket / asket
+E The letters stay in order, but some may be skipped.
+X `KET` is the longest run side by side, but a subsequence can have gaps.
+T c AKET
+T i KET
+
+@ Choosing a strategy
+
+23 c scen
+Q A PIN has 4 digits, and a safe allows any number of tries. Which strategy is enough?
+A **Brute force**: there are only 10 000 PINs.
+P brute force / try every / try them all / try all / every possibility / every combination / all combinations / all possibilities / every pin / exhaustive
+W greedy / dynamic / divide and conquer
+E Trying everything works when the problem is small.
+X Two more digits would make it 100 times slower.
+T c brute force
+T i greedy
+
+24 c misc
+Q Which strategy do merge sort and binary search share?
+A **Divide and conquer**.
+P divide and conquer / divide
+W greedy / brute force / dynamic programming / heuristic
+E The problem is split into parts that do not overlap.
+X Nothing is stored for reuse, so it is not dynamic programming.
+T c divide and conquer
+T i dynamic programming
+
+25 c scen
+Q A van must visit 60 towns by a short route, today. Why use a heuristic?
+A There are **far too many routes** to check, and a **good enough** route will do.
+P too many / so many / millions of routes / billions of routes / huge number / takes too long / take too long / too long / would take years / would take for ever / would take forever / good enough / not possible to check / can't check / cannot check / impossible to check / reasonable time / in time / quickly / quick
+W it is always the best / it is exact / fuel is cheap
+E Always driving to the nearest unvisited town is one example.
+X It does not promise the shortest route.
+T c checking every route would take too long
+T i it is always the best
+
+26 s exam self exam=4
+Q Coins are worth 1p, 4p and 5p, and 8p of change is needed. Show that a greedy algorithm does not give the fewest coins, and explain how dynamic programming finds the best answer.
+A Greedy takes the 5p first and then three 1p coins, which is 4 coins. Two 4p coins would make 8p. Dynamic programming works out the fewest coins for every amount from 1p up to 8p and stores each in a table. For 8p it looks up the best answers for 7p, 4p and 3p, adds one coin to each, and keeps the smallest.
+P Greedy gives 5, 1, 1, 1, which is 4 coins
+P The fewest is 2 coins, 4 and 4
+P Dynamic programming stores the fewest coins for each smaller amount
+P The best for 8p is one more than the smallest stored answer for 8 take away a coin
+E State both totals, so that the comparison is clear.
+X Saying "greedy is wrong" without an example does not earn the marks.

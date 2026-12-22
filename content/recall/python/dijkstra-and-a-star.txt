@@ -1,0 +1,285 @@
+@ Dijkstra's algorithm
+
+1 c compare
+Q Breadth first search finds the route with the fewest edges. What does Dijkstra's algorithm find instead?
+A The route with the **lowest total weight**.
+P total weight / lowest weight / smallest weight / least weight / lowest total / smallest total / lowest cost / least cost / smallest cost / cheapest / shortest distance / total distance / total cost / minimum weight / minimum cost / sum of the weights
+W most edges / fewest edges as well
+E Two short roads can beat one long road.
+X The best route may use more edges, not fewer.
+T c the route with the smallest total weight
+T i most edges
+
+2 c misc
+Q At the start of Dijkstra's algorithm, what distance is given to the start vertex?
+A **0**.
+P 0 / zero
+W infinity / 1
+E It takes nothing to reach the place where you already are.
+X Every other vertex begins at infinity.
+T c 0
+T i infinity
+
+3 c explain
+Q Why do the other vertices begin with a distance of infinity?
+A **No route** to them has been found **yet**, so any real route will be **shorter**.
+P no route / not been found / not yet found / don't know the distance / don't know their distance / don't know the distances / do not know the distance / don't know how far / haven't found / haven't been found / hasn't been found / not found / unknown / not known / don't know how / do not know how / any route will / any real / any distance / anything is smaller / anything will be smaller / always smaller / always shorter / smaller than infinity / less than infinity / not reached / not been reached / not visited / not been visited
+W they are very far away / they cannot be reached
+E The first route found then always replaces it.
+X It does not mean that they can never be reached.
+T c because no route has been found yet
+T i they are very far away
+
+4 c scen
+Q The vertices not yet fixed have distances P 12, Q 7 and R 9. Which does Dijkstra's algorithm fix next?
+A **Q**, with the smallest distance.
+P q / 7
+W p / r / 12 / 9 / 7 or / or 7
+E The smallest unfixed distance can never be improved.
+X It does not take them in alphabetical order.
+T c Q
+T i P
+
+5 c scen
+Q Vertex C is fixed at 9. The edge from C to D has weight 5, and D now has a distance of 16. What is D's new distance?
+A **14**.
+P 14
+W 16 / 5 / 21 / 25
+E 9 + 5 is 14, which is less than 16.
+X The weight is added to C's distance, not to D's.
+T c 14
+T i 21
+
+6 c scen
+Q Vertex C is fixed at 9. The edge from C to E has weight 8, and E already has a distance of 15. What is E's distance now?
+A **15**: it does not change.
+P 15 / the same / not change / doesn't change / does not change / stays / unchanged / no change
+W 17 / 23 / 8 / 15 or / or 15
+E 9 + 8 is 17, which is worse than 15.
+X A distance is replaced only by a smaller one.
+T c it stays at 15
+T i 17
+
+7 s scen
+Q F was reached from D, D from B, and B from A. What is the route from A to F?
+A **A, B, D, F**.
+P seq: a & b & d & f ; abdf
+W seq: f & d & b & a ; fdba
+E Follow the links back from F, and then reverse them.
+X F, D, B, A is the route backwards.
+T c A, B, D, F
+T i F, D, B, A
+
+8 c misc
+Q What must be true of every edge weight for Dijkstra's algorithm to work?
+A It must **not be negative**.
+P not be negative / not negative / isn't negative / aren't negative / can't be negative / cannot be negative / never negative / no negative / non negative / non-negative / positive / zero or more / 0 or more / not below 0 / not less than 0 / not below zero / greater than 0
+W must be whole / must be negative / must be equal
+E A negative edge could make a finished vertex closer after all.
+X The weights do not have to be whole numbers.
+T c it can't be negative
+T i it must be a whole number
+
+9 s output
+Q What does this program display?
+```python
+import heapq
+graph = {"A": {"B": 4, "C": 1}, "B": {"D": 1}, "C": {"B": 2, "D": 6}, "D": {}}
+dist = {v: 999 for v in graph}
+dist["A"] = 0
+heap = [(0, "A")]
+while heap:
+    d, v = heapq.heappop(heap)
+    for n, w in graph[v].items():
+        if d + w < dist[n]:
+            dist[n] = d + w
+            heapq.heappush(heap, (d + w, n))
+print(dist["D"])
+```
+A **4**.
+P 4
+W 5 / 7 / 6
+E The route is A, C, B, D: 1 + 2 + 1.
+X A, B, D costs 5, although it has fewer edges.
+T c 4
+T i 5
+
+10 s explain
+Q Why is Dijkstra's algorithm called greedy?
+A It always takes the **nearest** unfixed vertex, and **never changes** that choice.
+P nearest / closest / smallest distance / shortest distance / best choice / best option / best at that moment / never goes back / never changes / doesn't go back / does not go back / not go back / never reconsiders / cheapest / local best / lowest distance
+W it uses a lot of memory / it eats
+E The choice is safe when no weight is negative.
+X It is not about using too much memory.
+T c it always picks the closest vertex next
+T i it uses a lot of memory
+
+11 s explain
+Q Why does a priority queue suit Dijkstra's algorithm better than an ordinary queue?
+A It gives the vertex with the **smallest distance** first.
+P smallest / shortest / nearest / closest / lowest / least / minimum
+W first one added / largest / oldest
+E An ordinary queue would give the one that was added first.
+X The order of arrival does not matter here.
+T c it gives you the closest vertex first
+T i first one added
+
+12 s scen
+Q You need only the distance to one town, G. When can Dijkstra's algorithm stop?
+A When **G is fixed**.
+P g is fixed / g has been fixed / fixes g / fix g / g is final / g is visited / g has been visited / g is chosen / g is removed / g is taken / g is popped / goal is fixed / g becomes fixed
+W when g is first seen / when g is found first / all vertices are fixed
+E Until then, a shorter route to G might still turn up.
+X Seeing G for the first time is not enough.
+T c when G is fixed
+T i when g is first seen
+
+@ A* search
+
+13 c misc
+Q In `A*`, which two values are added to give f?
+A **g**, the cost so far, and **h**, the estimate of the cost still to go.
+P g h / g and h / g + h / g plus h / all: g & h / all: so far & estimate / all: so far & heuristic / all: from the start & estimate / all: from the start & heuristic
+W a and b
+E f is an estimate of the whole journey through that vertex.
+X f does not use h alone.
+T c g and h
+T i a and b
+
+14 c scen
+Q In `A*`, vertex P has g = 6 and h = 9, and vertex Q has g = 10 and h = 3. Which is expanded next?
+A **Q**: its f is 13, the smaller total.
+P q / 13
+W p / 15
+E For P, 6 + 9 is 15.
+X The smaller g does not decide it.
+T c Q
+T i P
+
+15 c scen
+Q In a grid, a robot is at row 2, column 3. The goal is at row 7, column 5. What is the Manhattan distance?
+A **7**: 5 rows and 2 columns.
+P 7
+W 10 / 5 or / 2 or / 25 / 7 or / or 7
+E Add the rows and the columns still to travel.
+X The straight line distance would be shorter, about 5.4.
+T c 7
+T i 10
+
+16 c explain
+Q What does h tell `A*` that Dijkstra's algorithm does not know?
+A Roughly **how far it still is to the goal**.
+P to the goal / from the goal / goal is / how close / how near / to the end / to the target / to the destination / still to go / left to go / remaining / direction of the goal / towards the goal / where the goal is
+W cost so far / from the start
+E So the search heads mainly towards the goal.
+X The cost so far is g.
+T c an estimate of the distance to the goal
+T i cost so far
+
+17 s scen
+Q The true cost from X to the goal is 20. Is h = 25 admissible?
+A **No**: it is an **overestimate**.
+P overestimate / overestimates / over estimate / over estimates / overestimated / too big / too high / too large / bigger than / higher than / more than / greater than / larger than / above 20 / over 20
+W yes / underestimate
+E h must be 20 or less here.
+X An underestimate, such as 12, would be allowed.
+T c no because it overestimates
+T i yes
+
+18 s explain
+Q What can go wrong if the heuristic overestimates?
+A `A*` may miss the **shortest path** and return a **longer** one.
+P not the shortest / isn't the shortest / not be the shortest / miss the shortest / misses the shortest / not find the shortest / doesn't find the shortest / longer path / longer route / longer one / wrong path / wrong route / worse route / worse path / not the best / not be the best / not find the best / miss the best / not guaranteed / isn't guaranteed / no guarantee / ignore the best / not optimal
+W it crashes / it runs for ever
+E The best route can look too expensive to try.
+X It still finds a path, but perhaps not the best.
+T c it might not find the shortest path
+T i it crashes
+
+19 s misc
+Q If h is 0 for every vertex, how does `A*` behave?
+A Exactly like **Dijkstra's algorithm**.
+P dijkstra / dijkstra's / dijkstras
+W breadth / depth first / it stops
+E f is then just g, the cost so far.
+X It does not stop: it just has no guidance.
+T c the same as Dijkstra's
+T i it stops
+
+20 c explain
+Q On a large map, why does `A*` usually look at fewer places than Dijkstra's algorithm?
+A It is **guided towards the goal** and does not spread in **every direction**.
+P towards the goal / toward the goal / to the goal / guided / guides / direction of the goal / right direction / not spread / doesn't spread / not every direction / not in every direction / not all directions / heuristic / estimate / ignores places / away from the goal / wrong direction
+W it has a smaller map / it uses no memory
+E This depends on having a good heuristic.
+X Both of them find a shortest path.
+T c the heuristic guides it towards the goal
+T i it has a smaller map
+
+21 s output
+Q What does this program display?
+```python
+waiting = {"P": (4, 8), "Q": (7, 3), "R": (2, 11)}
+best = min(waiting, key=lambda v: sum(waiting[v]))
+print(best)
+```
+A **Q**.
+P q
+W p / r
+E The values of f are 12, 10 and 13.
+X R has the smallest g, but not the smallest f.
+T c Q
+T i R
+
+@ Choosing an algorithm
+
+22 c scen
+Q Every edge in a graph counts as 1, and you want the shortest path. Which simpler search is enough?
+A **Breadth first** search.
+P breadth / bfs
+W depth / dfs
+E With equal weights, the fewest edges is also the lowest cost.
+X Dijkstra's algorithm would work too, but it does more than is needed.
+T c breadth first search
+T i depth first search
+
+23 c scen
+Q A router needs the best route to every other router. Which suits: Dijkstra's algorithm, or a search guided to one goal? Give the reason.
+A **Dijkstra's**: it finds the distance to **every vertex**.
+P every vertex / every other / each vertex / all vertices / all the vertices / every node / all nodes / all the nodes / all the others / all other / every router because / to all / every destination / all destinations / many destinations / no single goal / not one goal / more than one goal / dijkstra because / dijkstra's because
+W a* because / the guided one
+E `A*` is for one particular goal.
+X A heuristic needs a single goal to estimate the distance to.
+T c Dijkstra's because it finds the distance to every vertex
+T i the guided one
+
+24 c scen
+Q A satnav uses `A*` on a road map. Which easy measure makes a good h, and can never be an overestimate?
+A The **straight line distance** to the destination.
+P straight line / straight-line / as the crow flies / direct distance / euclidean / crow flies
+W cost so far / number of roads / road distance from the start / longest
+E No road can be shorter than a straight line.
+X The distance already travelled is g, and not h.
+T c the straight line distance to the end
+T i cost so far
+
+25 s def
+Q What is a heuristic, in route finding?
+A A **quick estimate** of the cost still to go.
+P estimate / estimated / estimates / rule of thumb / guess / guesses / approximate / approximation / roughly
+W exact distance / cost so far
+E It must be quick to work out, because it is used for every vertex.
+X It does not have to be exact.
+T c an estimate of the distance to the goal
+T i exact distance
+
+26 s exam self exam=5
+Q A graph has the edges AB 3, AC 8, BC 4, BD 9 and CD 1. Use Dijkstra's algorithm to find the shortest path from A to D. Show each step.
+A Start with A 0 and the rest at infinity. Fix A: B becomes 3 and C becomes 8. Fix B at 3: C becomes 7, because 3 + 4 is less than 8, and D becomes 12. Fix C at 7: D becomes 8, because 7 + 1 is less than 12. Fix D at 8. The path is A, B, C, D, with a total of 8.
+P A starts at 0, and B and C are updated to 3 and 8
+P B is fixed next, and C improves to 7
+P D is first given 12, and then improves to 8 through C
+P The vertices are fixed in the order A, B, C, D
+P The path A, B, C, D and its total of 8 are stated
+E Write each new distance beside the old one, so that the improvement can be seen.
+X A, B, D costs 12, although it has fewer edges.
