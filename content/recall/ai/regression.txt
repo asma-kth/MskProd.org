@@ -1,0 +1,285 @@
+@ The line
+
+1 f def
+Q What kind of answer does regression give: a category, or something else?
+A A **number**.
+P number / numbers / numerical / value / amount / quantity
+W yes or no / label / group / class
+E A price, a temperature and a score are examples.
+X Sorting into groups is classification.
+T c a number
+T i yes or no
+
+2 c calc
+Q A model says: score = 6 times hours, plus 30. What score does it predict for 5 hours?
+A **60**.
+P 60
+W 36 / 41 / 180 / 30
+E 6 times 5 is 30, and adding 30 makes 60.
+X The 30 must be added after multiplying.
+T c 60
+T i 30
+
+3 c scen
+Q In that model, what do the 6 and the 30 tell you?
+A Each **extra hour** is worth **6 marks**, and with **no revision** the score is **30**.
+P each hour / extra hour / every hour / per hour / one hour / one more hour / additional hour / for an hour
+P no revision / no hours / 0 hours / zero hours / without revision / without revising / no revising / start / starting / before any / intercept / bias
+W the 30 is the hours
+E They are the weight and the bias.
+X The 6 is not the score after one hour: that is 36.
+T c each extra hour adds 6 marks and with no revision you get 30
+T p each extra hour adds 6 marks
+T i they are both hours
+
+4 c misc
+Q What are the two parameters of a straight line model, and what does training do to them?
+A The **weight** and the **bias**; training **finds the values** that fit the data best.
+P seq: weight & bias / seq: slope & intercept / seq: gradient & intercept / seq: w & b / seq: m & c / seq: bias & weight / seq: intercept & slope / seq: weight & intercept / seq: slope & bias
+W hours and score / x and y / input and output
+E They are also called the slope and the intercept.
+X The inputs, such as the hours, are data and not parameters.
+T c the weight and the bias, and training finds the best values
+T i hours and score
+
+@ Measuring the error
+
+5 c calc
+Q A student scored 58, and the model predicted 65. What is the residual?
+A `-7`, since `58 - 65` is below zero.
+P -7 / minus 7 / negative 7
+W 123 / 6.5
+E The residual is the actual value minus the predicted value.
+X A negative residual means that the prediction was too high.
+T c -7
+T i 123
+
+6 c calc
+Q The residuals are `3`, `-1` and `2`. What is the mean squared error, to one decimal place?
+A **4.7**.
+P 4.7 / 4.67 / 4.66 / 4.667 / 14/3
+W 1.3 / 14 / 4 or / 2 or / 1.33
+E The squares are 9, 1 and 4, and 14 divided by 3 is about 4.7.
+X Adding the residuals without squaring would give 4, which hides the size of the errors.
+T c 4.7
+T i 1.3
+
+7 c explain
+Q The residuals of a poor model are `10` and `-10`. What goes wrong if you just take their average?
+A It is **0**, so the model looks **perfect**: they **cancel out**.
+P 0 / zero / cancel / cancels / cancelled / perfect / no error
+W 10 or / 20 / 100 / nothing goes wrong
+E Squaring them first gives 100, which shows how bad the model is.
+X An average of 0 does not mean that there were no errors.
+T c they cancel out and give 0
+T i nothing goes wrong
+
+8 s compare
+Q Which costs more in squared error: one error of 10, or five errors of 4? Show the two totals.
+A **One error of 10**: it costs **100**, and five errors of 4 cost **80**.
+P seq: 100 & 80 / seq: 80 & 100
+W seq: 10 & 20 / seq: 100 & 16 / five errors cost more
+E Squaring punishes large errors most of all.
+X The five errors add up to more marks, but they cost less.
+T c the error of 10 costs 100 and the others cost 80
+T i five errors cost more
+
+9 c explain
+Q Why is RMSE easier to understand than MSE, for a model that predicts exam marks?
+A It is back in **marks**, the **original units**, and not in squared marks.
+P original units / same units / same unit / original unit / units / in marks / as marks / back in marks / not squared / isn't squared / not in squared / square root
+W it is always smaller / it is quicker / it ignores errors
+E An RMSE of 4 means that predictions are typically about 4 marks out.
+X It is worked out from the same squares.
+T c because it's in the same units as the marks
+T i it is quicker
+
+10 s compare
+Q One prediction is wildly wrong, and the rest are close. Which measure is affected more: MAE or RMSE? Give the reason.
+A **RMSE**, because it **squares** the errors.
+P rmse / squares / squared / squaring / root mean
+W mae / mean absolute / both the same
+E MAE only averages the sizes of the errors.
+X Neither of them ignores the bad prediction.
+T c RMSE because squaring makes big errors bigger
+T i MAE
+
+@ Fitting the best line
+
+11 c def
+Q What makes the least squares line better than every other straight line for the same data?
+A It has the **smallest mean squared error**.
+P smallest error / lowest error / least error / smallest mean squared / lowest mean squared / smallest mse / lowest mse / smallest squared / lowest squared / minimum error / minimises / minimise / minimum / smallest total / smallest sum / closest
+W it goes through every point / it is the steepest / it starts at zero
+E It balances the errors above and below it.
+X It need not go through any of the points.
+T c it has the lowest mean squared error
+T i it goes through every point
+
+12 c output
+Q What does this program display?
+```python
+x, y = [1, 2, 3], [2, 4, 9]
+mx, my = sum(x) / 3, sum(y) / 3
+top = sum((a - mx) * (b - my) for a, b in zip(x, y))
+bottom = sum((a - mx) ** 2 for a in x)
+w = top / bottom
+print([w, my - w * mx])
+```
+A `[3.5, -2.0]`
+P seq: 3.5 & -2 / seq: 3.5 & minus 2
+W seq: 7 & 2 / 3.5 alone
+E The top is 7 and the bottom is 2, so the slope is 3.5; then 5 minus 7 is minus 2.
+X The intercept can be negative, even if no real value could be.
+T c [3.5, -2.0]
+T i [7, 2]
+
+13 c scen
+Q One student revised for 10 hours but was ill and scored 5. What does this do to the least squares line?
+A It **pulls the line towards** that point.
+P pull / pulls / pulled / drag / drags / towards / lower / down / flatter / less steep / tilt / tilts / swing / swings / moves / move / changes the slope / big effect / shifts / shift
+W the line ignores it / the line becomes a curve / it stays the same
+E Large errors are squared, so the line moves a long way to reduce one.
+X The line is not able to ignore an outlier.
+T c it pulls the line towards the outlier
+T i the line ignores it
+
+14 s misc
+Q What do you do when no exact formula exists for the best parameters, as in a neural network?
+A Search **step by step**, with **gradient descent**.
+P gradient descent / step by step / small steps / steps / iterate / iteration / iterative / search / gradually
+W guess once / give up / use a ruler / use a longer formula
+E Each step makes the error a little smaller.
+X A straight line has a formula, but models with millions of weights do not.
+T c use gradient descent
+T i give up
+
+@ More features
+
+15 c scen
+Q A model uses the floor area and the distance to a station. What shape is it, if a model with one feature is a line?
+A A flat **plane**.
+P plane
+W line / circle / curve / cube / hyperplane only
+E It floats above a floor whose two directions are the two features.
+X With three features or more, it is a hyperplane.
+T c a plane
+T i a circle
+
+16 c scen
+Q In a house price model, the weight for "distance to the station in km" is `-4500`. Explain what this means.
+A Each **extra kilometre** makes the predicted price **4500 pounds lower**.
+P lower / less / decrease / decreases / decreased / reduce / reduces / reduced / drops / drop / falls / fall / cheaper / goes down / down by / minus / subtract / takes away / take away / worth less / loses
+W higher / increases / more expensive / the house is 4500 km away
+E This is with the other features held the same.
+X A negative weight does not mean that the feature is useless.
+T c for every km further away the price goes down by 4500
+T i the price increases
+
+17 s explain
+Q Why can you not say that the feature with the largest weight is the most important one?
+A The size of a weight depends on the **units**: the features must be on the **same scale** first.
+P units / unit / scale / scaled / scales / scaling / range / ranges / metres / kilometres / standardised / normalised / measured in / different sizes
+W weights are random / the bias is larger / all weights are equal
+E The same distance in metres would have a weight 1000 times smaller than in kilometres.
+X The model is not wrong: it is our comparison that is unfair.
+T c because the features are in different units and scales
+T i weights are random
+
+18 c calc
+Q A model has 12 features. How many weights and how many biases does it have?
+A **12** weights and **1** bias.
+P seq: 12 & 1 / seq: twelve & one / seq: 12 & one
+W seq: 12 & 12 / seq: 1 & 12 / seq: 13 & 1
+E Each feature has its own weight.
+X There is only one bias, however many features there are.
+T c 12 weights and 1 bias
+T i 12 weights and 12 biases
+
+@ Too simple, or too flexible
+
+19 c scen
+Q A model has a very low error in training, and a very high one on the test data. Name the problem, and explain what it has learned.
+A **Overfitting**: it has learned the **noise** as well as the pattern.
+P overfit / overfits / overfitted / overfitting / noise / memorised / memorise / memorising
+W underfitting / nothing is wrong / bias
+E It has memorised its examples.
+X A very low training error is a warning.
+T c it is overfitting and has memorised the noise
+T i underfitting
+
+20 c scen
+Q The real pattern is a curve, but the model is a straight line. Its errors are high everywhere. Name the problem.
+A **Underfitting**.
+P underfit / underfits / underfitted / underfitting / too simple
+W overfitting / leakage / scaling / too complex
+E The model is too simple to follow the pattern.
+X More of the same data will not turn a line into a curve.
+T c underfitting
+T i overfitting
+
+21 s scen
+Q How can a linear model be made to follow a curve, without changing to another kind of model?
+A Add **powers of a feature**, such as **hours squared**, as new features.
+P square / squared / squares / power / powers / cubed / polynomial / new feature / new features / extra feature / extra features / x^2
+W more students / a larger bias / a second line only
+E It is still linear in its weights.
+X The weights still only multiply and add.
+T c add hours squared as a new feature
+T i more students
+
+22 s def
+Q What does regularisation do to large weights, and why?
+A It **penalises** them, so that the model does not **overfit**.
+P penalise / penalises / penalty / punish / punishes / reduce / reduces / shrink / shrinks / discourage / discourages / keeps them small / keep them small / smaller / overfit / overfitting
+W rewards them / makes them larger / deletes the data
+E Large weights are kept only when the data really asks for them.
+X It does not remove any training examples.
+T c it penalises them to stop overfitting
+T i makes them larger
+
+23 c scen
+Q A model has an R squared of 0. How good is it?
+A **No better than always predicting the mean**.
+P mean / average / no better / not better / useless / not good / isn't good / bad / poor / explains nothing / explains none / worthless
+W perfect / half right / always wrong / average quality
+E 1 would be perfect.
+X It can even be negative, if a model is worse than the mean.
+T c it's no better than guessing the average
+T i perfect
+
+24 s output
+Q What does this program display?
+```python
+train = {1: 38, 3: 52, 8: 86}
+def memoriser(h):
+    return train[min(train, key=lambda k: abs(k - h))]
+print([memoriser(3) - 52, memoriser(5) - 65])
+```
+A `[0, -13]`
+P seq: 0 & -13 / seq: 0 & minus 13
+W seq: 0 & 0
+E It is perfect on hours that it has seen, and 13 marks out on hours that it has not.
+X 5 is closer to 3 than to 8, so it copies 52.
+T c [0, -13]
+T i [0, 0]
+
+25 c scen
+Q A model's typical error is 2 marks. Why can you not yet say whether that is good?
+A It must be **compared with a baseline**, such as always predicting the mean, or with **how much the marks vary**.
+P baseline / compare / compared / comparison / mean / average / vary / varies / variation / range / spread / out of how many / out of what / total marks / maximum / how many marks / scale / simple model
+W 2 is an even number / errors must be 0 / the marks are secret
+E 2 marks is excellent if scores run from 10 to 90, and useless if they run from 48 to 52.
+X No size of error is good or bad by itself.
+T c you need to compare it with a baseline
+T i errors must be 0
+
+26 s exam self exam=4
+Q A shop predicts its daily ice cream sales from the temperature. Explain how a regression model would be trained and tested, and one situation in which its predictions would be poor.
+A The shop collects past days, each with a temperature and the number sold. It keeps some of the days as test data. The model is a line, and training finds the weight and the bias that make the mean squared error as small as possible. The error on the test days shows how well it works. Its predictions would be poor for a temperature far outside the data, such as 45 degrees, or on a day with a local festival, because the model knows nothing about it.
+P The data holds the feature and the label for past days
+P Training finds the weight and bias with the smallest squared error
+P The model is tested on days that were kept back
+P Gives a situation in which it fails, with the reason
+E Use the shop and the temperature in every sentence.
+X A low error on the training days is not enough to trust it.

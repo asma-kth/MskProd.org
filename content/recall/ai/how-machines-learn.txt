@@ -1,0 +1,281 @@
+@ What learning means
+
+1 c scen
+Q A chess program gets better with practice. In Mitchell's definition, what are its experience and its performance measure?
+A **Experience**: the **games it has played**. **Performance**: the **share of games that it wins**.
+P seq: games & win / seq: games & wins / seq: games & won / seq: playing & win / seq: playing & wins / seq: playing & won / seq: played & won / seq: played & win / seq: win & games / seq: won & games
+W the board and the pieces
+E It learns if its wins go up as it plays more.
+X Playing chess is the task.
+T c experience is the games it played and performance is how many it wins
+T i the board and the pieces
+
+2 c def
+Q What happens to a model's parameters during training?
+A They are **adjusted**, until the outputs **match the examples** well.
+P adjust / adjusted / adjusts / change / changed / changes / updated / update / updates / tuned / tweaked / altered / nudged / improved / set
+W they are deleted / they stay the same / they are printed / they are written by hand
+E The parameters are the numbers inside the model, and are also called weights.
+X People do not type them in.
+T c they are adjusted to fit the examples
+T i they stay the same
+
+3 c scen
+Q Is this training or inference: a finished model reads one new email and says "spam"?
+A **Inference**.
+P inference
+W training
+E The model is being used, and its parameters do not change.
+X Training came earlier, with thousands of emails.
+T c inference
+T i training
+
+4 s compare
+Q One prediction is cheap, and training is expensive. How can predicting still cost a company more in the end?
+A It happens **every time somebody uses** the model: **millions** of times.
+P every time / each time / millions / billions / many times / lots of times / so many / lots of users / many users / many people / number of users / more often / used a lot / used so much / used by / adds up / add up / constantly / over and over
+W predicting is slower / training is free / it is retrained each time
+E Training happens once, or from time to time.
+X A single prediction is still far cheaper than training.
+T c because millions of people use it so it adds up
+T i training is free
+
+5 c misc
+Q A model is given the size, age and location of a house. What are these three inputs called?
+A **Features**.
+P feature / features
+W labels / parameters / rewards / weights / clusters
+E They are the properties that the model can use.
+X The price would be the label.
+T c features
+T i labels
+
+@ Supervised learning
+
+6 c def
+Q What must every training example have in supervised learning, besides its input?
+A The **correct answer**: a **label**.
+P label / labels / labelled / correct answer / right answer / correct output / answer / target
+W a reward / a password / a cluster / a price tag
+E Someone has to supply the answers.
+X Without the answers, it would be unsupervised.
+T c a label with the correct answer
+T i a reward
+
+7 c scen
+Q Which of these is a regression task, and why: sorting photos into cats and dogs, or predicting the minutes until a delivery?
+A The **delivery**: the answer is a **number**.
+P delivery / minutes / number / second
+W cats / photos / first
+E Regression predicts a number, and classification predicts a category.
+X Sorting into two groups is classification.
+T c the delivery because it predicts a number
+T i the photos
+
+8 s scen
+Q A model reads a handwritten digit and gives an answer from 0 to 9. Is that regression, since the answers are numbers?
+A **No**, it is **classification**: the digits are ten **categories**.
+P classification / category / categories / classes / class / groups / labels
+W yes / regression / it is clustering
+E A 4 that is read as a 9 is not "wrong by 5".
+X A number on the label does not make it regression.
+T c no it's classification because there are ten categories
+T i yes
+
+9 c explain
+Q Why is supervised learning often expensive?
+A **People must label** every example.
+P label / labels / labelling / labelled / mark every / by hand / people have to / humans have to / someone has to / workers / experts / time consuming / takes a long time
+W computers need electricity only / the answers are secret / the internet is slow
+E The labels of ImageNet took years of work.
+X Collecting the photos is the easy part.
+T c because people have to label all the data
+T i the answers are secret
+
+@ Unsupervised learning
+
+10 c scen
+Q A shop groups its customers by how they buy, with no groups named in advance. Which technique is this?
+A **Clustering**.
+P cluster / clustering / clusters
+W classification / regression / reinforcement
+E It is a kind of unsupervised learning.
+X Classification needs groups that are already named.
+T c clustering
+T i classification
+
+11 c explain
+Q A clustering program finds five groups of students. What does it not tell you?
+A What the groups **mean**, or whether they are **useful**.
+P mean / means / meaning / useful / reason / reasons / name / names / what they are / what they have in common / represent / represents / real / matter / matters / important / correct / right
+W how many groups there are / which students are in each / it tells you everything
+E A person has to look at them and decide.
+X It will find groups even in random noise.
+T c what the groups mean
+T i how many groups there are
+
+12 c scen
+Q Your card is used at 3 in the morning in a country that you have never visited, and the bank stops it. Which technique noticed this?
+A **Anomaly detection**.
+P anomaly / anomalies / outlier / outliers
+W clustering / association / regression / dimensionality
+E It looks for examples that are unlike the rest.
+X It does not know for sure that this is fraud.
+T c anomaly detection
+T i regression
+
+13 s misc
+Q "People who buy pasta often buy parmesan." What is this kind of unsupervised learning called?
+A **Association**.
+P association / associate / association rules
+W clustering / anomaly / regression / classification
+E Shops use it to decide what to put side by side.
+X It does not say that the pasta causes anything.
+T c association
+T i clustering
+
+14 s explain
+Q What is gained by squashing 1000 survey answers for each person into 3 scores?
+A The data can be **plotted and understood**, with most of the information kept.
+P plot / plotted / graph / draw / see / visualise / visualised / understand / understood / simpler / easier / less data / smaller / fewer / faster / quicker / compare / patterns
+W the answers become more accurate / no information is ever lost / people are identified
+E This is called dimensionality reduction.
+X Some detail is always lost.
+T c it is easier to plot and understand
+T i no information is ever lost
+
+@ Reinforcement learning
+
+15 c scen
+Q A robot learns to walk: it gets points for distance, and loses points when it falls. Which kind of learning is this?
+A **Reinforcement** learning.
+P reinforcement / rl
+W supervised / unsupervised / regression / clustering
+E It learns from rewards, by trial and error.
+X Nobody shows it the right movement.
+T c reinforcement learning
+T i supervised learning
+
+16 c explain
+Q In a game of Go, the only reward comes at the very end. Why does this make learning hard?
+A It is hard to know **which moves deserve the credit**.
+P which move / which moves / which action / which actions / what move / what moves / credit / good moves / good move / bad move / bad moves / which one / which ones / what it did right / what it did wrong / no feedback / feedback
+W the game is too short / there are no rules / the board is too large to see
+E A win after 200 moves does not say which of them were good.
+X The reward is clear: it is only late.
+T c it doesn't know which moves made it win
+T i the game is too short
+
+17 c scen
+Q A learner always repeats the one action that has worked so far. What is it failing to do?
+A To **explore**: another action might be **better**.
+P isn't exploring / not exploring / doesn't explore / not trying / explore / exploring / exploration / try new / try other / try another / try something / try different / trying new / trying other / trying different / better action / better one / experiment
+W exploit / win / remember / obey
+E Good learners balance exploring and using what they know.
+X Only ever exploring would be a mistake as well.
+T c explore other actions that could be better
+T i exploit
+
+18 c compare
+Q How is a reward different from a label?
+A A reward says **how good** the result was; a label gives the **right answer**.
+P how good / how well / good or bad / how bad / score / right answer / correct answer / not the answer / doesn't tell it the / does not tell it the / not tell it what / doesn't say what
+W they are the same / a label is a prize / a reward is money
+E "7 points" does not tell you what you should have done.
+X In supervised learning, the answer is supplied each time.
+T c a label gives the correct answer but a reward only says how good it was
+T i they are the same
+
+@ Self supervised learning and more
+
+19 c scen
+Q "The cat sat on the ..." A model is trained to guess the next word. Where does the label come from?
+A From **the text itself**: it is the **word that really comes next**.
+P text itself / the text / from the sentence / next word / word that comes next / real word / actual word / the data itself / data itself / itself / hidden word / original / mat
+W from a teacher / from a person who marks it / from a reward
+E Hiding part of the data makes the label for free.
+X Nobody had to write the answers.
+T c it is the actual next word in the text
+T i from a teacher
+
+20 s explain
+Q Why was self supervised learning so important for large language models?
+A It needs **no labelling by people**, so **huge amounts of text** can be used.
+P no labels / no labelling / without labels / without labelling / not need labels / not need labelling / don't need labels / doesn't need labels / free labels / labels are free / labels itself / own labels / creates labels / makes its own / huge amount / huge amounts / trillions / billions / internet / whole web / lots of text / more data / so much data / enough data / cheap / cheaper
+W it uses less text / it needs more teachers / it gives rewards
+E Trillions of words could never be labelled by hand.
+X The model still needs an answer for every example, but the text supplies it.
+T c because it can learn from huge amounts of text without people labelling it
+T i it needs more teachers
+
+21 c scen
+Q A model trained on millions of photos is trained a little more, on 300 photos of leaf diseases. What is this called?
+A **Transfer learning**.
+P transfer learning / transfer / fine tuning / fine tune / fine tuned
+W reinforcement / clustering / unsupervised / overfitting
+E It has already learned about edges, colours and shapes.
+X Starting from nothing would need far more than 300 photos.
+T c transfer learning
+T i clustering
+
+22 s scen
+Q A doctor labels 100 scans, and there are 10 000 more with no labels. Which kind of learning can use both?
+A **Semi supervised** learning.
+P semi
+W unsupervised / reinforcement / supervised only
+E The few labels guide it, and the rest show it what scans look like.
+X Purely supervised learning would have to ignore the 10 000.
+T c semi supervised learning
+T i reinforcement learning
+
+23 c output
+Q What does this program display?
+```python
+data = [(1, 0), (2, 0), (3, 1), (4, 0), (5, 1), (6, 1)]
+def correct(limit):
+    return sum((hours >= limit) == (passed == 1) for hours, passed in data)
+print(correct(3), correct(6))
+```
+A **5 4**.
+P seq: 5 & 4
+W seq: 6 & 4 / seq: 3 & 1 / seq: 4 & 5
+E With a limit of 3, only the student with 4 hours is judged wrongly.
+X Trying every limit and keeping the best one is a small kind of training.
+T c 5 4
+T i 6 4
+
+24 c output
+Q What does this program display?
+```python
+fruit = [(150, "apple"), (120, "orange"), (175, "melon")]
+def nearest(weight):
+    return min(fruit, key=lambda item: abs(item[0] - weight))[1]
+print(nearest(130), nearest(170))
+```
+A **orange melon**.
+P seq: orange & melon
+W seq: apple & melon / seq: orange & apple / seq: apple & apple
+E 130 is 10 away from 120, and 170 is 5 away from 175.
+X It only copies the label of the closest example.
+T c orange melon
+T i apple melon
+
+25 c scen
+Q Name the kind of learning: a program is given songs with no labels, and puts those that sound alike together.
+A **Unsupervised** learning.
+P unsupervised / clustering
+W reinforcement / regression / classification
+E There are no answers and no rewards.
+X People may name the groups afterwards, but the program did not need the names.
+T c unsupervised
+T i reinforcement
+
+26 s exam self exam=4
+Q Choose the best kind of learning for each task, and justify it: predicting exam grades from past records, and teaching a drone to hover.
+A Predicting grades suits supervised learning, because past records contain both the features, such as attendance, and the label, which is the real grade. Teaching a drone to hover suits reinforcement learning, because nobody can state the right motor speed at every moment, but a reward can be given for staying at the right height, and taken away when it drifts or crashes.
+P Supervised learning for the grades
+P The past records contain the labels
+P Reinforcement learning for the drone
+P A reward can be described, but the right action at each moment cannot
+E Say what the labels or the rewards are: that is the proof that you have chosen well.
+X Naming the kind of learning with no reason earns half of the marks at most.

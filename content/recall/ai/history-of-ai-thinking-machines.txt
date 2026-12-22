@@ -1,0 +1,272 @@
+@ Early ideas
+
+1 f def
+Q Who warned in 1843 that a machine could only do what it was told, and could not originate anything?
+A **Ada Lovelace**.
+P lovelace / ada
+W babbage / turing / mccarthy / hebb
+E She wrote it in her notes on the Analytical Engine.
+X Charles Babbage designed the engine, but these words are hers.
+T c Ada Lovelace
+T i Charles Babbage
+
+2 c explain
+Q Lovelace thought that the Analytical Engine might one day do more than arithmetic. What was her example?
+A It might **compose music**.
+P music / song / songs / tune / tunes / harmony
+W chess / paint / translate / talk
+E She saw that numbers can stand for other things, such as notes.
+X She did not claim that it would have ideas of its own.
+T c composing music
+T i playing chess
+
+3 c misc
+Q What did McCulloch and Pitts describe in 1943?
+A A **mathematical model of a brain cell**: a simple **artificial neuron**.
+P neuron / neurons / brain cell / brain cells / nerve cell / model of the brain
+W expert system / a chess program / the turing test / a chatbot
+E The unit fires when enough of its inputs are on.
+X It was an idea on paper, and not a machine that learned.
+T c the first model of an artificial neuron
+T i a chess program
+
+4 c scen
+Q A judge types questions to two hidden players: one is a person and one is a machine. When does the machine pass?
+A When the judge **cannot reliably tell** which is which.
+P thinks it's human / thinks it's a person / thinks it's a human / can't tell / cannot tell / can't reliably tell / cannot reliably tell / unable to tell / not able to tell / isn't able to tell / can't work out / cannot work out / can't decide / thinks it is human / thinks it is a person / thinks the machine is human / fooled / fools / tricked / tricks / mistaken for / convinces / convinced
+W when it answers everything correctly / when it answers fastest / when it wins the game
+E This is Turing's imitation game, from 1950.
+X A machine that answers perfectly might give itself away.
+T c when the judge can't tell which one is the machine
+T i when it answers everything correctly
+
+5 s explain
+Q Give one reason why passing Turing's test does not prove that a machine thinks.
+A It shows only that the machine can **imitate** a person in **conversation**.
+P imitate / imitates / imitation / imitating / copy / copies / copying / pretend / pretends / pretending / mimic / mimics / act like / acts like / sounds like / seem / seems / conversation / only talks / patterns / pattern / trick / tricks / not understand / doesn't understand / does not understand / without understanding
+W because it has no body / because it is too slow / because computers cannot type
+E A program can use patterns without understanding a word.
+X The test was made to avoid arguing about what thinking is.
+T c it only shows it can imitate a human
+T i because it is too slow
+
+6 f misc
+Q In which year was the Dartmouth workshop, which is often called the birth of AI?
+A **1956**.
+P 1956
+W 1950 / 1943 / 1969 / 1986
+E The name "artificial intelligence" was used in the proposal the year before.
+X Turing's paper came earlier, in 1950.
+T c 1956
+T i 1950
+
+7 c explain
+Q Give one thing that the Dartmouth workshop gave to the field.
+A A **name**, a **community** of researchers, or a set of **aims**.
+P name / named / community / researchers / group of people / agenda / aims / aim / goals / goal / direction / plan / term
+W a thinking machine / a computer that could talk / a robot
+E It did not solve intelligence.
+X No thinking machine was built there.
+T c its name, artificial intelligence
+T i a thinking machine
+
+@ Hope and the first winter
+
+8 f misc
+Q What was the name of Frank Rosenblatt's 1958 machine that learned simple patterns from examples?
+A The **perceptron**.
+P perceptron
+W eliza / shakey / deep blue / transistor / logic theorist
+E Its eye was made of 400 light sensors.
+X ELIZA was a program that chatted.
+T c perceptron
+T i ELIZA
+
+9 c scen
+Q ELIZA replied "Why do you need a holiday?" to somebody who typed "I need a holiday". How did it do this?
+A It **matched a pattern** in the words, and put them into a **ready made question**.
+P pattern / patterns / matched / match / matches / matching / template / templates / rule / rules / ready made / swapped / rearranged / reused the words / repeated the words / keyword / keywords / turned it into a question / turns it into a question
+W it understood the person / it learned from data / it searched the internet
+E Every reply had been written in advance by a person.
+X It had no idea what a holiday is.
+T c it matched the pattern "I need" and filled in a question
+T i it understood the person
+
+10 c def
+Q What is the ELIZA effect?
+A People **believe that a program understands them** when it does not.
+P understands / understand / understanding / understood / human like / like a human / real person / has feelings / feelings / emotions / intelligent / conscious
+W the program breaks down / a computer that learns / computers get faster
+E It still happens with modern chatbots.
+X It describes the people, and not the program.
+T c people think the computer really understands them
+T i the program breaks down
+
+11 c output
+Q What does this program display?
+```python
+import re
+found = re.match(r"I am (.*)", "I am worried about maths")
+print("How long have you been " + found.group(1) + "?")
+```
+A **How long have you been worried about maths?**
+P worried about maths
+W i am worried / error
+E The brackets capture everything after "I am".
+X The program does not know what the words mean.
+T c How long have you been worried about maths?
+T i How long have you been I am worried about maths?
+
+12 c misc
+Q Which simple logic function did Minsky and Papert show that a perceptron with one layer cannot learn?
+A **XOR**: exclusive or.
+P xor / exclusive or / eor
+W and gate / or gate / nand / addition
+E No single straight line separates its outputs.
+X AND and OR can both be learned by one layer.
+T c XOR
+T i addition
+
+13 c def
+Q Researchers speak of an "AI winter". What gets colder?
+A **Funding and interest**: they fall after too many **promises**.
+P funding / money / investment / interest / research stopped / research slowed / less research
+W when computers overheat / when ai takes over / when ai grows quickly
+E There were two: in the 1970s, and from the late 1980s.
+X Work did not stop completely.
+T c the funding and interest in AI
+T i when ai takes over
+
+14 c explain
+Q Give two causes of the first AI winter.
+A Researchers had **promised too much**; computers were **too slow**; programs that worked on **toy problems** failed on real ones.
+P promise / promises / promised / overpromised / over promised / overpromising / expectations / expected too much / hype / slow / not powerful / weren't powerful / not enough power / small memory / little memory / toy / real problems / real world / possibilities / perceptron / perceptrons / xor / lighthill / report / funding was cut / funding cut / disappointing / not deliver / didn't deliver / failed to deliver
+W the internet failed / robots were dangerous / a war started
+E The Lighthill Report of 1973 led to cuts in the United Kingdom.
+X The ideas were not all wrong: many came back later.
+T c they overpromised and computers were too slow
+T i robots were dangerous
+
+@ Rules, and learning again
+
+15 c scen
+Q "IF the patient has a fever AND the blood test is positive THEN suggest antibiotic A." What kind of AI is built from hundreds of rules like this one?
+A An **expert system**.
+P expert system / expert systems
+W neural network / perceptron / machine learning / chatbot / generative
+E MYCIN had about 600 rules for blood infections.
+X It does not learn: people write every rule.
+T c an expert system
+T i a neural network
+
+16 c explain
+Q Give one reason why expert systems were hard to keep going.
+A The rules were **expensive to write**, and had to be **changed by hand** when the world changed.
+P expensive / cost / costly / hand / by hand / too many rules / lots of rules / thousands of rules / hundreds of rules / update / updated / updating / change / changed / changes / out of date / brittle / contradict / contradicted / consistent / inconsistent / maintain / new situations / exceptions / couldn't learn / could not learn / can't learn / cannot learn / don't learn / didn't learn
+W they learned the wrong things / they used too much data / doctors refused all computers
+E They also failed badly in situations that no rule covered.
+X They did not learn anything from data.
+T c someone had to update all the rules by hand
+T i they learned the wrong things
+
+17 c misc
+Q What did backpropagation make possible in 1986?
+A Training networks with **hidden layers**.
+P hidden layer / hidden layers / multilayer / multi layer / more layers / many layers / several layers / more than one layer / deeper / deep networks / layers
+W the first computer / the internet / playing chess / writing rules
+E This was the answer to the problem that the book *Perceptrons* had shown.
+X Networks existed already: what was missing was a way to train them.
+T c training neural networks with hidden layers
+T i writing rules
+
+18 c scen
+Q How did Deep Blue choose its moves against Garry Kasparov?
+A It **searched** millions of positions, and scored them with **rules written by experts**.
+P search / searched / searching / searches / looked ahead / looking ahead / rules / 200 million / millions of positions / millions of moves / checked millions / calculated / brute force / tried
+W it learned from its own games / neural network / it copied kasparov
+E It looked at about 200 million positions every second.
+X It was not machine learning.
+T c it searched through 200 million positions a second
+T i it learned from its own games
+
+19 c explain
+Q Why was the ImageNet collection so useful to researchers from 2009?
+A It held **millions of labelled images** to learn from.
+P labelled images / labelled pictures / labelled photos / labelled / labels / millions / 14 million / huge number / large number / lots of images / many images / training data / enough data / lots of data
+W it was a new kind of computer / it was a search engine / it wrote the code
+E Learning to see needs a great many examples.
+X It was a set of data, and not a program.
+T c it gave them over 14 million labelled images to train on
+T i it was a new kind of computer
+
+20 c compare
+Q In symbolic AI, people write the rules. How does machine learning differ?
+A It **learns** its rules from **data**, or examples.
+P learn / learns / learned / learning from / data / examples / finds the rules / works out the rules
+W it has no rules at all / it is always correct / people write more rules
+E ELIZA and MYCIN are symbolic, and a trained spam filter is not.
+X Machine learning is not always right.
+T c it learns the rules from data
+T i it is always correct
+
+@ Order and judgement
+
+21 c misc
+Q Put these in order, earliest first: the perceptron, Deep Blue beats Kasparov, Turing's imitation game.
+A Turing's **imitation game** (1950), the **perceptron** (1958), **Deep Blue** (1997).
+P seq: turing & perceptron & deep blue / seq: imitation & perceptron & deep blue / seq: turing & perceptron & kasparov / seq: imitation & perceptron & kasparov / seq: 1950 & 1958 & 1997
+W seq: perceptron & turing / seq: deep blue & perceptron / seq: perceptron & imitation
+E The question came first, and then a machine that learned.
+X Nearly forty years passed between the last two.
+T c Turing's imitation game, perceptron, Deep Blue
+T i perceptron, Turing, Deep Blue
+
+22 s misc
+Q Put these in order, earliest first: backpropagation is shown to train hidden layers, the first AI winter, the Dartmouth workshop.
+A **Dartmouth** (1956), the **first AI winter** (from about 1974), **backpropagation** (1986).
+P seq: dartmouth & winter & backpropagation / seq: dartmouth & winter & hidden / seq: 1956 & 1974 & 1986 / seq: third & second & first / seq: 3 & 2 & 1
+W seq: winter & dartmouth / seq: backpropagation & winter
+E The method that ended the doubts about hidden layers came after the winter.
+X The winter was in the 1970s, and so before backpropagation.
+T c Dartmouth, AI winter, backpropagation
+T i AI winter, Dartmouth, backpropagation
+
+23 s explain
+Q A newspaper wrote that the 1958 perceptron would soon walk, talk and be conscious. Why does this kind of report harm a field?
+A It raises **expectations that cannot be met**, and people **lose trust** and stop the **funding**.
+P expectations / expectation / expect too much / expected too much / too much / disappointed / disappoint / disappointment / disappointing / trust / funding / money / hype / overpromise / overpromising / overpromised / exaggerate / exaggerated / exaggeration / misleading / false hope / let down / not true / isn't true / wasn't true / lose interest / lost interest / interest falls
+W it makes the machine slower / it helps to sell newspapers only / it is good for everybody
+E That is part of the story of both winters.
+X Real progress was made, but far more slowly than the reports claimed.
+T c people expect too much and are disappointed so funding stops
+T i it is good for everybody
+
+24 s compare
+Q AlphaZero learned chess by playing itself. Deep Blue did not learn. What did Deep Blue need from people that AlphaZero did not?
+A **Chess knowledge**: rules written by **experts** for judging a position.
+P knowledge / expert / experts / expertise / rules / strategy / strategies / advice / grandmaster / grandmasters / how to judge / scoring / evaluation
+W electricity / a board / a computer
+E AlphaZero was given only the rules of the game itself.
+X Both needed very powerful computers.
+T c rules about good positions written by chess experts
+T i electricity
+
+25 c misc
+Q Name one way in which statistical machine learning was already in daily use by the 2000s, before people called it AI.
+A **Spam filters**, **search engines** or **recommendations**.
+P spam / search engine / search engines / search / recommendation / recommendations / recommend / recommending / cheques / cheque / postcodes / handwriting / google / fraud
+W chatgpt / image generators / robot butlers / self driving cars
+E Reading the handwriting on cheques is another example.
+X Chatbots such as ChatGPT came much later.
+T c spam filters
+T i chatgpt
+
+26 s exam self exam=4
+Q Explain how an expert system and a machine learning system would each decide whether an email is spam, and give one advantage of each.
+A An expert system uses rules that a person has written, such as "if it contains the word prize, it is spam". It is easy to explain why it made a decision. A machine learning system is trained on emails that people have marked as spam or not spam, and finds the patterns for itself. It can deal with many more signs than a person could list, and it can be trained again when spam changes.
+P The expert system follows rules that people wrote
+P The learning system finds patterns in labelled examples
+P One advantage of rules, such as being easy to explain
+P One advantage of learning, such as adapting to new kinds of spam
+E Keep the two systems on the same example, so that the contrast is clear.
+X Do not say that the expert system learns: its rules are fixed until somebody changes them.

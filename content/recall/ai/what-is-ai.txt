@@ -1,0 +1,283 @@
+@ What counts as AI
+
+1 c def
+Q What is artificial intelligence, in everyday words?
+A Computer systems that do tasks which would **need intelligence if a person did them**.
+P need intelligence / needs intelligence / require intelligence / requires intelligence / human intelligence / like a human / like humans / a human would / humans would / a person would / people would / intelligent / smart / clever / think like / patterns
+W any computer program / a robot with feelings / a fast calculator
+E Seeing, understanding language, deciding and learning are examples.
+X Not everything that a computer does is AI.
+T c machines doing tasks that normally need human intelligence
+T i any computer program
+
+2 c explain
+Q A legal definition says that an AI system "infers" its outputs. How is that different from what a calculator does?
+A The calculator **follows a fixed formula**; an AI system **works out how** to produce its output, usually from **examples**.
+P fixed / formula / programmed / same steps / set rules / set of rules / rules it was given / works out / work out / figures out / learn / learned / learns / examples / data / patterns
+W a calculator is faster / a calculator is more expensive / they are the same
+E That is why a pocket calculator is not called AI.
+X Being correct is not what makes something AI.
+T c a calculator uses a fixed formula but AI works out how from data
+T i they are the same
+
+3 c scen
+Q A program plays Go better than anyone alive, but it can do nothing else. What do we call AI of this kind?
+A **Narrow** AI.
+P narrow / weak ai
+W general / agi / super / superintelligence
+E Narrow AI is very good at one task, or at a few that are related.
+X Being the best in the world at one thing does not make it general.
+T c narrow AI
+T i general AI
+
+4 c def
+Q What would a machine have to be able to do to count as artificial general intelligence?
+A **Almost any** intellectual task that a **person** can do, including learning new ones.
+P any task / any intellectual / almost any / almost anything / anything a human / anything a person / everything a human / everything a person / all tasks / most tasks / wide range / many different tasks / as well as a human / as well as a person / same as a human / human level / learn new tasks / learn any
+W beat the world champion at chess / write a poem / pass one exam
+E It does not exist yet, and experts disagree about when it might.
+X Passing one exam is still a narrow success.
+T c do any task that a human can
+T i beat the world champion at chess
+
+@ The AI family
+
+5 c misc
+Q Put these in order from the largest group to the smallest: deep learning, artificial intelligence, machine learning.
+A **Artificial intelligence**, **machine learning**, **deep learning**.
+P seq: artificial intelligence & machine learning & deep learning / seq: ai & machine learning & deep learning / seq: ai & ml & dl
+W seq: deep & machine & artificial / seq: machine & artificial / seq: deep & artificial
+E Each one is a part of the one before it.
+X They are not three words for the same thing.
+T c artificial intelligence, machine learning, deep learning
+T i deep learning, machine learning, artificial intelligence
+
+6 c scen
+Q A route planner searches for the shortest way with fixed rules. Is it AI, and is it machine learning?
+A It is usually called **AI**, but it is **not machine learning**: it **learns nothing**.
+P not machine learning / isn't machine learning / not learning / doesn't learn / does not learn / learns nothing / no learning / not ml / isn't ml / not learn / but not machine
+W seq: yes & and yes / it learns from drivers / both of them
+E AI also covers search, planning and rules.
+X Not all AI learns.
+T c it is AI but not machine learning because it doesn't learn
+T i both of them
+
+7 c def
+Q What does generative AI do that a spam filter does not?
+A It **creates new content**, such as text or images.
+P create / creates / creating / generate / generates / generating / make new / makes new / produce / produces / new content / new text / new images / writes / draws / new things
+W it sorts emails / it is faster / it deletes files
+E A spam filter only puts a label on something that exists.
+X Both of them can be built with machine learning.
+T c it makes new content like images and text
+T i it sorts emails
+
+8 f scen
+Q Which field of AI is a phone using when it recognises your face?
+A **Computer vision**.
+P vision / image recognition
+W natural language / nlp / robotics / speech
+E It works with images and video.
+X Natural language processing deals with words.
+T c computer vision
+T i natural language processing
+
+9 c scen
+Q Which field of AI does each of these belong to: translating a letter, and suggesting the next video?
+A Translating is **natural language processing**, and suggesting is **recommendation**.
+P language / nlp
+P recommendation / recommendations / recommender / recommending
+W robotics / computer vision
+E Each field is named after its task, and not after its method.
+X Both of them can use the same kind of network.
+T c natural language processing and recommendation
+T p natural language processing
+T i robotics
+
+@ Rules or learning
+
+10 c compare
+Q In traditional programming, a person supplies the rules. What does a person supply in supervised learning, besides the inputs?
+A The **answers**: the **labels**.
+P answer / answers / label / labels / labelled / correct output / correct outputs / targets / target
+W the rules / rewards / the model / nothing else
+E The computer then works out the rules that link the inputs to the answers.
+X Nobody writes the rules in machine learning.
+T c the correct answers
+T i the rules
+
+11 c scen
+Q Would you use rules or machine learning to work out 20% VAT on a bill? Give the reason.
+A **Rules**: the exact **formula is known**.
+P formula / rules / rule / exact / known / simple calculation / calculation / always the same / fixed / no pattern / multiply
+W machine learning / a neural network / learning from examples
+E One line of code is always right, and learning would only come close.
+X Machine learning is not better for every problem.
+T c rules because there is an exact formula
+T i machine learning
+
+12 c explain
+Q Why is it so hard to write rules that recognise a cat in a photo?
+A There are **too many exceptions**: cats **vary** in shape, colour and position.
+P exception / exceptions / vary / varies / variation / different / differ / many kinds / all colours / every colour / angle / angles / hidden / too many / so many / foxes / other animals / look like / looks like
+W cats move too fast / computers have no eyes / photos are too large
+E It is much easier to collect examples than to list rules.
+X The computer can read the pixels without trouble.
+T c because cats all look different and there are too many exceptions
+T i cats move too fast
+
+13 c def
+Q In machine learning, what is a model?
+A What the training produces: the **learned rules**, which are then used on **new data**.
+P learned rules / learnt rules / rules it learned / rules it learns / rules it has learned / rules learned / rules / patterns / learned / trained / training / predict / predicts / predictions / makes predictions / new data
+W a small copy of a robot / the data it learns from / the programmer / a photo
+E A cat model has been made from thousands of labelled photos.
+X The model is not the same as the data.
+T c the rules that the computer has learned from data
+T i the data it learns from
+
+14 c output
+Q What does this program display?
+```python
+words = ["win", "free", "prize"]
+def flag(message):
+    return any(w in words for w in message.lower().split())
+print(flag("Free pizza after school"), flag("Claim your reward now"))
+```
+A **True False**.
+P seq: true & false
+W seq: false & true / seq: true & true
+E The rule is fooled both times: the pizza is a normal message, and the reward is spam.
+X A longer list of words would help with one of these, and make the other worse.
+T c True False
+T i False True
+
+15 s scen
+Q A filter learned from only eight messages decides that "the" is a sign of a safe email. What does this tell you?
+A It has **too few examples**, and has learned a **coincidence**.
+P too few / not enough / isn't enough / more examples / more data / more messages / small / coincidence / by chance / accident / accidental / luck / only eight / little data / few examples
+W "the" is a safe word / the filter works well / eight is plenty
+E With thousands of messages, "the" would appear equally in both kinds.
+X The program is not broken: it did what it could with the data.
+T c it needs more examples because it learned a coincidence
+T i eight is plenty
+
+@ Agents
+
+16 c def
+Q In AI, what is an agent?
+A Something that **senses its surroundings** and **acts** to reach a goal.
+P sense / senses / perceive / perceives / environment / surroundings / sensors / observes / detects
+P act / acts / action / actions / actuators / decides / decide / goal / goals / does something / moves
+W a secret spy / a person who sells houses / a kind of file
+E A robot vacuum and a chess program are both agents.
+X It does not have to be a robot.
+T c something that perceives its environment and acts on it
+T p something that senses its environment
+T i a secret spy
+
+17 c scen
+Q In a car that drives itself, name one sensor and one actuator.
+A For example, a **camera** is a sensor, and the **brakes** are an actuator.
+P camera / cameras / radar / lidar / gps / ultrasonic / speedometer / microphone
+P brake / brakes / steering / accelerator / motor / motors / engine / wheel / wheels / horn / indicators
+W seq: sensor & brakes & actuator & camera
+E Sensors take information in, and actuators do something.
+X The computer in the middle, which decides, is neither.
+T c a camera and the brakes
+T p a camera
+T i the driver and the seat
+
+18 c scen
+Q Which kind of agent is each of these: a thermostat, and a satnav that plans a whole route?
+A The thermostat is a **simple reflex** agent, and the satnav is **goal based**.
+P reflex
+P goal
+W seq: goal & reflex
+E The thermostat only reacts to the temperature now.
+X The satnav has to think ahead.
+T c simple reflex agent and goal based agent
+T p reflex
+T i goal based and then reflex
+
+19 s compare
+Q A satnav offers two routes to the same place: one is faster, and the other has no tolls. Which kind of agent weighs one against the other?
+A A **utility based** agent.
+P utility
+W reflex / goal based only / simple
+E It gives each result a score for how good it is.
+X Having a goal is not enough here, because both routes reach it.
+T c a utility based agent
+T i a simple reflex agent
+
+20 s scen
+Q What must an agent do to be called a learning agent?
+A **Improve** its behaviour from **experience**.
+P improve / improves / better / experience / learn from / learns from / mistakes / change its behaviour / changes its behaviour / adapt / adapts / feedback
+W move about / have a camera / remember its name
+E A thermostat never gets better at its job.
+X Having many sensors does not make an agent learn.
+T c get better from experience
+T i have a camera
+
+@ Strengths and limits
+
+21 c def
+Q What is a hallucination, when we speak of a chatbot?
+A A **confident answer that is false**, or made up.
+P false / made up / makes up / makes things up / invented / invents / wrong / incorrect / not true / isn't true / untrue / fake / inaccurate
+W a picture / a dream / a slow answer / a virus
+E The model produces likely words, and not checked facts.
+X It is not lying: it has no idea that it is wrong.
+T c when it says something false confidently
+T i a dream
+
+22 c scen
+Q An essay from a chatbot is beautifully written. Why should you still check its facts?
+A It is trained to write text that is **likely**, and not text that is **true**.
+P likely / probable / sounds right / sound right / sounds good / sound good / not true / isn't true / may be wrong / might be wrong / could be wrong / can be wrong / may be false / might be false / could be false / can be false / made up / make things up / makes things up / hallucinate / hallucinates / hallucination / hallucinations / mistakes / errors / incorrect / inaccurate
+W good writing is always true / to make it longer / to change the font
+E Fluent is not the same as right.
+X The better it is written, the easier it is to be fooled.
+T c because it can make things up even if it sounds right
+T i good writing is always true
+
+23 c misc
+Q Name one thing that today's AI is weak at.
+A For example, **common sense**, **explaining** its decisions, or situations **unlike its training data**.
+P can't explain / cannot explain / doesn't understand / does not understand / can't understand / can't feel / no emotions / no feelings / no common sense / common sense / explain / explaining / explains / unlike / new situations / unusual situations / unfamiliar / never seen / not seen / hasn't seen / knowing when it is wrong / when it is wrong / know it is wrong / cause / few examples / one example / emotions / feelings / empathy / understanding / physical / tidy / truth / facts / creativity / original
+W finding patterns / playing chess / repeating a task / recognising images
+E It can also fail to notice that it is wrong.
+X Large amounts of data are where it is strong.
+T c common sense
+T i finding patterns
+
+24 s explain
+Q A computer beat the world chess champion in 1997, but no robot can tidy every child's bedroom. What does this tell you?
+A What is **hard for people can be easy for machines**, and the other way round: **perception and movement** are hard for them.
+P easy for computers / easy for machines / easy for a computer / easy for humans / easy for us / easy for people / hard for computers / hard for machines / hard for robots / hard for a computer / difficult for computers / difficult for robots / difficult for machines / moravec / opposite / movement / moving / perception / seeing / physical
+W robots are lazy / chess is easy for everyone / bedrooms are too small
+E This is called Moravec's paradox.
+X A task is not simple for a machine just because a child can do it.
+T c things that are easy for humans can be hard for robots
+T i robots are lazy
+
+25 c scen
+Q An AI finds that ice cream sales and drownings rise together, and suggests banning ice cream. What has it confused?
+A It took a **coincidence**, or **correlation**, for a **cause**: hot weather explains both.
+P cause / causes / causation / correlation / coincidence / hot weather / the weather / summer / heat / hot days / both caused
+W ice cream is dangerous / the numbers are wrong / it needs more ice cream data
+E Finding a pattern does not explain it.
+X The numbers may be perfectly correct.
+T c it confused correlation with cause because hot weather causes both
+T i ice cream is dangerous
+
+26 s exam self exam=4
+Q A school wants software to decide whether a photo shows a student wearing a tie. Say whether it should use rules or machine learning, and justify your choice with one benefit and one risk.
+A Machine learning, trained on photos labelled "tie" and "no tie", because it is nearly impossible to write rules for every colour, angle and kind of light. A benefit is that it can cope with photos that it has never seen. A risk is that it may do worse for students who were rare in the training photos, so its decisions should be checked by a person.
+P Chooses machine learning, with labelled photos
+P Explains why rules would fail for images
+P Gives a benefit, applied to the photos
+P Gives a risk, such as bias, mistakes or privacy
+E Use the photos in every point, and not AI in general.
+X Saying "AI is more accurate" with no reason earns nothing.

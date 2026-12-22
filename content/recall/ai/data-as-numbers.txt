@@ -1,0 +1,277 @@
+@ Datasets
+
+1 f misc
+Q A table describes 200 houses. What does each row stand for, and what does each column stand for?
+A A row is **one house**, or **example**; a column is one **feature**.
+P seq: house & feature / seq: house & property / seq: house & measurement / seq: house & fact / seq: example & feature / seq: example & property / seq: sample & feature / seq: feature & house / seq: house & information / seq: house & characteristic / seq: house & detail / seq: house & size
+W seq: row & feature & column & house
+E So this table has 200 rows.
+X A row is not a feature.
+T c a row is one house and a column is one feature
+T i a row is a feature and a column is a house
+
+2 c misc
+Q The table is used to predict prices. What is the special name for the price column?
+A The **label**.
+P label / labels / target
+W feature / row / example / tensor
+E It holds the answers that the model must learn to predict.
+X The other columns are features.
+T c the label
+T i a feature
+
+3 c scen
+Q Is the number of goals in a match continuous or discrete? How can you tell?
+A **Discrete**: goals are **counted** in whole numbers.
+P discrete / count / counted / counts / whole number / whole numbers / no half / can't have half / cannot have half / can't score half
+W continuous / measured
+E Height is continuous, because any value in a range is possible.
+X Being a number does not make something continuous.
+T c discrete because you can only have whole goals
+T i continuous
+
+4 c scen
+Q Why is a T shirt size, such as small, medium or large, called ordinal, when a colour is not?
+A Sizes have a **natural order**.
+P order / ordered / ranking / ranked / rank / bigger / smaller / larger / from small to large / increase / increasing / sequence
+W sizes are numbers / colours are numbers / sizes are more important
+E Colours are nominal: no colour comes before another.
+X Both of them are categories.
+T c because sizes have an order
+T i sizes are numbers
+
+5 c explain
+Q Why must a colour or a word be turned into numbers before a model can use it?
+A A model can only do **arithmetic**.
+P arithmetic / maths / math / calculate / calculates / calculation / calculations / multiply / multiplies / only numbers / works with numbers / work with numbers / understand numbers / understands numbers / only understand numbers / compute / add
+W words are too long / colours take too much memory / numbers look better
+E Everything inside it is multiplying and adding.
+X It is not to save space.
+T c because models only do maths
+T i numbers look better
+
+@ Images, sound and text
+
+6 c calc
+Q A greyscale image is 20 pixels wide and 30 high. How many numbers describe it?
+A **600**.
+P 600
+W 1800 / 50 / 1200
+E There is one brightness value for each pixel.
+X Multiplying by 3 is only for a colour image.
+T c 600
+T i 1800
+
+7 c calc
+Q A colour image is 100 pixels by 100 pixels. How many numbers describe it?
+A **30 000**.
+P 30000 / 30 000
+W 10000 / 10 000 / 300 / 20000
+E Every pixel has a red, a green and a blue value.
+X 10 000 is the number of pixels.
+T c 30 000
+T i 10 000
+
+8 c misc
+Q In a greyscale image, what do the values 0 and 255 stand for?
+A 0 is **black**, and 255 is **white**.
+P seq: 0 & black & 255 & white / seq: black & white / seq: 255 & white & 0 & black / seq: darkest & brightest / seq: dark & light
+W seq: 0 & white & 255 & black / seq: white & black
+E The values between them are shades of grey.
+X A larger number is brighter, and not darker.
+T c 0 is black and 255 is white
+T i 0 is white and 255 is black
+
+9 c scen
+Q A speech model does not look at the raw samples, but at a picture that shows which frequencies are loud at each moment. What is this picture called?
+A A **spectrogram**.
+P spectrogram / spectrograms
+W histogram / pixel / waveform / graph of price
+E It lets a model that is good at images work on sound.
+X A waveform shows only the loudness over time.
+T c a spectrogram
+T i a histogram
+
+10 c calc
+Q A sensor takes 100 samples a second. How many numbers does it give in one minute?
+A **6000**.
+P 6000 / 6 000
+W 100 / 1000 / 160 / 600
+E 100 times 60 seconds.
+X CD quality sound takes 44 100 samples a second, so it grows much faster.
+T c 6000
+T i 160
+
+11 f misc
+Q Models split text into pieces before they turn it into numbers. What are the pieces called?
+A **Tokens**.
+P token / tokens
+W pixels / labels / vectors / features
+E Each one has an ID from a fixed vocabulary.
+X A token is often smaller or larger than one letter, and it can be part of a word.
+T c tokens
+T i pixels
+
+@ Encoding categories
+
+12 c explain
+Q A programmer stores red as 1, green as 2 and blue as 3. What might a model wrongly conclude?
+A That there is an **order**, or that blue is **three times** red.
+P order / ordered / three times / 3 times / bigger / larger / greater / more than red / worth more / higher / better than / average / between / closer / ranking / rank / more important / size
+W nothing at all / that they are colours / that red is a word
+E The numbers bring in meaning that is not there.
+X The model has no way of knowing that they are only codes.
+T c that blue is bigger than red
+T i that they are colours
+
+13 c output
+Q What does this program display?
+```python
+sports = ["tennis", "rugby", "judo", "chess"]
+print([1 if s == "judo" else 0 for s in sports])
+```
+A `[0, 0, 1, 0]`
+P seq: 0 & 0 & 1 & 0
+W seq: 1 & 1 & 0 & 1 / seq: 0 & 0 & 3 & 0
+E This is one hot encoding: a single 1, in the column that applies.
+X The position matters, and not the size of the number.
+T c [0, 0, 1, 0]
+T i [1, 1, 0, 1]
+
+14 c calc
+Q A feature has 8 possible countries. How many columns does one hot encoding give it?
+A **8**.
+P 8 / eight
+W 1 / 3 / 7 / 256 / 8 or / or 8
+E One column for each country.
+X 3 bits could count to 8, but one hot encoding does not work like that.
+T c 8
+T i 3
+
+15 s explain
+Q Give one problem with using one hot encoding for a vocabulary of 50 000 words.
+A Each word becomes a **very long list**, nearly **all zeros**; and **every word is equally different** from the others.
+P long / longer / huge / big / large / 50000 / 50 000 / zeros / zeroes / memory / space / storage / equally different / same distance / equally far / equally distant / no similarity / similar / meaning / unrelated / related / wasteful / sparse
+W words cannot be stored / it is too short / words have no order
+E Embeddings solve both problems.
+X It does work, but it wastes space and says nothing about meaning.
+T c each word would be a huge list of mostly zeros
+T i words cannot be stored
+
+@ Shapes and the dot product
+
+16 c scen
+Q Name each of these: a single temperature, a list of 5 features, and a table of 100 rows by 5 columns.
+A A **scalar**, a **vector** and a **matrix**.
+P seq: scalar & vector & matrix
+W seq: vector & scalar / seq: matrix & vector & scalar / seq: vector & matrix & tensor
+E They have 0, 1 and 2 dimensions.
+X A tensor is the general word, and is mostly used for 3 dimensions or more.
+T c scalar, vector, matrix
+T i vector, matrix, tensor
+
+17 s misc
+Q What is the shape of a batch of 16 colour images, each 64 pixels high and 64 wide?
+A `(16, 64, 64, 3)`
+P seq: 16 & 64 & 64 & 3 / seq: 16 & 3 & 64 & 64
+W seq: 64 & 64 & 16 / seq: 64 & 64 & 3 & 16
+E The batch comes first, then the height, the width and the channels.
+X Leaving out the 3 would describe greyscale images.
+T c (16, 64, 64, 3)
+T i (64, 64, 3, 16)
+
+18 c calc
+Q What is the dot product of `[1, 4, 2]` and `[3, 0, 5]`?
+A **13**.
+P 13
+W 15 / 0 / 23
+E 1 times 3 is 3, 4 times 0 is 0, and 2 times 5 is 10.
+X It is one number, and not a list.
+T c 13
+T i [3, 0, 10]
+
+19 c output
+Q What does this program display?
+```python
+a, b = [2, -1, 3], [1, 4, 1]
+print(sum(x * y for x, y in zip(a, b)))
+```
+A **1**.
+P 1
+W 9 / 10 / -1 / 5 / 1 or / or 1
+E 2, minus 4 and 3 add up to 1.
+X The minus sign must be kept.
+T c 1
+T i 9
+
+20 s misc
+Q The dot product of two vectors is a large negative number. What does this say about their directions?
+A They point in **opposite** directions.
+P opposite / away from each other / different directions / opposing / reverse
+W same direction / similar / unrelated / at right angles
+E Zero would mean that they are unrelated.
+X A large positive value means that they are alike.
+T c they point in opposite directions
+T i the same direction
+
+@ Scaling
+
+21 c calc
+Q Ages run from 10 to 60. What does min max scaling turn the age 35 into?
+A **0.5**.
+P 0.5 / half / 50% / 1/2
+W 35 / 0.35 / 25 / 0.58
+E 35 minus 10 is 25, and 25 divided by 50 is 0.5.
+X You must take away the smallest value first.
+T c 0.5
+T i 0.35
+
+22 s calc
+Q The mean is 60 and the standard deviation is 8. What is the standardised value of 76?
+A **2**.
+P 2
+W 16 / 1.27 / 9.5 / 0.5
+E 76 minus 60 is 16, and 16 divided by 8 is 2.
+X 16 is the distance from the mean, but not yet in standard deviations.
+T c 2
+T i 16
+
+23 c explain
+Q House sizes run from 50 to 300, and bedrooms from 1 to 6. Without scaling, which one decides nearly every distance, and why?
+A The **size**, because its **numbers are far larger**.
+P size / sizes / 300 / area / house size
+W bedrooms / both equally / neither of them / 300 or / or 300
+E A difference of 2 bedrooms is tiny beside a difference of 30 square metres.
+X The computer does not know which feature matters more to people.
+T c the size because its numbers are bigger
+T i bedrooms
+
+24 s explain
+Q Why should the smallest and largest values for scaling come only from the training data?
+A Otherwise information from the **test data leaks** into training, and the score is **not honest**.
+P leak / leaks / leakage / leaking / not honest / isn't honest / dishonest / unfair / not fair / isn't fair / cheat / cheating / not seen / unseen / never seen / shouldn't see / should not see / must not see / mustn't see / too good / optimistic / unknown in real / future
+W it is faster / the test data is wrong / there is no test data
+E The same two numbers are then used for the test data and for all new inputs.
+X The test data must still be scaled.
+T c because using the test data would leak information
+T i it is faster
+
+25 s scen
+Q One income in the data is 5 million pounds, and the others are below 60 000. What does min max scaling do to the others?
+A It **squashes** them all close to **0**.
+P squash / squashes / squashed / close to 0 / near 0 / close to zero / near zero / nearly 0 / nearly zero / almost 0 / almost zero / around 0 / very small / tiny / tiny numbers / close together / near each other / hard to tell apart
+W makes them larger / close to 1 / nothing changes
+E Standardisation copes better with an extreme value.
+X The extreme value itself becomes 1.
+T c they are all squashed near 0
+T i close to 1
+
+26 s exam self exam=4
+Q A streaming service wants a model to predict whether a user will like a film. Describe three features that it could use, say what kind each is, and explain how each becomes a number.
+A The length of the film in minutes is numerical, so it can be used directly after scaling. The genre is nominal, so it is one hot encoded, with a column for each genre. The user's rating of the last film, from 1 to 5 stars, is ordinal, so the plain numbers 1 to 5 keep the order.
+P Three sensible features
+P The kind of each one is right
+P A category with no order is one hot encoded, with the reason
+P A numerical feature is scaled, or an ordinal one keeps its order
+E Choose features of three different kinds, so that you can show three different methods.
+X Numbering the genres 1, 2, 3 would suggest an order that is not there.

@@ -1,0 +1,281 @@
+@ The 2012 breakthrough
+
+1 c misc
+Q What was the name of the deep network that won the ImageNet challenge in 2012?
+A **AlexNet**.
+P alexnet / alex net
+W alphago / resnet / chatgpt / deep blue / lenet
+E It had about 60 million parameters.
+X ResNet won in 2015.
+T c AlexNet
+T i AlphaGo
+
+2 c explain
+Q Its error was about 15%, and the next best entry had about 26%. Why did this change the whole field?
+A The gap was so **large** that most teams **switched to deep learning**.
+P switched / switch / moved to / changed to / deep learning / neural network / neural networks / huge gap / big gap / large gap / huge margin / much better / far better / so much better / big improvement / huge improvement
+W it was the first computer / it cost nothing / it was the first image
+E Within two years, nearly every computer vision team was using it.
+X Small improvements every year would not have had this effect.
+T c because it was so much better that everyone switched to deep learning
+T i it was the first computer
+
+3 c misc
+Q Three ingredients came together around 2012. One was better algorithms. What were the other two?
+A **Data** and **computing power**.
+P data / datasets / images / examples
+P compute / computing / computing power / processing power / gpu / gpus / graphics cards / graphics card / hardware / faster computers / powerful computers / processors / computer power
+W robots / chatbots / rules
+E The web supplied the data, and GPUs supplied the computing power.
+X Neither was enough by itself.
+T c lots of data and powerful GPUs
+T p data
+T i robots
+
+4 c explain
+Q GPUs were made for games. Why are they so good at training neural networks?
+A They do **thousands of calculations at the same time**.
+P same time / at once / in parallel / parallel / simultaneously / simultaneous / together
+W they have better colours / they store more files / they are cheaper than paper
+E A network needs huge numbers of multiplications that do not depend on each other.
+X Each single calculation is not faster than on a CPU.
+T c they can do thousands of calculations in parallel
+T i they have better colours
+
+5 c scen
+Q Someone says that convolutional networks were invented in 2012. What is wrong with this?
+A They had existed since **1989**: the **data and the computing power** were new.
+P 1989 / 1980s / 80s / already existed / already been invented / existed before / existed already / existed since / existed long / invented before / invented earlier / invented much earlier / older / years before / years earlier / lecun / postcodes / data / gpu / gpus / compute
+W nothing is wrong / they were invented in 2020 / they were invented in 1843
+E Yann LeCun had used one to read postcodes.
+X The idea was old, and what surrounded it was new.
+T c they already existed in 1989
+T i nothing is wrong
+
+@ Games, science and language
+
+6 c misc
+Q Which program beat Lee Sedol in 2016, and at which game?
+A **AlphaGo**, at **Go**.
+P alphago / alpha go
+P go / all: go
+W chess / deep blue / watson / jeopardy
+E It won by 4 games to 1.
+X Deep Blue played chess, nearly twenty years earlier.
+T c AlphaGo at Go
+T i Deep Blue at chess
+
+7 c explain
+Q What was so striking about AlphaGo's famous move 37?
+A Experts first thought it was a **mistake**, but it was **brilliant**: a move that a person would hardly ever play.
+P mistake / wrong / error / bad move / strange / odd / unusual / surprising / surprised / unexpected / creative / original / new / human would never / human would not / human wouldn't / humans would never / humans wouldn't / person would never / person wouldn't / brilliant / nobody expected / no one expected
+W it was against the rules / it lost the game / it was the last move
+E It suggested that such a system can find ideas that people have missed.
+X It was not a lucky slip.
+T c experts thought it was a mistake but it was brilliant
+T i it was against the rules
+
+8 c compare
+Q What did AlphaZero start with, and what did it do without?
+A It started with **only the rules**, and did without **human games**.
+P rules / playing itself / played itself / plays itself / self play / against itself
+W human games only / a list of openings / expert advice
+E It learned chess, shogi and Go by playing itself.
+X It is the learning, and not the rules, that it did alone.
+T c it started with just the rules and played itself
+T i a list of openings
+
+9 c misc
+Q What did AlphaFold 2 predict in 2020?
+A The **shapes of proteins**.
+P protein / proteins
+W the weather / chess moves / share prices / earthquakes
+E It came close to the accuracy of work in a laboratory.
+X It did not invent the proteins.
+T c the 3D shapes of proteins
+T i the weather
+
+10 c misc
+Q In word2vec, what happens to the word "king" if you take away "man" and add "woman"?
+A You land near the word **queen**.
+P queen
+W prince / king again / princess
+E Words become lists of numbers, and meaning becomes direction and distance.
+X The program was never told what a queen is.
+T c queen
+T i prince
+
+11 c misc
+Q Which kind of network was introduced in 2017, and is behind today's large language models?
+A The **transformer**.
+P transformer / transformers
+W perceptron / gan / convolutional / lstm / resnet
+E The paper was called *Attention Is All You Need*.
+X It is not named after the toy robots.
+T c the transformer
+T i the perceptron
+
+12 s misc
+Q In a GAN, two networks compete. What does each one do?
+A One **makes fake images**, and the other tries to **spot the fakes**.
+P make / makes / create / creates / generate / generates / generator / forge / forges / produces / produce / draws
+P spot / spots / detect / detects / tell / tells / judge / judges / discriminator / decide / decides / identify / identifies / catch / catches / find the fakes
+W they both classify / they play chess
+E Each one pushes the other to improve.
+X They are not working together towards the same score.
+T c one creates fake images and the other detects them
+T p one creates images
+T i they play chess
+
+13 s explain
+Q What problem did the shortcut connections of ResNet solve?
+A They let **very deep** networks be **trained**.
+P lots of layers / deep / deeper / many layers / more layers / 152 / hundreds of layers
+W they made the images smaller / they removed the need for data / they made it speak
+E ResNet had 152 layers.
+X Adding layers without shortcuts had made networks worse.
+T c it allowed very deep networks to be trained
+T i they made the images smaller
+
+@ From models to products
+
+14 c scen
+Q The model `GPT-3` could translate after seeing just three examples in its prompt. Was it trained again for that?
+A **No**: it picked up the task from the **examples in the prompt**.
+P not trained again / wasn't trained again / not trained / wasn't trained / not retrained / wasn't retrained / without training / without retraining / from the examples / from the prompt / in the prompt / no training / no retraining
+W yes / it was trained for a week / a person translated it
+E Its parameters did not change.
+X This is not the same as training.
+T c no, it wasn't trained again, it learned from the prompt
+T i yes
+
+15 c misc
+Q What made ChatGPT spread so quickly in November 2022, when language models already existed?
+A It was a **simple chat window** that **anyone could use**.
+P chat window / chat / simple / easy / anyone / everyone / everybody / anybody / free / accessible / public / user friendly / no code / interface / conversation
+W it was the first language model / it was the first computer / it never made mistakes
+E The model `GPT-3` was already two years old.
+X It was not the first language model.
+T c it was easy for anyone to use through a chat
+T i it was the first language model
+
+16 c misc
+Q In November 2023, governments met at Bletchley Park. What were they worried about?
+A The **risks of advanced AI**.
+P risk / risks / safety / safe / danger / dangers / dangerous / harm / harms / ai / artificial intelligence
+W space / new phones / the price of computers / climate / war codes
+E It was the first AI Safety Summit, and 28 countries and the EU signed a declaration.
+X It was not a trade fair for new products.
+T c the risks of AI
+T i new phones
+
+17 c scen
+Q The EU AI Act treats a spam filter and a system for choosing job applicants differently. On what basis?
+A Their level of **risk**.
+P risk / risks / risky / harm / dangerous / danger
+W their price / their size / the language / their age
+E The greater the possible harm, the stricter the rules.
+X The rules do not depend on how clever the system is.
+T c how risky they are
+T i their price
+
+18 s misc
+Q Geoffrey Hinton received a Nobel Prize in 2024. In which subject, and for what?
+A **Physics**, for his work on **neural networks**.
+P physics
+P neural network / neural networks / machine learning / networks
+W chemistry / literature / peace / chess
+E He shared it with John Hopfield.
+X The prize connected with AlphaFold was in chemistry.
+T c Physics for work on neural networks
+T p physics
+T i Literature for a novel
+
+@ Scale
+
+19 c calc
+Q Suppose that computing power for training grows 4 times in a year. How many times more is there after 3 years?
+A **64** times: 4 times 4 times 4.
+P 64
+W 12 / 16 / 7 / 81
+E Growth like this multiplies; it does not add.
+X 12 would be adding 4 three times.
+T c 64
+T i 12
+
+20 s output
+Q What does this program display?
+```python
+compute, years = 1, 0
+while compute < 1000:
+    compute *= 4
+    years += 1
+print(years, compute)
+```
+A **5 1024**.
+P seq: 5 & 1024
+W seq: 4 & 256 / seq: 250 & 1000 / seq: 6 & 4096
+E The values are 4, 16, 64, 256 and 1024.
+X After 4 years it is still only 256.
+T c 5 1024
+T i 250 1000
+
+21 s def
+Q What does the "bitter lesson" say wins in the long run?
+A **General methods** that use **more computing power**, over methods built on human knowledge.
+P compute / computation / computing power / more computing / more power / processing power / general methods / general method / scale / scaling / bigger / faster computers
+W human knowledge wins / hand written rules / smaller models
+E It is bitter because years of careful human work were overtaken.
+X It does not say that ideas are useless.
+T c general methods that use more computation
+T i hand written rules
+
+22 s explain
+Q Give one piece of evidence that new ideas, and not only size, were needed.
+A For example, **attention** and the **transformer**, or the shortcuts in ResNet.
+P attention / transformer / transformers / shortcut / shortcuts / resnet / relu / dropout / backpropagation / convolution / convolutions / gan / gans / reinforcement
+W bigger computers / more electricity / more money / more data
+E Without attention, larger computers would not have given today's language models.
+X More data and more chips are examples of size.
+T c the invention of attention
+T i bigger computers
+
+23 c misc
+Q Put these in order, earliest first: ChatGPT is released, AlexNet wins, the transformer paper.
+A **AlexNet** (2012), the **transformer** (2017), **ChatGPT** (2022).
+P seq: alexnet & transformer & chatgpt / seq: 2012 & 2017 & 2022
+W seq: transformer & alexnet / seq: chatgpt & transformer / seq: chatgpt & alexnet
+E There were about five years between each of them.
+X ChatGPT is built on the transformer, so it must have come later.
+T c AlexNet, transformer, ChatGPT
+T i ChatGPT, AlexNet, transformer
+
+24 s misc
+Q What can an AI agent do that a simple chatbot cannot?
+A It can **use tools** and **carry out several steps** towards a goal.
+P tool / tools / steps / step / plan / plans / planning / act / acts / action / actions / tasks / task / goal / by itself / on its own
+W it can answer in english / it has feelings / it never makes mistakes
+E A mistake in one step can carry over into the next.
+X It is still a program, and it can still be wrong.
+T c it can use tools and do tasks with many steps
+T i it has feelings
+
+25 c scen
+Q Is a thermostat that turns the heating on below 19 degrees an example of deep learning? Give a reason.
+A **No**: it follows a **fixed rule** and **learns nothing**.
+P rule / rules / doesn't learn / does not learn / not learn / learns nothing / not learning / no learning / isn't learning / not learned / no data / no neural / no layers / programmed / fixed
+W yes / because it measures temperature
+E Deep learning means a network with many layers, trained on data.
+X Reacting to the world is not the same as learning from it.
+T c no because it just follows a rule
+T i yes because it measures temperature
+
+26 s exam self exam=4
+Q "Deep learning succeeded only because computers became faster." How far do you agree?
+A Faster hardware was essential: GPUs made it possible to train AlexNet, and the bitter lesson says that methods which use more computing power tend to win. But it was not the only cause. Large labelled sets such as ImageNet were needed, and so were ideas such as backpropagation, ReLU and attention. I mostly disagree, because the computers were useful only when the data and the ideas were there as well.
+P Explains the part that computing power played, with an example
+P Explains the part that data played, with an example
+P Explains the part that new ideas played, with an example
+P Reaches a judgement that follows from the points
+E A judgement is stronger when it says what would have happened without one of the three.
+X Listing events with no judgement does not answer "how far".

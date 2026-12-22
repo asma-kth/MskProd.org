@@ -1,0 +1,291 @@
+@ Boundaries and neighbours
+
+1 c def
+Q A classifier's map shows a red region and a blue region. What is the decision boundary on it?
+A The **edge between** the two regions, where the predicted **class changes**.
+P edge / line between / line that separates / line which separates / line separating / border / boundary between / separates / separate / separating / divides / divide / dividing / splits / where the class changes / where the prediction changes
+W the last example / the number of classes / the training time / the correct answer
+E On one side the model says "cat", and on the other it says "dog".
+X It does not have to be a straight line.
+T c the line that separates the classes
+T i the number of classes
+
+2 c scen
+Q With k = 7, the neighbours are 4 dogs and 3 cats. What is predicted?
+A **Dog**.
+P dog
+W cat / both of them / neither of them
+E The majority wins, even if a cat is the very closest.
+X The distances do not change the vote in the basic method.
+T c dog
+T i cat
+
+3 c explain
+Q What is the danger of using only the single nearest neighbour?
+A **One wrong label**, or one odd example, gives **wrong answers** around it.
+P wrong label / mislabelled / labelled wrongly / wrongly labelled / one mistake / one error / a mistake in / outlier / outliers / odd / unusual / noise / noisy / overfit / overfits / overfitting / copies / one example / a single example / one bad / wrong answer / wrong answers
+W it is too slow / it always gives a tie / it needs a label
+E That is a form of overfitting.
+X Using a single neighbour can never give a tie.
+T c if that example is labelled wrongly the answer is wrong
+T i it always gives a tie
+
+4 s explain
+Q There are 90 apples and 10 pears in the training data. What does k = 99 predict nearly every time, and why?
+A **Apple**: nearly **all the examples vote**, and most of them are apples.
+P apple / apples
+W pear / pears / half and half
+E A very large k ignores where the new point is.
+X More neighbours are not always better.
+T c apple, because most of the data is apples
+T i pear
+
+5 c scen
+Q Two classes are being compared, and k = 4 often gives 2 votes each. What simple change prevents this?
+A Use an **odd** number for k.
+P odd / 3 or / or 3 / 5 or / or 5 / k = 3 / k = 5 / five
+W even / 6 or / a larger even / remove a class / 3 or / or 3
+E 3 or 5 neighbours cannot split evenly between two classes.
+X With three classes, a tie would still be possible.
+T c use an odd number
+T i use an even number
+
+6 c output
+Q What does this program display?
+```python
+import math
+data = [((1, 1), "nut"), ((2, 1), "nut"), ((6, 5), "fruit"), ((7, 7), "fruit"), ((3, 2), "fruit")]
+new = (2, 2)
+near = sorted(data, key=lambda d: math.dist(d[0], new))[:3]
+print([label for point, label in near].count("nut"))
+```
+A **2**.
+P 2
+W 3 / 1 / 0 / 2 or / or 2
+E The three closest are two nuts and the fruit at (3, 2).
+X So the prediction is "nut", by 2 votes to 1.
+T c 2
+T i 3
+
+@ Logistic regression
+
+7 c misc
+Q In spite of its name, what does logistic regression do?
+A It **classifies**: it gives the **probability** of a class.
+P classify / classifies / classification / classifier / probability / probabilities / category / categories / yes or no / class
+W it predicts a price / it finds clusters / it draws a curve through points
+E The prediction is made by comparing the probability with a threshold.
+X It is not used for predicting an amount.
+T c it does classification
+T i it predicts a price
+
+8 c misc
+Q What does the sigmoid function do to any score, however large or small?
+A It squashes it to **between 0 and 1**.
+P between 0 and 1 / between zero and one / 0 to 1 / from 0 to 1 / 0 and 1 / probability
+W makes it negative / rounds it to a whole number / doubles it / between -1 and 1
+E The result can then be read as a probability.
+X It never quite reaches 0 or 1.
+T c it turns it into a number between 0 and 1
+T i rounds it to a whole number
+
+9 c output
+Q What does this program display?
+```python
+import math
+def sigmoid(z):
+    return 1 / (1 + math.exp(-z))
+print(sigmoid(0), sigmoid(6) > 0.99, sigmoid(-6) > 0.01)
+```
+A **0.5 True False**.
+P seq: 0.5 & true & false
+W seq: 0 & true & false / seq: 0.5 & true & true / seq: 1 & true
+E A score of 0 means that the model cannot decide.
+X A score of 0 does not give a probability of 0.
+T c 0.5 True False
+T i 0 True False
+
+10 s scen
+Q A model flags an email as spam when the probability is above 0.5. The threshold is raised to 0.9. What usually happens to precision and to recall?
+A **Precision rises**, and **recall falls**.
+P pair: precision ~ rises / rise / up / higher / increase / increases / increased / improves / better / goes up / better ; pair: recall ~ falls / fall / down / lower / decrease / decreases / decreased / worse / goes down / drops / drop / less
+W both rise / both fall / nothing changes
+E It flags only what it is very sure of, and so misses more.
+X You can rarely improve both by moving the threshold.
+T c precision goes up and recall goes down
+T i both rise
+
+@ Trees and forests
+
+11 c scen
+Q In a decision tree, what does a leaf hold?
+A The **prediction**: the **class**.
+P the answer / prediction / predictions / class / answer / result / decision / category / outcome / label
+W a question / the training data / a threshold only
+E The questions are at the points where the tree splits.
+X No more questions are asked after a leaf.
+T c the final prediction
+T i a question
+
+12 c calc
+Q A group holds 4 cats and no dogs. What is its Gini impurity?
+A **0**.
+P 0 / zero
+W 1 or / 0.5 / 4 or / 100
+E It is pure: 1 minus 1 squared.
+X 1 is not the best value: a low impurity is good.
+T c 0
+T i 1
+
+13 s calc
+Q A group holds 6 cats and 2 dogs. What is its Gini impurity?
+A **0.375**.
+P 0.375 / 0.38 / 3/8 / 37.5%
+W 0.625 / 0.25 / 0.75 / 0.5
+E The shares are 0.75 and 0.25, and 1 minus (0.5625 + 0.0625) is 0.375.
+X 0.625 is the sum of the squares, before it is taken from 1.
+T c 0.375
+T i 0.625
+
+14 c explain
+Q How does a tree decide which question to ask first?
+A It picks the question that makes the **purest groups**.
+P purest / pure / purity / impurity / gini / lowest impurity / least mixed / not mixed / separates the classes / separate the classes / separates best / separates them best / splits best / splits them best / splits the data best / best split / best splits / best separates / most of one class / same class
+W at random / alphabetical / the easiest to read / the longest question
+E It tries every feature and every possible threshold.
+X A person does not choose the questions.
+T c it chooses the split with the lowest Gini impurity
+T i at random
+
+15 c explain
+Q A single deep tree overfits. How does a random forest avoid this?
+A **Many trees**, each trained on a **random part** of the data, **vote**, and their errors cancel out.
+P many trees / lots of trees / hundreds of trees / vote / votes / voting / majority / average / averages / different trees / several trees / random sample / random samples / random part / cancel / cancels
+W one very tall tree / it deletes the data / it uses no trees
+E One tree's odd mistake is outvoted by the others.
+X The trees must differ from each other, or voting would not help.
+T c many trees are trained on random samples and they vote
+T i one very tall tree
+
+16 s compare
+Q In a random forest, the trees are independent. How are they built in gradient boosting?
+A **One after another**: each one **corrects the mistakes** of those before it.
+P one after another / one after the other / one at a time / one by one / in turn / in order / in sequence / sequence / sequentially / correct / corrects / correcting / fix / fixes / fixing / mistakes / errors / previous / before it
+W all at the same time / by hand / in random order
+E Libraries such as XGBoost work like this.
+X They do not have an equal vote on the same question.
+T c one after another, each fixing the mistakes of the last
+T i all at the same time
+
+17 s explain
+Q A bank must explain to customers why a loan was refused. Why might it prefer a small decision tree to a neural network?
+A A tree can be **read as a list of rules**, so the **reason can be given**.
+P read / rules / explain / explained / explains / explanation / reason / reasons / see why / understand / understood / follow / clear / transparent / questions / steps / interpret / interpretable / black box
+W a tree is always more accurate / a tree uses no data / trees are illegal to refuse
+E "Your income was below 20 000" is something that a person can check.
+X The tree may be a little less accurate, and that is the price.
+T c because you can follow the rules in the tree to explain it
+T i a tree is always more accurate
+
+@ Judging a classifier
+
+18 c scen
+Q A smoke alarm rings, but there is no fire. Is this a false positive or a false negative? Explain the two words.
+A A **false positive**: it said **yes**, and it was **wrong**.
+P false positive / false alarm
+W false negative / true positive / true negative
+E Staying silent during a fire would be a false negative.
+X "Positive" does not mean that it is good.
+T c false positive
+T i false negative
+
+19 c calc
+Q A filter flags 50 emails, and 45 of them are really spam. What is its precision?
+A **90%**.
+P 90% / 90 / 0.9 / 45/50 / 9/10
+W 45% / 50% / 5 or / 95% / 10%
+E When it says "spam", it is right 9 times out of 10.
+X The spam that it missed does not matter here.
+T c 90%
+T i 45%
+
+20 s output
+Q What does this program display?
+```python
+tp, fn, fp, tn = 40, 10, 20, 930
+print(tp / (tp + fn), (tp + tn) / (tp + fn + fp + tn))
+```
+A **0.8 0.97**.
+P seq: 0.8 & 0.97
+W seq: 0.67 & 0.97 / seq: 0.97 & 0.8
+E The first is the recall, and the second is the accuracy.
+X The precision would be 40 divided by 60.
+T c 0.8 0.97
+T i 0.67 0.97
+
+21 c scen
+Q A phone unlocks with a face. Which is worse: refusing its owner once, or letting a stranger in? Which of these is a false positive?
+A **Letting a stranger in** is worse, and it is the **false positive**.
+P stranger / letting in / second
+W refusing / owner is worse / first
+E The phone said "yes, this is the owner", and it was wrong.
+X The cost of each mistake depends on the situation.
+T c letting a stranger in is worse and is the false positive
+T i refusing the owner
+
+@ Clustering
+
+22 c misc
+Q Put the steps of k means in order: move the centroids, choose k and place the centroids, assign each point.
+A **Choose k and place** the centroids, **assign** each point to the nearest, **move** the centroids; then repeat.
+P seq: choose & assign & move / seq: place & assign & move / seq: 2 & 3 & 1 / seq: second & third & first / seq: choose & assign & update / seq: pick & assign & move
+W seq: move & choose / seq: assign & choose / seq: choose & move & assign
+E The last two steps repeat until nothing changes.
+X The centroids cannot be moved before they have any points.
+T c choose k, assign the points, move the centroids
+T i move, choose, assign
+
+23 c output
+Q What does this program display?
+```python
+points = [(1, 2), (3, 4), (5, 9)]
+print(sum(x for x, y in points) / 3, sum(y for x, y in points) / 3)
+```
+A **3.0 5.0**.
+P seq: 3 & 5
+W seq: 9 & 15 / seq: 5 & 3
+E This is the new position of the centroid: the mean of its points.
+X The centroid need not be one of the points.
+T c 3.0 5.0
+T i 9 15
+
+24 s explain
+Q Why is k means usually run several times?
+A **Different starting points** can give **different results**, so the best one is kept.
+P starting / start / starts / initial / different results / different answers / different clusters / random / stuck / best one / best result / bad start / where the centroids
+W to teach it the labels / because it forgets / to use more electricity
+E A bad start can leave two centroids sharing one group.
+X Running it again does not make it learn from its last attempt.
+T c because different starting positions give different clusters
+T i because it forgets
+
+25 s misc
+Q In the elbow method, what are you trying to choose?
+A **k**: the **number of clusters**.
+P number of clusters / how many clusters / number of groups / how many groups / k / number of centroids / amount of clusters
+W the learning rate / the labels / the best point / the number of points
+E You look for the place where another cluster stops helping much.
+X The total distance always falls as k grows, so the smallest total is not the answer.
+T c the number of clusters
+T i the learning rate
+
+26 s exam self exam=5
+Q A test for a disease is tried on 1000 people. 50 have the disease, and the test finds 45 of them. It also flags 95 healthy people. Calculate the recall and the precision, and say whether the test is useful as a first screening.
+A The recall is 45 out of 50, which is 90%. The test flags 140 people in all, so the precision is 45 out of 140, which is about 32%. As a first screening it is useful, because it finds nearly all of those who are ill, and a second and more exact test can clear the healthy people. The low precision means that most of those who are flagged are healthy, so nobody should be treated on this result alone.
+P Recall is 45 out of 50, which is 90%
+P The total flagged is 140
+P Precision is about 32%
+P Says that missing a real case is the worse mistake here
+P A judgement: useful as a first step, with a second test
+E Write out the four counts before you calculate anything.
+X Accuracy alone would hide the 95 false alarms.
