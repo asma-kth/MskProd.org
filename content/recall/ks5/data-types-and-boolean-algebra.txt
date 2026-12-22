@@ -1,0 +1,576 @@
+@ Two's complement
+
+1 c misc
+Q In two's complement, what is special about the most significant bit?
+A It has a **negative** place value.
+P negative / minus / -128 / subtract / subtracted
+E In 8 bits it is worth minus 128.
+X It is not worth plus 128.
+T c it has a negative place value
+T c it is worth -128 in 8 bits
+T i it is worth 128
+
+2 c bin
+Q Convert the 8 bit two's complement number 10000001 to denary.
+A **Minus 127**: `-128 + 1`.
+P all: -127 / minus 127 / negative 127
+E The top bit is worth minus 128.
+X 129 treats the top bit as positive.
+T c -127
+T c minus 127
+T i 127
+T i 129
+
+3 c bin
+Q Convert the 8 bit two's complement number 11111111 to denary.
+A **Minus 1**: `-128 + 127`.
+P all: -1 / minus 1 / minus one / negative 1 / negative one
+E All the positive bits add up to 127.
+X 255 treats the top bit as positive.
+T c -1
+T c minus one
+T i 255
+
+4 c bin
+Q Write minus 6 as an 8 bit two's complement number.
+A **11111010**: 6 is 00000110; invert to 11111001, then add one.
+P 11111010
+E Check: `-128 + 64 + 32 + 16 + 8 + 2 = -6`.
+X 11111001 forgets to add one.
+T c 11111010
+T i 11111001
+T i 10000110
+
+5 c misc
+Q What is the largest positive number in 8 bit two's complement?
+A **127**.
+P all: 127
+W 127 or / or 127 / 128 or / or 128
+E 01111111 is 127.
+X 128 would need the top bit, which is negative.
+T c 127
+T i 128
+
+6 c calc
+Q What is the range of a 16 bit two's complement number?
+A **Minus 32768** to **32767**.
+P all: -32768 / minus 32768 / negative 32768 & 32767
+E In general, `-2^(n-1)` to `2^(n-1) - 1`.
+X There is one more negative value than positive.
+T c -32768 to 32767
+T c minus 32,768 to 32,767
+T i -32767 to 32768
+T i 0 to 65535
+
+7 c explain
+Q Why does two's complement have one more negative value than positive?
+A **Zero** uses one of the patterns that begin with 0.
+P zero / 0
+E 8 bits give 128 negative values, zero, and 127 positive values.
+X It is not because the top bit is a sign bit.
+T c zero uses one of the positive patterns
+T c because of 0
+T i the sign bit takes a value
+
+8 c explain
+Q Why does two's complement mean hardware needs only an adder?
+A **Subtraction** becomes **addition of the negative**.
+P add the negative / adding the negative / addition of the negative / add a negative / adding a negative / plus the negative / subtraction becomes addition / subtract by adding / subtracting by adding / subtracts by adding
+E To work out 9 take away 5, add 9 and minus 5.
+X It is not about speed.
+T c subtraction becomes addition of the negative
+T c you subtract by adding the negative number
+T i it is faster
+
+9 c misc
+Q Inverting every bit of 00010100 gives 11101011. What must still be done to make minus 20?
+A **Add one**.
+P add one / add 1 / adding one / adding 1 / plus one / plus 1 / +1 / increment
+E 11101011 plus 1 is 11101100.
+X Inverting alone gives ones' complement.
+T c add one
+T c add 1
+T i subtract one
+
+@ Floating point
+
+10 c compare need=2
+Q In floating point, what do the mantissa and the exponent each hold?
+A The **mantissa** holds the **significant digits**; the **exponent** holds the **power of two** that moves the binary point.
+P pair: mantissa ~ significant / digits / the number itself / precision / value
+P pair: exponent ~ power / power of 2 / power of two / position of the point / moves the point / shift / range / scale
+E Value is the mantissa times 2 to the power of the exponent.
+X The mantissa is not the power.
+T c the mantissa holds the significant digits and the exponent the power of two
+T p the exponent is the power
+T i the mantissa is the power and the exponent holds the digits
+
+11 c bin
+Q A floating point number has mantissa 0.1100 and exponent 0011, both in two's complement. What is its denary value?
+A **6**: 0.75 × 2³.
+P all: 6 / six
+W 6 or / or 6
+E The exponent is 3, so the point moves three places right: 0110.0.
+X 0.75 is the mantissa alone.
+T c 6
+T i 0.75
+T i 3
+
+12 c bin
+Q A floating point number has mantissa 0.1000 and exponent 1111, both in two's complement. What is its denary value?
+A **0.25**: 0.5 × 2 to the power of minus 1.
+P all: 0.25 / quarter
+W 0.25 or / or 0.25
+E 1111 is minus 1, so the point moves one place left.
+X 1111 is not 15 in two's complement.
+T c 0.25
+T c a quarter
+T i 0.5
+
+13 c bin
+Q A floating point number has mantissa 1.0100 and exponent 0010, both in two's complement. What is its denary value?
+A **Minus 3**: minus 0.75 × 4.
+P all: -3 / minus 3 / minus three / negative 3 / negative three
+E The mantissa is `-1 + 0.25 = -0.75`.
+X The top bit of the mantissa is negative.
+T c -3
+T c minus 3
+T i 3
+T i -0.75
+
+14 c misc
+Q A normalised mantissa begins 10. Is the number positive or negative?
+A **Negative**.
+P negative
+W positive
+E A positive normalised mantissa begins 01.
+X The leading 1 is the negative bit.
+T c negative
+T i positive
+
+15 c misc
+Q A normalised mantissa begins 01. Is the number positive or negative?
+A **Positive**.
+P positive
+W negative
+E A negative normalised mantissa begins 10.
+X The leading 0 means positive.
+T c positive
+T i negative
+
+16 c explain
+Q Why are floating point numbers normalised?
+A To **maximise precision**: no mantissa bits are **wasted** on leading duplicate bits.
+P precision / precise / accuracy / accurate / wasted / waste / no bits are wasted / no wasted / not wasted / no bits wasted / leading / duplicate / redundant / unique
+E It also gives each value one representation.
+X It does not make the number positive.
+T c to maximise precision
+T c so no bits are wasted on leading zeros
+T i to make the number positive
+
+17 c misc
+Q For a fixed total number of bits, what does giving the mantissa more bits improve?
+A **Precision**.
+P precision / precise / accuracy / accurate
+W range or / or range
+E The cost is less range.
+X More exponent bits improve range.
+T c precision
+T c it is more accurate
+T i range
+
+18 c misc
+Q For a fixed total number of bits, what does giving the exponent more bits improve?
+A **Range**.
+P range
+W precision or / or precision
+E The cost is less precision.
+X More mantissa bits improve precision.
+T c range
+T c a bigger range of values
+T i precision
+
+19 c misc
+Q Which has the larger range: fixed point or floating point?
+A **Floating point**.
+P floating / floating point
+W fixed point or / or fixed point / fixed or / or fixed
+E Moving the binary point lets it reach very large and very small values.
+X Fixed point keeps the point in one place, so its range is small.
+T c floating point
+T c floating point has a larger range than fixed point
+T i fixed point
+
+20 c misc
+Q Give an advantage of fixed point over floating point.
+A It is **faster**, with the same absolute accuracy throughout.
+P faster / quicker / quick / fast / simpler / less processing / same accuracy / constant accuracy / consistent accuracy / speed
+E No exponent has to be processed.
+X Its range is smaller, not larger.
+T c it is faster
+T c the accuracy is the same everywhere
+T i it has a larger range
+
+21 c explain
+Q Why can floating point not store 0.1 exactly?
+A 0.1 is a **recurring** fraction in binary, just as one third is in denary.
+P recurring / repeating / repeats / infinite / never ends / goes on forever / powers of two / powers of 2 / cannot be made / can't be made / cannot be written / can't be written / cannot be represented / can't be represented / one third / a third / rounded / rounding
+E It cannot be made from a finite sum of powers of two.
+X It is not because 0.1 is too small.
+T c it is a recurring fraction in binary
+T c it cannot be made from powers of two
+T i it is too small
+
+22 c explain
+Q Why do financial systems often store money as a whole number of pence?
+A To avoid floating point **rounding errors**, since values like 0.1 cannot be stored exactly.
+P rounding / rounded / errors / error / inaccurate / inaccuracy / not exact / approximate / approximation / exactly / precise / precision
+E Whole numbers are stored exactly.
+X It is not to save memory.
+T c to avoid floating point rounding errors
+T c floating point is not exact
+T i it uses less memory
+
+@ Bitwise operations
+
+23 c misc
+Q Which bitwise operation can force a bit to 1?
+A **OR**, with a 1 in that position of the mask.
+P all: or
+W xor
+E `x OR 10000000` forces the top bit on.
+X AND with 0 forces a bit off.
+T c OR
+T i AND
+T i XOR
+
+24 c misc
+Q Which bitwise operation toggles bits?
+A **XOR**, with a 1 in each position to toggle.
+P xor / exclusive or
+E XOR with 1 flips a bit; XOR with 0 leaves it.
+X OR only sets bits.
+T c XOR
+T c exclusive or
+T i OR
+
+25 c bin
+Q What is `10110110 AND 00001111`?
+A **00000110**.
+P 00000110
+E The zeros in the mask clear the upper four bits.
+X 10111111 is the OR result.
+T c 00000110
+T i 10111111
+
+26 c bin
+Q What is `10110110 OR 10000001`?
+A **10110111**.
+P 10110111
+E A bit is 1 if either input bit is 1.
+X 10000000 is the AND result.
+T c 10110111
+T i 10000000
+
+27 c bin
+Q What is `10110110 XOR 11111111`?
+A **01001001**.
+P 01001001
+E XOR with all ones inverts every bit.
+X XOR is not OR.
+T c 01001001
+T i 11111111
+
+28 c explain
+Q Why does XOR make a simple reversible cipher?
+A XORing with the **same key again** gives back the **original**: `(x XOR k) XOR k = x`.
+P same key / again / twice / original / undo / undoes / restores / gives back / get back / gets back
+E The key both encrypts and decrypts.
+X Such a cipher is easily broken; it is reversible, not unbreakable.
+T c XORing with the same key again gives the original
+T c doing it twice gets back the message
+T i XOR is unbreakable
+
+29 c misc
+Q What does shifting an unsigned binary number left by one place do to its value?
+A It **multiplies** it **by 2**.
+P doubles / double / doubled / doubling / multiplies by 2 / multiply by 2 / multiplied by 2 / multiplies by two / times 2 / times two / x2
+E Each bit moves to a place worth twice as much.
+X A right shift halves it.
+T c multiplies it by 2
+T c doubles it
+T i halves it
+
+30 c misc
+Q Shifting right by one place divides by 2. What happens to the bit shifted out?
+A It is **lost**.
+P lost / lose / loses / discarded / gone / removed / dropped / disappears / falls off
+E So an odd number loses its remainder.
+X The bit does not wrap round.
+T c it is lost
+T c it is discarded
+T i it moves to the left end
+
+31 c bin
+Q Shift 00010110 left by two places. What is the result in binary?
+A **01011000**.
+P 01011000
+E 22 becomes 88: multiplied by 4.
+X 00000101 is a right shift.
+T c 01011000
+T i 00000101
+
+@ Character sets
+
+32 c misc need=2
+Q How many bits does ASCII use, and how many characters does that give?
+A **7 bits**, giving **128** characters.
+P all: 7 / seven
+P all: 128
+W 8 or / or 8 / 256 or / or 256
+E Extended ASCII uses 8 bits.
+X 256 characters need 8 bits.
+T c 7 bits for 128 characters
+T p 7 bits
+T i 8 bits for 256 characters
+
+33 c def
+Q What does Unicode give each character?
+A A **code point**: a unique number.
+P code point / codepoint / unique number / unique code / number / code
+E There is room for over a million.
+X Unicode is not limited to 7 bits.
+T c a code point
+T c a unique number
+T i 7 bits
+
+34 c misc
+Q How many bytes does `UTF-8` use for an ASCII character?
+A **One**.
+P all: 1 / one / single
+W 1 or / or 1 / 2 or / or 2
+E Other characters take two to four bytes.
+X `UTF-16` uses at least two bytes.
+T c one
+T c a single byte
+T i two
+
+35 c explain
+Q Why is English text no larger in `UTF-8` than in 8 bit ASCII?
+A `UTF-8` uses **one byte for each ASCII character**.
+P one byte / 1 byte / single byte / same size / same number of bytes / same as ascii / matches ascii
+E English text is all ASCII characters.
+X `UTF-8` does not compress text.
+T c it uses one byte per ASCII character
+T i UTF-8 compresses text
+
+36 c misc
+Q When is Unicode text larger than ASCII?
+A When it uses **characters outside ASCII**, or a **wider encoding** such as `UTF-16`.
+P outside ascii / not in ascii / other characters / other languages / emoji / emojis / symbols / accented / non english / non ascii / utf-16 / utf16 / wider encoding / two bytes / 2 bytes
+E `UTF-16` uses at least two bytes for every character.
+X It is not always larger.
+T c when it uses characters outside ASCII
+T c when it uses UTF-16
+T i always
+
+@ Boolean algebra
+
+37 c misc
+Q What does `A.B` mean in Boolean algebra?
+A A **AND** B.
+P all: and / conjunction
+E Both must be true.
+X `A + B` is OR.
+T c A AND B
+T i A OR B
+
+38 c misc
+Q What does `A + B` mean in Boolean algebra?
+A A **OR** B.
+P all: or / disjunction
+E At least one must be true.
+X It is not arithmetic addition.
+T c A OR B
+T i A AND B
+
+39 c misc
+Q When is `A XOR B` true?
+A When **exactly one** input is true.
+P exactly one / only one / not both / one but not both / different / differ / differs
+E If both are true, XOR is false.
+X OR is also true when both are true.
+T c when exactly one input is true
+T c when the inputs are different
+T i when both are true
+
+40 c misc
+Q Using De Morgan's law, what is NOT (A AND B) equal to?
+A **NOT A OR NOT B**.
+P not a or not b
+E Break the bar and change the operator.
+X NOT A AND NOT B keeps the operator.
+T c NOT A OR NOT B
+T i NOT A AND NOT B
+
+41 c misc
+Q Using De Morgan's law, what is NOT (A OR B) equal to?
+A **NOT A AND NOT B**.
+P not a and not b
+E Break the bar and change the operator.
+X NOT A OR NOT B keeps the operator.
+T c NOT A AND NOT B
+T i NOT A OR NOT B
+
+42 c misc
+Q When you apply De Morgan's law, what happens to the operator?
+A It **changes**: AND becomes OR, and OR becomes AND.
+P changes / change / changed / swaps / swap / swapped / flips / flip / switches / switch / becomes or / becomes and / inverted / reversed / opposite
+E Each variable is also negated.
+X The operator does not stay the same.
+T c it changes, AND to OR
+T c it swaps
+T i it stays the same
+
+43 c bin
+Q Simplify `C + C.D`.
+A **C**, by the absorption law.
+P all: c
+W d
+E If C is true the whole is true; if C is false, so is `C.D`.
+X `C + D` is not equivalent.
+T c C
+T i C + D
+T i C.D
+
+44 c misc
+Q Which Boolean law gives `A + A.B = A`?
+A **Absorption**.
+P absorption / absorb / absorbs
+W distributive / identity / idempotent
+E A absorbs A.B.
+X The distributive law expands brackets.
+T c absorption
+T i distributive
+
+45 c misc
+Q Which Boolean law gives `A . 0 = 0`?
+A The **null** law, also called annulment.
+P null / annulment / domination / dominance
+W identity / inverse
+E The identity law gives `A . 1 = A`.
+X The identity law leaves A unchanged.
+T c null
+T i identity
+
+46 c misc
+Q Which Boolean law gives `A + A = A`?
+A **Idempotent**.
+P idempotent / idempotence
+W identity / inverse
+E Repeating a term changes nothing.
+X The identity law involves 0 or 1.
+T c idempotent
+T i identity
+
+47 c misc
+Q Which Boolean law says that a variable OR its own complement is 1?
+A The **inverse** law.
+P inverse / complement / complementary
+W identity / idempotent / null
+E A variable AND its complement is 0.
+X The identity law combines A with 0 or 1.
+T c inverse
+T i identity
+
+@ Karnaugh maps
+
+48 c misc
+Q In a Karnaugh map, what sizes may groups be?
+A **Powers of two**: 1, 2, 4, 8 and so on.
+P powers of two / powers of 2 / power of two / power of 2 / 1, 2, 4, 8 / 2, 4, 8
+E Each doubling removes one more variable.
+X A group of 3 or 6 is not allowed.
+T c powers of two
+T c 1, 2, 4 or 8
+T i any size
+
+49 c misc
+Q In a Karnaugh map, what may groups do at the edges?
+A **Wrap around** to the opposite edge.
+P wrap / wraps / wrap around / wrapping / wraparound / opposite edge / other side / join the other side
+E The left and right columns are adjacent.
+X Groups do not stop at the edge.
+T c wrap around to the other side
+T i stop at the edge
+
+50 c misc
+Q Which Karnaugh map rule lets one 1 belong to two groups?
+A Groups may **overlap**.
+P overlap / overlapping / overlaps / share / shared / sharing
+E Overlapping lets each group be larger.
+X Groups need not be separate.
+T c groups may overlap
+T i groups must be separate
+
+51 c explain
+Q Why do adjacent cells in a Karnaugh map differ by exactly one variable?
+A So grouping them **eliminates that variable**.
+P eliminates / eliminate / eliminated / removes / remove / removed / cancels / cancel / cancelled / drops / simplify / simplifies
+E The variable that changes cannot matter in the group.
+X It is not to make the map square.
+T c so grouping them eliminates that variable
+T i to make the map square
+
+52 c misc need=2
+Q Give two benefits of simplifying a Boolean expression.
+A Fewer **gates**, so lower **cost**, less **power** and **heat**, less **space**, and a shorter **propagation delay**.
+P cost / cheaper / cheap / costs
+P power / energy / battery
+P heat / cooler / hot
+P space / smaller / size / area
+P delay / faster / speed / quicker / propagation
+P gates / fewer gates / components / transistors
+E Each gate is real hardware.
+X It does not make the truth table bigger.
+T c lower cost and less power
+T c less heat and a shorter propagation delay
+T p cheaper
+T i a bigger truth table
+
+53 c def
+Q What is propagation delay?
+A The **time** a signal takes to **pass through** a circuit's gates.
+P time / how long / pass through / passes through / travel / travels / through the gates / through each gate
+E Fewer gates in a path mean less delay.
+X It is not the clock speed.
+T c the time a signal takes to pass through the gates
+T i the clock speed
+
+54 s exam self exam=3
+Q Convert minus 37 into 8 bit two's complement, showing your working.
+A 37 is **00100101**; inverting gives **11011010**; adding one gives **11011011**.
+P Converts 37 to binary: 00100101
+P Inverts every bit: 11011010
+P Adds one: 11011011
+E Check: `-128 + 64 + 16 + 8 + 2 + 1 = -37`.
+X Forgetting to add one gives ones' complement.
+
+55 s exam self exam=4
+Q Simplify `(A + B).(A + B')`, naming each law used.
+A Expand: `A.A + A.B' + A.B + B.B'` (distributive). Then `A + A.B' + A.B + 0` (idempotent and inverse). Factorise: `A.(1 + B' + B)`, which is `A.1 = A` (null and identity).
+P Expands the brackets with the distributive law
+P Uses idempotent `A.A = A` and inverse `B.B' = 0`
+P Factorises and uses the null law `1 + X = 1`
+P Reaches `A` with the identity law
+E Name a law at every step.
+X Steps without laws lose marks.
+
+56 s exam self exam=3
+Q Normalise the floating point number with mantissa 0.0011 and exponent 0101, showing your working.
+A Shift the mantissa **left two places** to **0.1100**, so it begins 01, and **subtract two** from the exponent to give **0011**. The value is unchanged: 6.
+P Shifts the mantissa left two places to 0.1100
+P Subtracts two from the exponent, giving 0011
+P Shows the value is unchanged
+E Shifting left doubles; reducing the exponent halves.
+X Changing only the mantissa changes the value.

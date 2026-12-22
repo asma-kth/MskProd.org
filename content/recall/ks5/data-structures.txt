@@ -1,0 +1,634 @@
+@ Arrays, records, lists and tuples
+
+1 c misc need=2
+Q Give two properties of an array.
+A A **fixed size**, the **same data type** throughout, **contiguous** memory, and **direct access by index**.
+P fixed size / fixed / static / set size
+P same data type / same type / one data type / single data type / homogeneous
+P contiguous / next to each other / together in memory / consecutive / adjacent
+P index / indexed / direct access / constant time
+E These make the address of any element easy to calculate.
+X Growing and holding mixed types describe a list.
+T c fixed size and the same data type
+T c contiguous memory and access by index
+T p fixed size
+T i it can grow and hold mixed types
+
+2 c explain
+Q Why can any array element be reached in constant time?
+A Its address is **calculated**: `base address + index × element size`.
+P calculated / calculate / calculation / base address / worked out / formula / element size / same size
+E No searching is needed.
+X It is not because the array is sorted.
+T c its address is calculated from the base address and the index
+T c a formula gives the address directly
+T i the array is sorted
+
+3 c calc
+Q An array of 4 byte integers starts at address 1000. What is the address of element 5, counting from 0?
+A **1020**: `1000 + 5 × 4`.
+P all: 1020
+W 1020 or / or 1020 / 1016 or / or 1016
+E Elements 0 to 4 take up the 20 bytes before it.
+X 1016 counts from 1.
+T c 1020
+T i 1016
+T i 1005
+
+4 c def
+Q What is a record?
+A A fixed set of **named fields**, possibly of **different types**.
+P named fields / fields / field / different types / different data types / mixed types / several types
+E A record is like one row in a file.
+X All items of the same type is an array.
+T c a fixed set of named fields of different types
+T c a row made of fields
+T i a list of items of one type
+
+5 c def
+Q What is special about a tuple?
+A It is **immutable**: it cannot be changed once created.
+P immutable / cannot be changed / can't be changed / cannot change / can't change / unchangeable / read only / not mutable
+E It is still ordered.
+X A tuple can hold any type of item.
+T c it is immutable
+T c it can't be changed after it is created
+T i it can only hold numbers
+
+6 c compare need=2
+Q How does a list differ from an array?
+A A **list** is **dynamic** and may hold **mixed types**; an **array** has a **fixed size** and **one type**.
+P pair: list / lists ~ dynamic / grow / grows / shrink / mixed / different types / any type / not contiguous / non contiguous / flexible / variable size
+P pair: array / arrays ~ fixed / static / same type / one type / single type / contiguous / set size
+E A list may also not be stored contiguously.
+X An array cannot grow.
+T c a list is dynamic with mixed types, while an array is fixed size with one type
+T p a list can grow
+T i an array can grow but a list is fixed
+
+@ Stacks
+
+7 c def
+Q In what order does a stack remove items?
+A **Last in, first out**.
+P last in first out / lifo / last in / most recent / newest
+W fifo
+E The most recently pushed item is popped first.
+X First in, first out is a queue.
+T c last in first out
+T c LIFO
+T i first in first out
+
+8 c misc need=2
+Q Name the two main stack operations.
+A **Push** and **pop**.
+P push / pushing / pushes
+P pop / popping / pops
+E Peek, isEmpty and isFull support them.
+X Enqueue and dequeue are queue operations.
+T c push and pop
+T p push
+T i enqueue and dequeue
+
+9 c misc
+Q What does `peek` do on a stack?
+A It returns the **top item without removing** it.
+P without removing / doesn't remove / does not remove / not removing / look at the top / looks at the top / view the top / views the top / returns the top / shows the top / see the top
+E Pop removes the item; peek leaves it.
+X Removing the item is pop.
+T c it returns the top item without removing it
+T c it looks at the top item
+T i it removes the top item
+
+10 c misc
+Q What is stack overflow?
+A Pushing onto a **full** stack.
+P full / no space / no room / maximum / max size / out of space / exceeds / beyond capacity
+E Push should check isFull first.
+X Popping from an empty stack is underflow.
+T c pushing onto a full stack
+T i popping from an empty stack
+
+11 c misc
+Q What is stack underflow?
+A Popping from an **empty** stack.
+P empty / nothing to pop / no items / nothing left / nothing in it
+E Pop should check isEmpty first.
+X Pushing onto a full stack is overflow.
+T c popping from an empty stack
+T i pushing onto a full stack
+
+12 c trace
+Q An empty stack has these operations: push 4, push 7, pop, push 2. What is now on top?
+A **2**.
+P all: 2 / two
+W 2 or / or 2 / 7 or / or 7
+E The pop removed 7, leaving 4 below the new 2.
+X 7 was popped.
+T c 2
+T i 7
+T i 4
+
+13 c trace
+Q An empty stack has these operations: push 3, push 5, push 8, pop, pop. What does the second pop return?
+A **5**.
+P all: 5 / five
+W 5 or / or 5 / 8 or / or 8 / 3 or / or 3
+E The first pop returns 8.
+X 3 is still on the stack.
+T c 5
+T i 8
+T i 3
+
+14 c misc need=2
+Q Give two uses of a stack.
+A The **call stack**, **undo**, evaluating **reverse Polish**, **backtracking** and **depth first search**.
+P call stack / return address / return addresses / subroutine calls / function calls
+P undo / back button
+P reverse polish / rpn / postfix
+P backtracking / backtrack / maze
+P depth first / dfs
+E Each needs the most recent item first.
+X Print spooling needs a queue.
+T c undo and the call stack
+T c backtracking and depth first search
+T p undo
+T i print spooling
+
+@ Queues
+
+15 c def
+Q In what order does a queue remove items?
+A **First in, first out**.
+P first in first out / fifo / oldest first / oldest / order they arrived / order of arrival / arrival order
+W lifo / last in
+E Items leave in the order they joined.
+X Last in, first out is a stack.
+T c first in first out
+T c FIFO
+T i last in first out
+
+16 c misc need=2
+Q Name the two main queue operations.
+A **Enqueue** and **dequeue**.
+P enqueue / add to the back / add to the rear
+P dequeue / remove from the front
+E Items join at the rear and leave from the front.
+X Push and pop are stack operations.
+T c enqueue and dequeue
+T p enqueue
+T i push and pop
+
+17 c explain
+Q Why does a linear queue waste space?
+A As the **front pointer advances**, the freed slots at the front are **never reused**.
+P front pointer / front moves / front advances / never reused / not reused / can't be reused / cannot be reused / freed / empty slots / spaces at the front / slots at the front
+E A circular queue fixes this.
+X It is not because it stores pointers.
+T c the freed slots at the front are never reused
+T c the front pointer moves along, leaving empty slots
+T i it stores pointers
+
+18 c explain
+Q How does a circular queue avoid wasting space?
+A Its pointers **wrap around** using **modulo** arithmetic, so freed slots are **reused**.
+P wrap / wraps / wrap around / wrapping / modulo / mod / reused / reuse / reuses / back to the start / loops round / loops around
+E The rear moves on with `rear = (rear + 1) MOD maxSize`.
+X It can still become full.
+T c the pointers wrap around using modulo
+T c freed spaces at the front are reused
+T i it never becomes full
+
+19 c calc
+Q A circular queue has `maxSize` 8, and `rear` is 7. What does `rear = (rear + 1) MOD maxSize` set rear to?
+A **0**.
+P all: 0 / zero
+W 8 or / or 8 / 0 or / or 0
+E 8 MOD 8 is 0, so rear wraps to the first slot.
+X Index 8 does not exist in an 8 slot array.
+T c 0
+T i 8
+
+20 c misc
+Q How does a priority queue differ from an ordinary queue?
+A It dequeues the **highest priority** item rather than the oldest.
+P highest priority / most important / priority first / by priority / priority order / highest first / most urgent
+E Items of equal priority leave in arrival order.
+X It is not last in, first out.
+T c it removes the highest priority item first
+T c the most urgent item leaves first
+T i it is last in first out
+
+21 c misc need=2
+Q Give two uses of a queue.
+A **Print spoolers**, **keyboard buffers**, **process scheduling** and **breadth first search**.
+P print / printer / printing / spooler
+P keyboard / buffer / buffers / typing
+P scheduling / scheduler / processes
+P breadth first / bfs
+E Each needs items handled in arrival order.
+X Undo needs a stack.
+T c a print spooler and a keyboard buffer
+T c scheduling and breadth first search
+T p printing
+T i undo
+
+@ Linked lists
+
+22 c misc need=2
+Q What does each node of a linked list hold?
+A The **data** and a **pointer** to the next node.
+P data / value / item
+P pointer / pointers / link / address of the next / next node / reference
+E A separate pointer marks the start.
+X Nodes do not store an index.
+T c the data and a pointer to the next node
+T p the data
+T i an index
+
+23 c misc
+Q How is the end of a linked list marked?
+A With a **null pointer**.
+P null / nil / points to nothing / pointer to nothing / empty pointer
+E Traversal stops when it reaches it.
+X No special end value is stored as data.
+T c a null pointer
+T c the last pointer points to nothing
+T i a full stop
+
+24 c compare need=2
+Q Compare reaching an item in an array with reaching an item in a linked list.
+A An **array** gives **direct access by index** in constant time; a **linked list** must be **traversed from the start**.
+P pair: array / arrays ~ direct / directly / index / constant time / instant / immediately / calculated
+P pair: linked list / list ~ traverse / traversed / traversing / from the start / from the head / follow / following / pointers / one by one / sequential / sequentially / slower / linear time
+E A linked list's nodes can be anywhere in memory.
+X A linked list cannot jump to an index.
+T c an array gives direct access by index, but a linked list must be traversed from the start
+T p arrays use an index
+T i a linked list gives direct access and an array must be traversed
+
+25 c explain
+Q Why is inserting into the middle of a linked list fast?
+A Only **two pointers change**; nothing is shifted.
+P pointers / pointer / two pointers / change the pointer / no shifting / no need to shift / not shifted / without shifting / without moving / no items move / no elements move
+E In an array, every later item would move.
+X It is not because the list is sorted.
+T c only two pointers change
+T c nothing has to be shifted
+T i the list is sorted
+
+26 c explain
+Q Why is inserting into the middle of an array slow?
+A Every **later element must be shifted** along.
+P shifted / shift / shifting / moved / move / moving / later elements / every element after / each element after
+E A million elements may mean a million moves.
+X It is not because the array is unsorted.
+T c every later element must be shifted along
+T c all the items after it move up one
+T i the array is unsorted
+
+27 c misc
+Q What overhead does a linked list have that an array does not?
+A A **pointer stored per node**.
+P pointer / pointers / extra memory / more memory / address / addresses / link / links
+E Each node uses extra memory for it.
+X A fixed size is an array property.
+T c a pointer stored with every node
+T i a fixed size
+
+@ Graphs
+
+28 c def
+Q What is a graph, as a data structure?
+A A set of **vertices** connected by **edges**.
+P all: vertices / vertex / nodes / node / points & edges / edge / arcs / arc / connections / lines / links
+E Road maps and social networks are graphs.
+X It is not a chart of data.
+T c vertices connected by edges
+T c nodes joined by arcs
+T i a bar chart
+
+29 c misc need=2
+Q What two properties may a graph's edges have?
+A They may be **directed** and **weighted**.
+P directed / direction / directional / one way / arrows
+P weighted / weight / weights / cost / costs / distance / distances
+E A weight might be a distance or a cost.
+X Colour is not an edge property.
+T c directed and weighted
+T p weighted
+T i coloured
+
+30 c def
+Q What is an adjacency matrix?
+A A **two dimensional array** where entry (i, j) records an **edge from i to j**.
+P two dimensional / 2d / grid / table / rows and columns
+E Checking an edge takes constant time.
+X A list of neighbours is an adjacency list.
+T c a two dimensional array recording the edges
+T c a grid showing which vertices connect
+T i a list of neighbours
+
+31 c def
+Q What is an adjacency list?
+A Each vertex stores a **list of its neighbours**.
+P neighbours / neighbour / adjacent vertices / connected vertices / connections / connected to
+E Its space grows with the number of edges.
+X A two dimensional array is an adjacency matrix.
+T c each vertex stores a list of its neighbours
+T c each node lists what it connects to
+T i a two dimensional array
+
+32 c misc
+Q How much space does an adjacency matrix need for n vertices?
+A **n squared**, however few edges there are.
+P n squared / n^2 / n x n / n by n / n*n / square of n
+E That is why it wastes memory on sparse graphs.
+X It does not depend on the number of edges.
+T c n squared
+T c n^2
+T i n
+
+33 c scen
+Q A road network has 1000 junctions, each with about 4 roads. Should it use an adjacency matrix or an adjacency list?
+A An **adjacency list**: the graph is **sparse**.
+P list / adjacency list
+W matrix or / or matrix / matrix or an / or a matrix
+E A matrix would store a million cells, almost all empty.
+X A matrix suits dense graphs.
+T c an adjacency list
+T c a list, because the graph is sparse
+T i an adjacency matrix
+
+34 c misc
+Q Which graph representation checks whether a particular edge exists in constant time?
+A An **adjacency matrix**.
+P matrix / adjacency matrix
+W list or / or list
+E It reads one cell.
+X A list must be searched.
+T c an adjacency matrix
+T i an adjacency list
+
+35 c misc need=2
+Q Give two uses of graphs.
+A **Road and rail** networks, **social networks**, the **web**, **dependency graphs** and **state machines**.
+P road / roads / rail / maps / routes / satnav / gps / transport
+P social / friends / followers
+P web / internet / web pages / links between pages
+P dependency / dependencies
+P state machine / state machines / states
+E Anything made of connected things suits a graph.
+X Sorting numbers does not need a graph.
+T c road maps and social networks
+T c the web and dependency graphs
+T p road maps
+T i sorting numbers
+
+@ Trees
+
+36 c def
+Q What is a tree, as a data structure?
+A A **connected** graph with **no cycles**, and a **root**.
+P connected acyclic / acyclic / no cycles / no loops / root / hierarchy / hierarchical / parent / child / children
+E Nodes have parents and children.
+X A graph with cycles is not a tree.
+T c a connected graph with no cycles
+T c a hierarchy with a root
+T i a graph with cycles
+
+37 c def
+Q What is a leaf node?
+A A node with **no children**.
+P no children / no child / doesn't have children / does not have children / without children / childless / at the bottom / at the end
+E Leaves are at the ends of branches.
+X The top node is the root.
+T c a node with no children
+T c a node at the bottom of the tree
+T i the top node
+
+38 c compare need=2
+Q What property does a binary search tree keep?
+A Everything in the **left subtree is smaller** than the node; everything in the **right subtree is larger**.
+P pair: left ~ smaller / less / lower / lesser
+P pair: right ~ larger / bigger / greater / more / higher
+E This makes searching fast.
+X Smaller values never go right.
+T c the left subtree holds smaller values and the right subtree larger ones
+T p smaller values go left
+T i larger values go left and smaller values go right
+
+39 c misc
+Q What is the average time to search a balanced binary search tree?
+A **O(log n)**.
+P log n / logn / log / logarithmic
+E Each comparison halves what is left.
+X O(n) is the degenerate case.
+T c O(log n)
+T c logarithmic
+T i O(n)
+
+40 c explain
+Q Data is inserted into a binary search tree in sorted order. What happens?
+A It **degenerates** into a **linked list**, so search becomes O(n).
+P linked list / list / degenerates / degenerate / one side / one branch / unbalanced / linear / straight line / chain
+E Every new item goes down the same side.
+X It does not become balanced.
+T c it degenerates into a linked list
+T c it becomes unbalanced, with everything down one side
+T i it becomes balanced
+
+41 c misc
+Q What kind of binary search tree avoids degenerating?
+A A **self balancing** tree.
+P self balancing / self-balancing / balancing / rebalancing / rebalances / avl / red black
+E It reorganises itself as items arrive.
+X Inserting in sorted order causes the problem.
+T c a self balancing tree
+T c an AVL tree
+T i inserting in sorted order
+
+42 c misc
+Q Which traversal visits left, node, right?
+A **In order**.
+P in order / inorder / in-order
+W preorder / pre order / postorder / post order
+E On a binary search tree it gives sorted output.
+X Pre order visits the node first.
+T c in order
+T i pre order
+
+43 c misc
+Q Which traversal visits node, left, right, and is used to copy a tree?
+A **Pre order**.
+P pre order / preorder / pre-order
+W postorder / post order
+E The node is visited before its subtrees.
+X Post order visits the node last.
+T c pre order
+T i post order
+
+44 c misc
+Q Which traversal visits left, right, node, and is used to delete a tree?
+A **Post order**.
+P post order / postorder / post-order
+W preorder / pre order
+E Children are visited before their parent.
+X Pre order visits the node first.
+T c post order
+T i pre order
+
+45 c misc
+Q What does an in order traversal of a binary search tree output?
+A The values in **ascending** order.
+P ascending / sorted / smallest to largest / lowest to highest / increasing / numerical order / alphabetical order
+E Left, node, right follows the ordering rule exactly.
+X The root does not come first.
+T c the values in ascending order
+T c the values sorted
+T i the root first
+
+46 c trace
+Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its in order traversal?
+A **20, 30, 40, 50, 70**.
+P seq: 20 & 30 & 40 & 50 & 70
+E In order always gives ascending order.
+X 50 is the root, but in order does not visit it first.
+T c 20, 30, 40, 50, 70
+T i 50, 30, 20, 40, 70
+
+47 c trace
+Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its pre order traversal?
+A **50, 30, 20, 40, 70**.
+P seq: 50 & 30 & 20 & 40 & 70
+E Node first, then the left subtree, then the right.
+X 20, 30, 40, 50, 70 is in order.
+T c 50, 30, 20, 40, 70
+T i 20, 30, 40, 50, 70
+
+48 c trace
+Q 50, 30, 70, 20 and 40 are inserted in that order into an empty binary search tree. What is its post order traversal?
+A **20, 40, 30, 70, 50**.
+P seq: 20 & 40 & 30 & 70 & 50
+E The root comes last.
+X 50 is visited last, not first.
+T c 20, 40, 30, 70, 50
+T i 50, 30, 20, 40, 70
+
+@ Hash tables
+
+49 c misc
+Q What does a hash function do in a hash table?
+A It maps a **key** to an **index**.
+P all: key / keys & index / position / slot / location / address
+E The item is stored at that index.
+X It does not sort the keys.
+T c it maps a key to an index
+T c it turns the key into a position in the array
+T i it sorts the keys
+
+50 c misc
+Q What is the average time for a lookup in a hash table?
+A **Constant time**: O(1).
+P constant / o(1) / same time / doesn't depend / does not depend / regardless of size / instant
+E The worst case is slower, when there are many collisions.
+X O(n) is a linear search.
+T c constant time
+T c O(1)
+T i O(n)
+
+51 c compare need=2
+Q Compare separate chaining with open addressing.
+A **Separate chaining** keeps a **list** at each slot for every item that hashes there; **open addressing** puts a colliding item in the **next free slot**, which causes **clustering**.
+P pair: chaining / separate chaining ~ list / lists / linked list / same slot
+P pair: open addressing / addressing / linear probing / probing ~ next free / next slot / next empty / another slot / free slot / clustering / clusters
+E Chaining degrades gracefully as the table fills.
+X Open addressing needs no extra lists.
+T c separate chaining keeps a list at each slot, while open addressing uses the next free slot
+T p open addressing uses the next free slot
+T i separate chaining uses the next free slot and open addressing keeps a list
+
+52 c misc
+Q What problem does open addressing cause?
+A **Clustering**, which degrades performance.
+P clustering / clusters / cluster / bunching / grouped together / clumping
+E Collisions pile up in runs of filled slots.
+X Deadlock is a database problem.
+T c clustering
+T i deadlock
+
+53 c def
+Q How is a hash table's load factor calculated?
+A The number of **items stored** divided by the number of **slots**.
+P all: items / entries / stored / records / keys & slots / size / capacity / spaces
+E A higher load factor means more collisions.
+X It is not the number of collisions.
+T c items divided by slots
+T c the number of entries over the table size
+T i the number of collisions
+
+54 c misc
+Q What happens when a hash table's load factor passes about 0.7?
+A It is **rehashed** into a **larger** array.
+P rehash / rehashed / rehashing / larger / bigger / resized / resize / expanded / grows / doubled
+E Every item is hashed again into the new array.
+X The table is not deleted.
+T c it is rehashed into a larger array
+T c the table is made bigger
+T i it is deleted
+
+55 c scen
+Q Which data structure suits frequent lookup by key?
+A A **hash table**.
+P hash table / hash / dictionary / hash map / hashmap
+E Lookup takes constant time on average.
+X A linked list must be traversed.
+T c a hash table
+T i a linked list
+
+56 c scen
+Q Which data structure suits ordered data that needs range queries?
+A A **binary search tree**.
+P binary search tree / bst / binary tree / search tree
+E In order traversal returns the values in order.
+X A hash table does not keep order.
+T c a binary search tree
+T i a hash table
+
+57 c scen
+Q Which data structure suits frequent insertion in the middle?
+A A **linked list**.
+P linked list / linked
+E Only two pointers change.
+X An array must shift every later element.
+T c a linked list
+T i an array
+
+58 s exam self exam=4
+Q A playlist app often inserts songs in the middle and always plays them in order. Justify whether an array or a linked list suits it better.
+A A **linked list**: inserting a song only changes **two pointers**, with no shifting. Songs are played **in order**, so traversing from the start costs nothing extra. It also **grows dynamically**, whereas an array has a fixed size and would shift every later song.
+P Chooses a linked list
+P Insertion only changes pointers, with no shifting
+P Songs are played in order, so the lack of direct access does not matter
+P Compares with an array: fixed size and shifting on insertion
+E Link each point to how the playlist is used.
+X Choosing without justifying earns little.
+
+59 s exam self exam=4
+Q Describe how push and pop work on a stack stored in an array with a top pointer.
+A To **push**: check the stack is **not full**, **increment top**, then store the item at `stack[top]`. To **pop**: check the stack is **not empty**, read `stack[top]`, then **decrement top**.
+P Push checks for a full stack, to prevent overflow
+P Push increments top, then stores the item
+P Pop checks for an empty stack, to prevent underflow
+P Pop reads the top item, then decrements top
+E Two checks and two pointer moves.
+X Forgetting the checks risks overflow and underflow.
+
+60 s exam self exam=3
+Q Explain why a hash table slows down as it fills, and what is done about it.
+A As the **load factor** rises, **collisions** become frequent, so lookups must search chains or probe further. When it passes a threshold, about 0.7, the table is **rehashed** into a larger array.
+P The load factor rises, so collisions become frequent
+P Lookups must search chains or probe further, so they slow
+P The table is rehashed into a larger array past a threshold
+E Cause, effect, remedy.
+X Saying it gets full is not enough.
