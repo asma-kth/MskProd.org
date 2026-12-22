@@ -1,0 +1,343 @@
+@ Job roles
+
+1 f def
+Q What does a data analyst do?
+A **Answers business questions** from **existing data**.
+P answers / answer / business questions / existing data / analyses / analyse / analysing / reports / report / reporting / queries / explains what happened
+W builds the pipelines / builds pipelines / trains models
+E They query, analyse, report and visualise.
+X Building the pipelines is the data engineer's job.
+T c answers business questions using data
+T c analyses data and writes reports
+T i builds the pipelines
+
+2 c def
+Q What does a data scientist do that a data analyst usually does not?
+A Builds **models** to **predict** what will happen.
+P model / models / modelling / predict / predicts / predicting / prediction / predictions / machine learning / experiment / experiments
+E The dividing line is whether the answer needs a model.
+X Both of them use SQL.
+T c predict the future using models
+T c machine learning
+T i make charts
+
+3 c scen
+Q Every morning the sales data must arrive clean and on time. Which role makes sure of this?
+A The **data engineer**.
+P data engineer / engineer
+W analyst / scientist / administrator / architect
+E Engineers build and run the pipelines.
+X The analyst uses the data after it arrives.
+T c data engineer
+T i data analyst
+
+4 c misc need=2
+Q Give two things a database administrator is responsible for.
+A **Performance**, **availability**, **backup** and **security** of the database.
+P performance / speed / fast
+P availability / available / uptime / running / online
+P backup / backups / backed up / recovery / restore
+P security / secure / access / permissions
+E They keep the database itself healthy.
+X They do not decide business policy.
+T c backups and security
+T p keeping it secure
+T i designing adverts
+
+5 c misc
+Q Which role writes data policy and looks after the data dictionary?
+A The **data governance** or data protection officer.
+P governance / protection officer / dpo
+W architect / engineer / analyst / scientist
+E This role decides what is allowed.
+X The architect decides how systems fit together.
+T c data governance officer
+T i data engineer
+
+6 c misc
+Q Which role builds the dashboards that a business uses every day?
+A The **business intelligence analyst**.
+P business intelligence / bi analyst
+W engineer / scientist / architect / administrator
+E Their tools are BI platforms, SQL and data models.
+X A data scientist works on prediction.
+T c business intelligence analyst
+T i database administrator
+
+7 c explain
+Q Why do data job titles overlap so much in adverts?
+A In a **small organisation** one person does **several roles**.
+P small / one person / several / more than one / multiple / many roles / different jobs / same person / share
+E Read the duties, not only the title.
+X It is not because the roles are all the same.
+T c one person often does several of the jobs
+T i the titles are chosen at random
+
+@ Technical skills
+
+8 f misc
+Q What is SQL used for in a data role?
+A To **query** and change data in a **relational database**.
+P query / queries / querying / retrieve / search / get data / database / databases / extract / select
+E It is the common language of data.
+X It is not used to design web pages.
+T c to query databases
+T i to design web pages
+
+9 c misc
+Q Which task usually takes up most of a data analyst's time?
+A **Cleaning** and preparing data.
+P clean / cleaning / cleansing / preparing / preparation / wrangling / tidying
+W modelling / charts / meetings
+E Analysis is quick once the data is right.
+X Drawing the final chart is a small part.
+T c cleaning data
+T i drawing charts
+
+10 c misc
+Q Why keep queries and scripts in version control?
+A So changes are **tracked** and can be **reviewed**, repeated or **undone**.
+P track / tracked / tracks / history / review / reviewed / undo / undone / go back / previous version / earlier version / old version / reproduce / reproducible / repeat / who changed
+E An old result can then be produced again.
+X It does not make the queries run faster.
+T c so you can see what changed and go back
+T i so they run faster
+
+11 c explain
+Q Why should an analyst use Python rather than a spreadsheet for a weekly task?
+A It can be **automated**, so it runs the **same way** each time.
+P automate / automated / automation / automatic / automatically / repeat / repeated / repeatable / same way / consistent / saves time / save time / faster / quicker / fewer mistakes / fewer errors / reusable
+E Steps done by hand are easily forgotten or changed.
+X Python is not needed for a quick one off sum.
+T c it can be automated
+T c it saves time and makes fewer mistakes
+T i it looks better
+
+@ Statistics
+
+12 f def
+Q What is the median?
+A The **middle** value when the values are **in order**.
+P middle
+W most common / add
+E Extreme values do not move it.
+X The most common value is the mode.
+T c the middle value
+T i the most common value
+
+13 f calc
+Q What is the median of 3, 9, 4, 100, 5?
+A **5**, the middle of 3, 4, 5, 9, 100.
+P 5
+W 5 or / or 5
+E Put the values in order first.
+X The middle of the list as written is 4.
+T c 5
+T i 4
+
+14 c calc
+Q What is the mean of 2, 4, 6 and 20?
+A **8**: the total is 32, divided by 4.
+P 8
+E The 20 pulls the mean above most of the values.
+X 5 is the median.
+T c 8
+T i 5
+T i 32
+
+15 c explain
+Q Why can the mean mislead when there is one extreme value?
+A The extreme value **pulls** the mean towards it.
+P pulls / pull / pulled / drags / drag / dragged / skews / skew / skewed / distorts / distort / distorted / raises / raise / affects / affected / makes it higher / makes it too high / makes it lower / bigger
+E One very large salary raises the mean but not the median.
+X The mean uses every value, including the extreme one.
+T c it skews the mean
+T c it drags the average up
+T i it is ignored
+
+16 c misc
+Q Which average can be used with nominal data, such as favourite colour?
+A The **mode**.
+P mode / most common / modal
+W mean / median
+E Colours cannot be added up or put in order.
+X A median needs data that can be ordered.
+T c the mode
+T i the mean
+
+17 c scen
+Q A charity quotes the mean income of an area with a few very rich residents. Which average would be fairer?
+A The **median**.
+P median
+W mode / mean
+E The few high incomes do not affect it.
+X The mean is raised by the richest people.
+T c the median
+T i the mean
+
+18 c explain
+Q Two measures rise together. Why does this not prove that one causes the other?
+A **Correlation is not causation**: a **third factor** may cause both.
+P third factor / another factor / other factor / other factors / something else / another reason / another cause / coincidence / chance / correlation / hot weather / different cause
+E Hot weather raises both ice cream sales and swimming.
+X A strong correlation is still not proof.
+T c something else could cause both
+T c it could be a coincidence
+T i they are both numbers
+
+19 s misc
+Q What is the danger of seeing a trend in only a few points?
+A It may be **noise**, not a real pattern.
+P noise / random / chance / coincidence / not a real / not real / not enough data / too little data / too few / unreliable / may not continue / luck
+E More points are needed to be sure.
+X A trend is about direction over time, not about one value.
+T c it could just be random
+T c there is not enough data
+T i it is always correct
+
+@ Attributes
+
+20 c scen
+Q A total is 1% out, and an analyst searches until they find why. Which attribute is this?
+A **Attention to detail**.
+P attention to detail / detail / careful / thorough / accuracy
+W teamwork / commercial awareness
+E Rounding it away could hide a real fault.
+X Curiosity asks why a number moved, not why it does not add up.
+T c attention to detail
+T i teamwork
+
+21 c scen
+Q An analyst says a request is lawful, but that customers would be horrified by it. Which attribute is this?
+A **Ethical judgement**.
+P ethical / ethics / moral / integrity / judgement
+W attention to detail / time management / curiosity
+E Something lawful can still be wrong.
+X Knowing the law alone would not raise this.
+T c ethical judgement
+T i time management
+
+22 c scen
+Q An analyst works only on questions that could save or earn money. Which attribute is this?
+A **Commercial awareness**.
+P commercial / business awareness / business sense
+W ethical / patience / teamwork
+E Some interesting questions are not worth the time.
+X It does not mean being good at selling.
+T c commercial awareness
+T i patience
+
+23 c explain
+Q Why does a data analyst need patience?
+A Most of the work is **cleaning**, and many ideas turn out to be **wrong**.
+P cleaning / clean / wrong / takes a long time / takes time / slow / repetitive / boring / fail / fails / don't work / do not work / try again
+E Few analyses work the first time.
+X It is not because computers are slow.
+T c cleaning data takes a long time
+T c many ideas turn out wrong
+T i because charts are pretty
+
+@ Communicating results
+
+24 c explain
+Q Why should a chart carry only one message?
+A So the reader **understands it quickly**.
+P understand / understands / understood / clear / clearer / clearly / quickly / easy to read / easier to read / not confused / confusing / confuse / simple / at a glance
+E If it needs a paragraph to explain, it is the wrong chart.
+X More detail is not always more helpful.
+T c so it is easy to understand
+T i so it uses less ink
+
+25 c misc
+Q A director does not know statistics. What units should a report to them use?
+A **Theirs**: pounds, customers or days.
+P theirs / their units / their own / pounds / money / customers / days / hours / familiar / they understand / they know / everyday
+W standard deviations / p values
+E "£18,000 a month" means more than a standard deviation.
+X Technical terms belong in an appendix.
+T c pounds or customers
+T c ones they understand
+T i standard deviations
+
+26 c misc
+Q Where should the method go in a report for managers?
+A At the **end** or in an **appendix**, after the conclusion.
+P appendix / end / after the conclusion / after / last / separate / back
+W at the start / first / before the conclusion
+E It should be available, but not in the way.
+X Leading with the method loses the reader.
+T c in an appendix
+T i at the start
+
+27 c scen
+Q "Between about 4% and 7%" is a more honest figure than "5.27%". Why?
+A It shows the **uncertainty**.
+P uncertainty / uncertain / not certain / not exact / range / estimate / not sure / not that precise / false precision / precision / too precise / too exact
+E Extra decimal places suggest precision that is not there.
+X It is not because whole numbers are easier to print.
+T c it shows it is not exact
+T c 5.27% is too precise
+T i it is easier to print
+
+28 c misc
+Q What should every analysis recommend?
+A An **action**: what should **change**.
+P action / actions / change / what to do / do next / next step / next steps / decision / recommendation
+E With no recommendation it is only a report.
+X A longer method section is not a recommendation.
+T c what should change
+T c the next steps
+T i a new font
+
+@ Choosing a chart
+
+29 f misc
+Q Which chart best compares sales in six shops?
+A A **bar chart**.
+P bar / column chart
+W pie / line / scatter / histogram
+E Lengths are easy to compare.
+X A pie chart with six slices is hard to compare.
+T c a bar chart
+T i a pie chart
+
+30 f misc
+Q Which chart best shows how website visits changed over a year?
+A A **line graph**.
+P line
+W pie / scatter / histogram / box plot
+E It shows change over time.
+X A bar chart suits separate categories.
+T c a line graph
+T i a pie chart
+
+31 c compare need=2
+Q What is the difference between a bar chart and a histogram?
+A A **bar chart** compares **categories**; a **histogram** shows the **distribution** of one **numeric** variable.
+P pair: bar ~ categories / category / categorical / separate groups / compares / compare / gaps
+P pair: histogram ~ distribution / numeric / numerical / continuous / range / ranges / spread / frequency / no gaps / intervals
+E A histogram's bars touch, because the scale is continuous.
+X They look alike but answer different questions.
+T c a bar chart compares categories, a histogram shows the distribution of numbers
+T i a histogram compares categories and a bar chart shows a distribution
+
+32 c misc
+Q When is a pie chart acceptable?
+A To show **one part of a whole**, with **very few slices**.
+P few / part of a whole / parts of a whole / proportion / proportions / share / two or three / less than four / less than five / under five / percentage
+W many slices / lots of slices / over time
+E More than about four slices are hard to compare.
+X It should not be used to show change over time.
+T c with only a few slices
+T c to show a proportion of the whole
+T i with lots of slices
+
+33 s exam self exam=4
+Q A supermarket finds that shoppers who buy baby food also buy more coffee. Write a short message to the manager about it.
+A Shoppers who buy baby food spend **about 20% more on coffee**, around **£3,000 a month** across the store. This shows a **link, not a cause**: tired parents may simply drink more coffee. I suggest **placing coffee near baby food in two stores for a month** and comparing sales.
+P Leads with the finding in plain words
+P Gives a figure in units the manager knows
+P Says that it is a link and not proof of a cause
+P Recommends an action or a test
+E Finding, figure, cause and action.
+X Starting with how the data was cleaned would lose the manager.

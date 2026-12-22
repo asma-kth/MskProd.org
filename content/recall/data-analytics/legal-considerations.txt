@@ -1,0 +1,374 @@
+@ Personal data
+
+1 f def
+Q What is personal data?
+A Any information about an **identifiable, living person**.
+P identifiable / identified / identify / identifies / living person / about a person / relating to a person / about someone / about a living
+E A name, an address and an ID number all count.
+X It does not have to be secret or sensitive.
+T c information that can identify a living person
+T i any data on a computer
+
+2 c misc need=2
+Q Give two examples of special category data.
+A **Health**, **religion**, **ethnic origin**, **biometric** data, **political opinions**, **trade union membership** or **sexual orientation**.
+P health / medical / disability / illness
+P religion / religious / beliefs / faith
+P ethnic / ethnicity / race / racial
+P biometric / biometrics / fingerprint / fingerprints / genetic / dna / face scan
+P political / politics
+P trade union / union
+P sexual / sexuality / sex life
+E It needs a further condition as well as a lawful basis.
+X An email address is personal, but not special category.
+T c health records and religion
+T p ethnicity
+T i email address and phone number
+
+3 c scen
+Q Which kind of personal data is a customer's fingerprint?
+A **Special category**: it is **biometric**.
+P special category / special / biometric
+W ordinary / normal
+E It needs extra protection because it cannot be changed.
+X Being used for a login does not make it ordinary.
+T c special category
+T i ordinary personal data
+
+@ Principles
+
+4 c scen
+Q A quiz app asks for users' home addresses but never uses them. Which data protection principle does it break?
+A **Data minimisation**.
+P minimisation / minimise / minimal / minimum / only what is needed / only what you need / only collect what / what is needed / not necessary / more than needed / more than necessary / unnecessary
+W storage limitation / accuracy
+E Only data that is needed may be collected.
+X Accuracy is about whether the data is right.
+T c data minimisation
+T i accuracy
+
+5 c scen
+Q A gym keeps an ex member's bank details for ten years. Which data protection principle does it break?
+A **Storage limitation**.
+P storage limitation / kept too long / longer than necessary / longer than needed / retention
+W minimisation / accuracy / purpose
+E Data must be kept no longer than necessary.
+X It was needed once, but it no longer is.
+T c storage limitation
+T i accuracy
+
+6 c scen
+Q Customer records are left on an unlocked laptop on a train. Which data protection principle does this break?
+A **Integrity and confidentiality**: data must be kept secure.
+P integrity / confidentiality / security / secure / kept safe
+W accuracy / storage limitation / minimisation
+E Loss counts as a breach, not only hacking.
+X The data was not wrong, so it is not accuracy.
+T c integrity and confidentiality
+T c it must be kept secure
+T i accuracy
+
+7 c def
+Q What does the accountability principle require?
+A Being able to **show** that you comply.
+P show / prove / demonstrate / evidence / records / proof / document / documented
+E Keep records, notices and assessments.
+X Claiming to follow the rules is not enough.
+T c you must be able to prove you follow the rules
+T i deleting data quickly
+
+8 c misc
+Q What does the transparency principle mean for the people whose data is held?
+A They must be **told** what is done with it.
+P told / tell / informed / inform / know / aware / explained / explain / privacy notice / clear about
+E A privacy notice in plain English does this.
+X It does not mean publishing their data.
+T c people are told how their data is used
+T i their data is made public
+
+@ Lawful bases
+
+9 c misc need=2
+Q Give two lawful bases for processing personal data, other than consent.
+A **Contract**, **legal obligation**, **vital interests**, **public task** and **legitimate interests**.
+P contract
+P legal obligation / legal duty / required by law / legal requirement
+P vital interests / vital interest / save a life / life or death
+P public task / public interest
+P legitimate interest / legitimate interests
+E Consent is only one of them.
+X Wanting to make money is not a lawful basis by itself.
+T c contract and legal obligation
+T p legitimate interests
+T i curiosity and profit
+
+10 c misc need=2
+Q Give two things that make consent valid.
+A It is **freely given**, **specific**, **informed** and **easy to withdraw**.
+P freely given / free choice / not forced / choice / freely
+P specific
+P informed / understand / know what / told what / clear
+P withdraw / withdrawn / change their mind / opt out / take it back
+P active / opt in / ticked by / unambiguous
+E Withdrawing it must be as easy as giving it.
+X Silence is not consent.
+T c freely given and informed
+T p it can be withdrawn
+T i a box that is already ticked
+
+11 c explain
+Q Why is a box that is already ticked not valid consent?
+A The person did **not actively choose** to agree.
+P not choose / didn't choose / did not choose / not actively / no choice / choice / not agree / didn't agree / did not agree / not freely / opt in / might not notice / not notice / didn't tick / did not tick / active
+E Consent needs a clear action.
+X The colour of the box does not matter.
+T c the user did not actively agree
+T c they did not choose it
+T i the box is too small
+
+12 s misc
+Q What must be documented when relying on legitimate interests?
+A A **balancing test**: the organisation's interest against the person's **rights**.
+P balancing / balance / balanced / weigh / weighing / weighed / against the rights / rights of the individual / legitimate interests assessment
+E If the person's rights outweigh it, the basis fails.
+X Signed consent is a different basis.
+T c a balancing test
+T c the interest weighed against people's rights
+T i a signed consent form
+
+@ Rights
+
+13 c misc
+Q Within how long must an organisation answer a subject access request?
+A **One month**.
+P one month / a month / 1 month / 30 days
+W 72 hours / one year
+E 72 hours is the limit for reporting a breach.
+X There is normally no fee.
+T c one month
+T i 72 hours
+
+14 c scen
+Q A customer's address is wrong and they ask for it to be put right. Which right are they using?
+A The right to **rectification**.
+P rectification / rectify / rectified
+W erasure / portability / restriction / object
+E Inaccurate data must be corrected.
+X Erasure would delete it.
+T c rectification
+T i erasure
+
+15 c scen
+Q A former user asks an app to delete their account data. Which right are they using?
+A The right to **erasure**.
+P erasure / erase / forgotten
+W rectification / portability / restriction
+E The data may be kept if there is an overriding reason.
+X The right is not absolute.
+T c the right to erasure
+T c the right to be forgotten
+T i the right to portability
+
+16 c misc
+Q Which kind of processing does a person have an absolute right to stop?
+A **Direct marketing**.
+P marketing / advertising / adverts
+E The organisation cannot refuse this one.
+X A tax record cannot simply be objected to.
+T c direct marketing
+T i tax records
+
+17 c scen need=2
+Q A loan is refused by a computer with no human involved. What two things can the applicant ask for?
+A To be **told about** the decision, to have a **human** involved, to **give their views** and to **challenge** it.
+P human / person / someone / manager / staff
+P explanation / explain / explained / reasons / reason / information / told / why it was / ask why / why they / why the
+P challenge / appeal / contest / dispute / reconsider / review
+P views / their side / representations / have their say
+E These safeguards apply when the effect is legal or similarly significant.
+X They cannot insist that the loan is given.
+T c a human to look at it and an explanation
+T p to challenge it
+T i to be given the loan
+
+@ Controllers, processors and breaches
+
+18 c compare need=2
+Q What is the difference between a data controller and a data processor?
+A The **controller** **decides** why and how data is used; the **processor** acts **on its behalf**.
+P pair: controller ~ decides / decide / why / how / in charge / purpose / accountable / responsible
+P pair: processor ~ behalf / instructions / for them / for the controller / told / carries out / processes it for / follows
+E A school is a controller; its cloud provider is a processor.
+X The processor is not free to use the data as it likes.
+T c the controller decides why data is used and the processor handles it on their behalf
+T i the processor decides why data is used and the controller acts on its behalf
+
+19 c misc need=2
+Q Give two things a contract with a data processor should cover.
+A The **purpose**, the **security** measures, use of **sub processors**, **breach** notification, and what happens to the data **at the end**.
+P purpose / what it is used for / what they can do / use of the data
+P security / secure / protected / encryption
+P sub processors / subcontractors / other companies / third parties
+P breach / breaches
+P at the end / returned / deleted / destroyed / end of the contract / how long
+P rights / requests
+E The controller stays accountable throughout.
+X The colour of the website is not relevant.
+T c security and what happens to the data at the end
+T p what to do if there is a breach
+T i the company logo
+
+20 c misc
+Q When must the people affected by a data breach be told about it?
+A When the risk to them is **high**.
+P high / serious / significant / severe / likely to harm / at risk
+W always / every time
+E The ICO must be told within 72 hours if there is any likely risk.
+X Not every breach has to be announced to everyone.
+T c when there is a high risk to them
+T i never
+
+21 c def
+Q What is a Data Protection Impact Assessment?
+A A check of the **risks to people**, made **before** high risk processing begins.
+P risk / risks / before processing / before the project / before it starts / harm / privacy
+E It gives time to change the design.
+X It is not a report written after a breach.
+T c an assessment of the risks before processing starts
+T i a report after a breach
+
+@ Other laws
+
+22 c scen
+Q A police analyst looks up a relative on a police database out of curiosity. They used their own login. Why is this still an offence?
+A They were **not authorised** to use it for that: **having a login is not permission**.
+P not authorised / unauthorised / not permission / no permission / without permission / not allowed / didn't have permission / no authority / not part of / no work reason / not for work / no reason
+E The Computer Misuse Act applies to employees too.
+X Owning a password is not the same as being authorised.
+T c the access was unauthorised
+T c they had no permission to look for that reason
+T i because they used a weak password
+
+23 c misc
+Q Which law gives people the right to ask a council for information it holds?
+A The **Freedom of Information Act 2000**.
+P freedom of information / foi / foia
+W data protection / computer misuse / equality
+E It applies to public authorities, not to private companies.
+X Asking for your own data is a subject access request.
+T c the Freedom of Information Act
+T i the Data Protection Act
+
+24 s misc
+Q Facts have no copyright. Which right may still protect a database of facts?
+A The **database right**, if it took **substantial investment** to build.
+P database right / database rights / rights in databases / databases regulations
+W trademark / patent
+E Copying a large part without permission can infringe it.
+X A list of facts anyone could type quickly may not qualify.
+T c the database right
+T i a patent
+
+25 c misc
+Q What should be checked before scraping data from someone else's website?
+A Its **licence** and **terms of use**.
+P licence / license / terms / terms of use / terms and conditions / permission / allowed / copyright / database right
+E Being visible does not make it free to reuse.
+X The speed of the site is not a legal question.
+T c the terms and conditions
+T c whether you have permission
+T i how fast the site is
+
+26 c scen
+Q A recruitment model rejects older applicants far more often. Which act might this breach?
+A The **Equality Act 2010**.
+P equality act / equality
+W computer misuse / freedom of information / copyright / consumer rights
+E Age is a protected characteristic, however the model was trained.
+X Not intending to discriminate is no defence by itself.
+T c the Equality Act 2010
+T i the Computer Misuse Act
+
+27 c misc
+Q Which rules say that most cookies which are not essential need consent?
+A The **Privacy and Electronic Communications Regulations**.
+P privacy and electronic communications / electronic communications / pecr
+W freedom of information / computer misuse / equality
+E They cover marketing emails and texts as well.
+X A shopping basket cookie is essential, so it needs none.
+T c PECR
+T i the Equality Act
+
+@ Ethics, retention and destruction
+
+28 c explain
+Q Something is legal. Why might an analyst still decide not to do it?
+A It may be **unethical**: it could **harm or surprise** the people in the data.
+P unethical / not ethical / ethical / ethics / harm / harmful / surprise / surprised / wrong / unfair / trust / reputation / morally / moral
+E Ask whether people would be shocked to learn of it.
+X Lawful and right are different questions.
+T c it might be unethical
+T c it could harm someone
+T i it is always illegal
+
+29 c explain
+Q How does keeping data too long make a breach worse?
+A A breach exposes **everything still held**, so **more people** are affected.
+P more data / more people / everything / still held / more to lose / more to steal / exposes more / more is exposed / more records / old data
+E Data already destroyed cannot leak.
+X It does not make the breach easier to report.
+T c more data can be stolen
+T c it exposes more people
+T i it makes the computer slower
+
+30 c explain
+Q Why does deleting a file not securely destroy the data?
+A The data **stays on the disk** until it is **overwritten**.
+P stays / still there / still on / remains / overwritten / overwrite / recovered / recover / recoverable / retrieved / restore / restored / backup / backups
+E Deleting only removes the link to it.
+X Emptying the recycle bin does not erase the blocks.
+T c it can still be recovered
+T c it stays there until it is overwritten
+T i it is gone for ever
+
+31 c misc
+Q Give one method of secure destruction.
+A **Secure erase**, **destroying the encryption key**, or **physically destroying** the drive.
+P secure erase / overwrite / overwriting / overwritten / wipe / wiping / destroy the key / destroying the key / destroying the encryption / cryptographic / physical / physically / shred / shredding / shredded / crush / crushing / drill / degauss / smash
+W recycle bin / delete the file
+E Remember the backups as well.
+X Moving a file to the recycle bin changes nothing.
+T c shredding the hard drive
+T c overwriting it
+T i moving it to the recycle bin
+
+32 c scen
+Q A report shows age bands instead of dates of birth. Which technique is this?
+A **Generalisation**.
+P generalisation / generalise / generalised / generalising
+W pseudonymisation / suppression / aggregation / noise
+E It protects people but makes the analysis less precise.
+X Replacing names with codes is pseudonymisation.
+T c generalisation
+T i pseudonymisation
+
+33 c scen
+Q A table hides any group with fewer than five people. Which technique is this?
+A **Suppression**.
+P suppression / suppress / suppressed / suppressing
+W generalisation / pseudonymisation / noise
+E Tiny groups can reveal who someone is.
+X It can still be defeated by comparing two reports.
+T c suppression
+T i generalisation
+
+34 s exam self exam=5
+Q A supermarket wants to use loyalty card data to predict which customers are pregnant and send them offers. Discuss the legal and ethical issues.
+A Pregnancy is **health data**, so it is **special category** and needs an extra condition such as **explicit consent**. The data was given for points, so this may break **purpose limitation**, and customers must be **told**. It could **harm** someone whose family sees the offers. The company should ask for consent, run an **impact assessment** and let people opt out, or decide not to do it.
+P Identifies health as special category data needing an extra condition
+P Applies purpose limitation or transparency to the scenario
+P Explains a harm to real people, beyond the law
+P Suggests a safeguard, such as consent, an impact assessment or opting out
+P Reaches a judgement with a reason
+E Name the principle and then apply it to this data.
+X "It breaks GDPR" with no principle named earns little.

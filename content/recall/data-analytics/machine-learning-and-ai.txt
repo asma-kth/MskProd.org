@@ -1,0 +1,333 @@
+@ AI, machine learning and deep learning
+
+1 f misc
+Q Machine learning is part of which wider field?
+A **Artificial intelligence**.
+P artificial intelligence / ai
+W deep learning / data entry
+E Deep learning is part of machine learning, which is part of AI.
+X AI also includes rule based systems that never learn.
+T c AI
+T c artificial intelligence
+T i deep learning
+
+2 f def
+Q How does machine learning differ from ordinary programming?
+A It **learns patterns from data** instead of following **rules written by a person**.
+P learns / learn / learned / learning from / patterns / from data / from examples / not written / trained / training
+E Nobody writes the rules: they are found in the examples.
+X It does not mean a machine that teaches people.
+T c it learns from data instead of being given rules
+T i it is written in a faster language
+
+3 c def
+Q What makes a neural network "deep"?
+A It has **many layers**.
+P layers / layer
+W a lot of data / complicated questions
+E Deep learning made image and speech recognition work well.
+X It does not mean that it thinks deeply.
+T c it has lots of layers
+T i it thinks about deep ideas
+
+4 c misc need=2
+Q What two things became available that made modern machine learning practical?
+A Enough **data** and enough **computing power**.
+P data / examples
+P computing power / compute / power / processing / processors / gpu / gpus / hardware / faster computers
+E Many of the methods had been invented decades before.
+X The idea itself was not new.
+T c lots of data and powerful GPUs
+T p big data
+T i new programming languages
+
+5 c explain
+Q Why do hand written rules struggle to catch spam?
+A Spammers **change their tricks**, so **new rules** are needed for ever.
+P change / changes / changing / new tricks / new rules / keep up / adapt / different words / always updating / updated / new spam / constantly
+E A model can be retrained on new examples.
+X The rules are not too slow to run.
+T c spammers keep changing what they write
+T c you would always need new rules
+T i the rules run too slowly
+
+@ Kinds of learning
+
+6 f def
+Q What must training data include for supervised learning?
+A **Labels**: the **right answer** for each example.
+P label / labels / labelled / right answer / right answers / correct answer / correct answers / known answer / known answers
+W no labels / unlabelled
+E The model learns to predict the label.
+X Data without labels suits unsupervised learning.
+T c labels
+T c the correct answers
+T i no labels
+
+7 c def
+Q What does unsupervised learning look for?
+A **Structure** in unlabelled data, such as **groups** or **oddities**.
+P structure / groups / group / clusters / cluster / clustering / patterns / anomalies / anomaly / oddities / unusual / similar
+W the right answer / labels
+E Nobody tells it what the groups are.
+X It is not learning without a computer.
+T c groups in the data
+T i the correct labels
+
+8 c def
+Q What guides a reinforcement learning system?
+A **Rewards** and penalties for its **actions**.
+P reward / rewards / rewarded / penalty / penalties / punished / trial and error / feedback / points
+W labels / labelled
+E It learns which actions pay off in the long run.
+X It is not given labelled examples.
+T c rewards for good actions
+T i labelled examples
+
+9 c compare need=2
+Q What does classification predict, and what does regression predict?
+A **Classification** predicts a **category**; **regression** predicts a **number**.
+P pair: classification ~ category / categories / class / classes / group / type / label / yes or no
+P pair: regression ~ number / numbers / numerical / numeric / value / amount / quantity / price
+E Spam or not is classification; tomorrow's sales is regression.
+X Regression does not mean getting worse.
+T c classification predicts a category and regression predicts a number
+T i classification predicts a number and regression predicts a category
+
+10 c scen
+Q A model decides whether a photo shows a cat or a dog. Is this classification or regression?
+A **Classification**.
+P classification / classify / classifying
+W is regression / or regression
+E The answer is one of a set of categories.
+X Regression would give a number.
+T c classification
+T i regression
+
+11 c scen
+Q A bank wants to spot payments unlike a customer's usual ones. Which unsupervised task is this?
+A **Anomaly detection**.
+P anomaly / anomalies / outlier / outliers
+W clustering / regression / classification
+E Fraud and faults show up this way.
+X Clustering finds groups, not single oddities.
+T c anomaly detection
+T i clustering
+
+@ The vocabulary of a model
+
+12 c def
+Q In a model, what is a feature?
+A An **input** variable that the model uses.
+P input / inputs / variable / variables / column / attribute / characteristic
+W output / answer / label
+E Age and income could be features of a loan model.
+X The answer to be predicted is the label.
+T c an input the model uses
+T i the answer
+
+13 c scen
+Q A model predicts house prices from size, age and postcode. What is the label?
+A The **price**.
+P price / prices / house price
+W size / age / postcode
+E The label is what the model learns to predict.
+X Size, age and postcode are features.
+T c the price
+T i the postcode
+
+14 s misc
+Q What is feature engineering?
+A **Creating useful inputs** from raw data.
+P create / creating / making / make / useful inputs / useful features / new features / new inputs / from raw data / transform / transforming / turning
+W choosing the algorithm
+E It often matters more than the choice of algorithm.
+X It is not building computer hardware.
+T c making useful inputs from the raw data
+T i building the computer
+
+15 c compare need=2
+Q What are the validation set and the test set each used for?
+A The **validation** set is used to **tune** the model; the **test** set measures its **final performance**.
+P pair: validation ~ tune / tuning / tuned / compare / adjust / adjusting / choose / choosing / settings / improve
+P pair: test ~ final / performance / end / once / unseen / evaluate / how well / real / measure / measures
+E The test set is used once, at the end.
+X Neither of them is used to train the model.
+T c validation is for tuning and the test set checks the final performance
+T i the test set is for tuning and validation is for the final performance
+
+16 s explain
+Q What goes wrong if the test set is used again and again while improving a model?
+A The model becomes **fitted to the test set**, so the score is **too good**.
+P fitted to / fit to / tuned to / training on the test / training on it / another training set / part of training / part of the training / learns the test / overfit / overfits / overfitting / too good / too high / misleading / not reliable / unreliable / no longer unseen / not a fair / not fair / biased
+E Keep it sealed until the end.
+X Testing more often does not make the result truer.
+T c it starts to overfit the test set
+T c the score will be too high
+T i the test set wears out
+
+17 c compare need=2
+Q How do overfitting and underfitting differ?
+A **Overfitting** learns the **noise** in the training data; **underfitting** is **too simple** to learn the real pattern.
+P pair: overfitting / overfits / overfit ~ noise / too closely / too well / memorises / memorise / memorising / training data / too complex / new data
+P pair: underfitting / underfits / underfit ~ simple / simplistic / misses / not learned / hasn't learned / poor on everything / doesn't learn / not enough
+E One does well only on old data; the other does badly on both.
+X Overfitting does not mean using too much data.
+T c overfitting learns the noise and underfitting is too simple
+T i underfitting learns the noise and overfitting is too simple
+
+18 c scen
+Q A model scores 99% on its training data but 62% on new data. What is wrong with it?
+A It is **overfitted**.
+P overfitted / overfitting / overfit / overfits / memorised / memorise / learned the noise
+W underfitting / underfitted / underfit
+E It has learned the examples and not the pattern.
+X An underfitted model would do badly on both.
+T c it is overfitting
+T i it is underfitting
+
+@ Measuring a classifier
+
+19 c scen
+Q A scan says a patient is healthy, but they really have a tumour. In a confusion matrix, what is this called?
+A A **false negative**: a real case that was **missed**.
+P false negative / fn / a miss
+W false positive / true negative / true positive
+E The model said no, and it was wrong.
+X A false alarm is a false positive.
+T c false negative
+T i a false positive
+T i true negative
+
+20 c scen
+Q A smoke alarm sounds when someone makes toast. Is this a false positive or a false negative?
+A A **false positive**: a false alarm.
+P false positive / false alarm
+W is a false negative / or a false negative / true positive
+E It reported a fire that was not there.
+X Staying silent in a real fire would be a false negative.
+T c false positive
+T i a false negative
+
+21 c calc
+Q A model flags 50 emails as spam and 40 of them really are spam. What is its precision, as a percentage?
+A **80%**: 40 ÷ 50.
+P 80
+E Precision looks only at what was flagged.
+X Spam that was missed affects recall, not precision.
+T c 80%
+T c 40 / 50 = 80%
+T i 40%
+
+22 c calc
+Q There are 60 spam emails and a model finds 45 of them. What is its recall, as a percentage?
+A **75%**: 45 ÷ 60.
+P 75
+E Recall looks at all the real spam.
+X Wrongly flagged emails affect precision, not recall.
+T c 75%
+T i 45%
+
+23 c calc
+Q A model makes 200 predictions and 170 are correct. What is its accuracy, as a percentage?
+A **85%**: 170 ÷ 200.
+P 85
+E Accuracy counts every correct prediction, positive or negative.
+X It does not say which kind of mistake was made.
+T c 85%
+T i 170%
+
+24 c compare need=2
+Q Which question does precision answer, and which does recall answer?
+A **Precision**: when it **says positive**, how often is it right? **Recall**: how many of the **real positives** did it find?
+P pair: precision ~ says positive / predicted positive / flagged / when it says / how often is it right / how often it is right / predictions
+P pair: recall ~ real positives / actual positives / all the positives / find / found / finds / missed / caught / catches
+E Raising one usually lowers the other.
+X Neither is the same as accuracy.
+T c precision is how often it is right when it says positive, recall is how many of the real positives it found
+T i recall is how often it is right when it says positive, precision is how many real positives it found
+
+25 c explain
+Q Only 1 in 1,000 parts is faulty. Why is 99.9% accuracy not impressive?
+A A model that **always says "not faulty"** would score the same and **find none**.
+P always says / always predict / always predicts / says none / never find / never finds / find none / finds none / finds no / predict not / every time / every part is / missed / misses / miss / none of the faulty / not find any / wouldn't find
+E Report recall for the rare class as well.
+X The figure is correct, but it hides the failure.
+T c it could just say every part is fine and find no faults
+T i because 99.9 is a low number
+
+26 c scen
+Q A filter may block an important job offer. Should a spam filter favour precision or recall?
+A **Precision**.
+P precision
+W is recall / favour recall / or recall
+E A blocked job offer costs more than one missed spam.
+X Recall would catch more spam, but block more real email.
+T c precision
+T i recall
+
+27 s explain
+Q Why does lowering a fraud model's threshold raise recall but lower precision?
+A It flags **more cases**, so it catches more fraud but also gives **more false alarms**.
+P more cases / flags more / more are flagged / more flagged / more false alarms / more false positives / false alarms / false positives / more genuine / more innocent
+E The best balance depends on what each error costs.
+X No threshold gets rid of both kinds of error.
+T c it flags more so there are more false positives
+T i it finds fewer cases
+
+28 s misc
+Q Which measure suits a model that predicts prices: recall, or mean absolute error?
+A **Mean absolute error**.
+P mean absolute error / absolute error / mae / error
+W is recall / recall because / or recall
+E It is in pounds, so "£38 out per order" is easy to understand.
+X Recall needs categories, not numbers.
+T c mean absolute error
+T i recall
+
+@ Uses
+
+29 c misc need=2
+Q Give two uses of machine learning in retail.
+A **Recommendations**, **demand forecasting**, **dynamic pricing** and predicting which customers will **leave**.
+P recommendation / recommendations / recommend / suggest / suggestions
+P demand / forecast / forecasting / stock / how much to order
+P pricing / prices / price
+P leave / churn / stop shopping / customers lost
+P fraud / theft
+P offers / adverts / advertising / targeted / personalised / segments
+E Each uses past purchases as training data.
+X Scanning a barcode needs no learning.
+T c recommending products and forecasting demand
+T p setting prices
+T i scanning barcodes
+
+30 c explain
+Q Why should a model's output be treated as a prediction, not a fact?
+A Every model has an **error rate**, so it can be **wrong**.
+P error / errors / wrong / mistake / mistakes / not always right / not always correct / not certain / incorrect / uncertain / probability / likely
+E Important decisions need a person to check.
+X High accuracy does not make each answer true.
+T c it can be wrong
+T i because it is written by a computer
+
+31 s exam self exam=5
+Q A test of 500 scans has 50 with a tumour. A model finds 45 of them and also flags 30 healthy scans. Calculate its precision and recall, and say which matters more here.
+A **Precision** is 45 ÷ (45 + 30) = 45 ÷ 75 = **60%**. **Recall** is 45 ÷ 50 = **90%**. **Recall** matters more: a missed tumour could cost a life, while a false alarm means one more test.
+P Precision worked out as 45 ÷ 75
+P Precision is 60%
+P Recall worked out as 45 ÷ 50, which is 90%
+P Recall matters more
+P The reason compares the cost of a miss with the cost of a false alarm
+E Always show the division.
+X Accuracy, 465 ÷ 500, is 93% and hides the five missed tumours.
+
+32 s exam self exam=4
+Q Explain how a model to predict which students may miss a deadline should be trained and tested.
+A Collect **past records with labels** saying who missed deadlines. **Clean** them and choose **features** such as attendance. **Split** the data into training, validation and test sets. **Train** on the first, **tune** on the second, and measure **recall and precision** once on the third, for each group of students.
+P Labelled past data, cleaned
+P Suitable features chosen
+P Data split, with the test set kept unseen
+P Evaluated with precision and recall, not accuracy alone
+E A fair check looks at each group separately.
+X Testing on the training data would make the model look far too good.

@@ -1,0 +1,326 @@
+@ Scaling
+
+1 f compare need=2
+Q What is the difference between scaling up and scaling out?
+A Scaling **up** means a **bigger machine**; scaling **out** means **more machines**.
+P pair: scaling up / scale up / up ~ bigger machine / bigger / one machine / single machine / more powerful / larger machine / upgrade / faster machine / better machine
+P pair: scaling out / scale out / out ~ more machines / more computers / many machines / several machines / more servers / extra machines / cluster / add machines / adding machines
+E Up is vertical and out is horizontal.
+X Out does not mean moving data outside the company.
+T c scaling up is a bigger machine, scaling out is more machines
+T i scaling up is more machines and scaling out is a bigger machine
+
+2 c misc
+Q What limits scaling up?
+A One machine can only be made **so big**: there is a **ceiling**.
+P ceiling / limit / limits / limited / maximum / so big / only so / biggest / can't get bigger / cannot get bigger / no bigger / expensive / cost
+E No budget can buy a machine without limits.
+X Scaling out has no such ceiling.
+T c there is a limit to how powerful one machine can be
+T i it needs more machines
+
+3 c misc
+Q What new problem does scaling out bring?
+A The work must be **coordinated** across machines, and copies may **disagree**.
+P coordinate / coordinated / coordination / distributed / disagree / consistency / inconsistent / complex / complexity / complicated / network / harder to manage / failure / failures / fail
+E It becomes a distributed systems problem.
+X It does not run out of room.
+T c the machines have to be coordinated
+T c it is more complex
+T i there is no more space
+
+@ Storage
+
+4 c def
+Q How does a distributed file system store a huge file?
+A It **splits** it into **blocks**, **copied** across many machines.
+P split / splits / blocks / block / chunks / parts / pieces / many machines / several machines / copies / replicated
+E The blocks can then be processed in parallel.
+X It does not need one enormous disk.
+T c it splits the file into blocks on different machines
+T i on one large disk
+
+5 c misc
+Q Which kind of storage is the usual basis of a data lake?
+A **Object storage**.
+P object storage / object store / object
+W relational / graph / key value / time series
+E It is cheap, durable and almost unlimited.
+X A graph database stores relationships.
+T c object storage
+T i a relational database
+
+6 c scen
+Q A bank wants to find rings of linked accounts used for fraud. Which kind of database suits this?
+A A **graph database**.
+P graph
+W key value / time series / document / relational
+E It stores the relationships between things.
+X A key value store cannot follow links.
+T c a graph database
+T i a key value store
+
+7 c scen
+Q A website must fetch a user's session in an instant, using only its ID. Which kind of store suits this?
+A A **key value store**.
+P key value / key and value
+W graph / time series / warehouse / relational
+E One key gives one value, very quickly.
+X It cannot search inside the values.
+T c a key value store
+T i a graph database
+
+8 c scen
+Q A wind farm records turbine speed every second. Which kind of database suits this?
+A A **time series database**.
+P time series / column family
+W graph / document
+E It is built for measurements with a time attached.
+X A document store suits records of different shapes.
+T c a time series database
+T i a graph database
+
+9 c scen
+Q Product records all have different fields, and these change often. Which kind of store suits this?
+A A **document store**.
+P document / nosql / no sql
+W graph / time series / relational
+E Its records are like JSON, with no fixed schema.
+X A relational table needs the same columns for each row.
+T c a document store
+T i a relational database
+
+10 c def
+Q What does a lakehouse combine?
+A The **querying of a warehouse** with the **storage of a lake**.
+P all: warehouse & lake
+E It is now a common design.
+X It is not two separate systems side by side.
+T c a data warehouse and a data lake
+T i two databases
+
+11 c def
+Q What is a data swamp?
+A A data lake that is **undocumented**, expensive and **not used**.
+P undocumented / not documented / no documentation / unused / not used / nobody uses / messy / disorganised / unorganised / no policy / can't find / cannot find / neglected / badly managed / not managed / poorly managed
+E It happens when everything is stored with no plan.
+X It is not a normal, healthy lake.
+T c a messy data lake that nobody uses
+T i a very fast database
+
+@ Partitioning and replication
+
+12 c compare need=2
+Q What are partitioning and replication each for?
+A **Partitioning** splits data so work runs **in parallel**; **replication** copies it so a **failure loses nothing**.
+P pair: partitioning / partition / sharding ~ parallel / split / splits / divides / divided / spread / faster / speed / share
+P pair: replication / replicating / replicate ~ copy / copies / failure / fails / lost / loses / backup / safe / resilience
+E One gives speed, the other gives safety.
+X Partitioning alone does not protect against failure.
+T c partitioning splits data so it can be processed in parallel, replication keeps copies in case one fails
+T i partitioning keeps copies and replication splits the data
+
+13 c def
+Q What does eventual consistency mean?
+A Copies **may differ for a moment**, but will **agree in time**.
+P in time / eventually / later / in the end / after a while / briefly / temporarily / for a moment / for a while / short time / soon
+E It is the price of spreading data across machines.
+X It does not mean the copies never agree.
+T c the copies will agree after a while
+T i the copies never match
+
+14 c scen
+Q Is eventual consistency acceptable for a bank balance? Explain why.
+A **No**: a balance that is briefly wrong could let someone **spend money they do not have**.
+P spend / overspend / overdrawn / twice / wrong balance / wrong amount / incorrect / money / must be exact / has to be exact / exactly right / must be correct / has to be correct / has to be right / must be accurate / has to be accurate / must be right / always correct / always right
+W is acceptable / it is fine / yes
+E Two cash machines could both see the old balance.
+X For a view count, a brief difference would not matter.
+T c no, it must always be correct
+T c no because someone could spend the money twice
+T i yes, it is fine
+
+15 c scen
+Q Why is eventual consistency fine for a video's view count?
+A A count that is **briefly wrong harms nobody**.
+P harm / harms / doesn't matter / does not matter / not important / isn't important / not critical / unimportant / no one notices / nobody notices / small difference / not serious / few views / slightly
+E Speed matters more here than exactness.
+X A bank balance could not take the same risk.
+T c it doesn't matter if it is slightly wrong
+T i because views are money
+
+@ Moving data
+
+16 c compare need=2
+Q What is the difference between bandwidth and latency?
+A **Bandwidth** is **how much** data can move each second; **latency** is the **delay** before a response.
+P pair: bandwidth ~ how much / amount / per second / volume / capacity / quantity
+P pair: latency ~ delay / wait / waiting / lag / how long / time
+E A wide road can still have a long journey.
+X High bandwidth does not remove the delay.
+T c bandwidth is how much data per second, latency is the delay
+T i bandwidth is the delay and latency is how much data can move
+
+17 c misc
+Q Why is throughput usually lower than bandwidth?
+A **Overheads**, **congestion** and the **slowest link** reduce what is achieved.
+P overhead / overheads / congestion / congested / slowest / busy / traffic / shared / sharing / errors / other users / other people / people are using
+E Bandwidth is the most a link could carry.
+X Throughput is never higher than bandwidth.
+T c the network is congested
+T c the slowest link limits it
+T i the data gets bigger
+
+18 c explain
+Q Why does it matter whether a long transfer can resume?
+A If it cannot, a failure means **starting again from the beginning**.
+P start again / starting again / starts again / start over / starting over / restart / restarted / from the beginning / from the start / beginning / wasted / waste
+E A transfer that fails at 94% would lose all that time.
+X Resuming does not make the link faster.
+T c it would have to start again
+T i it makes the data smaller
+
+19 c misc
+Q Why do fees for moving data out lead to cloud lock in?
+A Leaving becomes **too expensive**.
+P expensive / cost / costs / costly / afford / price / money / pay
+E The more data is held, the more it costs to leave.
+X Moving data in is often free.
+T c it costs too much to move the data out
+T i the data cannot be read
+
+20 c explain
+Q A petabyte must be searched. Why send the query to the data, not the data to the query?
+A Moving the data would take **far too long**; only the **small result** needs to travel.
+P too long / takes months / weeks / months / too slow / slower / small result / small answer / only the result / only the answer / less data / smaller / bandwidth / faster / quicker / data is too big / data is too large / too much data
+E Each machine searches the blocks it already holds.
+X The query is only a few lines long.
+T c moving the data would take too long
+T c only the small result has to be sent
+T i the query is too large to move
+
+21 c scen
+Q A security camera uploads only the clips that show movement. How does edge processing help here?
+A Far **less data** is sent, so it needs **less bandwidth**.
+P less data / not as much data / doesn't need to send / does not need to send / less bandwidth / bandwidth / fewer clips / smaller / reduces the data / reduce the data / not all the video / saves data / only important / works offline / without a connection / without internet
+E The camera decides on the spot what matters.
+X The camera still records everything it sees.
+T c less data has to be sent
+T c it works even without a connection
+T i it makes the picture clearer
+
+@ Processing
+
+22 c misc
+Q Name the three steps of distributed processing, in order.
+A **Split** the data, **process** each part in parallel, **combine** the results.
+P seq: split / divide / partition & process / processed / work on / map & combine / combined / merge / join / reduce
+E Map reduce is the classic example.
+X Combining cannot come first.
+T c split, process, combine
+T i combine, split, process
+
+23 c compare need=2
+Q What is the difference between batch processing and stream processing?
+A **Batch** handles a large volume **on a schedule**; **stream** handles each event **as it arrives**.
+P pair: batch ~ schedule / scheduled / large / together / overnight / at once / group / groups / later / set time / set times
+P pair: stream / streaming ~ as it arrives / arrives / real time / straight away / immediately / instantly / each event / one at a time / continuous / continuously
+E Payroll suits batch; alerts suit streams.
+X Stream does not mean watching video here.
+T c batch runs on a schedule and stream handles each event as it arrives
+T i stream runs on a schedule and batch handles each event as it arrives
+
+24 c scen
+Q Monthly bills are produced for a million customers. Which kind of processing suits this?
+A **Batch** processing.
+P batch
+W stream / streaming / real time
+E Nothing is gained by billing the instant each unit is used.
+X Streaming would be costly and complex for no benefit.
+T c batch
+T i stream
+
+25 s misc
+Q What is micro batch processing a compromise between?
+A **Batch** and **stream** processing.
+P all: batch & stream / streaming
+E Small batches run every few seconds.
+X It suits work where near real time is enough.
+T c batch and stream
+T i CPU and GPU
+
+26 c misc
+Q Why are modern processing engines faster than early map reduce?
+A They keep working data in **memory** rather than on **disk**.
+P memory / ram
+W on disk instead / larger disks
+E Memory is far quicker to read than a disk.
+X It is not only because processors are faster.
+T c they use memory instead of disk
+T i they use bigger disks
+
+27 c compare need=2
+Q What are a CPU and a GPU each best at?
+A A **CPU** suits **general purpose** work and decisions; a **GPU** suits **thousands of identical calculations** at once.
+P pair: cpu ~ general / general purpose / decisions / logic / branching / coordination / varied / different tasks / one at a time
+P pair: gpu ~ identical / same / thousands / many calculations / parallel / at once / graphics / training / simple calculations
+E That is why GPUs are used to train models.
+X A GPU is not simply a faster CPU.
+T c a CPU is for general purpose work and a GPU does thousands of the same calculation at once
+T i a GPU is for general purpose work and a CPU does thousands of identical calculations
+
+@ The cloud and resilience
+
+28 c def
+Q What does elasticity mean in cloud computing?
+A Capacity can be **added and removed on demand**.
+P on demand / added and removed / add and remove / up and down / when needed / as needed / grow and shrink / grows and shrinks / increase and decrease / increased and decreased / expand
+E Rent 200 machines for 40 minutes, then none.
+X It does not mean the hardware bends.
+T c you can add and remove computers when needed
+T i the data can be stretched
+
+29 c misc
+Q What can go wrong with the bill when cloud resources are elastic?
+A Resources **left running**, or a bad query, can cost **far more than expected**.
+P left running / left on / leave running / forget to turn / forgot to turn / not turned off / more than expected / unexpected / too high / very high / huge bill / huge / expensive / bad query / inefficient
+E Cost monitoring belongs in the design.
+X Elastic does not mean free.
+T c machines left running cost a lot
+T i the bill is always zero
+
+30 c misc need=2
+Q Give two ways a big data system keeps working when parts fail.
+A **Replication**, **automatic failover**, **retrying** jobs, **checkpointing** and tested **backups**.
+P replication / replicated / copies / copy / replicas / duplicate
+P failover / switches to / switch to / another machine / other machine / takes over
+P retry / retried / retries / run again / rerun
+P checkpoint / checkpoints / checkpointing / resume / resumes
+P backup / backups / backed up
+P zones / regions / different locations / several locations
+E At this scale something is always failing.
+X One very reliable machine is still a single point of failure.
+T c copies of the data and automatic failover
+T p backups
+T i one very good machine
+
+31 c def
+Q What does checkpointing let a failed job do?
+A **Resume** from where it stopped, not from the start.
+P resume / resumes / continue / carry on / where it stopped / where it left off / not start again / without starting again / last checkpoint / last saved
+W restart from the beginning
+E Hours of work are not lost.
+X It does not stop the failure happening.
+T c carry on from where it stopped
+T i delete itself
+
+32 s exam self exam=5
+Q A supermarket's single database server can no longer cope with its sales data. Recommend a design and explain its trade offs.
+A **Scale out** to a cluster, because one machine has a ceiling. **Partition** sales by date so queries run in parallel, and **replicate** the data so a failure loses nothing. The cost is **consistency**: copies may briefly disagree, which is fine for reports but not for stock at the till, so keep the till on a **relational database**. Use **batch** loading overnight, since managers need daily figures.
+P Recommends scaling out, with a reason
+P Explains partitioning or replication and its benefit
+P States the cost, such as weaker consistency or more complexity
+P Chooses batch or stream processing with a reason
+P Ties the choices to the supermarket
+E Name the trade, then choose.
+X Saying "use the cloud" with no trade off stays in the lower bands.

@@ -1,0 +1,341 @@
+@ The data lifecycle
+
+1 c misc
+Q Name the six stages of the data lifecycle, in order, starting with capture.
+A **Create or capture**, **store**, **use**, **share**, **archive**, **destroy**.
+P seq: capture / create / collect & store / storage & use / process / used & share / publish / shared & archive / archived & destroy / delete / destroyed / destruction
+E Each stage has its own risks and legal duties.
+X Archiving is not the end: data must finally be destroyed.
+T c capture, store, use, share, archive, destroy
+T i store, capture, destroy, use, share, archive
+
+2 c misc
+Q What is the main risk at the capture stage of the data lifecycle?
+A Collecting **more than is needed**, or capturing it **wrongly**.
+P more than / too much / unnecessary / not needed / wrong / wrongly / incorrect / incorrectly / inaccurate / errors / mistakes
+E Data you never needed is still your responsibility.
+X Losing a backup is a storage risk.
+T c collecting too much
+T c recording it incorrectly
+T i forgetting to delete it
+
+3 c misc
+Q What happens when data is archived?
+A It is moved to **cheaper, slower storage** because it is rarely used.
+P cheaper / colder / slower / long term / rarely used / not used often / less used / no longer in use / moved
+W deleted / destroyed
+E The organisation is still responsible for it.
+X Archived data has not been deleted.
+T c it is moved to cheaper storage
+T i it is deleted
+
+4 c scen
+Q A firm still holds customer records from fifteen years ago that it no longer needs. Which stage of the lifecycle has it missed?
+A **Destroy**: the data is past its **retention period**.
+P destroy / destroyed / destruction / delete / deleted / deletion / disposal
+W archive / capture
+E Keeping it too long adds risk and may break the law.
+X Moving it to an archive would not solve this.
+T c destroy
+T c it should have been deleted
+T i capture
+
+@ The analytics pipeline
+
+5 c misc
+Q What should an analytics pipeline start with?
+A A **question**: the decision that the data will inform.
+P question / decision / problem / aim / purpose / goal
+W collecting / collect / cleaning / dashboard / chart
+E Without a question there is no way to know which data matters.
+X Starting with the data often leads to a dashboard nobody opens.
+T c a clear question
+T i collecting data
+
+6 c misc
+Q What must exist for an analysis to be worth doing?
+A A **decision** that someone will make **differently** because of it.
+P decision / decisions / decide / action / change something / act on
+E If no decision changes, there is nothing to analyse.
+X A large amount of data is not a reason by itself.
+T c a decision that depends on it
+T i lots of data
+
+7 c misc
+Q Put these pipeline steps in order: analyse, clean, visualise, collect.
+A **Collect**, **clean**, **analyse**, **visualise**.
+P seq: collect / collecting & clean / cleaning & analyse / analysing / analysis & visualise / visualising / visualisation
+E Dirty data gives misleading patterns, so cleaning comes before analysis.
+X A chart drawn before cleaning may mislead.
+T c collect, clean, analyse, visualise
+T i collect, analyse, clean, visualise
+
+8 c misc
+Q What should follow once a decision has been made from an analysis?
+A **Monitor** whether it **worked**.
+P monitor / monitoring / measure / measured / check / review / evaluate / whether it worked / if it worked
+E The final step is to act and measure the result.
+X The pipeline does not stop at the chart.
+T c check whether it worked
+T i delete the data
+
+@ Gathering data
+
+9 c misc
+Q What do interviews give that sales records cannot?
+A The **reasons** behind what people did.
+P reason / reasons / why people / why they / why customers / why something / why it / opinions / feelings / motives / motivation / thoughts
+E Records show what happened, not why.
+X Interviews give fewer responses, not more.
+T c the reasons why people did things
+T i more data
+
+10 c misc need=2
+Q Give two weaknesses of using a survey to gather data.
+A **Low response** rates, **leading questions**, and people **reporting wrongly** about themselves.
+P low response / few responses / response rate / response rates / few people / not enough people / people ignore / not answer / don't reply / don't respond
+P leading / biased / bias / badly worded / poor questions
+P self report / lie / lying / dishonest / not honest / not truthful / wrongly / inaccurate / forget
+E What people say and what they do can differ.
+X Surveys do reach many people cheaply.
+T c people might lie and few people reply
+T p leading questions
+T i they produce sound files
+
+11 c misc
+Q Why might people act differently during user observation?
+A They **know they are being watched**.
+P watched / observed / being watched / watching them / aware / know
+E This is why observation can mislead, even though it shows real behaviour.
+X It is not because the task is harder.
+T c because they are being watched
+T i because they are paid
+
+12 c misc need=2
+Q Give two problems with data gathered from sensors.
+A They **drift**, **fail**, leave **gaps** and produce a **huge volume**.
+P drift / inaccurate / calibration / calibrated / wrong readings / less accurate
+P fail / fails / failure / break / breaks / faulty / battery
+P gaps / missing / lost
+P volume / too much / huge / a lot of data / large amount
+E A faulty sensor still sends numbers that look real.
+X Sensors do not give opinions.
+T c they can break and they produce too much data
+T p readings drift over time
+T i they give opinions
+
+@ Storing data
+
+13 c compare need=2
+Q What is the difference between OLTP and OLAP?
+A **OLTP** runs the business with **many small reads and writes**; **OLAP** **analyses** it with large queries.
+P pair: oltp ~ transactions / transaction / transactional / small / running / day to day / many reads / writes / orders
+P pair: olap ~ analyse / analysis / analysing / analytical / analyses / large / big queries / reports / reporting
+E A till uses OLTP; a yearly sales report uses OLAP.
+X The T is for transaction and the A for analytical.
+T c OLTP handles transactions and OLAP is for analysis
+T p OLAP is for analysis
+T i OLTP is for analysis and OLAP is for transactions
+
+14 c compare need=2
+Q How do a data warehouse and a data lake differ?
+A A **warehouse** holds **structured, modelled** data; a **lake** holds **raw** data of any structure.
+P pair: warehouse ~ structured / modelled / clean / cleaned / organised / processed
+P pair: lake ~ raw / any structure / unstructured / unprocessed / any type / any format / everything
+E Many organisations use both.
+X A lake is not simply a bigger warehouse.
+T c a warehouse has structured data and a lake has raw data
+T p a lake holds raw data
+T i a warehouse has raw data and a lake has structured data
+
+15 c def
+Q What is a data mart?
+A A **slice of a warehouse** for **one subject or team**.
+P slice / part / subset / section / one team / one department / single team / one subject / smaller
+E A finance team might have its own mart.
+X It is not a shop that sells data.
+T c part of a data warehouse for one team
+T i a place to buy data
+
+16 s compare need=2
+Q When is structure applied in schema on write, and when in schema on read?
+A Schema on **write** applies it when data is **stored**; schema on **read** applies it when data is **used**.
+P pair: write ~ stored / saved / written / loaded / enters / going in / goes in / warehouse / before
+P pair: read ~ used / queried / read / accessed / later / comes out / lake / analysed / after
+E Warehouses use schema on write and lakes use schema on read.
+X Schema on read loses nothing, but guarantees nothing.
+T c on write it is applied when the data is stored, on read when it is queried
+T i on write it is applied when the data is queried, on read when it is stored
+
+17 c misc need=2
+Q Give two reasons why a spreadsheet should not be used as a company's main database.
+A It has **no concurrency control**, **no referential integrity**, **no audit trail**, and a **row limit**.
+P concurrency / no concurrency / same time / can't edit it at the same time / can't all edit / can't both edit / cannot edit it at the same time / many users / multiple users / several people
+P integrity / no integrity / no referential / inconsistent / no validation / relationships / no relationships / related tables
+P audit / no audit / no record of / no history / who changed / history of changes / track changes / can't see who
+P row limit / limit / limited rows / too many rows / size / million rows
+P accident / accidentally / accidental / sort / easily corrupted / easy to corrupt / human error / delete by mistake
+E It is a superb modelling tool but a poor system of record.
+X It is not because spreadsheets cannot store text.
+T c no audit trail and a limit on rows
+T c lots of people can't edit it at the same time and it is easy to delete something by accident
+T p there is no audit trail
+T i it cannot store text
+
+@ Cleaning and quality
+
+18 c compare need=2
+Q What is the difference between ETL and ELT?
+A **ETL transforms** data **before** loading it; **ELT** loads it first and transforms it **after**.
+P pair: etl ~ before / transform before / transformed before / on the way in / cleaned first / transforms first / transformed first
+P pair: elt ~ after / loads first / loaded first / load first / afterwards / later / raw / inside the warehouse
+E ELT keeps the raw data so it can be processed again.
+X The letters give the order of the steps.
+T c ETL transforms before loading, ELT transforms after loading
+T i ETL transforms after loading and ELT transforms before loading
+
+19 c compare need=2
+Q What does validation check, and what does verification check?
+A **Validation** checks that data is **reasonable**; **verification** checks that it is **correct**.
+P pair: validation ~ reasonable / sensible / plausible / rules / format / range / type / allowed / acceptable
+P pair: verification ~ correct / accurate / true / matches / match / right / source / truth
+E A valid postcode can still be the wrong postcode.
+X Validation cannot prove that data is true.
+T c validation checks it is sensible and verification checks it is correct
+T p verification checks it is correct
+T i validation checks it is correct and verification checks it is sensible
+
+20 c scen
+Q An age is typed as 25 instead of 52. Why does a range check not catch it?
+A 25 is still **within the allowed range**: it is **reasonable but wrong**.
+P within / in the range / inside the range / valid / reasonable / sensible / allowed / acceptable / plausible / possible age
+W 25 is not / outside
+E Verification against the source would catch it.
+X A range check does not know the true age.
+T c 25 is in the valid range
+T c it is a reasonable value even though it is wrong
+T i 25 is outside the range
+
+21 c misc
+Q Name one method of verification.
+A **Double entry**, a **read back**, or a **visual check** against the source.
+P double entry / entered twice / typed twice / typing it twice / enter it twice / type it twice / read back / reading back / visual check / proofread / proofreading / against the source / compare with / comparing with / compared with / compare it with / comparing it with / check it against / checking it against / second source / checked by another
+W range check / presence check / type check / format check
+E Each compares the data with another copy of it.
+X A range check is validation.
+T c double entry
+T c comparing it with the paper form
+T i range check
+
+22 c scen
+Q A quarter of the rows have no postcode, and all of them came from one warehouse. Why would deleting those rows be a mistake?
+A It would **bias** the result, because a whole warehouse would be **left out**.
+P bias / biased / skew / skewed / left out / leaves out / missing warehouse / not represented / unrepresentative / misleading / one warehouse / same warehouse / lose
+E Check whether missing rows share a cause before dropping them.
+X It is not only that the file gets smaller.
+T c it would bias the results
+T c that warehouse would be left out of the analysis
+T i it would make the file bigger
+
+23 c misc need=2
+Q Give two ways to deal with a missing value.
+A **Drop** the row, **impute** a value, or **keep it marked as unknown**.
+P drop / delete / remove / leave out / exclude
+P impute / estimate / estimated / average / mean / median / fill in / fill it / replace
+P unknown / flag / flagged / mark / marked / keep it / record it as missing / leave it blank
+P find out / ask / collect again / check the source
+E Record which choice was made for each field.
+X Guessing with no record hides the problem.
+T c delete the row or fill in the average
+T p mark it as unknown
+T i ignore the whole file
+
+24 c scen
+Q One system says a customer lives in Leeds, another says Hull. Which dimension of data quality has failed?
+A **Consistency**.
+P consistency / consistent / inconsistent
+W completeness / uniqueness / timeliness / validity
+E Two systems should agree about the same fact.
+X Accuracy asks whether either matches reality.
+T c consistency
+T i completeness
+
+25 c scen
+Q A stock report uses figures from three months ago. Which dimension of data quality has failed?
+A **Timeliness**.
+P timeliness / timely / up to date / out of date / current
+W uniqueness / validity / completeness
+E The data is not current enough for the decision.
+X The figures may have been accurate then.
+T c timeliness
+T i uniqueness
+
+26 c scen
+Q The same customer appears three times in a table. Which dimension of data quality has failed?
+A **Uniqueness**.
+P uniqueness / unique / duplicate / duplicates / duplication
+W completeness / timeliness / validity
+E Each real thing should be represented exactly once.
+X Nothing is missing, so it is not completeness.
+T c uniqueness
+T i timeliness
+
+27 c scen
+Q Dates arrive as 3/4/26, 2026 04 03 and 3rd April. How should they be cleaned?
+A **Standardise** them into **one format**.
+P standardise / standard / one format / same format / single format / iso / consistent format / convert / converted
+W delete the dates / delete them
+E The ISO format puts the year first, then the month and the day.
+X Deleting them would lose good data.
+T c convert them all to the same format
+T i delete them
+
+@ Assurance and governance
+
+28 c def
+Q What does data lineage record?
+A **Where data came from** and **what was done to it**.
+P where it came from / where data came from / where the data came from / origin / source / what was done / changes made / transformations / transformed / history
+E It lets a figure be traced back to its source.
+X It does not record who owns the data.
+T c where the data came from and what happened to it
+T i how large the data is
+
+29 c def
+Q What does an audit trail show?
+A **Who** changed **what**, and **when**.
+P who changed / who edited / who made / who did / what was changed / changes / when it was changed / record of changes / history of changes
+E It makes people accountable for changes.
+X It is not a list of the fields; that is a data dictionary.
+T c who changed what and when
+T i the meaning of each field
+
+30 c explain
+Q Why should each dataset have a named owner?
+A So one person is **accountable** for its quality.
+P accountable / accountability / responsible / responsibility / in charge / someone to ask / who to ask / looks after
+E Problems get fixed when somebody owns them.
+X The owner is not the only person allowed to use it.
+T c someone is responsible for it
+T i so nobody else can use it
+
+31 c explain
+Q Why should cleaning decisions be written down?
+A So the result can be **reproduced** and checked.
+P reproduce / reproduced / repeat / repeated / repeatable / same result / check / checked / trace / explain / trust / justify / transparent
+E Two analysts should reach the same figure from the same data.
+X It is not to make the project longer.
+T c so someone else can repeat it
+T c so the result can be checked
+T i to use more storage
+
+32 s exam self exam=5
+Q Two shops merge their customer lists. Some customers appear in both, phone numbers are written differently, and some ages are blank. Describe how you would prepare the data.
+A Agree what makes two records **the same customer**, such as matching email, then **merge duplicates**. **Standardise** phone numbers into one format. **Investigate** the blank ages: if they share a cause, **flag** them as unknown instead of deleting rows. **Validate** the result and **record** every decision, keeping the original files.
+P Defines what makes two records duplicates before removing them
+P Puts phone numbers into one format
+P Investigates the blank ages before choosing to drop, estimate or flag
+P Checks the result with validation or verification
+P Documents the decisions or keeps the original data
+E Say why each step is needed, not only what it is.
+X Deleting every row with a blank could bias the data.

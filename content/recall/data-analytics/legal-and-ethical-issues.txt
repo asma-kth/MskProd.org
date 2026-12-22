@@ -1,0 +1,311 @@
+@ Data protection at scale
+
+1 c explain
+Q Why does a data lake sit badly with purpose limitation?
+A It keeps data for **purposes not yet decided**.
+P not yet decided / not decided / no purpose / not known / unknown / nobody knows what / no one knows what / don't know what / do not know what / unspecified / not specified / no clear purpose / not identified / future / later / might be useful / just in case / undecided
+E Data must be collected for a stated purpose.
+X The size of the lake is not the problem.
+T c it stores data without a clear purpose
+T i it is too large
+
+2 c explain
+Q Why does machine learning pull against data minimisation?
+A Models often **improve with more data**, but the law asks for **only what is needed**.
+P more data / more features / as much data / lots of data / improve with / better with / only what is needed / less data / need a lot
+E Each extra feature needs a reason.
+X Minimisation does not ban machine learning.
+T c models work better with more data
+T i models do not need data
+
+3 c def
+Q What is inferred data?
+A Information **worked out** about a person, which they **never gave**.
+P worked out / works out / derived / deduced / guessed / guess / predicted / predicts / concluded / never gave / not given / never told / didn't tell / did not tell / not disclosed / never disclosed
+E Guessing that someone is pregnant from their shopping is inference.
+X It is still personal data.
+T c something a model works out about you
+T i data typed into a form
+
+4 c scen
+Q A model guesses a customer's religion from purchases. Does data protection law still apply?
+A **Yes**: inferred data is still **personal data**, and religion is **special category**.
+P yes / it does / still applies / still personal / special category / special
+W no it / does not apply / doesn't apply
+E How the information was obtained makes no difference.
+X "They never told us" is not a defence.
+T c yes, it is still personal data
+T i no it was only guessed
+
+5 c def
+Q What is profiling?
+A **Automatically** evaluating or **predicting** things about a person.
+P automatic / automatically / automated / predict / predicting / predicts / evaluate / evaluating / build a picture / building a picture / behaviour / analyse / analysing
+E Credit scores and advert groups are built this way.
+X It is not simply storing a name and address.
+T c using data to predict a person's behaviour
+T i saving someone's address
+
+6 s explain
+Q Why is withdrawing consent hard once data has trained a model?
+A The data is **absorbed** into the model and **cannot easily be removed**.
+P absorbed / already learnt / has learned / has learnt / part of the model / in the model / can't be removed / cannot be removed / cannot easily be removed / hard to remove / difficult to remove / can't remove / cannot remove / can't be taken out / can't be deleted / cannot be deleted / already learned / already used / retrain / retrained / unlearn
+E Deleting the original record does not change what was learned.
+X It is not because consent cannot be withdrawn.
+T c it can't be taken out of the model
+T c the model has already learned from it
+T i consent lasts for ever
+
+7 s explain
+Q A prediction about a person is stored as if it were a fact. Which data protection principle does this strain?
+A **Accuracy**.
+P accuracy / accurate
+W storage limitation / minimisation / purpose limitation
+E A guess can be wrong and then follow someone for years.
+X The purpose may be clear and the data still wrong.
+T c accuracy
+T i storage limitation
+
+@ Bias
+
+8 c scen
+Q Police data records where arrests were made, and a model treats it as where crime happens. Which kind of bias is this?
+A **Measurement** bias: arrests are only a **proxy** for crime.
+P measurement / proxy
+W sampling / label / aggregation / historic
+E More patrols lead to more arrests, not always more crime.
+X Sampling bias is about who is missing from the data.
+T c measurement bias
+T i sampling bias
+
+9 c scen
+Q A face recognition model was trained mostly on light skinned faces and fails on others. Which kind of bias is this?
+A **Sampling** bias.
+P sampling / sample / under represented / underrepresented / not represented / not representative / unrepresentative
+W measurement / label / feedback
+E It performs worse for the groups it saw least.
+X The camera is not the cause.
+T c sampling bias
+T i label bias
+
+10 c def
+Q What is a feedback loop in a biased model?
+A The model's **own output** becomes its **next training data**, so the bias **grows**.
+P own output / output becomes / its output / own results / own decisions / own predictions / training data / trained on itself / grows / worse / gets worse / reinforces / reinforce / compounds / repeats
+E Sending police to one area finds more crime there, and so on.
+X It is not a customer leaving a review.
+T c its own results are used to train it, so the bias gets worse
+T i users send comments
+
+11 c scen
+Q A model built for adults is used on children. Which kind of bias is this?
+A **Deployment** bias.
+P deployment / deployed
+W label / historic / measurement
+E It was used on a population it was never trained for.
+X The training data may have been fair for adults.
+T c deployment bias
+T i historic bias
+
+12 c def
+Q What is a proxy variable?
+A A field that **stands in** for a protected characteristic.
+P stands in / stand in / stand for / stands for / represents / represent / linked to / correlates / correlated / reveals / reveal / hints / in place of / instead of / indirectly / substitute
+E Postcode can act as a proxy for ethnicity.
+X It is not a server that hides your address.
+T c a field that indirectly represents something like ethnicity
+T i a type of server
+
+13 c misc
+Q Give an example of a field that could act as a proxy for ethnicity.
+A **Postcode**, **first name**, **school** or **purchase history**.
+P postcode / address / area / name / names / surname / last name / school / purchase / purchases / shopping / language / accent / country
+W ethnicity / race
+E Removing the ethnicity column leaves these behind.
+X A random ID number reveals nothing.
+T c postcode
+T c their first name
+T i their ethnicity
+
+14 c calc
+Q A model has recall of 88% for one group and 61% for another. How many percentage points is the gap?
+A **27**.
+P 27
+E An overall figure would have hidden this.
+X A gap this size means the model fails one group far more often.
+T c 27
+T i 37
+
+15 s misc
+Q Why can a model not satisfy every definition of fairness at once?
+A The definitions **conflict**, so one must be **chosen**.
+P conflict / conflicts / contradict / contradicts / contradictory / clash / clashes / impossible / incompatible / trade off / choose / chosen / opposite / against each other / can't all
+E Equal error rates and equal selection rates can pull apart.
+X It is not because the model is badly written.
+T c the definitions conflict with each other
+T i the computer is too slow
+
+@ Explaining decisions
+
+16 c def
+Q What does explainability mean?
+A Being able to say **why** a model made a **particular decision**.
+P why a / why it / why the / reason / reasons / factors / explain a decision / explain the decision / explain how / how it decided / how a decision
+E It is about one decision, such as your refused loan.
+X It is not a user guide to the software.
+T c you can say why it made a decision
+T i there is a user manual
+
+17 c def
+Q What is a black box model?
+A One whose **inner reasoning cannot be seen** or understood.
+P cannot be seen / can't be seen / cannot see / can't see / not visible / hidden / cannot be understood / can't be understood / cannot be inspected / can't be inspected / hard to understand / nobody knows how / no one knows how / don't know how / can't explain / cannot explain / can't be explained / cannot be explained / not transparent / unknown reasoning
+E Large neural networks are often like this.
+X It is not the crash recorder from an aircraft.
+T c you can't see how it reaches its decision
+T i a recorder in a plane
+
+18 c explain
+Q Why might an organisation choose a simpler model that is slightly less accurate?
+A Its decisions can be **explained**, **checked** and **challenged**.
+P explained / explain / explains / explainable / checked / check / audited / audit / challenged / challenge / appeal / understood / understand / transparent / trust / defend / defended / justify
+E A decision nobody can explain cannot be defended.
+X It is not only because it is cheaper.
+T c its decisions can be explained
+T i it has a nicer name
+
+19 c def
+Q What does "human in the loop" mean for an important automated decision?
+A A **person** can **review** or **change** it.
+P review / reviews / check / checks / checked / approve / approves / override / overrule / change it / changes it / can change / has a say / final decision / final say / makes the decision / involved in the decision
+E The person must be able to overrule the system.
+X Clicking approve without looking does not count.
+T c a person checks the decision
+T i a human typed in the data
+
+@ Security
+
+20 c explain
+Q How does one data lake make a breach more serious than twenty separate systems?
+A **Everything** is in **one place**, so one failure exposes it all.
+P everything / one place / all of it / all the data / all at once / same place / concentrated / concentration / together / single place / single failure / more data
+E This risk is called concentration.
+X Twenty systems are harder to manage, but fail separately.
+T c all the data is in one place
+T i lakes are full of water
+
+21 c scen
+Q Two data sets have no names in them. Joined on birth date and postcode, they reveal who people are. What is this called?
+A **Re identification**.
+P re identification / reidentification / re identify / re identified / reidentified / identification / identified
+W pseudonymisation / encryption / poisoning
+E Each set alone looked anonymous.
+X Nothing was hacked: the data was simply combined.
+T c re-identification
+T i encryption
+
+22 c scen
+Q An attacker slips false examples into the data a model learns from. What is this called?
+A **Data poisoning**.
+P poisoning / poison / poisoned
+W phishing / drift / overfitting
+E The model then behaves as the attacker wants.
+X Drift happens naturally, without an attacker.
+T c data poisoning
+T i model drift
+
+23 c scen
+Q An analyst at a hospital can open every record in the lake. Which security risk is this?
+A **Insider access**.
+P insider / insiders / internal / staff / employee / least privilege / too much access
+W supply chain / poisoning
+E Broad access tempts misuse and makes mistakes costly.
+X A supplier's weakness is a supply chain risk.
+T c insider access
+T i supply chain
+
+24 c scen
+Q A trusted software library used in a pipeline is hacked. Which kind of risk is this?
+A A **supply chain** risk.
+P supply chain / third party / supplier
+W insider / poisoning
+E Your own systems may be perfect and still be reached.
+X No employee did anything wrong.
+T c supply chain
+T i insider access
+
+@ Surveillance and accountability
+
+25 c misc
+Q What question should be asked before monitoring staff at work?
+A Is it **proportionate**: is there a **less intrusive** way?
+P proportionate / proportionality / necessary / needed / less intrusive / justified / reasonable / fair / too much / do they know / told
+E The benefit must justify the intrusion.
+X Being technically possible does not make it right.
+T c is it proportionate
+T c is it really necessary
+T i which screen is largest
+
+26 c scen
+Q "Accept all" is one large button, but refusing cookies takes six clicks. What is this kind of design called?
+A A **dark pattern**.
+P dark pattern / dark patterns / deceptive design / deceptive
+W black box / filter bubble
+E It steers people away from protecting their privacy.
+X Dark mode is only a colour theme.
+T c a dark pattern
+T i dark mode
+
+27 c def
+Q What is the chilling effect of surveillance?
+A People **change their behaviour** because they think they are **watched**.
+P change their behaviour / change how / behave differently / act differently / changes behaviour / watched / observed / afraid / scared / careful / self censor / stop saying / don't say / less free
+E Someone may avoid searching for help with a health worry.
+X It has nothing to do with temperature.
+T c people behave differently because they are being watched
+T i computers get colder
+
+28 c misc need=2
+Q Give two things that make someone answerable for a model.
+A A **named owner**, an **impact assessment**, **human review**, **monitoring**, an **appeal route** and an **audit trail**.
+P owner / named person / someone responsible / person responsible / responsible person
+P impact assessment / assessment
+P human / person in the loop / reviewed / review
+P monitoring / monitor / monitored / checks
+P appeal / complain / complaint / challenge
+P audit / record / records / log / logs
+E "The algorithm decided" is not an answer.
+X A longer privacy policy does not make anyone answerable.
+T c a named owner and an appeal route
+T p an audit trail
+T i a longer privacy policy
+
+29 c explain
+Q Why must a model be checked regularly after it has been launched?
+A The **world changes**, so its performance can **drift**.
+P drift / drifts / world changes / changes / changed / change / out of date / outdated / get worse / gets worse / less accurate / decline / new data / different
+E Shopping habits learned last year may no longer hold.
+X A model does not wear out like a machine.
+T c the world changes so it gets less accurate
+T c model drift
+T i the code wears out
+
+30 c explain
+Q Personal data about a customer sits on a company's server. Why does the company not simply own it?
+A The **individual** still has **rights** over it.
+P rights / right / individual / customer still / person still / data subject / law
+E They can see it, correct it or object to its use.
+X Paying for the storage does not buy ownership.
+T c the person still has rights over it
+T i the server is rented
+
+31 s exam self exam=5
+Q A college plans to use a model to decide which applicants to interview. Discuss the ethical issues and suggest safeguards.
+A Past admissions may contain **historic bias**, and postcode can act as a **proxy** for ethnicity or income. Rejected applicants could lose a chance **without knowing why**. The model could save time and treat each form **consistently**. The college should **test results for each group**, keep a **person in the decision**, tell applicants and allow **appeals**. I would use it only to support staff, not to reject anyone alone.
+P Identifies a source of bias and links it to applicants
+P Explains a harm to the people affected
+P Gives a genuine benefit
+P Suggests a safeguard, such as testing each group or human review
+P Reaches a conclusion that decides
+E Harm, law or principle, benefit, then a conclusion with a safeguard.
+X Removing the ethnicity column does not remove the bias.

@@ -1,0 +1,333 @@
+@ Data, information, knowledge and wisdom
+
+1 f def
+Q What is data, before it becomes information?
+A **Raw facts and figures** with no context.
+P raw / figures / just facts / just numbers / no context / without context / no meaning / without meaning / not processed / unprocessed
+E `37.2` alone could be a temperature, a price or a distance.
+X Once it has context it is information.
+T c raw facts and figures
+T c numbers with no context
+T i facts used to make a decision
+
+2 f def
+Q What must be added to data to turn it into information?
+A **Context** and structure, so it has meaning.
+P context / structure / meaning / labels / units / organised / processed
+E "Patient A1402's temperature was 37.2 °C" is information.
+X More data alone does not give meaning.
+T c context
+T i more data
+
+3 c def
+Q How does knowledge go beyond information?
+A It adds **experience** and **interpretation**.
+P experience / interpretation / interpret / interpreted / interpreting / understanding / expertise
+E Knowing that 37.2 °C is normal takes medical experience.
+X Adding units only gives information.
+T c it is combined with experience
+T c someone interprets it
+T i it has more numbers
+
+4 c def
+Q In the chain from data to wisdom, what is wisdom?
+A Knowledge **applied** to **judge what to do**.
+P applied / apply / applying / judgement / judge / decide / decision / what to do / action
+E "No action needed, but review if it rises for three days" is wisdom.
+X Wisdom cannot be stored in a database.
+T c using knowledge to decide what to do
+T i a large store of data
+
+5 c misc
+Q Put these in order, starting with the rawest: knowledge, data, wisdom, information.
+A **Data**, **information**, **knowledge**, **wisdom**.
+P seq: data & information & knowledge & wisdom
+E Something is added at each step.
+X Information comes before knowledge.
+T c data, information, knowledge, wisdom
+T i information, data, knowledge, wisdom
+
+6 c scen
+Q "That reading is within the normal range for this patient." Is this data, information, knowledge or wisdom?
+A **Knowledge**.
+P knowledge
+W data / information / wisdom
+E It uses experience to interpret the reading.
+X Information would only state the reading.
+T c knowledge
+T i information
+
+@ Types of data
+
+7 f compare need=2
+Q What is the difference between quantitative and qualitative data?
+A **Quantitative** data is **numerical**; **qualitative** data is **descriptive**.
+P pair: quantitative ~ numerical / numeric / numbers / number / counts / measurements / calculated
+P pair: qualitative ~ descriptive / descriptions / words / categories / opinions / images / text / not numbers / non numerical
+E You can average a quantity, not an opinion.
+X They are easily swapped: quantity means number.
+T c quantitative is numbers, qualitative is words
+T p quantitative is numbers
+T i quantitative is words and qualitative is numbers
+
+8 f misc
+Q Which can be averaged, quantitative or qualitative data?
+A **Quantitative** data.
+P quantitative / numerical / numbers
+W qualitative data can / qualitative can / or qualitative
+E Only numbers can be calculated with.
+X Qualitative data can be counted and grouped, not averaged.
+T c quantitative
+T i qualitative
+
+9 c compare need=2
+Q What is the difference between discrete and continuous data?
+A **Discrete** data takes only **particular values**; **continuous** data takes **any value** in a range.
+P pair: discrete ~ particular values / certain values / specific values / fixed values / whole numbers / counted / set values / separate values
+P pair: continuous ~ any value / measured / measurement / decimals / decimal / any number / in between
+E Students are counted; height is measured.
+X Continuous does not mean collected all the time.
+T c discrete can only be certain values but continuous can be any value
+T p continuous data can be any value in a range
+T i discrete is measured and continuous is counted
+
+10 f scen
+Q Is the number of orders placed today discrete or continuous?
+A **Discrete**.
+P discrete
+W continuous
+E There cannot be 12.5 orders.
+X Continuous data is measured, like time taken.
+T c discrete
+T i continuous
+
+@ Levels of measurement
+
+11 c def
+Q What is nominal data?
+A Named **categories** with **no order**.
+P no order / not in order / not ordered / no inherent order / no particular order / unordered / can't be ordered / cannot be ordered / can't be ranked / cannot be ranked
+E Payment method and country are nominal.
+X Categories with an order are ordinal.
+T c categories that have no order
+T i categories in order
+
+12 c def
+Q What makes data ordinal rather than nominal?
+A Its categories have an **order**.
+P order / ordered / ranked / rank / ranking / sequence
+W no order / true zero / equal gaps
+E Poor, fair, good and excellent can be ranked.
+X The gaps between the categories are not equal.
+T c the categories can be put in order
+T i they have no order
+
+13 c misc
+Q What does ratio data have that interval data does not?
+A A **true zero**.
+P true zero / real zero / absolute zero / zero point / meaningful zero / zero means / a zero / zero
+W no true zero
+E A weight of zero means no weight; 0 °C does not mean no heat.
+X Both have equal gaps.
+T c a true zero
+T i equal gaps
+
+14 c scen
+Q Temperature in °C is which level of measurement?
+A **Interval**.
+P interval
+W ratio / ordinal / nominal
+E The gaps are equal, but 0 °C is not an absence of heat.
+X It is not ratio: 20 °C is not twice as hot as 10 °C.
+T c interval
+T i ratio
+
+15 c scen
+Q Payment method (cash, card, voucher) is which level of measurement?
+A **Nominal**.
+P nominal
+W ordinal / interval / ratio
+E The categories have names but no order.
+X No payment method ranks above another.
+T c nominal
+T i ordinal
+
+16 s explain
+Q Why is the mean of satisfaction ratings (poor, fair, good, excellent) questionable?
+A The data is **ordinal**: the **gaps** between ratings are **not equal**.
+P ordinal / gaps / gap / not equal / unequal / uneven / not the same distance / differences between
+E Poor to fair may not be the same step as good to excellent.
+X The ratings do have an order, so they are not nominal.
+T c the gaps between the ratings are not equal
+T c it is ordinal data
+T i there are too few people
+
+@ Structure of data
+
+17 f def
+Q What is structured data?
+A Data that fits a **fixed schema** of **rows and columns**.
+P rows / columns / schema / table / tables / fixed structure / fixed format / fields
+E Database tables, CSV files and spreadsheets are structured.
+X Free text has no fixed structure.
+T c data in rows and columns
+T i images and videos
+
+18 c def
+Q What makes data semi structured?
+A It has **tags or markers** but **no fixed schema**.
+P tags / tag / markers / marker / no fixed schema / no fixed structure / labels / flexible / partly / some structure
+E JSON, XML and log files are examples.
+X It is not a table with missing values.
+T c it has tags but no fixed schema
+T i it is stored in rows and columns
+
+19 c scen
+Q A call centre keeps audio recordings of its calls. What structure of data is this?
+A **Unstructured**.
+P unstructured
+W semi structured / is structured
+E Audio has no predefined model.
+X Its file name and date are metadata, not structure.
+T c unstructured
+T i structured
+
+20 c scen
+Q Is a spreadsheet of sales structured or unstructured?
+A **Structured**.
+P structured
+W unstructured / semi structured
+E It has rows, columns and a header for each field.
+X Being easy to edit does not make it unstructured.
+T c structured
+T i unstructured
+
+@ Sources and metadata
+
+21 f compare need=2
+Q What is the difference between primary and secondary data?
+A **Primary** data is collected **by you** for this purpose; **secondary** data was collected **by someone else**.
+P pair: primary ~ yourself / you / by you / own / first hand / this purpose / directly
+P pair: secondary ~ someone else / somebody else / others / another / other people / other purpose / existing / already
+E A survey you run is primary; census data is secondary.
+X Primary does not mean more important.
+T c primary is collected by you, secondary by someone else
+T p secondary data was collected by someone else
+T i primary is collected by someone else and secondary by you
+
+22 f misc
+Q Give an example of metadata for a photograph.
+A Its **file size**, **capture time**, **camera** or **location**.
+P size / time / date / camera / location / author / resolution / format / type / name / dimensions
+W the picture itself / the image itself
+E Metadata describes the photo; it is not the photo.
+X The people in the picture are the content.
+T c the date it was taken
+T c the file size
+T i the picture itself
+
+23 f def
+Q What is open data?
+A Data **published for anyone** to use.
+P anyone / everyone / public / publicly / free / freely / published / anybody
+E Governments publish much of it, usually with a permissive licence.
+X It may still have licence terms, such as naming the source.
+T c data anyone can use
+T i data with no password
+
+24 c compare need=2
+Q What is the difference between internal and external data?
+A **Internal** data is **generated by the organisation**; **external** data comes from **outside** it.
+P pair: internal ~ inside / within / own / organisation / company / itself / generated
+P pair: external ~ outside / bought / other / elsewhere / another / third party / licensed / open
+E Sales records are internal; weather data is external.
+X External data is not always free.
+T c internal comes from inside the company, external from outside
+T i internal is bought and external is from inside
+
+@ File formats
+
+25 f misc need=2
+Q Give two strengths of CSV as a file format.
+A It is **readable by almost anything**, **small** and **simple**.
+P readable / universal / universally / any program / any software / most programs / compatible / opens in / supported
+P small / tiny / lightweight
+P simple / plain text / easy
+E That is why it suits sharing a small table.
+X It cannot store formulas or formatting.
+T c it is small and any program can read it
+T p it is simple
+T i it keeps formulas
+
+26 c misc need=2
+Q Give two weaknesses of CSV as a file format.
+A It stores **no data types**, allows **no nesting**, and **commas in fields** break it.
+P no types / no data types / types / type / leading zeros / dates
+P no nesting / nesting / nested / flat / one table
+P comma / commas
+P no formulas / no formatting / formulas / formatting
+E `0123` and `03/04/2026` are easily misread on import.
+X It is not hard to open.
+T c it has no data types and breaks on commas
+T p it cannot hold nested data
+T i nothing can open it
+
+27 c scen
+Q A finished model with formulas is to be used by a manager. Which file format suits it best?
+A **XLSX**.
+P xlsx / excel / spreadsheet
+W csv / json / parquet / pdf
+E It keeps formulas, formatting and several sheets.
+X CSV would keep only the values.
+T c XLSX
+T i CSV
+
+28 c scen
+Q A document must be checked against a strict schema and kept for years. Which format suits it best?
+A **XML**.
+P xml
+W csv / json / txt / xlsx
+E It supports schemas and validation.
+X TXT guarantees nothing about its content.
+T c XML
+T i TXT
+
+29 s compare need=2
+Q How do row stores and column stores keep data differently?
+A A **row** store keeps each **record** together; a **column** store keeps each **field** together.
+P pair: row ~ record / records / row together / whole record / each row / order
+P pair: column / columnar ~ field / fields / each column / one column / same type
+E Writing one order suits rows; averaging one field suits columns.
+X Both can hold the same data.
+T c row stores keep each record together and column stores keep each field together
+T i row stores keep each field together and column stores keep each record together
+
+30 c scen
+Q A date `03/04/2026` is imported from a CSV. What could go wrong?
+A It could be read as **3 April** or **4 March**: the day and month may be **swapped**.
+P swapped / swap / wrong way round / mixed up / march / april / american / us format / month first / ambiguous / day and month / misread
+E CSV carries no type or format information.
+X The year is not in doubt here.
+T c the day and month could be swapped
+T c it might be read as 4 March
+T i the file will not open
+
+31 c explain
+Q Why does it matter that most organisational data is unstructured?
+A Most **analysis uses structured** data, so much of it is **not used** without extra work.
+P not used / unused / not analysed / hard to analyse / harder to analyse / difficult to analyse / can't be analysed / needs processing / extra work / converted / extract / most analysis / structured data
+E Closing that gap is a large part of data engineering.
+X Unstructured data is not useless.
+T c it is harder to analyse
+T c it has to be converted into structured data first
+T i it is always wrong
+
+32 s exam self exam=4
+Q A school records each pupil's daily attendance. Use this example to explain data, information, knowledge and wisdom.
+A **Data**: `P, P, A, P`. **Information**: "Sam was absent on Wednesday 4 March." **Knowledge**: "Sam has missed every Wednesday, which is unusual." **Wisdom**: "Contact home this week to find out why."
+P Data: raw values with no context
+P Information: values given context, such as a name and a date
+P Knowledge: experience or interpretation shows a pattern
+P Wisdom: a judgement about what to do
+E Keep to one example and say what is added at each step.
+X Four separate examples do not show how one becomes the next.

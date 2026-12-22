@@ -1,0 +1,310 @@
+@ Where the energy goes
+
+1 f misc need=2
+Q Give two things in a data centre that use electricity, other than the servers.
+A **Cooling**, **storage** and **networking**.
+P cooling / cool / fans / air conditioning
+P storage / drives / disks / backup / backups
+P network / networking / routers / switches
+P lighting / lights / security
+E Cooling once used as much energy as the computing.
+X The roof of the building uses none.
+T c cooling and networking
+T p the cooling system
+T i the roof
+
+2 c explain
+Q Why is an idle server still wasteful?
+A It keeps drawing a **large part of its full power**.
+P power / energy / electricity / still on / running / still uses
+E Doing nothing is not the same as being switched off.
+X It does not stop using power when it stops working.
+T c it still uses lots of electricity
+T i it gets lonely
+
+3 c calc
+Q A data centre draws 30 MW in total and its computers use 20 MW. What is its PUE?
+A **1.5**: 30 ÷ 20.
+P 1.5
+E The closer to 1, the less is spent on overheads.
+X Dividing the other way gives 0.67, which is not possible for a PUE.
+T c 1.5
+T i 0.67
+T i 10
+
+4 c misc
+Q Which is better, a PUE of 1.1 or a PUE of 2.0?
+A **1.1**.
+P all: 1.1
+W 2.0 is better / 2 is better / or 2.0
+E Almost all of the power reaches the computers.
+X A higher number means more waste, not more power.
+T c 1.1
+T i 2.0
+
+5 c explain
+Q What does a PUE of 2.0 tell you?
+A **Half** of the electricity goes on **cooling and overheads**.
+P half / 50 / same amount / as much as / twice as much / double / equal
+E For every unit of computing, another unit is spent on overheads.
+X It does not mean the computers are twice as fast.
+T c half the power is used for cooling and other overheads
+T i the servers are twice as fast
+
+6 c explain
+Q Training a large model uses huge amounts of energy. Why can using it cost even more over time?
+A Each use is small, but there are **billions of them**.
+P billions / millions / many times / so many / lots of people / many people / every day / number of queries / number of uses / all the queries / adds up / add up / constantly / over and over
+E This use of a trained model is called inference.
+X One single query uses far less than training.
+T c it is used billions of times
+T c lots of small amounts add up
+T i each query uses more than training
+
+@ Water, materials and carbon
+
+7 c explain
+Q Why can a data centre in a dry region cause a problem for local people?
+A Its cooling can **use up fresh water**.
+P water / drought
+E Evaporative cooling turns water into vapour.
+X Noise is a smaller issue than water in a dry area.
+T c it uses a lot of water for cooling
+T i it makes rain
+
+8 c misc need=2
+Q Give two environmental harms of making and replacing hardware.
+A **Mining** metals, **energy** to manufacture, and **toxic waste** when it is thrown away.
+P mining / mined / metals / rare earth / materials / resources
+P manufacture / manufacturing / making it / energy / factory / factories / transport
+P waste / landfill / toxic / hazardous / thrown away / not recycled / pollution / chemicals
+E Servers are often replaced every three to five years.
+X Using the hardware for longer reduces all of these.
+T c mining for metals and toxic waste
+T p it ends up in landfill
+T i it uses up the internet
+
+9 c explain
+Q The same job runs in two countries. Why might it release much more carbon in one of them?
+A Their **electricity** is made differently: one may burn **coal**, the other use **wind** or hydro.
+P coal / fossil / gas / wind / hydro / solar / nuclear / renewable / renewables / electricity is made / electricity is generated / grid / energy source / power source / cleaner / clean energy
+E Where and when a job runs is an environmental choice.
+X The computers may be identical.
+T c one country might use coal and the other uses wind
+T i one country is bigger
+
+10 c scen
+Q A flexible job is delayed until a windy night. How does this help the environment?
+A More of the **electricity is renewable** then, so less **carbon** is released.
+P renewable / from wind / from the wind / wind power / wind energy / wind turbines / clean / cleaner / green energy / less carbon / lower carbon / fewer emissions / lower emissions / less co2 / turbines
+W uses less electricity
+E This is called carbon aware scheduling.
+X The job uses the same energy; the source is cleaner.
+T c more of the electricity comes from wind
+T i computers run faster at night
+
+11 c scen
+Q A firm says its data has no environmental impact because it is all in the cloud. Why is this wrong?
+A The cloud is **real data centres** that use **power**, water and hardware.
+P data centre / data centres / servers / computers / power / electricity / energy / physical / uses water / use water / water for cooling
+E The impact has moved, not gone.
+X The cloud is not made of nothing.
+T c the cloud is really data centres that use electricity
+T i clouds are made of water
+
+@ Green computing
+
+12 c def
+Q What does virtualisation do?
+A Runs **several virtual machines** on **one physical** machine.
+P several / many / multiple / more than one / one physical / one machine / one computer / one server / fewer servers / fewer machines / share
+E Fewer idle servers are needed.
+X It is not virtual reality.
+T c runs many virtual computers on one real one
+T i shows a 3D world
+
+13 c scen
+Q Heat from a data centre warms a swimming pool. What is this green measure called?
+A **Heat reuse**.
+P heat reuse / reuse / reusing / waste heat / heat recovery / reused / recycled heat
+W virtualisation / carbon aware
+E The energy is used twice.
+X It does not reduce what the servers draw.
+T c heat reuse
+T i virtualisation
+
+14 c explain
+Q How can hardware be made to do less harm over its life?
+A **Use it for longer**, **repair** it, **resell** it or **recycle** it properly.
+P longer / repair / repaired / fix / resell / resale / sell / donate / reuse / recycle / recycled / recycling / upgrade / upgraded / refurbish
+E The making of a device is a large part of its impact.
+X Replacing it every year for a newer model adds waste.
+T c repair it and recycle it
+T i buy a new one each year
+
+15 c scen
+Q A dashboard refreshes every five minutes, but its data changes once a day. What should change?
+A Refresh it **once a day**.
+P once a day / daily / every day / less often / once every / fewer times / after the data / when the data changes / when it changes / reduce
+W more often / every minute
+E All the other refreshes waste energy for no new information.
+X Refreshing more often would waste even more.
+T c refresh it once a day
+T i refresh it every minute
+
+16 c misc
+Q Why does reusing a pretrained model save energy?
+A The **most costly training** has **already been done**.
+P already / already been trained / already trained / no need to train / not train / don't need to train / do not need to train / less training / from scratch / training is done / avoid training / skips
+E Only a little extra training may be needed.
+X It is not because the model is always smaller.
+T c it has already been trained
+T c you don't need to train from scratch
+T i it is always smaller
+
+17 c misc
+Q Many people ask for the same report each morning. How can caching reduce energy use?
+A The result is **stored once** and **reused**, so it is not worked out again.
+P stored / store / saved / save / reuse / reused / once / not worked out again / not recalculated / not repeat / doesn't repeat / does not repeat / not run again / same result / keep a copy
+E One query then serves everyone.
+X Caching is not deleting the report.
+T c the result is saved and reused
+T i the report is deleted
+
+18 s explain
+Q Data centres have become far more efficient, yet their total energy use has risen. Why?
+A The **amount of computing** has **grown faster** than the savings.
+P grown / grow / growing / more computing / more used / used more / more demand / demand / more data / more people / more services / increased use / use has increased / rebound / more work / used a lot more
+E This is the rebound effect.
+X The efficiency gains were real.
+T c people use much more computing now
+T c the rebound effect
+T i the efficiency is fake
+
+@ Work
+
+19 c misc
+Q Give an example of routine work that is being automated.
+A **Data entry**, **basic reporting**, **first line support** or **routine document checks**.
+P data entry / typing / reporting / reports / support / customer service / customer questions / answering questions / simple questions / call centre / chatbot / chatbots / document / documents / checking / filing / invoices / checkout / checkouts / factory
+E These jobs follow the same steps each time.
+X Nursing a patient is not routine data work.
+T c data entry
+T c answering simple customer questions
+T i nursing
+
+20 c misc
+Q Give an example of a job created by big data.
+A **Data engineer**, **data scientist**, **data analyst** or **AI ethics** officer.
+P data engineer / data scientist / data analyst / analyst / machine learning engineer / ethics / governance / data officer / ai engineer
+E These roles hardly existed twenty years ago.
+X A typist is an older role that is shrinking.
+T c data scientist
+T i typist
+
+21 c explain
+Q Farmers and mechanics now use data every day. What does this show about its effect on jobs?
+A Most jobs **change** and gain a **data part** instead of disappearing.
+P change / changed / changes / changing / not disappear / don't disappear / do not disappear / data part / new skills / part of the job / still exist / use data / adapt
+E A mechanic now reads diagnostic data as well as using tools.
+X It does not show that all jobs will vanish.
+T c jobs change and need data skills
+T i farmers are not needed
+
+22 s misc
+Q What does polarisation of the job market mean?
+A Growth in **high and low** skilled jobs, with **fewer in the middle**.
+P all: middle & fewer / less / hollow / hollowed / shrink / shrinks / shrinking / lost / disappear / disappearing / declines
+E Routine jobs in the middle are the easiest to automate.
+X It does not mean all jobs become high skilled.
+T c more high and low skilled jobs and fewer in the middle
+T i all jobs become high skilled
+
+23 c explain
+Q Why does the skills gap remain when so many people are looking for work?
+A They **lack the skills** for the **new jobs**, and retraining takes **time**.
+P lack / haven't got the right skills / haven't got the skills / don't have the right skills / do not have the right skills / don't have the skills / do not have the skills / not have the skills / different skills / new skills / wrong skills / not trained / training / retrain / retraining / not qualified
+E Losing one job does not prepare someone for a very different one.
+X There is not a shortage of people.
+T c they don't have the skills needed for the new jobs
+T i there are no computers
+
+@ Society and culture
+
+24 c explain
+Q Why can feeds designed for engagement spread misinformation?
+A They promote what gets **attention**, not what is **true**.
+P attention / clicks / likes / engagement / popular / shocking / shared / reactions / views / not true / not what is true / viral / emotional / keeps people
+E False stories are often more surprising than true ones.
+X The system does not check facts first.
+T c they show what gets clicks, not what's true
+T i they only show the news
+
+25 c explain
+Q Why are fake images and videos a growing problem?
+A They are **cheap and easy to make** and **hard to spot**.
+P easy / cheap / quick / simple to make / hard to spot / hard to tell / hard to detect / difficult to spot / difficult to tell / difficult to detect / look real / looks real / realistic / believe / convincing / can't tell
+E The effort of checking falls on everyone else.
+X They are not rare or expensive any more.
+T c they are easy to make and look real
+T i they take years to make
+
+26 c misc need=2
+Q Name two things a person needs to be on the right side of the digital divide.
+A A **device**, a **connection** and the **skills** to use them.
+P device / devices / computer / laptop / phone / smartphone / tablet / hardware
+P connection / internet / broadband / wifi / wi fi / signal / connectivity
+P skills / skill / knowledge / training / confidence / know how
+P money / afford
+E Older, poorer and rural people are affected most.
+X A social media account is not one of the things that matter.
+T c a computer and the internet
+T p digital skills
+T i a social media account
+
+27 c explain
+Q Why does moving public services online make the digital divide worse?
+A People **without access** can **no longer use** the services.
+P without access / no access / no internet / not online / can't get online / cannot get online / can't use / cannot use / unable to use / excluded / left out / left behind / miss out / can't access / cannot access / elderly / older people
+E Those who need the services most are often the least connected.
+X Online services do help people who are connected.
+T c people with no internet can't use them
+T i the services become free
+
+28 c scen
+Q Traffic sensors cut a city's congestion, but record every car's movements. What does this show about smart cities?
+A They bring **benefits** and **surveillance** together: a **trade off**.
+P trade off / tradeoff / surveillance / privacy / both / benefits and / balance / pros and cons / good and bad / advantages and / tracked / watched / downside / cost
+E Say who gains and who carries the cost.
+X It does not show that smart cities are simply good or bad.
+T c there is a trade off between benefits and privacy
+T i that cars are fast
+
+29 c explain
+Q One company's unfair algorithm makes the news. Why might it harm other companies?
+A People **lose trust** in the **whole sector**.
+P trust / all unfair / all be unfair / all the same / all do it / all bad / whole sector / confidence / reputation / suspicious / suspect / think they are all / think all companies / assume / believe
+E Trust takes years to build and one story to lose.
+X The other companies have not broken any rule.
+T c people stop trusting all companies that use data
+T i the other companies use the same office
+
+30 c misc
+Q What should the last part of a strong answer on big data and society do?
+A Reach a **judgement**, with the **condition** that would make it worth doing.
+P judgement / conclusion / conclude / decide / decision / verdict / opinion with / condition / overall / weigh
+E Name the benefit, the cost and who carries each, and then decide.
+X A list of points for and against does not decide.
+T c reach a judgement
+T i list more advantages
+
+31 s exam self exam=5
+Q A company wants to build a data centre near a small, dry town. Evaluate the proposal.
+A It could bring **jobs** and faster services, and its **waste heat** could warm homes. But evaporative cooling could take **scarce water**, and the servers would draw power day and night. It should go ahead only if it uses **closed loop or air cooling**, runs on **renewable** power with a **PUE near 1.1**, and publishes its water use. Otherwise the town carries the cost while others gain.
+P A benefit, linked to the town
+P A cost, linked to the dry location
+P Uses a measure or a technical detail, such as PUE or a cooling method
+P Says who carries the cost and who gains
+P A judgement with a condition
+E Quantify something and then decide.
+X A balanced list with no decision stays in the middle band.

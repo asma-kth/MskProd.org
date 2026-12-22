@@ -1,0 +1,358 @@
+@ APIs
+
+1 f def
+Q What does an API let one system do?
+A **Ask another system** for data or actions, without knowing how it works inside.
+P ask another / request data / request / requests / ask for data / communicate / talk to / exchange / connect / get data from / access data from / share data
+E A weather app asks a weather service through its API.
+X It is an interface between programs, not a screen for people.
+T c request data from another system
+T i draw a web page
+
+2 c misc
+Q What is an endpoint in an API?
+A The **URL** a request is sent to.
+P url / web address / address
+W the last / the end of the data
+E `/api/v1/orders` is an endpoint.
+X It is not the end of the response.
+T c the URL the request goes to
+T i the last page of results
+
+3 c misc need=2
+Q Which HTTP methods create a record and delete a record, in that order?
+A **POST** creates and **DELETE** removes.
+P post
+P delete
+E `PUT` and `PATCH` update, and `GET` reads.
+X `GET` only reads data.
+T c POST then DELETE
+T p POST
+T i GET and PUT
+
+4 c misc
+Q Which file format does an API response body usually use?
+A **JSON**.
+P json
+W csv / pdf / xlsx
+E It is light, readable and can hold nested data.
+X XML is also possible, but far less common now.
+T c JSON
+T i PDF
+
+5 f misc
+Q An API returns the status code 200. What does this mean?
+A **OK**: the request **succeeded**.
+P ok / okay / succeeded / success / successful / worked / fine / no problem / no errors
+W error / not found / failed
+E 201 means that something was created.
+X Codes starting with 4 or 5 mean something went wrong.
+T c it worked
+T c success
+T i not found
+
+6 f misc
+Q An API returns the status code 404. What does this mean?
+A The item was **not found**.
+P not found / cannot be found / can't be found / couldn't be found / doesn't exist / does not exist / not there
+W forbidden / server error / success
+E The address or the record does not exist.
+X A fault on the server would be 500.
+T c not found
+T i the server has crashed
+
+7 c compare need=2
+Q What is the difference between the status codes 401 and 403?
+A **401**: the system does **not know** you. **403**: it knows you, but you are **not allowed**.
+P pair: 401 ~ unauthenticated / not authenticated / no valid key / no key / doesn't know / does not know / not logged in / who you are / invalid key
+P pair: 403 ~ forbidden / not allowed / no permission / not permitted / don't have permission / not authorised
+E Check the key for 401, and the permissions for 403.
+X Trying again will not fix either of them.
+T c 401 means you have no valid key and 403 means you are not allowed
+T i 401 means you are not allowed and 403 means you have no key
+
+8 c misc
+Q An API returns the status code 500. Whose fault is it?
+A The **server's**.
+P server / provider / their fault / theirs / their side
+W the client / your fault / yours / mine / my fault / the user
+E Codes from 500 are faults on the provider's side.
+X Codes from 400 mean the request was at fault.
+T c the server
+T i the client
+
+9 c scen
+Q An API holds 5,000 orders, but a program only ever saves 100. What has the programmer probably forgotten?
+A **Paging**: large results arrive in **pages**, and only the first was read.
+P paging / pagination / pages / page / next page / first page
+E The rest of the data is lost with no error message.
+X A rate limit would return a 429 error.
+T c paging
+T c it only read the first page
+T i the password
+
+10 c misc
+Q Where should an API key be kept?
+A In a **secrets store** or an **environment variable**.
+P secrets store / secret store / secrets manager / environment variable / environment variables / vault / separate from the code / outside the code / not in the code
+W in the code / in the source code / in the repository / on github
+E A key in a public repository can be stolen within minutes.
+X Hiding it in a comment does not protect it.
+T c in an environment variable
+T i in the source code
+
+11 c misc need=2
+Q Give two reasons an organisation may prefer an API to sharing files.
+A It is **live**, sends **only what was asked for**, access can be **controlled**, and each request is **logged**.
+P live / up to date / real time / current / latest / not out of date
+P only what / only the data / only the records / filtered / specific data / less data
+P controlled / control / revoked / permissions / keys / secure / security
+P logged / audit / auditable / tracked / record of
+P automatic / automatically / automated
+E A file is out of date as soon as it is saved.
+X A file is simpler, but that favours the file.
+T c it is live and you only get the data you ask for
+T p it is up to date
+T i files are illegal
+
+@ Interoperability
+
+12 c def
+Q What is interoperability?
+A The ability of **different systems** to **exchange** data and **use** it.
+P exchange / share / work together / communicate / talk to each other / swap / pass data
+E A hospital and a pharmacy sharing prescriptions rely on it.
+X It is more than being able to open the file.
+T c different systems can share data and use it
+T i running faster
+
+13 c misc
+Q Name the three levels of interoperability.
+A **Technical**, **syntactic** and **semantic**.
+P all: technical & syntactic / syntax & semantic / semantics
+E Transport, then structure, then meaning.
+X Agreeing on only one level is not enough.
+T c technical, syntactic, semantic
+T i fast, medium, slow
+
+14 c scen
+Q A shared file cannot be opened at all by the other system. Which level of interoperability has failed?
+A **Technical**.
+P technical
+W semantic / syntactic
+E The transport or file format was not agreed.
+X Fields in the wrong place would be syntactic.
+T c technical
+T i semantic
+
+15 c scen
+Q A file opens, but surnames land in the phone number column. Which level of interoperability has failed?
+A **Syntactic**.
+P syntactic / syntax
+W semantic / technical
+E The structure of the data was not agreed.
+X Semantic failure is about what a value means.
+T c syntactic
+T i semantic
+
+16 s explain
+Q Why are semantic failures the most dangerous kind?
+A **Nothing shows an error**: the data loads, but the results are **wrong**.
+P no error / no errors / nothing errors / not show an error / no error message / not noticed / unnoticed / nobody notices / no one notices / looks fine / looks correct / looks right / silent / silently / hidden / hard to spot / hard to find
+E Two systems may count "customer" in different ways.
+X They do not stop the file from loading.
+T c there is no error message, so nobody notices
+T c it looks right but the numbers are wrong
+T i the file will not open
+
+17 c misc
+Q Name one shared standard that helps systems exchange data.
+A For example **JSON**, **UTF 8**, **ISO 8601** dates or **ISO country codes**.
+P json / xml / csv / utf 8 / iso / country codes / isbn / uuid / unicode / schema
+E Each was created because exchanges kept breaking.
+X A company's own private format is not a shared standard.
+T c JSON
+T c ISO dates
+T i a private file format
+
+18 c compare need=2
+Q What is the difference between an API pull and a webhook push?
+A In a **pull**, **your** system **asks**; in a **push**, **their** system **tells** yours when something changes.
+P pair: pull ~ ask / asks / asking / request / requests / requesting / when it needs / your system gets / you get
+P pair: push / webhook ~ their / tells / notifies / notify / sends / sent / when something / event / changes / automatically
+E A push saves asking again and again.
+X Both move data between systems.
+T c in a pull your system asks for data, in a push their system sends it when something changes
+T i in a pull their system notifies yours, in a push your system requests it
+
+19 c scen
+Q Which way of moving data suits fraud detection on card payments?
+A **Streaming**.
+P streaming / stream / real time / continuous
+W batch / manual / nightly / export
+E Each payment is checked as it happens.
+X A nightly batch would find fraud too late.
+T c streaming
+T i a nightly batch
+
+20 c scen
+Q Which way of moving data suits a report produced once each night?
+A A **scheduled batch**.
+P batch / scheduled / schedule / timetable / timed
+W streaming / webhook / manual
+E Nothing is gained from moving the data more often.
+X Streaming would add cost with no benefit.
+T c a scheduled batch
+T i streaming
+
+21 s explain
+Q Why is it rarely wise to let one system query another's database directly?
+A It **ties** you to their **schema**: if they change it, your system **breaks**.
+P schema / tied / ties / coupled / couples / coupling / depend / depends / dependent / breaks / break / if they change / structure changes / changes to the
+E An API lets the provider change its insides safely.
+X It is not because databases cannot be queried.
+T c if they change their tables, your system breaks
+T c you depend on their schema
+T i databases cannot be queried
+
+@ Access control
+
+22 c compare need=2
+Q What is the difference between authentication and authorisation?
+A **Authentication** proves **who you are**; **authorisation** decides **what you may do**.
+P pair: authentication ~ who you are / who someone is / who they are / identity / identifies / prove who / proves who / password / log in
+P pair: authorisation ~ what you may do / what you can do / what they can do / allowed / permission / permissions / permitted / can access / access to
+E You are authenticated first, then authorised.
+X A correct password does not mean you may see everything.
+T c authentication is who you are, authorisation is what you are allowed to do
+T i authentication is what you are allowed to do, authorisation is who you are
+
+23 f def
+Q What does multi factor authentication need besides a password?
+A **Another proof**, such as a **code**, a phone or a fingerprint.
+P code / phone / fingerprint / face / biometric / biometrics / token / app / text message / something else / another / second / key / card
+W second password / another password / two passwords
+E A stolen password alone is then not enough.
+X Two passwords are still one kind of proof.
+T c a code sent to your phone
+T i a second password
+
+24 c def
+Q In role based access control, what are permissions attached to?
+A **Roles**, which are then given to people.
+P role / roles / job / jobs / job role
+W each person / individuals / each user / individual people
+E A new nurse gets every permission that nurses need.
+X Permissions are not set person by person.
+T c roles
+T i each person separately
+
+25 c scen
+Q A cleaner's login can open every patient record. Which principle has been broken?
+A **Least privilege**.
+P least privilege / privilege / minimum access / minimum necessary
+W separation of duties / encryption
+E The job does not need that access.
+X A strong password would not fix this.
+T c least privilege
+T i encryption
+
+26 c scen
+Q One person can both request and approve a payment. Which control is missing?
+A **Separation of duties**.
+P separation of duties / separation of duty / separate duties / segregation of duties / separation / separate people / different people
+W least privilege / encryption / backup
+E Fraud then needs two people to agree.
+X It is not about how much data they can see.
+T c separation of duties
+T i encryption
+
+27 c misc
+Q What does encryption in transit protect?
+A Data while it **moves across a network**.
+P moves / moving / move / sent / send / sending / network / travels / travelling / transferred / transfer / tls / internet
+W stored / disk / hard drive
+E TLS does this, so intercepted data cannot be read.
+X Encryption at rest protects stored data.
+T c data while it is being sent over a network
+T i data stored on a disk
+
+28 c scen
+Q A receipt shows only the last four digits of a card number. Which protection is this?
+A **Masking**.
+P masking / masked / mask / redaction / redacted
+W encryption / encrypted / hashing / anonymisation
+E The full number is hidden from people who do not need it.
+X Encrypted data would not be readable at all.
+T c masking
+T i encryption
+
+29 s explain
+Q Names are removed from a table of hospital visits, but postcode, birth date and gender are kept. Why is it not anonymous?
+A It can be **linked** with another table to **identify** people.
+P linked / link / linking / joined / join / joining / combined / combining / combine / matched / match / matching / identify / identified / identifiable / work out who / worked out
+E Few people share the same three values.
+X Removing names alone is not enough.
+T c it could be joined to another table to find who they are
+T c people could still be identified
+T i the names are still there
+
+@ The cloud and backups
+
+30 c misc need=2
+Q Give two advantages of the cloud over an organisation's own servers.
+A It **scales** in minutes, has **no large upfront cost**, is **maintained by the provider** and can use **several regions**.
+P scale / scales / scaling / scalable / expand / grow / more storage
+P upfront / up front / pay for what / pay as you / pay for use / cheaper / no hardware / no need to buy / capital
+P maintained / maintenance / provider updates / patches / patched / updated for you / updates
+P regions / resilience / resilient / backed up / backup / backups / available
+P anywhere / remote / remotely / any device
+E Cost then follows use.
+X Complete control is an advantage of your own servers.
+T c it can scale quickly and you pay for what you use
+T p easy to scale
+T i you have complete control
+
+31 c misc need=2
+Q Give two risks of keeping data in the cloud.
+A A **provider outage**, **lock in** to one provider, **misconfigured** access, and not knowing **where data is held**.
+P outage / goes down / down / offline / internet / connection / unavailable
+P lock in / locked in / hard to move / difficult to leave / hard to leave / depend on the provider / dependent
+P misconfigured / misconfiguration / left public / wrong settings / settings / public by mistake / permissions
+P where data is / where the data is / where it is stored / location / another country / other country / other countries
+P less control / no control / lack of control / hacked / breach
+E Most cloud leaks come from wrong settings, not attacks.
+X Buying servers is a cost of not using the cloud.
+T c it could go down and it is hard to move to another provider
+T p a storage area could be left public
+T i you must buy servers
+
+32 c explain
+Q Why is a backup that has never been restored not to be trusted?
+A It may **not work** when it is needed.
+P not work / doesn't work / does not work / won't work / will not work / might not / may not / could fail / may fail / might fail / corrupt / corrupted / incomplete / not sure it works / don't know if it works / untested / missing data
+E Test a restore before you need one.
+X Taking more untested copies does not solve it.
+T c it might not work
+T c the files could be corrupted
+T i it takes too long to make
+
+33 s exam self exam=4
+Q A school wants an outside company to analyse its pupils' attendance. Explain two controls it should use and why.
+A **Least privilege**: give the company access to attendance only, not medical or contact details, so a leak exposes less. **Pseudonymisation**: replace names with codes whose key stays in school, so the company cannot tell who is who.
+P Names a suitable control
+P Explains why it is needed for this data
+P Names a second, different control
+P Explains why the second is needed for this data
+E Other good choices are encryption in transit, audit logging and multi factor authentication.
+X Pseudonymised data is still personal data, so the law still applies.
+
+34 c misc
+Q What does encryption at rest protect?
+A Data while it is **stored**.
+P stored / storage / store / disk / disks / file / files / saved / drive / drives / database
+W sent / network / transferred / deleted
+E A stolen disk is unreadable without the key.
+X Data at rest is not deleted data.
+T c data stored on a disk
+T i data being sent over the internet

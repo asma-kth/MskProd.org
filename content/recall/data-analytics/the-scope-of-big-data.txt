@@ -1,0 +1,320 @@
+@ What makes data big
+
+1 f def
+Q In big data, what does volume mean?
+A The **amount** of data, from terabytes to petabytes.
+P amount / quantity / size / how much / terabytes / petabytes / large / huge
+W speed
+E It outgrows the storage of a single machine.
+X How fast it arrives is velocity.
+T c how much data there is
+T i how loud it is
+T i the speed it arrives
+
+2 f def
+Q In big data, what does velocity mean?
+A How **fast** the data **arrives** and must be handled.
+P fast / speed / quickly / quick / rate / real time / continuously
+W amount / how much / size
+E Card payments arrive every second and need a fast answer.
+X The amount of data is volume.
+T c how fast the data arrives
+T i how much data there is
+
+3 f def
+Q In big data, what does variety mean?
+A The **different types** and structures of data.
+P different types / different kinds / types / kinds / structures / formats / structured and unstructured / mixed / mixture / range of
+E Tables, posts and video together are high in variety.
+X It does not mean data from many customers.
+T c different types of data
+T i lots of customers
+
+4 c def
+Q In big data, what does veracity mean?
+A How **accurate** or trustworthy the data is.
+P accurate / accuracy / trustworthy / trust / reliable / reliability / quality / uncertain / uncertainty / correct / truth / true / noise / bias
+W speed / fast / amount
+E Big data is usually dirtier than small data.
+X It is easily confused with velocity.
+T c how accurate it is
+T c whether you can trust it
+T i how fast it is
+
+5 c def
+Q In big data, what does value mean?
+A The **usefulness** or business worth that can be drawn from it.
+P useful / usefulness / worth / benefit / benefits / insight / insights / profit / business
+W the price of storage / cost of storing
+E It has to be worked for: storing data gives none.
+X It is not the cost of the storage.
+T c how useful it is to the business
+T i the price of the hard drives
+
+6 c misc
+Q Which characteristic of big data breaks a nightly batch process?
+A **Velocity**.
+P velocity / speed
+W volume / variety / veracity / value
+E A nightly run answers too late.
+X Volume breaks the storage of one machine.
+T c velocity
+T i volume
+
+7 c misc
+Q Which characteristic of big data breaks a fixed relational schema?
+A **Variety**.
+P variety
+W volume / velocity / veracity / value
+E Images and free text do not fit neat columns.
+X Velocity breaks scheduled processing.
+T c variety
+T i velocity
+
+8 c misc
+Q Which characteristic of big data breaks the storage of a single machine?
+A **Volume**.
+P volume
+W velocity / variety / veracity / value
+E The data must be spread over many machines.
+X Variety breaks the schema.
+T c volume
+T i variety
+
+9 c explain
+Q Why is "a lot of data" a weak definition of big data?
+A It does not say that **ordinary tools on one machine cannot** process it.
+P can't process / cannot process / can't be processed / cannot be processed / unable to process / can't handle / cannot handle / conventional / ordinary / normal tools / one machine / single machine / single computer / one computer / distributed / velocity / variety
+E Size alone is not the test: speed or variety can be enough.
+X Naming a number of gigabytes does not fix the definition.
+T c it doesn't mention that normal tools can't process it
+T c data can be big because of its velocity or variety
+T i because it is too short
+
+10 f misc
+Q Put these in order, smallest first: terabyte, gigabyte, exabyte, petabyte.
+A **Gigabyte**, **terabyte**, **petabyte**, **exabyte**.
+P seq: gigabyte / gb & terabyte / tb & petabyte / pb & exabyte / eb
+E Each is 1,000 times the one before.
+X A petabyte is larger than a terabyte.
+T c gigabyte, terabyte, petabyte, exabyte
+T i gigabyte, petabyte, terabyte, exabyte
+
+11 c calc
+Q How many terabytes are there in 3 petabytes?
+A **3,000**.
+P 3000
+E A petabyte is 1,000 terabytes.
+X Dividing by 1,000 goes the wrong way.
+T c 3000
+T c 3,000 TB
+T i 300
+
+@ Sources
+
+12 c scen
+Q Which source of big data do posts, comments and shared photos come from?
+A **Social media**.
+P social media / social network / social networks / social
+W sensors / transactions / logs
+E It is high in variety and low in veracity.
+X Sensors produce readings, not opinions.
+T c social media
+T i sensors
+
+13 c misc
+Q What does the Internet of Things mean?
+A **Everyday devices** and sensors **connected to a network**, sending data.
+P devices / sensors / objects / things / appliances / smart
+E Smart doorbells and fitness bands are examples.
+X It is not another name for the web.
+T c devices connected to the internet that send data
+T i a list of websites
+
+14 c def
+Q What is telemetry?
+A **Automatic** measurements of how a system or product is **used**.
+P automatic / automatically / measurements / measure / how it is used / usage / how a system / tracking / recorded / remote
+E Taps, page views and scroll depth are telemetry.
+X Users do not type it in.
+T c data automatically recorded about how an app is used
+T i a phone call
+
+15 c explain
+Q Why is social media data often low in veracity?
+A It holds **opinions**, **fake** accounts, jokes and errors.
+P opinion / opinions / fake / bots / lies / lie / jokes / sarcasm / not true / untrue / false / unreliable / biased / bias / exaggerate / wrong / rumours / not checked / anyone can post
+E Nobody checks a post before it is published.
+X It is not because there is too little of it.
+T c people post things that aren't true
+T c there are fake accounts
+T i there is not enough of it
+
+16 c scen
+Q A shop joins its sales to a weather feed. What new kind of question can it answer?
+A Whether the **weather affects** what people **buy**.
+P weather / rain / hot / cold / sunny / temperature
+E Neither source could answer it alone.
+X Sales alone show what sold, not why.
+T c how the weather affects sales
+T i what the shop is called
+
+17 s explain
+Q Why does the value of big data often come from combining sources?
+A Joined sources answer **questions that neither could answer alone**.
+P couldn't answer / could not answer / can't answer / cannot answer / neither could / neither can / new questions / different questions / more questions / fuller picture / full picture / whole picture / bigger picture / patterns between / links between / connections / context / explain why
+E Sensor data with repair records can predict a failure.
+X Combining does not make the data more accurate by itself.
+T c together they answer questions they couldn't answer alone
+T c you can see links between them
+T i it makes the files smaller
+
+18 c scen
+Q Which big data source raises the greatest privacy risk by recording where a person is all day?
+A A **mobile phone**: its **location** data.
+P phone / phones / mobile / smartphone / location / gps
+W weather / census
+E Location shows home, work, worship and health visits.
+X Open data is published in groups, not by person.
+T c mobile phones
+T c GPS location data
+T i the weather feed
+
+@ Impact on organisations
+
+19 c misc need=2
+Q Give two ways big data can benefit an organisation.
+A **Better decisions**, **personalisation**, **efficiency**, **predictive maintenance**, **new products** and **fraud detection**.
+P decision / decisions
+P personalisation / personalise / personalised / recommendations / recommend / tailored / targeted
+P efficiency / efficient / save money / saves money / reduce costs / lower costs / optimise
+P maintenance / before it breaks / before they fail
+P new products / new services / sell / selling
+P fraud
+P predict / prediction / forecast / forecasting / demand / trends / patterns
+E Each needs someone to analyse the data.
+X Having the data is not itself a benefit.
+T c better decisions and spotting fraud
+T c personalised offers and predicting demand
+T p recommendations for customers
+T i bigger hard drives
+
+20 c misc need=2
+Q Give two costs of a big data project, other than buying storage.
+A **Processing power**, **specialist staff**, **governance**, **security** and **energy**.
+P processing / compute / computing power / servers / hardware
+P staff / specialists / skills / training / experts / wages / data scientists
+P governance / compliance / legal
+P security / breach / protecting
+P energy / electricity / cooling / power
+P software / licences / maintenance
+E They continue for as long as the project does.
+X The data being free does not make the project free.
+T c specialist staff and electricity
+T p paying experts
+T i the price of paper
+
+21 c scen
+Q An airline changes an engine part because its vibration data looks unusual. What is this called?
+A **Predictive maintenance**.
+P predictive maintenance / predictive
+W personalisation / reactive
+E It is replaced before it fails, not after.
+X Waiting for it to break is reactive maintenance.
+T c predictive maintenance
+T i personalisation
+
+22 c explain
+Q Why is one breach worse for an organisation that holds big data?
+A **Far more people and details** are exposed at once.
+P more people / more data / more details / millions / everyone / all at once / more is exposed / more exposed / more records / more information / larger number / affects more
+E Everything is concentrated in one place.
+X Encryption reduces the harm, but does not remove the risk.
+T c more people's data is exposed
+T i it costs less
+
+23 c explain
+Q Why does having more data not always lead to better decisions?
+A It may be **poor quality**, or **never analysed**.
+P quality / inaccurate / wrong / biased / bias / dirty / errors / not accurate / unreliable / never analysed / not analysed / nobody analyses / no one analyses / not used / unused / irrelevant / not relevant / misleading / misunderstood / too much
+E The right question and clean data matter more.
+X A larger biased sample is still biased.
+T c the data might be inaccurate
+T c nobody analyses it
+T i more data is always better
+
+@ Impact on people and society
+
+24 c def
+Q What is a filter bubble?
+A Being shown only content that **matches what you already like or believe**.
+P already like / already believe / already agree / same views / same opinions / own views / own opinions / agree with / similar / only see / only shown / only what you / one side
+E Personalised feeds hide other points of view.
+X It is not a spam filter.
+T c you only see things you already agree with
+T i a spam filter
+
+25 c misc need=2
+Q Give two ways big data can harm individuals.
+A **Surveillance**, **profiling** that affects credit or insurance, **filter bubbles**, **price discrimination** and **unexplained automated decisions**.
+P surveillance / tracked / tracking / watched / privacy / spied
+P profiling / credit / insurance / loan / judged
+P bubble / bubbles / one side
+P price / prices / charged more / pay more / discrimination
+P automated / decisions / cannot explain / can't explain / unfair
+P breach / stolen / leaked / leak / identity
+E People often do not know it is happening.
+X Free apps are a benefit, paid for with data.
+T c loss of privacy and being charged more
+T p being tracked
+T i free apps
+
+26 c scen
+Q Two people see different prices for the same flight, based on their browsing. What is this called?
+A **Price discrimination**, or dynamic, personalised pricing.
+P price discrimination / personalised pricing / dynamic pricing / personalised prices / discrimination
+W filter bubble / predictive maintenance
+E The seller guesses what each person would pay.
+X A public sale price is the same for everyone.
+T c price discrimination
+T i a filter bubble
+
+27 c misc
+Q Give one use of big data in healthcare.
+A **Drug discovery**, **screening** a population, or **spotting an outbreak**.
+P drug / drugs / medicine / medicines / screening / outbreak / outbreaks / disease / diseases / diagnose / diagnosis / cancer / predict / research / treatment / treatments / spread
+E Patterns appear across millions of records.
+X A single patient's chart is not big data.
+T c finding disease outbreaks early
+T c discovering new medicines
+T i choosing the colour of a ward
+
+28 c misc
+Q How do smart grids use big data?
+A To **balance** the supply of **energy** with **demand**, minute by minute.
+P balance / balancing / supply / demand / how much electricity / how much energy / match
+E Homes report how much energy they are using.
+X They do not generate the power.
+T c match the electricity supply to demand
+T i they store photos
+
+29 c misc need=2
+Q How can big data affect employment, for better and for worse?
+A It **creates** new, skilled jobs, but **automates** some others away.
+P creates / create / new jobs / more jobs / data jobs / data scientists / jobs created
+P automate / automated / automates / automation / lost / lose / losses / replaced / replace / redundant / unemployment / fewer
+E The new jobs need different skills.
+X It does not leave every job unchanged.
+T c new data jobs are created but some jobs are automated
+T p some people lose their jobs
+T i nothing changes
+
+30 s exam self exam=4
+Q A city puts sensors in every bin and every parking space. Explain which characteristics of big data this involves and what the city could gain.
+A Thousands of sensors reporting all day give high **volume** and **velocity**, so results must be handled as they arrive. Sensors fail or drift, which is a **veracity** problem. The city could empty **only full bins**, saving fuel, and **guide drivers to free spaces**, cutting traffic.
+P Names a characteristic, such as volume or velocity, and links it to the sensors
+P Names a second characteristic and links it to the sensors
+P Explains a gain from the bins
+P Explains a gain from the parking spaces
+E Always tie each V to the scenario.
+X Listing the Vs with no link to the city earns little.
