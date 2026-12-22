@@ -1,0 +1,284 @@
+@ Framing the problem
+
+1 c scen
+Q "Detect fraud" is a vague aim. Which is better, and why: "Flag payments for a person to review", or "Use a neural network"?
+A **Flag payments for a person to review**: it names the **decision** that the model will support.
+P flag / review / decision / first / what it will do / action / purpose / specific / clear / clearer
+W neural network / second / both
+E The method is chosen later.
+X A neural network is a tool, and not an aim.
+T c the first because it says what decision will be made
+T i the second
+
+2 c def
+Q What is a baseline?
+A A **simple method** that the model **has to beat**.
+P simple / simplest / beat / compare / comparison / most common / minimum / basic
+W the best possible model / the bottom of a graph / the first line of code / the test set
+E For example, always giving the most common answer.
+X It is not the final model.
+T c a simple approach to compare your model with
+T i the best possible model
+
+3 c calc
+Q In a town, 2% of the letters are lost. A model says "not lost" for every letter. How accurate is it, and how many of the lost letters does it find?
+A **98%** accurate, and it finds **none**.
+P seq: 98 & 0 / seq: 98 & none / seq: 98 & nothing / seq: 98 & zero / seq: 98 & no letters / seq: 98 & doesn't find / seq: 98 & not any
+W seq: 2 & all / seq: 98 & all / seq: 98 & 98 / seq: 98 & most
+E So accuracy can mislead when one class is rare.
+X A high accuracy does not make it useful.
+T c 98% and it finds none of them
+T i 98% and it finds all of them
+
+4 c calc
+Q A model flags 40 payments, and 30 of them are fraud. There were 60 frauds in all. Work out the precision and the recall.
+A Precision is **0.75**, and recall is **0.5**.
+P seq: 0.75 & 0.5 / seq: 75% & 50% / seq: 3/4 & 1/2 / seq: 30/40 & 30/60
+W seq: 0.5 & 0.75 / seq: 50% & 75% / seq: 0.67 & 0.5 / seq: 1/2 & 3/4
+E 30 out of the 40 that were flagged, and 30 out of the 60 that existed.
+X Precision is about the flags, and recall is about the frauds.
+T c 0.75 and 0.5
+T i 0.5 and 0.75
+
+5 c scen
+Q For a test that looks for a serious illness, which mistake is usually worse: missing a sick person, or worrying a healthy one?
+A **Missing a sick person**: they would get **no treatment**.
+P sick / ill / first / false negative / no treatment / not treated / untreated / could die / might die / get worse / gets worse
+W healthy / second / false positive / both the same
+E So the threshold is set to catch more, and doctors check the rest.
+X False alarms have a cost as well, but it is usually smaller.
+T c missing a sick person because they won't be treated
+T i worrying a healthy one
+
+@ Data
+
+6 c def
+Q What is data leakage in machine learning?
+A The model is trained with **information that it will not have** when it is really used.
+P won't have / will not have / not have / wouldn't have / would not have / not available / isn't available / from the test set / test data / test set / future / after the outcome / cheating / gives away the answer / the answer
+W hackers steal the data / a disk breaks / the file is too large / data is lost
+E The model looks brilliant in tests, and fails in real life.
+X It is not the same as a leak of private data.
+T c training with information it won't have in real use
+T i hackers steal the data
+
+7 c scen
+Q A model that predicts who will leave a gym uses the column "date of leaving". Why must this column go?
+A It is only known **after** the person has left: it **gives away the answer**.
+P after / gives away / give away / the answer / leak / leakage / already left / isn't known until / not known until / won't be known / wouldn't be known / won't know it / wouldn't know it / not have / wouldn't have / cheating / only filled in
+W it is a date / it has too many digits / it is private only / members dislike it
+E When the model is really used, the column will be empty.
+X The model would score well, but would be no use.
+T c because you only know it after they have left
+T i it has too many digits
+
+8 c explain
+Q You have three years of sales, and want to predict next month. Why is a random split into training and test sets unfair?
+A The model would be tested on the **past**, after learning from the **future**.
+P past / future / later / time / after / order / newer / next month / not happened / hasn't happened / earlier
+W random numbers are illegal / sales have no labels / the sets would be too small
+E Train on the older months, and test on the newest.
+X A random split is fine when time does not matter.
+T c it would learn from the future and be tested on the past
+T i sales have no labels
+
+9 s scen
+Q Each patient has ten scans. Some of one patient's scans are in the training set, and others are in the test set. What is the danger?
+A The model may **recognise the patient**, and not the illness, so the score is **too good**.
+P recognise the patient / recognise the person / recognises the patient / recognises the person / remember the patient / remembers the patient / memorise / memorised / memorises / memory / same patient / same person / already seen / seen before / seen the patient / too good / too high / leak / leakage / not a fair test / isn't a fair test / unfair
+W the scans will be lost / the patient will complain / ten is too few / the model will be too slow
+E All the scans of one patient should be in the same set.
+X The scans are different pictures, but they are not independent.
+T c it could recognise the patient so the score is too high
+T i ten is too few
+
+@ Experiments
+
+10 c def
+Q Some settings of a network are chosen by people before training begins. What are they called? Give one example.
+A **Hyperparameters**, such as the **learning rate** or the **number of layers**.
+P hyperparameter / hyperparameters / hyper parameters / hyper parameter
+P learning rate / layers / layer / batch size / batch / epochs / epoch / dropout / neurons / number of trees / depth / kernel size
+W weights / biases
+E They are chosen before training, and not learned in it.
+X The weights and biases are parameters.
+T c hyperparameters, like the learning rate
+T p the learning rate
+T i the weights and the biases
+
+11 c calc
+Q A grid search tries 4 learning rates with 3 batch sizes and 2 depths. How many models must be trained?
+A **24**.
+P 24
+W 9 or / 12 / 14 / 432
+E 4 times 3 times 2.
+X Adding them gives only 9.
+T c 24
+T i 9
+
+12 s explain
+Q With 9 trials each, why does random search often beat a grid of 3 by 3?
+A It tries **9 different values** of the setting that matters most, and the grid tries **only 3**.
+P 9 different / nine different / more values / more different / different values / only 3 / only three / repeats / repeating / same values / wastes / waste / more settings
+W random numbers are lucky / a grid is illegal / it trains more models / it is always faster
+E Often only one or two of the settings really matter.
+X Both of them train the same number of models here.
+T c it tries more different values of the important setting
+T i it trains more models
+
+13 c explain
+Q Why should the test set be used only once, at the very end?
+A If you **make choices** with it, it is **no longer a fair test**.
+P fair / unfair / biased / choices / choose / tuned / tuning / tune / overfit / overfits / overfitting / unseen / not seen / hasn't seen / never seen / honest / true score / real score / real performance / new data
+W it wears out / it is expensive to read / it is too small to read twice / the law says so
+E The validation set is there for making choices.
+X Looking "just to check" many times has the same effect.
+T c otherwise you tune to it and it isn't a fair test
+T i it wears out
+
+@ Many GPUs
+
+14 c compare
+Q Two ways to share training between GPUs: each has the whole model and different examples, or each has different layers. Which is data parallelism?
+A The **first**.
+P first / whole model / different examples / full copy / copy of the model / different data
+W second / different layers / both / neither of them
+E The gradients are averaged, so that all the copies stay the same.
+X The second is pipeline parallelism.
+T c the first
+T i the second
+
+15 s explain
+Q When must the model itself be split between GPUs?
+A When it is **too large for the memory** of one GPU.
+P too large / too big / not fit / doesn't fit / does not fit / won't fit / can't fit / cannot fit / memory / bigger than
+W when it is too small / when it is finished / when there is too little data / always
+E Different GPUs then hold different layers, or parts of a layer.
+X For a small model, it only makes things slower.
+T c when it doesn't fit in one GPU's memory
+T i when it is too small
+
+16 s misc
+Q A training run lasts six weeks. Why does it save a checkpoint every hour?
+A So that a **crash** does not mean **starting again** from the beginning.
+P crash / crashes / crashed / fail / fails / failure / power cut / breaks / goes wrong / start again / starting again / restart / start over / don't lose everything / doesn't lose everything / don't lose the / don't lose all / don't have to start / lose / loses / lost / carry on / continue / resume / backup / back up
+W to use up disk space / to publish it / to make it learn faster / to change the data
+E With thousands of GPUs, something breaks nearly every day.
+X It does not improve the model.
+T c so they don't lose everything if it crashes
+T i to make it learn faster
+
+@ Going live
+
+17 c compare
+Q Which kind of prediction suits each, batch or online: tomorrow's shopping suggestions for every customer, and checking a card payment?
+A **Batch** for the suggestions, and **online** for the payment.
+P seq: batch & online
+W seq: online & batch / both batch / both online
+E The payment needs its answer in a fraction of a second.
+X "Online" here means one at a time, as each request arrives.
+T c batch, then online
+T i online, then batch
+
+18 c scen
+Q A new model answers 2% of the requests, and the old one answers the rest. What is this called, and why is it done?
+A A **canary release**: if the new model is bad, **few people are affected**.
+P canary / few people / fewer people / small number / only a few / less risk / safer / safe / test it / small group / problems early
+W shadow mode / drift / a baseline / data parallelism / to save money
+E If all is well, its share is raised step by step.
+X In shadow mode, the new model's answers would not be used at all.
+T c a canary release, so only a few people are affected if it fails
+T i shadow mode
+
+19 s compare
+Q What is different about shadow mode?
+A The new model gets the real requests, but its **answers are not used**: they are only **compared**.
+P not used / aren't used / are not used / never used / not shown / aren't shown / never shown / not seen by / only compared / compared / compare / nobody sees / no one sees / users don't see / hidden / behind the scenes / alongside
+W everybody gets the new answers / it runs only at night / it has no model
+E So it is a test without any risk for the users.
+X It needs extra computing, because both models run.
+T c its answers aren't shown to users, just compared
+T i everybody gets the new answers
+
+@ Watching it
+
+20 c compare
+Q Which is data drift, and which is concept drift: the customers get younger, or fraudsters invent a new trick?
+A The **younger customers** are data drift, and the **new trick** is concept drift.
+P seq: data & concept / pair: younger / customers / ages / first ~ data ; pair: trick / fraudsters / second / fraud ~ concept
+W seq: concept & data / pair: younger / customers / first ~ concept ; pair: trick / fraudsters / second ~ data
+E In one the inputs change, and in the other the right answers change.
+X Both of them can make an old model worse.
+T c the first is data drift and the second is concept drift
+T i the first is concept drift and the second is data drift
+
+21 c explain
+Q A model worked well last year, and nobody has touched it since. Why might it be worse now?
+A The **world has changed** since it was trained.
+P world has changed / world changes / things have changed / has changed / have changed / changed / change / changes / drift / out of date / outdated / old data / new trends / different now / behaviour
+W its weights have worn out / it is tired / it forgot / someone must have deleted it
+E So models have to be watched, and trained again on new data.
+X The numbers inside it are exactly the same as before.
+T c because the world has changed since it was trained
+T i its weights have worn out
+
+22 c scen
+Q Name one thing that you would watch after a model goes live.
+A Its **inputs**, its **predictions**, its **accuracy**, its **speed** or its **cost**.
+P input / inputs / predictions / prediction / accuracy / accurate / errors / error / mistakes / speed / latency / cost / costs / drift / complaints / feedback / fairness / precision / recall / how fast / time / correct / data
+W the colour of the server / the logo
+E An alarm should go off when one of them changes suddenly.
+X Watching only whether the server is running would miss most problems.
+T c its accuracy on new data
+T i the logo
+
+23 c output
+Q What does this program display?
+```python
+weekly_accuracy = [0.91, 0.90, 0.92, 0.84, 0.79]
+alarms = [week for week, score in enumerate(weekly_accuracy, 1) if score < 0.85]
+print(alarms)
+```
+A `[4, 5]`
+P seq: 4 & 5
+W seq: 3 & 4 / seq: 0.84 & 0.79 / seq: 1 & 2 & 3
+E The weeks are counted from 1.
+X The list holds the numbers of the weeks, and not the scores.
+T c [4, 5]
+T i [3, 4]
+
+24 c misc
+Q Name one thing that a model card should say.
+A What the model is **for**, how it was **trained**, how well it works for **different groups**, or its **limits**.
+P limit / limits / limitation / limitations / intended / purpose / what it is for / what it's for / what it does / groups / group / performance / accuracy / how well / trained / training data / data / risk / risks / should not be used / shouldn't be used / not for / mistakes / bias / ethical
+W the price / the programmer's salary / the colour / the password
+E It helps other people to decide whether they should use the model.
+X It is not an advert.
+T c its limitations
+T i the price
+
+25 s explain need=2
+Q In a real product, the machine learning code is only a small part. Name two of the other parts.
+A For example, **collecting data**, **checking data**, **serving** the model, and **monitoring** it.
+P collect / collecting / gathering / gather / data collection / pipeline / pipelines
+P check / checking / cleaning / clean / test / testing / tests
+P server / servers / serve / serving / deploy / deployment / hosting / infrastructure / hardware
+P monitor / monitoring / logs / logging / watching / alerts
+P interface / app / website / security / users / database / storage
+W only the weights
+E A good model in a poor system is still a poor product.
+X Most of the work is not in choosing the network.
+T c collecting data and monitoring
+T p monitoring
+T i nothing else
+
+26 s exam self exam=5
+Q A hospital wants a model that predicts which patients will miss their appointment, so that they can be sent a reminder. Describe how you would take this from an idea to a working system.
+A I would first agree on the decision: patients with a high risk get a phone call. The baseline is to call everybody who has missed an appointment before. Calling somebody who would have come costs little, but missing somebody wastes a doctor's time, so I would want a high recall. I would train on older appointments and test on the newest ones, using only what is known on the day of the booking. I would let the model run in shadow mode, and then use it in one clinic first. Afterwards I would watch its accuracy every month, check that it is fair to different groups, and train it again when it gets worse.
+P The decision and the way of measuring success are fixed first
+P There is a simple baseline to compare with
+P The test data is newer than the training data, or leakage is avoided in another way
+P It is introduced carefully, for example in one clinic or in shadow mode
+P It is monitored, and trained again when needed
+E Use the hospital at each stage: what is known, what a mistake costs, and who acts.
+X Beginning with "I would use a deep network" skips the most important questions.

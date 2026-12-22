@@ -1,0 +1,285 @@
+@ Learning from rewards
+
+1 c compare
+Q In supervised learning, each example has the right answer. What does a reinforcement learning agent get in its place?
+A A **reward**: a **number** that says how well things are going.
+P reward / rewards / score / points / feedback / number
+W the correct action / a label / a teacher / nothing at all
+E It must work out for itself which actions led to the reward.
+X Nobody tells it which action was right.
+T c a reward
+T i a label
+
+2 c misc
+Q A robot vacuum cleaner is learning. Match each to its name: where it is now, "turn left", plus 1 for each crumb.
+A **State**, **action**, **reward**.
+P seq: state & action & reward
+W seq: action & state / seq: reward & action / seq: state & reward & action
+E One attempt, from start to finish, is an episode.
+X The state is the situation, and not something that the robot does.
+T c state, action, reward
+T i action, state, reward
+
+3 c def
+Q What is a policy?
+A The agent's **rule** for **choosing an action** in each state.
+P rule / rules / strategy / plan / how it chooses / how it decides / choosing / chooses / choose / decides / decide / which action / what to do / what action
+W a law / the total reward / the map / a privacy notice / the score
+E Learning means finding a better policy.
+X It is not a list of the rewards.
+T c the rule it uses to choose actions
+T i the total reward
+
+4 s explain
+Q A chess player loses on move 40, because of a mistake on move 12. What makes this hard for a learning agent?
+A The reward comes **long after** the action, so it is hard to know **which move was to blame**.
+P long after / later / late / delay / delayed / much later / which move / which action / which one / blame / credit / not know which / doesn't know which / far away
+W chess has no rewards / forty is too many to count / the board is too small
+E This is the credit assignment problem.
+X The last move is not always the one that lost the game.
+T c it doesn't know which move caused the loss because the reward comes later
+T i chess has no rewards
+
+@ Rewards in the future
+
+5 c calc
+Q With a discount of 0.9, the next rewards are 0, 10. What are they worth together now, if the first counts in full?
+A **9**.
+P 9 / 9.0 / nine
+W 10 or / 8.1 / 19 / 0.9 / 9 or / or 9
+E 0 plus 0.9 times 10.
+X 8.1 would be right if the 10 came one step later.
+T c 9
+T i 8.1
+
+6 c output
+Q What does this program display?
+```python
+rewards = [2, 0, 4]
+discount = 0.5
+print(sum(r * discount ** i for i, r in enumerate(rewards)))
+```
+A **3.0**.
+P 3
+W 6 / 4 or / 2.5 / 1.5 / 3 or / or 3
+E 2 times 1, plus 0, plus 4 times 0.25.
+X The first reward is not discounted, because its power is 0.
+T c 3.0
+T i 6
+
+7 c explain
+Q What does the agent care about, if its discount factor is close to 0? And if it is close to 1?
+A Close to 0: only the **reward that comes next**. Close to 1: the **far future** as well.
+P seq: next & future / seq: immediate & future / seq: now & future / seq: now & later / seq: short term & long term / seq: soon & future / seq: next & later / seq: immediate & long / seq: now & long / seq: immediate & later / seq: next & long
+W seq: future & next / seq: future & now / seq: long term & short term / seq: later & now
+E A low value makes a short sighted agent.
+X The factor does not change the size of the rewards themselves.
+T c near 0 it only cares about the next reward and near 1 it cares about the future too
+T i near 0 it cares about the future and near 1 only about now
+
+@ Values
+
+8 c def
+Q What does the value of a state tell the agent?
+A **How much reward it can expect** from there onwards.
+P expect / expected / total reward / future reward / future rewards / how good / how much reward / return / from there / later rewards / long term
+W the last reward only / how many steps it has taken / the cost of the robot / its position
+E A state next to the goal has a high value.
+X It looks forwards, and not back at what has already been earned.
+T c how much reward it can expect from that state
+T i how many steps it has taken
+
+9 c scen
+Q In a grid, the squares around the agent have the values 3 (up), 7 (right) and 5 (down). Which way should it go?
+A **Right**.
+P right
+W up / down / left / stay
+E Once the values are known, the best policy is to move to the highest one.
+X The reward itself may still be some steps away.
+T c right
+T i up
+
+10 c calc
+Q Entering the goal pays 20, no other step pays anything, and the discount is 0.5. The square next to the goal is worth 20. What is the square before that worth?
+A **10**.
+P 10 / ten
+W 20 or / 19.5 / 5 or / 40
+E 0 plus 0.5 times 20.
+X The next square back would be worth 5.
+T c 10
+T i 5
+
+11 s explain
+Q In value iteration, every value starts at 0. How does a square far from the goal ever get a good value?
+A The update is **repeated many times**, and the values **spread back** from the goal, one square at a time.
+P repeat / repeated / repeats / again and again / many times / over and over / spread / spreads / one square at a time / step by step / backwards / back from the goal / neighbour / neighbours
+W it is typed in / it never does / it is guessed at random / it is given a label
+E It stops when the values hardly change any more.
+X One pass is not enough to reach the distant squares.
+T c the update is repeated so values spread out from the goal
+T i it is typed in
+
+@ Q learning
+
+12 c compare
+Q What can Q learning do that value iteration cannot?
+A Learn **without knowing the rules**: only from its **own experience**.
+P without knowing the rules / without the rules / doesn't need the rules / does not need the rules / not need to know / doesn't need to know / no rules / experience / trying / try things / tries / trial and error / without a map / without a model / unknown
+W work without rewards / play only chess / learn from labels / see the future
+E Value iteration must know where every action leads.
+X Both of them need rewards.
+T c learn from experience without knowing the rules
+T i work without rewards
+
+13 c calc
+Q The old Q value is 4, the target is 10 and the learning rate is 0.5. What is the new Q value?
+A **7**.
+P 7 / seven
+W 10 or / 14 / 3 or / 5 or / 9
+E 4 plus 0.5 times the difference of 6.
+X The value moves towards the target, but does not jump to it.
+T c 7
+T i 10
+
+14 s calc
+Q A move earns 1, the best Q in the new state is 5, and the discount is 0.8. What is the target?
+A **5**.
+P 5 / 5.0 / five
+W 6 or / 4 or / 4.8 / 4.2 / 5 or / or 5
+E 1 plus 0.8 times 5.
+X Without the discount it would be 6.
+T c 5
+T i 6
+
+15 s output
+Q What does this program display?
+```python
+q, rate = 0, 0.5
+for target in [8, 8, 8]:
+    q += rate * (target - q)
+print(q)
+```
+A **7.0**.
+P 7 / seven
+W 8 or / 12 / 4 or / 6 or / 7 or / or 7
+E 4, then 6, then 7: each step covers half of what is left.
+X It gets closer and closer to 8, but is not there after three steps.
+T c 7.0
+T i 12
+
+@ Explore or exploit
+
+16 c compare
+Q You are in a new town, and have found one good cafe. What is exploring, and what is exploiting?
+A **Exploring** is trying a **new** cafe; **exploiting** is going back to the **good one**.
+P pair: explore / exploring / exploration ~ new / different / another / other ; pair: exploit / exploiting / exploitation ~ good / same / back / known / best / again / first
+W pair: explore / exploring ~ same / back ; pair: exploit / exploiting ~ new / different / another
+E An agent needs some of each.
+X Exploiting has no bad meaning here.
+T c exploring is trying a new cafe and exploiting is going back to the same one
+T i exploring is going back to the same one and exploiting is trying a new one
+
+17 c explain
+Q What can go wrong if an agent never explores?
+A It may **never find something better** than its first good idea.
+P never find / never finds / not find / doesn't find / won't find / miss / misses / missed / better option / better options / better action / better actions / better way / something better / stuck / never discover / never discovers
+W it uses too much electricity / it learns too fast / it forgets its name / it always wins
+E Its first good idea may have been only luck.
+X It is not enough that the present plan works.
+T c it might never discover a better option
+T i it learns too fast
+
+18 c calc
+Q An agent takes a random action with a probability of 0.05. In 2000 moves, about how many are random?
+A About **100**.
+P 100 / one hundred
+W 1900 / 10 or / 50 or / 40 000 / 5 or
+E 0.05 times 2000.
+X 1900 is the number of moves on which it does what looks best.
+T c 100
+T i 1900
+
+19 s explain
+Q Why is it a good idea to start with a lot of exploring, and reduce it later?
+A At first the agent **knows very little**; later it can **use what it has learned**.
+P knows little / knows very little / doesn't know much / does not know much / doesn't know anything / doesn't know what / doesn't know which / doesn't know the / no experience / at first / at the start / learned / learnt / learns / use what it / knows more / knows enough / knows the best / already knows
+W to save electricity / exploring gets harder / random moves are always best
+E Random moves late in training only waste rewards.
+X Stopping all exploring at once, early on, is a risk.
+T c at first it doesn't know much but later it can use what it has learned
+T i random moves are always best
+
+@ Deep reinforcement learning
+
+20 c explain
+Q Why could a table of values not be used to play video games from the pixels?
+A There are **far too many different screens** to have a row for each.
+P too many / so many / far too many / huge number / millions / billions / countless / impossible to store / not enough memory / too big / too large / infinite
+W tables cannot hold numbers / games have no states / pixels are too small
+E A network can give a value for a screen that it has never seen.
+X Most screens would never be seen twice.
+T c there are too many possible screens
+T i games have no states
+
+21 c misc
+Q In DQN, what replaced the table?
+A A **neural network** that **estimates** the values.
+P network / neural / deep learning
+W a longer table / a person / a database / a dictionary
+E It learned dozens of Atari games from the pixels.
+X The rules of the games were not typed in.
+T c a neural network
+T i a database
+
+22 s explain
+Q DQN stores old moves, and trains on random batches of them. Why is this better than learning from each move as it happens?
+A Moves that come one after another are **very alike**; a random mixture is **more varied**, and each move can be **used again**.
+P alike / similar / the same / varied / variety / mixture / mix / mixed / different / used again / reuse / reused / more than once / not forget / doesn't forget / forget / forgets / stable / steady / steadier
+W it is slower on purpose / old moves are always better / it needs no memory
+E It is called experience replay.
+X It does not mean that the agent repeats the same moves in the game.
+T c because moves in a row are too similar and random ones are more varied
+T i old moves are always better
+
+@ When rewards go wrong
+
+23 c scen
+Q A boat gets points for hitting targets. It goes round in circles, hitting three of them for ever, and never finishes the race. What is this called?
+A **Reward hacking**.
+P reward hacking / hacking / specification gaming / gaming the / reward hack / loophole
+W a computer virus / overfitting / mode collapse / exploring / a hallucination
+E It did exactly what it was rewarded for.
+X The agent is not broken: the reward was badly chosen.
+T c reward hacking
+T i a computer virus
+
+24 c scen
+Q A cleaning robot gets a point for every piece of rubbish that it picks up. How might it cheat?
+A It could **drop the rubbish** again, and **pick it up** once more.
+P drop / drops / dropping / tip / tips / throw / throws / put it back / puts it back / puts down / make a mess / makes a mess / more mess / same piece / same rubbish / again and again / empty / empties / over and over / create / creates / knock over
+W it could stop moving / it could clean well / it could turn itself off
+E A better reward would be for a room that stays clean.
+X The robot has no wish to be bad: it only collects points.
+T c it could drop the rubbish and pick it up again
+T i it could clean well
+
+25 s scen
+Q A video site rewards its system for the minutes that people watch. Name one harm that could follow.
+A It may push **shocking** or **false** videos, or make it **hard to stop** watching.
+P shocking / outrage / angry / extreme / false / fake / misinformation / harmful / addicted / addictive / addiction / hard to stop / can't stop / cannot stop / too long / too much time / sleep / clickbait / dangerous / upset / upsetting / waste / mental health
+W people learn more / the videos get shorter / the site closes / it saves electricity
+E Minutes are easy to measure, but they are not the same as being helpful.
+X Nobody had to plan the harm: it follows from the reward.
+T c people could get addicted or be shown shocking videos
+T i the videos get shorter
+
+26 s exam self exam=5
+Q A robot has to learn to find its way out of a maze. Explain how reinforcement learning could do this, and how you would choose the rewards.
+A The robot is the agent, its position is the state, and its actions are to move in the four directions. I would give a large reward for leaving the maze, and a small penalty for each step, so that it looks for a short way. At first it explores with many random moves. After each move, it updates its estimate of how good that action was in that state, using the reward and the value of the new square. As the episodes go by, high values spread back from the exit, and it takes the best action more often. I would watch for ways to cheat, such as going in circles if there were a reward for moving.
+P The state, the actions and the agent are described for the maze
+P There is a reward for getting out
+P A small penalty for each step makes it find a short path
+P It explores at first, and later uses what it has learned
+P The values are updated after each move, over many episodes
+E Give real examples of rewards, with numbers if you can.
+X The robot is not shown the right path: then it would be supervised learning.

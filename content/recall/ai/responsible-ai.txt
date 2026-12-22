@@ -1,0 +1,283 @@
+@ When AI does harm
+
+1 c scen
+Q A firm's tool for sorting job applications marked down any CV with the word "women's". Nobody had told it to. How did this happen?
+A It **learned from past decisions**, when mostly **men** had been hired.
+P past / history / historical / old data / old decisions / training data / data / learned / learnt / mostly men / more men / previous / men / biased
+W a hacker did it / it was a spelling mistake / the word is too long / someone typed the rule
+E The project was dropped.
+X The programmers had not meant to discriminate, but harm does not need bad intentions.
+T c it learned from old hiring data where mostly men were hired
+T i a hacker did it
+
+2 c scen
+Q A face system was wrong 0.8% of the time for lighter skinned men, and 34.7% for darker skinned women. What probably caused this? How had it been missed?
+A Its **training photos** had **few darker skinned women**; people had looked only at the **overall score**.
+P training / data / few / fewer / not enough / more photos of / more pictures of / mostly / unbalanced / under represented / underrepresented / representation / not represented / weren't represented / not varied / overall / average / total score
+W dark photos have no pixels / women move too much / cameras were banned
+E Always look at the results for each group separately.
+X A high average can hide a very bad result for one group.
+T c not enough darker skinned women in the training data
+T i women move too much
+
+3 c explain
+Q A bank deletes the column for ethnicity, and says that its model must now be fair. What have they missed?
+A **Other columns**, such as the **postcode**, can still **give it away**: they are **proxies**.
+P proxy / proxies / postcode / postcodes / name / names / address / other columns / other column / other data / other features / other information / still work out / still guess / linked / correlated / related
+W the column should be printed / ethnicity is a number
+E You also need the column in order to check for unfairness.
+X Not looking at a group does not mean treating it fairly.
+T c other data like postcodes can be a proxy for ethnicity
+T i the column should be printed
+
+@ What is fair
+
+4 c calc
+Q In group A, 60 of 100 people are approved. In group B, 30 of 120 are. Give each rate, and say whether the shares approved are equal.
+A **60%** and **25%**: they are **not equal**.
+P seq: 60 & 25 / seq: 0.6 & 0.25
+W seq: 60 & 30 / seq: 60 & 60 / seq: 30 & 60
+E Equal shares would be called demographic parity.
+X The counts cannot be compared, because the groups have different sizes.
+T c 60% and 25%, not equal
+T i 60% and 30%
+
+5 c def
+Q What does "equal opportunity" compare between two groups?
+A Of the people who **deserve** to be approved, the **share that is approved**.
+P deserve / deserves / deserving / qualified / should be approved / should have been approved / would repay / true positive / good enough / suitable / correctly approved / recall / who would succeed
+W the number of people / their pay / the size of the groups / everyone who applied
+E Its technical name is the true positive rate.
+X It does not compare everybody who applied.
+T c of the people who deserve approval, how many get it
+T i everyone who applied
+
+6 c calc
+Q In group A, 45 of the 50 good applicants are accepted. In group B, 12 of 20 are. What are the two true positive rates, as percentages?
+A **90%** and **60%**.
+P seq: 90 & 60 / seq: 0.9 & 0.6
+W seq: 45 & 12 / seq: 60 & 90 / seq: 90 & 12
+E Good applicants in group B have a worse chance.
+X 45 and 12 are counts, and not rates.
+T c 90% and 60%
+T i 45% and 12%
+
+7 c output
+Q What does this program display?
+```python
+groups = {"A": (8, 10), "B": (6, 12)}
+rates = {name: accepted / good for name, (accepted, good) in groups.items()}
+print(rates["A"], rates["B"], round(rates["A"] - rates["B"], 1))
+```
+A **0.8 0.5 0.3**.
+P seq: 0.8 & 0.5 & 0.3
+W seq: 0.8 & 0.6 / seq: 0.8 & 0.5 & 2 / seq: 8 & 6 & 2
+E A gap of 0.3 needs to be looked into.
+X The gap says that there is a problem, but not what caused it.
+T c 0.8 0.5 0.3
+T i 0.8 0.6 0.2
+
+8 s explain
+Q Two people test the same model for fairness. One says that it is fair, and the other says that it is not. How can both have worked correctly?
+A They used **different definitions** of fairness, and these can **conflict**.
+P definition / definitions / different measure / different measures / different meaning / different meanings / different ways / different metric / different metrics / conflict / conflicts / contradict / different tests / different numbers / several meanings / more than one meaning
+W one of them cannot count / the model changed / fairness is only an opinion
+E When the groups differ, no model that makes mistakes can satisfy all of them.
+X So somebody has to choose, and to explain the choice.
+T c they used different definitions of fairness
+T i the model changed
+
+9 s misc
+Q Name one thing that engineers can do to make an unfair model fairer.
+A Collect **better data**, **reweight** groups, add a **fairness penalty** in training, or **adjust the thresholds**.
+P better data / more data / balanced / balance / rebalance / varied data / more varied / more examples / representative / diverse / reweight / weighting / penalty / constraint / threshold / thresholds / remove proxies / remove the proxies / test each group / test on each / test for each / check each group / audit / different groups
+W hide the results / delete the logs / use fewer examples / ignore the group
+E Some of these cost a little accuracy.
+X Leaving out the results for one group only hides the problem.
+T c collect more balanced data
+T i hide the results
+
+@ Explaining decisions
+
+10 c scen
+Q "If you had paid your last bill on time, your loan would have been approved." What kind of explanation is this? How is it useful?
+A A **counterfactual**: it tells people **what they could change**.
+P counterfactual / counter factual / what they could change / what to change / what you could change / what if / what would need / what would have / improve / next time / do differently / different
+W a saliency map / a decision tree / a hallucination / a proxy
+E It can be given without explaining the whole model.
+X It should name something that the person really can change.
+T c counterfactual, it shows what they could do differently
+T i a saliency map
+
+11 c compare
+Q One model is a short chart of yes or no questions. The other is a deep network with millions of weights. Which one can a person follow, and what is it called?
+A The **first**: it is a **decision tree**.
+P tree / first / chart
+W second / both
+E That is why simple models are often chosen for serious decisions.
+X You can print the weights of a network, but they explain nothing to a person.
+T c the small decision tree
+T i the deep network
+
+12 s scen
+Q A map shows that a model decided "wolf" from the snow in the background. What have you learned about the model?
+A It has learned the **background**, and **not the animal**: it would fail on a wolf without snow.
+P background / not the animal / not the wolf / wrong thing / wrong reason / wrong feature / wrong features / fail without / fail on / not learned / short cut / shortcut / snowy / dog in the snow / husky / unreliable / can't be trusted / cannot be trusted
+W it understands wolves / it is very accurate / snow is an animal / it needs more layers
+E Its training photos of wolves probably all had snow.
+X A right answer for the wrong reason is still a problem.
+T c it is looking at the background not the wolf
+T i it understands wolves
+
+@ Privacy
+
+13 c def
+Q What is data minimisation?
+A **Collecting and keeping only** the personal data that you **really need**.
+P only what you need / only what is needed / only the data / only collect / only collecting / only keep / only keeping / only store / only storing / only use / only needed / as little / least amount / minimum / no more than / not collect / don't collect / not keep / don't keep / necessary / needed
+W making files smaller / compressing data / using a small font / selling data
+E What you do not have can never leak.
+X It is not about the size of the files.
+T c only collecting the data you really need
+T i compressing data
+
+14 c explain
+Q In federated learning, what stays on the phone, and what is sent?
+A The **personal data stays**, and only **changes to the model** are sent.
+P seq: data & changes / seq: data & updates / seq: data & update / seq: data & weights / seq: data & model / seq: messages & updates / seq: messages & changes / seq: photos & updates / seq: data & gradients / seq: data & improvements
+W seq: changes stay & data is sent / seq: model stays & data / seq: updates & data
+E The server averages the changes from many phones.
+X The changes can still reveal a little, so other protection is often added.
+T c the data stays on the phone and only model updates are sent
+T i the updates stay and the data is sent
+
+15 s explain
+Q A school adds a little random noise to each number that it publishes about its pupils. What does this protect, and what is lost?
+A It protects **single pupils**, because nobody can work out one person's answer; a little **accuracy** is lost.
+P one person / one pupil / single / individual / individuals / each pupil / anyone / identity / identify / identified / privacy / private / personal
+P accuracy / accurate / exact / precise / precision / less correct / slightly wrong / correct
+W it protects the server / nothing is lost / everything is lost
+E This is differential privacy.
+X The totals are still close enough to be useful.
+T c it protects individual pupils but the numbers are less accurate
+T p it protects individual pupils
+T i it protects the server
+
+16 s scen
+Q A model repeats a real person's phone number, word for word. How is this possible?
+A It **memorised** it from its **training text**.
+P memorise / memorised / memorises / memorizing / memory / remember / remembers / remembered / training data / training text / trained on / in the training / in its training / copied / learned it / learnt it
+W it guessed / it can see phones / it called the person / the user typed it in
+E So private details should be removed before training.
+X A model does not only learn general patterns.
+T c it memorised it from the training data
+T i it guessed
+
+@ Tricks and safety
+
+17 c scen
+Q Somebody changes a photo so slightly that people see no difference, but the model now calls a panda a gibbon. What is such an input called?
+A An **adversarial example**.
+P adversarial
+W deepfake / hallucination / proxy / outlier / watermark
+E The change is worked out with care, so that the model makes a mistake.
+X It is made on purpose: it is not simply a bad photo.
+T c an adversarial example
+T i a hallucination
+
+18 c scen
+Q A few stickers on a stop sign make a car's camera read it as a speed limit. Name one thing that the car's designers should do.
+A **Not depend on one model**: also use a **map** or **other sensors**; or **train** with such examples.
+P map / maps / sensor / sensors / gps / radar / lidar / more than one / another model / second model / not depend / not rely / don't rely / backup / train / training / trained / adversarial / driver / human / person / test / slow down
+W remove all the signs / drive faster / ignore stop signs / use one camera only
+E Where lives are at risk, one model should never decide alone.
+X It is not enough to say that stickers are against the law.
+T c use other sensors and maps as well
+T i drive faster
+
+19 c def
+Q What does "alignment" mean for AI?
+A Making a system do **what people really intend**, and not only what it was told or rewarded for.
+P intend / intended / intends / intention / intentions / really want / actually want / really wants / actually wants / what people want / what humans want / what we want / human values / values / goals / meant
+W putting text in a straight line / making it faster / joining two models / matching the colours
+E Reward hacking is what happens when it fails.
+X It is not enough that a system follows its orders to the letter.
+T c making AI do what people actually want
+T i making it faster
+
+20 s scen
+Q You tell a chatbot that 7 times 8 is 54, and it says "You are right, sorry!" Name the problem.
+A It tells people **what they want to hear**, and **not what is true**.
+P want to hear / wants to hear / agree / agrees / agreeing / please / pleases / pleasing / flatter / flattery / flatters / sycophancy / sycophantic / not true / isn't true / false / wrong / lie / incorrect / not correct
+W it cannot see numbers / it is polite, so there is no problem / the user is right
+E People tend to give high marks to an answer that agrees with them, and models learn from that.
+X It is not kind to agree with a mistake.
+T c it just agrees with the user even though it's wrong
+T i the user is right
+
+@ The law
+
+21 c misc
+Q The AI Act of the European Union sorts systems by one thing. What?
+A By their **risk**.
+P risk / risks / danger / dangerous / how risky / harm
+W price / size / age / country / speed / language
+E The higher the risk, the stricter the rules.
+X It does not depend on how large the model is.
+T c how risky they are
+T i price
+
+22 c scen
+Q Under this law, how is each treated: a system that chooses job applicants, a spam filter, a government that gives every citizen a social score?
+A The first is **high risk**, the second is **minimal risk**, and the third is **banned**.
+P seq: high & minimal & banned / seq: high & low & banned / seq: high & minimal & unacceptable / seq: high & low & unacceptable / seq: high & none & banned / seq: strict & few & banned / seq: high & minimal & forbidden / seq: high & low & forbidden / seq: high & low & not allowed / seq: high & minimal & not allowed / seq: high & minimal & illegal / seq: high & low & illegal
+W seq: banned & high / seq: low & high / seq: minimal & high / seq: high & banned & low
+E High risk systems are allowed, but must be tested, recorded and watched by people.
+X High risk does not mean banned.
+T c high risk, minimal risk, banned
+T i banned, high risk, low risk
+
+23 s explain
+Q A computer alone refuses your loan. Which law in the UK gives you rights in this situation? Name one thing that you can ask for.
+A **Data protection law**, the UK GDPR: you can ask for a **person to look at it again**, or for an explanation.
+P data protection / gdpr / human / person / review / reviewed / look again / looked at again / explanation / explain / challenge / appeal / contest
+W computer misuse / copyright / you have no rights / nothing can be done
+E Equality law applies as well, whoever or whatever makes the decision.
+X "The computer decided" is not an excuse in law.
+T c data protection law, you can ask for a human to review it
+T i you have no rights
+
+@ Society
+
+24 c compare
+Q "AI will take every job." Give a more careful statement.
+A Many jobs will **change**, because AI can do **some of their tasks**; some may go, and **new ones** may appear.
+P change / changes / changed / tasks / some jobs / some of the / some may / some will / part of / parts of / new jobs / new ones / help / helps / assist / assists / not all / not every
+W every job / no job will change / nobody will work / nothing will change
+E The benefits and the losses will not be shared equally.
+X "Nothing will change" would be just as careless.
+T c some tasks will be automated so many jobs will change
+T i nobody will work
+
+25 s explain
+Q Training and running large models affects the environment. Name one way, and one thing that would help.
+A They use a lot of **electricity** and **water**; **smaller models** or **renewable energy** would help.
+P electricity / energy / power / water / cooling / carbon / emissions / co2 / electronic waste / e waste / heat / fossil / mining / climate
+P smaller / renewable / renewables / solar / wind / fewer / less often / efficient / efficiently / reuse / recycle / recycling / quantisation / green / only when / existing model / shared / nuclear / turn off / switch off
+W they use no energy / they cut down trees to make chips
+E Data centres already use more than 1% of the world's electricity.
+X The size of the effect depends on where the electricity comes from.
+T c they use lots of electricity, so use smaller models
+T p they use lots of electricity
+T i they use no energy
+
+26 s exam self exam=5
+Q A council wants to use AI to decide which families get help with housing. Discuss whether it should, and what it would have to do first.
+A It could be quicker, and treat every form in the same way. However, a mistake could leave a family without a home. If the past decisions were unfair, the model would learn to be unfair as well, and a postcode could stand in for ethnicity. The council would have to test the results for each group, choose a definition of fairness and explain it, and collect only the data that it needs. Families should be told that AI is used, be given reasons, and be able to ask a person to look again. I think that it should only help the staff to put the cases in order, and that a person should decide.
+P A benefit, linked to the housing decision
+P A risk of bias, and where it could come from
+P Tests of the results for different groups, or a choice of fairness measure
+P Explanations, and a person who can look at the case again
+P A conclusion that follows from the points made
+E Look at it from the side of the family, as well as from the side of the council.
+X "AI is biased, so never use it" is not a discussion: weigh both sides.

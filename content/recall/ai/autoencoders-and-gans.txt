@@ -1,0 +1,282 @@
+@ Telling apart or making new
+
+1 c compare
+Q One model says whether a photo shows a cat or a dog. Another draws a new cat. Which is generative, and which is discriminative?
+A The **second** is generative, and the **first** is discriminative.
+P seq: discriminative & generative / seq: second & first / pair: draws / draw / drawing / new / second / another ~ generative ; pair: photo / says / tells / first / labels / classifies ~ discriminative
+W pair: draws / drawing / second ~ discriminative ; pair: says / first / tells ~ generative
+E A generative model learns what the data looks like.
+X A label is not a new example.
+T c the one that draws is generative and the first is discriminative
+T i the first is generative and the second is discriminative
+
+2 c scen
+Q Is a chatbot generative or discriminative? Say why.
+A **Generative**: it **produces new text**.
+P generative
+W discriminative / neither of them
+E It learned the patterns of text, and writes more of it.
+X A spam filter works with text too, but only gives a label.
+T c generative because it makes new text
+T i discriminative
+
+@ Autoencoders
+
+3 c misc
+Q What does each half of an autoencoder do?
+A The **encoder squeezes** the input into a small code, and the **decoder rebuilds** the input from it.
+P pair: encoder ~ squeeze / squeezes / compress / compresses / shrinks / shrink / code / smaller / small / reduces ; pair: decoder ~ rebuild / rebuilds / reconstruct / reconstructs / recreates / recreate / original / back
+W pair: encoder ~ rebuild / rebuilds / reconstructs ; pair: decoder ~ squeezes / compresses / shrinks
+E Both are trained together.
+X The decoder never sees the original input.
+T c the encoder compresses it and the decoder rebuilds it
+T i the encoder rebuilds it and the decoder compresses it
+
+4 c explain
+Q Why is the middle of an autoencoder made so narrow?
+A So that it **cannot simply copy** the input, and must find the **features that matter most**.
+P can't copy / cannot copy / can't just copy / cannot just copy / can't simply copy / cannot simply copy / not copy / doesn't copy / stop it copying / important features / important parts / most important / main features / key features / features that matter / what matters / essential / learn the features / summary / summarise
+W to save paper / to make it run in the dark / to add noise / to give it more room
+E A wide middle would let everything straight through.
+X Some detail is always lost.
+T c so it can't just copy and has to learn the important features
+T i to give it more room
+
+5 c calc
+Q An image of 28 by 28 grey pixels is squeezed into 49 numbers. How many times smaller is the code?
+A **16** times.
+P 16 / sixteen
+W 4 or / 735 / 784 / 1.75
+E 784 divided by 49.
+X 28 divided by 49 leaves out one side of the image.
+T c 16
+T i 735
+
+6 c misc
+Q What is an autoencoder's target output?
+A Its own **input**.
+P input / same as the input / the original / original image / same image / itself
+W a label / a class name / random noise / the next word
+E So no labels are needed.
+X The useful part is the code in the middle, and not the copy.
+T c the input itself
+T i a label
+
+7 c output
+Q What does this program display?
+```python
+original = [3, 8, 5]
+rebuilt = [3, 6, 6]
+errors = [(a - b) ** 2 for a, b in zip(original, rebuilt)]
+print(errors, sum(errors))
+```
+A `[0, 4, 1] 5`
+P seq: 0 & 4 & 1 & 5
+W seq: 0 & 2 & 1 & 3 / seq: 0 & 2 & -1
+E This is the reconstruction error.
+X The differences are squared before they are added.
+T c [0, 4, 1] 5
+T i [0, 2, 1] 3
+
+8 c scen
+Q An autoencoder has seen only photos of perfect bolts. It rebuilds one new photo very badly. What might this mean?
+A The bolt is **unusual**: it may be **faulty**.
+P unusual / faulty / fault / broken / damaged / defect / defective / different / not perfect / isn't perfect / not normal / isn't normal / anomaly / something wrong / odd / strange / bent / cracked
+W the bolt is perfect / the photo is too clear / the network is lazy
+E It has learned to rebuild only what is normal.
+X A person should still check: it might be only the lighting.
+T c the bolt might be faulty
+T i the bolt is perfect
+
+9 s explain
+Q How can an autoencoder be trained to clean up noisy photos?
+A Give it the **noisy** photo as input, and the **clean** one as the **target**.
+P seq: noisy & clean / seq: noise & clean / seq: noise & original / seq: noisy & original
+W seq: clean & noisy / seq: clean & noise & target
+E It learns which parts are picture, and which are noise.
+X If the target were noisy too, it would learn to keep the noise.
+T c the input is noisy and the target is the clean version
+T i the input is clean and the target is noisy
+
+@ Latent space
+
+10 c def
+Q What is a latent space?
+A The space made by all the **codes**, in which **similar inputs lie close together**.
+P code / codes / similar / close together / near each other / close to each other / compressed / hidden / map
+W the space on the disk / outer space / the empty pixels / the training time
+E It is like the space of word embeddings.
+X Its numbers do not have names that a person chose.
+T c the space of codes where similar things are close together
+T i the space on the disk
+
+11 c scen
+Q You decode ten points on a line between the code of a 3 and the code of an 8. What do you see?
+A The 3 **changes smoothly** into the 8.
+P smooth / smoothly / gradually / gradual / morph / morphs / morphing / slowly / turns into / turn into / changes into / change into / becomes / become / in between / transform / transforms / blend / blends
+W ten copies of the 3 / only noise / ten different letters / nothing changes
+E Points in between look like a mixture of both.
+X It is not one photo fading out while another fades in: the shape itself changes.
+T c the 3 gradually morphs into an 8
+T i ten copies of the 3
+
+12 s explain
+Q Why does a random point in a plain autoencoder's latent space often give nonsense?
+A There are **gaps**: the decoder was **never trained** on codes from there.
+P gap / gaps / empty / never trained / not trained / wasn't trained / never seen / not seen / hasn't seen / no codes / no training / not used / nothing there / between the codes
+W the space is too smooth / random numbers are not allowed / the decoder is switched off
+E A variational autoencoder was invented to fix this.
+X The codes of real inputs do decode well.
+T c there are gaps where the decoder has never been trained
+T i the space is too smooth
+
+13 s misc
+Q How does a variational autoencoder close the gaps?
+A Each input becomes a small **cloud**, not one point, and the clouds are **pulled together** around the centre.
+P cloud / clouds / spread / range / mean and / distribution / distributions / pulled together / packed together / pushed together / bell curve / normal distribution / smooth / area / region / overlap
+W it deletes the codes / it adds more labels / it makes the middle wider
+E So nearly every point decodes to something sensible.
+X It still has an encoder and a decoder.
+T c each input is encoded as a spread of points that are pulled together
+T i it deletes the codes
+
+@ A contest between two networks
+
+14 c misc
+Q Name the two networks in a GAN, and say which one is like a forger.
+A The **generator** and the **discriminator**: the **generator** is the forger.
+P generator
+P discriminator
+W seq: discriminator & forger & generator & detective
+E The discriminator is like the detective.
+X They have opposite aims.
+T c the generator is the forger and the other is the discriminator
+T p the generator
+T i the encoder and the decoder
+
+15 c def
+Q What goes into the generator, and what comes out?
+A **Random noise** goes in, and a **fake example** comes out.
+P seq: noise & fake / seq: noise & image / seq: noise & example / seq: random & fake / seq: random & image / seq: noise & picture / seq: noise & data / seq: random & picture
+W seq: photo & label / seq: real & label / seq: image & noise / seq: fake & noise
+E Different noise gives a different result.
+X It is never shown a real example.
+T c random noise goes in and a fake image comes out
+T i a real photo goes in and a label comes out
+
+16 c explain
+Q The generator never sees a real photo. How does it get better?
+A From the **discriminator's verdicts**: the **gradient** shows how to make a fake more convincing.
+P discriminator / verdict / verdicts / gradient / gradients / feedback / fooled / fool / fooling / caught / detective / told if / told whether
+W it copies photos / a person helps it / it looks at the labels / by luck
+E Each time that the detective improves, the forger has to improve as well.
+X It does not paste together parts of real photos.
+T c it learns from the discriminator's feedback
+T i it copies photos
+
+17 c scen
+Q The discriminator now gives 0.5 for every image, real or fake. What does this suggest?
+A It **cannot tell** them apart: the fakes are **very good**.
+P can't tell / cannot tell / unable to tell / can't distinguish / cannot distinguish / guess / guessing / guesses / 50 50 / no idea / not sure / isn't sure / look real / looks real / very good / convincing / realistic / unsure / random / just like the real / as good as
+W half of the images are fake / it has won / the generator is useless / it is broken for certain
+E It is no better than tossing a coin.
+X It does not mean that every image is half real.
+T c it can't tell which are real
+T i half of the images are fake
+
+18 c scen
+Q A GAN was trained on every breed of dog, but draws only poodles. What is this called?
+A **Mode collapse**.
+P mode collapse / collapse / collapsed
+W overfitting / underfitting / leakage / poodle bias / vanishing gradients
+E The generator has found one kind of output that works, and stays with it.
+X The training data was varied: the output is not.
+T c mode collapse
+T i underfitting
+
+19 s explain
+Q Why is it a problem if the discriminator becomes nearly perfect at the very start?
+A The generator gets **almost no useful signal**: every fake is simply rejected, and the **gradient vanishes**.
+P no signal / no useful / no gradient / gradient / gradients / vanish / vanishes / vanishing / can't learn / cannot learn / can't improve / cannot improve / nothing to learn / no feedback / stops learning / not learn / doesn't learn / no idea how / can't get better / no information
+W the generator learns too fast / the photos run out / it is not a problem / the contest is over and won
+E It is hard to learn from somebody who always just says no.
+X The two networks have to improve at about the same speed.
+T c the generator can't learn because the gradient vanishes
+T i it is not a problem
+
+20 s compare
+Q With an ordinary classifier, you can watch the loss fall. Why is a GAN's progress harder to judge?
+A There are **two losses that work against each other**, so neither of them falls steadily.
+P two losses / two networks / against each other / compete / competing / each other / opposite / opponent / opponents / contest / no single loss / not fall steadily / doesn't fall steadily / up and down / goes up when / go up when / one gets better
+W a GAN has no loss / a GAN is never trained / the loss is a secret
+E People also look at samples, or compare the statistics of real and fake images.
+X When one network wins a little, the other's loss rises.
+T c two networks compete so there's no single loss that falls
+T i a GAN has no loss
+
+@ In the world
+
+21 c scen
+Q A video shows a real head teacher saying things that they never said. What is this called, and give one harm it could do.
+A A **deepfake**: it could **spread lies**, **damage a reputation** or be used for **fraud**.
+P deepfake / deepfakes / deep fake / deep fakes
+W photoshop / a watermark / an autoencoder / a cartoon
+E Making or sharing one to hurt somebody can be a crime.
+X It is not harmless because "everybody knows it is fake": many people will not.
+T c a deepfake, it could ruin their reputation
+T i a watermark
+
+22 c scen
+Q Give one helpful use of generated images.
+A For example, **art and games**, **design ideas**, **extra training data**, or **repairing old photos**.
+P art / game / games / film / films / design / designs / training data / more data / repair / restore / restoring / old photos / medical / medicine / illustration / illustrations / fashion / ideas / education / teaching / animation / privacy / advert / adverts / clothes / buildings
+W fraud / bullying / fake news / impersonation
+E A hospital can share realistic scans that belong to no real patient.
+X The same technology can help or harm: it depends on how it is used.
+T c making art for games
+T i fraud
+
+23 s explain
+Q You find a shocking video of a famous person. Name one sensible step before you share it.
+A **Check where it came from**, and whether **news sources that you trust** report the same thing.
+P check / source / sources / where it came from / news / trusted / reliable / other sites / other websites / search / verify / original / fact check / official / not share / don't share / wait / ask
+W share it at once / add a funny comment / trust it if it looks real / count the likes
+E Looks alone are no longer proof.
+X The number of views says nothing about whether it is true.
+T c check if a trusted news source reports it
+T i share it at once
+
+24 c compare
+Q Which of these needs labelled data, the first, the second or the third: a plain autoencoder, a GAN, a network that sorts photos into cats and dogs?
+A Only the **third**: a **classifier** learns from labels.
+P classifier / third / last / sorts / sorting / cats / cats and dogs
+W autoencoder / gan / all of them
+E The other two learn from the examples alone.
+X "Real" and "fake" are known without anybody labelling the photos.
+T c the image classifier
+T i the GAN
+
+25 s output
+Q What does this program display?
+```python
+code_a, code_b = [0, 4], [8, 0]
+for step in (0, 0.5, 1):
+    print([round(a + step * (b - a), 1) for a, b in zip(code_a, code_b)], end=" ")
+```
+A `[0, 4] [4.0, 2.0] [8, 0]`
+P seq: 0 & 4 & 4 & 2 & 8 & 0
+W seq: 0 & 4 & 8 & 4 / seq: 0 & 4 & 8 & 0 & 4
+E This is a walk through a latent space, from one code to another.
+X Half way is the average of the two codes.
+T c [0, 4] [4.0, 2.0] [8, 0]
+T i [0, 4] [8, 4] [8, 0]
+
+26 s exam self exam=4
+Q Explain how a GAN learns to draw faces that do not belong to anybody.
+A A GAN has two networks. The generator turns random noise into an image. The discriminator is shown real photos of faces as well as the generator's images, and learns to say which are real. The generator is trained to fool it, using the gradient of the discriminator's verdict. The two take turns, so both improve, until the fakes can hardly be told from real photos. New noise then gives a new face, which is not copied from any one person.
+P The generator turns random noise into images
+P The discriminator learns to tell real images from fakes
+P The generator learns from the discriminator's verdict
+P They improve in turn, until the fakes are convincing
+E The forger and the detective are a good picture, but name the networks as well.
+X The generator does not cut and paste parts of real faces.

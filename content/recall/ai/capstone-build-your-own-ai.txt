@@ -1,0 +1,285 @@
+@ Choosing a project
+
+1 c explain
+Q Two pupils choose projects: "an AI that cures all diseases", and "a model that sorts my messages into spam and genuine". Which is the better first project, and why?
+A The **second**: it is **small enough to finish**, and the **data** can be collected.
+P second / spam / messages / small / smaller / finish / finished / realistic / achievable / easier / simple / simpler
+W diseases / first
+E A small project that works teaches more than a large one that does not.
+X An important aim does not make a project possible.
+T c the second because it is small enough to finish
+T i the first
+
+2 c misc
+Q Name two things that you should have before you begin to build.
+A **Data** that you can get, a **measure of success**, and a **baseline** to beat.
+P data / dataset / examples
+P success / measure / metric / how to measure / baseline / something to compare / problem / goal / aim / plan / users / canvas
+W a supercomputer / a certificate / a finished model
+E If the data cannot be found, choose another project.
+X An expensive computer is not needed for a first project.
+T c data and a way to measure success
+T p data
+T i a supercomputer
+
+3 c scen
+Q Why must you decide how to measure success before you train anything?
+A So that you **cannot fool yourself**, by choosing a measure later that makes the **result look good**.
+P don't cheat / can't cheat / cannot cheat / not cheat / don't fool yourself / fool yourself / fool / fooled / cheat / cheating / look good / looks good / honest / fair / biased / bias / change it later / changing it later / pick the one / choose the one / choosing the one / move the goalposts / suit / suits / know if it works / know whether it works / know when
+W the computer needs it / it makes training faster / it is a legal requirement
+E "It works quite well" means nothing without a number and a comparison.
+X The measure does not change how the model learns.
+T c so you can't just pick a measure that makes it look good
+T i it makes training faster
+
+@ Milestones
+
+4 c misc
+Q Put these in order: improve the model, build a baseline, collect the data, make a first simple model.
+A **Collect the data**, **baseline**, **first model**, **improve**.
+P seq: data & baseline & first & improve / seq: 3 & 2 & 4 & 1 / seq: third & second & fourth & first / seq: data & baseline & simple & improve / seq: collect & baseline & model & improve / seq: data & baseline & model & improve
+W seq: improve & baseline / seq: baseline & data / seq: improve & data
+E Before all of them comes a clear definition of the problem.
+X You cannot improve something that does not run yet.
+T c collect the data, baseline, first simple model, improve it
+T i improve the model, baseline, collect data
+
+5 c calc
+Q Of 50 test messages, 35 are genuine. What does the baseline "always say genuine" score, as a percentage?
+A **70%**.
+P 70 / 0.7
+W 35 or / 50 or / 30 or / 15 or
+E 35 divided by 50.
+X So a model with 72% has hardly learned anything.
+T c 70%
+T i 35%
+
+6 c explain
+Q What does it mean to get a first model running "end to end"?
+A A **simple version of the whole system** works, from the **input to the output**, before any part is improved.
+P whole system / whole thing / whole program / entire / complete / from start to finish / start to finish / input to output / every part / all the parts / all parts / each part / everything works / full
+W the model is perfect / only the last step works / the project is finished / it runs for ever
+E Then every later change can be measured.
+X It does not need to be good yet.
+T c a simple version works all the way from input to output
+T i the model is perfect
+
+7 c scen
+Q You change the learning rate, the data and the number of layers all at once, and the score rises. What is wrong with this experiment?
+A You **do not know which change** helped: change **one thing at a time**.
+P one thing at a time / one at a time / one change / which change / which one / can't tell which / cannot tell which / what caused / what made / separately
+W nothing is wrong / the score should fall / three changes are illegal / too few changes
+E Keep a log of each change and its result.
+X One of the three may even have made things worse.
+T c you don't know which change made the difference
+T i too few changes
+
+8 c output
+Q What does this program display?
+```python
+log = [("baseline", 0.70), ("first model", 0.81), ("more data", 0.88), ("more layers", 0.87)]
+best = max(log, key=lambda run: run[1])
+print(best[0], round(best[1] - log[0][1], 2))
+```
+A **more data 0.18**.
+P seq: data & 0.18
+W seq: layers & 0.17 / seq: data & 0.88 / seq: data & 0.07
+E The last run is not the best one here.
+X The gain is measured from the baseline.
+T c more data 0.18
+T i more layers 0.17
+
+@ A spam filter from nothing
+
+9 c scen
+Q A message is turned into a list with a 1 for each known word that it contains, and a 0 for the others. What is lost?
+A The **order** of the words, and any word that is **not on the list**.
+P order / position / grammar / meaning / context / unknown / not on the list / aren't on the list / isn't on the list / new words / how many times / how often / sentence / sentences
+W the number of messages / the labels
+E This is called a bag of words.
+X It is a simple idea, but it works well enough for spam.
+T c the order of the words
+T i the labels
+
+10 c calc
+Q A model has the weights 2 for "win", 1.5 for "free" and `-1` for "homework", and a bias of `-1`. What is the score of "win free homework"?
+A **1.5**.
+P 1.5
+W 2.5 or / 3.5 / 4.5 / 0.5 / 1.5 or / or 1.5
+E 2 plus 1.5 minus 1 minus 1.
+X The bias counts as well.
+T c 1.5
+T i 2.5
+
+11 c scen
+Q In a finished filter, "free" has a large positive weight, and "tomorrow" has a negative one. What does this tell you?
+A "Free" makes the model think of **spam**, and "tomorrow" of a **genuine** message.
+P seq: spam & genuine / seq: spam & real / seq: spam & ham / seq: spam & not spam / pair: free ~ spam ; pair: tomorrow ~ genuine / real / not spam / ham / normal
+W seq: genuine & spam / seq: real & spam
+E Being able to read the weights is one advantage of such a simple model.
+X A weight near 0 would mean that the word hardly matters.
+T c free suggests spam and tomorrow suggests a genuine message
+T i free suggests a genuine message and tomorrow suggests spam
+
+12 c calc
+Q Of 8 real spam messages, the filter caught 6. It also flagged 2 genuine ones. What are its precision and its recall?
+A Precision **0.75**, and recall **0.75**.
+P 0.75 / 75% / 3/4 / 6/8 / three quarters
+W 0.6 / 0.25 / 0.8
+E 6 of the 8 that were flagged were spam, and 6 of the 8 spam messages were found.
+X They happen to be equal here, but they answer different questions.
+T c 0.75 and 0.75
+T i 0.6 and 0.8
+
+@ Learning from mistakes
+
+13 c def
+Q A pupil reads every message that the filter got wrong, and looks for a pattern. How does this help?
+A It shows **what to improve next**: this is called **error analysis**.
+P error analysis / what to improve / what needs improving / improve / improves / improved / fix / better / next step / weakness / weaknesses / struggles / cause / causes / why it
+W counting the lines of code / deleting the wrong answers / fixing typing mistakes / a syntax error
+E One group of mistakes with the same cause is a good place to begin.
+X It is about the predictions, and not about bugs in the code.
+T c it shows what to improve
+T i a syntax error
+
+14 c scen
+Q The filter missed "cheap loans, no checks", because none of these words were in its spam examples. What is the most useful next step?
+A Add **more varied spam** to the training data.
+P more spam / more varied / more examples / more data / more messages / more training / varied / variety / different spam / include / add / new examples
+W add more layers / delete the message / raise the learning rate / mark it as genuine
+E The mistake itself showed what was missing.
+X A larger network would not know these words either.
+T c add more spam examples with different words
+T i add more layers
+
+15 c explain
+Q A pupil adds this exact message, from the test set, to the training set. The score goes up. Why should nobody be impressed?
+A The model has **already seen it**: the test is **no longer fair**.
+P already seen / seen it / seen before / not fair / isn't fair / unfair / no longer fair / cheating / cheat / leak / leakage / leaked / memorised / remember / remembers / not unseen / not new / isn't new / in the training / trained on it / trained on the test
+W the message was too short / the score should go down / spam cannot be learned
+E Write new messages of the same kind for training.
+X The lesson from a mistake may be used, but not the test example itself.
+T c because it has already seen that message in training
+T i the message was too short
+
+16 c calc
+Q A test set has only 5 messages. By how many percentage points does the accuracy change, if one more answer is right? Why does this matter?
+A By **20**: one lucky answer changes the score a lot, so it is **not reliable**.
+P 20 / not reliable / isn't reliable / unreliable / lucky / luck / too small / too few
+W 5 or / 1 or / 10 or / very reliable
+E With 500 messages, it would change by only 0.2.
+X A score of 100% on 5 messages proves very little.
+T c 20, so the score isn't reliable
+T i 5
+
+17 s explain
+Q You take one part out of a model, and measure it again. What does this tell you?
+A **How much that part helped**.
+P how much / helped / helps / help / contributes / contributed / contribution / useful / important / importance / needed / matters / difference / worth / effect / makes better
+W how old it is / who wrote it / how fast you are / the answer to the test
+E This is called an ablation study.
+X If nothing changes, that part can stay out.
+T c how much that part contributed
+T i who wrote it
+
+@ Responsible and clear
+
+18 c scen
+Q A filter hides genuine messages by mistake. What would be a safer design?
+A Put them in a **folder** that a person can check, and **do not delete** them.
+P folder / check / checks / review / reviews / flag / flags / warn / warning / label / not delete / don't delete / never delete / person / user decides / let the user / ask the user / junk / undo / restore
+W delete them faster / hide all messages / tell nobody / turn off the phone
+E Think about what happens when the model is wrong, in each direction.
+X A higher accuracy makes such mistakes rarer, but never impossible.
+T c put them in a spam folder so the user can check
+T i delete them faster
+
+19 c scen
+Q Your filter was trained only on messages in English. Where should you write this down, and why?
+A In the **model card**, under its **limitations**, so that nobody **uses it for other languages**.
+P model card / card / limitation / limitations / limits / readme / documentation / other languages / another language
+W nowhere / in the test set / in the weights / keep it a secret
+E Honest limits make people trust your work more.
+X It is not a reason to be ashamed: every model has limits.
+T c in the model card as a limitation
+T i keep it a secret
+
+20 c misc
+Q Name one question from a responsible AI check.
+A For example: **who could be harmed**? Does it work for **everybody**? Which **personal data** does it use? **Who can overrule** it?
+P harm / harmed / hurt / affected / affect / affects / everybody / everyone / groups / group / fair / equally / bias / biased / personal / private / privacy / overrule / override / misuse / misused / explain / wrong / attack / safe
+W how many lines is it / which font does it use / is it finished
+E Write the answers in the model card.
+X These questions should be asked before the model is used, and not after.
+T c does it work equally well for different groups of people
+T i which font does it use
+
+21 c compare
+Q Project A is 2% more accurate, but nobody else can run it. Project B has a guide that explains each step. Which is worth more, and why?
+A **Project B**: other people can **use it**, **check it** and **build on it**.
+P project b / b / can use / use it / check it / build on it / repeat it / understand it / learn from it / try it / test it
+W both the same
+E Say what to install, how to start it, and what should appear.
+X A result that nobody can repeat is hard to believe.
+T c project B because other people can use it
+T i the more accurate one
+
+22 c scen
+Q In your presentation, should you show examples that the model got wrong? Why?
+A **Yes**: it is **honest**, and shows that you **understand its limits**.
+P honest / honesty / limit / limits / limitation / limitations / understand / understands / trust / where it fails / when it fails / improve / weakness / weaknesses / open / know when / aware
+W hide them / it looks bad / nobody will ask / delete them
+E Say why you think that they happened.
+X A demonstration with only perfect examples makes people suspicious.
+T c yes because it's honest and shows the limits
+T i hide them
+
+23 s misc
+Q What should you compare your final score with, so that the audience can judge it?
+A With the **baseline**.
+P baseline / simple method / always guessing / guessing / random / most common / human / person / other models
+W your friend's age / the training score only / 100% only / the number of layers
+E "88%, against 70% for the baseline" says far more than "88%".
+X The score on the training data is not a fair comparison.
+T c the baseline
+T i the number of layers
+
+24 s scen
+Q Your model scores 99% in training and 71% in validation. What is happening? Name one thing to try.
+A It is **overfitting**: try **more data**, a **simpler model** or **stopping sooner**.
+P overfit / overfits / overfitting / memorised / memorising / memorises
+P more data / more examples / simpler / smaller / fewer layers / fewer features / stop sooner / stopping sooner / stop earlier / early stopping / stop early / dropout / regularisation / augmentation / less training / fewer epochs / more varied
+W underfitting / more layers / a larger model / train for longer
+E The gap between the two scores is the clue.
+X Training for longer would make the gap wider.
+T c it is overfitting so get more data
+T p it is overfitting
+T i underfitting
+
+25 s output
+Q What does this program display?
+```python
+words = ["win", "free", "meet"]
+def features(message):
+    return [1 if w in message.lower().split() else 0 for w in words]
+print(features("FREE tickets to win"), features("Freedom"))
+```
+A `[1, 1, 0] [0, 0, 0]`
+P seq: 1 & 1 & 0 & 0 & 0 & 0
+W seq: 1 & 1 & 0 & 0 & 1 & 0
+E Whole words are compared, so "freedom" is not "free".
+X `lower()` makes "FREE" match "free".
+T c [1, 1, 0] [0, 0, 0]
+T i [1, 1, 0] [0, 1, 0]
+
+26 s exam self exam=5
+Q Plan a small project that sorts the messages in a school's suggestion box into "food", "buildings" and "lessons". Describe your data, baseline, model, evaluation and one responsible check.
+A I would collect about 300 real suggestions with permission, take out any names, and label each one, with a friend labelling some as well to see whether we agree. I would split them into training, validation and test sets. The baseline would always give the most common class. My first model would be a simple classifier that looks at which words appear. I would measure it with a confusion matrix, read the mistakes, and change one thing at a time. The test set would be used once, at the end. As a check, I would make sure that messages with spelling mistakes, or from pupils who are learning English, are sorted equally well.
+P Where the data comes from, and how it is labelled and split
+P A baseline, such as the most common class
+P A simple first model that suits the task
+P An evaluation that looks at each class, and at the mistakes
+P A responsible check that fits this project
+E Use details of the suggestion box in every part.
+X Do not begin with the model: begin with the problem and the data.

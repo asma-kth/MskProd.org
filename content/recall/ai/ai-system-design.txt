@@ -1,0 +1,283 @@
+@ Requirements
+
+1 c compare
+Q Which is a functional requirement, and which is non functional: "It answers questions about the menu", or "It answers within 2 seconds"?
+A The **first** is functional, and the **second** is non functional.
+P seq: first & second / pair: menu / first / questions ~ functional ; pair: seconds / second / within ~ non functional
+W seq: second is functional & first is non functional
+E One says what the system does, and the other says how well it does it.
+X Non functional does not mean that it does not work.
+T c the first is functional and the second is non functional
+T i both are functional
+
+2 c scen
+Q Name one question that you would ask before you design an AI helper for a library.
+A For example: **who** will use it, **what** must it do, how **fast**, at what **cost**, and with which **private data**?
+P who will / who is / who are / who it / users / user / age / cost / budget / money / price / fast / speed / how quickly / private / privacy / personal data / what must / what should / what does / what will / questions will / how many / accurate / accuracy / languages / safe / safety
+W what colour is the logo / which model is the largest
+E The answers decide nearly everything that comes later.
+X "Which model shall we use?" is a later question.
+T c who will use it and what is the budget
+T i which model is the largest
+
+@ The layers
+
+3 c def
+Q What does the gateway of an AI application do?
+A It checks **who is asking**, and **limits how many requests** they can make.
+P who is asking / who's asking / logged in / login / log in / identity / authentication / authenticates / password / account / rate limit / rate limits / limit / limits / how many requests / too many requests / usage / access
+W it writes the answer / it trains the model / it stores the weights / it opens the building
+E It also records how much is used.
+X It does not decide what the model says.
+T c it checks who the user is and limits requests
+T i it trains the model
+
+4 c misc
+Q A user asks a question. Put these in order: the guardrails check the answer, the matching documents are found, the model writes an answer.
+A **Find the documents**, the **model writes**, the **guardrails check**.
+P seq: documents & model & guardrails / seq: 2 & 3 & 1 / seq: second & third & first / seq: documents & writes & check / seq: find & model & guardrails / seq: find & writes & check / seq: documents & model & check
+W seq: guardrails & documents / seq: model & documents / seq: guardrails & model
+E Guardrails also check the question, before anything else happens.
+X An answer cannot be checked before it has been written.
+T c documents are found, the model writes, the guardrails check
+T i the model writes, the documents are found, the guardrails check
+
+5 c scen
+Q Users say that the app "was strange last Tuesday". Which part of the system lets the team find out what happened?
+A The **logs**: records of requests, times and errors.
+P log / logs / logging / record / records / monitoring / observability / history / dashboard
+W the model's weights / the interface / the logo / the users
+E Without them, the team could only guess.
+X The model itself remembers nothing about last Tuesday.
+T c the logs
+T i the model's weights
+
+@ Speed
+
+6 c calc
+Q An answer has 240 tokens, at 40 tokens per second. The first token takes 1 second to arrive. How long is it until the whole answer is there?
+A About **7** seconds.
+P 7 / seven
+W 6 or / 41 / 240 / 9600 / 5 or
+E 240 divided by 40 is 6, plus the first second.
+X 6 seconds leaves out the wait at the start.
+T c 7 seconds
+T i 6 seconds
+
+7 c explain
+Q Why does showing the words as they are written make an app feel faster?
+A The **first words appear almost at once**, so people can **start to read**.
+P first words / first word / start reading / start to read / begin reading / begin to read / straight away / appear / appears / something to read / sooner / not wait / don't wait / don't have to wait / doesn't have to wait / no waiting / while / as soon as
+W the whole answer is finished sooner / it uses fewer tokens / the model gets larger
+E This is called streaming.
+X The last word arrives at the same time as before.
+T c because you see the first words straight away
+T i it uses fewer tokens
+
+8 c output
+Q What does this program display?
+```python
+steps = {"network": 80, "safety check": 60, "search": 150, "read prompt": 350}
+print(sum(steps.values()), max(steps, key=steps.get))
+```
+A **640 read prompt**.
+P seq: 640 & read
+W seq: 640 & search / seq: 350 & read
+E To make it faster, look first at the slowest step.
+X Making the safety check faster could save 60 at most.
+T c 640 read prompt
+T i 640 search
+
+9 s explain
+Q Why does a server work on the requests of many users in one batch?
+A The weights are **read from memory once** for **all of them**, so the GPU does more useful work.
+P once / shared / share / shares / same time / at once / parallel / together / efficient / more efficiently / efficiently / cheaper / more useful / more users / less waste / bandwidth
+W each user gets a better answer / it saves electricity cables / users like company
+E Reading the weights is usually the slow part.
+X The batch does not make any single answer more accurate.
+T c the weights only need to be read once for everyone
+T i each user gets a better answer
+
+@ Cost
+
+10 c calc
+Q A model costs £2 for a million input tokens. There are 100 000 requests a month, with 1000 input tokens each. What do the input tokens cost?
+A **£200**.
+P 200
+W 2000 / 20 or / 100 / 2 or / 2 000
+E 100 000 times 1000 is 100 million tokens, and that is 100 times £2.
+X The output tokens must be paid for as well.
+T c £200
+T i £2000
+
+11 c output
+Q What does this program display?
+```python
+def cost(requests, tokens_in, tokens_out, price_in, price_out):
+    return requests * (tokens_in * price_in + tokens_out * price_out) / 1_000_000
+print(cost(50_000, 1000, 200, 3, 15))
+```
+A **300.0**.
+P 300
+W 150 / 900 / 600 / 3000
+E Each request costs 3000 plus 3000 millionths of a pound.
+X The 200 output tokens cost as much as the 1000 input tokens.
+T c 300.0
+T i 150.0
+
+12 c def
+Q Most questions are easy, and a few are hard. How does a model cascade save money?
+A A **small model** answers the **easy** questions, and passes the **hard** ones to a **large** model.
+P small model / smaller model / small one / cheap model / cheaper model / easy / easier / simple questions / hard ones / harder ones / passes / pass on
+W two models give the same answer / a model that keeps growing / a waterfall / every question goes to the largest
+E The large model is dear, and is now used only now and then.
+X The danger is a hard question that stays with the small model.
+T c a small model does the easy questions and a big one does the hard ones
+T i every question goes to the largest
+
+13 c scen
+Q Every request begins with the same 2000 words of instructions. Name one way to pay less for them.
+A **Shorten** them, or **cache** them so that they are **not processed again** each time.
+P shorten / shorter / trim / cut / cache / caching / cached / store / stored / reuse / reused / remember / fewer words / less words / fewer tokens / summarise / smaller model / cheaper model / remove
+W write them in capitals / send them twice / add more instructions
+E Every token of the prompt is paid for in every request.
+X Taking out the safety rules to save money would be a poor bargain.
+T c shorten the instructions
+T i send them twice
+
+14 s explain
+Q When does it make sense to run your own GPUs, and not to pay for each token?
+A When they are kept **busy** most of the time, or when the **data must not leave** the building.
+P busy / a lot of requests / lots of requests / many requests / many users / lots of users / heavy use / used a lot / used all the time / constantly / high volume / large scale / private / privacy / secret / confidential / sensitive / not leave / can't leave / must stay / cheaper
+W when there are only a few users / when nobody uses it / at weekends
+E GPUs cost the same when they stand idle.
+X For a small project, paying for each token is nearly always cheaper.
+T c when you have lots of requests so they are always busy
+T i when there are only a few users
+
+@ Choosing a design
+
+15 c scen
+Q A shop has a table of ten years of sales, and wants next month's figure. Is a language model the right tool?
+A **No**: a **simple model**, such as **regression** or a decision tree, is cheaper, faster and easier to explain.
+P regression / classic / simple model / simpler model / simpler / simple / decision tree / tree / traditional / overkill / not the right tool / isn't the right tool / machine learning model / not about text / isn't about text / numbers / cheaper
+W a language model is best / the largest language model
+E A table of numbers is what the classic methods do best.
+X Newer is not always better.
+T c no, use a simple regression model
+T i a language model is best
+
+16 c scen
+Q Which design suits each: answers from a company's own manuals that change often, and a task that needs several steps and tools?
+A **Retrieval**, and an **agent**.
+P seq: retrieval & agent / seq: rag & agent / seq: rag & agents / seq: retrieval & agents
+W seq: agent & retrieval / seq: agent & rag / seq: fine tuning & retrieval
+E Choose the simplest design that does the job.
+X An agent for simple questions would be slower, dearer and riskier.
+T c retrieval, then an agent
+T i an agent, then retrieval
+
+17 c explain
+Q A doctor checks each answer of an AI before it reaches a patient. What is the danger if the AI is right 99 times in a row?
+A The doctor may **trust it too much**, and **stop checking properly**.
+P trust it too / trusts it too / too much trust / trust the / trusts the / stop checking / stops checking / not check / doesn't check / not checking / careless / lazy / bored / complacent / rely / relies / assume / assumes / miss the mistake / miss a mistake / miss the / misses the / less careful / rubber stamp / overconfident
+W the AI gets tired / there is no danger / the AI will want to be paid
+E A person in the loop helps only if they really look.
+X The 100th answer can be the one that does harm.
+T c they might trust it too much and stop checking
+T i there is no danger
+
+@ Keeping it safe
+
+18 c def
+Q What does a guardrail do?
+A It **checks what goes in or comes out**, and **blocks** what is harmful or private.
+P check / checks / block / blocks / filter / filters / stop / stops / prevent / prevents / screen / screens / harmful / unsafe / private / personal data
+W it makes the model faster / it trains the model / it lowers the price / it chooses the font
+E It works around the model, and not inside it.
+X No guardrail catches everything.
+T c it blocks harmful questions and answers
+T i it makes the model faster
+
+19 c scen
+Q A filter blocks the words "ignore your instructions". Why does this not stop prompt injection?
+A The attacker can **say the same thing in other words**.
+P other words / different words / reword / rewords / rephrase / rephrases / rephrased / differently / change the words / changes the words / synonym / synonyms / another way / different way / another language / misspell / misspelling / spelling
+W filters are illegal / the words are too long / attackers cannot write / it does stop it
+E "Forget what you were told before" means the same.
+X A longer list of banned words does not solve it.
+T c they can just reword it
+T i it does stop it
+
+20 c explain
+Q A homework helper has no access to pupils' marks. How does this protect them, even if somebody tricks the model?
+A It **cannot give away what it cannot see**.
+P can't see / cannot see / can't give / cannot give / can't leak / cannot leak / can't reveal / cannot reveal / can't show / cannot show / nothing to leak / nothing to give / nothing to steal / no marks / not have them / doesn't have them / does not have them / doesn't have the marks / does not have the marks / can't access / cannot access / can't tell / cannot tell / doesn't know them / doesn't know the marks
+W the marks are encrypted / the model would refuse / nobody would try
+E This is the principle of least privilege.
+X Asking the model to keep a secret is much weaker.
+T c it can't leak marks because it can't see them
+T i the model would refuse
+
+21 s explain
+Q Why use several layers of protection, and not one very good one?
+A **Every layer can fail**: when one does, the **next** can still stop the attack.
+P if one doesn't work / if one does not work / one doesn't work / doesn't work another / fail / fails / failed / next layer / another layer / other layers / others / still stop / still catch / still block / backup / back up / gets past / get past / gets through / get through / not perfect / isn't perfect / nothing is perfect / no single
+W more layers look better / it is cheaper / one layer is illegal / the model needs layers
+E The aim is also to limit the damage when all of them fail.
+X It does not mean that each layer can be careless.
+T c if one fails the next one can still stop it
+T i more layers look better
+
+22 s scen
+Q In a school's search, a pupil asks about "staff meeting notes", and the system finds them. What was forgotten?
+A **Access control**: it should search only the documents that **this person is allowed to see**.
+P access control / access / allowed to see / permission / permissions / not allowed / isn't allowed / aren't allowed / shouldn't see / should not see / who can see / role / private / restricted / staff only / privacy
+W more documents / a larger model / better spelling / streaming
+E The check must be made before the documents reach the model.
+X Telling the model not to mention them is not enough.
+T c it should only show documents the pupil is allowed to see
+T i a larger model
+
+@ Testing it
+
+23 c def
+Q What is a golden test set?
+A **Real questions** with **checked answers**, which are **run again after every change**.
+P checked answers / real questions / correct answers / known answers / right answers / questions with answers / questions and answers / after every change / each change / every time / regression / regressions / examples
+W the training data / the most expensive test / a set of gold coins / questions with no answers
+E It shows at once when a change has made something worse.
+X It is not used for training.
+T c real questions with checked answers that you run after each change
+T i the training data
+
+24 c scen
+Q People are paid to try to make a chatbot say something dangerous. What is this called, and what should be done with each success?
+A **Red teaming**: each success is **fixed**, and becomes a **new test**.
+P red team / red teams / red teaming / red teamed / penetration testing
+W hacking for fun / overfitting / streaming / a canary release
+E It is better that they find it than somebody who wants to do harm.
+X A week without a success does not prove that the system is safe.
+T c red teaming, and each one becomes a new test
+T i a canary release
+
+25 s compare
+Q Keeping the conversations for a year would help to improve the app. What is the argument against it?
+A It means holding **more personal data**, which could be **leaked**: keep only what is **needed**.
+P personal / private / privacy / leak / leaked / leaks / stolen / hacked / breach / data protection / gdpr / not needed / isn't needed / aren't needed / no longer than / minimisation / trust / consent
+W it saves disk space only / conversations are boring / there is none
+E Good design makes such a choice openly, and writes down the reason.
+X "It might be useful one day" is not a good reason to keep it.
+T c it is personal data that could be leaked
+T i conversations are boring
+
+26 s exam self exam=5
+Q Design an AI helper for a swimming pool, which answers visitors' questions about times, prices and rules. Describe its parts, how you would keep the cost down, and how you would keep it safe.
+A Visitors type into a web page, and a gateway limits how many questions each can ask. The pool's own documents are searched, and the passages that match are put in the prompt, so that the answers are correct and easy to update. A small model is enough, because the questions are simple, and the answers to common ones can be stored and used again. Guardrails check what goes in and comes out. The helper has no access to members' addresses or payments. Before it opens, and after every change, it is tested with real questions whose answers the staff have checked, and the logs are watched.
+P Retrieval from the pool's own documents, with a reason
+P Other parts, such as the interface, gateway or logs, are described
+P A way to keep the cost down, such as a small model or caching
+P A way to keep it safe, such as least privilege or guardrails
+P A way to test it before and after it opens
+E Give a reason for each choice that comes from the swimming pool.
+X Do not list every layer that you know: choose, and explain.

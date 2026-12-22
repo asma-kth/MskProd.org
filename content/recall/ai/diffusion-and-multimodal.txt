@@ -1,0 +1,284 @@
+@ From noise to picture
+
+1 c misc
+Q In a diffusion model, what does the forward process do, and what does the reverse process do?
+A The **forward** process **adds noise**, and the **reverse** process **removes** it.
+P pair: forward ~ add / adds / adding / destroys / noisier ; pair: reverse ~ remove / removes / removing / takes away / clean / cleans / repairs / undo / undoes
+W pair: forward ~ remove / removes ; pair: reverse ~ add / adds
+E Both are done in many small steps.
+X Only one of the two has to be learned.
+T c forward adds noise and reverse removes it
+T i forward removes noise and reverse adds it
+
+2 c explain
+Q Only one half of diffusion has to be learned by a network. Which half is it, and why not the other?
+A The **reverse** process, which **removes noise**: adding random noise is easy.
+P reverse / removing / remove / removes / taking away / takes away / second / backwards / denoising / adding noise is easy / adding noise is simple / adding noise is random
+W both
+E Anybody can spoil a picture: repairing it is the skill.
+X The forward process only follows a fixed recipe.
+T c the reverse one because adding noise is easy
+T i both
+
+3 c misc
+Q What does the network predict at each step?
+A The **noise** in the image.
+P noise
+W the label / the next word / the colour / the prompt / the file size
+E Taking it away leaves a slightly cleaner image.
+X It does not try to draw the whole picture in one go.
+T c the noise that was added
+T i the label
+
+4 c misc
+Q Put the steps of training in order: compare the prediction with the real noise, add noise to a photo, let the network predict the noise.
+A **Add noise**, **predict** it, **compare**.
+P seq: add & predict & compare / seq: 2 & 3 & 1 / seq: second & third & first
+W seq: compare & add / seq: predict & add / seq: compare & predict
+E The real noise is known, because the program made it.
+X No person has to label the photos for this.
+T c add noise, predict the noise, compare
+T i predict, compare, add noise
+
+5 c explain
+Q You give the same prompt twice, and get two different pictures. Why?
+A Each one starts from **different random noise**.
+P noise / random / randomly / starting point / starts from / seed
+W the model was trained again / the prompt was misread / the internet is slow / somebody else drew it
+E With the same starting noise and settings, the picture would be the same.
+X Nothing in the model has changed.
+T c it starts from different random noise each time
+T i the model was trained again
+
+6 s misc
+Q In the first steps of making an image, what is decided? And in the last steps?
+A First the **overall layout**, and at the end the **fine detail**.
+P seq: layout & detail / seq: shape & detail / seq: shapes & detail / seq: composition & detail / seq: overall & fine / seq: colours & detail / seq: big & small / seq: layout & details / seq: shapes & details / seq: shape & details / seq: colours & details / seq: rough & detail / seq: rough & details / seq: outline & detail / seq: outline & details
+W seq: detail & layout / seq: details & layout / seq: detail & shapes / seq: details & shapes
+E That is why a picture seems to come into focus.
+X Fine detail would be useless before the layout is known.
+T c first the layout, then the fine details
+T i first the fine details, then the layout
+
+7 c output
+Q What does this program display?
+```python
+image, noise = 10, -4
+for keep in (1, 0.5, 0):
+    print(keep * image + (1 - keep) * noise, end=" ")
+```
+A **10 3.0** and then `-4`: `10 3.0 -4`
+P seq: 10 & 3 & -4 / seq: 10 & 3 & minus 4
+W seq: 10 & 7 & 4 / seq: 10 & 5 & 0
+E Less and less of the image is left, and more and more noise.
+X At the end, nothing of the image remains.
+T c 10 3.0 -4
+T i 10 5.0 0
+
+8 c scen
+Q A classmate says that a diffusion model cuts up its training photos and glues the parts together. Correct them.
+A It starts from **random noise** and **removes noise step by step**, using patterns that it has learned.
+P noise / random / learned / patterns / learnt / step by step / from scratch / nothing is copied
+W it does glue them / it copies the nearest photo / it searches the web
+E The photos themselves are not stored in the model.
+X In rare cases, it can still produce something very close to a photo that it saw many times.
+T c it starts with random noise and removes it bit by bit
+T i it searches the web
+
+@ Steering with words
+
+9 c explain
+Q How does the prompt "a red boat" influence the picture?
+A It is turned into **embeddings**, and the network **looks at them with attention** at every step.
+P embedding / embeddings / attention / cross attention / text encoder / encoder / vectors / numbers / guides / guide / steers / steer / every step / each step
+W it is printed on the picture / it chooses a photo from a list / it changes the weights
+E Each part of the picture can look at the words that matter to it.
+X The words do not search a library of pictures.
+T c the prompt is turned into embeddings that the network attends to
+T i it chooses a photo from a list
+
+10 c scen
+Q You raise the guidance scale a lot. What gets better, and what gets worse?
+A The picture **follows the prompt more closely**, but there is **less variety**, and it can look unnatural.
+P prompt / closely / closer / follows / matches / match / literal / literally / accurate
+P less variety / less varied / variety / less different / similar / unnatural / same / too bright / saturated / less creative / less realistic / not realistic / vary less / less natural / not natural
+W it ignores the prompt / it becomes more varied
+E The model is pushed harder in the direction of the words.
+X A higher number is not always better.
+T c it follows the prompt more but there's less variety
+T p it follows the prompt more closely
+T i it ignores the prompt
+
+11 s calc
+Q For one number, the prediction without the prompt is 2, and with the prompt it is 3. The guidance scale is 4. What is `2 + 4 * (3 - 2)`?
+A **6**.
+P 6 / six
+W 12 / 5 or / 24 / 14
+E The step is pushed four times as far in the direction of the prompt.
+X The brackets come first, and then the multiplication.
+T c 6
+T i 5
+
+@ Making it faster
+
+12 c calc
+Q How many numbers are there in a colour image of 512 by 512 pixels?
+A **786 432**.
+P 786432 / 786 432
+W 262144 / 262 144 / 1536 / 1024
+E 512 times 512 times 3.
+X 262 144 counts the pixels, but each has three values.
+T c 786432
+T i 262144
+
+13 c explain
+Q How does latent diffusion save so much time?
+A It works on a **small compressed code** of the image, with **far fewer numbers**.
+P compressed / compress / compresses / smaller / small / fewer numbers / less numbers / less data / latent / code / squeezed / squeezes / fewer values / autoencoder
+W it uses fewer words / it skips the noise / it uses a larger image / it has no decoder
+E A decoder turns the finished code into a full image at the end.
+X The noise is still removed step by step.
+T c it works on a smaller compressed version
+T i it skips the noise
+
+14 s compare
+Q Diffusion models took over from GANs. Give one thing that diffusion does better, and one thing that GANs do better.
+A Diffusion is **steadier to train** and gives **more variety**; a GAN is **faster**, because it needs only **one step**.
+P easier to train / steadier / stable / more stable / reliable / variety / varied / quality / better images / more detail / mode collapse / follow the prompt / follows the prompt / realistic
+P faster / quicker / fast / quick / speed / one step / single step / less time / one go
+W GANs are slower / GANs need more steps
+E Many steps are the price of the better pictures.
+X Neither of them needs labels to learn what images look like.
+T c diffusion is more stable but GANs are faster
+T p diffusion gives more variety
+T i neither of them needs noise
+
+@ Pictures and words together
+
+15 c def
+Q What was CLIP trained to do with millions of pictures and captions?
+A To give a picture and **its own caption** vectors that are **close together**, and to push the others apart.
+P match / matches / matching / close / closer / close together / similar / same space / together / pair / pairs / which caption / belong / go with / goes with
+W draw the pictures / translate the captions / delete wrong captions / compress the pictures
+E Pictures and words end up in one shared space.
+X It does not generate any images itself.
+T c match pictures with the right captions
+T i draw the pictures
+
+16 c scen
+Q CLIP has never been trained to sort photos into "otter" and "beaver". How can it do so?
+A It compares the photo with the **captions** "a photo of an otter" and "a photo of a beaver", and picks the **closest**.
+P caption / captions / closest / nearest / most similar / highest similarity / similarity / compare / compares / embedding / embeddings / text
+W it must be trained again / it guesses at random / it asks a person / it measures the tail
+E This is called zero shot classification.
+X No labelled photos of otters are needed for it.
+T c it finds which caption is closest to the photo
+T i it must be trained again
+
+17 c output
+Q What does this program display?
+```python
+photo = [1, 0, 1]
+captions = {"a dog": [1, 0, 1], "a car": [0, 1, 0], "a cat": [1, 1, 0]}
+scores = {c: sum(p * q for p, q in zip(photo, v)) for c, v in captions.items()}
+print(list(scores.values()), max(scores, key=scores.get))
+```
+A `[2, 0, 1] a dog`
+P seq: 2 & 0 & 1 & dog
+W seq: 2 & 0 & 1 & car / seq: 2 & 1 & 0
+E The dot product is largest where the picture and the words point the same way.
+X The scores are in the order in which the captions were written.
+T c [2, 0, 1] a dog
+T i [2, 1, 0] a dog
+
+18 c def
+Q What does "multimodal" mean?
+A It works with **more than one kind of data**, such as text and images.
+P more than one kind / more than one type / different kinds / different types / several kinds / several types / many kinds / many types / multiple types / multiple kinds / two kinds / two types / text and images / images and text / text and sound / audio / pictures and
+W it has many modes of transport / it uses many computers / it speaks many languages / it has several users
+E Text, images, sound and video are examples.
+X Knowing many languages is still only text.
+T c it can use more than one type of data
+T i it speaks many languages
+
+19 c scen
+Q Give one example of how a model that takes both an image and text could help a person who cannot see.
+A It could **describe a photo**, or **read out** a sign, a menu or a label.
+P describe / describes / describing / read / reads / reading / tell / tells / explain / explains / say / says / label / sign / menu / what is in / what's in
+W it could make the photo larger / it could print the photo / it could delete the photo
+E They can also ask questions about the picture.
+X It can make mistakes, so care is needed with things such as medicines.
+T c it could describe what is in a photo
+T i it could print the photo
+
+20 s explain
+Q One transformer can deal with pictures, sound and words. What must be done to each kind of data first?
+A It is turned into a **sequence of vectors**: **tokens** or **embeddings**.
+P token / tokens / embedding / embeddings / vector / vectors / numbers / patches / sequence
+W it is translated into English / it is printed / it is made smaller only / it is encrypted
+E Images become patches, and sound becomes short slices.
+X The transformer itself hardly has to change.
+T c it's turned into tokens or embeddings
+T i it is translated into English
+
+@ Real or generated
+
+21 c compare
+Q What is the difference between a watermark and a content credential?
+A A **watermark** is a **signal hidden in the picture**; a **credential** is a **signed record** of how the file was made and edited.
+P pair: watermark ~ hidden / signal / invisible / inside / pattern / hides / in the image / in the picture ; pair: credential / credentials / content ~ record / signed / history / how it was made / edited / attached / log
+W pair: watermark ~ record / history ; pair: credential / credentials ~ hidden / invisible
+E Both help people to find out where a picture came from.
+X Neither can help with a picture that never had one.
+T c a watermark is hidden in the image and a credential is a signed record of how it was made
+T i a watermark is a record of edits and a credential is hidden in the image
+
+22 c explain
+Q Why can you not depend on a program that guesses from the pixels whether an image is fake?
+A Generators **keep improving**, and such programs often make **mistakes**, both ways.
+P not always right / isn't always right / can be wrong / improve / improves / improving / better / mistake / mistakes / wrong / unreliable / not reliable / aren't reliable / isn't reliable / not accurate / isn't accurate / false / guess / guessing / fooled / realistic / look real / too good / edited / crop / cropped
+W fakes have no pixels / computers cannot see images / it is always right
+E A real photo might be called a fake, which can hurt somebody too.
+X A high percentage from the detector is not proof.
+T c they get it wrong because fakes keep getting better
+T i it is always right
+
+23 s scen
+Q An artist finds that a model can copy their style, and nobody asked them. Name the issue.
+A **Copyright** and **consent**: their work was used for training **without permission**.
+P copyright / consent / permission / stolen / stealing / intellectual property / not asked / wasn't asked / weren't asked / paid / pay / credit / ownership / rights / fair / unfair
+W mode collapse / overfitting / the temperature / a slow computer
+E Courts and governments are still deciding what the law should be.
+X "It was on the web" does not mean that it is free to use.
+T c copyright, because they didn't give permission
+T i mode collapse
+
+24 s calc
+Q An image of 512 by 512 with 3 colours is squeezed into a code of 64 by 64 with 4 channels. How many times fewer numbers are there?
+A **48** times.
+P 48 / forty eight
+W 64 / 8 or / 16 / 12
+E 786 432 divided by 16 384.
+X 64 ignores the change in the number of channels.
+T c 48
+T i 64
+
+25 c scen
+Q Which kind of model would you use for each: making a picture from a description, and turning a recorded lesson into notes?
+A **Text to image**, and **speech to text**.
+P seq: image & text / seq: diffusion & speech / seq: image & speech / seq: diffusion & recognition / seq: diffusion & text / seq: image & recognition / seq: diffusion & whisper
+W seq: speech & image / seq: speech & diffusion
+E The first is usually a diffusion model, and the second is speech recognition.
+X Look at what goes in and at what must come out.
+T c text to image and speech to text
+T i speech to text and text to image
+
+26 s exam self exam=4
+Q Explain how a text to image model makes a picture for the prompt "a lighthouse in a storm".
+A In training, noise was added to millions of pictures with captions, and a network learned to predict the noise at every stage. To make a new picture, the model starts with pure random noise. The prompt is turned into embeddings, and the network looks at them with attention while it predicts the noise. A little of that noise is removed, and this is repeated many times. The early steps settle the layout, such as where the lighthouse stands, and the later ones add details such as waves and light.
+P The network was trained to predict the noise in noisy pictures
+P The picture starts as random noise
+P The noise is removed a little at a time, over many steps
+P The prompt is turned into embeddings that guide every step
+E Use the lighthouse in your answer, to show what each stage does.
+X The model does not look for a photo of a lighthouse and change it.

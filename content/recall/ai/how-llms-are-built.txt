@@ -1,0 +1,280 @@
+@ What makes it large
+
+1 c def
+Q What is "large" about a large language model?
+A Its number of **parameters**, and the amount of **text** that it was trained on.
+P parameter / parameters / weights / text / training data / data / billions
+W the screen / the answers / the computer case / the number of users
+E Modern ones have billions of parameters.
+X It is not about the length of its answers.
+T c it has billions of parameters and was trained on lots of text
+T i the answers
+
+2 c misc
+Q Put the three stages of building a chat assistant in order: learning from people's preferences, pretraining, instruction tuning.
+A **Pretraining**, **instruction tuning**, **preferences**.
+P seq: pretraining & instruction & preferences / seq: pretraining & instruction & preference / seq: pretraining & tuning & preferences / seq: 2 & 3 & 1 / seq: second & third & first / seq: pretraining & fine tuning & feedback / seq: pretrain & instruction & preferences
+W seq: instruction & pretraining / seq: preferences & instruction / seq: preferences & pretraining
+E It learns about the world first, then how to answer, and then which answers people like.
+X Most of the time and money goes into the first stage.
+T c pretraining, instruction tuning, preferences
+T i preferences, pretraining, instruction tuning
+
+@ Pretraining
+
+3 c def
+Q What does a base model learn to do in pretraining?
+A **Predict the next token**, in a huge amount of text.
+P next token / next word / what comes next / predict the next / predicts the next
+W answer questions / follow instructions / be polite / search the web
+E Grammar, facts and styles are learned along the way, because they help.
+X It has not yet been taught to answer anybody.
+T c predict the next word in lots of text
+T i follow instructions
+
+4 c explain
+Q Nobody labels the trillions of examples. Where do the labels come from?
+A From the **text itself**: the label is simply the **next token**.
+P text itself / next token / next word / the text / from the text / word that follows / word after / self supervised / the data itself
+W people / teachers / a dictionary / the internet company / users
+E This is called self supervised learning.
+X It does not mean that there are no right answers.
+T c the next word in the text is the label
+T i people
+
+5 c scen
+Q Name one thing that is done to clean web text before a model is trained on it.
+A **Duplicates** are removed, and so is **low quality** or **harmful** text, or **private details**.
+P duplicate / duplicates / repeated / repeats / low quality / poor quality / bad quality / spam / harmful / rude / offensive / private / personal / filtered / filter / copies / nonsense / adverts / fake
+W it is translated into French / it is printed / it is made longer
+E Better text gives a better model for the same money.
+X It is not checked by a person line by line: there is far too much.
+T c duplicates are removed
+T i it is printed
+
+6 c calc
+Q Training takes about 6 times N times D operations. How many is this for 1 billion parameters and 20 billion tokens? Give it as a number times 10 to a power.
+A `1.2 * 10**20`: **1.2 times 10 to the power of 20**.
+P seq: 1.2 & 10 & 20 / seq: 12 & 10 & 19 / seq: 120 & 10 & 18
+W seq: 1.2 & 10 & 19 / seq: 1.2 & 10 & 21 / seq: 2 & 10 & 19
+E 6 times 10 to the 9 times 2 times 10 to the 10.
+X When powers of ten are multiplied, the powers are added.
+T c 1.2 x 10^20
+T i 1.2 x 10^19
+
+7 c output
+Q What does this program display?
+```python
+operations = 6 * 10e9 * 200e9
+gpus = 1000
+seconds = operations / (gpus * 1e14)
+print(seconds, round(seconds / 3600, 1))
+```
+A **120000.0 33.3**.
+P seq: 120000 & 33.3
+W seq: 12000 & 3.3 / seq: 120000 & 2000
+E That is a day and a half, with 1000 GPUs.
+X `10e9` is 10 billion, and not 1 billion.
+T c 120000.0 33.3
+T i 12000.0 3.3
+
+8 s explain
+Q Why does it take thousands of GPUs, working for months, to train a leading model?
+A The number of **calculations is enormous**: it would take **one GPU many years**.
+P enormous / huge / so many calculations / so many operations / too many calculations / lots of calculations / many calculations / billions / trillions / many years / hundreds of years / 100 years / too long / too slow / so much data / so much text / too much work / share the work / shared / split
+W GPUs are very small / GPUs break often / the text must be typed in / they take turns
+E The work is split between them.
+X Each GPU is very fast: there is simply a vast amount to do.
+T c there are too many calculations for one GPU
+T i the text must be typed in
+
+@ Scaling laws
+
+9 c def
+Q What does a scaling law show?
+A The loss **falls predictably** as the **parameters, data and computing power grow**.
+P bigger / larger / grows / grow / more data / more parameters / more compute / more computing / increase / increases / size / predict / predictable / predictably / scale
+W models must be under a legal size / small models are always better / the loss stays the same
+E So a team can test small models before it pays for a large one.
+X It is a pattern that has been measured, and not a law of nature.
+T c how the loss falls as you add more data and compute
+T i the loss stays the same
+
+10 c calc
+Q The Chinchilla rule suggests about 20 tokens for each parameter. How many tokens suit a model with 5 billion parameters?
+A **100 billion**.
+P 100 / 100 billion / 10^11 / 1e11
+W 25 / 4 billion / 0.25 / 20 billion
+E 5 billion times 20.
+X Dividing by 20 gives the size for a set of 5 billion tokens.
+T c 100 billion
+T i 4 billion
+
+11 s scen
+Q A company can afford one training run. What was the lesson of the Chinchilla paper: a huge model with little text, or a smaller one with more text?
+A The **smaller model with more text**.
+P smaller / small / more text / more data / more tokens / second
+W huge / bigger / larger / little text / first
+E Many models of the time were too large for their data.
+X Larger is not always better when the budget is fixed.
+T c a smaller model with more text
+T i a huge model with little text
+
+12 s explain
+Q Some companies now use far more than 20 tokens for each parameter. Why is this worth paying for?
+A A **smaller** model is **cheaper every time it is used**, and it may be used **millions of times**.
+P cheaper / cheap / less to run / cost less / costs less / less cost / save money / saves money / run / running / used many times / used millions / faster to use / quicker / smaller / phone / laptop
+W it is a legal requirement / the text is free / larger models cannot be trained
+E Training is paid for once, but using the model is paid for every day.
+X It costs more to train, not less.
+T c because a smaller model is cheaper to run every time
+T i it is a legal requirement
+
+@ Learning from the prompt
+
+13 c scen
+Q A prompt says "cat: gato, dog: perro, house:", and the model writes "casa". What is this ability called, and did any weights change?
+A **In context learning**; **no** weights changed.
+P in context / few shot / context learning
+W fine tuning / pretraining / the weights changed / backpropagation
+E It has worked out the task from the examples in the prompt.
+X When the conversation ends, the lesson is gone.
+T c in-context learning, and the weights stay the same
+T i fine tuning
+
+14 c compare
+Q Compare learning from the prompt with learning in training. Which one lasts?
+A **Training** lasts, because it **changes the weights**.
+P training / weights / second / fine tuning
+W the prompt / first / both / neither lasts
+E Examples in a prompt help only in that conversation.
+X A chatbot does not improve for everybody because you corrected it once.
+T c training because it changes the weights
+T i the prompt
+
+@ Following instructions
+
+15 c scen
+Q You ask a base model "What is the capital of Italy?", and it writes "What is the capital of Spain?" Why?
+A It only **continues the text**: on the web, one quiz question is often **followed by another**.
+P continue / continues / continuing / carry on / carries on / next / follow / follows / followed by / list of questions / more questions / quiz / predict / predicts / likely / not trained to answer / isn't trained to answer / doesn't answer / not an assistant
+W it does not know the answer / it is being rude / it has a virus / it cannot read
+E It has not been trained to be an assistant.
+X It may well know that the answer is Rome.
+T c it is just continuing the text like a list of questions
+T i it does not know the answer
+
+16 c def
+Q What is instruction tuning?
+A **More training**, on **example conversations** with **good answers**.
+P example conversations / examples / example / conversations / good answers / ideal answers / ideal response / right answers / more training / further training / fine tuning / fine tune / trained further / questions and answers / prompts and answers / prompt and response
+W writing a better prompt / training from nothing / deleting the weights / adding more web pages
+E It learns the form of a helpful reply.
+X Most of what it knows still comes from pretraining.
+T c training it further on examples of questions with good answers
+T i writing a better prompt
+
+@ Learning from preferences
+
+17 c misc
+Q Put these steps in order: a reward model learns to predict people's choices, people compare answers, the language model is trained to score highly.
+A **People compare**, the **reward model learns**, the **language model is trained**.
+P seq: compare & reward & trained / seq: compare & reward & language / seq: people & reward & language / seq: 2 & 1 & 3 / seq: second & first & third / seq: compare & reward & score / seq: people & reward & trained
+W seq: reward & people / seq: language & reward / seq: trained & compare / seq: reward & compare
+E The whole method is called reinforcement learning from human feedback.
+X The reward model needs the people's choices before it can learn.
+T c people compare answers, the reward model learns, then the language model is trained
+T i the reward model learns, then people compare
+
+18 c explain
+Q Why ask people to compare two answers, and not to write the perfect one?
+A It is **easier to recognise** a better answer than to **write** one.
+P easier / quicker / faster / simpler / recognise / choose / choosing / pick / hard to write / difficult to write / harder to write / hard to describe / hard to explain
+W it is more expensive / people cannot write / the model asks for it / comparing is harder
+E Most people can say which explanation is clearer.
+X It does not mean that their choice is always right.
+T c because it's easier to choose the better one than to write it
+T i people cannot write
+
+19 s explain
+Q What is the job of the reward model?
+A To **predict which answer people would prefer**, so that people need not judge every one.
+P prefer / prefers / preferred / preference / preferences / which answer people / which answers people / what people like / what people want / people like / score / scores / rate / rates / rating / judge / judges
+W to write the answers / to pay the workers / to choose the training text / to check spelling
+E It gives millions of answers a score.
+X It writes nothing itself.
+T c to predict which answers people prefer
+T i to write the answers
+
+20 s scen
+Q The people who compare answers tend to choose long, confident ones. What might the finished model do?
+A Write answers that are **too long**, or **sound sure when they are wrong**.
+P long / longer / too confident / overconfident / over confident / confident / sound sure / sounds sure / confidently / rambling / ramble / waffle / copy what they like / flatter
+W write short answers / refuse to answer / forget its grammar / become more accurate
+E The model learns what is chosen, and not what is right.
+X More training of the same kind would make this worse.
+T c write answers that are too long and overconfident
+T i write short answers
+
+@ Making things up
+
+21 c def
+Q What do we call it when a language model states something false with confidence?
+A A **hallucination**.
+P hallucination / hallucinations / hallucinate / hallucinates / hallucinating
+W a lie / a virus / overfitting / leakage / encryption
+E It can include invented books, dates and web addresses.
+X It is not lying: it has no wish to deceive.
+T c a hallucination
+T i a virus
+
+22 c explain
+Q Why do language models sometimes make things up?
+A They are trained to write **likely** text, and **not true** text.
+P likely / probable / plausible / not true / not trained to be true / not check / doesn't check / does not check / don't check / do not check / predict / predicts / next word / sounds right / sound right / no idea what is true / not know what is true
+W they want to trick us / they are broken / the internet is slow / they are tired
+E A confident answer often looks more likely than "I am not sure".
+X It is a result of how they work, and not a rare fault.
+T c they predict likely words and don't check if it's true
+T i they want to trick us
+
+23 c scen
+Q A model was trained on text up to last January. You ask who won a match yesterday. What is the problem called, and what would help?
+A Its **knowledge cutoff**; it would need to **look the result up**.
+P cutoff / cut off / look it up / look up / search / tool / tools / after its training / after training / out of date / not in its training / isn't in its training / wasn't in its training / too recent / web / internet
+W it has forgotten / the temperature is too high / it needs more parameters
+E It has never seen any text about yesterday.
+X A larger model with the same text would not know either.
+T c the knowledge cutoff, it needs to search the web
+T i it has forgotten
+
+24 c scen
+Q You use a chatbot for a history essay, and it gives a quotation with a date. What should you do before you use it?
+A **Check** it in a **source that you trust**.
+P check / checks / verify / look it up / find the source / find a source / reliable source / trusted source / another source / book / research / confirm / compare
+W copy it / ask it if it is sure / change some of the words
+E Asking "are you sure?" only makes more likely text.
+X A confident tone proves nothing.
+T c check it with a reliable source
+T i ask it if it is sure
+
+25 s compare
+Q A model with 1.3 billion parameters was preferred to one with 175 billion. How can this be?
+A The small one had been **trained to follow instructions**, with **people's preferences**.
+P instruction / instructions / tuned / tuning / fine tuned / feedback / preferences / preference / rlhf / trained to help / trained to be helpful / trained by people / human
+W it was newer / it was cheaper / it had more parameters / people like small numbers
+E Size gives knowledge, and tuning makes it useful.
+X It does not show that size never matters.
+T c it was fine-tuned with human feedback to follow instructions
+T i it had more parameters
+
+26 s exam self exam=5
+Q Explain how a transformer with random weights becomes a helpful chat assistant.
+A First comes pretraining: the model predicts the next token in a huge amount of cleaned text, and learns grammar, facts and patterns. It is now a base model, which continues text but does not answer questions. Next comes instruction tuning, in which it is trained on example conversations with good answers, so that it learns to respond as an assistant. Finally, people compare pairs of its answers, a reward model learns to predict what they prefer, and the language model is trained to write answers that score highly. It can still make things up, because it writes likely text.
+P Pretraining predicts the next token in a huge amount of text
+P A base model continues text, and does not follow instructions
+P Instruction tuning uses example conversations with good answers
+P People's preferences are used to train a reward model
+P The language model is trained to get a high reward
+E Say what each stage adds, and not only its name.
+X No stage consists of typing facts into a database.
