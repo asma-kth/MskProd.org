@@ -1,0 +1,153 @@
+@ Representing text
+
++ 1-2 = ks4/computer-science/character-encoding#1-2
++ 3-6 = ks4/computer-science/character-encoding#5-8
++ 7 = ks4/computer-science/character-encoding#9
++ 8-9 = ks4/computer-science/character-encoding#11-12
++ 10 = ks4/computer-science/character-encoding#14
+
+11 c calc
+Q For the letters A to Z, how much bigger is each lower case code than its upper case code?
+A **32**: 'a' is 97 and 'A' is 65.
+P 32 / thirty two
+E Lower case is upper case plus 32, so 'g' is 'G' plus 32.
+X The gap is not 26: 26 is the number of letters.
+T c 32
+T i 26
+
+12 c calc
+Q The character '0' has the code 48. What is the code for the character '7'?
+A **55**.
+P 55 / fifty five
+E The digit characters are in order, so '7' is 48 plus 7.
+X The character '7' is not stored as the number 7.
+T c 55
+T i 7
+
+13 c calc
+Q A 600 character message is stored in 8 bit extended ASCII. How many bits is it?
+A **4800** bits: 600 times 8.
+P 4800 / 4,800
+E size in bits = number of characters times bits per character.
+X 600 is the number of bytes, not bits.
+T c 4800
+T i 600
+
+14 c explain
+Q When working out the size of a text file, why are spaces counted?
+A A space is a **character** with **its own code**, so it takes up bits.
+P character / characters / own code / its own code / has a code / code / stored / takes up space / takes up bits / uses bits / byte / bits
+E Punctuation is counted for the same reason.
+X Spaces are not free: each one is stored.
+T c a space is a character with its own code
+T c spaces are stored as characters too
+T i they are not counted
+
++ 15 = ks4/computer-science/character-encoding#17
++ 16 = ks4/computer-science/character-encoding#19
++ 17-18 = ks4/computer-science/character-encoding#21-22
+
+19 c misc
+Q In `UTF-8`, how many bytes does an ASCII character take?
+A **One** byte.
+P all: 1 ; all: one ; one byte / a single byte / single byte / 1 byte / just one / only one
+W 1 or / or 1 / one or / or one / 2 or / or 2
+E Other characters take two, three or four bytes.
+X Not every Unicode character is large: ASCII ones still take one byte.
+T c one byte
+T c 1
+T i 2
+
++ 20 = ks4/computer-science/character-encoding#28
+
+@ Representing images
+
++ 21 = ks4/computer-science/storing-images#1
++ 22-23 = ks4/computer-science/storing-images#3-4
++ 24-25 = ks4/computer-science/storing-images#6-7
++ 26 = ks4/computer-science/storing-images#9
++ 27 = ks4/computer-science/storing-images#11
++ 28-29 = ks4/computer-science/storing-images#13-14
++ 30-31 = ks4/computer-science/storing-images#16-17
++ 32-34 = ks4/computer-science/storing-images#20-22
+
+35 c calc
+Q An image is 256 by 256 pixels with an 8 bit colour depth. What is its size in KiB?
+A **64 KiB**: 256 times 256 times 8 is 524288 bits, which is 65536 bytes, and 65536 divided by 1024 is 64.
+P 64 / sixty four
+E Divide bits by 8 for bytes, then by 1024 for KiB.
+X 65.536 comes from dividing by 1000, which does not match Edexcel's units.
+T c 64
+T c 64 KiB
+T i 65.536
+
+36 s calc
+Q An image is 1024 by 768 pixels with a 24 bit colour depth. What is its size in MiB?
+A **2.25 MiB**.
+P 2.25
+E 18874368 bits is 2359296 bytes, which is 2304 KiB, and 2304 divided by 1024 is 2.25.
+X Dividing by 1000 at each step gives a different answer.
+T c 2.25
+T c 2.25 MiB
+T i 2.36
+
+37 c misc
+Q In an Edexcel answer, what do you divide a number of bytes by to give KiB?
+A **1024**.
+P 1024
+W 1000
+E A kibibyte is 1024 bytes, and a mebibyte is 1024 kibibytes.
+X Dividing by 1000 will not match the mark scheme.
+T c 1024
+T i 1000
+
+@ Representing sound
+
++ 38 = ks4/computer-science/storing-sound#1
++ 39 = ks4/computer-science/storing-sound#3
++ 40-41 = ks4/computer-science/storing-sound#5-6
++ 42-43 = ks4/computer-science/storing-sound#8-9
++ 44-46 = ks4/computer-science/storing-sound#11-13
++ 47-48 = ks4/computer-science/storing-sound#15-16
++ 49-50 = ks4/computer-science/storing-sound#19-20
++ 51 = ks4/computer-science/storing-sound#22
+
+52 c term
+Q What is another name for bit depth?
+A **Sample resolution**.
+P sample resolution / sampling resolution / resolution
+W sample rate / sampling rate / frequency
+E It is the number of bits used to store each sample.
+X The sample rate is a different setting: samples per second.
+T c sample resolution
+T i sample rate
+
+53 c misc
+Q Which four values are multiplied to give the size of a sound file in bits?
+A **Sample rate**, **bit depth**, **seconds** and **channels**.
+P all: sample rate / sampling rate / frequency / hz & bit depth / sample resolution / resolution & seconds / duration / length / time & channels / channel
+E A stereo recording has 2 channels, so it is twice the size of mono.
+X Volume is not part of the calculation.
+T c sample rate, bit depth, seconds and channels
+T c sample rate x bit depth x duration x number of channels
+T i sample rate, bit depth and volume
+
+54 c explain
+Q A recording's length is given in minutes. What should the first line of the size calculation be?
+A **Convert the minutes to seconds**.
+P seconds / convert / times 60 / x 60 / multiply by 60 / multiplied by 60 / minutes by 60 / minutes times 60 / minutes x 60 / multiply the minutes by 60
+E It is the most common lost mark on this question.
+X The sample rate is per second, so minutes cannot be used directly.
+T c convert the minutes to seconds
+T c multiply the minutes by 60
+T i divide by 8
+
+55 c calc
+Q A 10 second mono recording uses a sample rate of 8192 Hz and a bit depth of 8 bits. What is its size in KiB?
+A **80 KiB**: 8192 times 8 times 10 is 655360 bits, which is 81920 bytes, and 81920 divided by 1024 is 80.
+P 80 / eighty
+E Divide bits by 8 for bytes, then by 1024 for KiB.
+X 81.92 comes from dividing by 1000.
+T c 80
+T c 80 KiB
+T i 81.92

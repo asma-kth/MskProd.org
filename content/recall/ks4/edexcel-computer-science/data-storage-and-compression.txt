@@ -1,0 +1,172 @@
+@ Units of storage
+
++ 1 = ks4/computer-science/units-of-data#2
++ 2-3 = ks4/computer-science/units-of-data#3-4
++ 4 = ks4/computer-science/units-of-data#6
++ 5 = ks4/computer-science/units-of-data#11
++ 6 = ks4/computer-science/units-of-data#17
+
+7 f term
+Q How many bytes are in a kibibyte?
+A **1024**.
+P 1024
+W 1000
+E Edexcel uses binary prefixes, each 1024 of the unit below.
+X 1000 bytes is a kilobyte, which Edexcel does not use.
+T c 1024
+T i 1000
+
+8 c term
+Q Which unit is 1024 GiB?
+A A **tebibyte** (TiB).
+P tib / tebibyte / tebibytes
+W mib / mebibyte / kib / kibibyte
+E The order is KiB, MiB, GiB, TiB.
+X A mebibyte is smaller than a gibibyte, not larger.
+T c a tebibyte
+T c TiB
+T i a mebibyte
+
+9 c misc
+Q Put these units in order from smallest to largest: GiB, KiB, TiB, MiB.
+A **KiB**, **MiB**, **GiB**, **TiB**.
+P seq: kib / kibibyte & mib / mebibyte & gib / gibibyte & tib / tebibyte
+E Each unit is 1024 of the one before it.
+X GiB is not the largest: a TiB is 1024 GiB.
+T c KiB, MiB, GiB, TiB
+T i TiB, GiB, MiB, KiB
+
+10 c calc
+Q A file is 3 MiB. How many KiB is that?
+A **3072** KiB: 3 times 1024.
+P 3072 / 3,072
+E Multiply by 1024 to move to the smaller unit.
+X 3000 comes from multiplying by 1000.
+T c 3072
+T i 3000
+
+11 c calc
+Q Convert 5120 bytes into KiB.
+A **5** KiB: 5120 divided by 1024.
+P 5 / five
+E Divide by 1024 to move to the larger unit.
+X 5.12 comes from dividing by 1000.
+T c 5
+T i 5.12
+
+12 c calc
+Q Convert 16384 bits into KiB.
+A **2** KiB: 16384 bits is 2048 bytes, and 2048 divided by 1024 is 2.
+P 2
+E Divide by 8 first to get bytes.
+X 16 comes from forgetting to divide by 8.
+T c 2
+T i 16
+
+13 c explain
+Q Why is a kibibyte 1024 bytes rather than 1000?
+A Memory is addressed in **binary**, and 1024 is **2 to the power 10**, the nearest **power of two** to 1000.
+P binary / power of two / power of 2 / powers of two / powers of 2 / 2 to the power 10 / 2 to the power of 10 / 2 ^ 10 / 2 ** 10
+E Its natural sizes are powers of two.
+X It is not a rounding mistake: it follows from binary addressing.
+T c memory is addressed in binary and 1024 is a power of two
+T c 1024 is 2 to the power 10
+T i someone rounded 1000 wrongly
+
+@ Primary and secondary storage
+
+14 c explain
+Q What does it mean that RAM is volatile?
+A It **loses its contents** when the **power is removed**.
+P loses its contents / loses contents / contents are lost / loses data / loses its data / loses everything / data is lost / everything is lost / lost when / wiped / erased / cleared / disappears / forgets
+W keeps / kept / retains / saves
+E Secondary storage is non volatile, so it keeps data without power.
+X Volatile does not mean dangerous or unstable.
+T c it loses its contents when the power is removed
+T c the data is wiped when it is switched off
+T i it keeps its data when switched off
+
++ 15 = ks4/computer-science/secondary-storage#1
++ 16 = ks4/computer-science/secondary-storage#3
++ 17-20 = ks4/computer-science/secondary-storage#5-8
++ 21-23 = ks4/computer-science/secondary-storage#11-13
++ 24 = ks4/computer-science/secondary-storage#15
++ 25 = ks4/computer-science/secondary-storage#17
++ 26-28 = ks4/computer-science/secondary-storage#20-22
+
+@ Choosing storage
+
+29 c misc
+Q Name the four things to ask about when choosing secondary storage.
+A **Capacity**, **access speed**, whether it will be **carried around**, and the **budget**.
+P all: capacity / how much & speed / fast / access & carried / carry / portable / portability / moved / travel & budget / cost / price / money / afford
+E The right answer always comes from the situation given.
+X Colour and brand are not part of the decision.
+T c capacity, speed, portability and budget
+T c how much it holds, how fast it is, whether it is carried around and the cost
+T i colour and brand
+
+30 c scen need=2
+Q A company archives ten years of CCTV recordings. Which type of secondary storage suits it, and why?
+A **Magnetic** storage, because it has the **lowest cost per terabyte** at large capacities.
+P magnetic / hdd / hard disk / hard disc / hard drive / hard drives
+P cost / cheap / cheaper / cheapest / low cost / per terabyte / per gigabyte / capacity / large / huge / lots of space
+E Speed matters less for recordings that are rarely watched.
+X Solid state would cost far more for the same capacity.
+T c magnetic, because it is cheapest per terabyte
+T p magnetic hard drives
+
++ 31 = ks4/computer-science/secondary-storage#26
++ 32-34 = ks4/computer-science/secondary-storage#28-30
+
+@ Compression
+
++ 35-36 = ks4/computer-science/compression#1-2
++ 37-39 = ks4/computer-science/compression#5-7
++ 40 = ks4/computer-science/compression#9
++ 41-42 = ks4/computer-science/compression#11-12
++ 43 = ks4/computer-science/compression#15
+
+44 c bin
+Q Encode `W W W B B B B W` using run length encoding.
+A **3W 4B 1W**.
+P seq: 3 w / w 3 / w3 / 3 white & 4 b / b 4 / b4 / 4 black & 1 w / w 1 / w1 / 1 white
+E Each run becomes a count and the value.
+X 4W 4B is wrong: the last W is a separate run.
+T c 3W 4B 1W
+T c W3 B4 W1
+T i 4W 4B
+
+45 c explain
+Q Which sounds does MP3 compression remove?
+A **Frequencies** most people **cannot hear**, and quiet sounds **masked** by louder ones.
+P cannot hear / can't hear / unable to hear / inaudible / not heard / can't be heard / cannot be heard / masked / masking / hidden / drowned out / covered up / frequencies / quiet sounds / quieter
+E Most listeners do not notice what has gone.
+X MP3 does not remove the loudest sounds.
+T c frequencies people cannot hear and sounds masked by louder ones
+T c sounds that are drowned out
+T i the loudest sounds
+
+46 c explain
+Q What detail does JPEG compression discard?
+A **Fine colour detail** that the **eye barely notices**.
+P colour / color / colours / fine detail / small details / eye / eyes / barely notice / barely notices / can't see / cannot see / not noticed / unnoticeable / hard to see / not see
+E The file becomes much smaller with little visible change.
+X JPEG does not keep every pixel exactly: it is lossy.
+T c fine colour detail the eye barely notices
+T c detail you can't really see
+T i nothing at all
+
++ 47 = ks4/computer-science/compression#17
++ 48-49 = ks4/computer-science/compression#19-20
++ 50-52 = ks4/computer-science/compression#24-26
+
+53 c explain
+Q Why is "lossless" alone only half the answer for compressing a spreadsheet?
+A The choice must be **justified from the file type**: losing **any value** would make the **figures wrong**.
+P justify / justified / justification / reason / file type / figures wrong / figures would be wrong / values wrong / any value / every value / every figure / corrupt / corrupted / incorrect / inaccurate
+E "Lossless, because losing any value would make the figures wrong" is the full answer.
+X Naming a method without a reason earns half.
+T c it needs justifying: losing any value would make the figures wrong
+T c you must give the reason from the file type
+T i because it should be lossy

@@ -1,0 +1,180 @@
+@ Why binary
+
+1 c explain
+Q Why is binary more reliable than a component with ten voltage levels would be?
+A Two states can be **told apart** even when the signal is **noisy** or drifts; ten levels would need nine **thresholds**, so small **interference** would give wrong values.
+P noise / noisy / interference / drift / drifts / threshold / thresholds / tell apart / told apart / distinguish / easy to tell / wrong values / errors / misread / mistaken
+E Anything below the threshold reads as 0 and anything above it reads as 1.
+X Binary is not used because it takes less storage.
+T c two states can be told apart even with noise
+T c ten levels would be confused by interference
+T i binary uses less storage
+
+2 c misc
+Q Give one physical two state device that can store a bit.
+A A **transistor** conducting or not, a **capacitor** charged or discharged, or a region of a disc **magnetised** one way or the other.
+P transistor / transistors / capacitor / capacitors / charged / magnetised / magnetized / magnetic / switch / switches / on and off / on or off / voltage
+E Each two state device holds exactly one binary digit.
+X A keyboard is an input device, not a two state store.
+T c a transistor that is on or off
+T c a magnetised region of a disc
+T i a keyboard
+
+3 c calc
+Q How many different values can a 5 bit pattern represent?
+A **32**: 2 to the power 5.
+P 32 / thirty two
+E Each extra bit doubles the number of values.
+X It is not 31: that is the largest value, not the number of values.
+T c 32
+T i 31
+
++ 4-7 = ks4/computer-science/binary-and-hexadecimal#1-4
++ 8-12 = ks4/computer-science/binary-and-hexadecimal#6-10
+
+13 c explain
+Q A question asks for 8 bit binary. Why is `1010` an incomplete answer?
+A It must have **all eight digits**: `00001010`.
+P eight digits / 8 digits / eight bits / 8 bits / all eight / leading zeros / leading 0s / pad / padded / padding / 00001010 / four zeros / 4 zeros
+E The value is right, but the answer is incomplete.
+X `1010` is not a wrong value: it is short of digits.
+T c it needs all eight digits, 00001010
+T c it should be padded with leading zeros
+T i the value is wrong
+
+14 c explain
+Q When converting denary to binary from the largest place value down, what shows the working is correct?
+A The **remainder reaches exactly zero**.
+P remainder / reaches zero / reaches 0 / ends at zero / ends at 0 / left with zero / left with 0 / zero left / 0 left / nothing left / nothing remains
+E Each place value that fits is taken away from what remains.
+X Getting eight digits does not prove the value is right.
+T c the remainder reaches exactly zero
+T c there is nothing left at the end
+T i you have eight digits
+
+@ Hexadecimal
+
++ 15-27 = ks4/computer-science/binary-and-hexadecimal#11-23
+
+@ Binary addition and overflow
+
++ 28-32 = ks4/computer-science/binary-and-hexadecimal#24-28
+
+@ Signed integers
+
+33 c def
+Q What is an unsigned integer?
+A A whole number with **no sign bit**, so it **cannot be negative**: 8 bits cover 0 to 255.
+P no sign / no sign bit / not signed / without a sign / no negative / no negatives / only positive / positive only / cannot be negative / can't be negative / never negative / zero or positive / 0 to 255
+E Two's complement is used for signed integers.
+X An unsigned integer is not a decimal number.
+T c a whole number with no sign, so it cannot be negative
+T c only positive values, 0 to 255 in 8 bits
+T i a number with a decimal point
+
+34 c term
+Q In 8 bit two's complement, what is the place value of the leftmost bit?
+A **Negative 128**.
+P -128 / minus 128 / negative 128 / minus one hundred and twenty eight
+W -128 or / or -128 / 128 or / or 128 / or +128 / or positive 128
+E The other seven place values are positive: 64, 32, 16, 8, 4, 2 and 1.
+X In an unsigned number, the leftmost bit is worth positive 128.
+T c negative 128
+T c -128
+T i 128
+
+35 c misc
+Q What range of values can 8 bit two's complement represent?
+A From **negative 128** to **127**.
+P all: -128 / minus 128 / negative 128 & 127
+E There is one more negative value than positive value, because 0 takes a positive pattern.
+X 0 to 255 is the unsigned range.
+T c negative 128 to 127
+T c -128 to +127
+T i 0 to 255
+
+36 c explain
+Q How can you tell that an 8 bit two's complement number is negative?
+A Its **leftmost bit is 1**.
+P leftmost bit is 1 / leftmost is 1 / msb is 1 / first bit is 1 / sign bit is 1 / most significant bit is 1 / starts with 1 / starts with a 1 / begins with 1 / begins with a 1 / left bit is 1
+E The leftmost bit carries the negative place value.
+X A number ending in 1 is odd, not negative.
+T c its leftmost bit is 1
+T c it starts with a 1
+T i it ends in 1
+
+37 c explain need=2
+Q How do you turn a positive binary number into its negative in two's complement?
+A **Flip every bit**, then **add 1**.
+P flip / flips / flipping / invert / inverts / inverting / swap the 0s and 1s / change 0s to 1s / reverse each bit / opposite
+P add 1 / add one / adding 1 / adding one / plus 1 / plus one
+E 00010100 is 20; flipped it is 11101011; adding 1 gives 11101100, which is negative 20.
+X Flipping the bits alone is one short.
+T c flip every bit, then add 1
+T p flip the bits
+
+38 c bin
+Q Convert negative 20 to 8 bit two's complement.
+A `11101100`
+P 11101100
+E 20 is 00010100; flip it to 11101011, then add 1.
+X 11101011 is only the flipped bits, without the 1 added.
+T c 11101100
+T c 1110 1100
+T i 11101011
+
+39 c bin
+Q What is the denary value of the 8 bit two's complement number 11111011?
+A **Negative 5**.
+P -5 / minus 5 / negative 5 / minus five / negative five
+W 5 or / or 5 / or -4 / or 251 / 251 or / five or / or five
+E negative 128 + 64 + 32 + 16 + 8 + 2 + 1 = negative 5.
+X 251 is its value as an unsigned number.
+T c negative 5
+T c -5
+T i 251
+
+@ Binary shifts
+
++ 40-42 = ks4/computer-science/binary-and-hexadecimal#29-31
+
+43 c misc
+Q In a logical shift, what fills the empty places?
+A **0s**.
+P 0 / 0s / zero / zeros / zeroes / noughts
+E This is true for left and right logical shifts.
+X Copying the sign bit is an arithmetic shift right.
+T c 0s
+T c zeros
+T i the sign bit
+
+44 c explain
+Q In an arithmetic shift right, what fills the empty places on the left?
+A Copies of the **sign bit**, the leftmost bit.
+P sign bit / msb / most significant bit / leftmost bit / first bit / left bit / copies / copy / copied / same as the original
+W always 0 / always zero / always zeros / always 0s
+E A negative number stays negative.
+X A logical shift right fills the gaps with 0s instead.
+T c copies of the sign bit
+T c the leftmost bit is copied
+T i always 0s
+
+45 c bin
+Q Apply an arithmetic shift right of 2 places to the two's complement number 11110000.
+A `11111100`
+P 11111100
+E 11110000 is negative 16, and 11111100 is negative 4: dividing by 4 keeps the sign.
+X 00111100 is a logical shift, which makes the number positive.
+T c 11111100
+T c 1111 1100
+T i 00111100
+
+46 c explain
+Q Why is an arithmetic shift right used for signed numbers, rather than a logical one?
+A It **keeps the sign**, so a negative number **stays negative** when it is halved.
+P sign / signs / negative / stays negative / keeps the sign / preserves the sign / sign bit / doesn't become positive / does not become positive
+E It copies the sign bit into the gaps.
+X A logical shift right would turn a negative number positive.
+T c it keeps the sign, so negatives stay negative
+T c it preserves the sign bit
+T i it is faster
