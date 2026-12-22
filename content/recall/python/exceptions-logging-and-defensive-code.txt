@@ -1,0 +1,346 @@
+@ The try statement
+
+1 c output
+Q What does this program display?
+```python
+try:
+    n = int("12")
+except ValueError:
+    print("A", end="")
+else:
+    print("B", end="")
+finally:
+    print("C", end="")
+```
+A **BC**.
+P bc / seq: b & c
+W abc / ac / only b / only c
+E There was no error, so `else` runs, and `finally` always runs.
+X `else` is not a second kind of `except`.
+T c BC
+T i AC
+
+2 c output
+Q What does this program display?
+```python
+try:
+    n = int("twelve")
+    print("A", end="")
+except ValueError:
+    print("B", end="")
+else:
+    print("C", end="")
+print("D")
+```
+A **BD**.
+P bd / seq: b & d
+W abd / bcd / ab / only b
+E The error jumps out of `try` at once, so A is skipped, and so is `else`.
+X The program does not stop: the error was handled.
+T c BD
+T i ABD
+
+3 c explain
+Q Why should the `try` block be kept short?
+A So that it does not **hide an error** from code that you **did not mean to protect**.
+P doesn't hide / does not hide / not hide / not hiding / don't hide / hide / hides / hidden / hiding / unrelated / other error / other errors / other code / different error / different errors / wrong line / wrong error / which line / which code / where the error / know where / know what caused / know which / didn't mean / did not mean / unexpected / find the error / find the bug / only the line / only the code / only the lines / mask / masks
+W it runs faster / python has a limit / short names are better
+E Put the code for success in `else`.
+X Python sets no limit on its length.
+T c so it doesn't hide errors from other lines
+T i it runs faster
+
+4 c scen
+Q Which one `except` line catches both a `KeyError` and an `IndexError`, and not much else?
+A `except LookupError:` or `except (KeyError, IndexError):`
+P lookuperror / lookup error / all: except & keyerror & indexerror / seq: keyerror & indexerror
+W except exception / valueerror / bare except
+E Both of them are kinds of `LookupError`.
+X `except Exception` would catch nearly everything.
+T c except LookupError
+T i except Exception
+
+5 s output
+Q What does this program display?
+```python
+def f():
+    try:
+        return "x"
+    finally:
+        print("y", end="")
+print(f())
+```
+A **yx**.
+P yx / seq: y & x
+W xy / only x
+E `finally` runs before the function hands its value back.
+X `return` does not skip `finally`.
+T c yx
+T i xy
+
+6 s output
+Q What does this program display?
+```python
+try:
+    [1, 2][5]
+except LookupError:
+    print("first")
+except IndexError:
+    print("second")
+```
+A **first**.
+P first
+W second / both
+E An `IndexError` is a kind of `LookupError`, and the first handler that fits is used.
+X To reach the second one, the more exact error must be listed first.
+T c first
+T i second
+
+7 s explain
+Q What does the line `raise` on its own do inside an `except` block?
+A It **raises the same error again**, so that it carries on up.
+P same error / same exception / again / re-raise / reraise / re-raises / rethrow / rethrows / re-throw / re throws / passes it on / passes the error on / pass it on / carries on up / current error / current exception / original error / original exception
+W it clears the error / it ends the program quietly / it raises a new kind of error
+E This lets you log an error without hiding it.
+X It does not clear the error.
+T c it raises the same exception again
+T i it clears the error
+
+@ Custom exceptions
+
+8 c scen
+Q Write the first line of a class for your own exception, called `OutOfStock`.
+A `class OutOfStock(Exception):`
+P outofstock(exception) / seq: class & exception / seq: outofstock & exception
+W def outofstock / raise outofstock / import
+E It inherits from `Exception`, so it can be raised and caught.
+X `raise OutOfStock` uses the class; it does not create it.
+T c class OutOfStock(Exception):
+T i def OutOfStock():
+
+9 c explain
+Q Give one advantage of raising `OutOfStock` and not a plain `ValueError`.
+A Its **name** says what went wrong, and it can be **caught on its own**.
+P name / names / clear / clearer / says what / describes / describe / explains / meaningful / specific / caught on its own / caught separately / catch it separately / catch it on its own / catch only / catch just / handled separately / handle it separately / own message / carry data / extra data / extra information / store / tell which / know what / know exactly / easier to understand
+W it runs faster / it cannot be caught / it fixes the stock
+E The handler can deal with this problem and let other errors pass.
+X A custom exception still has to be handled.
+T c the name tells you exactly what the problem is
+T i it runs faster
+
+10 c scen
+Q `withdraw()` finds that there is not enough money. Should it print a message or raise an exception? Give the reason.
+A **Raise** one: only the **caller** knows what to do about it.
+P caller / calling code / code that called / code that calls / whoever called / different programs / different situations / decide what to do / decides what to do / decide how / choose what to do / knows what to do / reuse / reused / website / may not have a screen / not every program / handle it / handled elsewhere / deal with it
+W print because / it should do nothing
+E A web page, an app and a test may each react differently.
+X Printing would tie the function to one kind of program.
+T c raise an exception so the caller can decide what to do
+T i print because it is simpler
+
+11 s output
+Q What does this program display?
+```python
+class GameError(Exception):
+    pass
+class NoLives(GameError):
+    def __init__(self, player):
+        super().__init__(player + " is out")
+        self.player = player
+try:
+    raise NoLives("Bo")
+except GameError as problem:
+    print(problem, len(problem.player))
+```
+A **Bo is out 2**.
+P seq: bo & out & 2
+W error / not caught
+E Catching the parent class also catches its children, and the exception carries data.
+X `NoLives` does not need a handler of its own.
+T c Bo is out 2
+T i it is not caught
+
+12 c compare
+Q "Easier to ask forgiveness than permission": what does this style do in place of checking first?
+A It **tries** the action, and **handles the exception** if it fails.
+P try / tries / trying / except / exception / exceptions / handle / handles / catch / catches / attempt / attempts
+W it asks the user / it never handles errors / it checks twice
+E For example, open the file and catch `FileNotFoundError`.
+X It does not mean that errors can be ignored.
+T c it just tries it and catches the error if it fails
+T i it asks the user
+
+13 s explain
+Q A program checks that a file exists and then opens it. Why might it still crash?
+A The file could be **deleted or changed in between**.
+P in between / between / deleted after / deleted before / removed after / removed before / moved / deleted / removed / another program / another user / someone else / permission / locked / disappear / disappears / gap
+W the check is always wrong / files cannot be opened twice / the name is too long
+E Trying to open it and handling the error leaves no gap.
+X The check was correct at the moment when it was made.
+T c another program could delete it in between
+T i the check is always wrong
+
+@ Assertions and contracts
+
+14 c scen
+Q A user types their age. Should `assert` or `if` with `raise` be used to reject `-5`?
+A **`if` with `raise`**: assertions **can be switched off**.
+P raise / all: if & raise / switched off / turned off / disabled / removed / skipped / ignored / -o / optimised
+W assert because / use assert / assert is better
+E Bad input from a user is normal, and it is not a bug in the program.
+X `assert` is for things that can be false only if the programmer made a mistake.
+T c if and raise, because assertions can be turned off
+T i use assert
+
+15 c output
+Q What does this program display?
+```python
+def share(total, people):
+    assert people > 0, "no people"
+    return total / people
+try:
+    print(share(9, 0))
+except AssertionError as problem:
+    print(problem)
+except ZeroDivisionError:
+    print("divided by zero")
+```
+A **no people**.
+P no people
+W divided by zero / 0 / 9
+E The assertion fails first, so the division is never reached.
+X The message after the comma is what the error shows.
+T c no people
+T i divided by zero
+
+16 c compare need=2
+Q In design by contract, what is a precondition and what is a postcondition?
+A A **precondition** must be true when the function is **called**; a **postcondition** is true when it **returns**.
+P pair: precondition / pre ~ before / called / start / starts / input / inputs / beginning / begins / runs / arguments
+P pair: postcondition / post ~ after / returns / return / end / ends / output / outputs / result / finished / finishes / promises
+W seq: precondition & after & postcondition & before
+E The first is the caller's duty, and the second is the function's duty.
+X Something that is always true throughout is called an invariant.
+T c the precondition must be true before it is called and the postcondition is true after it returns
+T i the precondition is true after and the postcondition is true before
+
+17 c explain
+Q Why is `except: pass` such bad code?
+A It **hides every error**, so nobody knows that something is wrong.
+P hide / hides / hidden / hiding / silent / silently / ignore / ignores / ignored / ignoring / swallow / swallows / nobody knows / nobody finds out / never find out / not find out / no message / not told / no warning / can't see / cannot see / wrong results / keeps going / carries on
+W it is slow / it is a syntax error / it stops the program
+E A crash with a clear message is far easier to fix.
+X It does not stop the program, and that is the problem.
+T c because it hides all the errors
+T i it is a syntax error
+
+18 c scen
+Q At what point should a program validate data that comes from a user or a file?
+A **As soon as it arrives**, at the boundary.
+P arrives / soon / boundary / first / enters / entered / comes in / input / start / straight away / immediately / early / earliest
+W later on / when it is used / at the end / after it is stored
+E Bad data then never spreads through the rest of the program.
+X Checking it late means that the fault shows up far from its cause.
+T c as soon as it arrives
+T i later
+
+@ Logging
+
+19 c misc
+Q Put these logging levels in order, starting with the least serious: ERROR, DEBUG, WARNING, INFO.
+A **DEBUG, INFO, WARNING, ERROR**.
+P seq: debug & info & warning & error
+W seq: info & debug / seq: error & warning / seq: warning & info
+E `CRITICAL` is above them all.
+X INFO is more serious than DEBUG.
+T c DEBUG, INFO, WARNING, ERROR
+T i INFO, DEBUG, WARNING, ERROR
+
+20 c output
+Q What does this program display?
+```python
+import logging, sys
+logging.basicConfig(stream=sys.stdout, level=logging.WARNING, format="%(message)s")
+log = logging.getLogger("shop")
+log.info("opened")
+log.warning("low stock")
+log.debug("total 4")
+log.error("no printer")
+```
+A **low stock**, then **no printer**.
+P seq: low stock & no printer
+W opened / total 4
+E Only messages at the level of WARNING or above are shown.
+X The other messages are ignored; they are not errors.
+T c low stock no printer
+T i opened low stock no printer
+
+21 c explain
+Q Give one advantage of logging over adding `print` lines everywhere.
+A Messages can be **switched on or off by level**, or **sent to a file**, without editing the code.
+P level / levels / switched off / switch off / switched on / turn off / turned off / turn them off / turned on / file / files / without editing / without changing / time / timestamp / saved / stored / kept / severity / filter / filtered / where they go / separate / not mixed / serious
+W it is shorter to type / it fixes the bugs / print is not allowed
+E It also adds the time and the name of the module.
+X Logging does not fix a bug: it records what happened.
+T c you can choose which level of messages to show
+T i it fixes the bugs
+
+22 c scen
+Q Name one thing that a login system must never write to its log.
+A A **password**, or any other secret or personal detail.
+P password / passwords / key / keys / card number / card numbers / card details / bank details / pin / personal / secret / secrets / token / address / addresses / date of birth / credentials
+W the time / the word error / the level
+E Logs are copied and kept for years, and they are a favourite target.
+X The time of a login is fine, and useful.
+T c passwords
+T i the time
+
+@ Debugging
+
+23 c scen
+Q In this traceback, what is the error and on which line did it happen?
+```text
+Traceback (most recent call last):
+  File "shop.py", line 30, in <module>
+    total = add_up(basket)
+  File "shop.py", line 12, in add_up
+    return price["pen"]
+KeyError: 'pen'
+```
+A A **KeyError**, on **line 12**.
+P all: keyerror & 12 / all: key error & 12
+W line 30 is where / valueerror / syntax error
+E Read from the bottom: the last line is the error, and the frame just above it is the place.
+X Line 30 only called the function that failed.
+T c KeyError on line 12
+T i ValueError on line 30
+
+24 c misc
+Q A user reports a bug. What is the first thing to do before you change any code?
+A **Reproduce it**: make it happen yourself.
+P reproduce / repeat / recreate / re-create / make it happen / see it happen / see it fail / get it to happen / get the same / same error / replicate / copy what they did / follow the same steps
+W rewrite the program / guess the cause / delete the function
+E If you cannot make it fail, you cannot know that you have fixed it.
+X Guessing and changing code can add new bugs.
+T c reproduce the bug
+T i rewrite the program
+
+25 s scen
+Q You fix a bug. What should you add so that it can never come back unnoticed?
+A A **test** that **fails without the fix** and passes with it.
+P test / tests / unit test / regression
+W a comment only / a print / an except pass / a bigger computer
+E It runs with all the others from then on.
+X A comment does not warn anybody when the bug returns.
+T c a test for it
+T i a print
+
+26 s exam self exam=4
+Q A function `read_scores(filename)` must return a list of whole numbers from a file that has one on each line. Explain how you would deal with a missing file and with a line that is not a number.
+A Opening the file goes in a `try` block, and `except FileNotFoundError` deals with a missing file, for example by raising a clear error of the program's own. Each line is converted with `int` inside its own `try`, and `except ValueError` logs the line number and the text, and then either skips the line or stops with a clear message. The file is opened with `with`, so it is closed whatever happens. A bare `except` is not used, because it would hide other bugs.
+P Catches `FileNotFoundError` for the missing file
+P Catches `ValueError` when a line is converted
+P Reports or logs which line was wrong, and does not hide it
+P Closes the file in every case, using `with` or `finally`
+E Say why each error is caught where it is.
+X Returning an empty list for a missing file would look like a file with no scores.

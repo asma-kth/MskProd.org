@@ -1,0 +1,269 @@
+@ Readable code
+
+1 c scen
+Q Under PEP 8, how should the class `shoppingbasket` and the constant `maxlives` be written?
+A `ShoppingBasket` and `MAX_LIVES`.
+P seq: shoppingbasket & max_lives / seq: pascalcase & upper / seq: pascal & upper / seq: capital & upper / seq: pascal & capitals / all: max_lives
+W shopping_basket / maxlives as it is
+E Classes use capital letters at the start of each word, and constants use capitals throughout.
+X `snake_case` is for variables and functions.
+T c ShoppingBasket and MAX_LIVES
+T i shopping_basket
+
+2 c scen
+Q Which comment is worth keeping: `# add 1 to i`, or `# the API counts from 1`?
+A The one about the **API**: it says **why**, not what.
+P api / second / says why / explains why / tells you why / reason / all: why
+W add 1 / first / both of them
+E The code already shows what happens.
+X More comments do not always make code clearer.
+T c the second because it explains why
+T i the first one
+
+3 c scen
+Q Improve this line: `if t > 25:`, where t is the number of days that a book has been out.
+A For example: `if days_on_loan > MAX_LOAN_DAYS:`
+P days / day / loan / meaningful / better name / clearer name / descriptive / constant / named constant / max_ / limit
+W if x > 25 / if t > 26 / add a comment only
+E A clear name and a named constant explain the rule.
+X A comment helps less than a good name does.
+T c if days_out > MAX_DAYS:
+T i if x > 25:
+
+4 c explain
+Q The same six lines appear in three places. Why is this a problem?
+A A fix may be made in **one place and missed** in the others.
+P missed / miss / one place / only one / forget / forgotten / each place / every place / all three / three times / three places / change it in / update / updated / different versions / inconsistent / harder to maintain / hard to maintain / longer / repeat / repeated / repetition / dry / don't repeat
+W python refuses to run it / it uses all of the memory
+E Put the lines in one function and call it three times.
+X Python runs repeated code without complaint.
+T c because if you fix one you might forget the others
+T i python refuses to run it
+
+5 c def
+Q Where does a docstring go, and what does it describe?
+A On the **first line inside** a function, class or module; it says **what it does**.
+P first line / inside / top / start / beginning / under the def / below the def / after the def / what it does / what the function does / what it is for / what they do / purpose / what it takes / what it returns / arguments
+W at the end of the file / in a separate file / above the import
+E `help()` displays it.
+X A comment with a hash sign is not a docstring.
+T c at the start of a function and it says what the function does
+T i at the end of the file
+
+6 s scen
+Q A docstring shows `>>> half(3)` with the answer `1` below it, but the function returns 1.5. What happens when `doctest` runs?
+A The example **fails**: it reports what was **expected** and what it **got**.
+P fail / fails / failed / failure / error / reports / report / not pass / doesn't pass / does not pass / doesn't match / does not match / not match / wrong
+W it passes / the function is corrected / nothing at all happens
+E The documentation can never quietly go out of date.
+X `doctest` does not change the code or the docstring.
+T c the test fails
+T i the function is corrected
+
+@ Modules and environments
+
+7 c scen
+Q After `import math`, how do you call its square root function on 9?
+A `math.sqrt(9)`
+P math.sqrt
+W sqrt alone / import.sqrt / square(9)
+E `from math import sqrt` would let you write `sqrt(9)`.
+X Plain `sqrt(9)` gives a `NameError` here.
+T c math.sqrt(9)
+T i square(9)
+
+8 c explain
+Q Why is `from math import *` best avoided?
+A Nobody can see **where a name came from**, and it may **replace** one of yours.
+P can't tell where / can't see where / don't know where / hard to know where / where a name / where names / where the names / where it came from / where they came from / which module / comes from / came from / overwrite / overwrites / overwritten / replace / replaces / clash / clashes / conflict / conflicts / same name / hides / unclear / not clear / everything
+W it is slower to type / it does not work / it deletes math
+E Import just the names that you need.
+X It does work, and that is why people use it.
+T c because you can't tell where the names came from
+T i it does not work
+
+9 c explain
+Q What does `if __name__ == "__main__":` prevent?
+A The code under it from **running when the file is imported**.
+P imported / import / importing / imports
+W running the file at all / errors / printing / copying
+E When the file is run directly, the condition is true.
+X It does not stop the file from being run by itself.
+T c the code running when the file is imported
+T i running the file at all
+
+10 c scen
+Q Project A needs version 1 of a library, and project B needs version 3. How can one computer hold both?
+A Give each project its own **virtual environment**.
+P virtual environment / virtual environments / venv / virtualenv / separate environment / separate environments / own environment
+W install both together / buy another computer / rename the library
+E Each one has a private copy of the libraries.
+X Installing both into one Python would replace one of them.
+T c use a virtual environment for each project
+T i install both together
+
+11 c misc
+Q What is `requirements.txt` for?
+A It lists the **libraries and versions** that a project needs, so that others can **install** them.
+P libraries / library / packages / package / dependencies / modules / versions / install / needed to run
+W the customer's requirements / success criteria / the user guide
+E `pip install -r requirements.txt` reads it.
+X It is not the list of what the client asked for.
+T c it lists the packages needed to run the project
+T i the customer's requirements
+
+12 s scen
+Q A library goes from version 2.4.1 to 3.0.0. What does this warn you about, under semantic versioning?
+A Something may **break**: it is not fully **compatible** with the old version.
+P break / breaks / breaking / broken / not compatible / isn't compatible / incompatible / compatible / compatibility / major / stop working / won't work / may not work / might not work / need to change / big change / big changes
+W a small fix / a spelling correction / three bugs
+E The first number changes when existing programs may need to be altered.
+X A small fix would change only the last number.
+T c your code might break
+T i a small fix
+
+@ Git
+
+13 c misc
+Q Put these Git steps in order: commit, add, push.
+A **add**, **commit**, **push**.
+P seq: add & commit & push
+W seq: commit & add / seq: push & commit
+E Choose the files, save a snapshot, and then send it to the server.
+X Nothing can be pushed before it has been committed.
+T c add, commit, push
+T i commit, add, push
+
+14 c scen
+Q You want to try a risky new feature without disturbing the version that works. What should you create in Git?
+A A **branch**.
+P branch
+W new computer / remote / tag / conflict / clone only
+E If the idea fails, the working version is untouched.
+X Copying the folder by hand soon leads to confusion.
+T c a branch
+T i a conflict
+
+15 c scen
+Q Two people change the same line on different branches, and the branches are merged. What does Git report, and who solves it?
+A A **conflict**, and a **person** must choose.
+P conflict / conflicts
+W git chooses the newest / git deletes both / a syntax error
+E Git can combine changes to different lines by itself.
+X Git does not simply keep the newest change.
+T c a merge conflict and a person has to choose
+T i git deletes both
+
+16 c scen
+Q Name one thing that should be listed in `.gitignore`, and say why.
+A For example, a file of **passwords or keys**, because anyone with the repository could read it.
+P password / passwords / key / keys / secret / secrets / token / tokens / .env / virtual environment / venv / .venv / compiled / pycache / __pycache__ / cache / personal data / log / logs / temporary / generated / large files
+W the main program / the tests / the readme
+E A virtual environment also belongs there, because it can be rebuilt.
+X A secret that has been committed stays in the history, even after it is deleted.
+T c passwords because other people could see them
+T i the main program
+
+17 s explain
+Q Git names each snapshot by a hash of its content. What follows if two files are identical?
+A They have the **same hash**, so the content is **stored only once**.
+P same hash / same name / stored once / only once / saved once / stored one time / one copy / single copy / not stored twice / isn't stored twice / saves space / less space / save space
+W one of them is deleted / they clash / git shows an error
+E That keeps a repository small.
+X Neither file disappears from the project.
+T c they have the same hash and are only stored once
+T i one of them is deleted
+
+@ Performance
+
+18 c misc
+Q A program is too slow. What should you do before changing any code?
+A **Measure** it, to find the **bottleneck**.
+P measure / measured / measuring / profile / profiler / profiling / time it / timing / bottleneck / find out which part / find which part / find the slow / which part is slow / where the time
+W rewrite it all / buy a faster computer / remove the comments
+E Programmers are bad at guessing which part is slow.
+X Comments have no effect on speed.
+T c measure it to find which part is slow
+T i rewrite it all
+
+19 c scen
+Q A loop tests `if word in banned:` a million times, and `banned` is a long list. What one change makes it much faster?
+A Make `banned` a **set**.
+P set / sets / dictionary / dict / hash
+W tuple / sort it / a longer list / upper case
+E A set finds an item in one step on average, but a list is searched item by item.
+X A tuple is searched in the same slow way as a list.
+T c change banned into a set
+T i a tuple
+
+20 s calc
+Q Checking every pair in a list of 100 numbers takes 4950 checks. About how many checks does a list of 1000 take?
+A About **500 000**: 499 500.
+P 500 000 / 499 500 / 499500 / 500000 / 495000 / 495 000 / 100 times / half a million
+W 49500 / 9900 / 5000 / 10 times
+E Ten times more items means about 100 times more pairs.
+X The number of pairs does not grow at the same rate as the list.
+T c about 500 000
+T i 49 500
+
+21 s misc
+Q In a profiler's table, a function has a small `tottime` and a large `cumtime`. Where is the time being spent?
+A In the **functions that it calls**.
+P functions it calls / functions that it calls / functions it called / called functions / calls / other functions / another function / what it calls / inside other
+W in the function itself / in printing / in the profiler
+E `cumtime` includes everything that the function calls, and `tottime` does not.
+X Speeding up the function's own lines would gain very little.
+T c in the other functions that it calls
+T i in the function itself
+
+22 c explain
+Q What is wrong with making code harder to read for a 2% gain in speed?
+A It costs more to **understand and fix**, for a gain that **nobody notices**.
+P understand / read / fix / maintain / change / bugs / mistakes / errors / not worth / isn't worth / nobody notices / no one notices / won't notice / not notice / too small / tiny / small gain / premature
+W 2% is a huge gain / it will not run / it is against the law
+E Choose a good algorithm first, and tune only what you have measured.
+X Speed matters, but only where it can be noticed.
+T c it isn't worth it because the code becomes hard to maintain
+T i it will not run
+
+@ Tools and documentation
+
+23 c scen
+Q A command line program finishes with the exit code 1. What does this tell another script?
+A That it **failed**.
+P failed / fail / failure / error / went wrong / problem / not successful / wasn't successful / unsuccessful / didn't work / did not work
+W it worked / success / it ran once / true
+E 0 means success, and anything else means a failure.
+X 1 does not stand for True here.
+T c that it failed
+T i it worked
+
+24 c scen
+Q Somebody finds your project online. Which file should tell them what it does and how to install it?
+A The **README**.
+P readme / read me
+W changelog / gitignore / docstring / requirements
+E A short example and how to run the tests belong there too.
+X The changelog is for people who are upgrading.
+T c README
+T i the changelog
+
+25 s explain
+Q Give one reason why a team lets a tool such as `black` lay out its code.
+A Everyone's code has the **same style**, so nobody has to **argue about it** or fix it by hand.
+P same style / same format / same layout / same way / consistent / consistency / argue / arguments / arguing / by hand / automatic / automatically / saves time / save time / easier to read / readable / standard / uniform / looks the same / look the same
+W it fixes the bugs / it runs the program faster / it writes the code
+E Changes then show only what matters.
+X It changes the layout and not what the program does.
+T c so all the code is in the same style
+T i it fixes the bugs
+
+26 s exam self exam=4
+Q Three students share one programming project. Describe how version control, tests and clear documentation would each help them.
+A Version control lets each of them work on a branch and merge the finished work, with a history that shows who changed what, and a way back from a mistake. Automated tests show at once whether one student's change has broken another's code. Docstrings and a README explain how each part is used, so that nobody has to ask or guess.
+P Version control allows work at the same time, on branches that are merged
+P It keeps a history, so that a mistake can be undone or traced
+P Tests show whether a change breaks someone else's work
+P Documentation explains how to use or run each part
+E Link each practice to working as a team, and not only to good code.
+X Sending copies of files by email is not version control.

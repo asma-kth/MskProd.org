@@ -1,0 +1,376 @@
+@ Iterators
+
+1 c misc
+Q Which built in function gets an iterator from a list, and which one asks it for an item?
+A `iter`, and then `next`.
+P seq: iter & next
+W seq: next & iter / yield / len
+E A `for` loop calls both of them for you.
+X `len` works on the list, but an iterator has no length.
+T c iter and next
+T i next and iter
+
+2 c output
+Q What does this program display?
+```python
+it = iter("sun")
+next(it)
+print(next(it))
+```
+A **u**.
+P u
+W s / n
+E The first call took the s, and its result was not used.
+X An iterator does not start again for each call.
+T c u
+T i s
+
+3 c misc
+Q Which exception does an iterator raise when it has no more items?
+A `StopIteration`
+P stopiteration / stop iteration
+W indexerror / valueerror / typeerror / eof
+E A `for` loop catches it and simply ends.
+X An `IndexError` comes from asking a list for an index that it does not have.
+T c StopIteration
+T i IndexError
+
+4 c output
+Q What does this program display?
+```python
+it = iter([4, 5, 6])
+print(sum(it), sum(it))
+```
+A **15 0**.
+P seq: 15 & 0
+W seq: 15 & 15
+E The first `sum` uses the iterator up, so the second finds nothing.
+X A list could be added up twice, but an iterator cannot.
+T c 15 0
+T i 15 15
+
+5 c misc need=2
+Q Which two methods must a class have to be an iterator?
+A `__iter__` and `__next__`.
+P iter
+P next
+W init / len / getitem / str
+E `__iter__` returns the object itself, and `__next__` returns the next value.
+X `__init__` is useful, but it is not part of the rule.
+T c __iter__ and __next__
+T p __next__
+T i __len__ and __init__
+
+6 s output
+Q What does this program display?
+```python
+class Doubling:
+    def __init__(self, limit):
+        self.n, self.limit = 1, limit
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.n > self.limit:
+            raise StopIteration
+        self.n *= 2
+        return self.n
+print(list(Doubling(5)))
+```
+A `[2, 4, 8]`
+P seq: 2 & 4 & 8
+W seq: 1 & 2 & 4 / seq: 2 & 4 & 8 & 16
+E n is tested before it is doubled: 1, 2 and 4 pass, and 8 does not.
+X 8 is over the limit, but it was returned before the next test.
+T c [2, 4, 8]
+T i [1, 2, 4]
+
+7 s scen
+Q A list `nums` is looped over by two `for` loops, one after the other. Does the second loop see all the items? Give the reason.
+A **Yes**: each loop gets a **new iterator** from the list.
+P new iterator / fresh iterator / own iterator / different iterator / separate iterator / another iterator / starts again / start again / starts over / start over / from the beginning / from the start / list is not used up / not used up / isn't used up / is an iterable / an iterable
+W the second is empty / it is used up / no items are left
+E A list is an iterable, so it can be started as often as you like.
+X A generator would be empty the second time.
+T c yes because each for loop makes a new iterator
+T i the second is empty
+
+@ Generators
+
+8 c output
+Q What does this program display?
+```python
+def letters():
+    print("A", end="")
+    yield 1
+    print("B", end="")
+    yield 2
+g = letters()
+print("C", end="")
+next(g)
+```
+A **CA**.
+P ca
+W ac / cab / abc
+E Calling `letters()` prints nothing; the first `next` runs it up to the first `yield`.
+X B is not printed, because nobody asked for a second value.
+T c CA
+T i AC
+
+9 c compare
+Q What does a function keep after `yield` that it loses after `return`?
+A Its **local variables**, and its **place** in the code.
+P local variables / locals / variables / variable / place / position / where it was / where it is / where it stopped / where it got to / where it left off / state / values
+W its name / nothing at all / its file
+E So the next call to `next` carries on from there.
+X After `return`, the next call starts again from the top.
+T c its local variables and where it had got to
+T i its name
+
+10 c output
+Q What does this program display?
+```python
+def steps(n):
+    while n > 0:
+        yield n
+        n -= 3
+print(list(steps(10)))
+```
+A `[10, 7, 4, 1]`
+P seq: 10 & 7 & 4 & 1
+W seq: 7 & 4 & 1 & -2 / seq: 10 & 7 & 4 & 1 & -2
+E The loop stops when n becomes minus 2.
+X n is handed over before 3 is taken away.
+T c [10, 7, 4, 1]
+T i [7, 4, 1, -2]
+
+11 c scen
+Q Can a list hold every whole number from 1 upwards? Can a generator produce them? Give the reason.
+A A **list cannot**; a **generator can**, because it makes values **only when asked**.
+P only when asked / when asked / on demand / when needed / when they are needed / one at a time / one by one / lazy / doesn't store / does not store / not stored / not stored all / never ends / never end / infinite / no end / doesn't need to hold / does not need to hold / keeps only one / only holds one / memory
+W both can / neither can / the list can
+E A list would need endless memory.
+X The program must still stop asking at some point.
+T c only the generator because it makes them one at a time
+T i both can
+
+12 s output
+Q What does this program display?
+```python
+made = 0
+def squares():
+    global made
+    n = 0
+    while True:
+        made += 1
+        yield n * n
+        n += 1
+for value in squares():
+    if value > 30:
+        break
+print(value, made)
+```
+A **36 7**.
+P seq: 36 & 7
+W seq: 36 & 6 / seq: 25 & 6
+E The squares made were 0, 1, 4, 9, 16, 25 and 36.
+X The generator never makes 49, because the loop has already stopped.
+T c 36 7
+T i 25 6
+
+13 s scen
+Q `g` is a generator. Why does `g[3]` cause an error?
+A It has **no index**: it makes items **one at a time** and does not store them.
+P no index / no indexes / not indexed / can't be indexed / cannot be indexed / can't index / cannot index / doesn't have an index / does not have an index / not subscriptable / isn't subscriptable / one at a time / one by one / doesn't store / does not store / not stored / aren't stored / haven't been made / not been made / not made yet / not a list / isn't a list / only next / next one
+W it has fewer than 3 items / 3 is negative / the index should be a string
+E Use `islice`, or turn it into a list first.
+X It makes no difference how many items it could produce.
+T c because generators don't store their items so they can't be indexed
+T i it has fewer than 3 items
+
+14 c misc
+Q How do you turn the list comprehension `[n * n for n in data]` into a generator expression?
+A Use **round brackets** in place of the square ones.
+P round / round brackets / parentheses / curved / (n * n for n in data)
+W curly / yield / tuple()
+E `(n * n for n in data)` makes nothing until it is asked.
+X Curly brackets would build a set.
+T c use round brackets instead
+T i use curly brackets
+
+15 c output
+Q What does this program display?
+```python
+def test(n):
+    print(n, end=" ")
+    return n > 4
+any(test(n) for n in [2, 5, 7, 9])
+```
+A **2 5**.
+P seq: 2 & 5
+W 7 / 9 / only 2
+E `any` stops at the first True, which is for 5.
+X 7 and 9 are never tested.
+T c 2 5
+T i 2 5 7 9
+
+16 s output
+Q What does this program display?
+```python
+def inner():
+    yield 1
+    yield 2
+def outer():
+    yield 0
+    yield from inner()
+    yield 3
+print(list(outer()))
+```
+A `[0, 1, 2, 3]`
+P seq: 0 & 1 & 2 & 3
+W a nested list / just 0 3
+E `yield from` passes on each value of the inner generator.
+X The result is not a list inside a list.
+T c [0, 1, 2, 3]
+T i [0, 3]
+
+17 s output
+Q What does this program display?
+```python
+def total():
+    t = 0
+    while True:
+        t += yield t
+g = total()
+next(g)
+g.send(5)
+print(g.send(3))
+```
+A **8**.
+P 8 / eight
+W 3 / 5 / 0
+E `send` puts a value into the generator, which adds it and hands back the total.
+X The first `next` is needed to reach the first `yield`.
+T c 8
+T i 3
+
+@ The itertools module
+
+18 c output
+Q What does this program display?
+```python
+from itertools import islice, count
+print(list(islice(count(3, 4), 3)))
+```
+A `[3, 7, 11]`
+P seq: 3 & 7 & 11
+W seq: 3 & 4 & 3 / seq: 3 & 4 & 5
+E It counts from 3 in steps of 4, and `islice` takes the first three.
+X Without `islice`, `list(count(3, 4))` would never finish.
+T c [3, 7, 11]
+T i [3, 4, 5]
+
+19 c output
+Q What does this program display?
+```python
+from itertools import chain
+print(list(chain("ab", [1, 2])))
+```
+A `['a', 'b', 1, 2]`
+P seq: a & b & 1 & 2
+W seq: ab & 1 & 2 / pairs
+E `chain` gives the items of the first, and then the items of the second.
+X It does not pair them up, as `zip` does.
+T c ['a', 'b', 1, 2]
+T i ['ab', 1, 2]
+
+20 c calc
+Q How many pairs does `combinations("ABCD", 2)` produce?
+A **6**.
+P 6 / six
+W 12 / 16 / 8 / 4 or
+E AB, AC, AD, BC, BD and CD.
+X `permutations` would give 12, because it counts AB and BA separately.
+T c 6
+T i 12
+
+21 s output
+Q What does this program display?
+```python
+from itertools import groupby
+print([(k, len(list(g))) for k, g in groupby("aabba")])
+```
+A `[('a', 2), ('b', 2), ('a', 1)]`
+P seq: a & 2 & b & 2 & a & 1
+W seq: a & 3 & b & 2
+E `groupby` only joins equal neighbours, so the last a is a group of its own.
+X Sort the items first if you want one group for each letter.
+T c [('a', 2), ('b', 2), ('a', 1)]
+T i [('a', 3), ('b', 2)]
+
+22 s output
+Q What does this program display?
+```python
+from itertools import accumulate, takewhile
+print(list(takewhile(lambda t: t < 12, accumulate([5, 1, 4, 3, 2]))))
+```
+A `[5, 6, 10]`
+P seq: 5 & 6 & 10
+W seq: 5 & 1 & 4 / seq: 5 & 6 & 10 & 13
+E The running totals are 5, 6, 10, 13 and 15, and it stops at the first one that is 12 or more.
+X `takewhile` tests the totals, not the original numbers.
+T c [5, 6, 10]
+T i [5, 6, 10, 13]
+
+@ Pipelines
+
+23 c output
+Q What does this program display?
+```python
+def read():
+    for n in [1, 2]:
+        print("r", end="")
+        yield n
+def work(items):
+    for n in items:
+        print("w", end="")
+        yield n
+for n in work(read()):
+    print("p", end="")
+```
+A **rwprwp**.
+P rwprwp
+W rrwwpp
+E Each item goes through every stage before the next one is read.
+X The stages do not run one after another over the whole list.
+T c rwprwp
+T i rrwwpp
+
+24 c explain
+Q Why can `for line in open("big.log")` read a file that is larger than the computer's memory?
+A It reads **one line at a time**.
+P one line / line at a time / line by line / single line / each line / a line at / lazy / on demand / iterator / not all at once / doesn't read the whole / does not read the whole / not the whole / doesn't load / does not load
+W it compresses the file / it reads the whole file quickly / it deletes the lines
+E Only the current line is held in memory.
+X `open("big.log").read()` would try to load all of it.
+T c it only reads one line at a time
+T i it compresses the file
+
+25 s scen
+Q A program needs the length of its data, and must loop over it three times. List or generator? Give a reason.
+A A **list**: it has a **length**, and it can be **used again**.
+P length / len / used again / use it again / use again / used up / reuse / reused / more than once / three times / again and again / repeat / repeatedly / loop over it again / start again / runs out / run out / only once
+W seq: generator & because & faster / seq: generator & because & memory
+E A generator is used up by the first loop.
+X The generator would save memory, but it cannot do this job by itself.
+T c a list because a generator is used up after one loop
+T i generator because it is faster
+
+26 s exam self exam=4
+Q A file of 50 million temperature readings has one number on each line. Explain how a pipeline of generators can find the average of the readings above 30, and why this is better than reading them all into a list.
+A The first generator reads the file and yields one line at a time. The second turns each line into a number. The third yields only the numbers above 30. A loop at the end keeps a running total and a count, and divides them when the pipeline is finished. Only one reading is in memory at a time, so the size of the file does not matter. A list would need room for 50 million numbers before the work even began.
+P A stage reads and yields one line at a time
+P Other stages convert the values and filter them
+P The final stage keeps a total and a count, and works out the average
+P Memory use stays small, compared with a list of every value
+E Say what each stage takes in and what it yields.
+X `len` cannot be used on a generator, so the count must be kept separately.

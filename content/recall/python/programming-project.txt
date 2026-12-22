@@ -1,0 +1,279 @@
+@ Analysis
+
+1 c misc
+Q Name one thing that belongs in the analysis section of a programming project.
+A For example, the **problem**, the **stakeholders**, the **research**, the **requirements** or the **success criteria**.
+P problem / stakeholder / stakeholders / research / requirement / requirements / success criteria / success criterion / existing solutions / similar programs / interview / interviews / questionnaire / questionnaires / survey / users / client
+W code / screenshots of the tests / evaluation / test results
+E The analysis says what is needed and why, before how.
+X A description of the finished code does not belong here.
+T c success criteria
+T i test results
+
+2 c scen
+Q Why is "a search shows its results within 5 seconds" a better success criterion than "it is fast"?
+A It can be **measured**: anyone can **time it** and agree.
+P measure / measured / measurable / measuring / time it / timed / test it / tested / testable / check it / checked / prove / proved / number / specific / exact / agree / opinion / different things / clear target / precise / know if / know whether
+W it is shorter / it is longer / searches are important
+E "Fast" means different things to different people.
+X The length of the sentence is not what matters.
+T c you can measure it
+T i it is longer
+
+3 c scen
+Q A booking system is planned for a dentist. Name one stakeholder, and say what they would want from it.
+A For example, the **receptionist**, who needs to find a free slot quickly.
+P receptionist / dentist / patient / patients / manager / nurse / staff / customer / customers / assistant / reception / owner
+W the computer / the database / python
+E Each stakeholder can want something different.
+X A stakeholder is a person or a group, not a part of the system.
+T c the patients, who want to book easily
+T i the database
+
+4 c explain
+Q Why look at existing programs during the research?
+A To find **features worth using**, and **weaknesses to avoid**.
+P features / ideas / idea / what works / works well / weakness / weaknesses / strengths / good and bad / good points / bad points / limitations / problems with / improve / improvement / improvements / missing / avoid / what users like / learn from / inspiration
+W to copy their code / to use their name / to waste time
+E Say how each finding changed your own requirements.
+X Copying their code is not research.
+T c to see what features work well and what is missing
+T i to copy their code
+
+5 s scen
+Q Rewrite "the program should be easy to use" as something that can be measured.
+A For example: "**four of five** new users can add a record **without help**, in under **one minute**".
+P without help / without asking / without any help / minute / minutes / second / seconds / clicks / click / steps / percent / % / out of 5 / out of five / out of 10 / out of ten / 4 of 5 / four of five / 8 of 10 / nine of ten / within / rating / score of / time how long / number of errors / mistakes
+W it should be very easy / it should look nice / everyone likes it
+E A number and a test make it something that others can check.
+X Adding the word "very" does not make it measurable.
+T c a new user can add a record in under one minute without help
+T i it should be very easy
+
+@ Design
+
+6 c misc
+Q Which pseudocode comes first in a good project: the pseudocode or the Python?
+A The **pseudocode**, during the **design**.
+P pseudocode / pseudo code / design
+W python / the code first / both together
+E It shows that the algorithm was planned.
+X Pseudocode written from finished code is easy for a marker to spot.
+T c the pseudocode
+T i the Python
+
+7 c scen
+Q In a project's design, a large box labelled "Revision app" splits into "add card", "review" and "summary". What technique is this?
+A **Decomposition**.
+P decomposition / decompose / decomposed / decomposing / structure diagram / top down / top-down
+W abstraction / iteration / validation / recursion
+E Each part can be built and tested separately.
+X Abstraction means leaving out detail.
+T c decomposition
+T i abstraction
+
+8 c explain
+Q Why write the test plan before the code?
+A So that the tests come from the **requirements**, not from **what the code happens to do**.
+P requirement / requirements / success criteria / specification / design / what it should do / what the program should do / what is expected / expected results / not what the code / not from the code / not based on the code / not influenced / not be influenced / unbiased / fair / know what to test / know when it works / aim for
+W it saves paper / the code cannot run without it / testing is optional
+E A plan written afterwards tends to test only what already works.
+X Python does not need a test plan in order to run.
+T c so the tests are based on the requirements and not on the code
+T i the code cannot run without it
+
+9 c scen
+Q The answer box of a flashcard must not be blank. What is this rule called, and where in the design does it belong?
+A A **presence check**, under **validation**.
+P presence / validation / validate
+W range check / verification / format check / encryption
+E Each input should have its rule and its error message planned.
+X Verification checks that data was copied correctly.
+T c a presence check, in validation
+T i a range check
+
+10 s explain
+Q A design says "I used a dictionary". What must be added to earn the mark?
+A **Why** it suits the problem: for example, a value is **found quickly by its key**.
+P why it / why the / why a / why they / why you / reason / reasons / justify / justified / justification / explain / explanation / because it / suitable / suits / quick / quickly / fast / faster / key / keys / compared / instead of a list / better than
+W a picture of a dictionary / its length / more dictionaries
+E A choice without a reason shows no understanding.
+X Naming more structures does not help.
+T c a reason why it is suitable
+T i more dictionaries
+
+@ Development
+
+11 c scen
+Q In a development log, which entry is the better evidence: "it all works now", or "box 6 caused a key error, so I used min(box + 1, 5)"?
+A The one about the **key error**: it shows a **problem and how it was fixed**.
+P second / key error / box 6 / min / problem and / fixed / fix / error one / the error
+W it all works now / first / both the same
+E Iterative development means showing how the solution changed.
+X A claim that everything works is not evidence.
+T c the second one because it shows the problem and the fix
+T i the first one
+
+12 c explain
+Q Why save `MAX_BOX = 5` as a constant and not type 5 everywhere?
+A It can be **changed in one place**, and the **name explains** what it means.
+P one place / changed once / change it once / changes once / once / single place / name explains / explains / meaningful / readable / easier to read / easy to read / easier to understand / easier to change / easy to change / easier to update / clear / clearer / maintain / maintainable / know what it means / what it means / avoid mistakes / miss one
+W it runs faster / python requires it / it uses no memory
+E It is evidence of maintainable code.
+X Speed is not the reason.
+T c so you only have to change it in one place
+T i it runs faster
+
+13 c scen
+Q Which commit message is more useful later: "stuff" or "Refuse duplicate questions when adding a card"?
+A The **second**: it says **what was changed**.
+P second / refuse / duplicate / what was changed / what changed / says what
+W stuff / first / both
+E You can find the version that you need without opening every file.
+X A short message is fine, as long as it says something.
+T c the second because it says what changed
+T i stuff
+
+14 c scen
+Q A laptop is stolen a week before the project deadline. What habit would have saved the work?
+A Keeping **backups in another place**, such as the cloud.
+P backup / backups / back up / backed up / backing up / copy somewhere / copies / copy / cloud / github / online / usb / memory stick / external drive / remote
+W a stronger password / printing the title page / antivirus
+E A lost project cannot be marked.
+X A copy on the same laptop would have gone too.
+T c backing it up to the cloud
+T i a stronger password
+
+15 c output
+Q What does this program display?
+```python
+INTERVALS = {1: 1, 2: 2, 3: 4, 4: 8, 5: 16}
+box = 3
+for correct in [True, True, True, False]:
+    box = min(box + 1, 5) if correct else 1
+print(box, INTERVALS[box])
+```
+A **1 1**.
+P seq: 1 & 1 / 1 and 1 / both 1 / box 1
+W 5 / 6 / 16
+E The box goes 4, 5, 5, and then the wrong answer sends it back to 1.
+X A wrong answer does not move the card down by only one box.
+T c 1 1
+T i 5 16
+
+16 s output
+Q What does this program display?
+```python
+dates = ["2025-03-10", "2025-02-28", "2025-03-02"]
+today = "2025-03-02"
+print(len([d for d in dates if d <= today]))
+```
+A **2**.
+P 2 / all: two
+W 1 or / 3
+E Dates written with the year first compare correctly as text.
+X Using `<` in place of `<=` would miss the card that is due today.
+T c 2
+T i 1
+
+17 s explain
+Q You use a sorting function from a website. What must you do in the write up?
+A **Say so clearly**, and give the **source**.
+P source / sources / reference / references / referenced / credit / credited / acknowledge / acknowledged / cite / cited / link / where it came from / where you got it / where you found it / identify / identified / say so / not your own / not my own / not mine / isn't mine / isn't your own / website name / comment
+W change the names / nothing at all / hide it / delete the comments
+E Marks are given only for your own work.
+X Changing the names in it is plagiarism.
+T c reference the website it came from
+T i change the names
+
+18 s scen
+Q A project takes a form's data and saves it to a file, and nothing more. Why may it limit the marks, and what could be added?
+A It lacks **technical difficulty**; add, for example, linked **database tables**, a **graph**, a **queue** or **recursion**.
+P simple / too easy / not complex / isn't complex / not difficult / not hard / difficulty / complexity / not challenging / isn't challenging / technical / algorithm / algorithms / database / graph / tree / queue / recursion / recursive / simulation / data structure / data structures / search / sort
+W it is too long / it uses files / more colours
+E A project needs a real algorithm or data structure to show what you can do.
+X More screens of the same kind do not make it harder.
+T c it isn't complex enough, so add a real algorithm
+T i more colours
+
+@ Testing and evaluation
+
+19 c misc
+Q A test table has columns for the test, the data and the expected result. Name one other column that it needs.
+A The **actual result**, or whether it **passed**, or the **action taken**.
+P actual / pass / passed / pass or fail / fail / outcome / what happened / action / evidence / screenshot / fix / purpose / reason
+W colour / the programmer's age / code
+E Comparing the expected and actual results is the point of the table.
+X The expected result alone does not show that anything was run.
+T c actual result
+T i colour
+
+20 c scen
+Q A test fails and you fix the code. What should you do to the earlier tests, and why?
+A **Run them all again**, in case the fix **broke something** else.
+P again / rerun / re-run / re run / repeat / repeated / retest / re-test / regression
+W delete them / hide the failure / all: do & nothing
+E This is regression testing.
+X Do not delete the failed test: it is good evidence.
+T c run them again to check nothing else has broken
+T i delete them
+
+21 c scen
+Q "The users liked it." Turn this claim into evidence.
+A For example: "**four of five** users **completed** a review without help", or a **quotation** from a user.
+P four of five / 4 of 5 / out of five / out of 5 / out of 10 / out of ten / percent / % / quote / quotes / quotation / quotations / their words / said / questionnaire / survey / interview / results / rating / ratings / feedback form / completed / how many users / number of users
+W the users really liked it / everyone was happy / i liked it
+E Numbers and quotations can be checked.
+X A stronger adjective is still only an opinion.
+T c 9 out of 10 users completed the task without help
+T i the users really liked it
+
+22 c scen
+Q One success criterion was not met. Should the evaluation hide this?
+A **No**: say so, give the **evidence**, and explain **what you would do next**.
+P honest / honestly / say so / admit / be open / evidence / explain / explain why / what you would do / how to fix / how it could be fixed / future / next step / next version / improve / improvement / improvements / limitation / limitations / marks for / lose marks / still get marks / should be stated / should be included / be mentioned
+W yes / hide it / change the criterion
+E Honest limitations earn marks.
+X Changing the criterion afterwards is not evaluation.
+T c no, explain why it wasn't met and how it could be improved
+T i yes
+
+23 s scen
+Q A flashcard program loses its cards when it is closed, because it uses an in memory database. In an evaluation, what is this called, and what would fix it?
+A A **limitation**; save the database to a **file**.
+P limitation / weakness / not met / file / save it / saved / disk / storage / permanent
+W a feature / a syntax error / a backup is a limitation
+E Name the problem and the next step together.
+X It is not a bug in the rules: the storage choice causes it.
+T c it's a limitation, and saving to a file would fix it
+T i a feature
+
+24 s misc
+Q Future development: how does a modular structure help the next programmer?
+A One part can be **changed or added** without **rewriting the rest**.
+P one part / one module / without rewriting / without changing the rest / without affecting / without breaking / rest of the program / other parts / separate / separately / independent / independently / replaced / swap / reuse / reused / add new / easier to add / easier to change / easy to change / easy to add / easier to understand / easier to find
+W it makes the file longer / it hides the code / it runs twice as fast
+E For example, a new interface can use the same card rules.
+X Modules are for people; they do not make a program faster by themselves.
+T c they can change one module without affecting the others
+T i it runs twice as fast
+
+25 c misc
+Q Which one is NOT a stage of the project: analysis, design, advertising, evaluation?
+A **Advertising**.
+P advertising / advert / third
+W analysis / design / evaluation
+E Development and testing are the other stages.
+X Every other item in the list is assessed.
+T c advertising
+T i design
+
+26 s exam self exam=4
+Q You are planning a project that helps a school library to lend books. Write two measurable success criteria, and for each describe a test that would show whether it was met.
+A Criterion 1: a pupil can borrow no more than three books at once. Test: lend three books to a pupil and then try a fourth, which should be refused with a message. Criterion 2: a search by author shows every matching book within 2 seconds. Test: search for an author who has exactly four books in the data, check that all four appear, and time it.
+P The first criterion can be measured
+P Its test has data and an expected result
+P The second criterion can be measured
+P Its test has data and an expected result
+E Naming the exact test data makes it possible for somebody else to repeat the test.
+X "The library system should be good" cannot be tested.

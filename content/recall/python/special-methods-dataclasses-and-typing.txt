@@ -1,0 +1,370 @@
+@ Special methods
+
+1 c output
+Q What does this program display?
+```python
+class Bag:
+    def __init__(self, items):
+        self.items = items
+    def __len__(self):
+        return len(self.items) * 10
+print(len(Bag("abc")))
+```
+A **30**.
+P 30
+W 3 or / error / 10
+E `len(x)` calls the class's own `__len__` method.
+X `len` does not look inside the object by itself.
+T c 30
+T i error
+
+2 c scen
+Q `a + b` gives a `TypeError` for two objects of your class `Money`. Which method must you write?
+A `__add__`
+P add
+W sum / plus / init / str
+E Python turns `a + b` into `a.__add__(b)`.
+X A method called `sum` would not be used by the `+` sign.
+T c __add__
+T i __str__
+
+3 c compare need=2
+Q Who is `__str__` for, and who is `__repr__` for?
+A `__str__` is for the **user**; `__repr__` is for the **programmer**.
+P pair: str ~ user / users / reader / people who use / person using / customer / everyone / everybody
+P pair: repr ~ programmer / programmers / developer / developers / debugging / debug / coder
+W seq: str & programmer & repr & user
+E `__repr__` ideally looks like the code that would build the object.
+X A list shows its items with `__repr__`, not with `__str__`.
+T c str is for the user and repr is for the programmer
+T i str is for the programmer and repr is for the user
+
+4 c output
+Q What does this program display?
+```python
+class Card:
+    def __init__(self, rank):
+        self.rank = rank
+    def __eq__(self, other):
+        return self.rank == other.rank
+print(Card(7) == Card(7), Card(7) is Card(7))
+```
+A **True False**.
+P seq: true & false
+E `__eq__` compares the ranks, but the two cards are separate objects.
+X Without `__eq__`, both answers would be False.
+T c True False
+T i True True
+
+5 c scen
+Q You want `sorted(players)` to work for your own class. Which comparison method does it need?
+A `__lt__`, which means less than.
+P lt / less than / <
+W sort / order / eq / gt only
+E `sorted` asks only whether one item is less than another.
+X A method called `sort` is not used by `sorted`.
+T c __lt__
+T i __eq__
+
+6 s output
+Q What does this program display?
+```python
+class Scale:
+    def __init__(self, k):
+        self.k = k
+    def __call__(self, x):
+        return self.k * x
+triple = Scale(3)
+print(list(map(triple, [1, 4])))
+```
+A `[3, 12]`
+P seq: 3 & 12
+W seq: 1 & 4 / error
+E `__call__` lets the object be used as if it were a function.
+X `triple` is an object, but `triple(4)` still works.
+T c [3, 12]
+T i error
+
+7 s explain
+Q A class defines `__eq__` but not `__hash__`. What can its objects no longer be used for?
+A **Dictionary keys**, or members of a **set**.
+P key / keys / set / sets / dictionary / dictionaries / hashed / hashable
+W printing / sorting / lists
+E Equal objects must have equal hashes, so Python makes the class unhashable.
+X They can still go in a list.
+T c dictionary keys
+T i printing
+
+@ Properties and class methods
+
+8 c output
+Q What does this program display?
+```python
+class Square:
+    def __init__(self, side):
+        self.side = side
+    @property
+    def area(self):
+        return self.side ** 2
+s = Square(4)
+s.side = 6
+print(s.area)
+```
+A **36**.
+P 36
+W 16 / error / 24
+E The property works the area out each time it is read.
+X `s.area` has no brackets, although a method runs.
+T c 36
+T i 16
+
+9 c scen
+Q `self.age` is a plain attribute, and it must now refuse negative values. How can you add the rule without changing the code that uses the class?
+A Turn it into a **property**, with a **setter** that checks the value.
+P property / setter / @property / properties
+W make it global / rename it / delete it
+E `person.age = -1` then runs your check.
+X A method called `set_age` would work, but every line that uses `age` would have to change.
+T c make it a property with a setter
+T i make it global
+
+10 c output
+Q What does this program display?
+```python
+class Robot:
+    built = 0
+    def __init__(self):
+        Robot.built += 1
+a, b, c = Robot(), Robot(), Robot()
+print(a.built)
+```
+A **3**.
+P 3 / all: three
+W 1 or / 0
+E `built` belongs to the class, and every object shares it.
+X It does not count separately for each robot.
+T c 3
+T i 1
+
+11 c compare
+Q What does the first parameter of a `@classmethod` refer to, in place of one object?
+A The **class** itself.
+P class / cls
+W self / module / file / parent object
+E By custom it is called `cls`.
+X A static method has no special first parameter at all.
+T c the class
+T i self
+
+12 s scen
+Q A class `Colour` takes red, green and blue. You also want `Colour.from_hex("FF0000")`. Which kind of method suits this?
+A A **class method**: it is another way to **build** an object.
+P class method / classmethod / class-method
+W static / property / ordinary method / instance method
+E It returns `cls(...)`, so that it also works for a subclass.
+X An ordinary method needs an object, and there is none yet.
+T c a class method
+T i a property
+
+13 s output
+Q What does this program display?
+```python
+class Team:
+    players = []
+    def add(self, name):
+        self.players.append(name)
+red, blue = Team(), Team()
+red.add("Ann")
+blue.add("Bo")
+print(len(red.players))
+```
+A **2**.
+P 2 / all: two
+W 1 or / 0
+E The list is a class attribute, so both teams share it.
+X Making the list inside `__init__` would give each team its own.
+T c 2
+T i 1
+
+@ Dataclasses, enums and named tuples
+
+14 c output
+Q What does this program display?
+```python
+from dataclasses import dataclass
+@dataclass
+class Book:
+    title: str
+    pages: int = 100
+print(Book("Sea"))
+```
+A `Book(title='Sea', pages=100)`
+P seq: book & title & sea & pages & 100
+W only sea / an address in memory
+E The decorator writes `__init__` and `__repr__` for you.
+X An ordinary class without `__repr__` would show an address in memory.
+T c Book(title='Sea', pages=100)
+T i only Sea
+
+15 c scen
+Q A dataclass needs a list field that starts empty for each object. What do you write after the `=` sign?
+A `field(default_factory=list)`
+P default_factory / default factory / factory
+W list() / none of these / just brackets
+E It makes a new list each time.
+X Writing `= []` is refused, because every object would share the list.
+T c field(default_factory=list)
+T i an empty list, []
+
+16 c scen
+Q A dataclass is declared with `frozen=True`. What happens if you assign to `p.x`?
+A There is an **error**: it **cannot be changed**.
+P error / can't be changed / cannot be changed / can't change / cannot change / not allowed / isn't allowed / frozeninstanceerror / exception / refused / immutable
+W it changes / it is ignored quietly
+E Frozen objects can be used as dictionary keys.
+X The change is not ignored quietly: an exception is raised.
+T c you get an error because it can't be changed
+T i it changes
+
+17 c explain
+Q Why use an `Enum` for the days of the week, and not strings?
+A A **misspelling** is an **error**, and only the **listed values** are possible.
+P can't make a typo / can't misspell / can't make a mistake / no typos / no mistakes / misspell / misspelt / misspelling / misspelled / typo / typos / spelling / spelt wrong / spelled wrong / error / errors / mistake / mistakes / only certain / fixed / limited / listed / valid values / only allowed / set of values / can't be wrong
+W strings are illegal / it uses more memory / it sorts them
+E `Day.MONDY` fails at once, but the string `"Mondy"` does not.
+X Strings do work, but they hide mistakes.
+T c because a typo causes an error
+T i it uses more memory
+
+18 s scen
+Q You need a small record that never changes, and that can be unpacked as `x, y = p`. Which suits: a named tuple or an ordinary dataclass?
+A A **named tuple**.
+P named tuple / namedtuple / named-tuple / tuple
+W dataclass / list / dictionary
+E Its fields have names, and it still behaves as a tuple.
+X An ordinary dataclass can be changed and cannot be unpacked like that.
+T c a named tuple
+T i a dataclass
+
+@ Type hints and modern Python
+
+19 c output
+Q What does this program display?
+```python
+def join(a: int, b: int) -> int:
+    return a + b
+print(join("4", "5"))
+```
+A **45**.
+P 45
+W 9 / error / typeerror
+E Python does not enforce type hints, so the two strings are joined.
+X The hint does not turn the text into numbers.
+T c 45
+T i 9
+
+20 c explain
+Q If Python ignores type hints when it runs, name one thing that makes use of them.
+A An **editor**, a **checker such as mypy**, or a **person** reading the code.
+P editor / editors / ide / mypy / pyright / checker / checkers / linter / programmer / programmers / developer / developers / person / people / reader / readers / human / humans / documentation / tool / tools
+W the processor / the internet / the compiler only
+E Checkers find type errors before the program runs.
+X Hints do not make the program run faster.
+T c a type checker like mypy
+T i the processor
+
+21 c misc
+Q What does the hint `dict[str, int]` say?
+A A dictionary whose **keys are strings** and **values are integers**.
+P all: key & string & value & integer / all: keys & strings & values & integers / all: keys & str & values & int / all: keys & strings & values & numbers / all: keys & strings & values & ints / seq: string & integer / seq: strings & integers / seq: text & numbers / seq: string & int / seq: text & integers
+W seq: integer keys & string values / a list of strings
+E For example, `{"Ann": 7}` fits.
+X It does not limit how many items there are.
+T c the keys are strings and the values are integers
+T i a list of strings
+
+22 c output
+Q What does this program display?
+```python
+first, *rest, last = [3, 6, 9, 12, 15]
+print(len(rest), last)
+```
+A **3 15**.
+P seq: 3 & 15
+W seq: 4 & 15 / seq: 6 & 15
+E `rest` takes everything between the first and the last.
+X The star does not mean multiply.
+T c 3 15
+T i 4 15
+
+23 c output
+Q What does this program display?
+```python
+if (n := len("python")) > 5:
+    print(n * 2)
+```
+A **12**.
+P 12
+W 6 or / 5 / true
+E `:=` stores the length in n and tests it in one step.
+X n is not True: it holds the number 6.
+T c 12
+T i 6
+
+24 s output
+Q What does this program display?
+```python
+def read(line):
+    match line.split():
+        case ["move", steps]:
+            return int(steps)
+        case ["turn", _, amount]:
+            return -int(amount)
+        case _:
+            return 0
+print(read("turn left 90"), read("jump"))
+```
+A `-90 0`
+P seq: -90 & 0 / seq: minus 90 & 0
+W error
+E The second pattern fits three words, and the last case fits everything else.
+X `_` matches anything and throws it away.
+T c -90 0
+T i 90 0
+
+25 s output
+Q What does this program display?
+```python
+price = 3.14159
+print(f"{price:.2f}|{7:03d}|{0.5:.0%}")
+```
+A `3.14|007|50%`
+P seq: 3.14 & 007 & 50
+W seq: 3.142 & 7 / 3.14159
+E `.2f` gives two decimal places, `03d` pads with zeros, and `%` turns 0.5 into a percentage.
+X The variable itself is not rounded: only the text is.
+T c 3.14|007|50%
+T i 3.142|7|0.5
+
+26 s exam self exam=5
+Q Write a class called `Time` that stores hours and minutes. Two times can be added with `+`, compared with `==`, and printed in the form 9:05.
+A One answer:
+```python
+class Time:
+    def __init__(self, hours, minutes):
+        total = hours * 60 + minutes
+        self.hours, self.minutes = total // 60 % 24, total % 60
+    def __add__(self, other):
+        return Time(self.hours + other.hours, self.minutes + other.minutes)
+    def __eq__(self, other):
+        return (self.hours, self.minutes) == (other.hours, other.minutes)
+    def __str__(self):
+        return f"{self.hours}:{self.minutes:02d}"
+```
+P `__init__` stores the hours and the minutes
+P `__add__` returns a new Time and does not change either of the originals
+P Minutes over 59 are carried into the hours
+P `__eq__` compares both parts
+P `__str__` returns the text, with two digits for the minutes
+E Adding 9:50 and 0:20 is a good test, because it needs the carry.
+X `__str__` must return a string: printing inside it is wrong.

@@ -1,0 +1,429 @@
+@ Closures
+
+1 c output
+Q What does this program display?
+```python
+def make_adder(n):
+    def add(x):
+        return x + n
+    return add
+plus4 = make_adder(4)
+print(plus4(10))
+```
+A **14**.
+P 14
+W 10 or / 4 or / error
+E `plus4` remembers that n is 4, although `make_adder` has finished.
+X n is not lost when the outer function returns.
+T c 14
+T i 10
+
+2 c output
+Q What does this program display?
+```python
+def ticket():
+    n = 0
+    def take():
+        nonlocal n
+        n += 1
+        return n
+    return take
+a, b = ticket(), ticket()
+a()
+a()
+print(a(), b())
+```
+A **3 1**.
+P seq: 3 & 1
+W seq: 3 & 4 / seq: 3 & 3
+E Each call to `ticket` makes a separate n.
+X b does not carry on from where a stopped.
+T c 3 1
+T i 3 4
+
+3 c scen
+Q In the program above, what happens if the line `nonlocal n` is left out?
+A `n += 1` makes n a **local variable** of `take`, so there is an **error**.
+P local / error / unboundlocalerror / crash / crashes / not defined / isn't defined / no value / has no value / fails / doesn't work / does not work / new variable
+W it counts in twos / it works the same / it starts from 1
+E Python then finds no value in the local n to add 1 to.
+X Reading an outer variable needs no `nonlocal`; assigning to it does.
+T c it causes an error because n is treated as a local variable
+T i it works the same
+
+4 c misc need=4
+Q Python looks for a name in four scopes. What do the letters LEGB stand for?
+A **Local**, **enclosing**, **global**, **built in**.
+P local
+P enclosing / enclosed
+P global
+P built in / built-in / builtin / builtins / built ins
+W list / library / before / external
+E The first scope that has the name wins.
+X The search never starts from the global scope inside a function.
+T c local, enclosing, global, built in
+T p local and global
+T i list, external
+
+5 s output
+Q What does this program display?
+```python
+x = "G"
+def outer():
+    x = "E"
+    def inner():
+        return x
+    x = "F"
+    return inner
+print(outer()())
+```
+A **F**.
+P f
+W g / e
+E The closure remembers the variable x, and x was F by the time `inner` ran.
+X The value is not frozen when `inner` is defined.
+T c F
+T i E
+
+6 s output
+Q What does this program display?
+```python
+jobs = []
+for i in range(4):
+    jobs.append(lambda: i * 10)
+print(jobs[0](), jobs[2]())
+```
+A **30 30**.
+P seq: 30 & 30 / both 30 / 30 twice
+W seq: 0 & 20
+E All the functions share one i, and it is 3 when they are called.
+X The first function did not save the value 0.
+T c 30 30
+T i 0 20
+
+7 s scen
+Q How can each `lambda` in the loop above be made to remember its own value of i?
+A Give it a **default argument**: `lambda i=i: i * 10`.
+P default / i=i / i = i / default argument / default value / default parameter
+W use global i / use a longer loop / print i
+E The default is worked out at the moment when the function is made.
+X Making i global changes nothing, because there is still only one i.
+T c use i=i as a default argument
+T i use global i
+
+@ Decorators
+
+8 c def
+Q What does a decorator take in, and what does it give back?
+A It takes a **function** and returns a **function**, usually a wrapped one.
+P all: function & function / all: function & returns / all: function & return / all: function & gives back / all: function & wrapper / all: function & wrapped / all: function & new version / all: function & new one / all: function & extra / all: function & adds
+W a string / a class and a file / takes a number
+E The new function normally calls the old one inside.
+X It does not have to change the code of the original.
+T c it takes a function and returns a new function
+T i it takes a string
+
+9 c output
+Q What does this program display?
+```python
+def loud(func):
+    def wrapper():
+        return func().upper() + "!"
+    return wrapper
+@loud
+def greet():
+    return "hi"
+print(greet())
+```
+A **HI!**
+P hi!
+W only hi / hello
+E `greet` is now the wrapper, which changes what the original returns.
+X The `@loud` line is not a comment: it replaces `greet`.
+T c HI!
+T i hello
+
+10 c scen
+Q Write one line, without the `@` sign, that does the same as putting `@timed` above `def load():`.
+A `load = timed(load)`
+P load = timed(load) / seq: load & timed & load
+W timed = load / timed(load())
+E The name `load` now refers to what the decorator returned.
+X `timed(load())` would call the function and pass on its result.
+T c load = timed(load)
+T i timed = load
+
+11 c output
+Q What does this program display?
+```python
+def twice(func):
+    def wrapper(n):
+        func(n)
+        func(n)
+    return wrapper
+@twice
+def show(n):
+    print(n, end=" ")
+    return n
+print(show(7))
+```
+A **7 7 None**.
+P 7 7 none / seq: 7 & 7 & none
+W seq: 7 & 7 & 7 / only 7
+E The wrapper has no `return`, so the call gives `None`.
+X The value returned by the original is lost unless the wrapper returns it.
+T c 7 7 None
+T i 7 7 7
+
+12 s output
+Q What does this program display?
+```python
+def red(func):
+    return lambda: "red " + func()
+def big(func):
+    return lambda: "big " + func()
+@red
+@big
+def word():
+    return "bus"
+print(word())
+```
+A **red big bus**.
+P seq: red & big & bus
+W seq: big & red & bus
+E The decorator that is nearest the function wraps it first.
+X The decorators are not applied from the top down.
+T c red big bus
+T i big red bus
+
+13 c explain
+Q Why does a wrapper usually have the parameters `*args, **kwargs`?
+A So that it works for a function with **any arguments**.
+P any arguments / any argument / any parameters / any number of arguments / any number of parameters / any function / different functions / different arguments / whatever arguments / all arguments / number of arguments / different numbers of / different parameters
+W to multiply / to make it faster / to hide the arguments
+E It collects whatever it is given, and passes it on to the original.
+X The stars do not multiply anything here.
+T c so it can be used on functions with any number of arguments
+T i to multiply
+
+14 s scen
+Q A decorated function called `area` shows up as `wrapper` in an error message. What is missing from the decorator?
+A `functools.wraps`, which copies the original **name** and docstring.
+P wraps / functools.wraps
+W return / nonlocal / global / a comment
+E It is written as `@functools.wraps(func)` above the wrapper.
+X The function still works; only its description has been lost.
+T c @functools.wraps(func)
+T i nonlocal
+
+15 s output
+Q What does this program display?
+```python
+def repeat(times):
+    def decorator(func):
+        def wrapper():
+            return func() * times
+        return wrapper
+    return decorator
+@repeat(3)
+def beep():
+    return "bip "
+print(len(beep().split()))
+```
+A **3**.
+P 3 / all: three
+W 1 or / 12 / 0 / 3 or / or 3
+E `repeat(3)` runs first and returns the real decorator.
+X `@repeat` without brackets would pass the function in as `times`.
+T c 3
+T i 1
+
+16 s output
+Q What does this program display?
+```python
+menu = {}
+def option(key):
+    def register(func):
+        menu[key] = func
+        return func
+    return register
+@option("a")
+def add():
+    return "adding"
+@option("q")
+def leave():
+    return "bye"
+print(menu["q"]())
+```
+A **bye**.
+P bye
+W adding / leave / error
+E The decorator stores each function in a dictionary and returns it unchanged.
+X Nothing is wrapped here: a decorator may simply record a function.
+T c bye
+T i adding
+
+17 s explain
+Q What does `functools.lru_cache` save, and how does that help a slow recursive function?
+A It saves **results**, so the **same call** is never worked out twice.
+P result / results / answer / answers / value / values / returned / output / outputs / not worked out twice / not calculated twice / same call / same arguments / already been / already worked out / memoisation / remember / remembers
+W it saves the source code / it saves the file / it makes the processor faster
+E Recursive Fibonacci becomes fast, because it repeats so many calls.
+X It helps only when the same arguments come up again.
+T c it stores the results so it doesn't have to recalculate them
+T i it saves the source code
+
+@ Context managers
+
+18 c explain
+Q What does `with open("log.txt") as f:` promise, even if an error happens inside the block?
+A The file is **closed**.
+P closed / closes / close / closing
+W the error is ignored / the file is deleted / the file is saved twice
+E The clean up runs however the block ends.
+X The error itself still carries on, unless it is caught.
+T c the file gets closed
+T i the error is ignored
+
+19 c output
+Q What does this program display?
+```python
+class Door:
+    def __enter__(self):
+        print("open", end=" ")
+    def __exit__(self, *details):
+        print("shut", end=" ")
+with Door():
+    print("walk", end=" ")
+```
+A **open walk shut**.
+P seq: open & walk & shut
+W seq: walk & open / seq: open & shut & walk
+E `__enter__` runs first and `__exit__` runs last.
+X The exit does not wait for the program to end.
+T c open walk shut
+T i walk open shut
+
+20 s output
+Q What does this program display?
+```python
+class Quiet:
+    def __enter__(self):
+        return self
+    def __exit__(self, kind, error, trace):
+        return kind is ZeroDivisionError
+with Quiet():
+    print("A", end="")
+    print(1 / 0)
+    print("B", end="")
+print("C")
+```
+A **AC**.
+P ac / seq: a & c
+W abc / seq: a & b / only a
+E Returning True from `__exit__` swallows the error, and the program carries on after the block.
+X The rest of the block is not run after the error, so there is no B.
+T c AC
+T i ABC
+
+21 s output
+Q What does this program display?
+```python
+from contextlib import contextmanager
+@contextmanager
+def tag(name):
+    print("<" + name + ">", end="")
+    yield
+    print("</" + name + ">", end="")
+with tag("p"):
+    print("text", end="")
+print("!")
+```
+A `<p>text</p>!`
+P seq: p & text & p
+W text first / seq: text & p & p
+E What comes before `yield` is the entry, and what comes after is the exit.
+X The function does not run all the way through at the start.
+T c <p>text</p>!
+T i text first
+
+22 c scen
+Q In a `with` block on a database connection, the second of two updates raises an error. What happens to the first update?
+A It is **undone**, by a **rollback**.
+P undone / undo / rolled back / rollback / roll back / rolls back / cancelled / reversed / not saved / isn't saved / not kept / isn't kept / not committed / isn't committed / lost
+W it is kept / it is saved / it runs twice
+E Either both changes are made, or neither is.
+X Without a transaction, half of the job would be left done.
+T c it is rolled back
+T i it is kept
+
+@ Callbacks
+
+23 c scen
+Q `button = Button(command=save)` passes `save` without brackets. Why no brackets?
+A The function is **passed on to be called later**; brackets would **call it now**.
+P later / call it now / calls it now / called now / called straight away / call it straight away / calls it straight away / run straight away / run it straight away / runs straight away / run immediately / runs immediately / called immediately / call it immediately / calls it immediately / when the button is pressed / when it is pressed / when it's pressed / when pressed / when clicked / when it is clicked / when the button is clicked / passing the function / passes the function / the function itself / callback / not calling / not called yet / result of / return value
+W brackets are optional / it saves typing / save is a variable name only
+E The button calls it when it is pressed.
+X `command=save()` would run it at once and pass on its result.
+T c because it should be called later when the button is pressed
+T i brackets are optional
+
+24 c output
+Q What does this program display?
+```python
+from functools import partial
+def volume(length, width, height):
+    return length * width * height
+flat = partial(volume, height=2)
+print(flat(3, 5))
+```
+A **30**.
+P 30
+W 15 / 10 / error
+E `partial` fixes the height at 2, so only two arguments are left to give.
+X It is not an error: the third argument has already been supplied.
+T c 30
+T i 15
+
+25 s output
+Q What does this program display?
+```python
+listeners = []
+def on_score(func):
+    listeners.append(func)
+    return func
+@on_score
+def sound(points):
+    return "ping"
+@on_score
+def label(points):
+    return "score " + str(points)
+print([f(20) for f in listeners])
+```
+A `['ping', 'score 20']`
+P seq: ping & score & 20 / seq: ping & 20
+W seq: score & 20 & ping / only ping
+E Every function that subscribed is called, in the order in which they were added.
+X The code that calls them does not need to know their names.
+T c ['ping', 'score 20']
+T i ['score 20', 'ping']
+
+26 s exam self exam=4
+Q Write a decorator called `log_calls` that prints "calling" and the function's name before each call, and still returns the function's result. It must work for a function with any arguments.
+A One answer:
+```python
+import functools
+def log_calls(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print("calling", func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+```
+P The decorator takes a function and returns the wrapper
+P The wrapper accepts any arguments and passes them on
+P It prints the name before the call
+P It returns the result of the original function
+E `functools.wraps` is not essential, but it keeps the original name and docstring.
+X Leaving out the `return` in the wrapper makes every decorated function give None.

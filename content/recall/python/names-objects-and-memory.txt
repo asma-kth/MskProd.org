@@ -1,0 +1,345 @@
+@ Names and objects
+
+1 c output
+Q What does this program display?
+```python
+x = ["red"]
+y = x
+y.append("blue")
+print(len(x))
+```
+A **2**.
+P 2 / all: two
+W 1 or / 0 / 3
+E x and y are two names for one list.
+X `y = x` does not make a copy.
+T c 2
+T i 1
+
+2 c output
+Q What does this program display?
+```python
+p = [5]
+q = p
+p = p + [6]
+print(q)
+```
+A `[5]`
+P all: 5 / just 5 / only 5
+W 5, 6 / 6
+E `p + [6]` builds a new list, and p moves to it. q still names the old one.
+X `p += [6]` would have changed the list that they share.
+T c [5]
+T i [5, 6]
+
+3 c output
+Q What does this program display?
+```python
+p = [5]
+q = p
+p += [6]
+print(q)
+```
+A `[5, 6]`
+P seq: 5 & 6
+W only 5 / just 5
+E `+=` on a list changes the list that is already there.
+X No new list is made here.
+T c [5, 6]
+T i just 5
+
+4 c output
+Q What does this program display?
+```python
+a = [7, 8]
+b = [7, 8]
+print(a == b, a is b)
+```
+A **True False**.
+P seq: true & false
+E The two lists have equal values, but they are two separate objects.
+X `is` does not compare the contents.
+T c True False
+T i True True
+
+5 c explain
+Q Why is `result is None` a safe test, when `is` should not be used for ordinary values?
+A There is **only one** `None` object, so it is always the **same object**.
+P none is always the same / none is the same / none is always one / none is unique / only one / only ever one / just one / one none / single / same object / same one / always the same / identity / unique
+W it is faster / none is a string / is means equal
+E For ordinary values, `==` is the right operator.
+X Two equal lists are usually two different objects, so `is` would give False.
+T c because there is only one None object
+T i is means equal
+
+6 c output
+Q What does this program display?
+```python
+s = "go"
+t = s
+s += "al"
+print(s, t)
+```
+A **goal go**.
+P seq: goal & go
+W goal goal / go go
+E Strings cannot change, so `+=` makes a new string for s.
+X t is not affected, because the old string is untouched.
+T c goal go
+T i goal goal
+
+@ Mutable and immutable
+
+7 c misc
+Q Sort these into mutable and immutable: list, tuple, string, dictionary.
+A **Mutable**: list and dictionary. **Immutable**: tuple and string.
+P seq: list & dictionary & tuple & string / seq: dictionary & list & tuple & string / seq: list & dictionary & string & tuple / seq: dictionary & list & string & tuple / seq: immutable & tuple & string & mutable & list & dictionary / seq: immutable & string & tuple & mutable & list & dictionary
+W seq: tuple & string & list & dictionary / seq: tuple & string & dictionary & list
+E Sets are mutable too, and numbers are immutable.
+X A string method such as `upper` returns a new string.
+T c mutable: list, dictionary; immutable: tuple, string
+T i mutable: tuple, string; immutable: list, dictionary
+
+8 c output
+Q What does this program display?
+```python
+grid = {}
+try:
+    grid[[3, 4]] = "wall"
+except TypeError:
+    grid[(3, 4)] = "door"
+print(list(grid.values()))
+```
+A `['door']`
+P door
+W wall / empty
+E A list can change, so it cannot be a key. A tuple can be one.
+X The first assignment stores nothing: it raises a `TypeError`.
+T c ['door']
+T i ['wall']
+
+9 c output
+Q What does this program display?
+```python
+t = ([1, 2], "x")
+t[0].append(3)
+print(t[0])
+```
+A `[1, 2, 3]`
+P seq: 1 & 2 & 3
+W error / typeerror
+E The tuple still holds the same list; the list itself has changed.
+X Only replacing `t[0]` with something else would be an error.
+T c [1, 2, 3]
+T i an error
+
+10 s output
+Q What does this program display?
+```python
+def log(message, history=[]):
+    history.append(message)
+    return len(history)
+log("start")
+log("jump")
+print(log("end"))
+```
+A **3**.
+P 3 / all: three
+W 1 or / 0
+E The default list is made once, when the function is defined, and every call shares it.
+X A new empty list is not made for each call.
+T c 3
+T i 1
+
+11 s scen
+Q The function above is fixed so that `history` has the default value `None`. What must the function then do when no list is passed?
+A **Make a new list** inside the function.
+P new list / new empty list / fresh list / make a list / makes a list / create a list / creates a list / create the list / creates the list / make the list / empty list / history = [] / list inside / list in the function
+W return none / stop / use the old list / raise an error
+E The usual lines are `if history is None:` and then `history = []`.
+X The list must be made in the body, not in the `def` line.
+T c create a new empty list
+T i use the old list
+
+12 s output
+Q What does this program display?
+```python
+def change(items, n):
+    items[0] = 99
+    n = 99
+values, number = [1, 2], 5
+change(values, number)
+print(values, number)
+```
+A `[99, 2] 5`
+P seq: 99 & 2 & 5
+W seq: 1 & 2 & 5 / seq: 99 & 2 & 99
+E The list was mutated. The name n was only rebound inside the function.
+X Python does not copy the list when it is passed.
+T c [99, 2] 5
+T i [1, 2] 5
+
+@ Copies
+
+13 c misc
+Q `a` is a list. What does `b = a[:]` give you that `b = a` does not?
+A A **new list**: a shallow **copy**.
+P copy / copies / copied / new list / different list / separate list / own list / another list / second list / separate object / new object / different object
+W a second name / a longer list / an empty list / the first item
+E `a.copy()` and `list(a)` do the same job.
+X `b = a` only adds a second name for the same list.
+T c a shallow copy
+T i a second name
+
+14 c output
+Q What does this program display?
+```python
+grid = [[1, 2], [3, 4]]
+other = grid[:]
+other[0][0] = 9
+other.append([5, 6])
+print(grid)
+```
+A `[[9, 2], [3, 4]]`
+P seq: 9 & 2 & 3 & 4
+W 5, 6 / seq: 1 & 2 & 3 & 4
+E The rows are shared, but the outer lists are separate.
+X The appended row is only in `other`.
+T c [[9, 2], [3, 4]]
+T i [[1, 2], [3, 4]]
+
+15 c scen
+Q You want a copy of a grid that shares nothing at all with the original. Which function from the `copy` module do you call?
+A `deepcopy`
+P deepcopy / deep copy / copy.deepcopy / deep
+W shallow / copy.copy / slice
+E It copies everything inside, to any depth.
+X `copy.copy` would still share the rows.
+T c copy.deepcopy
+T i copy.copy
+
+16 c output
+Q What does this program display?
+```python
+board = [["-"] * 2] * 3
+board[1][0] = "X"
+print(sum(row.count("X") for row in board))
+```
+A **3**.
+P 3 / all: three
+W 1 or / 2 or / 0 / 3 or / or 3
+E All three rows are the same list, so the X shows in each of them.
+X Only one item was assigned, but it is seen three times.
+T c 3
+T i 1
+
+17 c scen
+Q Write a line that builds a grid of 3 separate rows with 4 zeros in each.
+A `[[0] * 4 for _ in range(3)]`
+P all: 0 & 4 & for & range & 3 / all: 0 & 0 & 0 & 0 & for & range & 3 / all: append & 0 & 4
+W [[0] * 4] * 3 / [0] * 12
+E The comprehension builds a new row each time round.
+X `[[0] * 4] * 3` repeats one row three times.
+T c [[0] * 4 for _ in range(3)]
+T i [[0] * 4] * 3
+
+18 s explain
+Q Why is `[0] * 4` safe when `[[0]] * 4` is not?
+A Numbers are **immutable**, but the inner **list** can be changed and is **shared**.
+P immutable / can't change / cannot change / can't be changed / cannot be changed / not mutable / isn't mutable / shared / same list / same object / same inner / one list / mutable / share
+W zeros are faster / 4 is too large / they are the same
+E Putting a new number in one place replaces that item only.
+X Both repeat a reference; only what happens afterwards is different.
+T c because numbers are immutable but all the inner lists are the same object
+T i zeros are faster
+
+@ How Python manages memory
+
+19 c explain
+Q What does Python count to decide when an object can be freed?
+A The number of **references** to it.
+P reference / references / names / names pointing / how many names / pointing to it / referring to it
+W its size / its age / the number of lines / how many times it is printed
+E When nothing refers to an object, nothing can use it.
+X The size of an object makes no difference.
+T c how many references there are to it
+T i its size
+
+20 c scen
+Q `a` and `b` name the same list, and `del a` runs. Is the list freed?
+A **No**: `b` **still refers** to it.
+P b still / still refers / still a reference / another reference / one reference / still has a / still used by b / b refers / b points / b is still / reference left / b uses / b names / other name / b has
+W yes / it is freed at once / b is deleted too
+E `del` removes a name, not an object.
+X The list is freed only when its last reference has gone.
+T c no because b still refers to it
+T i yes
+
+21 s explain
+Q Two objects refer only to each other, and nothing else can reach them. Why does counting references not free them?
+A Each keeps the other's **count above zero**.
+P above zero / above 0 / never zero / never 0 / never reaches zero / never reaches 0 / never gets to zero / never gets to 0 / not zero / isn't zero / not 0 / isn't 0 / don't reach zero / doesn't reach zero / does not reach zero / doesn't reach 0 / at least one / at least 1 / still 1 / still one / stays at 1 / stays at one / count is 1 / count is one / 1 or more / keep each other / keeps the other / hold each other / each other alive
+W they are too large / python is too slow / they are immutable
+E The garbage collector looks for cycles like this one.
+X They are of no use to the program, but the count cannot show that.
+T c because their count never reaches zero
+T i they are too large
+
+22 s scen
+Q A program saves every result in a global list and never removes any. What happens over time, and why?
+A **Memory use grows**: the list **still refers** to every result.
+P memory / leak / leaks / ram / grows / slower / run out / runs out
+W it gets faster / python deletes them / nothing happens
+E Python cannot know that you have finished with them.
+X Garbage collection does not remove an object that is still in a list.
+T c it uses more and more memory because nothing is freed
+T i python deletes them
+
+23 s explain
+Q Give one cost of automatic garbage collection.
+A It takes **some processing time**, or gives **less control** over when memory is freed.
+P time / slower / slow / slows / processing / processor / cpu / performance / pause / pauses / less control / no control / not control / can't control / cannot control / don't choose when / overhead / resources / unpredictable
+W it causes dangling pointers / you must call free / data is lost
+E In return, there are no forgotten calls to free memory.
+X It does not delete data that is still in use.
+T c it uses processor time
+T i data is lost
+
+24 s output
+Q What does this program display?
+```python
+class Player:
+    def __init__(self, items):
+        self.items = items
+bag = ["map"]
+one, two = Player(bag), Player(bag)
+one.items.append("rope")
+print(two.items)
+```
+A `['map', 'rope']`
+P seq: map & rope
+W only map / just map / just rope
+E Both players were given the same list.
+X Making a second object does not copy what is passed to it.
+T c ['map', 'rope']
+T i just map
+
+25 s scen
+Q How could the class above stop its players from sharing one bag?
+A **Copy the list** in `__init__`: `self.items = list(items)`.
+P copy / copies / list(items) / items[:] / items.copy / new list / own list / separate list / different list / slice
+W use a global / self.items = items / a longer name
+E Each player then has a list of its own.
+X Changing only the variable's name makes no difference.
+T c make a copy of the list in __init__
+T i use a global
+
+26 s exam self exam=4
+Q A function `add_bonus(scores)` returns a new list with 10 added to every score. A student's version also changes the caller's list. Explain how this can happen, and how to write the function so that it does not.
+A The parameter `scores` is a second name for the caller's list, because Python passes a reference and does not make a copy. If the function assigns to `scores[i]`, it changes the one list that both of them share. The function should build a new list instead, for example `return [s + 10 for s in scores]`, or copy the list first and change the copy.
+P The parameter refers to the same list as the caller's name
+P Assigning to an item mutates that shared list
+P A new list is built, or a copy is made first
+P The code for the correct version leaves the original alone
+E Use the words mutate and rebind: they say exactly what happened.
+X Writing `scores = scores` does not make a copy.

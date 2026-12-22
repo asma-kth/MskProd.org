@@ -1,0 +1,342 @@
+@ Containers and ordering
+
+1 c output
+Q What does this program display?
+```python
+from collections import Counter
+votes = Counter(["tea", "milk", "tea", "juice", "tea"])
+print(votes["tea"], votes["water"])
+```
+A **3 0**.
+P seq: 3 & 0
+W error / keyerror / seq: 3 & 1
+E A `Counter` gives 0 for something that it has never seen.
+X An ordinary dictionary would raise a `KeyError`.
+T c 3 0
+T i a KeyError
+
+2 c output
+Q What does this program display?
+```python
+from collections import defaultdict
+groups = defaultdict(list)
+for name in ["Ann", "Bo", "Al"]:
+    groups[name[0]].append(name)
+print(groups["A"])
+```
+A `['Ann', 'Al']`
+P seq: ann & al
+W keyerror / error / only ann
+E The first time a letter is used, an empty list is made for it.
+X No `if` is needed to check that the key is there.
+T c ['Ann', 'Al']
+T i a KeyError
+
+3 c scen
+Q Customers join a queue at the back and are served from the front, thousands of times. Which container from `collections` suits this?
+A A **deque**.
+P deque / double ended queue
+W counter / namedtuple / defaultdict / chainmap
+E It removes from the front in one step.
+X `list.pop(0)` must move every other item along.
+T c deque
+T i Counter
+
+4 c output
+Q What does this program display?
+```python
+from collections import deque
+recent = deque(maxlen=2)
+for page in ["home", "news", "sport"]:
+    recent.append(page)
+print(list(recent))
+```
+A `['news', 'sport']`
+P seq: news & sport
+W home / error
+E With `maxlen=2`, the oldest item is dropped when a new one arrives.
+X The new item is not refused.
+T c ['news', 'sport']
+T i ['home', 'news']
+
+5 c output
+Q What does this program display?
+```python
+import bisect
+limits = [10, 20, 30]
+names = ["small", "medium", "large", "huge"]
+print(names[bisect.bisect(limits, 25)])
+```
+A **large**.
+P large
+W medium / small / huge
+E 25 belongs after 10 and 20, so the position is 2.
+X The list of limits must already be in order.
+T c large
+T i medium
+
+6 s output
+Q What does this program display?
+```python
+import heapq
+times = [31, 12, 45, 9, 27]
+print(heapq.nsmallest(2, times), times[0])
+```
+A `[9, 12] 31`
+P seq: 9 & 12 & 31
+W seq: 9 & 12 & 9
+E `nsmallest` finds the two lowest and leaves the original list alone.
+X The list is not sorted by this.
+T c [9, 12] 31
+T i [9, 12] 9
+
+7 s output
+Q What does this program display?
+```python
+from functools import reduce
+print(reduce(lambda a, b: a * 10 + b, [4, 0, 7]))
+```
+A **407**.
+P 407
+W 11 / 47 / 704
+E 4, then 40 + 0, then 400 + 7.
+X `reduce` carries one result along the whole list.
+T c 407
+T i 11
+
+@ Text and data formats
+
+8 c output
+Q What does this program display?
+```python
+import re
+found = re.search(r"(\d+)-(\d+)", "pages 12-19")
+print(found.group(2))
+```
+A **19**.
+P 19
+W 12 / 12-19 / 19 or / or 19
+E Group 2 is the part inside the second pair of brackets.
+X `group(0)` would give the whole match.
+T c 19
+T i 12
+
+9 c compare
+Q `json.dumps` and `json.loads`: what does each one turn into what?
+A `dumps` turns **Python data into text**; `loads` turns **text into Python data**.
+P seq: dumps & python & text / seq: dumps & python & string / seq: dumps & python & json / seq: dumps & dictionary & text / seq: dumps & dictionary & string / seq: dumps & dictionary & json / seq: dumps & data & text / seq: dumps & data & string / seq: dumps & object & string / seq: dumps & object & json / seq: loads & text & python / seq: loads & json & python / seq: loads & string & python / seq: loads & text & dictionary / seq: loads & json & dictionary / seq: loads & string & dictionary / seq: loads & text & data / seq: loads & json & data / seq: loads & string & object / seq: loads & json & object
+W they both read files / they are the same
+E The s at the end stands for string.
+X `json.dump`, without the s, writes to a file.
+T c dumps turns Python into JSON text and loads turns JSON text into Python
+T i loads turns Python into text
+
+10 c output
+Q What does this program display?
+```python
+import json
+print(json.dumps({"on": True, "name": None}))
+```
+A `{"on": true, "name": null}`
+P seq: on & true & name & null
+W seq: true & name & none
+E JSON writes `true` in lower case, and `null` for `None`.
+X The result is text, not a dictionary.
+T c {"on": true, "name": null}
+T i {"on": True, "name": None}
+
+11 c scen
+Q A program reads marks from a CSV file and adds two of them. It displays 4538 and not 83. Why?
+A The values are **strings**, so they were **joined**; convert them with `int`.
+P string / strings / text / str / int / integer / integers / convert / converted / joined / concatenated / concatenation
+W the file is damaged / csv cannot hold numbers / the marks are too large
+E Every value that comes from a CSV file is a string.
+X `+` works differently on text and on numbers.
+T c because they are strings and need to be converted to integers
+T i the file is damaged
+
+12 c output
+Q What does this program display?
+```python
+import csv, io
+data = 'name,city\nAnn,"York, UK"\n'
+rows = list(csv.DictReader(io.StringIO(data)))
+print(len(rows), rows[0]["city"])
+```
+A **1 York, UK**.
+P seq: 1 & york & uk
+W seq: 2 & york / only york
+E The quotation marks keep the comma inside the field, and the first line gives the names.
+X `split(",")` would have cut the city in two.
+T c 1 York, UK
+T i 2 York
+
+@ Numbers, dates and randomness
+
+13 c output
+Q What does this program display?
+```python
+import datetime as dt
+day = dt.date(2024, 2, 27) + dt.timedelta(days=3)
+print(day)
+```
+A `2024-03-01`, the first of March.
+P 2024-03-01 / 1 march / 1st march / march 1 / 1/3/2024 / 01/03/2024
+W 2024-02-30 / 2024-03-02 / 30 february
+E 2024 is a leap year, so February has 29 days.
+X The module knows about leap years, so you do not have to.
+T c 2024-03-01
+T i 2024-02-30
+
+14 c explain
+Q Why is a price better kept as a `Decimal` than as a float?
+A A `Decimal` is **exact** in base ten; a float has tiny **rounding errors**.
+P exact / exactly / rounding / rounded / accurate / accurately / accuracy / inaccurate / not accurate / precise / tiny error / tiny errors / small error / small errors / errors / wrong total / pennies / penny
+W it is faster / it uses less memory / it adds a pound sign
+E Small errors add up over thousands of sales.
+X `Decimal` is slower than a float, but for money it must be right.
+T c because floats are not exact and give rounding errors
+T i it is faster
+
+15 c output
+Q What does this program display?
+```python
+import math
+print(math.gcd(36, 24), math.isqrt(50))
+```
+A **12 7**.
+P seq: 12 & 7
+W seq: 72 & 7 / 7.07
+E The greatest common divisor is 12, and 7 times 7 is the largest square up to 50.
+X `isqrt` gives a whole number, and not 7.07.
+T c 12 7
+T i 12 7.07
+
+16 c output
+Q What does this program display?
+```python
+import statistics as st
+print(st.median([4, 9, 1, 7]), st.mode([2, 5, 5, 8]))
+```
+A **5.5 5**.
+P seq: 5.5 & 5
+W seq: 5.25 & 5 / seq: 9 & 5
+E In order the first list is 1, 4, 7, 9, so the median is halfway between 4 and 7.
+X The data does not have to be sorted first: `median` does that.
+T c 5.5 5
+T i 5.25 5
+
+17 c explain
+Q Why would you give a simulation a fixed random seed while testing it?
+A So that it gives the **same numbers every time**, and the test can be **repeated**.
+P same / repeat / repeated / repeatable / reproduce / reproduced / reproducible / predictable / again / compare
+W it is more secure / it is more random / it runs faster
+E A failure can then be looked at again.
+X A fixed seed must never be used for passwords.
+T c so you get the same results each time
+T i it is more random
+
+18 c scen
+Q Why is `random` the wrong module for making a password reset code?
+A Its numbers **can be predicted**; `secrets` should be used.
+P predict / predicted / predictable / guess / guessed / guessable / work out / worked out / not secure / isn't secure / insecure / not truly random / isn't truly random / not really random / isn't really random / pseudo / secrets / pseudorandom
+W it is too slow / it makes only letters / it repeats every day
+E `secrets` draws on an unpredictable source in the operating system.
+X `random` is fine for games and simulations.
+T c because its numbers can be predicted by an attacker
+T i it is too slow
+
+@ Files, command lines and databases
+
+19 c output
+Q What does this program display?
+```python
+from pathlib import PurePosixPath
+p = PurePosixPath("work") / "maths" / "test.txt"
+print(p, p.suffix)
+```
+A **work/maths/test.txt .txt**.
+P seq: work & maths & test.txt & .txt / seq: work & maths & test & txt & txt
+W error / a division
+E `/` joins the parts of a path, and `suffix` is the file's extension.
+X It is not a division, because these are not numbers.
+T c work/maths/test.txt .txt
+T i a division error
+
+20 c scen
+Q A script is run as `python count.py --top 5`. Which module reads the option for you?
+A `argparse`
+P argparse / arg parse
+W pathlib / csv / sqlite3 / input / random
+E It also checks the type and writes the `--help` text.
+X `input()` would stop and ask the user.
+T c argparse
+T i pathlib
+
+21 c scen
+Q Finish this safe query: `db.execute("SELECT * FROM users WHERE name = ?", ...)`, where the name is in the variable `who`.
+A `(who,)`: a tuple with one value.
+P all: who / who in a tuple / tuple / (who,) / [who]
+W + who / f string / str(who) joined
+E The `?` keeps the value apart from the SQL.
+X `(who)` without the comma is not a tuple.
+T c (who,)
+T i join it with + who
+
+22 s output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE user (name TEXT)")
+db.executemany("INSERT INTO user VALUES (?)", [("Ann",), ("Bo",)])
+attack = "x' OR '1'='1"
+print(len(db.execute("SELECT * FROM user WHERE name = ?", (attack,)).fetchall()))
+```
+A **0**.
+P 0 / zero
+W 2 / 1 or / error / 0 or / or 0
+E The attack text is treated only as a name, and nobody has that name.
+X Joining the text into the query would have returned both users.
+T c 0
+T i 2
+
+23 s scen
+Q A function on an object takes a minute to work out a value that never changes. Which decorator from `functools` runs it only once?
+A `cached_property`
+P cached_property / cached property / cache / lru_cache / cached
+W property only / wraps / partial / singledispatch
+E The answer is kept on the object after the first time.
+X A plain property would work it out again each time.
+T c cached_property
+T i wraps
+
+24 s scen
+Q Which module joins, searches and reads files by treating a path as an object, and which one reads tables with a comma between the values?
+A **pathlib**, and **csv**.
+P all: pathlib & csv
+W seq: csv & pathlib / json / argparse
+E Both of them come with Python.
+X Nothing has to be installed with `pip` for either.
+T c pathlib and csv
+T i json and argparse
+
+25 c explain
+Q Give one reason to use a standard library function before you write your own.
+A It is already **tested**, **documented**, or known to **other programmers**.
+P tested / reliable / fewer bugs / less bugs / no bugs / correct / documented / documentation / known / familiar / understood / other programmers / saves time / save time / quicker to write / less code / less work / maintained / faster / efficient / already written / already works / already exists / reinvent
+W it is illegal to write your own / it looks clever
+E The next person to read your code will recognise it.
+X Writing your own is still a good way to learn how something works.
+T c because it has already been tested and works
+T i it is illegal to write your own
+
+26 s exam self exam=4
+Q A program must read a CSV file of sales, with the columns `item`, `price` and `date`, and report the five items that sold most often and the exact total of the prices. Say which standard library modules you would use, and why.
+A `csv.DictReader` reads the rows by column name, which is safer than counting positions and deals with commas inside quotation marks. `Counter` counts the items, and `most_common(5)` gives the top five. `Decimal`, made from the text of each price, adds the money exactly. `pathlib` can open the file by its path on any operating system.
+P Uses `csv`, with a reason
+P Uses `Counter` and `most_common(5)`, or an equal method
+P Uses `Decimal` for the prices, made from strings
+P Explains why a float would not be suitable, or why the values must be converted
+E Tie each module to one part of the task.
+X `float` would give a total that can be out by a tiny amount.
