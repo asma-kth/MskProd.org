@@ -1,0 +1,309 @@
+@ Purpose and conventions of digital graphics
+
+1 c scen
+Q What is the main purpose of an infographic?
+A To **inform**: to get facts across clearly and quickly.
+P inform / informs / information / informing / facts / explain
+W entertain / advertise
+E A notice or a map also informs.
+X An infographic is not mainly made to entertain.
+T c to inform
+T c to get facts across
+T i to entertain
+
+2 c scen
+Q What is the main purpose of a diagram on a revision sheet?
+A To **educate**.
+P educate / educates / education / educational / teach / teaches / teaching
+W entertain / advertise
+E It helps somebody understand.
+X It is not mainly made to sell.
+T c to educate
+T c to teach
+T i to advertise
+
+3 c scen
+Q What is the main purpose of game artwork?
+A To **entertain**.
+P entertain / entertains / entertainment / engage / engages / amuse / excite / excites
+W inform / educate
+E A magazine cover can also entertain.
+X Game artwork is not mainly made to inform.
+T c to entertain
+T c to excite the player
+T i to inform
+
+4 c explain
+Q An advert's main purpose is to promote. What does its layout lead with?
+A The **offer** and the **call to action**.
+P offer / call to action / cta / deal / price / what to do
+E An information graphic leads with clarity instead.
+X An advert does not lead with small print.
+T c the offer and the call to action
+T c what to do next
+T i the small print
+
+5 c explain
+Q Most graphics have more than one purpose. What does the leading purpose decide?
+A The **layout**.
+P layout / design / composition / arrangement / what comes first / what leads
+E An advert leads with its offer; an information graphic with clarity.
+X It does not decide the file format.
+T c the layout
+T c what comes first in the design
+T i the file format
+
+6 c def
+Q What is hierarchy in a graphic?
+A Ordering elements by **size and strength** so the **most important** is read **first**.
+P most important / read first / seen first / noticed first / looked at first / order of importance / size / bigger / largest / strongest / strength
+E The most important element is the largest or strongest.
+X Hierarchy is not the layer order in the software.
+T c ordering elements so the most important is read first
+T c the biggest thing is seen first
+T i the layer order
+
+7 c def
+Q What is a focal point?
+A The element that **draws the eye** first.
+P draws the eye / eye / attention / stands out / catches / main element / first
+E It is often an image placed on a third.
+X A focal point is not the centre of the page by definition.
+T c the element that draws the eye first
+T c the thing that catches your attention
+T i the bottom corner
+
+8 c def
+Q What is a call to action?
+A The part of a graphic telling the audience **what to do next**.
+P what to do next / what to do / do next / next step / tells them / book now / buy now / visit / sign up / call now / instruction
+E "Book now at the website" is a call to action.
+X A slogan is not always a call to action.
+T c the part telling the audience what to do next
+T c telling people to book now
+T i the logo
+
+9 c explain
+Q Why leave empty space around the important elements of a graphic?
+A So they **stand out**.
+P stand out / stands out / focus / noticed / draws attention / clear / clearer / less cluttered / uncluttered / breathe
+E This is white space.
+X Empty space is not wasted.
+T c so they stand out
+T c it makes them clearer
+T i to save ink
+
+10 c explain
+Q Why group related information together on a poster?
+A Things close together are read as **belonging together**, so it is **easier to read**.
+P belong together / belonging together / read together / easier to read / easier to find / organised / organized / connected / makes sense / clearer / proximity
+E This is proximity.
+X Spreading related facts around the page confuses readers.
+T c things close together are read as belonging together
+T c it is easier to read
+T i to fill space
+
+11 c explain
+Q Why use the identity's fonts, colours and logo the same way everywhere?
+A **Consistency** keeps the brand **recognisable**.
+P consistency / consistent / recognisable / recognizable / recognise / recognize / familiar / professional / trust
+E Every product should feel like the same brand.
+X Changing the style each time weakens the identity.
+T c consistency keeps the brand recognisable
+T c people recognise the brand
+T i it is easier
+
+@ Technical properties of digital graphics
+
+12 c misc
+Q Which colour mode suits a social media graphic?
+A **RGB**.
+P rgb
+W cmyk
+E Screens use red, green and blue light.
+X CMYK is for print.
+T c RGB
+T i CMYK
+
+13 c explain
+Q When should the colour mode of a graphic be decided?
+A At the **start**, from the **destination**, not at export.
+P start / beginning / first / destination / early / planning / at the start / before designing / before you start
+W at export / at the end
+E CMYK for print, RGB for screens.
+X Changing at export causes colour surprises.
+T c at the start, from the destination
+T c before designing
+T i at export
+
+14 c explain
+Q Which elements of a graphic should be vector?
+A The **logo** and any **type**.
+P logo / logos / type / text / typography / lettering / icons / icon
+W photographs / photos / photo
+E They must scale to any size.
+X Photographs are raster.
+T c the logo and the type
+T c the text
+T i the photographs
+
+15 c explain
+Q Which elements of a graphic are raster?
+A **Photographs**.
+P photographs / photos / photo / photograph / pictures
+W logo / text / type
+E They need enough pixels for their largest use.
+X The logo should be vector.
+T c photographs
+T i the logo
+
+16 c misc
+Q Which format suits photographs on screen?
+A **JPG**.
+P jpg / jpeg
+W svg / gif
+E It uses lossy compression to keep files small.
+X SVG is for logos and icons.
+T c JPG
+T i SVG
+
+17 c explain
+Q Why is a PNG usually larger than a JPG of the same image?
+A PNG is **lossless**.
+P lossless / no loss / nothing lost / keeps all / doesn't discard / does not discard / not lossy
+W lossy
+E JPG discards detail to make files smaller.
+X PNG is not lossy.
+T c PNG is lossless
+T c nothing is lost
+T i PNG is lossy
+
+18 c explain
+Q Why is PDF a good format for files going to print?
+A It **embeds fonts** and **keeps vectors**.
+P embeds fonts / embedded / fonts / keeps vectors / vectors / vector / looks the same / identical
+E The printer sees exactly what you designed.
+X PDF is not just for text documents.
+T c it embeds fonts and keeps vectors
+T c it looks the same on any machine
+T i it is the smallest
+
+19 c calc
+Q How many pixels wide must an image be to print 10 inches wide at 300 ppi?
+A **3,000** pixels.
+P all: 3000
+W 3000 or / or 3000 / 300 or / or 300 / 30 or / or 30
+E Inches times pixels per inch.
+X 300 is the ppi, not the width.
+T c 3000
+T c 3,000 pixels
+T i 300
+
+20 c def
+Q Strictly, what does DPI describe?
+A How many **dots of ink** a **printer** places in each inch.
+P printer / ink / dots of ink / dots / printing
+W pixels in an image
+E Image detail is strictly ppi, pixels per inch.
+X Many printers say dpi for both.
+T c how many dots of ink a printer places per inch
+T c the printer's dots
+T i the pixels in an image
+
+@ Visualisation diagrams and asset tables
+
+21 c explain
+Q What should the annotations on a visualisation diagram explain, not just label?
+A The **intention** behind each part.
+P intention / intentions / intent / reasons / reason / purpose / decisions / effect / justification / why each
+E Somebody else should be able to produce the graphic from it.
+X Labels alone are not enough.
+T c the intention behind each part
+T c the reasons for the choices
+T i the names of the parts
+
+22 c misc
+Q On a visualisation diagram, which three details record each font?
+A Its **name**, **weight** and **size**.
+P name / named / font name / typeface name / poppins / family
+P weight / bold / regular
+P size / point
+E "Poppins Bold 42pt" records all three.
+X "A bold font" is not enough.
+T c name, weight and size
+T p name and size
+
+23 c explain
+Q Why do fonts need a row in the asset table?
+A Fonts are **software** with a **licence**, so commercial use needs **permission**.
+P software / licence / license / commercial use / commercial / permission / copyright
+E Every row is completed, fonts included.
+X Free to download does not mean free for any use.
+T c fonts are software with a licence, so commercial use needs permission
+T c they have licences too
+T i they look nice
+
+24 c explain
+Q When should you record an asset's source and licence?
+A **As you find it**, not at the end.
+P as you find it / when you find it / straight away / immediately / at the time / as you go / when you download / when you use it
+W at the end
+E Tracking sources down later is slow and often fails.
+X Leaving it to the end risks a missing licence.
+T c as you find it
+T c straight away
+T i at the end
+
+25 c explain
+Q A photograph shows a recognisable person. What do you need?
+A Their **permission**.
+P permission / consent / model release / release / agree / agreement / ask
+E A model release records it.
+X Being in public does not cover use in a product.
+T c their permission
+T c a model release
+T i nothing
+
+26 c explain
+Q Why is using an image without permission still infringement in a school project?
+A Copyright protects it **automatically**, and a school project does not give **permission**.
+P automatically / protected / copyright / still applies / no permission / without permission / not allowed / owner / owns
+E Copyright starts the moment a work is created.
+X A school project is not an exception by itself.
+T c copyright protects it automatically and there is no permission
+T c the owner has not given permission
+T i it is not
+
+27 c explain
+Q Why can another organisation's trade mark not be used in your client's graphic?
+A It **belongs to** that organisation and cannot be used **as if it were** your client's.
+P belongs to / belong to / owned / owns / their brand / someone else / another organisation / mislead / misleading / confuse / confusing / pretend / as if
+E A trade mark protects a brand identifier.
+X Changing its colour does not make it yours.
+T c it belongs to them and cannot be used as if it were your client's
+T c it would mislead people
+T i it is too big
+
+28 c explain
+Q Why is artwork extended beyond the trim edge of a printed poster?
+A So the colour **reaches the edge** after cutting.
+P reaches the edge / to the edge / edge / edges / no white edges / no white edge / white border / gaps / cutting / trimmed / trim / cut
+E This extra artwork is called bleed.
+X Bleed is not a mistake in the layout.
+T c so colour reaches the edge after cutting
+T c so there are no white edges
+T i to make it bigger
+
+29 c misc need=2
+Q Give two technical decisions to make before designing a graphic.
+A **RGB or CMYK**, **vector or raster** for each element, the **resolution** needed, and **file naming and versioning**.
+P rgb / cmyk / colour mode / color mode
+P vector / raster
+P resolution / ppi / pixels / size
+P file naming / naming / versioning / version / versions
+E Plan these before the first save.
+X The final colours of the logo are a design decision, not a technical one.
+T c colour mode and resolution
+T c vector or raster, and file naming
+T p colour mode
+T i the slogan

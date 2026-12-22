@@ -1,0 +1,335 @@
+@ Vector techniques
+
+1 c term
+Q Which Boolean operation joins shapes into one?
+A **Union**.
+P union / unite / combine / merge
+W difference / intersection / exclusion
+E Most marks are built from Boolean operations.
+X Intersection keeps only the overlap.
+T c union
+T i intersection
+
+2 c term
+Q Which Boolean operation keeps only the overlap?
+A **Intersection**.
+P intersection / intersect
+W union / difference / exclusion
+E Everything outside the overlap is removed.
+X Exclusion keeps everything except the overlap.
+T c intersection
+T i exclusion
+
+3 c term
+Q Which Boolean operation keeps everything except the overlap?
+A **Exclusion**.
+P exclusion / exclude / xor
+W intersection / union / difference
+E It is the opposite of intersection.
+X Union keeps the overlap as part of one shape.
+T c exclusion
+T i intersection
+
+4 c misc
+Q What does the Difference operation do?
+A It **cuts** the top shape **out of** the one beneath.
+P cuts / cut / removes / remove / subtracts / subtract / takes away / out of / punches
+W joins / overlap only
+E It is how a hole is made in a shape.
+X It does not join the shapes.
+T c it cuts the top shape out of the one beneath
+T c it subtracts one shape from another
+T i it joins them
+
+5 c def
+Q What is node editing in vector software?
+A Moving, adding and removing **points** to shape a **curve** precisely.
+P points / point / anchors / anchor / moving / adding / removing / shape a curve / curves / curve
+E It gives precise control over a path.
+X It is not the same as resizing the whole shape.
+T c moving and adding points to shape a curve
+T c changing the points on a path
+T i resizing the whole shape
+
+6 c explain
+Q Why use Bezier curves?
+A To control a curve with **handles** rather than by eye.
+P handles / handle / control / precise / precisely / accurate / exact / smooth / smoother
+E Handles set the direction and strength of the curve.
+X Drawing freehand is less precise.
+T c to control the curve with handles
+T c for precise, smooth curves
+T i to add colour
+
+7 c explain
+Q Why use the align and distribute tools?
+A To make spacing **exact** rather than approximate.
+P exact / exactly / even / evenly / equal / precise / accurate / spacing / neat
+E Spacing judged by eye is rarely even.
+X They do not change the colours.
+T c to make spacing exact
+T c so the gaps are even
+T i to change the colours
+
+8 c explain
+Q What problem does converting text to paths prevent at the printer?
+A A printer without your **font** would **substitute** another and change the logo.
+P missing font / font missing / doesn't have the font / does not have the font / don't have the font / substitute / substitutes / different font / wrong font / font changes / changes the logo / not installed / font
+E Paths no longer depend on the font being installed.
+X It does not make the file bigger.
+T c the printer might not have the font and would substitute another
+T c the font could change
+T i the file is too big
+
+9 c explain
+Q Why keep an editable version after converting text to paths?
+A Paths **cannot be edited as text**.
+P can't edit / cannot edit / can't be edited / cannot be edited / not editable / no longer editable / edit the text / change the text / changes later / typo / typos
+E Convert before delivery, not before you are finished.
+X Paths are not easier to edit.
+T c paths cannot be edited as text
+T c so the text can still be changed
+T i paths are easier to edit
+
+10 c explain
+Q Why use groups and layers in a complex vector drawing?
+A To keep it **editable**.
+P editable / edit / organised / organized / tidy / find / manage / select / move together
+E Parts can be found and changed without disturbing the rest.
+X Layers do not change how the final graphic looks.
+T c to keep it editable
+T c to keep it organised
+T i to make it look better
+
+@ Raster techniques
+
+11 c term
+Q Which way of editing means the original pixels are never overwritten?
+A **Non destructive** editing.
+P non destructive / nondestructive / non-destructive
+E Adjustments live on their own layers, and masks hide rather than delete.
+X Saving often is not the same thing.
+T c non destructive editing
+T i saving often
+
+12 c explain
+Q Why use an adjustment layer rather than changing the pixels directly?
+A The change can be **altered or removed later**.
+P altered / alter / change later / changed later / removed / remove / undo / undone / reversible / edit later / adjust later
+E It is stored as its own editable layer.
+X It does not make the change stronger.
+T c the change can be altered or removed later
+T c you can undo it later
+T i it is stronger
+
+13 c term
+Q What hides part of a layer without deleting it?
+A A **layer mask**.
+P mask / layer mask / masks
+W eraser / delete
+E The hidden part can be brought back at any time.
+X The eraser deletes pixels for good.
+T c a layer mask
+T i the eraser
+
+14 c misc
+Q Give one selection tool or method in raster software.
+A **Marquee**, **lasso**, **colour range**, or refining an **edge**.
+P marquee / lasso / colour range / color range / magic wand / quick selection / refine edge / edge / pen
+E Selections limit a change to one area.
+X The crop tool removes the edges of the canvas, not a selection.
+T c lasso
+T c magic wand
+T i crop
+
+15 c misc
+Q Which raster technique corrects exposure and contrast properly?
+A **Levels and curves**.
+P levels / curves
+W filters / crop
+E They adjust the tones precisely.
+X Filters change the look, not the exposure.
+T c levels and curves
+T c curves
+T i filters
+
+16 c misc need=2
+Q Which tools retouch blemishes, and how should they be used?
+A **Clone** and **healing** tools, used **sparingly**.
+P clone / healing / heal / spot healing
+P sparingly / carefully / lightly / a little / not too much / subtly / subtle
+E Heavy retouching looks fake.
+X Retouching every part of a photo is not good practice.
+T c clone and healing tools, used sparingly
+T p clone and healing tools
+T i filters, used a lot
+
+17 c explain
+Q Why apply a filter on its own layer?
+A So its **opacity** can be judged and it can be **changed or removed**.
+P opacity / change / changed / remove / removed / undo / adjust / adjusted / editable / turn off / original
+E Filters change the look of the image.
+X Applying it to the image layer cannot be undone later.
+T c so its opacity can be judged and it can be removed
+T c so you can change it later
+T i to make it stronger
+
+18 c misc need=2
+Q Besides a screenshot of the tool, what should evidence of a technique include?
+A The **settings** used and the **reason**.
+P settings / setting / values
+P reason / reasons / explanation / explain / purpose / justification
+E It shows you used the technique and understood it.
+X A screenshot alone does not show understanding.
+T c the settings and the reason
+T p the settings
+T i the date
+
+@ Saving and exporting
+
+19 c explain
+Q Why keep the layered working file of a graphic?
+A It is the only version that can be **meaningfully changed**.
+P changed / change / edit / edited / editable / layers / revise / revised / changes later
+E Every export comes from it.
+X A flattened export cannot easily be changed.
+T c it is the only version that can be changed properly
+T c it keeps the layers so you can edit it
+T i it is smaller
+
+20 c explain
+Q Why keep every version of a graphic, numbered?
+A So a **rejected** direction can be **recovered**.
+P recover / recovered / go back / rejected / earlier / previous / older / undo / restore
+E Clients sometimes ask for an earlier idea back.
+X Overwriting loses earlier work.
+T c so a rejected direction can be recovered
+T c so you can go back
+T i to fill the folder
+
+21 c misc need=2
+Q Give two settings for a poster going to a commercial printer.
+A A **PDF**, in **CMYK**, with images at about **300 ppi**, **bleed** included, and **fonts embedded**.
+P pdf
+P cmyk
+P 300 / 300 ppi
+P bleed
+P fonts embedded / embed / embedded
+E Follow the printer's own specification.
+X A JPG in RGB is for screens.
+T c a PDF in CMYK
+T c 300 ppi with bleed
+T p CMYK
+T i RGB
+
+22 c misc need=2
+Q Give two settings for a graphic going on a website.
+A **RGB**, exact **pixel dimensions**, **compressed**, as **PNG or SVG** for graphics or **JPG** for photographs.
+P rgb
+P pixel dimensions / exact dimensions / dimensions / size
+P compressed / compression / small file / small files
+P png / svg / jpg / jpeg
+E Each destination needs its own export.
+X CMYK is for print.
+T c RGB and compressed
+T c PNG at the exact pixel dimensions
+T p RGB
+T i CMYK
+
+23 c misc need=2
+Q What should a logo be delivered to the client as?
+A An **SVG**, plus a **PNG with transparency**, in a **full colour** and a **one colour** version.
+P svg / vector
+P png / transparent / transparency
+P one colour / single colour / full colour / mono
+E The client needs files for every use.
+X A JPG alone has no transparency.
+T c an SVG and a transparent PNG
+T c an SVG in full colour and one colour
+T p an SVG
+T i a JPG
+
+24 c compare need=2
+Q What is the difference between ppi and dpi?
+A **ppi** describes an **image**: pixels per inch when printed. **dpi** describes the **printer**: dots of ink per inch.
+P pair: ppi ~ image / pixels / picture / raster / photo
+P pair: dpi ~ printer / ink / dots / printing
+E Many people say dpi for both.
+X They measure different things.
+T c ppi is about the image's pixels, dpi is about the printer's ink dots
+T p ppi is about the image
+T i ppi is the printer and dpi is the image
+
+25 c calc
+Q An A5 flyer is 5.8 inches wide. About how many pixels wide must it be at 300 ppi?
+A About **1,740**: 5.8 times 300.
+P 1740 / 1750
+W 1740 or / or 1740 / 300 or / or 300
+E Start from the print size, then choose the pixels.
+X 300 is the ppi, not the width.
+T c 1740
+T c about 1,750
+T i 300
+
+26 c explain
+Q An image made for an A5 flyer at 300 ppi is printed as an A3 poster. Why does it look softer?
+A The same pixels are **spread over a bigger area**, giving only about **150 ppi**.
+P 150 / fewer pixels per inch / lower ppi / spread / stretched / bigger area / larger area / same pixels / not enough pixels / lower resolution
+E Decide the final printed size first.
+X The printer is not at fault.
+T c the same pixels are spread over a bigger area, so the ppi drops
+T c it is only about 150 ppi
+T i the printer is broken
+
+27 c misc
+Q Give one feature of a good file naming convention.
+A A **version number**, a name that **sorts correctly** and **describes** the content, and no file called "final".
+P version / version number / v04 / number / sorts / sort / order / describes / description / project name / no final / not final / consistent
+E For example, `spokes-logo-v04-horizontal.svg`.
+X "poster FINAL new (2)" is not a convention.
+T c a version number
+T c it sorts correctly
+T i call it final
+
+@ Checking the graphic before it is finished
+
+28 c misc
+Q Give one check to make before a graphic is finished.
+A View it at **100%** and final size, print a **proof**, check the logo at **16 pixels** and in **one colour**, check text **contrast**, compare it with the **brief**, or open it on a **different machine**.
+P 100% / 100 percent / actual size / final size / proof / print / 16 / one colour / single colour / contrast / visualisation diagram / brief / different machine / another computer / different computer
+E Compare it with the plan point by point.
+X Looking at it zoomed in is not enough.
+T c print a proof
+T c check the logo in one colour
+T i look at it zoomed in
+
+29 c explain
+Q Which problem does opening an export on another computer reveal?
+A **Missing fonts** and **broken links**.
+P missing fonts / fonts / font / broken links / links / missing
+E Your own machine has every font installed.
+X It does not compress the file.
+T c missing fonts
+T c broken links
+T i it compresses it
+
+30 c explain
+Q Why print a proof of a graphic that is going to print?
+A **Screen colour can mislead**.
+P screen colour / screen color / colours differ / colour / colors / colour / mislead / misleading / looks different / check the colour / accurate
+E A proof shows the real colour and detail.
+X A screen does not show exactly how ink will look.
+T c screen colour can mislead
+T c to check the colours
+T i to save ink
+
+31 c explain
+Q Your finished graphic differs from its visualisation diagram. What should you do?
+A **Explain the reason** for each change.
+P explain / explanation / reason / reasons / justify / justification / record why / note why / say why
+W start again / redo / change it back
+E A change with a reason shows the design is being judged.
+X A difference from the plan is fine; an unexplained one is not.
+T c explain the reason for each change
+T c justify the changes
+T i start again
