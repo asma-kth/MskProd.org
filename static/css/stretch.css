@@ -1191,10 +1191,12 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 .st-hub-art svg:nth-child(8) { animation-delay: -.9s; } .st-hub-art svg:nth-child(9) { animation-delay: -2.1s; }
 .st-hub-art svg:nth-child(10) { animation-delay: -3.4s; }
 .st-hub-art svg:nth-child(7) { animation-delay: -2.8s; }
-/* Eleven or twelve pictures sit six across, in two rows. */
+/* Eleven or twelve pictures sit six across, in two rows, and thirteen seven across. */
 .st-hub-art[data-n="11"], .st-hub-art[data-n="12"] { display: grid; grid-template-columns: repeat(6, auto); gap: .55rem; }
-.st-hub-art[data-n="11"] svg, .st-hub-art[data-n="12"] svg { width: 54px; height: 54px; padding: 7px; border-radius: 16px; }
+.st-hub-art[data-n="13"] { display: grid; grid-template-columns: repeat(7, auto); gap: .5rem; }
+.st-hub-art[data-n="11"] svg, .st-hub-art[data-n="12"] svg, .st-hub-art[data-n="13"] svg { width: 54px; height: 54px; padding: 7px; border-radius: 16px; }
 .st-hub-art svg:nth-child(11) { animation-delay: -1.5s; } .st-hub-art svg:nth-child(12) { animation-delay: -2.6s; }
+.st-hub-art svg:nth-child(13) { animation-delay: -.3s; }
 .st-hub-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: var(--sp-4) 0 0; }
 @keyframes st-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
 .st-hub-year { padding-top: 0; }
@@ -1224,12 +1226,13 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 .st-hub-task:not(.is-played) .st-g { opacity: .55; }
 .st-hub-tasks.is-four { display: grid; grid-template-columns: repeat(2, max-content); }
 .st-hub-tasks.is-six { display: grid; grid-template-columns: repeat(3, max-content); }
-/* Seven badges sit four then three, a little smaller so four fit the narrowest card. */
-.st-hub-tasks.is-seven { display: grid; grid-template-columns: repeat(4, max-content); gap: .3rem .3rem; }
-.st-hub-tasks.is-seven .st-hub-task { gap: .15rem; }
-.st-hub-tasks.is-seven .st-g { width: 15px; height: 15px; }
-.st-hub-tasks.is-seven .st-gems { gap: 0; }
-.st-hub-tasks.is-seven .st-gem { width: .66rem; height: .6rem; }
+/* Seven badges sit four then three, a little smaller so four fit the narrowest card.
+   Seven games under them sit three by three at their own size instead. */
+.st-hub-tasks.is-seven:not(.is-brain) { display: grid; grid-template-columns: repeat(4, max-content); gap: .3rem .3rem; }
+.st-hub-tasks.is-seven:not(.is-brain) .st-hub-task { gap: .15rem; }
+.st-hub-tasks.is-seven:not(.is-brain) .st-g { width: 15px; height: 15px; }
+.st-hub-tasks.is-seven:not(.is-brain) .st-gems { gap: 0; }
+.st-hub-tasks.is-seven:not(.is-brain) .st-gem { width: .66rem; height: .6rem; }
 /* The brain games sit on a row of their own under the other tasks, and City
    Run and Neon Roll on the line under them, whatever the width of the card. */
 .st-hub-tasks.is-brain { padding-top: .3rem; margin-top: .1rem; border-top: 1.5px dashed #E9D5FF; }
@@ -1248,7 +1251,8 @@ html.st-locked, html.st-locked body { overflow: hidden; }
   .st-hub-art[data-n="9"], .st-hub-art[data-n="10"] { gap: .45rem; }
   /* Six across still, each picture shrinking to fit the narrowest phone. */
   .st-hub-art[data-n="11"], .st-hub-art[data-n="12"] { justify-content: start; gap: .4rem; grid-template-columns: repeat(6, minmax(0, 48px)); }
-  .st-hub-art[data-n="11"] svg, .st-hub-art[data-n="12"] svg { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; border-radius: 14px; }
+  .st-hub-art[data-n="13"] { justify-content: start; gap: .35rem; grid-template-columns: repeat(7, minmax(0, 46px)); }
+  .st-hub-art[data-n="11"] svg, .st-hub-art[data-n="12"] svg, .st-hub-art[data-n="13"] svg { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; border-radius: 14px; }
 }
 
 /* ------------------------------------------------------------- the sheet */
@@ -2067,6 +2071,66 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 @media (max-height: 700px) {
   .st-roll-view { min-height: 140px; }
 }
+
+/* ------------------------------------------------------------- Block Arena
+   A blocky 3D arena: deep sky blue with a yellow sight. The game's own look is
+   static/css/arena.css, fetched with it. */
+.st-arena-teaser {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .3rem 1rem .3rem .35rem; border-radius: var(--r-pill);
+  color: #fff; text-decoration: none; font-size: .9rem; line-height: 1.3; border: 1.5px solid rgba(253, 224, 71, .75);
+  background: linear-gradient(90deg, #0B2440, #14607F); box-shadow: 0 0 16px rgba(56, 189, 248, .3);
+}
+.st-arena-teaser:hover { color: #fff; box-shadow: 0 0 22px rgba(56, 189, 248, .55); }
+.st-arena-teaser b { margin-right: .35rem; font-family: var(--font-display); color: #FDE68A; }
+.st-arena-teaser-sight { flex: none; width: 40px; height: 40px; border-radius: 12px; box-shadow: 0 0 0 2px #FDE047, 0 0 12px rgba(56, 189, 248, .55); }
+
+.st-arena-band {
+  --tk1: #FEF08A; --tk2: #FACC15; --tkd: #A16207; --tki: #1C1400; --tkt: #FDE68A;
+  grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem 1.6rem; align-items: center; overflow: hidden; padding: clamp(1rem, 2.4vw, 1.6rem); border-radius: 26px;
+  border: 1.5px solid rgba(253, 224, 71, .65); background: linear-gradient(160deg, #071A30 0%, #0C3B5E 52%, #12708F 100%);
+  box-shadow: 0 0 40px rgba(56, 189, 248, .24), inset 0 0 0 1px rgba(186, 230, 253, .12);
+  animation: st-rise .6s cubic-bezier(.2, .8, .3, 1.2) .75s both;
+}
+.st-arena-band::before {
+  content: ""; position: absolute; inset: -60% -20%; pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%, rgba(186, 230, 253, .1) 50%, transparent 60%);
+  animation: st-sheen 4.5s ease-in-out 2.4s 3 both;
+}
+.st-arena-band > * { position: relative; }
+.st-arena-art { display: grid; place-items: center; }
+.st-arena-shot {
+  display: block; width: 100%; height: auto; border-radius: 18px; border: 1.5px solid rgba(253, 224, 71, .75);
+  box-shadow: 0 0 26px rgba(56, 189, 248, .4);
+}
+.st-arena-body { display: grid; gap: .6rem; }
+.st-arena-tag { margin: 0; display: flex; align-items: center; gap: .65rem; font: 800 .76rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: #BAE6FD; }
+.st-arena-ico { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: 17px; background: #0B1220; box-shadow: 0 0 0 2px #FDE047, 0 0 18px rgba(56, 189, 248, .5); }
+.st-arena-ico svg { width: 46px; height: 46px; }
+.st-arena-band h3 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.1; text-shadow: 0 0 18px rgba(56, 189, 248, .7); }
+.st-arena-band .st-task-sum, .st-arena-band .st-points li { color: #E0F2FE; }
+.st-arena-band .st-task-time { color: #BAE6FD; }
+.st-arena-band .st-best { margin: 0; font-size: .84rem; color: var(--tkt); }
+.st-arena-band .st-best .st-gems .st-gem { width: 1.1rem; height: 1rem; }
+.st-arena-band .st-start {
+  justify-self: start; min-height: 56px; padding: .6rem 2.2rem; font-size: 1.2rem; color: var(--tki);
+  background: linear-gradient(180deg, var(--tk1), var(--tk2)); box-shadow: 0 6px 0 var(--tkd), 0 0 26px rgba(56, 189, 248, .5);
+}
+.st-arena-band .st-start:active { box-shadow: 0 1px 0 var(--tkd), 0 0 18px rgba(56, 189, 248, .45); }
+.no-js .st-arena-band .st-start { display: none; }
+/* After Turbo Street's band the picture swaps sides, so the bands take turns. */
+.st-race-band ~ .st-arena-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.st-race-band ~ .st-arena-band .st-arena-art { order: 2; }
+@media (max-width: 760px) {
+  .st-arena-band, .st-race-band ~ .st-arena-band { grid-template-columns: 1fr; }
+  .st-race-band ~ .st-arena-band .st-arena-art { order: 0; }
+  .st-arena-band .st-start { justify-self: stretch; justify-content: center; }
+}
+
+/* the game fills the stage */
+.st-arena-host { position: absolute; inset: 0; z-index: 5; }
+.st-stage[data-round="arena"] { background: radial-gradient(130% 120% at 50% 0%, #14607F 0%, #0C3B5E 40%, #071A30 75%, #040D18 100%); }
+.st-hub-tasks.is-brain.is-seven { display: grid; grid-template-columns: repeat(3, max-content); }
 
 /* ------------------------------------------------------------ Turbo Street
    A street race from sunset into the night: deep violet, hot orange and pink. */

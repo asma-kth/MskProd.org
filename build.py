@@ -378,7 +378,7 @@ def build_pwa():
     for rel in ("css/site.css", "js/app.js", "js/mascot.js", "js/tools.js",
                 "css/game.css", "js/game.js", "js/game-art.js",
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
-                "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/quiz.js", "css/quest.css",
+                "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/arena.js", "css/arena.css", "js/quiz.js", "css/quest.css",
                 "js/quest.js", "css/recall.css", "js/recall.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
@@ -546,6 +546,9 @@ def copy_static():
         fh.write(ctbundle.bundle(ROOT, "js"))
     with open(os.path.join(dst, "css", "ct.css"), "w", encoding="utf-8") as fh:
         fh.write(ctbundle.bundle(ROOT, "css"))
+    # Block Arena's parts ship as one script, asked for only when it is played.
+    with open(os.path.join(dst, "js", "arena.js"), "w", encoding="utf-8") as fh:
+        fh.write(ctbundle.arena(ROOT))
     # The stretch tasks are hosted by the adventure's Pixel, so they share his
     # pose sheet rather than keeping a second copy of it.
     with open(os.path.join(src, "css", "ct", "10-pixel.css"), encoding="utf-8") as fh:
@@ -563,6 +566,7 @@ def copy_static():
         fh.write(pixel_css + "\n" + rest)
     # The parts are in the bundles now, so they are not published one by one.
     shutil.rmtree(os.path.join(dst, "js", "ct"))
+    shutil.rmtree(os.path.join(dst, "js", "arena"))
     shutil.rmtree(os.path.join(dst, "css", "ct"))
 
     # The @font-face rules go at the head of the one stylesheet every page

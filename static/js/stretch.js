@@ -16,10 +16,13 @@
  * Then three brain games replay the lesson as brain training: Odd One Out
  * (logic), Memory Flash (memory) and Fact or Fib (speed). Then comes City Run:
  * a robot cat races through a neon cyber city and every lane is an answer;
- * static/js/cityrun.js draws the street. Every lesson ends with Neon Roll: a
- * ball rolls down an endless neon slope, and every right answer keeps it
- * rolling; static/js/neonroll.js draws the slope. Every result is rated out
- * of three diamonds. Best scores are kept on this device only.
+ * static/js/cityrun.js draws the street. Next is Neon Roll: a ball rolls down
+ * an endless neon slope, and every right answer keeps it rolling;
+ * static/js/neonroll.js draws the slope. Key Stage 3 lessons add Turbo Street,
+ * a street race where every lane is an answer (static/js/carrace.js). Key
+ * Stage 3 and 4 lessons end with Block Arena: a first person game in blocky 3D
+ * maps, in static/js/arena/, fetched when a student presses Play. Every result
+ * is rated out of three diamonds. Best scores are kept on this device only.
  *
  * The hub page uses only the diamond painting near the top of this file.
  */
@@ -242,11 +245,11 @@
   }
 
   /* ================================================================ HUB */
-  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run", "roll", "race"];
+  var TASKS = ["quiz", "cat", "match", "sort", "word", "link", "bug", "odd", "flash", "fib", "run", "roll", "race", "arena"];
   var TASK_NAMES = { quiz: "Quiz Challenge", cat: "This or That", match: "Memory Match", sort: "Sort It",
                      word: "Code Word", link: "Link Up", bug: "Bug Hunt",
                      odd: "Odd One Out", flash: "Memory Flash", fib: "Fact or Fib", run: "City Run", roll: "Neon Roll",
-                     race: "Turbo Street" };
+                     race: "Turbo Street", arena: "Block Arena" };
   var BRAIN = { odd: "Logic", flash: "Memory", fib: "Speed" };
   /* The Quiz Challenge keeps the lesson's own key, so results saved before
      the other tasks existed still count. */
@@ -422,7 +425,7 @@
       ui.groupsChip = el("span", { class: "st-chip" }, [el("small", { text: "Groups" }), ui.groupsN]);
       ui.timeChip = el("span", { class: "st-chip st-chip-time", hidden: !opts.timer }, [el("span", { html: ico("i-timer") }).firstChild, ui.timeN]);
       chips = [ui.groupsChip, ui.timeChip];
-    } else if (BRAIN[task] || task === "run" || task === "roll" || task === "race") {
+    } else if (BRAIN[task] || task === "run" || task === "roll" || task === "race" || task === "arena") {
       ui.progN = el("span", { text: "" });
       ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : task === "race" ? "Place" : "Round" }), ui.progN]);
       ui.ptsN = el("span", { text: "0" });
@@ -524,7 +527,8 @@
       task === "bug" ? !!D.bugs : BRAIN[task] ? !!(D.odd && D.fib && D.flash && D.link) :
       task === "run" ? !!(D.run && D.fib && D.flash && window.MskCityRun) :
       task === "roll" ? !!(D.roll && D.run && D.fib && D.flash && window.MskNeonRoll) :
-      task === "race" ? !!(D.race && window.MskCarRace) : !!TASK_NAMES[task];
+      task === "race" ? !!(D.race && window.MskCarRace) :
+      task === "arena" ? !!(D.arena && D.run && D.fib && D.flash) : !!TASK_NAMES[task];
   }
   function begin(task) {
     task = has(task) ? task : "quiz";
@@ -553,6 +557,7 @@
     else if (task === "run") runSplash();
     else if (task === "roll") rollSplash();
     else if (task === "race") raceSplash();
+    else if (task === "arena") arenaSplash();
     else matchSplash();
   }
   function leave(ask) {
@@ -578,10 +583,11 @@
      on the page itself for a moment when one screen replaces another. */
   document.addEventListener("keydown", function (e) {
     if (!G || stage.hidden) return;
+    if (G.task === "arena" && G.world && !G.done && G.world.key(e)) { e.preventDefault(); return; }
     if (e.key === "Escape") { e.preventDefault(); leave(true); return; }
     if (e.key === "Tab") {
       var f = Array.prototype.filter.call(stage.querySelectorAll("button, input, textarea, select, a[href], [tabindex='0']"), function (n) {
-        return !n.disabled && n.offsetParent !== null;
+        return !n.disabled && n.offsetParent !== null && !n.closest("[inert]");
       });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
@@ -5013,6 +5019,251 @@
     });
     stage.classList.remove("is-running");
   }
+  /* ========================================================= BLOCK ARENA
+     A first person game in three blocky 3D maps. In each
+     one four questions are answered by blasting the robot that carries the
+     right answer, and a typed answer breaks the boss's shield. The game
+     itself is static/js/arena/, joined into one file by build.py and fetched
+     when a student presses Play. What is asked and what is right are decided
+     here. The robots carry City Run's questions (the quiz's, This or That's,
+     Memory Flash's pairs and Fact or Fib's statements) and, at Key Stage 3,
+     Turbo Street's; the bosses ask the quiz's type in questions, Code Word's
+     words and Memory Flash's terms. */
+  var ARENA_STORE = "st-arena";
+  // how many of each kind of question a run's twelve waves ask, without and with Turbo Street's questions
+  var ARENA_MIX = { c: 4, m: 3, f: 3, p: 2 }, ARENA_MIX_RACE = { c: 4, m: 2, f: 2, p: 2, r: 2 };
+  var ARENA_FILL = ["c", "m", "f", "r", "p"];
+  // how hard each kind is: the easiest fill the first level and the hardest the last
+  var ARENA_HARD = { p: 1, f: 1, m: 2, r: 2, c: 3 }, ARENA_BOSS_HARD = { k: 1, w: 2, t: 3 };
+  var ARENA_ART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="1.4"/>' +
+    '<rect x="6" y="8" width="12" height="7" fill="#1E293B"/><path d="M8.5 10.2v2.6M15.5 10.2v2.6" stroke="#FDE047" stroke-width="2"/><path d="M6 3V.8L9 3l3-2.2L15 3l3-2.2V3Z" fill="#FDE047" stroke="#1E293B" stroke-width="1"/></svg>';
+  var ARENA_SIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>' +
+    '<circle cx="12" cy="12" r="2" fill="#DC2626"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+  function arenaSaved() { return store.get(ARENA_STORE, {}) || {}; }
+  /* Every question of a kind, by its id: the kind's letter and its number. */
+  function arenaIds(kind) {
+    var B = D.arena, list = kind === "c" ? B.c.map(function (t) { return t[0]; }) : kind === "p" ? B.p :
+      kind === "k" ? B.k.map(function (t) { return t[0]; }) : kind === "y" ? B.y.map(function (y, i) { return i; }) :
+      kind === "m" ? D.flash.p.map(function (p, i) { return i; }) : kind === "f" ? D.fib.map(function (f, i) { return i; }) :
+      kind === "r" && D.race ? D.race.q.map(function (q, i) { return i; }) : [];
+    return list.map(function (i) { return kind + i; });
+  }
+  /* A question asked is kept on this device, so the next run asks the
+     others first. Once every question of a kind has been asked, that kind
+     starts again. */
+  function arenaSeen(id) {
+    var all = arenaSaved(), seen = all.seen || {}, mine = (seen[D.key] || []).slice(), kind = id.charAt(0);
+    if (mine.indexOf(id) < 0) mine.push(id);
+    var ids = arenaIds(kind);
+    if (ids.length && ids.every(function (x) { return mine.indexOf(x) > -1; })) {
+      mine = mine.filter(function (x) { return x.charAt(0) !== kind || x === id; });
+    }
+    seen[D.key] = mine;
+    all.seen = seen;
+    store.set(ARENA_STORE, all);
+  }
+  function arenaThree(list) {
+    for (var i = 2; i < list.length; i++) if (list[i].k === list[i - 1].k && list[i].k === list[i - 2].k) return true;
+    return false;
+  }
+  /* The questions for one run: three bosses to type and twelve waves to
+     blast. The bosses come first: one of each kind the lesson has, no two
+     with the same answer, the easiest first. Then the waves, each kind in its
+     share (ARENA_MIX). Questions this device has not asked yet come first,
+     and so do the ones that give nothing away: no wave's right answer is a
+     boss's answer, and no wave's words name it where that can be helped. A
+     kind short of questions hands its places to the others. The easiest
+     kinds fill the first level and the hardest the last, with no three of a
+     kind in a row where that can be helped. */
+  function arenaDeal() {
+    var B = D.arena, seen = (arenaSaved().seen || {})[D.key] || [];
+    function old(q) { return seen.indexOf(q.id) > -1; }
+    function freshFirst(list) { return shuffle(list.filter(function (q) { return !old(q); })).concat(shuffle(list.filter(old))); }
+    var pool = { k: [], w: [], t: [] };
+    B.k.forEach(function (t) { pool.k.push({ id: "k" + t[0], k: "k", pair: t[0], q: D.flash.p[t[0]].b, a: t[1], x: "" }); });
+    B.y.forEach(function (y, i) { pool[y.k === "w" ? "w" : "t"].push({ id: "y" + i, k: y.k, q: y.q, a: y.a, x: y.x, code: y.c }); });
+    var bosses = [];
+    function clashes(b) { return bosses.some(function (o) { return typedRight(b.a[0], o.a) || typedRight(o.a[0], b.a); }); }
+    function takeBoss(kind, any) {
+      var list = freshFirst(pool[kind]);
+      for (var i = 0; i < list.length; i++) {
+        if (bosses.indexOf(list[i]) < 0 && (any || !clashes(list[i]))) { bosses.push(list[i]); return; }
+      }
+    }
+    ["k", "w", "t"].forEach(function (kind) { if (bosses.length < B.l) takeBoss(kind, false); });
+    for (var n = 0; bosses.length < B.l && n < 12; n++) takeBoss(["w", "t", "k"][n % 3], n >= 6);
+    bosses.sort(function (a, b) { return ARENA_BOSS_HARD[a.k] - ARENA_BOSS_HARD[b.k]; });
+
+    var named = [];
+    bosses.forEach(function (b) {
+      b.a.forEach(function (a) {
+        var w = plainAnswer(a).replace(/[^a-z0-9]+/g, " ").trim();
+        if (/^[a-z][a-z ]{2,}$/.test(w) && named.indexOf(w) < 0) named.push(w);
+      });
+    });
+    var kPairs = bosses.filter(function (b) { return b.k === "k"; }).map(function (b) { return b.pair; });
+    function bad(q) {
+      var s = " " + plainAnswer(stripTags(q.q)).replace(/[^a-z0-9]+/g, " ") + " ";
+      if (named.some(function (w) { return s.indexOf(" " + w + " ") > -1; })) return true;
+      return q.ans !== undefined && bosses.some(function (b) { return typedRight(stripTags(q.ans), b.a); });
+    }
+    var cands = { c: [], p: [], m: [], f: [], r: [] };
+    B.c.forEach(function (t) {
+      var q = D.run.c[t[0]];
+      cands.c.push({ id: "c" + t[0], k: "c", q: q.q, code: q.c, x: q.x, ans: q.o[0], wrongs: t[1].slice(1).map(function (j) { return q.o[j]; }) });
+    });
+    B.p.forEach(function (i) {
+      var q = D.run.p[i];
+      cands.p.push({ id: "p" + i, k: "p", q: q.q, code: q.c, x: q.x, ans: q.o[0], wrongs: [q.o[1]] });
+    });
+    D.flash.p.forEach(function (p, i) { if (kPairs.indexOf(i) < 0) cands.m.push({ id: "m" + i, k: "m", pair: i, q: p.b, x: "", ans: p.a }); });
+    D.fib.forEach(function (f, i) { cands.f.push({ id: "f" + i, k: "f", q: f.s, truth: !!f.t, x: f.x }); });
+    if (D.race) D.race.q.forEach(function (r, i) { cands.r.push({ id: "r" + i, k: "r", q: r[0], x: "", ans: r[1], wrongs: [r[2], r[3]] }); });
+    Object.keys(cands).forEach(function (kind) {
+      var a = [], b = [], c = [], d = [];
+      shuffle(cands[kind]).forEach(function (q) { (bad(q) ? (old(q) ? d : c) : (old(q) ? b : a)).push(q); });
+      cands[kind] = a.concat(b, c, d);
+    });
+    var mix = D.race ? ARENA_MIX_RACE : ARENA_MIX, need = B.l * B.w, waves = [];
+    Object.keys(mix).forEach(function (kind) {
+      cands[kind].splice(0, mix[kind]).forEach(function (q) { if (waves.length < need) waves.push(q); });
+    });
+    [true, false].forEach(function (careful) {
+      for (var round = 0; waves.length < need && round < 60; round++) {
+        var took = false;
+        ARENA_FILL.forEach(function (kind) {
+          if (waves.length >= need || !cands[kind].length || (careful && bad(cands[kind][0]))) return;
+          waves.push(cands[kind].shift());
+          took = true;
+        });
+        if (!took) break;
+      }
+    });
+    waves.forEach(function (q) { q.hard = ARENA_HARD[q.k] + (q.code ? 1 : 0) + Math.random() * 2; });
+    waves.sort(function (a, b) { return a.hard - b.hard; });
+    var order = waves;
+    for (var k = 0; k < 80; k++) {
+      order = [];
+      for (var L = 0; L * B.w < waves.length; L++) order = order.concat(shuffle(waves.slice(L * B.w, (L + 1) * B.w)));
+      if (!arenaThree(order)) break;
+    }
+    return { waves: order, bosses: bosses };
+  }
+  /* The answers a question's robots carry: the right one and up to two wrong
+     ones, in any order. Fact or Fib's are always Fact, then Fib. */
+  function arenaQuestion(q) {
+    var out = { id: q.id, k: q.k, q: q.q, code: q.code, x: q.x };
+    if (q.k === "f") { out.opts = [{ t: "Fact" }, { t: "Fib" }]; out.right = q.truth ? 0 : 1; out.fact = q.truth; out.kind = "Fact or fib"; return out; }
+    if (q.k === "m") out.kind = D.pn[1];
+    var taken = [plainAnswer(stripTags(q.ans))], wrongs = [];
+    var pool = q.k === "m" ? D.flash.p.filter(function (p, j) { return j !== q.pair; }).map(function (p) { return p.a; }) : q.wrongs;
+    shuffle(pool).forEach(function (w) {
+      var s = plainAnswer(stripTags(w));
+      if (wrongs.length < 2 && taken.indexOf(s) < 0) { taken.push(s); wrongs.push(w); }
+    });
+    var all = [q.ans].concat(wrongs), order = shuffle(all.map(function (o, j) { return j; }));
+    out.opts = order.map(function (j) { return { t: all[j] }; });
+    out.right = order.indexOf(0);
+    return out;
+  }
+  /* The game's two files, fetched the first time they are wanted. */
+  var arenaFiles = null;
+  function arenaLoad() {
+    if (window.MskArena) return Promise.resolve();
+    if (arenaFiles) return arenaFiles;
+    var box = document.getElementById("st-arena-files");
+    arenaFiles = Promise.all(Array.prototype.map.call(box ? box.content.querySelectorAll("link, script") : [], function (n) {
+      return new Promise(function (ok, no) {
+        var css = n.tagName === "LINK", node = document.createElement(css ? "link" : "script");
+        if (css) { node.rel = "stylesheet"; node.href = n.getAttribute("href"); } else node.src = n.getAttribute("src");
+        node.onload = ok; node.onerror = no;
+        document.head.appendChild(node);
+      });
+    })).then(function () { if (!window.MskArena) throw new Error("no game"); });
+    arenaFiles.catch(function () { arenaFiles = null; });
+    return arenaFiles;
+  }
+  function arenaSplash() {
+    var game = G;
+    label("Block Arena", D.where);
+    ui.progChip.hidden = ui.ptsChip.hidden = ui.streak.hidden = true;
+    var s = screen("st-splash");
+    s.appendChild(el("h2", { tabindex: "-1", text: "Block Arena" }));
+    s.appendChild(el("p", { class: "st-splash-sub", text: "Loading the arena…" }));
+    focusFirst(s.querySelector("h2"));
+    say("Loading Block Arena.");
+    arenaLoad().then(function () { if (G === game) arenaPlay(); }, function () { if (G === game) arenaFail("The game did not load, so check your connection and try again."); });
+  }
+  function arenaFail(why) {
+    if (!G || G.done) return;
+    if (G.world) { G.world.destroy(); G.world = null; }
+    arenaCover(false);
+    var s = screen("st-splash");
+    s.appendChild(el("h2", { tabindex: "-1", text: "Block Arena" }));
+    s.appendChild(el("p", { class: "st-splash-sub", text: why }));
+    var other = has("run") ? "run" : "quiz";
+    s.appendChild(el("button", { class: "st-go", type: "button", html: ico("i-play") + " Play " + TASK_NAMES[other], onclick: function () { leave(false); begin(other); } }));
+    say(why);
+    focusFirst(s.querySelector("h2"));
+  }
+  /* The game fills the whole stage, so what is under it is out of reach. */
+  function arenaCover(on) {
+    var host = stage.querySelector(".st-arena-host");
+    [".st-top", ".st-body"].forEach(function (c) { var n = stage.querySelector(c); if (n) n.inert = on; });
+    if (!on) { if (host) stage.removeChild(host); return null; }
+    host = el("div", { class: "st-arena-host" });
+    stage.appendChild(host);
+    return host;
+  }
+  function arenaPlay() {
+    if (!window.MskArena.supported()) { arenaFail("Block Arena needs 3D graphics, which this browser does not have, so play another game or open it in a different browser."); return; }
+    var deal = arenaDeal(), waves = deal.waves.slice(), bosses = deal.bosses.slice(), saved = arenaSaved(), set = saved.set || {}, A = D.arena;
+    G.world = window.MskArena.play(arenaCover(true), {
+      maps: A.m, rival: A.r, rounds: A.l, each: A.w, where: D.lesson, calm: calm(), timer: !!opts.timer, settings: set,
+      prize: "<b>" + A.g[0] + "</b> right answers win two diamonds, <b>" + A.g[1] + "</b> win three",
+      save: function (s) { var all = arenaSaved(); all.set = s; store.set(ARENA_STORE, all); },
+      sound: function () { return !!opts.sound; },
+      setSound: function (on) { opts.sound = on; store.set(OPTS, opts); Array.prototype.forEach.call(lobby.querySelectorAll('[data-st-opt="sound"]'), function (b) { b.setAttribute("aria-pressed", String(on)); }); },
+      next: function () { if (!waves.length) waves = arenaDeal().waves; var q = arenaQuestion(waves.shift()); arenaSeen(q.id); return q; },
+      nextTyped: function () {
+        if (!bosses.length) bosses = arenaDeal().bosses;
+        var b = bosses.shift(); arenaSeen(b.id);
+        return { q: b.q, code: b.code, a: b.a, x: b.x, k: b.k, ask: b.k === "k" ? "Type the " + D.pn[0].toLowerCase() : b.k === "w" ? "Type the word" : "Type the answer" };
+      },
+      mark: typedRight, say: say,
+      onLeave: function (ask) { leave(!!ask); },
+      onFail: function () { arenaFail("The 3D graphics stopped, so play another game or reload the page."); },
+      onEnd: arenaResults
+    });
+  }
+  function arenaResults(res) {
+    if (!G || G.done) return;
+    G.world = null;
+    arenaCover(false);
+    var A = D.arena, all = A.l * (A.w + 1), stars = res.right >= A.g[1] ? 3 : res.right >= A.g[0] ? 2 : 1, medals = [];
+    if (res.done) medals.push(["crown", "#CA8A04", "Arena champion", "All " + A.l + " bosses beaten"]);
+    if (res.done && res.right === all) medals.push(["sweep", "#16A34A", "Perfect run", "All " + all + " answers right"]);
+    if (res.best >= 5) medals.push(["fire", "#EA580C", "On fire", res.best + " right in a row"]);
+    if (res.done && !res.outs) medals.push(["podium", "#7C3AED", "Untouchable", "Never tagged out"]);
+    var missed = res.wrongs.map(function (q) {
+      return q.q + ' <span class="st-res-ans">Answer: ' + (q.a ? q.a[0].replace(/&/g, "&amp;").replace(/</g, "&lt;") : q.opts[q.right].t) + "</span>";
+    });
+    taskResults({
+      stars: stars, pts: res.pts, pct: res.right / all, mood: "cheer",
+      title: !res.done ? "Match ended early: finish all " + A.l + " maps to win more" : stars === 3 ? "Block Arena champion" :
+        stars === 2 ? "Sharp shooting" : "A good first match: try again to win more diamonds",
+      rows: [[art("arena"), "Right answers", res.right + " of " + plural(all, "question"), ""],
+             [ARENA_ART, "Bosses", res.bosses + " of " + A.l + " beaten", ""],
+             [ARENA_SIGHT, "Robots out", plural(res.kos, "robot") + (res.outs ? ", tagged out " + (res.outs === 1 ? "once" : res.outs === 2 ? "twice" : plural(res.outs, "time")) : ", never tagged out"), ""]],
+      medals: medals,
+      extra: missed.length ? reviewList(missed.length === 1 ? "The one to look at again" : "The ones to look at again", missed) : null,
+      summary: res.right + " of " + plural(all, "question") + " right, " + res.bosses + " of " + A.l + " bosses beaten."
+    });
+  }
+  hooks.arenaDeal = function () { var d = arenaDeal(); return { waves: d.waves.map(arenaQuestion), bosses: d.bosses }; };
+  hooks.arenaWorld = function () { return G && G.world; };
+
   hooks.raceDeal = function (mode) { return raceDeal(mode || "sprint"); };
   hooks.raceWorld = function () { return G && G.world; };
 

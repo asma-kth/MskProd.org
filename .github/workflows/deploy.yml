@@ -42,6 +42,9 @@ jobs:
       - name: Check the typed answers and Code Word of every stretch task
         run: node tools/check_stretch.mjs
 
+      - name: Play every map of Block Arena
+        run: node tools/check_arena.mjs
+
       - name: Check every Level Up Your Answer challenge
         run: node tools/check_levelup.mjs
 

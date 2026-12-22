@@ -273,6 +273,26 @@ and answer, opens any level as a preview that saves nothing, and can clear this 
 Progress is stored in the browser under `mskprod:ct`, and the name on the certificate under
 `mskprod:ctcert`.
 
+## Block Arena
+
+A blocky first person game in the stretch tasks of every Key Stage 3 lesson and every Key Stage 4
+lesson. The question is on the screen, robots carry the answers, and the student blasts the right
+one. A match has three maps, each with four questions and a boss whose shield breaks when the answer
+is typed. A wrong answer costs points and raises the threat. The maps and rivals follow the topic.
+It can also be played with the keyboard alone, with thumbs, and with rivals that never fire.
+
+```
+content/block_arena.py         Which questions each lesson uses, its maps and rivals, and the checks
+static/js/arena/               The game: textures, maps, WebGL 2 drawing, world, models and match,
+                               joined into assets/js/arena.js and fetched only when Play is pressed
+static/css/arena.css           Its styles, fetched the same way
+tools/check_arena.mjs          Plays every map without a browser
+tools/check_arena_pages.mjs    Tests every lesson's matches and the controls in Chromium
+```
+
+It uses no library, no downloaded picture and nothing from another site: every texture and sound is
+made in the browser.
+
 ## Level Up Your Answer
 
 Every Key Stage 3 lesson and every GCSE Computer Science lesson for OCR J277 and AQA 8525 ends with

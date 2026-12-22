@@ -2,7 +2,7 @@
 // browser, Key Stage 3 and Key Stage 4. Written answers are checked with every
 // other written answer on the site by tools/check_marking.mjs.
 //   1. every typed game answer is accepted as written, in capitals and with
-//      stray spaces, and a wrong answer is not;
+//      stray spaces, and a wrong answer is not, Block Arena's bosses included;
 //   2. Code Word marks the letters of a guess the same way in the browser and
 //      in the build, for every code word against thousands of guesses, and the
 //      marks obey the rules: a letter in place is always marked in place, and
@@ -32,11 +32,15 @@ function python(code, input) {
 const LESSONS = python(`
 import json, sys
 sys.path.insert(0, ".")
-from content import stretch_page
+from content import stretch_page, block_arena
 out = []
 for r in stretch_page.records():
     st = r["stretch"]
-    out.append({"key": r["key"],
+    boss = []
+    if stretch_page._has_arena(r):
+        boss = ([{"q": y["q"], "accept": y["a"]} for y in block_arena.typed(st)] +
+                [{"q": "Block Arena, Memory Flash pair %d" % (i + 1), "accept": a} for i, a in block_arena.terms(r["key"], st)])
+    out.append({"key": r["key"], "boss": boss,
                 "typed": [{"q": b.q, "accept": b.accept} for b in st.blitz if b.kind == "type"],
                 "words": [w.word for w in st.words]})
 print(json.dumps(out))
@@ -51,7 +55,7 @@ let seed = 7;
 const rand = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
 
 for (const l of LESSONS) {
-  for (const t of l.typed) {
+  for (const t of l.typed.concat(l.boss)) {
     for (const a of t.accept) {
       for (const v of [a, a.toUpperCase(), "  " + a + " ", a + "."]) {
         if (!typedRight(v, t.accept)) problems.push(`${l.key}: typed answer ${JSON.stringify(v)} is refused for: ${t.q}`);
@@ -101,10 +105,10 @@ wordCases.forEach((c, i) => {
   if (JSON.stringify(c.js) !== JSON.stringify(pyWords[i])) problems.push(`Code Word ${c.w}, guess ${c.g}: browser ${JSON.stringify(c.js)}, build ${JSON.stringify(pyWords[i])}`);
 });
 
-const nTyped = LESSONS.reduce((n, l) => n + l.typed.length, 0);
+const nTyped = LESSONS.reduce((n, l) => n + l.typed.length, 0), nBoss = LESSONS.reduce((n, l) => n + l.boss.length, 0);
 if (problems.length) {
   console.error("Stretch task marking FAILED:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`Stretch tasks: ${LESSONS.length} lessons, ${nTyped} typed answers checked. ` +
+console.log(`Stretch tasks: ${LESSONS.length} lessons, ${nTyped} typed answers and ${nBoss} Block Arena boss answers checked. ` +
             `Code Word: ${WORDS.length} words, ${wordCases.length} guesses marked the same in the browser and the build.`);
