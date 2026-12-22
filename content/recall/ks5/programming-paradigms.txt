@@ -1,0 +1,459 @@
+@ Paradigms
+
+1 c def
+Q What is a programming paradigm?
+A An **approach** to structuring and thinking about a program.
+P approach / style / way of / structuring / structure / thinking / method / model
+E Procedural and object oriented are paradigms.
+X A paradigm is not a particular language.
+T c an approach to structuring a program
+T c a style of programming
+T i a programming language
+
+2 c def
+Q How does the procedural paradigm structure programs?
+A As **sequences of instructions** grouped into **procedures and functions**.
+P sequence / sequences / instructions / steps / functions / subroutines
+E Data is passed between the procedures.
+X Objects created from classes are object oriented.
+T c sequences of instructions grouped into functions
+T c step by step instructions in subroutines
+T i objects created from classes
+
+3 c misc need=2
+Q Give two features of procedural programming.
+A It uses **sequence, selection and iteration**, passes **data between** procedures, and is **easy to learn**.
+P sequence / selection / iteration / loops
+P passed / parameters / passing / data passed
+P easy / straightforward / simple / learn / follow
+P series of steps / step by step
+E It suits problems that are naturally a series of steps.
+X Classes and inheritance are object oriented.
+T c sequence, selection and iteration, and easy to learn
+T p easy to learn
+T i classes and inheritance
+
+4 c explain
+Q Why does procedural code become hard to manage as programs grow?
+A The **data** and the **code acting on it** are **separate**.
+P separate / separated / apart / not together / not bundled / global / globals / data is separate
+E Object oriented code bundles them into objects.
+X It is not because procedural code lacks loops.
+T c data and the code that acts on it are separate
+T c the data is not bundled with the code
+T i it has no loops
+
+5 c def
+Q What does object oriented programming bundle together?
+A **Data** and the **methods** that operate on it, into **objects** created from **classes**.
+P all: data / attributes / properties / state & methods / procedures / functions / behaviour / behavior
+E A class is the template; an object is an instance.
+X Variables and loops are not what is bundled.
+T c data and the methods that act on it
+T i variables and loops
+
+6 c def
+Q What is encapsulation?
+A An object **controls its own state** and can guarantee it **stays valid**.
+P controls its own / own state / own data / hides / hidden / private / protects / protected / access through methods / only through methods / getters / setters / valid
+E Other code changes the state only through the object's methods.
+X Encapsulation is not copying a class.
+T c an object controls its own state and keeps it valid
+T c data is private and accessed through methods
+T i copying a class
+
+7 c explain
+Q How does inheritance remove duplication?
+A **Shared behaviour** is placed in a **superclass** that subclasses take on.
+P superclass / super class / parent / parent class / base class / shared / common / written once / once
+E Each subclass adds only what is different.
+X Inheritance does not copy code into each class.
+T c shared behaviour goes in a superclass
+T c common code is written once in the parent class
+T i it copies code into each class
+
+8 c explain
+Q What does polymorphism allow?
+A Code to work with **many types through one interface**, so **new types need no changes** to existing code.
+P many types / different types / one interface / same interface / same method / same name / different behaviour / behave differently / behaves differently / no changes / without changing / extend
+E A draw() call can draw any shape.
+X It is not a class having many attributes.
+T c code works with many types through one interface
+T c the same method call behaves differently for each class
+T i a class has many attributes
+
+9 c misc need=2
+Q Give an advantage and a disadvantage of object oriented programming.
+A It **scales well** to large systems and teams, but adds **overhead and complexity** that a small script does not need.
+P scales / large systems / large teams / teams / reuse / reusable / maintainable / maintain
+P overhead / complexity / complex / small script / small programs / overkill
+E Choose it when the system is large and will grow.
+X Object oriented programs do have classes.
+T c it scales to large teams but adds overhead for small scripts
+T p it scales well
+T i it has no classes
+
+10 c misc
+Q How do assembly instructions relate to machine instructions?
+A **One to one**: one assembly instruction generally corresponds to **one machine instruction**.
+P one to one / one machine instruction / each instruction / directly / corresponds / correspond
+E An assembler translates them.
+X One line does not usually become many.
+T c one to one
+T c each one becomes one machine instruction
+T i one line becomes many
+
+11 c misc need=2
+Q Give two advantages of assembly language.
+A **Direct control** over registers and memory addresses, and highly **efficient** code in speed and memory.
+P direct control / control / registers / memory addresses / hardware
+P efficient / fast / faster / speed / small / less memory / optimised / optimized
+E It is used where every cycle counts.
+X Assembly is not portable.
+T c direct control of registers and fast code
+T p efficient
+T i portable
+
+12 c misc need=2
+Q Give two disadvantages of assembly language.
+A It is **difficult** to write, read and maintain, and **specific to one processor** architecture.
+P difficult / hard / harder / complex / time consuming / maintain / read
+P specific / one processor / one architecture / not portable / processor specific / machine specific
+E Code for one processor family will not run on another.
+X Assembly code runs fast, not slowly.
+T c hard to write and specific to one processor
+T p hard to read
+T i slow to run
+
+13 c misc
+Q Give a use of assembly language today.
+A **Device drivers**, constrained **embedded systems**, and **performance critical** routines.
+P device drivers / drivers / embedded / microcontrollers / microcontroller / performance critical / speed critical / bootloader / boot
+E Each needs tight control or speed.
+X Web pages are not written in assembly.
+T c device drivers
+T c embedded systems
+T i web pages
+
+14 c def
+Q What does a declarative language let the programmer specify?
+A **What** is wanted, rather than **how** to compute it.
+P what is wanted / what you want / what is needed / what result / the result / the outcome / not how / rather than how / instead of how / not the steps
+E SQL is declarative.
+X Listing every step in order is imperative.
+T c what is wanted, not how
+T c the result rather than the steps
+T i every step in order
+
+15 c misc
+Q Which declarative language are you most likely to meet?
+A **SQL**.
+P sql / prolog
+W python / java / assembly
+E A query states what rows are wanted, not how to find them.
+X Python is mainly procedural and object oriented.
+T c SQL
+T i Python
+
+16 c explain
+Q Why do functional languages make concurrency safer?
+A They **avoid changing state**.
+P avoid changing state / no state / don't change state / do not change state / immutable / no side effects / state doesn't change / state does not change / no shared state / stateless
+E Behaviour becomes more predictable.
+X It is not because they run faster.
+T c they avoid changing state
+T c data is immutable
+T i they run faster
+
+17 c scen
+Q A large system is built by a team, with many similar entities and future extension likely. Which paradigm suits it?
+A **Object oriented**.
+P object oriented / object-oriented / oop / oo / classes / objects
+W procedural / assembly
+E Classes model the entities; inheritance and polymorphism ease extension.
+X A procedural design becomes hard to manage at this size.
+T c object oriented
+T i procedural
+
+18 c scen
+Q A short data processing script is needed. Which paradigm suits it?
+A **Procedural**.
+P procedural / imperative
+W object oriented / oop / assembly
+E It is simple and direct.
+X Object orientation adds overhead a short script does not need.
+T c procedural
+T i object oriented
+
+19 c scen
+Q A device driver has tight timing requirements. Which kind of language suits it?
+A **Assembly** language.
+P assembly / assembler / low level / machine code
+W high level / python / java
+E It gives direct control and efficient code.
+X High level languages hide the hardware.
+T c assembly
+T i Python
+
+@ Little Man Computer
+
+20 c misc
+Q In LMC, what does `INP` do?
+A It **inputs** a value into the **accumulator**.
+P input / inputs / accumulator / acc / reads in / takes input / user enters
+W output / outputs
+E Its machine code is 901.
+X OUT outputs the accumulator.
+T c inputs a value into the accumulator
+T i outputs
+
+21 c misc
+Q In LMC, what does `LDA 50` do?
+A It **loads** the contents of address 50 into the **accumulator**.
+P all: load / loads / copies / copy / puts / fetches / gets & accumulator / acc
+W stores / store
+E Its machine code is 550.
+X STA stores the accumulator; LDA loads it.
+T c loads the contents of address 50 into the accumulator
+T i stores the accumulator at 50
+
+22 c misc
+Q In LMC, what does `SUB 60` do?
+A It **subtracts** the contents of address 60 **from the accumulator**.
+P subtracts / subtract / takes away / minus
+W adds / add
+E The result stays in the accumulator.
+X It does not subtract the number 60 itself.
+T c subtracts the contents of 60 from the accumulator
+T i adds 60
+
+23 c misc
+Q In LMC, what does `BRZ` do?
+A It **branches** to an address **if the accumulator is zero**.
+P all: branch / branches / jump / jumps / goes to & zero / 0
+W positive / always
+E BRP branches on zero or positive.
+X BRZ does not branch on positive values.
+T c branches if the accumulator is zero
+T i branches if positive
+
+24 c misc
+Q In LMC, what does `BRA` do?
+A It **branches always** to the given address.
+P always / unconditional / unconditionally / every time / no condition
+W if zero / if positive
+E It is used to loop back.
+X BRZ is the conditional branch on zero.
+T c branches always
+T c jumps unconditionally
+T i branches if zero
+
+25 c misc
+Q What does `DAT` do in LMC?
+A It **declares a data location**, optionally with a starting value.
+P declares / declare / data location / variable / storage / memory location / reserves / reserve
+E `count DAT 5` sets up a location holding 5.
+X It does not delete data.
+T c declares a data location
+T c reserves memory for a variable
+T i deletes data
+
+26 c misc need=2
+Q What does `HLT` do in LMC, and what is its machine code?
+A It **halts** the program; its code is **000**.
+P halts / halt / stops / stop / ends / end
+P 000 / 0 / zero
+E Every program needs one.
+X OUT outputs; it does not stop the program.
+T c it halts the program, code 000
+T p it stops the program
+T i outputs
+
+27 c trace
+Q The inputs are 7, then 5. What is output?
+```assembly
+INP
+STA 90
+INP
+ADD 90
+OUT
+HLT
+```
+A **12**.
+P all: 12 / twelve
+W 12 or / or 12 / 2 or / or 2
+E The first input is stored, the second is added to it.
+X The program adds; it does not subtract.
+T c 12
+T i 2
+
+28 c trace
+Q What does this program output?
+```assembly
+loop  LDA count
+      BRZ done
+      OUT
+      SUB one
+      STA count
+      BRA loop
+done  HLT
+count DAT 3
+one   DAT 1
+```
+A **3, 2, 1**.
+P seq: 3 & 2 & 1
+W 0 / zero
+E When count reaches 0, BRZ jumps to HLT before OUT runs.
+X 0 is never output.
+T c 3, 2, 1
+T i 3, 2, 1, 0
+T i 1, 2, 3
+
+29 c trace
+Q The inputs are 8, then 3. What is in the accumulator just after `SUB first` runs?
+```assembly
+      INP
+      STA first
+      INP
+      STA second
+      SUB first
+      BRP secondbig
+      LDA first
+      OUT
+      HLT
+secondbig LDA second
+      OUT
+      HLT
+first DAT
+second DAT
+```
+A **Minus 5**: 3 take away 8.
+P -5 / minus 5 / negative 5
+W positive / 11
+E The accumulator still holds the second input, 3, when SUB runs.
+X It is second minus first, not first minus second.
+T c -5
+T c minus 5
+T i 5
+
+30 c trace
+Q The accumulator holds 0. Name every LMC branch instruction that would branch.
+A **BRZ**, **BRP** and **BRA**.
+P all: brz & brp & bra
+E Zero counts as zero or positive for BRP.
+X BRZ is not the only one.
+T c BRZ, BRP and BRA
+T i BRZ
+
+@ Addressing modes
+
+31 c misc
+Q In `ADD #5`, what does the # mean?
+A **Immediate** addressing: 5 is the **value itself**.
+P immediate / the value itself / value itself / literal / actual value / itself
+E No memory access is needed.
+X It is not the address 5.
+T c immediate addressing, the value itself
+T c add the literal 5
+T i the address 5
+
+32 c misc need=2
+Q In `ADD 60`, which addressing mode is used, and what is added?
+A **Direct** addressing: the **contents of address 60** are added.
+P direct
+P contents / value at / value stored / stored at / held at / in address / at address / data at
+W immediate / the number 60
+E The operand is the address of the value.
+X The number 60 itself would be immediate addressing.
+T c direct, the contents of address 60
+T p direct
+T i immediate, the number 60
+
+33 c misc
+Q In `ADD (60)`, which addressing mode is used?
+A **Indirect** addressing: location 60 holds the address of the value.
+P indirect
+W immediate / indexed
+E It follows the pointer stored at 60.
+X Direct addressing would add the contents of 60 itself.
+T c indirect
+T i immediate
+
+34 c def
+Q What is indexed addressing?
+A The value's address is the **operand plus** the contents of an **index register**.
+P all: operand / base & register
+E Only the index register changes from element to element.
+X The operand is not the value itself.
+T c the operand plus the index register
+T c a base address plus the index register
+T i the operand is the value
+
+35 c misc need=2
+Q Which addressing mode is fastest, and why?
+A **Immediate**: **no memory access** is needed.
+P immediate
+P no memory access / no memory / doesn't access memory / does not access memory / no lookup / value is in the instruction / already has the value / no fetch
+E The value travels inside the instruction.
+X Direct addressing needs a memory read.
+T c immediate, because no memory access is needed
+T p immediate
+T i direct
+
+36 c misc
+Q What is the drawback of immediate addressing?
+A The value is **fixed at compile time**.
+P fixed / can't change / cannot change / constant / compile time / hard coded / hardcoded
+E It cannot be changed while the program runs.
+X It is the fastest mode, not slow.
+T c the value is fixed at compile time
+T i it is slow
+
+37 c misc
+Q Which addressing mode allows pointers and dynamic data structures?
+A **Indirect** addressing.
+P indirect
+W immediate / indexed
+E The operand points at a location holding the real address.
+X Immediate values are fixed.
+T c indirect
+T i immediate
+
+38 c explain
+Q Why does indexed addressing make array traversal efficient?
+A Only the **index register changes** between elements.
+P index register changes / index changes / only the index / increment the index / add 1 to the index / same instruction / same operand
+E The same instruction steps through the whole array.
+X It is not because arrays are small.
+T c only the index register changes between elements
+T c the same instruction works with the index incremented
+T i arrays are small
+
+39 c def
+Q What does an addressing mode determine?
+A **How the operand is interpreted**.
+P how the operand / interpreted / interpret / meaning of the operand / what the operand means / value or address / where the data is
+E Immediate, direct, indirect and indexed are modes.
+X It does not choose the opcode.
+T c how the operand is interpreted
+T c whether the operand is a value or an address
+T i the opcode
+
+40 s exam self exam=3
+Q Write an LMC program that inputs two numbers and outputs their sum.
+A Store the first input, add the second to it, then output and halt: `INP`, `STA num`, `INP`, `ADD num`, `OUT`, `HLT`, with `num DAT` as the data location.
+P Inputs the first number and stores it with STA
+P Inputs the second number and adds the stored one with ADD
+P Outputs the result, halts, and declares the data location with DAT
+E Store, add, output, halt.
+X Adding before storing the first number loses it.
+
+41 s exam self exam=4
+Q Evaluate the object oriented paradigm for a large team project.
+A **Encapsulation** keeps each object's state valid, so team members cannot break each other's data. **Inheritance** removes duplication. **Polymorphism** lets new types be added without changing existing code. The **overhead** is worth it at this scale, though it would not be for a small script.
+P Encapsulation: objects protect their own state, useful in a team
+P Inheritance: shared behaviour in a superclass removes duplication
+P Polymorphism: new types need no changes to existing code
+P A weighed conclusion: the overhead is worth it for a large project
+E Link each feature to the team and the size.
+X Listing features without linking them to the project earns little.

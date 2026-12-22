@@ -1,0 +1,427 @@
+@ Compression
+
+1 c def
+Q What does lossy compression do?
+A It **permanently discards** data judged least **perceptible**.
+P permanently / discards / discard / removes / remove / loses / lost / throws away / deleted / least noticeable / perceptible / can't be restored / cannot be restored / no way back
+W restored exactly / exactly the same
+E It gives very large reductions.
+X Encoding data more efficiently is lossless compression.
+T c permanently discards data that is least noticeable
+T c removes data so it cannot be restored
+T i encodes data more efficiently
+
+2 c def
+Q What does lossless compression do?
+A It encodes data **more efficiently**, so the original is **restored exactly**.
+P restored exactly / exact / exactly / original / identical / no data lost / nothing lost / no loss / more efficiently / efficient / encodes / encoding / reversible
+W discards / permanently
+E Every byte comes back.
+X Removing detail is lossy.
+T c encodes data more efficiently so the original is restored exactly
+T c nothing is lost
+T i it removes detail
+
+3 c misc need=2
+Q Give two kinds of file that need lossless compression.
+A **Text**, **program files** and **spreadsheets**.
+P text / documents / document
+P program / programs / executable / code / software
+P spreadsheet / spreadsheets / data / database / databases
+E Every byte matters in these.
+X Photos can usually use lossy compression.
+T c text and programs
+T c spreadsheets and documents
+T p text
+T i photos
+
+4 c misc
+Q What is lossy compression used for?
+A **Images**, **audio** and **video**.
+P images / image / photos / photographs / pictures / audio / music / sound / video / videos / jpeg / jpg / mp3 / mp4
+E The lost detail is hard to notice.
+X Program files must be lossless.
+T c images and video
+T c music
+T i program files
+
+5 c bin
+Q Compress AAAAABBBCCCCCCCC with run length encoding.
+A **5A 3B 8C**.
+P seq: 5 & 3 & 8
+E Each run becomes its count and its value.
+X The counts are 5, 3 and 8, in that order.
+T c 5A 3B 8C
+T c 5 A, 3 B, 8 C
+T i 3A 5B 8C
+
+6 c bin
+Q Expand the run length encoding 4W 2B 3W.
+A **WWWWBBWWW**.
+P wwwwbbwww
+E Four Ws, two Bs, three Ws.
+X The counts are not letters to copy.
+T c WWWWBBWWW
+T i WBW
+
+7 c explain
+Q Why does run length encoding make ABCDEF larger?
+A There are **no runs**, so every **single value** now needs a **count** as well.
+P no runs / few runs / no repeats / no repeated / needs a count / need a count / count added / adds a count / count for each / single values / count as well / doubles
+E It becomes 1A 1B 1C 1D 1E 1F.
+X Run length encoding is lossless, not lossy.
+T c there are no runs, so each value gets a count
+T c every letter needs a count added
+T i it is lossy
+
+8 c misc
+Q What kind of data suits run length encoding?
+A Data with **long runs** of identical values, such as **simple graphics** with large blocks of one colour.
+P long runs / runs / repeated consecutive / consecutive / same value in a row / blocks of colour / large blocks / one colour / simple graphics / simple images / icons / cartoons
+E Long runs shrink to a value and a count.
+X Natural language suits dictionary encoding.
+T c data with long runs, such as simple graphics
+T c images with big blocks of one colour
+T i natural language text
+
+9 c def
+Q How does dictionary encoding compress data?
+A **Repeated sequences** are replaced with **references to an index**, stored with the data.
+P repeated / sequences / words / references / reference / index / indexes / numbers / codes / table
+E It is lossless.
+X Replacing runs with counts is run length encoding.
+T c repeated sequences are replaced with references to an index
+T c repeated words become numbers
+T i runs become counts
+
+10 c explain
+Q Why must the dictionary be stored with the compressed data?
+A So the compression can be **reversed**.
+P reversed / reverse / decompress / decompressed / decode / decoded / rebuild / rebuilt / restore / restored / read it back / original
+E Without it, the references mean nothing.
+X It is not stored to make the file smaller.
+T c so it can be reversed
+T c to decompress it
+T i to make it smaller
+
+11 c misc
+Q Why might a short file not benefit from dictionary encoding?
+A The **dictionary itself takes space**.
+P dictionary takes space / takes space / takes up space / size of the dictionary / dictionary is too big / overhead / extra space / adds size
+E Longer texts repeat more, so they gain more.
+X Dictionary encoding is lossless.
+T c the dictionary itself takes space
+T i it is lossy
+
+12 c misc
+Q Which file formats use dictionary encoding?
+A **ZIP** and **PNG**.
+P zip / png / gif / lzw
+W jpeg / jpg / mp3
+E Both are lossless.
+X JPEG is lossy.
+T c ZIP
+T c PNG
+T i JPEG
+
+13 c scen need=2
+Q Which compression method suits natural language text, and why?
+A **Dictionary encoding**: text is full of **repeated words** that are **not adjacent**.
+P dictionary
+P repeated words / repeated sequences / words repeat / not adjacent / not next to each other / spread out / same words
+E Run length encoding needs adjacent repeats.
+X Text rarely has long runs of one letter.
+T c dictionary encoding, because words repeat but not next to each other
+T p dictionary encoding
+T i run length encoding
+
+@ Encryption
+
+14 c def
+Q What is symmetric encryption?
+A The **same key** encrypts and decrypts.
+P same key / one key / single key / shared key
+W public / private / two keys
+E It is fast.
+X A public and a private key is asymmetric.
+T c the same key encrypts and decrypts
+T c one shared key
+T i a public and a private key
+
+15 c misc
+Q Why is symmetric encryption used for large volumes of data?
+A It is **fast**.
+P fast / faster / quick / quicker / speed / efficient / less processing
+E Asymmetric encryption is much slower.
+X It is not more secure than asymmetric encryption.
+T c it is fast
+T i it is more secure
+
+16 c misc
+Q What is the key distribution problem?
+A The key must reach the recipient **securely**; if it is **intercepted**, the encryption is worthless.
+P securely / safely / intercepted / intercept / stolen / steal / sending the key / share the key / sharing the key / transmit the key / exchange
+E Asymmetric encryption solves it.
+X Key length is a different issue.
+T c the key must reach the recipient securely, or interception makes it worthless
+T c sending the key safely
+T i the key is too short
+
+17 s calc
+Q With symmetric keys, how many keys do 10 people need so every pair can communicate privately?
+A **45**: `n(n-1)/2` with n = 10.
+P all: 45 / forty five
+W 45 or / or 45
+E Each pair needs its own key.
+X Not 90: each key is shared by two people.
+T c 45
+T i 90
+
+18 c def
+Q In asymmetric encryption, which key may be shared freely?
+A The **public key**.
+P public / public key
+W private
+E The private key is never shared.
+X Sharing the private key breaks the system.
+T c the public key
+T i the private key
+
+19 c misc
+Q A message is encrypted with Sam's public key. Which key decrypts it?
+A **Sam's private key**.
+P private / private key
+W public
+E So only Sam can read it.
+X The public key cannot decrypt what it encrypted.
+T c Sam's private key
+T i Sam's public key
+
+20 c explain
+Q What does encrypting with a private key prove?
+A That it came from the **holder of the private key**: a **digital signature**.
+P came from / sender / holder / who sent / authentic / authenticity / identity / signature / signed / proves who
+E Anyone can decrypt it with the public key, so it is not secret.
+X It does not make the message secret.
+T c it proves it came from the holder of the private key
+T c it is a digital signature
+T i that it is secret
+
+21 c explain
+Q Why does public key encryption need no secret key exchange?
+A The **public key** can be **shared openly**; only the **private key** must stay secret.
+P shared openly / share openly / public key / anyone / freely / openly / no need to send / private key stays / never shared / never sent
+E This solves key distribution completely.
+X It uses two keys, not one.
+T c the public key can be shared openly while the private key stays secret
+T c anyone can have the public key
+T i it uses one key
+
+22 c misc
+Q What is the main drawback of asymmetric encryption?
+A It is **considerably slower** than symmetric encryption.
+P slower / slow / speed / more processing / computationally expensive
+E That is why HTTPS uses it only to exchange a key.
+X Sending the key securely is the symmetric problem.
+T c it is much slower
+T i the key must be sent securely
+
+23 c explain need=2
+Q In HTTPS, what is asymmetric encryption used for, and why is the data then sent symmetrically?
+A Asymmetric encryption **exchanges a symmetric session key** securely; symmetric encryption is **far faster** for the data.
+P session key / exchange / exchanges / key exchange / send the key / sending the key / share the key
+P faster / fast / quicker / speed / efficient
+E Security of asymmetric exchange, speed of symmetric encryption.
+X Asymmetric encryption does not encrypt all the data.
+T c asymmetric exchanges a session key, then symmetric is faster for the data
+T p it exchanges a session key
+T i asymmetric encrypts all the data
+
+24 c misc need=2
+Q To create a digital signature, what is produced from the message, and which key encrypts it?
+A A **hash** of the message, encrypted with the **sender's private key**.
+P hash / hashed / digest
+P private / private key / sender's private
+W recipient's public / receiver's public
+E The recipient checks it with the sender's public key.
+X The recipient's public key is used for secrecy, not signing.
+T c a hash encrypted with the sender's private key
+T p a hash of the message
+T i a hash encrypted with the recipient's public key
+
+25 c explain
+Q How does the recipient check a digital signature?
+A They **decrypt** it with the **sender's public key**, **hash** the message themselves, and **compare** the two.
+P all: public & hash / hashes / rehash / hashing & compare / compares / match / matches / same
+E Matching hashes prove the message is genuine.
+X The recipient's own private key is not used.
+T c decrypts it with the sender's public key, hashes the message and compares
+T i decrypts it with their own private key
+
+26 c explain need=2
+Q If the two hashes match, what is proved?
+A The message is **unaltered**, and it came from the **holder of that private key**.
+P unaltered / not altered / unchanged / not changed / not tampered / integrity / same message / hasn't changed / has not changed
+P came from / sender / holder / authentic / who sent / identity / private key
+E Integrity and authenticity together.
+X It does not prove the message was secret.
+T c it is unaltered and came from the holder of the private key
+T p it has not been changed
+T i it is encrypted
+
+27 c explain
+Q What does a digital certificate do?
+A It **binds a public key to an identity**, and is issued by a **certificate authority**.
+P binds / links / proves / verifies / confirms / identity / owner / who owns / certificate authority / ca / trusted
+E It stops impostors publishing fake public keys.
+X It does not encrypt the data itself.
+T c it binds a public key to a verified identity
+T c a certificate authority confirms who owns the key
+T i it encrypts the data
+
+28 c explain
+Q What attack does a digital certificate stop?
+A An attacker **publishing a public key** while **claiming to be** someone else, such as your bank.
+P impersonation / impersonate / pretending / pretend / claiming / fake / spoof / spoofing / someone else / man in the middle / bank
+E The certificate authority vouches for whose key it is.
+X Certificates do not stop viruses.
+T c an attacker publishing a fake public key claiming to be your bank
+T c impersonation
+T i viruses
+
+@ Hashing
+
+29 c def
+Q What does a hash function do?
+A It produces a **fixed size output** from an input of **any size**, and is designed to be **one way**.
+P fixed size / fixed length / fixed / one way / irreversible / can't be reversed / cannot be reversed / any size / any length / digest
+E It is not encryption: there is no key.
+X Hashing does not use a key to encrypt.
+T c produces a fixed size output from any input, one way
+T c a one way fixed length digest
+T i encrypts with a key
+
+30 c misc need=2
+Q Give two properties of a good hash function.
+A **Deterministic**, **fast**, **one way**, the **avalanche effect**, and **collision resistant**.
+P deterministic / same input same output / same output / always the same
+P fast / quick
+P one way / irreversible / can't reverse / cannot reverse / infeasible
+P avalanche / tiny change / small change
+P collision / collisions / unique
+E A good hash has all of them.
+X A good hash is not reversible.
+T c one way and collision resistant
+T c deterministic and fast
+T p one way
+T i reversible
+
+31 c explain
+Q One character of the input changes. What should happen to a good hash?
+A It should change **completely**: the **avalanche effect**.
+P completely / completely different / totally different / entirely different / very different / avalanche / changes a lot
+E Similar inputs give unrelated hashes.
+X It should not change by just one character.
+T c it becomes completely different
+T c the avalanche effect
+T i it changes by one character
+
+32 c misc
+Q Two different files give the same hash. What is this called?
+A A **collision**.
+P collision / collide / clash
+W salt
+E Good hash functions make collisions extremely hard to find.
+X A salt is added to passwords before hashing.
+T c a collision
+T i a salt
+
+33 c explain
+Q Why store password hashes rather than the passwords themselves?
+A A **stolen database** does **not reveal** the passwords.
+P stolen / stole / breach / hacked / leaked / not revealed / doesn't reveal / does not reveal / can't read / cannot read / can't be read / cannot be read / unreadable / never stored / protected
+E The typed password is hashed and compared at login.
+X It is not done to save space.
+T c a stolen database does not reveal the passwords
+T c hackers can't read them
+T i it saves space
+
+34 c explain
+Q What does a salt do?
+A It adds a **random value** before hashing, so **identical passwords** produce **different hashes**.
+P random / identical passwords / same passwords / same password / different hashes / different hash / rainbow tables / rainbow / unique
+E It defeats precomputed rainbow tables.
+X A salt does not encrypt the hash.
+T c a random value so identical passwords hash differently
+T c it defeats rainbow tables
+T i it encrypts the hash
+
+35 c misc
+Q What kind of attack does a salt defeat?
+A **Precomputed rainbow tables**.
+P rainbow tables / rainbow / precomputed / pre computed / lookup tables / lookup
+W virus / viruses
+E Every salt would need its own table.
+X Salts do not stop viruses.
+T c rainbow tables
+T i viruses
+
+36 c explain
+Q How does hashing give fast lookup in a hash table?
+A The **hash of the key** gives the **storage index**, so lookup takes constant time on average.
+P index / storage index / position / location / slot / directly / constant time / o(1) / straight to
+E There is no need to search item by item.
+X It does not search every item.
+T c the hash of the key gives the storage index
+T c it goes straight to the right slot
+T i it searches every item
+
+37 c explain
+Q How is a hash used to check a downloaded file?
+A **Rehash** the file and **compare** with the **published hash**.
+P rehash / hash it again / compare / compared / comparison / match / matches / published hash / same hash
+E Any change to the file changes the hash.
+X A hash is never decrypted.
+T c rehash it and compare with the published hash
+T c check the hashes match
+T i decrypt the hash
+
+38 c explain
+Q A hash cannot be decrypted. How is a typed password checked?
+A **Hash the typed password** and **compare** it with the stored hash.
+P hash the typed / hash it / hashes it / hash the input / hash the new / rehash / compare / compared / match / matches
+E The same input always gives the same hash.
+X The stored hash is never decrypted.
+T c hash the typed password and compare
+T c hash the attempt and check it matches
+T i decrypt the stored hash
+
+39 c compare need=2
+Q How does hashing differ from encryption?
+A **Encryption** is **two way**, reversible with a **key**; **hashing** is **one way**.
+P pair: encryption / encrypting / encrypted ~ two way / reversible / reversed / decrypted / key / undone
+P pair: hashing / hash / hashes ~ one way / irreversible / can't be reversed / cannot be reversed / not reversible / never decrypted
+E You never decrypt a hash; you hash again and compare.
+X Hashing is not reversible.
+T c encryption is reversible with a key, hashing is one way
+T p hashing is one way
+T i hashing is reversible and encryption is one way
+
+40 s exam self exam=4
+Q Explain how a digital signature proves that a message is authentic and unaltered.
+A The sender **hashes** the message and **encrypts the hash with their private key**. The recipient **decrypts it with the sender's public key**, hashes the message again and **compares**. A match proves the message is **unaltered** and came from the **holder of the private key**.
+P The sender hashes the message
+P The hash is encrypted with the sender's private key
+P The recipient decrypts with the public key, rehashes the message and compares
+P A match proves it is unaltered and from the private key's holder
+E Four steps, in order.
+X Encrypting the whole message with the recipient's key is not signing.
+
+41 s exam self exam=3
+Q A photo app stores users' photos and a small settings file. Choose lossy or lossless compression for each and justify your choices.
+A **Lossy** for the photos: very large reductions, and the lost detail is **hard to notice**. **Lossless** for the settings file: **every byte matters**, so it must be **restored exactly**.
+P Lossy for photos, with a reason: large savings and the loss is hard to notice
+P Lossless for the settings file
+P Reason: every byte matters, so it must be restored exactly
+E Choose for each, then justify.
+X Choosing one method for both misses the point.
