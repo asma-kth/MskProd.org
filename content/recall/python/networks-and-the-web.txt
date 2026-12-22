@@ -1,0 +1,290 @@
+@ Layers and packets
+
+1 c misc
+Q Put the four TCP/IP layers in order from the top: transport, link, application, internet.
+A **Application**, **transport**, **internet**, **link**.
+P seq: application & transport & internet & link
+W seq: link & internet & transport / seq: transport & application
+E Data goes down this list at the sender and up it at the receiver.
+X The link layer is at the bottom, next to the cable or the radio signal.
+T c application, transport, internet, link
+T i link, internet, transport, application
+
+2 c scen
+Q Which TCP/IP layer does each of these belong to: IP, HTTP, Ethernet?
+A **IP**: internet. **HTTP**: application. **Ethernet**: link.
+P seq: internet & application & link / all: ip & internet & http & application & ethernet & link
+W seq: transport & application / seq: link & application & internet
+E TCP and UDP are in the layer that is left, transport.
+X HTTP is not in the internet layer, although it is used on the internet.
+T c internet, application, link
+T i transport, application, link
+
+3 c explain
+Q What happens to the headers when a packet arrives at the receiver?
+A Each layer **removes its own header** and passes the rest **up**.
+P removes / remove / removed / strips / strip / stripped / takes off / take off / taken off / takes its header off / unwraps / unwrapped / discards / unpack
+W adds another / they are encrypted / sent back
+E The application is left with only the data.
+X Headers are added on the way down, at the sender.
+T c each layer strips off its header and passes the rest up
+T i each layer adds another
+
+4 c output
+Q What does this program display?
+```python
+arrived = [(2, "RK"), (0, "NE"), (1, "TWO")]
+print("".join(data for number, data in sorted(arrived)))
+```
+A **NETWORK**.
+P network
+W rknetwo
+E Sorting by the sequence number puts the pieces back in order.
+X The order of arrival does not matter.
+T c NETWORK
+T i RKNETWO
+
+5 c compare
+Q What does circuit switching keep for the whole conversation that packet switching does not?
+A A **fixed path**, reserved between the two ends.
+P path / route / circuit / line / connection / link / channel
+W the same data / a password / packets
+E An old telephone call held its path even while nobody spoke.
+X Packets of one message may travel by different routes.
+T c a fixed route between the two devices
+T i a password
+
+6 c scen
+Q A link between two routers fails while a file is being sent by packet switching. What happens to the later packets?
+A They are sent by **another route**.
+P another route / different route / other route / another path / different path / other path / alternative route / alternative path / new route / new path / rerouted / re-routed / re routed / go around / goes around / goes round / go round / different way / another way
+W the whole transfer fails / they wait for ever / they are deleted
+E Each router chooses the next hop for each packet.
+X No fixed path was reserved, so losing one link does not end the transfer.
+T c they take a different route
+T i the whole transfer fails
+
+@ Addresses
+
+7 c output
+Q What does this program display?
+```python
+address = [10, 0, 5, 77]
+mask = [255, 255, 255, 0]
+print(".".join(str(a & m) for a, m in zip(address, mask)))
+```
+A **10.0.5.0**.
+P 10.0.5.0
+W 10.0.5.77 / 10.0.0.0 / 255.255.255.0
+E ANDing with 255 keeps a byte, and ANDing with 0 clears it.
+X This is the network address, not a device's address.
+T c 10.0.5.0
+T i 10.0.5.77
+
+8 c calc
+Q A subnet has 4 host bits. How many devices can have an address on it?
+A **14**.
+P 14
+W 16 / 4 or / 15 / 8
+E 2 to the power of 4 is 16, minus the network address and the broadcast address.
+X 16 counts two addresses that no device can use.
+T c 14
+T i 16
+
+9 c scen
+Q Two devices have the addresses 192.168.1.20 and 192.168.2.20, and the mask 255.255.255.0. Are they on the same subnet?
+A **No**: their **network parts** are different, 192.168.1 and 192.168.2.
+P network part / network parts / network address / network addresses / third number / third byte / third part / 192.168.1 / 192.168.2 / 1 and 2 / different network / different networks / different subnet / different subnets / need a router / needs a router / through a router
+W yes / same subnet because / the last number is the same so yes
+E Traffic between them must go through a router.
+X The matching last number only identifies a device within its own network.
+T c no, the network part is different
+T i yes
+
+10 s calc
+Q What is the mask 255.255.255.0 in CIDR notation?
+A `/24`
+P 24
+W 32 / 8 / 255 / 26
+E It has 24 bits that are 1.
+X The number is a count of bits, not of addresses.
+T c /24
+T i /8
+
+11 s explain
+Q Two homes both use the address 192.168.1.5. Why does this not cause a clash on the internet?
+A It is a **private address**: each router shares **one public address** by **NAT**.
+P private / nat / network address translation / public address / not used on the internet / not routed / only inside / only within / local / isn't routed / isn't used on the internet
+W one of them is blocked / they take turns / the internet picks one
+E Private ranges are never routed on the internet.
+X The two devices do not need to take turns.
+T c because it's a private address and the router uses its public address
+T i they take turns
+
+12 c explain
+Q Give the main reason for moving from IPv4 to IPv6.
+A IPv4 has **run out of addresses**.
+P run out / ran out / running out / runs out / more addresses / not enough addresses / not enough / too few / more devices / bigger range / larger range / addresses left / more unique
+W it is faster / ipv4 is illegal / it uses fewer bits
+E IPv6 has 128 bits for each address, and IPv4 has 32.
+X Speed is not the main reason.
+T c there aren't enough IPv4 addresses
+T i it is faster
+
+@ TCP and UDP
+
+13 c scen
+Q A TCP sender receives no acknowledgement before the timeout. What does it do?
+A It **sends the data again**.
+P again / resend / resends / re-send / re-sends / resent / retransmit / retransmits / retransmitted / repeat / repeats / another copy
+W gives up / ignores it / moves on
+E Either the segment or its acknowledgement was lost.
+X TCP does not simply carry on without it.
+T c it sends it again
+T i it gives up
+
+14 c explain
+Q What is the checksum in a TCP segment for?
+A To **detect damage** to the data on the way.
+P damage / damaged / corrupt / corrupted / corruption / error / errors / changed / altered / intact / correct / mistakes
+W to encrypt / to count the packets / to find the route
+E The receiver works it out again and compares the two.
+X It does not repair the data: the segment is thrown away and sent again.
+T c to check if the data has been corrupted
+T i to encrypt it
+
+15 c scen
+Q A video call can lose a few packets, but it cannot wait. TCP or UDP?
+A **UDP**.
+P udp
+W tcp
+E It sends without waiting for acknowledgements.
+X TCP would stop to resend, and the picture would freeze.
+T c UDP
+T i TCP
+
+16 s calc
+Q A sender has 60 packets and a sliding window of 12. About how many round trips does it need?
+A **5**.
+P 5 / five
+W 60 / 12 or / 720 / 48
+E 60 divided by 12.
+X Stop and wait would need 60 round trips.
+T c 5
+T i 60
+
+17 s output
+Q What does this program display?
+```python
+def checksum(data):
+    return sum(data.encode()) % 256
+print(checksum("AB") == checksum("BA"))
+```
+A **True**.
+P true
+W false
+E Adding gives the same total in either order, so this simple checksum misses swapped letters.
+X Real checksums still miss some errors, although far fewer.
+T c True
+T i False
+
+@ The web
+
+18 c scen
+Q In `https://shop.example.org:8443/shoes?size=7`, what are the port and the path?
+A The port is **8443** and the path is **/shoes**.
+P all: 8443 & shoes
+W https is the port / size is the path / 7 is the port
+E The part after the question mark is the query.
+X The host is `shop.example.org`.
+T c port 8443, path /shoes
+T i the port is 7
+
+19 c misc
+Q Which HTTP method sends a new record to a server to be added?
+A `POST`
+P post
+W get / delete / head
+E `POST /api/scores` adds a score.
+X `GET` only asks to read something.
+T c POST
+T i GET
+
+20 c scen
+Q A server replies with the status code 500. Whose fault is it, and how do you know?
+A The **server's**: codes that start with **5** are server errors.
+P server / server's / servers
+W the user / the client / the browser / client error
+E Codes that start with 4 mean that the request was at fault.
+X 404 is not a server failure.
+T c the server's because it starts with 5
+T i the user
+
+21 c output
+Q What does this program display?
+```python
+import json
+reply = '{"name": "Raj", "scores": [4, 9]}'
+data = json.loads(reply)
+print(data["scores"][1])
+```
+A **9**.
+P 9
+W 4 / raj / 4, 9 / 9 or / or 9
+E `json.loads` turns the text into a dictionary that holds a list.
+X Index 1 is the second item.
+T c 9
+T i 4
+
+22 c explain
+Q HTTP is stateless. How does a website remember that you have logged in?
+A It gives the browser a **cookie** with a **session identifier**, which is sent back with every request.
+P cookie / cookies / session / token
+W it remembers your face / ip address / the password is sent every time
+E The server looks the identifier up to find out who you are.
+X HTTP itself remembers nothing between two requests.
+T c with a cookie that has a session ID
+T i it remembers your face
+
+23 c scen
+Q A quiz website checks the answers with JavaScript in the browser. Why is that a risk?
+A The user can **see or change** the code and the answers.
+P change / changed / changes / edit / edited / see the code / see the answers / view the code / view the answers / read the code / read the answers / look at the code / look at the answers / look at the source / cheat / cheating / bypass / bypassed / modify / modified / view source / view the source / tamper / alter / turn off / turned off / disable
+W it is slow / javascript is a virus
+E Marking on the server keeps the answers private.
+X The problem is trust, not speed.
+T c students could look at the code and see the answers
+T i it is slow
+
+@ Sockets
+
+24 c explain
+Q One computer runs a web server and an email server at the same address. How does an arriving message reach the right one?
+A By its **port number**.
+P port / ports
+W mac address / ip address decides / by its size / file name
+E Port 80 or 443 is for the web server, and 25 is for sending email.
+X The IP address only gets the message to the computer.
+T c the port number
+T i by its size
+
+25 s explain
+Q Give one check that a server should make on a value that arrives from a client, and the reason for it.
+A For example, check its **type**, **range** or **length**, because it **may come from an attacker**.
+P type / range / length / attacker / attackers / hacker / hackers / malicious / injection / validate / validation / format / not trusted / can't be trusted / cannot be trusted / don't trust / never trust / too long / too large / presence / is it a number / is a number / sanitise / sanitised
+W its colour / it is always safe
+E Anything that arrives over a network could have been written by anybody.
+X A check in the browser is not enough, because it can be skipped.
+T c check the length because it could be from an attacker
+T i it is always safe
+
+26 s exam self exam=5
+Q A user types a web address that starts with https and presses Enter. Describe the steps until the page is shown.
+A The browser asks DNS for the IP address that matches the domain name. It opens a TCP connection to that address on port 443. The two ends agree a session key by asymmetric encryption, and the site proves who it is with a certificate. The browser sends an HTTP GET request, encrypted with the session key. The request travels as packets, which are routed to the server, and TCP puts the data back in order. The server replies with a status code and the page, which the browser decrypts and draws.
+P DNS turns the domain name into an IP address
+P A TCP connection is opened to the server, on port 443
+P Encryption is set up, with a certificate and a session key
+P An HTTP GET request is sent, and data travels in packets that are put back in order
+P The server responds with a status code and the page, and the browser displays it
+E Follow the order of time: it helps you to leave nothing out.
+X DNS does not send the web page: it only supplies the address.

@@ -1,0 +1,311 @@
+@ Levels of testing
+
+1 c misc
+Q Put these in the order in which they are normally done: system, unit, acceptance, integration.
+A **Unit**, **integration**, **system**, **acceptance**.
+P seq: unit & integration & system & acceptance
+W seq: system & unit / seq: acceptance & unit / seq: integration & unit
+E They grow from one subprogram to the whole product in the customer's hands.
+X The customer is not asked to accept something that has not been tested as a whole.
+T c unit, integration, system, acceptance
+T i system, unit, integration, acceptance
+
+2 c scen
+Q `basket` works alone and `payment` works alone. A tester checks that the right total passes from one to the other. Which level of testing is this?
+A **Integration** testing.
+P integration
+W unit / system / acceptance
+E Units can each be right and still not fit together.
+X System testing checks the whole program against its requirements.
+T c integration testing
+T i unit testing
+
+3 c scen
+Q 200 volunteers use an app at home for a month before it goes on sale. Which kind of testing is this?
+A **Beta** testing.
+P beta
+W alpha / unit / white box / integration
+E They have devices and habits that the developers do not.
+X Alpha testing is done inside the company.
+T c beta testing
+T i alpha testing
+
+4 c scen
+Q Staff in the accounts department of a software company try out its new game before anyone outside sees it. Which kind of testing is this?
+A **Alpha** testing.
+P alpha
+W beta / unit / acceptance / integration
+E They belong to the company, but they did not write the code.
+X It is not beta testing, because no outside users are involved.
+T c alpha testing
+T i beta testing
+
+5 c compare
+Q Which kind of tester chooses test data by reading the code: black box or white box?
+A **White box**.
+P white / white box / glass box
+W black
+E They choose data that runs every branch.
+X A black box tester works only from the specification.
+T c white box
+T i black box
+
+6 c scen
+Q A developer fixes a bug in the login page and runs all of last month's tests again. What is this called, and why do it?
+A **Regression testing**: to check that the change has **not broken** anything else.
+P regression
+W acceptance / beta / unit testing only / static
+E Fixes often cause new faults somewhere else.
+X Testing only the login page would miss them.
+T c regression testing, to make sure nothing else has broken
+T i acceptance testing
+
+7 c compare
+Q Is a trace table static or dynamic testing? Give the reason.
+A **Static**: the code is **not run** by the computer.
+P static
+W dynamic
+E Reading the code and walking through it are static too.
+X Dynamic testing means running the program with test data.
+T c static because the program isn't run
+T i dynamic
+
+8 s explain
+Q Every branch of a program has been tested. Why might it still have a fault?
+A Coverage shows that the code was **run**, but it **does not prove** that the results are right.
+P doesn't prove / does not prove / not prove / doesn't mean it's right / doesn't mean it is right / doesn't mean it is correct / doesn't mean it's correct / not that it is right / not that it is correct / not that it's correct / not that it works / doesn't show / does not show / missing feature / missing code / missing requirement / something missing / left out / forgotten / specification / wrong answer / wrong result / wrong output / other data / other values / other inputs / different data / different inputs / different values / boundary / not every value / not all values / not every input / not all inputs / not every path / not all paths / paths / combination / combinations / requirements
+W it cannot have a fault / the tests were too fast
+E A feature that was never written has no branch to test.
+X 100% coverage is a good sign, not a proof.
+T c because it only shows the code was run, it doesn't prove it's correct
+T i it cannot have a fault
+
+@ Unit tests in Python
+
+9 c output
+Q What does this program display?
+```python
+import unittest
+def double(n):
+    return n + 2
+class TestDouble(unittest.TestCase):
+    def test_two(self):
+        self.assertEqual(double(2), 4)
+    def test_five(self):
+        self.assertEqual(double(5), 10)
+result = unittest.TestResult()
+unittest.defaultTestLoader.loadTestsFromTestCase(TestDouble).run(result)
+print(result.testsRun, len(result.failures))
+```
+A **2 1**.
+P seq: 2 & 1
+W seq: 2 & 0 / seq: 2 & 2 / seq: 1 & 1
+E 2 + 2 happens to be right, but 5 + 2 is not 10.
+X One lucky test does not prove that the function works.
+T c 2 1
+T i 2 0
+
+10 c misc
+Q How must the name of a method begin for `unittest` to run it as a test?
+A With `test`.
+P test
+W run / check / assert / self
+E `test_empty_list` is run; `check_empty_list` is not.
+X The class name does not decide it.
+T c test
+T i check
+
+11 c scen
+Q `average([])` should raise a `ValueError`. Which assertion checks this?
+A `assertRaises`
+P assertraises / assert raises / raises
+W assertequal / asserttrue / assertisnone / assertin
+E `with self.assertRaises(ValueError):` goes around the call.
+X `assertEqual` compares two values, and here there is no value to compare.
+T c assertRaises(ValueError)
+T i assertEqual
+
+12 s explain
+Q Why use `assertAlmostEqual` for `0.1 + 0.2`?
+A Floats have tiny **rounding errors**, so an exact test would **fail**.
+P rounding / rounded / not exact / isn't exact / not exactly / isn't exactly / inexact / not accurate / isn't accurate / float / floats / floating point / tiny error / tiny errors / small error / small errors / tiny difference / 0.30000000000000004 / would fail / can't be stored exactly / cannot be stored exactly / binary / precision / not precise
+W it is faster / the numbers are strings
+E It checks to 7 decimal places.
+X The sum is not exactly equal to 0.3 in Python.
+T c because of floating point rounding errors
+T i it is faster
+
+13 c explain
+Q What does `setUp` do in a test case?
+A It runs **before each test**, to build a **fresh** object.
+P before each / before every / fresh / new object / new copy / start of each / start of every / clean / starting state / resets / reset
+W runs once at the end / after each test / installs python
+E No test then depends on what another one left behind.
+X It does not run only once for the whole class.
+T c it runs before every test to make a new object
+T i runs once at the end
+
+14 s scen
+Q A test passes on its own but fails when it runs after another test. What is the most likely cause?
+A The tests **share data**: one is changed by what the **other left behind**.
+P share / shared / shares / sharing / left behind / left over / leftover / leftovers / changed by the other / changed by another / other test changed / first test changed / not independent / aren't independent / isn't independent / depend on / depends on / dependent / same object / same list / same data / global / setup / not reset / isn't reset / wasn't reset
+W python is broken / it has a syntax error
+E Independent tests give the same result in any order.
+X It is not a syntax error, because then neither of them would run.
+T c they share the same object, so the tests are not independent
+T i it has a syntax error
+
+@ Test driven development
+
+15 c scen
+Q You have written a test, and it fails because the function does not exist yet. What do you do next in test driven development?
+A Write the **simplest code** that makes the test **pass**.
+P simplest code / simple code / just enough / minimum code / smallest amount / make it pass / makes it pass / make the test pass / makes the test pass / so it passes / so that it passes / so the test passes / write the function / write the code / write code / green
+W delete the test / refactor now / change the test / write more tests first
+E This moves the cycle from red to green.
+X Tidying the code comes after the test passes.
+T c write the simplest code to make it pass
+T i delete the test
+
+16 c explain
+Q Why should a new test be seen to fail first?
+A It proves that the test **can fail**, so it really **checks** something.
+P can fail / able to fail / really test / really tests / really check / really checks / actually test / actually tests / actually check / actually checks / test works / works properly / not always pass / doesn't always pass / does not always pass / would always pass / always passes / tests something / checks something / testing something / checking something / working test
+W to waste time / so the code is deleted / because python needs it
+E A test that can never fail gives false comfort.
+X A failure at this stage is good news.
+T c to show that the test actually works and can fail
+T i because python needs it
+
+17 c explain
+Q What happens in the refactor stage?
+A The code is **tidied**, and **what it does** stays the same.
+P tidy / tidied / tidying / clean / cleaned / cleaning / clean up / cleaner / improve / improved / improving / simplify / simplified / restructure / restructured / rewritten / rewrite / neater / more readable / clearer / better structure / remove repetition / duplicate
+W new features are added / tests are deleted / the program is released
+E The tests are run again to prove that nothing has changed.
+X Adding a feature starts a new cycle with a new test.
+T c the code is cleaned up without changing what it does
+T i new features are added
+
+18 s output
+Q What does this program display?
+```python
+def is_leap(year):
+    return year % 4 == 0
+tests = {2024: True, 2023: False, 1900: False, 2000: True}
+failed = [y for y, expected in tests.items() if is_leap(y) != expected]
+print(failed)
+```
+A `[1900]`
+P 1900
+W 2000 / 2023 / 2024 / empty / 1900 or / or 1900
+E 1900 divides by 4, but it is a century that does not divide by 400.
+X The code is not finished: it needs the rule for centuries.
+T c [1900]
+T i [2000]
+
+19 s explain need=2
+Q Give one benefit and one cost of the red, green, refactor way of working.
+A Every feature is **tested**, so changes are **safe**; but it takes **more time** at the start.
+P tested / test / tests / safe / safer / bugs / errors / faults / mistakes / confidence / confident / early / reliable / breaks something / better design
+P time / slower / slow / longer / discipline / more code / extra code / more work / extra work / effort
+W it needs no testing / it removes all bugs
+E The tests also show at once when a later change breaks something.
+X It does not replace integration or acceptance testing.
+T c everything is tested but it takes more time
+T p everything is tested
+T i it removes all bugs
+
+@ Test data and exceptions
+
+20 c scen
+Q A password must have from 8 to 20 characters. Give the lengths of two boundary tests at the lower end: one accepted and one rejected.
+A **8** is accepted, and **7** is rejected.
+P all: 8 & 7
+W 9 and 8 / 20 and 21 / seq: 7 & accepted & 8 & rejected
+E Most mistakes are made at the edge, such as `>` in place of `>=`.
+X 1 character is erroneous data too, but it is not at the boundary.
+T c 8 and 7
+T i 20 and 21
+
+21 c output
+Q What does this program display?
+```python
+class TooSmall(Exception):
+    pass
+def check(n):
+    if n < 10:
+        raise TooSmall("needs 10")
+    return "fine"
+try:
+    print(check(3))
+except TooSmall as error:
+    print("Stopped:", error)
+finally:
+    print("End")
+```
+A **Stopped: needs 10**, then **End**.
+P seq: stopped & needs 10 & end
+W fine / only end
+E `raise` leaves the function at once, so nothing is returned.
+X `finally` runs whether or not there was an error.
+T c Stopped: needs 10 End
+T i fine End
+
+22 c scen
+Q A function is asked for the average of an empty list. Why is raising an exception better than returning 0?
+A 0 **looks like a real answer**, so the mistake would be **hidden**.
+P real answer / real average / real result / valid answer / valid average / valid result / proper answer / looks right / looks correct / looks like / seems right / seems correct / seem correct / hidden / hide / hides / misleading / mislead / misled / wrong answer / not notice / wouldn't notice / not be noticed / unnoticed / could be the average / could be an average / could be a real / might be a real / silently / confuse / confused / confusing / not the average / isn't the average / incorrect
+W 0 is slower / exceptions are faster / it saves memory
+E The caller can then decide what to do about it.
+X A program that fails quietly is harder to put right.
+T c because 0 looks like a real average so nobody would notice the problem
+T i it saves memory
+
+23 s output
+Q What does this program display?
+```python
+def halve(text):
+    try:
+        return int(text) / 2
+    except ValueError:
+        return -1
+print(halve("9"), halve("nine"))
+```
+A **4.5**, then `-1`.
+P seq: 4.5 & -1
+W seq: 4 & -1
+E Only the second call raises a `ValueError`.
+X `/` gives a real number, so the first answer is not 4.
+T c 4.5 -1
+T i 4 -1
+
+24 c misc
+Q Who decides whether the finished system passes acceptance testing?
+A The **customer**.
+P customer / client / customers / clients / person who ordered / people who ordered / buyer / who asked for it
+W the programmer / the developer / alpha testers
+E They check it against what they asked for, in their own setting.
+X The developers have already finished system testing by then.
+T c the client
+T i the programmer
+
+25 s scen
+Q A black box tester has the rule "delivery is free for orders of £50 or more". Which two order values, to the nearest penny, should be tested on either side of £50?
+A **£49.99** and **£50.01**.
+P all: 49.99 & 50.01
+W all: 49 & 51 / 10 / 20 / 100
+E With £50 itself, they show exactly where the rule changes.
+X £10 and £100 follow the same rules, but they would miss a mistake at the boundary.
+T c £49.99 and £50.01
+T i £10 and £100
+
+26 s exam self exam=4
+Q A function `shipping(weight)` must return 3 for weights up to and including 2 kg, 5 for weights above 2 and up to 10 kg, and raise a `ValueError` for anything else. Design a set of unit tests for it, with expected results.
+A Test 1 gives 3 as a normal value. Test 2 gives 3, because it is on the boundary, and 2.1 gives 5. Test 10 gives 5, because it is on the upper boundary, and 10.1 raises a `ValueError`. Test 0 and a negative weight such as `-1` also raise a `ValueError`.
+P A normal value for each price, with the expected result
+P The boundary at 2, with a value just above it
+P The boundary at 10, with a value just above it that raises an error
+P A zero or negative weight that raises an error
+E Write the expected result before you run anything.
+X Three tests from the middle of each range would miss every boundary mistake.

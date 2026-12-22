@@ -1,0 +1,318 @@
+@ Scheduling
+
+1 c scen
+Q Jobs X, Y and Z arrive together and need 6, 2 and 4 units. In which order does shortest job first run them?
+A **Y, Z, X**.
+P seq: y & z & x / yzx
+W seq: x & y & z / xyz
+E The smallest burst time goes first.
+X First come first served could run them as X, Y, Z.
+T c Y, Z, X
+T i X, Y, Z
+
+2 c calc
+Q Jobs with burst times 6, 2 and 4 all arrive at time 0 and run in that order. What is the average waiting time?
+A About **4.67**: the waits are 0, 6 and 8.
+P 4.67 / 4.7 / 4.66 / 14/3 / 14 / 3 / 4.6
+W 4 or / 12 / 8 or / 14 or / 3 or / or 3
+E 0 + 6 + 8 is 14, shared between 3 jobs.
+X The first job waits 0 units, not 6.
+T c 4.67
+T i 12
+
+3 c calc
+Q A process arrives at time 3, needs 4 units, and finishes at time 15. What is its turnaround time?
+A **12**.
+P 12
+W 15 / 8 / 11 / 4 or
+E Turnaround time runs from arrival to completion: 15 take away 3.
+X Its waiting time is 8, which leaves out the 4 units of running.
+T c 12
+T i 8
+
+4 c explain
+Q What is the convoy effect in first come first served?
+A **Short jobs** are stuck **waiting** behind one **long job**.
+P makes the short / makes short / short ones wait / short jobs wait / short processes wait / make short / behind a long / behind one long / behind the long / behind a big / behind a slow / waiting for a long / wait for a long / stuck behind / long job at the front / long process at the front / long job first / long process first / delays / delayed / held up / holds up
+W processes travel together / they run at the same time
+E It raises the average waiting time.
+X Nothing is starved: every job does run in the end.
+T c short jobs have to wait behind a long one
+T i they run at the same time
+
+5 c compare
+Q What can a preemptive scheduler do that other schedulers cannot?
+A **Take the processor away** from a running process.
+P take the processor / takes the processor / take away / takes away / taking the processor / interrupt / interrupts / interrupted / stop a running / stops a running / stop a process / stops a process / pause a / pauses a / pause the / pauses the / before it finishes / before it has finished / swap out / swaps out / forcibly / kick out / remove a running / switch before
+W runs faster / predicts the future / runs before it arrives
+E Round robin is preemptive, and shortest job first is not.
+X It has nothing to do with guessing what comes next.
+T c it can interrupt a process before it has finished
+T i predicts the future
+
+6 c output
+Q What does this program display?
+```python
+queue = [("A", 3), ("B", 1), ("C", 2)]
+order = ""
+while queue:
+    name, left = queue.pop(0)
+    order += name
+    if left > 1:
+        queue.append((name, left - 1))
+print(order)
+```
+A **ABCACA**.
+P abcaca
+W aaabcc / abc
+E Each process has one unit and then joins the back of the queue.
+X This is round robin with a quantum of 1.
+T c ABCACA
+T i AAABCC
+
+7 c explain
+Q What goes wrong in round robin if the quantum is very short?
+A Too much time goes on **context switches**.
+P context switch / context switches / context switching / switching / swapping / switches / overhead / saving and loading
+W it becomes first come first served / jobs are lost / starvation
+E Saving and loading a process takes time and does no useful work.
+X A very long quantum is what makes it behave like first come first served.
+T c the processor wastes time switching between processes
+T i it becomes first come first served
+
+8 s scen
+Q In a multi level feedback queue, a process uses its whole quantum. What happens to it?
+A It is **moved down** to a **lower priority** queue.
+P moved down / moves down / move down / goes down / demoted / demote / lower priority / lower queue / queue below / next queue down / lower level / priority is lowered / priority goes down / drops down / dropped
+W moved up / it is ended / stays at the top / promoted
+E Long calculations sink, and short interactive jobs stay near the top.
+X It is not stopped: it runs again later, with a longer slice.
+T c it is moved down to a lower priority queue
+T i it is ended
+
+9 s explain
+Q How does ageing stop a process from being starved?
+A The longer it **waits**, the more its **priority is raised**.
+P priority is raised / raises its priority / raise its priority / raises the priority / raise the priority / priority goes up / priority increases / priority is increased / increases its priority / increase its priority / increases the priority / increase the priority / higher priority / higher queue / moved up / moves up / moves it up / promoted / promotes / gets more important
+W it is deleted when old / priority is lowered / it runs faster
+E Sooner or later it reaches the top and runs.
+X Its burst time does not change.
+T c its priority goes up the longer it waits
+T i it is deleted when old
+
+10 s scen
+Q One queue serves people who are typing, and response time matters most. Choose between shortest job first and round robin.
+A **Round robin**: every process **starts soon**.
+P round robin / round-robin
+W shortest job
+E Nobody waits for a long job to finish before getting a turn.
+X Round robin may have the longer average waiting time, but that is not what matters here.
+T c round robin
+T i shortest job first
+
+@ Concurrency
+
+11 c compare
+Q How is parallelism different from concurrency?
+A **Parallel** tasks run **at the same instant**, on separate cores; **concurrent** tasks are only **in progress together**.
+P pair: parallel / parallelism ~ same instant / same time / same moment / simultaneously / separate cores / different cores / several cores / multiple cores / more than one core / many cores / multiple processors / several processors / at once ; pair: concurrent / concurrency ~ take turns / taking turns / switch / switches / switching / swap / one core / single core / in progress / overlap / overlapping
+W seq: concurrency & same instant & parallelism & turns / they are the same
+E One core can run tasks concurrently, but not in parallel.
+X The two words are often used as if they meant the same.
+T c parallel means running at the same time on different cores
+T i they are the same
+
+12 c output
+Q What does this program display?
+```python
+def task(name, steps):
+    for n in range(steps):
+        print(name, end="")
+        yield
+waiting = [task("X", 1), task("Y", 3)]
+while waiting:
+    t = waiting.pop(0)
+    try:
+        next(t)
+        waiting.append(t)
+    except StopIteration:
+        pass
+```
+A **XYYY**.
+P xyyy
+W xyxyxy / yyyx / xy
+E X runs once and finishes, and then Y has every turn.
+X `yield` pauses a task; it does not end it.
+T c XYYY
+T i XYXYXY
+
+13 c scen
+Q Tasks A and B each read a counter of 7, add 1 and write it back. Both read before either writes. What is the counter at the end?
+A **8**.
+P 8
+W 9 / 7 or / 14
+E Both write 8, so one of the updates is lost.
+X The right answer would have been 9.
+T c 8
+T i 9
+
+14 c explain
+Q Why are race conditions hard to find by testing?
+A They depend on **timing**, so they happen only **sometimes**.
+P timing / sometimes / not every time / doesn't happen every time / does not happen every time / occasionally / rare / rarely / random / unpredictable / hard to reproduce / can't be reproduced / not always / doesn't always / does not always / intermittent / order they run / different order / once in a
+W they are spelled wrongly / they are syntax errors / they always crash
+E The program can pass a thousand tests and then fail.
+X They are not caught by checking the syntax.
+T c because they only happen sometimes depending on the timing
+T i they are syntax errors
+
+15 c def
+Q What is a critical section?
+A A part of the code that **only one task at a time** may run, because it uses **shared data**.
+P one task at a time / one thread at a time / one process at a time / only one task / only one thread / only one process / one at a time / shared data / shared resource / shared memory / shared variable / same data / must not be interleaved / mustn't be interrupted / must not be interrupted
+W the most important part / the first lines / code that crashes
+E A lock is taken before it and released after it.
+X "Critical" does not mean that it is the most important code.
+T c code which only one thread at a time can run
+T i the most important part
+
+16 c output
+Q What does this program display?
+```python
+lock = {"held": False}
+waited = 0
+def user(name):
+    global waited
+    while lock["held"]:
+        waited += 1
+        yield
+    lock["held"] = True
+    yield
+    lock["held"] = False
+a, b = user("a"), user("b")
+next(a)
+next(b)
+next(b)
+next(a, None)
+next(b)
+print(waited, lock["held"])
+```
+A **2 True**.
+P seq: 2 & true
+W 1 true / 3 true / 2 false / 0
+E b waits twice, and then takes the lock when a lets it go.
+X b does not get the lock while a still holds it.
+T c 2 True
+T i 0 False
+
+17 s compare
+Q How does a semaphore differ from a lock?
+A A semaphore is a **counter** that lets **up to n** tasks in; a lock lets in **one**.
+P counter / count / counts / up to n / more than one / several / many tasks / a number of / limited number / set number / fixed number / multiple / n tasks
+W it is faster / it is for one task only
+E For example, it can allow 5 connections to a database at once.
+X A semaphore set to 1 behaves much like a lock.
+T c it lets more than one task in at a time
+T i it is faster
+
+@ Deadlock
+
+18 c scen
+Q Task 1 holds the printer and wants the scanner. Task 2 holds the scanner and wants the printer. What is this called?
+A **Deadlock**.
+P deadlock / deadlocked / dead lock
+W starvation / race condition / livelock / infinite loop
+E Neither can go on, and neither will let go.
+X Starvation is one task never having its turn while others carry on.
+T c deadlock
+T i starvation
+
+19 c misc need=2
+Q Four conditions are needed for deadlock. One is mutual exclusion. Name two of the others.
+A **Hold and wait**, **no preemption** and **circular wait** are the other three.
+P hold and wait / hold & wait / holding and waiting / holding one / holds one / all: hold & wait
+P no preemption / no pre-emption / not preemptive / pre-emption / preemption / pre emption / can't be taken / cannot be taken / not be taken away / can't take / cannot take / forcibly
+P circular / circle / ring / cycle
+W starvation / a race
+E Breaking any one of the four makes deadlock impossible.
+X Starvation is a different problem.
+T c hold and wait, circular wait
+T p circular wait
+T i starvation
+
+20 s scen
+Q Every task must take lock 1 before lock 2. Why does this prevent deadlock?
+A A **circular wait** is impossible: nobody can hold lock **2 while waiting for lock 1**.
+P can't be circular / can't be a circular / cannot be a circular / no circular / circular / circle / cycle / ring / all: hold & 2 & 1 / all: holds & 2 & 1 / all: holding & 2 & 1 / all: has & 2 & 1 / all: second & first & wait / all: second & first & waiting / not waiting for each other / can't wait for each other / cannot wait for each other / never wait for each other / not both waiting / wait for each other
+W the locks are faster / it removes the locks
+E The task that has lock 1 will always be able to go on to lock 2.
+X The locks are all still there.
+T c because there can't be a circular wait
+T i it removes the locks
+
+21 s compare
+Q How is starvation different from deadlock?
+A In **starvation**, **others carry on** and one task never has a turn; in **deadlock**, **none** of them can move.
+P others carry on / others keep / others still / others are chosen / others run / others get / other tasks run / other tasks carry / other tasks keep / other processes run / other processes carry / one task never / one process never / never gets a turn / never has a turn / never gets a go / never gets chosen / never runs / only one task / only one process / kept waiting / keeps waiting / keeps being / always chosen / not chosen / low priority ; pair: deadlock ~ none / neither / all / both / each other
+W they are the same / starvation is when memory runs out
+E Ageing cures starvation, but it does not cure deadlock.
+X Neither has anything to do with running out of memory.
+T c in starvation other tasks keep running but one never gets a turn
+T i they are the same
+
+@ Threads, processes and speed
+
+22 c compare
+Q Do two threads of one process share memory? Do two processes? State both.
+A **Threads share** memory; **processes do not**.
+P threads share / threads do / threads can share / thread shares / threads yes / shared by threads / shared between threads / processes don't / processes do not / processes have their own / processes don't share / processes do not share / separate memory
+W seq: processes & share & threads & don't / seq: processes & share & threads & not / seq: processes & do & threads & don't / both share / threads don't share / threads do not share / only processes share / neither shares
+E Sharing makes threads quick to work with, and is the source of race conditions.
+X Processes must pass messages to exchange data.
+T c threads share memory but processes don't
+T i both share
+
+23 s explain
+Q Standard Python threads speed up 20 downloads but not 20 long calculations. Why?
+A Only **one thread runs Python code** at a time, but the lock is **released while waiting**.
+P gil / global interpreter lock / one thread at a time / only one thread / one at a time / waiting / wait / waits / released while / idle
+W downloads are smaller / calculations are in another language / the internet is faster
+E Separate processes are the way to share out heavy calculation.
+X It is not because the computer has only one core.
+T c because of the global interpreter lock, only one thread can run at a time but they can wait together
+T i downloads are smaller
+
+24 s calc
+Q By Amdahl's law, 75% of a program can run in parallel. What is the greatest possible speed up, however many processors there are?
+A **4** times.
+P 4 / four
+W 75 / 3 or / 1.33 / unlimited / 100
+E The 25% that cannot be shared sets the limit: 1 divided by 0.25.
+X Adding processors without end does not make it endlessly faster.
+T c 4 times
+T i unlimited
+
+25 s output
+Q What does this program display?
+```python
+def speedup(p, n):
+    return 1 / ((1 - p) + p / n)
+print(round(speedup(0.5, 5), 2))
+```
+A **1.67**.
+P 1.67
+W 5 / 2.5 / 0.6
+E Half of the work takes 0.5, and the other half takes 0.1, so the time is 0.6 of what it was.
+X Five processors do not make this program five times faster.
+T c 1.67
+T i 2.5
+
+26 s exam self exam=4
+Q Two tasks each transfer money between the same two bank accounts. Explain how a lock on each account prevents a race condition, and how it could cause a deadlock instead.
+A Without locks, both tasks could read a balance before either writes it, and one update would be lost. With a lock on each account, a task must hold the lock before it reads and writes, so the other has to wait. If task 1 locks account A and then wants B, while task 2 has locked B and wants A, each waits for the other and neither can finish. Making both tasks lock the accounts in the same order prevents this.
+P Describes the lost update that happens without a lock
+P A lock lets only one task read and write an account at a time
+P Each task holds one lock and waits for the other
+P Gives a remedy, such as always locking in the same order
+E Name the two accounts and follow the steps in order: it makes the answer precise.
+X "The program goes into an infinite loop" does not describe a deadlock: the tasks are waiting, not looping.

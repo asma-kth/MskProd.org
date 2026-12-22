@@ -1,0 +1,293 @@
+@ Compression
+
+1 c calc
+Q A 900 KB file is compressed to 150 KB. What is the compression ratio?
+A **6 to 1**.
+P 6 / six
+W 750 / 0.17 / 1 to 6 / 5 or
+E The original size is divided by the compressed size.
+X The saving is 750 KB, but that is not the ratio.
+T c 6 to 1
+T i 750
+
+2 c scen
+Q Which kind of compression must be used for a program file, and why?
+A **Lossless**: every bit is needed, or the program **may not run**.
+P lossless / loss less
+W lossy
+E One changed bit could change an instruction.
+X Lossy compression would throw some of the bits away.
+T c lossless because every bit matters
+T i lossy
+
+3 c output
+Q What does this program display?
+```python
+from itertools import groupby
+text = "WWWWWBBW"
+print("".join(str(len(list(g))) + k for k, g in groupby(text)))
+```
+A **5W2B1W**.
+P 5w2b1w
+W 6w2b / w5b2w1 / 8
+E There are three runs, and the last W is a run of its own.
+X The two groups of W cannot be added together, because the order would be lost.
+T c 5W2B1W
+T i 6W2B
+
+4 c scen
+Q Decode the run length code `3X1Y2Z`.
+A **XXXYZZ**.
+P xxxyzz
+W xyz / xxxyyzz
+E Each number says how many times to repeat the symbol after it.
+X The single Y still needs its count of 1.
+T c XXXYZZ
+T i XYZ
+
+5 c scen
+Q What does run length encoding do to the size of `HELP`?
+A It **doubles** it: `1H1E1L1P`.
+P double / doubles / doubled / bigger / larger / longer / increase / increases / increased / grows / twice / 8 / worse
+W smaller / halves / no change / the same
+E There are no runs, so every letter gains a count.
+X Compression does not always make a file smaller.
+T c it makes it bigger
+T i smaller
+
+6 c explain
+Q How does dictionary coding save space?
+A A **repeated sequence** is replaced by a **short reference** to an earlier one.
+P reference / references / refer / refers / short code / shorter code / code number / index / pointer / points to / repeated sequence / repeated sequences / repeated word / repeated words / repeated phrase / repeated phrases / repeated pattern / repeated patterns / repeats / repeating
+W words are spelled more shortly / it removes the vowels / it deletes words
+E The more a text repeats itself, the better it works.
+X Nothing is thrown away: it is lossless.
+T c repeated words are replaced with a short code
+T i it deletes words
+
+7 s explain
+Q Why does zipping an MP3 file hardly change its size?
+A It is **already compressed**, so there are few **patterns** left.
+P already compressed / already been compressed / been compressed / no pattern / no patterns / few patterns / little repetition / no repetition / not much repetition / no repeats / few repeats / looks random / already small / nothing left
+W music cannot be stored / mp3 is too large / zip is only for text
+E Data with no pattern cannot be compressed any further.
+X ZIP works on any kind of file.
+T c it has already been compressed
+T i zip is only for text
+
+@ Huffman coding
+
+8 c misc
+Q In Huffman coding, which symbols get the shortest codes?
+A The **most frequent** ones.
+P most frequent / most common / most often / highest frequency / highest count / frequent / common / appear most / used most / appear the most / used the most / occur most / commonest / popular
+W rare / least / first in the alphabet / vowels
+E Fewer bits are then spent on what appears most.
+X The rare symbols get the long codes.
+T c the most common ones
+T i the least common ones
+
+9 c scen
+Q The counts are A 9, B 2, C 5 and D 3. Which two are joined first in a Huffman tree?
+A **B and D**, the two smallest.
+P all: b & d
+W a and c / c and d / b and c / a and b / a and d
+E Their new node has a count of 5.
+X Joining the two largest first would give the longest codes to the common symbols.
+T c B and D
+T i A and C
+
+10 s scen
+Q The codes are A = 0, B = 10 and C = 11. Decode `0101100`.
+A **ABCAA**.
+P abcaa
+W abaca / aabca / acbaa
+E Read from the left: 0, 10, 11, 0, 0.
+X No code is the start of another, so there is only one way to read it.
+T c ABCAA
+T i ABACA
+
+11 s calc
+Q The codes are A = 0, B = 10 and C = 11, and a message has 6 A's, 2 B's and 1 C. How many bits long is it?
+A **12**.
+P 12
+W 9 / 72 / 18 / 5
+E 6 times 1, plus 2 times 2, plus 1 times 2.
+X At 8 bits for each letter it would take 72.
+T c 12
+T i 9
+
+@ Ciphers
+
+12 c output
+Q What does this program display?
+```python
+word = "XYZ"
+print("".join(chr((ord(c) - 65 + 4) % 26 + 65) for c in word))
+```
+A **BCD**.
+P bcd
+W abc / tuv / cde
+E The shift is 4, and it wraps from Z back to A.
+X The `% 26` is what makes it wrap.
+T c BCD
+T i ABC
+
+13 c explain
+Q Why is a Caesar cipher easy to break by brute force?
+A There are only **25 keys** to try.
+P 25 / 26 / few keys / not many keys / small number of keys / so few / only a few / not enough keys / limited number of keys / try them all / try all / try every
+W it uses numbers / it is very old / it has a long key / 25 or / or 25
+E A computer tries them all in an instant.
+X Its age is not the reason.
+T c there are only 25 shifts to try
+T i it is very old
+
+14 c scen
+Q In a long secret message made with a Caesar cipher, J is the most common letter. What does this suggest, and what is the shift?
+A J stands for **E**, so the shift is **5**.
+P 5 / five / all: e & 5
+W 10 / 4 or / 6 or
+E E is the most common letter in English, and J comes 5 letters after it.
+X The guess works best with a long message.
+T c J is probably E so the shift is 5
+T i 10
+
+15 s explain
+Q How does the Vigenere cipher defeat simple frequency analysis?
+A The **same letter** is changed in **different ways**, because the key gives different shifts.
+P different letters / different ways / different letter / different shift / different shifts / different ciphertext / different each time / several shifts / shift changes / shifts change / more than one shift / not always the same / isn't always the same / doesn't always become the same / does not always become the same / changes shift
+W it uses capital letters / it removes the letter e / it has no key
+E Each letter of the keyword gives its own shift.
+X It can still be broken, because the keyword repeats.
+T c the same letter gets different shifts so it becomes different letters
+T i it removes the letter e
+
+16 s output
+Q What does this program display?
+```python
+message = 0b1100
+key = 0b1010
+secret = message ^ key
+print(format(secret, "04b"), format(secret ^ key, "04b"))
+```
+A **0110 1100**.
+P seq: 0110 & 1100
+W seq: 1000 & 1100 / seq: 1110 & 1010
+E XOR with the same key a second time brings the message back.
+X The second number is the message, not the key.
+T c 0110 1100
+T i 1000 1100
+
+17 s misc need=3
+Q A one time pad is perfectly secure only if its key meets three conditions. What are they?
+A It is truly **random**, **as long as the message**, and **never used again**.
+P random
+P as long as / same length / long as the message / equal in length / length of the message
+P never used again / never reused / not reused / isn't reused / not be reused / used once / only used once / used only once / one use / never used twice / not used twice / once only / only once / not used again / isn't used again
+W it is a short word / it is public
+E Sharing such a long key safely is the hard part.
+X Using a key twice lets an attacker remove it.
+T c random, as long as the message and only used once
+T p random
+T i it is a short word
+
+@ Public key cryptography
+
+18 c explain
+Q What problem of symmetric encryption does public key encryption solve?
+A **Sharing the key** safely.
+P sharing the key / share the key / key exchange / key distribution / exchange keys / exchange the key / send the key / sending the key / get the key to / getting the key / key has to be sent / key must be sent / key could be intercepted / key might be intercepted / same key / key to the receiver / deliver the key / pass on the key / swap keys
+W it is too slow / it uses too much memory / passwords are short
+E The public key can be sent openly, because it only locks.
+X Symmetric encryption is the faster of the two, so speed is not the problem.
+T c how to share the key safely
+T i it is too slow
+
+19 c scen
+Q Dev wants to send Ola a secret message. Whose key does Dev encrypt with, and is it public or private?
+A **Ola's public** key.
+P all: ola & public / all: ola's & public / receiver's public / recipient's public / all: receiver & public
+W ola's private / dev's public / dev's private / his own / their own
+E Only Ola's private key can then unlock it.
+X Dev's own private key would let everyone read it.
+T c Ola's public key
+T i Dev's private key
+
+20 c scen
+Q Dev wants to prove that a message really came from Dev. Whose key signs it, and is it public or private?
+A **Dev's private** key.
+P all: dev & private / all: dev's & private / sender's private / their own private / all: own & private / all: sender & private
+W ola's private / dev's public / ola's public
+E Anyone can check the signature with Dev's public key.
+X A public key proves nothing, because everybody has it.
+T c Dev's private key
+T i Dev's public key
+
+21 s output
+Q What does this program display?
+```python
+n, e, d = 33, 3, 7
+secret = pow(4, e, n)
+print(secret, pow(secret, d, n))
+```
+A **31 4**.
+P seq: 31 & 4
+W 64 4 / 12 4
+E 4 cubed is 64, and 64 leaves 31 when divided by 33. The private key brings back 4.
+X The remainder is what is sent, not 64.
+T c 31 4
+T i 64 4
+
+22 s explain
+Q HTTPS uses asymmetric encryption first and symmetric encryption afterwards. Why does it change over?
+A **Symmetric** encryption is much **faster**.
+P faster / quicker / slow / slower / speed / quick / less processing / less time / efficient
+W it is older / symmetric is more secure / the key runs out
+E The first step only agrees a session key.
+X It is not because asymmetric encryption is unsafe.
+T c because symmetric is much faster
+T i symmetric is more secure
+
+@ Hashing
+
+23 c compare
+Q Give one way in which hashing differs from encryption.
+A A hash **cannot be reversed**: there is **no key**.
+P can't reverse / cannot reverse / not reverse / can't undo / cannot undo / can't be reversed / cannot be reversed / not reversible / isn't reversible / irreversible / one way / one-way / can't be undone / cannot be undone / no key / doesn't use a key / does not use a key / can't be decrypted / cannot be decrypted / can't decrypt / cannot decrypt / not be decrypted / can't get back / cannot get back / can't go back / cannot go back / fixed length / fixed size / same length / same size / can be reversed / can be decrypted / two way
+W a hash can be reversed / it is slower / they are the same
+E Encrypted data is meant to be read again; a hash is not.
+X A hash is not a secret message that someone can unlock.
+T c hashing is one way but encryption can be reversed
+T i they are the same
+
+24 c scen
+Q Two users pick the same password, and each has a random salt. What is different in the stored data?
+A Their **hashes** are different.
+P hash / hashes / hashed
+W nothing is different / passwords are / the usernames only
+E The salt is added to the password before it is hashed.
+X Without a salt, the two hashes would be identical and give it away.
+T c the hashes
+T i nothing is different
+
+25 s explain
+Q Why is a password hash made slow on purpose, by hashing thousands of times?
+A It makes **each guess** slow for an **attacker** who tries billions.
+P attacker / attackers / hacker / hackers / guess / guesses / guessing / brute force / dictionary attack / cracking / crack / trying lots / trying many / try lots / try many / try millions / try billions
+W it makes the password longer / it saves electricity / it saves memory
+E A tenth of a second is nothing in one login.
+X It does not make the password itself any stronger.
+T c it slows down attackers who are guessing passwords
+T i it saves memory
+
+26 s exam self exam=5
+Q A messaging app must keep messages secret, prove who sent them, and show whether they were changed. Explain how encryption, a digital signature and hashing work together to do this.
+A The message is encrypted, for example with a symmetric session key that was agreed by using public keys, so only the receiver can read it. The sender hashes the message and encrypts the hash with their own private key, which makes a digital signature. The receiver decrypts the signature with the sender's public key, and hashes the message that arrived. If the two hashes match, the message came from the sender and was not changed.
+P Encryption keeps the message secret, and only the right key can decrypt it
+P The sender hashes the message
+P The hash is encrypted with the sender's private key to make the signature
+P The receiver uses the sender's public key to recover the hash
+P Matching hashes show both who sent it and that it was not changed
+E Keep the keys straight: the receiver's public key for secrecy, and the sender's private key for a signature.
+X A signature on its own does not hide the message.
