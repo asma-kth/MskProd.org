@@ -36,6 +36,24 @@
     });
   })();
 
+  /* ---------------------------------------------------- focus reading
+     On unless this device has switched it off. The page's head sets the class
+     before anything is drawn; the font does the rest (tools/make_focus_font.py). */
+  (function () {
+    var root = document.documentElement, btns = document.querySelectorAll("[data-focus-read]");
+    function show() {
+      var on = !root.classList.contains("plain-read");
+      Array.prototype.forEach.call(btns, function (b) { b.setAttribute("aria-pressed", String(on)); });
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        store.set("plain-read", root.classList.toggle("plain-read"));
+        show();
+      });
+    });
+    show();
+  })();
+
   /* -------------------------------------------------------------- nav */
   var navBtn = document.getElementById("navToggle");
   var nav = document.getElementById("primaryNav");

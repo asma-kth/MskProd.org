@@ -400,6 +400,20 @@ https://mskprod.org (CORS, with `Content-Type` allowed); and keep nothing longer
 Before switching it on, update the privacy policy, because student writing would then leave the
 browser, and check it against the school's data protection arrangements.
 
+## Focus reading
+
+The start of every word on the site is in a heavier weight, in the style known as
+bionic reading, which some readers with ADHD find easier to follow. It is on
+unless the reader switches it off with the **Aa** button in the header, and the
+choice is kept on their own device (`mskprod:plain-read`).
+
+It is done by two fonts, `inter-focus` and `poppins-focus`, and not by changing
+the page: the words in the HTML, the games and the quizzes stay whole, so screen
+readers, copying, searching and marking are not affected. `tools/make_focus_font.py`
+makes them and explains the rules. Code, the logo, certificates and the boxes
+students type in stay plain. The canvas games draw their own text, so it does not
+reach the few words drawn inside their scenes.
+
 ## Screenshot buttons
 
 Every stretch task result (KS3, KS4 and KS5), the Level Up feedback and every marked exam style

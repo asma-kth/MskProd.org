@@ -57,3 +57,6 @@
   #ctc-cert, #ctc-cert * { visibility: visible; }
   #ctc-cert { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; box-shadow: none; border-radius: 0; filter: none; opacity: 1; }
 }
+
+/* a certificate is a formal page, so its words are never part bold */
+.ctc-cert { --font-body: var(--font-plain); --font-display: var(--font-title); }

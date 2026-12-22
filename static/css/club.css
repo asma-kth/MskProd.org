@@ -783,3 +783,6 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
   .cc-shot--turtle, .cc-shot--tk, .cc-shot--mb-board, .cc-shot--ai-phone { max-width: 105mm; }
   .cc-hero { grid-template-columns: 1fr; }
 }
+
+/* long block names wrap instead of leaving their box on a phone */
+.cc-chal p { overflow-wrap: anywhere; }

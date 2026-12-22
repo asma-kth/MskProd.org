@@ -10,3 +10,7 @@ JetBrains Mono Copyright 2020 The JetBrains Mono Project Authors
                https://github.com/JetBrains/JetBrainsMono
 
 The full licence text is at https://scripts.sil.org/OFL
+
+The files named inter-focus and poppins-focus are changed copies of Inter and
+Poppins, made for this site by tools/make_focus_font.py. They are under the
+same licence.

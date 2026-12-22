@@ -18,7 +18,7 @@ from .models import Topic, Unit, Course, Q, EQ
 
 SITE_NAME = "MskProd Computing"
 SITE_URL = "https://mskprod.org"
-CONTACT_EMAIL = "a.kethiri@mskprod.org"
+CONTACT_EMAIL = "mskprod8@gmail.com"
 TAGLINE = "UK computing revision, built for the top grade"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -194,8 +194,9 @@ def layout(*, title: str, description: str, path: str, body: str,
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-<link rel="preload" href="/assets/fonts/inter-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{{if(localStorage.getItem("mskprod:plain-read")==="true")document.documentElement.classList.add("plain-read")}}catch(e){{}}</script>
+<link rel="preload" href="/assets/fonts/inter-focus-1-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/poppins-focus-1-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6941224638209377"
      crossorigin="anonymous"></script>
@@ -216,6 +217,7 @@ def layout(*, title: str, description: str, path: str, body: str,
     </a>
     <nav class="nav" id="primaryNav" aria-label="Main">{nav}</nav>
     <div class="header-tools">
+      <button class="icon-btn focus-read" type="button" data-focus-read aria-pressed="true" aria-label="Focus reading: bold the start of each word" title="Focus reading: bold the start of each word"><span aria-hidden="true"><b>A</b>a</span></button>
       <button class="icon-btn" type="button" data-search-open aria-label="Search the site">{search_icon}</button>
       <button class="icon-btn nav-toggle" type="button" id="navToggle" aria-expanded="false"
               aria-controls="primaryNav" aria-label="Open menu">{menu}</button>

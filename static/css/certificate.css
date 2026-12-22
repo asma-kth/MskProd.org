@@ -118,3 +118,6 @@
   }
   .cert-svg { width: 297mm; height: 209.5mm; }
 }
+
+/* a certificate is a formal page, so its words are never part bold */
+.cert-svg { --font-body: var(--font-plain); --font-display: var(--font-title); }

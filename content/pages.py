@@ -253,7 +253,7 @@ No account and no subscription, as the site is paid for by advertising (see the 
 
 Independent of the exam boards, with original exam papers written to the structure of the real ones.
 
-Corrections: [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
+Corrections: [mskprod8@gmail.com](mailto:mskprod8@gmail.com).
 """
     path, html = _page(
         "/about/", "About MskProd Computing",
@@ -263,7 +263,7 @@ Corrections: [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
         ld=[{"@context": "https://schema.org", "@type": "AboutPage",
              "name": "About " + SITE_NAME, "url": SITE_URL + "/about/",
              "mainEntity": {"@type": "Person", "name": "Ms Kethiri", "jobTitle": "Head of the computing department",
-                            "email": "mailto:a.kethiri@mskprod.org"}}])
+                            "email": "mailto:mskprod8@gmail.com"}}])
     write(path, html)
     register(path, 0.6, "yearly")
     add_search("About", path, "Who writes this site, and why",
@@ -273,7 +273,7 @@ Corrections: [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
     privacy = """
 **Last updated: December 2026**
 
-MskProd Computing is run by Ms Kethiri, who is responsible for this policy and can be contacted at [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
+MskProd Computing is run by Ms Kethiri, who is responsible for this policy and can be contacted at [mskprod8@gmail.com](mailto:mskprod8@gmail.com).
 
 ## What this site does not do
 
@@ -307,6 +307,7 @@ The following may be stored locally:
 | Your answers and the time left on a timed exam paper | So a paper you are part way through is still there if you close the tab or lose power |
 | Which topics you have opened | So the course pages can show a small marker next to topics you have visited |
 | Whether you asked Pixel to stay quiet | So the mascot respects that |
+| Whether you switched focus reading off | So every page stays the way you chose |
 | Your Pixel Run progress: the level you reached, your stars, which challenges you have solved, and whether you chose quiz mode or calm mode | So the game can pick up where you stopped |
 | Your Computational Thinking Adventure progress: levels finished, stars, XP, badges, chests, your daily streak and your sound, voice and animation settings | So the adventure can pick up where you stopped |
 | The name you type on an adventure certificate | So it is still there next time you print it |
@@ -322,7 +323,7 @@ RESETBUTTON
 
 The contact form on this site sends nothing itself: it writes a message and opens your own email program, so the email is sent from your own account and you see it before it goes.
 
-If you email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org), your email address and your message are used only to reply to you and to deal with what you raised. They are never added to a mailing list or passed to anyone else, and they are deleted once they are no longer needed. You can ask for them to be deleted at any time.
+If you email [mskprod8@gmail.com](mailto:mskprod8@gmail.com), your email address and your message are used only to reply to you and to deal with what you raised. They are never added to a mailing list or passed to anyone else, and they are deleted once they are no longer needed. You can ask for them to be deleted at any time.
 
 ## The mascot
 
@@ -358,7 +359,7 @@ For the data Google collects through the adverts, Google is the data controller.
 
 This site is written for school age students, including Key Stage 3 pupils who may be as young as eleven, and it asks for no personal information from anybody of any age.
 
-Because the site carries advertising, adverts here are served as non personalised: they are chosen from the content of the page rather than from any profile of the reader, and they are not used to build one. If you are a parent or a teacher and have a question about this, please email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
+Because the site carries advertising, adverts here are served as non personalised: they are chosen from the content of the page rather than from any profile of the reader, and they are not used to build one. If you are a parent or a teacher and have a question about this, please email [mskprod8@gmail.com](mailto:mskprod8@gmail.com).
 
 ## Changes to this policy
 
@@ -366,7 +367,7 @@ If this policy ever changes, the date at the top of this page will be updated, a
 
 ## Contact
 
-If you have a question about privacy on this site, email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org) or use the [contact page](/contact/).
+If you have a question about privacy on this site, email [mskprod8@gmail.com](mailto:mskprod8@gmail.com) or use the [contact page](/contact/).
 """
     path, html = _page(
         "/privacy/", "Privacy Policy",
@@ -408,6 +409,7 @@ If you have a question about privacy on this site, email [a.kethiri@mskprod.org]
 + Colour is never the only way information is conveyed. Correct and incorrect quiz answers are marked with a symbol and text as well as a colour
 + Line length is limited to around 68 characters, and line height is generous, both of which materially help readers with dyslexia
 + The typeface is chosen for legibility rather than for style
++ **Focus reading** bolds the start of each word, which some readers with ADHD find easier to follow, and the **Aa** button at the top of every page switches it off or on
 
 ### Motion
 
@@ -458,7 +460,7 @@ The site aims to meet **WCAG 2.2 level AA**. If you find something that does not
 
 ## Reporting a problem
 
-If any part of this site is difficult or impossible for you to use, please tell me: email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org), or use the [contact page](/contact/?type=access), which fills in the page you were on. Accessibility problems are treated as bugs and are prioritised as such.
+If any part of this site is difficult or impossible for you to use, please tell me: email [mskprod8@gmail.com](mailto:mskprod8@gmail.com), or use the [contact page](/contact/?type=access), which fills in the page you were on. Accessibility problems are treated as bugs and are prioritised as such.
 """
     path, html = _page(
         "/accessibility/", "Accessibility",
