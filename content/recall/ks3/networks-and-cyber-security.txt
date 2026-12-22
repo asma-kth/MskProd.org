@@ -1,0 +1,313 @@
+@ Networks
+
+1 f def
+Q What is a network?
+A Two or more computers **connected** so they can **share** data and resources.
+P connected / connect / linked / joined / share / sharing / communicate
+E A school network connects every computer and printer.
+X One computer on its own is not a network.
+T c computers connected so they can share data
+T c linked computers
+T i one computer
+
+2 c compare need=2
+Q How is a LAN different from a WAN?
+A A LAN covers a **small area**, such as one school; a WAN covers a **large area**, such as a country.
+P small / one building / one school / one house / local / one site
+P large / big / wide / country / countries / world / city / cities / long distances
+E The internet is the largest WAN.
+X A LAN is not slower because it is small.
+T c a LAN covers a small area and a WAN covers a large area
+T c a LAN is one building, a WAN covers a whole country
+T p a LAN is small
+
+3 c misc
+Q What is the largest WAN in the world?
+A The **internet**.
+P internet
+W world wide web / web
+E It connects networks all over the world.
+X The web is a service on the internet, not the network itself.
+T c the internet
+T i the web
+
+4 c misc
+Q Give one advantage of networking computers.
+A Sharing **files**, **printers** and an **internet connection**, central **backups**, and managing accounts from **one place**.
+P share / sharing / files / printer / printers / hardware / internet connection / back up / backup / backed up / backups / central / centrally / manage / updates / accounts / communicate / work together
+E Sharing printers saves money.
+X Networking does not make each computer's processor faster.
+T c sharing files and printers
+T c backing up everything centrally
+T i each computer gets a faster processor
+
+5 c misc
+Q Give one disadvantage of a network.
+A The **cost** of setting it up, **malware spreads** quickly, and if the **server fails** everyone is affected.
+P cost / costs / expensive / malware / viruses / virus / spreads / spread / server fails / server goes down / everyone is affected / everyone affected / hackers / security
+E One infected computer can affect many others.
+X Sharing files is an advantage, not a disadvantage.
+T c malware can spread quickly
+T c if the server fails everyone is affected
+T i you can share files
+
+6 c term
+Q Which device connects devices within one network, sending data only to the right device?
+A A **switch**.
+P switch
+W router / hub
+E A router connects different networks together.
+X A switch does not connect to the internet by itself.
+T c a switch
+T i a router
+
+7 c term
+Q What does a NIC let a device do?
+A **Connect to a network** at all.
+P connect / connection / join / joins / access the network / on the network / network
+E NIC stands for network interface card.
+X A NIC does not store files.
+T c connect to a network
+T c join the network
+T i store files
+
+8 c term
+Q Which device lets devices connect to a network without cables?
+A A **wireless access point**.
+P wireless access point / access point / wap
+W switch / nic
+E Phones and laptops connect through it.
+X A switch needs cables.
+T c a wireless access point
+T c WAP
+T i a switch
+
+9 c def
+Q What is a server?
+A A powerful computer that **provides** files, web pages or other **services**.
+P provides / provide / serves / services / service / files / web pages / stores / powerful / shares
+E A web server sends you the pages you ask for.
+X A server is not a person who fixes computers.
+T c a powerful computer that provides files or web pages
+T c a computer that provides services to others
+T i a person who fixes computers
+
+10 c misc
+Q Give one advantage of wireless over wired connections.
+A Devices can **move freely**, with **no cables**.
+P move / moving / move around / freely / no cables / no wires / without cables / cable free / wire free / convenient / anywhere / portable
+W faster / more secure / more reliable
+E You can use a laptop anywhere in range.
+X Wired connections are faster and more secure.
+T c devices can move around freely
+T c no cables
+T i it is faster
+
+11 c explain
+Q Why is wireless less secure than wired?
+A The signal travels **through the air**, so it can be **picked up** by anyone nearby.
+P through the air / air / intercepted / intercept / anyone nearby / nearby / pick up / picked up / overheard / outside the building
+E Wired connections need physical access.
+X Wireless is not less secure because it is slower.
+T c the signal travels through the air and can be intercepted
+T c anyone nearby can pick it up
+T i it is slower
+
+@ The internet and the web
+
+12 c misc
+Q Give one service that runs on the internet but is not part of the web.
+A **Email**, **streaming** or **online gaming**.
+P email / e mail / streaming / stream / online gaming / gaming / games / video calls / messaging / file transfer / ftp
+W web pages / websites / web page / website
+E The web is web pages linked together.
+X A website is part of the web.
+T c email
+T c online gaming
+T i websites
+
+13 c explain
+Q Why does your computer need a DNS server when you type a web address?
+A Computers route by **number**, so DNS looks up the **IP address** for the name.
+P ip address / ip / number / numbers / look up / looks up / converts / translate / translates
+E DNS replies with something like 93.184.216.34.
+X DNS does not encrypt anything.
+T c DNS looks up the IP address for the name
+T c computers need the number, not the name
+T i to encrypt the page
+
+14 c explain
+Q Why might the packets of a web page arrive out of order?
+A They travel by **different routes**.
+P different routes / different paths / different ways / routes / paths / separately / some are faster / different directions
+E Your computer puts them back in order using their packet numbers.
+X Packets are not sent out of order on purpose.
+T c they travel by different routes
+T c they take different paths
+T i the server sends them backwards
+
+15 c misc need=2
+Q Give two things that each packet contains.
+A Part of the **data**, the **destination address**, the **sender's address** and a **packet number**.
+P data / part of the data / piece of the data / content / payload
+P destination / destination address / where it is going / receiver / recipient
+P sender / sender's address / source / where it came from
+P packet number / sequence / sequence number / order number
+E The packet number lets the packets be reassembled in order.
+X A packet does not hold the whole file.
+T c part of the data and the destination address
+T c the sender's address and a packet number
+T p the destination address
+
+16 c explain
+Q If one packet is lost, what has to be resent?
+A **Only that packet**, not the whole file.
+P only that packet / that packet / just that packet / just the lost one / only the lost / the lost packet / missing packet / that one
+W whole file / everything / all of it / all the packets
+E Splitting data up saves resending everything.
+X The whole file does not need resending.
+T c only that packet
+T c just the lost one
+T i the whole file
+
+17 c def
+Q What is a protocol?
+A A **set of rules** for how data is sent.
+P rules / rule / set of rules / standard / standards / agreed
+E Protocols let different computers understand each other.
+X A protocol is not a device.
+T c a set of rules for sending data
+T c agreed rules
+T i a cable
+
+18 c misc
+Q Which protocol sends email?
+A **SMTP**.
+P smtp
+W imap / http / https
+E IMAP retrieves email.
+X HTTP transfers web pages.
+T c SMTP
+T i IMAP
+
+19 c misc
+Q Which protocol transfers web pages with encryption?
+A **HTTPS**.
+P https
+W smtp / imap
+E Intercepted data cannot be read.
+X SMTP is for email.
+T c HTTPS
+T i SMTP
+
+20 c explain
+Q What does TCP/IP do?
+A It **splits** data into **packets**, addresses them and makes sure they all **arrive**.
+P packets / split / splits / addresses / address / arrive / arrives / delivered / delivery / reassemble
+E It is the set of protocols that the internet runs on.
+X TCP/IP does not encrypt web pages: HTTPS does that.
+T c splits data into packets and makes sure they arrive
+T c it addresses packets
+T i it encrypts data
+
+@ Cyber security
+
+21 c explain
+Q How does a worm spread?
+A Across a network **by itself**, with **no user action** needed.
+P by itself / on its own / itself / automatically / no user / without the user / without anyone / no action / across the network
+E A virus needs someone to open or share a file.
+X A worm does not wait for a file to be opened.
+T c across the network by itself
+T c automatically, with no user action
+T i when someone opens a file
+
+22 c def
+Q What is a Trojan?
+A Malware that **pretends to be useful** software, so the user **installs it** willingly.
+P pretends / pretending / disguised / disguise / looks like / useful / fake / real software / installs it / install it / willingly / tricked
+E It might pretend to be a free game.
+X A Trojan does not spread by itself like a worm.
+T c malware pretending to be useful software
+T c it is disguised as a real program
+T i it spreads by itself
+
+23 c def
+Q What is spyware?
+A Malware that **secretly records** what you do, including **what you type**.
+P records / record / recording / watches / watching / monitors / tracks / secretly / what you type / keystrokes / keys
+E It can capture passwords as you type them.
+X Spyware does not usually announce itself.
+T c it secretly records what you do
+T c it tracks what you type
+T i it speeds up your computer
+
+24 c def
+Q What is a brute force attack?
+A **Trying millions** of password **combinations** automatically.
+P trying / tries / try / every combination / combinations / millions / many passwords / lots of passwords / guessing / guesses / guess / all possible
+E Long passwords defeat it.
+X It does not trick a person: it guesses.
+T c trying millions of password combinations
+T c guessing every possible password
+T i sending a fake email
+
+25 c def
+Q What does a DoS attack do?
+A It **floods** a server with requests so real users **cannot get through**.
+P floods / flood / flooding / overloads / overload / too many requests / requests / traffic / crash / crashes / can't get through / cannot get through / can't access / cannot access
+E DoS stands for denial of service.
+X It does not steal files.
+T c it floods a server with requests
+T c it overloads the server so users cannot get in
+T i it steals passwords
+
+26 c explain
+Q Why must anti malware software be kept updated?
+A It checks against **known threats**, and **new threats** appear all the time.
+P new threats / new malware / new viruses / latest / known threats / recognise / recognize / up to date / newest / keep up / new ones
+E An out of date scanner misses the newest malware.
+X Updating it does not make the computer faster.
+T c new threats appear all the time
+T c so it can recognise the latest malware
+T i to make the computer faster
+
+27 c explain
+Q Encryption does not stop data being intercepted. What does it do?
+A It makes intercepted data **useless**, because it cannot be read **without the key**.
+P useless / unreadable / can't be read / cannot be read / can't read / cannot read / meaningless / scrambled / scrambles / key / without the key / can't understand / cannot understand
+E This distinction earns marks.
+X Encryption does not block the data being caught.
+T c it makes the data unreadable without the key
+T c it scrambles it
+T i it stops anyone intercepting it
+
+28 c explain
+Q How do backups help against ransomware?
+A The data can be **restored** without paying.
+P restore / restored / restoring / get back / recover / recovered / copy / copies / don't pay / do not pay / without paying / no need to pay
+E Ransomware encrypts your files and demands payment.
+X Backups do not stop ransomware getting in.
+T c the files can be restored without paying
+T c you can get your data back
+T i they stop the ransomware getting in
+
+29 c explain
+Q What do user access levels do?
+A Each person can only reach what their **role needs**.
+P role / roles / what they need / need / permission / permissions / restrict / restricts / limit / limits / certain files / some files / only allowed
+E A student cannot open staff files.
+X Access levels are not passwords.
+T c each person can only reach what their role needs
+T c they limit what files people can open
+T i they make passwords longer
+
+30 c explain
+Q Why do software updates count as a security measure?
+A They **close the security holes** that malware uses.
+P close / closes / fix / fixes / patch / patches / holes / gaps / bugs / weaknesses / vulnerabilities / flaws
+E Malware can get in through a bug in an old version, even if nobody clicks anything.
+X Updates are not only new features.
+T c they close the holes that malware uses
+T c they fix security bugs
+T i they add new colours

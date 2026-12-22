@@ -1,0 +1,290 @@
+@ The four techniques
+
+1 f term
+Q Name the four computational thinking techniques.
+A **Decomposition**, **abstraction**, **pattern recognition** and **algorithmic thinking**.
+P decomposition / decompose / decomposing
+P abstraction / abstract
+P pattern recognition / patterns / pattern
+P algorithmic thinking / algorithms / algorithm / algorithmic
+E They are used together to solve problems.
+X Coding is not one of the four: it comes after them.
+T c decomposition, abstraction, pattern recognition and algorithms
+T p decomposition and abstraction
+
+2 c scen
+Q Planning a school trip is split into choosing a destination, booking transport and collecting permission slips. Which technique is this?
+A **Decomposition**.
+P decomposition / decompose / decomposing / breaking it down / break it down / breaking down
+W abstraction / pattern
+E Each smaller job is easy enough to actually do.
+X Abstraction removes detail; decomposition splits the problem up.
+T c decomposition
+T i abstraction
+
+3 c def
+Q What is abstraction?
+A **Removing detail** that does not matter, so you can focus on what does.
+P removing detail / remove detail / removes detail / removing details / leave out / leaving out / ignore / ignoring / hiding detail / unnecessary / not needed / irrelevant / doesn't matter / does not matter / unimportant / focus on what matters
+E The skill is deciding what to leave out.
+X Abstraction is not breaking a problem into parts: that is decomposition.
+T c removing detail that does not matter
+T c ignoring unnecessary information
+T i breaking a problem into smaller parts
+
+4 c scen
+Q A map for a fire drill needs the rooms, corridors and exits. Give one detail it can leave out.
+A The **colour of the walls**, where the **sockets** are, or what is on the **noticeboards**.
+P colour / color / walls / sockets / noticeboards / noticeboard / posters / furniture / decorations / desks / chairs / displays / pictures / plants
+W exits / corridors / rooms / doors / stairs
+E Leaving it out is abstraction.
+X The exits must stay: they are the point of the map.
+T c the colour of the walls
+T c where the sockets are
+T i the exits
+
+5 s explain
+Q Why can detail that is irrelevant for one problem be essential for another?
+A It **depends on the purpose**: the sockets do not matter on a fire map, but they matter to an electrician.
+P depends / depends on the purpose / purpose / different purpose / different job / different needs / different person / different user / electrician / what it is for / who it is for
+E Good abstraction keeps exactly what this problem needs.
+X No detail is useless for every problem.
+T c it depends on the purpose of the problem
+T c an electrician would need the sockets
+T i some detail is always useless
+
+6 f def
+Q What is pattern recognition?
+A Spotting things that are the **same or similar**, so a solution can be **reused**.
+P same / similar / similarities / alike / common / repeated / repeats / reuse / reused / spotting / spot
+E Six rectangles all use width times height, so one method does for all six.
+X Pattern recognition is not drawing patterns.
+T c spotting things that are similar so a solution can be reused
+T c finding things that are the same
+T i drawing a pattern
+
+7 c scen
+Q Every level of a game uses the same scoring rule, so you write it once and reuse it. Which technique is this?
+A **Pattern recognition**.
+P pattern recognition / patterns / pattern / recognising patterns
+W decomposition / abstraction
+E One solution works for every level.
+X Decomposition splits a problem up; this spots what is the same.
+T c pattern recognition
+T i decomposition
+
+8 f def
+Q What is algorithmic thinking?
+A Working out the **steps** needed, in the **right order**.
+P steps / step by step / order / right order / sequence / instructions
+E It ends with an algorithm that someone, or a computer, can follow.
+X It is not the same as typing code.
+T c working out the steps in the right order
+T c writing step by step instructions
+T i typing code
+
+9 s misc
+Q In what order are the four techniques usually used?
+A **Decompose**, then **abstract**, then look for **patterns**, then write the **algorithm**.
+P seq: decomposition / decompose / decomposing & abstraction / abstract / abstracting & pattern / patterns & algorithm / algorithms / algorithmic
+E Each step makes the next one easier.
+X Writing the algorithm comes last, not first.
+T c decompose, abstract, find patterns, write the algorithm
+T i algorithm, patterns, abstraction, decomposition
+
+@ Flowcharts
+
+10 f term
+Q What shape is the process symbol in a flowchart?
+A A **rectangle**.
+P rectangle / box
+W diamond / parallelogram / rounded / oval
+E A process is a calculation or action.
+X A rounded rectangle is for Start and Stop.
+T c a rectangle
+T i a diamond
+
+11 c term
+Q Which flowchart shape is used for input and output?
+A A **parallelogram**.
+P parallelogram / slanted / sloping
+W rectangle / diamond / oval
+E Getting data in and showing results both use it.
+X A diamond is for decisions.
+T c a parallelogram
+T i a rectangle
+
+12 c term
+Q Which flowchart shape is used for Start and Stop?
+A A **rounded rectangle**.
+P rounded / oval / terminal / pill
+W diamond / parallelogram
+E It is called the terminal symbol.
+X A plain rectangle is for a process.
+T c a rounded rectangle
+T c an oval
+T i a diamond
+
+13 c misc
+Q What must both exits of a decision diamond have?
+A **Labels**: Yes and No.
+P label / labels / labelled / labeled / yes and no / yes or no / true and false
+E An unlabelled diamond means the reader cannot tell which way is yes.
+X The exits do not both lead to Stop.
+T c labels, yes and no
+T c they must be labelled
+T i arrows to Stop
+
+14 c explain
+Q How does a flowchart show a loop?
+A An **arrow going back up** to an earlier step.
+P arrow back / arrow going back / back up / goes back / going back / back to / earlier / previous / arrow pointing back
+E The algorithm repeats the steps the arrow points back to.
+X A loop is not a new shape.
+T c an arrow going back up to an earlier step
+T c the arrow goes back
+T i a circle
+
+15 c misc
+Q Which word goes in the first symbol of every flowchart, and which goes in the last?
+A **Start** and **Stop**.
+P seq: start / begin & stop / end / finish
+E Both use the rounded rectangle.
+X Stop does not go first.
+T c Start and Stop
+T c start, end
+T i stop and start
+
+16 c output
+Q For the number 7, what does this flowchart output?
+```text
+Start
+Input number
+Is number MOD 2 = 0?
+  Yes: Output "Even"
+  No: Output "Odd"
+Stop
+```
+A **Odd**: 7 MOD 2 is 1, not 0.
+P odd
+W even
+E MOD gives the remainder after dividing.
+X 7 does not divide exactly by 2.
+T c Odd
+T i Even
+
+@ Pseudocode and testing
+
+17 f explain
+Q Why will pseudocode not run on a computer?
+A It is **not a real programming language**: it is structured plain English.
+P not a real / isn't a real / not real / not a programming language / isn't a programming language / plain english / english / no syntax / not code / isn't code / just a plan
+E It lets you plan the logic without worrying about syntax.
+X Pseudocode is not broken code.
+T c it is not a real programming language
+T c it is just plain English
+T i it has too many errors
+
+18 c explain
+Q Give one benefit of planning an algorithm in pseudocode.
+A Logic mistakes are **cheaper to fix** on paper, you can get **feedback**, it works in **any language**, and it shows **forgotten steps**.
+P cheaper / easier to fix / fix mistakes / mistakes / feedback / any language / any programming language / forgotten / forgot / missing step / missed step / logic / without worrying about syntax / no syntax
+E The same plan can become Python or any other language.
+X Planning does not make the finished program run faster.
+T c mistakes are cheaper to fix on paper
+T c it works in any language
+T i the program runs faster
+
+19 c trace
+Q What is `total` at the end?
+```pseudo
+total = 0
+for i = 1 to 3
+    total = total + i
+next i
+```
+A **6**: 1 + 2 + 3.
+P 6
+E A trace table shows total going 1, 3, 6.
+X It is not 3: each value of i is added.
+T c 6
+T i 3
+
+20 c output
+Q How many numbers does this algorithm ask for?
+```pseudo
+total = 0
+for i = 1 to 5
+    number = input("Enter a number")
+    total = total + number
+next i
+average = total / 5
+print("The average is " + average)
+```
+A **5**.
+P all: 5
+W 5 or / or 5 / 6 or / or 6 / 4 or / or 4
+E The loop runs once for each value of i from 1 to 5.
+X It asks inside the loop, so it asks more than once.
+T c 5
+T i 1
+
+21 c explain
+Q Why do programmers use trace tables?
+A To **check** that an algorithm works, by following every variable at **every step**.
+P check / checks / checking / test / works / find mistakes / find errors / spot errors / bugs / each step / every step / values / follow / track
+E A trace table shows the value of each variable after each line.
+X A trace table is not for timing a program.
+T c to check the algorithm works step by step
+T c to find mistakes
+T i to make the program faster
+
+22 c misc
+Q An age field accepts 0 to 120. What type of test data is 25?
+A **Normal**: a typical value that should work.
+P normal / typical
+W boundary / erroneous
+E Normal data shows the everyday case works.
+X 25 is nowhere near the edges, so it is not boundary data.
+T c normal
+T i boundary
+
+23 c misc
+Q An age field accepts 0 to 120. What type of test data is "hello"?
+A **Erroneous**: it is the wrong type.
+P erroneous / wrong type / wrong data type / not a number
+W normal / boundary
+E It should be rejected.
+X It is not boundary data: a word is not near the edge of a number range.
+T c erroneous
+T i normal
+
+24 c explain
+Q Why is boundary data the most useful kind of test data?
+A Boundaries are exactly where **mistakes hide**.
+P mistakes / errors / bugs / hide / most likely / edge / edges / limits / off by one
+E Using < instead of <= only shows up at the boundary.
+X Normal data can pass even when a check is wrong.
+T c that is where mistakes hide
+T c bugs are most likely at the edges
+T i it is the easiest to type
+
+25 s explain need=2
+Q Some GCSE courses call 200 invalid, rather than erroneous, for an age field of 0 to 120. Why?
+A It is the **right type**, but it is **outside the range**.
+P right type / correct type / is a number / whole number / integer / right data type
+P outside the range / out of range / too big / too high / above / over 120 / not in range
+E Those courses keep erroneous for the wrong type, such as "hello".
+X 200 is not the wrong type: it is a number.
+T c it is the right type but outside the range
+T c it is a number, but too big
+T p it is out of range
+
+26 c misc
+Q Give the two boundary values for an age field that accepts 0 to 120.
+A **0** and **120**.
+P all: 0 / zero & 120
+E They sit right at the edges of what is allowed.
+X 60 is normal data, not boundary data.
+T c 0 and 120
+T i 60

@@ -1,0 +1,279 @@
+@ Formulas and functions
+
+1 c explain
+Q You type `A1` into a cell, without an equals sign. What does the spreadsheet store?
+A **Text**: it shows exactly what you typed and calculates nothing.
+P text / as text / just text / words / letters / not a formula / isn't a formula / no calculation / doesn't calculate / does not calculate / what you typed
+E `=A1` would be a formula that fetches the value in A1.
+X Without the equals sign, nothing is worked out.
+T c text, exactly what I typed
+T c it does not calculate anything
+T i the value in A1
+
+2 c output
+Q Cell A1 holds 7. What does a cell containing `=A1` show?
+A **7**.
+P all: 7
+W 7 or / or 7 / 8 or / or 8
+E The equals sign makes it a formula, so it fetches the value in A1.
+X It does not show the letters A1.
+T c 7
+T i A1
+
+3 c explain
+Q Why is `=B2*0.2` better than `=45*0.2`?
+A It refers to a **cell**, so it **updates automatically** when the data changes.
+P updates / update / updated / automatically / recalculates / cell reference / refers to a cell / reference / when the data changes / if the data changes / answer changes / changes too / changes as well / don't have to retype / doesn't need retyping
+E This is the single most important idea in spreadsheets.
+X Typing the number means editing every formula by hand.
+T c it refers to a cell, so it updates automatically
+T c if B2 changes, the answer changes too
+T i it is shorter
+
+4 f term
+Q Which function finds the average of a range?
+A **AVERAGE**.
+P average
+W sum / max / count / min
+E `=AVERAGE(B2:B20)` gives the mean.
+X SUM adds the values; it does not divide.
+T c AVERAGE
+T i SUM
+
+5 c output
+Q B2, B3 and B4 hold 10, 20 and 30. What does `=SUM(B2:B4)` give?
+A **60**.
+P 60
+E SUM adds every value in the range.
+X It does not give 3: that would be COUNT.
+T c 60
+T i 3
+
+6 c output
+Q B2, B3 and B4 hold 10, 20 and 30. What does `=MAX(B2:B4)` give?
+A **30**: the largest value.
+P all: 30
+W 30 or / or 30 / 10 or / or 10 / 60 or / or 60
+E MIN would give 10.
+X MAX does not add the values.
+T c 30
+T i 60
+
+7 c explain
+Q What does `=COUNT(B2:B20)` count?
+A How many cells contain **numbers**.
+P numbers / number / numeric / contain numbers / hold numbers / with numbers / have numbers
+W adds / add / total
+E Empty cells and text are not counted.
+X COUNT does not add the values up.
+T c how many cells contain numbers
+T c the cells with numbers in
+T i it adds them up
+
+8 c output
+Q What does `=ROUND(B2,2)` do?
+A It rounds B2 to **2 decimal places**.
+P decimal places / decimal place / decimal / 2 dp / dp / 2 places
+E 3.14159 becomes 3.14.
+X It does not round to the nearest 2.
+T c rounds to 2 decimal places
+T c 2 dp
+T i rounds to the nearest 2
+
+9 c output
+Q B2 holds 45. What does `=IF(B2>=50,"Pass","Fail")` show?
+A **Fail**: 45 is not 50 or more.
+P fail
+W pass
+E The third part shows when the condition is false.
+X 45 is below 50.
+T c Fail
+T i Pass
+
+10 c misc
+Q Name the three parts of an IF function.
+A The **condition**, the value if **true**, and the value if **false**.
+P condition / test / question / check
+P true / yes
+P false / otherwise
+E `=IF(B2>=50,"Pass","Fail")` has all three.
+X IF does not add numbers.
+T c the condition, the value if true and the value if false
+T p the condition
+
+11 s output
+Q B2 holds 30. What does `=IF(B2>=70,"Merit",IF(B2>=50,"Pass","Fail"))` show?
+A **Fail**.
+P fail
+W merit
+E 30 is not 70 or more, so the inner IF is used, and 30 is not 50 or more either.
+X Nested IFs give more than two outcomes.
+T c Fail
+T i Merit
+
+12 c def
+Q What is a range, such as `B2:B20`?
+A A **block of cells**, from the top left to the bottom right.
+P block of cells / group of cells / cells between / all the cells / every cell / set of cells / cells from / column of cells
+E `=SUM(B2:B20)` adds every cell in the range.
+X A range is not one single cell.
+T c a block of cells
+T c all the cells between B2 and B20
+T i one cell
+
+@ Relative and absolute references
+
+13 c explain
+Q A formula refers to `B2`. What does that become when the formula is copied down one row?
+A **B3**.
+P b3
+W c2 / stays the same
+E A relative reference moves with the formula.
+X Copying right would change the column instead.
+T c B3
+T i C2
+
+14 c explain
+Q What do the dollar signs in `$B$2` do?
+A They **lock** the reference, so it **never changes** when the formula is copied.
+P lock / locks / locked / fixed / fix / doesn't change / does not change / won't change / never changes / stays the same / same cell / absolute
+E It is called an absolute reference.
+X Dollar signs have nothing to do with money here.
+T c they lock it so it does not change when copied
+T c it stays the same cell
+T i they show money
+
+15 c scen
+Q A VAT rate is stored once, in E1. Why should the formula use `$E$1`?
+A So **every row** refers to the **same cell** when the formula is copied down.
+P same cell / every row / all rows / doesn't change / does not change / won't move / not move / stays / locked / lock / fixed
+E `=B2*$E$1` becomes `=B3*$E$1` when it is copied down.
+X Without dollar signs, E1 would become E2, E3 and so on.
+T c so every row uses the same cell
+T c so it stays locked when copied
+T i so it looks like money
+
+16 c output
+Q `=B2*E1` is copied down one row. What does it become?
+A **=B3*E2**.
+P all: b3 & e2
+W e1
+E Both references are relative, so both move down.
+X That is wrong for a VAT rate stored only in E1.
+T c =B3*E2
+T i =B3*E1
+
+17 c term
+Q What does the reference `$B2` lock?
+A The **column**, but not the row.
+P column / col
+W row
+E `B$2` locks the row instead.
+X Only the part after a dollar sign is locked.
+T c the column
+T c the column, not the row
+T i the row
+
+18 s explain
+Q A formula works in the first row, but gives nonsense when copied down. What is the most likely cause?
+A A reference that should have been **absolute** moved: it needed **dollar signs**.
+P absolute / dollar / dollar signs / $ / locked / lock / should not have moved / shouldn't have moved / moved
+E Check which reference should have stayed fixed.
+X The data is probably fine: the reference is the problem.
+T c it needed an absolute reference
+T c a reference moved that should have had dollar signs
+T i the numbers are wrong
+
+@ Modelling, charts and good design
+
+19 c def
+Q What is a spreadsheet model?
+A A spreadsheet that represents a **real situation** so you can ask **what if** questions.
+P real situation / real life / real world / represents / simulation / what if / predict / predictions / test changes
+E A household budget is a model.
+X A model is not a chart.
+T c it represents a real situation so you can ask what if questions
+T c a simulation of real life
+T i a chart
+
+20 c explain
+Q Why is a model useful for working out the effect of a price rise?
+A You change **one input** and every figure **updates instantly**.
+P updates / update / instantly / automatically / one input / change one / recalculates / quickly / quick / one keystroke
+E It takes one keystroke rather than an hour with a calculator.
+X The model does not guess: it recalculates from the inputs.
+T c you change one input and everything updates instantly
+T c it recalculates automatically
+T i it makes prices go up
+
+21 c misc
+Q Which chart type is best for comparing separate categories?
+A A **bar** or **column** chart.
+P bar / column
+W line / pie / scatter
+E Favourite fruit by class is a bar chart.
+X A line chart is for change over time.
+T c a bar chart
+T i a line chart
+
+22 c misc
+Q Which chart type shows whether two things are related?
+A A **scatter** graph.
+P scatter / scattergraph
+W line / pie / bar
+E Height against shoe size is a scatter graph.
+X A pie chart shows parts of one whole.
+T c a scatter graph
+T i a pie chart
+
+23 c explain
+Q Why should you not use a pie chart for ten categories?
+A The **slices** become impossible to **compare**.
+P slices / segments / compare / too small / too many / hard to see / hard to read / impossible / thin / tiny / cluttered
+E Pie charts work with three or four segments at most.
+X The colours are not the problem: the slices are.
+T c the slices become impossible to compare
+T c too many tiny slices
+T i pie charts cannot show ten numbers
+
+24 c misc need=2
+Q Give two things that every chart needs.
+A A **title**, **axis labels** and, with more than one series, a **legend**.
+P title / heading
+P axis labels / labels / axes / axis / label
+P legend / key
+E A chart without labels communicates nothing.
+X Bright colours are not required.
+T c a title and axis labels
+T c labels and a legend
+T p a title
+
+25 c explain
+Q What does data validation do in a spreadsheet?
+A It **restricts** what can be typed into a cell.
+P restricts / restrict / limits / limit / only allows / only allow / stops / prevents / blocks / controls what
+E A mark cell could accept only whole numbers from 0 to 100.
+X Data validation does not change the colour of a cell.
+T c it restricts what can be typed into a cell
+T c it only allows certain values
+T i it colours the cell
+
+26 c explain
+Q Why freeze the header row?
+A So it stays **visible** while you **scroll**.
+P visible / see / stays / stay / scroll / scrolling / always shows / on screen / top
+E The headings stay on screen with a long table.
+X Freezing does not stop the data changing.
+T c so it stays visible while scrolling
+T c you can always see the headings
+T i so nobody can edit it
+
+27 c misc
+Q Which feature colours every mark below 40 in red automatically?
+A **Conditional formatting**.
+P conditional formatting / conditional
+W data validation / validation
+E The cell's appearance changes based on its value.
+X Data validation restricts input; it does not colour cells.
+T c conditional formatting
+T i data validation

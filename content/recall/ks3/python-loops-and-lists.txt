@@ -1,0 +1,294 @@
+@ Loops
+
+1 f output
+Q Which values does `range(5)` produce?
+A **0, 1, 2, 3, 4**.
+P seq: 0 & 1 & 2 & 3 & 4
+W 4 5
+E It produces five values, but never reaches 5.
+X It does not start at 1.
+T c 0, 1, 2, 3, 4
+T i 1, 2, 3, 4, 5
+T i 0, 1, 2, 3, 4, 5
+
+2 c output
+Q How many times does `for i in range(1, 6):` run?
+A **5** times.
+P all: 5
+W 5 or / or 5 / 6 or / or 6
+E It gives 1, 2, 3, 4 and 5.
+X It stops before 6.
+T c 5
+T i 6
+
+3 c output
+Q Which values does `range(0, 10, 2)` produce?
+A **0, 2, 4, 6, 8**.
+P seq: 0 & 2 & 4 & 6 & 8
+W 8 10
+E The third number is the step.
+X 10 is not included.
+T c 0, 2, 4, 6, 8
+T i 0, 2, 4, 6, 8, 10
+
+4 f def
+Q What does a while loop do?
+A It repeats for **as long as a condition is true**.
+P as long as / condition is true / condition / keeps repeating / repeats until / until
+E Use it when you do not know how many repetitions are needed.
+X A while loop does not always run a fixed number of times.
+T c it repeats as long as a condition is true
+T c it keeps repeating until the condition changes
+T i it runs exactly 10 times
+
+5 c compare
+Q When should you use a while loop rather than a for loop?
+A When you **do not know how many** repetitions are needed.
+P don't know how many / do not know how many / not know how many / unknown / not known / not fixed / don't know in advance / until
+E Keep asking until the input is valid.
+X A for loop is better when you know the number of repeats.
+T c when you do not know how many repetitions are needed
+T c when the number of repeats is unknown
+T i when you know how many times
+
+6 c def
+Q What is an infinite loop?
+A A loop whose condition never becomes false, so it **never stops**.
+P never stops / never ends / forever / runs forever / doesn't stop / does not stop / won't stop / never becomes false / always true / endless
+E Nothing inside it changes the value being tested.
+X An infinite loop is a bug, not a feature.
+T c a loop that never stops
+T c it runs forever
+T i a loop that runs once
+
+7 c explain
+Q How do you stop a while loop running forever?
+A Make sure something inside the loop **changes** the value being tested.
+P change / changes / changed / update / updates / alter / becomes false / become false / make the condition false
+E The condition must be able to become false.
+X Adding print statements does not stop the loop.
+T c something inside the loop must change the value being tested
+T c the condition must be able to become false
+T i add more print statements
+
+8 c output
+Q When does this loop stop?
+```python
+password = ""
+while password != "letmein":
+    password = input("Enter the password: ")
+print("Welcome")
+```
+A When the user types **letmein**.
+P letmein / let me in / right password / correct password
+E Then the condition is false, and Welcome is printed.
+X It does not stop after one wrong guess.
+T c when the user types letmein
+T c when the right password is entered
+T i after one try
+
+9 c scen
+Q A game must keep running until the player quits. Which kind of loop suits it?
+A A **while** loop.
+P while
+E The number of turns is not known in advance.
+X A loop with a fixed count would stop too early or too late.
+T c a while loop
+T i a loop that runs 10 times
+
+@ Lists
+
+10 f def
+Q What is a list?
+A A way to store **many values** under **one name**.
+P many values / several values / multiple values / lots of values / many items / several items / multiple items / collection / group / one name / under one name / more than one
+E `scores = [12, 45, 3, 78, 20]` holds five values.
+X A list is not a single variable holding one value.
+T c many values under one name
+T c a collection of items
+T i one number
+
+11 f output
+Q `names = ["Aisha", "Ben", "Chloe"]`. What is `names[1]`?
+A **"Ben"**.
+P ben
+W aisha / chloe
+E The first item, "Aisha", is at index 0.
+X Index 1 is the second item.
+T c Ben
+T i Aisha
+
+12 c output
+Q `scores = [12, 45, 3, 78, 20]`. What is `scores[4]`?
+A **20**: index 4 is the fifth item.
+P all: 20
+W 20 or / or 20 / 78 or / or 78
+E The indexes run from 0 to 4.
+X 78 is at index 3.
+T c 20
+T i 78
+
+13 c explain
+Q A list has 5 items. Why is there no index 5?
+A Indexes **start at 0**, so they go from 0 to 4.
+P start at 0 / starts at 0 / start at zero / starts at zero / from 0 / from zero / 0 to 4 / zero to four / last index is 4 / first is 0
+E The first item is at index 0.
+X The list is not broken: indexes just begin at 0.
+T c indexes start at 0, so they go from 0 to 4
+T c the last index is 4
+T i the list is too short
+
+14 c output
+Q `scores = [12, 45, 3, 78, 20]`. What does `len(scores)` give?
+A **5**.
+P 5
+E len counts the items.
+X len does not give the last index, which is 4.
+T c 5
+T i 4
+
+15 c explain
+Q What does `scores[1] = 50` do?
+A It changes the **second** item to 50.
+P second item / 2nd item / second / index 1 / position 1
+W first
+E Index 1 is the second item.
+X It does not add a new item.
+T c it changes the second item to 50
+T c it sets index 1 to 50
+T i it changes the first item
+
+16 s explain
+Q `scores = [12, 3, 45]`. What does `scores.remove(3)` remove?
+A The **value 3**, not the item at index 3.
+P value 3 / the value / number 3 / 3 itself / the 3
+W index 3 / fourth / position 3
+E `del scores[0]` removes by index instead.
+X There is no index 3 in this list.
+T c the value 3
+T c the number 3
+T i the item at index 3
+
+17 c misc
+Q Which function adds up all the numbers in a list?
+A **sum()**.
+P sum
+W len / max / min
+E `sum(scores)` gives the total.
+X `len()` counts the items; it does not add them.
+T c sum()
+T c sum
+T i len()
+
+18 c misc
+Q Which function gives the smallest value in a list?
+A **min()**.
+P min / minimum
+W max / sum / len
+E `max()` gives the largest.
+X `sum()` adds them all up.
+T c min()
+T i max()
+
+19 c misc
+Q How do you work out the average of a list called `scores`?
+A **sum(scores) / len(scores)**.
+P all: sum & len
+E Add them up, then divide by how many there are.
+X `max(scores)` is the largest value, not the average.
+T c sum(scores) / len(scores)
+T c divide the sum by the len
+T i max(scores)
+
+20 c explain
+Q What does `sorted(scores)` give?
+A A **copy** of the list in **order**, from smallest to largest.
+P copy / new list / in order / smallest to largest / lowest to highest / ascending / order
+E The original list is not changed.
+X It does not give the largest value.
+T c a copy of the list in order
+T c the list from smallest to largest
+T i the largest value
+
+@ Functions and validation
+
+21 f def need=2
+Q What is a function?
+A A **named** block of code you can **use over and over**.
+P named / name / block / section / piece of code / chunk of code
+P over and over / reuse / reused / again / many times / call / called / repeatedly
+E `def area_of_rectangle(width, height):` starts a function.
+X A function is not the same as a variable.
+T c a named block of code you can use over and over
+T c a piece of code with a name that you can call again
+T p a block of code
+
+22 c term
+Q In `def area_of_rectangle(width, height):`, what are `width` and `height`?
+A **Parameters**.
+P parameter / parameters
+W argument / arguments
+E The values passed in, such as 5 and 3, are the arguments.
+X They are not the values themselves: they are the names that receive them.
+T c parameters
+T i arguments
+
+23 c output
+Q What does `area_of_rectangle(5, 3)` return?
+```python
+def area_of_rectangle(width, height):
+    return width * height
+```
+A **15**.
+P 15
+E `return` sends the answer back.
+X It does not return 8: the code multiplies.
+T c 15
+T i 8
+
+24 c explain
+Q Why does a function make fixing a bug easier?
+A The code is in **one place**, so you fix it **once** instead of in every copy.
+P one place / once / only once / one fix / single place / instead of ten / not repeated / every copy
+E Write the code once and use it many times.
+X A function does not stop bugs happening.
+T c the code is in one place, so you fix it once
+T c you only change it once
+T i functions never have bugs
+
+25 c term
+Q Which validation check makes sure something has been entered?
+A A **presence check**.
+P presence
+W range / type / length
+E An empty name box fails a presence check.
+X A range check tests limits, not whether anything was typed.
+T c a presence check
+T i a range check
+
+26 c term
+Q Which validation check makes sure an age is between 0 and 120?
+A A **range check**.
+P range
+W presence / type / length
+E The value must lie between two limits.
+X A length check counts characters.
+T c a range check
+T i a length check
+
+27 c output
+Q What does this code do when the user types abc?
+```python
+age = input("Enter your age: ")
+while not age.isdigit() or int(age) < 0 or int(age) > 120:
+    print("Please enter a whole number between 0 and 120.")
+    age = input("Enter your age: ")
+```
+A It **asks again**, until a whole number from 0 to 120 is typed.
+P asks again / ask again / asks for it again / keeps asking / repeats / loops back / loops round / goes round again / tries again / try again / another go
+W crash / crashes / accepts
+E Validation loops until the input is acceptable, instead of crashing.
+X abc is not a whole number, so the loop runs.
+T c it asks again
+T c it keeps asking until it is valid
+T i it crashes
