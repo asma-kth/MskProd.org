@@ -1,0 +1,508 @@
+@ The TCP/IP stack
+
+1 c misc
+Q Name the four layers of the TCP/IP stack, from the top.
+A **Application**, **transport**, **network** (or internet), **link**.
+P seq: application & transport & network / internet & link / data link
+E Data passes down them at the sender and up them at the receiver.
+X The link layer is at the bottom, not the top.
+T c application, transport, network, link
+T c application, transport, internet, data link
+T i link, network, transport, application
+
+2 c misc
+Q Which TCP/IP layer splits data into segments and adds port numbers?
+A The **transport** layer.
+P transport
+W application / network / internet / link
+E TCP and UDP work here.
+X IP addresses are added at the network layer.
+T c transport
+T i network
+
+3 c misc
+Q Which TCP/IP layer adds source and destination IP addresses and routes packets?
+A The **network** layer, also called the internet layer.
+P network / internet
+W transport / application / link
+E IP and ICMP work here.
+X Port numbers belong to the transport layer.
+T c the network layer
+T c internet
+T i transport
+
+4 c misc
+Q Which TCP/IP layer adds MAC addresses and handles transmission on the local medium?
+A The **link** layer.
+P link / data link
+W transport / application / network / internet
+E Ethernet and WiFi work here.
+X Routing between networks is the network layer's job.
+T c the link layer
+T i the network layer
+
+5 c misc need=2
+Q Name two application layer protocols.
+A **HTTP**, **HTTPS**, **FTP**, **SMTP**, **IMAP**, **POP3** and **DNS**.
+P http / hypertext transfer protocol
+P https / http secure
+P ftp / file transfer protocol
+P smtp / simple mail transfer protocol
+P imap
+P pop3 / pop / post office protocol
+P dns / domain name system
+E They give services to user software.
+X TCP and UDP are transport layer protocols.
+T c HTTP and SMTP
+T c FTP and DNS
+T p HTTP
+T i TCP and UDP
+
+6 c misc
+Q Which two protocols work at the transport layer?
+A **TCP** and **UDP**.
+P all: tcp / transmission control & udp / user datagram
+E TCP is reliable; UDP is fast.
+X HTTP and FTP are application layer protocols.
+T c TCP and UDP
+T i HTTP and FTP
+
+7 c misc
+Q As data passes down the stack at the sender, what does each layer add?
+A A **header**.
+P header / headers
+E This is encapsulation.
+X Encryption is not added by every layer.
+T c a header
+T c each layer adds its own header
+T i encryption
+
+8 c misc
+Q At the receiver, what happens to each header?
+A It is **removed** by the **corresponding layer** as the data passes **up** the stack.
+P removed / remove / removes / stripped / strip / strips / taken off / unwrapped
+E Each layer reads its own header.
+X No new headers are added on the way up.
+T c it is removed by the matching layer
+T c each layer strips its header off
+T i a new header is added
+
+9 c misc need=2
+Q Give two reasons networks use layers.
+A Each layer can be **developed or replaced independently**; equipment from different **manufacturers interoperates**; **faults** can be isolated to one layer.
+P independently / independent / replaced / upgraded / changed without / separately / on its own
+P manufacturers / interoperate / interoperates / interoperability / different companies / different vendors / compatible / compatibility / standards / work together
+P faults / fault / isolate / isolated / debugging / troubleshooting / find problems / easier to fix
+E Each layer follows its own rules.
+X Layering does not make the network faster.
+T c layers can be replaced independently and different manufacturers' kit works together
+T c faults can be isolated to one layer, and layers can be upgraded separately
+T p easier to find faults
+T i it makes the network faster
+
+10 c compare need=2
+Q Compare TCP with UDP.
+A **TCP** is **connection oriented** and **guarantees delivery and order**; **UDP** is **connectionless**, with **no guarantee**, so it is **faster**.
+P pair: tcp ~ reliable / guarantees / guaranteed / connection oriented / ordered / in order / error checking / slower / overhead
+P pair: udp ~ unreliable / no guarantee / not guaranteed / connectionless / faster / quicker / less overhead / lower overhead
+W pair: udp ~ slower
+W pair: tcp ~ faster / connectionless
+E TCP's checks cost time.
+X UDP does not guarantee delivery.
+T c TCP guarantees delivery and order, while UDP is faster with no guarantee
+T p TCP is reliable
+T i UDP is reliable and TCP is faster
+
+11 c scen
+Q An online game sends player positions many times a second. Should it use TCP or UDP?
+A **UDP**: a **late packet is worse than a missing one**, and UDP is faster.
+P udp
+W tcp or / or tcp
+E Live video and voice choose UDP for the same reason.
+X Resending old positions would only add lag.
+T c UDP
+T c UDP, because late data is useless in a game
+T i TCP
+
+12 c scen
+Q A file download must arrive complete and in order. Should it use TCP or UDP?
+A **TCP**: it **guarantees delivery and order**.
+P tcp
+W udp or / or udp
+E A file with a missing piece is useless.
+X UDP gives no delivery guarantee.
+T c TCP
+T i UDP
+
+@ Packet and circuit switching
+
+13 c def
+Q How does packet switching send data?
+A Data is split into **packets**, **routed independently**, and **reassembled** at the destination.
+P all: packets / split / divided / broken & independently / separately / different routes / own route / any route / reassembled / reordered / put back together
+E Routers forward each packet on its own.
+X A dedicated path is circuit switching.
+T c split into packets that are routed independently and reassembled
+T c broken up and sent by different routes
+T i a dedicated path is set up for the whole call
+
+14 c def
+Q How does circuit switching send data?
+A A **dedicated path** is set up for the **whole communication**.
+P dedicated / reserved / fixed path / same path / single path / one path / set up a path / established path / whole communication / whole call / for the duration
+E Traditional phone calls worked this way.
+X Packets taking different routes is packet switching.
+T c a dedicated path is set up for the whole communication
+T c the route is reserved for the call
+T i packets take different routes
+
+15 c misc need=2
+Q Give two advantages of packet switching.
+A **Efficient** use of the network, since capacity is **shared**; and **resilient**, as packets **route around failures**.
+P efficient / efficiency / shared / sharing / share / capacity
+P resilient / resilience / route around / reroute / rerouted / around failures / around broken / failures / failure / alternative routes
+E No path is reserved while idle.
+X Guaranteed bandwidth belongs to circuit switching.
+T c efficient sharing of capacity and resilience to failures
+T p capacity is shared
+T i guaranteed bandwidth
+
+16 c misc
+Q Give a disadvantage of packet switching.
+A **Variable delay**, and packets may arrive **out of order**.
+P variable delay / delay / delays / delayed / out of order / wrong order / different order / jitter / lag / latency
+E TCP reorders the data at the receiver.
+X Wasting a reserved circuit is a circuit switching problem.
+T c packets may arrive out of order
+T c variable delay
+T i a circuit is wasted when nothing is sent
+
+17 c misc need=2
+Q Give an advantage and a disadvantage of circuit switching.
+A **Guaranteed bandwidth** and consistent quality, but it is **wasteful**: the circuit is reserved even when **nothing is sent**.
+P guaranteed / guarantee / consistent / consistency / reliable / quality / bandwidth
+P wasteful / waste / wasted / reserved even / idle / unused / nothing is sent / not being used / nothing being sent / inefficient
+E The path belongs to one conversation.
+X Routing around failures is packet switching.
+T c guaranteed bandwidth, but wasteful when idle
+T p consistent quality
+T i packets route around failures
+
+18 c misc
+Q Which header in a packet do routers read to forward it?
+A The **IP header**, holding the destination IP address.
+P ip / internet protocol
+W tcp header / udp header
+E Routers work at the network layer.
+X The TCP header carries ports and sequence numbers.
+T c the IP header
+T i the TCP header
+
+19 c misc
+Q When TCP is used, what lets the receiver put the data back in order?
+A **Sequence numbers** in each TCP header.
+P sequence / sequence number / sequence numbers / packet number / packet numbers / segment number / segment numbers
+E Gaps show what is missing.
+X IP itself does not number the data.
+T c sequence numbers
+T c each segment is numbered
+T i port numbers
+
+20 c misc
+Q The packets of a web page arrive out of order. Which layer puts the data back in order?
+A The **transport** layer: TCP reads the sequence numbers.
+P transport / tcp
+W network / internet / application / link
+E An application using UDP must cope with the order itself.
+X The network layer routes packets but does not reorder them.
+T c the transport layer
+T i the network layer
+
+@ DNS and network security
+
+21 c misc
+Q What does DNS do?
+A It **resolves domain names** into **IP addresses**.
+P all: domain / name / names / url / web address / website address & ip / ip address / ip addresses / numeric address / numerical address
+E The browser then connects to that address.
+X DNS does not encrypt traffic.
+T c it resolves domain names into IP addresses
+T c turns a website name into an IP
+T i it encrypts web traffic
+
+22 c misc
+Q In what order does a DNS lookup query servers?
+A **Root** servers, then **top level domain** servers, then the domain's **authoritative** name servers.
+P seq: root & top level / tld & authoritative
+E A top level domain is a suffix such as .uk.
+X The root comes first, not last.
+T c root, then top level domain, then authoritative
+T i top level domain, then root, then authoritative
+
+23 c explain
+Q Why is a repeated DNS lookup almost instant?
+A Results are **cached** at every level.
+P cached / cache / caching / stored / saved / kept / stored locally
+E The servers need not be asked again.
+X It is not because DNS servers are unusually fast.
+T c results are cached
+T c the address was stored from last time
+T i DNS servers are very fast
+
+24 c compare need=2
+Q How does packet filtering differ from stateful inspection?
+A **Packet filtering** examines each packet's **headers** against rules; **stateful inspection** tracks **whole connections**, so it is more effective.
+P pair: packet filtering / filtering ~ headers / header / each packet / individual packets / addresses / ports
+P pair: stateful / stateful inspection ~ connections / connection / whole conversation / context / more effective / tracks
+E Both are firewall techniques.
+X Packet filtering looks at packets one at a time.
+T c packet filtering checks each packet's headers, while stateful inspection tracks whole connections
+T p stateful inspection tracks connections
+T i packet filtering tracks whole connections and stateful inspection checks headers
+
+25 c misc need=2
+Q Give two jobs of a proxy server.
+A **Hiding client addresses**, **caching** popular content, and **filtering** requests.
+P hide / hides / hiding / hidden / anonymity / anonymous / masks / conceal
+P cache / caches / caching / cached / stores copies / stored copies
+P filter / filters / filtering / block / blocks / blocking / restrict
+E It sits between clients and the internet.
+X Assigning IP addresses is not a proxy's job.
+T c caching and filtering
+T c hides client addresses and caches pages
+T p filtering
+T i assigns IP addresses
+
+26 c misc
+Q What does network address translation allow?
+A **Many devices** to **share one public IP address**.
+P many devices / multiple devices / several devices / share / shared / sharing / single public / one public
+E A home router does this.
+X Finding websites by name is DNS.
+T c many devices to share one public IP address
+T c several devices using a single public address
+T i devices to find websites by name
+
+@ Client server and peer to peer
+
+27 c misc need=2
+Q Give two advantages of the client server model.
+A **Centralised** resources, **backup** and **control**.
+P centralised / centralized / central / centrally / one place
+P backup / backups / backed up
+P control / security / management / managed / admin / updates
+E One server manages everything.
+X Having no single point of failure is peer to peer.
+T c central backups and control
+T p backups
+T i no single point of failure
+
+28 c misc need=2
+Q Give two disadvantages of the client server model.
+A A **single point of failure** and a potential **bottleneck**.
+P single point of failure / point of failure / server fails / server goes down / server crashes / depends on the server / relies on the server / reliant on the server / server failure
+P bottleneck / overloaded / overload / congestion / slow / slows / busy / traffic
+P expensive / cost / costly / specialist / staff / network manager
+E Every client depends on the server.
+X Central backup is an advantage.
+T c a single point of failure and a bottleneck
+T p the server could fail
+T i central backup
+
+29 c misc need=2
+Q Give an advantage and a disadvantage of peer to peer networks.
+A **No single point of failure**, with load distributed; but **no central management or backup**, and performance depends on which **peers are online**.
+P no single point of failure / not a single point / distributed / spread / shared load / load is shared / cheap / cheaper
+P no central / not central / no backup / no backups / no management / not managed / hard to manage / peers online / peers are offline / peers offline / depends on peers / less secure / insecure
+E Every peer is both client and server.
+X A single point of failure is the client server weakness.
+T c no single point of failure, but no central backup
+T p the load is distributed
+T i a single point of failure
+
+@ Web technologies
+
+30 c misc need=3
+Q What does each of HTML, CSS and JavaScript provide?
+A **HTML** gives **structure and content**, **CSS** gives **presentation**, and **JavaScript** gives **behaviour**.
+P pair: html ~ structure / content / elements / headings
+P pair: css ~ presentation / style / styles / styling / appearance / looks / colours / fonts / layout
+P pair: javascript / js ~ behaviour / interactivity / interactive / interaction / logic / actions / dynamic / responds / programming
+E JavaScript runs in the browser.
+X CSS does not add behaviour.
+T c HTML gives structure, CSS gives style, JavaScript gives behaviour
+T p HTML is the structure
+T i HTML styles the page, CSS adds behaviour and JavaScript gives structure
+
+31 c misc
+Q In CSS, what does `#quiz` select?
+A The element whose **id** is quiz.
+P id / identifier
+W class
+E A # selects by id.
+X A full stop selects by class.
+T c the element with the id quiz
+T i every element with the class quiz
+
+32 c misc
+Q In CSS, what does `.panel` select?
+A Every element with the **class** panel.
+P class / classes
+W id
+E A full stop selects by class.
+X A # selects by id.
+T c every element with the class panel
+T i the element with id panel
+
+33 c compare need=2
+Q Compare where client side and server side code runs.
+A **Client side** code runs in the **user's browser**; **server side** code runs on the **web server**.
+P pair: client side / client ~ browser / user's computer / user's device / their computer / locally / on the client / user
+P pair: server side ~ web server / on the server / the server / remote / server end
+E Only server side code is hidden from the user.
+X Client side code does not run on the server.
+T c client side runs in the user's browser, server side on the web server
+T p client side runs in the browser
+T i client side runs on the server and server side runs in the browser
+
+34 c misc need=2
+Q Give two advantages of client side processing.
+A An **immediate** response with **no round trip**, and **reduced server load**.
+P immediate / immediately / instant / instantly / faster / quick / quicker / no round trip / no waiting / no delay
+P reduced server load / less load / reduces load / less work for the server / server load / reduces traffic / less traffic / fewer requests
+E Form checks feel instant.
+X It gives no security on its own.
+T c an immediate response and less load on the server
+T p instant feedback
+T i it is secure
+
+35 c explain
+Q Why must validation also happen on the server?
+A A user can **disable JavaScript** or send a **crafted request** directly, bypassing the browser's checks.
+P disable / disabled / disabling / turn off / switch off / bypass / bypassed / get around / crafted / craft / forged / tampered / altered / edit the code / change the code / modify
+E Validate on both, and trust only the server.
+X It is not because the server is faster.
+T c a user can disable JavaScript or send a crafted request
+T c client side checks can be bypassed
+T i the server is faster
+
+36 c misc
+Q Give a task that should always be done server side.
+A **Authentication**, **database access**, **payment**, or authoritative **validation**.
+P authentication / authenticate / login / logging in / log in / passwords / password / database / payment / payments / validation / validating / checkout / security
+E These need code and data the user cannot see or change.
+X Animations suit the client side.
+T c authentication
+T c processing payments
+T i animations
+
+@ Search engines
+
+37 c misc
+Q What does a search engine's index map?
+A **Words** to the **pages** containing them.
+P all: words / keywords / terms & pages / page / sites / urls / documents
+E It also records position and prominence.
+X It does not store page authors.
+T c words to the pages that contain them
+T i page titles to their authors
+
+38 c explain
+Q Why do search results appear almost instantly?
+A The **index** is consulted, **not the web itself**.
+P index / indexed / indexes / not the web / not searching the web / doesn't search the web / does not search the web / pre built / prebuilt / already crawled / already stored
+E Searching billions of pages live would be far too slow.
+X It is not just a fast internet connection.
+T c the index is consulted rather than the web
+T c it searches a prebuilt index
+T i the internet is fast
+
+39 c misc
+Q What does a `robots.txt` file do?
+A It **asks crawlers to avoid** particular paths.
+P avoid / avoided / not crawl / don't crawl / do not crawl / stay away / keep out / exclude / excluded / block / blocks / ignore / restrict / which pages not
+E Well behaved crawlers respect it.
+X It does not speed up the site.
+T c it asks crawlers to avoid certain paths
+T c tells crawlers which pages not to crawl
+T i it speeds up the site
+
+40 c misc
+Q In PageRank, what does a link to a page count as?
+A A **vote** for it.
+P vote / votes / voting / recommendation / endorsement / endorses / backing
+E Votes from important pages count for more.
+X A link does not penalise a page.
+T c a vote for the page
+T c an endorsement
+T i a penalty
+
+41 c misc
+Q What is the typical value of the PageRank damping factor?
+A **0.85**.
+P all: 0.85 / 85%
+W 0.85 or / or 0.85 / 0.15 or / or 0.15
+E The formula then adds 0.15 for every page.
+X 0.15 is one minus the damping factor.
+T c 0.85
+T i 0.15
+
+42 c explain
+Q A page links to a thousand others. Why does each receive little rank from it?
+A A page's votes are **divided** among all the pages it links to.
+P divided / divide / split / shared / spread / share
+E Each link carries a thousandth of the vote.
+X The page itself may be important.
+T c its votes are divided among all the pages it links to
+T c the rank is split a thousand ways
+T i the page is unimportant
+
+43 c misc
+Q In PageRank, what user behaviour does the damping factor represent?
+A A user **eventually stopping** following links.
+P stop / stops / stopping / give up / gives up / leave / leaves / eventually / random page / gets bored / quit / quits
+E It also keeps the calculation convergent.
+X It is not the speed of the network.
+T c a user eventually stops following links
+T c the chance someone gives up clicking
+T i the speed of the network
+
+44 c explain
+Q How is PageRank calculated?
+A **Iteratively**: every page starts with an **equal rank**, and the formula is applied **repeatedly until the values converge**.
+P iterative / iteratively / repeatedly / repeated / repeat / iterations / over and over / converge / converges / settle / stop changing
+E Each pass uses the ranks from the last.
+X One pass of counting links is not enough.
+T c iteratively, until the values converge
+T c the formula is applied over and over
+T i once, by counting links
+
+45 s calc
+Q With `d = 0.85`, page A is linked only from page T, which has a PageRank of 2 and 4 outgoing links. Using `PR(A) = (1 - d) + d * PR(T) / C(T)`, calculate PR(A).
+A **0.575**: 0.15 + 0.85 × 0.5.
+P all: 0.575
+W 0.575 or / or 0.575
+E 2 divided by 4 is 0.5; 0.85 × 0.5 = 0.425; add 0.15.
+X Leaving out the 0.15 gives 0.425.
+T c 0.575
+T i 0.425
+
+46 s exam self exam=4
+Q Explain how packet switching sends a web page across the internet.
+A The page is **split into packets**, each with a header holding the **source and destination IP addresses**, and TCP adds a **sequence number** to each segment. **Routers** forward each packet independently, possibly by **different routes**. At the destination, TCP uses the sequence numbers to **reassemble** the data in order and request anything missing.
+P The data is split into packets, each with addresses in its header
+P Routers forward packets independently, by different routes
+P Sequence numbers in the TCP header identify each segment
+P The data is reassembled in order at the destination, and missing data requested again
+E Four steps, in order.
+X Describing a dedicated path is circuit switching.
+
+47 s exam self exam=4
+Q Evaluate using only client side validation for an online shop's checkout form.
+A Client side validation gives **immediate feedback** and **reduces server load**. But a user can **disable JavaScript** or send a **crafted request**, so it gives **no security**. The shop must also validate on the **server**, keeping client side checks for usability.
+P Benefit: immediate feedback and less server load
+P Weakness: JavaScript can be disabled or requests crafted
+P So it gives no security for orders or payments
+P Conclusion: validate on both, trusting only the server
+E Weigh both sides, then decide.
+X A one sided answer cannot reach the top mark.

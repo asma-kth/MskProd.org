@@ -1,0 +1,556 @@
+@ Structure and keys
+
+1 c def
+Q In database design, what is an entity?
+A Something **data is stored about**, such as a student; it becomes a **table**.
+P stored about / store data about / data about / real world / person / object / thing / becomes a table / stored as a table / implemented as a table
+E Each entity's attributes become the table's fields.
+X A single field is an attribute, not an entity.
+T c something data is stored about
+T c a real world thing that becomes a table
+T i a single field
+
+2 c def
+Q In database design, what is an attribute?
+A A **property** of an entity, which becomes a **field**.
+P property / properties / characteristic / characteristics / field / fields / column / columns
+E A Student entity might have the attributes Name and Year.
+X A row is a record, not an attribute.
+T c a property of an entity, which becomes a field
+T c a column in a table
+T i a row in a table
+
+3 c def
+Q What is a record, also called a tuple?
+A One **row** of a table.
+P row / rows / one entry / single entry / one instance / single instance
+E Each record holds one student, one order, and so on.
+X A column is an attribute.
+T c one row of a table
+T c a single entry
+T i a column
+
+4 c def
+Q What is a primary key?
+A An attribute that **uniquely identifies** each record.
+P unique / uniquely / no two / no duplicates / never repeated / never repeats / different for every / different for each
+E StudentID is a typical primary key.
+X A field linking to another table is a foreign key.
+T c a field that uniquely identifies each record
+T c no two records share the same value
+T i a field that links to another table
+
+5 c def
+Q What is a composite key?
+A A primary key made of **two or more attributes** together.
+P two or more / more than one / multiple / several / combination / combined / combining / combines / two attributes / two fields
+E StudentID with CourseID can identify one enrolment.
+X A key from another table is a foreign key.
+T c a primary key made of two or more attributes
+T c a key that combines several fields
+T i a key from another table
+
+6 c def
+Q What is a foreign key?
+A An attribute in one table that is the **primary key of another** table, creating a **link**.
+P primary key of another / primary key in another / primary key from another / another table's primary key / primary key of a different / link / links / linked / linking / relationship / connects / joins
+E CustomerID in Orders links each order to its customer.
+X It does not identify the records of its own table.
+T c the primary key of another table, creating a link
+T c a field that links two tables
+T i a field that uniquely identifies each record
+
+7 c def
+Q What is a secondary key?
+A An additional **indexed** field used for **searching**.
+P indexed / index / searching / search / searched / searches / look up / lookup / sort / sorting
+E Surname is often a secondary key.
+X It is not the main unique identifier.
+T c an additional indexed field used for searching
+T c a field used to search quickly
+T i the main unique identifier
+
+8 c misc
+Q What does a one to one relationship between two tables usually suggest?
+A The tables should probably be **merged**.
+P merged / merge / merging / combined / combine / single table / same table / joined into one
+E One to one relationships are rare.
+X A linking table resolves many to many relationships.
+T c they should be merged
+T c they could be a single table
+T i a linking table is needed
+
+9 c scen
+Q Customers place many orders. Which field should be added to the Orders table to link them?
+A **CustomerID**, the primary key of the Customers table.
+P customerid / customer id / customer_id / customer number / primary key of customers / customers primary key / customer's primary key
+W orderid / order id
+E The foreign key goes on the many side.
+X OrderID already identifies each order.
+T c CustomerID
+T c the customer's ID, which is the primary key of Customers
+T i OrderID
+
+10 c scen
+Q Students take many courses, and each course has many students. What must be added to implement this?
+A A **linking table**, such as Enrolments, holding **foreign keys** to both.
+P linking table / link table / junction table / join table / joining table / associative table / intermediate table / bridge table / third table / extra table / new table / enrolment / enrolments
+E A many to many relationship cannot be implemented directly.
+X A foreign key in one table cannot hold many values.
+T c a linking table with foreign keys to both
+T c an Enrolments table
+T i a foreign key in Students
+
+11 c misc
+Q What does a linking table hold?
+A **Foreign keys** to **both** of the tables it links.
+P all: foreign / keys / ids / id & both / each table / either / two tables / each of
+E Together they often form its composite key.
+X One primary key alone cannot link both sides.
+T c foreign keys to both tables
+T c the IDs from each table
+T i a single primary key
+
+@ Normalisation
+
+12 c def
+Q What does first normal form require?
+A **No repeating groups**, and every field holds a single **atomic** value.
+P no repeating groups / no repeating / no repeated / without repeating / not repeating / atomic / single value / single values / indivisible / one value per field / one value in each
+E Each record must also be uniquely identifiable.
+X Partial dependencies are removed in second normal form.
+T c no repeating groups and atomic values
+T c each field holds a single value
+T i no partial dependencies
+
+13 c def
+Q What does second normal form add to first normal form?
+A Every non key attribute depends on the **whole** primary key, not just **part** of a composite key.
+P whole key / whole primary key / whole of the key / entire key / entire primary key / full key / removes partial / remove partial / removing partial / eliminates partial / eliminate partial / no partial dependencies
+E It matters only when the key is composite.
+X Transitive dependencies are removed in third normal form.
+T c every non key attribute depends on the whole key
+T c it removes partial dependencies
+T i it removes transitive dependencies
+
+14 c def
+Q What does third normal form add to second normal form?
+A No non key attribute depends on **another non key attribute**: there are **no transitive dependencies**.
+P no transitive / removes transitive / remove transitive / removing transitive / without transitive / another non key / other non key / on a non key / on non key / only on the key / directly on the key / just the key
+E The key, the whole key, and nothing but the key.
+X Partial dependencies are removed in second normal form.
+T c there are no transitive dependencies
+T c non key attributes depend only on the key
+T i no partial dependencies
+
+15 c def
+Q What is a transitive dependency?
+A A non key attribute depending on **another non key attribute** rather than **directly on the key**.
+P another non key / other non key / on a non key / on non key / another attribute / another field / other field / other attribute / indirectly / indirect / through another / via another
+E CustomerName depends on CustomerID, not on OrderID.
+X Depending on part of a composite key is a partial dependency.
+T c a non key attribute depending on another non key attribute
+T c a field that depends on another field instead of the key
+T i depending on part of a composite key
+
+16 c scen
+Q A table has the fields OrderID, which is the key, CustomerID and CustomerName. Which normal form does it break?
+A **Third normal form**: CustomerName depends on CustomerID, which is not the key.
+P third / 3nf / 3rd
+W second or / or second / 2nf or / or 2nf / first or / or first / 1nf or / or 1nf
+E Move CustomerName into a Customers table.
+X The key is a single field, so there is no partial dependency.
+T c third normal form
+T c 3NF
+T i second normal form
+
+17 c scen
+Q A table's key is StudentID with CourseID together, and it also stores StudentName. Which normal form does it break?
+A **Second normal form**: StudentName depends on only **part** of the key.
+P second / 2nf / 2nd
+W third or / or third / 3nf or / or 3nf / first or / or first / 1nf or / or 1nf
+E StudentName depends on StudentID alone.
+X This is a partial dependency, not a transitive one.
+T c second normal form
+T c 2NF, because StudentName depends on part of the key
+T i third normal form
+
+18 c scen
+Q A Students table has a Subjects field holding "Maths, Physics, Art". Which normal form does it break?
+A **First normal form**: the field holds more than one value, so it is not **atomic**.
+P first / 1nf / 1st
+W second or / or second / 2nf or / or 2nf / third or / or third / 3nf or / or 3nf
+E Each field must hold a single value.
+X Dependencies on the key are a later stage.
+T c first normal form
+T c 1NF, because the field is not atomic
+T i third normal form
+
+19 c misc need=2
+Q Give two problems that normalisation removes.
+A **Redundancy**, and **update**, **insertion** and **deletion anomalies**.
+P redundancy / redundant / duplication / duplicate / duplicated / stored twice / stored more than once / repeated data
+P update / updating / updated / modification
+P insertion / insert / inserting
+P deletion / delete / deleting / deleted
+P inconsistency / inconsistent / inconsistencies
+E Each fact is then stored once.
+X Normalisation does not make queries faster; it adds joins.
+T c redundancy and update anomalies
+T c insertion and deletion anomalies
+T p redundancy
+T i faster queries
+
+20 c def
+Q What is an insertion anomaly?
+A A record **cannot be added** without **unrelated data** being supplied.
+P cannot be added / can't be added / cannot add / can't add / unable to add / cannot insert / can't insert / cannot be inserted / can't be inserted / not able to add / without unrelated / without other data / without having
+E A new course cannot be stored until a student enrols on it.
+X Changing one copy and leaving others wrong is an update anomaly.
+T c a record cannot be added without unrelated data
+T c you can't add a new course until a student enrols
+T i changing one copy leaves the others wrong
+
+21 c def
+Q What is a deletion anomaly?
+A Deleting a record **destroys unrelated information**.
+P destroys / destroy / destroyed / lose / loses / lost / losing / unrelated / other information / other data / also deleted / also removed / also lost / goes too / go too
+E Deleting the last student on a course loses the course's details.
+X Being unable to add a record is an insertion anomaly.
+T c deleting a record destroys unrelated information
+T c you lose a course's details when its last student is deleted
+T i a record cannot be added
+
+22 c misc
+Q Normalisation means more tables. What does this cost?
+A More **joins**, which can **slow** complex queries.
+P joins / join / joining / joined / slower / slow / slows / slowing
+E The data is consistent, but queries must combine tables.
+X Normalisation reduces redundancy; it does not add it.
+T c more joins, which slow queries
+T c queries can be slower
+T i more redundancy
+
+23 c explain
+Q Why do some analytical systems deliberately denormalise their data?
+A For **read performance**: **fewer joins** make queries faster.
+P read performance / reading performance / faster reads / faster reading / faster queries / quicker queries / queries faster / queries quicker / speed up queries / speeds up queries / fewer joins / less joins / no joins / avoid joins / reduce joins / reduces joins / fewer tables / performance
+E They are read far more often than they are written.
+X Denormalising uses more storage, not less.
+T c for read performance, with fewer joins
+T c to make queries faster
+T i to save storage space
+
+@ SQL
+
+24 c misc
+Q Which SQL clause sorts the results?
+A **ORDER BY**.
+P order by / order
+W group by
+E Add DESC for highest first.
+X GROUP BY groups rows; it does not sort them.
+T c ORDER BY
+T i GROUP BY
+
+25 c misc
+Q Which SQL keyword sorts results from highest to lowest?
+A **DESC**, short for descending.
+P desc / descending
+W asc / ascending
+E ASC, lowest first, is the default.
+X ASC sorts lowest first.
+T c DESC
+T i ASC
+
+26 c misc
+Q Which SQL clause filters rows before any grouping takes place?
+A **WHERE**.
+P all: where
+W having
+E HAVING filters groups after aggregation.
+X HAVING works on groups, not rows.
+T c WHERE
+T i HAVING
+
+27 c misc
+Q Which SQL clause can filter on `COUNT(*)` after `GROUP BY`?
+A **HAVING**.
+P having
+E WHERE runs before the groups exist.
+X GROUP BY makes the groups; it does not filter them.
+T c HAVING
+T i GROUP BY
+
+28 c misc
+Q What does `WHERE Title LIKE 'Comp%'` match?
+A Titles **starting with** Comp.
+P starting with / start with / starts with / begins with / beginning with / begin with / first letters / at the start / at the beginning / prefix
+E The % stands for any characters after Comp.
+X Titles ending in Comp would need `'%Comp'`.
+T c titles starting with Comp
+T c anything that begins with Comp
+T i titles ending in Comp
+
+29 c misc
+Q In a `LIKE` pattern, what does `%` stand for?
+A **Any number of characters**, including none.
+P any number of characters / any characters / any sequence / any string / anything / zero or more / wildcard / any amount / any letters / any text
+E `'Comp%'` matches Comp, Computing and Compiler.
+X It is not exactly one character.
+T c any number of characters
+T c zero or more characters
+T i exactly one character
+
+30 c misc
+Q What does `INNER JOIN Courses ON Enrolments.CourseID = Courses.ID` do?
+A It combines rows from both tables **where the IDs match**.
+P match / matching / matches / matched / equal / equals / same id / same value / same course / correspond / corresponding
+E Rows without a match are left out.
+X It does not delete anything.
+T c combines rows from both tables where the IDs match
+T c links each enrolment to the course with the same ID
+T i deletes rows from both tables
+
+31 c output
+Q What does `SELECT Year, COUNT(*) FROM Students GROUP BY Year;` output?
+A The **number of students in each year**.
+P each year / per year / every year / for each / each group / per group / separately / in each
+E One row appears for each year.
+X Without GROUP BY, COUNT gives one total.
+T c the number of students in each year
+T c a count for every year group
+T i the total number of students
+
+32 c misc
+Q What does `UPDATE Students SET Grade = 9;` do, with no `WHERE` clause?
+A It sets **every** student's grade to 9.
+P every / everyone / everybody / whole table / entire table / whole / entire
+E UPDATE and DELETE without WHERE affect every row.
+X It does not stop at the first student.
+T c it sets every student's grade to 9
+T c the whole table gets grade 9
+T i only one student's grade changes
+
+33 c misc
+Q Which SQL command adds a new record to a table?
+A **INSERT INTO**.
+P insert / insert into
+W update / alter
+E The values follow VALUES.
+X UPDATE changes existing records.
+T c INSERT INTO
+T i UPDATE
+
+34 c misc
+Q Which SQL command adds a new column to an existing table?
+A **ALTER TABLE**.
+P alter / alter table
+W update / insert
+E For example, `ALTER TABLE Courses ADD Department VARCHAR(40);` adds a column.
+X INSERT adds rows, not columns.
+T c ALTER TABLE
+T i INSERT INTO
+
+35 c misc
+Q In `CREATE TABLE`, what does `NOT NULL` mean for a field?
+A The field **must have a value**.
+P must have a value / must contain / must be filled / must be entered / can't be empty / cannot be empty / can't be left empty / cannot be left empty / can't be blank / cannot be blank / can't be left blank / cannot be left blank / not empty / not blank / required / mandatory / compulsory / always has a value
+E A record without it is rejected.
+X It does not make the field unique.
+T c it must have a value
+T c it can't be left empty
+T i it must be unique
+
+36 c misc
+Q What does `SELECT COUNT(*) FROM Students WHERE Year = 11;` return?
+A The **number** of students in Year 11.
+P number / how many / total / amount / quantity
+E COUNT counts the matching rows.
+X It does not list their names.
+T c the number of students in Year 11
+T c how many Year 11 students there are
+T i the names of Year 11 students
+
+@ Indexing
+
+37 c def
+Q What is an index in a database?
+A A separate structure **mapping field values** to the **locations** of matching records.
+P maps / mapping / map / mapped / locations / location / points to / pointer / pointers / lookup / look up / positions / position / find records quickly / find them quickly
+E It works like the index of a book.
+X It is not a backup copy.
+T c a structure mapping field values to record locations
+T c a lookup that points to where records are stored
+T i a backup copy of the table
+
+38 c explain
+Q Why does an index make searching faster?
+A The **whole table need not be scanned**.
+P need not be scanned / not scanned / not scan / doesn't scan / does not scan / don't scan / no need to scan / without scanning / without searching / not search the whole / not every row / not every record / straight to / directly / jump to / jumps to / goes to / go to
+E The index leads straight to the matching records.
+X It does not compress the table.
+T c the whole table need not be scanned
+T c it goes straight to the matching records
+T i it compresses the table
+
+39 c misc need=2
+Q Which operations become slower when a field is indexed, and why?
+A **Inserts, updates and deletes**, because the **index must also be maintained**.
+P insert / inserts / inserting / insertion / update / updates / updating / delete / deletes / deleting / deletion / writes / writing / changes to data / adding records
+P maintained / maintain / maintaining / kept up to date / rebuilt / changed too / also changed / extra work
+E The index also takes extra storage.
+X Searches become faster, not slower.
+T c inserts, updates and deletes, because the index must be maintained
+T p writing data
+T i searches
+
+40 c misc
+Q Which fields are worth indexing?
+A Fields that are **searched frequently**.
+P searched / searches / searching / search / queried / looked up / sorted / sorting / read often / read frequently / filtered
+E Frequent searches repay the cost of keeping the index.
+X Indexing every field slows every write.
+T c fields that are searched often
+T c fields that are often looked up
+T i every field
+
+41 c misc
+Q Which fields should not be indexed?
+A Fields **written far more often than they are read**.
+P written more / written often / written frequently / updated often / updated frequently / changed often / changed frequently / change often / change a lot / changes a lot / changed a lot / rarely searched / rarely read / rarely queried / seldom searched / hardly searched / hardly ever searched
+E The index would cost more than it saves.
+X The primary key is usually indexed automatically.
+T c fields written far more often than they are read
+T c fields that change a lot but are rarely searched
+T i the primary key
+
+@ Transactions and concurrency
+
+42 c def
+Q What is a database transaction?
+A A group of operations treated as a **single indivisible unit**.
+P unit / indivisible / all or nothing / as a whole / succeed or fail together / fail together / succeed together / single operation / one operation
+E A bank transfer is the classic example.
+X It is not just one SQL query.
+T c a group of operations treated as one indivisible unit
+T c a set of changes that happen all or nothing
+T i one SQL query
+
+43 c scen
+Q A transfer debits one account, then fails before crediting the other. Which ACID property stops the money vanishing?
+A **Atomicity**: all the operations happen, or none do.
+P atomicity / atomic
+W consistency / isolation / durability
+E The debit is undone.
+X Durability protects committed changes, and this one never committed.
+T c atomicity
+T i durability
+
+44 c def
+Q In ACID, what does consistency guarantee?
+A The database moves from **one valid state to another**, with every **rule and constraint** satisfied.
+P valid state / valid / rules / rule / constraints / constraint / integrity
+E A transaction that would break a rule is rejected.
+X Surviving a crash is durability.
+T c it moves from one valid state to another
+T c all the constraints are satisfied
+T i committed changes survive a crash
+
+45 c def
+Q In ACID, what does isolation guarantee?
+A Concurrent transactions **do not interfere**; the result matches some **sequential** order.
+P don't interfere / do not interfere / not interfere / no interference / without interfering / without interference / sequential / sequentially / one after another / one after the other / as if alone / independently / separately / in turn
+E Each behaves as if it ran alone.
+X All or nothing is atomicity.
+T c concurrent transactions do not interfere
+T c the result is as if they ran one after another
+T i all or nothing
+
+46 c misc need=2
+Q In ACID, what does durability guarantee, and how?
+A Once **committed**, changes **survive a crash** or power failure, because they are written to **non volatile storage**.
+P survive / survives / surviving / permanent / permanently / not lost / never lost / aren't lost / are not lost / isn't lost / won't be lost / crash / power failure / power cut
+P non volatile / nonvolatile / disk / secondary storage / hard drive / ssd / written to storage / log / logged / backing storage
+E Committed means saved for good.
+X RAM is volatile, so it cannot give durability.
+T c committed changes survive a crash because they are written to non volatile storage
+T p they survive a crash
+T i they are kept in RAM
+
+47 c misc
+Q What do the letters ACID stand for?
+A **Atomicity, Consistency, Isolation, Durability**.
+P seq: atomicity / atomic & consistency / consistent & isolation / isolated & durability / durable
+E Together they make transactions reliable.
+X Integrity and accuracy are not in the acronym.
+T c atomicity, consistency, isolation, durability
+T i accuracy, consistency, integrity, durability
+
+48 c misc
+Q How does record locking protect data when two users edit at once?
+A Only **one user can change a record** at a time; others must **wait**.
+P prevents / prevent / stops / stop / blocks / block / others must wait / other users must wait / others wait / wait / waits / can't both / cannot both / can't edit / cannot edit / can't change / cannot change / only one user / one user can
+E Neither update is then lost.
+X It does not make queries faster.
+T c only one user can change the record; others must wait
+T c it stops two users changing the same record at the same time
+T i it makes queries faster
+
+49 c misc
+Q What problem can record locking cause?
+A **Deadlock**: each transaction waits for a record the other holds.
+P deadlock / dead lock / deadlocked / wait forever / waits forever / waiting forever / waiting for each other / wait for each other / neither can / both wait / both waiting
+E Neither can continue.
+X Locking prevents lost updates; it does not cause them.
+T c deadlock
+T c two transactions wait for each other forever
+T i lost updates
+
+50 c misc
+Q What is the cost of timestamp ordering?
+A Some transactions must be **restarted**.
+P restarted / restart / restarts / restarting / rolled back / roll back / rollback / redone / redo / start again / started again / aborted / abort / repeated
+E It avoids deadlock, since nothing waits on a lock.
+X Deadlock is the risk of locking, not of timestamps.
+T c some transactions are restarted
+T c some have to start again
+T i deadlock
+
+51 c def
+Q What does serialisation ensure about concurrent transactions?
+A Their outcome matches **some sequential execution** of them.
+P sequential / sequentially / one after another / one after the other / in sequence / in series / in turn / consecutively / consecutive
+E They may overlap, but the result is as if they had not.
+X It does not let them clash freely.
+T c the outcome matches some sequential execution
+T c it is as if they ran one after another
+T i they all run at the same time
+
+52 s exam self exam=4
+Q Explain why databases are normalised.
+A Normalisation removes **redundancy**, so each fact is stored once. It removes **update anomalies**, where changing one copy leaves others wrong; **insertion anomalies**, where a record cannot be added without unrelated data; and **deletion anomalies**, where deleting a record destroys unrelated information.
+P Removes redundancy: each fact is stored once
+P Removes update anomalies, saying what one is
+P Removes insertion anomalies, saying what one is
+P Removes deletion anomalies, saying what one is
+E One mark for each problem explained.
+X Naming the anomalies without explaining them earns little.
+
+53 s exam self exam=3
+Q The table Students has the fields Name, Year and Grade. Write an SQL query listing the names of Year 11 students with grade 7 or above, highest grade first.
+A `SELECT Name FROM Students WHERE Year = 11 AND Grade >= 7 ORDER BY Grade DESC;` lists the names, best grade first.
+P SELECT Name FROM Students
+P WHERE Year = 11 AND Grade >= 7
+P ORDER BY Grade DESC
+E One mark per clause.
+X HAVING filters groups, not rows.
+
+54 s exam self exam=3
+Q A large Customers table is searched by Surname thousands of times a day but rarely changes. Evaluate adding an index on Surname.
+A Searches become far **faster**, since the whole table need not be scanned. The costs are **slower inserts, updates and deletes** and **extra storage**, but the table rarely changes, so the index is **worth adding**.
+P Benefit: searches on Surname become faster, with no full table scan
+P Costs: slower writes and extra storage
+P A conclusion linked to the scenario: worth it, as the table rarely changes
+E Weigh the benefit against the costs, then decide.
+X A one sided answer cannot reach the top mark.
