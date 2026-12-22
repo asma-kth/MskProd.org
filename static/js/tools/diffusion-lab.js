@@ -87,7 +87,7 @@
     meter.appendChild(meterFill); meterRow.appendChild(el("span", "dl-meter-label", "noise level")); meterRow.appendChild(meter);
     meter.setAttribute("aria-hidden", "true");
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "With only a few hundred training points the perfect denoiser can be written down exactly, so every generated point lands on the shape. A real model has to learn its denoiser from millions of images.");
+    var note = el("p", "tool-note", "With only a few hundred training points the perfect denoiser can be written down exactly, whereas a real model must learn it from millions of images.");
 
     // cosine schedule: how much of the clean point survives after t of T steps
     function abar(t) { var v = Math.cos((t / st.T + 0.008) / 1.008 * Math.PI / 2); return v * v; }
@@ -237,7 +237,7 @@
     st.trails = st.pts.map(function (p) { return [p]; });
     st.t = st.T;
     draw();
-    status.textContent = "These " + st.n + " points are pure random noise. Press Generate to denoise them, step by step.";
+    status.textContent = "These " + st.n + " points are pure random noise, so press Generate to denoise them step by step.";
   }
 
   function init() {

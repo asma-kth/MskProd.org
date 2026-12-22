@@ -10,7 +10,7 @@ from mskbuild.models import Paper
 
 ACC = "var(--lilac-deep)"
 NOTE_A = "Answer all the questions in this section."
-NOTE_B = "Answer all the questions in this section. They are about the client brief below."
+NOTE_B = "Answer all the questions in this section, which are about the client brief below."
 
 
 # ===================================================================== Paper B
@@ -31,7 +31,7 @@ R093_B = Paper(
     minutes=90, marks=70, accent=ACC, spec="R093", full=True,
     blurb="A full length R093 paper. Section A: ten one mark questions. Section B: a brief for an adventure centre's promotional video and poster, covering requirements, audience, research, work planning, pre-production documents, copyright and permissions, file formats, and two 9 mark extended responses.",
     calculator="You do not need a calculator.",
-    instructions=["The two 9 mark questions are extended responses. In the real exam they are marked in levels; here every relevant point you make earns a mark, up to 9."],
+    instructions=["The 9 mark questions earn a mark for each relevant point here; the real exam marks them in levels."],
     questions=[
         # ---------------------------------------------------- Section A
         tick("Which **one** of these is a print based product?", ["*A magazine", "A podcast", "A video game", "A website"],
@@ -205,7 +205,7 @@ R093_C = Paper(
     minutes=90, marks=70, accent=ACC, spec="R093", full=True,
     blurb="A full length R093 paper. Section A: ten one mark questions. Section B: a brief for a music festival's audio advert and social media graphics, covering constraints, audience, scripts, asset logs, copyright and trade marks, audio properties and file formats, and two 9 mark extended responses.",
     calculator="You do not need a calculator.",
-    instructions=["The two 9 mark questions are extended responses. In the real exam they are marked in levels; here every relevant point you make earns a mark, up to 9."],
+    instructions=["The 9 mark questions earn a mark for each relevant point here; the real exam marks them in levels."],
     questions=[
         # ---------------------------------------------------- Section A
         tick("Which **one** of these is an audio product?", ["*A podcast", "A poster", "A web page", "A magazine"],

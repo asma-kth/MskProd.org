@@ -287,8 +287,7 @@
       root.textContent = "";
       var p = document.createElement("p");
       p.className = "muted";
-      p.textContent = "The progress data could not be loaded. Refresh the page to try "
-        + "again. Your saved scores are untouched.";
+      p.textContent = "The progress data could not load, so refresh the page (your scores are safe).";
       root.appendChild(p);
     });
 })();

@@ -270,11 +270,9 @@ def render(src: str) -> str:
                 '<div class="tool" data-tool="%s">'
                 '<div class="tool-head"><svg class="icon" aria-hidden="true">'
                 '<use href="#%s"></use></svg><h3 class="tool-title">%s</h3></div>'
-                '<div class="tool-body"><p class="tool-fallback">%s '
-                'This tool needs JavaScript, so turn it on to use it. '
-                'Everything you need to answer the exam question is explained '
-                'in the text above.</p></div></div>'
-                % (name, meta["icon"], inline(head), inline(meta["blurb"])))
+                '<div class="tool-body"><p class="tool-fallback">'
+                'Turn on JavaScript to use this tool.</p></div></div>'
+                % (name, meta["icon"], inline(head)))
             i += 1
             continue
 

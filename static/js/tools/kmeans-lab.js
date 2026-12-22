@@ -47,13 +47,13 @@
   var PRESETS = {
     three: { label: "Three groups", k: 3, make: function () {
       return blobs(11, [[0.22, 0.28], [0.75, 0.3], [0.5, 0.76]], 45, 0.09); },
-      note: "Three clear groups. Try a bad start (Shuffle start) and watch k-means still find them." },
+      note: "Three clear groups, which k-means still finds from a bad start (Shuffle start)." },
     four: { label: "Four groups", k: 4, make: function () {
       return blobs(23, [[0.2, 0.22], [0.8, 0.2], [0.22, 0.8], [0.78, 0.78]], 56, 0.08); },
-      note: "Four groups. Set k to 3 and two groups must share a centroid; set k to 6 and a group gets split." },
+      note: "Four groups: with k at 3 two groups share a centroid, and with k at 6 a group gets split." },
     uneven: { label: "Uneven sizes", k: 2, make: function () {
       return blobs(5, [[0.3, 0.5]], 40, 0.17).concat(blobs(9, [[0.82, 0.5]], 8, 0.04)); },
-      note: "One big spread-out group and one small tight one. k-means prefers equal-sized round clusters, so the boundary lands in the wrong place." },
+      note: "One big loose group and one small tight one, where k-means puts the boundary in the wrong place because it prefers round clusters of equal size." },
     rings: { label: "Ring", k: 2, make: function () {
       var r = rng(3), out = [], i, a, rad;
       for (i = 0; i < 18; i++) { a = r() * 6.283; rad = r() * 0.07;
@@ -61,12 +61,12 @@
       for (i = 0; i < 40; i++) { a = r() * 6.283; rad = 0.3 + r() * 0.06;
         out.push({ x: clamp(0.5 + Math.cos(a) * rad), y: clamp(0.5 + Math.sin(a) * rad * 0.9) }); }
       return out; },
-      note: "A dot inside a ring. People see two groups. k-means cannot, because it cuts space into straight-edged regions around centres." },
+      note: "A dot inside a ring: people see two groups, but k-means cannot, because it cuts space into straight edged regions around centres." },
     random: { label: "No groups", k: 3, make: function () {
       var r = rng(41), out = [], i;
       for (i = 0; i < 50; i++) out.push({ x: clamp(r()), y: clamp(r()) });
       return out; },
-      note: "Pure noise. k-means will still report k neat clusters. Clustering always finds clusters, so a person must judge whether they mean anything." }
+      note: "Pure noise, yet k-means still reports k neat clusters, so a person must judge whether clusters mean anything." }
   };
 
   function inertia(pts, cents, assign) {
@@ -155,7 +155,7 @@
     status.setAttribute("aria-live", "polite");
     var note = el("p", "tool-note");
     var hint = el("p", "tool-note km-hint",
-      "Click the plot to add a point, Shift and click to remove one. Assign colours every point by its nearest centroid; Update moves each centroid to the middle of its colour.");
+      "Click the plot to add a point and Shift click to remove one; Assign colours each point by its nearest centroid and Update moves each centroid to the middle of its colour.");
 
     function setStatus(t) { status.textContent = t; }
     function stop() { if (st.timer) { clearInterval(st.timer); st.timer = null; bRun.textContent = "Run to the end"; } }
@@ -170,7 +170,7 @@
         if (!used[j]) { used[j] = 1; st.cents.push({ x: st.pts[j].x, y: st.pts[j].y }); }
       }
       st.assign = null; st.round = 0; st.phase = "placed";
-      setStatus("Centroids placed on " + st.k + " random points. Now assign.");
+      setStatus("Centroids placed on " + st.k + " random points, so now assign.");
       render();
     }
     function assign() {

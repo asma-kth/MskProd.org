@@ -388,9 +388,9 @@
   }
 
   var MESSAGES = {
-    copied: "Screenshot copied. Paste it into your class notebook.",
-    saved: "Screenshot saved as a picture. Add it to your class notebook.",
-    failed: "The screenshot did not work in this browser. Use your device's screenshot keys instead."
+    copied: "Screenshot copied: paste it into your class notebook.",
+    saved: "Screenshot saved: add it to your class notebook.",
+    failed: "The screenshot did not work here, so use your device's screenshot keys."
   };
   function say(btn, kind) {
     var msg = btn.nextElementSibling && btn.nextElementSibling.classList.contains("snap-msg") ? btn.nextElementSibling : null;

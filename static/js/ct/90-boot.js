@@ -78,7 +78,7 @@
     app = document.getElementById("ct-app");
     var raw = document.getElementById("ct-data");
     if (!app || !raw) return;
-    try { CT.data = JSON.parse(raw.textContent); } catch (e) { app.textContent = "The adventure could not load. Refresh the page to try again."; return; }
+    try { CT.data = JSON.parse(raw.textContent); } catch (e) { app.textContent = "The adventure could not load, so refresh the page to try again."; return; }
     CT.data.worlds.forEach(function (w) { w.count = CT.data.levels.filter(function (l) { return l.world === w.id; }).length; });
     CT.store.load();
     document.body.classList.add("ct-page");

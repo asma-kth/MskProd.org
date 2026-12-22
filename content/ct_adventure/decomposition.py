@@ -56,8 +56,7 @@ LEVELS = [
             "Pixel has put one step in the right place for you. Find the others like it.",
         ],
         skill="You broke one big job into three smaller sub-problems.",
-        cheer=("MEOW-TASTIC! You split one big job into three small ones. "
-               "That is exactly how computer scientists start every hard problem."),
+        cheer=("MEOWTASTIC: you split one big job into three small ones!"),
         remember=dict(q="What is decomposition?",
                       options=["Breaking a problem into smaller, more manageable parts",
                                "Removing details that do not matter",
@@ -77,7 +76,7 @@ LEVELS = [
         learn=("A big task like getting ready for school is made of smaller tasks. "
                "Some small tasks depend on others, so those must happen first. "
                "Others can go in any order."),
-        task="Put the morning tasks in an order that works. There is more than one right answer.",
+        task="Put the morning tasks in an order that works (more than one order is right).",
         data=dict(
             problem="Get to school on time",
             kicker="Big problem",
@@ -111,8 +110,7 @@ LEVELS = [
             "Pixel has put one task in its place. Work outwards from it.",
         ],
         skill="You ordered sub-tasks so that each one happens after the tasks it depends on.",
-        cheer=("PURR-FECT timing! You spotted which tasks depend on others. "
-               "Planning the order of sub-tasks is a big part of decomposition."),
+        cheer=("PURRFECT timing: you spotted which tasks depend on others!"),
         remember=dict(q="Why can 'Pack your school bag' go in several places in the morning?",
                       options=["It only has to happen before you leave",
                                "It is not part of getting ready",
@@ -170,8 +168,7 @@ LEVELS = [
             "Pixel has sorted one job. Batteries, fuses and cables all bring power.",
         ],
         skill="You split a broken system into sub-systems that can be fixed one at a time.",
-        cheer=("BEEP BOOP MEOW! The robot is fixed. "
-               "Splitting one big fault into smaller parts made it easy to solve."),
+        cheer=("BEEP BOOP MEOW: splitting the fault into smaller parts fixed the robot!"),
         remember=dict(q="Why do engineers check a broken robot one part at a time?",
                       options=["Each part is a smaller problem that is easier to test and fix",
                                "It looks more impressive",
@@ -237,8 +234,7 @@ LEVELS = [
             "Pixel has placed one card for you. Look for the card that goes with it.",
         ],
         skill="You built a structure diagram: a problem, its stages and the tasks under each one.",
-        cheer=("HOUSE-TASTIC! Your structure diagram turns one huge project "
-               "into stages a builder can follow."),
+        cheer=("HOUSETASTIC: your structure diagram turns one huge project into stages a builder can follow!"),
         remember=dict(q="In a structure diagram, what goes directly under the main problem?",
                       options=["Its sub-problems", "The final answer", "A list of variables",
                                "The flowchart symbols"],
@@ -311,7 +307,7 @@ LEVELS = [
             "Pixel has sorted one job for you. Each part has exactly three jobs.",
         ],
         skill="You decomposed a project so that a team can work on its parts at the same time.",
-        cheer="TEAMWORK MEOW-GIC! Four smaller problems, four people working at once, one brilliant trip.",
+        cheer="TEAMWORK MEOWGIC: four smaller problems, four people working at once, one brilliant trip!",
         remember=dict(q="What is one big benefit of decomposing a project for a team?",
                       options=["Different people can work on different sub-problems at the same time",
                                "There is no longer any need for a plan",
@@ -369,7 +365,7 @@ LEVELS = [
             "Pixel has placed one card for you. Every station gets two jobs.",
         ],
         skill="You decomposed a production process into ordered stations with clear jobs.",
-        cheer="VROOM VROOM, MEOW! Your production line built a perfect car, one small job at a time.",
+        cheer="VROOM VROOM, MEOW: your production line built a perfect car, one small job at a time!",
         remember=dict(q="On a production line, what does each station do?",
                       options=["One smaller part of the whole job",
                                "Builds a whole car by itself",
@@ -389,7 +385,7 @@ LEVELS = [
         learn=("A tricky mission is easier as a list of sub-goals, solved one after another. "
                "Each sub-goal is a small problem with a clear finish line. "
                "Some sub-goals must come before others, so the order matters."),
-        task="Plan the rescue as four sub-goals in order, leaving out ideas that do not help. Then steer the robot through your plan.",
+        task="Plan the rescue as four steps in order, leaving out ideas that do not help, then steer the robot through your plan.",
         data=dict(
             grid=["###########",
                   "#S..#...K.#",
@@ -421,7 +417,7 @@ LEVELS = [
             "Pixel has put the first sub-goal in place. What does that let you do next?",
         ],
         skill="You decomposed a mission into ordered sub-goals and completed them one by one.",
-        cheer="YOU SAVED ME! Breaking the rescue into sub-goals turned a scary maze into four easy steps. MEOW!",
+        cheer="YOU SAVED ME: breaking the rescue into smaller goals made the maze easy!",
         remember=dict(q="Why does the order of sub-goals matter in a plan?",
                       options=["Some sub-goals need others to be finished first",
                                "It does not matter at all",
@@ -505,8 +501,7 @@ LEVELS = [
             "Pixel has placed one card for you.",
         ],
         skill="You decomposed a software project into parts and matched each part to a specialist.",
-        cheer=("GAME ON! You decomposed a whole video game. "
-               "That is how real studios work: every team has its own sub-problem."),
+        cheer=("GAME ON: you decomposed a whole video game, just like a real studio!"),
         remember=dict(q="Why are big software projects decomposed into parts?",
                       options=["So specialists can build the parts at the same time",
                                "So the program has no bugs",
@@ -527,7 +522,7 @@ LEVELS = [
         learn=("Complex missions are decomposed into sub-problems, and those into smaller tasks. "
                "Each team solves its sub-problem, and the mission runs them in order. "
                "If a sub-problem is missing, the mission fails at that point."),
-        task="Build the mission's structure diagram: four sub-problems in mission order, each with three tasks. Then launch!",
+        task="Build the mission's structure diagram, with four sub problems in mission order and three tasks under each, then launch!",
         data=dict(
             root="Land a rover on Mars and report home",
             ordered=True,
@@ -586,7 +581,7 @@ LEVELS = [
             "Pixel has placed one card for you. Every sub-problem needs three tasks.",
         ],
         skill="You decomposed a complex mission into ordered sub-problems, each with its own tasks.",
-        cheer="3, 2, 1... MEOW-OFF! Your decomposition landed a rover on Mars. Mission control is cheering!",
+        cheer="3, 2, 1, MEOW OFF: your decomposition landed a rover on Mars!",
         remember=dict(q="What happens if a decomposition misses out a sub-problem?",
                       options=["The overall problem is not fully solved",
                                "Nothing: the other parts make up for it",
@@ -607,7 +602,7 @@ LEVELS = [
         learn=("Expert decomposition means choosing the sub-problems yourself. "
                "A good sub-problem is a meaningful part of the goal, and every task sits under exactly one of them. "
                "Anything that does not help solve the problem is left out."),
-        task="Build the whole structure diagram yourself: four sub-problems with three tasks under each. Leave out anything that does not belong.",
+        task="Build the whole structure diagram yourself, with three tasks under each of four sub problems and nothing that does not belong.",
         data=dict(
             root="Organise a school charity fun run",
             heads=[
@@ -665,8 +660,7 @@ LEVELS = [
             "Pixel has placed one card for you.",
         ],
         skill="You independently decomposed a real-world project into a full structure diagram.",
-        cheer=("ULTIMATE DECOMPOSER! You took a messy real-world project and broke it down all by yourself. "
-               "World 1 is yours!"),
+        cheer=("ULTIMATE DECOMPOSER: you broke down a messy real project all by yourself, so World 1 is yours!"),
         remember=dict(q="Which of these is a good sub-problem for organising a charity fun run?",
                       options=["Raising money", "Buying a minibus", "Learning to juggle", "Choosing next year's timetable"],
                       answer=0,

@@ -59,7 +59,7 @@ def section(ch, payload, where):
     <div class="lu-head-main">
       <p class="lu-kicker"><span class="lu-kicker-tag">Level Up Your Answer</span> <span class="lu-where">%(where)s</span></p>
       <h2 id="lu-title" class="lu-title"><span class="lu-title-tag">Mission</span> %(mission)s</h2>
-      <p class="lu-bubble" id="lu-say" role="status">Read the mission and the three success criteria. Plan if it helps, then write.</p>
+      <p class="lu-bubble" id="lu-say" role="status">Read the mission and the success criteria, then write your answer.</p>
     </div>
     <div class="lu-stats">
       <p class="lu-skill"><span class="lu-skill-art">%(art)s</span><span><b>%(command)s</b> %(badge)s</span></p>
@@ -80,14 +80,14 @@ def section(ch, payload, where):
       <details class="lu-plan">
         <summary>Plan your answer <span>(optional)</span></summary>
         <label for="lu-plan" class="lu-label">Jot down your ideas</label>
-        <p class="lu-help-txt" id="lu-plan-help">Notes are fine. Try: point, reason, link to the scenario.</p>
+        <p class="lu-help-txt" id="lu-plan-help">Try: point, reason, link to the scenario.</p>
         <textarea id="lu-plan" class="lu-area" rows="3" aria-describedby="lu-plan-help" spellcheck="true"></textarea>
       </details>
       <label for="lu-answer" class="lu-label lu-label-main">Your answer</label>
-      <p class="lu-help-txt" id="lu-answer-help">Write in full sentences. Ask for feedback when you have finished thinking.</p>
+      <p class="lu-help-txt" id="lu-answer-help">Write in full sentences, then ask for feedback.</p>
       <textarea id="lu-answer" class="lu-area" rows="8" aria-describedby="lu-answer-help" spellcheck="true"></textarea>
       <div class="lu-help">
-        <p class="lu-help-h">Help if you want it: hints never cost you anything.</p>
+        <p class="lu-help-h">Hints are free.</p>
         %(hints)s
         <div class="lu-starters" role="group" aria-label="Sentence starters: press one to add it to your answer">
           <p class="lu-help-h">Sentence starters</p>%(starters)s
@@ -98,7 +98,7 @@ def section(ch, payload, where):
   </div>
   <div class="lu-out" id="lu-out"></div>
   <div class="lu-foot">
-    <p><b>Saved in this browser only.</b> Your writing stays on this device and is not sent anywhere. Download it to keep a copy or to carry on using another device.</p>
+    <p><b>Saved on this device only:</b> download it to keep a copy.</p>
     <div class="lu-row">
       <button type="button" class="lu-btn lu-quiet" data-lu-act="export">Download my work</button>
       <button type="button" class="lu-btn lu-quiet" data-lu-act="import">Load saved work</button>
@@ -107,7 +107,7 @@ def section(ch, payload, where):
       <a class="lu-link" href="/progress/#level-up">All my missions</a>
     </div>
   </div>
-  <noscript><p class="lu-nojs">Feedback and saving need JavaScript. You can still plan and write your answer here, then check it against the three success criteria yourself.</p></noscript>
+  <noscript><p class="lu-nojs">Without JavaScript, check your answer against the success criteria yourself.</p></noscript>
   <script type="application/json" id="lu-data">%(data)s</script>
 </section>""" % dict(
         ai=(' data-lu-ai="%s"' % esc(AI_URL)) if AI_URL else "",

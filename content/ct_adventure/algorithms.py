@@ -59,7 +59,7 @@ LEVELS = [
         learn=("An algorithm is a precise set of steps that solves a problem. "
                "The steps must be in the right order, or the result goes wrong. "
                "A flowchart shows the steps as boxes joined by arrows, from Start to End."),
-        task="Put the steps in order. Watch the flowchart grow as you go.",
+        task="Put the steps in order and watch the flowchart grow.",
         data=dict(rounds=[
             dict(problem="Plant a seed", kicker="Algorithm", flow=True,
                  items=[
@@ -101,8 +101,7 @@ LEVELS = [
             "Pixel has moved one step into place.",
         ],
         skill="You put an algorithm's steps in a working order and saw it as a flowchart.",
-        cheer=("STEP-TACULAR! Your algorithms work from Start to End. "
-               "Every program is built from steps in the right order."),
+        cheer=("STEPTACULAR: your algorithms work from Start to End!"),
         remember=dict(q="What is an algorithm?",
                       options=["A precise set of steps that solves a problem",
                                "A type of computer",
@@ -122,7 +121,7 @@ LEVELS = [
         learn=("Computers follow instructions exactly, one at a time, in order. "
                "A program for a robot is a sequence of moves, and one wrong move sends it the wrong way. "
                "Planning the whole route before you run it is algorithmic thinking."),
-        task="First drive Pixel home with the arrows. Then plan each route as a program and run it.",
+        task="Drive Pixel home with the arrows, then plan each route as a program and run it.",
         data=dict(mode="absolute", rounds=[
             dict(kind="drive", say="Drive Pixel home with the arrows. Your moves are saved as a program.",
                  grid=["#######",
@@ -156,8 +155,7 @@ LEVELS = [
             "Pixel has added the next move for you.",
         ],
         skill="You planned a precise sequence of moves and ran it as a program.",
-        cheer=("HOME SWEET HOME! Your program got Pixel there step by step. "
-               "Precise sequences like yours are the heart of every algorithm."),
+        cheer=("HOME SWEET HOME: your program got Pixel there step by step!"),
         remember=dict(q="Why must a program's steps be in exactly the right order?",
                       options=["The computer follows them one at a time, exactly as written",
                                "The computer sorts them into the best order itself",
@@ -177,7 +175,7 @@ LEVELS = [
         learn=("Robots usually turn and move forward rather than moving up, down, left and right. "
                "A repeat loop runs the same commands several times, which makes programs shorter. "
                "Count carefully: the robot does exactly what you say."),
-        task="Program the robot with forward and turn commands to reach its goal. Use repeat loops to stay within the block limit.",
+        task="Program the robot with forward, turn and repeat commands to reach its goal within the block limit.",
         data=dict(mode="relative", rounds=[
             dict(kind="plan", max=8, dir="right", say="Reach the battery. Turns happen on the spot.",
                  grid=["######",
@@ -211,8 +209,7 @@ LEVELS = [
             "Pixel has added the next command for you.",
         ],
         skill="You programmed a robot with relative moves and used a loop to repeat commands.",
-        cheer=("BEEP BEEP, BRILLIANT! You turned long programs into short loops. "
-               "Repetition is one of the three building blocks of every algorithm."),
+        cheer=("BEEP BEEP, BRILLIANT: you turned long programs into short loops!"),
         remember=dict(q="Why use a repeat block instead of writing the same commands again and again?",
                       options=["It makes the program shorter and easier to change",
                                "It makes the robot move faster",
@@ -232,7 +229,7 @@ LEVELS = [
         learn=("Flowcharts use standard symbols: an oval for Start and End, a parallelogram for input and output, "
                "a rectangle for a process, and a diamond for a decision. "
                "A decision has two exits, labelled Yes and No, and a loop is an arrow that goes back to a decision."),
-        task="Drag each step, with the right symbol, into the numbered boxes. Then run your flowchart with the test data.",
+        task="Drag each step, with the right symbol, into the numbered boxes, then run your flowchart with the test data.",
         data=dict(rounds=[
             dict(problem="Ask for a number, then output whether it is odd or even.",
                  flow=[START,
@@ -286,8 +283,7 @@ LEVELS = [
             "Pixel has placed one card for you.",
         ],
         skill="You built flowcharts with the standard symbols and tested them with data.",
-        cheer=("FLOW-NOMENAL! Your flowcharts use the right symbols and pass every test. "
-               "That is exactly how algorithms are designed before they are coded."),
+        cheer=("FLOWNOMENAL: your flowcharts use the right symbols and pass every test!"),
         remember=dict(q="Which flowchart symbol is used for a decision?",
                       options=["A diamond", "A rectangle", "A parallelogram", "An oval"],
                       answer=0,
@@ -304,7 +300,7 @@ LEVELS = [
         learn=("A pelican crossing is controlled by an algorithm: it waits for the button, then changes the traffic lights and the green man in a safe order. "
                "A loop keeps checking the button until someone presses it. "
                "If the steps are in the wrong order, people could get hurt, so the order matters."),
-        task="Finish the crossing's flowchart by dragging each step into its box. Then run the simulation.",
+        task="Drag each step into its box to finish the crossing's flowchart, then run the simulation.",
         data=dict(rounds=[
             dict(problem="Control a pelican crossing: wait for the button, then stop the traffic safely so people can cross.",
                  sim="pelican",
@@ -343,8 +339,7 @@ LEVELS = [
             "Pixel has placed one card for you.",
         ],
         skill="You completed a control algorithm with a loop and tested it in a simulation.",
-        cheer=("SAFE CROSSING! Your algorithm stops the traffic before the green man shows. "
-               "Real traffic engineers test their algorithms in simulations just like this."),
+        cheer=("SAFE CROSSING: your algorithm stops the traffic before the green man shows!"),
         remember=dict(q="In the crossing's algorithm, what does the loop do?",
                       options=["It keeps checking the button until someone presses it",
                                "It makes the lights flash faster",
@@ -363,7 +358,7 @@ LEVELS = [
         learn=("A self-driving car repeats the same check again and again: is there road ahead? "
                "A while loop repeats until the car reaches the finish, and if, elseif and else choose what to do each time. "
                "One good algorithm should work on every track, not just one."),
-        task="Practise on track 1 with the driving buttons if you like. Then fill the gaps so one algorithm drives all three tracks.",
+        task="Fill the gaps so one algorithm drives all three tracks, practising on track 1 first if you like.",
         data=dict(look="car", maxSteps=400,
                   boards=[
                       dict(name="Track 1", dir="right",
@@ -396,8 +391,7 @@ LEVELS = [
             "Pixel has filled one gap for you.",
         ],
         skill="You used selection inside a loop to make one algorithm work on every track.",
-        cheer=("VROOM VROOM! One algorithm, three tracks, zero crashes. "
-               "Selection inside a loop is how real self-driving systems make decisions."),
+        cheer=("VROOM VROOM: one algorithm, three tracks, zero crashes!"),
         remember=dict(q="Why does the car's algorithm use a while loop?",
                       options=["To keep checking and moving until it reaches the finish",
                                "To make the car go faster",
@@ -417,7 +411,7 @@ LEVELS = [
         learn=("Testing means running an algorithm with chosen data and comparing what it does with what it should do. "
                "When a test fails, follow the path the data took through the flowchart to find the step that went wrong. "
                "Boundary values, like exactly 18, are where bugs often hide."),
-        task="Run the tests, then click the step that makes a test fail and choose the fix. Fix all three flowcharts.",
+        task="Run the tests, then click the step that makes a test fail and choose the fix, for all three flowcharts.",
         data=dict(rounds=[
             dict(title="Adult or child ticket",
                  flow=[START,
@@ -468,8 +462,7 @@ LEVELS = [
             "Pixel has pointed to the broken step for you.",
         ],
         skill="You used test data, including boundary values, to find and fix bugs in flowcharts.",
-        cheer=("BUG BUSTER! Your tests found every bug, and your fixes passed them all. "
-               "Testing with boundary values is what professional developers do."),
+        cheer=("BUG BUSTER: your tests found every bug, and your fixes passed them all!"),
         remember=dict(q="Why is 18 a good test value for an 'adult if 18 or over' check?",
                       options=["It is a boundary value, right on the edge of the rule",
                                "It is the biggest possible age",
@@ -489,7 +482,7 @@ LEVELS = [
         learn=("Pseudocode is an algorithm written in structured English that looks like code. "
                "OCR's version uses words like if, then, else, endif, for, next, while and endwhile, and = to store a value in a variable. "
                "A trace table follows a program line by line to record what each variable holds."),
-        task="Put the pseudocode in order, find and fix a bug, then complete a trace table. There are three stages.",
+        task="Put the pseudocode in order, fix a bug, then complete a trace table.",
         data=dict(stages=[
             dict(title="Put the code in order", engine="order", data=dict(
                 problem="Output the larger of two numbers.", kicker="Algorithm", code=True,
@@ -530,8 +523,7 @@ LEVELS = [
             "Pixel has done one step of this stage for you.",
         ],
         skill="You ordered, debugged and traced pseudocode written in OCR style.",
-        cheer=("CASE CLOSED, DETECTIVE! You can read, fix and trace pseudocode. "
-               "That is exactly what GCSE exam questions ask you to do."),
+        cheer=("CASE CLOSED, DETECTIVE: you can read, fix and trace pseudocode!"),
         remember=dict(q="What is a trace table used for?",
                       options=["To record the value of each variable as a program runs, line by line",
                                "To draw a flowchart",
@@ -551,7 +543,7 @@ LEVELS = [
         learn=("A snake that hunts by itself needs an algorithm: look for food ahead, to the left and to the right, then move. "
                "The same few rules, repeated in a loop, can clear any trail of food, but a snake that turns more than twice in a row gets dizzy. "
                "Write it once, then test it on every board."),
-        task="Fill the gaps, or type your own pseudocode, so the snake eats all the food on all three boards. Test it, fix it and test again.",
+        task="Fill the gaps, or type your own pseudocode, so the snake eats all the food on all three boards.",
         data=dict(look="snake", maxSteps=500, typing=True,
                   boards=[
                       dict(name="Board 1", dir="right",
@@ -584,8 +576,7 @@ LEVELS = [
             "Pixel has filled one gap for you.",
         ],
         skill="You wrote one algorithm in pseudocode and tested it on several different boards.",
-        cheer=("SSSUPER CODER! One algorithm cleared every board. "
-               "Writing general solutions, then testing them on lots of cases, is real programming."),
+        cheer=("SSSUPER CODER: one algorithm cleared every board!"),
         remember=dict(q="Why test the snake's algorithm on three different boards?",
                       options=["To check it works in general, not just for one layout",
                                "Because the first board might be broken",
@@ -605,7 +596,7 @@ LEVELS = [
         learn=("Good programmers do not just write algorithms: they test them with normal, boundary, invalid and erroneous data, "
                "trace them to check every step, and debug anything that goes wrong. "
                "This final challenge asks you to do all of that."),
-        task="Fix a flowchart with tests, choose test data, trace a program and debug pseudocode. There are four stages.",
+        task="Fix a flowchart with tests, choose test data, trace a program and debug pseudocode.",
         data=dict(stages=[
             dict(title="Fix the pass mark", engine="flowfix", data=dict(rounds=[
                 dict(title="Pass or fail",
@@ -660,8 +651,7 @@ LEVELS = [
             "Pixel has done one step of this stage for you.",
         ],
         skill="You tested, traced and debugged algorithms in flowcharts and pseudocode.",
-        cheer=("ALGORITHM GRAND MASTER! You can design, test, trace and debug like a real programmer. "
-               "Every computer scientist started exactly where you are now."),
+        cheer=("ALGORITHM GRAND MASTER: you can design, test, trace and debug like a real programmer!"),
         remember=dict(q="A program accepts ages from 11 to 16. Which value is boundary data?",
                       options=["16", "13", "25", '"ten"'],
                       answer=0,

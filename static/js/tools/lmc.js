@@ -293,7 +293,7 @@
     }
 
     function step() {
-      if (halted) { say("The program has halted. Assemble it again to run it.", ""); return; }
+      if (halted) { say("The program has halted, so assemble it again to run it.", ""); return; }
       /* fetch */
       var instr = mem[pc] || 0;
       regs.mar.textContent = String(pc).padStart(2, "0");
@@ -305,7 +305,7 @@
       /* execute */
       if (instr === 0) {
         halted = true;
-        say("HLT reached. The program has finished.", "is-good");
+        say("HLT reached: the program has finished.", "is-good");
       } else if (op === 1) {
         acc = acc + (mem[arg] || 0);
         neg = false;

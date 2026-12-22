@@ -18,10 +18,9 @@ LEVEL_UP = """<section class="lup" id="level-up" aria-labelledby="lup-h">
         <p>Your writing missions from the KS3 lessons and the OCR and AQA GCSE lessons.</p>
       </div>
     </div>
-    <p class="lup-private"><b>Private to you.</b> This is saved in this browser on this device only. Nothing is sent
-    anywhere and you never need to give your name. Download your work to keep it or to use another device.</p>
+    <p class="lup-private"><b>Private:</b> saved on this device only, so download your work to keep it.</p>
     <div id="lup-app"><p class="muted">Loading your missions.</p></div>
-    <noscript><p class="muted">This part needs JavaScript.</p></noscript>
+    <noscript><p class="muted">Turn on JavaScript to see your missions.</p></noscript>
     <div class="lup-tools">
       <h3 class="lup-h3">Your saved work</h3>
       <div class="lu-row">
@@ -31,8 +30,6 @@ LEVEL_UP = """<section class="lup" id="level-up" aria-labelledby="lup-h">
         <input type="file" id="lup-import" accept="application/json,.json" hidden>
         <button type="button" class="lu-btn lu-quiet" data-lup="clear">Clear my Level Up work</button>
       </div>
-      <p class="lup-small">The report shows every answer, each revision, the feedback and any targets still open,
-      with space for a teacher comment.</p>
       <p class="lup-msg" id="lup-msg" role="status"></p>
     </div>
   </section>""" % PIXEL_HEAD
@@ -46,7 +43,7 @@ def build(register, add_search):
     <h1>Your progress</h1>
   </header>
   <div id="dash" class="dash">
-    <noscript><p class="muted">This page needs JavaScript.</p></noscript>
+    <noscript><p class="muted">Turn on JavaScript to see your progress.</p></noscript>
     <p class="muted">Working out where you are.</p>
   </div>
   %s

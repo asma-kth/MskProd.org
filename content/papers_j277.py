@@ -34,7 +34,7 @@ J277_01_B = Paper(
     minutes=90, marks=80, accent=ACC, spec="J277", full=True,
     blurb="A full length J277/01 paper: systems architecture, memory and storage, data representation, networks, network security, systems software and an 8 mark discussion of a supermarket replacing its checkout staff.",
     calculator="No calculator is permitted.",
-    instructions=["Use the units asked for. Where a calculation asks for kilobytes, 1 kilobyte = 1000 bytes is expected, and 1024 is also accepted."],
+    instructions=["Use the units asked for; for kilobytes, 1000 bytes is expected and 1024 is accepted."],
     questions=[
         # ---------------------------------------------------- 1 systems architecture
         tick("Which register holds the address of the next instruction to be fetched?",
@@ -321,7 +321,7 @@ J277_02_B = Paper(
              model="Check the bands in order with if, elif and else, using < 16 and < 65 so that 16 and 65 fall in the right band.",
              wrong=[PRICE.replace("age < 16", "age <= 16"), PRICE.replace("return", "print(") .replace("5.50", "5.50)").replace("8.00", "8.00)").replace("6.00", "6.00)")],
              label="5(a)", section="Section B",
-             section_note="A cinema uses a program to sell tickets. Answer all the questions in this section. Write your programs in Python.",
+             section_note="A cinema uses a program to sell tickets. Answer all the questions in this section, writing your programs in Python.",
              filename="tickets.py"),
         prog("Write the main program. It must:\n\n- ask how many tickets are wanted\n- keep asking until the number is between 1 and 10\n- ask for the age of each person\n- use ticketPrice to add up the cost, then output the total.",
              PRICE + "\n# Write the rest of the program below\n",

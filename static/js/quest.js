@@ -485,7 +485,7 @@
     if (S && S.name) {
       row.appendChild(btn("mq-go", ico("next") + " Continue as " + esc(S.name), function () { go("#/map"); }));
       row.appendChild(btn("mq-ghost", "Start again", function () {
-        confirmBox("Start a new adventure? This wizard, their pets and their progress will be wiped from this browser.", "Wipe and start again", function () {
+        confirmBox("Start a new adventure and wipe this wizard, their pets and their progress from this browser?", "Wipe and start again", function () {
           store.clear(); S = null; go("#/new");
         });
       }));
@@ -530,7 +530,7 @@
     var form = el("div", { "class": "mq-form" });
     var nameIn = el("input", { id: "mq-name", type: "text", maxlength: "14", autocomplete: "off", spellcheck: "false",
                                value: editing ? S.name : "", placeholder: "Your wizard name" });
-    var nameHelp = el("p", { "class": "mq-help", id: "mq-name-help", text: "Up to 14 letters, numbers and spaces. It stays in this browser only, so a first name or a made up name is fine." });
+    var nameHelp = el("p", { "class": "mq-help", id: "mq-name-help", text: "Up to 14 letters, numbers and spaces, kept in this browser only." });
     nameIn.setAttribute("aria-describedby", "mq-name-help");
     nameIn.addEventListener("input", function () {
       var v = nameIn.value.replace(/[^A-Za-z0-9 ']/g, "");
@@ -611,7 +611,7 @@
     if (px) { var w = el("div", { "class": "mq-story-px" }); w.appendChild(px); box.appendChild(w); }
     var lines = el("div", { "class": "mq-story-lines" }, [el("h1", { "class": "mq-h", "data-focus": "1", tabindex: "-1", text: "Welcome, " + S.name })]);
     D.story.forEach(function (t) { lines.appendChild(el("p", { text: t })); });
-    lines.appendChild(el("p", { "class": "mq-story-tip", text: "In battle, pick a spell and answer its question. A right answer casts it. Three right answers in a row and your pet joins in with a special move." }));
+    lines.appendChild(el("p", { "class": "mq-story-tip", text: "In battle, answer a spell's question correctly to cast it." }));
     box.appendChild(lines);
     s.appendChild(box);
     var row = el("div", { "class": "mq-row" });
@@ -639,7 +639,7 @@
     var done = clearedCount();
     s.appendChild(el("div", { "class": "mq-map-head" }, [
       el("h1", { "class": "mq-h", "data-focus": "1", tabindex: "-1", text: "The Media Realms" }),
-      el("p", { "class": "mq-sub", text: done === P.length ? (S.final ? "Every place cleared and the Great Static beaten. Replay any place to earn more stars." : "Every place cleared. The Studio Spire awaits.") : done + " of " + P.length + " places cleared. " + (S.free ? "Explore freely is on." : "Clear a place's guardian to open the next.") })]));
+      el("p", { "class": "mq-sub", text: done === P.length ? (S.final ? "Every place cleared and the Great Static beaten. Replay any place to earn more stars." : "Every place cleared: the Studio Spire awaits.") : done + " of " + P.length + " places cleared. " + (S.free ? "Explore freely is on." : "Clear a place's guardian to open the next.") })]));
     // the picture map, for wider screens
     var map = el("div", { "class": "mq-world" });
     var svg = ['<svg class="mq-world-art" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">',
@@ -929,7 +929,7 @@
   function drink() {
     if (!B || B.busy) return;
     var id = S.items.draught ? "draught" : S.items.elixir ? "elixir" : "";
-    if (!id) { toast("You have no healing draughts. Buy them in the shop."); return; }
+    if (!id) { toast("You have no healing draughts, so buy some in the shop."); return; }
     if (B.hp >= B.maxHp) { toast("Your energy is already full."); return; }
     S.items[id] -= 1; save(); paintHud();
     var before = B.hp;
@@ -1145,11 +1145,11 @@
         notes.push({ t: b.m.name + " is cleared for good and joins you as a pet called " + b.m.tamed + "!", i: "paw", big: true, pet: petInfo(b.m.id) });
         notes.push({ t: "Spellbook page unlocked: " + b.p.topic + ".", i: "book" });
         var nx = P[b.i + 1];
-        if (clearedCount() === P.length) { spire = true; notes.push({ t: "Every place is clear. The Studio Spire is open!", i: "flag", big: true }); }
+        if (clearedCount() === P.length) { spire = true; notes.push({ t: "Every place is clear: the Studio Spire is open!", i: "flag", big: true }); }
         else if (nx && !S.free && !cleared(nx)) { opened = nx; notes.push({ t: "New place open: " + nx.name + ".", i: "map" }); }
       }
     } else {
-      if (!S.final) notes.push({ t: "You cleared the Great Static. The Media Realms are saved!", i: "flag", big: true });
+      if (!S.final) notes.push({ t: "You cleared the Great Static and saved the Media Realms!", i: "flag", big: true });
       S.final = Math.max(S.final, starsWon);
     }
     save(); paintHud();
@@ -1195,14 +1195,14 @@
     dlg.appendChild(el("h2", { id: "mq-res-h", tabindex: "-1", text: "Out of energy" }));
     dlg.appendChild(el("p", { text: "Pixel pulls you back to safety. " + b.m.name + " is still muddled, but every answer you read is a step closer." }));
     if (xp) dlg.appendChild(el("p", { "class": "mq-small", text: "You still earned " + xp + " XP for your right answers." }));
-    dlg.appendChild(el("p", { "class": "mq-small", text: "Tip: Mend and healing draughts restore energy. Read each explanation, then try again." }));
+    dlg.appendChild(el("p", { "class": "mq-small", text: "Tip: Mend and healing draughts restore energy." }));
     var row = el("div", { "class": "mq-row" });
     row.appendChild(btn("mq-go", "Try again", function () { back.remove(); endBattle(); startBattle(b.p, b.n); }));
     row.appendChild(btn("mq-ghost", b.p ? "Back to " + esc(b.p.name) : "Back to the map", function () { back.remove(); endBattle(); go(b.p ? "#/place/" + b.p.id : "#/spire"); }));
     dlg.appendChild(row);
     back.appendChild(dlg);
     app.appendChild(back);
-    say("Out of energy. Try again, or go back.");
+    say("Out of energy: try again or go back.");
     setTimeout(function () { var f = dlg.querySelector(".mq-go"); if (f) f.focus({ preventScroll: true }); }, 60);
   }
   function confetti(host) {
@@ -1231,7 +1231,7 @@
   function petsScreen() {
     var s = screen("mq-pets", "vale");
     s.appendChild(el("h1", { "class": "mq-h", "data-focus": "1", tabindex: "-1", text: "Your pets" }));
-    s.appendChild(el("p", { "class": "mq-sub", text: "Your active pet fights beside you and earns pet XP from every win. Starter pets evolve at pet level 4 and pet level 8. Clear a guardian and it joins you too." }));
+    s.appendChild(el("p", { "class": "mq-sub", text: "Your active pet fights beside you and evolves at pet levels 4 and 8." }));
     var grid = el("div", { "class": "mq-pet-grid" });
     var ids = Object.keys(S.pets);
     ids.forEach(function (id) {
@@ -1318,7 +1318,7 @@
   function bookScreen() {
     var s = screen("mq-book", "peaks");
     s.appendChild(el("h1", { "class": "mq-h", "data-focus": "1", tabindex: "-1", text: "Your spellbook" }));
-    s.appendChild(el("p", { "class": "mq-sub", text: "One page for every place you reach: its key terms, and the fix for every muddle you clear. Revise from it before a battle, or before the exam." }));
+    s.appendChild(el("p", { "class": "mq-sub", text: "One page of key terms and fixes for every place you reach." }));
     var list = el("ol", { "class": "mq-book-list" });
     P.forEach(function (p, i) {
       var open = unlocked(p);
@@ -1374,9 +1374,9 @@
       el("a", { "class": "mq-go", href: "#/look", html: ico("star") + " Change your look" }),
       el("a", { "class": "mq-ghost", href: "#/story", html: ico("book") + " Read the story again" })]));
     s.appendChild(el("h2", { "class": "mq-h2", text: "Your progress" }));
-    s.appendChild(el("p", { "class": "mq-small", text: S.name + " is level " + levelOf(S.xp) + " with " + fmt(S.xp) + " XP, " + clearedCount() + " of " + P.length + " places cleared and " + Object.keys(S.pets).length + " pets. Progress is saved in this browser only, so it stays on this device." }));
+    s.appendChild(el("p", { "class": "mq-small", text: S.name + " is level " + levelOf(S.xp) + " with " + fmt(S.xp) + " XP, " + clearedCount() + " of " + P.length + " places cleared and " + Object.keys(S.pets).length + " pets, saved in this browser only." }));
     s.appendChild(el("div", { "class": "mq-row" }, [btn("mq-ghost is-danger", "Wipe progress and start again", function () {
-      confirmBox("Wipe " + S.name + "'s progress from this browser? This cannot be undone.", "Wipe progress", function () { store.clear(); S = null; paintHud(); go("#/new"); });
+      confirmBox("Wipe " + S.name + "'s progress from this browser for good?", "Wipe progress", function () { store.clear(); S = null; paintHud(); go("#/new"); });
     })]));
     focusMain();
   }

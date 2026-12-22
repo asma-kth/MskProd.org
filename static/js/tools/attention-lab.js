@@ -73,7 +73,7 @@
 
     var wrap = el("div", "al-wrap");
     var plane = sv("svg", { viewBox: "0 0 320 320", "class": "al-plane", role: "group",
-                            "aria-label": "The query and key vectors. Drag the round handles, or focus one and use the arrow keys." });
+                            "aria-label": "Query and key vectors: drag the round handles, or focus one and use the arrow keys." });
     var side = el("div", "al-side");
     var table = el("table", "al-table");
     var thead = el("thead"), hr = el("tr");

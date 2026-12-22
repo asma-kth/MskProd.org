@@ -31,10 +31,10 @@
         done.classList.add("show");
         done.className = "q-feedback show " + (pct >= 80 ? "good" : pct >= 50 ? "" : "bad");
         var msg;
-        if (pct === 100) msg = "Full marks. Every one correct. That is exactly the level you need for the top grade. Move on to the exam-style questions below.";
-        else if (pct >= 80) msg = "Strong work. Read the explanations for the ones you missed, then attempt the exam-style questions below.";
-        else if (pct >= 50) msg = "A solid start. Go back over the explanation for the parts you got wrong, wait a day, then retake this quiz before moving on.";
-        else msg = "This topic needs another pass. Re-read the explanation section by section, use the key terms table, then come back to this quiz tomorrow. Struggling first time is normal and it is how the knowledge sticks.";
+        if (pct === 100) msg = "Full marks: move on to the exam questions below.";
+        else if (pct >= 80) msg = "Strong work: read the explanations you missed, then try the exam questions below.";
+        else if (pct >= 50) msg = "A solid start: reread the parts you got wrong and retake this quiz tomorrow.";
+        else msg = "Reread the explanation and the key terms, then retake this quiz tomorrow.";
         done.innerHTML = "<b>" + right + " out of " + total + " (" + pct + " per cent)</b>" + msg;
         var key = quiz.getAttribute("data-quiz-id");
         if (key) {
@@ -46,9 +46,9 @@
           store.set("quiz", rec);
         }
         if (window.MskCat) {
-          if (pct === 100) window.MskCat.say("Full marks on that check. Nothing left to fix here, so go and try the exam-style questions.", "Pixel says");
-          else if (pct >= 80) window.MskCat.say("Nice, " + right + " out of " + total + ". Read the two you missed carefully, that is where the grade lives.", "Pixel says");
-          else window.MskCat.say("Do not worry about the score. Getting it wrong now, on your own, is much better than getting it wrong in the exam. Re-read and come back.", "Pixel says");
+          if (pct === 100) window.MskCat.say("Full marks: try the exam questions next.", "Pixel says");
+          else if (pct >= 80) window.MskCat.say("Nice, " + right + " out of " + total + ": read the ones you missed carefully.", "Pixel says");
+          else window.MskCat.say("Do not worry: getting it wrong now beats getting it wrong in the exam.", "Pixel says");
         }
       }
     }
@@ -874,14 +874,14 @@
 
   /* The Python practice pages check code against tests rather than award exam marks. */
   function practiceVerdict(res, max) {
-    if (res.offline) return "Python could not load. Try again online.";
+    if (res.offline) return "Python could not load, so try again online.";
     if (!res.answered) return "Change the starter code first.";
     if (res.awarded >= max) return "All tests passed.";
     return res.awarded + " of " + max + " tests passed.";
   }
 
   function verdictFor(kind, res, max) {
-    if (res.offline) return "Python could not load. Compare your program with the mark scheme.";
+    if (res.offline) return "Python could not load, so compare your program with the mark scheme.";
     if (!res.answered) return "Not answered.";
     if (res.awarded >= max) return "Full marks.";
     return res.awarded + " of " + max + " marks.";
@@ -972,9 +972,9 @@
       var t = showTotal(wrap);
       if (window.MskCat && t.tot) {
         var p = Math.round((t.got / t.tot) * 100);
-        if (p >= 80) window.MskCat.say("That is top grade territory. Keep checking your answers against the model answers, they show you how to link points together.", "Pixel says");
-        else if (p >= 45) window.MskCat.say("Middle of the range. The quickest gain is writing one extra sentence per question that says why, not just what.", "Pixel says");
-        else window.MskCat.say("Exam answers are a skill you build, not a talent you have. Read every mark scheme line you missed, then try the paper again in a week.", "Pixel says");
+        if (p >= 80) window.MskCat.say("Top grade territory: keep checking against the model answers.", "Pixel says");
+        else if (p >= 45) window.MskCat.say("Middle of the range: add one sentence per answer that says why.", "Pixel says");
+        else window.MskCat.say("Read every mark scheme line you missed, then try again in a week.", "Pixel says");
       }
       return t;
     });

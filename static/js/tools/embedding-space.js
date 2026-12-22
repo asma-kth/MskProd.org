@@ -81,7 +81,7 @@
 
     var wrap = el("div", "es-wrap");
     var canvas = el("canvas", "es-plot"); canvas.setAttribute("tabindex", "0"); canvas.setAttribute("role", "img");
-    canvas.setAttribute("aria-label", "A 3D space of word vectors. Drag, or use the arrow keys, to turn it.");
+    canvas.setAttribute("aria-label", "A 3D space of word vectors: drag or use the arrow keys to turn it.");
     var side = el("div", "es-side"), sNear = el("div"), sKey = el("div");
     var list = el("ol", "es-list");
     sNear.appendChild(el("p", "es-cap", "Nearest by cosine similarity"));
@@ -96,7 +96,7 @@
     side.appendChild(sNear); side.appendChild(sKey);
     wrap.appendChild(canvas); wrap.appendChild(side);
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "These 34 words were placed by hand in 3 dimensions so you can see the idea. Real embeddings are learned, with hundreds of dimensions.");
+    var note = el("p", "tool-note", "These 34 words were placed by hand in 3 dimensions, whereas real embeddings are learned, with hundreds of dimensions.");
 
     function proj(v, S) {
       var cy = Math.cos(st.yaw), sy = Math.sin(st.yaw), cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);

@@ -501,17 +501,17 @@ def _setup_step(step, n, track):
 HUB_TEACHER = """
 ## Running the club
 
-Each track starts with six sessions, one project a session, and each of those projects is written to fit 45 to 60 minutes with stretch challenges for anyone who finishes early. Five more projects follow, days 7 to 11, also one session each: they reuse what the first six taught and add one new idea each, so the eleven fill a term. Every track then has three advanced projects: bigger builds in the style of well known games and apps, each taking two or three sessions, for students who have finished the eleven. The five tracks are independent, so a club can run one track a term, or run two side by side for students who want different things.
+Each track has eleven projects of 45 to 60 minutes, one a session, then three advanced projects of two or three sessions each.
 
-1. Start each session by showing the finished project at the top of its page, and read the "You will learn" list together.
-2. Students work through the numbered steps at their own pace, in pairs if you like: one types, one reads the step, and they swap every few steps.
-3. Every step ends with a picture of what they should see. When their screen does not match, the step's tip or "Watch out" box usually says why.
-4. Finish with the "Test it" list, then let early finishers loose on the stretch challenges.
-5. The notes for the teacher at the bottom of each project list the mistakes students make most often, and how long each part takes.
+1. Show the finished project at the top of its page and read the "You will learn" list together.
+2. Students work through the numbered steps at their own pace, in pairs if you like.
+3. When a screen does not match the step's picture, the tip or "Watch out" box usually says why.
+4. Finish with the "Test it" list, then the stretch challenges for early finishers.
+5. The teacher notes at the bottom of each project list common mistakes and timings.
 
 ## Printing
 
-Every project page prints as a handout: press **Print this project** at the top of the page. The pictures and code print in colour or black and white; the hints, answers and teacher notes only print if you open them first.
+Press **Print this project** to print any project as a handout (hints, answers and teacher notes print only if open).
 
 ## Equipment and accounts
 
@@ -618,7 +618,7 @@ def studio_page(all_tracks):
       <div class="cs-view"><div class="cs-viewbar">Preview</div><iframe class="cs-frame" data-cs-frame title="Preview of your page" sandbox="allow-scripts allow-modals"></iframe></div>
     </div>
     <p class="cs-status" data-cs-status aria-live="polite"></p>
-    <noscript><p>The Web Studio needs JavaScript. You can still build every project in Notepad: see <a href="/coding-club/web/#setup">getting set up</a>.</p></noscript>
+    <noscript><p>The Web Studio needs JavaScript, but you can build every project in Notepad (see <a href="/coding-club/web/#setup">getting set up</a>).</p></noscript>
   </div>
   <script type="application/json" id="cs-starters">%(starters)s</script>
 </div>""" % {"crumbs": crumbs(trail), "options": options, "play": ico("i-play"), "down": ico("i-download"),

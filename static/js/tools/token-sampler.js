@@ -133,7 +133,7 @@
     var hi = el("span", "ts-swatch"); hi.style.background = plasma(0.95); legend.appendChild(hi);
     legend.appendChild(document.createTextNode(" very likely."));
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "This toy model looks only at the last word, like the bigram model in Level 9. A real language model uses the whole context and a vocabulary of 100,000 tokens, but temperature, top-k and top-p work exactly the same way.");
+    var note = el("p", "tool-note", "This toy model looks only at the last word, like the bigram model in Level 9, but temperature, top-k and top-p work the same way in a real language model.");
 
     function settings() { return { T: parseFloat(temp.value), k: parseInt(sK.value, 10), p: parseFloat(topp.value) }; }
     function last() { return st.words.length ? st.words[st.words.length - 1].w : "."; }
@@ -184,7 +184,7 @@
       stop();
       st.words = PROMPTS[sPrompt.value].split(" ").map(function (w) { return { w: w, gen: false, p: 1 }; });
       renderText(); renderDist();
-      status.textContent = "Ready. Pick one word at a time, or write ten.";
+      status.textContent = "Ready: pick one word at a time, or write ten.";
     }
 
     bOne.addEventListener("click", function () { stop(); pick(); });

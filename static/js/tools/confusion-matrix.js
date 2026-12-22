@@ -53,16 +53,14 @@
       positive: "spam", negative: "real email",
       rate: 0.22, n: 1000, gap: 0.46, seed: 7,
       prefer: "precision",
-      why: "A missed spam is an annoyance. A blocked job offer is serious, and "
-         + "the user never knows it happened. Favour precision."
+      why: "A missed spam is an annoyance but a blocked job offer is serious, so favour precision."
     },
     screening: {
       name: "Cancer screening",
       positive: "has the disease", negative: "does not",
       rate: 0.04, n: 1000, gap: 0.34, seed: 23,
       prefer: "recall",
-      why: "A missed case can be fatal. A false alarm means another test. "
-         + "Favour recall, and accept the extra tests."
+      why: "A missed case can be fatal while a false alarm means another test, so favour recall."
     },
     fraud: {
       name: "Card fraud blocking",

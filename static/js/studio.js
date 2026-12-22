@@ -92,7 +92,7 @@
   function open(key) {
     var mine = saved(key);
     if (mine) load(key, mine, "Your saved work on this project.");
-    else load(key, starterFiles(key), "A fresh start. Your work saves itself as you type.");
+    else load(key, starterFiles(key), "A fresh start: your work saves itself as you type.");
   }
 
   function fromBase64Url(text) {
@@ -151,7 +151,7 @@
     escaped = false;
   });
   area.addEventListener("focus", function () {
-    say("Tab adds spaces in the code. Press Esc, then Tab, to move on.");
+    say("Tab adds spaces in the code, and Esc then Tab moves on.");
   });
 
   tabs.forEach(function (t, i) {
@@ -177,7 +177,7 @@
   });
 
   root.querySelector("[data-cs-reset]").addEventListener("click", function () {
-    if (!window.confirm("Start this project again from the beginning? Your changes will be lost.")) return;
+    if (!window.confirm("Start this project again and lose your changes?")) return;
     load(project, starterFiles(project), "Started again.");
   });
 
@@ -197,7 +197,7 @@
     files[tab] = area.value;
     var title = (starters[project] || starters.blank).title;
     var link = location.origin + location.pathname + "#load=" + toBase64Url(JSON.stringify({ p: project, t: title, f: files }));
-    function done(ok) { say(ok ? "Link copied. Open it on any computer to carry on." : "Copy this link: " + link); }
+    function done(ok) { say(ok ? "Link copied: open it on any computer to carry on." : "Copy this link: " + link); }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
     else done(false);
   });

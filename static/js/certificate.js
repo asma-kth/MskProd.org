@@ -221,6 +221,6 @@
 
   if (unlocked && window.MskCat && !saved.cheered) {
     saved.cheered = true; store.set("aicert", saved);
-    window.MskCat.say("Fifteen levels, thirty lessons. You built an AI from scratch. Go and print that certificate!", "Pixel says");
+    window.MskCat.say("Fifteen levels and thirty lessons done, so go and print that certificate!", "Pixel says");
   }
 })();

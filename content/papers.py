@@ -302,7 +302,7 @@ J277_P2 = Paper(
             MP("A constant's value is fixed once set and cannot be changed", ["fixed", "cannot change", "unchanged", "set once", "cannot be altered", "given a value once", "cannot be changed"]),
             MP("A reason such as preventing accidental change or only needing to edit one line", ["accidental", "one place", "single edit", "clarity", "meaningful", "readable"]),
         ], "A variable is a named memory location whose value can be changed at any point while the program is running, such as a score that increases during a game. A constant is given a value once and that value cannot be altered afterwards, such as a VAT rate or the maximum number of players. A constant is used because it prevents the value being changed accidentally elsewhere in the program, and because if the value ever does need updating it appears in only one place so a single line has to be edited rather than every occurrence being found.",
-           section="Section B", section_note="Answer all the questions in this section. Where a question asks for a program, write it in OCR Exam Reference Language or a high-level language."),
+           section="Section B", section_note="Answer all the questions in this section, writing any program in OCR Exam Reference Language or a high level language."),
 
         EQ("Explain the difference between a function and a procedure, and give one benefit of using subroutines.", 4, [
             MP("A function returns a value to the code that called it", ["returns", "return value", "gives back"]),

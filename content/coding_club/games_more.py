@@ -267,8 +267,7 @@ EP_H = 446
 
 DAY7 = Project(
     7, "echo-pads", "Echo Pads",
-    "Watch the pads light up and sing, then copy them in the same order. Every round adds one more: how many "
-    "can you remember?",
+    "Watch the pads light up and sing, then copy them in order as each round adds one more.",
     "45 to 60 minutes",
     ["Make sounds in the browser with the Web Audio API", "Plan things to happen later with `setTimeout`",
      "Keep a growing sequence in an array", "Take turns with a variable that holds the game's state"],
@@ -1968,8 +1967,7 @@ SB_H = 618
 
 DAY11 = Project(
     11, "sky-bounce", "Sky Bounce",
-    "Bounce from cloud to cloud and climb as high as you can, in an endless sky with springs and sliding clouds. "
-    "Just don't fall!",
+    "Bounce from cloud to cloud and climb as high as you can in an endless sky, without falling!",
     "50 to 60 minutes",
     ["Scroll the world as the player climbs", "Wrap round from one side of the screen to the other",
      "Make a level that never ends, while the game is played", "Reuse gravity and landing from Gem Jumper"],

@@ -38,7 +38,7 @@ def build(register, add_search):
     body = """<div class="wrap ct-shell">
   %s
   <div id="ct-app" class="ct" data-motion="calm">
-    <noscript><p class="ct-noscript">The adventure's games need JavaScript switched on. Here is what is inside.</p></noscript>
+    <noscript><p class="ct-noscript">Turn on JavaScript to play the adventure, which has these levels.</p></noscript>
     %s
   </div>
 </div>

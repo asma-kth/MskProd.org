@@ -172,7 +172,7 @@
         work.textContent = "Cell (" + (hr + 1) + ", " + (hc + 1) + "): " + (terms.length ? terms.join(" + ") : "every product is 0") +
           " = " + fmt(sum) + (st.relu ? ", after ReLU " + fmt(Math.max(0, sum)) : "");
       } else {
-        work.textContent = "Hover over, or tab to, a cell of the feature map to see its sum worked out. Pixels are 1 where drawn and 0 elsewhere.";
+        work.textContent = "Hover over or tab to a feature map cell to see its sum, with drawn pixels as 1 and the rest as 0.";
       }
     }
 

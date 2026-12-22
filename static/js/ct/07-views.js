@@ -121,8 +121,8 @@
   V.home = function (host) {
     var t = CT.progress.totals();
     var next = continueLevel();
-    var greet = t.done === 0 ? "Welcome, explorer! I'm Pixel. Pick an island and let's start thinking like computer scientists."
-      : (t.done === t.total ? "Champion! Replay any level to collect more stars." : "Welcome back! " + t.done + " levels done. Ready for the next one?");
+    var greet = t.done === 0 ? "Welcome, explorer: pick an island to start!"
+      : (t.done === t.total ? "Champion: replay any level to collect more stars!" : "Welcome back: " + t.done + " levels done!");
     var comp = CT.companion({ mood: "wave", say: greet, cls: "ct-home-pal" });
     var ready = CT.progress.chestsReady();
     var h1 = CT.el("h1", { class: "ct-home-h", tabindex: "-1" }, ["Think Like a Computer Scientist.", CT.el("span", null, " Play. Solve. Level Up!")]);
@@ -160,7 +160,7 @@
         extra("/computational-thinking/teacher/", "apple", "Teacher mode", "")
       ])
     ]);
-    if (ready.length) comp.say("A treasure chest is ready! Open it on your Me page.", "happy");
+    if (ready.length) comp.say("A treasure chest is ready on your Me page!", "happy");
     heading(h1);
   };
   function extra(href, icon, title, text) {
@@ -365,7 +365,7 @@
         CT.voice.available() ? toggle("voice", "Read instructions aloud") : null,
         CT.el("label", { class: "ct-select" }, [CT.el("span", null, "Animation"), motion]),
         CT.el("button", { type: "button", class: "ct-btn ct-btn-danger", onclick: function () {
-          if (root.confirm("Delete all your adventure progress on this device? This cannot be undone.")) { CT.store.reset(); CT.emit("hud"); V.render(); }
+          if (root.confirm("Delete all your adventure progress on this device for good?")) { CT.store.reset(); CT.emit("hud"); V.render(); }
         } }, "Reset all progress")
       ])])
     ]);
@@ -398,7 +398,7 @@
     CT.append(host, [CT.el("header", { class: "ct-me-head" }, [CT.el("a", { class: "ct-back", href: "#/" }, "← Adventure map"), h1]),
       CT.el("div", { class: "ct-daily" }, [comp.el, card])]);
     if (CT.daily.doneToday()) {
-      comp.say("You've done today's challenge! Streak: " + CT.store.state.daily.streak + " days. See you tomorrow!", "proud");
+      comp.say("Today's challenge is done, with a " + CT.store.state.daily.streak + " day streak!", "proud");
       card.appendChild(CT.el("p", { class: "ct-lead" }, [CT.ico("flame"), " " + CT.store.state.daily.streak + " day streak. Best: " + CT.store.state.daily.best + "."]));
       heading(h1); return;
     }
@@ -417,7 +417,7 @@
         if (!right) box.children[order.indexOf(q.answer)].classList.add("is-right");
         card.appendChild(CT.el("p", { class: "ctl-why" }, [right ? "Correct. " : "Not this time. ", q.why]));
         card.appendChild(CT.el("p", { class: "ct-cel-xp" }, "+" + xp + " XP · " + CT.store.state.daily.streak + " day streak"));
-        comp.say(right ? "Brilliant memory!" : "Now you'll remember it. Come back tomorrow!", right ? "cheer" : "wave", 3000);
+        comp.say(right ? "Brilliant memory!" : "Now you'll remember it, so come back tomorrow!", right ? "cheer" : "wave", 3000);
         CT.sound.play(right ? "good" : "tap");
         CT.emit("hud");
       } }, q.options[i]));

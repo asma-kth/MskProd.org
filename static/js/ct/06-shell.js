@@ -144,7 +144,7 @@
       var past = level.n >= 3 && !level.preview ? CT.byId(CT.data.levels, level.world + "-" + (level.n - 2)) : null;
       if (!past || !CT.progress.done(past.id) || !past.remember) { learn(); return; }
       setPhase("remember");
-      say("Quick memory check before we start. No pressure!", "think");
+      say("Quick memory check before we start!", "think");
       var q = past.remember;
       var box = CT.el("div", { class: "ctl-panel ctl-remember" }, [
         CT.el("p", { class: "ctl-kicker" }, "Remember: level " + past.n + ", " + past.title),
@@ -161,7 +161,7 @@
           box.appendChild(CT.el("p", { class: "ctl-why" }, [right ? "Yes. " : "Not quite. ", q.why]));
           box.appendChild(CT.el("button", { type: "button", class: "ct-btn ct-btn-go", onclick: learn }, "Continue →"));
           if (right && !CT.progress.done(level.id)) { CT.progress.addXP(10); CT.emit("hud"); }
-          say(right ? "Remembered it! +10 XP" : "Good to see it again. That is how memories get stronger.", right ? "happy" : "wave", 2400);
+          say(right ? "Remembered it! +10 XP" : "Seeing it again makes the memory stronger.", right ? "happy" : "wave", 2400);
           CT.sound.play(right ? "good" : "tap");
         } }, q.options[i]));
       });
@@ -173,7 +173,7 @@
     // ---------------------------------------------------------- Learn
     function learn() {
       setPhase("learn");
-      say("Hi! I'm Pixel. Here's the idea for this level.", "wave");
+      say("Hi, I'm Pixel, and here's the idea for this level.", "wave");
       var hasDemo = !!(level.watch || (eng && eng.demo));
       var panel = CT.el("div", { class: "ctl-panel ctl-learn" }, [
         CT.conceptArt(level.world),
@@ -199,7 +199,7 @@
       say((level.watch && level.watch.say) || "Watch me do the first one.", "think");
       CT.voice.say(cap.textContent);
       var after = function () {
-        say("Your turn! You've got this.", "happy", 2200);
+        say("Your turn!", "happy", 2200);
         var go = CT.el("button", { type: "button", class: "ct-btn ct-btn-go ctl-watch-go", onclick: function () { play(); } }, "My turn →");
         var again = CT.el("button", { type: "button", class: "ct-btn ct-btn-soft", onclick: watch }, "Watch again");
         stage.appendChild(CT.el("div", { class: "ctl-learn-btns" }, [go, again]));
@@ -223,7 +223,7 @@
       if (res.ok && res.more) {
         CT.sound.play("good");
         tell(res.msg || "Round complete!", "good");
-        say(res.msg || "Round complete! On to the next one.", "happy", 2200);
+        say(res.msg || "Round complete, on to the next one!", "happy", 2200);
         CT.celebrate.toast(res.toast || "Round complete!");
         return;
       }
@@ -239,8 +239,8 @@
       if (ctl.mark) ctl.mark(res);
       var nudge = st.wrong >= 2 && st.hints < 3 ? " Try a hint if you're stuck." : "";
       tell((res.msg || "Not quite yet.") + nudge, "bad");
-      say(res.pixel || pick(["Nearly! Look again.", "Mistakes help us learn. Try again!", "So close! Check the highlighted part.",
-                            "Good thinking. One more look?"], st.wrong), st.wrong % 2 ? "wave" : "think", 2600);
+      say(res.pixel || pick(["Nearly, so look again.", "Mistakes help us learn, so try again!", "So close: check the highlighted part.",
+                            "Good thinking: have one more look."], st.wrong), st.wrong % 2 ? "wave" : "think", 2600);
       if (st.hints >= 3 && st.wrong >= 2 && ctl.showMe) bShow.hidden = false;
     }
     function pick(list, i) { return list[i % list.length]; }
@@ -272,7 +272,7 @@
       bShow.hidden = true;
       ctl.showMe();
       tell("Here is a correct answer. Read it through, then press " + bCheck.textContent.replace(/^\W+\s*/, "") + ".", "info");
-      say("Here's one way to do it. Notice why each part goes where it does.", "think");
+      say("Here's one way to do it, and why each part goes where it does.", "think");
     });
     bRead.addEventListener("click", function () { CT.voice.say(level.task + " " + (st.phase === "learn" ? level.learn : ""), true); });
 

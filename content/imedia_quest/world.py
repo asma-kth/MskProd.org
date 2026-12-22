@@ -19,9 +19,7 @@ ELEMENTS = {
 }
 
 STORY = [
-    "The Media Realms run on stories, pictures and sound. Every film, poster, podcast and app here began as a brief and a plan.",
-    "Then the Great Static rolled in. It turned good ideas into muddles: sectors swapped with products, audiences of everyone, plans with no spare time.",
-    "You are an apprentice media mage. With Pixel and a pet at your side, travel the four realms topic by topic, clear every muddle and reach the Studio Spire.",
+    "The Great Static has muddled the Media Realms, so travel the four realms with Pixel and a pet, clear every muddle and reach the Studio Spire.",
 ]
 
 REALMS = [

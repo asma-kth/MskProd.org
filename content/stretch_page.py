@@ -832,8 +832,8 @@ def _sheet_games(st):
     tiles = sorted((t for g in st.groups for t in g.tiles), key=_seed)
     n, each = len(st.groups), len(st.groups[0].tiles)
     rows = "".join('<tr><th scope="row">Group %d</th><td></td><td></td></tr>' % (k + 1) for k in range(n))
-    link = ('<p class="st-sheet-hint">These %d tiles make %d groups of %d. Write each group in the table, and what '
-            'links its tiles.</p><ul class="st-sheet-tiles">%s</ul>'
+    link = ('<p class="st-sheet-hint">Sort these %d tiles into %d groups of %d and write what links each group.</p>'
+            '<ul class="st-sheet-tiles">%s</ul>'
             '<table class="st-sheet-link"><thead><tr><th scope="col">Group</th><th scope="col">The %d tiles</th>'
             '<th scope="col">What links them</th></tr></thead><tbody>%s</tbody></table>'
             % (len(tiles), n, each, "".join("<li>%s</li>" % markup.inline(t) for t in tiles), each, rows))
@@ -904,9 +904,9 @@ def _sheet_brain(r):
     fib_k = "".join("<li><b>%s</b> %s%s</li>" % ("Fact" if ok else "Fib", markup.inline(t),
                                                  (" <i>The fix:</i> %s" % markup.inline(why)) if not ok else "")
                     for t, ok, why in dealt)
-    q = ('<h3>Brain game: Odd One Out</h3><p class="st-sheet-hint">Three tiles in each set share a link. Tick the '
-         'odd one out, then write what links the other three.</p><ol class="st-sheet-list">%s</ol>'
-         '<h3>Brain game: Memory Flash, on paper</h3><p class="st-sheet-hint">%s Write your answer from memory.</p>'
+    q = ('<h3>Brain game: Odd One Out</h3><p class="st-sheet-hint">Tick the odd one out in each set and write '
+         'what links the other three.</p><ol class="st-sheet-list">%s</ol>'
+         '<h3>Brain game: Memory Flash, on paper</h3><p class="st-sheet-hint">%s</p>'
          '<ol class="st-sheet-list">%s</ol>'
          '<h3>Brain game: Fact or Fib</h3><p class="st-sheet-hint">Tick Fact if the statement is true and Fib if it '
          'is not.</p><ol class="st-sheet-list">%s</ol>' % (odd_q, esc(brain_games.flash_ask(st)), flash_q, fib_q))
@@ -1071,7 +1071,7 @@ def _lobby(r):
     <button class="st-link" type="button" data-st-print="sheet">%s Print the questions</button>
     <button class="st-link" type="button" data-st-print="answers">%s Print with answers</button>
   </div>
-  <p class="st-nojs">The games need JavaScript. The questions are below.</p>
+  <p class="st-nojs">Turn on JavaScript to play, or use the questions below.</p>
 </section>""" % (BG, cat.rig(cls="px st-px"), " &middot; ".join(esc(k) for k in r["kicker"]),
                  esc(r["title"]), ico("i-timer"), ico("i-sound"), teaser, len(main), "\n      ".join(cards), band, run,
                  ("\n  " + roll) if roll else "", ("\n  " + race) if race else "", ico("i-paper"), ico("i-check"))

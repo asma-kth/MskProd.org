@@ -33,109 +33,85 @@ def _page(path, title, description, crumb, body_md, extra="", ld=None, slots=Non
 HOW_TO_REVISE = """
 ## The one idea that matters most
 
-!key Retrieval beats review :: Trying to recall something from memory strengthens that memory far more than reading it again does. This single finding is the most robust result in the whole of learning research, and almost nobody acts on it.
+!key Retrieval beats review :: Recalling something from memory strengthens it far more than reading it again.
 
-Practically, that means: read a page once, **close it**, and write down everything you can remember. Then open it and see what you missed. The gap between what you read and what you can produce is the only thing that matters, and rereading never shows it to you.
+Read a page once, **close it**, write down everything you remember, then check what you missed.
 
-This feels much worse than rereading, because you are confronted with what you do not know. That discomfort is the mechanism working.
-
-## The five techniques that are worth your time
+## The five techniques that work
 
 ### 1. Retrieval practice
 
-Test yourself, from memory, without your notes.
+Test yourself from memory, without your notes.
 
-- Do the ten question check on every topic on this site
+- Answer from memory in [Recall Lab](/recall-lab/)
+- Do the knowledge check on every topic
 - Write exam answers before looking at the mark scheme
-- Cover a definition, say it out loud, then check
 - Use flashcards, but say the answer before flipping
 
 ### 2. Spaced practice
 
-Revisit material after a delay rather than all at once.
-
-A workable schedule for any topic:
-
-- Learn it today
-- Retrieve it after **one day**
-- Retrieve it after **three days**
-- Retrieve it after **one week**
-- Retrieve it after **one month**
-
-Each retrieval takes a few minutes. Four spaced sessions of ten minutes beat one session of forty by a very large margin, and the difference grows the longer the gap to the exam.
+Revisit each topic after **one day**, **three days**, **one week** and **one month**, for a few minutes each time.
 
 ### 3. Interleaving
 
-Mix topics rather than blocking them. Instead of two hours on networks, do forty minutes on networks, forty on algorithms and forty on data representation.
-
-Blocking feels smoother because you stay in one mode. Interleaving is harder and produces better retention and better ability to tell similar problems apart, which is exactly what an exam demands.
+Mix topics in one session, such as networks, algorithms and data representation, instead of spending hours on one.
 
 ### 4. Elaboration
 
-Ask why and how, not just what.
+Ask why and how, not just what, such as why virtual memory makes a computer slow.
 
-- Why does virtual memory make a computer slow?
-- How does a firewall differ from anti malware, and why do you need both?
-- Why is RISC used in phones rather than CISC?
+### 5. Practice questions
 
-Answers to why questions stick because they connect to things you already know. Isolated facts do not.
-
-### 5. Concrete examples and practice questions
-
-Do questions. Then do more questions. Then mark them honestly against the mark scheme.
+Do lots of questions and mark them honestly against the mark scheme.
 
 ## What to stop doing
 
-+ Rereading notes. It produces a strong feeling of familiarity and very little recall.
-+ Highlighting. It feels like processing and is close to passive.
-+ Copying work out neatly. This is handwriting practice.
-+ Watching videos without pausing to answer anything.
-+ Making beautiful revision materials you never use.
-+ Revising the topics you like. Your comfort is not a good guide.
++ Rereading notes, which feels familiar but builds little recall.
++ Highlighting, which is close to passive.
++ Copying notes out neatly.
++ Watching videos without stopping to answer anything.
++ Making revision materials you never use.
++ Revising only the topics you like.
 
-## Building a plan that survives contact with reality
+## Building a plan
 
-1. **List every topic** on the specification. This site is organised by specification point precisely so you can use it as a checklist.
-2. **Rate each one honestly**, red, amber or green, based on whether you could explain it to somebody now.
-3. **Start with red.** Not with what you enjoy.
-4. **Book specific sessions**, not vague intentions. "Tuesday 5 to 5:40, networks" happens. "Do some revision this week" does not.
-5. **Every session ends with retrieval.** Close everything and write what you remember.
-6. **Re-rate weekly**, and let the ratings decide next week's sessions.
+1. **List every topic** on the specification, using this site as a checklist.
+2. **Rate each one** red, amber or green by whether you could explain it now.
+3. **Start with red.**
+4. **Book specific sessions**, such as "Tuesday 5 to 5:40, networks".
+5. **End every session with retrieval.**
+6. **Rate again every week**, and let the ratings choose the next sessions.
 
-## Exam technique, which is worth several grades
+## Exam technique
 
-- **Underline the command word first.** Describe, explain, compare, evaluate and justify all want different things.
-- **Count the marks.** Four marks means four separate creditworthy points. Write four.
-- **Explain means because.** Every point needs a reason or a consequence attached.
-- **Compare means both.** Say what each one is like, not just what one is like.
-- **Discuss and evaluate mean both sides plus a conclusion.** A one sided answer usually limits the mark, however correct it is.
-- **Show working in calculations**, with units on every line. Method marks are real marks.
-- **Answer the question in front of you**, not the similar one you revised.
-- **Leave nothing blank.** A blank is a guaranteed zero and a rough attempt frequently is not.
+- **Underline the command word first**, as describe, explain, compare, evaluate and justify all want different things.
+- **Count the marks**: four marks means four separate points.
+- **Explain means because**, so give every point a reason or a consequence.
+- **Compare means both**, so say what each one is like.
+- **Discuss and evaluate mean both sides plus a conclusion.**
+- **Show working in calculations**, with units, for the method marks.
+- **Answer the question in front of you**, not the one you revised.
+- **Leave nothing blank**, because a rough attempt can still earn marks.
 
-!grade The single biggest improvement available to most students :: Write answers out fully, from memory, and mark them against the real mark scheme. Recognising a correct answer is a completely different skill from producing one, and only the second is tested.
+!grade The biggest improvement for most students :: Write full answers from memory and mark them against the real mark scheme.
 
 ## A realistic weekly pattern
 
-You do not need four hours a night. You need consistency.
+Consistency beats long nights.
 
 | When | What | How long |
-| Monday to Thursday | One topic: read, then ten question check, then five exam answers | 40 minutes |
+| Monday to Thursday | One topic: read it, do the knowledge check, then write five exam answers | 40 minutes |
 | Friday | Retrieval only, on the topics from the past week and the past month | 20 minutes |
 | Saturday | One full past paper, timed, or half a paper | 45 to 90 minutes |
 | Sunday | Mark the paper, list every dropped mark and why | 30 minutes |
 
-That is under five hours a week, and done from January it is worth more than any amount of panic in May.
-
 ## If you are behind
 
-Do not try to cover everything. Cover the highest value things:
+Cover the highest value things first:
 
-1. The topics that appear on **every** paper: data representation, algorithms, programming fundamentals, networks
-2. The **command words**, so you stop losing marks you already know the content for
-3. **Past paper questions** rather than notes, because they show you what is actually asked
-
-Fixing the way you answer questions is faster than learning three more topics, and it applies to every question on the paper.
+1. The topics on **every** paper: data representation, algorithms, programming fundamentals, networks
+2. The **command words**, so you stop losing marks you already know
+3. **Past paper questions** rather than notes
 """
 
 # ================================================================= GLOSSARY
@@ -250,7 +226,7 @@ def build(register, add_search, courses):
              'style="width:100%%;border:0;font:inherit;font-size:1rem;background:transparent;color:var(--ink);outline:none">'
              '</div>'
              '<dl class="keyterms" id="glossaryList">%s</dl>'
-             '<p class="muted" id="glossaryEmpty" hidden>No terms matched. Try a shorter word.</p>'
+             '<p class="muted" id="glossaryEmpty" hidden>No terms matched, so try a shorter word.</p>'
              '<script>(function(){var i=document.getElementById("glossaryFilter"),'
              'l=document.getElementById("glossaryList"),e=document.getElementById("glossaryEmpty");'
              'if(!i)return;i.addEventListener("input",function(){var q=i.value.toLowerCase(),n=0;'
@@ -273,9 +249,9 @@ Free computing revision for Key Stage 3, GCSE and A Level: **%d topics**, **%d k
 
 Written by Ms Kethiri, head of the computing department at a school in London.
 
-No account and no subscription. The site is paid for by advertising, as set out in the [privacy policy](/privacy/).
+No account and no subscription, as the site is paid for by advertising (see the [privacy policy](/privacy/)).
 
-Independent of the exam boards. The exam papers are original, written to the structure of the real ones.
+Independent of the exam boards, with original exam papers written to the structure of the real ones.
 
 Corrections: [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
 """

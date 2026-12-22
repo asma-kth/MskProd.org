@@ -35,7 +35,7 @@ LEVELS = [
         learn=("Abstraction means hiding the details you do not need, so you can focus on the ones that matter. "
                "Which details matter depends on the job you are doing. "
                "The same scene can be simplified in different ways for different jobs."),
-        task="Sort each detail into Keep or Remove for the job shown. Then do it again for a new job.",
+        task="Sort each detail into Keep or Remove for the job shown, then do it again for a new job.",
         data=dict(
             picture="football",
             details=[
@@ -69,8 +69,7 @@ LEVELS = [
             "Pixel has sorted one detail for you. Use it as a clue for the rest.",
         ],
         skill="You kept only the details a job needs, and saw that a different job needs different details.",
-        cheer=("CLAW-SOME focus! You hid the details that did not matter. "
-               "That is abstraction, and every app you use is built on it."),
+        cheer=("CLAWSOME focus: you hid the details that did not matter!"),
         remember=dict(q="What is abstraction?",
                       options=["Removing unnecessary detail to focus on what matters",
                                "Breaking a problem into smaller parts",
@@ -90,7 +89,7 @@ LEVELS = [
         learn=("A good description keeps only the details that make one thing different from all the others. "
                "Saying a teddy is soft does not help, because every teddy is soft. "
                "Choosing the few details that matter is abstraction."),
-        task="Pick details for the poster so the helper finds the right teddy and no other. The poster has room for only a few.",
+        task="Pick the few details that let the helper find the right teddy and no other.",
         data=dict(
             mode="poster",
             noun="teddies",
@@ -126,8 +125,7 @@ LEVELS = [
             "Pixel has put one useful detail on the poster for you.",
         ],
         skill="You chose the few details that pick out one thing from many similar things.",
-        cheer=("FUR-ST CLASS detective work! The helper found the right teddy straight away, "
-               "because your poster kept only the details that matter."),
+        cheer=("FIRST CLASS detective work: your poster kept only the details that matter!"),
         remember=dict(q="Why is 'soft and cuddly' a poor detail for a lost-teddy poster?",
                       options=["Every teddy is soft, so it does not help tell them apart",
                                "It is too long to write",
@@ -147,7 +145,7 @@ LEVELS = [
         learn=("A map is an abstraction of a real place. "
                "It keeps what helps you find your way, like roads and landmarks, and leaves out cars, people and clouds. "
                "Map makers also swap real buildings for simple symbols."),
-        task="Remove every layer the walking map does not need. Then choose the library's symbol.",
+        task="Remove every layer the walking map does not need, then choose the library's symbol.",
         data=dict(
             rounds=[dict(
                 scene="town", look="map",
@@ -190,8 +188,7 @@ LEVELS = [
             "Pixel has sorted one layer for you.",
         ],
         skill="You made a map: an abstraction of a place that keeps only what helps you find the way.",
-        cheer=("MAP-NIFICENT! Your map shows just what a walker needs. "
-               "Satnavs and map apps are built from abstractions like yours."),
+        cheer=("MAPNIFICENT: your map shows just what a walker needs!"),
         remember=dict(q="What does a good map leave out?",
                       options=["Things that move or do not help you find the way",
                                "The roads",
@@ -211,7 +208,7 @@ LEVELS = [
         learn=("An app icon is tiny, so it must keep only the shapes that say what the app does. "
                "Small details like writing, scratches and shine turn into blurry dots when the icon shrinks. "
                "Designers abstract a real object down to one or two bold shapes."),
-        task="Remove details until each icon is clear at the smallest size. Design icons for two apps.",
+        task="Remove details until each icon is clear at the smallest size, for two apps.",
         data=dict(
             rounds=[
                 dict(scene="camera", look="icon", purpose="An icon for a camera app", layers=[
@@ -254,8 +251,7 @@ LEVELS = [
             "Pixel has removed one detail for you.",
         ],
         skill="You abstracted a detailed picture down to the bold shapes that still say what it is.",
-        cheer=("ICON-IC! Your icons are clear even at the tiniest size. "
-               "Good designers abstract like this every day."),
+        cheer=("ICONIC: your icons are clear even at the tiniest size!"),
         remember=dict(q="Why does an app icon leave out small writing?",
                       options=["It turns into a blur when the icon is small",
                                "Writing is not allowed on phones",
@@ -275,7 +271,7 @@ LEVELS = [
         learn=("A robot cannot see the world as you do: it only knows the readings its sensors give it. "
                "Those readings are an abstraction of the real object. "
                "Good sensor choices keep exactly the readings that tell things apart."),
-        task="Fit the three sensors that let the robot sort every item, then run it. Then use the readings to sort the mystery items.",
+        task="Fit the three sensors that let the robot sort every item, then use the readings to sort the mystery items.",
         data=dict(
             mode="sensors",
             budget=3,
@@ -333,8 +329,7 @@ LEVELS = [
             "Pixel has fitted one of the right sensors for you.",
         ],
         skill="You chose the features a computer needs to tell things apart, and ignored the rest.",
-        cheer=("BEEP-BOOP-BRILLIANT! Your robot sorted everything with just three sensors. "
-               "Choosing the right features is how real sorting robots work."),
+        cheer=("BEEP BOOP BRILLIANT: your robot sorted everything with just three sensors!"),
         remember=dict(q="Why was the colour camera a poor choice for the recycling robot?",
                       options=["Things made of different materials can be the same colour",
                                "Cameras cannot see red",
@@ -354,7 +349,7 @@ LEVELS = [
         learn=("A satnav does not store every house and tree. "
                "It stores junctions, the roads between them and how many minutes each road takes: an abstraction called a graph. "
                "With just that, it can work out the quickest route."),
-        task="Click junctions to drive the car from road to road. Find the quickest route in every round.",
+        task="Click junctions to drive the car by the quickest route in every round.",
         data=dict(
             nodes=[
                 dict(id="home", label="Home", icon="house", x=70, y=330),
@@ -387,8 +382,7 @@ LEVELS = [
             "Pixel has driven the first road of the quickest route for you.",
         ],
         skill="You used a graph, an abstraction of a road map, to find the quickest route.",
-        cheer=("VROOM-TASTIC! You found the quickest routes using only junctions and minutes. "
-               "That is how every satnav thinks."),
+        cheer=("VROOMTASTIC: you found the quickest routes using only junctions and minutes!"),
         remember=dict(q="What does a satnav's graph keep from the real map?",
                       options=["Junctions, roads and how long each road takes",
                                "Every house and tree",
@@ -408,7 +402,7 @@ LEVELS = [
         learn=("Weather stations record lots of measurements, but each decision only needs a few of them. "
                "Hiding the columns you do not need is abstraction for data. "
                "It makes the pattern easier to see and the decision quicker."),
-        task="Choose only the columns the rule needs, then use them to decide each day. There are two decisions to make.",
+        task="For each of the two rounds, choose only the columns the rule needs, then use them to decide each day.",
         data=dict(
             key="day",
             columns=[
@@ -476,8 +470,7 @@ LEVELS = [
             "Pixel has done one step for you.",
         ],
         skill="You hid the data you did not need and used the rest to make a decision.",
-        cheer=("SUN-SATIONAL forecasting! You kept just the columns that mattered and made the right calls. "
-               "Real forecasters abstract their data like this."),
+        cheer=("SUNSATIONAL forecasting: you kept just the columns that mattered!"),
         remember=dict(q="Which columns did the rain rule need?",
                       options=["Pressure trend and humidity",
                                "Air pressure and temperature",
@@ -497,7 +490,7 @@ LEVELS = [
         learn=("A model is a simplified version of a real thing that keeps only what matters for its purpose. "
                "A phone designed to do everything ends up perfect for no one. "
                "Designers start from the user's real needs and leave out everything else."),
-        task="Read each person's needs and fit the four features that meet them. Leave out features they do not need.",
+        task="Fit the four features that meet each person's needs, and leave out the rest.",
         data=dict(
             features=[
                 dict(id="bigtext", text="Big text and buttons", icon="letters-big"),
@@ -550,8 +543,7 @@ LEVELS = [
             "Pixel has fitted one feature for you.",
         ],
         skill="You designed a model around real user needs and left out everything they did not need.",
-        cheer=("PHONE-NOMENAL design! Each phone fits its owner perfectly. "
-               "Starting from the user's needs is what real designers do."),
+        cheer=("PHONENOMENAL design: each phone fits its owner perfectly!"),
         remember=dict(q="Why not put every feature on every phone?",
                       options=["It adds cost and clutter the user does not need",
                                "Phones can only have four features",
@@ -571,7 +563,7 @@ LEVELS = [
         learn=("A database can hold hundreds of records, each with many fields. "
                "To answer a question, you use only the fields the question mentions and filter out everything else. "
                "Ignoring the rest is abstraction at work."),
-        task="Read each door's clue, filter the records using only what the clue mentions, then type the code you find. Open all three doors to escape.",
+        task="Filter the records using only what each door's clue mentions, then type the code to open all three doors.",
         data=dict(
             fields=[
                 dict(id="title", text="Book"),
@@ -628,8 +620,7 @@ LEVELS = [
             "Pixel has set a filter for you.",
         ],
         skill="You filtered a database using only the fields that matter for each question.",
-        cheer=("DATA-MAZING! You escaped by ignoring the noise and filtering on just what mattered. "
-               "Databases and search engines work the same way."),
+        cheer=("DATAMAZING: you escaped by filtering on just what mattered!"),
         remember=dict(q="To find one record in a big table, what should you do first?",
                       options=["Pick out the fields the question mentions and filter on those",
                                "Read every record from the top",
@@ -649,7 +640,7 @@ LEVELS = [
         learn=("Abstraction lets you build a model: a simple version of a real system that still gives useful answers. "
                "You keep the details that change the answer and drop the ones that do not. "
                "Then you test whether the same model works in other places too."),
-        task="Build the Queue Buster model for Pixel Park, use it, then find where else it works. There are three stages.",
+        task="Build the Queue Buster model for Pixel Park, use it, then find where else it works.",
         data=dict(stages=[
             dict(title="Build and use the model", engine="fields", data=dict(
                 key="ride",
@@ -730,8 +721,7 @@ LEVELS = [
             "Pixel has done one step of this stage for you.",
         ],
         skill="You built a model, used it, and tested where else the same abstraction works.",
-        cheer=("LEGEN-DAIRY... I mean LEGENDARY! You built, used and tested a real model. "
-               "You are an Abstraction Architect!"),
+        cheer=("LEGENDARY: you are an Abstraction Architect!"),
         remember=dict(q="What makes a good model?",
                       options=["It keeps the details that change the answer and drops the rest",
                                "It includes every possible detail",

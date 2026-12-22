@@ -83,7 +83,7 @@
   function boot(onProgress) {
     if (pyodide) return Promise.resolve(pyodide);
     if (loading) return loading;
-    onProgress("Downloading Python. This happens once and takes a few seconds.");
+    onProgress("Downloading Python, which happens once and takes a few seconds.");
     loading = SOURCES.reduce(function (chain, url) {
       return chain.catch(function () { return loadScript(url); });
     }, Promise.reject())

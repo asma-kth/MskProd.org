@@ -9,7 +9,7 @@ from mskbuild.examkit import tick, rows, ans, boxes, calc, write
 from mskbuild.models import Paper
 
 CALC = "A calculator may be used."
-DISCUSS = "The 10 mark question is an extended response. In the real exam it is marked in levels; here every relevant point you make earns a mark, up to 10."
+DISCUSS = "The 10 mark question earns a mark for each relevant point here; the real exam marks it in levels."
 
 JOURNEYS = """**Figure 1**: an extract from Coastline Buses' journey records
 

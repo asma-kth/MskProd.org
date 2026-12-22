@@ -60,7 +60,7 @@
     });
     var table = el("dl", "ip-facts");
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "First estimates only. Memory is weights + KV cache + 10% working space; the speed is the memory-bandwidth limit, assuming each conversation is half way through its context. Real systems also lose time to scheduling and arithmetic.");
+    var note = el("p", "tool-note", "Rough estimates: memory is weights + KV cache + 10% working space, and speed is the memory bandwidth limit with each conversation half way through its context.");
 
     function fact(term, value, sub) {
       var d = el("div", "ip-fact");

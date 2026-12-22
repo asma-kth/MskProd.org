@@ -97,7 +97,7 @@
     side.appendChild(eq); side.appendChild(table);
     wrap.appendChild(svg); wrap.appendChild(side);
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var hint = el("p", "tool-note", "Turn w1 and w2 to rotate the boundary; move b to slide it. The arrow is the weight vector, pointing to the side where the neuron says 1.");
+    var hint = el("p", "tool-note", "Turn w1 and w2 to rotate the boundary and b to slide it; the arrow is the weight vector, pointing to where the neuron says 1.");
 
     function px(v) { return PAD + (v - LO) / (HI - LO) * (W - 2 * PAD); }
     function py(v) { return H - PAD - (v - LO) / (HI - LO) * (H - 2 * PAD); }
@@ -200,8 +200,8 @@
         if (!m) { stop(); status.textContent = "Learned it after " + st.epoch + " epochs: a straight line separates the classes."; return true; }
         if (st.epoch >= limit) {
           stop();
-          status.textContent = st.set === "xor" ? "Still making mistakes after " + st.epoch + " epochs. No straight line can separate XOR, so the perceptron never settles." :
-            "Still learning after " + st.epoch + " epochs. Press again to continue.";
+          status.textContent = st.set === "xor" ? "Still making mistakes after " + st.epoch + " epochs, because no straight line can separate XOR." :
+            "Still learning after " + st.epoch + " epochs, so press again to continue.";
           return true;
         }
         status.textContent = "Epoch " + st.epoch + ": " + m + " mistake" + (m === 1 ? "" : "s") + ".";
@@ -215,7 +215,7 @@
       stop();
       st.w1 = Math.round((Math.random() * 6 - 3) * 20) / 20; st.w2 = Math.round((Math.random() * 6 - 3) * 20) / 20;
       st.b = Math.round((Math.random() * 4 - 2) * 20) / 20; st.epoch = 0; render();
-      status.textContent = "Random weights. Press Train to let the perceptron rule fix them.";
+      status.textContent = "Random weights: press Train to let the perceptron rule fix them.";
     });
     [[s1, "w1"], [s2, "w2"], [sb, "b"]].forEach(function (p) {
       p[0].r.addEventListener("input", function () { stop(); st[p[1]] = +p[0].r.value; var all = render(); status.textContent = all ? "Every point is on the correct side." : ""; });
@@ -226,7 +226,7 @@
     body.appendChild(row); body.appendChild(sliders); body.appendChild(btns); body.appendChild(wrap);
     body.appendChild(status); body.appendChild(hint);
     render();
-    status.textContent = "AND loaded. Can you find weights that get every point right?";
+    status.textContent = "AND loaded: can you find weights that get every point right?";
   }
 
   function init() {

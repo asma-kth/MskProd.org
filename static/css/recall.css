@@ -219,17 +219,12 @@
 .rl-dl-msg { margin: 0; text-align: center; min-height: 1.2em; }
 
 /* ---------------------------------------------------------------- about */
-.rl-about { margin-top: var(--sp-6); }
-.rl-about-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-3); }
-.rl-about-grid div { padding: 1rem 1.1rem; border-radius: var(--r-l); background: var(--glass-strong); border: 1px solid var(--border); }
-.rl-about h3 { font-size: 1.05rem; margin: 0 0 .3rem; }
-.rl-about p { margin: 0; font-size: .95rem; }
-.rl-privacy { margin: var(--sp-4) 0 0; max-width: var(--measure); }
+.rl-about { margin-top: var(--sp-5); }
+.rl-privacy { margin: 0 0 .4rem; max-width: var(--measure); font-size: .95rem; }
 
 @media (max-width: 960px) {
   .rl-mode-grid { grid-template-columns: repeat(2, 1fr); }
   .rl-grid { grid-template-columns: repeat(3, 1fr); }
-  .rl-about-grid { grid-template-columns: repeat(2, 1fr); }
   .rl-pickers { grid-template-columns: 1fr 1fr; }
   .rl-pickers .rl-field:first-child { grid-column: 1 / -1; }
 }
@@ -248,7 +243,6 @@
 }
 @media (max-width: 420px) {
   .rl-mode-grid { grid-template-columns: 1fr; }
-  .rl-about-grid { grid-template-columns: 1fr; }
   .rl-row .rl-btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {

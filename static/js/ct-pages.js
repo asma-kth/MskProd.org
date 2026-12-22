@@ -14,9 +14,9 @@
   // ------------------------------------------------------------ teacher
   var reset = $("ct-reset");
   if (reset) reset.addEventListener("click", function () {
-    if (!window.confirm("Reset all adventure progress, stars, badges and chests on this device? This cannot be undone.")) return;
+    if (!window.confirm("Reset all adventure progress, stars, badges and chests on this device for good?")) return;
     try { localStorage.removeItem("mskprod:ct"); localStorage.removeItem("mskprod:ctcert"); } catch (e) { /* nothing saved */ }
-    $("ct-reset-msg").textContent = "Done. The adventure on this device is back to the start.";
+    $("ct-reset-msg").textContent = "Done: the adventure on this device is back to the start.";
   });
 
   // -------------------------------------------------------- certificate
@@ -68,7 +68,7 @@
     paper.classList.toggle("is-locked", !s.complete);
     $("ctc-form").hidden = !s.complete;
     $("ctc-status").textContent = s.complete
-      ? "Unlocked! Add your name, then print it or save it as a PDF."
+      ? "Unlocked: add your name, then print it or save it as a PDF."
       : "Locked: " + s.done + " of " + s.total + " levels done. Finish the rest" + (pick.id === "all" ? " of the adventure" : " of " + pick.name) + " to unlock this certificate.";
   }
   var input = $("ctc-name-in");

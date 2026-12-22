@@ -22,7 +22,7 @@ J277_01_C = Paper(
     minutes=90, marks=80, accent=ACC, spec="J277", full=True,
     blurb="A full length J277/01 paper: sound and image files, choosing storage, operating systems and utilities, an 8 mark discussion of a phone maker's decisions, a library's network, the cloud, packet switching and copyright, then binary, hexadecimal and character sets.",
     calculator="No calculator is permitted.",
-    instructions=["Use the units asked for. Where a calculation asks for kilobytes, 1 kilobyte = 1000 bytes is expected, and 1024 is also accepted."],
+    instructions=["Use the units asked for; for kilobytes, 1000 bytes is expected and 1024 is accepted."],
     questions=[
         # ---------------------------------------------------- 1 data and storage
         boxes("Complete the description of how a computer stores sound. Write one term from the list in each gap. Not all of the terms are used.\n\n"
@@ -206,7 +206,7 @@ J277_01_D = Paper(
     minutes=90, marks=80, accent=ACC, spec="J277", full=True,
     blurb="A full length J277/01 paper: units, binary and hexadecimal, a supermarket's WAN, firewalls and protocols, character sets, the CPU and memory, storage, compression and the cloud, smart devices, an 8 mark discussion of wired and wireless connections, sound and the law.",
     calculator="No calculator is permitted.",
-    instructions=["Use the units asked for. Where a calculation asks for kilobytes, 1 kilobyte = 1000 bytes is expected, and 1024 is also accepted."],
+    instructions=["Use the units asked for; for kilobytes, 1000 bytes is expected and 1024 is accepted."],
     questions=[
         # ---------------------------------------------------- 1 binary and hexadecimal
         tick("Tick (✓) one box to identify the statement that is false.",
@@ -677,7 +677,7 @@ J277_02_C = Paper(
              wrong=["def checkAge(age):\n    if age > 13:\n        return True\n    else:\n        return False\n",
                     "def checkAge(age):\n    if age >= 13:\n        print(True)\n    else:\n        print(False)\n"],
              label="7(a)(i)", filename="checkage.py", section="Section B",
-             section_note="TrackFit is a fitness app. Users record their workouts, follow friends and earn badges. Users must be at least 13 years old to sign up. Answer all the questions in this section. Write your programs in Python."),
+             section_note="TrackFit is a fitness app. Users record their workouts, follow friends and earn badges. Users must be at least 13 years old to sign up. Answer all the questions in this section, writing your programs in Python."),
         ans("Give the most appropriate data type for age.", ["integer", "int"],
             model="An age is a whole number, so integer.", width=12, label="7(a)(ii)"),
         ans("Give the most appropriate data type for the value returned by checkAge.", ["boolean", "bool"],

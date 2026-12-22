@@ -525,7 +525,7 @@
         h("div", { class: "pr-codepane" }, [
           h("label", { class: "tool-label", for: "pr-editor" }, "Your code"),
           editor,
-          h("p", { class: "pr-edtip", id: "pr-edtip" }, "Tab indents. To leave the box with the keyboard, press Esc and then Tab. Ctrl+Enter runs the tests."),
+          h("p", { class: "pr-edtip", id: "pr-edtip" }, "Tab indents, Esc then Tab leaves the box, and Ctrl+Enter runs the tests."),
           h("button", { class: "tool-btn pr-tabbtn", type: "button", "data-act": "tab", onpointerdown: function (e) { e.preventDefault(); } }, "Indent"),
           h("div", { class: "pr-actions", id: "pr-actions" }, [
             h("button", { class: "btn btn-primary", type: "button", id: "pr-run", "data-act": "run" }, "Run tests"),
@@ -562,7 +562,7 @@
     clear(box);
     box.className = "pr-results is-warn";
     box.setAttribute("data-kind", "py");
-    box.appendChild(h("p", null, "Python could not be loaded. That usually means a school network or an ad blocker is stopping the download. You can keep playing in quiz mode: read the code and choose what it returns."));
+    box.appendChild(h("p", null, "Python could not load, often because of a school network or an ad blocker, so play on in quiz mode by choosing what the code returns."));
     box.appendChild(h("div", { class: "pr-actions" }, [
       h("button", { class: "btn btn-primary", type: "button", "data-act": "to-quiz" }, "Switch to quiz mode"),
       h("button", { class: "tool-btn", type: "button", "data-act": "retry-py" }, "Try loading Python again")
@@ -842,7 +842,7 @@
     P.resume = Math.max(1, S.level - 1); save();
     hud();
     var back = Math.max(1, S.level - 1), lv = LV[S.level - 1];
-    say("The obstacle wins. Here is a working solution. You go back to level " + back + ".");
+    say("The obstacle wins, so you go back to level " + back + " with a working solution to read.");
     var links = [];
     lv.revise.forEach(function (r, i) {
       if (i) links.push(", ");
@@ -851,7 +851,7 @@
     var card = h("div", { class: "pr-card pr-failcard" }, [
       h("p", { class: "pr-kicker pr-bad" }, "The obstacle wins"),
       h("h3", null, S.level > 1 ? "Back to level " + back : "Back to the start of level 1"),
-      h("p", null, ["You did not clear ", h("strong", null, ch.title), ". Here is one working solution. Read it, work out why it passes, and you will meet this idea again."]),
+      h("p", null, ["You did not clear ", h("strong", null, ch.title), ", so read this working solution and see why it passes."]),
       h("pre", { class: "pr-solution" }, h("code", null, ch.solution)),
       h("p", { class: "pr-key" }, [h("strong", null, "The key idea: "), h("span", { html: ch.hints[ch.hints.length - 1] })]),
       h("p", { class: "pr-revise" }, ["Revise: "].concat(links)),
@@ -908,7 +908,7 @@
       h("p", { class: "pr-stars-big" }, [stars(Math.round(total / 30), 3), " ", total + " of 90 stars · " + S.runCoins + " coins"]),
       items.length
         ? h("div", null, [h("p", null, "Where a little more practice would help:"), h("ul", { class: "pr-weak" }, items)])
-        : h("p", null, "No weak spots to report. That was a clean run."),
+        : h("p", null, "No weak spots: that was a clean run."),
       h("div", { class: "pr-actions" }, [
         h("button", { class: "btn btn-primary", type: "button", "data-act": "again" }, "Play again from level 1"),
         h("a", { class: "btn btn-secondary", href: "/python/" }, "Back to the Python course")

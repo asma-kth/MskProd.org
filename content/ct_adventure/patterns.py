@@ -34,7 +34,7 @@ LEVELS = [
         learn=("A pattern is something that repeats or changes in a regular way. "
                "Once you spot the part that repeats, you can predict what comes next. "
                "Computer scientists look for patterns so one rule can solve many problems."),
-        task="Fill each gap with the shape that keeps the pattern going. Then say which part repeats.",
+        task="Fill each gap with the shape that keeps the pattern going, then say which part repeats.",
         data=dict(
             look="emoji",
             palette=["star", "moon", "sun", "cloud"],
@@ -60,8 +60,7 @@ LEVELS = [
             "Pixel has filled one gap for you.",
         ],
         skill="You spotted the repeating part of a pattern and used it to predict what comes next.",
-        cheer=("PAW-SOME pattern spotting! Finding what repeats lets you predict what comes next. "
-               "Computers use the same trick."),
+        cheer=("PAWSOME pattern spotting: finding what repeats lets you predict what comes next!"),
         remember=dict(q="What is pattern recognition?",
                       options=["Spotting similarities and things that repeat",
                                "Breaking a problem into smaller parts",
@@ -81,7 +80,7 @@ LEVELS = [
         learn=("Patterns can be made of colours, sounds or moves, not just shapes. "
                "If you know how long the repeating part is, you can work out any position without drawing them all. "
                "That saves a lot of work."),
-        task="Finish each colour code. In the last round, predict a bead far along the string.",
+        task="Finish each colour code, then predict a bead far along the string.",
         data=dict(
             look="colour",
             palette=COLOURS[:4],
@@ -106,8 +105,7 @@ LEVELS = [
             "Pixel has filled in one bead for you.",
         ],
         skill="You used the length of a repeating pattern to predict any position.",
-        cheer=("COLOUR-FUL genius! You predicted a bead without drawing them all. "
-               "That is pattern recognition saving time."),
+        cheer=("COLOURFUL genius: you predicted a bead without drawing them all!"),
         remember=dict(q="A pattern repeats every 3 beads: red, yellow, blue. What colour is bead 9?",
                       options=["Blue", "Red", "Yellow", "Green"],
                       answer=0,
@@ -124,7 +122,7 @@ LEVELS = [
         learn=("Number patterns follow a rule, such as 'add 3' or 'double it'. "
                "Find the rule by comparing each number with the one before it. "
                "Once you have the rule, you can carry on the pattern for ever."),
-        task="Type the missing numbers in each pattern. Then choose the rule.",
+        task="Type the missing numbers in each pattern, then choose the rule.",
         data=dict(
             look="number",
             rounds=[
@@ -143,8 +141,7 @@ LEVELS = [
             "Pixel has typed one number for you.",
         ],
         skill="You found the rule behind a number pattern and used it to fill the gaps.",
-        cheer=("NUMBER ONE detective! You cracked every rule. "
-               "Spotting rules like these is how programs make predictions."),
+        cheer=("NUMBER ONE detective: you cracked every rule!"),
         remember=dict(q="What comes next: 2, 5, 8, 11, ...?",
                       options=["14", "13", "15", "22"],
                       answer=0,
@@ -160,7 +157,7 @@ LEVELS = [
         learn=("Things that share the same key features belong to the same group. "
                "Spotting the shared pattern lets you sort things you have never seen before. "
                "Look for the features that matter, not the ones that only look similar."),
-        task="Sort each animal into its group by its key features. Then use the pattern to place a strange new animal.",
+        task="Sort each animal into its group by its key features, then place a strange new animal.",
         data=dict(
             problem=("Mammals have fur or hair and feed their babies milk. Birds have feathers. "
                      "Fish breathe with gills and have fins. Reptiles have dry, scaly skin and breathe air."),
@@ -198,8 +195,7 @@ LEVELS = [
             "Pixel has sorted one animal for you.",
         ],
         skill="You grouped things by the key features they share, then used the pattern on something new.",
-        cheer=("ROAR-SOME sorting! You looked past where animals live to the features that really matter. "
-               "That is pattern recognition at its best."),
+        cheer=("ROARSOME sorting: you looked past where animals live to the features that really matter!"),
         remember=dict(q="Why is a whale a mammal and not a fish?",
                       options=["It breathes air and feeds its babies milk",
                                "It lives in the sea",
@@ -219,7 +215,7 @@ LEVELS = [
         learn=("Dances are full of patterns: the same moves repeat again and again. "
                "Spot the repeating moves and you can describe a long dance in a few words, like 'do this 3 times'. "
                "Programmers call that a loop."),
-        task="Watch the dance, spot the pattern, and program what comes next. In the last round, write the whole dance as a loop.",
+        task="Watch the dance, spot the pattern and program what comes next, ending with the whole dance as a loop.",
         data=dict(
             moves=[
                 dict(id="left", text="Lean left", icon="move-left"),
@@ -245,8 +241,7 @@ LEVELS = [
             "Pixel has programmed one move for you.",
         ],
         skill="You spotted a repeating pattern of moves and wrote it as a loop.",
-        cheer=("GROOVY! You found the pattern and turned a long dance into a short loop. "
-               "Loops are patterns that computers repeat for you."),
+        cheer=("GROOVY: you turned a long dance into a short loop!"),
         remember=dict(q="Why do programmers use loops for repeating patterns?",
                       options=["One short rule can repeat the steps as many times as needed",
                                "Loops make programs slower",
@@ -266,7 +261,7 @@ LEVELS = [
         learn=("The snake's body shows the order it has eaten its fruit, and that order is a pattern. "
                "Spot what repeats, then eat the fruit that keeps the pattern going. "
                "Eat the wrong fruit and the pattern breaks!"),
-        task="Steer the snake with the arrows to eat the fruit that comes next in the pattern. Finish all three rounds.",
+        task="Steer the snake with the arrows to eat the fruit that comes next in the pattern, for all three rounds.",
         data=dict(
             w=9, h=9,
             rocks=[[4, 1], [1, 6], [7, 6]],
@@ -288,8 +283,7 @@ LEVELS = [
             "Pixel has lit up the next fruit for you.",
         ],
         skill="You continued a pattern by choosing the right next item every time.",
-        cheer=("SSS-SPECTACULAR! Your snake kept the pattern perfectly. "
-               "Spotting patterns fast is a real computer science superpower."),
+        cheer=("SSSPECTACULAR: your snake kept the pattern perfectly!"),
         remember=dict(q="A snake ate: apple, banana, banana, apple, banana, banana, apple. What should it eat next?",
                       options=["Banana", "Apple", "Grapes", "Cherry"],
                       answer=0,
@@ -331,8 +325,7 @@ LEVELS = [
             "Pixel has done one step for you.",
         ],
         skill="You used a repeating cycle to fill gaps, predict the future and spot a fault.",
-        cheer=("GREEN LIGHT GENIUS! You predicted the lights and caught the fault. "
-               "Engineers test traffic systems in exactly this way."),
+        cheer=("GREEN LIGHT GENIUS: you predicted the lights and caught the fault!"),
         remember=dict(q="What comes after red and amber on a UK traffic light?",
                       options=["Green", "Red", "Amber", "Flashing amber"],
                       answer=0,
@@ -349,7 +342,7 @@ LEVELS = [
         learn=("When a program's output should follow a pattern, a value that breaks the pattern points to a bug. "
                "Debugging means finding where the pattern breaks, then working out which line caused it. "
                "Testing against the pattern you expect catches bugs fast."),
-        task="Find where each output breaks its pattern and fix it. In the code rounds, click the line with the bug, then choose the fix.",
+        task="Find where each output breaks its pattern and fix it, clicking the buggy line in the code rounds.",
         data=dict(
             look="number",
             rounds=[
@@ -377,8 +370,7 @@ LEVELS = [
             "Pixel has done one step for you.",
         ],
         skill="You found where output broke its pattern and fixed the line that caused it.",
-        cheer=("BUG SQUASHED! You found and fixed every bug by spotting where the pattern broke. "
-               "That is real debugging."),
+        cheer=("BUG SQUASHED: you fixed every bug by spotting where the pattern broke!"),
         remember=dict(q="A times-table program prints 4, 8, 12, 15, 20. What does the 15 tell you?",
                       options=["There is a bug: the pattern says it should be 16",
                                "The program is correct",
@@ -398,7 +390,7 @@ LEVELS = [
         learn=("When lines of code repeat with only a small change, that is a pattern a loop can replace. "
                "Find what stays the same and what changes, and use the loop counter for the part that changes. "
                "One short loop is easier to read and to fix than many copied lines."),
-        task="Turn each long program into a short loop by filling the gaps. Run it to check it prints exactly the same.",
+        task="Turn each long program into a short loop by filling the gaps, then run it to check it prints the same.",
         data=dict(rounds=[
             dict(long='print("Hip hip hooray!")\nprint("Hip hip hooray!")\nprint("Hip hip hooray!")\nprint("Hip hip hooray!")\nprint("Hip hip hooray!")',
                  template='for i = 1 to {a}\n    print("Hip hip hooray!")\nnext i',
@@ -417,8 +409,7 @@ LEVELS = [
             "Pixel has filled one gap for you.",
         ],
         skill="You replaced repeated code with a loop by spotting what stays the same and what changes.",
-        cheer=("LOOP-TASTIC! Three long programs became three tiny loops. "
-               "You spotted patterns in code like a real programmer."),
+        cheer=("LOOPTASTIC: three long programs became three tiny loops!"),
         remember=dict(q="What does the counter i do in a for loop?",
                       options=["It changes each time round, so it can stand for the part of the pattern that changes",
                                "It stops the program",
@@ -438,7 +429,7 @@ LEVELS = [
         learn=("Pattern recognition works everywhere: in shapes, numbers, cycles and code. "
                "A pattern master spots the rule, tests it, and uses it to predict. "
                "Open the three locks of the Pattern Vault to prove it."),
-        task="Open each lock of the Pattern Vault by cracking its pattern. There are three locks.",
+        task="Crack the pattern on each of the three locks of the Pattern Vault.",
         data=dict(look="vault", stages=[
             dict(title="The shape lock", engine="sequence", data=dict(
                 look="emoji", palette=["dia-blue", "dia-orange", "dot-red", "dot-yellow"],
@@ -468,8 +459,7 @@ LEVELS = [
             "Pixel has done one step for you.",
         ],
         skill="You recognised patterns in shapes, numbers and code, and used each rule to predict.",
-        cheer=("VAULT CRACKED! You are a Pattern Master. "
-               "Spotting rules in shapes, numbers and code is a superpower every programmer needs."),
+        cheer=("VAULT CRACKED: you are a Pattern Master!"),
         remember=dict(q="The pattern 5, 9, 13, 17 adds 4 each time. What is the 6th number?",
                       options=["25", "21", "29", "24"],
                       answer=0,

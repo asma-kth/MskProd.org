@@ -804,7 +804,7 @@ H446_02_C = Paper(
             ("The nodes do not have to be next to each other in memory, and the list grows and shrinks as nodes are added or removed", ["anywhere in memory", "not contiguous", "not next to each other", "dynamic", "grow", "shrink", "any order"]),
         ], "Each item is stored in a node that holds the data and a pointer to the next node. A head pointer gives the first node, and the last node's pointer is null. The nodes can be anywhere in memory, and the list grows and shrinks as nodes are added and removed.",
               command="Describe", label="8(a)", section="Section B",
-              section_note="A music app stores each playlist as a linked list, using object oriented programming. The design has two classes, Track and Playlist. Answer all the questions in this section. Write your code in Python."),
+              section_note="A music app stores each playlist as a linked list, using object oriented programming. The design has two classes, Track and Playlist. Answer all the questions in this section, writing your code in Python."),
         prog("The constructor takes a title as a parameter and assigns it to the attribute title. The method getNextTrack returns the attribute nextTrack.\n\nWrite the method getNextTrack.",
              TRACK + "\n    def getNextTrack(self):\n        pass\n",
              TRACK + GET_NEXT,

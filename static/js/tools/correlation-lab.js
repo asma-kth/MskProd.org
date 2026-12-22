@@ -49,8 +49,7 @@
     weak: {
       label: "Weak", seed: 15, n: 26,
       fn: function (x, e) { return 0.28 + 0.46 * x + e * 0.5; },
-      note: "There is a relationship, and it is far too loose to predict a "
-          + "single case from. A weak correlation is not a licence to forecast."
+      note: "There is a relationship, but it is far too loose to predict a single case from."
     },
     none: {
       label: "None", seed: 29, n: 26,
@@ -163,8 +162,7 @@
     live.setAttribute("aria-live", "polite");
 
     var hint = el("p", "tool-note cl-hint");
-    hint.textContent = "Click the grid to add a point. Drag a point to move "
-      + "it. Shift-click a point to delete it.";
+    hint.textContent = "Click the grid to add a point, drag a point to move it, or Shift and click a point to delete it.";
 
     function sx(x) { return PAD + x * (W - PAD - 14); }
     function sy(y) { return (H - PAD) - y * (H - PAD - 14); }

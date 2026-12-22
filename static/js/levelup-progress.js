@@ -121,7 +121,7 @@
       "and Pixel agreed on your evidence; your teacher can confirm it."));
 
     if (!list.length) {
-      box.appendChild(el("p", "lup-empty", "No missions yet. Pick a lesson below to start one."));
+      box.appendChild(el("p", "lup-empty", "No missions yet, so pick a lesson below to start one."));
     }
     if (open.length) {
       box.appendChild(el("h3", "lup-h3", "Carry on"));
@@ -197,16 +197,16 @@
     } else if (what === "export") {
       ALL = load();
       say(download("level-up-my-work.json", "application/json", LU.saveFile(ALL)) ?
-        "Downloaded. Keep the file to load your work on another device." : "Your browser blocked the download.");
+        "Downloaded: keep the file to load your work on another device." : "Your browser blocked the download.");
     } else if (what === "import") {
       var f = document.getElementById("lup-import");
       if (f) f.click();
     } else if (what === "clear") {
-      if (!window.confirm("Clear all your Level Up work in this browser? Download it first if you want to keep it.")) return;
+      if (!window.confirm("Clear all your Level Up work in this browser (download it first to keep it)?")) return;
       ALL = { v: 1, missions: {}, wear: "" };
       store.set(KEY, ALL);
       render();
-      say("Cleared. A fresh start.");
+      say("Cleared for a fresh start.");
     }
   });
   var imp = document.getElementById("lup-import");

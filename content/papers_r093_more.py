@@ -14,8 +14,7 @@ from mskbuild.models import Paper
 ACC = "var(--lilac-deep)"
 NOTE_A = "Answer all the questions in this section."
 NOTE_B = "Answer all the questions in this section."
-LEVELS = ("The two 9 mark questions are extended responses. In the real exam they are marked in levels; here every "
-          "relevant point you make earns a mark, up to 9.")
+LEVELS = "The 9 mark questions earn a mark for each relevant point here; the real exam marks them in levels."
 DRAW = ("Where the real paper asks you to improve a document by drawing on it, describe each improvement in words "
         "and explain how it helps.")
 

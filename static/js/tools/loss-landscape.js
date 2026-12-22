@@ -34,23 +34,23 @@
   var LANDS = {
     bowl: { label: "Bowl", lr: 0.3,
       f: function (x, y) { return 0.25 * (x * x + y * y); },
-      note: "One smooth bowl, like linear regression. Every ball reaches the same bottom. Push the learning rate up until the balls start to overshoot." },
+      note: "One smooth bowl, like linear regression, where every ball reaches the same bottom until a high learning rate makes them overshoot." },
     ravine: { label: "Ravine", lr: 1.6,
       f: function (x, y) { return 0.05 * x * x + 0.5 * y * y; },
-      note: "A long narrow valley. Plain descent zigzags from wall to wall and crawls along the floor. Switch to momentum or Adam and compare." },
+      note: "A long narrow valley where plain descent zigzags and crawls, so compare it with momentum or Adam." },
     valleys: { label: "Two valleys", lr: 0.25,
       f: function (x, y) {
         return 1.55 - 1.25 * Math.exp(-((x - 1) * (x - 1) + (y - 0.7) * (y - 0.7)) / 0.55)
           - 0.75 * Math.exp(-((x + 1.05) * (x + 1.05) + (y + 0.85) * (y + 0.85)) / 0.42)
           + 0.38 * Math.exp(-((x + 0.9) * (x + 0.9) + (y - 1.15) * (y - 1.15)) / 0.3)
           + 0.06 * (x * x + y * y); },
-      note: "A deep valley and a shallow one. Drop balls in different places: where a ball starts decides which valley it ends in." },
+      note: "A deep valley and a shallow one, where a ball's starting point decides which valley it ends in." },
     saddle: { label: "Saddle", lr: 0.2,
       f: function (x, y) { return 1 + 0.3 * x * x - 0.3 * y * y + 0.06 * y * y * y * y; },
-      note: "A pass between two valleys. A ball dropped exactly on the middle line stalls at the saddle, where the slope is zero; a tiny nudge sends it down one side." },
+      note: "A pass between two valleys, where a ball on the middle line stalls at the saddle (zero slope) until a nudge sends it down one side." },
     bumpy: { label: "Bumpy", lr: 0.05,
       f: function (x, y) { return 0.12 * (x * x + y * y) + 0.22 * (2 - Math.cos(4.7 * x) - Math.cos(4.7 * y)); },
-      note: "Dozens of small dips. Plain descent gets stuck in whichever dip is nearest. Momentum can carry a ball through the small dips towards the middle." }
+      note: "Dozens of small dips that trap plain descent, while momentum can carry a ball through them towards the middle." }
   };
 
   function el(tag, cls, txt) {
@@ -97,17 +97,17 @@
     var wrap = el("div", "ll-wrap");
     var c3 = el("canvas", "ll-3d"); c3.setAttribute("tabindex", "0");
     c3.setAttribute("role", "img");
-    c3.setAttribute("aria-label", "3D loss surface. Drag, or use the arrow keys, to rotate it.");
+    c3.setAttribute("aria-label", "3D loss surface: drag or use the arrow keys to rotate it.");
     var side = el("div", "ll-side");
     var cm = el("canvas", "ll-map"); cm.setAttribute("role", "img");
-    cm.setAttribute("aria-label", "Contour map of the loss. Click to drop a ball.");
+    cm.setAttribute("aria-label", "Contour map of the loss: click to drop a ball.");
     var mapCap = el("p", "ll-cap", "Contour map: click to drop a ball");
     var list = el("ol", "ll-list");
     side.appendChild(cm); side.appendChild(mapCap); side.appendChild(list);
     wrap.appendChild(c3); wrap.appendChild(side);
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
     var note = el("p", "tool-note");
-    var hint = el("p", "tool-note ll-hint", "Drag the 3D view to turn it. Each step moves every ball against the gradient of the loss.");
+    var hint = el("p", "tool-note ll-hint", "Drag the 3D view to turn it, and each step moves every ball against the gradient of the loss.");
 
     // ----- maths
     function F(x, y) { return LANDS[st.land].f(x, y); }

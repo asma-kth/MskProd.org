@@ -485,7 +485,7 @@
         res.target = { type: "crit", c: t, text: rt.status === "Dev" ? devTarget(ct, rt) : ct.next, quote: rt.quote,
           status: rt.status, why: rt.why };
       } else {
-        res.target = { type: "none", text: "All three criteria have evidence. Try the deeper question to push further." };
+        res.target = { type: "none", text: "All three criteria have evidence, so try the deeper question." };
         res.complete = true;
       }
     }
@@ -768,7 +768,7 @@
     function busy(on) {
       Array.prototype.forEach.call(root.querySelectorAll('[data-lu-act="feedback"],[data-lu-act="check"]'),
         function (b) { b.disabled = on; });
-      if (on) say("Reading your answer. This can take a few seconds.", "think");
+      if (on) say("Reading your answer.", "think");
     }
 
     /* --------------------------------------------------------- saving */
@@ -906,8 +906,8 @@
       var card = el("div", { class: "lu-fb" + (latest ? " is-latest" : ""), role: "group", "aria-labelledby": hid });
       card.appendChild(el("h3", { id: hid, class: "lu-fb-h", tabindex: "-1", text: title || "Pixel's feedback" }));
       card.appendChild(el("p", { class: "lu-mode" }, [el("b", { text: modeName(res) + ". " }), res.ai ?
-        "This is practice feedback, not a mark. It can be wrong, so check it against the criteria yourself." :
-        "This is practice feedback, not a mark. Pixel looks for evidence in your sentences and can miss things or be fooled, so check it yourself."]));
+        "Practice feedback, not a mark: check it against the criteria yourself." :
+        "Practice feedback, not a mark: Pixel can miss things, so check it yourself."]));
       var s = res.strength;
       card.appendChild(el("div", { class: "lu-fb-box lu-fb-good" }, [
         el("p", { class: "lu-fb-tag" }, [el("span", { "aria-hidden": "true", text: "★ " }), "Strength"]),
@@ -930,7 +930,7 @@
       card.appendChild(el("h4", { class: "lu-sub", text: "The success criteria" }));
       card.appendChild(critList(res, ch));
       card.appendChild(el("p", { class: "lu-self" }, [el("b", { text: "Check it yourself: " }),
-        "find the sentence in your answer that meets each criterion. If you cannot point to one, that criterion is your next step."]));
+        "find the sentence that meets each criterion; any you cannot find is your next step."]));
       return card;
     }
 
@@ -949,8 +949,8 @@
       var go = root.querySelector('[data-lu-act="feedback"]');
       if (go) go.hidden = !!M.rounds.length;
       steps(stage === "write" ? (M.plan ? "write" : "read") : stage);
-      if (!M.rounds.length) { say(M.draft ? "Welcome back. Your answer is saved. Ask for feedback when you have finished thinking." :
-        "Read the mission and the three success criteria. Plan if it helps, then write.", "wave"); showXP(); return; }
+      if (!M.rounds.length) { say(M.draft ? "Welcome back: your answer is saved." :
+        "Read the mission and the success criteria, then write your answer.", "wave"); showXP(); return; }
       var last = M.rounds[M.rounds.length - 1];
       var first = M.rounds[0];
       // the first answer's feedback stays in view all the way through
@@ -1002,9 +1002,9 @@
         same: "Nothing changed yet.",
         tiny: "Only a word or two changed. Add a sentence that does what the target asks.",
         still: "You changed your answer, but the target is still open.",
-        elsewhere: "Your answer improved, but not in the sentences you changed. Look again at the target.",
+        elsewhere: "Your answer improved, but not in the sentences you changed, so look again at the target.",
         fixed: "You did exactly what the target asked.",
-        removed: "You removed the mistake. Next time, replace it with the correct idea.",
+        removed: "You removed the mistake, so now replace it with the correct idea.",
         closer: "You are closer: the idea is there and needs one more step.",
         extra: "You added more to an answer that already met the criteria."
       }[c.why] || "";
@@ -1019,7 +1019,7 @@
         box.appendChild(btn("Finish the mission", "done", "lu-go"));
         return box;
       }
-      box.appendChild(el("p", { class: "lu-lead", text: "Now improve your answer. Keep the feedback in view and aim at the target." }));
+      box.appendChild(el("p", { class: "lu-lead", text: "Now improve your answer to hit the target." }));
       box.appendChild(el("div", { class: "lu-row" }, [btn("Improve my answer", "improve", "lu-go"), btn("Finish for now", "later", "lu-quiet")]));
       return box;
     }
@@ -1037,7 +1037,7 @@
       ta.value = M.draft2 !== undefined && M.draft2 !== null ? M.draft2 : last.text;
       box.appendChild(ta);
       box.appendChild(el("p", { id: "lu-rev-help", class: "lu-help-txt",
-        text: "Edit your answer here. Your first answer and its feedback stay above." }));
+        text: "Edit your answer here; your first answer stays above." }));
       var pick = el("div", { class: "lu-pick" });
       box.appendChild(btn("Mark my improvement", "mark", "lu-go"));
       box.appendChild(pick);
@@ -1055,7 +1055,7 @@
         el("p", { class: "lu-fb-tag", text: "A smaller step" }),
         el("p", { text: "Try just this, then add it to your answer:" }),
         el("p", { class: "lu-frame", text: frame }),
-        el("p", { class: "lu-help-txt", text: "Still stuck? That is fine. Download a report and ask your teacher, or look at the model answer below." })
+        el("p", { class: "lu-help-txt", text: "If you are stuck, ask your teacher or look at the model answer below." })
       ]);
     }
     function frameFor(c) {
@@ -1082,12 +1082,10 @@
       var waiting = !M.xp.skill && met && M.mode !== "ai";
       if (!M.xp.skill) earned.appendChild(el("li", { text: waiting ? "The " + skillName() + " badge is waiting: point "
         + "to your evidence for each criterion below." : "The " + skillName() + " badge is waiting: it comes when all "
-        + "three criteria have evidence. You can come back to this mission any time." }));
+        + "three criteria have evidence." }));
       box.appendChild(earned);
-      box.appendChild(el("p", { class: "lu-help-txt", text: M.mode === "ai" ? "AI feedback can be wrong, so these "
-        + "are practice badges, not a grade. Your teacher can confirm them." : "These are practice badges from a "
-        + "self check: progress for taking part and checking your own work, not a grade and not a judgement of "
-        + "mastery. Your teacher can confirm them." }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: M.mode === "ai" ? "These are practice badges, not a grade, "
+        + "and your teacher can confirm them." : "These are practice badges, not a grade, and your teacher can confirm them." }));
       var ri = M.rounds.length - 1;
       if (waiting || (M.mode !== "ai" && met && M.ev && M.ev.r === ri)) box.appendChild(evidenceBox(M.rounds[ri]));
       box.appendChild(modelBox());
@@ -1120,9 +1118,8 @@
       var S = split(round.text);
       var box = el("div", { class: "lu-ev", role: "group", "aria-labelledby": pre + "-h" });
       box.appendChild(el(hTag, { id: pre + "-h", class: "lu-sub", tabindex: "-1", text: "Find your evidence" }));
-      box.appendChild(el("p", { class: "lu-help-txt", text: "This is a self check. For each criterion, choose the "
-        + "sentence in your answer that shows it. If none does, choose Not in my answer yet. Pixel then compares "
-        + "your choice with its own." }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: "For each criterion, choose the sentence that "
+        + "shows it, or Not in my answer yet." }));
       ch.c.forEach(function (c, k) {
         var fs = el("fieldset", { class: "lu-ev-q" });
         fs.appendChild(el("legend", { text: (k + 1) + ". " + c.t }));
@@ -1191,8 +1188,8 @@
       if (badge) { M.skillBy = "self"; award("skill"); }
       save();
       render();
-      say(badge ? "You and Pixel agree: badge earned, self checked. Finish the mission when you are ready." :
-        "Evidence checked. Use what you found to decide your next step.", badge ? "proud" : "happy");
+      say(badge ? "You and Pixel agree: badge earned." :
+        "Evidence checked: use it to choose your next step.", badge ? "proud" : "happy");
       focus(root.querySelector("#lu-ev-h"));
     }
 
@@ -1212,7 +1209,7 @@
       }
       box.appendChild(el("blockquote", { class: "lu-model-txt" }, [el("p", { text: CH.model })]));
       var q = el("fieldset", { class: "lu-reflect" });
-      q.appendChild(el("legend", { text: "Which feature of the model could you use next time? Pick one." }));
+      q.appendChild(el("legend", { text: "Pick one feature of the model to use next time." }));
       CH.feat.forEach(function (f, i) {
         var id = "lu-feat-" + i;
         var r = el("input", { type: "radio", name: "lu-feat", id: id, value: String(i) });
@@ -1221,7 +1218,7 @@
       });
       box.appendChild(q);
       box.appendChild(el("p", { class: "lu-reflect-out", "aria-live": "polite", text: M.reflect !== undefined && M.reflect !== null ?
-        "Good choice. Look for a chance to use it in your next answer." : "" }));
+        "Good choice: use it in your next answer." : "" }));
       var ideas = el("details", { class: "lu-ideas" }, [el("summary", { text: "Ideas a good answer can use, and other right answers" }),
         el("ul", {}, CH.ideas.map(function (x) { return el("li", { text: x }); }).concat(
           CH.alts.map(function (x) { return el("li", { text: "Also right: " + x }); })))]);
@@ -1236,7 +1233,7 @@
       var ta = el("textarea", { id: "lu-follow", class: "lu-area", rows: "4" });
       ta.value = M.follow || "";
       box.appendChild(ta);
-      box.appendChild(el("p", { class: "lu-help-txt", text: "Pixel does not check this one. Compare it with your notes, or show your teacher." }));
+      box.appendChild(el("p", { class: "lu-help-txt", text: "Pixel does not check this one, so compare it with your notes or show your teacher." }));
       ta.addEventListener("input", function () {
         M.follow = clip(ta.value);
         if (split(M.follow).length >= 2 && words(M.follow).length >= 12) award("follow");
@@ -1251,7 +1248,7 @@
       var box = el("div", { class: "lu-boss", role: "group", "aria-labelledby": "lu-boss-h" });
       box.appendChild(el("p", { class: "lu-boss-tag", text: "Boss challenge" }));
       box.appendChild(el("h4", { id: "lu-boss-h", class: "lu-boss-h", text: b.m }));
-      box.appendChild(el("p", { class: "lu-boss-lead", text: "Same ideas, somewhere new. No notes this time, unless you need the hints." }));
+      box.appendChild(el("p", { class: "lu-boss-lead", text: "Use the same ideas somewhere new, without notes." }));
       box.appendChild(el("p", { class: "lu-scenario", text: b.s }));
       box.appendChild(el("p", { class: "lu-question" }, [el("span", { class: "lu-cmd", text: b.cmd }), " ", b.q]));
       box.appendChild(el("ol", { class: "lu-criteria" }, b.c.map(function (c) { return el("li", { text: c.t }); })));
@@ -1282,8 +1279,8 @@
         BM.rounds.push(round);
         if (BM.rounds.length > 6) BM.rounds.splice(1, BM.rounds.length - 6);
         BM.ev = null;
-        if (r.complete && M.xp.boss) say("All three criteria again. You have already beaten this boss.", "proud");
-        else if (r.complete) say("Pixel found all three criteria. Point to your own evidence to beat the boss.", "cheer");
+        if (r.complete && M.xp.boss) say("All three criteria again: you have already beaten this boss.", "proud");
+        else if (r.complete) say("Pixel found all three criteria, so point to your own evidence to beat the boss.", "cheer");
         else say("Good effort. One target to go: have another go at the boss.", "think");
         save();
         res.textContent = "";
@@ -1322,8 +1319,8 @@
       save();
       var o = root.querySelector(".lu-boss-out");
       if (o) { o.textContent = ""; o.appendChild(bossResult(round, b)); }
-      say(win ? "Boss beaten! You used the ideas somewhere new and found your own evidence." :
-        "Evidence checked. Where you and Pixel disagree, look again.", win ? "proud" : "happy");
+      say(win ? "Boss beaten!" :
+        "Evidence checked: look again where you and Pixel disagree.", win ? "proud" : "happy");
       focus(root.querySelector("#lu-bev-h"));
     }
 
@@ -1350,8 +1347,8 @@
     /* ------------------------------------------------- teacher and saving */
     function teacherBox() {
       var box = el("div", { class: "lu-teacher" });
-      box.appendChild(el("p", {}, [el("b", { text: "Not sure the feedback is right? " }),
-        "Ask your teacher to look at your work. Download the report and send or show it to them."]));
+      box.appendChild(el("p", {}, [el("b", { text: "Unsure about the feedback: " }),
+        "download the report for your teacher."]));
       var snap = window.MskSnap ? el("button", { type: "button", class: "lu-btn lu-quiet snap-btn", "data-snap": "",
         "data-snap-own": "", "data-lu-act": "snap" }, [camera(), " Screenshot"]) : null;
       box.appendChild(el("div", { class: "lu-row" }, [snap, btn("Download a report for my teacher", "report", "lu-quiet"),
@@ -1431,7 +1428,7 @@
     });
     if (plan) plan.addEventListener("input", function () { M.plan = clip(plan.value); save(); steps("write"); });
     var planBox = root.querySelector(".lu-plan");
-    if (planBox) planBox.addEventListener("toggle", function () { if (planBox.open && !M.rounds.length) { steps("plan"); say("Jot your ideas in any order. Nobody marks your plan.", "think"); } });
+    if (planBox) planBox.addEventListener("toggle", function () { if (planBox.open && !M.rounds.length) { steps("plan"); say("Jot your ideas in any order: nobody marks your plan.", "think"); } });
 
     root.addEventListener("click", function (e) {
       var t = e.target.closest ? e.target.closest("[data-lu-act],[data-lu-start],[data-lu-wear],.lu-chip") : null;
@@ -1459,7 +1456,7 @@
         award("reflect");
         save();
         var o = root.querySelector(".lu-reflect-out");
-        if (o) o.textContent = "Good choice. Look for a chance to use it in your next answer.";
+        if (o) o.textContent = "Good choice: use it in your next answer.";
       }
     });
 
@@ -1481,20 +1478,20 @@
 
     function act(what, t) {
       if (what === "feedback") return getFeedback();
-      if (what === "improve") { M.stage = "improve"; save(); render(); say("Change your answer to hit the target. Then show me which sentence you improved.", "think"); focus(root.querySelector("#lu-imp-h")); return; }
+      if (what === "improve") { M.stage = "improve"; save(); render(); say("Change your answer to hit the target, then show me the sentence you improved.", "think"); focus(root.querySelector("#lu-imp-h")); return; }
       if (what === "mark") return markImprovement();
       if (what === "check") return checkImprovement();
-      if (what === "later") { save(); say("Saved. Come back any time: your answer and feedback will be here.", "wave"); return; }
+      if (what === "later") { save(); say("Saved: your answer and feedback will be here next time.", "wave"); return; }
       if (what === "done" || what === "giveup") {
         M.stage = "done";
         if (M.rounds[M.rounds.length - 1].res.complete && (M.mode === "ai" || evidenceAgreed())) award("skill");
         save(); render();
-        say(M.xp.skill ? "Mission complete! Want to go deeper?" : "Mission saved. You can come back and level it up any time.", M.xp.skill ? "proud" : "happy");
+        say(M.xp.skill ? "Mission complete! Want to go deeper?" : "Mission saved: come back and level it up any time.", M.xp.skill ? "proud" : "happy");
         focus(root.querySelector("#lu-done-h"));
         return;
       }
       if (what === "reset") {
-        if (!window.confirm("Start this mission again? Your answers and feedback for it will be cleared. XP you earned stays.")) return;
+        if (!window.confirm("Start this mission again and clear its answers and feedback (your XP stays)?")) return;
         var keep = M.xp;
         M = ALL.missions[CH.k] = null;
         M = mine();
@@ -1505,15 +1502,15 @@
       if (what === "report") {
         M.review = Date.now(); save();
         var ok = download("level-up-report.html", "text/html", reportHTML(reportText([[CH, M]])));
-        say(ok ? "Report downloaded. Show it to your teacher." : "Your browser blocked the download. Use Copy the report instead.", "happy");
+        say(ok ? "Report downloaded for your teacher." : "The download was blocked, so use Copy the report instead.", "happy");
         render();
         return;
       }
       if (what === "copy") {
         var txt = reportText([[CH, M]]);
-        var done = function () { say("Report copied. Paste it into a message to your teacher.", "happy"); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { say("Copying did not work here. Use Download instead.", "think"); });
-        else say("Copying is not available here. Use Download instead.", "think");
+        var done = function () { say("Report copied: paste it into a message to your teacher.", "happy"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { say("Copying did not work here, so use Download instead.", "think"); });
+        else say("Copying is not available here, so use Download instead.", "think");
         return;
       }
       if (what === "evidence") return checkEvidence();
@@ -1533,7 +1530,7 @@
     function getFeedback() {
       var text = clip(answer.value);
       if (words(text).length < 3) {
-        say("Write your answer first. Two or three sentences is a great start.", "think");
+        say("Write two or three sentences first.", "think");
         focus(answer);
         return;
       }
@@ -1554,9 +1551,9 @@
       if (r.complete && M.mode === "ai") { M.skillBy = "ai"; award("skill"); }
       save();
       render();
-      var fell = AI && !ai ? "AI feedback is not available right now, so this is Pixel's self check. " : "";
-      say(fell + (r.complete ? (M.mode === "ai" ? "Every criterion has evidence. Finish the mission, then go deeper." :
-        "Pixel found evidence for every criterion. Now point to your own evidence to check it.") :
+      var fell = AI && !ai ? "AI feedback is not available, so this is Pixel's self check." : "";
+      say(fell || (r.complete ? (M.mode === "ai" ? "Every criterion has evidence, so finish the mission and go deeper." :
+        "Pixel found evidence for every criterion, so now point to your own.") :
         "One thing you did well, and one thing to work on next."), r.complete ? "cheer" : "happy");
       focus(root.querySelector("#lu-fb-h"));
     }
@@ -1574,10 +1571,10 @@
       var ch2 = changes(last.text, text);
       pick.textContent = "";
       if (norm(text) === norm(last.text)) {
-        pick.appendChild(el("p", { class: "lu-warn", role: "status", text: "Nothing has changed yet. Edit your answer above first." }));
+        pick.appendChild(el("p", { class: "lu-warn", role: "status", text: "Edit your answer above first." }));
         return;
       }
-      pick.appendChild(el("p", { class: "lu-lead", text: "Which sentence shows your improvement? Pixel has marked the sentences you changed. Press a sentence to choose it or unchoose it." }));
+      pick.appendChild(el("p", { class: "lu-lead", text: "Press the sentence that shows your improvement (Pixel has marked the ones you changed)." }));
       pick.appendChild(sentenceChips(text, ch2.idx));
       pick.appendChild(btn("Check my improvement", "check", "lu-go"));
       focus(pick.querySelector(".lu-lead"));
@@ -1618,17 +1615,17 @@
       else M.stage = "feedback";
       save();
       render();
-      if (M.stage === "done") { say("You fixed the target and met all three criteria. That is how answers level up!", "proud"); focus(root.querySelector("#lu-done-h")); }
-      else if (chk.res.complete) { say("Target met, and Pixel found evidence for every criterion. Now point to your own evidence to check it.", "cheer"); focus(root.querySelector("#lu-ev-h")); }
-      else if (chk.improved) { say(chk.partly ? "You are getting closer. One more step on the same target." : "Target met! Here is your next one.", "cheer"); focus(root.querySelector("#lu-fb-h2")); }
-      else { say(M.fails >= 2 ? "Let's take a smaller step together. There is one waiting when you improve again." : "Not yet. Read the target again, then try once more.", "think"); focus(root.querySelector("#lu-fb-h2")); }
+      if (M.stage === "done") { say("You fixed the target and met all three criteria!", "proud"); focus(root.querySelector("#lu-done-h")); }
+      else if (chk.res.complete) { say("Target met, so now point to your own evidence for each criterion.", "cheer"); focus(root.querySelector("#lu-ev-h")); }
+      else if (chk.improved) { say(chk.partly ? "Closer: one more step on the same target." : "Target met, and here is your next one.", "cheer"); focus(root.querySelector("#lu-fb-h2")); }
+      else { say(M.fails >= 2 ? "A smaller step is waiting when you improve again." : "Not yet, so read the target again and try once more.", "think"); focus(root.querySelector("#lu-fb-h2")); }
     }
 
     /* --------------------------------------------- export, import, clear */
     function exportAll() {
       save();
       var ok = download("level-up-my-work.json", "application/json", saveFile(ALL));
-      say(ok ? "Downloaded. Keep the file to load your work on another device." : "Your browser blocked the download.", "happy");
+      say(ok ? "Downloaded: keep the file to load your work on another device." : "Your browser blocked the download.", "happy");
     }
     var imp = root.querySelector("#lu-import");
     if (imp) imp.addEventListener("change", function () {
@@ -1650,7 +1647,7 @@
       rd.readAsText(f);
     });
     function clearAll() {
-      if (!window.confirm("Clear all your Level Up work in this browser? Download it first if you want to keep it.")) return;
+      if (!window.confirm("Clear all your Level Up work in this browser (download it first to keep it)?")) return;
       ALL = { v: 1, missions: {}, wear: "" };
       store.set(KEY, ALL);
       M = mine();

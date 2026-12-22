@@ -175,9 +175,7 @@
     wrap.appendChild(palette);
 
     var help = el("p", "tool-note",
-      "Add gates, then drag a gate to move it. Click an output dot and then an input dot "
-      + "to join them with a wire. Click a wire to remove it. Click A, B or C to flip that "
-      + "input, and the truth table below always shows every combination.");
+      "Add gates and drag them, click an output dot then an input dot to wire them, click a wire to remove it, and click A, B or C to flip that input.");
     help.style.margin = "0 0 .7rem";
     wrap.appendChild(help);
 

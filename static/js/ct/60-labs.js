@@ -40,7 +40,7 @@
       ["Comments", "// this line is a note for humans"]
     ];
     return CT.el("details", { class: "clab-guide" }, [CT.el("summary", null, "OCR-style pseudocode guide"),
-      CT.el("p", null, "This adventure writes pseudocode in the style of the OCR Exam Reference Language used in GCSE Computer Science (J277). = stores a value; == compares two values."),
+      CT.el("p", null, "Pseudocode here follows the OCR Exam Reference Language (J277), where = stores a value and == compares two values."),
       CT.el("table", { class: "cfl-table clab-ref" }, [CT.el("tbody", null, rows.map(function (r) {
         return CT.el("tr", null, [CT.el("th", { scope: "row" }, r[0]), CT.el("td", null, CT.el("pre", null, r[1]))]);
       }))])]);
@@ -98,7 +98,7 @@
         stepper ? CT.el("button", { type: "button", class: "ct-btn ct-btn-soft", onclick: function () { stop(); render(); } }, "Stop") : null,
         CT.el("button", { type: "button", class: "ct-btn ct-btn-soft", onclick: function () { showTrace = trace(code, inputsOf(inputs)); render(); } }, "Trace table")]);
       var editor;
-      if (stepper) editor = CT.el("div", { class: "clab-view" }, [CT.codeView(code, { mark: stepLine }), CT.el("p", { class: "clab-note" }, "Stepping: the highlighted line runs next. Stop to edit.")]);
+      if (stepper) editor = CT.el("div", { class: "clab-view" }, [CT.codeView(code, { mark: stepLine }), CT.el("p", { class: "clab-note" }, "Stepping: the highlighted line runs next, so stop to edit.")]);
       else {
         var nums = CT.el("pre", { class: "clab-nums", "aria-hidden": "true" }, code.split("\n").map(function (x, i) { return i + 1; }).join("\n"));
         var ta = CT.el("textarea", { class: "clab-ta", spellcheck: "false", autocapitalize: "off", "aria-label": "Your pseudocode", rows: String(Math.max(10, code.split("\n").length + 1)),
@@ -242,7 +242,7 @@
         .concat(["input", "output", "process", "if", "while", "until"].map(function (k) {
           return CT.el("button", { type: "button", class: "cdz-move", onclick: function () { add(k); } }, [CT.ico(KIND[k][0]), " ", KIND[k][1]]);
         })));
-      var list = CT.el("ol", { class: "clab-list clab-main" }, blocks.length ? blocks.map(rowFor) : [CT.el("li", { class: "cpg-empty" }, "No blocks yet. Add one above.")]);
+      var list = CT.el("ol", { class: "clab-list clab-main" }, blocks.length ? blocks.map(rowFor) : [CT.el("li", { class: "cpg-empty" }, "No blocks yet, so add one above.")]);
       chartBox = CT.el("div", { class: "cfb-chart" });
       codeBox = CT.el("div");
       var run = CT.el("div", { class: "clab-bar" }, [

@@ -307,7 +307,7 @@ def footer(path: str = "") -> str:
     <div class="footer-grid">
       <div>
         <div class="footer-brand">%s<span>MskProd Computing</span></div>
-        <p>Free computing revision for UK students at Key Stage 3, GCSE and A Level, written board by board for OCR, AQA and Edexcel. No account, no subscription.</p>
+        <p>Free computing revision for Key Stage 3, GCSE and A Level, with no account needed.</p>
       </div>
       <div>
         <h2 class="foot-title">Revise</h2>
@@ -347,10 +347,10 @@ def footer(path: str = "") -> str:
         </ul>
       </div>
     </div>
-    <p class="footer-report">Spotted a mistake, a broken link or something you cannot use? <a href="%s">Report a problem with this page</a>, or email <a href="mailto:%s">%s</a>.</p>
+    <p class="footer-report"><a href="%s">Report a problem with this page</a> or email <a href="mailto:%s">%s</a>.</p>
     <div class="footer-bottom">
-      <span>Copyright MskProd Computing. Content written independently and not endorsed by any exam board.</span>
-      <span>No accounts and no subscription. Adverts are served by Google, as set out in the <a href="/privacy/">privacy policy</a>.</span>
+      <span>Copyright MskProd Computing, not endorsed by any exam board.</span>
+      <span>Adverts are served by Google, as set out in the <a href="/privacy/">privacy policy</a>.</span>
     </div>
   </div>
 </footer>""" % (logo_svg(""), "".join('          <li><a href="%s">%s</a></li>\n' % (h, esc(t)) for t, h in PRACTISE_LINKS),
@@ -643,9 +643,8 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
         model += markup.code_block(q.code.solution.rstrip(), q.code.lang)
     provisional = ""
     if kind == "text" and (q.marks >= 4 or q.command in EXTENDED_COMMANDS):
-        provisional = ('<p class="xq-provisional">Provisional mark: the marker finds the points in the mark scheme, '
-                       'but it cannot judge how well an extended answer is argued. Compare yours with the mark scheme '
-                       'and the model answer, then set your own mark here or ask your teacher to review it.</p>')
+        provisional = ('<p class="xq-provisional">Provisional mark: check it against the mark scheme, '
+                       'then set your own mark.</p>')
     self_mark = ('<div class="self-mark">%s<label for="self-%s">Your mark</label><select data-self id="self-%s"></select></div>'
                  % (provisional, qid, qid))
     return """<div class="examq" data-kind="%s" data-marks="%d" data-exam-id="%s"%s>

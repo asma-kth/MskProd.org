@@ -77,14 +77,13 @@ def home_band(total):
       <div class="rl-home-text">
         <span class="eyebrow">%s Free revision tool</span>
         <h2 id="rl-home-h">Recall Lab</h2>
-        <p class="lead">Answer from memory, review what you missed, then prove you remember it. Spaced review
-        brings each question back just before you would forget it.</p>
+        <p class="lead">Answer from memory, review what you missed, then prove you remember it.</p>
         <ul class="rl-home-rounds" aria-label="Three rounds">
           <li class="rl-r1"><span aria-hidden="true">\U0001F534</span> Recall</li>
           <li class="rl-r2"><span aria-hidden="true">\U0001F7E0</span> Review</li>
           <li class="rl-r3"><span aria-hidden="true">\U0001F7E2</span> Remember</li>
         </ul>
-        <p class="rl-home-meta">%s questions for every course on the site. No account and nothing to sign up for.</p>
+        <p class="rl-home-meta">%s questions, with no account needed.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/recall-lab/">%s Open Recall Lab</a>
           <a class="btn btn-secondary" href="/recall-lab/?mode=daily"><span aria-hidden="true">\U0001F525</span> Daily Challenge
@@ -125,24 +124,9 @@ def build(register, add_search, index, total):
     <p class="rl-loading">Opening Recall Lab.</p>
   </div>
   <p id="recall-live" class="sr-only" aria-live="polite" role="status"></p>
-  <section class="rl-about" aria-labelledby="rl-about-h">
-    <h2 id="rl-about-h">How Recall Lab works</h2>
-    <div class="rl-about-grid">
-      <div><h3>Round 1: Recall</h3><p>Closed book, one question at a time. If you do not know, say so: finding the
-      gaps is the point.</p></div>
-      <div><h3>Round 2: Review</h3><p>Your answer beside the model answer, with the key terms picked out, why it
-      is right, and the mistake people often make. Rewrite it in your own words.</p></div>
-      <div><h3>Round 3: Remember</h3><p>The same questions, shuffled, with no help. Then extra practice on anything
-      still missing, until you have it or decide to stop.</p></div>
-      <div><h3>Spaced review</h3><p>Get a question right and it comes back after 1, 3, 7, 14 and then 30 days.
-      Forget it and it comes back sooner. Your Daily Challenge collects whatever is due.</p></div>
-    </div>
-    <p class="rl-privacy"><b>Private to you.</b> Your answers are never saved or sent anywhere. Review dates, XP,
-    streaks and badges are kept in this browser on this device only, and you can switch that off or reset it at
-    any time. There is no account and no leaderboard.</p>
-    <p class="rl-privacy">Most answers are marked automatically, by the same marker as every written question on
-    this site. Longer answers, and any answer the marker cannot be sure about, you mark yourself against a
-    checklist, and your results always show which marks are which.</p>
+  <section class="rl-about" aria-label="About Recall Lab">
+    <p class="rl-privacy">Right answers come back after 1, 3, 7, 14 and 30 days in your Daily Challenge.</p>
+    <p class="rl-privacy"><b>Private:</b> your answers are never saved or sent, and your progress stays on this device.</p>
   </section>
   <template id="rl-pixel-art">%s</template>
   <script type="application/json" id="recall-index">%s</script>

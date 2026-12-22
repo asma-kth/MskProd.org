@@ -455,7 +455,7 @@
     var nBadges = Object.keys(DATA.bd).length;
     var html = '<div class="rl-screen rl-setup">';
     if (note) html += '<p class="rl-note" role="status">' + esc(note) + '</p>';
-    if (!canStore) html += '<p class="rl-note">This browser is not letting the page save anything, so your progress will be forgotten when you leave. Everything else works.</p>';
+    if (!canStore) html += '<p class="rl-note">This browser cannot save, so your progress will be forgotten when you leave.</p>';
     if (due) {
       html += '<div class="rl-due"><div><b>' + (due === 1 ? "1 question is" : due + " questions are") + ' ready for review.</b>' +
         '<span>Reviewing at the right moment is what makes knowledge stick.</span></div>' +
@@ -489,7 +489,7 @@
       '<div class="rl-settings"><h3 class="rl-h3">Settings</h3>' +
       '<label class="rl-check"><input type="checkbox" data-set="snd"' + (DATA.pf.snd ? " checked" : "") + '> Sounds</label>' +
       '<label class="rl-check"><input type="checkbox" data-set="session"' + (sessionOnly ? " checked" : "") + (canStore ? "" : " disabled") + '> Session only: save nothing on this device</label>' +
-      '<p class="rl-hint">Your answers are never saved. Only your review dates, XP, streak and badges are kept, in this browser, and only on this device.</p>' +
+      '<p class="rl-hint">Your answers are never saved; only review dates, XP, streak and badges stay on this device.</p>' +
       '<button type="button" class="rl-btn rl-quiet" data-act="reset">Reset my Recall Lab progress</button></div></details>';
     html += '</div>';
     root.innerHTML = html;
@@ -537,7 +537,7 @@
     return choice.topic + (choice.sub !== "" ? "|" + choice.sub : "");
   }
   function startSession(items, label) {
-    if (!items.length) { renderSetup("There are no questions to practise here yet. Try another mode or topic."); return; }
+    if (!items.length) { renderSetup("No questions here yet, so try another mode or topic."); return; }
     S = { items: items, label: label, mode: choice.mode, scope: scopeKey(), round: 1, order: items.map(function (_, i) { return i; }),
       pos: 0, ans: { 1: [], 3: [] }, res: { 1: [], 3: [] }, extra: [], start: Date.now(), xp: 0, wasDue: [], best: null, badges: [] };
     var day = dayOf();
@@ -593,7 +593,7 @@
     });
     list.sort(function (a, b) { return a.k - b.k; });
     list = list.slice(0, MODES.daily.n);
-    if (!list.length) { renderSetup("Nothing is due today. Start a Quick Recall on a new topic, and your Daily Challenge will fill up from there."); return; }
+    if (!list.length) { renderSetup("Nothing is due today, so start a Quick Recall on a new topic."); return; }
     var tids = list.map(function (x) { return x.tid; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     Promise.all(tids.map(loadTopic)).then(function (all) {
       var by = {};
@@ -658,7 +658,7 @@
       '<h2 class="rl-q" id="rl-qh" data-focus>' + q.q + '</h2>' +
       '<label class="rl-label" for="rl-answer">Your answer</label>' +
       '<textarea id="rl-answer" class="rl-answer" rows="' + (q.mk || q.self ? 6 : 3) + '" autocomplete="off" autocapitalize="sentences" spellcheck="true">' + esc(a[i] || "") + '</textarea>' +
-      '<p class="rl-hint">Closed book: no hints. Press Ctrl and Enter to move on.</p>' +
+      '<p class="rl-hint">Closed book: press Ctrl and Enter to move on.</p>' +
       '<div class="rl-row"><button type="button" class="rl-btn rl-quiet" data-act="idk">I don\'t know yet</button>' +
       '<span class="rl-grow"></span>' +
       (S.pos > 0 ? '<button type="button" class="rl-btn rl-quiet" data-act="back">Back</button>' : "") +
@@ -702,7 +702,7 @@
     html += '<div class="rl-scorebox">' + ring(t.pct, t.c + " of " + t.n, "correct") +
       '<div><h2 class="rl-h2" data-focus>' + (r === 1 ? "Round 1 score" : r === 3 ? "Round 3 score" : "Extra practice score") + ': ' + t.c + ' out of ' + t.n + '</h2>' +
       '<p>' + t.c + ' correct, ' + t.p + ' partially correct, ' + t.i + ' not yet.' + (t.self ? ' ' + t.self + ' marked by you.' : "") + '</p>' +
-      (open ? '<p class="rl-note"><b>' + open + ' to mark yourself.</b> Compare your answer with the model answer and the checklist, then choose honestly.</p>' : "") +
+      (open ? '<p class="rl-note"><b>' + open + ' to mark yourself:</b> compare with the model answer and choose honestly.</p>' : "") +
       '</div></div>';
     if (!open) html += pixel(encourage(r, t));
     html += '<ol class="rl-list">' + S.order.map(function (i, k) { return resultItem(i, k, res[i], a[i]); }).join("") + '</ol>';
@@ -753,15 +753,15 @@
   }
   function encourage(r, t) {
     if (r === 1) {
-      if (t.pct === 100) return "Every one from memory. That is real recall. Round 2 will still show you the model answers, so check the wording.";
-      if (t.pct >= 70) return "Strong start. Round 2 shows exactly what was missing, then Round 3 locks it in.";
-      if (t.pct >= 40) return "A good start. The gaps you found are exactly what to focus on in Round 2.";
-      return "This is what Round 1 is for: finding the gaps. Read Round 2 carefully, and you will see the difference in Round 3.";
+      if (t.pct === 100) return "Every one from memory: check the wording in Round 2.";
+      if (t.pct >= 70) return "Strong start: Round 2 shows what was missing.";
+      if (t.pct >= 40) return "A good start: focus on the gaps in Round 2.";
+      return "Round 1 finds the gaps, so read Round 2 carefully.";
     }
     var first = tally(S.items.map(function (_, i) { return S.res[1][i]; }));
     var gain = t.pct - first.pct;
-    if (r === 3 && gain > 0) return "Up " + gain + " points since Round 1. That is your memory getting stronger.";
-    if (t.pct === 100) return "All correct. Come back when they are due and prove it again.";
+    if (r === 3 && gain > 0) return "Up " + gain + " points since Round 1.";
+    if (t.pct === 100) return "All correct: come back when they are due.";
     return "Keep going: each try makes the memory stronger, and the ones still missing will come back to you soon.";
   }
   function selfMark(i, v) {
@@ -849,7 +849,7 @@
       '<button type="button" class="rl-btn rl-quiet" data-act="hide" aria-controls="rl-reveal" aria-expanded="' + (!hidden) + '">' + (hidden ? "Show answer" : "Hide answer") + '</button>' +
       '<label class="rl-label" for="rl-rewrite">Rewrite it in your own words</label>' +
       '<textarea id="rl-rewrite" class="rl-answer" rows="3" autocomplete="off">' + esc(rw[i] || "") + '</textarea>' +
-      '<p class="rl-hint">Hide the answer first, then write it from memory. Round 2 earns no points: it is for learning.</p>' +
+      '<p class="rl-hint">Hide the answer, then write it from memory (no points in Round 2).</p>' +
       (q.self ? "" : '<div class="rl-row"><button type="button" class="rl-btn rl-quiet" data-act="trycheck">Check my rewrite</button></div><p class="rl-trycheck" role="status"></p>') +
       '<div class="rl-row"><span class="rl-grow"></span>' + (S.pos > 0 ? '<button type="button" class="rl-btn rl-quiet" data-act="rback">Back</button>' : "") +
       '<button type="button" class="rl-btn rl-go" data-act="rnext">' + (S.pos === total - 1 ? "Start Round 3: Remember " + ROUND_ICONS[3] : "Next card") + '</button></div>' +
@@ -913,7 +913,7 @@
       cell("Time spent", minutes(Date.now() - S.start)) + cell("Next review", next === Infinity ? "Not set" : dateText(next)) +
       cell("Personal best", Math.max(pb[1], fin.pct) + "%" + (newBest ? " (new!)" : "")) + cell("XP earned", "+" + S.xp + " XP") +
       cell("Streak", streak + (streak === 1 ? " day" : " days")) + cell("Total XP", String(DATA.xp)) + '</dl>';
-    html += '<p class="rl-hint">Mastered this session means correct by the end of today. Come back when each question is due to make it stick for good.</p>';
+    html += '<p class="rl-hint">Come back when each question is due to make it stick.</p>';
     html += badgeHtml + pixel(finalWord(fin, gain, revisit));
     html += '<ol class="rl-list rl-summary">' + S.items.map(function (it, i) {
       var a = S.res[1][i], b = final[i];
@@ -941,10 +941,10 @@
     return '<span aria-hidden="true">' + VERDICT[r.v].icon + '</span> ' + VERDICT[r.v].text + (r.s ? " (marked by you)" : "");
   }
   function finalWord(fin, gain, revisit) {
-    if (fin.pct === 100 && gain > 0) return "From " + (fin.pct - gain) + "% to 100% in one session. Now let the gaps between reviews do their work.";
-    if (fin.pct === 100) return "A perfect finish. Recall it again when it is due, and it moves towards mastered.";
-    if (revisit === 1) return "Just one to revisit. It will come back in your Daily Challenge, so it cannot hide.";
-    return revisit + " to revisit. They will come back in your Daily Challenge, which is exactly how they stick.";
+    if (fin.pct === 100 && gain > 0) return "From " + (fin.pct - gain) + "% to 100% in one session!";
+    if (fin.pct === 100) return "A perfect finish: recall it again when it is due.";
+    if (revisit === 1) return "Just one to revisit in your Daily Challenge.";
+    return revisit + " to revisit in your Daily Challenge.";
   }
   function nextTopic() {
     if (S && S.items.length) {
@@ -1018,7 +1018,7 @@
       rows.push({ t: "Round 1: " + (VERDICT[a.v] ? VERDICT[a.v].text : "") + ". Final: " + (VERDICT[b.v] ? VERDICT[b.v].text : "") + (b.s ? " (marked by me)." : "."), i: 12 });
       rows.push({ t: "Model answer: " + plain(it.q.a), i: 12, g: 8 });
     });
-    rows.push({ t: "No name or answers are stored in this file. Made on this device by mskprod.org/recall-lab.", s: 8.5, g: 0 });
+    rows.push({ t: "Made on this device by mskprod.org/recall-lab, with no name or answers stored.", s: 8.5, g: 0 });
     var msg = root.querySelector(".rl-dl-msg");
     try {
       var blob = makePdf(rows), url = URL.createObjectURL(blob), link = document.createElement("a");
@@ -1028,7 +1028,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       if (msg) msg.textContent = "Your results are downloading as a PDF.";
     } catch (e) {
-      if (msg) msg.textContent = "This browser could not make the file. Try the Screenshot button instead.";
+      if (msg) msg.textContent = "This browser could not make the file, so try the Screenshot button.";
     }
   }
 
@@ -1050,7 +1050,7 @@
       DATA.pf.snd = el.checked ? 1 : 0; save(); if (el.checked) tone([660]);
     } else if (el.getAttribute("data-set") === "session") {
       sessionOnly = el.checked;
-      say(sessionOnly ? "Session only is on. Nothing from now on is saved on this device." : "Saving on this device is on again.");
+      say(sessionOnly ? "Session only is on: nothing more is saved on this device." : "Saving on this device is on again.");
       if (!sessionOnly) save();
     }
   });
@@ -1080,7 +1080,7 @@
     if (act === "daily") { choice.mode = "daily"; begin(); return; }
     if (act === "home") { renderSetup(); focusHead(); return; }
     if (act === "reset") {
-      if (window.confirm("Reset your Recall Lab progress? Your review dates, XP, streak and badges on this device will be deleted.")) {
+      if (window.confirm("Delete your Recall Lab review dates, XP, streak and badges on this device?")) {
         DATA = blank(); save(); if (canStore && !sessionOnly) { try { localStorage.removeItem(KEY); } catch (er) {} }
         renderSetup("Your Recall Lab progress has been reset."); focusHead();
       }
@@ -1106,7 +1106,7 @@
       keepRewrite();
       var it = S.items[current()], m = mark(it.q, S.rewrite[current()] || "", it.terms);
       var out = root.querySelector(".rl-trycheck");
-      if (out) out.textContent = (m.v === "c" ? "\u2705 That covers it." : m.v === "p" ? "\ud83d\udfe0 Part of it is there." : m.v === "check" ? "Compare it with the model answer yourself." : "\u274c Not yet. Look again at the model answer.") + " Practice only: no points.";
+      if (out) out.textContent = (m.v === "c" ? "\u2705 That covers it" : m.v === "p" ? "\ud83d\udfe0 Part of it is there" : m.v === "check" ? "Compare it with the model answer yourself" : "\u274c Not yet: look again at the model answer") + " (practice only, no points).";
       return;
     }
     if (act === "rnext") {

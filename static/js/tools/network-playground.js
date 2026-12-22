@@ -24,7 +24,7 @@
       var out = [], i;
       for (i = 0; i < 100; i++) out.push([-1.6 + gauss(r) * 0.75, -1.4 + gauss(r) * 0.75, 0]);
       for (i = 0; i < 100; i++) out.push([1.5 + gauss(r) * 0.75, 1.5 + gauss(r) * 0.75, 1]);
-      return out; }, note: "A straight line is enough. Even a network with one hidden neuron learns this." },
+      return out; }, note: "A straight line is enough, so even one hidden neuron learns this." },
     circle: { label: "Circle", make: function (r) {
       var out = [], i, a, d;
       for (i = 0; i < 200; i++) {
@@ -32,7 +32,7 @@
         if (i % 2) { d = r() * 1.6; out.push([Math.cos(a) * d, Math.sin(a) * d, 1]); }
         else { d = 2.4 + r() * 1.2; out.push([Math.cos(a) * d, Math.sin(a) * d, 0]); }
       }
-      return out; }, note: "No straight line separates a disc from a ring. With 3 or more hidden neurons, the network builds a closed boundary from several straight pieces." },
+      return out; }, note: "No straight line separates a disc from a ring, so 3 or more hidden neurons build a closed boundary from straight pieces." },
     xor: { label: "XOR quadrants", make: function (r) {
       var out = [], i, x, y;
       for (i = 0; i < 200; i++) {
@@ -40,7 +40,7 @@
         if (Math.abs(x) < 0.3 || Math.abs(y) < 0.3) { i--; continue; }
         out.push([x, y, x * y > 0 ? 1 : 0]);
       }
-      return out; }, note: "The XOR problem with many points. One hidden layer of 2 to 4 neurons is enough, as Level 7 showed by hand." },
+      return out; }, note: "The XOR problem with many points, which one hidden layer of 2 to 4 neurons can solve, as Level 7 showed by hand." },
     spiral: { label: "Two spirals", make: function (r) {
       var out = [], i, t, k;
       for (k = 0; k < 2; k++) for (i = 0; i < 100; i++) {
@@ -48,7 +48,7 @@
         var rad = 0.35 + t * 0.32;
         out.push([rad * Math.cos(t + k * Math.PI) + gauss(r) * 0.12, rad * Math.sin(t + k * Math.PI) + gauss(r) * 0.12, k]);
       }
-      return out; }, note: "The hard one. Try 2 hidden layers of 8 tanh neurons and give it a few thousand epochs. With 1 layer of 2 neurons it never gets there." }
+      return out; }, note: "The hard one: try 2 hidden layers of 8 tanh neurons for a few thousand epochs." }
   };
 
   function el(tag, cls, txt) {

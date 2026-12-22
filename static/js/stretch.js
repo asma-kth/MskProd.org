@@ -556,7 +556,7 @@
     else matchSplash();
   }
   function leave(ask) {
-    if (ask && G && !G.done && !window.confirm("Leave the game? This game's score will not be saved.")) return;
+    if (ask && G && !G.done && !window.confirm("Leave the game without saving its score?")) return;
     var task = G ? G.task : "quiz";
     stopClock();
     if (G && G.tick) clearInterval(G.tick);
@@ -637,9 +637,9 @@
     var h = el("h2", { tabindex: "-1", text: R.name });
     s.appendChild(h);
     var sub;
-    if (kind === "blitz") sub = plural(D.blitz.length, "question") + (opts.timer ? " against the clock." : ", no clock.") + " Race four computer players to the podium.";
-    else if (kind === "short") sub = plural(D.short.length, "short answer") + ". The marker looks for the key points.";
-    else sub = plural(D.long.length, "long answer") + ". Explain fully: every mark point counts.";
+    if (kind === "blitz") sub = "Race four computer players through " + plural(D.blitz.length, "question") + (opts.timer ? " against the clock." : ", with no clock.");
+    else if (kind === "short") sub = plural(D.short.length, "short answer") + ", marked for the key points.";
+    else sub = plural(D.long.length, "long answer") + ": explain fully, as every mark point counts.";
     s.appendChild(el("p", { text: sub }));
     if (kind === "blitz") {
       var row = el("div", { class: "st-rivals" });
@@ -1202,9 +1202,9 @@
     var per = PER_MARK[kind];
     var gainEl = el("span", { class: "st-gain" + (rec.got ? "" : " is-zero"), text: "+" + fmt(rec.got * per) });
     var scoreN = el("span", { class: "st-score-n", html: rec.got + " <small>/ " + w.m + "</small>" });
-    var msg = skipped ? "Skipped. Read the answer, then try writing it from memory." :
+    var msg = skipped ? "Skipped: read the answer, then try it from memory." :
       rec.got >= w.m ? pick(["Full marks!", "Every point covered!", "Top answer!"]) :
-      rec.got ? "Part marks. The unticked points show what to add." : "No mark points found yet. Read the model answer.";
+      rec.got ? "Part marks: the unticked points show what to add." : "No mark points found yet, so read the model answer.";
     var msgEl = el("span", { class: "st-score-msg", text: msg });
     box.appendChild(el("div", { class: "st-score" }, [scoreN, gainEl, msgEl]));
     box.appendChild(el("p", { class: "st-ms-head", text: "Mark scheme: one mark per point" + (w.p.length > w.m ? ", up to " + w.m : "") }));
@@ -1226,9 +1226,7 @@
       recount();
     });
     if (kind === "long" || w.m >= 4) {
-      box.appendChild(el("p", { class: "st-provisional", text: "Provisional mark: the marker finds the points in the mark scheme, " +
-        "but it cannot judge how well an extended answer is argued. Compare yours with the mark scheme and the model answer, " +
-        "then set your own mark or ask your teacher to review it." }));
+      box.appendChild(el("p", { class: "st-provisional", text: "Provisional mark: check it against the mark scheme, then set your own mark." }));
     }
     box.appendChild(el("label", { class: "st-self" }, [el("span", { text: "Said it another way? Change your mark:" }), sel]));
     var last = i === n - 1;
@@ -1243,7 +1241,7 @@
     paintChips(rec.got > 0);
     sfx(rec.got ? "good" : "pop");
     if (G.cat) setMood(G.cat, rec.got >= w.m ? "cheer" : "happy");
-    say(skipped ? "Skipped. The model answer is shown." : "You scored " + rec.got + " of " + w.m + ". " + msg);
+    say(skipped ? "Skipped: the model answer is shown." : "You scored " + rec.got + " of " + w.m + ". " + msg);
     setTimeout(function () {
       try { box.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); } catch (e) { box.scrollIntoView(); }
       go.focus({ preventScroll: true });
@@ -1463,7 +1461,7 @@
     if (px) s.appendChild(el("div", { class: "st-cat-hero", "aria-hidden": "true" }, [px]));
     s.appendChild(el("span", { class: "st-splash-tag", text: "This or That" }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Hello! I'm Pixel." }));
-    var sub = "I have " + plural(D.picks.length, "question") + " about " + D.lesson + ". Each one has two answers. Pick the right one and I get a fish treat!";
+    var sub = "Pick the right answer of two for each of my " + plural(D.picks.length, "question") + " about " + D.lesson + ".";
     s.appendChild(el("p", { text: sub }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Let's go" });
     go.addEventListener("click", function () { catQ(0); });
@@ -1655,8 +1653,7 @@
     s.appendChild(el("span", { class: "st-splash-tag", text: "Memory Match" }));
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("match") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Memory Match" }));
-    var sub = D.pairs.length * 2 + " cards lie face down. Flip two at a time to match each " + pn(0) + " card to its " +
-      pn(1) + " card. You can peek once.";
+    var sub = "Flip two cards at a time to match each " + pn(0) + " card to its " + pn(1) + " card, with one peek allowed.";
     s.appendChild(el("p", { text: sub }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Deal the cards" });
     go.addEventListener("click", matchDeal);
@@ -1707,7 +1704,7 @@
     s.appendChild(grid);
     fitSoon();
     sfx("board");
-    say("The cards are dealt: " + deck.length + " cards, face down. Move with Tab or the arrow keys and press Enter to flip a card.");
+    say("The cards are dealt: move with Tab or the arrow keys and press Enter to flip a card.");
     focusFirst(deck[0].el);
   }
 
@@ -1913,7 +1910,7 @@
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("sort") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Sort It" }));
     s.appendChild(el("p", { class: "st-sort-prompt", html: D.sort.p }));
-    var how = "Drag each of the " + n + " cards into the right box, tap a box, or press its number. Cards sorted in a row win combo points.";
+    var how = "Drag each of the " + n + " cards into the right box, or tap a box or press its number.";
     s.appendChild(el("p", { text: how }));
     var row = el("div", { class: "st-sort-preview", "aria-hidden": "true" });
     D.sort.b.forEach(function (b, k) {
@@ -2286,8 +2283,7 @@
     s.appendChild(el("span", { class: "st-splash-tag", text: "Code Word" }));
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("word") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Code Word" }));
-    var sub = plural(n, "code word") + " lock Pixel's treat tin. Read each clue and guess the word. You get " +
-      WORD_TRIES + " guesses, and after each one the tiles show how close you are.";
+    var sub = "Guess each of the " + plural(n, "code word") + " from its clue, with " + WORD_TRIES + " tries for each.";
     s.appendChild(el("p", { text: sub }));
     var key = el("ul", { class: "st-word-key" });
     [[2, "G", "Right letter, right place"], [1, "A", "In the word, wrong place"], [0, "X", "Not in the word"]].forEach(function (k) {
@@ -2298,7 +2294,7 @@
     go.addEventListener("click", function () { wordRound(0); });
     s.appendChild(go);
     sfx("board");
-    say("Code Word. " + sub + " A tick means the right letter in the right place. A ring means the letter is in the word but in the wrong place.");
+    say("Code Word: " + sub.charAt(0).toLowerCase() + sub.slice(1));
     focusFirst(go);
   }
 
@@ -2380,7 +2376,7 @@
   function wordType(ch) {
     var W = G && G.word;
     if (!W || G.locked || G.done) return;
-    if (W.cur.length >= W.n) { say("That is all " + W.n + " letters. Press Enter to guess."); return; }
+    if (W.cur.length >= W.n) { say("That is all " + W.n + " letters, so press Enter to guess."); return; }
     W.cur += ch;
     ui.wordMsg.classList.remove("is-on");
     sfx("pop");
@@ -2571,7 +2567,7 @@
     linkLives(false);
     linkChips(false);
     sfx("board");
-    say("The tiles are dealt: " + G.pool.length + " tiles. Pick " + size + " that belong together, then press Submit. Move with Tab or the arrow keys.");
+    say("The tiles are dealt: pick " + size + " that belong together and press Submit, moving with Tab or the arrow keys.");
     focusFirst(h);
   }
 
@@ -2596,7 +2592,7 @@
   function linkTap(t) {
     if (!G || G.locked || G.done) return;
     var size = linkSize();
-    if (!t.on && linkPicked().length >= size) { linkSay("You have " + size + " already. Press Submit, or tap a tile to drop it.", true); return; }
+    if (!t.on && linkPicked().length >= size) { linkSay("You have " + size + " already, so press Submit or tap a tile to drop it.", true); return; }
     startWatch();
     t.on = !t.on;
     t.el.classList.toggle("is-on", t.on);
@@ -2623,7 +2619,7 @@
     linkLives(true);
     sfx("bad");
     var left = LINK_SLIPS - G.slips;
-    if (left <= 0) { linkSay("Out of slips. Here are the groups.", true); linkOver(); return; }
+    if (left <= 0) { linkSay("Out of slips: here are the groups.", true); linkOver(); return; }
     linkSay((best === size - 1 ? "One away! " : "Not a group. ") + (left === 1 ? "1 slip left." : left + " slips left."), true);
   }
   function linkBand(g, order, cls) {
@@ -2735,8 +2731,7 @@
     s.appendChild(el("span", { class: "st-splash-tag", text: "Bug Hunt" }));
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("bug") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Bug Hunt" }));
-    var sub = "A bug is a mistake. In each of the " + plural(n, "round") + ", two statements are true and one has a bug. Pick the one with the bug to catch it." +
-      (opts.timer ? " Be quick: the bug is crawling to the way out." : "");
+    var sub = "Find the statement with the mistake in each of the " + plural(n, "round") + (opts.timer ? ", before the bug escapes." : ".");
     s.appendChild(el("p", { text: sub }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Start the hunt" });
     go.addEventListener("click", function () { bugRound(0); });
@@ -2780,7 +2775,7 @@
     bugChips(false);
     var s = screen("st-bug");
     G.cat = pixel("think");
-    var h = el("h2", { class: "st-bug-q", tabindex: "-1", text: "Two are true. Which one has the bug?" });
+    var h = el("h2", { class: "st-bug-q", tabindex: "-1", text: "Which one has the bug?" });
     s.appendChild(el("div", { class: "st-bug-head" }, [
       G.cat ? el("div", { class: "st-bug-host", "aria-hidden": "true" }, [G.cat]) : null,
       el("div", { class: "st-bug-ask" }, [el("p", { class: "st-bug-round", text: "Round " + (i + 1) + " of " + D.bugs.length }), h])]));
@@ -2811,7 +2806,7 @@
     fitSoon();
     ui.fb = el("div", { class: "st-fbslot" });
     s.appendChild(ui.fb);
-    say("Round " + (i + 1) + " of " + D.bugs.length + ". Three statements: two are true and one has a bug. Choose the one with the bug, or press 1, 2 or 3.");
+    say("Round " + (i + 1) + " of " + D.bugs.length + ": choose the statement with the bug, or press 1, 2 or 3.");
     focusFirst(h);
     T = bugClock(BUG_MS, function () { bugAnswer(null); });
   }
@@ -3075,8 +3070,8 @@
     return out;
   }
   function oddSplash() {
-    brainSplash("odd", "Four tiles, and three of them share a link. Tap the odd one out. " + ODD_N + " rounds" +
-      (opts.timer ? ", each against a burning fuse." : ".") + " Stuck? A hint shows the link, for half the points.",
+    brainSplash("odd", "Tap the odd one out of four tiles in each of " + ODD_N + " rounds" +
+      (opts.timer ? ", before the fuse burns out." : "."),
       function () { G.rounds = oddDeal(); oddRound(0); });
   }
   function oddDots() { return G.rounds.map(function (q, i) { return i < G.answers.length ? (G.answers[i] ? 1 : 0) : -1; }); }
@@ -3090,7 +3085,7 @@
     paintDots(oddDots(), i);
     brainChips(false);
     var s = screen("st-odd");
-    var h = el("h2", { class: "st-brain-q", tabindex: "-1", text: "Three belong together. Which is the odd one out?" });
+    var h = el("h2", { class: "st-brain-q", tabindex: "-1", text: "Which is the odd one out?" });
     s.appendChild(el("div", { class: "st-brain-ask" }, [el("p", { class: "st-brain-round", text: "Round " + (i + 1) + " of " + n }), h]));
     s.appendChild(fuseBar(ODD_MS, "to spot the odd one out"));
     ui.link = el("p", { class: "st-odd-link", hidden: true });
@@ -3209,9 +3204,8 @@
   function flashStudy(n) { return 3000 + n * 1200; }
   function flashTotal() { return FLASH_LEVELS.reduce(function (a, b) { return a + b; }, 0); }
   function flashSplash() {
-    brainSplash("flash", "Study the " + pn(0) + " cards. When they flip over, find the card that goes with each clue, from memory. " +
-      "Three levels: " + FLASH_LEVELS.join(", then ") + " cards. " +
-      (opts.timer ? "The cards turn over when the fuse burns out." : "Take as long as you need to study them."),
+    brainSplash("flash", "Study the " + pn(0) + " cards, then find each one from its clue once they turn over" +
+      (opts.timer ? " when the fuse burns out." : "."),
       function () { flashLevel(0); });
   }
   function flashDots(now) {
@@ -3409,8 +3403,8 @@
     return deck;
   }
   function fibSplash() {
-    brainSplash("fib", "Statements fly in one at a time. Is each one a fact or a fib? Swipe right for fact and left for fib, tap the buttons, or use the arrow keys. " +
-      FIB_N + " statements" + (opts.timer ? ", each with a fuse." : "."),
+    brainSplash("fib", "Swipe right for fact and left for fib, or use the buttons or arrow keys, for each of " +
+      FIB_N + " statements" + (opts.timer ? " before its fuse burns out." : "."),
       function () { G.deck = fibDeal(); fibCard(0); });
   }
   function fibDots(now) { paintDots(G.deck.map(function (f, i) { return i < G.answers.length ? (G.answers[i] ? 1 : 0) : -1; }), now); }
@@ -3555,11 +3549,11 @@
   var RUN_RIGHT = ["Correct!", "Spot on!", "Brilliant!", "Nailed it!", "Top speed!", "Yes!"];
   var RUN_WRONG = ["Not quite", "Wrong lane", "Not this time"];
   var RUN_TIPS = ["Swipe up, or press the up arrow or space, to jump cones, crates and barriers.",
-                  "Metro cars and holograms are too tall to jump. Change tracks!",
+                  "Change tracks to pass metro cars and holograms, which are too tall to jump.",
                   "Tap an answer to sprint to its gate and win bonus points.",
                   "Every diamond you pick up is worth 10 points.",
-                  "Three right in a row doubles your points. Six in a row trebles them.",
-                  "Bumping into anything costs you 30 points. Watch the tracks!"];
+                  "Three right in a row doubles your points, and six trebles them.",
+                  "Bumping into anything costs you 30 points."];
   var RUN_ARROW = [
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 14.5 12 8l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -3656,8 +3650,7 @@
     else { var cat = robocat("idle"); if (cat) hero.appendChild(cat); }
     s.appendChild(hero);
     s.appendChild(el("h2", { tabindex: "-1", text: "City Run" }));
-    var sub = "Race a robot cat on inline skates through a neon cyber city, from Neon Station to the Hyper Tunnel. " + D.run.n + " questions from this lesson stand across the tracks as gates: skate through the one with the right answer." +
-      (opts.timer ? "" : " The clock is off, so the cat waits at each gate for you.");
+    var sub = "Skate through the gate with the right answer to each of " + D.run.n + " questions" + (opts.timer ? "." : ", with no clock.");
     s.appendChild(el("p", { text: sub }));
     var how = el("ul", { class: "st-run-how" });
     [[RUN_ARROW[0] + RUN_ARROW[2], "Steer", "swipe, or the left and right arrow keys"],
@@ -4184,10 +4177,7 @@
     else hero.innerHTML = ROLL_BALL;
     s.appendChild(hero);
     s.appendChild(el("h2", { tabindex: "-1", text: "Neon Roll" }));
-    var sub = "Roll a glowing ball down an endless neon slope, past towers lit up with neon signs of Pixel the cat. " +
-      "Questions from this lesson wait at gates along the way: " +
-      "every right answer keeps the ball rolling, but one wrong answer and it stops." +
-      (opts.timer ? "" : " The clock is off, so take your time over each question.");
+    var sub = "Roll through the gate with the right answer to keep the ball rolling" + (opts.timer ? "." : ", with no clock.");
     s.appendChild(el("p", { text: sub }));
     var how = el("ul", { class: "st-run-how st-roll-how" });
     [[RUN_ARROW[0] + RUN_ARROW[2], "Steer", "hold the arrow keys, A and D, or a side of the slope"],
@@ -4639,9 +4629,7 @@
     var s = screen("st-splash st-race-splash");
     s.appendChild(el("span", { class: "st-splash-tag st-race-badge", text: "Street race" }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Turbo Street" }));
-    var sub = "Pick a car and race the other two from sunset into the night. Every question hangs over the road on a " +
-      "gantry, one answer above each lane: drive under the right one for a burst of nitro." +
-      (opts.timer ? "" : " The clock is off, so the race waits at each gantry until you pick an answer.");
+    var sub = "Drive under the right answer for a burst of nitro" + (opts.timer ? "." : ", with no clock.");
     s.appendChild(el("p", { text: sub }));
     // the cars
     s.appendChild(el("p", { class: "st-race-step", id: "st-race-carh", text: "1. Pick your car" }));

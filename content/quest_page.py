@@ -20,7 +20,7 @@ def _outline(data):
     out = ['<div class="mq-static-page mq-outline">',
            '<h1>%s</h1>' % esc(TITLE),
            '<p class="lead">%s</p>' % esc(LEAD),
-           '<noscript><p>The adventure needs JavaScript switched on. Here is what it covers.</p></noscript>']
+           '<noscript><p>Turn on JavaScript to play the adventure, which covers these topics.</p></noscript>']
     for r in data["realms"]:
         out.append('<h2>%s %s</h2><p>%s</p><ol>' % (esc(r["ta"]), esc(r["name"]), esc(r["about"])))
         for p in data["places"]:

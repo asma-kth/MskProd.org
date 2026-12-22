@@ -36,7 +36,7 @@
         "endwhile",
         "print count"
       ],
-      prompt: "The first row is the starting values. Add one row for each pass.",
+      prompt: "The first row holds the starting values, then add one row for each pass.",
       cols: ["n", "count"],
       given: [["40", "0"]],
       rows: [["20", "1"], ["10", "2"], ["5", "3"], ["2", "4"], ["1", "5"]],

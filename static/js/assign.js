@@ -103,7 +103,7 @@
     if (data.n || data.m) {
       head.appendChild(el("p", "muted assign-from",
         (data.n && data.m ? "The title and note were" : data.n ? "The title was" : "The note was")
-        + " written by whoever made this link, not by MskProd. MskProd has no logins and never asks for a password."));
+        + " written by whoever made this link, and MskProd never asks for a password."));
     }
     root.appendChild(head);
 
@@ -311,7 +311,7 @@
     .catch(function () {
       root.textContent = "";
       root.appendChild(el("p", "muted",
-        "The topic list could not be loaded. Refresh the page to try again."));
+        "The topic list could not load, so refresh the page to try again."));
     });
 
   window.addEventListener("hashchange", function () { window.location.reload(); });

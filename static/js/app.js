@@ -251,7 +251,7 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-reset-progress]");
     if (!b) return;
-    if (!window.confirm("This clears every saved score and note stored in this browser. Continue?")) return;
+    if (!window.confirm("Clear every saved score and note in this browser?")) return;
     ["seen", "quiz", "exam", "papers", "theme", "mascot", "streak", "pixelrun", "levelup"].forEach(store.del);
     window.location.reload();
   });

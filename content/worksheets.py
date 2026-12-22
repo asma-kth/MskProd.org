@@ -41,8 +41,7 @@ def _worksheet(course, unit, topic):
   <div class="ws-title">
     <p class="ws-course">%s%s</p>
     <h1>%s</h1>
-    <p class="ws-meta">Section A: %d multiple choice questions, %d marks.
-      Section B: %d written questions, %d marks. Total %d marks.</p>
+    <p class="ws-meta">Section A: %d multiple choice questions (%d marks); Section B: %d written questions (%d marks); %d marks in total.</p>
   </div>
   <div class="ws-fields">
     <p><span>Name</span><b></b></p>
@@ -66,8 +65,8 @@ def _worksheet(course, unit, topic):
             '<span>%s</span><span class="ws-marks">1</span></div>'
             '<ol class="ws-opts">%s</ol></li>' % (i + 1, markup.inline(q.stem), opts))
     section_a = ('<section class="ws-section"><h2>Section A</h2>'
-                 '<p class="ws-lead">Circle the letter of the correct answer. '
-                 'One mark each.</p><ol class="ws-list">%s</ol></section>'
+                 '<p class="ws-lead">Circle the letter of the correct answer, one mark each.</p>'
+                 '<ol class="ws-list">%s</ol></section>'
                  % "".join(a_items)) if topic.quiz else ""
 
     # ------------------------------------------------------------ section B

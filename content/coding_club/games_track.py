@@ -974,7 +974,7 @@ write("Click or press Space to start", canvas.width / 2, 200, 18);""")
 
 DAY3 = Project(
     3, "paddle-rally", "Paddle Rally",
-    "Keep a bouncing ball in play with a paddle. Hit it near the ends to send it flying off at an angle.",
+    "Keep a bouncing ball in play with a paddle, hitting it near the ends to send it off at an angle.",
     "45 to 60 minutes",
     ["Move a ball with a speed across and a speed down", "Bounce off walls by changing direction",
      "Control a paddle with the mouse and the keyboard", "Change the angle of a bounce with a little maths"],
@@ -1649,7 +1649,7 @@ assert "level[" not in TM7.replace("levels[", "")
 
 DAY5 = Project(
     5, "treasure-maze", "Treasure Maze",
-    "Build a maze from a few lines of text, then collect every coin to unlock the exit. Then design your own.",
+    "Build a maze from a few lines of text, collect every coin to unlock the exit, then design your own.",
     "50 to 60 minutes",
     ["Build a level from a grid of characters", "Use loops inside loops to draw a grid",
      "Move a player one square at a time, with solid walls", "Use game state to lock and unlock the exit"],

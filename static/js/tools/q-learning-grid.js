@@ -86,10 +86,10 @@
     [b1, b100, bRun, bReset].forEach(function (b) { btns.appendChild(b); });
 
     var svg = sv("svg", { viewBox: "0 0 " + C * S + " " + R * S, "class": "ql-grid", tabindex: "0", role: "application",
-                          "aria-label": "Grid world. Arrow keys move the cursor; Enter paints the chosen cell type." });
+                          "aria-label": "Grid world: arrow keys move the cursor and Enter paints the chosen cell type." });
     var stats = el("p", "ql-stats");
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "Each cell's four triangles show the Q-value of moving up, right, down and left: blue is bad, amber is good. Every step costs 0.1; the goal pays +10 and a trap costs −10, and both end the episode.");
+    var note = el("p", "tool-note", "Each cell's triangles show the Q-value of moving up, right, down and left (blue bad, amber good), and each step costs 0.1 while the goal pays 10, a trap costs 10 and both end the episode.");
 
     var cells = [];
     function drawGrid() {
@@ -188,7 +188,7 @@
       for (var i = 0; i < n; i++) res = episode();
       paint();
       status.textContent = n === 1 ? "Episode " + st.episodes + ": " + (res.goal ? "reached the goal" : "did not reach the goal") + " after " + res.steps + " steps."
-        : "Trained " + n + " more episodes. Look at how the good values have spread out from the goal.";
+        : "Trained " + n + " more episodes, so see how the good values spread out from the goal.";
     }
     function watch() {
       stopWatch();
@@ -198,9 +198,9 @@
       function next() {
         var ch = st.grid[p[0]][p[1]];
         if (ch === "G") { status.textContent = "The agent reached the goal in " + steps + " steps, following its best arrows."; return; }
-        if (ch === "X") { status.textContent = "The agent walked into a trap after " + steps + " steps. Train it more."; return; }
+        if (ch === "X") { status.textContent = "The agent walked into a trap after " + steps + " steps, so train it more."; return; }
         var key = p[0] + "," + p[1];
-        if (seen[key] || steps > 60) { status.textContent = "The agent is going round in circles: it has not learned this part of the world yet. Train it more."; return; }
+        if (seen[key] || steps > 60) { status.textContent = "The agent is going round in circles because it has not learned this part yet, so train it more."; return; }
         seen[key] = true;
         var np = move(p, bestA(p[0] * C + p[1]));
         if (np[0] === p[0] && np[1] === p[1]) { status.textContent = "The agent keeps walking into a wall: train it more."; return; }
@@ -215,7 +215,7 @@
       stopWatch();
       st.Q = new Float64Array(R * C * 4); st.episodes = 0; st.recent = [];
       paint();
-      status.textContent = "Every Q-value is back to 0: the agent knows nothing. Train it.";
+      status.textContent = "Every Q-value is back to 0, so train the agent.";
     }
     function paintCell(r, c) {
       var v = sPaint.value;
@@ -256,7 +256,7 @@
     body.appendChild(row); body.appendChild(btns); body.appendChild(svg); body.appendChild(stats);
     body.appendChild(status); body.appendChild(note);
     drawGrid();
-    status.textContent = "The agent starts at S knowing nothing. Train it, then watch it.";
+    status.textContent = "The agent starts at S knowing nothing, so train it, then watch it.";
   }
 
   function init() {

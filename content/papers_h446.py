@@ -839,7 +839,7 @@ H446_2B = Paper(
             ("The tiles on the player's rack", ["rack", "tiles", "letters"]),
         ], "Each player's name, their score and the tiles on their rack.",
               command="Identify", label="5(a)", section="Section B",
-              section_note="Answer all the questions in this section. They are about a word game.", lead=SCENARIO),
+              section_note="Answer all the questions in this section, which are about a word game.", lead=SCENARIO),
         prog("Write a function wordScore(word) that returns the score for a word: the total of its letter values, doubled if the word has 7 or more letters. Lower case letters are worth the same as upper case letters.",
              VALUES + "\n\ndef wordScore(word):\n    # Return the score for word\n    pass\n", VALUES + "\n\n" + WORD_SCORE,
              [("Returns the total of the letter values: CAT scores 5", "call('wordScore', 'CAT') == 5"),

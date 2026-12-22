@@ -628,7 +628,7 @@
         ? document.activeElement.getAttribute("data-tk") : null;
       if (!html) {
         pic.innerHTML = "";
-        note.textContent = "The window was closed. Press Run it here to start it again.";
+        note.textContent = "The window was closed, so press Run it here to start it again.";
         return;
       }
       var m = /--w:(\d+)/.exec(html);
