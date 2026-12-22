@@ -1,0 +1,346 @@
+@ for loops
+
+1 f output
+Q What does this program display?
+```python
+for i in range(3):
+    print(i)
+```
+A **0, 1, 2**.
+P 0 1 2 / 0, 1, 2
+E It starts at 0 and stops before 3.
+X 3 itself is not displayed.
+T c 0 1 2
+T i 1 2 3
+
+2 f misc
+Q What is the last value of `i` in `for i in range(1, 11):`?
+A **10**.
+P 10
+W 11
+E The end value, 11, is never included.
+X To reach 11, use `range(1, 12)`.
+T c 10
+T i 11
+
+3 f scen
+Q Write a `range` that gives 1, 2, 3, 4 and 5.
+A `range(1, 6)`
+P 1, 6 / 1 6
+W 1, 5 / 0, 5 / 0, 6
+E Start at 1 and stop before 6.
+X `range(1, 5)` stops at 4.
+T c range(1, 6)
+T i range(1, 5)
+
+4 c output
+Q What does this program display?
+```python
+for i in range(10, 4, -2):
+    print(i)
+```
+A **10, 8, 6**.
+P 10 8 6 / 10, 8, 6
+W 10 8 6 4 / 10, 8, 6, 4
+E It goes down in twos and stops before 4.
+X 4 is the end value, so it is not displayed.
+T c 10 8 6
+T i 10 8 6 4
+
+5 f output
+Q What does this program display?
+```python
+for name in ["Ann", "Bo"]:
+    print("Hi", name)
+```
+A **Hi Ann**, then **Hi Bo**.
+P seq: ann & bo
+E The loop runs once for each item in the list.
+X `name` is not displayed as a word: its value is.
+T c Hi Ann Hi Bo
+T i Hi name
+
+6 f output
+Q How many times does this program display a star?
+```python
+for letter in "maths":
+    print("*")
+```
+A **5** times: once for each letter.
+P 5
+W 1
+E A `for` loop can work through a string.
+X The word maths is not displayed.
+T c 5
+T i 1
+
+7 c output
+Q What does this program display on its last line?
+```python
+for i, day in enumerate(["Mon", "Tue", "Wed"]):
+    print(i, day)
+```
+A **2 Wed**.
+P seq: 2 & wed
+W 3
+E `enumerate` counts from 0.
+X It is not 3 Wed, unless `start=1` is given.
+T c 2 Wed
+T i 3 Wed
+
+8 c output
+Q How many stars does this program display?
+```python
+for row in range(2):
+    for col in range(5):
+        print("*", end="")
+    print()
+```
+A **10**: 2 rows of 5.
+P 10
+W 7
+E The inner loop finishes completely for each row.
+X The numbers are multiplied, not added.
+T c 10
+T i 7
+
+9 c misc
+Q In the nested loop above, what does the empty `print()` do?
+A It starts a **new line** after each row.
+P new line / newline / next line / new row / next row / line break / moves down
+W prints nothing useful / prints a star
+E `end=""` keeps the stars on one line until then.
+X Without it, all the stars would be on one line.
+T c starts a new line
+T i prints a star
+
+@ while loops
+
+10 f def
+Q When does a `while` loop stop?
+A When its **condition** becomes **false**.
+P false / not true / no longer true / isn't true / stops being true
+W becomes true / when it is true
+E The condition is checked before each pass.
+X It does not stop after a fixed number of passes.
+T c when the condition is false
+T i when the condition becomes true
+
+11 f output
+Q What does this program display?
+```python
+n = 1
+while n < 20:
+    n = n * 3
+print(n)
+```
+A **27**.
+P 27
+W 9
+E n goes 1, 3, 9, 27, and 27 is not below 20.
+X It does not stop at 9, because 9 is still below 20.
+T c 27
+T i 9
+
+12 f output
+Q How many times does this loop run?
+```python
+lives = 3
+while lives > 0:
+    print("Playing")
+    lives -= 1
+```
+A **3**.
+P 3
+W 4 / 2 / 3 or / or 3
+E lives goes 3, 2, 1 and then 0, which stops the loop.
+X It does not run when lives is 0.
+T c 3
+T i 4
+
+13 c output
+Q What does this program display?
+```python
+x = 10
+while x < 5:
+    print("Loop")
+print("Done")
+```
+A **Done**.
+P done
+W loop
+E The condition is false at the start, so the loop never runs.
+X A `while` loop does not have to run once.
+T c Done
+T i Loop
+
+14 c scen
+Q Why does this loop never end, and what is the fix?
+```python
+i = 0
+while i < 5:
+    print(i)
+```
+A `i` **never changes**: add `i += 1` inside the loop.
+P never changes / not change / doesn't change / does not change / isn't changed / not changing / stays / always 0 / i += 1 / += 1 / i = i + 1 / increase i / increment / add 1 to i / adding 1 to i / always true / never false / always less than 5
+E Something in the loop must change the value being tested.
+X Changing 5 to 6 would not stop it.
+T c i doesn't change so add i += 1
+T i change 5 to 6
+
+15 f scen
+Q Should a program that keeps asking until the password is right use `for` or `while`?
+A `while`
+P while
+W use for / a for loop / for loop
+E Nobody knows how many tries will be needed.
+X A `for` loop needs a number of repeats or a collection.
+T c while
+T i a for loop
+
+16 f scen
+Q Should a program that prints the 7 times table up to 12 use `for` or `while`?
+A `for`
+P all: for ; a for loop / for loop
+W while
+E The number of repeats is known: 12.
+X `while` would work, but needs its own counter.
+T c a for loop
+T i while
+
+17 c misc
+Q What does pressing Ctrl and C do to a program stuck in a loop?
+A It **stops** the program.
+P stop / stops / stopped / end / ends / quit / quits / interrupt / interrupts / cancel / cancels / kill / kills / break out / breaks out
+W copies / copy
+E It is the way out of an infinite loop.
+X In a running program it does not copy text.
+T c it stops the program
+T i it copies the code
+
+@ break and continue
+
+18 c output
+Q What does this program display?
+```python
+for n in [4, 7, 0, 9]:
+    if n == 0:
+        break
+    print(n)
+```
+A **4** and **7**.
+P 4 7 / 4, 7 / 4 and 7
+W 9
+E `break` leaves the loop at the 0, so 9 is never reached.
+X It does not skip only the 0.
+T c 4 7
+T i 4 7 9
+
+19 c output
+Q What does this program display?
+```python
+for n in [4, 7, 0, 9]:
+    if n == 0:
+        continue
+    print(n)
+```
+A **4**, **7** and **9**.
+P 4 7 9 / 4, 7, 9 / 4, 7 and 9
+W 4 7 0 9 / 4, 7, 0, 9
+E `continue` skips the rest of that pass only.
+X `break` would have stopped at 7.
+T c 4 7 9
+T i 4 7
+
+20 c explain
+Q `while True:` looks like an endless loop. How does a menu program get out of it?
+A With `break`, when the user chooses to quit.
+P break
+W continue
+E This is a common, readable pattern.
+X The condition itself never becomes false.
+T c it uses break
+T i continue
+
+@ Loops in practice
+
+21 f output
+Q What does this program display?
+```python
+total = 0
+for n in [5, 10, 15]:
+    total += n
+print(total)
+```
+A **30**.
+P 30
+W 15
+E Each number is added to a running total.
+X It displays once, after the loop has finished.
+T c 30
+T i 15
+
+22 c output
+Q What does this program display?
+```python
+count = 0
+for mark in [40, 75, 62, 81]:
+    if mark >= 70:
+        count += 1
+print(count)
+```
+A **2**.
+P 2
+W 156 / 4 / 2 or / or 2
+E 75 and 81 are 70 or more.
+X It counts the marks and does not add them.
+T c 2
+T i 156
+
+23 c scen
+Q In a program that finds the highest mark, what should `highest` be set to before the loop?
+A The **first item** of the list.
+P first item / first mark / first value / first number / first element / first one / [0] / marks[0] / scores[0] / list[0]
+W set to 0 / set to zero / to 100
+E Starting at 0 fails if every value is negative.
+X 100 would never be beaten.
+T c the first mark in the list
+T i set to 0
+
+24 c scen
+Q `print(total)` is indented by mistake, so it is inside the loop. What will the user see?
+A The total **after every pass**, not once at the end.
+P every pass / each pass / every time / each time / many times / several times / more than once / multiple times / running total / over and over / repeatedly / every number / each number / lots of totals / many totals / every iteration / each iteration
+W only once / an error
+E Remove the indent to print it once.
+X It does not cause an error.
+T c it prints the total each time round the loop
+T i an error
+
+25 c scen
+Q Marks must be from 0 to 100. Write the condition for a `while` loop that keeps asking while `mark` is not allowed.
+A `mark < 0 or mark > 100`
+P all: mark < 0 & mark > 100 ; not 0 <= mark <= 100 / not (0 <= mark <= 100)
+W 0 and / and mark
+E Either problem on its own is enough to ask again.
+X With `and`, the condition could never be true.
+T c mark < 0 or mark > 100
+T i mark < 0 and mark > 100
+
+26 c exam self exam=4
+Q Write a program that asks for five temperatures and displays how many were below zero.
+A For example:
+```python
+below = 0
+for i in range(5):
+    temp = float(input("Temperature: "))
+    if temp < 0:
+        below += 1
+print("Below zero:", below)
+```
+P A counter set to 0 before the loop
+P A loop that runs exactly five times and reads a number each time
+P The counter goes up only when the temperature is below 0
+P The result is displayed once, after the loop
+E Test with 0 itself, which must not be counted.
+X Setting the counter to 0 inside the loop would lose the count.

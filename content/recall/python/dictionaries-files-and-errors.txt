@@ -1,0 +1,326 @@
+@ Dictionaries
+
+1 f output
+Q What does this program display?
+```python
+ages = {"Ann": 14, "Bo": 15}
+print(ages["Bo"])
+```
+A **15**.
+P 15
+W 14 / 15 or / or 15
+E The value is looked up by its key.
+X It does not display the key.
+T c 15
+T i 14
+
+2 f misc
+Q In `{"Ann": 14}`, which part is the key?
+A `"Ann"`
+P ann
+W 14
+E The key comes before the colon.
+X 14 is the value.
+T c "Ann"
+T i 14
+
+3 c output
+Q What does this program display?
+```python
+stock = {"pen": 3}
+stock["ruler"] = 5
+stock["pen"] = 4
+print(stock)
+```
+A `{"pen": 4, "ruler": 5}`
+P all: pen: 4 & ruler: 5 / all: pen 4 & ruler 5 / all: 4 & 5 & ruler
+W pen: 3
+E A new key is added, and an old one is given a new value.
+X There are not two entries for pen.
+T c {'pen': 4, 'ruler': 5}
+T i {'pen': 3, 'ruler': 5}
+
+4 c scen
+Q Which error does this program cause?
+```python
+stock = {"pen": 3}
+print(stock["cup"])
+```
+A A **KeyError**.
+P keyerror / key error
+W indexerror / nameerror / displays none / valueerror
+E There is no key called cup.
+X `stock.get("cup")` would give None and not crash.
+T c KeyError
+T i IndexError
+
+5 c output
+Q What does this program display?
+```python
+stock = {"pen": 3}
+print(stock.get("cup", 0))
+```
+A **0**.
+P 0
+W keyerror / 3 / 0 or / or 0
+E `get` returns the second value when the key is missing.
+X With no second value it would give None.
+T c 0
+T i KeyError
+
+6 c explain
+Q Why might a dictionary suit a student's details better than a list?
+A Each value is found by a **name**, not by a **position** you must remember.
+P name / names / key / keys / label / labels / clearer / easier to read / easy to read / readable / meaningful / remember / not a number / not by position / know what
+W it is ordered / it is smaller
+E `student["year"]` is clearer than `student[1]`.
+X A list can hold the same data, less clearly.
+T c you look values up by name
+T i it takes less space
+
+7 c output
+Q What does this program display?
+```python
+marks = {"Ann": 7, "Bo": 9}
+for name, mark in marks.items():
+    print(name, mark)
+```
+A **Ann 7**, then **Bo 9**.
+P seq: ann & 7 & bo & 9
+E `items` gives each key with its value.
+X Looping over the dictionary alone gives only the keys.
+T c Ann 7 Bo 9
+T i Ann Bo
+
+8 c output
+Q What does this program display?
+```python
+counts = {}
+for letter in "noon":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts["o"])
+```
+A **2**.
+P 2
+W 4 / 1 / 2 or / or 2
+E This counts how often each letter appears.
+X `get` starts each new letter at 0, so there is no KeyError.
+T c 2
+T i 4
+
+@ Tuples and sets
+
+9 c output
+Q How many items does this program display?
+```python
+print(len({1, 2, 2, 3, 3, 3}))
+```
+A **3**.
+P 3
+W 6 / 3 or / or 3
+E A set keeps only one of each value.
+X A list would have 6 items.
+T c 3
+T i 6
+
+10 c scen
+Q Which error does this program cause?
+```python
+point = (3, 7)
+point[0] = 5
+```
+A A **TypeError**: a tuple **cannot be changed**.
+P typeerror / type error / can't be changed / cannot be changed / can't change / cannot change / immutable / not be changed
+W indexerror / works
+E Use a list if the values must change.
+X The index is a valid one.
+T c TypeError
+T i IndexError
+
+@ Files
+
+11 f compare need=2
+Q What is the difference between opening a file in write mode and in append mode?
+A **Write** mode **erases** what is there; **append** mode **adds to the end**.
+P pair: write / writing / w ~ erase / erases / erased / overwrite / overwrites / overwritten / wipe / wipes / replace / replaces / deletes / delete / clears / clear / starts again / start again / removes / lose / loses
+P pair: append / appending ~ adds to / add to / adds on / end / keeps / keep / existing / without losing / without deleting ; a adds / a appends / a keeps
+W seq: a erases & w adds / seq: a overwrites & w adds / seq: a deletes & w adds
+E `"w"` is write and `"a"` is append.
+X Both create the file if it does not exist.
+T c w erases the file and a adds to the end
+T c write mode overwrites the file and append mode adds to the end of it
+T p write mode overwrites the file
+T i append mode erases the file and write mode adds to the end
+
+12 c scen
+Q A program opens `scores.txt` with `"r"`, but there is no such file. Which error appears?
+A A **FileNotFoundError**.
+P filenotfounderror / file not found / filenotfound
+W valueerror / keyerror / indexerror / creates
+E Reading needs a file that exists.
+X Only `"w"` and `"a"` create a missing file.
+T c FileNotFoundError
+T i it creates the file
+
+13 c explain
+Q What does `with open("log.txt") as file:` do that `file = open("log.txt")` does not?
+A It **closes** the file **automatically**.
+P closes / close / closed / closing
+W opens it faster / deletes
+E The file is closed even if an error happens.
+X Both of them open the file.
+T c it closes the file for you
+T i it deletes the file
+
+14 c explain
+Q Why use `line.strip()` on each line read from a file?
+A To remove the **new line character** at the end.
+P new line / newline / \n / line break / end of the line / end of each line / extra line / blank line / blank lines / whitespace / spaces
+W to split / to make it a number
+E Without it, `"Ann\n"` is not equal to `"Ann"`.
+X `strip` does not split the line into parts.
+T c to remove the newline
+T i to split it into words
+
+15 c misc
+Q A line of a file is `"Ann,92"`. Which method separates the name from the mark?
+A `split(",")`
+P split
+W strip / join
+E It gives `["Ann", "92"]`, and the mark is still text.
+X `strip` only removes characters from the ends.
+T c split(",")
+T i strip()
+
+16 c misc
+Q What does CSV stand for?
+A **Comma separated values**.
+P comma separated values / comma separated value
+W computer / central
+E Each line is a record, with commas between the fields.
+X It is plain text, not a special Excel format.
+T c comma separated values
+T i computer saved values
+
+17 c scen
+Q A game must save a dictionary of settings and load it back exactly. Which format is best?
+A **JSON**.
+P json
+W csv / txt / jpg / plain text
+E It keeps dictionaries, lists and numbers as they are.
+X CSV suits rows and columns.
+T c JSON
+T i JPG
+
+@ Handling errors
+
+18 f output
+Q What does this program display?
+```python
+try:
+    n = int("abc")
+    print("Good")
+except ValueError:
+    print("Not a number")
+```
+A **Not a number**.
+P not a number
+W good
+E The conversion fails, so Python jumps to `except`.
+X Good is never reached.
+T c Not a number
+T i Good
+
+19 c output
+Q What does this program display?
+```python
+try:
+    print(10 / 2)
+except ZeroDivisionError:
+    print("Cannot divide")
+finally:
+    print("End")
+```
+A **5.0**, then **End**.
+P seq: 5 & end
+W cannot divide
+E There is no error, so `except` is skipped. `finally` always runs.
+X `finally` does not need an error.
+T c 5.0 End
+T i Cannot divide End
+
+20 c misc
+Q In a `try` statement, when does the `else` part run?
+A Only when there was **no error**.
+P no error / no errors / nothing went wrong / nothing goes wrong / nothing has gone wrong / no exception / without an error / without error / error free / everything worked / it worked / succeeds / successful / doesn't fail / didn't fail / isn't an error / wasn't an error
+W when there is an error / always
+E `except` runs when there is an error.
+X `finally` is the part that always runs.
+T c when there is no error
+T i when there is an error
+
+21 c scen
+Q `print(shopping[9])` might use an index that is too large. Which error should be caught?
+A `IndexError`
+P indexerror / index error
+W keyerror / valueerror / typeerror
+E The list may have fewer than ten items.
+X KeyError is for dictionaries.
+T c IndexError
+T i KeyError
+
+22 c explain
+Q A program uses `except:` with no error name. A misspelt variable then goes unnoticed. Why?
+A It catches **every** error, even the **NameError** from the typo.
+P every error / all errors / any error / everything / nameerror / name error / hides / hide / hidden / catches it / typo / mistake
+W it fixes the spelling
+E Name the error that you expect.
+X The spelling mistake has not been corrected.
+T c it catches every error, including typos
+T i it fixes the spelling
+
+23 c scen
+Q Write the `except` line that handles a user typing letters when a number is needed.
+A `except ValueError:`
+P valueerror / value error
+W typeerror / nameerror / keyerror
+E `int("abc")` raises a ValueError.
+X The text is the right type for `int`, but the wrong value.
+T c except ValueError:
+T i except TypeError:
+
+24 c def
+Q What makes a program robust?
+A It **does not crash** when something **unexpected** happens.
+P not crash / doesn't crash / does not crash / won't crash / never crashes / keeps running / unexpected / handles errors / handle errors / deals with errors / deal with errors / bad input / wrong input / invalid input / copes / cope
+W runs fast / looks good
+E It deals with bad input and missing files.
+X A robust program is not simply a fast one.
+T c it doesn't crash with bad input
+T i it runs fast
+
+25 c scen
+Q A user keeps typing letters for their age. How do you keep asking until they type a number?
+A Put the `try` inside a **loop**.
+P loop / while / repeat
+W for ever wait / an if
+E Leave the loop when the conversion succeeds.
+X One `try` on its own asks only once.
+T c put it in a while loop
+T i use an if
+
+26 c exam self exam=4
+Q Write code that adds a name and a score to the end of `scores.txt`, one record on each line, without losing what is already there.
+A For example:
+```python
+name = input("Name: ")
+score = input("Score: ")
+with open("scores.txt", "a") as file:
+    file.write(f"{name},{score}\n")
+```
+P The file is opened in append mode, `"a"`
+P `with` is used, or the file is closed afterwards
+P The name and score are written with a separator between them
+P Each record ends with a new line, `\n`
+E `"a"` also creates the file the first time.
+X `"w"` would wipe every earlier score.

@@ -1,0 +1,337 @@
+@ if, elif and else
+
+1 f def
+Q What is selection in a program?
+A **Choosing** which code to run, depending on a **condition**.
+P choosing / chooses / choose / choice / decision / decisions / decide / decides / different paths / different path / depending on / condition / if statement
+W repeating / repeats / loop
+E `if`, `elif` and `else` do this in Python.
+X Repeating code is iteration.
+T c choosing what to run depending on a condition
+T i repeating code
+
+2 f def
+Q What is a condition?
+A An expression that is either **True** or **False**.
+P true or false / all: true & false / boolean / yes or no
+W a number / a loop
+E `age >= 18` is a condition.
+X It does not give a number or some text.
+T c something that is true or false
+T i a loop
+
+3 f misc
+Q What must go at the end of an `if` line?
+A A **colon**.
+P colon / :
+W semicolon / full stop / bracket
+E `if age >= 18:` is complete.
+X Leaving it out is a syntax error.
+T c a colon
+T i a semicolon
+
+4 f output
+Q What does this program display?
+```python
+mark = 45
+if mark >= 50:
+    print("Pass")
+else:
+    print("Try again")
+```
+A **Try again**.
+P try again
+W pass
+E 45 is not 50 or more, so `else` runs.
+X Only one of the two lines is displayed.
+T c Try again
+T i Pass
+
+5 f output
+Q What does this program display?
+```python
+if 3 > 5:
+    print("A")
+print("B")
+```
+A **B**.
+P b
+E The condition is false, so A is skipped. The last line is not indented, so it always runs.
+X A is not displayed.
+T c B
+T i A
+
+6 c output
+Q What does this program display?
+```python
+temp = 18
+if temp > 25:
+    print("Hot")
+elif temp > 15:
+    print("Mild")
+elif temp > 5:
+    print("Cool")
+else:
+    print("Cold")
+```
+A **Mild**.
+P mild
+W hot / cool / cold
+E 18 is over 15, and the rest is then skipped.
+X Cool is not displayed, although 18 is also over 5.
+T c Mild
+T i Mild Cool
+
+7 c output
+Q What does this program display?
+```python
+n = 12
+if n > 5:
+    print("Big")
+if n > 10:
+    print("Bigger")
+```
+A **Big**, then **Bigger**.
+P seq: big & bigger
+E These are two separate decisions, and both are true.
+X With `elif`, only Big would be displayed.
+T c Big Bigger
+T i Bigger
+
+8 c explain
+Q What is the difference between `elif` and a second `if`?
+A `elif` is tested **only when the conditions above were false**; a second `if` is **always tested**.
+P always / only when / only if / were false / was false / is false / are false / isn't true / wasn't true / not true / skipped / skips / skip / independent / separate / separately / both can run / both could run / more than one can run
+E Only one branch of an `if` and `elif` chain runs.
+X They do not mean the same thing.
+T c elif only runs if the one above was false
+T c a second if is always checked
+T i they are the same
+
+9 f misc
+Q Can `else` have its own condition?
+A **No**: it runs when **everything above** was false.
+P no it / everything above / nothing above / everything else / all the others / above was false / above were false / others are false / not have a condition / doesn't have a condition / does not have a condition / doesn't need / does not need / can't have / cannot have / otherwise / no condition
+W yes
+E Use `elif` when you need another condition.
+X `else age < 5:` is a syntax error.
+T c no, it runs when all the others are false
+T i yes
+
+10 c scen
+Q A program tests `mark >= 40` first, then `mark >= 60`, then `mark >= 80`. How should the tests be ordered?
+A **80** first, then **60**, then **40**.
+P seq: 80 & 60 & 40 ; highest first / largest first / biggest first / highest to lowest / largest to smallest / high to low / descending / reverse
+E The first true condition wins, so start with the hardest to meet.
+X In the first order, a mark of 95 stops at 40.
+T c 80, 60, 40
+T c highest to lowest
+T i 40, 60, 80
+
+@ Conditions
+
+11 f scen
+Q Write a condition that is true when `score` is at least 100.
+A `score >= 100`
+P >= 100 / >=100 / > 99
+W < 100 / score > 100 / == 100
+E At least 100 includes 100 itself.
+X `score > 100` misses exactly 100.
+T c score >= 100
+T i score > 100
+
+12 c scen
+Q Free entry is for anyone under 5. Which test ages check this boundary best: 4 and 5, or 1 and 90?
+A **4 and 5**.
+P all: 4 & 5
+W 1 and 90
+E Mistakes hide at the exact value where the answer changes.
+X 1 and 90 would pass even if the condition were `age <= 5`.
+T c 4 and 5
+T i 1 and 90
+
+13 c output
+Q What does `13 <= 20 <= 19` give?
+A **False**.
+P false
+W true
+E 20 is not less than or equal to 19.
+X Both comparisons must be true.
+T c False
+T i True
+
+14 c misc
+Q Why is `if age >= 13 and <= 19:` a syntax error?
+A Each side of `and` must be a **complete condition**.
+P complete / full / whole / missing age / needs age / age again / age is missing / no variable / missing variable / missing the variable / variable again / twice / both sides / second side / nothing before / nothing to compare / age <= 19
+W colon
+E Write `age >= 13 and age <= 19`.
+X The colon is in the right place.
+T c age is missing on the second side
+T i it needs a second colon
+
+15 c output
+Q What does `"e" in "hello"` give?
+A **True**.
+P true
+W false
+E `in` checks whether one string is inside another.
+X It does not give the position.
+T c True
+T i 1
+
+16 c scen
+Q Shorten this condition: `day == "Sat" or day == "Sun"`.
+A `day in ["Sat", "Sun"]`
+P day in / the in operator
+W day == "Sat" or "Sun"
+E `in` checks a list of values in one go.
+X `day == "Sat" or "Sun"` is always true.
+T c day in ["Sat", "Sun"]
+T i day == "Sat" or "Sun"
+
+17 s explain
+Q Why is `if colour == "red" or "blue":` always true?
+A `"blue"` alone is a **non empty string**, which counts as **True**.
+P counts as true / counted as true / treated as true / is true / always true on its own / truthy / non empty / not empty / not a comparison / isn't a comparison / not compared / isn't compared / on its own / by itself / alone / colour == "blue" / missing colour
+W because colour is red
+E Write `colour == "red" or colour == "blue"`.
+X Python does not read it as English.
+T c "blue" on its own counts as True
+T c blue is not compared with colour
+T i because colour is red
+
+18 c output
+Q What does this program display?
+```python
+age = 15
+member = True
+if age >= 18 or member:
+    print("Enter")
+else:
+    print("Wait")
+```
+A **Enter**.
+P enter
+W wait
+E `member` is True, and `or` needs only one true side.
+X With `and` it would display Wait.
+T c Enter
+T i Wait
+
+19 c output
+Q What does this program display?
+```python
+paid = False
+if not paid:
+    print("Reminder")
+```
+A **Reminder**.
+P reminder
+W nothing is / no output / blank
+E `not False` is True.
+X The block does run, because the condition is true.
+T c Reminder
+T i no output
+
+@ Patterns
+
+20 c def
+Q What is nested selection?
+A An `if` **inside** another `if`.
+P inside / within / if in an if / if in another if / if statement in another / in another if
+W after another / loop
+E The inner one is reached only when the outer one is true.
+X Two `if`s one after the other are not nested.
+T c an if inside another if
+T i one if after another
+
+21 c output
+Q What does this program display?
+```python
+logged_in = True
+admin = False
+if logged_in:
+    if admin:
+        print("Admin")
+    else:
+        print("User")
+else:
+    print("Log in")
+```
+A **User**.
+P user
+W admin / log in
+E The outer condition is true and the inner one is false.
+X The last `else` belongs to the outer `if`.
+T c User
+T i Log in
+
+22 c explain
+Q Why is `if logged_in and admin:` often better than two nested `if`s?
+A It is **flatter**, so it is **easier to read**.
+P easier to read / easy to read / readable / flatter / simpler / shorter / less indentation / fewer lines / clearer / easier to follow / easier to understand / one line / one level
+W runs faster / much faster
+E Three levels of nesting are hard to follow.
+X It does not test anything different.
+T c it is easier to read
+T i it is much faster
+
+23 c explain
+Q Why check `reply.isdigit()` before using `int(reply)`?
+A So that text such as "abc" does **not crash** the program.
+P crash / crashes / crashing / error / valueerror / not crash / doesn't crash / does not crash / stop it crashing / no error / doesn't cause / convert / can't be converted / cannot be converted
+W makes it an integer
+E The program can then explain the problem to the user.
+X `isdigit` does not convert the text.
+T c so it doesn't crash if they type letters
+T i it makes it an integer
+
+24 s misc
+Q In a `match` statement, what is the name of the character after `case` that catches everything else?
+A The **underscore**: `case _`.
+P underscore / under score / _
+W asterisk / star / hash / else
+E It plays the part of `else`.
+X `else` is not used inside `match`.
+T c underscore
+T i else
+
+25 s output
+Q What does this program display?
+```python
+x = 7
+if x % 2 == 0:
+    print("Even")
+elif x > 5:
+    print("Large odd")
+else:
+    print("Small odd")
+```
+A **Large odd**.
+P large odd / all: large & odd
+W even / small odd
+E 7 leaves a remainder of 1, and it is over 5.
+X Only one message is displayed.
+T c Large odd
+T i Small odd
+
+26 c exam self exam=4
+Q A cinema charges £5 for under 16s, £6 for over 65s and £9 for everyone else. Write a program that asks for an age and displays the price.
+A For example:
+```python
+age = int(input("Age: "))
+if age < 16:
+    price = 5
+elif age > 65:
+    price = 6
+else:
+    price = 9
+print("Price: £", price)
+```
+P The age is read and converted to an integer
+P One `if`, `elif` and `else` chain
+P The boundaries are right: 15 pays £5, 16 pays £9, 65 pays £9 and 66 pays £6
+P The price is displayed
+E Test 15, 16, 65 and 66.
+X `age <= 16` would give a 16 year old the wrong price.

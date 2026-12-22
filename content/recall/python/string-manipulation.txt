@@ -1,0 +1,295 @@
+@ Indexing and slicing
+
+1 f calc
+Q What does `"Python"[0]` give?
+A **P**.
+P p
+W y / n
+E Positions are counted from 0.
+X Position 1 holds the y.
+T c P
+T i y
+
+2 f calc
+Q What does `"Python"[2]` give?
+A **t**.
+P t
+W y / h
+E P is 0, y is 1 and t is 2.
+X It is the third letter, not the second.
+T c t
+T i y
+
+3 f calc
+Q What does `len("Good day")` give?
+A **8**.
+P 8
+W 7
+E The space counts as a character.
+X There are 7 letters, but 8 characters.
+T c 8
+T i 7
+
+4 c misc
+Q A string has 6 characters. What is the index of its last character?
+A **5**, or minus 1.
+P 5 / -1 / minus 1
+W 6
+E Counting starts at 0, so the last is one less than the length.
+X Index 6 causes an IndexError.
+T c 5
+T c -1
+T i 6
+
+5 c scen
+Q Which error does this program cause?
+```python
+word = "cat"
+print(word[3])
+```
+A An **IndexError**.
+P indexerror / index error / index / out of range
+W valueerror / nameerror / keyerror / displays t
+E The positions are 0, 1 and 2.
+X It does not display t.
+T c IndexError
+T i it displays t
+
+6 f calc
+Q What does `"Python"[1:4]` give?
+A **yth**.
+P yth
+W pyth / ytho
+E It takes positions 1, 2 and 3.
+X Position 4 is not included.
+T c yth
+T i ytho
+
+7 c calc
+Q What does `"football"[4:]` give?
+A **ball**.
+P ball
+W foot
+E With no end, the slice runs to the end.
+X `"football"[:4]` gives foot.
+T c ball
+T i foot
+
+8 c calc
+Q What does `"football"[:4]` give?
+A **foot**.
+P foot
+W ball / footb
+E With no start, the slice begins at 0.
+X The character at position 4 is not included.
+T c foot
+T i ball
+
+9 c calc
+Q What does `"stressed"[::-1]` give?
+A **desserts**.
+P desserts
+W stressed
+E A step of minus 1 reads the string backwards.
+X The original string is not changed.
+T c desserts
+T i stressed
+
+10 c calc
+Q What does `"abcdef"[::2]` give?
+A **ace**.
+P ace
+W ab / bdf
+E It takes every second character, starting with the first.
+X It does not give the first two characters.
+T c ace
+T i ab
+
+11 c explain
+Q Why can `word[-1]` be better than `word[len(word) - 1]`?
+A It is **shorter** and gives the **last character** whatever the length.
+P shorter / simpler / easier / clearer / any length / whatever the length / don't need the length / do not need the length / doesn't need the length / no need to know / don't have to know / less code / quicker to write / less to type / easier to read
+W it is faster to run
+E Both give the same character.
+X Minus 1 is not a wrong index.
+T c it is simpler and works for any length
+T i it gives the first letter
+
+@ String methods
+
+12 f calc
+Q What does `"hello".upper()` give?
+A **HELLO**, in capitals.
+P hello / capitals / upper case / uppercase
+W hello in lower case / lower case
+E Every letter becomes a capital.
+X `title()` would change only the first letter.
+T c HELLO
+T c capital letters
+T i lower case
+
+13 c output
+Q Why does this program still display ann in small letters?
+```python
+name = "ann"
+name.title()
+print(name)
+```
+A The new string was **not stored**: write `name = name.title()`.
+P not stored / wasn't stored / isn't stored / not saved / wasn't saved / isn't saved / not assigned / wasn't assigned / isn't assigned / thrown away / throws it away / returns a new / new string / name = name / immutable / can't be changed / cannot be changed / doesn't change / does not change / not change the / lost
+W title is spelt wrong
+E String methods return a new string and leave the old one alone.
+X `title()` did run; its answer was thrown away.
+T c the result was not saved
+T c it needs name = name.title()
+T i title is not a real method
+
+14 f misc
+Q What does `strip()` remove from a string?
+A The **spaces** at the **start and end**.
+P spaces / space / whitespace / white space / blank / start and end / both ends / beginning and end
+W all the letters / every space / middle
+E `" hi "` becomes `"hi"`.
+X Spaces between words are kept.
+T c the spaces at the start and end
+T i every space in the middle
+
+15 c calc
+Q What does `"banana".count("a")` give?
+A **3**.
+P 3
+W 6 / 2
+E It counts how many times the letter appears.
+X It does not give a position.
+T c 3
+T i 6
+
+16 c calc
+Q What does `"banana".find("n")` give?
+A **2**.
+P 2
+W 3 / 2 or / or 2
+E It gives the position of the first n.
+X It does not count them.
+T c 2
+T i 3
+
+17 c calc
+Q What does `"cat".replace("c", "h")` give?
+A **hat**.
+P hat
+W cat / chat
+E Each c becomes an h.
+X Nothing is inserted beside the c.
+T c hat
+T i chat
+
+18 f calc
+Q What does `"red green blue".split(" ")` give?
+A A **list** of three strings: `["red", "green", "blue"]`.
+P list / three strings / three words / 3 strings / 3 words / all: red & green & blue
+W one string / redgreenblue
+E The text is cut at each space.
+X It does not give one long string.
+T c ['red', 'green', 'blue']
+T c a list of the three words
+T i redgreenblue
+
+19 c calc
+Q What does `"-".join(["a", "b", "c"])` give?
+A `a-b-c`
+P a-b-c / a b c
+W list / abc / dash at the end
+E The separator goes between the items.
+X There is no dash at the end.
+T c a-b-c
+T i abc
+
+20 c compare need=2
+Q What is the difference between `split` and `join`?
+A `split` turns **one string into a list**; `join` turns **a list into one string**.
+P pair: split ~ into a list / makes a list / gives a list / creates a list / to a list / string into / breaks / separates / cuts / divides / pieces / parts
+P pair: join ~ into a string / into one string / makes a string / to a string / one string / list into / puts together / combines / connects / sticks / back together / glues
+E They are opposites.
+X Neither changes the original value.
+T c split turns a string into a list and join turns a list into a string
+T i join turns a string into a list and split turns a list into a string
+
+21 c scen
+Q A user may type Yes, YES or yes. Write a condition that accepts all three.
+A `reply.lower() == "yes"`
+P lower / upper / casefold / capitalize / title / in ["yes" / all: yes & or
+E Both sides are then in the same case.
+X `reply == "yes"` accepts only small letters.
+T c reply.lower() == "yes"
+T i reply == "yes"
+
+@ Checking and building text
+
+22 c calc
+Q What does `"12a".isdigit()` give?
+A **False**.
+P false
+W true
+E Every character must be a digit.
+X Two digits out of three are not enough.
+T c False
+T i True
+
+23 f output
+Q What does this program display?
+```python
+name = "Sam"
+age = 12
+print(f"{name} is {age}")
+```
+A **Sam is 12**.
+P all: sam & 12
+W name is age / {name
+E The values replace the names in braces.
+X Without the `f`, the braces would be displayed.
+T c Sam is 12
+T i name is age
+
+24 c output
+Q What does this program display?
+```python
+price = 4.5
+print(f"{price:.2f}")
+```
+A **4.50**.
+P 4.50 / 4.5
+W 5 / 4.5 or / or 4.5
+E `.2f` shows two decimal places.
+X The stored value is still 4.5.
+T c 4.50
+T i 5
+
+25 c output
+Q What does this program display?
+```python
+word = "level"
+print(word == word[::-1])
+```
+A **True**.
+P true
+W false
+E The word reads the same backwards: it is a palindrome.
+X It does not display the word.
+T c True
+T i False
+
+26 c exam self exam=4
+Q Write a program that asks for a full name such as `ada lovelace` and displays the initials in capitals: AL.
+A For example:
+```python
+full = input("Full name: ").strip().upper()
+first, last = full.split(" ")
+print(first[0] + last[0])
+```
+P The name is read, with spare spaces removed
+P The name is split at the space
+P The first character of each part is taken with index 0
+P The initials are in capitals and displayed together
+E Changing to capitals first means it is done only once.
+X `full[0] + full[1]` would give the first two letters of the first name.

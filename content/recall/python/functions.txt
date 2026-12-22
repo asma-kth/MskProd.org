@@ -1,0 +1,362 @@
+@ Defining and calling
+
+1 f explain
+Q Why put code in a function?
+A So it can be **used again** without writing it twice.
+P used again / use it again / reuse / reused / reusable / many times / more than once / repeat / repeating / not repeat / twice / once / shorter / easier to read / easier to test / organised / organise / organised / smaller parts / break
+W makes the computer faster
+E A mistake then has to be fixed in one place only.
+X Code in a function does not run any faster.
+T c so you can reuse it
+T i to make it faster
+
+2 f output
+Q What does this program display?
+```python
+def hello():
+    print("Hi")
+
+print("Start")
+```
+A **Start**.
+P start
+W hi
+E The function is defined, but never called.
+X Defining a function does not run it.
+T c Start
+T i Hi
+
+3 f output
+Q What does this program display?
+```python
+def cheer(team):
+    print("Go", team)
+
+cheer("Reds")
+cheer("Blues")
+```
+A **Go Reds**, then **Go Blues**.
+P seq: reds & blues
+W go team
+E The function runs once for each call.
+X `team` is replaced by the value that is passed in.
+T c Go Reds Go Blues
+T i Go team
+
+4 f misc
+Q In `def cheer(team):` and `cheer("Reds")`, which is the parameter?
+A `team`
+P team
+W reds
+E The parameter is the name in the definition.
+X `"Reds"` is the argument.
+T c team
+T i "Reds"
+
+5 f output
+Q What does this program display?
+```python
+def double(n):
+    return n * 2
+
+print(double(4) + 1)
+```
+A **9**.
+P 9
+W 8 / 10
+E The call becomes 8, and then 1 is added.
+X The 1 is added after the doubling.
+T c 9
+T i 10
+
+6 c output
+Q What does this program display?
+```python
+def add(a, b):
+    print(a + b)
+
+x = add(2, 3)
+print(x)
+```
+A **5**, then **None**.
+P seq: 5 & none
+E The function prints 5, but it returns nothing.
+X x does not hold 5.
+T c 5 None
+T i 5 5
+
+7 c compare need=2
+Q What is the difference between `print` and `return` in a function?
+A `print` **shows** a value to the **user**; `return` **gives** it back to the **program**.
+P pair: print ~ user / screen / shows / show / displays / display
+P pair: return ~ program / back / code that called / stored / store / used later / use it later / caller / reuse / variable
+E A returned value can be stored and used again.
+X They do not do the same job.
+T c print shows it on the screen and return gives it back to the program
+T i return shows it on the screen and print gives it back to the program
+
+8 c output
+Q What does this program display?
+```python
+def check(n):
+    if n > 10:
+        return "big"
+    return "small"
+
+print(check(50))
+```
+A **big**.
+P big
+W small
+E `return` ends the function at once, so the last line is not reached.
+X Only one value is returned.
+T c big
+T i small
+
+9 c output
+Q What does this program display?
+```python
+def total(price, quantity=1):
+    return price * quantity
+
+print(total(6))
+```
+A **6**.
+P 6
+W error / 6 or / or 6
+E No quantity is given, so the default, 1, is used.
+X Leaving out a value with a default is not an error.
+T c 6
+T i an error
+
+10 c output
+Q What does this program display?
+```python
+def take(a, b):
+    return a - b
+
+print(take(b=2, a=10))
+```
+A **8**.
+P 8
+W -8 / minus 8
+E Named arguments go where their names say.
+X The order in the call does not matter here.
+T c 8
+T i -8
+
+11 c scen
+Q Which error does this program cause?
+```python
+def area(w, h):
+    return w * h
+
+area(5)
+```
+A A **TypeError**: one argument is **missing**.
+P typeerror / type error / missing / isn't a second / not a second / no second / not enough arguments / needs two / only one argument
+W returns 5 / 25 / syntaxerror / nameerror
+E `h` has no default value.
+X Python does not guess a value for h.
+T c TypeError
+T i it returns 25
+
+12 c output
+Q What does this program display?
+```python
+def low_high(n):
+    return min(n), max(n)
+
+a, b = low_high([4, 1, 9])
+print(b)
+```
+A **9**.
+P 9
+W 1 / 4 / 9 or / or 9
+E Two values come back and are unpacked into a and b.
+X a holds the 1.
+T c 9
+T i 1
+
+@ Scope
+
+13 f def
+Q What does the scope of a variable mean?
+A **Where** in the program it can be **used**.
+P where it can be / where you can / where it is / where it exists / where in the program / where the variable / which part / which parts / part of the program / parts of the program / area / region
+W how big / how large / its value
+E A local variable's scope is its own function.
+X It is not the size of the variable.
+T c where in the program it can be used
+T i how big it is
+
+14 c scen
+Q Which error does this program cause?
+```python
+def work():
+    answer = 42
+
+work()
+print(answer)
+```
+A A **NameError**.
+P nameerror / name error / not defined / doesn't exist / does not exist
+W displays 42 / typeerror
+E `answer` is local, so it exists only inside `work`.
+X It does not display 42.
+T c NameError
+T i it displays 42
+
+15 c output
+Q What does this program display?
+```python
+x = 5
+
+def change():
+    x = 10
+
+change()
+print(x)
+```
+A **5**.
+P 5
+W 10 / 5 or / or 5
+E The function makes its own local x.
+X The global x is not touched.
+T c 5
+T i 10
+
+16 c explain
+Q Why are parameters better than global variables for giving a function its data?
+A The function **depends only on what it is given**, so it is **easier to test** and reuse.
+P only on what / easier to test / easy to test / test it / reuse / reused / reusable / anywhere can change / changed by accident / by accident / accidentally / changed elsewhere / hard to find / easier to find / bugs / side effects / other programs / different values / clear what
+W faster
+E A global can be changed by any part of the program.
+X It is not about speed.
+T c it is easier to test and reuse
+T i it is faster
+
+17 c misc
+Q Two functions both use a local variable called `total`. Do they interfere with each other?
+A **No**: each has its **own**.
+P each has its own / own variable / own total / own copy / separate / separately / different variables / don't affect / do not affect / doesn't affect / not affect / independent / they are both local / they are local / local to / no they are
+W yes they
+E That is one benefit of local variables.
+X Sharing a name does not mean sharing a value.
+T c no, they are separate variables
+T i yes they do
+
+18 s misc
+Q Which keyword lets a function change a global variable?
+A `global`
+P global
+W local / def / public
+E Most of the time, return a value instead.
+X Reading a global needs no keyword.
+T c global
+T i def
+
+@ Structure
+
+19 f misc
+Q How many jobs should one function do?
+A **One**.
+P only one / just one / one job / single / all: one / all: 1
+W as many / several / many jobs
+E Then its name can say exactly what it does.
+X A function that does five things is hard to test.
+T c one
+T i as many as possible
+
+20 f misc
+Q Which is the better name for a function that returns the average mark: `do_it` or `average_mark`?
+A `average_mark`
+P average mark / average_mark / the second / second one
+W do_it / do it / first
+E The name says what comes back.
+X `do_it` says nothing.
+T c average_mark
+T i do_it
+
+21 c explain
+Q What does the `main()` function usually do in a program?
+A It **calls the other functions** in order.
+P calls the other / calls other / runs the other / runs other / controls / starts the program / runs the program / in order / puts together / brings together / calls all
+W does all the work / stores
+E It reads like a summary of the whole program.
+X The detail belongs in the smaller functions.
+T c it calls the other functions
+T i it stores the variables
+
+22 c scen
+Q Which error does this program cause?
+```python
+greet()
+
+def greet():
+    print("Hi")
+```
+A A **NameError**: it is called **before** it is defined.
+P nameerror / name error / not defined / before it is defined / before it's defined / doesn't exist yet / does not exist yet
+W displays hi / syntaxerror / typeerror
+E Lines run from top to bottom.
+X Move the call below the definition.
+T c NameError
+T i it displays Hi
+
+23 c misc
+Q Which text belongs in a function's docstring?
+A A short **description** of the function's **job**.
+P description / describe / describes / describing / explanation / explain / explains / explaining / purpose / job / what it does / what the function does / summary / how to use
+W the answer / the code
+E It goes at the top of the function, and `help()` displays it.
+X It does not change what the function does.
+T c what the function does
+T i the answer
+
+24 c scen
+Q Write the first line of a function called `area` that needs a width and a height.
+A `def area(width, height):`
+P def area(width, height) / def area(w, h) / all: def & area & width & height / all: def & area & w & h
+W area(width, height) = / function area
+E It needs `def`, a name, brackets and a colon.
+X A call has no `def` and no colon.
+T c def area(width, height):
+T i function area(width, height)
+
+25 s output
+Q What does this program display?
+```python
+def add_item(items):
+    items.append("milk")
+
+shop = ["eggs"]
+add_item(shop)
+print(len(shop))
+```
+A **2**.
+P 2
+W 1 / 2 or / or 2
+E The function receives the same list, so the change is seen outside.
+X A list is not copied when it is passed in.
+T c 2
+T i 1
+
+26 c exam self exam=4
+Q Write a function `ticket_price(age)` that returns 5 for under 16s and 9 for everyone else. Then use it to display the total for ages 12, 15 and 40.
+A For example:
+```python
+def ticket_price(age):
+    if age < 16:
+        return 5
+    return 9
+
+total = ticket_price(12) + ticket_price(15) + ticket_price(40)
+print("Total:", total)
+```
+P `def` line with the right name and parameter
+P The right price is returned for ages under 16 and for others
+P The function returns the price and does not print it
+P The function is called for each age and the total, 19, is displayed
+E Returning is what makes the addition possible.
+X If the function printed the price, the calls would each give None.

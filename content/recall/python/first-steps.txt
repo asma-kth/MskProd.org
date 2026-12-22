@@ -1,0 +1,313 @@
+@ Output
+
+1 f term
+Q Which Python function displays text on the screen?
+A **print()**.
+P print
+W input / display / echo / show
+E `print("Hi")` shows Hi.
+X `input()` reads what the user types.
+T c print
+T i input
+
+2 f output
+Q What does this program display?
+```python
+print("Ready", "steady", "go")
+```
+A **Ready steady go**, on one line.
+P seq: ready & steady & go
+W readysteadygo / commas
+E Each comma puts one space between the items.
+X The commas themselves are not displayed.
+T c Ready steady go
+T i go steady ready
+
+3 f output
+Q What does this program display?
+```python
+print("5 + 3")
+```
+A `5 + 3`, exactly as written.
+P 5+3 / 5 + 3
+W 8
+E Text in quotation marks is not worked out.
+X Without the quotation marks it would show 8.
+T c 5 + 3
+T i 8
+
+4 f output
+Q What does this program display?
+```python
+print(5 + 3)
+```
+A **8**.
+P 8
+W 5+3 / 5 + 3
+E There are no quotation marks, so Python does the sum.
+X It does not show the sum itself.
+T c 8
+T i 5 + 3
+
+5 f misc
+Q How many lines does this program display?
+```python
+print("One")
+print("Two")
+print("Three")
+```
+A **Three**: one for each `print`.
+P 3
+W 3 or / or 3
+E Each `print` starts a new line.
+X The words do not run together on one line.
+T c 3
+T c three lines
+T i 1
+
+6 f misc
+Q In `print("Hello")`, what is the argument?
+A `"Hello"`, the value in the **brackets**.
+P hello / value in the brackets / inside the brackets / in the brackets
+W the word print / print is
+E An argument is what you give to a function.
+X `print` is the name of the function.
+T c "Hello"
+T i the word print
+
+7 f def
+Q What is a string?
+A **Text**, written inside **quotation marks**.
+P text / characters / letters / words
+W a number / a list
+E `"Hello"` and `"42"` are both strings.
+X A number without quotation marks is not a string.
+T c text in quotation marks
+T i a whole number
+
+8 f def
+Q What is a function?
+A A **named piece of code** that does a **job**.
+P named / name / piece of code / block of code / section of code / does a job / performs a job / carries out a task / does a task / performs a task / reusable
+W a variable / a mistake
+E `print` and `input` are functions.
+X A function is not a stored value.
+T c a named piece of code that does a job
+T i a mistake in the code
+
+@ Comments
+
+9 f explain
+Q Why do programmers write comments?
+A To **explain** the code to **people**.
+P explain / explains / explaining / understand / remind / reminder / notes / note / describe / other programmers / others / reader / remember
+W makes it run faster / make it run faster / tell the computer
+E Python ignores them completely.
+X A comment does not change what the program does.
+T c to explain what the code does
+T i to make it run faster
+
+10 f output
+Q What does this program display?
+```python
+# print("Hidden")
+print("Shown")
+```
+A **Shown**.
+P shown
+W hidden
+E The first line is a comment, so it does not run.
+X The word Hidden never appears.
+T c Shown
+T i Hidden Shown
+
+11 c explain
+Q Why is `x = x + 1  # add one to x` a poor comment?
+A It only **repeats the code** and does not say **why**.
+P repeats / repeat / repeating / already says / already clear / already tells / obvious / says the same / same as the code / reason / not why / doesn't say why / does not say why / doesn't explain why / does not explain why / no new information / not useful / isn't useful / not helpful / isn't helpful / unnecessary / can see
+E A good comment gives the reason.
+X It is not poor because it is short.
+T c it just says what the code already says
+T i it is too short
+
+@ Errors
+
+12 f misc
+Q In an error message, which line should you read first?
+A The **last** line.
+P last / bottom / final
+W first line / top line
+E It names the problem.
+X The top line often shows only where the program started.
+T c the last line
+T i the first line
+
+13 f scen
+Q This program will not start. Which kind of error does it contain?
+```python
+print("Hello"
+```
+A A **syntax error**: the closing bracket is missing.
+P syntax / syntaxerror
+W runtime / name / logic / type
+E Python cannot make sense of the line, so nothing runs.
+X A runtime error happens only once a program is running.
+T c SyntaxError
+T i NameError
+
+14 f scen
+Q Which error does this program cause?
+```python
+name = "Sam"
+print(nmae)
+```
+A A **NameError**.
+P nameerror / name
+W syntax / type / value
+E `nmae` is a misspelling of `name`, so Python has never met it.
+X The syntax is correct, so it is not a syntax error.
+T c NameError
+T i SyntaxError
+
+15 c scen
+Q Which error does this program cause?
+```python
+print("Age: " + 15)
+```
+A A **TypeError**.
+P typeerror / type
+W value / name / syntax
+E Text and a number cannot be joined with `+`.
+X `"Age: " + "15"` would work.
+T c TypeError
+T i NameError
+
+16 c scen
+Q Which error does `int("ten")` cause?
+A A **ValueError**.
+P valueerror / value
+W type / name / syntax
+E A string is allowed, but this one cannot become a number.
+X `int("10")` would work.
+T c ValueError
+T i TypeError
+
+17 f scen
+Q Which error does this program cause?
+```python
+print(10 / 0)
+```
+A A **ZeroDivisionError**.
+P zerodivisionerror / zero division / divide by zero / dividing by zero / division by zero / can't divide by zero / cannot divide by zero / divide by 0 / can't divide by 0 / cannot divide by 0
+W syntax / name / value
+E Nothing can be divided by 0.
+X The answer is not 0.
+T c ZeroDivisionError
+T i SyntaxError
+
+18 c scen
+Q Which error does this program cause?
+```python
+if 5 > 3:
+print("Yes")
+```
+A An **IndentationError**.
+P indentationerror / indentation / indent
+W name / value / type
+E The line under `if` must be indented.
+X The colon is there, so that is not the problem.
+T c IndentationError
+T i NameError
+
+19 c compare need=2
+Q When is a syntax error found, and when is a runtime error found?
+A A **syntax** error is found **before** the program runs; a **runtime** error happens **while** it is running.
+P pair: syntax ~ before / not run / won't run / doesn't run / will not run / does not run / never runs / can't run / cannot run / won't start / doesn't start / does not start / can't start / cannot start / stops it running
+P pair: runtime / run time ~ while / during / when it is running / when the program is running / as it runs / crashes / crash / once it is running
+E Dividing by zero is a runtime error.
+X A program with a syntax error does not run at all.
+T c a syntax error is found before it runs and a runtime error happens while it is running
+T i a runtime error is found before it runs and a syntax error happens during running
+
+20 c output
+Q How many lines are displayed before this program stops with an error?
+```python
+print("One")
+print("Two")
+print(three)
+print("Four")
+```
+A **Two**.
+P 2
+W 2 or / or 2
+E The third line causes a NameError and the program stops there.
+X Four is never displayed.
+T c 2
+T i 3
+
+21 c misc
+Q A line has an error that you cannot see. Which line is worth checking next?
+A The **line above** it.
+P above / before / previous / one up
+W below / after / last line
+E A bracket left open on one line is often reported on the next.
+X The end of the program is rarely the cause.
+T c the line before
+T i the line after
+
+@ Good habits
+
+22 f explain
+Q Why give a variable a name such as `total_cost` and not `tc`?
+A So that people can see **what it holds**.
+P what it holds / what it is / what it stores / what it means / what it does / understand / clear / clearer / easier to read / easy to read / readable / meaning / meaningful / remember / describes / describe / tells you
+W it runs faster / makes it faster
+E Clear names save comments.
+X Python treats both names in the same way.
+T c it is easier to understand
+T i it runs faster
+
+23 f misc
+Q You are not sure what a variable holds. What is the quickest way to find out?
+A **Print** it.
+P print / display it / output it
+W guess / delete
+E Professionals do this every day.
+X Changing the code at random hides the problem.
+T c print it
+T i guess
+
+24 c scen
+Q A student writes 50 lines before running any of them, and it fails. What should they do next time?
+A Run it **every few lines**.
+P every few lines / few lines / more often / regularly / as they go / as you go / small / smaller / after each / bit by bit / little by little / step by step / one part at a time / test each / earlier / sooner
+W write more / more lines
+E Then a new error must be in the last few lines.
+X Writing less code overall is not the point.
+T c run it more often
+T i write 100 lines
+
+25 f scen
+Q This line should display Hello, but it causes an error. What is missing? `print(Hello)`
+A **Quotation marks** around Hello.
+P quotation marks / quotes / quotation / speech marks / inverted commas / quote marks / apostrophes
+W bracket / colon / comma
+E `print("Hello")` works.
+X Without them, Python looks for a variable called Hello.
+T c quotation marks
+T c speech marks around Hello
+T i a colon
+
+26 c exam self exam=3
+Q Write a program that displays the name of your school on one line and your year group on the next. Include a useful comment.
+A For example:
+```python
+# Heading for my homework sheets
+print("Riverside School")
+print("Year 9")
+```
+P Two `print` lines, in the right order
+P Quotation marks around all of the text
+P A comment, starting with a hash, that says something useful
+E Each `print` starts a new line.
+X A comment such as "prints text" adds nothing.

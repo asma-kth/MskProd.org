@@ -1,0 +1,307 @@
+@ Variables
+
+1 f def
+Q What is a variable?
+A A **name** for a **value** that can **change** while the program runs.
+P name / named / stores / store / holds / hold / value / can change / memory
+W a mistake / a comment
+E `age = 14` creates a variable called age.
+X A value that should not change is a constant.
+T c a name that stores a value
+T i a mistake
+
+2 f misc
+Q In `age = 14`, what does the equals sign do?
+A It **gives the value** 14 to age: **assignment**.
+P assign / assigns / assignment / gives / sets / stores / store / puts / makes age / value to
+W compares / compare / checks / tests
+E The right side is worked out first.
+X Comparing uses two equals signs.
+T c it assigns 14 to age
+T c stores 14 in age
+T i it checks whether age is 14
+
+3 f output
+Q What does this program display?
+```python
+points = 20
+points = points - 5
+print(points)
+```
+A **15**.
+P 15
+E 20 minus 5 is stored back in points.
+X The old value, 20, is replaced.
+T c 15
+T i 20
+
+4 c output
+Q What does this program display?
+```python
+a = 3
+b = a
+a = 10
+print(b)
+```
+A **3**.
+P 3
+W 10 / 3 or / or 3
+E b was given the value a had at that moment.
+X Changing a later does not change b.
+T c 3
+T i 10
+
+5 c output
+Q What does this program display?
+```python
+total = 4
+total *= 3
+total += 1
+print(total)
+```
+A **13**.
+P 13
+E 4 times 3 is 12, and then 1 is added.
+X `*=` multiplies; it does not replace the value with 3.
+T c 13
+T i 16
+
+6 f misc
+Q Write `lives = lives - 1` in a shorter way.
+A `lives -= 1`
+P lives -= 1 / -=
+W =-
+E It subtracts 1 and stores the result.
+X `lives =- 1` would set lives to minus 1.
+T c lives -= 1
+T i lives =- 1
+
+7 c output
+Q What happens when this program runs?
+```python
+print(score)
+score = 10
+```
+A A **NameError**: score is used **before** it has a value.
+P nameerror / name error / error / not defined / isn't defined / doesn't exist / does not exist / not exist / before it / no value yet
+W displays 10 / prints 10 / shows 10
+E Lines run from top to bottom.
+X Python does not look ahead for the value.
+T c a NameError
+T i it displays 10
+
+@ Naming
+
+8 f misc
+Q Why is `first name` not allowed as a variable name?
+A It contains a **space**.
+P space / spaces / can't have spaces / cannot have spaces / no spaces / can't have a space / cannot have a space / not have spaces / two words / gap
+W too long / capital
+E Use an underscore: `first_name`.
+X The length is not a problem.
+T c you can't have spaces
+T i it is too long
+
+9 f misc
+Q Why is `3rd_place` not allowed as a variable name?
+A It **starts with a digit**.
+P starts with / start with / begins with / begin with / digit first / number first / number at the start / number at the beginning
+W underscore
+E A name must start with a letter or an underscore.
+X Digits are allowed later in the name.
+T c it starts with a number
+T i it has an underscore
+
+10 f misc
+Q Do `Score` and `score` refer to the same variable? Explain why.
+A **No**: Python is **case sensitive**.
+P case sensitive / case / capital / capitals / upper / different names
+W they are the same / yes they
+E Using the wrong case gives a NameError.
+X They look alike to people, but not to Python.
+T c no, Python is case sensitive
+T i yes they are the same
+
+11 c misc
+Q Why can a variable not be called `for`?
+A `for` is a **keyword** in Python.
+P keyword / reserved / already used / already means / part of the language / part of python / special word / loop / command
+W too short
+E Keywords such as `if` and `class` have a fixed meaning.
+X Short names are allowed.
+T c it is a keyword
+T i it is too short
+
+12 c explain
+Q Why write `VAT_RATE` in capitals?
+A To show that it is a **constant** that should **not change**.
+P constant / not change / shouldn't change / should not change / doesn't change / does not change / never changes / stays the same / fixed
+W makes it faster / important
+E It is a signal to programmers.
+X Python would still let you change it.
+T c it is a constant
+T i to make it faster
+
+@ Data types
+
+13 f misc
+Q Which data type is `-7`?
+A **int**, a whole number.
+P int / integer / whole number
+W float / str / string / bool
+E Negative whole numbers are integers too.
+X It has no decimal part, so it is not a float.
+T c int
+T i float
+
+14 f misc
+Q Which data type is `"3.5"`?
+A **str**, a string.
+P str / string / text
+W float / int / real
+E The quotation marks make it text.
+X Without the quotation marks it would be a float.
+T c string
+T i float
+
+15 f misc
+Q Which data type has only two possible values?
+A **bool**.
+P bool / boolean
+W int / str / string / float
+E They are `True` and `False`.
+X A string can hold any text.
+T c bool
+T i string
+
+16 c output
+Q Which data type is `True`?
+A **bool**, with no quotation marks.
+P bool / boolean
+W str / string
+E `"True"` in quotation marks would be a string.
+X It is not text.
+T c Boolean
+T i string
+
+17 f scen
+Q Which data type suits the temperature of a room, such as 19.5?
+A **float**.
+P float / real / decimal
+W int / integer / str / string / bool
+E It has a decimal part.
+X An int would lose the .5.
+T c float
+T i int
+
+18 c scen
+Q Which data type suits a postcode, such as SW1A 1AA?
+A **str**, a string.
+P str / string / text
+W int / integer / float
+E It contains letters and a space.
+X No one does arithmetic with a postcode.
+T c string
+T i integer
+
+19 c explain
+Q A bank card number has only digits. Why store it as a string?
+A You never do **arithmetic** with it, and a **leading zero** would be lost.
+P arithmetic / maths / never do maths / don't do maths / do not do maths / not do maths / no maths / never add / don't add / not add / never calculate / don't calculate / not calculate / calculate / calculations / calculation / leading zero / zero / zeros / start with 0 / starts with 0
+E Phone numbers follow the same rule.
+X Having only digits does not make it a quantity.
+T c you never do maths with it
+T c the zero at the start would be lost
+T i because it has letters
+
+@ Converting
+
+20 f output
+Q What does this program display?
+```python
+print("4" + "2")
+```
+A **42**.
+P 42
+W 6
+E `+` joins strings together.
+X It does not add them as numbers.
+T c 42
+T i 6
+
+21 f output
+Q What does this program display?
+```python
+print(int("4") + int("2"))
+```
+A **6**.
+P 6
+W 42
+E Both strings become numbers before they are added.
+X Without `int` it would display 42.
+T c 6
+T i 42
+
+22 c output
+Q What does this program display?
+```python
+print(int(9.99))
+```
+A **9**.
+P 9
+W 10
+E `int` cuts off the decimal part.
+X It does not round up to 10.
+T c 9
+T i 10
+
+23 c output
+Q What does this program display?
+```python
+print(round(9.99))
+```
+A **10**.
+P 10
+W 9
+E `round` goes to the nearest whole number.
+X `int(9.99)` would give 9.
+T c 10
+T i 9
+
+24 c output
+Q What does this program display?
+```python
+print("ha" * 3)
+```
+A **hahaha**.
+P hahaha
+W error / ha3
+E Multiplying a string repeats it.
+X It does not cause an error.
+T c hahaha
+T i ha3
+
+25 c scen
+Q `age` holds the number 14. Which change makes `"Age: " + age` work?
+A Use `str(age)`.
+P str / string
+W int / float
+E `+` joins only strings to strings.
+X `int(age)` would leave it as a number.
+T c "Age: " + str(age)
+T i int(age)
+
+26 c exam self exam=3
+Q A program stores a ticket price of £4.50 and a number of tickets. Write code that works out the total and displays it with a label.
+A For example:
+```python
+price = 4.50
+tickets = 3
+total = price * tickets
+print("Total:", total)
+```
+P Suitable names and values, with the price as a float
+P The total is calculated and stored
+P The total is displayed with a label
+E This shows Total: 13.5.
+X Putting quotation marks around 4.50 would make it text.

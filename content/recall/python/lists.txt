@@ -1,0 +1,355 @@
+@ Using a list
+
+1 f def
+Q What is a list?
+A An **ordered collection** of values under **one name**.
+P collection / group / several values / many values / multiple values / more than one value / lots of values / set of values / ordered / items / one name / one variable
+W a single value / only one value
+E `[45, 78, 12]` is a list of three numbers.
+X An ordinary variable holds one value.
+T c a collection of values in one variable
+T i a single value
+
+2 f output
+Q What does this program display?
+```python
+pets = ["cat", "dog", "fish"]
+print(pets[1])
+```
+A **dog**.
+P dog
+W cat / fish
+E Index 0 is cat, so index 1 is dog.
+X It is not the first item.
+T c dog
+T i cat
+
+3 f output
+Q What does this program display?
+```python
+pets = ["cat", "dog", "fish"]
+print(len(pets))
+```
+A **3**.
+P 3
+W 2 / 3 or / or 3
+E `len` counts the items.
+X The last index is 2, but the length is 3.
+T c 3
+T i 2
+
+4 f misc
+Q A list has 8 items. What are its first and last indexes?
+A **0** and **7**.
+P 0 7 / 0 and 7 / 0 to 7
+W 8 / 1
+E The last index is one less than the length.
+X Index 8 is out of range.
+T c 0 and 7
+T i 1 and 8
+
+5 c scen
+Q Which error does this program cause?
+```python
+marks = [6, 9]
+print(marks[2])
+```
+A An **IndexError**.
+P indexerror / index error / index / out of range
+W keyerror / valueerror / nameerror / displays 9
+E Two items have indexes 0 and 1 only.
+X It does not display 9.
+T c IndexError
+T i KeyError
+
+6 f output
+Q What does this program display?
+```python
+n = [1, 2, 3]
+n[0] = 9
+print(n)
+```
+A `[9, 2, 3]`
+P 9 2 3 / 9, 2, 3
+W 1 / 9, 1, 2, 3
+E The first item is replaced.
+X Nothing is added to the list.
+T c [9, 2, 3]
+T i [9, 1, 2, 3]
+
+7 c output
+Q What does this program display?
+```python
+n = [10, 20, 30, 40, 50]
+print(n[2:4])
+```
+A `[30, 40]`
+P 30 40 / 30, 40 / 30 and 40
+W 20 / 50
+E It takes indexes 2 and 3.
+X Index 4 is not included.
+T c [30, 40]
+T i [20, 30, 40]
+
+@ Changing a list
+
+8 c output
+Q What does this program display?
+```python
+q = ["a", "b"]
+q.insert(1, "x")
+print(q)
+```
+A `["a", "x", "b"]`
+P seq: a & x & b
+E x goes in at index 1 and b moves along.
+X `append` would put x at the end.
+T c ['a', 'x', 'b']
+T i ['a', 'b', 'x']
+
+9 c output
+Q What does this program display?
+```python
+n = [3, 5, 3, 7]
+n.remove(3)
+print(n)
+```
+A `[5, 3, 7]`
+P 5 3 7 / 5, 3, 7
+W 3, 5, 3 / 3, 5, 7
+E Only the first 3 is removed.
+X It removes the value 3, not the item at index 3.
+T c [5, 3, 7]
+T i [3, 5, 3]
+
+10 c output
+Q What does this program display?
+```python
+stack = [4, 8, 6]
+print(stack.pop())
+```
+A **6**.
+P 6
+W 4 / 8 / 6 or / or 6
+E `pop` removes the last item and gives it back.
+X It does not remove the first item.
+T c 6
+T i 4
+
+11 c compare need=2
+Q What is the difference between `append` and `insert`?
+A `append` adds to the **end**; `insert` adds at a **position** you choose.
+P pair: append ~ end / last / back
+P pair: insert ~ position / index / place / anywhere / where you / choose / chosen / middle / specific
+E `insert` needs an index as well as a value.
+X Neither one replaces an item.
+T c append adds to the end and insert adds at a chosen position
+T i insert adds to the end and append adds at a chosen position
+
+12 c explain
+Q `n` was a list. After `n = n.sort()`, `n` holds None. Why?
+A `sort` changes the list **itself** and **gives back nothing**.
+P itself / in place / changes the list / changes the original / sorts the original / doesn't return / does not return / not return / returns nothing / returns none / no return / gives back nothing / gives nothing back / doesn't give / does not give / nothing back / sorted() / use sorted / new list
+W the list was empty / sort deletes
+E Write `n.sort()` on its own line.
+X `n = sorted(n)` would work, because `sorted` returns a list.
+T c sort doesn't return anything
+T c it sorts the list in place
+T i the list was empty
+
+13 c output
+Q What does this program display?
+```python
+n = [3, 1, 2]
+m = sorted(n)
+print(n)
+```
+A `[3, 1, 2]`
+P 3 1 2 / 3, 1, 2
+W 1, 2, 3 / 1 2 3
+E `sorted` makes a new list and leaves n alone.
+X The sorted copy is in m.
+T c [3, 1, 2]
+T i [1, 2, 3]
+
+14 c output
+Q What does this program display?
+```python
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
+```
+A `[1, 2, 3]`
+P 1 2 3 / 1, 2, 3
+W error
+E a and b are two names for the same list.
+X `b = a` does not make a copy.
+T c [1, 2, 3]
+T i [1, 2]
+
+15 c scen
+Q Which list method makes a real copy of a list, so that changing one leaves the other alone?
+A `copy()`
+P copy / deepcopy
+W append / insert / equals
+E `b = a.copy()` gives b its own list.
+X `b = a` only gives the list a second name.
+T c a.copy()
+T i append
+
+16 s explain
+Q Why is it risky to remove items from a list while looping over it?
+A The items **move along**, so some are **skipped**.
+P skip / skips / skipped / skipping / move / moves / shift / shifts / shifted / miss / misses / missed / index changes / indexes change / positions change / changes the positions / length changes
+W it is too slow
+E Build a new list of the items to keep.
+X Python does not warn you about it.
+T c it skips some items
+T i it is slow
+
+@ Useful functions
+
+17 f output
+Q What does this program display?
+```python
+n = [4, 9, 2]
+print(max(n) - min(n))
+```
+A **7**.
+P 7
+W 9 / 2
+E The largest is 9 and the smallest is 2.
+X This is the range of the values, not their total.
+T c 7
+T i 15
+
+18 c output
+Q What does this program display?
+```python
+n = [4, 6, 8]
+print(sum(n) / len(n))
+```
+A **6.0**.
+P 6
+W 18 / 6 or / or 6
+E 18 divided by 3 is the mean.
+X `/` gives a float, so it shows 6.0.
+T c 6.0
+T i 18
+
+19 c output
+Q What does this program display?
+```python
+names = ["Ann", "Bo", "Cy"]
+print(names.index("Cy"))
+```
+A **2**.
+P 2
+W 3 / 2 or / or 2
+E It gives the position, counting from 0.
+X It is the third item, but its index is 2.
+T c 2
+T i 3
+
+20 f output
+Q What does this program display?
+```python
+names = ["Ann", "Bo", "Cy"]
+print("Di" in names)
+```
+A **False**.
+P false
+W true
+E `in` checks whether the value is in the list.
+X It does not add Di to the list.
+T c False
+T i True
+
+@ Building lists
+
+21 c output
+Q What does this program display?
+```python
+print([n * n for n in range(1, 5)])
+```
+A `[1, 4, 9, 16]`
+P 1 4 9 16 / 1, 4, 9, 16
+W 25 / 0, 1
+E Each number from 1 to 4 is squared.
+X 5 is not included in the range.
+T c [1, 4, 9, 16]
+T i [1, 4, 9, 16, 25]
+
+22 c output
+Q What does this program display?
+```python
+marks = [35, 72, 58, 90]
+print([m for m in marks if m >= 60])
+```
+A `[72, 90]`
+P 72 90 / 72, 90 / 72 and 90
+W 58 / true
+E Only the marks that pass the test are kept.
+X It gives the marks themselves, not True or False.
+T c [72, 90]
+T i [True, True]
+
+23 c scen
+Q Write a list comprehension that makes a list of the lengths of the words in `words`.
+A `[len(w) for w in words]`
+P len(w) for w in words / all: len & for & in words / seq: len & for & words
+W len(words)
+E It works through the words one at a time.
+X `len(words)` gives only the number of words.
+T c [len(w) for w in words]
+T i len(words)
+
+24 s output
+Q What does this program display?
+```python
+grid = [[1, 2], [3, 4], [5, 6]]
+print(grid[1][0])
+```
+A **3**.
+P 3
+W 2 / 1 / 5 / 3 or / or 3
+E `grid[1]` is `[3, 4]`, and index 0 of that is 3.
+X Rows come first and then columns.
+T c 3
+T i 2
+
+25 c output
+Q What does this program display?
+```python
+evens = []
+for n in range(1, 8):
+    if n % 2 == 0:
+        evens.append(n)
+print(evens)
+```
+A `[2, 4, 6]`
+P 2 4 6 / 2, 4, 6
+W 8 / 1, 3
+E The range stops at 7, so 8 is not reached.
+X The list starts empty and grows in the loop.
+T c [2, 4, 6]
+T i [2, 4, 6, 8]
+
+26 c exam self exam=4
+Q Write a program that keeps asking for scores until the user types `done`, then displays the scores in order, highest first.
+A For example:
+```python
+scores = []
+entry = input("Score, or done: ")
+while entry != "done":
+    scores.append(int(entry))
+    entry = input("Score, or done: ")
+print(sorted(scores, reverse=True))
+```
+P An empty list is made before the loop
+P A loop that stops at done, without trying to store it
+P Each score is converted and appended
+P The list is sorted highest first and displayed
+E Read once before the loop and again at its end.
+X `print(scores.sort())` would display None.

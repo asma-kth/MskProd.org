@@ -1,0 +1,271 @@
+@ Input
+
+1 f term
+Q Which function reads what the user types?
+A **input()**.
+P input
+W print / read / int
+E It waits until Enter is pressed.
+X `print()` displays text.
+T c input()
+T i print()
+
+2 f misc
+Q In `name = input("Your name? ")`, what is `"Your name? "` called?
+A The **prompt**.
+P prompt / message / question
+W variable / answer / the name
+E It tells the user what to type.
+X It is not the answer that the user gives.
+T c the prompt
+T i the variable
+
+3 f misc
+Q A user types 25 at an `input()`. Which data type does the program receive?
+A A **string**.
+P string / str / text
+W int / integer / number / float
+E Everything typed arrives as text.
+X Digits do not turn it into a number.
+T c string
+T i int
+
+4 f explain
+Q Why write `int(input("Age: "))` and not just `input("Age: ")`?
+A `input` gives **text**, which must become a **number** for arithmetic.
+P text / string / str / number / integer / convert / converts / converted / cast / casting / maths / arithmetic / calculate / calculations / compare
+W it is faster / shorter
+E Without `int`, comparing age with 18 causes an error.
+X `int` does not check that the age is sensible.
+T c input gives a string and you need a number
+T i it is faster
+
+5 c scen
+Q A user must enter a price such as 2.75. Which function should convert it?
+A `float`.
+P float
+W int / str / round
+E `int("2.75")` causes a ValueError.
+X `int` works only for whole numbers in text.
+T c float
+T i int
+
+6 c scen
+Q `age = int(input("Age: "))`. What happens if the user types twelve in letters?
+A The program **crashes** with a **ValueError**.
+P valueerror / value error / crash / crashes / error / stops
+W converts it / 12 / works
+E `int` cannot turn that word into a number.
+X Python does not understand number words.
+T c a ValueError
+T i it is converted to 12
+
+7 c misc
+Q What does `"25".isdigit()` give?
+A **True**.
+P true
+W false
+E Every character is a digit.
+X It checks the text; it does not convert it.
+T c True
+T i False
+
+8 c output
+Q What does `"-5".isdigit()` give?
+A **False**.
+P false
+W true
+E The minus sign is not a digit.
+X It checks characters, not whether the text could be a number.
+T c False
+T i True
+
+9 c explain
+Q Why end a prompt with a space, as in `"Name: "`?
+A It leaves a **gap** before the user's answer.
+P squashed / against / gap / space between / separate / separates / separated / touching / next to / easier to read / easy to read / neater / looks better / tidy / neat / readable
+W needed to run / python needs
+E Without it the screen shows `Name:Sam`.
+X The program would still run.
+T c so there is a gap between the prompt and the answer
+T i Python needs it to run
+
+@ Arithmetic
+
+10 f calc
+Q What does `20 // 6` give?
+A **3**.
+P 3
+W 3.33 / 2
+E 6 goes into 20 three whole times.
+X The remainder, 2, is found with `%`.
+T c 3
+T i 3.33
+
+11 f calc
+Q What does `20 % 6` give?
+A **2**.
+P 2
+W 3
+E 6 goes in 3 times, leaving 2.
+X It is not a percentage.
+T c 2
+T i 3
+
+12 f calc
+Q What does `4 ** 2` give?
+A **16**.
+P 16
+W 8
+E `**` means to the power of.
+X 4 times 2 would be 8.
+T c 16
+T i 8
+
+13 c calc
+Q Which data type is the result of `9 / 3`?
+A **float**: the result is 3.0.
+P float / 3.0 is a float / decimal
+W int / integer / string
+E `/` always gives a float, even when it divides exactly.
+X `9 // 3` would give the int 3.
+T c float
+T i int
+
+14 c calc
+Q What does `2 + 3 * 4` give?
+A **14**.
+P 14
+W 20
+E Multiplication comes first.
+X Working from left to right would give 20.
+T c 14
+T i 20
+
+15 c calc
+Q What does `(2 + 3) * 4` give?
+A **20**.
+P 20
+W 14
+E The brackets come first.
+X Without them it would be 14.
+T c 20
+T i 14
+
+16 c calc
+Q What does `3 % 5` give?
+A **3**.
+P 3
+W 0 / 0.6 / 2 / 3 or / or 3
+E 5 goes in no times, so all of the 3 is left.
+X It is not 0.
+T c 3
+T i 0
+
+17 c scen
+Q `minutes` holds 135. Which expression gives the number of whole hours?
+A `minutes // 60`
+P minutes // 60 / // 60 / 135 // 60 / integer division
+W % 60
+E 135 // 60 is 2.
+X `minutes % 60` gives the 15 minutes left over.
+T c minutes // 60
+T i minutes % 60
+
+18 c scen
+Q Every tenth customer wins a prize. Write a condition that is true for customers 10, 20, 30 and so on.
+A `customer % 10 == 0`
+P % 10 == 0 / %10==0 / % 10 / mod 10 / remainder
+W // 10
+E There is no remainder when 10 divides exactly.
+X `customer == 10` is true only once.
+T c customer % 10 == 0
+T i customer // 10 == 0
+
+@ Comparison and logic
+
+19 f misc
+Q Which operator gives True when both sides are the same?
+A `==`
+P == / two equals / double equals / equals equals
+W != / one equals
+E `x == 5` gives True or False.
+X A single `=` assigns a value.
+T c ==
+T i !=
+
+20 f output
+Q What does `7 != 7` give?
+A **False**.
+P false
+W true
+E `!=` means not equal to, and they are equal.
+X The two sevens are the same.
+T c False
+T i True
+
+21 f output
+Q What does `5 >= 5` give?
+A **True**.
+P true
+W false
+E Greater than **or equal to** includes 5 itself.
+X `5 > 5` would be False.
+T c True
+T i False
+
+22 c output
+Q What does `4 > 2 and 1 > 3` give?
+A **False**.
+P false
+W true
+E `and` needs both sides to be true.
+X One true side is enough only for `or`.
+T c False
+T i True
+
+23 c output
+Q What does `4 > 2 or 1 > 3` give?
+A **True**.
+P true
+W false
+E `or` needs only one true side.
+X `and` would give False here.
+T c True
+T i False
+
+24 c output
+Q What does `not (3 == 3)` give?
+A **False**.
+P false
+W true
+E `3 == 3` is True, and `not` reverses it.
+X It does not remove the numbers.
+T c False
+T i True
+
+25 c scen
+Q Write a condition that is true when `age` is under 5 or over 65.
+A `age < 5 or age > 65`
+P all: age < 5 & age > 65
+W 5 and age / 5 and >
+E Each side of `or` needs its own full comparison.
+X With `and` it could never be true.
+T c age < 5 or age > 65
+T i age < 5 and age > 65
+
+26 c exam self exam=4
+Q Write a program that asks for a number of sweets and a number of children, then displays how many sweets each child gets and how many are left over.
+A For example:
+```python
+sweets = int(input("Sweets: "))
+children = int(input("Children: "))
+print("Each gets", sweets // children)
+print("Left over:", sweets % children)
+```
+P Both inputs are converted to integers
+P Integer division gives the share
+P Modulus gives the number left over
+P Both results are displayed with a label
+E 20 sweets and 6 children give 3 each and 2 left over.
+X Using `/` would give each child 3.33 sweets.
