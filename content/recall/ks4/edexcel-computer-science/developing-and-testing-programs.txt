@@ -1,0 +1,330 @@
+@ Subprograms
+
+1 f def need=2
+Q What is a subprogram?
+A A **named block of code** that can be **called** from elsewhere in the program.
+P named / name / block of code / section of code / piece of code / chunk of code / set of instructions / group of instructions / lines of code
+P called / call / calls / calling / run from / used again / reused / reuse / anywhere / elsewhere
+E `area(4, 7)` calls a subprogram called `area`.
+X A subprogram is not a separate program: it is part of one.
+T c a named block of code that can be called from elsewhere
+T c a piece of code with a name that you can call
+T p a block of code
+
+2 f compare
+Q What does a function do that a procedure does not?
+A It **returns a value** to the code that called it.
+P return / returns / returned / returning / gives back / sends back / passes back / hands back
+E `size = area(4, 7)` stores the value that `area` returns.
+X Both can take parameters: returning a value is the difference.
+T c it returns a value
+T c a function gives a value back
+T i it takes parameters
+
+3 f term
+Q Which Python keyword starts the definition of a subprogram?
+A **def**.
+P def
+E `def area(width, height):` defines a function called `area`.
+X Python has one keyword for both procedures and functions.
+T c def
+T i function
+
+4 f term
+Q Which Python keyword sends a value back from a function?
+A **return**.
+P return
+W print
+E `return width * height` sends the result back to the call.
+X `print` shows a value on screen; it does not send it back.
+T c return
+T i print
+
+5 c misc
+Q `greet("Amira")` is a line on its own, and nothing is stored. What kind of subprogram is `greet` most likely to be?
+A A **procedure**: it carries out a task and returns nothing.
+P procedure
+W function
+E A function's value is usually stored or used, as in `size = area(4, 7)`.
+X Calling it on a line of its own suggests no value comes back.
+T c a procedure
+T i a function
+
+6 c term
+Q In `size = area(4, 7)`, what are 4 and 7?
+A **Arguments**: the values passed in.
+P argument / arguments
+W parameter / parameters
+E The parameters are the names in the definition, such as `width` and `height`.
+X 4 and 7 are not parameters: parameters are the names that receive them.
+T c arguments
+T i parameters
+
+7 c output
+Q What does `area(4, 7)` return?
+```python
+def area(width, height):
+    return width * height
+```
+A **28**: 4 times 7.
+P 28
+E `return` sends the value back to the call.
+X It does not return 11: the code multiplies.
+T c 28
+T i 11
+
+8 c explain
+Q Why do parameters make a subprogram reusable?
+A The same code can work on **different values** each time it is called.
+P different values / different value / different inputs / different data / different numbers / different sizes / any values / any value / any numbers / any inputs / any data / other values / each time it is called / each call / every call / every time it is called
+E A subprogram that only works out the area of a four by seven rectangle is useless.
+X Parameters do not make code faster: they make it flexible.
+T c the same code can work on different values each time
+T c you can pass in any numbers
+T i it runs faster
+
+9 c explain
+Q Give one benefit of putting a task in a subprogram.
+A It is written **once** and **called wherever needed**, changed in **one place**, **tested on its own**, and makes the main program **easier to read**.
+P once / one place / no repetition / not repeated / don't repeat / do not repeat / don't have to repeat / avoid repeating / avoids repetition / less repetition / reuse / reused / reusable / call it again / called again / called many times / tested on its own / test it on its own / tested separately / test separately / easier to test / easier to read / readable / easier to follow / easier to understand / easier to change / easier to maintain / named steps
+E The main program reads as a list of named steps.
+X A subprogram does not make the program run faster.
+T c the code is written once and can be called again
+T c each one can be tested on its own
+T c you only change it in one place
+T i it makes the program run faster
+
+10 f output
+Q What is printed by `greet("Ben")`?
+```python
+def greet(name):
+    print("Hello", name)
+```
+A **Hello Ben**.
+P hello ben
+W hello name
+E The argument "Ben" is passed into the parameter `name`.
+X It does not print the word name: it prints the value passed in.
+T c Hello Ben
+T i Hello name
+
+@ Scope
+
+11 c def
+Q What is a local variable?
+A A variable created **inside a subprogram**: it exists only **while that subprogram runs** and **cannot be seen** from outside.
+P inside / within / in the subprogram / in a subprogram / in a function / in a procedure / only while / while it runs / only exists / exists only / only be used / only used / cannot be seen / can't be seen / not visible / only visible / only accessed / can't be accessed / cannot be accessed
+W everywhere / whole program / anywhere in the program / global
+E Each call to the subprogram creates it fresh.
+X A local variable cannot be used by the rest of the program.
+T c a variable created inside a subprogram that only exists while it runs
+T c one that can only be used within the function
+T i a variable that can be used anywhere in the program
+
+12 s trace
+Q What does `tally()` return the third time it is called?
+```python
+def tally():
+    count = 0
+    count = count + 1
+    return count
+```
+A **1**: `count` is local, so it starts again at 0 on every call.
+P all: 1
+W 1 or / or 1 / 3 or / or 3
+E Local variables are created fresh each time the subprogram runs.
+X It does not return 3: the value is not kept between calls.
+T c 1
+T c it returns 1 every time
+T i 3
+
+13 c explain
+Q Why are local variables the right default?
+A Two subprograms can each use the **same name** without **interfering**, and each can be **tested on its own**.
+P same name / same names / same variable name / interfere / interfering / interference / without interfering / don't interfere / do not interfere / won't interfere / affect each other / don't affect / doesn't affect / without affecting / clash / clashes / don't clash / conflict / conflicts / can't be changed by accident / cannot be changed by accident / can't be changed accidentally / tested on its own / tested separately / test separately / self contained / independent / memory
+E Two subprograms can each have a variable called `i`.
+X Local variables are not about typing speed.
+T c two subprograms can use the same name without interfering
+T c they can't be changed by accident elsewhere
+T i they are quicker to type
+
+14 c explain need=2
+Q When is a local variable created, and when does it disappear?
+A It is created when the subprogram **is called** and disappears when the subprogram **ends**.
+P called / call / starts / start / begins / begin / runs / is run
+P ends / end / finishes / finished / returns / is over / done / completes
+E That is why `count` starts again at 0 on every call.
+X A local variable does not last for the whole program.
+T c when the subprogram is called, and when it ends
+T c it is made when the function starts and removed when it finishes
+T p when it is called
+
+15 c term
+Q What name is given to the part of a program where a variable can be used?
+A Its **scope**.
+P scope
+E A local variable's scope is the subprogram it was created in.
+X Scope is not the size of the value a variable can hold.
+T c scope
+T i range
+
+@ Readable and maintainable code
+
+16 c misc need=2
+Q Give two features of readable, maintainable code.
+A Any two: **meaningful identifiers**, **comments** that explain why, **consistent indentation** and blank lines, **constants** and **subprograms**.
+P meaningful / descriptive / sensible names / good names / clear names / identifiers / identifier / variable names
+P comment / comments / commenting / annotation / annotations / annotate
+P indent / indentation / indenting / indented / blank lines / white space / whitespace / spacing
+P constant / constants
+P subprogram / subprograms / function / functions / procedure / procedures / subroutine / subroutines
+E Edexcel awards marks for code quality, not only for code that works.
+X Fitting everything on one line makes code harder to follow.
+T c meaningful names and comments
+T c indentation and subprograms
+T p comments
+
++ 17-18 = ks4/computer-science/producing-robust-programs#20-21
+
+19 c explain
+Q Why are comments best written as you go?
+A At the end, under **time pressure**, they tend to **restate the code**; written as you go, they explain the **decision** you were making.
+P time pressure / rushed / rush / rushing / hurry / short of time / restate / repeat the code / repeats the code / forget / forgotten / remember / still remember / decision / decisions / reasons / reason / fresh in your mind
+E A comment saying that `count = count + 1` adds one earns nothing.
+X Comments added at the end under pressure usually say what the code does, not why.
+T c at the end you are rushed and just restate the code
+T c you still remember the decision you made
+T i so the program runs faster
+
+@ Validation
+
++ 20 = ks4/computer-science/producing-robust-programs#3
+
+21 c explain
+Q A user is 43 but types 34 as their age. Why does validation not catch this?
+A Validation checks that data is **reasonable**, not that it is **true**: 34 is a sensible age.
+P reasonable / sensible / realistic / possible / plausible / allowed / acceptable / in range / within range / within the range / valid age / only checks / not true / not whether it is true / not that it is true / can't check if / cannot check if / can't tell if / cannot tell if / not correct / not accurate
+E Validation cannot confirm that data is truthful.
+X Validation is not broken here: it was never able to check the truth.
+T c 34 is still a reasonable age, and validation cannot check it is true
+T c it only checks the value is sensible
+T i validation would reject it
+
++ 22-27 = ks4/computer-science/producing-robust-programs#7-12
+
+28 c term
+Q Which validation check does `if len(password) >= 8:` carry out?
+A A **length check**.
+P length
+W range / presence
+E It checks the number of characters.
+X A range check tests the size of a number, not how many characters there are.
+T c a length check
+T i a range check
+
+29 c output
+Q What does `entry.isdigit()` check?
+A Whether **every character** in `entry` is a **digit**.
+P digit / digits / numeric / whole number / only numbers / all numbers / made of numbers / made up of numbers / 0 to 9 / integer
+E The validation loop uses it before `int()` turns the text into a number.
+X It does not check the size of the number.
+T c whether every character is a digit
+T c if it is a whole number
+T i whether the number is between 0 and 100
+
+30 c explain
+Q In this validation loop, why is `mark` set to negative 1 before the loop?
+```python
+mark = -1
+while mark < 0 or mark > 100:
+    entry = input("Enter a mark between 0 and 100: ")
+    if entry.isdigit():
+        mark = int(entry)
+```
+A So the condition is **true at the start**, and the loop **runs at least once** to ask for a mark.
+P at least once / true at the start / true at first / true to begin with / condition is true / condition true / runs once / run once / outside the range / out of range / invalid / not valid / less than 0 / below 0 / ask at least once / asks at least once
+E The variable in a while condition needs a value before the loop starts.
+X Starting at 0 would skip the loop, because 0 is a valid mark.
+T c so the condition is true and the loop runs at least once
+T c negative 1 is out of range, so it asks for a mark
+T i to make the program faster
+
+31 c explain
+Q Why does the loop check `entry.isdigit()` before using `int(entry)`?
+A `int()` on text such as "cat" causes a **runtime error**, so the check stops the program **crashing**.
+P crash / crashes / crashing / runtime / run time / valueerror / value error / give an error / gives an error / cause an error / causes an error / an error if / error if / doesn't crash / does not crash / won't crash / not crash / without crashing / doesn't stop / does not stop / won't stop / not stop
+E The loop asks again instead.
+X The check is not about speed.
+T c int() on letters would cause an error and crash the program
+T c so the program does not crash
+T i to make it faster
+
++ 32 = ks4/computer-science/producing-robust-programs#13
+
+@ Authentication
+
++ 33-34 = ks4/computer-science/producing-robust-programs#14-15
+
+35 c compare need=2
+Q How is authentication different from validation?
+A Validation checks that data is **reasonable**; authentication checks that the user is **who they claim to be**.
+P reasonable / sensible / data / input / inputs / valid / acceptable / makes sense
+P who they claim / who they say / who they are / identity / identify / genuine / real user / the user / users
+E Validation asks "is that a sensible thing to type"; authentication asks "who are you".
+X They are different jobs: a password in a valid format does not prove who typed it.
+T c validation checks data is sensible, authentication checks the user is who they say
+T c authentication checks identity and validation checks the input
+T p authentication checks who they are
+
++ 36 = ks4/aqa-computer-science/robust-and-secure-programming#12
+
+@ Errors
+
++ 37-41 = ks4/computer-science/producing-robust-programs#25-29
++ 42-44 = ks4/aqa-computer-science/robust-and-secure-programming#27-29
+
+45 c misc
+Q `print("Total:" total)` is missing a comma. Which type of error is this?
+A A **syntax error**.
+P syntax
+W logic / runtime / run time
+E The program will not run until the comma is added.
+X It is not a logic error: Python cannot run the line at all.
+T c syntax error
+T i logic error
+
+46 c misc
+Q `scores = [5, 8, 2]`, and a program prints `scores[3]`. Which type of error is this?
+A A **runtime error**: index 3 is out of range.
+P runtime / run time / index error / indexerror / out of range
+W syntax / logic
+E The last index of a three item list is 2.
+X The line is valid Python, so it is not a syntax error.
+T c a runtime error
+T c IndexError, out of range
+T i a syntax error
+
+@ Test data
+
++ 47-50 = ks4/computer-science/producing-robust-programs#30-33
++ 51-53 = ks4/aqa-computer-science/robust-and-secure-programming#38-40
+
+54 c explain
+Q What should a program do when it is given erroneous data?
+A **Reject** it with a message, and **not crash**.
+P reject / rejects / rejected / refuse / refuses / error message / message / ask again / asks again / not crash / doesn't crash / does not crash / without crashing / not accept / doesn't accept / does not accept / won't accept
+W accept / accepts / accepted
+E For a mark, "cat", a blank and 3.5 should all be rejected.
+X Accepting erroneous data is a failure, and so is crashing.
+T c reject it with a message
+T c ask again without crashing
+T i accept it
+
+55 c calc
+Q A mark must be from 0 to 100. Which two boundary values lie just inside the range?
+A **0** and **100**.
+P all: 0 / zero & 100
+E The values just outside are negative 1 and 101.
+X 50 is normal data, not boundary data.
+T c 0 and 100
+T i negative 1 and 101

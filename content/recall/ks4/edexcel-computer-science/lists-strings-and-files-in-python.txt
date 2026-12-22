@@ -1,0 +1,214 @@
+@ Lists
+
+1 f term
+Q From which index are Python lists counted?
+A **0**.
+P 0 / zero
+E The first item of `scores` is `scores[0]`.
+X The first item is not at index 1.
+T c 0
+T c from zero
+T i 1
+
+2 c explain
+Q When finding the largest value in a list, why should `highest` start as the first item rather than 0?
+A If every value is **negative**, none is greater than 0, so the program would wrongly report 0.
+P negative / negatives / minus / below 0 / below zero / less than 0 / less than zero / under 0 / under zero
+E The first item is always a real value from the list.
+X Starting at 0 only works when at least one value is positive.
+T c if all the values are negative it would wrongly give 0
+T c every number might be below zero
+T i it is faster
+
+3 c explain
+Q Why does a loop that runs up to `len(scores)` as an index raise an IndexError?
+A The **last index is one less** than the length.
+P one less / 1 less / last index is / highest index is / len minus 1 / length minus 1 / starts at 0 / starts at zero / from 0 / from zero / one too far / out of range / doesn't exist / does not exist
+E A five item list has len 5 but a highest index of 4.
+X The list is not too short: the loop goes one step too far.
+T c the last index is one less than the length
+T c indexes start at 0, so index 5 does not exist
+T i the list is empty
+
+4 c explain
+Q When should you loop over `range(len(scores))` instead of over the items themselves?
+A When you need the **index**, for example to **change items in place**.
+P index / indexes / indices / position / positions / change items / change the items / changing items / modify / update / in place / replace
+E Loop over the items when you only need the values.
+X Looping over range is not faster.
+T c when you need the index, for example to change items
+T c when you need each position
+T i it is always faster
+
+5 c explain
+Q What does `scores.insert(0, 3)` do?
+A It puts 3 at the **front** of the list, at index 0.
+P front / start / beginning / index 0 / position 0 / first position / first place / first item
+W end / last
+E The other items each move one place along.
+X `append` adds to the end; `insert(0, ...)` adds to the front.
+T c it puts 3 at the front of the list
+T c 3 becomes the first item
+T i it adds 3 to the end
+
+6 c explain
+Q What does `scores.pop()` do when it is given no index?
+A It removes and returns the **last** item.
+P last / end / final
+W first / front / start
+E `pop(0)` would remove the first item instead.
+X It does not delete the whole list.
+T c it removes and returns the last item
+T c takes the item off the end
+T i it removes the first item
+
+7 c explain
+Q What does `sum(scores)` give?
+A The **total** of all the values.
+P total / add up / adds up / added up / added together / all the values added / sum of all / all added
+E `max` and `min` give the largest and smallest.
+X It does not count the items: that is `len`.
+T c the total of all the values
+T c all the numbers added together
+T i how many items there are
+
+8 c misc
+Q Each inner list of `board` is written as one row. What does the second index in `board[1][2]` select?
+A The **position within the row**: the column.
+P position in the row / position within the row / place in the row / item in the row / column / columns / across / along the row / within the row / in that row
+W which row / the row number
+E The first index picks the row; the programmer decides this and keeps to it everywhere.
+X The second index does not pick the row.
+T c the position within the row
+T c the column
+T i which row
+
++ 9-10 = ks4/computer-science/additional-programming-techniques#15-16
+
+11 c def
+Q What is a two dimensional list?
+A A **list of lists**, used for anything grid shaped.
+P list of lists / lists inside / lists within / inside a list / grid / table / rows and columns / rows / nested
+E The programmer decides what each index means, such as row then position.
+X It is not two separate lists side by side.
+T c a list of lists
+T c a list holding rows, like a grid
+T i two separate lists
+
+12 c output
+Q `grid = [[4, 7, 2], [9, 5, 8], [3, 6, 1]]`. What is `grid[2][1]`?
+A **6**: index 2 is `[3, 6, 1]`, and index 1 of that is 6.
+P all: 6 ; all: six
+W 6 or / or 6 / six or / or six / 7 or / or 7
+E Each index counts from 0.
+X 8 would be `grid[1][2]`, with the indexes the other way round.
+T c 6
+T i 8
+
+@ Strings
+
++ 13-14 = ks4/computer-science/additional-programming-techniques#1-2
++ 15-20 = ks4/computer-science/additional-programming-techniques#4-9
+
+21 c output
+Q `word = "Computing"`. What does `word[2:5]` give?
+A **"mpu"**.
+P mpu
+E A slice stops before the second index, so it gives characters 2, 3 and 4.
+X "mput" would include index 5.
+T c mpu
+T c "mpu"
+T i mput
+
+22 c explain
+Q Why does `word.upper()` on its own not change `word`?
+A Strings are **immutable**: it makes a **new string**, which must be **stored**.
+P immutable / can't be changed / cannot be changed / can't change / cannot change / new string / returns a new / creates a new / makes a new / store / stored / storing / assign / assigned / save the result
+E `word = word.upper()` stores the new string under the same name.
+X upper() is not broken: the result was thrown away.
+T c strings are immutable, so it makes a new string that must be stored
+T c it returns a new string you have to assign
+T i upper() does not work
+
+23 c explain
+Q What happens when a program runs `word[0] = "c"` on a string?
+A It stops with an **error**, because strings cannot be changed in place.
+P error / errors / crash / crashes / stops the program / stops with / typeerror / exception / not allowed / immutable
+E Make a new string instead, such as `"c" + word[1:]`.
+X It does not change the first letter.
+T c it causes an error
+T c a TypeError, because strings are immutable
+T i the first letter changes to c
+
+24 c output
+Q What does `"Computing".find("put")` return?
+A **3**: the index where "put" starts.
+P 3
+E C is 0, o is 1, m is 2 and p is 3.
+X It is not 4: indexes count from 0.
+T c 3
+T i 4
+
+25 c output
+Q What does `"put" in "Computing"` give?
+A **True**.
+P true
+W false
+E `in` checks whether one string appears inside another.
+X It does not give the position: that is `find`.
+T c True
+T i False
+
+26 c output
+Q What does `"cat".replace("c", "h")` give?
+A **"hat"**.
+P hat
+E replace returns a new string with each match swapped.
+X The original string is not changed.
+T c hat
+T c "hat"
+T i cat
+
+27 c explain
+Q What does the string method `join` do?
+A It **combines** the items of a list into **one string**, with the separator **between** them.
+P one string / single string / combines / combine / together / separator / between / glues / connects
+E `", ".join(parts)` puts a comma and a space between the parts.
+X `join` is the reverse of `split`, not a way to add numbers.
+T c it combines a list into one string with the separator between items
+T c it puts the parts together into a single string
+T i it adds numbers
+
+28 c output
+Q What does `chr(66)` return?
+A **"B"**.
+P b / "b"
+E `ord` gives a character's code, and `chr` turns a code back into a character.
+X 66 is the code; `chr` gives the character.
+T c B
+T c "B"
+T i 66
+
+@ Files
+
++ 29-34 = ks4/computer-science/additional-programming-techniques#17-22
+
+35 c explain
+Q Why is `with open("scores.txt", "r") as file:` the safer way to open a file?
+A It **closes the file automatically**, even if something goes wrong.
+P closes / closed / close / automatically / even if / goes wrong / error / errors / crash
+E Otherwise you must remember to call `close()`.
+X It is not faster: it is safer.
+T c it closes the file automatically, even if there is an error
+T c the file is always closed for you
+T i it reads the file faster
+
+36 c output
+Q What does `file.readlines()` return?
+A A **list** of the **lines** in the file.
+P all: list & line / lines
+E Each line is still a string, with its newline at the end.
+X It does not return a number.
+T c a list of the lines in the file
+T c every line, in a list
+T i the number of lines
