@@ -1,0 +1,417 @@
+@ Types of interactive product and their structures
+
+1 c def
+Q What makes a product interactive?
+A The **user's choices** change **what happens next**.
+P choices / choose / chooses / decisions / decide / input / controls / what happens next / responds / respond / reacts / react
+E Websites, apps, kiosks and games are all interactive.
+X A video that plays straight through is not interactive.
+T c the user's choices change what happens next
+T c it responds to what the user does
+T i it has moving pictures
+
+2 c misc need=2
+Q Give two examples of interactive products.
+A **Websites**, **apps**, **kiosks**, **online learning**, **interactive video**, **games**, **quizzes** and **virtual tours**.
+P website / websites / web page / site
+P app / apps / application
+P kiosk / kiosks / exhibit / exhibits
+P e-learning / e learning / elearning / online learning / online course
+P interactive video
+P game / games
+P quiz / quizzes
+P virtual tour / virtual tours / tour
+E The user's choices change what happens next in each.
+X A printed poster is not interactive.
+T c a website and a game
+T c a kiosk and a quiz
+T p an app
+T i a poster
+
+3 c term
+Q Which navigation structure shows one screen after another?
+A **Linear**.
+P linear / sequential
+W hierarchical / networked / hub
+E It suits a tutorial, a story or a quiz.
+X Networked structures link screens many ways.
+T c linear
+T i networked
+
+4 c misc
+Q What is the risk of a linear structure?
+A It is **frustrating** if the user wants to **skip ahead**.
+P frustrating / frustrated / annoying / wants to skip / want to skip / can't skip / cannot skip / unable to skip / no skipping / fixed order / one route / one path / forced / stuck / boring / slow
+E It suits a tutorial, a story or a quiz.
+X A linear structure is not confusing to follow.
+T c frustrating if you want to skip ahead
+T c you can't skip
+T i too many links
+
+5 c term
+Q Which navigation structure has a home screen, sections and sub sections?
+A **Hierarchical**.
+P hierarchical / hierarchy / tree
+W linear / networked / hub
+E Most websites use it.
+X A linear structure has no sections.
+T c hierarchical
+T i linear
+
+6 c misc
+Q What is the risk of a hierarchical structure?
+A Content **buried too deep**.
+P too deep / buried / deep / hidden / hard to find / too many levels / too many clicks / too many steps
+E Most websites are hierarchical.
+X The risk is not a fixed order.
+T c content buried too deep
+T c too many clicks to find things
+T i a fixed order
+
+7 c term
+Q Which structure has a centre with branches that return to it?
+A **Hub and spoke**.
+P hub / spoke / hub and spoke / star
+W linear / hierarchical / networked
+E Apps, kiosks and menus often use it.
+X A linear structure has no centre.
+T c hub and spoke
+T i linear
+
+8 c misc
+Q What is the risk of a hub and spoke structure?
+A The **hub becomes crowded**.
+P crowded / cluttered / too many / overcrowded / busy / full / overloaded
+E Too many branches make the centre hard to use.
+X Losing track of position is the risk of a networked structure.
+T c the hub becomes crowded
+T c too many options on the main screen
+T i a fixed order
+
+9 c term
+Q Which structure links many screens many ways, like a wiki?
+A **Networked**.
+P networked / network / web / mesh
+W linear / hierarchical / hub
+E It suits reference material.
+X A linear structure has one route.
+T c networked
+T i linear
+
+10 c misc
+Q What is the risk of a networked structure?
+A Users **lose track** of where they are.
+P lose track / lost / get lost / confused / confusing / disorientated / disoriented / don't know where / do not know where / where they are
+E Many links make the route hard to follow.
+X Content buried too deep is the risk of a hierarchical structure.
+T c users lose track of where they are
+T c people get lost
+T i content buried too deep
+
+@ Planning documents
+
+11 c misc
+Q Which planning document records every screen and every link?
+A The **navigation diagram**.
+P navigation diagram / navigation / site map / sitemap / structure diagram
+W wireframe / storyboard
+E It is the most important document for an interactive product.
+X A wireframe shows one screen's layout.
+T c the navigation diagram
+T c a site map
+T i a wireframe
+
+12 c misc
+Q Which planning document shows the layout of one screen without styling?
+A A **wireframe**.
+P wireframe / wireframes / wire frame
+W navigation diagram / storyboard / mood board
+E Boxes for images, bars for text, rectangles for buttons.
+X A storyboard plans a video sequence.
+T c a wireframe
+T i a storyboard
+
+13 c misc need=2
+Q Give two things a work plan includes.
+A **Tasks** in order, **dependencies**, **milestones** and **contingency**.
+P tasks / task / order / sequence
+P dependencies / dependency / depends
+P milestones / milestone / deadlines / deadline
+P contingency / spare time / extra time / buffer
+E Recording audio always takes longer than planned.
+X A work plan is not a list of assets.
+T c tasks and milestones
+T c dependencies and contingency
+T p milestones
+T i the colours
+
+14 c misc
+Q What is a mood board used to agree?
+A The **look and feel**.
+P look and feel / look / feel / style / visual style / atmosphere / colours / colors
+W navigation
+E It comes before the design is fixed.
+X It does not plan the navigation.
+T c the look and feel
+T c the visual style
+T i the navigation
+
+@ Navigation diagrams and wireframes
+
+15 c def
+Q In a navigation diagram, what is an orphan screen?
+A A screen that **nothing links to**, so it can **never be reached**.
+P nothing links to / no links to / no link to / not linked / unlinked / can't be reached / cannot be reached / never be reached / never reached / unreachable / can't get to / cannot get to / no way to get to / no way in
+E It is obvious on a diagram and invisible in a half built product.
+X An orphan screen is not a screen with no content.
+T c a screen nothing links to
+T c it can never be reached
+T i a screen with no content
+
+16 c def
+Q In a navigation diagram, what is a dead end?
+A A screen that **nothing links out of**, so the user is **stuck**.
+P nothing links out / no links out / no link out / no way out / no way back / no route back / stuck / trapped / can't leave / cannot leave / can't go back / cannot go back / can't get out / cannot get out / no exit
+E Every screen needs a route back or onward.
+X A screen that nothing links to is an orphan.
+T c a screen with no links out
+T c the user gets stuck
+T i a screen nothing links to
+
+17 c explain
+Q Why keep navigation routes short?
+A More than **three or four** steps and **people give up**.
+P give up / gives up / leave / quit / frustrated / frustrating / lose interest / bored / too many steps / too many clicks
+E Check the depth on the diagram.
+X Short routes are not about saving storage.
+T c people give up after three or four steps
+T c users get frustrated
+T i it saves storage
+
+18 c explain
+Q Why check a navigation diagram for dead ends and orphan screens?
+A They are **obvious on a diagram** and **invisible** in a half built product.
+P obvious / easy to see / easy to spot / easy to find / invisible / hard to see / hard to spot / hidden / harder to fix / cheaper / easier to fix / fix early / fix them early
+E Every screen is a box, every link an arrow.
+X Diagrams are not checked just to look neat.
+T c they are obvious on a diagram but hidden in a half built product
+T c it is easier to fix them early
+T i diagrams look nice
+
+19 c explain
+Q Why does a wireframe leave out colour and type?
+A It keeps the review focused on **structure** rather than **taste**.
+P structure / layout / placement / position / positions / focus / focused / taste / not distracted / distraction / distracting
+E Boxes, bars and named rectangles show placement only.
+X It is not to save ink.
+T c it keeps the review on structure rather than taste
+T c so people focus on the layout
+T i to save ink
+
+20 c misc need=2
+Q Give two screens that must be wireframed.
+A The **home** screen, a **content** screen, a **form**, a **confirmation**, and the **error state**.
+P home / homepage / home page / main menu / start
+P content
+P form / forms
+P confirmation / confirm / thank you
+P error / errors
+E The error state is the one everybody forgets.
+X The logo is not a screen.
+T c the home screen and the error state
+T c a form and a confirmation
+T p the home screen
+T i the logo
+
+21 c explain
+Q What turns a wireframe from a picture into a specification?
+A **Annotating the interactions**: what each button does and which screen it leads to.
+P annotate / annotating / annotations / annotation / what each button does / button does / leads to / interactions / labels / notes / explain
+E Write what each button does and where it goes.
+X Adding colour does not make it a specification.
+T c annotating what each button does and where it leads
+T c notes on the interactions
+T i colour
+
+@ Interface design and accessibility
+
+22 c term
+Q Which interface principle means every action produces a visible response?
+A **Feedback**.
+P feedback / confirmation / confirm
+W consistency / affordance
+E Nobody taps twice when they can see the tap worked.
+X Consistency is about elements looking the same everywhere.
+T c feedback
+T i consistency
+
+23 c term
+Q Which principle means things that can be tapped look tappable?
+A **Affordance**.
+P affordance / affordances / afford
+W feedback / consistency
+E A button that looks raised invites a press.
+X Feedback comes after the action.
+T c affordance
+T i feedback
+
+24 c term
+Q Which principle means the same element looks and behaves the same everywhere?
+A **Consistency**.
+P consistency / consistent
+W feedback / affordance / clarity
+E Users learn the product once.
+X Clarity is about labels saying what they do.
+T c consistency
+T i clarity
+
+25 c explain
+Q Why is a button labelled "Send message" better than "Submit"?
+A **Clarity**: buttons should **say what they do**.
+P clarity / clear / clearer / says what it does / say what they do / says what happens / tells you what / tells the user what / specific / describes / description / what will happen
+E The user knows the result before pressing.
+X Shorter labels are not always clearer.
+T c it is clearer: it says what it does
+T c the user knows what will happen
+T i it is shorter
+
+26 c explain
+Q What does "recognition over recall" mean in interface design?
+A **Show the options** rather than making people **remember** them.
+P show the options / shows the options / options are shown / options shown / see the options / visible / on screen / menus / menu / have to remember / need to remember / don't have to remember / do not have to remember / not have to remember
+E Menus and icons show what is possible.
+X Making users memorise commands is the opposite.
+T c show the options so people do not have to remember them
+T c the options are visible
+T i users memorise commands
+
+27 c calc
+Q What is the minimum contrast ratio for large text?
+A **3:1**.
+P all: 3
+W 3 or / or 3 / 4.5 / 7
+E Body text needs at least 4.5:1.
+X 4.5:1 is the figure for body text.
+T c 3:1
+T c 3 to 1
+T i 4.5:1
+
+28 c misc need=2
+Q Give two accessibility requirements for an interactive product.
+A **Contrast**, **text** that can be enlarged, **alternative text**, **captions**, **keyboard access**, visible **focus**, **not colour alone**, and big enough **tap targets**.
+P contrast
+P text size / zoom / font size / bigger text / larger text / enlarge
+P alt text / alternative text / alt
+P captions / caption / transcripts / transcript / subtitles
+P keyboard / tab
+P focus / focus visible
+P not colour alone / not color alone / colour alone / color alone / colour blind / color blind
+P tap targets / tap target / touch targets / big buttons / large buttons / button size
+E Accessibility is assessed and a legal duty.
+X Bright colours are not an accessibility requirement.
+T c contrast and captions
+T c alt text and keyboard access
+T p captions
+T i bright colours
+
+29 c explain
+Q Why must meaning not be carried by colour alone?
+A Some users **cannot tell colours apart**, such as people who are **colour blind**.
+P colour blind / color blind / colour blindness / colourblind / can't tell / cannot tell / can't see colours / cannot see colours / can't distinguish / cannot distinguish / can't see the difference / cannot see the difference / can't tell the difference / cannot tell the difference / visually impaired / visual impairment / see colour differently
+E Add text or a shape as well as colour.
+X It is not because colours are ugly.
+T c colour blind users cannot tell some colours apart
+T c some people can't see the difference
+T i colours are ugly
+
+30 c misc
+Q About how big should a tap target be on mobile?
+A Around **44 pixels**.
+P all: 44
+W 44 or / or 44
+E Targets should also be within thumb reach.
+X Tiny targets cause mistaken taps.
+T c 44 pixels
+T i 10 pixels
+
+31 c explain
+Q Why is the test plan written during planning, not after the build?
+A Tests written afterwards only test **what already works**.
+P what already works / already works / only test what works / only tests what works / biased / bias / unbiased / objective / fair
+E Each test lists what is tested, the data, the expected result and the actual result.
+X It is not about saving time.
+T c otherwise you only test what already works
+T c tests written later are biased
+T i it is quicker
+
+32 c misc need=2
+Q Give two columns a test plan needs.
+A **What is being tested**, the **data or action**, the **expected result**, and the **actual result**.
+P what is being tested / feature / description / purpose / number / name
+P data / action / input
+P expected / expected result / expected outcome
+P actual / actual result / actual outcome
+E The actual result is filled in when the test is run.
+X The colour scheme is not a test plan column.
+T c the expected result and the actual result
+T c the test data and the expected result
+T p the expected result
+T i the colour
+
+@ Planning the assets and the build
+
+33 c explain
+Q How should the software for an interactive product be chosen?
+A From what the **client needs** and the **device** it will run on.
+P client / client needs / brief / device / devices / runs on / run on / platform / requirements / audience
+W favourite / most popular / looks cool
+E Say why it is the right choice.
+X Choosing your favourite is not a reason.
+T c from what the client needs and the device it runs on
+T c to suit the brief
+T i my favourite
+
+34 c misc need=2
+Q Give two details the asset table records for each asset.
+A Its **source**, **format**, **dimensions or duration**, and **licence**.
+P source / where from / origin
+P format / file type
+P dimensions / duration / size / length / pixels
+P licence / license / permission / copyright
+E Every asset is listed before it is used.
+X The colour of the asset is not recorded.
+T c source and licence
+T c format and duration
+T p source
+T i the colour
+
+35 c explain
+Q Why plan the folder structure of an interactive product?
+A So the product **still works when it is moved** to another machine.
+P moved / move / another machine / another computer / other computers / still works / works anywhere / links work / don't break / do not break / doesn't break / not break / organised / organized / find files / tidy
+E For example `images/`, `audio/` and `video/`.
+X Folders are not just for looks.
+T c so it still works when moved to another machine
+T c so the links don't break
+T i to look professional
+
+36 c misc
+Q In a work plan, which comes first: the navigation, the content or the styling?
+A The **navigation**.
+P navigation / structure / links / screens
+W styling first / style first / content first / styling comes first / content comes first
+E Navigation before content, content before styling.
+X Styling first means restyling when the structure changes.
+T c the navigation
+T c navigation first
+T i styling first
+
+37 c exam self exam=4
+Q A museum wants a touch screen kiosk for families. Recommend a navigation structure and justify it.
+A **Hub and spoke**: a home screen with clear branches that always return, so families **cannot get lost**. Keep it **shallow** so nobody gives up, with **large tap targets** and a **home button** on every screen.
+P Recommends a suitable structure, such as hub and spoke
+P Justifies it: users always return to the hub and cannot get lost
+P Links it to the audience: families, children, short visits
+P Adds a design point: large tap targets, a home button, or a shallow structure
+E Name the structure and give reasons tied to the audience and the device.
+X Naming the structure without a reason earns one mark at most.

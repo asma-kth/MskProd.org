@@ -1,0 +1,402 @@
+@ Building in the right order
+
+1 c misc
+Q When building an interactive product, what comes first?
+A The **structure**: every screen with the **navigation** wired up and **placeholder** content.
+P structure / navigation / screens / links / placeholder / placeholders / skeleton / framework
+W styling first / content first / style first
+E The product should be clickable end to end before anything looks finished.
+X Styling first wastes time.
+T c the structure and navigation
+T c every screen with placeholder content
+T i the styling
+
+2 c misc
+Q When should styling be applied to an interactive product?
+A **Last**, once the **structure** has **stopped moving**.
+P last / at the end / final / finally / stopped moving / settled / structure is finished / after the content / after content
+W first / at the start / beginning
+E Content goes in before styling.
+X Styling first means restyling everything later.
+T c last
+T c once the structure is settled
+T i first
+
+3 c explain
+Q Why apply styling only after the structure is settled?
+A Otherwise you **restyle everything** when the structure **changes**.
+P restyle / restyling / redo / redoing / again / wasted time / waste time / wastes time / changes / change / twice
+E This is where most of the wasted time in this unit goes.
+X Styling early does not make it look better.
+T c otherwise you restyle everything when it changes
+T c it wastes time redoing it
+T i it looks better
+
+4 c explain
+Q When should an interactive product be tested?
+A **Throughout** the build, as each part is made.
+P throughout / all the time / as you go / as you build / during / continuously / regularly / often / every stage / each stage / while building
+W only at the end / just at the end / only when finished
+E Testing is not a final stage.
+X Leaving it to the end hides problems until they are expensive.
+T c throughout
+T c as you go
+T i only at the end
+
+5 c misc need=2
+Q Give two rules for naming the files in an interactive product.
+A A consistent **convention**, **lower case**, **no spaces**, and **version numbers**.
+P convention / consistent / consistently / same pattern
+P lower case / lowercase / small letters
+P no spaces / without spaces / underscores / hyphens / dashes
+P version / versions / version number
+E For example `garden-kiosk-v05`.
+X Capital letters and spaces break some links.
+T c lower case with no spaces
+T c a consistent convention in lower case
+T p lower case
+T i capital letters
+
+6 c misc
+Q Give one folder an interactive product's assets should be sorted into.
+A `images/`, `audio/`, `video/` or `css/`.
+P images / image / pictures / audio / sound / sounds / video / videos / css / styles / fonts
+E Folders by asset type.
+X The desktop is not a project folder.
+T c images
+T c audio
+T i desktop
+
+7 c explain
+Q What is the advantage of a relative path such as `images/logo.png`?
+A The project **still works when its folder is copied** to another machine.
+P copied / copy / moved / move / another machine / another computer / other computers / another device / still works / works anywhere / doesn't break / does not break / won't break / will not break / not break
+E The path is worked out from the current file.
+X It is not chosen for being shorter.
+T c it still works when the folder is copied to another machine
+T c the links don't break when moved
+T i it is shorter
+
+8 c explain
+Q Why does a path such as `C:/Users/sam/logo.png` cause problems?
+A It **breaks** as soon as the project **moves** to another machine.
+P breaks / break / broken / moves / moved / another machine / another computer / other computers / only works on / only exists / doesn't exist / does not exist / missing / not found / can't find / cannot find / won't be found / will not be found / can't be found / cannot be found
+E A full web address can still work anywhere online.
+X Its length is not the problem.
+T c it breaks when the project moves
+T c the file won't be found on another computer
+T i it is too long
+
+9 c explain need=2
+Q Besides the exports, what else should you keep, and where?
+A Every **source file**, backed up in a **second location**.
+P source / source files / source file / project file / originals / original / working file
+P second location / backup / back up / backed up / another location / cloud / usb / external / two places
+E Exports cannot be edited properly.
+X Keeping only the exports loses the editable work.
+T c the source files, backed up in a second location
+T p the source files
+T i nothing
+
+10 c explain
+Q You copy a project folder to another device and a link breaks. What does that point to?
+A A file that **only existed on the first machine**.
+P only existed / only exists / only on the first / first machine / first computer / original computer / absolute path / local path / full path / not copied / wasn't copied / was not copied / missing file / file missing / outside the folder
+E Click every link and button on the second device.
+X It does not mean the internet is down.
+T c a file that only existed on the first machine
+T c an absolute path
+T i the internet is down
+
+11 c misc need=2
+Q Give two interactive elements the assessment wants evidenced.
+A **Buttons**, **menus**, **rollovers**, **forms**, **quizzes**, **hotspots** and **show and hide**.
+P buttons / button / links / link
+P menus / menu / navigation bar / nav bar
+P rollovers / rollover / hover
+P forms / form / text input
+P quizzes / quiz
+P show and hide / hide / reveal / dropdown / drop down / expand
+P hotspots / hotspot
+E Breadth is the point.
+X A logo is not an interactive element.
+T c buttons and quizzes
+T c rollovers and forms
+T p menus
+T i a logo
+
+12 c misc need=2
+Q Give two video editing techniques to evidence.
+A **Trimming**, **cuts**, **transitions**, **titles**, and **colour correction**.
+P trimming / trim / trimmed
+P cuts / cut / cutting
+P transitions / transition / fade / fades
+P titles / title / text
+P colour correction / color correction / colour grading / grading
+E Each technique should be used for a reason.
+X Hotspots are an interactive element, not video editing.
+T c trimming and transitions
+T c titles and colour correction
+T p trimming
+T i hotspots
+
+13 c misc need=2
+Q Give two audio editing techniques to evidence.
+A **Trimming**, **level balancing**, **fades**, and **music mixed under narration**.
+P trimming / trim / trimmed / cut / cutting
+P level / levels / balancing / balance / volume / normalise / normalize
+P fades / fade / fade in / fade out
+P mixed / mixing / mix / music under / under narration / background music / ducking
+E The narration must stay clear over the music.
+X Colour correction is a video technique.
+T c trimming and fades
+T c balancing the levels and mixing music under the narration
+T p fades
+T i colour correction
+
+14 c explain
+Q Why compress the assets in an interactive product?
+A So the product **loads quickly** without **visible loss** of quality.
+P loads quickly / load quickly / loads faster / load faster / faster / quicker / quickly / speed / smaller files / smaller / less storage / less data / no visible loss / without visible loss / still looks good
+E This is optimisation.
+X Compression does not improve colours.
+T c so it loads quickly without visible loss
+T c smaller files load faster
+T i to improve the colours
+
+15 c explain
+Q Why do six techniques used competently score better than one used brilliantly?
+A The criteria ask for a **range**.
+P range / breadth / variety / wide / several skills / more skills / many skills / different skills / criteria / mark scheme / marking grid
+E Breadth is the point.
+X One brilliant technique does not show a range.
+T c the criteria ask for a range
+T c it shows a variety of skills
+T i one is enough
+
+16 c misc need=2
+Q Give two ways accessibility can actually be implemented in the product.
+A **Alt text**, **captions**, **contrast**, and **keyboard access**.
+P alt text / alternative text / alt
+P captions / caption / subtitles / transcripts / transcript
+P contrast
+P keyboard / tab key / tab
+P text size / zoom / font size / enlarge
+E Planned accessibility must actually be built.
+X Bright colours are not an accessibility feature.
+T c alt text and captions
+T c contrast and keyboard access
+T p captions
+T i bright colours
+
+@ Preparing and optimising assets
+
+17 c def
+Q What is repurposing an asset?
+A Changing its **size**, **format** or **content** so it **suits the product**.
+P size / resize / resizing / format / convert / converting / content / crop / cropping / trim / trimming / compress / compressing / suits / suit / adapt / adapting / change / changing / edit / editing
+E Assets almost never arrive the right size or format.
+X Buying a new asset is not repurposing.
+T c changing its size or format so it suits the product
+T c cropping and converting it
+T i buying a new one
+
+18 c misc
+Q Which format suits photographs in an interactive product?
+A **JPG**, about as wide as it will be shown.
+P jpg / jpeg
+W svg / mp3 / gif
+E Lossy compression keeps photographs small.
+X SVG is for logos and icons.
+T c JPG
+T i SVG
+
+19 c misc
+Q Which format suits narration and sound effects?
+A **MP3** or **AAC**.
+P mp3 / aac / m4a
+W wav / midi
+E Small files that every device plays.
+X Uncompressed WAV files are large.
+T c MP3
+T c AAC
+T i WAV
+
+20 c misc
+Q Which format suits video in an interactive product?
+A **MP4** (H.264) at the size it is shown.
+P mp4 / h264 / h.264
+W mov / avi / gif
+E It plays almost everywhere and compresses well.
+X AVI files are large and less widely supported.
+T c MP4
+T i AVI
+
+21 c explain need=2
+Q Why are captions included with video in an interactive product?
+A For **accessibility**, and for viewers with the **sound off**.
+P accessibility / accessible / deaf / hard of hearing / hearing impaired / hearing / disabilities / disabled
+P sound off / muted / mute / no sound / quiet / without sound / noisy / public
+E Captions can be a text track or burned in.
+X Captions are not decoration.
+T c for deaf viewers and people with the sound off
+T p for deaf viewers
+T i to look nice
+
+22 c scen
+Q A 10 MB photograph makes every screen sluggish. What two steps fix it, in order?
+A **Resize** it to the display size, **then compress** it.
+P seq: resize / resized / resizing / scale down / scale it down & compress / compressed / compressing / compression / optimise / optimize
+E Check the quality by eye afterwards.
+X Compressing first and resizing afterwards wastes quality.
+T c resize it, then compress it
+T i compress it, then resize it
+
+23 c explain
+Q Why is a product only as fast as its biggest file?
+A Everything must **wait for that file** to load.
+P wait / waits / waiting / slow / slows / slowest / loads / load / download / downloading / holds up / delay / sluggish
+E Resize to the display size first, then compress.
+X Big files do not look better on screen.
+T c everything waits for the biggest file to load
+T c it slows the whole screen
+T i big files look better
+
+@ Making it interactive
+
+24 c term
+Q What is an area of an image that responds when it is selected?
+A A **hotspot**.
+P hotspot / hotspots / hot spot / hot spots
+W rollover
+E It should be big enough to hit, and signposted.
+X A rollover changes appearance on hover.
+T c a hotspot
+T i a rollover
+
+25 c term
+Q What is a change in appearance when the pointer moves over an element?
+A A **rollover**.
+P rollover / rollovers / hover / hover state / mouseover
+W hotspot
+E It shows that something can be pressed.
+X A hotspot is an area that responds when selected.
+T c a rollover
+T c a hover effect
+T i a hotspot
+
+26 c explain
+Q Why should a tap appear to do something straight away?
+A A tap that seems to do nothing **gets tapped again**, which is how users **break things**.
+P tapped again / tap again / taps again / press again / click again / clicks again / twice / double / repeat / break / breaks / broken / confused / unsure / know it worked / knows it worked
+E A pressed state, a sound, a message or a new screen all count.
+X It is not just for looks.
+T c otherwise they tap again and break things
+T c so users know it worked
+T i to look good
+
+27 c misc
+Q Where should the navigation bar appear?
+A In the **same place** on every screen.
+P same place / same position / same spot / consistent / consistently / every screen / every page / always there / always in
+E It reaches the main sections from anywhere.
+X Only on the home screen is not enough.
+T c in the same place on every screen
+T c consistently on every page
+T i only on the home screen
+
+28 c misc need=2
+Q Give two things a form needs.
+A **Labels**, **validation**, and a **confirmation**.
+P labels / label / labelled
+P validation / validate / checks / check / error messages / error message
+P confirmation / confirm / thank you / message sent
+E The user should know the details were received.
+X A picture is not essential.
+T c labels and validation
+T c validation and a confirmation
+T p labels
+T i a picture
+
+29 c misc need=2
+Q Give two things a quiz in an interactive product should give the user.
+A **Feedback** on every answer, and a **score**.
+P feedback / correct or incorrect / right or wrong / tells them / response
+P score / scores / mark / marks / points / total / result / results
+E Feedback on every answer keeps the user learning.
+X A picture is not what makes it a quiz.
+T c feedback and a score
+T p a score
+T i a picture
+
+30 c explain
+Q Why should sound and video not play automatically?
+A **Autoplay with sound** is **unexpected**: users should **choose** when it plays, with **visible controls**.
+P unexpected / surprise / surprising / startle / annoying / choose / choice / control / controls / in control / when they want / their choice / disturb / disturbing / loud / embarrassing / screen reader
+E Provide play, pause and replay controls.
+X It is not about saving battery.
+T c users should choose when it plays
+T c it is annoying and unexpected
+T i it saves battery
+
+31 c explain
+Q When extra content is revealed with a show and hide control, what must it not do?
+A **Move other content unexpectedly**.
+P move / moves / moving / shift / shifts / jump / jumps / push / pushes / unexpectedly / layout / not move / doesn't move / don't move / not shift / not jump / not push / shouldn't move / should not move / must not move
+E The control should be clear too.
+X Loading speed is not the main concern.
+T c move other content unexpectedly
+T c it must not move the rest of the page
+T i load too fast
+
+@ Saving, exporting and publishing
+
+32 c misc
+Q A website product is opened from which file?
+A `index.html`.
+P index / index.html / home page / homepage
+E It sits at the top of the folder, with relative paths throughout.
+X The stylesheet is not the entry point.
+T c index.html
+T c the index page
+T i style.css
+
+33 c explain
+Q Why test the exported version rather than the one in the editor?
+A The exported version is the one the **client will use**.
+P client will use / client uses / user uses / what they use / the one they use / real / different / behave differently / works differently / might break / could break / problems / errors / not the same / isn't the same / is not the same
+E Test it on the device it is meant for.
+X It is not about speed.
+T c it is the version the client will use
+T c it might behave differently
+T i it is faster
+
+34 c misc
+Q Give one feature of a good file name for the exported product.
+A A **naming convention** with a **version number**, such as `garden-kiosk-v05`.
+P version / version number / v05 / number / convention / consistent / lower case / no spaces / project name / describes
+W final
+E Never call it "final".
+X "kiosk FINAL new" is not a convention.
+T c a version number
+T c a consistent naming convention
+T i call it final
+
+35 c explain
+Q What must be true of an exported game?
+A It **runs without the editor**.
+P without the editor / without editing / runs on its own / works on its own / on its own / standalone / stand alone / doesn't need / does not need / no editor / no software / runs anywhere / opens without
+E The client may not have the editing software.
+X A game that only runs in the editor is not delivered.
+T c it runs without the editor
+T c it works on its own
+T i it is in the editor
+
+36 c exam self exam=3
+Q Explain why an interactive product should be built structure first, then content, then styling.
+A Building the **structure first** makes the product clickable end to end early, so navigation problems show while they are cheap to fix. **Content** goes in once the screens are fixed, and **styling last** avoids restyling everything each time the structure changes.
+P Structure first: the navigation works end to end before anything looks finished
+P Content next, once the screens are fixed
+P Styling last, so it is not redone each time the structure changes
+E Give the order and a reason for each stage.
+X Saying "it is the right order" earns nothing.
