@@ -1,0 +1,331 @@
+@ What a work plan contains
+
+1 f def
+Q What is a work plan?
+A A **schedule** of **tasks**, durations, dependencies, milestones and resources.
+P schedule / tasks / timeline / durations / deadlines / timings / order
+E It turns a project into something that can be tracked.
+X A work plan is not a mood board.
+T c a schedule of tasks and durations
+T c a timeline of the tasks
+T i a mood board
+
+2 c def
+Q What makes one task dependent on another?
+A It **cannot start until** the other **finishes**.
+P can't start until / cannot start until / not start until / until / relies on / relies / needs / waits / wait / finished first / finish first
+E You cannot edit footage that has not been shot.
+X Being longer does not make a task dependent.
+T c it cannot start until the other finishes
+T c it relies on the other being finished
+T i it is longer
+
+3 c scen
+Q Editing and poster design both start when filming ends. Which one depends on filming?
+A **Editing**: it needs the footage.
+P editing / edit / the edit
+W poster
+E The poster needs nothing from filming.
+X Starting at the same moment does not make both dependent.
+T c editing
+T i the poster design
+
+4 c explain
+Q Editing depends on filming, but the poster design does not. Filming overruns. What happens to the poster design?
+A It can still **start on time**, because it **needs nothing** from filming.
+P on time / start on time / starts on time / still start / not affected / unaffected / needs nothing / doesn't need / does not need / independent / carry on / carries on / doesn't have to wait / does not have to wait / no need to wait / not wait / doesn't wait / does not wait / not delayed / isn't delayed / is not delayed / won't be delayed / will not be delayed
+W wait / waits / delayed / late
+E Only the dependent task has to wait.
+X Not every later task is held up by an overrun.
+T c it can still start on time
+T c it is not affected
+T i it is delayed
+
+5 c term
+Q A client sign off date marked in a plan is an example of what?
+A A **milestone**.
+P milestone / milestones
+W dependency / contingency
+E A milestone is a fixed checkpoint.
+X A milestone is not a task with a duration.
+T c a milestone
+T i a dependency
+
+6 c def
+Q What is contingency in a work plan?
+A **Spare time** deliberately built in for **problems**.
+P spare time / extra time / buffer / backup plan / back up plan / plan b / just in case / in case / problems / alternative
+E A plan that finishes exactly on the deadline has none.
+X Contingency is not working faster.
+T c spare time built in for problems
+T c a backup plan in case something goes wrong
+T i working faster
+
+7 c term
+Q What sets the shortest possible length of a project?
+A The **critical path**: the chain of dependent tasks.
+P critical path / dependent tasks / chain / dependencies
+W milestone / contingency
+E Any delay on the critical path delays the whole project.
+X The most expensive task does not set the length.
+T c the critical path
+T c the chain of dependent tasks
+T i the milestone
+
+8 c misc need=2
+Q Give two kinds of resources a work plan should list.
+A **People**, **equipment**, **software and hardware**, **locations** and **time**.
+P people / staff / crew / actors
+P equipment / cameras / camera / kit / lights
+P software / hardware / computers
+P locations / location / venue / studio
+P time
+E Equipment should be booked, not assumed.
+X The client's logo is an asset, not a resource.
+T c people and equipment
+T c locations and software
+T p people
+T i the logo
+
+9 c def
+Q In a work plan, what is a task?
+A One unit of work with a **clear finish**.
+P unit / piece of work / job / one thing / clear finish / clear end / step / activity
+E "Edit the advert" is a task.
+X A task is not the whole project.
+T c one unit of work with a clear finish
+T c a piece of work that can be finished
+T i the whole project
+
+@ Gantt charts
+
+10 c misc need=2
+Q On a Gantt chart, what runs down the left, and what runs across the top?
+A **Tasks** down the left, **time** across the top.
+P pair: left ~ tasks / task / jobs / activities
+P pair: top ~ time / days / dates / weeks / timeline
+E Each task has one bar.
+X The budget is not shown on a Gantt chart.
+T c tasks down the left, time across the top
+T i time down the left, tasks across the top
+
+11 c explain
+Q On a Gantt chart, what do overlapping bars show?
+A Tasks running **at the same time**.
+P same time / at once / simultaneously / in parallel / parallel / together / concurrently
+E Several people can work on different tasks at once.
+X Overlapping bars are not mistakes.
+T c tasks running at the same time
+T c they happen in parallel
+T i a mistake
+
+12 c explain
+Q How does a Gantt chart show that one task depends on another?
+A An **arrow** linking the two bars.
+P arrow / arrows / link / linked / linking / line between / connector / connecting / connected
+E A bar starting where another ends shows timing only.
+X Two bars touching does not prove a dependency.
+T c an arrow linking the bars
+T c a line connecting them
+T i the bars touch
+
+13 c explain
+Q Filming overruns by a day. What happens to editing, which depends on it?
+A Editing has to **wait**: it starts **later**.
+P wait / waits / waiting / delayed / delay / starts later / start later / pushed back / moves back / late / later
+W on time
+E It cannot edit footage that has not been shot.
+X Editing cannot carry on as planned.
+T c it has to wait and starts later
+T c it is delayed
+T i it starts on time
+
+14 c misc need=2
+Q Which two questions does a Gantt chart answer for a client?
+A **What are you doing now**, and will it be **ready on time**?
+P doing now / now / currently / progress / where we are / what is happening
+P on time / ready on time / deadline / when it will be ready / be ready / finish
+E It shows the plan against the calendar.
+X It does not show how much each task costs.
+T c what is being done now and whether it will be ready on time
+T p whether it will be ready on time
+T i how much it costs
+
+@ Workflow and the production phases
+
+15 c misc
+Q In which phase does filming happen?
+A **Production**.
+P production
+W pre production / preproduction / post production / postproduction
+E Recording, photographing and building also happen in production.
+X Editing happens in post production.
+T c production
+T i post production
+
+16 c misc
+Q In which phase do editing and mixing happen?
+A **Post production**.
+P post production / postproduction / post
+W pre production / preproduction
+E Grading, effects, testing and export happen there too.
+X Filming happens in production.
+T c post production
+T i pre production
+
+17 c misc
+Q Give one task that belongs in pre production.
+A The **brief**, **research**, **ideas**, **planning documents**, **sourcing assets**, **scheduling**, **booking** or a **risk assessment**.
+P brief / research / ideas / planning / plan / documents / storyboard / mood board / sourcing / scheduling / schedule / booking / risk assessment / script / scripting
+W editing / filming / grading / mixing / export
+E Everything before anything is made.
+X Editing happens in post production.
+T c a risk assessment
+T c booking locations
+T i editing
+
+18 c explain
+Q Why do teams that skip pre production lose time later?
+A Every missing **decision** has to be made **late**, with less information and more already built on top.
+P decisions / decision / made late / late / later / less information / built on top / redo / rework / mistakes / problems / fix / fixing / changes
+E The saved time is spent three times over in post production.
+X Skipping planning does not save time overall.
+T c every missing decision has to be made late
+T c they have to redo work
+T i they finish sooner
+
+19 c misc
+Q In which phase are locations booked?
+A **Pre production**.
+P pre production / preproduction / pre
+W post production / postproduction
+E Booking and scheduling are planning tasks.
+X Locations must be booked before filming.
+T c pre production
+T i post production
+
+@ Version control
+
+20 c explain
+Q Why save a new version at each stage instead of overwriting?
+A So an **earlier version** can be **recovered**.
+P go back / recover / recovered / restore / earlier version / previous version / older version / undo / revert / lose work / losing work / don't lose / do not lose
+E Name versions so they sort correctly.
+X Overwriting loses the earlier state.
+T c so an earlier version can be recovered
+T c you can go back if something goes wrong
+T i to save space
+
+21 c explain
+Q What problem does naming a file "final" cause?
+A There is always **another version** after it.
+P another version / more versions / always another / changes later / more changes / not really / never really / confusing / confusion / which is latest / which is the latest
+E That is how files end up called final final 2.
+X The word is not too long; it is untrue.
+T c there is always another version after it
+T c it gets confusing which is the latest
+T i it is too long
+
+22 c explain
+Q Why name files like `poster-v03-client-review.svg`?
+A The name **sorts correctly** and shows the **version** and **stage**.
+P sorts / sort / order / in order / version number / version / stage / find / identify / latest / clear
+E Never use "final" in a file name.
+X Short names are not the aim; clear ones are.
+T c it sorts correctly and shows the version and stage
+T c you can find the latest version
+T i it looks nice
+
+23 c misc
+Q What should you keep as well as every exported file?
+A The **layered working file**.
+P layered / layers / working file / source file / original / project file / editable
+W export only
+E Changes can then be made without starting again.
+X An export cannot easily be edited.
+T c the layered working file
+T c the original project file
+T i nothing
+
+24 c explain
+Q Why is one copy of your work not a backup?
+A If it is **lost** or **corrupted**, there is nothing to recover from: keep a copy in a **second location**.
+P second location / second copy / another location / another copy / elsewhere / two copies / lost / lose / corrupted / corrupt / broken / fails / off site / cloud
+E Versioned saves and an off site backup protect against corruption.
+X Saving more often to the same place is not a backup.
+T c if it is lost there is nothing to recover, so keep a second copy
+T c it could be corrupted
+T i it is fine
+
+@ Risk, contingency and resources
+
+25 c scen
+Q Give one contingency for equipment failure on a shoot.
+A A **spare battery**, a **spare card**, or a **second camera**.
+P spare / spares / second camera / backup camera / back up / backup / extra battery / extra / another camera
+E Equipment fails at the worst moment.
+X Hoping it works is not contingency.
+T c a spare battery
+T c a second camera
+T i hope it works
+
+26 c scen
+Q Give one contingency for bad weather on a shoot.
+A An **indoor alternative** and a **reserve date**.
+P indoor / indoors / inside / reserve date / backup date / another day / different day / spare day / alternative date / alternative / reschedule / rain date
+E Weather is a common risk outdoors.
+X Filming in the rain anyway is not a plan.
+T c a reserve date
+T c an indoor alternative
+T i film anyway
+
+27 c scen
+Q Give one contingency for a contributor pulling out.
+A A **reserve** interviewee, or shooting the **flexible material first**.
+P reserve / backup / another person / replacement / replace / someone else / substitute / flexible material / flexible
+E Plan for people being unavailable.
+X Cancelling the project is not contingency.
+T c a reserve interviewee
+T c have a replacement ready
+T i cancel the project
+
+28 c explain
+Q Why is "I would work faster" not contingency?
+A Contingency names a **specific risk**, an **alternative**, and puts **spare time** in the plan.
+P specific risk / risk / alternative / plan b / spare time / extra time / buffer / in the plan / not a plan / no plan / wishful / optimism / optimistic / not realistic / unrealistic / hope
+E A plan that finishes exactly on the deadline has none.
+X Working faster is optimism, not planning.
+T c contingency needs a specific risk, an alternative and spare time
+T c it is just optimism, not a plan
+T i it is a good plan
+
+29 c explain
+Q A plan finishes exactly on the deadline. What is wrong with it?
+A It has **no contingency**: no spare time for problems.
+P no contingency / contingency / no spare time / no extra time / no buffer / no room / no time for problems / nothing spare / no slack
+E Contingency days go before the deadline, not after.
+X Finishing on the deadline is not good planning.
+T c it has no contingency
+T c there is no spare time for problems
+T i nothing
+
+30 c misc
+Q Which resource is usually the real constraint on a small production?
+A **People** and their **availability**.
+P people / availability / available / staff / crew
+W software / disk space
+E Time is the only resource you cannot buy more of.
+X Disk space is rarely the problem.
+T c people's availability
+T c the crew
+T i disk space
+
+31 c explain
+Q Why should asset licences be cleared before production, not after?
+A An unlicensed asset found late means **rework**, or the product **cannot be published**.
+P can't use / cannot use / can't publish / cannot publish / redo / rework / replace / replaced / wasted / waste / copyright / illegal / legal / sued / fined / late
+E Clear licences before production, not after.
+X Licences are not just paperwork.
+T c finding out late means rework or it cannot be published
+T c you might have to replace it
+T i it does not matter

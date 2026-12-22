@@ -1,0 +1,386 @@
+@ Documents for generating ideas
+
+1 f def
+Q What is a mood board?
+A An annotated **collage** of **colours, images, fonts and textures** that sets the intended **look and feel**.
+P collage / images / pictures / colours / colors / textures / fonts / look and feel / style / inspiration
+E It is agreed with the client before design starts.
+X An unannotated mood board is just a scrapbook.
+T c a collage of colours, images and fonts showing the look and feel
+T c pictures and textures that set the style
+T i a list of tasks
+
+2 c explain
+Q How does a mood board save time on a project?
+A It exposes **disagreements** about the look and feel **early**, before any finished artwork.
+P disagreement / disagreements / agree / agreement / early / earlier / look and feel / expectations / misunderstanding / same page / before any / before design
+E "Modern" means something different to everyone who says it.
+X It does not replace the finished design.
+T c it shows disagreements about the look early
+T c the client and designer agree the style before design starts
+T i it is quicker to make than a poster
+
+3 c explain
+Q Why is an unannotated mood board just a scrapbook?
+A The **annotations** explain **why** each element is there, which makes it a planning document.
+P explain / explains / explaining / reasons / reason / why each / annotation / annotations / notes / justify / justifies / purpose / intention / no reasons / no reason / no explanation / not explained / doesn't explain / does not explain / no annotations / no notes
+E Annotating everything is where the marks are.
+X Adding more pictures does not fix it.
+T c the annotations explain why each element is there
+T c there are no reasons for the choices
+T i it needs more pictures
+
+4 c def
+Q What is a mind map?
+A A **branching** diagram from a **central idea**.
+P branching / branches / branch / central idea / centre / center / middle / central
+E It explores possibilities widely without committing.
+X A mind map is not a schedule.
+T c a branching diagram from a central idea
+T c ideas branching out from the middle
+T i a schedule
+
+5 c explain
+Q Why are the ideas on a mind map not judged yet?
+A It is for **exploring possibilities** widely **without committing**.
+P explore / exploring / possibilities / widely / without committing / not committing / generate / generating / as many ideas / lots of ideas / open
+E Judging comes later, once there are plenty of ideas.
+X A mind map is not the final decision.
+T c it is for exploring possibilities without committing
+T c to get as many ideas as possible
+T i the ideas are all bad
+
+6 c explain
+Q Why write a client brief interpretation?
+A It makes your **assumptions visible**, so they can be **corrected early**.
+P assumptions / assume / assumed / correct / corrected / check / checking / misunderstand / misunderstanding / early / confirm / confirmed / visible
+E It is your written reading of what the brief actually requires.
+X It is not a copy of the brief.
+T c it makes assumptions visible so they can be corrected early
+T c to check you understood the brief
+T i to copy the brief
+
+@ Which document for which product
+
+7 c scen
+Q Which document plans a poster?
+A A **visualisation diagram**.
+P visualisation / visualization
+W storyboard / wireframe
+E Static graphics use a visualisation diagram.
+X A storyboard is for moving image.
+T c a visualisation diagram
+T i a storyboard
+
+8 c scen
+Q Which document plans the shots of a music video?
+A A **storyboard**.
+P storyboard / storyboards
+W visualisation / visualization / wireframe
+E Moving image uses a storyboard.
+X A visualisation diagram is for static graphics.
+T c a storyboard
+T i a visualisation diagram
+
+9 c scen
+Q Which document shows where everything goes on one screen of an app?
+A A **wireframe**.
+P wireframe / wireframes
+W storyboard / visualisation / navigation
+E A wireframe shows placement without styling.
+X A navigation diagram shows how screens connect, not one screen.
+T c a wireframe
+T i a navigation diagram
+
+10 c scen
+Q Which document shows every screen as a box and every link as an arrow?
+A A **navigation diagram**.
+P navigation / site map / sitemap / structure diagram
+W wireframe / storyboard
+E It plans the structure of an interactive product.
+X A wireframe plans one screen.
+T c a navigation diagram
+T i a wireframe
+
+11 c scen
+Q Which document is needed for anything with speech?
+A A **script**.
+P script / scripts / screenplay
+W storyboard / wireframe
+E For moving image it uses a two column audio and visual layout.
+X A storyboard shows shots, not every line in full.
+T c a script
+T i a storyboard
+
+12 c explain
+Q Which mistake with pre production documents costs the most marks?
+A Using the **wrong document** for the product, such as a storyboard for a poster.
+P wrong document / storyboard for a poster / visualisation for a video / wrong one / wrong type / mismatch / doesn't match / does not match / wrong kind
+E Static means visualisation diagram; moving image means storyboard.
+X Messy handwriting is not the costly mistake.
+T c using the wrong document, such as a storyboard for a poster
+T c the wrong type of document for the product
+T i messy handwriting
+
+13 c scen
+Q Besides wireframes, which document does an interactive product need?
+A A **navigation diagram**.
+P navigation / site map / sitemap
+W storyboard / visualisation / visualization
+E Wireframes plan the screens; the navigation diagram plans how they connect.
+X A storyboard is for moving image.
+T c a navigation diagram
+T i a storyboard
+
+@ Visualisation diagrams and storyboards
+
+14 c explain
+Q Why is "teal" not good enough on a visualisation diagram?
+A Colours must be **exact values**, such as a hex code, because a name means **different shades** to different people.
+P exact / exact value / value / values / hex / hex code / code / codes / cmyk / rgb / precise / specific / vague / different shades / different things
+E Write `#02848B`, never "teal".
+X The colour itself is not the problem; the vague name is.
+T c colours must be exact values like a hex code
+T c it is too vague
+T i teal is ugly
+
+15 c misc
+Q How should fonts be recorded on a visualisation diagram?
+A By **name** and **size**, such as Poppins SemiBold 42pt.
+P name / named / by name / size / point size / weight
+W a bold font
+E "A bold font" is too vague to work from.
+X Describing the style is not enough.
+T c by name and size
+T c the font name, weight and size
+T i a bold font
+
+16 c misc need=2
+Q Give two things a visualisation diagram must show.
+A **Canvas size and orientation**, exact **colour values**, named **fonts**, the **position** of every element, **annotations**, and **bleed and safe margins** for print.
+P canvas size / size / dimensions / orientation
+P colours / colors / colour values / hex / colour codes
+P fonts / font / typefaces / typeface
+P position / positions / layout / placement / where each element
+P annotations / annotated / annotate / notes
+P bleed / safe margins / margins
+E It must be detailed enough to work from.
+X A rough sketch is not a visualisation diagram.
+T c dimensions and colour values
+T c fonts and annotations
+T p dimensions
+T i camera angles
+
+17 c explain
+Q How can you tell that a visualisation diagram is detailed enough?
+A **Another designer** could produce the graphic from it **without asking a question**.
+P another designer / someone else / another person / without asking / no questions / without questions / not ask / produce it / make it from it / build it from
+E That means exact sizes, colours, fonts and positions.
+X Looking neat does not make it detailed enough.
+T c another designer could make it without asking a question
+T c someone else could produce it from the diagram
+T i it looks neat
+
+18 c misc need=2
+Q Besides the drawing, give two things each storyboard frame should show.
+A **Shot type**, **camera angle**, **camera movement**, **duration**, **dialogue or voiceover**, **sound**, and the **transition**.
+P shot type / shot size / type of shot / wide / close up
+P camera angle / angle
+P camera movement / movement / pan / tilt / zoom / track / tracking
+P duration / timing / seconds / how long / length
+P dialogue / voiceover / voice over / speech
+P sound / music / sound effects / ambience
+P transition / transitions / cut / fade / dissolve
+E One frame per shot, in order.
+X A storyboard frame is not just a picture.
+T c shot type and duration
+T c camera movement and sound
+T p duration
+T i colour values
+
+19 c misc
+Q Give one camera movement a storyboard might note.
+A **Pan**, **tilt**, **track**, **dolly**, **zoom** or **static**.
+P pan / tilt / track / tracking / dolly / zoom / static / crane / handheld
+W close up / wide shot / high angle / low angle
+E The movement is noted for each frame.
+X A close up is a shot type, not a movement.
+T c pan
+T c zoom
+T i close up
+
+20 c misc
+Q Give one transition a storyboard might note.
+A **Cut**, **fade**, **dissolve** or **wipe**.
+P cut / fade / dissolve / wipe
+W pan / zoom / tilt
+E The transition leads into the next shot.
+X A pan is a camera movement, not a transition.
+T c cut
+T c dissolve
+T i pan
+
+21 c misc
+Q Give one camera angle a storyboard might note.
+A **High**, **low**, **eye level** or **Dutch**.
+P high / low / eye level / dutch / overhead / birds eye
+W pan / zoom / close up
+E A low angle makes a subject look powerful.
+X A zoom is a movement, not an angle.
+T c low angle
+T c eye level
+T i zoom
+
+@ Wireframes, navigation diagrams and asset tables
+
+22 c explain
+Q Why does a wireframe deliberately leave out colour, fonts and images?
+A It keeps the conversation about **structure**.
+P structure / layout / placement / where things go / focus on / position / positions / arrangement
+E Boxes with crosses stand in for images, grey bars for text.
+X It is not unfinished by accident.
+T c it keeps the conversation about structure
+T c so people focus on the layout
+T i the designer ran out of time
+
+23 c explain
+Q Which screens should be wireframed?
+A **Every distinct screen**, including the error, empty and confirmation screens.
+P every / every screen / all screens / all of them / all the screens / each screen / every distinct / error / empty / confirmation
+W only the home / just the home
+E Not just the happy path through the product.
+X Wireframing only the home page leaves most screens unplanned.
+T c every distinct screen
+T c all of them, including error screens
+T i only the home page
+
+24 c misc need=2
+Q Give two things to check on a navigation diagram.
+A Every screen can be **reached**, every screen has a route **back**, there are no **dead ends**, and nothing is buried too **deep**.
+P reached / reach / reachable / get to every
+P back / route back / return / go back
+P dead ends / dead end / no dead ends / no dead end / without dead ends / not have dead ends
+P deep / buried / too many clicks / clicks / depth / steps / nothing too deep / not too deep / nothing buried / not buried / isn't too deep / not deep
+E Nothing should need five or six clicks.
+X Colours are not shown on a navigation diagram.
+T c every screen can be reached and there are no dead ends
+T c a route back from every screen and nothing too deep
+T p no dead ends
+T i the colours
+
+25 c term
+Q What do you call a screen from which the user cannot continue or return?
+A A **dead end**.
+P dead end / dead ends
+W orphan / hub
+E A navigation diagram should have none.
+X It is not the home screen.
+T c a dead end
+T i a hub
+
+26 c scen
+Q Which navigation structure suits a quiz or a story?
+A **Linear**.
+P linear
+W hierarchical / hub
+E One screen follows another.
+X A hub and spoke structure returns to a central screen.
+T c linear
+T i hierarchical
+
+27 c scen
+Q Which navigation structure suits most websites?
+A **Hierarchical**.
+P hierarchical / hierarchy / tree
+W linear / hub
+E A home screen leads to sections and smaller sections.
+X Linear suits a tutorial, not a whole website.
+T c hierarchical
+T i linear
+
+28 c scen
+Q Which navigation structure has branches that return to a central screen, as in a kiosk menu?
+A **Hub and spoke**.
+P hub and spoke / hub / spoke / spokes
+W linear / hierarchical
+E It suits apps, kiosks and menus.
+X Linear has no central screen.
+T c hub and spoke
+T i linear
+
+29 c explain
+Q Why is the licence column the one that matters in an asset table?
+A It is the **evidence** that nothing in the product **infringes copyright**.
+P evidence / proof / prove / proves / legal / legally / lawfully / lawful / copyright / infringe / infringes / permission / allowed / rights / cleared
+E An incomplete one can invalidate the whole piece of work.
+X The format column does not show permission.
+T c it is the evidence that nothing infringes copyright
+T c it proves you are allowed to use each asset
+T i it shows the file size
+
+30 c misc need=2
+Q Give two columns that an asset table should have.
+A **Type**, **source**, **format**, **dimensions** and **licence**.
+P type
+P source / where from / where it came from / origin
+P format / file type
+P dimensions / size
+P licence / license / permission / rights / cleared
+E One row per asset.
+X The asset table does not list tasks.
+T c source and licence
+T c format and dimensions
+T p licence
+T i task and duration
+
+@ What every document must carry
+
+31 c misc need=2
+Q Give two things the header block of a pre production document should carry.
+A The **document type and page number**, **project**, **client and contact**, **author**, **version and date**, **purpose**, **audience**, **specification** and **sign off**.
+P page number / page / document type
+P project
+P client / contact
+P author / your name / who made it
+P version / date
+P purpose
+P audience
+P specification / spec / measurable constraints
+P sign off / signoff / signed off
+E A drawing becomes a document with a header block and annotations.
+X Your favourite colour is not part of the header.
+T c the project and the version
+T c the purpose and the audience
+T p the date
+T i my favourite colour
+
+32 c explain
+Q Why does every document carry a version number and date?
+A So nobody builds from an **out of date** copy.
+P out of date / old / older / superseded / latest / newest / most recent / current / wrong version / old copy / previous
+E Version control matters for every document.
+X The date is not just for decoration.
+T c so nobody builds from an out of date copy
+T c to know which is the latest
+T i it looks professional
+
+33 c explain
+Q How can you test whether your planning document is a document rather than a drawing?
+A Give it to **somebody who was not in the room**: can they tell what it is for and what to build **without asking**?
+P somebody else / someone else / not in the room / without asking / no questions / without questions / another person / stranger / understand it without
+E If yes, it is a document.
+X Neat drawing alone does not make it a document.
+T c see if someone who was not in the room can use it without asking
+T c give it to someone else and see if they have questions
+T i check it looks neat
+
+34 c misc
+Q In a script for moving image, what goes in the column beside the visuals?
+A The **audio**.
+P audio / sound / dialogue / speech
+W shot list / dimensions
+E Speakers are in capitals, with delivery in brackets.
+X The script does not hold the colour values.
+T c the audio
+T c the dialogue and sound
+T i dimensions
