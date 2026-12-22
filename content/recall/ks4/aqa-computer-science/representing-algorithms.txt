@@ -1,0 +1,324 @@
+@ AQA pseudo code
+
+1 f output
+Q What does `score ← score + 10` do in AQA pseudo code?
+A It **adds 10** to score: the new value is stored back in score.
+P add 10 / adds 10 / added 10 / adding 10 / increase by 10 / increases by 10 / increased by 10 / goes up by 10 / plus 10 / 10 more / 10 is added / 10 added
+E The arrow stores the value on the right in the variable on the left.
+X The arrow is not a comparison: AQA uses it only for assignment.
+T c it adds 10 to score
+T c score goes up by 10
+T i it checks if score equals score + 10
+
+2 c explain
+Q In AQA pseudo code, what does `=` mean?
+A **Is equal to**: it compares two values. AQA never uses it for assignment.
+P equal / equals / comparison / compare / compares / comparing / test / tests / same
+E Assignment uses the left arrow, as in `score ← 0`.
+X In AQA pseudo code, `=` never stores a value.
+T c is equal to
+T c it compares two values
+T i it stores a value in a variable
+
+3 f term
+Q Which AQA pseudo code keyword reads a value that the user types?
+A **USERINPUT**, as in `name ← USERINPUT`.
+P userinput / user input
+E The value typed is stored in the variable on the left of the arrow.
+X INPUT on its own is not the AQA keyword.
+T c USERINPUT
+T c user input
+T i OUTPUT
+
+4 f term
+Q Which AQA pseudo code keyword displays a value on the screen?
+A **OUTPUT**, as in `OUTPUT 'Hello ' + name`.
+P output
+E OUTPUT can display text, numbers or the value of a variable.
+X PRINT is the Python keyword, not the AQA one.
+T c OUTPUT
+T c output
+T i USERINPUT
+
+5 c term
+Q Which AQA pseudo code keyword closes a REPEAT loop?
+A **UNTIL**, followed by the condition.
+P all: until
+E `REPEAT ... UNTIL guess = answer` checks the condition at the end.
+X REPEAT is the one block that does not close with an END keyword.
+T c UNTIL
+T c until
+T i ENDREPEAT
+
+6 f term
+Q Which AQA pseudo code keyword closes an IF block?
+A **ENDIF**, written as one word.
+P endif / end if
+E Every AQA block closes with an END keyword except REPEAT.
+X ELSE IF is two words, but ENDIF is one.
+T c ENDIF
+T c end if
+T i UNTIL
+
+7 c term
+Q What kind of iteration is `FOR i ← 1 TO 10`?
+A **Definite** iteration: it repeats a **known number of times**.
+P definite / count controlled / count / fixed number / set number / known number / certain number / known amount
+W indefinite / condition controlled
+E WHILE and REPEAT give indefinite iteration.
+X A FOR loop does not wait for a condition to change.
+T c definite iteration
+T c count controlled
+T i indefinite
+
+8 c explain
+Q Why does a `REPEAT ... UNTIL` loop always run at least once?
+A Its condition is checked at the **end** of the loop, after the body has run.
+P end / after / bottom / last / afterwards
+E A WHILE loop checks first, so it can run zero times.
+X REPEAT does not check its condition before the first run.
+T c the condition is checked at the end
+T c it checks after the body runs
+T i it checks the condition first
+
+9 c output
+Q How many times does the body of `FOR i ← 3 TO 9` run?
+A **7** times: 3 and 9 are both included.
+P 7 / seven
+E Count both ends: 3, 4, 5, 6, 7, 8, 9.
+X It is not 6: subtracting 3 from 9 misses one end.
+T c 7
+T c seven
+T i 6
+
+10 f output
+Q What is `LEN('pixel art')` in AQA pseudo code?
+A **9**: LEN counts every character, including the space.
+P 9 / nine
+E 'pixel' has 5 characters, the space is 1 and 'art' has 3.
+X It is not 8: the space counts as a character.
+T c 9
+T c nine
+T i 8
+
+11 c output
+Q What is `POSITION('banana', 'n')` in AQA pseudo code?
+A **2**: the first 'n' is at index 2, counting from 0.
+P 2
+E POSITION gives the index of the first occurrence only.
+X It is not 3: AQA strings are indexed from 0.
+T c 2
+T c two
+T i 3
+
+12 s output
+Q What is `SUBSTRING(3, 5, 'computer')` in AQA pseudo code?
+A **'put'**: the characters at indexes 3, 4 and 5.
+P put
+E Both the start and the finish positions are included.
+X The 5 is a finish position, not a length, so the answer is not 'puter'.
+T c put
+T c 'put'
+T i puter
+
+13 c output
+Q What is `SUBSTRING(0, 2, 'python')` in AQA pseudo code?
+A **'pyt'**: indexes 0, 1 and 2 are all included.
+P pyt
+E SUBSTRING includes the character at the finish position.
+X It is not 'py': unlike a Python slice, the finish index is included.
+T c pyt
+T c 'pyt'
+T i py
+
+14 f calc
+Q What is `29 DIV 6`?
+A **4**: 6 goes into 29 four whole times.
+P 4 / four
+E DIV is integer division: the remainder is thrown away.
+X It is not 5: 4 × 6 = 24, and 5 × 6 = 30 is too big.
+T c 4
+T c four
+T i 5
+
+15 c calc
+Q What is `26 MOD 7`?
+A **5**, the remainder when 26 is divided by 7.
+P 5 / five
+E 7 goes into 26 three times, making 21, and 5 is left over.
+X MOD gives the remainder, not the number of times 7 goes in.
+T c 5
+T c five
+T i 3
+
+16 c calc
+Q What is `7 / 2` in AQA pseudo code?
+A **3.5**: / gives the real answer.
+P 3.5
+E For the whole number part, use DIV instead.
+X / does not throw away the fraction: DIV does.
+T c 3.5
+T i 3
+
+17 f misc
+Q From which index are AQA arrays and strings counted?
+A From **0**.
+P 0 / zero
+E `scores[0]` is the first item.
+X AQA does not index from 1.
+T c 0
+T c zero
+T i 1
+
+18 c explain
+Q What does `RETURN total / LEN(values)` do inside an AQA subroutine?
+A It **sends the result back** to the code that called the subroutine.
+P sends back / send back / sent back / gives back / give back / passes back / pass back / hands back / back to / caller / called it / where it was called / calling code
+E `mean ← average(scores)` stores the value that is returned.
+X RETURN does not display the value: OUTPUT does that.
+T c it sends the result back to the code that called it
+T c gives the average back to where it was called
+T i it prints the total
+
++ 19 = ks4/computer-science/designing-algorithms#17
+
+@ Flowcharts
+
++ 20-22 = ks4/computer-science/designing-algorithms#1-3
+
+23 c term
+Q Which flowchart symbol is used for a calculation such as `total ← total + 1`?
+A A **rectangle**, the process symbol.
+P rectangle / process / box
+E Every assignment or calculation goes in a process box.
+X A diamond is for decisions, not calculations.
+T c a rectangle
+T c the process symbol
+T i a diamond
+
++ 24-26 = ks4/computer-science/designing-algorithms#5-7
+
+27 c explain
+Q What must every decision diamond contain?
+A A **question** that can only be answered **Yes or No**.
+P yes or no / yes no / yes and no / true or false / true and false / question / condition / comparison
+E `total > 100` is a proper decision; `total` on its own is not.
+X A decision is not a calculation or a variable name.
+T c a question that can only be answered yes or no
+T c a condition
+T i a calculation
+
+28 c explain
+Q A decision diamond contains only the word `total`. Why is this wrong?
+A It is **not a yes or no question**: it needs a **condition**, such as `total > 100`.
+P question / condition / yes or no / yes no / true or false / comparison / compare / not a question / no question / greater than / less than / >
+E Both exits of the diamond must be labelled Yes and No.
+X The word total is not wrong because it is too short: it is not a question.
+T c it is not a yes or no question
+T c it needs a condition like total > 100
+T i it should be in capitals
+
+29 c explain
+Q When turning a flowchart into pseudo code, how can you tell that a decision is a loop rather than an IF?
+A An **arrow comes back** to the decision from **below**.
+P back / backwards / returns to / loops back / goes back / comes back / below / up
+E If both exits carry on down and meet again, it is an IF instead.
+X The shape of the diamond is the same for loops and IFs: the arrows show which it is.
+T c an arrow comes back to it from below
+T c something loops back up to it
+T i the diamond is bigger
+
+@ Trace tables
+
++ 30-31 = ks4/computer-science/designing-algorithms#19-20
+
+32 c misc need=2
+Q Which columns should a trace table have?
+A **One for each variable**, plus **one for the output**.
+P variable / variables
+P output / outputs / printed / displayed
+E Take the columns from the code, not from the question.
+X A trace table does not need a column for each line of code.
+T c one for each variable and one for the output
+T p one for each variable
+T i one for each line
+
+33 c explain
+Q When tracing, why leave a cell blank if that variable did not change?
+A Blanks make **errors easier to spot**, because only the changes stand out.
+P easier to spot / spot / errors / mistakes / clearer / easier to read / easier to see / see changes / shows changes / only changes / stand out / stands out / changes stand out
+E Repeating the old value is not wrong, but it hides the changes.
+X Leaving a cell blank does not mean the variable is empty.
+T c it makes errors easier to spot
+T c the changes stand out
+T i to save ink
+
+34 c explain
+Q What is the most common single error in trace tables?
+A Running the loop **one extra time**.
+P one extra / extra time / extra loop / one too many / once too often / too many times / too many / off by one / loop control / one more time / once more
+E Check the condition against the row above before writing a new row.
+X Most trace table errors are loop control errors, not arithmetic errors.
+T c running the loop one extra time
+T c going round the loop once too often
+T i adding up wrong
+
+35 c trace
+Q What is output?
+```aqa
+total ← 0
+FOR i ← 1 TO 4
+  total ← total + i
+ENDFOR
+OUTPUT total
+```
+A **10**, because 1 + 2 + 3 + 4 = 10.
+P 10 / ten
+E A trace table shows total becoming 1, 3, 6 and then 10.
+X It is not 4: the loop adds each value of i, it does not count the passes.
+T c 10
+T c ten
+T i 4
+
+36 s trace
+Q What is output?
+```aqa
+a ← 20
+b ← 6
+WHILE b ≠ 0
+  temp ← b
+  b ← a MOD b
+  a ← temp
+ENDWHILE
+OUTPUT a
+```
+A **2**. 20 MOD 6 is 2, so a becomes 6 and b becomes 2. Then 6 MOD 2 is 0, so a becomes 2 and the loop stops.
+P 2
+E The algorithm finds the highest common factor of 20 and 6.
+X It does not output 0: b is 0, but the output is a.
+T c 2
+T c two
+T i 0
+
+37 c explain
+Q When tracing, what should you do before following a branch or a loop?
+A **Work out the condition** using the current values.
+P evaluate / check / work out / test / condition / current values / values above / row above
+E Most trace table errors come from following the wrong branch.
+X Guessing the purpose of the algorithm first is not a substitute for checking.
+T c work out the condition using the current values
+T c check the condition
+T i guess what the algorithm does
+
+38 c explain
+Q When is the best time to work out the purpose of an algorithm you are tracing?
+A **At the end**, after tracing it, by looking at the output.
+P after / afterwards / at the end / end / finished / last / looking at the output / from the output
+W before / at the start / first
+E Trace mechanically first, then ask what the output means.
+X Guessing the purpose at the start often leads to tracing errors.
+T c at the end, after tracing it
+T c afterwards, from the output
+T i before you start
+
++ 39-40 = ks4/computer-science/designing-algorithms#25-26

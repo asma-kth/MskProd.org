@@ -1,0 +1,239 @@
+@ Bubble sort
+
++ 1 = ks4/computer-science/searching-and-sorting#13
+
+2 f misc
+Q What does ascending order mean?
+A From the **smallest to the largest**.
+P smallest to largest / smallest to biggest / lowest to highest / small to big / small to large / low to high / increasing / going up / smallest first / lowest first / least to greatest
+W seq: largest / biggest / largest / highest / big / large / high & smallest / lowest / small / low ; decreasing / descending ; seq: biggest / largest / highest & first
+E Descending order is the opposite: largest first.
+X Ascending does not mean alphabetical only: numbers can be ascending too.
+T c smallest to largest
+T c going up from the lowest
+T i largest to smallest
+
+3 f explain
+Q In an ascending bubble sort, when are two adjacent items swapped?
+A When the first is **bigger** than the second, so they are in the **wrong order**.
+P bigger / larger / greater / higher / wrong order / out of order / more than / wrong way round
+E `IF items[i] > items[i + 1]` is the test that decides each swap.
+X Items that are already in order are left alone.
+T c when the first is bigger than the second
+T c when they are in the wrong order
+T i every time
+
+4 f def
+Q What is a pass in a bubble sort?
+A One **complete run through the list**, comparing each adjacent pair.
+P run through / once through / go through / goes through / going through / through the whole list / through the list / complete run / full run / one run / all the way through / whole list / entire list
+E After each pass, the largest remaining value is in its final place.
+X A pass is not a single swap: it covers the whole list.
+T c one complete run through the list
+T c going through the whole list once
+T i one swap
+
+5 c explain
+Q Why does a swap in a bubble sort need a temporary variable?
+A Without it, one of the two values would be **overwritten** and **lost**.
+P lost / lose / loses / overwritten / overwrite / overwrites / disappear / disappears / replaced / gone / copy / keep / hold / store / save / saves
+E `temp ← items[i]` keeps a copy before `items[i]` is replaced.
+X The temporary variable is not there to count the swaps.
+T c otherwise one value would be overwritten
+T c to keep a copy so nothing is lost
+T i to count the swaps
+
+6 c explain
+Q Why does the next pass of a bubble sort not need to check the last item?
+A It is already in its **final position**: the largest value moved there on the first pass.
+P final position / final place / correct place / correct position / right place / right position / already sorted / largest / biggest / sorted already / already there / where it belongs
+E Each pass can be one comparison shorter than the one before.
+X The last item is not skipped by accident: it is already sorted.
+T c it is already in its final position
+T c the biggest value is already there
+T i it was deleted
+
+7 c trace
+Q Bubble sort is used on [6, 2, 9, 4]. What is the list after the first pass?
+A **[2, 6, 4, 9]**: 6 and 2 swap, 6 and 9 stay, then 9 and 4 swap.
+P 2, 6, 4, 9 / 2 6 4 9
+E 9 has moved to its final place at the end.
+X The list is not sorted after one pass: 6 and 4 are still the wrong way round.
+T c [2, 6, 4, 9]
+T c 2 6 4 9
+T i 2, 4, 6, 9
+
+8 c explain
+Q Why does the AQA bubble sort set `swapped ← False` at the start of each pass?
+A So it can tell whether the pass made **any swaps**: if none were made, the list is **sorted** and it **stops**.
+P any swaps / no swaps / a swap / swap was made / swaps were made / sorted / stop / stops / finish / finishes / end / ends / detect / check / tell
+E The WHILE loop repeats only while a swap happened on the last pass.
+X It does not undo the swaps made on the last pass.
+T c so it can tell if any swaps were made, and stop when none are
+T c to check whether the list is sorted
+T i to undo the swaps
+
+9 c misc
+Q After the second pass of an ascending bubble sort, which items are certain to be in their final places?
+A The **two largest** items, at the end of the list.
+P two largest / 2 largest / two biggest / 2 biggest / largest two / biggest two / last two / two highest / 2 highest / two at the end / 2 at the end
+E Each pass fixes one more item at the end.
+X Only the largest item is certain after the first pass, not after the second.
+T c the two largest
+T c the last two items
+T i the smallest item
+
+10 c misc
+Q What is the most passes a bubble sort can need for a list of n items?
+A **n minus 1**: once n minus 1 items are in place, the last one has nowhere else to go.
+P n minus 1 / n - 1 / one less than n / 1 less than n / one fewer than n / 1 fewer than n / n take away 1 / n subtract 1
+E A list of 6 items needs at most 5 passes.
+X It is not n squared: that is roughly the number of comparisons, not passes.
+T c n minus 1
+T c one less than n
+T i n squared
+
+11 s calc
+Q Bubble sort makes roughly n squared comparisons on n items. About how many times more work is needed for 10 times as much data?
+A About **100** times more.
+P 100 / hundred
+E 10 squared is 100, which is why bubble sort is slow on large lists.
+X The work does not grow by 10 times: it grows by the square.
+T c 100
+T c about a hundred times
+T i 10
+
++ 12 = ks4/computer-science/searching-and-sorting#15
+
+13 c explain
+Q Why can a bubble sort be quick on a list that is nearly sorted already?
+A **Few swaps** are needed, and a pass with **no swaps** stops it **early**.
+P few swaps / little swapping / no swaps / not many swaps / early / stops early / finishes early / few passes / one pass / quickly
+E A sorted list needs just one pass to confirm it.
+X Bubble sort is not always slow: it depends on the list.
+T c few swaps are needed so it stops early
+T c a pass with no swaps ends it
+T i it skips the list
+
+@ Merge sort
+
++ 14-15 = ks4/computer-science/searching-and-sorting#18-19
+
+16 c explain
+Q Why is a list of one item so useful in a merge sort?
+A It is **already sorted**, so the lists can be merged back together in order.
+P already sorted / sorted already / is sorted / in order / already in order / nothing to sort
+E That fact is what makes the splitting strategy work.
+X A one item list is not empty: it holds a single value.
+T c it is already sorted
+T c a single item is always in order
+T i it is empty
+
+17 c explain
+Q When does the actual sorting happen in a merge sort?
+A During the **merging**.
+P merge / merging / merged / merges / combining / combine / joining / join / putting back together / put back together
+E Splitting only divides the list; merging puts the items in order.
+X Nothing is sorted while the list is being split.
+T c during the merging
+T c when the sub lists are combined
+T i when the list is first split
+
+18 c trace
+Q The sorted lists [2, 8] and [4, 6] are merged. What is the result?
+A **[2, 4, 6, 8]**.
+P 2, 4, 6, 8 / 2 4 6 8
+E Compare the front items, take the smaller, and repeat.
+X Merging is not just putting one list after the other.
+T c [2, 4, 6, 8]
+T c 2 4 6 8
+T i 2, 8, 4, 6
+
+19 f term
+Q What problem solving strategy does merge sort use?
+A **Divide and conquer**.
+P divide and conquer
+E It splits the problem, solves the small parts and combines the results.
+X Merge sort does not swap adjacent items: that is bubble sort.
+T c divide and conquer
+T c a divide and conquer strategy
+T i trial and error
+
+20 s explain
+Q Roughly what happens to the work a merge sort does when the amount of data doubles?
+A It roughly **doubles**.
+P double / doubles / doubled / doubling / twice / 2 times / x2
+W quadruple / quadruples / four times / 4 times
+E There are only about log n rounds of merging, each costing about n comparisons.
+X Merge sort does not grow like bubble sort, which roughly quadruples.
+T c it roughly doubles
+T c about twice as much work
+T i it quadruples
+
+21 c explain
+Q Why is a merge sort harder to write than a bubble sort?
+A It is **more complex**, and it is usually **recursive**.
+P recursive / recursion / complex / complicated / more steps / more code / longer / two phases / split and merge / harder logic
+E Bubble sort needs only a few lines of code.
+X A merge sort is not harder to run: it is harder to write.
+T c it is more complex and usually recursive
+T c it uses recursion
+T i it needs a faster computer
+
++ 22-24 = ks4/computer-science/searching-and-sorting#20-22
+
+@ Comparing the two
+
+25 c explain
+Q Why is merge sort faster than bubble sort on large lists?
+A It keeps **halving** the problem, instead of passing over the **whole list** again and again.
+P halves / halving / half / halve / splits / divide / divides / fewer comparisons / less comparisons / log / whole list / again and again
+E Bubble sort needs roughly n squared comparisons; merge sort roughly n log n.
+X Merge sort is not faster because it uses less memory: it uses more.
+T c it halves the problem instead of passing over the whole list each time
+T c it splits the list so it needs fewer comparisons
+T i it uses less memory
+
+26 c scen
+Q Give one situation where a bubble sort is a sensible choice.
+A A **very small list**, a list that is **nearly sorted**, or a device with **little memory**.
+P small / short / few items / tiny / nearly sorted / almost sorted / mostly sorted / little memory / low memory / limited memory / small memory / not much memory
+E Bubble sort needs almost no extra memory and finishes quickly on these.
+X Bubble sort is not useless: blanket statements lose evaluation marks.
+T c a very short list
+T c when there is very little memory
+T i a list of ten million items
+
++ 27-28 = ks4/computer-science/searching-and-sorting#28-29
++ 29 = ks4/computer-science/searching-and-sorting#17
+
+30 s exam self exam=4
+Q Compare bubble sort and merge sort.
+A **Merge sort** is more efficient on **large lists**, because it halves the problem instead of passing over the whole list each time. **Bubble sort** uses **less memory**, because it swaps items inside the list instead of building sub lists. The choice depends on the **list size** and the **memory available**.
+P States that merge sort is more efficient on large lists
+P Explains why: it halves the problem rather than passing over the whole list
+P States that bubble sort uses less memory, because it sorts in place
+P Concludes with the deciding condition: list size and available memory
+E Give different points, each with a reason, rather than one point three ways.
+X Saying one sort is simply better earns few marks.
+
+31 c compare need=2
+Q Compare the memory used by bubble sort and merge sort.
+A Bubble sort uses **very little** extra memory; merge sort uses **more**, because sub lists are held during merging.
+P pair: bubble / bubble sort ~ little / less / very little / small / no extra / in place / almost none / hardly any
+P pair: merge / merge sort ~ more / extra / lots / a lot / sub lists / additional
+E Bubble sort swaps items inside the original list.
+X Merge sort is faster, but it pays for that in memory.
+T c bubble sort uses very little memory but merge sort uses more
+T p merge sort uses more memory
+T i they use the same memory
+
+32 c explain
+Q Why does bubble sort need so little extra memory?
+A It **swaps items inside the original list**, so it sorts **in place**.
+P in place / inside / within / same list / original list / existing list / swaps / swapping / no new lists / no extra lists / no sub lists
+E Only one temporary variable is needed for each swap.
+X Bubble sort does not store a copy of the list for each pass.
+T c it swaps items inside the original list
+T c it sorts in place
+T i it deletes the list as it goes

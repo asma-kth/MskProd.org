@@ -1,0 +1,199 @@
+@ Efficiency
+
+1 f def
+Q What is the efficiency of an algorithm?
+A How much of a **resource**, usually **time** or the **number of steps**, it uses to solve a problem.
+P resource / resources / steps / time / comparisons / how long / how fast / speed / memory / work
+E At GCSE the resource that matters is the number of steps.
+X Efficiency is not whether the answer is correct: two correct algorithms can differ hugely in efficiency.
+T c how many steps it takes to solve a problem
+T c how much time it uses
+T i whether it gives the right answer
+
+2 c term
+Q What is counted to compare the efficiency of two searching algorithms?
+A The number of **comparisons** each one makes.
+P comparison / comparisons / compare / compares / steps / checks
+E A comparison is one test of whether an item matches the target.
+X The number of lines of code is not a measure of efficiency.
+T c the number of comparisons
+T c how many checks it makes
+T i the number of lines of code
+
+3 c explain
+Q Changing from linear search to binary search makes a program faster on the same computer. Why is no faster hardware needed?
+A The algorithm does **less work**: it makes **fewer comparisons**, rather than doing the same work faster.
+P less work / fewer steps / less steps / fewer comparisons / less comparisons / fewer operations / does less / less to do / fewer checks
+E This is the sentence to write when asked why the choice of algorithm matters.
+X A more efficient algorithm does not need a faster processor.
+T c because it does less work
+T c it makes fewer comparisons
+T i because the processor speeds up
+
+4 c explain
+Q How can you compare the efficiency of two searching algorithms without any maths?
+A **Count the comparisons** each one makes on the **same data**, in the **worst case**.
+P count / counting / comparisons / comparison / steps / worst case / same data
+E The one making fewer comparisons as the list grows is more efficient.
+X Timing them once on a tiny list tells you very little.
+T c count the comparisons each makes in the worst case
+T c count the steps on the same data
+T i see which program is shorter
+
+5 c explain
+Q On a list of 10 items, why does the choice of search algorithm hardly matter?
+A The list is so **small** that both finish almost **instantly**: the difference only grows with the size of the data.
+P small / short / few items / not many / tiny / little data / instant / instantly / both fast / quick anyway / hardly any / bigger lists / large lists / grows
+E On ten million items, the choice decides whether a program is instant or unusable.
+X Binary search does not become less efficient on small lists; the saving is just tiny.
+T c the list is so small both are instant
+T c it only matters for large lists
+T i because both use the same algorithm
+
+@ Linear search
+
++ 6-7 = ks4/computer-science/searching-and-sorting#1-2
+
+8 c explain
+Q What is the best case for a linear search?
+A The target is the **first** item in the list.
+P first / start / beginning / front / 1st
+E It is found with a single comparison.
+X The best case is a matter of luck, so it says little about the algorithm.
+T c the item is first in the list
+T c it is at the start
+T i the item is last
+
+9 c explain
+Q What is the worst case for a linear search?
+A The target is **last** in the list, or **not in the list** at all.
+P last / end / not there / not in the list / missing / absent / not found / isn't in / not in it
+E Every item has to be compared.
+X The middle of the list is not the worst case for a linear search.
+T c the item is last or not in the list
+T c it isn't there at all
+T i the item is first
+
+10 c misc
+Q In the worst case, how many of the items does a linear search compare with the target?
+A **Every item**: a list of n items needs n comparisons.
+P every item / all of them / all items / all the items / each item / every one / whole list / entire list / n
+E The worst case grows in step with the size of the list.
+X It is not half of them: in the worst case every item is checked.
+T c every item
+T c all of them, so n comparisons
+T i half of them
+
+11 c trace
+Q A linear search looks for 15 in [8, 1, 9, 15, 6]. How many comparisons does it make?
+A **4**: it checks 8, 1, 9 and then finds 15.
+P 4 / four
+E It stops as soon as the target is found.
+X It does not check 6: the search has already stopped.
+T c 4
+T c four
+T i 5
+
+12 c explain
+Q Why does a linear search stop as soon as it finds the target?
+A There is **no need** to check the rest, so it **saves time**.
+P no need / not need / don't need / saves time / save time / quicker / faster / fewer comparisons / less comparisons / waste / pointless / already found
+E Checking the rest of the list would be wasted comparisons.
+X Stopping early does not make the search less accurate.
+T c there is no need to check the rest
+T c it saves time
+T i to start again
+
+13 c explain
+Q The AQA linear search ends with `RETURN -1` after the loop. What does that value show?
+A The target was **not found** in the list.
+P not found / not in the list / not there / isn't in / isn't there / missing / absent / doesn't exist / does not exist / no match
+E Any real index is 0 or more, so this value cannot be mistaken for a position.
+X It is not the index of the last item.
+T c the target was not found
+T c the item is not in the list
+T i the index of the last item
+
++ 14-15 = ks4/computer-science/searching-and-sorting#3-4
+
+@ Binary search
+
++ 16-18 = ks4/computer-science/searching-and-sorting#6-8
++ 19-21 = ks4/computer-science/searching-and-sorting#10-12
+
+22 c explain
+Q In a binary search, the target is larger than the middle item. Which half is kept?
+A The **right half**, which holds the larger items.
+P right / upper / higher / top / second half / bigger half / larger half / bigger items / larger items / greater half
+W left half / lower half / first half / smaller half
+E The middle item and everything smaller are discarded.
+X Keeping the half with smaller items would throw away the target.
+T c the right half
+T c the upper half
+T i the left half
+
+23 s trace
+Q A binary search looks for 26 in [5, 8, 11, 17, 20, 26]. How many comparisons does it make?
+A **3**: it compares 11, then 20, then finds 26.
+P 3
+E With six items, the middle item is the third one, 11.
+X It is not 6: binary search never checks every item in turn.
+T c 3
+T c three
+T i 6
+
+24 c trace
+Q A binary search looks for 70 in [10, 20, 30, 40, 50, 60, 70]. Which items are compared, in order?
+A **40**, then **60**, then **70**.
+P seq: 40 & 60 & 70
+E Each comparison discards the half that cannot hold 70.
+X It does not compare 10 first: binary search starts in the middle.
+T c 40, 60, 70
+T c 40 then 60 then 70
+T i 10, 20, 30, 40, 50, 60, 70
+
+25 c explain
+Q What happens when a binary search has no items left to check?
+A The target is **not in the list**.
+P not in the list / not there / isn't in / isn't there / not found / doesn't exist / does not exist / absent / missing / not present
+E Every half that could hold it has been discarded.
+X The search does not start again from the beginning.
+T c the target is not in the list
+T c it isn't there
+T i it starts again
+
+26 c calc
+Q Roughly how many comparisons does a binary search need in the worst case for a million sorted items?
+A About **20**.
+P 20 / twenty
+E Each comparison halves the list, and a million can be halved about 20 times.
+X It is nowhere near a million: that is the linear search worst case.
+T c 20
+T c about twenty
+T i 1000000
+
+27 s explain
+Q Why is it slower overall to sort an unsorted list just to run one binary search?
+A **Sorting takes far more work** than a single linear search.
+P sorting takes / sorting is slow / sorting costs / sorting the list / sort first / more work / more time / takes longer / slower than / cost more / costs more / once / one search / single search
+E Sorting first only pays off when the list will be searched many times.
+X Binary search is not always the better choice just because it is faster once sorted.
+T c sorting takes more work than one linear search
+T c it costs more to sort it than to search it once
+T i binary search is always better
+
+@ Choosing a search
+
+28 c misc need=2
+Q What two questions should you ask about a scenario when choosing between linear and binary search?
+A **Is the data sorted?** and **How big is it?**
+P sorted / sort / order / ordered
+P big / size / large / small / how many / length / long
+E Sorted and large means binary; unsorted or small means linear.
+X Asking which search is newer earns nothing.
+T c is it sorted, and how big is it
+T p is it sorted
+T i which one is newer
+
++ 29 = ks4/computer-science/searching-and-sorting#27
++ 30-31 = ks4/computer-science/searching-and-sorting#30-31
