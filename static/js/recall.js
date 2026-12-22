@@ -164,6 +164,14 @@
     var found = M.hits(text, pts, { prompt: q.qt }).filter(Boolean).length;
     return found >= 3;
   }
+  /* An answer with no letters or digits, such as == or %, or the new line
+     code \n: the marker reads words, so a symbol is compared with the
+     phrasings exactly. */
+  function symbolOnly(text) {
+    var s = String(text).replace(/[\s`'"\u2018\u2019\u201c\u201d]/g, "").replace(/\\n/g, "\u2424");
+    if (s.length > 1) s = s.replace(/\.$/, "");
+    return s && !/[\p{L}\p{N}]/u.test(s) ? s : "";
+  }
   /* Marks one answer. Returns v: "c" correct, "p" partially correct, "i" not
      yet, "self" (the student marks it) or "check" (the student checks it);
      h: which mark points it earned; why: a short reason for a wrong answer. */
@@ -173,7 +181,10 @@
     var info = numericInfo(q);
     if (info && info.bin) text = joinBinary(text);
     if (!text.trim()) return { v: "i", h: q.p.map(function () { return false; }), why: "blank" };
-    var h = M.hits(text, q.p, { prompt: q.qt });
+    var sym = symbolOnly(text);
+    var h = sym ? q.p.map(function (alts) {
+      return alts.some(function (x) { return symbolOnly(x) === sym; });
+    }) : M.hits(text, q.p, { prompt: q.qt });
     var k = h.filter(Boolean).length, need = q.nd || q.p.length;
     if (!k) return { v: "i", h: h, why: "missing" };
     /* A wrong statement counts even when it borrows the question's words. */

@@ -1,0 +1,337 @@
+@ Linked lists
+
+1 c misc need=2
+Q What are the two parts of a node in a linked list?
+A The **data** and a **pointer** to the next node.
+P data / value / item / element / contents
+P pointer / next / link / reference / address of
+W index / length / key
+E The pointers are what put the nodes in order.
+X A node does not store its position in the list.
+T c data and a pointer
+T p the data
+T i index
+
+2 c misc
+Q What does a head pointer do?
+A It points to the **first node**, where the list starts.
+P first node / first item / first element / start / starts / beginning / front
+W last node / end of the list / middle
+E Without it, the list could not be found.
+X The last node holds a null pointer.
+T c points to the first node
+T i points to the last node
+
+3 c output
+Q What does this program display?
+```python
+class Node:
+    def __init__(self, data, next=None):
+        self.data = data
+        self.next = next
+
+c = Node("C")
+b = Node("B", c)
+a = Node("A", b)
+print(a.next.next.data)
+```
+A **C**.
+P c
+E a leads to b, and b leads to c.
+X `a.next` is a node, and not a letter.
+T c C
+T i B
+
+4 c output
+Q What does this program display?
+```python
+data = ["D", "A", "C", "B"]
+nxt = [-1, 3, 0, 2]
+place = 1
+word = ""
+while place != -1:
+    word += data[place]
+    place = nxt[place]
+print(word)
+```
+A **ABCD**.
+P abcd
+W dacb
+E Start at 1, then follow the pointers to 3, 2 and 0.
+X The order in the array is not the order of the list.
+T c ABCD
+T i DACB
+
+5 c scen
+Q What does a next pointer of `-1` mean in a linked list held in two arrays?
+A **End of the list**: there is no next node.
+P end / null / no next / last node / last item / stop / none after / nothing after / no more
+W one place back / first node / previous node
+E It plays the part of a null pointer.
+X It does not mean the last position in the array.
+T c the end of the list
+T i one place back
+
+6 c compare
+Q Why is reaching item 500 slower in a linked list than in an array?
+A You must **follow the pointers** from the head, through **every node before it**.
+P follow the pointers / follow pointers / following the pointers / follow each / follow the links / from the head / from the start / from the beginning / from the first / every node / each node / one at a time / one by one / go through / goes through / walk / traverse / no index / not direct / no direct / can't jump / cannot jump
+W it is longer / arrays are sorted
+E An array works out the position at once.
+X It is not because the list is longer.
+T c you have to go through every node from the start
+T i arrays are sorted
+
+7 c explain
+Q Why is inserting in the middle of a linked list quicker than in the middle of an array?
+A Only **two pointers** change; in an array **every later item** must **move**.
+P pointer / pointers / no shifting / no shift / not shift / don't shift / do not shift / not move / don't move / do not move / without moving / without shifting / no need to move / no need to shift / nothing moves / nothing has to move / shift every / move every / not have to move / don't have to move / not have to shift
+W it has fewer items / it is sorted
+E No item has to be moved in memory.
+X Finding the place still takes time.
+T c you only change the pointers
+T i it has fewer items
+
+8 s scen
+Q You insert a new node after node `p`. Which pointer must be set first?
+A The **new node's** pointer, to the node **after** `p`.
+P new node / the new / new.next / new one's
+W p's pointer first / p.next first / head pointer
+E If `p` were changed first, the rest of the list would be lost.
+X The head changes only for an insert at the front.
+T c the new node's pointer
+T i the head pointer
+
+9 s explain
+Q What goes wrong if `p.next = new` is done before the new node's pointer is set?
+A The only link to the **rest of the list** is **lost**.
+P lost / lose / loses / rest of the list / nodes after / overwritten / overwrites / overwrite / can't reach / cannot reach / can't find / cannot find / can't get to / disconnected / broken / cut off
+W the list is reversed / the list is sorted / nothing happens
+E Nothing points to those nodes any more.
+X The list is not reversed.
+T c you lose the rest of the list
+T i the list is reversed
+
+10 s misc
+Q In a linked list held in arrays, what is the free pointer for?
+A It gives the first **unused place**, where a new item can go.
+P unused / free place / free places / free space / free spaces / empty place / empty places / empty space / empty spaces / next available / available / spare
+W last item / deletes
+E The unused places form a list of their own.
+X It does not point to an item of the main list.
+T c it points to the next unused space
+T i last item
+
+11 s output
+Q What does this program display?
+```python
+class Node:
+    def __init__(self, data, next=None):
+        self.data = data
+        self.next = next
+
+head = Node(5, Node(8, Node(3)))
+count = 0
+node = head
+while node is not None:
+    if node.data > 4:
+        count += 1
+    node = node.next
+print(count)
+```
+A **2**.
+P 2
+W 3 / 13 / 1
+E 5 and 8 are greater than 4.
+X It counts the matching nodes, not all of them.
+T c 2
+T i 3
+
+@ Hash tables
+
+12 c explain
+Q What makes looking up a key in a hash table so fast?
+A Its position is **calculated** from the key, so there is **no searching**.
+P calculate / calculates / calculated / calculating / worked out / works out / work out / no search / no searching / not search / without searching / don't search / doesn't search / don't need to search / doesn't need to search / goes straight / go straight / straight to / directly / direct access / hash function gives / hash gives / hash function tells / where it is
+W it is sorted / binary search
+E The time does not depend on how many items there are.
+X The keys are not kept in order.
+T c the position is calculated so you don't search
+T i it is sorted
+
+13 c calc
+Q A hash table has 10 slots and uses key MOD 10. Which slot does the key 47 go in?
+A Slot **7**.
+P 7
+W 4 / 47
+E 47 divided by 10 leaves 7.
+X 4 would be 47 DIV 10.
+T c 7
+T i 4
+
+14 c calc
+Q The keys 15 and 27 go into a table of 12 slots, using key MOD 12. What happens?
+A A **collision**: both give slot **3**.
+P collision / collide / collides / clash / same slot / same index / same place / both 3 / both give 3 / both go in 3 / 3
+W different slots / 27 is too big
+E 15 MOD 12 is 3, and so is 27 MOD 12.
+X A key can be larger than the table.
+T c they collide in slot 3
+T i they go in different slots
+
+15 c output
+Q What does this program display?
+```python
+size = 7
+slots = [None] * size
+for key in [10, 17, 4]:
+    i = key % size
+    while slots[i] is not None:
+        i = (i + 1) % size
+    slots[i] = key
+print(slots.index(4))
+```
+A **5**.
+P 5
+W 4 / 3
+E 10 takes slot 3, 17 moves on to slot 4, so 4 has to go to slot 5.
+X Slot 4 is already taken, so the key 4 cannot use it.
+T c 5
+T i 4
+
+16 c compare need=2
+Q How do chaining and linear probing each deal with a full slot?
+A **Chaining** adds the key to a **list at that slot**; **linear probing** uses the **next free slot**.
+P pair: chaining / chain ~ list / linked list / same slot / same index / stores both
+P pair: probing / probe ~ next / following / free slot / empty slot / free one
+W chaining uses the next / probing uses a list
+E Both let the key be found again later.
+X Neither one throws the key away.
+T c chaining stores them in a list in the slot and probing goes to the next free slot
+T i probing stores them in a list and chaining goes to the next free slot
+
+17 s def
+Q What is a cluster in a hash table that uses linear probing?
+A A **run of occupied slots** next to each other.
+P run of / next to each other / side by side / in a row / together / group of / block of / consecutive / neighbouring / one after another / adjacent
+W a group of computers / an empty table
+E It slows every search that lands in it.
+X It is not a group of computers here.
+T c lots of full slots next to each other
+T i an empty table
+
+18 s explain need=2
+Q Why does a hash table get slower as it fills up, and what is done about it?
+A There are more **collisions**, so it is **rehashed** into a **bigger table**.
+P collision / collisions / clash / clashes / clusters / cluster / longer chains / long chains / more probing
+P rehash / rehashed / rehashing / re-hash / bigger table / larger table / bigger / larger / more slots / increase the size / resize / resized
+W it is sorted / it is deleted
+E Every key is placed again, because its index depends on the table size.
+X The old indexes would be wrong in the new table.
+T c more collisions so you make a bigger table and rehash
+T p there are more collisions
+T i it is sorted
+
+19 c misc need=2
+Q Give two qualities of a good hash function.
+A Any two of: it always gives the **same index for the same key**, it is **fast**, it **spreads keys evenly**.
+P same index / same result / same value / same output / same answer / same hash / deterministic / consistent
+P fast / quick / quickly / simple to calculate / easy to calculate
+P spread / spreads / evenly / even / uniform / uniformly / few collisions / fewer collisions / not many collisions / avoids collisions / minimises collisions / reduces collisions
+W random / slow / never collides / no collisions
+E It cannot avoid every collision.
+X A random index could never be found again.
+T c it is fast and spreads the keys evenly
+T p it is fast
+T i random
+
+20 c explain
+Q Why can no hash function avoid every collision?
+A There are **more possible keys than slots**.
+P more keys / more possible keys / more items / fewer slots / not enough slots / limited slots / limited number of slots / limited spaces / not enough spaces / too many keys / keys than slots / infinite keys / many more keys / limited size / fixed size / only so many
+W the computer is slow / keys are random
+E Some keys must share an index, so a table needs a way to cope.
+X It is not caused by a fault in the code.
+T c there are more keys than slots
+T i the computer is slow
+
+21 s scen
+Q With linear probing, a search for a key reaches an empty slot. What does that show?
+A The key is **not in the table**.
+P not in the table / isn't in the table / not there / isn't there / not in it / not stored / isn't stored / not found / doesn't exist / does not exist / missing / never added / wasn't added / was never / not present
+W keep looking / the table is full / it was found
+E The key would have been put in that empty slot.
+X There is no need to check the rest of the table.
+T c it isn't in the table
+T i keep looking
+
+@ Dictionaries, sets and JSON
+
+22 c scen
+Q Which can be a dictionary key: `(3, 4)` or `[3, 4]`? Give the reason.
+A The **tuple** `(3, 4)`, because it is **immutable**.
+P tuple / immutable / can't change / cannot change / can't be changed / cannot be changed / hashable / round brackets / first one / the first
+W square / the list / second
+E A key's hash must not change while it is stored.
+X A list can change, so it raises a TypeError.
+T c the tuple because it can't be changed
+T i the list
+
+23 c output
+Q What does this program display?
+```python
+a = {1, 2, 3}
+b = {3, 4}
+print(len(a | b), len(a & b))
+```
+A **4 1**.
+P seq: 4 & 1
+W 5 1 / 5
+E The union is 1, 2, 3 and 4. The only shared item is 3.
+X The 3 is counted once in the union.
+T c 4 1
+T i 5 1
+
+24 c scen
+Q Why is `name in big_set` much faster than `name in big_list`?
+A A set uses **hashing**, so it does not **check each item**.
+P hash / hashing / hashes / hashed / hash table / not check each / doesn't check each / does not check each / doesn't check every / not search / doesn't search / doesn't have to search / goes straight / constant time / list checks every / list checks each / list is searched / linear search / each item in the list / every item in the list / calculated
+W sets are smaller / sets are sorted
+E A list is searched from the start, one item at a time.
+X A set is not faster because it is sorted.
+T c a set uses a hash table
+T i sets are sorted
+
+25 c output
+Q What does this program display?
+```python
+import json
+text = json.dumps({"ok": True, "n": 5})
+print(type(text).__name__)
+```
+A **str**.
+P str / string
+W dict / json / bool
+E `dumps` turns the dictionary into text.
+X `loads` turns the text back into a dictionary.
+T c str
+T i dict
+
+26 s exam self exam=4
+Q Write a function `find(head, target)` that returns True if the target is in a linked list. Each node has `data` and `next`, and the last `next` is None.
+A For example:
+```python
+def find(head, target):
+    node = head
+    while node is not None:
+        if node.data == target:
+            return True
+        node = node.next
+    return False
+```
+P It starts at the head
+P The loop continues until the node is None
+P Each node's data is compared with the target, and True is returned on a match
+P It moves on with `node.next`, and returns False only after the loop
+E It works for an empty list as well, because `head` is then None.
+X `return False` inside the loop would check only the first node.

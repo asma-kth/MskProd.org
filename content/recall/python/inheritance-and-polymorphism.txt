@@ -1,0 +1,381 @@
+@ Inheritance
+
+1 f def
+Q What is inheritance in OOP?
+A A **child** class takes on the **attributes and methods** of a **parent** class.
+P child / subclass / sub class / parent / superclass / super class / takes on / gets the attributes / gets the methods / attributes and methods of / from another class / existing class
+W money / copying an object
+E The child can then add to them or change them.
+X It works between classes, and not between two objects.
+T c a child class gets the attributes and methods of its parent class
+T i copying an object
+
+2 f misc
+Q In `class Van(Vehicle):`, which is the parent class?
+A `Vehicle`
+P vehicle
+W van
+E The parent goes in the brackets.
+X `Van` is the new, child class.
+T c Vehicle
+T i Van
+
+3 f misc
+Q Give another name for a parent class.
+A **Superclass**, or base class.
+P superclass / super class / super / base class / base
+W subclass / child / derived
+E The child is also called a subclass.
+X Sub means below, so the subclass is the child.
+T c superclass
+T i subclass
+
+4 f output
+Q What does this program display?
+```python
+class Animal:
+    def eat(self):
+        return "munch"
+
+class Cat(Animal):
+    pass
+
+print(Cat().eat())
+```
+A **munch**.
+P munch
+W error / nothing is
+E Cat has no `eat` of its own, so it uses the one in Animal.
+X `pass` does not remove what was inherited.
+T c munch
+T i error
+
+5 c output
+Q What does this program display?
+```python
+class Animal:
+    def speak(self):
+        return "..."
+
+class Duck(Animal):
+    def speak(self):
+        return "Quack"
+
+print(Duck().speak())
+```
+A **Quack**.
+P quack
+W three dots / dots / error
+E The child's version overrides the parent's.
+X Only one of the two methods runs.
+T c Quack
+T i the dots
+
+6 c def
+Q What does overriding a method mean?
+A A **child class** gives its **own version** of a method that the **parent** already has.
+P own version / new version / different version / redefine / redefines / redefining / redefined / replace / replaces / replacing / rewrite / rewrites / rewriting / same name / changes the method / changing the method / changes a method / changing a method / instead of the parent
+W deleting a method / calling the parent / running twice
+E The child's version is the one that runs.
+X The parent's own version is not changed.
+T c the child class replaces the parent's method with its own version
+T i deleting a method
+
+7 c output
+Q What does this program display?
+```python
+class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, year):
+        super().__init__(name)
+        self.year = year
+
+s = Student("Ann", 10)
+print(s.name, s.year)
+```
+A **Ann 10**.
+P seq: ann & 10
+E `super()` lets Person set the name.
+X Student does not store the name itself.
+W error
+T c Ann 10
+T i error
+
+8 c scen
+Q In the program above, the `super()` line is deleted. What happens when `s.name` is read?
+A An **AttributeError**: the name was never **set**.
+P attributeerror / attribute error / never set / not set / wasn't set / isn't set / doesn't exist / does not exist / no name / no attribute / not stored / wasn't stored / isn't stored / crash / crashes / error
+W displays ann / it still works / nothing changes
+E The parent's `__init__` does not run unless it is called.
+X The name is not passed up automatically.
+T c AttributeError
+T i it still works
+
+9 c explain
+Q What does `super()` let a child class do?
+A Call the **parent's version** of a method.
+P parent / superclass / base class / parent's version
+W call the child / make it super / run faster
+E It extends the parent's method and does not replace it.
+X It does not create a new parent object.
+T c use the parent's methods
+T i run faster
+
+10 c output
+Q What does this program display?
+```python
+class Shape:
+    def info(self):
+        return "Shape"
+
+class Square(Shape):
+    def info(self):
+        return super().info() + ": square"
+
+print(Square().info())
+```
+A **Shape: square**.
+P seq: shape & square
+E The parent's text comes first, and then the child adds to it.
+X The parent's version is used as well as the child's.
+T c Shape: square
+T i square
+
+11 c explain
+Q Ten kinds of vehicle all need the same `stop` method. Why put it in a `Vehicle` parent class?
+A It is **written once**, and a fix there **fixes all ten**.
+P once / one place / fixes all / fix all / reuse / reused / repeat / repeated / repeating / repetition / duplicate / duplicated / duplication / all inherit / they all get / shared / share / less code / not have to write / don't have to write / easier to change / easier to fix / easier to maintain
+W it is faster / only one vehicle can use
+E Each child class gets it by inheritance.
+X It is not about speed.
+T c so you only write it once
+T i it is faster
+
+@ Polymorphism
+
+12 c def
+Q What does polymorphism mean in object oriented programming?
+A Objects of **different classes** respond to the **same method call** in their **own way**.
+P own way / different ways / different way / differently / same method / same call / same name / same message / many forms / different classes / different objects
+W hiding data / inheriting data / one form
+E `speak()` can give Woof or Miaow.
+X It is not the hiding of data.
+T c different objects respond to the same method in their own way
+T i hiding data
+
+13 c output
+Q What does this program display?
+```python
+class Dog:
+    def speak(self):
+        return "Woof"
+
+class Cat:
+    def speak(self):
+        return "Miaow"
+
+for pet in [Cat(), Dog(), Cat()]:
+    print(pet.speak())
+```
+A **Miaow, Woof, Miaow**.
+P seq: miaow & woof & miaow
+W woof miaow woof
+E Each object runs the version from its own class.
+X The loop does not need to know which kind of pet it has.
+T c Miaow Woof Miaow
+T i Woof Woof Woof
+
+14 c explain
+Q A game loop calls `update()` on every object. A new enemy class is added. Does the loop have to be rewritten? Give the reason.
+A **No**: the new class brings its **own version** of `update()`.
+P own version / own update / own method / its own / same method / same name / same call / polymorphism / has an update / has update / each class has / calls the right / still works / still work / works for any / works with any / any object
+W yes / add an if / a new if
+E That is the main benefit of polymorphism.
+X No `if` that checks the type is needed.
+T c no, because the new class has its own update method
+T i yes, add an if statement
+
+15 c explain
+Q Why is a chain of `isinstance` checks a sign of poor design?
+A Every new class means **editing** the chain; **polymorphism** removes the need for it.
+P edit / edits / editing / add another / add more / add a new / change the code / changing the code / update the code / updating / every new class / each new class / every time / each time / polymorphism / long / hard to maintain / difficult to maintain
+W isinstance is banned / it is a syntax error
+E Give each class its own method with the same name.
+X The checks do work, but they grow for ever.
+T c you have to edit it every time you add a new class
+T i it is a syntax error
+
+16 s output
+Q What does this program display?
+```python
+class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+class Line(Shape):
+    pass
+
+print(sum(s.area() for s in [Square(3), Line(), Square(2)]))
+```
+A **13**.
+P 13
+W 10 / 5 / 0
+E 9 + 0 + 4: Line uses the parent's area of 0.
+X Line does not cause an error, because it inherits `area`.
+T c 13
+T i error
+
+@ Abstract classes and composition
+
+17 c def
+Q What is an abstract class for?
+A To be **inherited from**: it cannot be used to make objects itself.
+P inherited / inherit / parent / only for children / subclasses / subclass / child classes / child class / can't make objects / cannot make objects / can't be instantiated / cannot be instantiated / can't create objects / cannot create objects / not make an object / template / must have / must provide / must define
+W to make objects / to draw art
+E It can say which methods every child must have.
+X You never create an object directly from it.
+T c it can only be inherited from
+T i to make lots of objects
+
+18 s scen
+Q What happens when this program reaches its last line?
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+s = Shape()
+```
+A A **TypeError**: an abstract class **cannot be instantiated**.
+P typeerror / type error / can't be instantiated / cannot be instantiated / can't instantiate / cannot instantiate / can't create / cannot create / can't make / cannot make / can't be made / cannot be made / can't be created / cannot be created / not allowed / error / crash / crashes
+W it makes a shape / it works / area is 0
+E A child class that defines `area` can be created.
+X It does not make an empty shape.
+T c TypeError
+T i it makes a shape
+
+19 c scen
+Q Should a `Phone` class inherit from a `Battery` class? Give the reason.
+A **No**: a phone **has a** battery, so use **composition**.
+P has a / has got / not a battery / isn't a battery / not a type of / isn't a type of / not a kind of / isn't a kind of / composition / contains / contain / part of / isn't one
+W yes / a phone is a battery
+E Inheritance is only for "is a".
+X A phone is not a kind of battery.
+T c no, a phone has a battery
+T i yes
+
+20 c scen
+Q Should a `Lorry` class inherit from `Vehicle` or contain one? Give the reason.
+A **Inherit**: a lorry **is a** vehicle.
+P inherit / inherits / inheritance / is a vehicle / kind of vehicle / type of vehicle
+W contain because / has a vehicle / composition
+E If you can say "is a", inheritance fits.
+X Composition is for "has a".
+T c inherit because a lorry is a vehicle
+T i composition
+
+21 c output
+Q What does this program display?
+```python
+class Engine:
+    def start(self):
+        return "Vroom"
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def drive(self):
+        return self.engine.start() + "!"
+
+print(Car().drive())
+```
+A **Vroom!**
+P vroom
+W error / start
+E The car asks its engine to start. This is composition.
+X Car does not inherit `start`.
+T c Vroom!
+T i error
+
+22 s explain
+Q Give one problem with a deep chain of subclasses.
+A It is **hard to follow**: a change near the top can **affect every class** below.
+P hard to follow / hard to understand / hard to read / hard to maintain / hard to change / hard to debug / difficult / confusing / complicated / complex / affect / affects / breaks / break / where a method / which class / find where / knock on
+W uses no memory / it is an error
+E One or two levels are normally enough.
+X Python does allow it, so it is not an error.
+T c it is hard to understand
+T i it is an error
+
+23 c misc need=2
+Q Which two of the four pillars of OOP are missing here: abstraction, encapsulation, ...?
+A **Inheritance** and **polymorphism**.
+P inheritance / inherit
+P polymorphism / polymorphic / polymorph
+W iteration / recursion / compilation / selection
+E All four help to manage large programs.
+X Iteration is a kind of loop, and not a pillar.
+T c inheritance and polymorphism
+T p inheritance
+T i iteration and recursion
+
+24 c compare need=2
+Q What is the difference between encapsulation and abstraction?
+A **Encapsulation** keeps data and methods together and **controls access**; **abstraction** **hides complexity** and shows only what is needed.
+P pair: encapsulation ~ together / controls / control / access / private / protect / protects / bundles / bundle / data and methods
+P pair: abstraction ~ complexity / only what is needed / only what's needed / unnecessary / needed / important / detail / details / simple / simpler / essential
+E You can press `play()` without knowing how it works: that is abstraction.
+X They support each other, but they are different ideas.
+T c encapsulation keeps data and methods together and abstraction hides unnecessary detail
+T i encapsulation means loops and abstraction means lists
+
+25 s misc
+Q `issubclass(Dog, Animal)` gives True. What does `isinstance(Dog(), Animal)` give, and why?
+A **True**: a Dog **is an** Animal, because it inherits from it.
+P true / is an animal / inherits
+W false
+E An object counts as every class above it.
+X It does not have to be made directly from `Animal`.
+T c True because Dog inherits from Animal
+T i False
+
+26 c exam self exam=5
+Q A class `Employee` has a name and a `pay()` method that returns 2000. Write a subclass `Manager` that also stores a bonus, and whose `pay()` returns the normal pay plus the bonus.
+A For example:
+```python
+class Employee:
+    def __init__(self, name):
+        self.name = name
+
+    def pay(self):
+        return 2000
+
+class Manager(Employee):
+    def __init__(self, name, bonus):
+        super().__init__(name)
+        self.bonus = bonus
+
+    def pay(self):
+        return super().pay() + self.bonus
+```
+P `class Manager(Employee):`
+P The constructor takes a name and a bonus
+P `super().__init__(name)` sets the name
+P The bonus is stored with `self`
+P `pay` is overridden and uses the parent's pay plus the bonus
+E `Manager("Ann", 500).pay()` gives 2500.
+X Writing 2000 again in `Manager` would go wrong if normal pay changed.

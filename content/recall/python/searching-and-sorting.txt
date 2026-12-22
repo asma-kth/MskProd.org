@@ -1,0 +1,336 @@
+@ Searching
+
+1 f def
+Q How does a linear search work?
+A It checks **each item in turn**, from the start, until it finds the target or reaches the end.
+P each item / every item / one by one / one at a time / in turn / in order / one after another / start to end / from the start / from the beginning / each one / every one / each value / every value / each element / every element
+W middle / halves / half
+E It works on any list, sorted or not.
+X It does not jump to the middle.
+T c it checks each item one by one
+T i it starts in the middle
+
+2 f output
+Q How many comparisons does this search make?
+```python
+items = [8, 3, 9, 5, 1]
+count = 0
+for x in items:
+    count += 1
+    if x == 5:
+        break
+print(count)
+```
+A **4**.
+P 4
+W 5 / 3 / 4 or / or 4
+E It checks 8, 3, 9 and then 5.
+X It stops when 5 is found, so the 1 is never checked.
+T c 4
+T i 5
+
+3 f misc
+Q A list has 500 items. What is the most comparisons a linear search could need?
+A **500**.
+P 500
+W 250 / 9 / 500 or / or 500
+E This happens when the item is last or missing.
+X 250 is about the average, not the most.
+T c 500
+T i 250
+
+4 f def
+Q How does a binary search work?
+A It compares with the **middle** item and **discards the half** that cannot hold the target, again and again.
+P middle / half / halves / halving / halved / midpoint
+W each item in turn / one by one
+E Each comparison halves what is left.
+X It does not check every item.
+T c it looks at the middle and throws away half of the list
+T i it checks each item one by one
+
+5 f scen
+Q Can a binary search be used on `[9, 2, 7, 4]` as it stands?
+A **No**: the list is **not in order**.
+P not in order / isn't in order / not sorted / isn't sorted / unsorted / needs to be sorted / must be sorted / has to be sorted / not ordered / isn't ordered / unordered / sort it first / out of order / wrong order / needs sorting
+W yes it can / too short
+E It could throw away the half that holds the item.
+X It would not warn you that the answer is wrong.
+T c no, because it isn't sorted
+T i yes it can
+
+6 c scen
+Q A binary search looks for 20 in `[4, 9, 13, 20, 26, 31, 40]`. Which item is checked first?
+A **20**, the middle item.
+P 20 / the middle / middle item / 4th / fourth
+W 26 / 13 / first item / 20 or / or 20
+E Positions 0 to 6 have a middle at position 3, so it is found at once.
+X A linear search would check 4 first.
+T c 20
+T i 13
+
+7 c scen
+Q In the same list, a binary search looks for 31. Which items does it check, in order?
+A **20**, then **31**.
+P 20 31 / 20, 31 / 20 then 31 / 20 and 31 / 20 and then 31
+W 4 / 9 / 13 / 26
+E After 20 only 26, 31 and 40 are left, and 31 is their middle.
+X It does not check 26 on the way.
+T c 20, 31
+T i 20, 26, 31
+
+8 c output
+Q What does this program display?
+```python
+low = 8
+high = 14
+mid = (low + high) // 2
+print(mid)
+```
+A **11**.
+P 11
+W 7 / 3 / 22
+E 22 DIV 2 is 11.
+X It is not half of 14.
+T c 11
+T i 7
+
+9 c scen
+Q The middle item is smaller than the target. Which variable changes: `low` or `high`?
+A `low` becomes `mid + 1`.
+P low becomes / low changes / low = / low is / the low / mid + 1 / all: low
+W high changes / high becomes / high = / mid - 1
+E The target can only be in the upper half.
+X `high` changes when the middle item is too large.
+T c low becomes mid + 1
+T i high becomes mid - 1
+
+10 c calc
+Q About how many comparisons does a binary search need, at most, for 1000 items?
+A About **10**.
+P 10 / ten
+W 1000 / 500 / 100
+E 2 to the power of 10 is 1024.
+X A linear search could need 1000.
+T c 10
+T i 500
+
+11 c explain
+Q Why might a linear search be better for one search of an unsorted list?
+A **Sorting** it first would take **longer** than checking every item.
+P sort / sorting / sorted / not in order / isn't in order / not ordered / out of order / not have to be in order / doesn't need to be in order / does not need to be in order / any order / unsorted
+W linear is always faster / always better
+E A binary search needs an ordered list.
+X For many searches, sorting once is worth it.
+T c you would have to sort it first for a binary search
+T i linear is always faster
+
+12 c output
+Q What does this program display?
+```python
+def search(items, target):
+    low = 0
+    high = len(items) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if items[mid] == target:
+            return mid
+        elif items[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(search([5, 10, 15, 20, 25], 12))
+```
+A `-1`, which means that it was not found.
+P -1 / minus 1
+W 2 / position 1 / index 1
+E `low` passes `high`, so the loop ends.
+X It does not give the nearest position.
+T c -1
+T i 2
+
+@ Bubble and insertion sort
+
+13 f output
+Q What does this program display?
+```python
+a = [7, 3]
+if a[0] > a[1]:
+    temp = a[0]
+    a[0] = a[1]
+    a[1] = temp
+print(a)
+```
+A `[3, 7]`
+P 3 7 / 3, 7
+W 7 3 / 7, 3 / 3, 3
+E The neighbours are in the wrong order, so they are swapped.
+X Without `temp`, one value would be lost.
+T c [3, 7]
+T i [7, 3]
+
+14 f explain
+Q Why does a swap need a temporary variable?
+A Copying one value over the other would **lose** the one that was there.
+P lose / lost / loses / losing / overwrite / overwrites / overwritten / overwriting / replaced / wiped / saved / save / keep / keeps / store / stores / hold / holds / both the same / two copies / disappear
+W to make it faster / to count
+E `temp` keeps a copy while the other value moves.
+X It does not count the swaps.
+T c or one of the values would be overwritten
+T i to make it faster
+
+15 f scen
+Q What is the list `[4, 9, 2, 6]` after one pass of a bubble sort?
+A `[4, 2, 6, 9]`
+P 4 2 6 9 / 4, 2, 6, 9
+W 2, 4, 6, 9 / 4, 2, 9, 6
+E 9 is swapped with 2 and then with 6.
+X The list is not fully sorted after one pass.
+T c [4, 2, 6, 9]
+T i [2, 4, 6, 9]
+
+16 c misc
+Q After the first pass of a bubble sort, which item is sure to be in its final place?
+A The **largest**, at the **end**.
+P largest / biggest / highest / greatest / maximum / last / end
+W smallest / first / middle
+E It is swapped along on every comparison.
+X The smallest moves only one place in each pass.
+T c the largest
+T i the smallest
+
+17 c output
+Q How many passes does this bubble sort make?
+```python
+a = [1, 3, 2, 4]
+passes = 0
+swapped = True
+while swapped:
+    swapped = False
+    passes += 1
+    for i in range(len(a) - 1):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+            swapped = True
+print(passes)
+```
+A **2**.
+P 2
+W 1 / 3 / 4 / 2 or / or 2
+E The first pass swaps 3 and 2. The second finds no swaps.
+X One pass sorts the list, but another is needed to know that.
+T c 2
+T i 1
+
+18 c explain
+Q What is the `swapped` flag in a bubble sort for?
+A It lets the sort **stop early** when a pass makes **no swaps**.
+P stop / stops / stopped / finish / finishes / end early / ends early / no swaps / no more swaps / already sorted / is sorted / in order / know when / fewer passes / unnecessary passes
+W it swaps the items / counts the items
+E A list that is already sorted then needs only one pass.
+X The flag does not do the swapping.
+T c so it stops when there are no swaps
+T i it swaps the items
+
+19 f def
+Q What does an insertion sort do with each item?
+A It puts it into the **correct place** among the items **already sorted**.
+P correct place / right place / correct position / right position / already sorted / sorted part / where it belongs / sorted list / sorted section / before the larger / proper place
+W swaps neighbours / middle / splits
+E It works like sorting a hand of cards.
+X It does not split the list in half.
+T c puts it in the right place in the sorted part
+T i splits the list in half
+
+20 c scen
+Q An insertion sort works on `[5, 8, 3, 6]`. What is the list after the 3 has been inserted?
+A `[3, 5, 8, 6]`
+P 3 5 8 6 / 3, 5, 8, 6
+W 3, 5, 6, 8 / 5, 3, 8, 6
+E 5 and 8 move along one place to make room.
+X The 6 has not been dealt with yet.
+T c [3, 5, 8, 6]
+T i [3, 5, 6, 8]
+
+@ Merge sort and comparing
+
+21 f misc
+Q A merge sort splits a list again and again. When does the splitting stop?
+A When every part has **one item**.
+P one item / 1 item / single item / single items / one each / one element / 1 element / single element / single elements / one number / one value / individual / on their own / length 1 / size 1 / length one / size one
+W two items / half / when sorted
+E A list of one item is already sorted.
+X It does not stop at pairs.
+T c when each list has one item
+T i when each list has two items
+
+22 c scen
+Q What does merging the sorted lists `[2, 7]` and `[3, 5]` give?
+A `[2, 3, 5, 7]`
+P 2 3 5 7 / 2, 3, 5, 7
+W 2, 7, 3, 5 / 2 7 3 5
+E Take the smaller front item each time.
+X The lists are not just joined end to end.
+T c [2, 3, 5, 7]
+T i [2, 7, 3, 5]
+
+23 c output
+Q What does this program display?
+```python
+left = [1, 6]
+right = [4, 9]
+result = []
+while left and right:
+    if left[0] < right[0]:
+        result.append(left.pop(0))
+    else:
+        result.append(right.pop(0))
+print(result + left + right)
+```
+A `[1, 4, 6, 9]`
+P 1 4 6 9 / 1, 4, 6, 9
+W 1, 6, 4, 9 / 1 6 4 9
+E 1, 4 and 6 are taken in turn, and then the 9 is left over.
+X The leftover items are not lost.
+T c [1, 4, 6, 9]
+T i [1, 6, 4, 9]
+
+24 c compare
+Q Give one drawback of a merge sort compared with a bubble sort.
+A It needs **extra memory** for the copies, or it is **harder to write**.
+P memory / space / storage / harder to write / harder to code / harder to program / more complicated / complicated / more complex / complex / difficult / longer to write / more code
+W it is slower / more comparisons
+E Its strength is speed on large lists.
+X It is not slower on large lists.
+T c it uses more memory
+T i it is slower on large lists
+
+25 s explain
+Q A list grows from 100 to 200 items. What happens to the work done by a bubble sort?
+A It grows about **four times**.
+P four times / 4 times / quadruple / quadruples / x4 / times 4 / times four / by four / by 4 / 2 squared
+W doubles / double / twice / two times / the same
+E Twice as many passes, each about twice as long.
+X It more than doubles.
+T c it takes four times as long
+T i it doubles
+
+26 c exam self exam=4
+Q Write a function `count_item(items, target)` that uses a linear search to return how many times the target appears in the list.
+A For example:
+```python
+def count_item(items, target):
+    count = 0
+    for item in items:
+        if item == target:
+            count = count + 1
+    return count
+```
+P A counter starts at 0 before the loop
+P The loop checks every item in the list
+P The counter goes up when the item equals the target
+P The count is returned after the loop
+E It must carry on after the first match.
+X `return` inside the `if` would always give 1 at most.

@@ -1,0 +1,354 @@
+@ Trace tables
+
+1 f explain
+Q What is a trace table for?
+A To follow the **values of variables** as an algorithm runs, line by line.
+P values of variables / value of each variable / value of every variable / value of the variables / values of the variables / variables change / variable changes / variables as / what the variables / what each variable / track of variables / keep track / work out what / find errors / find mistakes / find the error / see what the code does / check the code
+W to draw a picture / to run faster
+E It shows what the code really does.
+X It is done by hand, and not by running the code.
+T c to see how the variables change
+T i to make it run faster
+
+2 f output
+Q What does this program display on its last line?
+```python
+total = 1
+for i in range(1, 4):
+    total = total * i
+    print(i, total)
+```
+A **3 6**.
+P 3 6 / 3, 6
+W 4 / 24
+E total goes 1, 2 and then 6.
+X The loop does not run for 4.
+T c 3 6
+T i 4 24
+
+3 c output
+Q What are the final values displayed?
+```python
+a = 5
+b = 3
+a = a + b
+b = a - b
+a = a - b
+print(a, b)
+```
+A **3 5**.
+P 3 5 / 3, 5 / 3 and 5
+W 5 3 / 5, 3 / 5 and 3
+E a becomes 8, b becomes 5 and then a becomes 3.
+X The program swaps the two values.
+T c 3 5
+T i 5 3
+
+4 c output
+Q What does this program display?
+```python
+n = 305
+total = 0
+while n > 0:
+    total = total + n % 10
+    n = n // 10
+print(total)
+```
+A **8**.
+P 8
+W 305 / 35 / 15
+E It adds the digits: 5, 0 and 3.
+X `n % 10` takes the last digit each time.
+T c 8
+T i 35
+
+5 c scen
+Q In the program above, what is the purpose of the algorithm?
+A It adds up the **digits** of a number.
+P all: digits & add / all: digits & adds / all: digits & sum / all: digits & total / all: digit & sum / digit sum / sum of digits / sum of the digits
+W mod 10 / divides by 10
+E State the result, and not each step.
+X "It finds n MOD 10" only describes one line.
+T c it adds the digits of the number together
+T i it divides by 10
+
+6 c output
+Q What does this program display?
+```python
+x = 20
+count = 0
+while x > 1:
+    x = x // 2
+    count = count + 1
+print(count)
+```
+A **4**.
+P 4
+W 5 / 10 / 3 / 1
+E x goes 20, 10, 5, 2, 1.
+X It counts the halvings and not the values.
+T c 4
+T i 5
+
+7 c output
+Q What does this program display?
+```python
+items = [3, 8, 5]
+result = items[0]
+for i in range(1, 3):
+    if items[i] > result:
+        result = items[i]
+print(result)
+```
+A **8**.
+P 8
+W 5 / 3 / 8 or / or 8
+E It finds the largest item.
+X 5 is not greater than 8, so it does not replace it.
+T c 8
+T i 5
+
+8 s output
+Q What does this program display?
+```python
+a = 36
+b = 24
+while b != 0:
+    temp = b
+    b = a % b
+    a = temp
+print(a)
+```
+A **12**.
+P 12
+W 24 / 0 / 6 / 36
+E b goes 24, 12 and 0. This is the highest common factor.
+X It stops when b is 0, and displays a.
+T c 12
+T i 0
+
+9 f def
+Q What is a dry run?
+A Working through an algorithm **by hand**, **without running** it.
+P by hand / on paper / without running / without a computer / without using a computer / not running / in your head / manually
+W on a computer / test with water
+E A trace table is how you record it.
+X No computer is needed.
+T c going through the code by hand
+T i running it on a computer
+
+@ Finding faults
+
+10 c scen
+Q This loop should display 1 to 10. What is wrong with `for i in range(1, 10):`?
+A It **stops at 9**: it should be `range(1, 11)`.
+P stops at 9 / only goes to 9 / goes up to 9 / ends at 9 / 1, 11 / 10 is missing / misses 10 / misses the 10 / not include 10 / doesn't include 10 / does not include 10 / missing 10 / not display 10 / one short / one too few / off by one / should be 11 / not print 10 / doesn't print 10
+W starts at 0 / it goes to 11
+E This is an off by one error.
+X It does start at 1.
+T c it stops at 9
+T i it starts at 0
+
+11 c output
+Q This program should display the mean of 4, 6 and 8. What does it really display?
+```python
+marks = [4, 6, 8]
+for m in marks:
+    total = 0
+    total = total + m
+print(total / 3)
+```
+A About **2.67**.
+P 2.67 / 2.7 / 2.66 / 2.6666666666666665 / 8 / 3
+W 6 / 18 / 3 or / or 3
+E `total` is reset in every pass, so only the 8 is left.
+X Moving `total = 0` above the loop gives 6.0.
+T c 2.67
+T i 6
+
+12 c scen
+Q In the program above, how do you fix the fault?
+A Move `total = 0` **above the loop**.
+P above the loop / before the loop / outside the loop / out of the loop / above the for / before the for / outside the for / to the top / first line / start of the program / top of the program
+W delete / after the loop / change the 3
+E The total then starts at 0 only once.
+X Deleting the line would cause a NameError.
+T c put total = 0 before the loop
+T i change the 3
+
+13 c output
+Q This should display the largest number. What does it really display?
+```python
+numbers = [-5, -2, -9]
+largest = 0
+for n in numbers:
+    if n > largest:
+        largest = n
+print(largest)
+```
+A **0**.
+P 0
+W -2 / -5 / -9 / minus 2 / minus 5 / minus 9 / 0 or / or 0
+E No number is greater than 0, so `largest` never changes.
+X It should start as `numbers[0]`.
+T c 0
+T i -2
+
+14 c scen
+Q Which error stops `print("Score: " + 7)`, and why?
+A A **TypeError**: text and a number **cannot be joined** with a plus.
+P typeerror / type error / can't be joined / cannot be joined / can't join / cannot join / can't add / cannot add / text and a number / string and a number / string and an integer / str and int / string and int / needs str / str(7) / convert / different types / different data types / concatenate
+W syntaxerror / nameerror / valueerror
+E Write `"Score: " + str(7)`, or use a comma.
+X The syntax is correct.
+T c TypeError, because you can't add a number to a string
+T i SyntaxError
+
+15 f misc
+Q Which type of error is `if score = 7:`?
+A A **syntax** error: it needs `==`.
+P syntax
+W logic / runtime / run time / type error
+E Python reports it before the program starts.
+X It is not a logic error, because the program never runs.
+T c syntax error
+T i logic error
+
+16 c compare need=2
+Q How does a program behave with a syntax error, and with a logic error?
+A With a **syntax** error it **does not run**; with a **logic** error it runs but gives a **wrong result**.
+P pair: syntax ~ not run / doesn't run / does not run / won't run / will not run / can't run / cannot run / not start / won't start / doesn't start / stops / crashes / crash
+P pair: logic ~ wrong result / wrong answer / wrong output / incorrect / unexpected / still runs / runs but / wrong thing
+W logic error stops / logic doesn't run / logic won't run
+E The computer finds syntax errors, but you must find logic errors.
+X A logic error gives no message.
+T c with a syntax error it won't run and with a logic error it gives the wrong answer
+T i with a logic error it won't run and with a syntax error it gives the wrong answer
+
+17 c scen
+Q People aged 65 or over travel free. Correct this line: `if age > 65:`
+A `if age >= 65:`
+P >= 65 / > 64
+W < 65 / <= 65 / == 65
+E As written, someone aged exactly 65 has to pay.
+X `== 65` would leave out everyone older.
+T c if age >= 65:
+T i if age == 65:
+
+@ Debugging tools
+
+18 f misc
+Q Which part of an error message names the type of error?
+A The **last line**.
+P last / bottom / end / final
+W first / top
+E The lines above it show where the error happened.
+X The first line only says that a traceback follows.
+T c the last line
+T i the first line
+
+19 f explain
+Q How can extra `print` lines help you to find a fault?
+A They show the **value of a variable** at that point.
+P value / values / variable / variables / what is happening / what's happening / which line / which lines / how far / which part / where it goes wrong / where it went wrong / see what
+W they fix the fault / makes it run faster
+E Remove them when the fault is fixed.
+X They do not fix anything themselves.
+T c they show you what the variables are
+T i they fix the fault
+
+20 c output
+Q What does this program display?
+```python
+def double(n):
+    return n + 2
+
+try:
+    assert double(5) == 10
+    print("Pass")
+except AssertionError:
+    print("Fail")
+```
+A **Fail**.
+P fail
+W pass
+E `double(5)` gives 7, so the assert fails and the fault is found.
+X It should be `n * 2`.
+T c Fail
+T i Pass
+
+21 c explain
+Q `double` was meant to multiply by 2, but has `n + 2`. Why would testing only with 2 miss the fault?
+A **2 + 2** and **2 times 2** are both **4**.
+P both 4 / same answer / same result / same number / gives 4 / is 4 / equals 4 / equal 4 / makes 4 / also 4 / both give 4 / still 4 / right answer / correct answer / both the same
+W 2 is too small / 2 is even
+E Choose test data that would show the fault.
+X One passing test proves very little.
+T c they both give 4
+T i 2 is too small
+
+22 f misc
+Q In an IDE, which tool lets you see a variable change while the program is paused?
+A A variable **watch**.
+P watch / watches / watcher
+W breakpoint / editor / translator / compiler
+E It works together with a breakpoint.
+X The breakpoint does the pausing.
+T c variable watch
+T i breakpoint
+
+23 c explain
+Q What does stepping through a program mean?
+A Running it **one line at a time**.
+P one line / line by line / a line at a time / each line / 1 line / single line / one step / step by step / one instruction
+W all at once / skipping lines
+E You can check each variable after every line.
+X No lines are skipped.
+T c running it one line at a time
+T i skipping lines
+
+24 c explain
+Q Why should you change only one thing at a time when debugging?
+A So you **know which change** fixed the fault, or caused a new one.
+P know which / know what / tell which / tell what / see which / see what / which change / which one / what fixed / what worked / what caused / new error / new fault / new bug
+W it is quicker to type / to save memory
+E Test again after each change.
+X Changing many things at once can hide the cause.
+T c so you know which change fixed it
+T i to save memory
+
+25 c scen
+Q A total is 1 too small, so a student adds 1 at the end. Why is this a poor fix?
+A It hides the **symptom** and leaves the **cause**: it will be wrong for **other data**.
+P cause / symptom / other data / other numbers / other values / other inputs / other tests / different data / different numbers / different inputs / different values / real problem / real fault / real error / actual problem / actual fault / actual error / still there / not always / not fix / doesn't fix / does not fix / hides / hide / cover / covers / only works for
+W it is good / adding is slow
+E Find out why it was too small, such as a loop that ends early.
+X One correct answer does not mean that it is fixed.
+T c it doesn't fix the real problem
+T i adding is slow
+
+26 c exam self exam=4
+Q This function should return how many marks are 50 or more, but `count_passes([50, 80, 20])` returns 0. Find both faults and correct them.
+```python
+def count_passes(marks):
+    count = 0
+    for m in marks:
+        if m > 50:
+            count = count + 1
+        return count
+```
+A `>` must be `>=`, and `return` must line up with `for`:
+```python
+def count_passes(marks):
+    count = 0
+    for m in marks:
+        if m >= 50:
+            count = count + 1
+    return count
+```
+P `>` is named as a fault, because a mark of exactly 50 should count
+P It is corrected to `>=`
+P The `return` inside the loop is named, because the function stops after one mark
+P It is moved left to line up with `for`
+E The correct answer for this list is 2.
+X Fixing only one of the faults does not give 2.

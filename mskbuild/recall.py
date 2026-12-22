@@ -251,6 +251,14 @@ def _ends(text):
     return bool(re.search(r"[.?!:)]$", t)) or str(text).rstrip().endswith("```")
 
 
+def symbol_only(text):
+    """An answer with no letters or digits, such as == or %, as recall.js reads it."""
+    s = re.sub("[\\s`'\"\u2018\u2019\u201c\u201d]", "", str(text)).replace("\\n", "\u2424")
+    if len(s) > 1:
+        s = re.sub(r"\.$", "", s)
+    return s if s and not re.search(r"[^\W_]", s) else ""
+
+
 def check_item(bank, it, terms=None):
     """Everything wrong with one question."""
     w = "%s q%d" % (bank.tid, it.n)
@@ -316,7 +324,8 @@ def check_item(bank, it, terms=None):
         return out
     prompt = prompt_text(it.q)
     model = markcheck.typed(it.a)
-    got = marker.hits(model, phr, prompt)
+    sym = symbol_only(model)
+    got = [any(symbol_only(x) == sym for x in ph) for ph in phr] if sym else marker.hits(model, phr, prompt)
     if sum(got) < k:
         missed = [p[0] or p[1] for p, h in zip(it.points, got) if not h]
         out.append("%s: the model answer earns %d of %d; it misses: %s" % (w, sum(got), k, "; ".join(missed)))

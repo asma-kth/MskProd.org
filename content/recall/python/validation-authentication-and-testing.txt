@@ -1,0 +1,301 @@
+@ Validation
+
+1 f def
+Q What is validation?
+A Checking that input is **sensible** and **allowed** before it is used.
+P sensible / reasonable / allowed / acceptable / follows the rules / follows rules / meets the rules / meets rules / within the rules / right type / suitable
+W correct / true / accurate / typed twice
+E It cannot tell whether the data is true.
+X An age of 40 can be valid and still be a lie.
+T c checking the data is sensible
+T i checking the data is true
+
+2 f misc
+Q Which check makes sure that an age is between 0 and 120?
+A A **range** check.
+P range
+W length / presence / type / format / lookup
+E It compares the value with a lowest and a highest limit.
+X A length check counts characters.
+T c range check
+T i length check
+
+3 f misc
+Q Which check makes sure that a name box has not been left empty?
+A A **presence** check.
+P presence
+W range / length / type / format / lookup
+E The user must enter something.
+X It does not check what was entered.
+T c presence check
+T i range check
+
+4 f misc
+Q Which check makes sure that a size is S, M or L?
+A A **lookup** check.
+P lookup / look up
+W range / length / presence / type / format
+E The entry must be in a list of allowed values.
+X A length check would accept any single letter.
+T c lookup check
+T i length check
+
+5 f misc
+Q Which check makes sure that a date is typed as dd/mm/yyyy?
+A A **format** check.
+P format
+W range / length / presence / type / lookup
+E It compares the entry with a pattern.
+X A length check would accept any ten characters.
+T c format check
+T i length check
+
+6 c scen
+Q Write a condition that is True when `pin` has exactly 4 characters.
+A `len(pin) == 4`
+P len(pin) == 4 / all: len & == 4 / 4 == len
+W pin == 4 / > 4 / < 4
+E `len` counts the characters.
+X `pin == 4` would compare the PIN itself with 4.
+T c len(pin) == 4
+T i pin == 4
+
+7 c explain
+Q A program asks for a number from 1 to 10. Why must the type check come before the range check?
+A Converting text such as **abc** would **crash** the program.
+P crash / crashes / error / valueerror / fail / fails / can't convert / cannot convert / can't compare / cannot compare / can't be converted / cannot be converted / not a number / isn't a number / letters / text can't / stop the program
+W range is slower / it does not matter
+E `int("abc")` causes a ValueError.
+X The order does matter.
+T c letters would crash it
+T i it does not matter
+
+8 c output
+Q What does this program display?
+```python
+print("-5".isdigit(), "5".isdigit())
+```
+A **False True**.
+P seq: false & true
+E A minus sign is not a digit.
+X `isdigit` checks characters and not whether the text is a number.
+T c False True
+T i True True
+
+9 c compare need=2
+Q How is verification different from validation?
+A **Validation** checks data is **sensible**; **verification** checks it was **entered as intended**.
+P pair: validation ~ sensible / reasonable / allowed / acceptable / rules / right type / range
+P pair: verification ~ intended / meant / entered correctly / typed correctly / copied correctly / matches / match / twice / double / same as / original / no typing / typing mistakes / typing errors
+E Typing a password twice is verification.
+X Neither proves that the data is true.
+T c validation checks data is sensible and verification checks it was typed correctly
+T i verification checks data is sensible and validation checks it was typed twice
+
+10 c output
+Q What does this program display?
+```python
+raw = "  sAM "
+print(raw.strip().title())
+```
+A **Sam**.
+P sam
+E The spaces are removed and the case is fixed.
+W samuel
+X This is sanitising, and not a check.
+T c Sam
+T i title
+
+11 c def
+Q What does sanitising input mean?
+A **Cleaning** it so that it is **safe** and **consistent**.
+P clean / cleaning / cleans / cleaned / remove / removes / removing / safe / strip / fix the case / tidy / tidying / unwanted characters
+W checking it is true / deleting the program
+E It removes stray spaces and unwanted characters.
+X It changes the input; validation only accepts or rejects it.
+T c cleaning the data to make it safe
+T i checking it is true
+
+@ Authentication
+
+12 f def
+Q What does authentication prove?
+A That users are **who they say they are**.
+P who they say / who they claim / identity / really them / right person / correct person / genuine user / who the user is / who someone is
+W data is sensible / input is valid
+E A password or a fingerprint can do this.
+X Validation checks data, not people.
+T c that a user is who they say they are
+T i that the data is sensible
+
+13 c explain
+Q Why is a password plus a code sent to a phone safer than a password alone?
+A A stolen password is **not enough**: the attacker also needs the **phone**.
+P not enough / isn't enough / needs the phone / need the phone / needs your phone / need your phone / have the phone / have your phone / both / two things / second / two steps / also need / also needs / without the phone / without your phone / not have the phone / not have your phone / no phone
+W the password is longer / code is easier
+E This is two factor authentication.
+X The password itself has not become stronger.
+T c they would need your phone as well
+T i the password is longer
+
+14 c output
+Q How many tries does this program count?
+```python
+tries = 0
+for guess in ["cat", "dog", "sun", "sky"]:
+    tries += 1
+    if guess == "sun":
+        break
+print(tries)
+```
+A **3**.
+P 3
+W 4 / 2 / 3 or / or 3
+E The loop stops at the correct word, the third one.
+X sky is never tried.
+T c 3
+T i 4
+
+15 c explain
+Q Why does a login lock after three wrong passwords?
+A To stop someone **guessing** again and again: a **brute force** attack.
+P guess / guesses / guessing / brute force / trying lots / trying many / try lots / try many / trying every / try every / keep trying / unlimited
+W to save memory / to annoy
+E A program could otherwise try thousands a second.
+X It can also lock out the real user.
+T c to stop people guessing the password over and over
+T i to save memory
+
+16 s explain
+Q Why does a real system store a hash and not the password itself?
+A If the data is **stolen**, the passwords **cannot be read**.
+P stolen / stole / hacked / breach / breached / leaked / can't be read / cannot be read / can't read / cannot read / can't see / cannot see / one way / can't be reversed / cannot be reversed / can't be turned back / not readable
+W it is shorter / hash is faster
+E The typed password is hashed and the two hashes are compared.
+X A hash is not the password in a different order.
+T c if hackers steal it they can't read the passwords
+T i it is shorter
+
+@ Maintainable code
+
+17 f explain need=2
+Q Name two things that make a program easier for someone else to understand.
+A Any two of: **meaningful names**, **comments**, **indentation**, **subprograms**, **constants**.
+P meaningful names / sensible names / good names / clear names / descriptive names / variable names / meaningful variable / meaningful identifiers / meaningful
+P comments / comment / notes / commenting
+P indentation / indent / indents / indenting / white space / whitespace / layout / blank lines / spacing
+P subprograms / functions / procedures / subroutines / modules
+P constants / constant
+W shorter names / fewer comments
+E These all improve maintainability.
+X Maintainability is not about speed.
+T c comments and meaningful variable names
+T p comments
+T i shorter names
+
+18 c explain
+Q What should a good comment explain?
+A **Why** the code does something, or what a section is **for**.
+P reason / purpose / what the code does / what it does / what the section / what each part / what each section / how it works / so others understand / explains the code / hard to understand / tricky / why the / why it / why you / why this / is for
+W every single line / the date
+E `# add 1 to x` beside `x = x + 1` helps nobody.
+X More comments are not always better.
+T c the reason for the code
+T i the date
+
+@ Testing
+
+19 f compare need=2
+Q When do iterative testing and final testing happen?
+A **Iterative** testing happens **during** development; **final** testing happens at the **end**.
+P pair: iterative ~ during / while / as you go / as each / each part / throughout / developing / development
+P pair: final / terminal ~ end / finished / complete / completed / after / whole program
+E Iterative testing finds faults while they are still easy to locate.
+X Final testing does not replace testing as you go.
+T c iterative testing happens during development and final testing happens at the end
+T i final testing happens during development and iterative testing happens at the end
+
+20 f misc
+Q A program will not start because a colon is missing. What type of error is it?
+A A **syntax** error.
+P syntax
+W logic / runtime / run time
+E The rules of the language have been broken.
+X A logic error would let the program run.
+T c syntax error
+T i logic error
+
+21 f misc
+Q A program runs but adds the VAT twice. What type of error is it?
+A A **logic** error.
+P logic / logical
+W syntax / runtime / run time
+E Nothing tells you: only testing finds it.
+X There is no error message.
+T c logic error
+T i syntax error
+
+22 f misc
+Q A program starts, and then stops because it divides by zero. What type of error is it?
+A A **runtime** error.
+P runtime / run time / run-time / execution
+W syntax / logic
+E It appears while the program is running.
+X The code itself follows the rules of the language.
+T c runtime error
+T i syntax error
+
+23 c output
+Q This function should say whether someone is 18 or over. What does it display for an age of 18?
+```python
+def is_adult(age):
+    return age > 18
+
+print(is_adult(18))
+```
+A **False**, which is wrong: it should be `>=`.
+P false
+W true
+E Only a test at the boundary finds this fault.
+X Ages of 17 and 30 would both look correct.
+T c False
+T i True
+
+24 c scen need=2
+Q A game allows 2 to 6 players. Give the two valid boundary values.
+A **2** and **6**.
+P 2
+P 6
+W 3 / 4 / 5 / 1 / 7 / 1 and 7
+E They are the smallest and largest values allowed.
+X 1 and 7 are just outside, and should be rejected.
+T c 2 and 6
+T i 3 and 4
+
+25 c scen
+Q For the same game, what kind of test data is the word four?
+A **Erroneous**: it is the **wrong type**.
+P erroneous
+W normal / boundary / invalid
+E The program expects a whole number.
+X Invalid data is the right type but out of range, such as 9.
+T c erroneous
+T i normal
+
+26 c exam self exam=4
+Q Write a program that asks for a number of tickets from 1 to 8 and keeps asking until the entry is acceptable. Letters must not crash it.
+A For example:
+```python
+text = input("Tickets: ")
+while not (text.isdigit() and 1 <= int(text) <= 8):
+    print("Enter a whole number from 1 to 8")
+    text = input("Tickets: ")
+tickets = int(text)
+print("Tickets:", tickets)
+```
+P A loop that repeats while the entry is not acceptable
+P A type check that comes before the conversion
+P A range check that accepts both 1 and 8
+P A helpful message, and the question asked again
+E Test with 0, 1, 8, 9 and the word two.
+X One `if` would ask only twice at most.

@@ -1,0 +1,337 @@
+@ Procedures and functions
+
+1 f def
+Q What is a subprogram?
+A A **named block of code** that does **one job** and can be **called** when needed.
+P named block / block of code / section of code / piece of code / group of code / code that can be called / called / call it / one job / one task / smaller program / part of a program
+W a whole program / a variable
+E Procedures and functions are both subprograms.
+X It does not run until it is called.
+T c a named block of code that can be called
+T i a whole program
+
+2 f compare need=2
+Q How is a procedure different from a function?
+A A **function returns** a value; a **procedure** does **not**.
+P pair: function ~ returns / return / gives back / hands back / sends back / result
+P pair: procedure ~ doesn't return / does not return / doesn't give / does not give / no value / returns nothing / doesn't / does not / only does / not return / just does / just runs ; only the function returns / only a function returns
+E Python uses `def` for both.
+X Both of them can take parameters.
+T c a function returns a value but a procedure doesn't
+T c a function gives back a value, a procedure just does a job
+T i a procedure returns a value but a function does not
+
+3 f misc
+Q `play_sound()` is a line on its own, and nothing comes back from it. Is it a function or a procedure?
+A A **procedure**.
+P procedure
+E It does a job and returns nothing.
+W function because / a function
+X A function's result is normally stored or used.
+T c a procedure
+T i a function
+
+4 f misc
+Q In `area(4, 5)`, what are the 4 and the 5 called?
+A **Arguments**.
+P argument / arguments
+W parameter / parameters / variables
+E They are the actual values that are passed in.
+X Parameters are the names in the definition.
+T c arguments
+T i parameters
+
+5 c output
+Q What does this program display?
+```python
+def divide(a, b):
+    return a / b
+
+print(divide(2, 10))
+```
+A **0.2**.
+P 0.2 / .2
+W 5 / 2 or / or 2
+E a is 2 and b is 10: values are matched by position.
+X It does not put the larger number first.
+T c 0.2
+T i 5
+
+6 c output
+Q What does this program display?
+```python
+def shout(word):
+    print(word + "!")
+
+result = shout("Goal")
+print(result)
+```
+A **Goal!**, then **None**.
+P seq: goal & none
+E The procedure prints, but returns nothing.
+X `result` does not hold the text.
+T c Goal! None
+T i Goal! Goal!
+
+7 c output
+Q What does this program display?
+```python
+def low_and_high(n):
+    return min(n), max(n)
+
+a, b = low_and_high([8, 3, 5])
+print(a)
+```
+A **3**.
+P 3
+W 8 / 5 / 3 or / or 3
+E The first value returned goes into a.
+X b holds the 8.
+T c 3
+T i 8
+
+8 c output
+Q What does this program display?
+```python
+def add_up(n):
+    total = 0
+    for x in n:
+        total = total + x
+        return total
+
+print(add_up([4, 5, 6]))
+```
+A **4**.
+P 4
+W 15 / 9 / 4 or / or 4
+E The `return` is inside the loop, so the function stops after the first item.
+X It does not add all three numbers.
+T c 4
+T i 15
+
+9 f explain
+Q Give one way that subprograms help a team of programmers.
+A Different people can write **different parts** at the **same time**.
+P different parts / different subprograms / different functions / different people / each person / same time / split / share / shared / divide / divided / separate parts / work on their own / one each
+W the code runs faster / faster computer
+E Each part is then tested on its own and joined together.
+X Subprograms do not make the code run faster.
+T c each person can write a different part
+T i the code runs faster
+
+10 f explain
+Q A sum is copied into ten places in a program. Why is one function better?
+A A mistake is **fixed in one place**.
+P one place / fixed once / fix it once / change it once / changed once / only once / one change / not have to change / don't have to change / less code / shorter / reuse / reused / don't repeat / not repeated / easier to change / easier to fix
+W it runs ten times faster
+E It is also shorter and easier to test.
+X It is not about speed.
+T c you only have to change it once
+T i it runs ten times faster
+
+@ Local and global
+
+11 f def
+Q What is a local variable?
+A A variable created **inside a subprogram**, which can only be used **there**.
+P inside a subprogram / inside a function / inside the function / inside the subprogram / in a function / in the function / in one function / within a / within the / only there / one subprogram / inside a procedure / inside one
+W anywhere / whole program / outside
+E It is lost when the subprogram ends.
+X A global variable is made outside all subprograms.
+T c a variable that only works inside the function it was made in
+T i a variable that can be used anywhere
+
+12 f def
+Q What is a global variable?
+A One created **outside every subprogram**, which can be read **anywhere** in the program.
+P outside / anywhere / everywhere / whole program / all of the program / any part / all subprograms / all functions / any function / every function / main program
+W inside a function / only inside
+E Any line can use it, so faults are harder to find.
+X It is not limited to one function.
+T c a variable that can be used anywhere in the program
+T i a variable made inside a function
+
+13 c output
+Q What does this program display?
+```python
+score = 10
+
+def bonus():
+    global score
+    score = score + 5
+
+bonus()
+bonus()
+print(score)
+```
+A **20**.
+P 20
+W 10 / 15
+E `global` makes the function change the outside variable, twice.
+X Without `global` it would crash.
+T c 20
+T i 10
+
+14 c output
+Q What does this program display?
+```python
+def bonus(score):
+    return score + 5
+
+score = 10
+bonus(score)
+print(score)
+```
+A **10**.
+P 10
+W 15 / 10 or / or 10
+E The new value is returned, but nothing stores it.
+X Write `score = bonus(score)` to keep it.
+T c 10
+T i 15
+
+15 c explain
+Q What happens to a local variable when its subprogram ends?
+A It is **destroyed**, and its **memory** is **freed**.
+P destroyed / deleted / lost / removed / gone / disappears / thrown away / stops existing / no longer exists / doesn't exist / does not exist / memory is freed / memory is released / freed / released / wiped / forgotten
+W it becomes global / it is saved / it is kept
+E It is made again each time the subprogram is called.
+X It does not become global.
+T c it is deleted from memory
+T i it becomes global
+
+16 c scen
+Q A program shows the wrong score. Every subprogram uses the global `score`. Why is the fault hard to find?
+A **Any** line in the program could have **changed** it.
+P any line / any part / any subprogram / any function / anywhere / could have changed / could be changed / can be changed / can change / everywhere / whole program / search the whole / check the whole / check every / all of them
+W globals are slow / global uses
+E With parameters and return values you know where each value came from.
+X It is not a matter of speed.
+T c any part of the program could have changed it
+T i globals are slow
+
+17 f def
+Q What is a constant?
+A A named value that **does not change** while the program runs.
+P not change / doesn't change / does not change / never changes / can't change / cannot change / can't be changed / cannot be changed / stays the same / fixed
+W a value that changes / changes often
+E `VAT = 0.2` is an example, written in capitals.
+X A variable's value may change.
+T c a value that stays the same while the program runs
+T i a value that changes
+
+18 c explain
+Q Why store a tax rate as a constant and not type 0.2 in twenty places?
+A If the rate changes, only **one line** has to change.
+P one line / one place / once / single line / single place / easier to change / easy to change / easier to update / easy to update / easier to maintain / clearer / meaningful / name explains / know what it means
+W it runs faster / saves memory
+E The name also tells the reader what the number means.
+X It does not make the sum more accurate.
+T c you only need to change it in one place
+T i it makes the program run faster
+
+@ Libraries
+
+19 f def
+Q What is a library in programming?
+A A collection of **ready made subprograms** that you can **import**.
+P ready made / ready written / already written / pre written / prewritten / made by others / written by other / written by someone / import / imported / collection of subprograms / collection of functions
+W a place for books / a file of data
+E `math` and `random` are two examples.
+X You do not have to write the code yourself.
+T c a collection of already written functions
+T i a place for books
+
+20 f explain
+Q Why use a library and not write the code yourself?
+A It **saves time**, and the code is already **tested**.
+P saves time / save time / quicker / faster to write / less work / already tested / tested / already works / reliable / fewer errors / fewer bugs / fewer mistakes / written by experts / less code
+W it uses less electricity
+E Many people have used it, so most faults have been found.
+X The program still needs its own testing.
+T c it saves time and it is already tested
+T i it uses less electricity
+
+21 c output
+Q What does this program display?
+```python
+import math
+print(math.ceil(4.2), math.floor(4.8))
+```
+A **5 4**.
+P seq: 5 & 4
+W 4 5
+E `ceil` rounds up and `floor` rounds down.
+X They do not round to the nearest whole number.
+T c 5 4
+T i 4 5
+
+22 c misc
+Q Which values can `random.randint(1, 10)` produce?
+A Any whole number from **1 to 10**, with both ends included.
+P 1 to 10 / 1-10 / 1 and 10 / from 1 up to 10 / between 1 and 10 / 1 2 3 4 5 6 7 8 9 10 / 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+W 1 to 9 / 0 to 10 / 0 to 9 / not 10 / not including 10 / decimals
+E `range(1, 10)` would stop at 9, but `randint` does not.
+X It does not give decimals.
+T c 1 to 10
+T i 1 to 9
+
+23 s explain
+Q Why might a tester use `random.seed(5)`?
+A The "random" numbers are then the **same every time**, so a test can be **repeated**.
+P same every / same each / same numbers / same sequence / same random / repeat / repeated / repeatable / reproduce / predictable / known
+W more random / different every
+E Remove it for the real game.
+X It does not make the numbers more random.
+T c you get the same numbers each time
+T i it makes it more random
+
+@ Writing subprograms
+
+24 c scen
+Q Write one line that calls `area` with 6 and 3 and stores the answer in `a`.
+A `a = area(6, 3)`
+P a = area(6, 3) / seq: a = & area & 6 & 3
+W def area / print(area
+E Calling a function gives a value, and `=` stores it.
+X `area(6, 3)` alone would lose the answer.
+T c a = area(6, 3)
+T i def area(6, 3)
+
+25 c output
+Q What does this program display?
+```python
+def grade(mark):
+    if mark >= 70:
+        return "A"
+    elif mark >= 50:
+        return "B"
+    return "C"
+
+print(grade(69), grade(50), grade(12))
+```
+A **B B C**.
+P seq: b & b & c
+W a b
+E 69 is just below 70, and 50 is included in B.
+X The letters are returned one call at a time.
+T c B B C
+T i A B C
+
+26 c exam self exam=4
+Q Write a function `count_passes(marks)` that takes a list of marks and returns how many are 40 or more.
+A For example:
+```python
+def count_passes(marks):
+    passes = 0
+    for mark in marks:
+        if mark >= 40:
+            passes = passes + 1
+    return passes
+```
+P `def` with the right name and one parameter
+P A counter starts at 0 before the loop
+P The loop checks every mark with `>= 40`
+P The counter is returned after the loop, and not printed
+E Test it with a mark of exactly 40.
+X A `return` inside the loop would stop after one mark.

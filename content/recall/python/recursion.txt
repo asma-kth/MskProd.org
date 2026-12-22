@@ -1,0 +1,361 @@
+@ Recursion and the call stack
+
+1 f def
+Q What is recursion?
+A When a subprogram **calls itself** to solve a **smaller version** of the problem.
+P calls itself / call itself / calling itself / smaller version
+W a loop / calls another / runs for ever
+E Each call works on something simpler.
+X A `while` loop is iteration, and not recursion.
+T c when a function calls itself
+T i a loop
+
+2 f def
+Q What is the base case of a recursive function?
+A The case that is answered **directly**, with **no further call**, so the recursion **stops**.
+P directly / no further call / no more calls / without calling itself / doesn't call itself / does not call itself / not call itself / stop / stops / stopping / ends / end / simplest / smallest
+W the first call / calls itself again
+E For factorial it is `n <= 1`.
+X It is not the first call that is made.
+T c the case that stops the recursion
+T i the first call
+
+3 f output
+Q What does this program display?
+```python
+def f(n):
+    if n == 0:
+        return 0
+    return n + f(n - 1)
+
+print(f(4))
+```
+A **10**.
+P 10
+W 4 / 24 / 0
+E 4 + 3 + 2 + 1 + 0.
+X It adds, so this is not a factorial.
+T c 10
+T i 24
+
+4 c output
+Q What does this program display?
+```python
+def count(n):
+    if n > 0:
+        count(n - 1)
+        print(n)
+
+count(3)
+```
+A **1, 2, 3**.
+P 1 2 3 / 1, 2, 3
+W 3 2 1 / 3, 2, 1
+E The print waits until the smaller call has finished, so 1 comes first.
+X Printing before the call would give 3, 2, 1.
+T c 1 2 3
+T i 3 2 1
+
+5 c output
+Q What does this program display?
+```python
+def power(b, e):
+    if e == 0:
+        return 1
+    return b * power(b, e - 1)
+
+print(power(2, 5))
+```
+A **32**.
+P 32
+W 10 / 16 / 25
+E 2 times itself 5 times, and the base case gives 1.
+X It is not 2 times 5.
+T c 32
+T i 10
+
+6 c output
+Q What does this program display?
+```python
+def g(s):
+    if len(s) <= 1:
+        return s
+    return g(s[1:]) + s[0]
+
+print(g("care"))
+```
+A **erac**.
+P erac
+W care
+E The first letter always goes to the end, so the word is reversed.
+X It does not leave the word unchanged.
+T c erac
+T i care
+
+7 c output
+Q How many times is `h` called?
+```python
+calls = 0
+def h(n):
+    global calls
+    calls += 1
+    if n > 1:
+        h(n // 2)
+
+h(16)
+print(calls)
+```
+A **5**.
+P 5
+W 16 / 4 / 8 / 5 or / or 5
+E n goes 16, 8, 4, 2, 1.
+X The last call, with 1, is counted too.
+T c 5
+T i 16
+
+8 c misc
+Q What does a stack frame hold?
+A The call's **parameters**, **local variables** and **return address**.
+P parameter / parameters / argument / arguments / local variable / local variables / locals / return address / where to return / place to return / where to go back
+W all the global / the whole program / source code
+E One frame is pushed for each call and popped when it returns.
+X Global variables are not kept in it.
+T c the local variables and the return address
+T i the whole program
+
+9 c scen
+Q `total(5)` calls `total(4)`, and so on down to `total(0)`. How many frames are on the stack at the deepest point?
+A **6**, because the call with 0 counts as well.
+P 6 / six
+W 6 or / or 6
+E No call can finish until the one below it has.
+X The base case, `total(0)`, needs a frame as well.
+T c 6
+T i 1
+
+10 c scen
+Q This function has a base case, yet it still crashes for `f(3)`. Why?
+```python
+def f(n):
+    if n == 0:
+        return 0
+    return f(n + 1)
+```
+A Each call moves **away from** the base case, so it is **never reached**.
+P away from / never reached / never reaches / not reached / isn't reached / doesn't reach / does not reach / can't reach / cannot reach / never gets to / never get to / never 0 / never equals 0 / wrong direction / wrong way / gets bigger / gets larger / goes up / increases / should be n - 1 / getting bigger / n - 1 / minus 1 / not get closer / doesn't get closer / n + 1 is wrong
+W there is no base case / 0 is wrong
+E n goes 3, 4, 5 and so on until the stack is full.
+X Having a base case is not enough on its own.
+T c n gets bigger so it never reaches 0
+T i there is no base case
+
+11 c misc
+Q Which error does Python raise when recursion goes too deep?
+A A **RecursionError**.
+P recursionerror / recursion error / recursion
+W indexerror / memoryerror / valueerror / typeerror
+E The limit is about a thousand calls.
+X In other languages it is called a stack overflow.
+T c RecursionError
+T i IndexError
+
+12 c output
+Q Which error does this program cause?
+```python
+def f(n):
+    if n <= 1:
+        return 1
+    n * f(n - 1)
+
+print(f(3))
+```
+A A **TypeError**: the last line of `f` has no `return`, so `f(2)` gives None.
+P typeerror / type error / no return / missing return / return is missing / not return / doesn't return / does not return / returns none / gives none / forgot return / needs return / without return / forgot to return
+W recursionerror / recursion error / displays 6 / indexerror
+E 3 times None cannot be worked out.
+X `return n * f(n - 1)` would give 6.
+T c TypeError
+T c it doesn't return the result
+T i RecursionError
+
+@ The cost of recursion
+
+13 c output
+Q What does this program display?
+```python
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+print(fib(7))
+```
+A **13**.
+P 13
+W 7 / 8 / 21
+E The sequence is 0, 1, 1, 2, 3, 5, 8, 13.
+X `fib(6)` is 8.
+T c 13
+T i 8
+
+14 c def
+Q What is memoisation?
+A **Storing** each result so that it is **not worked out again**.
+P store / stores / storing / stored / save / saves / saving / saved / remember / remembers / remembering / remembered / cache / caches / caching / cached / keep / keeps / keeping
+W deleting / learning by heart / calls itself
+E A repeat call is answered from the store.
+X It does not remove the recursion.
+T c storing results so you don't calculate them again
+T i deleting old results
+
+15 s explain
+Q Memoisation makes a function faster. What does it cost?
+A More **memory**, to hold the stored results.
+P memory / space / storage / ram
+W time / accuracy / nothing is
+E It trades memory for time.
+X The answers are just as accurate.
+T c it uses more memory
+T i accuracy
+
+16 c compare
+Q Give one advantage of a loop over recursion.
+A It uses a **fixed amount of memory**, and cannot **overflow the stack**.
+P memory / overflow / stack / not use up the stack / not use the stack / no stack / faster / quicker / easier to trace / easier to follow / easier to understand / no limit / no overhead / recursionerror / recursion error / too deep
+W always shorter / shorter code / loops call
+E Each recursive call needs its own stack frame.
+X For trees, recursive code is often the shorter one.
+T c it uses less memory
+T i shorter code
+
+17 c scen
+Q Is recursion or a loop the more natural choice for listing every file in a folder that has folders inside folders?
+A **Recursion**: each folder holds **smaller copies of the same problem**.
+P recursion / recursive / recursively
+W loop because / a loop is / iteration
+E You do not know how deep the folders go.
+X A simple loop handles only one level.
+T c recursion
+T i a loop is better
+
+18 c output
+Q What does this program display?
+```python
+def depth(x):
+    if not isinstance(x, list):
+        return 0
+    return 1 + max([depth(i) for i in x] + [0])
+
+print(depth([1, [2, [3]], 4]))
+```
+A **3**.
+P 3
+W 4 / 1 / 2 / 3 or / or 3
+E The 3 is inside a list, in a list, in a list.
+X It does not count the items.
+T c 3
+T i 4
+
+@ Problems that recurse
+
+19 c calc
+Q How many moves does the Tower of Hanoi need for 5 disks?
+A **31**.
+P 31
+W 32 / 15 / 25 / 10
+E 2 to the power of 5 is 32, minus 1.
+X Each extra disk doubles the moves and adds one: 15 becomes 31.
+T c 31
+T i 32
+
+20 c output
+Q What does this program display?
+```python
+def moves(n):
+    if n == 0:
+        return 0
+    return 2 * moves(n - 1) + 1
+
+print(moves(3))
+```
+A **7**.
+P 7
+W 6 / 8 / 3
+E The values are 0, 1, 3 and 7.
+X This counts the moves for the Tower of Hanoi.
+T c 7
+T i 8
+
+21 c misc
+Q A maze solver reaches a dead end. What does backtracking make it do?
+A **Undo** the last choice and **try another**.
+P undo / undoes / go back / goes back / going back / step back / steps back / try another / tries another / try a different / tries a different / try different / return to / returns to / previous
+W stop / give up / start again from the beginning
+E It is a recursive search.
+X It does not start again from the beginning.
+T c go back and try a different way
+T i give up
+
+22 s scen
+Q Write the base case line for a function `total(items)` that adds a list by taking off its first item each time.
+A `if items == []: return 0`
+P len(items) == 0 / not items / items == [] / all: empty & 0 / all: empty & zero
+W return 1
+E The total of an empty list is 0.
+X Returning 1 would make every answer too large by one.
+T c if len(items) == 0: return 0
+T i if items == 0: return 1
+
+23 s output
+Q What does this program display?
+```python
+def gcd(a, b):
+    if b == 0:
+        return a
+    return gcd(b, a % b)
+
+print(gcd(30, 12))
+```
+A **6**.
+P 6
+W 12 / 0 / 2 / 3
+E The calls are (30, 12), (12, 6) and (6, 0).
+X It stops when b is 0 and returns a.
+T c 6
+T i 0
+
+24 s explain
+Q In a merge sort, what makes the recursion stop?
+A The list has **one item or none**, which is already sorted.
+P one item / 1 item / single item / one element / 1 element / single element / one or none / length 1 / length is 1 / length of 1 / size 1 / one value / one number / already sorted
+W when it is merged / two items
+E Splitting then ends and merging begins.
+X It does not stop at two items.
+T c when there is only one item in the list
+T i when there are two items
+
+25 s compare need=2
+Q When is recursion the better choice, and when is a loop better?
+A **Recursion** suits **trees and nested data**; a **loop** suits **simple repetition** or very large counts.
+P pair: recursion / recursive ~ tree / trees / nested / smaller copies / smaller versions / splits / folders / self similar / graph / graphs / divide / backtracking / hanoi
+P pair: loop / loops / iteration ~ simple / repeat / repeats / repetition / large / many times / number of times / memory / fixed / list
+E Ask whether the problem is made of smaller copies of itself.
+X Neither one is always the better choice.
+T c recursion is better for trees and a loop is better for simple repetition
+T i recursion is always better
+
+26 c exam self exam=4
+Q Write a recursive function `digits(n)` that returns how many digits a positive whole number has.
+A For example:
+```python
+def digits(n):
+    if n < 10:
+        return 1
+    return 1 + digits(n // 10)
+```
+P A base case for numbers below 10
+P The base case returns 1
+P The recursive call uses `n // 10`, which is closer to the base case
+P 1 is added to the result of the call, and it is returned
+E `digits(305)` works out 1 + 1 + 1.
+X `digits(n % 10)` would jump straight to the base case with the wrong digit count.

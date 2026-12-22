@@ -1,0 +1,397 @@
+@ The idea
+
+1 f def
+Q What is a class?
+A A **blueprint** that sets the **attributes and methods** its objects will have.
+P blueprint / template / plan / design / pattern / mould / definition of an object / describes objects / defines objects / attributes and methods
+W an object / one real thing
+E One class can make many objects.
+X The class itself is not one of the objects.
+T c a blueprint for objects
+T i one real thing
+
+2 f def
+Q What is an object?
+A One **instance**, built from a **class**, with its **own data**.
+P instance / made from a class / built from a class / created from a class / made using a class / from a class / from the class / from a blueprint / own data / example of a class
+W a blueprint / a template / a plan
+E `rex = Dog("Rex")` makes an object.
+X The blueprint is the class.
+T c an instance of a class
+T i a blueprint
+
+3 f misc
+Q In `rex = Dog("Rex")`, which is the class?
+A `Dog`
+P dog
+W rex
+E Class names start with a capital letter by convention.
+X `rex` is the object.
+T c Dog
+T i rex
+
+4 f compare need=2
+Q What is the difference between an attribute and a method?
+A An **attribute** is **data** an object holds; a **method** is something it can **do**.
+P pair: attribute ~ data / value / values / variable / information / stores / property / describes / holds
+P pair: method ~ do / does / function / action / behaviour / code / subprogram / task
+E `name` is an attribute and `bark()` is a method.
+X Both belong to an object, but they are not the same.
+T c an attribute is data and a method is a function
+T i an attribute is a function and a method is data
+
+5 f output
+Q What does this program display?
+```python
+class Pet:
+    def __init__(self, name):
+        self.name = name
+
+a = Pet("Rex")
+b = Pet("Tia")
+print(b.name)
+```
+A **Tia**.
+P tia
+W rex
+E Each object keeps its own name.
+X Making b does not change a.
+T c Tia
+T i Rex
+
+6 f misc
+Q When does `__init__` run?
+A **Automatically**, when a new object is **created**.
+P automatically / created / create / made / make / new object / constructed / instantiated / built
+W at the end / when you call it by name / printed
+E It gives the object its starting data.
+X You do not normally call it yourself.
+T c when an object is created
+T i at the end of the program
+
+7 c output
+Q What does this program display?
+```python
+class Lamp:
+    def __init__(self):
+        self.on = False
+
+    def press(self):
+        self.on = not self.on
+
+x = Lamp()
+y = Lamp()
+x.press()
+print(x.on, y.on)
+```
+A **True False**.
+P seq: true & false
+E Only x was pressed: y has its own `on`.
+X The two lamps do not share their data.
+T c True False
+T i True True
+
+8 c output
+Q What does this program display?
+```python
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def add(self, n):
+        self.value += n
+
+c = Counter()
+c.add(4)
+c.add(3)
+print(c.value)
+```
+A **7**.
+P 7
+W 3 / 4 / 0
+E The object remembers its value between the calls.
+X The second call does not start again from 0.
+T c 7
+T i 3
+
+9 c scen
+Q Which error does this program cause?
+```python
+class Pet:
+    def __init__(self, name):
+        self.name = name
+
+p = Pet()
+```
+A A **TypeError**: the **name** argument is **missing**.
+P typeerror / type error / missing / no name / needs a name / name was not given / name isn't given / not enough arguments / without a name
+W nameerror / attributeerror / syntaxerror
+E `Pet("Rex")` would work.
+X Python fills in `self`, but not `name`.
+T c TypeError
+T i NameError
+
+10 c explain
+Q `rex` is a Dog object. Why does `rex.bark(rex)` cause an error when `bark` has only `self` in its brackets?
+A Python **already passes** the object as `self`, so this is **one argument too many**.
+P already passes / already passed / already given / already sent / already gives / passes it automatically / passed automatically / automatically / too many / twice / extra argument / two arguments / 2 arguments / not need an argument / doesn't need an argument / takes no arguments / don't need to / do not need to / no need to
+W bark is missing / self is missing
+E `rex.bark()` is enough: the object before the dot becomes `self`.
+X You never write the value of `self` yourself.
+T c Python already passes rex automatically
+T i self is missing
+
+11 c scen
+Q Which error does this program cause?
+```python
+class Pet:
+    def __init__(self, name):
+        name = name
+
+p = Pet("Rex")
+print(p.name)
+```
+A An **AttributeError**: it should be `self.name = name`.
+P attributeerror / attribute error / self.name / self is missing / missing self / no self / forgot self / needs self / no attribute
+W nameerror / displays rex / typeerror
+E Without `self` the value is only a local variable.
+X It does not display Rex.
+T c AttributeError
+T i it displays Rex
+
+@ Useful classes
+
+12 c output
+Q What does this program display?
+```python
+class Account:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount > self.balance:
+            return False
+        self.balance -= amount
+        return True
+
+a = Account(50)
+print(a.withdraw(80), a.balance)
+```
+A **False 50**.
+P seq: false & 50
+W true / 30 / -30
+E 80 is more than the balance, so nothing is taken.
+X The balance cannot go below 0.
+T c False 50
+T i True -30
+
+13 c explain
+Q Why put the overdraft rule inside the `withdraw` method and not in the main program?
+A The rule is then **always applied**, whoever uses the class.
+P always / every time / every program / every part / everywhere / can't be skipped / cannot be skipped / can't be forgotten / cannot be forgotten / can't skip / cannot skip / can't forget / cannot forget / can't be bypassed / cannot be bypassed / can't bypass / cannot bypass / one place / only once / protects / protect / all code / any code / anyone who uses / can't go wrong
+W it runs faster / looks better
+E The object protects its own data.
+X It is not about speed.
+T c so the rule is always checked
+T i it runs faster
+
+14 c output
+Q What does this program display?
+```python
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+print(Point(3, 8))
+```
+A **(3, 8)**.
+P 3, 8 / 3 8
+W object at / point
+E `print` uses `__str__` to decide what to show.
+X Without `__str__`, it would show something like `<Point object at 0x7f>`.
+T c (3, 8)
+T i <Point object at 0x7f>
+
+15 c scen
+Q Write the line that makes an object called `box` from a class `Rectangle` with a width of 4 and a height of 6.
+A `box = Rectangle(4, 6)`
+P box = rectangle(4, 6) / seq: box & = & rectangle & 4 & 6
+W class / def / rectangle.4
+E The arguments go to `__init__`.
+X `self` is not written in the call.
+T c box = Rectangle(4, 6)
+T i class box(Rectangle)
+
+16 c scen
+Q A `Rectangle` has `self.width` and `self.height`. Write the return line of its `area` method.
+A `return self.width * self.height`
+P self.width * self.height / self.height * self.width
+W return width * height / return height * width
+E Every attribute needs `self` in front.
+X `width * height` would cause a NameError.
+T c return self.width * self.height
+T i return width * height
+
+17 c output
+Q What does this program display?
+```python
+class Team:
+    def __init__(self):
+        self.players = []
+
+    def join(self, name):
+        self.players.append(name)
+
+red = Team()
+blue = Team()
+red.join("Ann")
+red.join("Bo")
+blue.join("Cy")
+print(len(red.players), len(blue.players))
+```
+A **2 1**.
+P seq: 2 & 1
+W 3 3 / 3 / 1 2
+E Each team has its own list.
+X The lists are not shared.
+T c 2 1
+T i 3 3
+
+@ Encapsulation
+
+18 c def need=2
+Q What are the two parts of encapsulation?
+A Keeping **data and its methods together**, and **controlling access** to the data from outside.
+P together / bundle / bundles / bundled / bundling / one unit / same class / one class / in a class / group / grouped / combine / combined / combining / inside a class / inside the class
+P control / controls / controlled / controlling / access / private / hide / hides / hiding / hidden / protect / protects / protected / protecting / restrict / restricts / restricting / from outside
+W inheriting / many forms
+E The object can then keep its own data valid.
+X It is not the same as inheritance.
+T c data and methods are kept together in a class and access to the data is controlled
+T p data and methods are bundled together
+T i inheriting from a parent
+
+19 f misc
+Q What does the single underscore in `self._balance` tell other programmers?
+A It is **internal**: do **not use it** from outside the class.
+P internal / private / not use it / don't use it / do not use it / not touch / don't touch / do not touch / not to touch / not to use / not be used outside / shouldn't be used / should not be used / shouldn't be changed / should not be changed / shouldn't be accessed / should not be accessed / inside the class / not change it / leave it alone / protected
+W it is a constant / it is public / it is negative
+E It is a convention that programmers respect.
+X Python does not actually block access to it.
+T c it is private
+T i it is a constant
+
+20 c explain
+Q `account.balance = 999999` works from anywhere in a program. Why is that a problem?
+A The object **cannot guarantee** that its data is **valid**.
+P can't guarantee / cannot guarantee / not guarantee / valid / invalid / no check / no checks / not checked / isn't checked / without checking / without any checks / no validation / skips the rules / breaks the rules / ignores the rules / wrong value / wrong values / anyone can change / any code can change / anything can change / not protected / isn't protected / unprotected / by mistake / by accident / cheat / not controlled / isn't controlled
+W the number is too big / it is slow
+E A method or a property can check each change.
+X The size of the number is not the real problem.
+T c anyone can change it without any checks
+T i the number is too big
+
+21 c output
+Q What does this program display?
+```python
+class Oven:
+    def __init__(self):
+        self._temp = 20
+
+    @property
+    def temp(self):
+        return self._temp
+
+    @temp.setter
+    def temp(self, value):
+        if value <= 250:
+            self._temp = value
+
+o = Oven()
+o.temp = 180
+o.temp = 900
+print(o.temp)
+```
+A **180**.
+P 180
+W 900 / 250 / 20 / 180 or / or 180
+E The setter ignores 900, because it is over 250.
+X It is not reduced to 250.
+T c 180
+T i 900
+
+22 s explain
+Q What is the advantage of a property over a plain attribute?
+A It looks the same to use, but **code runs** to **check** each value.
+P check / checks / checked / checking / validate / validates / validation / validated / code runs / runs code / runs a method / rules / control / controls / controlled / can stop / reject / rejects
+W it uses less memory / it is faster
+E The calling code still writes `o.temp = 180`.
+X It is not faster than an attribute.
+T c it can check the value before it is stored
+T i it is faster
+
+23 c misc
+Q A property often has two methods. What is the job of the one directly below `@property`?
+A It **gets** the value: it returns it.
+P gets / get / returns / return / gives back / reads / read / getter / give back / gives you
+W sets / set / setter / changes / stores
+E Reading `o.temp` calls it, without brackets.
+X Storing a value calls the setter, below `@temp.setter`.
+T c it gets the value
+T i it sets the value
+
+24 c scen
+Q Name one attribute that a `Player` class in a game might have.
+A For example, `health`, `score` or `name`.
+P health / lives / score / name / position / speed / level / x and y / coins / points / energy / power / strength / weapon / inventory / colour / username / damage / age / height / size
+W move / jump / shoot / run / attack
+E An attribute stores data about one player.
+X `move` is an action, so it would be a method.
+T c health
+T i jump
+
+25 s output
+Q What does this program display?
+```python
+class Box:
+    def __init__(self, n):
+        self.n = n
+
+a = Box(1)
+b = a
+b.n = 9
+print(a.n)
+```
+A **9**.
+P 9
+W 1 / 9 or / or 9
+E a and b are two names for one object.
+X `b = a` does not make a second object.
+T c 9
+T i 1
+
+26 c exam self exam=5
+Q Write a class called `Tank` with a capacity and a level that starts at 0. Its `fill(litres)` method adds water, but the level must never go above the capacity.
+A For example:
+```python
+class Tank:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.level = 0
+
+    def fill(self, litres):
+        self.level = self.level + litres
+        if self.level > self.capacity:
+            self.level = self.capacity
+```
+P A `class` line with the right name
+P `__init__` takes `self` and a capacity, and stores the capacity with `self`
+P The level is set to 0 in `__init__`
+P `fill` takes `self` and an amount, and adds it to `self.level`
+P The level is limited to the capacity
+E Test it by filling a tank of 10 litres with 7 and then 7 again.
+X Checking the limit in the main program would leave the class unprotected.

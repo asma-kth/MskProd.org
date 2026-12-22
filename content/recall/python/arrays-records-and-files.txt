@@ -1,0 +1,336 @@
+@ Arrays
+
+1 f def
+Q What is an array?
+A A **fixed size** collection of items of the **same data type**, found by **index**.
+P fixed size / fixed length / set size / same type / same data type / collection / group / list of items / list of values / many values / several values / indexed / index
+W one value / different types
+E In Python, a list does the same job.
+X Exam arrays do not grow.
+T c a fixed size list of items of the same type
+T i one value
+
+2 c output
+Q What does this program display?
+```python
+scores = [0] * 4
+scores[1] = 7
+print(scores)
+```
+A `[0, 7, 0, 0]`
+P 0 7 0 0 / 0, 7, 0, 0
+W 7, 0, 0, 0 / 0, 0, 0, 0
+E The list starts with four zeros, and index 1 is the second one.
+X `[0] * 4` does not give a single 0.
+T c [0, 7, 0, 0]
+T i [7, 0, 0, 0]
+
+3 f calc
+Q An array has 20 items. What is the index of the last one?
+A **19**.
+P 19
+W 20 / 21
+E The indexes run from 0 to 19.
+X Index 20 is out of range.
+T c 19
+T i 20
+
+4 c output
+Q What does this program display?
+```python
+marks = [60, 45, 72]
+for i in range(len(marks)):
+    print(i)
+```
+A **0, 1, 2**.
+P 0 1 2 / 0, 1, 2
+W 60 45 72 / 60, 45, 72 / 1 2 3 / 1, 2, 3
+E `i` is the index and not the mark.
+X `print(marks[i])` would display the marks.
+T c 0 1 2
+T i 60 45 72
+
+5 c output
+Q What does this program display?
+```python
+marks = [60, 45, 72, 38]
+low = marks[0]
+for m in marks:
+    if m < low:
+        low = m
+print(low)
+```
+A **38**.
+P 38
+W 60 / 45 / 72 / 38 or / or 38
+E `low` changes to 45 and then to 38.
+X It finds the smallest value, not the first.
+T c 38
+T i 60
+
+6 c scen
+Q In a linear search, where should "not found" be decided: inside the loop, or after it?
+A **After** it: every item must be checked first.
+P after / outside / end / once the loop / when the loop finishes
+W inside the loop because / should be inside
+E Inside, the search would give up at the first item that does not match.
+X One item that does not match proves nothing.
+T c after the loop
+T i it should be inside the loop
+
+7 c output
+Q What does this program display?
+```python
+def find(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i
+    return -1
+
+print(find(["a", "b", "c"], "c"))
+```
+A **2**.
+P 2
+W 3 / -1 / 2 or / or 2
+E It returns the index where the item was found.
+X Minus 1 would mean that it was not found.
+T c 2
+T i 3
+
+8 c scen
+Q `names` and `marks` are parallel arrays. Someone sorts `marks` only. What goes wrong?
+A The names **no longer match** the marks.
+P no longer match / not match / don't match / do not match / doesn't match / wrong name / wrong names / wrong mark / wrong marks / wrong person / wrong people / mixed up / muddled / out of step / out of sync / not line up / don't line up
+W names are sorted too
+E The same index must refer to the same person in both.
+X Python does not sort the other array for you.
+T c the names don't match the marks any more
+T i the names are sorted too
+
+@ Two dimensional arrays
+
+9 f output
+Q What does this program display?
+```python
+grid = [[1, 2, 3], [4, 5, 6]]
+print(grid[1][2])
+```
+A **6**.
+P 6
+W 2 / 4 / 5 / 6 or / or 6
+E Row 1 is the second row, and column 2 is its third item.
+X `grid[0][1]` would give 2.
+T c 6
+T i 2
+
+10 c misc
+Q In `marks[4][2]`, which number is the row and which is the column?
+A **4** is the **row** and **2** is the **column**.
+P pair: 4 ~ row / down ; pair: 2 ~ column / across ; row first / rows first
+W column first
+E Rows first, then columns.
+X It is not across first and then down.
+T c 4 is the row and 2 is the column
+T i 4 is the column and 2 is the row
+
+11 c output
+Q What does this program display?
+```python
+grid = [[2, 4], [6, 8], [1, 3]]
+total = 0
+for row in range(3):
+    total = total + grid[row][0]
+print(total)
+```
+A **9**.
+P 9
+W 6 / 24
+E It adds the first column: 2, 6 and 1.
+X It does not add a row.
+T c 9
+T i 6
+
+12 c calc
+Q A 2D array has 6 rows and 4 columns. How many items does it hold?
+A **24**.
+P 24
+W 10
+E Rows times columns.
+X Rows plus columns would give 10.
+T c 24
+T i 10
+
+13 c scen
+Q A program works out each student's total from a 2D array. Where should `total = 0` go?
+A Inside the **outer** loop, so that each student starts from 0.
+P outer / before the inner / each student / each row / start of each row / for each
+W before both / outside both
+E It goes just before the inner loop.
+X Above both loops, each total would include the one before.
+T c inside the outer loop
+T i inside the inner loop
+
+14 s explain
+Q `grid = [[0] * 3] * 2`. Changing one row changes both. Why?
+A Both rows are the **same list**, with two names.
+P same list / same row / one list / one row / copies of the same / same object / same thing / same memory / reference / references / points to / point to / not separate / aren't separate
+W because of the 0
+E Use `[[0] * 3 for row in range(2)]` for separate rows.
+X It does not make two separate rows.
+T c they are the same list
+T i because it holds zeros
+
+@ Records
+
+15 f compare need=2
+Q What is the difference between an array and a record?
+A An **array** holds many items of the **same type**; a **record** holds **different facts** about **one thing**.
+P pair: array ~ same type / same data type / same kind / many items / many of the same / list of / one type
+P pair: record ~ different types / different data types / different facts / one thing / one person / one item / fields / different kinds / details
+E A record's parts are called fields.
+X They are not two names for the same thing.
+T c an array has items of the same type and a record can have fields of different types
+T i a record has items of the same type and an array can have fields of different types
+
+16 f misc
+Q A record holds a name, an age and a height. What is each of these three called?
+A A **field**.
+P field / fields
+W array / row / index
+E Each field has a name and a data type.
+X A row of a table is a whole record.
+T c a field
+T i an array
+
+17 c output
+Q What does this program display?
+```python
+pet = {"name": "Rex", "age": 4}
+pet["age"] = pet["age"] + 1
+print(pet["age"])
+```
+A **5**.
+P 5
+W 4 / 41
+E The field is read, increased and stored again.
+X The record still has only one age.
+T c 5
+T i 4
+
+18 c output
+Q What does this program display?
+```python
+pets = [
+    {"name": "Rex", "age": 4},
+    {"name": "Tia", "age": 9},
+]
+print(pets[1]["name"])
+```
+A **Tia**.
+P tia
+W rex / 9
+E Index 1 is the second record, and then the name field is read.
+X Index 0 is Rex.
+T c Tia
+T i Rex
+
+19 c explain
+Q Why is an array of records safer than parallel arrays?
+A All the facts about one thing **stay together**.
+P stay together / stays together / kept together / keep together / keeps together / together / one unit / moves as one / move as one / can't get out of step / cannot get out of step / not mixed up / don't get mixed up / one place / whole record / whole records
+W it is faster / uses less memory
+E Sorting moves a whole record at once.
+X It is not mainly about speed.
+T c each person's data stays together
+T i it is faster
+
+20 c scen need=2
+Q In a database table, what matches one record, and what matches one field?
+A A record is a **row**; a field is a **column**.
+P pair: record ~ row / rows
+P pair: field ~ column / columns
+E An array of records is like a whole table.
+X A column holds one field for every record.
+T c a record is a row and a field is a column
+T i a record is a column and a field is a row
+
+@ Files
+
+21 f explain
+Q Why does a program save data in a file?
+A Variables are **lost** when the program **ends**; a file is **kept**.
+P lost / lose / kept / keep / keeps / ends / closes / closed / permanent / permanently / later / next time / again / saved
+W it runs faster / to use less
+E The data can be loaded next time.
+X A file is not faster than a variable.
+T c so the data is kept when the program ends
+T i it runs faster
+
+22 c output
+Q How many lines are in the file after this program has run?
+```python
+with open("log.txt", "w") as f:
+    f.write("one\n")
+with open("log.txt", "w") as f:
+    f.write("two\n")
+print(len(open("log.txt").readlines()))
+```
+A **1**.
+P 1
+W 2 / 1 or / or 1
+E The second `"w"` erased the first line.
+X With `"a"` there would be 2.
+T c 1
+T i 2
+
+23 c output
+Q What does this program display?
+```python
+line = "Asha,56\n"
+name, mark = line.strip().split(",")
+print(int(mark) + 1)
+```
+A **57**.
+P 57
+W 561 / 56 / error
+E The mark is text until `int` converts it.
+X Without `int`, adding 1 would cause a TypeError.
+T c 57
+T i 561
+
+24 c misc
+Q The exam's `writeLine` ends the line for you. What must you add when you use Python's `write`?
+A `\n`, the **new line** character.
+P \n / new line / newline / line break / end of line / backslash n
+W a comma / a full stop
+E Without it, the next text joins on to the same line.
+X A comma separates fields and does not end the line.
+T c \n
+T i a comma
+
+25 c misc
+Q A program opens a file with `open` and does not use `with`. What must it do at the end?
+A **Close** the file.
+P close / closed / closing
+W delete / erase / save as
+E Data may not be saved until the file is closed.
+X `with` would have closed it automatically.
+T c close the file
+T i delete the file
+
+26 c exam self exam=4
+Q `scores.txt` holds lines such as `Asha,56`. Write a program that displays the names of everyone who scored 50 or more.
+A For example:
+```python
+with open("scores.txt") as file:
+    for line in file:
+        name, mark = line.strip().split(",")
+        if int(mark) >= 50:
+            print(name)
+```
+P The file is opened for reading and closed, or `with` is used
+P Each line is read in a loop, stripped and split at the comma
+P The mark is converted to an integer before it is compared
+P Only the names with 50 or more are displayed
+E Test it with a mark of exactly 50.
+X Comparing the text `"56"` with 50 causes a TypeError.

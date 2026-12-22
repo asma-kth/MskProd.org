@@ -1,0 +1,352 @@
+@ Class members and access
+
+1 c output
+Q What does this program display?
+```python
+class Pupil:
+    count = 0
+
+    def __init__(self, name):
+        self.name = name
+        Pupil.count += 1
+
+a = Pupil("Ann")
+b = Pupil("Bo")
+print(b.count, a.name)
+```
+A **2 Ann**.
+P seq: 2 & ann
+W 1 ann / 2 bo / 1 bo
+E `count` is shared by the class, but each name belongs to one object.
+X `b.count` is not a separate counter for b.
+T c 2 Ann
+T i 1 Ann
+
+2 c scen
+Q Every `Pupil` object needs the same school name. Should it be a class attribute or an instance attribute?
+A A **class** attribute.
+P class attribute / class / shared
+W instance
+E One copy is then shared by every object.
+X An instance attribute would store it again in every object.
+T c class attribute
+T i instance attribute
+
+3 c misc
+Q What is the first parameter of a method marked `@classmethod`?
+A `cls`, the **class**.
+P cls / class / the class
+W self
+E It can use class attributes and build new objects.
+X `self`, the object, is for instance methods.
+T c cls
+T i self
+
+4 s scen
+Q A method in a `Circle` class converts degrees to radians and uses no attributes. Which decorator suits it?
+A `@staticmethod`
+P staticmethod / static method / static
+W classmethod / class method / property
+E It is a plain function that is filed with the class.
+X A class method would be given the class, which is not needed.
+T c @staticmethod
+T i @classmethod
+
+5 c scen need=2
+Q In a UML diagram, `#speed` and `+move()` appear. What do the two symbols mean?
+A `#` is **protected** and `+` is **public**.
+P protected
+P public
+W private
+E A minus sign would mean private.
+X The hash does not mean a comment here.
+T c # is protected and + is public
+T i # is private
+
+6 s output
+Q What does this program display?
+```python
+class Account:
+    def __init__(self):
+        self.__pin = 4821
+
+a = Account()
+print(hasattr(a, "__pin"), hasattr(a, "_Account__pin"))
+```
+A **False True**.
+P seq: false & true
+E Python renames the attribute, which prevents accidents.
+X The data is not truly hidden.
+T c False True
+T i True False
+
+7 s explain
+Q A student writes "private attributes in Python can never be accessed". Correct this.
+A They are only **renamed**, so they can **still be reached** by the longer name.
+P renamed / renames / rename / different name / longer name / name is changed / changes the name / name mangling / mangled / mangles / can still be / still be reached / still be accessed / still possible / possible to access / convention / discourages / discouraged / accidental / by accident / _account
+W they are deleted / they are encrypted
+E Two underscores guard against accidents, not against a determined programmer.
+X They are not deleted or encrypted.
+T c they are just renamed so you can still access them
+T i they are encrypted
+
+8 c output
+Q What does this program display?
+```python
+class Playlist:
+    def __init__(self):
+        self._songs = ["A", "B", "C"]
+
+    def __len__(self):
+        return len(self._songs)
+
+print(len(Playlist()))
+```
+A **3**.
+P 3
+W 1 / error
+E `__len__` tells Python what `len` should give.
+X Without it, `len` would cause a TypeError.
+T c 3
+T i error
+
+9 s misc
+Q Which special method must a class have before `sorted` can put its objects in order?
+A `__lt__`, which means **less than**.
+P lt / __lt__ / less than
+W __str__ / __len__ / __init__ / __eq__
+E `sorted` compares two objects at a time with `<`.
+X `__eq__` only says whether two objects are equal.
+T c __lt__
+T i __str__
+
+@ Inheritance and abstract classes
+
+10 c output
+Q What does this program display?
+```python
+class Employee:
+    def __init__(self, base):
+        self.base = base
+
+    def pay(self):
+        return self.base
+
+class Seller(Employee):
+    def pay(self):
+        return super().pay() + 50
+
+staff = [Employee(200), Seller(200)]
+print(sum(s.pay() for s in staff))
+```
+A **450**.
+P 450
+W 400 / 500 / 250
+E 200, plus 200 and 50.
+X Each object uses the `pay` of its own class.
+T c 450
+T i 400
+
+11 c explain
+Q Why does `Seller` in the program above not need its own `__init__`?
+A It **inherits** the one from `Employee`.
+P inherits / inherit / inherited / parent / superclass / super class / base class / from employee / employee's
+W it has no attributes / sellers have no base
+E A subclass needs its own only to store something extra.
+X The object does have a `base` attribute.
+T c it inherits the parent's
+T i it has no attributes
+
+12 s explain
+Q Why might `Shape` have an abstract `area` method?
+A So that **every subclass must supply** its own `area`.
+P every subclass / each subclass / all subclasses / subclasses must / subclass must / child class must / child classes must / every child / each child / every shape / each shape / all shapes / must have / has to have / have to have / must provide / must define / must supply / forces / force / guarantee / guarantees / makes sure / ensure / ensures / contract
+W so it runs faster / because area is always 0
+E Code written for shapes can then rely on it.
+X It does not give a default answer.
+T c so every shape has to have its own area method
+T i because area is always 0
+
+13 c misc
+Q An abstract class also has an ordinary method with working code. What do its subclasses do with that method?
+A They **inherit** it, and can use it as it is.
+P inherit / inherits / inherited / use it / can use / uses it / get it / gets it / passed down / share / shared / call it / as it is
+W must rewrite it / have to rewrite it / must override it / delete it / cannot use it
+E Only the abstract methods have to be supplied by the subclasses.
+X "Abstract" does not mean that every method is empty.
+T c they inherit it
+T i they must rewrite it
+
+@ Composition and other relationships
+
+14 c compare need=2
+Q What is the difference between aggregation and composition?
+A In **aggregation** the parts **can exist without** the whole; in **composition** the parts are **destroyed** with it.
+P pair: aggregation ~ can exist / still exist / live on / lives on / survive / survives / independent / without the whole / on their own / separately / separate / remain / remains / stay / keep existing
+P pair: composition ~ cannot exist / can't exist / not exist / destroyed / deleted / die / dies / owns / own / go too / depends / depend / removed / also go
+E A team has players, but a building owns its rooms.
+W aggregation is owned / composition parts live on
+X Both are "has a" relationships.
+T c in aggregation the parts can exist without the whole and in composition they can't exist without it
+T i in composition the parts can exist without the whole and in aggregation they can't exist without it
+
+15 c scen
+Q A school closes, but its teachers still exist. Which "has a" relationship is this?
+A **Aggregation**.
+P aggregation / aggregate
+W composition / inheritance / association
+E The parts live on without the whole.
+X Composition would mean the teachers disappear too.
+T c aggregation
+T i composition
+
+16 c scen
+Q An order is deleted, and its order lines are deleted with it. Which relationship is this?
+A **Composition**.
+P composition
+W aggregation / inheritance / association
+E An order line has no meaning without its order.
+X In aggregation the parts would live on.
+T c composition
+T i aggregation
+
+17 c scen
+Q `Penguin` inherits from `Bird`, which has a `fly` method. What has gone wrong with the design?
+A A penguin **inherits `fly`** although it **cannot fly**.
+P can't fly / cannot fly / don't fly / do not fly / doesn't fly / does not fly / not able to fly / unable to fly / inherits fly / would fly / will fly / can fly now / says it can fly / not all birds / flightless / shouldn't fly / should not fly / shouldn't be able
+W penguins are not birds / it is a syntax error
+E Give each bird a movement object instead.
+X A penguin really is a bird, so "is a" alone was not enough.
+T c penguins can't fly but it inherits fly
+T i penguins are not birds
+
+18 s output
+Q What does this program display?
+```python
+class Walks:
+    def move(self):
+        return "waddles"
+
+class Flies:
+    def move(self):
+        return "flaps"
+
+class Bird:
+    def __init__(self, mover):
+        self.mover = mover
+
+    def move(self):
+        return self.mover.move()
+
+b = Bird(Flies())
+b.mover = Walks()
+print(b.move())
+```
+A **waddles**.
+P waddles
+W flaps
+E The behaviour was swapped while the program ran.
+X With inheritance, that would not be so easy.
+T c waddles
+T i flaps
+
+19 s def
+Q What does the single responsibility principle say about a class?
+A It should have **one job**, and so only **one reason to change**.
+P one job / one responsibility / one reason / single job / one purpose / one task / one thing / only do one / single purpose / single reason / 1 job / single task / one role
+W one object / one attribute / one method / one programmer
+E A class that does everything is hard to change safely.
+X It can still have many methods.
+T c it should only have one job
+T i it should only have one object
+
+20 s def
+Q What does "program to an interface" mean?
+A Write code against the **abstract class**, not against **one concrete subclass**.
+P abstract class / abstract / superclass / super class / parent class / base class / interface class / any subclass / any shape / not a specific / not one specific / not a concrete / not a particular / general type / any class that
+W make a nice screen / use a gui / user interface
+E New subclasses then work without changing that code.
+X It is not about the screen that the user sees.
+T c write code that uses the abstract class not a specific subclass
+T i make a nice screen
+
+@ UML
+
+21 c misc need=3
+Q A class in a UML diagram is a box with three parts. What are they, from top to bottom?
+A **Name**, **attributes**, **methods**.
+P name / class name / title
+P attributes / attribute / properties / data / fields / variables
+P methods / method / functions / operations / behaviours
+E Each attribute and method also has an access symbol.
+W parents / objects
+X The objects themselves are not listed.
+T c name, attributes and methods
+T p attributes and methods
+T i parents
+
+22 c scen
+Q In a UML diagram of `Dog` and `Animal`, which class does the inheritance arrow point to?
+A `Animal`, the **superclass**.
+P animal / superclass / super class / parent / base class
+W dog / subclass / child
+E The hollow triangle touches the parent.
+X It does not point at the child.
+T c Animal
+T i Dog
+
+23 s misc
+Q What does a filled diamond at one end of a UML line mean?
+A **Composition**: that class **owns** the other.
+P composition / owns / own
+W aggregation / inheritance / association
+E A hollow diamond means aggregation.
+X The diamond goes at the whole, and not at the part.
+T c composition
+T i aggregation
+
+24 c scen
+Q A UML box has `- balance` in class `Account`. Write the line in `__init__` that sets it to 0.
+A `self.__balance = 0`
+P __balance = 0 / self.__balance = 0 / _balance = 0 / balance = 0
+W public / balance == 0
+E Two underscores mark it as private, and one is also accepted by many exam boards.
+X A plain `balance` would be public.
+T c self.__balance = 0
+T i self.balance == 0
+
+25 s scen
+Q In UML, a `Teacher` marks a `Student`'s work, but neither owns the other. Which relationship is it?
+A **Association**.
+P association / associate / associated / uses
+W composition / aggregation / inheritance
+E One object uses another, with no ownership.
+X A teacher does not own a student.
+T c association
+T i composition
+
+26 s exam self exam=5
+Q A `Library` creates and owns `Shelf` objects, and each shelf has a private number. Write the two classes, with a method in `Library` that adds a shelf.
+A For example:
+```python
+class Shelf:
+    def __init__(self, number):
+        self.__number = number
+
+    def get_number(self):
+        return self.__number
+
+class Library:
+    def __init__(self):
+        self.__shelves = []
+
+    def add_shelf(self, number):
+        self.__shelves.append(Shelf(number))
+```
+P `Shelf` has a constructor that stores a private number
+P `Library` has its own list of shelves, set to empty in the constructor
+P `add_shelf` creates the `Shelf` object inside `Library`
+P The new shelf is added to the list
+P Neither class inherits from the other
+E Creating the shelf inside `Library` is what makes it composition.
+X `class Shelf(Library)` would say that a shelf is a library.

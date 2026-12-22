@@ -1,0 +1,342 @@
+@ Functions as values
+
+1 c output
+Q What does this program display?
+```python
+def triple(x):
+    return x * 3
+
+f = triple
+print(f(4))
+```
+A **12**.
+P 12
+W 7 / 34
+E `f` is another name for the same function.
+X `f = triple` has no brackets, so nothing is called on that line.
+T c 12
+T i 7
+
+2 c compare need=2
+Q What is the difference between `f = triple` and `f = triple(4)`?
+A The first stores the **function itself**; the second stores the **result** of calling it.
+P function itself / the function / stores the function / copies the function / whole function / another name
+P result / answer / return value / returned value / calls / call / 12 / runs
+E Brackets mean "call it now".
+W both call / they are the same
+X They are not the same.
+T c the first stores the function and the second stores the result of calling it
+T i they are the same
+
+3 c output
+Q What does this program display?
+```python
+jobs = [len, str.upper]
+print(jobs[1]("hi"))
+```
+A **HI**.
+P hi
+W 2
+E Item 1 of the list is a function, and it is then called.
+X `jobs[0]("hi")` would give 2.
+T c HI
+T i 2
+
+4 c def
+Q What makes a function a higher order function?
+A It **takes a function** as an argument, or **returns** one.
+P takes a function / takes in a function / takes another function / takes functions / function as an argument / function as a parameter / function as input / functions as arguments / functions as parameters / returns a function / returns another function / gives back a function / passed a function / given a function / accepts a function / uses another function / uses a function
+W it is complicated / it is fast / long
+E `map` and `filter` are examples.
+X It has nothing to do with being complicated.
+T c it takes a function as an argument
+T i it is complicated
+
+5 c output
+Q What does this program display?
+```python
+def twice(f, x):
+    return f(f(x))
+
+print(twice(lambda n: n + 3, 10))
+```
+A **16**.
+P 16
+W 13 / 26 / 23
+E 10 + 3 is 13, and 13 + 3 is 16.
+X The function is applied two times, not once.
+T c 16
+T i 13
+
+6 c scen
+Q Write a `lambda` that takes `n` and returns its square.
+A `lambda n: n * n`
+P n * n / n ** 2 / n**2 / pow(n, 2)
+W n * 2 / n ^ 2
+E It has no name and no `return`.
+X `n * 2` would double it.
+T c lambda n: n * n
+T i lambda n: n * 2
+
+7 s misc
+Q A function takes a string and gives a Boolean. Write its function type, as in `int → int`.
+A `str → bool`
+P seq: str / string & bool / boolean
+W seq: bool / boolean & str / string
+E The input type comes first and then the output type.
+X `bool → str` would be the other way round.
+T c str → bool
+T i bool → str
+
+@ Map, filter and reduce
+
+8 c output
+Q What does this program display?
+```python
+print(list(map(lambda n: n + 10, [1, 5, 8])))
+```
+A `[11, 15, 18]`
+P 11 15 18 / 11, 15, 18
+W 24 / 1, 5, 8, 10
+E The function is applied to every item.
+X The list keeps the same length.
+T c [11, 15, 18]
+T i [1, 5, 8, 10]
+
+9 c output
+Q What does this program display?
+```python
+print(list(filter(lambda w: len(w) > 3, ["cat", "horse", "dog", "goat"])))
+```
+A `["horse", "goat"]`
+P all: horse & goat
+W true / cat / dog / 5, 4
+E Only the words for which the test is true are kept.
+X It gives the words themselves, not True or False.
+T c ['horse', 'goat']
+T i [False, True, False, True]
+
+10 c output
+Q What does this program display?
+```python
+from functools import reduce
+print(reduce(lambda a, b: a * b, [2, 3, 4]))
+```
+A **24**.
+P 24
+W 9 / 6, 12
+E 2 times 3 is 6, and 6 times 4 is 24.
+X It gives one value and not a list.
+T c 24
+T i 9
+
+11 c compare need=2
+Q How does the length of the result compare with the original list after `map`, and after `filter`?
+A `map` gives the **same length**; `filter` gives the **same length or shorter**.
+P pair: map ~ same / equal / unchanged / doesn't change / does not change
+P pair: filter ~ shorter / smaller / less / fewer / same or
+W filter is longer / map is shorter / map is longer
+E `map` changes every item, and `filter` only keeps or drops items.
+X Neither one can make the list longer.
+T c map gives the same length and filter can be shorter
+T i map is shorter and filter is longer
+
+12 c scen
+Q Which of `map`, `filter` and `reduce` finds the total of a list?
+A `reduce`
+P reduce
+W map / filter
+E It combines all the items into one value.
+X `map` would give another list.
+T c reduce
+T i map
+
+13 c output
+Q What does this program display?
+```python
+nums = [3, 4, 5]
+list(map(lambda n: n * 2, nums))
+print(nums)
+```
+A `[3, 4, 5]`
+P 3 4 5 / 3, 4, 5
+W 6, 8, 10 / 6 8 10
+E `map` builds something new and leaves `nums` alone.
+X The doubled values were not stored.
+T c [3, 4, 5]
+T i [6, 8, 10]
+
+14 s output
+Q What does this program display?
+```python
+from functools import reduce
+marks = [35, 60, 80, 45]
+passes = filter(lambda m: m >= 50, marks)
+print(reduce(lambda a, b: a + b, passes))
+```
+A **140**.
+P 140
+W 220 / 2
+E 60 and 80 pass the test and are then added.
+X The other marks are not included.
+T c 140
+T i 220
+
+15 c scen
+Q Rewrite `list(map(lambda n: n * n, nums))` as a list comprehension.
+A `[n * n for n in nums]`
+P seq: n * n / n ** 2 / n**2 / x * x / x ** 2 / x**2 / i * i / i ** 2 / i**2 & for & in nums
+W n * 2
+E The new value comes first and then the loop.
+X No `if` is needed, because every item is used.
+T c [n * n for n in nums]
+T i [n * 2 for n in nums]
+
+@ Pure functions
+
+16 c scen
+Q Is this function pure? Give the reason.
+```python
+total = 0
+
+def add(n):
+    global total
+    total = total + n
+```
+A **No**: it **changes a global variable**, which is a **side effect**.
+P changes a global / changes the global / changes global / changing a global / global variable / uses a global / side effect / side effects / changes total / changes something outside / outside itself / outside the function / no return / doesn't return / modifies / modifies a global
+W yes / it is pure
+E A pure function would take the total as an argument and return a new one.
+X It does not matter that the code is short.
+T c no, because it changes a global variable
+T i yes it is
+
+17 c scen
+Q `random.randint(1, 6)` is not a pure function. Why?
+A The same arguments can give **different results**.
+P different results / different result / different answers / different answer / different outputs / different output / different values / different value / different numbers / different number / different every time / different each time / not the same / isn't the same / not always the same / isn't always the same / changes each time / changes every time / random
+W it takes two arguments / it is slow
+E A pure function always gives the same output for the same input.
+X The number of arguments does not matter.
+T c it gives a different result each time
+T i it takes two arguments
+
+18 c explain
+Q Why can two pure functions safely run at the same time?
+A They **change nothing outside themselves**, so they **cannot interfere**.
+P change nothing / changes nothing / not change anything / don't change anything / do not change anything / nothing outside / no side effects / without side effects / no side effect / not interfere / can't interfere / cannot interfere / don't interfere / do not interfere / don't affect / do not affect / not affect / can't affect / cannot affect / no shared / not share / don't share / do not share / independent
+W they are faster / they share data
+E Neither depends on what the other is doing.
+X It is not because they are short or fast.
+T c they have no side effects so they can't affect each other
+T i they share data
+
+19 s explain
+Q `area(3, 4)` is a pure call that returns 12. What does referential transparency let you do?
+A **Replace** the call with **12** without changing the program.
+P replace / replaced / swap / swapped / substitute / substituted / put 12 / write 12 / use 12 / instead of the call / in place of
+W see through / print the function
+E This also lets results be cached.
+X It is not about reading the code more easily.
+T c swap the call for 12
+T i see through the code
+
+20 c misc
+Q Which is immutable in Python: a list, a dictionary or a tuple?
+A A **tuple**.
+P tuple
+W list / dictionary
+E Its items cannot be changed after it is made.
+X Lists and dictionaries can both be changed.
+T c a tuple
+T i a list
+
+21 c explain
+Q Give one cost of using immutable data.
+A Making new copies uses more **memory** or **time**.
+P memory / space / slower / time / copy / copies / copying / new values / new lists
+W more bugs / harder to test
+E In return, a value never changes unexpectedly.
+X It does not cause more bugs.
+T c it uses more memory
+T i more bugs
+
+22 c misc
+Q What is the tail of the list `[8, 3, 6]`?
+A `[3, 6]`
+P 3 6 / 3, 6 / 3 and 6
+W 8, 3 / 8 3 / 8 3 6
+E The tail is everything after the head.
+X It is not just the last item.
+T c [3, 6]
+T i 8
+
+23 s output
+Q What does this program display?
+```python
+def total(items):
+    if items == []:
+        return 0
+    return items[0] + total(items[1:])
+
+print(total([4, 1, 7]))
+```
+A **12**.
+P 12
+W 4 / 7 / 8
+E Head 4, plus the total of the tail, `[1, 7]`.
+X No loop or changing variable is used.
+T c 12
+T i 7
+
+@ Composition and closures
+
+24 s output
+Q What does this program display?
+```python
+add_one = lambda x: x + 1
+double = lambda x: x * 2
+print(double(add_one(5)), add_one(double(5)))
+```
+A **12 11**.
+P seq: 12 & 11
+W 11 12 / 12 12 / 11 11
+E The inner function runs first each time.
+X The order of the functions changes the result.
+T c 12 11
+T i 11 12
+
+25 s output
+Q What does this program display?
+```python
+def make_adder(a):
+    def inner(b):
+        return a + b
+    return inner
+
+add7 = make_adder(7)
+print(add7(3))
+```
+A **10**.
+P 10
+W 7 / 3 / 73
+E `inner` remembers that a is 7. This is a closure.
+X `make_adder(7)` returns a function, not a number.
+T c 10
+T i 7
+
+26 c exam self exam=4
+Q A list called `prices` holds numbers. Using `map` and `filter`, write code that makes a list of the prices over 10 with 20 per cent added to each.
+A For example:
+```python
+prices = [5, 20, 12]
+dear = filter(lambda p: p > 10, prices)
+result = list(map(lambda p: p * 1.2, dear))
+print(result)
+```
+P `filter` is used with a function that tests for more than 10
+P `map` is used with a function that multiplies by 1.2, or adds 20 per cent
+P The output of the first is the input of the second
+P The result is turned into a list, and the original list is not changed
+E Filter first, so that the test uses the original prices.
+X Applying `map` first would let a price of 9 pass the test.

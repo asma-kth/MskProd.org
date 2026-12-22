@@ -1,0 +1,295 @@
+@ Tables and keys
+
+1 f def
+Q What is a database?
+A An **organised collection of data**.
+P organised / organized / structured / collection of data / store of data / stores data / stored data / tables / searched / search
+W a program / a single list / a spreadsheet of sums
+E It can be searched, sorted and updated.
+X It is the data, and not the program that displays it.
+T c an organised collection of data
+T i a program
+
+2 f misc
+Q What is one column of a table called?
+A A **field**.
+P field / fields / attribute
+W record / row / key
+E Every value in a column is the same kind of fact.
+X A record is a row.
+T c a field
+T i a record
+
+3 f explain
+Q Why is a name a poor primary key for a table of students?
+A Two students can have the **same name**: a key must be **unique**.
+P same name / unique / not unique / isn't unique / repeat / repeats / repeated / duplicate / duplicates / two people / two students / share a name / more than one / may change / can change
+W names are too long / names are text
+E A student number is given so that it never repeats.
+X A primary key can be text, so long as it is unique.
+T c two people could have the same name
+T i names are too long
+
+4 c scen
+Q A Book table has BookID, Title, Author and Pages. Which field should be the primary key?
+A **BookID**.
+P bookid / book id
+W title / author / pages
+E Two books can share a title, an author or a length.
+X It is not chosen because it comes first.
+T c BookID
+T i Title
+
+5 c scen
+Q Each row of a Loan table has a MemberID that matches one in the Member table. What is MemberID called in the Loan table?
+A A **foreign key**.
+P foreign
+W primary
+E It links the two tables.
+X In the Member table it is the primary key.
+T c foreign key
+T i primary key
+
+6 s explain
+Q Why keep members and loans in two linked tables and not one?
+A The member's details are stored **once** and not **repeated** for every loan.
+P once / repeat / repeats / repeated / aren't repeated / not repeated / repeating / repetition / duplicate / duplicated / duplicates / duplication / redundant / redundancy / same details / again and again / inconsistent / less storage / one place
+W it looks nicer / two is faster
+E One change of address is then made in one place.
+X Two tables do not mean that data is stored twice.
+T c so the member's details aren't repeated for every loan
+T i it looks nicer
+
+@ SELECT
+
+7 f misc
+Q In which order do these go: `WHERE`, `SELECT`, `FROM`?
+A `SELECT`, `FROM`, `WHERE`.
+P seq: select & from & where
+E What to show, from which table, for which records.
+W where first / from first
+X `WHERE` never comes before `FROM`.
+T c SELECT, FROM, WHERE
+T i SELECT, WHERE, FROM
+
+8 f scen
+Q Write a query that displays every field of every record in a table called Book.
+A `SELECT * FROM Book`
+P select * from book / all: select & from book
+E The star means every field, and no condition means every record.
+X `SELECT Book` does not name a table to look in.
+T c SELECT * FROM Book
+T i SELECT Book
+
+9 c scen
+Q Write a query that displays only the titles of all the books in the Book table.
+A `SELECT Title FROM Book`
+P seq: select title & from book
+W select *
+E Only the fields after `SELECT` are shown.
+X The star would show every field.
+T c SELECT Title FROM Book
+T i SELECT * FROM Book
+
+10 c scen
+Q Complete the query so that it finds books by Khan: `SELECT Title FROM Book WHERE` ...
+A `Author = 'Khan'`
+P author = 'khan' / author = "khan" / author = khan / author == khan / author like
+W title = / select author
+E Text needs quotation marks.
+X SQL uses one equals sign, not two.
+T c Author = 'Khan'
+T i Title = 'Khan'
+
+11 c output
+Q How many rows does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE Pet (Name TEXT, Age INTEGER)")
+db.executemany("INSERT INTO Pet VALUES (?, ?)",
+               [("Rex", 4), ("Tia", 9), ("Sam", 4), ("Bo", 2)])
+for row in db.execute("SELECT Name FROM Pet WHERE Age >= 4"):
+    print(row[0])
+```
+A **3**: Rex, Tia and Sam.
+P 3 / all: rex & tia & sam
+W 2 / 4 / 1
+E `>=` includes the pets aged exactly 4.
+X Only Bo, aged 2, is left out.
+T c 3
+T i 1
+
+12 c scen
+Q A table has students in Years 10 and 11. Which operator joins two conditions that must both be true?
+A `AND`
+P and then / the and / using and / all: and / year = 10 and
+W or because / use or / an or / the or
+E `Year = 10 AND Mark < 50` needs both.
+X `OR` would need only one of them.
+T c AND
+T i OR
+
+13 c misc
+Q How is "not equal to" written in SQL?
+A `<>`
+P <> / != / less than and greater than / not equal
+W = / ==
+E `WHERE Year <> 11` leaves out Year 11.
+X Many databases also accept `!=`, but `<>` is the standard.
+T c <>
+T i ==
+
+14 c scen
+Q Which names does `WHERE Name LIKE 'B%'` find?
+A Names that **start with B**.
+P start with b / starts with b / starting with b / begin with b / begins with b / beginning with b / first letter is b / first letter b
+W end with b / ends with b / contain b / contains b
+E The percent sign matches any characters after the B.
+X `'%B'` would find names ending with b.
+T c names beginning with B
+T i names that end with B
+
+15 c scen
+Q Write the end of a query that shows the oldest pet first, using a field called Age.
+A `ORDER BY Age DESC`
+P order by age desc / all: order by & desc
+W asc
+E `DESC` puts the largest first.
+X `ASC`, which is the default, puts the youngest first.
+T c ORDER BY Age DESC
+T i ORDER BY Age ASC
+
+16 c output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE Pet (Name TEXT, Age INTEGER)")
+db.executemany("INSERT INTO Pet VALUES (?, ?)",
+               [("Rex", 4), ("Tia", 9), ("Bo", 2)])
+row = db.execute("SELECT Name FROM Pet ORDER BY Age").fetchone()
+print(row[0])
+```
+A **Bo**.
+P bo
+W rex / tia
+E The order is youngest first, so Bo, aged 2, comes first.
+X `DESC` would give Tia.
+T c Bo
+T i Tia
+
+@ Changing data
+
+17 f misc
+Q Which SQL statement adds a new record?
+A `INSERT INTO`
+P insert / insert into
+W update / select / add into / create
+E The values follow in brackets after `VALUES`.
+X `UPDATE` changes a record that is already there.
+T c INSERT INTO
+T i UPDATE
+
+18 f misc
+Q Which SQL statement changes a record that is already there?
+A `UPDATE`
+P update
+W insert / select / delete / change
+E It is followed by `SET` and usually by `WHERE`.
+X `INSERT` adds a new record.
+T c UPDATE
+T i INSERT
+
+19 c scen
+Q Someone runs `DELETE FROM Member` by mistake. What happens?
+A **Every record** in the table is **deleted**.
+P every record / all records / all the records / everything / all of the records / whole table / all members / every member / all the members / all rows / every row / empties / empty / emptied
+W one record / nothing happens / first record
+E There is no `WHERE` to limit it, and no undo.
+X The table still exists, but it is empty.
+T c all the records are deleted
+T i one record is deleted
+
+20 c scen
+Q Complete the statement so that only member 12 gets a new town: `UPDATE Member SET Town = 'Leeds'` ...
+A `WHERE MemberID = 12`
+P where memberid = 12 / all: where & 12 / all: where & = 12
+W where town
+E The primary key picks out exactly one record.
+X Without it, every member would move to Leeds.
+T c WHERE MemberID = 12
+T i WHERE Town = 'Leeds'
+
+21 c output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE Pet (Name TEXT, Age INTEGER)")
+db.executemany("INSERT INTO Pet VALUES (?, ?)",
+               [("Rex", 4), ("Tia", 9), ("Bo", 2)])
+db.execute("UPDATE Pet SET Age = Age + 1 WHERE Age < 5")
+for row in db.execute("SELECT Age FROM Pet"):
+    print(row[0])
+```
+A **5, 9, 3**.
+P 5 9 3 / 5, 9, 3 / 5, 9 and 3
+W 5 10 3 / 5, 10, 3 / 4 9 2 / 4, 9, 2
+E Rex and Bo are under 5, so only their ages change.
+X Tia is 9, so the `WHERE` leaves Tia out.
+T c 5 9 3
+T i 5 10 3
+
+22 c scen need=2
+Q An INSERT statement is `INSERT INTO Pet (Name, Age) VALUES (Rex, 4)`. What is wrong, and how is it fixed?
+A **Rex** is text, so it needs **quotation marks**: `'Rex'`.
+P quotation / quotations / quote / quotes / speech marks / quote marks / inverted commas / apostrophe / apostrophes / string marks
+P rex / text / string / name
+W 4 needs
+E Numbers do not need quotation marks.
+X The order of the fields is correct.
+T c Rex needs quotation marks because it is text
+T i the 4 needs quotation marks
+
+@ SQL and Python
+
+23 c def
+Q What is SQL injection?
+A Typing **SQL code** into an **input box** so that the program **runs it**.
+P typing code / types code / typed code / typing sql / types sql / typed sql / enters sql / entering sql / sql into / code into / input box / text box / form / runs it / run as / malicious
+W an injection of electricity / adding a record
+E It can reveal, change or delete data.
+X It is an attack, and not a normal INSERT.
+T c someone types SQL into a text box to attack the database
+T i adding a record
+
+24 c explain
+Q How does the `?` in `db.execute("SELECT * FROM Pet WHERE Name = ?", (name,))` keep the database safe?
+A The typed text is treated only as **data**, never as **part of the instruction**.
+P as data / only data / just data / just text / only text / as text / as a value / just a value / only a value / separate / separately / not part of / never part of / not run / isn't run / not executed / can't change the query / cannot change the query / not as code / never as code
+W it hides the name / it deletes
+E The query and the value are sent separately.
+X It does not check the spelling of the name.
+T c the input is only treated as data, not as code
+T i it hides the name
+
+25 c scen
+Q A user types `x' OR '1'='1` as a name in an unsafe program. Why are all the records shown?
+A `'1'='1'` is **always true**, so every record matches.
+P always true / is true / 1 equals 1 / 1 = 1 is / every record matches / all records match / all match / true for every / true for all
+W x is a name / 1 is the first
+E The typed text became part of the query.
+X No member is really called x.
+T c because 1 = 1 is always true
+T i because x is a name
+
+26 c exam self exam=4
+Q A table called Film has FilmID, Title, Year and Rating. Write a query that shows the title and rating of films made after 2015 with a rating of 8 or more, best first.
+A `SELECT Title, Rating FROM Film WHERE Year > 2015 AND Rating >= 8 ORDER BY Rating DESC`
+P `SELECT Title, Rating` with a comma between the fields
+P `FROM Film`
+P `WHERE Year > 2015 AND Rating >= 8`
+P `ORDER BY Rating DESC`
+E Check each limit: after 2015 leaves out 2015, but 8 or more includes 8.
+X `OR` would also show old films and films with low ratings.

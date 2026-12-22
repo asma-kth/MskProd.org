@@ -1,0 +1,309 @@
+@ Loops
+
+1 f def
+Q What is pseudocode?
+A A way of writing an **algorithm** in structured English that is **not a real programming language**.
+P not a real / isn't a real / no real / not a programming language / isn't a programming language / structured english / plain english / like english / any language / no particular language / no specific language / not in any / language neutral / steps
+W a language that runs / the computer runs / false code
+E Any programmer can read it and turn it into code.
+X A computer does not run it.
+T c a way of writing an algorithm in structured English
+T i a language that runs very fast
+
+2 f scen
+Q An exam loop starts `for i = 1 to 8`. Write the Python line.
+A `for i in range(1, 9):`
+P range(1, 9) / 1, 9
+W range(1, 8) / 1, 8 / range(8)
+E Python stops before the second number, so add one.
+X `range(1, 8)` would miss the 8.
+T c for i in range(1, 9):
+T i for i in range(1, 8):
+
+3 c scen
+Q An exam loop is `for i = 0 to 30 step 10`. Which values does `i` take?
+A **0, 10, 20 and 30**.
+P 0 10 20 30 / 0, 10, 20, 30 / 0, 10, 20 and 30
+E The exam loop includes its last value.
+X In Python, `range(0, 30, 10)` would miss the 30.
+T c 0, 10, 20, 30
+T i 0, 10, 20
+
+4 c scen
+Q Write a Python `range` for `for i = 0 to 30 step 10`.
+A `range(0, 31, 10)`
+P 0, 31, 10 / 0, 40, 10 / 0, 35, 10
+W 0, 30, 10
+E The end must be past 30.
+X `range(0, 30, 10)` stops at 20.
+T c range(0, 31, 10)
+T i range(0, 30, 10)
+
+5 c output
+Q What does this program display?
+```python
+for i in range(12, 0, -4):
+    print(i)
+```
+A **12, 8, 4**.
+P 12 8 4 / 12, 8, 4
+W 12 8 4 0 / 12, 8, 4, 0
+E It goes down in fours and stops before 0.
+X 0 is the end value, so it is not displayed.
+T c 12, 8, 4
+T i 12, 8, 4, 0
+
+6 c compare need=2
+Q What is the difference between a count controlled loop and a condition controlled loop?
+A A **count** controlled loop repeats a **set number of times**; a **condition** controlled loop repeats **while or until** something is true.
+P pair: count ~ set number / fixed number / known number / certain number / number of times / how many times
+P pair: condition ~ while / until / true / false / unknown / met / depends / something happens
+E `for` is count controlled; `while` is condition controlled.
+X Both of them repeat code.
+T c a count controlled loop runs a set number of times and a condition controlled loop runs until something is true
+T i a condition controlled loop runs a set number of times and a count controlled loop runs until something is true
+
+7 c explain
+Q Why does the body of a `do until` loop always run at least once?
+A The condition is tested at the **end**.
+P end / after / bottom / last / at the until / once before
+W start / top / beginning / tested first
+E A `while` loop tests at the top, so its body may never run.
+X It does not depend on the condition being true at first.
+T c the test is at the bottom
+T i the test is at the top
+
+8 c output
+Q What does this program display?
+```python
+total = 0
+while True:
+    total = total + 4
+    if total > 10:
+        break
+print(total)
+```
+A **12**.
+P 12
+W 10 / 8
+E total goes 4, 8 and 12, and then the test is met.
+X The adding happens before the test, so it passes 10.
+T c 12
+T i 8
+
+9 c scen
+Q Translate the end of this loop: `until total > 50`. What goes inside `while True:`?
+A `if total > 50: break`
+P all: total > 50 & break / all: > 50 & break
+W < 50 / <= 50
+E You stop on the same condition as `until`.
+X `while total > 50` would do the opposite.
+T c if total > 50: break
+T i if total <= 50: break
+
+@ Operators and types
+
+10 f calc
+Q What is 23 MOD 7?
+A **2**.
+P 2
+W 3
+E 7 goes into 23 three times, making 21, and 2 is left.
+X 3 is the answer to 23 DIV 7.
+T c 2
+T i 3
+
+11 f calc
+Q What is 23 DIV 7?
+A **3**.
+P 3
+W 2 / 3.28
+E 7 goes into 23 three whole times.
+X The 2 left over is the MOD.
+T c 3
+T i 2
+
+12 f misc
+Q Which Python operator does the job of DIV?
+A `//`
+P // / two slashes / double slash
+W % / one slash / single slash
+E `17 // 5` gives 3.
+X A single `/` gives 3.4.
+T c //
+T i %
+
+13 f misc
+Q Which Python operator does the job of MOD?
+A `%`
+P % / percent sign / per cent / percentage sign
+W // / slash
+E `17 % 5` gives 2.
+X `//` gives the whole number part.
+T c %
+T i //
+
+14 c scen
+Q Exam pseudocode has `5 ^ 2`. How is this written in Python?
+A `5 ** 2`
+P 5 ** 2 / 5**2 / ** / two stars / two asterisks / pow(5, 2)
+W 5 ^ 2 / 5 * 2
+E `**` means to the power of.
+X In Python `^` is a different operator, XOR.
+T c 5 ** 2
+T i 5 ^ 2
+
+15 c scen
+Q Write an expression that gives the last digit of a whole number `n`.
+A `n % 10`
+P n % 10 / % 10 / mod 10
+W // 10 / div 10
+E 347 leaves 7 when divided by 10.
+X `n // 10` removes the last digit.
+T c n % 10
+T i n // 10
+
+16 c calc
+Q What does `347 // 10` give?
+A **34**.
+P 34
+W 7 / 34.7
+E It is the number without its last digit.
+X `347 % 10` gives the 7.
+T c 34
+T i 7
+
+17 f misc
+Q Which exam data type matches Python's `float`?
+A **Real**.
+P real
+W integer / string / boolean / character
+E Both hold numbers with a decimal part.
+X An integer has no decimal part.
+T c real
+T i integer
+
+18 c output
+Q What does this program display?
+```python
+a = True
+b = False
+print(a and not b)
+```
+A **True**.
+P true
+W false
+E `not b` is True, and `True and True` is True.
+X `not` is worked out before `and`.
+T c True
+T i False
+
+19 c output
+Q What does this program display?
+```python
+print(True or False and False)
+```
+A **True**.
+P true
+W false
+E `and` is worked out before `or`.
+X Working from left to right would give False.
+T c True
+T i False
+
+@ Text
+
+20 f misc
+Q The exam writes `name.length`. What is the Python?
+A `len(name)`
+P len / len(name)
+E It gives the number of characters.
+X `length` is not a Python function.
+T c len(name)
+T i name.length()
+
+21 c scen
+Q `word` holds `Computing`. What does the exam's `word.substring(3, 4)` give?
+A **puti**.
+P puti
+W p / ut
+E Start at position 3 and take four characters.
+X The 4 is a length, not an end position.
+T c puti
+T i p
+
+22 c scen
+Q Write `word.substring(3, 4)` as a Python slice.
+A `word[3:7]`
+P [3:7] / 3:7 / 3 7
+W 3:4 / 3 4
+E The slice ends at the start plus the length: 3 + 4.
+X `word[3:4]` gives only one character.
+T c word[3:7]
+T i word[3:4]
+
+23 c calc
+Q `ord("A")` is 65. What does `chr(68)` give?
+A **D**.
+P d
+W c / e / 68
+E A is 65, B 66, C 67 and D 68.
+X `ord` goes the other way, from character to code.
+T c D
+T i C
+
+24 c output
+Q What does this program display?
+```python
+position = ord("Z") - ord("A")
+print((position + 3) % 26)
+```
+A **2**.
+P 2
+W 28 / 2 or / or 2
+E Z is 25, and 28 wraps round to 2, which is C.
+X Without `% 26` it would be 28, past the end of the alphabet.
+T c 2
+T i 28
+
+@ Whole algorithms
+
+25 c explain
+Q An exam asks you to find the largest item. Why should you not just write `max(numbers)`?
+A It **hides the algorithm**: the marks are for the **loop and comparison**.
+P hides / hide / algorithm / loop / marks are for / mark scheme / comparison / compare / show how / shows how / how it works / your working / steps
+W max is wrong / not python
+E Start with the first item and compare each of the others.
+X `max` does work in Python.
+T c you need to show the algorithm
+T i max does not work
+
+26 c exam self exam=4
+Q Translate this algorithm into Python.
+```pseudo
+count = 0
+num = int(input("Number"))
+while num != 0
+    if num MOD 2 == 0 then
+        count = count + 1
+    endif
+    num = int(input("Number"))
+endwhile
+print(count)
+```
+A For example:
+```python
+count = 0
+num = int(input("Number"))
+while num != 0:
+    if num % 2 == 0:
+        count = count + 1
+    num = int(input("Number"))
+print(count)
+```
+P Colons after `while` and `if`, and correct indentation
+P MOD becomes `%`
+P The second input is inside the loop but outside the `if`
+P The count is displayed once, after the loop
+E It counts the even numbers typed before a 0.
+X If the second input were inside the `if`, an odd number would loop for ever.

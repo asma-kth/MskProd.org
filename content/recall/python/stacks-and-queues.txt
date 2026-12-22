@@ -1,0 +1,321 @@
+@ Stacks
+
+1 f def
+Q In which order do items leave a stack?
+A **Last in, first out**.
+P last in first out / lifo / last in / most recent first / newest first / latest first / reverse order
+W fifo / first in first out / oldest first
+E A pile of plates works in the same way.
+X First in, first out describes a queue.
+T c last in first out
+T i first in first out
+
+2 f misc
+Q What does the `push` operation do?
+A It **adds** an item to the **top** of the stack.
+P add / adds / put / puts / insert / inserts / place / places
+W removes / remove / takes off / deletes
+E `pop` does the opposite.
+X It does not remove anything.
+T c adds an item to the top
+T i removes an item
+
+3 c output
+Q What does this program display?
+```python
+s = []
+s.append(4)
+s.append(9)
+s.append(2)
+s.pop()
+s.append(7)
+print(s.pop() + s.pop())
+```
+A **16**.
+P 16
+W 9 / 11 / 13
+E The 2 is popped, so 7 and then 9 come off.
+X The 4 is still in the stack.
+T c 16
+T i 9
+
+4 c compare need=2
+Q What is the difference between `pop` and `peek`?
+A `pop` **removes** and returns the top item; `peek` returns it but **leaves it there**.
+P pair: pop ~ remove / removes / takes off / takes it off / deletes / takes
+P pair: peek ~ leaves / leave / stays / stay / not remove / doesn't remove / does not remove / without removing / just looks / only looks / looks at / shows / just returns / only returns / views / see / sees
+E Both of them look at the top item only.
+X `peek` does not change the stack.
+T c pop removes the top item and peek just looks at it
+T i peek removes the top item and pop just looks at it
+
+5 c scen
+Q A stack is an array with a pointer called `top`. What is `top` when the stack is empty?
+A `-1`
+P -1 / minus 1 / minus one / negative one / negative 1
+W top is 0 / zero / 1 or
+E The first push then moves it to position 0.
+X If it were 0, there would seem to be one item in the stack.
+T c -1
+T i zero
+
+6 c misc need=2
+Q A push is made onto a stack held in an array. What is checked first, and which way does the pointer then move?
+A That the stack is **not full**; the pointer then moves **up by one**.
+P not full / isn't full / is full / it's full / if full / full or not / space / room / overflow / free place / capacity
+P up / add 1 / adds 1 / plus 1 / + 1 / increase / increases / increased / increment / increments / forward / forwards / + = 1 / higher
+W down / minus 1 / decrease / back / checks it is empty
+E The item is stored after the pointer has moved.
+X Checking for an empty stack belongs to a pop.
+T c check it is not full and the pointer moves up by 1
+T p check that it is not full
+T i check it is empty and move the pointer down
+
+7 c misc
+Q Which error happens when you push onto a full stack?
+A Stack **overflow**.
+P overflow
+W underflow
+E Popping from an empty stack is underflow.
+X Over means too many, and under means too few.
+T c stack overflow
+T i stack underflow
+
+8 s explain
+Q In the array version, an item is popped but its value is still in the array. Why is that not a problem?
+A It is **above the pointer**, so it is not part of the stack, and the next push **overwrites** it.
+P above the pointer / above top / above the top / past the pointer / past the top / beyond the pointer / beyond the top / outside the stack / not in the stack / not part of the stack / isn't part of the stack / overwrite / overwrites / overwritten / replaced / pointer moves / pointer moved / pointer has moved / ignored
+W it is deleted later / python deletes
+E Only the pointer decides what is in the stack.
+X `pop` does not erase the value.
+T c the pointer has moved so it will be overwritten
+T i it is deleted later
+
+9 c scen
+Q A bracket checker reads `( [ )` from left to right. Which bracket is on top of the stack when `)` arrives?
+A `[`, so the brackets **do not match**.
+P not match / don't match / do not match / doesn't match / does not match / square / square bracket / open square / second bracket / second one / [
+W round bracket / round / curly / first bracket
+E The latest opening bracket must be the first to close.
+X The round one is underneath the square one.
+T c the square bracket
+T i the round bracket
+
+10 c output
+Q What does this program display?
+```python
+stack = []
+for ch in "stop":
+    stack.append(ch)
+word = ""
+while stack:
+    word += stack.pop()
+print(word)
+```
+A **pots**.
+P pots
+W stop
+E A stack reverses the order of its items.
+X A queue would leave the word unchanged.
+T c pots
+T i stop
+
+11 c scen need=2
+Q A word processor has undo and redo. How do two stacks do this?
+A Undo **pops** the last action and **pushes** it onto a second stack; **redo** takes it back from there.
+P pop / pops / popped / removes / remove / takes / taken / last action / latest action / most recent
+P push / pushes / pushed / second stack / redo stack / other stack / moves / moved / onto the
+W uses a queue / two queues
+E Redo works because the undone action is kept.
+X One stack alone could undo, but not redo.
+T c undo pops the last action and pushes it on to the redo stack
+T i it uses two queues
+
+@ Queues
+
+12 f def
+Q In which order do items leave a queue?
+A **First in, first out**.
+P first in first out / fifo / first in / oldest first / order they arrived / order they were added / same order / order they came
+W lifo / last in first out / newest first
+E People waiting in a line leave in the order they came.
+X Last in, first out describes a stack.
+T c first in first out
+T i last in first out
+
+13 f misc
+Q At which end of a queue is a new item added?
+A The **rear**, or back.
+P rear / back / tail / end of the queue
+W front / head / top / start
+E Items are removed from the front.
+X Top is a word for stacks.
+T c the back
+T i the front
+
+14 c output
+Q What does this program display?
+```python
+from collections import deque
+q = deque(["A", "B", "C"])
+q.append(q.popleft())
+q.append("D")
+print(q[0], q[-1])
+```
+A **B D**.
+P seq: b & d
+W a d / c d / a c
+E A moves from the front to the back, so B is at the front.
+X `popleft` removes the first item, not the last.
+T c B D
+T i A D
+
+15 c explain
+Q Why is `items.pop(0)` slow for a very long list?
+A Every other item has to **move along** one place.
+P move along / moves along / moved along / move up / moves up / moved up / shift / shifts / shifted / shifting / shuffle / shuffles / shuffled / shuffling / move down / moves down / moved down / move every / moves every / move all / moves all / all the others move / others have to move / items have to move / moved one / move one
+W it searches the list / 0 is slow / it sorts
+E A `deque` removes from the front without moving anything.
+X It does not search for the item.
+T c all the other items have to shift along
+T i it searches the list
+
+16 c calc
+Q A circular queue has 8 places, 0 to 7, and the rear pointer is at 7. Where does the next item go?
+A Position **0**.
+P 0 / zero / first position / first place / start / beginning
+W 8 / it is full / 0 or / or 0
+E (7 + 1) MOD 8 is 0.
+X There is no position 8.
+T c 0
+T i 8
+
+17 c scen
+Q Write the expression that moves a pointer `rear` on by one in a circular queue of size `n`.
+A `(rear + 1) % n`
+P rear + 1) % n / rear + 1 mod n / rear + 1) mod n / all: rear + 1 & % n / all: rear + 1 & mod n / rear + 1 % n
+W rear - 1
+E The remainder wraps it from the last place to the first.
+X `rear + 1` alone runs off the end of the array.
+T c (rear + 1) % n
+T i rear - 1
+
+18 c explain
+Q What problem of a linear queue in a fixed array does a circular queue solve?
+A Places freed at the **front** are **wasted**: they can never be used again.
+P wasted / waste / wastes / wasting / freed / free space / free spaces / empty space / empty spaces / empty places / unused / reuse / reused / re-used / used again / not used again / never used / can't be used / cannot be used / seems full / looks full / appears full / space at the front / spaces at the front / shuffle / shift
+W it is the wrong order / it is sorted
+E A circular queue wraps round and uses them again.
+X The order of the items is the same in both.
+T c the empty spaces at the front are wasted
+T i it is the wrong order
+
+19 s explain
+Q Why does a circular queue often keep a count of its items as well as two pointers?
+A **Full** and **empty** give the **same pointer positions**.
+P same pointer / same pointers / same position / same positions / same place / pointers look the same / look the same / looks the same / looks the same / tell if / tell whether / know if / know whether / full or empty / empty or full / full and empty
+W to sort the queue / to find the average
+E The count tells the two cases apart.
+X It is not needed to find the front item.
+T c so you can tell if it is full or empty
+T i to sort the queue
+
+20 c output
+Q What does this program display?
+```python
+import heapq
+jobs = []
+heapq.heappush(jobs, (3, "email"))
+heapq.heappush(jobs, (1, "alarm"))
+heapq.heappush(jobs, (2, "print"))
+print(heapq.heappop(jobs)[1])
+```
+A **alarm**.
+P alarm
+W email / print
+E The smallest number has the highest priority here.
+X It is not the first one that was added.
+T c alarm
+T i email
+
+21 c scen
+Q In a hospital, the most urgent patient is seen next, whoever came first. Which data structure fits?
+A A **priority queue**.
+P priority
+W stack / circular / linear queue / ordinary queue
+E Urgency decides the order, and not the time of arrival.
+X An ordinary queue would see patients in order of arrival.
+T c priority queue
+T i stack
+
+22 s output
+Q What does this program display?
+```python
+from collections import deque
+jobs = deque([("A", 3), ("B", 1)])
+done = []
+while jobs:
+    name, left = jobs.popleft()
+    if left > 2:
+        jobs.append((name, left - 2))
+    else:
+        done.append(name)
+print(done)
+```
+A `["B", "A"]`
+P seq: b & a
+E A needs a second turn, so it goes to the back and B finishes first.
+X This is round robin scheduling, and not first come, first served.
+T c ['B', 'A']
+T i ['A', 'B']
+
+@ Postfix expressions
+
+23 s calc
+Q What is the value of the postfix expression `5 2 + 3 *`?
+A **21**.
+P 21
+W 11 / 13 / 30
+E 5 + 2 is 7, and 7 times 3 is 21.
+X It is not 5 + 2 * 3.
+T c 21
+T i 11
+
+24 s calc
+Q What is the value of the postfix expression `9 4 -`?
+A **5**.
+P 5
+W -5 / minus 5 / 13
+E The first number popped, 4, is the right hand one.
+X It is not 4 take away 9.
+T c 5
+T i -5
+
+25 s explain
+Q Give one advantage of postfix over infix for a computer.
+A It needs **no brackets** and no rules of **precedence**.
+P no brackets / without brackets / not need brackets / doesn't need brackets / does not need brackets / don't need brackets / no need for brackets / precedence / order of operations / bidmas / bodmas / left to right / stack / single pass / one pass / easier to evaluate
+W shorter numbers / uses more brackets / people read it
+E It can be worked out from left to right with a stack.
+X It is not easier for people to read.
+T c it doesn't need brackets
+T i it uses more brackets
+
+26 s exam self exam=4
+Q Write a `pop` method for a stack that is held in the array `self.items` with a pointer `self.top`. It must deal with an empty stack.
+A For example:
+```python
+def pop(self):
+    if self.top == -1:
+        print("Stack underflow")
+        return None
+    item = self.items[self.top]
+    self.top = self.top - 1
+    return item
+```
+P It checks for an empty stack first, with a pointer of -1
+P It reports underflow, or returns without crashing
+P It copies the item at `self.top` before the pointer moves
+P It takes 1 from the pointer and returns the item
+E Nothing in the array has to be erased.
+X Moving the pointer first would return the wrong item.
