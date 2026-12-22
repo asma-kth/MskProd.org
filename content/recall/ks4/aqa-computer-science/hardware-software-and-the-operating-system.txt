@@ -1,0 +1,202 @@
+@ Hardware and software
+
+1 f def
+Q What is hardware?
+A The **physical components** of a computer system: the parts you could pick up.
+P physical / components / parts / you can touch / can be touched / pick up / tangible / equipment
+W programs / instructions / code
+E The processor, the memory, the drive, the keyboard and the screen are all hardware.
+X Programs are software, not hardware.
+T c the physical parts of a computer system
+T c the parts you can touch
+T i the programs that run on a computer
+
+2 f def
+Q What is software?
+A The **programs** and data that run on the hardware and tell it what to do.
+P programs / program / instructions / code / apps / applications
+W physical / touch / components
+E Software is a pattern of bits held in hardware.
+X Software has no physical existence of its own.
+T c the programs that run on a computer
+T c instructions that tell the hardware what to do
+T i the physical parts of a computer
+
+3 c explain
+Q Why is hardware useless on its own?
+A Without software, **nothing tells it what to do**.
+P nothing tells it what to do / nothing tells it / nothing telling it / nothing to tell / tell it what to do / tells it what to do / told what to do / instructions / no instructions / without instructions / does nothing / do nothing / can't do anything / cannot do anything / nothing useful / programs / no programs / without programs / software / no software / without software
+E Software, in turn, cannot run without hardware to run on.
+X Hardware does not break without software: it simply does nothing useful.
+T c nothing tells it what to do
+T c it has no instructions to follow
+T i it would overheat
+
+@ System and application software
+
++ 4-6 = ks4/computer-science/systems-software#1-3
+
+7 c misc
+Q Utility software belongs to which of the two categories of software?
+A **System software**.
+P system
+W application
+E Utilities look after the computer rather than carrying out a user's task.
+X Utility software is not application software, even though users can run it.
+T c system software
+T i application software
+
+@ The operating system
+
++ 8 = ks4/computer-science/systems-software#4
+
+9 c misc
+Q Give the four management functions of an operating system.
+A **Processor** management, **memory** management, **peripheral** management and **user** management.
+P all: processor / cpu / process & memory & peripheral / peripherals / devices / input and output / drivers & user / users / accounts
+E It also provides the user interface.
+X Word processing and games are applications, not functions of the operating system.
+T c processor, memory, peripheral and user management
+T c managing the CPU, memory, devices and users
+T i memory, storage, printing and games
+
+10 c explain
+Q What does processor management do?
+A It decides **which process** gets the processor and **for how long**, switching fast enough that they appear to run at once.
+P which process / which program / decides / schedules / scheduling / for how long / how long / switches / switching / turns / takes turns / at once / appear
+E This is how several programs seem to run at the same time.
+X Processor management does not make the processor itself faster.
+T c it decides which process uses the processor and for how long
+T c it switches between programs so they seem to run at once
+T i it makes the processor faster
+
++ 11 = ks4/computer-science/systems-software#9
+
+12 c explain
+Q Without processor management, what would happen once one program started running?
+A It would **occupy the machine until it finished**, and no other program could run.
+P until it finished / until it ends / until it is done / until it finishes / occupy / hog / take over / block / blocks / others wait / other programs wait / no other / only one / one at a time / can't run / cannot run
+E The operating system shares the processor between programs.
+X The program would not crash: it would simply keep the processor.
+T c it would keep the processor until it finished
+T c no other program could run until it ended
+T i it would crash immediately
+
++ 13 = ks4/computer-science/systems-software#8
+
+14 c explain
+Q What does the operating system do when physical memory runs out?
+A It moves less used pages to **virtual memory** on the drive.
+P virtual memory / virtual / moves / swap / swaps / paging / pages / secondary storage / hard drive / drive / disk
+W deletes / deleted / delete
+E Virtual memory is slower than RAM, but it lets more programs stay open.
+X The operating system does not delete running programs to make room.
+T c it moves less used pages to virtual memory on the drive
+T c it uses virtual memory
+T i it deletes programs
+
+15 c explain
+Q Why does memory management keep each program out of the memory used by others?
+A So one program cannot **overwrite** another program's data and **crash** it.
+P overwrite / overwrites / overwriting / write into / writing into / corrupt / corrupting / interfere / crash / crashes / damage / change another / changing another / security / steal / read
+E The operating system allocates memory to each program separately.
+X It is not done to make programs smaller.
+T c so one program cannot overwrite another's data and crash it
+T c to stop programs corrupting each other
+T i to make programs smaller
+
+16 c explain
+Q What does peripheral management do?
+A It controls **input and output devices** through **device drivers**.
+P drivers / driver / devices / device / input and output / input / output / printers / keyboards
+W users / accounts / logins
+E Applications reach the hardware by asking the operating system.
+X Peripheral management is not the same as user management.
+T c it controls input and output devices through drivers
+T c it talks to devices using drivers
+T i it manages users
+
++ 17-20 = ks4/computer-science/systems-software#10-13
+
+21 c explain
+Q How does an application usually reach hardware such as a printer?
+A It **asks the operating system**, which uses the printer's **device driver**.
+P operating system / os / asks / ask / request / driver / drivers / through
+W directly
+E The application can say "print this" without knowing the printer's details.
+X Applications do not usually control the hardware directly.
+T c it asks the operating system, which uses the device driver
+T c through the OS
+T i it controls the printer directly
+
++ 22-23 = ks4/computer-science/systems-software#14-15
+
+24 c explain
+Q Besides its management functions, what else does the operating system provide for the user?
+A The **user interface**, graphical or command line.
+P interface / gui / command line / ui / windows / desktop / icons / menus
+E Everything else on the computer is reached through it.
+X A word processor is an application, not part of the operating system.
+T c a user interface
+T c a graphical or command line interface
+T i a word processor
+
+@ Utility software
+
++ 25-29 = ks4/computer-science/systems-software#17-21
+
+30 c explain
+Q Which kind of drive benefits from defragmentation?
+A A **mechanical**, magnetic hard disk drive.
+P mechanical / magnetic / hard disk / hdd / spinning / moving parts / moving head
+W solid state / ssd / flash
+E Its read and write head has to move to reach each part of a file.
+X A solid state drive gains nothing, and the extra writes shorten its life.
+T c a mechanical hard disk drive
+T c a magnetic HDD
+T i a solid state drive
+
+31 c explain
+Q What does encryption software do?
+A It **scrambles** data so it is **unreadable without the key**.
+P scrambles / scramble / scrambled / unreadable / can't be read / cannot be read / without the key / key / encodes / encode
+E It protects data if a device is stolen or intercepted.
+X Encryption does not remove viruses.
+T c it scrambles data so it can't be read without the key
+T c it makes data unreadable without the key
+T i it deletes viruses
+
++ 32 = ks4/computer-science/systems-software#25
+
+33 c explain
+Q What does backup software do?
+A It **copies files** to a **separate location**, often on a schedule.
+P copies / copy / copied / duplicate / separate location / another location / elsewhere / another place / schedule / scheduled / cloud / external / second copy / spare copy
+E The copies let you recover after a failure, a deletion or an attack.
+X Backup is not the same as compression.
+T c it copies files to a separate location
+T c it makes a second copy you can restore from
+T i it compresses files
+
+34 c scen
+Q Why does backup software help a school recover from a ransomware attack?
+A The files can be **restored** from a **copy kept elsewhere**, without paying the attackers.
+P restore / restored / recover / recovered / copy / copies / kept elsewhere / separate / without paying / don't pay / do not pay / not pay
+E Backups must be kept where the ransomware cannot reach them.
+X A backup does not stop the ransomware spreading: it lets you recover afterwards.
+T c the files can be restored from a copy kept elsewhere
+T c you can recover the data without paying
+T i it stops the ransomware spreading
+
+35 c explain
+Q What does anti malware software do?
+A It **scans** for malicious software and **removes** it.
+P scans / scan / scanning / detects / detect / finds / removes / remove / deletes / quarantine / quarantines / blocks / stops
+E It detects known threats before they run.
+X It does not speed up the internet connection.
+T c it scans for and removes malicious software
+T c it detects viruses before they run
+T i it speeds up the internet
+
++ 36 = ks4/computer-science/systems-software#26
++ 37-39 = ks4/computer-science/systems-software#28-30
