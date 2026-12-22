@@ -1,0 +1,302 @@
+@ Binary and hexadecimal
+
+1 c calc
+Q What is 11010010 in denary?
+A **210**: 128 + 64 + 16 + 2.
+P 210
+E Add the place values where there is a 1.
+X It is not 11 million: it is binary.
+T c 210
+T i 209
+
+2 c calc
+Q What is 156 as an 8 bit binary number?
+A **10011100**: 128 + 16 + 8 + 4.
+P 10011100
+E Work from the left, asking whether each place value fits.
+X 10011101 would be 157.
+T c 10011100
+T i 10011101
+
+3 f calc
+Q What is 00001111 in denary?
+A **15**: 8 + 4 + 2 + 1.
+P 15
+E Four 1s on the right always make 15.
+X It is not 4: add the place values, not the 1s.
+T c 15
+T i 4
+
+4 c calc
+Q What is 100 as an 8 bit binary number?
+A **01100100**: 64 + 32 + 4.
+P 01100100
+E 100 take away 64 leaves 36, take away 32 leaves 4.
+X 1100100 is the same value without the leading 0.
+T c 01100100
+T i 00100110
+
+5 f term
+Q Which base is hexadecimal?
+A **Base 16**.
+P 16
+E It uses 0 to 9, then A to F.
+X Binary is base 2 and denary is base 10.
+T c base 16
+T c 16
+T i base 10
+
+6 c output
+Q Which hexadecimal digit stands for 12?
+A **C**.
+P c
+W b / d
+E A is 10, B is 11 and C is 12.
+X Hex does not use two digits for 12.
+T c C
+T i B
+
+7 c output
+Q What denary value does the hexadecimal digit F stand for?
+A **15**.
+P 15
+E F is the largest single hex digit.
+X F is not 16: hex digits go from 0 to 15.
+T c 15
+T i 16
+
+8 c explain
+Q How many binary digits does one hexadecimal digit replace?
+A **4**.
+P 4
+E So a hex value is a quarter of the length of the binary.
+X One hex digit is not a whole byte; two are.
+T c 4
+T i 8
+
+9 c misc
+Q Give one place where you see hexadecimal.
+A **Colour codes**, **MAC addresses** and **error codes**.
+P colour codes / color codes / colour code / color code / colours / colors / mac addresses / mac address / mac / error codes / error code / memory addresses
+E #FF0000 is the colour code for red.
+X Phone numbers are not written in hex.
+T c colour codes
+T c MAC addresses
+T i phone numbers
+
+10 c calc
+Q What is 11010110 in hexadecimal?
+A **D6**: 1101 is 13, which is D, and 0110 is 6.
+P d6
+W 6d
+E Split into nibbles of four bits from the right.
+X Converting each nibble in the wrong order gives 6D.
+T c D6
+T i 6D
+
+11 c calc
+Q What is the hexadecimal value 2F as an 8 bit binary number?
+A **00101111**: 2 is 0010, and F is 1111.
+P 00101111
+E Expand each hex digit to four bits.
+X 0010 1111 is the same answer with a space.
+T c 00101111
+T i 00101110
+
+12 c calc
+Q What is the hexadecimal value 3A in denary?
+A **58**: 3 times 16 is 48, plus 10.
+P 58
+E Multiply the first digit by 16 and add the second.
+X It is not 310: A means 10, but it is not written as 10.
+T c 58
+T i 310
+
+13 s calc
+Q What is 255 in hexadecimal?
+A **FF**: 15 times 16 is 240, plus 15.
+P ff
+E 255 is the largest number one byte can hold.
+X 255 is not written as 1515.
+T c FF
+T i 1515
+
+@ Binary addition and overflow
+
+14 c calc
+Q What is 1 + 1 in binary?
+A **10**: write 0 and carry 1.
+P all: 10 ; 0 carry 1
+W 2 / 10 or / or 10
+E It is the same as 2 in denary.
+X Binary has no digit 2.
+T c 10
+T c 0 carry 1
+T i 2
+
+15 c calc
+Q What is 1 + 1 + 1 in binary?
+A **11**: write 1 and carry 1.
+P all: 11 ; 1 carry 1
+W 3 / 11 or / or 11
+E It is the same as 3 in denary.
+X Binary has no digit 3.
+T c 11
+T c 1 carry 1
+T i 3
+
+16 c calc
+Q What is 00000011 + 00000001 in binary?
+A **00000100**: 3 + 1 is 4.
+P 00000100 / 100
+E The carries ripple left through both 1s.
+X 00000012 is not binary.
+T c 00000100
+T i 00000012
+
+17 c calc
+Q Add 01101010 and 00110101 in binary.
+A **10011111**: 106 + 53 is 159.
+P 10011111
+E Work from right to left, carrying as in column addition.
+X 01011111 forgets a carry.
+T c 10011111
+T i 01011111
+
+18 c def
+Q What is an overflow error?
+A When a result needs **more bits** than are available, so the stored answer is wrong.
+P more bits / too many bits / not enough bits / too big / too large / doesn't fit / does not fit / won't fit / bigger than 255 / over 255 / above 255 / extra bit / carry is lost / lost carry
+E The carry out of the leftmost column is lost.
+X It is not dividing by zero.
+T c the answer needs more bits than are available
+T c the number is too big to fit
+T i dividing by zero
+
+19 c calc
+Q With 8 bits, what is the largest value that can be stored?
+A **255**.
+P 255
+E Any total above that overflows.
+X 256 needs 9 bits.
+T c 255
+T i 256
+
+@ Text, images and sound
+
+20 c term
+Q How many bits does ASCII use for each character?
+A **7**, giving 128 characters.
+P 7
+E That is enough for English.
+X ASCII does not cover every language.
+T c 7
+T i 16
+
+21 c output
+Q In ASCII, A is 65. What is D?
+A **68**.
+P 68
+E Characters are stored in order.
+X D is three letters after A, not four.
+T c 68
+T i 69
+
+22 c output
+Q The character '5' is not the number 5. What is its ASCII code?
+A **53**.
+P 53
+E The digit characters start at 48 for '0'.
+X The code for '5' is not 5.
+T c 53
+T i 5
+
+23 c explain
+Q What is Unicode's main advantage over ASCII?
+A It covers **every major writing system** and **emoji**.
+P languages / language / writing systems / emoji / emojis / more characters / million / every character / all characters / symbols
+E It has room for over a million characters.
+X Unicode is not smaller than ASCII.
+T c it covers every language and emoji
+T c it has many more characters
+T i it uses fewer bits
+
+24 c def
+Q What is the resolution of an image?
+A The **number of pixels**, written width by height.
+P number of pixels / pixels / width by height / width and height / how many pixels / dimensions
+E 500 by 400 is a resolution.
+X Resolution is not the number of colours.
+T c the number of pixels
+T c width by height in pixels
+T i the number of colours
+
+25 c calc
+Q How many colours does a colour depth of 3 bits allow?
+A **8**.
+P 8
+E n bits give 2 to the power n colours.
+X 3 bits do not give 3 or 6 colours.
+T c 8
+T i 6
+
+26 c calc
+Q An image is 100 by 50 pixels, with 2 bit colour depth. How many bits of raw data is that?
+A **10,000**: 2 times 100 times 50.
+P 10000
+E Raw image data in bits is colour depth times width times height.
+X 5,000 forgets the colour depth.
+T c 10000
+T c 10,000
+T i 5000
+
+27 c def
+Q What is the metadata of an image?
+A **Data about the image**, such as its dimensions.
+P data about / information about / dimensions / width / height / date / camera / location / resolution
+E The computer needs it to arrange the pixels.
+X Metadata is not the pixels themselves.
+T c data about the image, such as its dimensions
+T c information like the width and height
+T i the colours of the pixels
+
+28 c def
+Q What is bit depth in sound?
+A How many bits store **each sample**.
+P each sample / each measurement / per sample / per measurement / bits per sample / for each sample / every sample / every measurement
+W samples per second / per second
+E 16 bit depth stores each sample in 16 bits.
+X Bit depth is not the number of samples per second.
+T c how many bits store each sample
+T c bits per measurement
+T i samples per second
+
+29 c calc
+Q A 10 second clip is recorded at 1000 Hz with 8 bit depth. How many bits of raw data is that?
+A **80,000**: 1000 times 10 times 8.
+P 80000
+E Raw sound data in bits is sample rate times seconds times bit depth.
+X 10,000 forgets the bit depth.
+T c 80000
+T c 80,000
+T i 10000
+
+30 c explain
+Q How is a sound wave turned into binary?
+A It is **sampled**: measured at **regular intervals**, with each measurement stored as a number.
+P sampled / sampling / samples / measured / measures / measurements / regular intervals / intervals
+E The sample rate is how many measurements per second.
+X The wave is not stored as a picture.
+T c it is sampled at regular intervals
+T c the wave is measured many times a second
+T i it is drawn as a picture
+
+31 c explain
+Q Before compression, why does better quality mean a bigger file?
+A Better quality means **more numbers** to store.
+P more numbers / more data / more bits / more samples / more pixels / more information
+E More pixels, more colours or more samples all add bits.
+X Quality does not come for free.
+T c more numbers have to be stored
+T c it needs more bits
+T i the file is the same size

@@ -1,0 +1,275 @@
+@ Structuring a program
+
+1 f def need=2
+Q What is a subroutine?
+A A **named block of code** you can **call** whenever you need it.
+P named / name / block of code / section of code / piece of code / chunk of code
+P call / called / calling / whenever / reuse / used again / any time
+E `grade_for(mark)` calls a subroutine.
+X A subroutine is part of a program, not a separate program.
+T c a named block of code you can call whenever you need it
+T c a piece of code with a name that can be called
+T p a block of code
+
+2 f term
+Q Which Python keyword does a function use to send a value back?
+A **return**.
+P return
+W print
+E A procedure does something and returns nothing.
+X `print` shows a value; it does not send it back.
+T c return
+T i print
+
+3 c output
+Q What does `grade_for(40)` return?
+```python
+def grade_for(mark):
+    if mark >= 70:
+        return "Distinction"
+    elif mark >= 50:
+        return "Pass"
+    else:
+        return "Fail"
+```
+A **"Fail"**.
+P fail
+W distinction
+E 40 is not 70 or more, and not 50 or more.
+X Only one branch runs.
+T c Fail
+T i Distinction
+
+4 c explain
+Q Why does a well structured main program read almost like English?
+A The work is done in **subroutines with meaningful names**.
+P named / names / subroutines / functions / meaningful / descriptive / each job / steps
+E `mark = get_valid_mark("Enter the mark: ")` says what it does.
+X It is not because Python is English.
+T c the work is in subroutines with meaningful names
+T c each job has its own named function
+T i Python understands English
+
+5 c explain
+Q Where does a local variable exist?
+A Only **inside the subroutine** that created it.
+P only inside / inside / within / in the subroutine / in the function / that subroutine / that function
+W everywhere / whole program / anywhere
+E It disappears when the subroutine ends.
+X A global variable exists everywhere instead.
+T c only inside the subroutine that created it
+T c within the function
+T i everywhere in the program
+
+6 c def
+Q What is a global variable?
+A A variable that exists **everywhere** in the program.
+P everywhere / whole program / entire program / anywhere / all of the program / throughout
+W only inside / only in the function
+E Local variables are almost always better.
+X A global variable is not limited to one subroutine.
+T c one that exists everywhere in the program
+T c it can be used anywhere
+T i one that only exists inside a function
+
+7 c output
+Q What does `add_tax(100)` return?
+```python
+def add_tax(amount):
+    tax = amount * 0.2
+    return amount + tax
+```
+A **120**.
+P 120 / 120.0
+E The tax is 20, which is added to 100.
+X It does not return 20: the tax is added to the amount.
+T c 120
+T c 120.0
+T i 20
+
+8 s explain
+Q A function keeps asking for input inside a `while True:` loop. What ends the loop once the entry is valid?
+A The **return** statement, which leaves the function.
+P return / returns
+E `return int(entry)` sends back the mark and ends the loop at once.
+X `while True:` never becomes false on its own.
+T c the return statement
+T c it returns the value
+T i the condition becomes false
+
+@ Lists, 2D lists and dictionaries
+
+9 c compare need=2
+Q What is the difference between `sorted(scores)` and `scores.sort()`?
+A `sorted` gives a sorted **copy**; `sort()` sorts the list **in place**.
+P copy / new list / new one
+P in place / changes the list / changes the original / original list / itself
+E After `scores.sort()`, the list itself is in order.
+X `sorted` does not change the original list.
+T c sorted gives a copy, sort changes the list in place
+T p sorted makes a copy
+
+10 c output
+Q `scores = [45, 78, 12, 90, 33]`. What does `scores.index(90)` give?
+A **3**: 90 is at index 3.
+P 3
+E Indexes start at 0.
+X It is not 4: that would count from 1.
+T c 3
+T i 4
+
+11 c output
+Q `scores = [45, 78, 12, 90, 33]`. What does `90 in scores` give?
+A **True**.
+P true
+W false
+E `in` checks whether a value is in the list.
+X It does not give the position.
+T c True
+T i False
+
+12 c output
+Q Where does `scores.insert(0, 5)` put the 5?
+A At the **start** of the list.
+P start / front / beginning / index 0 / first
+W end / last
+E The other items each move one place along.
+X `append` adds to the end instead.
+T c at the start
+T c at index 0
+T i at the end
+
+13 c output
+Q `grid = [[3, 8, 1], [6, 2, 9]]`. What is `grid[1][2]`?
+A **9**.
+P all: 9
+W 9 or / or 9 / 1 or / or 1 / 8 or / or 8
+E Row 1 is [6, 2, 9], and position 2 in it is 9.
+X 1 would be `grid[0][2]`.
+T c 9
+T i 1
+
+14 c explain
+Q In `board[1][2]`, what does the first index choose?
+A The **row**.
+P row
+W column
+E Row first, then column.
+X Getting them the wrong way round can crash a program.
+T c the row
+T i the column
+
+15 c output
+Q `student = {"name": "Aisha", "year": 9, "score": 82}`. What does `student["year"]` give?
+A **9**.
+P all: 9
+W 9 or / or 9 / 82 or / or 82
+E A dictionary looks a value up by its key.
+X It does not give the key itself.
+T c 9
+T i 82
+
+16 c explain
+Q Why is a dictionary often more readable than a list for a student record?
+A Each value has a **meaningful key**, instead of a numbered index.
+P key / keys / name / names / label / labels / meaningful / not a number / instead of a number / instead of an index / no index / don't need to remember
+E `student["score"]` is clearer than remembering that index 3 was the score.
+X A dictionary is not always faster: it is clearer.
+T c each value has a meaningful key instead of an index
+T c you look things up by name
+T i it is always faster
+
+17 c output
+Q `student` has no "house" key. What does `student["house"] = "Blue"` do?
+A It **adds** a new key and value.
+P adds / add / added / new pair / new key / creates / created
+W error / crash / crashes
+E Changing a value uses the same pattern.
+X It does not cause an error.
+T c it adds a new key and value
+T c it creates a new pair
+T i it crashes
+
+@ Files
+
+18 c explain
+Q What does opening a file with "w" do to the data already in it?
+A It **erases** it.
+P erases / erase / erased / deletes / delete / deleted / wipes / empties / overwrites / replaces / clears / loses
+W adds to the end / keeps it
+E Use "a" to add without losing what is there.
+X Write mode does not add to the end.
+T c it erases it
+T c it deletes everything
+T i it adds to the end
+
+19 c explain
+Q What is the `\n` at the end of each line written to a file for?
+A It is the **newline**, so each record goes on **its own line**.
+P new line / newline / next line / own line / separate line / line break
+E Without it, the file would hold everything on one line.
+X It is not a backslash to print.
+T c a newline, so each record is on its own line
+T c it starts a new line
+T i it ends the file
+
+20 c explain
+Q Why use `with open(...)` to open a file?
+A It **closes the file automatically**, even if something goes wrong.
+P closes / close / closed / automatically
+E You do not have to remember to call `close()`.
+X It does not make the file bigger.
+T c it closes the file automatically
+T c the file is always closed
+T i it reads faster
+
+21 c output
+Q `name, score = "Ben,64".split(",")`. What data type is `score`?
+A A **string**.
+P string / str / text
+W int / integer / number
+E Everything read from a text file is a string until it is converted.
+X It looks like a number, but it is text.
+T c a string
+T c text
+T i an integer
+
+22 c explain
+Q Why does a program use `try` and `except FileNotFoundError` when it loads a file?
+A So it **does not crash** when the file **does not exist yet**.
+P doesn't crash / does not crash / not crash / won't crash / without crashing / file doesn't exist / file does not exist / missing file / not there / first time / start fresh / starting fresh / handle / handles
+E It can start with an empty set of scores instead.
+X It does not create the file by itself.
+T c so it does not crash if the file does not exist yet
+T c it handles a missing file
+T i it makes the file bigger
+
+23 s output
+Q `scores = {"Ann": 5, "Ben": 9}`. What does `max(scores, key=scores.get)` give?
+A **"Ben"**: the key with the largest value.
+P ben
+W ann
+E `key=scores.get` compares the values, not the names.
+X It gives the key, not the value 9.
+T c Ben
+T i Ann
+
+24 c term
+Q In `def greet(name):`, what is `name`?
+A A **parameter**.
+P parameter
+W argument
+E It receives the value passed in.
+X The value itself, such as "Sam", is the argument.
+T c a parameter
+T i an argument
+
+25 c term
+Q In `greet("Sam")`, what is `"Sam"`?
+A An **argument**.
+P argument
+W parameter
+E The parameter `name` receives it.
+X The name in the definition is the parameter.
+T c an argument
+T i a parameter

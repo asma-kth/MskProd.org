@@ -1,0 +1,277 @@
+@ The four laws
+
+1 c scen
+Q A sports club collects members' phone numbers for match updates, then sells the list to a phone company. Which law does this break?
+A The **Data Protection Act 2018**.
+P data protection / gdpr
+W computer misuse / copyright
+E The data was used for something it was not collected for.
+X Nobody hacked anything, so it is not the Computer Misuse Act.
+T c the Data Protection Act
+T c GDPR
+T i the Computer Misuse Act
+
+2 c explain
+Q Which data protection rule does the sports club break by selling the list?
+A Data must be used only for the **purpose** it was collected for.
+P purpose / specified purpose / reason / what it was collected for / something else / different reason / other purpose
+E The members gave their numbers for match updates, not for sales calls.
+X Collecting phone numbers was not the problem: selling them was.
+T c data must only be used for the purpose it was collected for
+T c they used it for a different reason
+T i they collected phone numbers
+
+3 c misc need=2
+Q Give two rules that organisations must follow with personal data.
+A Use it **fairly and lawfully**, for a **specified purpose**, keep only what is **needed**, keep it **accurate**, **not too long**, and **secure**.
+P fair / fairly / lawful / lawfully / legally
+P purpose / specified purpose / only for
+P adequate / not excessive / only what is needed / only what they need / minimum
+P accurate / up to date / correct
+P not kept longer / longer than necessary / not kept forever / only as long / delete it when / not keep it too long / don't keep it too long / do not keep it too long / not too long / not for too long
+P secure / safe / security / protected
+E These rules come from the UK GDPR and the Data Protection Act.
+X Organisations may not keep data forever just in case.
+T c keep it secure and accurate
+T c only use it for the purpose it was collected for and do not keep it too long
+T p keep it secure
+
+4 c misc
+Q Other than seeing your data, give one right the Data Protection Act gives you.
+A To have **mistakes corrected**, or in many cases to have it **deleted**.
+P corrected / correct / correction / fix / fixed / mistakes / deleted / delete / erased / removed / object
+W see / view
+E You can also ask to see the data held about you.
+X It does not let you see other people's data.
+T c to have mistakes corrected
+T c to have my data deleted
+T i to see my data
+
+5 c misc
+Q Name the three offences in the Computer Misuse Act.
+A **Unauthorised access**, **access with intent** to commit a further offence, and **unauthorised modification**.
+P access / accessing
+P intent / intention / further offence / further crime / commit a crime / commit fraud
+P modification / modify / modifying / changing / deleting / altering
+E The key word in all three is unauthorised.
+X Copying music is a copyright matter, not one of these offences.
+T c unauthorised access, access with intent, and unauthorised modification
+T p unauthorised access
+
+6 s scen
+Q Someone breaks into an online shop's system in order to commit fraud. Which Computer Misuse Act offence is this?
+A **Unauthorised access with intent** to commit a further offence.
+P intent / intention / further offence / further crime / to commit
+W modification
+E Breaking in is bad enough; planning fraud makes it more serious.
+X Nothing was changed yet, so it is not modification.
+T c unauthorised access with intent to commit a further offence
+T c access with intent
+T i unauthorised modification
+
+7 c scen
+Q Spreading a virus is which Computer Misuse Act offence?
+A **Unauthorised modification**.
+P modification / modify / modifying / changing
+W intent
+E Deleting files is unauthorised modification too.
+X It is not only access: files are changed.
+T c unauthorised modification
+T i access with intent
+
+8 c explain
+Q Why is guessing a friend's password and logging in a crime, even if you change nothing?
+A The offence is the **access itself**: you had **no permission**.
+P the access / access itself / accessing / unauthorised / unauthorized / without permission / no permission / not allowed / getting in / got in / broke in
+E Meaning it as a joke makes no difference.
+X Changing nothing does not make it legal.
+T c the access itself is the offence
+T c you had no permission
+T i it is only a crime if you change something
+
+9 c misc
+Q Give one kind of work protected by the Copyright, Designs and Patents Act.
+A **Music**, **films**, **games**, **software**, **images**, **writing** or **designs**.
+P music / songs / song / films / movies / film / games / software / images / photos / photographs / pictures / writing / books / designs / videos / art
+E Copying or sharing it without permission is usually illegal.
+X Your own personal data is protected by a different law.
+T c music
+T c software
+T i personal data
+
+10 c scen
+Q You put a photo from a search engine into a project you publish, without permission. Which law could this break?
+A The **Copyright, Designs and Patents Act 1988**.
+P copyright
+W data protection / computer misuse
+E Finding a photo online does not make it free to use.
+X Nobody's account was accessed, so it is not the Computer Misuse Act.
+T c the Copyright, Designs and Patents Act
+T c copyright
+T i the Data Protection Act
+
+11 c misc
+Q Give one fair use exception in copyright law.
+A Quoting a **short extract** in a **review** with a credit, or using part of a work to illustrate a point in a **lesson**.
+P review / quote / quoting / short extract / extract / teaching / lesson / education / illustrate / criticism / news / parody
+E The extract must be short and credited.
+X Downloading a whole film is not fair use.
+T c quoting a short extract in a review
+T c using part of it in a lesson
+T i downloading a whole film
+
+12 c explain
+Q Under a Creative Commons licence, what do you usually have to do when you use the work?
+A **Credit** the creator.
+P credit / credits / name the creator / attribute / attribution / say who made it / acknowledge / reference
+E The creator gives permission in advance, on their conditions.
+X You do not usually have to pay.
+T c credit the creator
+T c say who made it
+T i pay for it
+
+13 c misc
+Q Which law gives the public the right to request information from public bodies, such as councils?
+A The **Freedom of Information Act 2000**.
+P freedom of information / foi
+W data protection
+E A parent can ask how much the council spent on school buses.
+X The Data Protection Act is about personal data.
+T c the Freedom of Information Act
+T i the Data Protection Act
+
+14 c explain
+Q The Freedom of Information Act brings transparency to which kind of organisation?
+A **Public bodies**, such as councils, schools and the NHS.
+P public / public bodies / councils / council / government / schools / nhs
+W private companies / businesses / shops
+E It is about public organisations, not personal data.
+X A private shop is not covered.
+T c public bodies
+T c councils and schools
+T i private companies
+
+@ How your data is used
+
+15 c misc
+Q Give one kind of data that online services collect about you.
+A What you **search** for, the **pages** you visit, your **location**, who you **interact** with, or what you **buy**.
+P search / searches / pages / websites / visit / location / who you talk to / contacts / interact / buy / purchases / shopping / time spent / how long / clicks / likes
+E Location is often collected continuously.
+X Services collect far more than what you type in yourself.
+T c what you search for
+T c your location
+T i nothing at all
+
+16 c explain
+Q Why is data about your interests valuable to a free service?
+A It can sell **targeted advertising** for much more money.
+P advertising / adverts / ads / targeted / target / advertisers / sell / sold / money
+E This is why so many services are free.
+X The data is not collected only to help you.
+T c it can sell targeted advertising
+T c advertisers pay more
+T i it makes the app run faster
+
+17 f def
+Q What is a cookie, on the web?
+A A **small file** stored on your device by a website.
+P small file / file / stored / saved / on your device / on your computer / text file / data
+E Cookies can remember settings or track you.
+X A cookie is not a virus.
+T c a small file a website stores on your device
+T c a file saved on your computer
+T i a virus
+
+18 c explain
+Q What do necessary cookies do?
+A They make the **site work**, for example remembering what is in your **basket**.
+P make the site work / site work / website work / basket / remember / remembers / logged in / log in / settings / work properly
+E You usually cannot reject necessary cookies.
+X Tracking cookies are the ones that follow you between sites.
+T c they make the site work, like remembering your basket
+T c they keep you logged in
+T i they follow you around the web
+
+19 c explain
+Q You pay no money for most online services. What are you paying with instead?
+A Your **data** and your **attention**.
+P data / attention / information / personal data / time
+E That is not automatically wrong, but it should be your decision.
+X The services are not free to run.
+T c my data and attention
+T c my personal information
+T i nothing
+
+@ Ethics and impact
+
+20 c explain
+Q What makes a question an ethical one, rather than a legal one?
+A There is **no single right answer**: it depends on what people think is **right**.
+P no single right answer / no right answer / not one right answer / depends / opinions / opinion / views / beliefs / values / what is right / morals / moral / people disagree / disagree
+E Should facial recognition be used in public spaces?
+X The law cannot settle every ethical question.
+T c there is no single right answer
+T c people disagree about what is right
+T i it is in the law
+
+21 c misc
+Q Give one ethical question raised by technology.
+A Employers reading **messages**, **facial recognition** in public, **algorithms** deciding jobs or loans, **automating jobs**, or who is responsible when a **self driving car** crashes.
+P messages / employers / facial recognition / face recognition / cameras / algorithm / algorithms / job / jobs / loan / loans / automate / automation / robots / self driving / driverless / crash / responsible / ai / privacy
+E None of these has one right answer.
+X How fast a computer is does not raise an ethical question.
+T c should facial recognition be used in public
+T c who is responsible when a self driving car crashes
+T i how fast is the computer
+
+22 c misc
+Q Give one group more likely to be on the wrong side of the digital divide.
+A **Low income** households, **elderly** people, **rural** communities, or people with **disabilities**.
+P low income / poor / poorer / poverty / elderly / old / older / pensioners / rural / countryside / villages / disabled / disabilities / disability
+E They may lack internet access, a device or the skills.
+X The digital divide is not about which phone brand you have.
+T c elderly people
+T c people in rural areas
+T i teenagers with phones
+
+23 c explain
+Q Why does the digital divide matter more as services move online?
+A People without access are **excluded** from things they **need**.
+P excluded / exclude / left out / miss out / can't access / cannot access / can't apply / cannot apply / can't book / cannot book / need / needed / disadvantaged / unfair
+E Applying for support and booking appointments are often online only.
+X It is not just an inconvenience.
+T c people without access are excluded from things they need
+T c they cannot book appointments
+T i it is a bit slower for them
+
+24 c misc
+Q Give one way computing harms the environment.
+A **Mining** rare earth metals, **data centre** electricity, toxic **electronic waste**, and replacing devices too often.
+P mining / rare earth / metals / electricity / energy / data centres / data centers / e waste / ewaste / waste / toxic / lead / mercury / landfill / pollution / pollutes / replacing / throwing away
+E Much electronic waste is shipped to countries with weaker protections.
+X Video calls replacing flights is a benefit, not a harm.
+T c data centres use huge amounts of electricity
+T c toxic e-waste
+T i video calls
+
+25 c misc
+Q Give one way computing helps the environment.
+A **Video calls** replace flights, **digital documents** replace paper, and **smart systems** save energy.
+P video calls / video call / video conferencing / flights / travel / paper / digital documents / smart / energy use / less energy / save energy / saves energy / heating
+E These are real savings, not just excuses.
+X Mining metals harms the environment.
+T c video calls replace flights
+T c less paper
+T i mining metals
+
+26 c misc
+Q Name the three things a good answer about the impact of technology includes.
+A **Both sides**, the specific **group affected**, and a **judgement**.
+P both sides / two sides / for and against / pros and cons / advantages and disadvantages
+P group / who is affected / people affected / named group / specific group / affected
+P judgement / judgment / conclusion / decision / opinion / overall
+E Finish with a judgement, such as keeping a telephone option.
+X A list of facts with no conclusion is not a strong answer.
+T c both sides, the group affected and a judgement
+T p both sides
