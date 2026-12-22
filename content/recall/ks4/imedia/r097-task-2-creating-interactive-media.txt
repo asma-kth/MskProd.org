@@ -1,0 +1,292 @@
+@ What Task 2 asks you to do
+
+1 c misc
+Q Task 2 of R097 covers which stage of the product?
+A **Creating** it: Topic Area 2.
+P creating / create / creation / build / building / making / make / topic area 2 / ta2
+W planning / reviewing / testing
+E Task 1 plans it and Task 3 tests and reviews it.
+X Planning is Task 1.
+T c creating it
+T c TA2
+T i planning
+
+@ Step by step
+
+2 c misc need=2
+Q Give two things done to images when preparing them.
+A **Crop**, **resize**, **convert** and **compress**.
+P crop / cropped / cropping
+P resize / resized / resizing / scale
+P convert / converted / converting / change format
+P compress / compressed / compressing / compression / optimise / optimize
+E Keep before and after evidence with file sizes.
+X A filter is not preparation.
+T c crop and resize
+T c convert and compress
+T p crop
+T i add a filter
+
+3 c misc need=2
+Q Give two things done to audio when preparing it.
+A **Trim** and **normalise** it, then compress it.
+P trim / trimmed / trimming / cut
+P normalise / normalize / normalised / level / levels / volume / balance
+P compress / compressed / convert / mp3 / fade / fades
+E Every clip should play at a sensible level.
+X Cropping is for images.
+T c trim and normalise
+T c cut it and balance the volume
+T p trim it
+T i crop it
+
+4 c misc need=2
+Q Which two accessibility items are written while preparing the assets?
+A **Alt text** and **captions**.
+P alt text / alternative text / alt
+P captions / caption / subtitles / transcript / transcripts
+E Alt text for images, captions for video.
+X A mood board is a planning document.
+T c alt text and captions
+T p alt text
+T i a mood board
+
+5 c explain
+Q After building every screen with placeholders, what should you do before adding content?
+A **Click through it end to end**.
+P click through / click every / test / tested / testing / try every link / check every link / check the links / check the navigation / end to end / every link
+E The structure must work before content goes in.
+X Styling comes last.
+T c click through it end to end
+T c test every link
+T i style it
+
+6 c misc
+Q In the build order, what comes straight after building the structure?
+A Adding the **content**.
+P content / text / images / media / real content
+W styling / style / colours
+E Styling comes last.
+X Styling before the content wastes time.
+T c the content
+T c adding the real text and images
+T i styling
+
+7 c explain
+Q What should real content be checked against when it is added?
+A The **plan**.
+P plan / planning / wireframe / wireframes / script / asset table / brief / navigation diagram
+E The plan says what goes on each screen.
+X The colour scheme is applied later.
+T c the plan
+T c the wireframes and script
+T i the colour scheme
+
+8 c misc
+Q A hotspot, a button and a quiz answer must all give the user what?
+A **Feedback**.
+P feedback / response / confirmation / message / pressed state / sound / visible change / reaction
+E The user should know the action worked.
+X A delay is not feedback.
+T c feedback
+T c a visible response
+T i a delay
+
+9 c misc
+Q When is styling applied in Task 2?
+A **Last**, using the colours, fonts and layout from the plan.
+P last / at the end / final / finally / after the content / after content / after the structure / once the structure
+W first / at the start
+E It is applied consistently across every screen.
+X Styling first means restyling when the structure changes.
+T c last
+T c after the content is in
+T i first
+
+10 c explain
+Q Why test each link and feature as it is built?
+A Faults are found while they are **cheap to fix**.
+P cheap / cheaper / easier to fix / easy to fix / quicker to fix / early / earlier / sooner / before they spread / find problems / catch / caught
+E Testing is not only a final stage.
+X It is not just a rule to follow.
+T c faults are found while they are cheap to fix
+T c problems are caught early
+T i it is required
+
+11 c misc
+Q After exporting, where must the exported version be tested?
+A On the **client's device**: the target device.
+P client's device / target device / device / their device / kiosk / tablet / phone / where it will run / where it runs
+E That is the version the client will use.
+X Testing only in the editor is not enough.
+T c on the client's device
+T c on the target device
+T i in the editor
+
+12 c explain
+Q Why keep the source project as well as the export?
+A The source is the only version that can be **edited** properly.
+P edit / edited / editing / editable / change / changes / fix / fixes / update / updates / improve / later
+E Exports run, but cannot be edited properly.
+X The source is not kept for its size.
+T c it is the only version that can be edited properly
+T c so you can make changes later
+T i it is smaller
+
+13 c explain
+Q Why compress video before adding it to the product?
+A So the product **loads quickly** and plays **smoothly** on the device.
+P loads quickly / load quickly / faster / quicker / quickly / smaller / smaller files / less storage / smooth / smoothly / lag / buffering / speed / performance
+E Check the quality by eye afterwards.
+X Compression does not improve quality.
+T c so it loads quickly
+T c smaller files play smoothly
+T i to improve quality
+
+@ Evidence of your process
+
+14 c misc need=2
+Q Give two kinds of screenshot that evidence your process.
+A Screenshots of **each pass**, structure, content and design, and of the **tools and settings** used for each technique.
+P each pass / passes / structure / content / design / stages / stage / progress
+P tools / tool / settings / setting / technique / techniques
+E Each technique needs its tool, settings and reason.
+X The finished product alone shows no process.
+T c screenshots of each stage and of the tools and settings
+T p screenshots of the tools
+T i the finished product only
+
+15 c misc need=2
+Q What should before and after evidence of a repurposed asset show?
+A The **change**, with the **tool**, the **settings**, and the **file sizes**.
+P file sizes / file size / size / sizes / kb / mb
+P tool / tools / settings / setting / change / changes / difference
+E The file sizes prove the optimisation.
+X Showing only the final asset hides the work.
+T c the file sizes and the settings used
+T p the file sizes
+T i nothing
+
+16 c explain
+Q What does the before and after evidence for a compressed image prove?
+A That the file got **smaller** with **no visible loss** of quality.
+P smaller / reduced / fewer kb / file size / no visible loss / no loss / same quality / looks the same / still looks good
+E Compare the file sizes and check by eye.
+X It does not prove the image is better.
+T c the file got smaller with no visible loss
+T c it looks the same but is smaller
+T i nothing
+
+17 c explain
+Q Why save your versions with a naming convention?
+A So the **development** can be **followed** and earlier work **recovered**.
+P development / progress / followed / follow / recover / recovered / go back / earlier / previous / organised / organized / find / sorted
+E Versions are part of the evidence.
+X Versions are not just clutter.
+T c so the development can be followed and earlier versions recovered
+T c to go back if needed
+T i to fill space
+
+18 c explain
+Q Why does evidence of different skills show more than one feature built many times?
+A The criteria ask for a **range**.
+P range / breadth / variety / wide / several skills / criteria / mark scheme / marking grid
+E Each skill should be used for a reason.
+X Repeating one feature shows one skill.
+T c the criteria ask for a range
+T c it shows a variety of skills
+T i it takes longer
+
+19 c misc need=2
+Q Give two skill areas a range should cover in Task 2.
+A **Combining media**, **navigation**, **interactivity**, **audio and video editing**, **optimisation** and **accessibility**.
+P combining media / combine / combining
+P navigation / links
+P interactivity / interactive / buttons / hotspots / quizzes
+P audio / video / editing / sound
+P optimisation / optimization / optimising / compress / compression
+P accessibility / accessible / alt text / captions
+E Each used for a reason.
+X Colour choice alone is not a skill area.
+T c navigation and interactivity
+T c audio editing and optimisation
+T p accessibility
+T i the colours
+
+20 c scen need=2
+Q The wireframe put the Listen button under the text, but shorter visitors could not see it. What was done, and how was it checked?
+A It was **moved** beside the photograph, and the first **tester found it** straight away.
+P moved / move / beside / next to / relocated / higher
+P tester / testers / tested / test / found it / user found / checked
+E A change with a reason and a test is strong evidence.
+X Deleting the button would lose the feature.
+T c it was moved beside the photo and a tester found it straight away
+T p it was moved
+T i it was deleted
+
+21 c explain
+Q A screen ends up different from its wireframe. What must your evidence include?
+A The **reason** for the change.
+P reason / reasons / explain / explanation / justify / justification
+W redraw / change it back
+E A change with a reason shows judgement.
+X Redrawing the wireframe hides the decision.
+T c the reason for the change
+T c an explanation
+T i nothing
+
+@ Before you hand in
+
+22 c misc
+Q What must be true of every screen from the navigation diagram before you hand in?
+A It **exists**, and **every link works**.
+P exists / exist / built / every link works / links work / working links / linked / reachable
+E Click through every route.
+X Being coloured is not enough.
+T c it exists and every link works
+T c it is built and linked
+T i it is coloured
+
+23 c misc
+Q What does consistency mean for the design in Task 2?
+A The look from the plan applied the **same way on every screen**.
+P same / same way / every screen / all screens / every page / matching / match / uniform
+W different
+E Users learn the product once.
+X Changing the style on each screen confuses users.
+T c the same look on every screen
+T c every page matches
+T i every screen different
+
+24 c misc need=2
+Q Before you hand in, which accessibility features must the product actually have?
+A **Alt text**, **captions**, **contrast**, and **keyboard access**.
+P alt text / alternative text / alt
+P captions / caption / subtitles / transcripts / transcript
+P contrast
+P keyboard / tab key / tab
+E Planned accessibility must be built.
+X Bright colours are not an accessibility feature.
+T c alt text and captions
+T c contrast and keyboard access
+T p captions
+T i bright colours
+
+25 c explain
+Q Why is a feature that gives no feedback a problem?
+A Users **tap again**, thinking it did nothing, and break things.
+P tap again / taps again / tapped again / press again / click again / clicks again / twice / repeat / break / breaks / broken / confused / unsure / not sure it worked / think it is broken / think it's broken / thinks it is broken
+E A pressed state, a sound or a message all count.
+X Volume is not the problem.
+T c users tap again and break things
+T c they think it is broken
+T i it is too loud
+
+26 c exam self exam=3
+Q Explain how you would evidence the repurposing of a photograph for a kiosk screen.
+A Show the **original and the result** side by side, with the **tool and settings** used: crop, resize to the display width, compress. Give the **file sizes** before and after, and explain why each step was needed.
+P Shows before and after images
+P Names the tools and settings used, such as resize and compress
+P Gives the file sizes or explains why each step was needed
+E Before and after, tool and settings, sizes and reasons.
+X A single screenshot of the final image earns little.
