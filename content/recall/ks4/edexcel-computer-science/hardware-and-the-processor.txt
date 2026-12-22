@@ -1,0 +1,54 @@
+@ Components of a computer system
+
+1 f misc need=2
+Q Give two examples of input devices.
+A A **keyboard**, **mouse**, **microphone**, **sensor** or **camera**.
+P keyboard / mouse / microphone / mic / sensor / sensors / camera / webcam / scanner / touchscreen / touch screen / joystick / controller / trackpad / touchpad
+P keyboard / mouse / microphone / mic / sensor / sensors / camera / webcam / scanner / touchscreen / touch screen / joystick / controller / trackpad / touchpad
+W printer / speaker / speakers / monitor / projector
+E Input devices bring data into the system.
+X A printer is an output device.
+T c a keyboard and a mouse
+T c a microphone and a sensor
+T p a keyboard
+
+2 f misc need=2
+Q Give two examples of output devices.
+A A **screen**, **printer**, **speaker** or **motor**.
+P screen / monitor / display / printer / speaker / speakers / motor / motors / projector / headphones / actuator / light / lights / led
+P screen / monitor / display / printer / speaker / speakers / motor / motors / projector / headphones / actuator / light / lights / led
+W keyboard / mouse / microphone / sensor
+E Output devices present the results of processing.
+X A keyboard is an input device.
+T c a screen and a printer
+T c speakers and a motor
+T p a printer
+
++ 3-33 = ks4/aqa-computer-science/systems-architecture#1-31
+
+@ What makes a processor faster
+
++ 34-39 = ks4/aqa-computer-science/systems-architecture#32-37
+
+40 c explain
+Q Why did processor clock speeds stop climbing around 2005?
+A **Heat** and **power consumption** rise faster than speed does.
+P heat / hot / hotter / overheat / overheating / power / energy / electricity / cooling / temperature
+E Designers added more cores instead.
+X Clock speeds did not stop because faster clocks were impossible to build.
+T c heat and power consumption rise faster than speed
+T c the chips got too hot
+T i nobody needed more speed
+
++ 41 = ks4/aqa-computer-science/systems-architecture#38
++ 42-44 = ks4/aqa-computer-science/systems-architecture#40-42
++ 45-47 = ks4/aqa-computer-science/systems-architecture#43-45
++ 48-49 = ks4/aqa-computer-science/systems-architecture#47-48
++ 50-52 = ks4/aqa-computer-science/systems-architecture#50-52
+
+@ Embedded systems
+
++ 53-54 = ks4/aqa-computer-science/systems-architecture#55-56
++ 55-57 = ks4/aqa-computer-science/systems-architecture#60-62
++ 58-59 = ks4/aqa-computer-science/systems-architecture#64-65
++ 60 = ks4/aqa-computer-science/systems-architecture#71

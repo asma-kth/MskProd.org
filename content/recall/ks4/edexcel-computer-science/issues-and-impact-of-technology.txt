@@ -1,0 +1,114 @@
+@ Categories and the environment
+
++ 1-12 = ks4/computer-science/ethical-legal-cultural-environmental#1-12
+
+13 c explain
+Q Why does an environmental evaluate answer that only gives the costs rarely reach the top band?
+A It must be **balanced**: computing also enables **savings**, and the question is whether they **outweigh** the costs.
+P balanced / balance / both sides / benefits / benefit / savings / saves / outweigh / outweighs / for and against / positives / advantages / pros and cons
+E Fewer journeys and less paper are genuine savings.
+X Listing more costs does not fix a one sided answer.
+T c it must be balanced, because computing also saves energy and travel
+T c it needs both sides and whether the savings outweigh the costs
+T i it needs more costs
+
+@ Privacy
+
++ 14 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#13
+
+15 c misc
+Q Name the three questions that run through every privacy issue.
+A **Who holds** the data, what they may **do with it**, and what happens when it **leaks**.
+P all: holds / hold / who has / stores / store & do with / use it / uses / allowed / may do & leak / leaks / leaked / breach / breached / stolen / lost
+E Data once released cannot be recalled.
+X How big the file is does not matter to privacy.
+T c who holds it, what they may do with it, and what happens when it leaks
+T c who has the data, how they can use it, and what if it is stolen
+T i how big the data is
+
+16 c explain
+Q Why is a data leak so serious for privacy?
+A Data once released **cannot be recalled**.
+P cannot be recalled / can't be recalled / cannot be taken back / can't be taken back / can't get it back / cannot get it back / can't be undone / cannot be undone / permanent / permanently / forever / copied / out there
+E A leaked dataset is copied within hours.
+X Deleting the original does not remove the copies.
+T c once released, it cannot be recalled
+T c you can never get it back
+T i it can be deleted afterwards
+
+17 c misc need=2
+Q Give two kinds of data that services collect simply because they are used.
+A **Location history**, **search terms**, **purchase records** and **messages**.
+P location / locations / where you go / search / searches / search terms / purchase / purchases / shopping / buy / messages / browsing / websites visited / clicks / contacts
+P location / locations / where you go / search / searches / search terms / purchase / purchases / shopping / buy / messages / browsing / websites visited / clicks / contacts
+E Together they build a detailed picture of a person.
+X The data is often not asked for directly.
+T c location history and search terms
+T c what you buy and who you message
+T p location
+
+@ The digital divide and automation
+
+18 c misc need=2
+Q Give two things that affect who can use online services well.
+A **Cost**, **connection quality**, **disability** and **confidence**.
+P cost / costs / money / afford / price / poverty / connection / internet / broadband / signal / coverage / disability / disabled / disabilities / confidence / skills / skill / age / elderly / devices / device
+P cost / costs / money / afford / price / poverty / connection / internet / broadband / signal / coverage / disability / disabled / disabilities / confidence / skills / skill / age / elderly / devices / device
+E These are the causes of the digital divide.
+X Interest alone is not the issue: access is not equal.
+T c cost and connection quality
+T c disability and confidence
+T p cost
+
+19 c explain
+Q As services move online by default, why is the digital divide more than an inconvenience?
+A The people least able to get online are often those who **depend on the services most**.
+P depend / depends / most depend / depend on them most / rely / relies / reliant / need them most / most need / excluded / exclude / left out / vulnerable / inequality / unequal / unfair
+E It is a genuine inequality.
+X It is not just slower for them: they can be shut out.
+T c the people least able to get online often depend on the services most
+T c it excludes vulnerable people who need the services
+T i it is a little slower for them
+
+20 c explain
+Q What effect does automation have on jobs?
+A It **removes some jobs** and **creates others**, but rarely in the same place or for the same people.
+P removes / remove / lose / lost / loses / replaces / replace / fewer jobs / creates / create / new jobs / unemployment / redundant / redundancy / different jobs / different skills
+E A displaced warehouse worker is not simply retrained as a robotics engineer.
+X Automation does not only create jobs.
+T c it removes some jobs and creates others
+T c people lose jobs to machines
+T i it has no effect
+
+@ Emerging technologies
+
+21 c compare
+Q How is a machine learning system different from a traditional program?
+A It is **trained on data** rather than **programmed with rules**.
+P trained / training / learns / learn / learning from data / examples / not programmed / no rules / without rules / patterns / from data
+E It can find patterns people cannot.
+X It is not simply a faster computer.
+T c it is trained on data rather than programmed with rules
+T c it learns patterns from examples
+T i it is a faster computer
+
+22 c explain
+Q Where does the bias in a machine learning system come from?
+A Its **training data**.
+P training data / data it was trained on / data it learns from / data / training / examples / historical data / past data
+E It reproduces that bias consistently and at scale.
+X The bias is not usually written in as a rule.
+T c its training data
+T c biased data it learned from
+T i the screen
+
++ 23-24 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#41-42
++ 25 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#40
++ 26-27 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#38-39
++ 28-29 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#43-44
+
+@ Writing the extended answer
+
++ 30-32 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#45-47
++ 33-34 = ks4/computer-science/ethical-legal-cultural-environmental#27-28
++ 35 = ks4/computer-science/ethical-legal-cultural-environmental#30

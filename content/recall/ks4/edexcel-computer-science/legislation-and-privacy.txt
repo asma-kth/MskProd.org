@@ -1,0 +1,126 @@
+@ Data Protection Act 2018
+
++ 1-3 = ks4/computer-science/ethical-legal-cultural-environmental#13-15
++ 4-6 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#17-19
+
+7 c misc need=2
+Q Name two lawful bases for processing personal data.
+A **Consent**, a **contract**, a **legal obligation** or **legitimate interests**.
+P consent / contract / contracts / legal obligation / law requires / required by law / legitimate interest / legitimate interests / vital interests / public task
+P consent / contract / contracts / legal obligation / law requires / required by law / legitimate interest / legitimate interests / vital interests / public task
+E Consent is only one of the lawful bases.
+X Being a large company is not a lawful basis.
+T c consent and a contract
+T c a legal obligation and legitimate interests
+T p consent
+
+8 c misc need=2
+Q Give two examples of personal data.
+A A **name**, **address**, **date of birth**, **photo** or **location**.
+P name / names / address / addresses / date of birth / birthday / age / phone number / phone / email / photo / photograph / picture / location / medical / health / bank / national insurance / passport / fingerprint
+P name / names / address / addresses / date of birth / birthday / age / phone number / phone / email / photo / photograph / picture / location / medical / health / bank / national insurance / passport / fingerprint
+E Personal data can identify a living person.
+X The weather forecast is not personal data.
+T c a name and an address
+T c date of birth and a photo
+T p a name
+
+9 c explain
+Q A fitness app lawfully records where members run. Why is showing a member's usual route to other users still an ethical question?
+A A lawful basis settles whether it is **allowed**, not whether it is **right**: it could put the member's **safety** at risk.
+P safety / safe / unsafe / danger / dangerous / risk / at risk / stalk / stalked / stalking / followed / found / track them / right / ethical / not whether it is right / harm
+E Legislation sets the floor; ethics asks what is right.
+X Being legal does not make it right.
+T c it may be allowed, but it could put the member's safety at risk
+T c someone could stalk them
+T i it is illegal
+
+@ Computer Misuse Act 1990
+
++ 10 = ks4/computer-science/ethical-legal-cultural-environmental#16
++ 11-12 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#21-22
+
+13 c explain
+Q Why does spreading malware break the Computer Misuse Act?
+A It is **unauthorised modification** of computer material.
+P modification / modify / modifies / modifying / changes / changing / alters / altering / deleting / deletes / damage / damaging
+E Deleting files is unauthorised modification too.
+X It is not a copyright offence.
+T c it is unauthorised modification of computer material
+T c it changes files without permission
+T i it breaks copyright
+
++ 14 = ks4/computer-science/ethical-legal-cultural-environmental#17
+
+15 c explain
+Q Why does "it is illegal" earn nothing for a question about a hacking scenario?
+A The Act must be **named and applied**: say which **offence** it is and **why**, such as access **without authorisation**.
+P name the act / names the act / which act / computer misuse / apply / applied / applying / which offence / offence / no authorisation / without authorisation / unauthorised / without permission / scenario
+E "An offence under the Computer Misuse Act, because they accessed records they had no authorisation to see" is a full answer.
+X Saying it is wrong without the law and the reason earns nothing.
+T c you must name the Act and apply it, such as unauthorised access
+T c say it breaks the Computer Misuse Act because they had no permission
+T i because it is not illegal
+
+@ Copyright, Designs and Patents Act 1988
+
++ 16-18 = ks4/computer-science/ethical-legal-cultural-environmental#18-20
++ 19 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#27
+
+@ Software licensing
+
++ 20-25 = ks4/computer-science/ethical-legal-cultural-environmental#21-26
++ 26-27 = ks4/aqa-computer-science/ethical-legal-and-environmental-impacts#34-35
+
+28 c term
+Q Give one restriction a proprietary licence usually places on users.
+A No **source code**, no **modifying** or **redistributing**, and a **limited number of installations**.
+P source code / no code / can't modify / cannot modify / not modify / can't change / cannot change / can't redistribute / cannot redistribute / not redistribute / can't share / cannot share / can't copy / cannot copy / installations / number of computers / number of machines / limited
+E The licence sets what users may do.
+X A proprietary licence does not let you give copies away.
+T c you cannot modify or redistribute it
+T c it can only be installed on a limited number of machines
+T i you can change the code
+
+29 c scen
+Q Give one reason a school might choose open source software.
+A It is usually **free of charge** and can be installed on **any number of machines**.
+P free / free of charge / cost / costs nothing / no cost / cheap / cheaper / any number / as many / many machines / every computer / all computers / unlimited / modify / adapt / customise / customize
+W guaranteed support / support contract
+E The argument against is support: nobody is obliged to fix anything.
+X Open source does not come with guaranteed support.
+T c it is free and can go on any number of machines
+T c it costs nothing
+T i it has guaranteed support
+
+30 c scen
+Q Why might a hospital choose proprietary software for its critical systems?
+A A **support contract** guarantees faults are **fixed within a set time**.
+P support / contract / guaranteed / guarantee / guarantees / response time / response times / fixed quickly / fixed fast / set time / vendor / company / responsible / accountable
+E That can be worth far more than the licence fee saved.
+X Proprietary software is not free of bugs.
+T c a support contract guarantees fixes within a set time
+T c the vendor must fix problems quickly
+T i it never has bugs
+
+@ Privacy in practice
+
+31 c misc
+Q Name the three questions worth asking about the privacy of any system.
+A **What data** is collected, **who can see** it, and what happens when it **leaks**.
+P all: collected / collect / collects / what data & who can see / see it / access / who has & leak / leaks / leaked / breach / breached / stolen / lost
+E An answer that covers only the first is not complete.
+X The speed of the system is not a privacy question.
+T c what is collected, who can see it, and what happens when it leaks
+T c what data, who has access, and what if it is stolen
+T i how fast it is
+
+32 c explain
+Q Why does most privacy loss happen without breaking any law?
+A Legislation **sets the floor**: data is collected lawfully as a **side effect** of use, through **consent**, and by **combining** harmless pieces.
+P floor / minimum / lawful / lawfully / legal / by-product / by product / side effect / consent / agreed / agree / combine / combined / combining / aggregation / together / choices
+E Location, purchases and messages together identify a person precisely.
+X Most loss is not caused by hackers.
+T c the law only sets the floor, and data is collected lawfully as a side effect of use
+T c people agree to it and harmless data is combined
+T i hackers cause it all

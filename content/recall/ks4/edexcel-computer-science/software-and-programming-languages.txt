@@ -1,0 +1,36 @@
+@ System software and the operating system
+
++ 1-7 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#4-10
++ 8-13 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#12-17
++ 14-20 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#20-26
+
+@ Utility software
+
++ 21-28 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#28-35
+
+29 c term
+Q What does disk clean up software do?
+A It removes **temporary and unnecessary files** to **free up space**.
+P temporary / temp / unnecessary / unneeded / not needed / junk / unused / old files / leftover / cache / reclaim / reclaims / free up / frees up / freeing up / space
+E It is utility software: maintenance, not part of the operating system's core job.
+X It does not rearrange files: that is defragmentation.
+T c it removes temporary files to free up space
+T c it deletes junk files
+T i it rearranges the parts of files
+
++ 30 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#37
++ 31 = ks4/aqa-computer-science/hardware-software-and-the-operating-system#39
+
+@ High and low level languages
+
++ 32 = ks4/aqa-computer-science/classification-of-programming-languages#1
++ 33-39 = ks4/aqa-computer-science/classification-of-programming-languages#3-9
++ 40-41 = ks4/aqa-computer-science/classification-of-programming-languages#11-12
++ 42-45 = ks4/aqa-computer-science/classification-of-programming-languages#14-17
+
+@ Translators
+
++ 46-51 = ks4/aqa-computer-science/classification-of-programming-languages#20-25
++ 52-55 = ks4/aqa-computer-science/classification-of-programming-languages#27-30
++ 56-58 = ks4/aqa-computer-science/classification-of-programming-languages#32-34
++ 59-60 = ks4/aqa-computer-science/classification-of-programming-languages#36-37

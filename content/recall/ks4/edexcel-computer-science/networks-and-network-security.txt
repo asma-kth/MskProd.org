@@ -1,0 +1,67 @@
+@ Networks and hardware
+
++ 1 = ks4/computer-science/networks-and-topologies#1
++ 2-4 = ks4/computer-science/networks-and-topologies#4-6
++ 5-9 = ks4/computer-science/networks-and-topologies#9-13
+
+@ MAC and IP addresses
+
++ 10 = ks4/computer-science/protocols-and-layers#5
++ 11-13 = ks4/computer-science/protocols-and-layers#9-11
++ 14-17 = ks4/computer-science/protocols-and-layers#13-16
+
+@ Topologies
+
++ 18-23 = ks4/computer-science/networks-and-topologies#23-28
++ 24 = ks4/computer-science/networks-and-topologies#34
+
+@ Wired and wireless
+
++ 25-27 = ks4/computer-science/protocols-and-layers#1-3
+
+@ Protocols and layers
+
++ 28 = ks4/computer-science/protocols-and-layers#17
++ 29-31 = ks4/computer-science/protocols-and-layers#19-21
++ 32-33 = ks4/computer-science/protocols-and-layers#24-25
++ 34 = ks4/aqa-computer-science/protocols-and-layers#13
++ 35 = ks4/aqa-computer-science/protocols-and-layers#18
++ 36-38 = ks4/aqa-computer-science/protocols-and-layers#19-21
++ 39 = ks4/computer-science/protocols-and-layers#28
++ 40 = ks4/computer-science/protocols-and-layers#29
++ 41 = ks4/aqa-computer-science/protocols-and-layers#28
+
+@ Threats
+
++ 42-46 = ks4/computer-science/network-security#1-5
++ 47-49 = ks4/computer-science/network-security#7-9
+
+50 c def
+Q What is pretexting?
+A **Inventing a scenario** to persuade someone to hand over information.
+P invent / invents / inventing / invented / made up / make up / makes up / fake story / false story / scenario / pretend / pretends / pretending / lie / lies / lying
+W watching / over their shoulder / trying every password
+E For example, pretending to be from IT and needing a password to fix an urgent fault.
+X Pretexting is not watching someone type: that is shouldering.
+T c inventing a scenario to get someone to hand over information
+T c pretending to be from IT to get a password
+T i watching someone type their password
+
++ 51 = ks4/computer-science/network-security#11
+
+52 c explain
+Q Against a brute force attack, why does a longer password help so much?
+A Each extra character **multiplies** the number of **combinations** to try.
+P combinations / possibilities / possible passwords / multiplies / multiplied / many more / far more / more to try / longer to crack / longer to guess / takes longer / exponentially
+E A long password can take far too long to crack.
+X Complexity helps less than length does.
+T c each extra character multiplies the combinations to try
+T c there are far more possibilities, so it takes longer to crack
+T i it is easier to remember
+
++ 53-58 = ks4/computer-science/network-security#14-19
+
+@ Protection
+
++ 59-67 = ks4/computer-science/network-security#20-28
++ 68 = ks4/aqa-computer-science/cyber-security#26
