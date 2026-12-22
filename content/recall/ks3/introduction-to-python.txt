@@ -1,0 +1,295 @@
+@ Output and variables
+
+1 f output
+Q What does `print("Hello")` display?
+A **Hello**.
+P hello
+W print
+E The quotation marks are not shown.
+X `print` itself does not appear in the output.
+T c Hello
+T i print Hello
+
+2 f explain
+Q In a `print` statement, what must text go inside?
+A **Quotation marks**.
+P quotation marks / quotation / quotes / quote marks / speech marks / inverted commas
+W brackets only
+E `print("My name is Sam")` prints the words inside the quotation marks.
+X Numbers do not need quotation marks; text does.
+T c quotation marks
+T c speech marks
+T i nothing
+
+3 c compare need=2
+Q What is the difference between `print(42)` and `print("42")`?
+A The first prints a **number**; the second prints **text**.
+P number / integer / int / numbers
+P text / string / str / words
+E Both look the same on screen, but Python treats them differently.
+X Quotation marks turn the digits into text.
+T c the first is a number and the second is text
+T c one is an integer and one is a string
+T p one is a number
+
+4 f def need=2
+Q What does a variable do in a program?
+A It **stores** a value under a **name**.
+P store / stores / holds / keeps / saves / remembers / box / container
+P name / named / label / labelled
+E `age = 12` stores 12 under the name `age`.
+X A variable's value can change; it is not fixed.
+T c it stores a value under a name
+T c a named box that holds a value
+T p it stores data
+
+5 c explain
+Q In Python, what does the equals sign in `age = 12` mean?
+A **Put** the value 12 into the variable `age`; it does not mean the two sides are equal.
+P put / puts / store / stores / stored / assign / assigns / assigned / give / gives / sets / set / saves / into the variable / into the box
+W the same / same as / is equal
+E `score = score + 10` works out the right side first, then puts the answer in.
+X It is not a maths equation.
+T c put 12 into age
+T c it stores 12 in the variable
+T i age is the same as 12
+
+6 c explain
+Q Why is `2score` not allowed as a variable name?
+A A name **cannot start with a digit**.
+P can't start with a number / cannot start with a number / can't start with a digit / cannot start with a digit / can't begin with / cannot begin with / mustn't start / must not start / starts with a number / starts with a digit / begins with a number / begins with a digit / number at the start / digit at the start / number first / digit first / starts with 2 / begins with 2
+E `score2` would be allowed.
+X The problem is not the length of the name.
+T c a name cannot start with a digit
+T c it starts with a number
+T i it is too long
+
+7 c explain
+Q Why is `first name` not allowed as a variable name?
+A It has a **space** in it.
+P space / spaces
+E Use `first_name` or `firstName` instead.
+X Two words are fine if they are joined.
+T c it has a space
+T c there is a space in the middle
+T i it is too short
+
+8 c explain
+Q Python is case sensitive. What does that mean for `Score` and `score`?
+A They are **different** variables.
+P different / not the same / two variables / separate / 2 variables
+W the same variable / same thing
+E A capital letter makes a different name.
+X Python does not treat them as one variable.
+T c they are different variables
+T c they are not the same
+T i they are the same variable
+
+9 c output
+Q What is printed?
+```python
+score = 0
+score = score + 10
+print(score)
+```
+A **10**.
+P all: 10
+W 10 or / or 10 / 0 or / or 0 / 20 or / or 20
+E The right side is worked out first: 0 + 10 is 10.
+X The program prints the value of score, not the word score.
+T c 10
+T i 0
+
+10 c trace
+Q What is the value of `x` at the end?
+```python
+x = 5
+x = x * 2
+x = x + 1
+```
+A **11**.
+P 11
+E 5 times 2 is 10, and then 1 is added.
+X Each line changes x, so the last value counts.
+T c 11
+T i 5
+
+@ Input and data types
+
+11 f explain
+Q What type of data does `input()` always give you?
+A **Text**: a string.
+P text / string / str
+W number / integer / int
+E Even if the user types 7, Python stores the text "7".
+X `input()` never gives a number on its own.
+T c text
+T c a string
+T i a number
+
+12 c explain
+Q `age = input("How old are you? ")` is followed by `print(age + 1)`. Why does this cause an error?
+A `age` holds **text**, and you cannot add a number to text.
+P text / string / str / not a number / isn't a number / can't add / cannot add / can't add a number to text
+E `int(input(...))` converts the text into a number first.
+X The error is not the brackets: it is the data type.
+T c age is text, so you cannot add 1 to it
+T c it is a string, not a number
+T i print is spelled wrong
+
+13 c misc
+Q Which function turns the text "7" into the number 7?
+A **int()**.
+P int / int() / integer
+W str / str()
+E `int(input("Age? "))` converts typed text into a whole number.
+X `str()` does the opposite: it turns a number into text.
+T c int()
+T c int
+T i str()
+
+14 f output
+Q Which data type is `"hello"`?
+A **str**, a string.
+P str / string / text
+W int / float / bool
+E Text in quotation marks is a string.
+X It is not a number.
+T c str
+T c a string
+T i int
+
+15 c output
+Q Which data type is `True`?
+A **bool**.
+P bool / boolean
+W str / string / int
+E `True` and `False` are the only two Boolean values.
+X Without quotation marks, True is not text.
+T c bool
+T c Boolean
+T i string
+
+16 f output
+Q Which data type is `7`?
+A **int**, an integer.
+P int / integer
+W float / str / string
+E Whole numbers are integers.
+X 7.0 would be a float, because it has a decimal point.
+T c int
+T c integer
+T i float
+
+17 c explain
+Q `score` holds 15. Why does `print("You scored " + score)` fail?
+A You cannot join **text and a number** without **converting** it first.
+P convert / converted / converting / str / not a string / isn't a string / not text / isn't text / text and a number / text and number / can't join / cannot join / can't add / cannot add / number to text
+E `str(score)` turns the number into text so it can be joined.
+X The space inside the quotation marks is not the problem.
+T c you cannot join text and a number without converting it
+T c score needs to be turned into a string with str()
+T i the space is wrong
+
+@ Making decisions
+
+18 f misc
+Q What must go at the end of an `if` line in Python?
+A A **colon**.
+P colon
+W semicolon / semi colon / full stop
+E `if age >= 13:` ends with a colon.
+X A missing colon causes a syntax error.
+T c a colon
+T i a semicolon
+
+19 c compare need=2
+Q What is the difference between `=` and `==` in Python?
+A `=` **puts** a value into a variable; `==` **compares** two values.
+P assign / assigns / put / puts / store / stores / sets / give / gives
+P compare / compares / comparing / check / checks / test / tests / is equal to / equal to / the same as
+E `if age == 13:` compares; `age = 13` stores.
+X Using one equals sign in an if is a common error.
+T c = puts a value in, == compares
+T c one assigns and two checks if equal
+T p == compares
+
+20 c term
+Q What does `!=` mean?
+A **Is not equal to**.
+P not equal / not equal to / isn't equal / not the same / different / doesn't equal / does not equal
+E `if answer != "yes":` runs when the answer is anything except yes.
+X `!=` is not the same as `==`.
+T c not equal to
+T c different from
+T i equal to
+
+21 c output
+Q `age = 15`. What does `age >= 13` give?
+A **True**.
+P true
+W false
+E 15 is greater than or equal to 13.
+X The comparison gives a Boolean, not a number.
+T c True
+T i False
+
+22 c output
+Q What is printed?
+```python
+mark = 55
+if mark >= 70:
+    print("Excellent")
+elif mark >= 50:
+    print("Good")
+else:
+    print("See your teacher")
+```
+A **Good**.
+P good
+W excellent / see your teacher
+E 55 is not 70 or more, but it is 50 or more.
+X Only one branch runs.
+T c Good
+T i Excellent
+
+23 c explain
+Q Why must the most restrictive condition come first in an `if ... elif` chain?
+A Python runs the **first true** condition and **skips the rest**.
+P first true / first one that is true / first condition / stops at the first / skips the rest / skips / rest are skipped / never reached / never checked / wouldn't be checked / only runs one / only one runs
+E If `mark >= 30` came first, a mark of 95 would print the wrong message.
+X Python does not check every condition and pick the best one.
+T c Python runs the first true condition and skips the rest
+T c the later ones would never be checked
+T i it makes the program faster
+
+24 c misc
+Q Which error message usually means a missing colon or bracket?
+A **SyntaxError**.
+P syntaxerror / syntax error / syntax
+W nameerror / name error / typeerror / type error / valueerror / value error
+E The program will not run until it is fixed.
+X A NameError is about a variable that does not exist.
+T c SyntaxError
+T c syntax error
+T i NameError
+
+25 c misc
+Q Which error do you get when you use a variable before creating it?
+A A **NameError**.
+P nameerror / name error
+W syntaxerror / syntax error / typeerror / type error / valueerror / value error
+E A typo in the variable's name causes it too.
+X It is not a syntax error: the code is written correctly.
+T c NameError
+T i SyntaxError
+
+26 c misc
+Q What does `int("hello")` cause?
+A A **ValueError**: "hello" cannot be turned into a number.
+P valueerror / value error / error / errors / crash / crashes
+E `int("7")` works, because "7" looks like a number.
+X It does not give 0.
+T c a ValueError
+T c an error
+T i 0

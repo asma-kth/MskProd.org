@@ -1,0 +1,300 @@
+@ Hardware and software
+
+1 f def
+Q What is hardware?
+A The **physical parts** of a computer that you can **touch**.
+P physical / touch / touched / can touch / parts / components / things you can hold / solid
+E The screen, keyboard, processor and hard drive are all hardware.
+X A program is not hardware: you cannot touch it.
+T c the physical parts you can touch
+T c the parts of a computer, like the keyboard
+T i the programs on a computer
+
+2 f def
+Q What is software?
+A The **programs** and **instructions** that tell the hardware what to do.
+P programs / program / instructions / apps / applications / code / tells the hardware / tell the computer what to do / tells the computer what to do
+W physical / you can touch / can be touched
+E A web browser and the operating system are both software.
+X You cannot touch software: it is stored as data.
+T c the programs that tell the hardware what to do
+T c instructions for the computer
+T i the parts you can touch
+
+3 f misc
+Q Give one example of hardware.
+A A **keyboard**, **mouse**, **screen**, **printer**, **processor** or **hard drive**.
+P keyboard / mouse / screen / monitor / printer / processor / cpu / memory / ram / hard drive / hard disk / ssd / speaker / speakers / microphone / camera / webcam / usb stick / motherboard / headphones / touchscreen / scanner / laptop / tablet
+W browser / operating system / windows / game / app
+E Hardware is anything physical in the computer system.
+X A web browser is software, not hardware.
+T c a keyboard
+T c the processor
+T i a web browser
+
+4 c misc
+Q Give one example of application software.
+A A **web browser**, **word processor**, **game** or **photo editor**.
+P browser / web browser / word processor / game / games / photo editor / image editor / spreadsheet / presentation / email / video editor / music player / scratch / paint
+W operating system / windows / macos / linux / android / ios
+E Application software lets you do a task.
+X The operating system is system software, not an application.
+T c a web browser
+T c a game
+T i Windows
+
+5 f term
+Q What is the most important piece of system software?
+A The **operating system**.
+P operating system / os
+E Windows, macOS, Linux, Android and iOS are operating systems.
+X A web browser is an application, not system software.
+T c the operating system
+T i a web browser
+
+6 c misc
+Q Give one example of an operating system.
+A **Windows**, **macOS**, **Linux**, **Android** or **iOS**.
+P windows / macos / mac os / linux / android / ios / chromeos / chrome os / ubuntu
+E The operating system runs the computer itself.
+X Google Chrome is a web browser, not an operating system.
+T c Windows
+T c Android
+T i Google Chrome
+
+7 c misc
+Q The computer needs a piece of software just to work at all. What kind of software is it?
+A **System software**.
+P system
+W application / app / apps
+E If you install it to get a job done, it is an application instead.
+X A game is not needed for the computer to work.
+T c system software
+T i application software
+
+8 c scen
+Q You install a program to edit photos. What kind of software is it?
+A **Application software**: it does a task for you.
+P application / applications / app / apps
+W system / operating system
+E A browser and a word processor are applications too.
+X The computer does not need a photo editor to work.
+T c application software
+T c an app
+T i system software
+
+@ Input, process, output and storage
+
+9 f term
+Q Name the four stages that every computer system follows.
+A **Input**, **process**, **output** and **storage**.
+P input / inputs
+P process / processing / processes
+P output / outputs
+P storage / store / storing / stores
+E A camera takes in light, makes an image, shows it and saves it.
+X Storage is not the same as output: it keeps data for later.
+T c input, process, output and storage
+T p input and output
+
+10 f term
+Q What kind of device is a speaker?
+A An **output** device.
+P output
+W input / storage
+E Sound comes out of it.
+X A speaker does not put data into the computer.
+T c output
+T i input
+
+11 c misc
+Q Give one input device.
+A A **keyboard**, **mouse**, **microphone**, **camera**, **sensor** or **scanner**.
+P keyboard / mouse / microphone / mic / camera / webcam / sensor / sensors / scanner / touchscreen / touch screen / joystick / controller / touchpad / trackpad / games controller
+W printer / speaker / speakers / monitor / headphones / projector
+E An input device puts data into the computer.
+X A printer is an output device.
+T c a keyboard
+T c a microphone
+T i a printer
+
+12 c misc
+Q Give one output device.
+A A **monitor**, **speaker**, **printer**, **motor** or **light**.
+P monitor / screen / speaker / speakers / printer / headphones / projector / motor / light / lights / led / buzzer
+W keyboard / mouse / microphone / scanner / webcam
+E Results come out through an output device.
+X A keyboard is an input device.
+T c a monitor
+T c a printer
+T i a keyboard
+
+13 c misc
+Q Give one place where data can be stored for later.
+A A **hard drive**, an **SSD**, a **USB stick** or the **cloud**.
+P hard drive / hard disk / hdd / ssd / usb / usb stick / memory stick / flash drive / pen drive / memory card / sd card / cloud / dvd / cd / disk / disc / server
+E Storage keeps data when the power is off.
+X RAM is wiped when the power goes, so it is not storage for later.
+T c a hard drive
+T c the cloud
+T i a monitor
+
+14 c explain
+Q What happens at the processing stage?
+A The **CPU works on the data**: calculating, sorting or comparing.
+P cpu / processor / works on / calculates / calculating / calculate / sorts / sorting / compares / comparing / changes the data / does something with / turns it into / works it out
+E A camera turns light into an image at this stage.
+X Processing is not the same as showing the result.
+T c the CPU works on the data
+T c it calculates and compares
+T i the result is shown on the screen
+
+15 c scen
+Q A digital camera shows the photo on its screen. Which stage is this?
+A **Output**.
+P output
+W input / storage / process
+E Saving it to the memory card would be storage.
+X Taking in light is input; showing the photo is output.
+T c output
+T i input
+
+@ Files and folders
+
+16 f def
+Q What is a file extension?
+A The letters **after the dot** in a file name, which tell the computer **what type of file** it is.
+P after the dot / letters after / end of the file name / end of the name / type of file / file type / what type / which program / what program / kind of file
+E `homework.docx` is a word processed document.
+X The extension is not the name you chose: it is the part after the dot.
+T c the letters after the dot that say what type of file it is
+T c it tells the computer which program opens it
+T i the name of the file
+
+17 c output
+Q What type of file is `report.xlsx`?
+A A **spreadsheet**.
+P spreadsheet / excel
+W presentation / document / image / picture
+E .xlsx is the spreadsheet extension.
+X .pptx is a presentation; .xlsx is a spreadsheet.
+T c a spreadsheet
+T i a presentation
+
+18 c output
+Q Which file extension does a Python program have?
+A **.py**.
+P py / .py
+E `game.py` is a Python program.
+X .pdf is a portable document, not a program.
+T c .py
+T c py
+T i .pdf
+
+19 c misc
+Q Give one file extension used for images.
+A **.png** or **.jpg**.
+P png / .png / jpg / .jpg / jpeg / .jpeg / gif / .gif / bmp / .bmp / svg / .svg
+W mp3 / .mp3 / wav / .wav / mp4 / .mp4
+E Sound uses .mp3 or .wav, and video uses .mp4.
+X .mp3 is a sound file.
+T c .png
+T c jpg
+T i .mp3
+
+20 c explain
+Q Why is `doc1.docx` a poor file name?
+A It does **not say what the file is**, so it is hard to find later.
+P doesn't say / does not say / not say what / no idea what / not descriptive / not meaningful / meaningless / not clear / unclear / vague / doesn't describe / does not describe / doesn't tell / does not tell / hard to find / difficult to find / can't find / cannot find
+E A name such as `networks_homework.docx` explains itself.
+X The extension is fine: the problem is the name.
+T c it does not say what the file is
+T c it would be hard to find later
+T i it is too short to save
+
+21 f def
+Q What is a folder hierarchy?
+A **Folders inside folders**, used to organise files.
+P folders inside folders / folders in folders / folders within folders / inside other folders / inside each other / within each other / nested / sub folders / subfolders / tree / levels / layers
+E Documents, then Computing, then Year 7, then Networks.
+X A hierarchy is not one big folder holding everything.
+T c folders inside folders
+T c subfolders inside a main folder
+T i one big folder
+
+22 c compare
+Q What does Save do to the file you already have?
+A It **overwrites** it with the new version.
+P overwrites / overwrite / overwritten / replaces / replace / replaced / writes over / updates / updated
+W new copy / new name / copy
+E Save As makes a new copy with a new name instead.
+X Save does not keep the old version.
+T c it overwrites it
+T c it replaces the old version
+T i it makes a new copy
+
+23 c explain
+Q Why is a USB stick riskier than the school network for important work?
+A Network files are usually **backed up**; a USB stick is not, and it is easy to **lose**.
+P backed up / backup / back up / backups / not backed up / isn't backed up / aren't backed up / no backup / no back up / lost / lose / losing / easy to lose / broken / break / breaks / damaged / stolen / corrupt / corrupted
+E A lost USB stick takes your only copy with it.
+X A USB stick is not slower to open files: the risk is losing them.
+T c the network is backed up but a USB stick is not
+T c you could lose the USB stick
+T i it is slower
+
+@ Staying safe and being organised
+
+24 c misc need=2
+Q Give two features of a strong password.
+A It is **long**, **hard to guess**, and does not use your **name**, **birthday** or **pet**.
+P long / longer / length / many characters / lots of characters / 3 words / random words / unrelated words
+P not guessable / hard to guess / difficult to guess / can't be guessed / cannot be guessed / not your name / not your birthday / not your pet / not personal / nothing personal / no personal
+P symbols / numbers / capitals / mix / mixture / special characters
+P different for each account / not reused / never reused / not shared / never shared / don't share
+E Three unrelated words joined together are strong and easy to remember.
+X Your pet's name is easy for others to find out.
+T c long and hard to guess
+T c three random words and not your name
+T p long
+
+25 c explain
+Q Why should you never use the same password for two important accounts?
+A If one password is **found out**, the **other account** can be opened too.
+P other account / other accounts / both accounts / all your accounts / every account / all of them / both of them / get into both / into the other / found out / stolen / leaked / hacked / cracked / guessed
+E One leak should not open everything.
+X Using one password is easier, but it is not safer.
+T c if one is found out, they can get into the other account
+T c a hacker could get into all your accounts
+T i it is hard to remember
+
+26 c explain
+Q Why does a school watch what students do on its network?
+A To keep students **safe**: it is **safeguarding**, not spying.
+P safeguarding / safe / safety / protect / protects / protecting / protection / keep you safe / keep students safe / keep us safe
+E Your school can see what you do on its network.
+X It is not to catch people out for fun.
+T c to keep students safe
+T c safeguarding
+T i to spy on students
+
+27 c explain
+Q Why should you think carefully before you post something online?
+A It can be **screenshotted** and **kept forever**, even on apps that promise otherwise.
+P screenshot / screenshots / screenshotted / forever / permanent / permanently / kept / saved / copied / shared / spread / can't delete / cannot delete / can't be deleted / cannot be deleted / never goes away / can't take it back / cannot take it back / can't be undone / cannot be undone
+E If you would not say it to someone's face in front of a teacher, do not type it.
+X Deleting a post does not remove the copies.
+T c it can be screenshotted and kept forever
+T c you can never take it back
+T i it can always be deleted
+
+28 c scen
+Q Something online makes you uncomfortable. What should you do?
+A **Tell an adult** you trust.
+P tell an adult / tell a teacher / tell a parent / tell my parents / tell your parents / tell someone / tell a trusted adult / trusted adult / report / report it / talk to / speak to / adult / teacher / parent / parents / carer
+W keep it secret / keep it to myself / ignore it
+E You will not be in trouble for reporting.
+X Keeping it to yourself does not make it go away.
+T c tell an adult
+T c report it to a teacher
+T i keep it secret

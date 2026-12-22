@@ -1,0 +1,334 @@
+@ Inside the computer
+
+1 f term
+Q Which component is called the brain of the computer?
+A The **CPU**.
+P cpu / processor / central processing unit
+W ram / hard drive / motherboard
+E It processes all instructions and does all the calculating.
+X RAM holds data; the CPU does the processing.
+T c the CPU
+T c the processor
+T i RAM
+
+2 f explain
+Q What does RAM hold?
+A The programs and data being used **right now**.
+P right now / being used / in use / currently / at the moment / using now / used now / open / running
+E RAM is fast, but it is wiped when the power goes.
+X RAM does not keep files after the computer is switched off.
+T c the programs and data being used right now
+T c whatever is open at the moment
+T i files stored forever
+
+3 c explain
+Q What happens to everything in RAM when the power goes off?
+A It is **wiped**.
+P wiped / emptied / empty / erased / lost / deleted / cleared / gone / disappears / forgotten
+W kept / saved / stays
+E That is why you must save your work to storage.
+X RAM does not keep data without power.
+T c it is wiped
+T c it is lost
+T i it is kept
+
+4 c explain
+Q What does a hard drive or SSD do?
+A It **stores files permanently**, even when the computer is switched off.
+P permanently / permanent / long term / even when switched off / when it is off / when the power is off / after it is turned off / keeps files / stores files / saves files / files
+E Your documents and photos live here.
+X Storage is slower than RAM, but it does not forget.
+T c it stores files permanently
+T c it keeps files when the computer is off
+T i it does the calculating
+
+5 c term
+Q Which part is the main circuit board that everything plugs into?
+A The **motherboard**.
+P motherboard / mother board / main board / mainboard
+E Every part communicates through it.
+X The CPU sits on the motherboard; it is not the board itself.
+T c the motherboard
+T i the CPU
+
+6 c term
+Q Which part converts mains electricity to the low voltages the other parts need?
+A The **power supply**.
+P power supply / psu / power unit
+E It turns the electricity from the wall into what the parts can use.
+X The motherboard carries power, but it does not convert it.
+T c the power supply
+T i the motherboard
+
+7 c term
+Q Which part handles images and video, and matters most in games?
+A The **graphics card**.
+P graphics card / graphics / gpu / video card
+E Video editing also needs a good graphics card.
+X The power supply does not process images.
+T c the graphics card
+T c GPU
+T i the power supply
+
+8 f term
+Q Name the three steps the CPU repeats over and over.
+A **Fetch**, **decode** and **execute**.
+P fetch / fetches / fetching
+P decode / decodes / decoding
+P execute / executes / executing
+E It repeats them billions of times per second.
+X Storing files is not one of the three steps.
+T c fetch, decode, execute
+T p fetch and execute
+
+9 c explain
+Q What happens at the decode step?
+A The CPU **works out what the instruction means**.
+P works out / what it means / meaning / understand / understands / interprets / figures out / figure out
+E Fetch gets the instruction, decode works it out, and execute does it.
+X Decode is not when the work is done: that is execute.
+T c it works out what the instruction means
+T c the CPU understands the instruction
+T i it saves the instruction
+
+10 c explain
+Q What does clock speed measure?
+A How many times per second the CPU's clock **ticks**.
+P ticks / tick / times per second / cycles per second / per second / how fast / beats
+E A 3 GHz clock ticks three billion times per second.
+X Clock speed is not the size of the memory.
+T c how many times per second the clock ticks
+T c cycles per second
+T i how much memory there is
+
+11 c calc
+Q How many times per second does a 3 GHz clock tick?
+A **Three billion**.
+P 3 billion / three billion / 3000000000 / 3000 million
+E Giga means billion.
+X 3 million would be 3 MHz.
+T c 3 billion
+T c three billion
+T i 3 million
+
+12 s explain
+Q Why does a 3 GHz CPU not complete exactly three billion instructions a second?
+A Different instructions need **different numbers of ticks**.
+P different numbers of ticks / different number of ticks / more than one tick / several ticks / many ticks / some instructions take / take longer / takes longer / different instructions / not every instruction / more ticks
+E A tick is not one whole fetch, decode, execute cycle.
+X The clock is not wrong: the instructions vary.
+T c different instructions need different numbers of ticks
+T c some instructions take more than one tick
+T i the clock is broken
+
+13 f output
+Q How many cores does a quad core CPU have?
+A **4**.
+P 4
+E Each core is a complete processing unit.
+X Quad means four, not two.
+T c 4
+T c four
+T i 2
+
+14 s explain
+Q Why might a quad core CPU not make a piece of software four times faster?
+A The software must be **written to use** all the cores.
+P written to use / written for / designed to use / use all the cores / use them all / make use of / can't use / cannot use / doesn't use / does not use / only use one / only uses one / only one core
+E Four cores help only when the work can be split up.
+X More cores do not speed up every task.
+T c the software must be written to use all the cores
+T c it might only use one core
+T i the cores are too small
+
+15 c explain
+Q A computer is slow because it does not have enough RAM. Why will buying more storage not help?
+A Storage is **not RAM**: the computer needs **more RAM**.
+P more ram / need more ram / needs more ram / not the same / different / not ram / isn't ram / storage is not / storage isn't / doesn't add ram / does not add ram
+E RAM is temporary and fast; storage is permanent and slower.
+X Storage and RAM are different jobs.
+T c storage is not RAM, so it needs more RAM
+T c they are different things
+T i storage makes the CPU faster
+
+@ Binary
+
+16 f term
+Q Which two digits does binary use?
+A **0** and **1**.
+P all: 0 / zero & 1
+E Each digit is called a bit.
+X Binary does not use 2.
+T c 0 and 1
+T i 1 and 2
+
+17 c explain
+Q Why are circuits easier to build for binary than for our ten digits?
+A A circuit is either **on or off**, and two states are **easy to tell apart**.
+P on or off / on and off / on off / off or on / two states / 2 states / easy to tell apart / switch / switches
+E Ten different voltage levels would be far harder to build.
+X Binary is not used because it is shorter: it is longer than denary.
+T c a circuit is either on or off
+T c two states are easy to tell apart
+T i binary numbers are shorter
+
+18 c calc
+Q What is the denary value of 00001010?
+A **10**: 8 + 2.
+P 10
+E Add the place values where there is a 1.
+X 1010 is not one thousand and ten.
+T c 10
+T i 1010
+
+19 c calc
+Q Write 9 as an 8 bit binary number.
+A **00001001**.
+P 00001001
+E 9 is 8 + 1.
+X 00010001 is 17.
+T c 00001001
+T i 00010001
+
+20 c calc
+Q What is the denary value of 10000001?
+A **129**: 128 + 1.
+P 129
+E Only the 128 and 1 columns hold a 1.
+X It is not 2: the place values are very different.
+T c 129
+T i 2
+
+21 c explain
+Q In binary, each column is how many times the one to its right?
+A **2**: each column is double the one to its right.
+P all: 2 ; all: twice ; all: double / doubles
+W 2 or / or 2 / 3 or / or 3 / 10 or / or 10
+E The columns go 1, 2, 4, 8, 16 and so on.
+X In denary each column is 10 times bigger.
+T c 2
+T c twice
+T i 10
+
+22 s calc
+Q What is the largest number 8 bits can hold?
+A **255**: every place value added together.
+P 255
+E 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.
+X 256 is how many different values there are, counting 0.
+T c 255
+T i 256
+
+@ Units, text, images and sound
+
+23 f term
+Q How many bits are in a nibble?
+A **4**.
+P 4
+E A byte is 8 bits.
+X A nibble is half a byte.
+T c 4
+T i 8
+
+24 c term
+Q Which unit is 1000 megabytes?
+A A **gigabyte**.
+P gigabyte / gigabytes / gb
+W terabyte / kilobyte
+E 1000 gigabytes make a terabyte.
+X A kilobyte is far smaller than a megabyte.
+T c a gigabyte
+T c GB
+T i a terabyte
+
+25 c explain need=2
+Q How is text stored in a computer?
+A Each character is given a **number**, and that number is stored in **binary**.
+P number / numbers / code / codes / value
+P binary / 0s and 1s / 1s and 0s / ones and zeros / bits
+E In ASCII, capital A is 65.
+X Letters are not stored as tiny pictures.
+T c each character has a number stored in binary
+T c as binary codes
+T p as numbers
+
+26 c term
+Q What is the agreed list of characters and their numbers called?
+A A **character set**.
+P character set / ascii / unicode
+E ASCII is a character set.
+X It is not a font: a font changes how text looks.
+T c a character set
+T c ASCII
+T i a font
+
+27 c output
+Q In ASCII, capital A is 65. What number is capital C?
+A **67**.
+P 67
+E B is 66, so C is 67.
+X The letters count up by one.
+T c 67
+T i 66
+
+28 f def
+Q What is a pixel?
+A The smallest single **dot of colour** in an image.
+P dot / dots / smallest / point / square / tiny / single colour / one colour
+E An image is a grid of pixels.
+X A pixel is not a whole picture.
+T c the smallest dot of colour in an image
+T c a tiny square of colour
+T i a type of camera
+
+29 c explain
+Q What happens to the file size when an image has more pixels?
+A It gets **bigger**.
+P bigger / larger / increases / grows / goes up / higher
+W smaller / less / decreases
+E More pixels also means more detail.
+X The file does not stay the same size.
+T c it gets bigger
+T c it increases
+T i it gets smaller
+
+30 c calc
+Q How many colours can 1 bit per pixel give?
+A **2**: black and white.
+P all: 2 ; black and white
+W 2 or / or 2 / 3 or / or 3 / 4 or / or 4
+E 8 bits per pixel give 256 colours.
+X 1 bit is not one colour: it has two values, 0 and 1.
+T c 2
+T c black and white
+T i 1
+
+31 c misc
+Q How many times a second does CD quality sound measure the wave?
+A **44,100** times.
+P 44100 / 44 100 / 44.1 thousand / 44 thousand 100
+E Each measurement is a sample.
+X It is far more than 100 times a second.
+T c 44100
+T i 100
+
+32 c explain
+Q What happens to a sound file when more samples are taken each second?
+A It is **more accurate** and **bigger**.
+P bigger / larger / increases / more accurate / better quality / closer to the real / sounds better / higher quality
+W smaller
+E CD quality takes 44,100 samples every second.
+X More samples do not make the file smaller.
+T c it is more accurate and bigger
+T c the quality is better
+T i it gets smaller
+
+33 c explain
+Q Text, images and sound are all stored as what in the end?
+A **Numbers in binary**.
+P binary / 0s and 1s / 1s and 0s / ones and zeros / bits / numbers
+E Before compression, better quality means more numbers.
+X Images are not stored as tiny paintings.
+T c numbers in binary
+T c 0s and 1s
+T i pictures

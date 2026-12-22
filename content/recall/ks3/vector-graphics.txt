@@ -1,0 +1,294 @@
+@ Bitmap and vector
+
+1 f def
+Q What is a bitmap image made of?
+A A **grid of pixels**, each with its own colour.
+P pixels / pixel / grid / dots / squares
+W shapes / instructions / maths
+E Photographs are bitmaps.
+X A bitmap does not store shapes: it stores every pixel.
+T c a grid of pixels
+T c lots of coloured dots
+T i mathematical shapes
+
+2 f def
+Q How does a vector file store a picture?
+A As a list of **instructions** and **mathematical shapes**.
+P instructions / shapes / maths / mathematical / math / equations / formulas / coordinates / lines and curves
+W pixels / grid
+E Draw a circle here, with this radius, this fill and this outline.
+X A vector file does not store pixels.
+T c as instructions and mathematical shapes
+T c using shapes and maths
+T i as a grid of pixels
+
+3 c explain
+Q What happens to a bitmap when it is enlarged a lot?
+A It becomes **blocky**: the pixels turn into visible squares.
+P blocky / pixelated / pixelly / squares / blurry / blurred / jagged / loses quality / lose quality / worse quality / grainy / fuzzy
+W stays sharp / still sharp
+E A vector would stay sharp at the same size.
+X Enlarging a bitmap cannot add detail that was never stored.
+T c it becomes blocky
+T c it goes pixelated
+T i it stays sharp
+
+4 s explain
+Q Why does a bitmap go blocky when it is enlarged?
+A There is **no extra detail** to reveal, so each pixel is just **made bigger**.
+P no extra detail / no more detail / no detail / pixels get bigger / pixels are stretched / stretched / bigger pixels / larger pixels / pixels become visible / same number of pixels / no new pixels / doesn't add / does not add / made bigger
+E The file only knows the pixels it already has.
+X The computer is not making a mistake: the detail was never there.
+T c there is no extra detail, so the pixels just get bigger
+T c the same pixels are stretched
+T i the computer runs out of memory
+
+5 c explain
+Q What happens to a vector logo when you enlarge it to fill the screen?
+A It stays **sharp**: the shapes are redrawn at the new size.
+P sharp / smooth / clear / same quality / no loss / doesn't lose / does not lose / doesn't go blocky / does not go blocky / not blocky / crisp / redrawn
+W blocky / pixelated / blurry
+E A vector stores instructions, so it can be drawn at any size.
+X A vector does not get blocky.
+T c it stays sharp
+T c it does not go blocky
+T i it goes pixelated
+
+6 c misc
+Q Give one file type used for vector images.
+A **SVG**, **AI** or **EPS**.
+P svg / .svg / eps / .eps / ai / .ai
+W jpg / .jpg / png / .png / gif / .gif / bmp / .bmp
+E Inkscape saves its own format, which is based on SVG.
+X JPG is a bitmap format.
+T c SVG
+T i JPG
+
+7 c misc
+Q Give one file type used for bitmap images.
+A **JPG**, **PNG**, **GIF** or **BMP**.
+P jpg / .jpg / jpeg / .jpeg / png / .png / gif / .gif / bmp / .bmp
+W svg / .svg / eps / .eps
+E Photographs are usually saved as JPG.
+X SVG is a vector format.
+T c PNG
+T c jpeg
+T i SVG
+
+8 c scen
+Q Which kind of image suits a company logo?
+A **Vector**: it must stay sharp at every size.
+P vector
+W bitmap / raster
+E A logo appears on browser tabs and on posters.
+X A bitmap logo goes blocky when it is enlarged.
+T c vector
+T i bitmap
+
+9 c explain
+Q Why are vectors not suitable for photographs?
+A Photographs have far too much **irregular detail**, with colour changing constantly.
+P detail / details / too complex / complicated / colours change / colour changes / colors change / too many colours / too many colors / irregular / too many shapes / constantly changing
+E Bitmaps suit photographs, because every pixel can be a different colour.
+X Vectors are good at simple shapes, not at real scenes.
+T c photographs have too much irregular detail
+T c the colours change all the time
+T i vectors are too big
+
+10 c misc need=2
+Q Give two things that a bitmap's file size depends on.
+A The **number of pixels**, the **colour depth** and any **compression**.
+P pixels / number of pixels / resolution / dimensions / width and height
+P colour depth / color depth / bits per pixel / bits for each pixel / number of colours / number of colors
+P compression / compressed / compress
+E More pixels or more bits per pixel make a bigger file.
+X The name of the file does not change its size.
+T c the number of pixels and the colour depth
+T c resolution and compression
+T p the number of pixels
+
+11 c compare need=2
+Q How is editing a vector different from editing a bitmap?
+A In a vector you move and edit **whole shapes**; in a bitmap you change **individual pixels**.
+P shapes / whole shapes / each shape / objects / shape
+P pixels / individual pixels / each pixel / pixel
+E Every vector shape can be selected and edited afterwards.
+X A bitmap does not remember which pixels made a circle.
+T c vectors edit whole shapes, bitmaps edit individual pixels
+T p you can move shapes
+
+12 c misc
+Q For a simple graphic, how does a vector file's size usually compare with a bitmap's?
+A It is usually **smaller**.
+P smaller / less space / tiny / small / lighter
+W larger / bigger
+E A few instructions take less space than thousands of pixels.
+X For a photograph, a vector would not be smaller: it is not even suitable.
+T c smaller
+T i bigger
+
+@ Working with vector shapes
+
+13 f term
+Q What is the stroke of a shape?
+A Its **outline**.
+P outline / outside line / border / edge / line around
+W inside / colour inside / color inside
+E The fill is the colour inside.
+X The stroke is not the fill.
+T c its outline
+T c the line around the edge
+T i the colour inside
+
+14 f term
+Q What is a node?
+A A **point** on a path that can be **moved** to change the shape.
+P point / points / dot / anchor / corner / can be moved / move / moved
+E Node editing changes a shape one point at a time.
+X A node is not a whole shape.
+T c a point on a path that can be moved
+T c a dot you drag to change the shape
+T i a type of file
+
+15 c misc
+Q Two shapes overlap. Which one sits on top?
+A The one drawn **most recently**.
+P most recently / most recent / last / latest / newest / drawn last / newer / drawn second
+W first / oldest
+E Raise and lower change the stacking order.
+X The bigger shape is not automatically on top.
+T c the one drawn most recently
+T c the last one drawn
+T i the first one drawn
+
+16 c explain
+Q What does Ungroup do?
+A It **separates** grouped shapes so they move on their own again.
+P separates / separate / splits / split / apart / on their own / individually / one at a time / each shape / break up / breaks up
+E Group joins shapes so they move and scale together.
+X Ungroup does not delete any shapes.
+T c it separates the shapes again
+T c each shape moves on its own
+T i it deletes the shapes
+
+17 c term
+Q Which operation merges shapes into one?
+A **Union**.
+P union
+W difference / intersection / exclusion
+E Union is often the first step in building a logo.
+X Intersection keeps only the overlap.
+T c union
+T i intersection
+
+18 c term
+Q Which operation keeps only the overlapping part of two shapes?
+A **Intersection**.
+P intersection / intersect
+W exclusion / union / difference
+E Only the area that both shapes cover is kept.
+X Exclusion does the opposite: it removes the overlap.
+T c intersection
+T i exclusion
+
+19 c term
+Q Which operation keeps everything except the overlap?
+A **Exclusion**.
+P exclusion / exclude
+W intersection / union / difference
+E Only the overlapping area is removed.
+X Intersection keeps the overlap instead.
+T c exclusion
+T i intersection
+
+20 s scen
+Q How can a crescent moon be made from two circles?
+A One circle is **subtracted** from the other, using **difference**.
+P difference / subtract / subtracted / subtracting / cut out / cuts out / remove / removed / take away / taken away / minus
+E Difference cuts the top shape out of the one beneath.
+X Union would join the circles instead.
+T c one circle is cut out of the other with difference
+T c subtract one circle from the other
+T i join them with union
+
+21 c explain
+Q Why use the align and distribute tools rather than dragging shapes by eye?
+A They place shapes **exactly**, which makes a design look **professional**.
+P exact / exactly / precise / precisely / accurate / accurately / perfectly / properly / centred / centered / even / evenly / neat / neater / professional / lined up
+E Centring things properly is one of the fastest ways to improve a design.
+X Dragging by eye is rarely exactly right.
+T c they line things up exactly
+T c it looks more professional
+T i it is more fun
+
+@ Designing a good logo
+
+22 c explain
+Q Why must a logo be simple?
+A It must be **recognisable** at **16 pixels** on a browser tab, as well as on a poster.
+P recognisable / recognizable / recognise / recognize / small / tiny / 16 pixels / browser tab / any size / still work / still be seen / easy to remember / memorable
+E A detailed logo turns into a smudge when it is tiny.
+X Simple does not mean boring: it means clear.
+T c it must be recognisable when it is tiny
+T c so it still works at 16 pixels on a browser tab
+T i so it is quick to draw
+
+23 c explain
+Q Why should a logo be distinctive?
+A So it does **not look like** other logos in the same industry.
+P doesn't look like / does not look like / not look like / don't look like / other logos / stand out / stands out / different / unique / memorable / not confused / confused / mistaken
+E People should know whose logo it is at a glance.
+X Copying the style of a famous logo makes it forgettable.
+T c so it does not look like other logos
+T c so it stands out
+T i so it uses lots of colours
+
+24 c explain
+Q Why must a logo be a vector?
+A It must be **scalable**: it is used at many **different sizes**.
+P scalable / scale / scaled / resized / resize / any size / many sizes / different sizes / stays sharp / sharp / small and large / big and small
+E The same logo goes on a browser tab and on a billboard.
+X A bitmap logo goes blocky when it is enlarged.
+T c it must be scalable to any size
+T c it stays sharp at different sizes
+T i vectors have more colours
+
+25 f misc
+Q What is the first stage of the logo design process?
+A The **client brief**.
+P client brief / brief / what the client wants / client
+E It says what the client wants, who it is for and what it must convey.
+X Sketching comes after the brief and the research.
+T c the client brief
+T c finding out what the client wants
+T i sketching
+
+26 c misc
+Q Give one kind of thing you might collect on a mood board.
+A **Colours**, **fonts**, **shapes** or **images** that capture the feel.
+P colours / colors / colour / color / fonts / font / shapes / images / pictures / photos / textures / inspiration / style
+E A mood board captures the feel of the design.
+X A mood board is not the finished logo.
+T c colours
+T c fonts and images
+T i the final logo
+
+27 c explain
+Q What is the biggest mistake in logo design?
+A **Opening the software first**, instead of sketching on paper.
+P software first / computer first / starting on the computer / start on the computer / skipping sketches / skip sketching / not sketching / no sketches / don't sketch / without sketching / straight to the computer / straight onto the computer
+E Ten minutes of rough sketching beats an hour of dragging shapes around.
+X The computer is for building the best idea, not for finding it.
+T c opening the software first
+T c not sketching on paper first
+T i using too many colours
+
+28 c misc
+Q When reviewing a logo, give one test you should do.
+A Test it **small**, test it in **one colour**, and get **feedback**.
+P small / tiny / one colour / one color / single colour / single color / black and white / feedback / opinions / ask people / ask others / different sizes
+E A good logo still works on a browser tab and in black and white.
+X Making it bigger is not a test of a logo.
+T c test it small
+T c ask people for feedback
+T i add more detail

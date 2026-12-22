@@ -1,0 +1,265 @@
+@ Sequence
+
+1 f def
+Q What is a sequence?
+A Instructions carried out **in order**, one after another.
+P in order / order / one after another / one after the other / step by step / in turn
+E Swap two blocks and the sprite ends up somewhere different.
+X A sequence does not choose or repeat: it runs each step once, in order.
+T c instructions carried out in order
+T c one after another
+T i repeating instructions
+
+2 c explain
+Q Why can a program that looks right still do something silly?
+A Computers do **exactly** what you say, in exactly the **order** you say it.
+P exactly / literally / literal / exactly what you say / order / wrong order / only what you tell / what you tell it / do what you say / does what you say
+E The right steps in the wrong order are just as wrong as the wrong steps.
+X The computer does not guess what you meant.
+T c computers do exactly what you say, in the order you say it
+T c the blocks might be in the wrong order
+T i the computer is broken
+
+3 c output
+Q How far does the sprite move in total?
+```text
+when green flag clicked
+move 100 steps
+turn 90 degrees
+move 100 steps
+```
+A **200 steps**.
+P 200
+E Turning does not move the sprite.
+X 290 adds the degrees, which are not steps.
+T c 200
+T c 200 steps
+T i 100
+
+@ Selection and variables
+
+4 f def
+Q What is selection?
+A The program **chooses** what to do based on a **condition**.
+P chooses / choose / choosing / choice / decides / decide / decision / condition / conditions / depends
+E `if touching edge? then turn 180 degrees` uses selection.
+X Selection is not repeating: that is iteration.
+T c the program chooses what to do based on a condition
+T c making a decision
+T i repeating code
+
+5 c explain
+Q When does the `else` part of an `if ... else` block run?
+A When the condition is **false**.
+P false / not true / isn't true / is not true / not met / fails / untrue / wrong
+W when it is true / is true
+E Only one of the two paths runs.
+X The else part never runs at the same time as the if part.
+T c when the condition is false
+T c when it is not true
+T i when the condition is true
+
+6 f def
+Q What is a condition?
+A A question with a **yes or no** answer.
+P yes or no / true or false / yes no / true false / question
+E `touching edge?` and `score > 10` are conditions.
+X A condition is not a loop.
+T c a question with a yes or no answer
+T c something that is true or false
+T i a loop
+
+7 f def need=2
+Q What is a variable?
+A A **named** store for a value that **can change** while the program runs.
+P named / name / box / store / stores / container / holds / place
+P change / changes / changed / changing / vary / varies / different values / update / updated
+E `score` is a variable: it goes up as you play.
+X A variable is not fixed.
+T c a named box that stores a value that can change
+T c something that holds a number which changes
+T p a box
+
+8 c misc
+Q Give one thing a game might store in a variable.
+A The **score**, **lives**, a **timer**, the **player name** or the **level**.
+P score / lives / timer / time / name / player name / level / health / coins / points / speed / high score
+E `change score by 1` adds one to the score.
+X A sprite's costume is not usually a variable you make.
+T c the score
+T c lives
+T i a costume
+
+9 c explain
+Q What happens if a game forgets `set score to 0` when the green flag is clicked?
+A The score **carries over** from the last game.
+P carries over / carry over / carried over / last game / last time / previous game / old score / keeps the old / keeps the last / starts from the last / doesn't reset / does not reset / not reset / won't reset / doesn't go back to 0 / doesn't start at 0
+E It is one of the most common bugs in Scratch projects.
+X The game still runs: the score is just wrong.
+T c the score carries over from the last game
+T c it does not reset
+T i the game will not start
+
+10 c output
+Q What is `lives` at the end?
+```text
+set lives to 3
+change lives by -1
+change lives by -1
+```
+A **1**.
+P all: 1
+W 1 or / or 1 / 2 or / or 2 / 5 or / or 5
+E Each change takes one life away.
+X Changing by negative 1 subtracts; it does not add.
+T c 1
+T i 5
+
+@ Iteration and events
+
+11 f def
+Q What does iteration mean?
+A **Repeating** instructions.
+P repeat / repeats / repeating / repetition / repeated / a loop / loops / looping / again and again / over and over / more than once / multiple times
+E `repeat 4` runs the blocks inside it four times.
+X Iteration is not choosing between paths: that is selection.
+T c repeating instructions
+T c a loop
+T i choosing what to do
+
+12 f term
+Q Which Scratch loop runs until the program is stopped?
+A The **forever** loop.
+P forever
+W repeat until / repeat 10
+E `forever` suits a game that runs until you stop it.
+X `repeat 10` stops after ten times.
+T c forever
+T i repeat 10
+
+13 c explain
+Q When does a `repeat until` loop stop?
+A When its **condition becomes true**.
+P becomes true / condition is true / is true / true / condition is met / happens
+W false
+E `repeat until touching edge?` stops when the sprite touches the edge.
+X It does not stop after a fixed number of times.
+T c when the condition becomes true
+T c when the condition is met
+T i after ten times
+
+14 c output
+Q To draw a square, what number goes in `repeat`, and how many degrees should the sprite turn?
+A **4** and **90**.
+P seq: 4 & 90
+E repeat 4: move 100 steps, turn 90 degrees.
+X A square has four sides, so it needs four turns.
+T c 4 and 90
+T c repeat 4, turn 90 degrees
+T i 90 and 4
+
+15 s calc
+Q How many degrees should the sprite turn each time to draw a pentagon?
+A **72**: 360 divided by 5.
+P 72
+E The turns always add up to 360 degrees for a closed shape.
+X 108 is the angle inside the pentagon, not the turn.
+T c 72
+T i 108
+
+16 c explain
+Q Why use `repeat 4` instead of writing the same blocks out four times?
+A It is **shorter**, **clearer** and **easier to change**.
+P shorter / less code / fewer blocks / clearer / easier to read / easier to change / easier to edit / easier to fix / tidier / neater / less work / efficient / saves time
+E Changing a square into a pentagon means changing two numbers.
+X Writing the blocks out works, but it is longer and harder to change.
+T c it is shorter and easier to change
+T c fewer blocks
+T i it makes the sprite move faster
+
+17 c misc
+Q Give one example of an event block in Scratch.
+A **When green flag clicked**, **when space key pressed**, **when this sprite clicked** or **when I receive**.
+P green flag / flag clicked / key pressed / space key / sprite clicked / when i receive / receive / clicked / pressed
+E An event starts a script when something happens.
+X `move 10 steps` is a motion block, not an event.
+T c when green flag clicked
+T c when space key pressed
+T i move 10 steps
+
+18 c explain
+Q Why do games use broadcasting?
+A So one sprite can **tell another sprite** to do something.
+P tell another / tells another / other sprites / another sprite / other sprite / communicate / talk to / work together / signal
+E `when I receive` starts a script when a broadcast arrives.
+X Broadcasting does not save the project.
+T c so one sprite can tell another sprite to do something
+T c so sprites can work together
+T i to save the game
+
+19 s explain
+Q Two sprites both start with `when green flag clicked`. The cat says Hello for 2 seconds, and the dog moves 100 steps. When does the dog move?
+A At the **same time**: separate scripts do not wait for each other.
+P same time / straight away / immediately / at once / right away / together / while the cat / at the start / doesn't wait / does not wait / won't wait / not wait / without waiting
+W after the cat / 2 seconds later / after 2 seconds / when the cat finishes / when the cat has finished
+E Blocks in one script run in sequence, but separate scripts run together.
+X The dog does not wait for the cat to finish speaking.
+T c at the same time
+T c straight away, it does not wait
+T i after the cat finishes
+
+20 c misc
+Q Give one thing to check when a Scratch program does not work.
+A The **order** of the blocks, that every **variable is set**, the **condition**, or the **right sprite**.
+P order / variable / variables / set / condition / conditions / right way round / right sprite / correct sprite / which sprite / each block / individually / one at a time
+E Clicking blocks one at a time shows what each one really does.
+X Adding more sprites does not fix a bug.
+T c the order of the blocks
+T c that the variables are set at the start
+T i add more sprites
+
+21 f def
+Q What is a sprite in Scratch?
+A An **object** that can **move** and have its own scripts.
+P object / character / thing / moves / move / costume / costumes / own scripts / scripts / picture / image
+E The cat is the first sprite in a new project.
+X The stage is the background, not a sprite.
+T c an object that can move
+T c a character with its own scripts
+T i the background
+
+22 f def
+Q What is an algorithm?
+A **Step by step instructions** for solving a problem.
+P step by step / steps / instructions / set of instructions / list of steps / sequence of steps
+E A recipe is an algorithm for making a dish.
+X An algorithm does not have to be written in code.
+T c step by step instructions for solving a problem
+T c a list of steps
+T i a type of computer
+
+23 c scen
+Q A loop must stop as soon as the score reaches 10. Which Scratch loop block suits this best?
+A **Repeat until**.
+P repeat until / until
+W forever / repeat 10
+E `repeat until score = 10` stops when the condition becomes true.
+X `forever` never stops on its own.
+T c repeat until
+T i forever
+
+24 s output
+Q What does this say when the score is 10?
+```text
+if score > 10 then
+  say "You win!"
+else
+  say "Keep going"
+```
+A **Keep going**: 10 is not more than 10.
+P keep going
+W you win
+E `score > 10` is false when the score is exactly 10.
+X More than 10 does not include 10 itself.
+T c Keep going
+T i You win

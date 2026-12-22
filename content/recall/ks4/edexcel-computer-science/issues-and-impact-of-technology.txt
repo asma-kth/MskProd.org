@@ -52,8 +52,12 @@ T p location
 18 c misc need=2
 Q Give two things that affect who can use online services well.
 A **Cost**, **connection quality**, **disability** and **confidence**.
-P cost / costs / money / afford / price / poverty / connection / internet / broadband / signal / coverage / disability / disabled / disabilities / confidence / skills / skill / age / elderly / devices / device
-P cost / costs / money / afford / price / poverty / connection / internet / broadband / signal / coverage / disability / disabled / disabilities / confidence / skills / skill / age / elderly / devices / device
+P cost / costs / money / afford / affordability / price / poverty / expensive
+P connection / internet / broadband / signal / coverage / wifi
+P disability / disabled / disabilities
+P confidence / skills / skill / knowledge
+P age / elderly / older people
+P devices / device / computer / laptop
 E These are the causes of the digital divide.
 X Interest alone is not the issue: access is not equal.
 T c cost and connection quality

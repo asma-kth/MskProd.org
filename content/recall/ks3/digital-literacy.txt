@@ -1,0 +1,298 @@
+@ Your digital footprint
+
+1 f def
+Q What is a digital footprint?
+A The **trail of data** you leave behind online.
+P trail / data / information / leave behind / left behind / traces / record / history / online activity / everything you do online
+E Much of it is permanent.
+X It is not only the things you post on purpose.
+T c the trail of data you leave behind online
+T c information about what you do online
+T i a type of shoe
+
+2 c def
+Q What is an active digital footprint?
+A The things you **deliberately post**, such as messages, photos and comments.
+P deliberately / on purpose / choose to / chose to / post / posts / posted / share / shared / upload / uploaded / messages / photos / comments
+W without you / collected about you
+E A passive footprint is collected without you doing anything.
+X Your browsing history is passive, not active.
+T c things you deliberately post
+T c photos and comments you share
+T i data collected without you knowing
+
+3 c misc
+Q Give one example of data in your passive digital footprint.
+A The **pages you visit**, how **long** you stay, your **location**, your **device** or your **searches**.
+P pages / websites / sites / visit / visited / browsing / history / location / device / searches / search / search history / how long / time spent / cookies / clicks / ip address
+E It is collected without you doing anything.
+X A photo you post is part of your active footprint.
+T c the websites you visit
+T c your location
+T i a photo you post
+
+4 c explain
+Q Why does deleting a post not remove it completely?
+A Other people may have made **copies** or **screenshots**.
+P copies / copy / copied / screenshot / screenshots / screenshotted / saved / shared / downloaded / still exist / archived / cached / servers
+E Assume that anything you put online is permanent.
+X Apps that promise messages disappear cannot stop screenshots.
+T c other people may have copies or screenshots
+T c someone could have screenshotted it
+T i it is always removed
+
+5 c explain
+Q Why do many apps collect so much data about you?
+A To **target advertising**, and sometimes to **sell** it on.
+P advertising / adverts / ads / advertisements / target / targeted / sold / sell / sells / money / profit / marketing
+E Data about what you like helps companies choose which adverts to show.
+X The data is not only used to make the app work.
+T c to target advertising
+T c to sell it
+T i to make your phone faster
+
+6 c misc need=2
+Q Give two ways to reduce your digital footprint.
+A Check **privacy settings**, **think before posting**, turn off **location tagging**, avoid **quizzes** that ask for security answers, and **log out** on shared devices.
+P privacy / private account / private
+P think before / before you post / before posting
+P location / gps / geotag / geotagging
+P quizzes / quiz / security questions / pet's name / maiden name
+P log out / logout / sign out / log off
+P post less / share less / delete old posts / delete posts
+E Check your privacy settings again after every app update.
+X Posting more often makes your footprint bigger, not smaller.
+T c check privacy settings and turn off location
+T c think before posting and log out on shared devices
+T p privacy settings
+
+7 c explain
+Q What should you assume about anything you put online, even when an app says otherwise?
+A That it is **permanent** and **public**.
+P permanent / permanently / forever / public / everyone can see / anyone can see / never goes away
+E Universities and employers do look at public social media.
+X A message that disappears for you may not disappear for others.
+T c it is permanent and public
+T c it stays forever
+T i it disappears
+
+@ Scams, phishing and misinformation
+
+8 f def need=2
+Q What is phishing?
+A A message that **pretends** to be from an organisation you trust, in order to **steal** your details.
+P pretend / pretends / pretending / fake / fakes / disguised / looks like / claims to be / posing / impersonate / trusted / trust / real company / bank
+P steal / steals / stealing / details / password / passwords / information / data / money / personal
+E It might say your account will be closed in 24 hours.
+X Phishing is not a type of virus scan.
+T c a fake message pretending to be a company, to steal your details
+T c an email that pretends to be your bank to get your password
+T p a fake email
+
+9 c misc need=2
+Q Give two warning signs of a phishing message.
+A **Urgency**, a **generic greeting**, **spelling mistakes**, a **link that does not match**, a request for your **password**, or an unexpected **attachment**.
+P urgent / urgency / hurry / 24 hours / closed / act now / immediately
+P dear customer / generic / greeting / doesn't use your name / does not use your name
+P spelling / grammar / typos / mistakes / errors
+P link / links / web address / url / address does not match / fake address
+P password / passwords / login details / bank details
+P attachment / attachments
+P too good to be true / prize / prizes / won
+E A link to `amaz0n-security.net` does not match the real company.
+X A message with a subject line is not suspicious for that reason.
+T c it is urgent and has spelling mistakes
+T c it asks for your password and says dear customer
+T p spelling mistakes
+
+10 c explain
+Q A message asks for your password. Why is that a warning sign?
+A No **legitimate organisation** ever asks for your password.
+P never ask / never asks / don't ask / do not ask / doesn't ask / does not ask / wouldn't ask / would not ask / won't ask / real companies / real organisations / legitimate / genuine / no real / no genuine / no legitimate
+E Go to the organisation's website by typing the address yourself.
+X A message looking official does not make it real.
+T c real organisations never ask for your password
+T c a genuine company would not ask
+T i because passwords are long
+
+11 c scen
+Q You are unsure whether an email from your bank is real. What should you do instead of clicking its link?
+A **Type the bank's web address yourself**, or contact the bank.
+P type the address / type the web address / typing the address / type it in / go to the website / visit the website / official website / their website / contact the bank / phone the bank / call the bank / ring the bank / official app / yourself
+W reply / click it
+E A link in a fake email can lead to a fake website.
+X Replying to the email tells the scammer your address works.
+T c type the bank's web address in myself
+T c phone the bank
+T i reply to the email
+
+12 c misc
+Q Give one kind of online scam other than phishing.
+A **Fake competitions**, **in game offers** of free currency, **fake shops**, or **requests for money** from a hacked friend's account.
+P competition / competitions / prize / prizes / free currency / free coins / free money / in game / game offers / fake shop / fake shops / fake website / too good to be true / hacked account / hacked / asking for money / money request / lottery
+E Prices that are too good to be true usually are.
+X A real friend asking for money in an odd way may be a hacked account.
+T c fake competitions
+T c a fake shop
+T i a software update
+
+13 c def need=2
+Q What is misinformation?
+A **False** information shared by someone who **believes it is true**.
+P false / fake / untrue / wrong / incorrect / not true / lies
+P believes / believe / thinks it is true / think it is true / by mistake / accident / accidentally / not on purpose / unknowingly / genuinely / honestly
+E A friend sharing a fake story they believe is spreading misinformation.
+X Misinformation is not spread on purpose: that is disinformation.
+T c false information shared by someone who thinks it is true
+T c fake news spread by accident
+T p false information
+
+14 c def need=2
+Q What is disinformation?
+A **False** information spread **deliberately** to mislead.
+P false / fake / untrue / lies / lie / wrong / not true
+P deliberately / on purpose / intentionally / purposely / to mislead / mislead / trick / fool / deceive
+E It is designed to fool people.
+X Disinformation is not an honest mistake.
+T c false information spread on purpose
+T c lies spread deliberately to mislead
+T p false information
+
+15 c misc need=2
+Q Give two ways to check whether a claim online is true.
+A Ask **who published it**, whether it is **reported elsewhere**, **when** it was published, what the **evidence** is, and how it makes you **feel**.
+P who published / who wrote / who posted / author / news organisation / the source / check the source / trustworthy / reliable / reputable
+P reported elsewhere / other sources / other websites / several sources / independent / other news / more than one source / same story elsewhere
+P when it was published / when published / date / how old / old story
+P evidence / proof / links to / reverse image search
+P feel / angry / emotion / emotions / feelings
+E Real news is covered by many independent sources.
+X A post with lots of likes is not more likely to be true.
+T c check who published it and whether other sources report it
+T c look at the date and the evidence
+T p check the source
+
+16 c explain
+Q Why should content that makes you angry make you suspicious?
+A It is often designed to be **shared before you think**.
+P shared / share / spread / before you think / without thinking / react / go viral / viral / designed
+E Stop and check before you share.
+X Strong feelings are not evidence that something is true.
+T c it is designed to be shared before you think
+T c so you spread it without thinking
+T i angry posts are always true
+
+17 c explain
+Q Why does a photograph prove nothing on its own?
+A Photographs are easily **edited**, taken **out of context**, or **generated by AI**.
+P edited / edit / photoshopped / changed / altered / fake / faked / out of context / context / old / ai / generated / made up / manipulated
+E A photo can be years old and from a different country.
+X A real looking photo is not proof.
+T c it could be edited or generated by AI
+T c it could be old and out of context
+T i photos are always real
+
+18 c misc
+Q Which quick check often shows that a photo is years old and from a different country?
+A A **reverse image search**.
+P reverse image search / reverse image / reverse search / image search / google lens / tineye
+E It takes about ten seconds.
+X Zooming in on the photo does not show where it came from.
+T c a reverse image search
+T i zooming in
+
+@ Protecting yourself
+
+19 c explain
+Q What does two factor authentication ask for as well as a password?
+A A **second proof** of who you are, such as a **code** sent to your phone.
+P code / codes / second / another / phone / text / app / fingerprint / face / extra / one time / sent
+E A stolen password alone is then not enough.
+X It does not ask for the same password twice.
+T c a code sent to your phone
+T c a second proof of identity
+T i the same password again
+
+20 c explain
+Q Why is a password manager safer than reusing one password everywhere?
+A Each account can have its own **long, different** password, and you only need to remember one.
+P different / unique / each account / every account / long / strong / random / don't have to remember / only remember one / remembers them / not reused / no reuse
+E One leaked password then opens only one account.
+X Reusing one password means one leak opens everything.
+T c every account can have a different long password
+T c it remembers strong passwords for you
+T i it makes your passwords shorter
+
+21 c explain
+Q Why should you not reply to a cyberbully?
+A A reaction is what the bully **wants**.
+P wants / want / what they want / reaction / react / attention / worse / encourages / encourage / keeps it going
+E Tell an adult you trust, then block and report.
+X Replying rarely makes it stop.
+T c a reaction is what they want
+T c it can make it worse
+T i so they feel bad
+
+22 c explain
+Q Why can a screenshot of an abusive text message help?
+A It keeps a **record** for the platform and the school, because posts can be **deleted**.
+P record / evidence / proof / deleted / delete / act / action / show / report
+E Only do this if it is safe, and never for an image of someone under 18.
+X The screenshot is not for sharing with friends.
+T c it is evidence, because posts can be deleted
+T c it keeps a record to show the school
+T i to share it with friends
+
+23 c scen need=2
+Q A message contains a nude or sexual image of someone under 18. What should you do?
+A Do **not** keep or share it in any way; **tell a trusted adult** and **report** it.
+P do not keep / don't keep / not keep / never keep / don't save / do not save / don't screenshot / do not screenshot / don't forward / do not forward / don't share / do not share / don't send / do not send / don't copy / do not copy / never save / never share / never forward / never screenshot / not save / not forward / not share
+P tell an adult / tell a trusted adult / trusted adult / tell a teacher / tell a parent / tell someone / report / report it
+W screenshot it / save it / forward it / share it / keep it
+E Copying or sharing it is a crime and spreads the harm; you are not in trouble for reporting.
+X Never keep a copy, not even as evidence.
+T c do not save or share it, and tell a trusted adult
+T c don't screenshot it and report it
+T p tell an adult
+T i screenshot it as evidence
+
+24 c misc
+Q Which law makes it illegal to copy or share music, films or games without permission?
+A The **Copyright, Designs and Patents Act 1988**.
+P copyright / copyright designs and patents
+W computer misuse / data protection
+E Software and images are protected too.
+X The Computer Misuse Act is about getting into accounts and computers.
+T c the Copyright, Designs and Patents Act
+T c copyright law
+T i the Computer Misuse Act
+
+25 c explain
+Q What does the Computer Misuse Act 1990 make a crime?
+A Getting into someone else's **account or computer without permission**, even if you change nothing.
+P without permission / no permission / unauthorised / unauthorized / not allowed / someone else's account / other people's accounts / hacking / hack / break into / get into / access / accessing
+E Logging into a friend's account as a joke is an offence.
+X Changing nothing does not make it legal.
+T c getting into someone else's account without permission
+T c hacking
+T i sharing music
+
+26 c explain
+Q What right does the Data Protection Act 2018 give you?
+A The right to **see** what data organisations hold about you.
+P see / view / access / look at / find out / ask for / request / copy of
+E It also controls how organisations use your personal data.
+X It does not let you see anybody else's data.
+T c to see the data organisations hold about me
+T c to ask for a copy of my data
+T i to read other people's data
+
+27 c explain
+Q Why is logging into a friend's account as a joke more than a prank?
+A It is a **criminal offence** under the Computer Misuse Act.
+P crime / criminal / offence / offense / illegal / against the law / breaks the law / computer misuse / law
+E It is unauthorised access, even if nothing is changed.
+X Being friends does not give you permission.
+T c it is a criminal offence
+T c it breaks the Computer Misuse Act
+T i it is fine if you are friends

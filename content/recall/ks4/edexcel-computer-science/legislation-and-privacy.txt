@@ -17,8 +17,15 @@ T p consent
 8 c misc need=2
 Q Give two examples of personal data.
 A A **name**, **address**, **date of birth**, **photo** or **location**.
-P name / names / address / addresses / date of birth / birthday / age / phone number / phone / email / photo / photograph / picture / location / medical / health / bank / national insurance / passport / fingerprint
-P name / names / address / addresses / date of birth / birthday / age / phone number / phone / email / photo / photograph / picture / location / medical / health / bank / national insurance / passport / fingerprint
+P name / names
+P address / addresses / home address / postcode / email / email address
+P date of birth / birthday / age
+P phone number / phone / mobile number
+P photo / photograph / picture
+P location
+P medical / health
+P bank / bank details / card number
+P national insurance / passport / fingerprint
 E Personal data can identify a living person.
 X The weather forecast is not personal data.
 T c a name and an address
