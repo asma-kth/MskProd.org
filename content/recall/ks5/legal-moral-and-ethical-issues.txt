@@ -1,0 +1,463 @@
+@ Data protection
+
+1 c misc
+Q Which law works alongside the Data Protection Act 2018 to set out the main data principles and rights?
+A The **UK GDPR**.
+P gdpr / general data protection regulation
+E The Act adds UK rules and exemptions.
+X The Computer Misuse Act covers hacking.
+T c the UK GDPR
+T i the Computer Misuse Act
+
+2 c misc need=2
+Q Give two principles for processing personal data under the Data Protection Act 2018.
+A Processed **lawfully, fairly and transparently**; collected for **specified purposes**; **adequate and limited** to what is needed; **accurate**; kept **no longer than necessary**; and kept **secure**.
+P lawfully / lawful / legally / fairly / fair / transparently / transparent
+P specified purpose / specific purpose / stated purpose / purpose / purposes
+P adequate / limited / only what is needed / only what is necessary / minimum / relevant / not excessive
+P accurate / accuracy / up to date / correct
+P no longer than necessary / no longer than needed / not kept longer / not kept for longer / only as long as
+P secure / security / securely / protected / safe
+E Each principle limits what an organisation may do.
+X Sharing data freely breaks the principles.
+T c kept secure and accurate
+T c used only for its stated purpose and kept no longer than necessary
+T p kept secure
+T i shared freely
+
+3 c misc need=2
+Q Give two rights individuals have over their personal data.
+A **Access**, **rectification**, **erasure**, **restriction** of processing, **portability** and **objection**.
+P access / see their data / see the data / see it / see what is held / copy of their data / copy of it / subject access
+P rectification / rectify / correct / correction / corrected
+P erasure / erase / deleted / delete / deletion / forgotten
+P restriction / restrict / restricted / limit processing
+P portability / portable / transfer / move their data
+P object / objection / objecting / opt out
+E Organisations must respond to these requests.
+X Free internet access is not a data right.
+T c access and erasure
+T c to have errors corrected and to object
+T p access
+T i free internet
+
+4 c misc
+Q Within how long must a serious data breach be reported to the Information Commissioner?
+A **72 hours**.
+P all: 72 / three days / 3 days
+W 72 or / or 72 / 24 or / or 24
+E The deadline is a legal duty.
+X It is not 24 hours.
+T c 72 hours
+T c within three days
+T i 24 hours
+
+5 c misc
+Q Who enforces data protection law in the UK?
+A The **Information Commissioner's Office**.
+P information commissioner / ico / commissioner
+E It can fine organisations that break the law.
+X The police enforce criminal law, such as the Computer Misuse Act.
+T c the ICO
+T c the Information Commissioner
+T i the police
+
+@ Computer misuse
+
+6 c misc
+Q Which act makes unauthorised access to computer material an offence?
+A The **Computer Misuse Act 1990**.
+P computer misuse / misuse act / cma
+W data protection / copyright
+E It created three offences.
+X The Data Protection Act covers personal data.
+T c the Computer Misuse Act 1990
+T i the Data Protection Act
+
+7 c misc need=3
+Q Name the three offences of the Computer Misuse Act 1990.
+A **Unauthorised access**; unauthorised access **with intent** to commit further offences; and unauthorised acts with intent to **impair** a computer's operation.
+P unauthorised access / access without permission / hacking / gaining access
+P intent / intention / further offences / further crime / further crimes / commit a crime / facilitate
+P impair / impairing / damage / disrupt / modify / malware / virus / viruses / denial of service
+E The third covers denial of service attacks and spreading malware.
+X Stealing a laptop is ordinary theft.
+T c unauthorised access, access with intent to commit further offences, and acts that impair a computer
+T p unauthorised access and impairing a computer
+T i stealing a laptop and copying music
+
+8 c scen
+Q A student spreads malware that slows a school's network. Which offence of the Computer Misuse Act is this?
+A The **third**: unauthorised acts with intent to **impair** a computer's operation.
+P third / impair / impairing / impairment / section 3 / offence 3
+E Denial of service attacks fall here too.
+X The first offence is access alone.
+T c the third offence, impairing a computer
+T c intent to impair
+T i the first offence
+
+9 c scen
+Q Someone guesses a colleague's password and reads their email, intending only to look. Which act have they broken?
+A The **Computer Misuse Act 1990**: unauthorised access.
+P computer misuse / misuse act / cma / unauthorised access
+W copyright / patents
+E Looking without permission is enough for the first offence.
+X Nothing was copied, so copyright is not the issue.
+T c the Computer Misuse Act
+T i the Copyright, Designs and Patents Act
+
+10 c explain
+Q Why was the Computer Misuse Act passed in 1990?
+A Hackers who broke into **Prestel** were acquitted because **no existing law covered** what they had done.
+P no law / no existing law / not illegal / wasn't illegal / was not illegal / law did not cover / law didn't cover / acquitted / loophole / gap in the law / prestel
+E The case showed a gap in the law.
+X It was not about protecting music.
+T c no existing law covered hacking
+T c hackers had been acquitted
+T i to protect music
+
+@ Copyright, patents and licences
+
+11 c misc
+Q Which act protects software from being copied without permission?
+A The **Copyright, Designs and Patents Act 1988**.
+P copyright / cdpa / designs and patents
+W computer misuse / data protection
+E It also covers music, film, images and writing.
+X The Computer Misuse Act covers hacking.
+T c the Copyright, Designs and Patents Act 1988
+T i the Computer Misuse Act
+
+12 c compare need=2
+Q How is copyright obtained, compared with a patent?
+A **Copyright** arises **automatically**; a **patent** must be **applied for**.
+P pair: copyright ~ automatic / automatically / no need to apply / no application / straight away / immediately
+P pair: patent / patents ~ applied for / apply / application / register / registered / registration / granted
+E Patents are granted only after an application.
+X Copyright does not need registering.
+T c copyright is automatic but a patent must be applied for
+T p copyright is automatic
+T i you apply for copyright and patents are automatic
+
+13 c compare need=2
+Q What does copyright protect, compared with a patent?
+A **Copyright** protects the **expression** of an idea, such as code or music; a **patent** protects an **invention**.
+P pair: copyright ~ expression / expressed / work / works / code / writing / music / creative / way it is written
+P pair: patent / patents ~ invention / inventions / how it works / new device / new process / technical
+W pair: copyright ~ invention / inventions
+E The same program can be protected by both.
+X Copyright does not protect inventions.
+T c copyright protects the expression, such as the code; a patent protects an invention
+T p a patent protects an invention
+T i copyright protects inventions and patents protect music
+
+14 c misc need=2
+Q What rights does an open source licence give users?
+A To **view**, **modify** and **redistribute** the source.
+P view / see / read the source / access the source
+P modify / change / edit / adapt / improve
+P redistribute / share / distribute / pass on / give away
+E Some add a copyleft condition.
+X Only running the program is a proprietary licence.
+T c view, modify and share the source
+T p see the code
+T i run the program only
+
+15 c misc
+Q What does a copyleft condition require?
+A That **derived works stay open** under the same terms.
+P derived works / derivatives / modified versions / anything based on it / stay open / remain open / also be open / same licence / same terms / open source too
+E It stops others closing up improved versions.
+X It does not require payment.
+T c derived works must stay open
+T c modified versions must use the same licence
+T i you must pay for it
+
+16 c misc
+Q What does a proprietary licence usually let users do?
+A Only **run** the compiled program.
+P run / runs / running / execute / install / use it / use the program / use the software
+W modify / redistribute / see the source / view the source
+E The source stays private.
+X Users cannot change or share it.
+T c only run the compiled program
+T i modify and share the source
+
+@ Other acts
+
+17 c misc
+Q Which act governs interception of communications and surveillance by public bodies?
+A The **Regulation of Investigatory Powers Act 2000**.
+P regulation of investigatory powers / investigatory powers / ripa
+W data protection / computer misuse
+E Monitoring needs authorisation under specified conditions.
+X The Data Protection Act covers processing personal data.
+T c the Regulation of Investigatory Powers Act
+T c RIPA
+T i the Data Protection Act
+
+18 c misc
+Q What can the Regulation of Investigatory Powers Act 2000 make communication providers do?
+A **Assist** with authorised interception: it defines when they can be **compelled**.
+P assist / help / compelled / forced / hand over / provide access / give access / cooperate
+E The interception must be authorised.
+X It does not make them delete records.
+T c assist with authorised interception
+T c hand over data when authorised
+T i delete all records
+
+19 c misc
+Q Which act makes using someone's wireless network without permission an offence?
+A The **Wireless Telegraphy Act 2006**.
+P telegraphy
+E It also regulates the radio spectrum.
+X The Data Protection Act covers personal data.
+T c the Wireless Telegraphy Act
+T i the Data Protection Act
+
+20 c misc
+Q What right does the Freedom of Information Act 2000 give?
+A To **request information** held by **public authorities**.
+P request / ask for / information held / public authorities / public bodies / government / councils / public sector
+E Schools and councils must respond.
+X It is not a right to delete your data.
+T c to request information held by public authorities
+T i to delete your personal data
+
+21 c misc
+Q A hacker deletes files, a business shares customer data without consent, and a student copies software. Name the act for each, in that order.
+A **Computer Misuse Act 1990**, **Data Protection Act 2018**, **Copyright, Designs and Patents Act 1988**.
+P seq: computer misuse / misuse / cma & data protection / gdpr / dpa & copyright / cdpa
+E Match the harm to the act.
+X Copying is copyright, not misuse.
+T c Computer Misuse Act, Data Protection Act, Copyright Act
+T i Copyright Act, Data Protection Act, Computer Misuse Act
+
+@ Ethical frameworks
+
+22 c def
+Q How does consequentialism judge an action?
+A By its **outcomes**: whether the benefit exceeds the harm.
+P outcomes / outcome / results / benefit / benefits / harm / greatest good / most people
+E A system is justified if total benefit exceeds total harm.
+X Judging by duties is deontology.
+T c by its outcomes
+T c whether the benefits outweigh the harm
+T i by duties and rights
+
+23 c misc
+Q What is a weakness of consequentialism?
+A Outcomes are **uncertain**, and it can justify **harming a minority** for the majority.
+P uncertain / unpredictable / can't predict / cannot predict / hard to predict / minority / minorities / individuals
+E The future is hard to know in advance.
+X It does not ignore outcomes.
+T c outcomes are uncertain
+T c it can justify harming a minority
+T i it ignores outcomes
+
+24 c def
+Q How does deontology judge an action?
+A Against **duties and rights**, regardless of outcome.
+P duties / duty / rights / rules / principles / regardless of outcome / regardless of the outcome / whatever the outcome
+E Some actions are wrong even if they work out well.
+X Judging by outcomes is consequentialism.
+T c against duties and rights
+T c by rules, whatever the outcome
+T i by its outcomes
+
+25 c scen
+Q Reading employees' messages would improve security. Why would a deontologist still object?
+A It breaks a **right to privacy**, which is wrong **whatever the outcome**.
+P privacy / rights / consent / not consented / no consent / without consent / not agreed / regardless / whatever the outcome / no matter the outcome
+E Good results do not justify breaking a duty.
+X The security benefit does not settle it for a deontologist.
+T c it breaks a right to privacy whatever the outcome
+T c the employees have not consented
+T i security matters more
+
+26 c def
+Q What does virtue ethics ask?
+A What a **person of good character** would do.
+P good character / good person / character / honest / honesty / responsible / responsibility / care / caring
+E It focuses on honesty, responsibility and care.
+X Weighing outcomes is consequentialism.
+T c what a person of good character would do
+T c what an honest, responsible person would do
+T i what produces the best outcome
+
+27 c explain
+Q Why does naming an ethical framework improve an extended answer?
+A It turns an **opinion** into an **argument**.
+P argument / argue / reasoned / reasoning / justified / justify / rigorous / not just opinion / not just an opinion / more than an opinion
+E The top band needs reasoning, not assertion.
+X It is not about making the answer longer.
+T c it turns an opinion into an argument
+T c it shows reasoning
+T i it makes the answer longer
+
+@ Recurring themes
+
+28 c explain
+Q A hiring algorithm learns from ten years of past decisions. Why might it be unfair?
+A It **reproduces the bias** in those past decisions while **appearing objective**.
+P all: bias / biased / prejudice / prejudiced / discrimination / discriminatory & past / previous / historical / old / data / learns / learned / trained / reproduces / copies / repeats
+E Past decisions may have favoured some groups.
+X Computers are not automatically fair.
+T c it reproduces the bias in past decisions
+T c the old decisions were biased, so it learns that bias
+T i computers are always fair
+
+29 c explain
+Q Why is accountability unclear for some algorithmic decisions?
+A **Nobody can explain** how the decision was made.
+P explain / explained / explanation / can't explain / cannot explain / can't be explained / cannot be explained / no one can explain / unable to explain / black box / opaque / hidden
+E If no one understands the decision, no one answers for it.
+X Blaming the computer is not accountability.
+T c nobody can explain the decision
+T c it is a black box
+T i the computer is responsible
+
+30 c explain
+Q How can individually harmless data points threaten privacy?
+A **Combined**, they build a **detailed picture** of a person's life.
+P combined / combine / combining / together / aggregated / linked / joined up / build a picture / detailed picture / profile / profiling
+E Location, purchases and contacts reveal a lot together.
+X Encryption does not make the combination harmless.
+T c combined, they build a detailed picture of someone's life
+T c they can be linked into a profile
+T i they are encrypted
+
+31 c explain
+Q Why does moving services online raise digital divide concerns?
+A Those **without access** are excluded, and they are often **most dependent** on the services.
+P without access / no access / no internet / can't access / cannot access / excluded / left out / lack access / don't have access / do not have access / most dependent / most need / elderly / poorer / low income
+E Those cut off are often those who need help most.
+X Slow websites are a different problem.
+T c people without access are excluded
+T c those who most need the services may not have internet
+T i websites are slow
+
+32 c misc need=2
+Q Give a benefit and a cost of automation for employment.
+A It **creates** some jobs and raises productivity, but **removes** others, rarely in the same places or needing the same skills.
+P creates / new jobs / productivity / efficient / efficiency / cheaper / safer / dangerous jobs
+P removes / lost / loses / job losses / unemployment / replaced / redundant / redundancies / different skills / retrain
+E The gains and losses fall on different people.
+X Reliability of computers is not the point.
+T c it creates new jobs but others are lost
+T p it causes unemployment
+T i computers never break
+
+33 c misc need=2
+Q Give an environmental cost and an environmental benefit of computing.
+A Costs: **manufacturing**, **energy use** and **electronic waste**. Benefits: **less travel** and **more efficient** systems.
+P manufacturing / mining / energy / electricity / power / waste / landfill / emissions / carbon
+P less travel / reduced travel / travel less / video calls / remote working / efficient / efficiency / smart / paperless / less paper
+E Both sides should be weighed.
+X Faster processors are not an environmental point.
+T c electronic waste, but less travel thanks to video calls
+T p energy use
+T i faster processors
+
+34 c misc
+Q What censorship question does content moderation raise?
+A **Who decides** what is removed, and by what **process**.
+P who decides / decides / decide / who chooses / process / accountable / accountability / fair / transparent / who controls
+E Free expression is weighed against harm.
+X Page speed is not a censorship question.
+T c who decides what is removed
+T c whether the process is fair
+T i how fast the site loads
+
+35 c misc need=2
+Q Give two intellectual property questions raised by AI.
+A Whether training on **copyrighted work** is fair use, and **who owns** what a model generates.
+P training / trained / train / copyrighted work / copyrighted / fair use / permission
+P who owns / ownership / owner / owns / authorship / author
+E The law is still being settled.
+X Model size is not an intellectual property question.
+T c whether training on copyrighted work is fair and who owns the output
+T p who owns the output
+T i how big the model is
+
+@ The extended answer
+
+36 c misc
+Q In a levels marked discussion, what should end the answer?
+A A **conclusion that decides**, with a reason.
+P conclusion / conclude / judgement / decision / decide / decides / verdict / overall
+E Omitting it loses marks even after a strong discussion.
+X A list of facts is not a conclusion.
+T c a conclusion with a reasoned judgement
+T i a list of facts
+
+37 c misc need=2
+Q What should each developed paragraph of an extended answer include?
+A The **point**, the **mechanism**, the **group affected** and the **counterargument**.
+P point / issue / claim
+P mechanism / explain / explains / explanation / why it happens
+P group / affected / who is affected / specific people / stakeholders
+P counterargument / counter argument / counterpoint / other side / opposing / however
+E Name a specific group, never just people in general.
+X Listing facts is not developing a point.
+T c the point and the group affected
+T c an explanation and a counterargument
+T p a counterargument
+T i a list of facts
+
+38 c explain
+Q Why do eight separate assertions score badly in a levels marked answer?
+A They lack **development**, **balance** and a **supported conclusion**.
+P development / developed / develop / not developed / undeveloped / depth / no depth / balance / no balance / balanced / explained / not explained / explanation / no explanation / conclusion / no conclusion / no development / reasoning / no reasoning
+E Three developed arguments beat eight assertions.
+X Length is not the problem.
+T c none of them is developed
+T c there is no depth or balance
+T i they are too long
+
+39 c explain
+Q Why should an answer keep the legal duty apart from the ethical judgement?
+A The **law sets the minimum**; ethics asks whether even **lawful** action is **right**.
+P minimum / legal but wrong / legal but not right / still wrong / even if legal / even lawful / lawful but / different questions / not the same
+E Monitoring can be lawful and still wrong.
+X The law is not always ethical.
+T c the law sets the minimum, and ethics asks whether lawful action is right
+T c something can be legal but still wrong
+T i the law is always ethical
+
+40 c misc
+Q What should the opening sentence of an extended answer do?
+A Identify **what is at stake** and **who is affected**.
+P at stake / stake / who is affected / affected / tension / context / stakeholders
+E One sentence of context is enough.
+X The conclusion comes last.
+T c say what is at stake and who is affected
+T i give the conclusion
+
+41 c misc
+Q What can a strong conclusion add besides a judgement?
+A A **condition** under which the view would **change**.
+P condition / conditions / change / changes / changed / unless / different view
+E It shows the judgement is reasoned.
+X A new argument belongs in the body.
+T c a condition under which the view would change
+T i a new argument
+
+42 s exam self exam=4
+Q A council moves all benefit claims online. Discuss the legal and ethical issues.
+A The **Data Protection Act 2018** and UK GDPR require claimants' data to be processed **lawfully and kept secure**. The **digital divide** excludes people **without access**, often those most dependent on benefits. A **consequentialist** weighs lower costs against harm to excluded claimants; a **deontologist** stresses their right to access support. A supported **conclusion** might accept the change only with offline routes kept open.
+P Names the Data Protection Act 2018 or UK GDPR with a correct duty
+P Develops the digital divide: who is excluded and why it matters
+P Applies a named ethical framework to the scenario
+P Reaches a conclusion with a reason or condition
+E Develop, balance, conclude.
+X A list of points without development stays in the bottom band.
+
+43 s exam self exam=3
+Q An employer installs keystroke logging on home workers' laptops. Explain the legal position.
+A Under the **UK GDPR** and the **Data Protection Act 2018**, monitoring needs a **lawful basis** and must be **proportionate and transparent**. **Covert** monitoring is justified only in exceptional circumstances, such as investigating crime, so secret keystroke logging would almost certainly be **unlawful**.
+P Needs a lawful basis under the UK GDPR and Data Protection Act 2018
+P Must be proportionate and transparent, limited to what is necessary
+P Covert monitoring is unlawful except in exceptional circumstances
+E Keep the legal position apart from the ethics.
+X Saying it is simply illegal misses the conditions.

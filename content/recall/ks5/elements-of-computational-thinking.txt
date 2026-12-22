@@ -1,0 +1,441 @@
+@ Thinking abstractly
+
+1 c def
+Q What is abstraction?
+A **Removing detail** that is not relevant to the problem.
+P removing detail / remove detail / removes detail / hiding detail / hide detail / ignoring detail / ignore detail / unnecessary detail / irrelevant detail / not relevant / only what is needed / only the important / simplify / simplifying / simplified
+E A Tube map is an abstraction of the railway.
+X Splitting a problem into parts is decomposition.
+T c removing detail that is not relevant
+T c keeping only what is needed
+T i splitting a problem into parts
+
+2 c def
+Q What is representational abstraction?
+A Removing detail until **only what is needed** remains.
+P only what is needed / only the necessary / removing detail / remove detail / removes detail / reduce detail / reducing detail / until only / simplified / tube map
+E The Tube map drops real distances and everything above ground.
+X Grouping by shared features is generalisation.
+T c removing detail until only what is needed remains
+T c a simplified picture, like a Tube map
+T i grouping things by shared characteristics
+
+3 c scen
+Q A Vehicle class serves cars, lorries and vans. Which kind of abstraction is this?
+A **Abstraction by generalisation**.
+P generalisation / generalise / general / grouping / shared characteristics
+W representational
+E One solution serves many similar cases.
+X Removing detail to leave a simple picture is representational abstraction.
+T c abstraction by generalisation
+T i representational abstraction
+
+4 c scen
+Q A Tube map ignores real distances and everything above ground. Which kind of abstraction is this?
+A **Representational** abstraction.
+P representational / representation
+W generalisation / generalise
+E Only what a traveller needs remains.
+X Generalisation groups things by shared features.
+T c representational abstraction
+T i abstraction by generalisation
+
+5 c explain
+Q Why is a model useful?
+A It is **simpler** than reality, keeping only what matters.
+P simpler / simple / simplified / less detail / fewer details / only what matters / easier / cheaper / safer / test / predict
+E Ideas can be tried without real world cost.
+X A model is never identical to reality.
+T c it is simpler than reality
+T c it lets you test ideas cheaply
+T i it is identical to reality
+
+6 c scen
+Q A traffic simulation assumes every driver behaves rationally. Why might its predictions be wrong?
+A The model is **simpler than reality**: real drivers do **not always behave rationally**.
+P simpler / simplified / not realistic / unrealistic / real drivers / not always rational / not always act rationally / don't always act / do not always act / not act rationally / irrational / irrationally / don't behave / do not behave / not always behave / assumption / assumptions / missing detail / left out
+E Every model leaves something out.
+X It is not about the computer's speed.
+T c real drivers don't always behave rationally
+T c the model is simpler than reality
+T i the computer is too slow
+
+@ Thinking ahead
+
+7 c misc need=2
+Q When thinking ahead, what should be identified before design begins?
+A The **inputs** and the **outputs**.
+P inputs / input
+P outputs / output
+E Preconditions and reusable parts come next.
+X Colours are a later design detail.
+T c the inputs and outputs
+T p the inputs
+T i the colours
+
+8 c scen
+Q What precondition does a binary search need?
+A The data must be **sorted**.
+P sorted / in order / ordered / ascending
+E Each step relies on the order.
+X Unsorted data breaks binary search.
+T c the data must be sorted
+T c the list must be in order
+T i the data must be unsorted
+
+9 c misc
+Q What does caching trade?
+A **Memory** for **speed**.
+P all: memory / storage / space & speed / time / faster / quicker
+E Stored results are ready when needed.
+X It does not trade speed for security.
+T c memory for speed
+T c it uses more storage to be faster
+T i speed for security
+
+10 c misc
+Q Caching, precomputation and lookup tables all show which element of computational thinking?
+A **Thinking ahead**.
+P thinking ahead / ahead / planning ahead
+W abstractly / logically / procedurally / concurrently
+E Each works out in advance what will be needed.
+X Thinking abstractly removes detail.
+T c thinking ahead
+T i thinking abstractly
+
+11 c explain
+Q Why design reusable components?
+A They can serve **future needs** too, saving development time.
+P future / later / again / save time / saves time / time saving / other programs / other projects
+E A tested part need not be written twice.
+X It does not make the program longer.
+T c they can be used again in future projects
+T c it saves time later
+T i they make the program longer
+
+12 c explain
+Q Why should a subroutine's preconditions be stated precisely?
+A So it is **only called when it will work correctly**, and the caller knows what to check.
+P work correctly / works correctly / correct results / correctly / caller knows / know what to check / avoid errors / prevent errors / prevents errors / no errors / reliable
+E For example, the array must be sorted in ascending order.
+X It is not about making the code shorter.
+T c so it is only called when it will work correctly
+T c it prevents errors
+T i it makes the code shorter
+
+@ Thinking procedurally
+
+13 c def
+Q What is decomposition?
+A Breaking a problem into **smaller sub problems**.
+P smaller / sub problems / subproblems / parts / pieces / break down / breaking down / breaks down / split / splitting / divide / dividing
+E Each part can be solved separately.
+X Removing detail is abstraction.
+T c breaking a problem into smaller sub problems
+T i removing detail
+
+14 c misc need=2
+Q Besides splitting the problem, what else does thinking procedurally decide?
+A The **order** the sub problems must be solved in, and which can become **reusable subroutines**.
+P order / sequence / which first / what order
+P subroutines / subroutine / functions / reusable / modules
+E Some parts need others finished first.
+X The colour scheme is not part of it.
+T c the order and which parts become subroutines
+T p the order to solve them
+T i the colour scheme
+
+15 c compare need=2
+Q Compare top down and bottom up design.
+A **Top down** starts with the **whole problem** and repeatedly **divides** it; **bottom up** builds **small components** and **assembles** them.
+P pair: top down ~ whole problem / whole / divides / divide / dividing / breaks down / break down / breaks / breaking / splits / split / splitting / big picture
+P pair: bottom up ~ small components / small parts / components / assembles / assemble / builds up / combine / combines / combining / pieces
+E Real projects use both.
+X Bottom up does not start with the whole problem.
+T c top down splits the whole problem, bottom up assembles small components
+T p top down starts with the whole problem
+T i top down builds small parts first and bottom up splits the whole problem
+
+16 c misc
+Q Do real projects use top down or bottom up design?
+A **Both**.
+P both / combination / mixture / mix
+E The overall plan is top down; tested parts are built bottom up.
+X Few real projects use only one.
+T c both
+T i top down only
+
+@ Thinking logically
+
+17 c misc
+Q When thinking logically, what must you identify in a problem?
+A The **decision points**, the **conditions** for each outcome, and every **path**.
+P decision / decisions / decision points / conditions / condition / paths / path / outcomes / branches / selection
+E Completeness is the discipline.
+X Hardware is not part of logical thinking.
+T c the decision points and the conditions for each outcome
+T c every path through the program
+T i the hardware needed
+
+18 c explain
+Q Where do most defects live, according to logical thinking?
+A In the **path that was never considered**.
+P never considered / not considered / nobody considered / no one considered / nobody thought of / no one thought of / never tested / not tested / forgotten / overlooked / unexpected / edge case / edge cases / boundary / boundaries / missed / nobody expected / no one expected
+E Ask what happens in every case, including the boundary.
+X Comments do not cause defects.
+T c in the path nobody considered
+T c in boundary cases
+T i in the comments
+
+19 c misc
+Q Which formal tools support thinking logically?
+A **Boolean algebra** and **truth tables**.
+P boolean / truth table / truth tables / logic gates / karnaugh
+E They check every combination of conditions.
+X A flowchart shows flow, but it is not a formal proof tool.
+T c truth tables
+T c Boolean algebra
+T i flowcharts
+
+@ Thinking concurrently
+
+20 c def
+Q What does thinking concurrently identify?
+A Which parts of a problem can happen **at the same time**, and which cannot because they **depend on earlier results**.
+P same time / simultaneously / in parallel / parallel / at once / depend / depends / dependent / dependency / dependencies
+E Dependencies force some steps to wait.
+X It is not about deleting parts.
+T c which parts can happen at the same time
+T c which tasks depend on others
+T i which parts to delete
+
+21 c compare need=2
+Q How does genuine concurrency differ from apparent concurrency?
+A **Genuine** concurrency needs **multiple processors** running at once; **apparent** concurrency is **one processor switching** rapidly.
+P pair: genuine / true / real ~ multiple processors / multiple cores / several processors / several cores / more than one processor / many processors / multicore / at the same time / simultaneously
+P pair: apparent ~ one processor / single processor / one core / single core / switching / switches / time slicing / rapidly / quickly / seems
+E Apparent concurrency only looks simultaneous.
+X Apparent concurrency does not need several processors.
+T c genuine concurrency uses multiple processors at once, apparent concurrency switches one processor quickly
+T p apparent concurrency switches quickly between tasks
+T i apparent concurrency uses multiple processors and genuine concurrency switches one processor
+
+22 c misc need=2
+Q Give two benefits of concurrent processing.
+A The **total time falls**, the processor is **used more fully**, and the system stays **responsive**.
+P faster / quicker / less time / time falls / saves time / speed
+P used more / utilisation / fully used / busy / idle less / less idle / efficient
+P responsive / responds / background / while waiting
+E Long work can continue in the background.
+X Concurrent code is harder, not easier, to debug.
+T c it is faster and stays responsive
+T p it saves time
+T i it is easier to debug
+
+23 c misc need=2
+Q Give two difficulties of concurrent processing.
+A **Race conditions**, **deadlock**, **data dependencies**, **synchronisation overhead** and **harder testing**.
+P race / race condition / race conditions
+P deadlock / dead lock
+P dependency / dependencies / depend / depends / wait / waiting
+P overhead / synchronisation / coordination
+P harder to write / harder to test / harder to debug / hard to test / hard to debug / debugging / testing / complex / complexity
+P amdahl / sequential part / only part
+E Faults may appear only under particular timings.
+X It does not use less memory.
+T c race conditions and deadlock
+T c it is harder to debug and some steps depend on others
+T p deadlock
+T i it uses less memory
+
+24 c scen
+Q Two threads update a shared total at the same time, and the result varies from run to run. What is this fault called?
+A A **race condition**.
+P race / race condition
+W deadlock
+E The result depends on which thread gets there first.
+X In deadlock, nothing proceeds at all.
+T c a race condition
+T i deadlock
+
+25 c explain
+Q Why does a race condition happen?
+A The result depends on the **order** in which threads **access shared data**.
+P order / timing / shared data / shared / unpredictable / who gets there first / which thread first
+E Locking the shared data prevents it.
+X It is not because the processor is slow.
+T c the result depends on the order threads access shared data
+T c the timing of access to shared data
+T i the processor is too slow
+
+26 c misc
+Q Threads each hold a resource another needs, so none can proceed. What is this called?
+A **Deadlock**.
+P deadlock / dead lock / deadlocked
+W race
+E Every thread waits forever.
+X A race condition still produces a result.
+T c deadlock
+T i a race condition
+
+27 c explain
+Q What limits how much faster a program can get from more processors?
+A The **sequential** part: only the parallel portion benefits, as **Amdahl's law** shows.
+P amdahl / sequential / serial / can't be parallelised / cannot be parallelised / depend / depends / dependencies / dependent / only part / not everything
+E Doubling the processors rarely halves the time.
+X Monitor size has nothing to do with it.
+T c the sequential part, by Amdahl's law
+T c parts that depend on earlier results
+T i the size of the monitor
+
+28 c scen
+Q Why does rendering separate video frames suit concurrency?
+A The frames are **independent**: none needs another's result.
+P independent / independently / don't depend / do not depend / no dependencies / not dependent / own frame
+E Each processor can render its own frames.
+X The frames need not be done in order.
+T c each frame is independent
+T c the frames do not depend on each other
+T i the frames must be done in order
+
+29 c scen
+Q Why does applying a running total not benefit from concurrency?
+A Each step **depends on the previous result**.
+P depends / depend / dependent / dependency / previous / earlier / before it / last result / in sequence / sequential / must wait / has to wait
+E It must be done one step at a time.
+X Size is not the reason.
+T c each step depends on the previous result
+T c it must be done in sequence
+T i it is too small
+
+30 c explain
+Q Why are faults in concurrent code hard to find?
+A They may appear only under **particular timings**, so they are hard to **reproduce**.
+P timing / timings / reproduce / repeat / rarely / only sometimes / sometimes / intermittent / random / unpredictable / particular order
+E A test can pass a hundred times and then fail.
+X Concurrent code can certainly have faults.
+T c they only appear under particular timings
+T c they are hard to reproduce
+T i concurrent code has no faults
+
+31 c scen
+Q A program downloads a large file. How does concurrency keep its interface responsive?
+A The download runs in the **background** while the interface keeps responding.
+P background / separate thread / another thread / own thread / at the same time / simultaneously
+E The user can keep working meanwhile.
+X The file does not download faster.
+T c the download runs in a background thread
+T i the file downloads faster
+
+32 c misc
+Q What is the cost of synchronising concurrent threads?
+A **Overhead**: extra coordination work.
+P overhead / extra work / extra time / coordination / slower / slows / time spent
+E It eats into the time saved.
+X It is not free.
+T c overhead
+T c extra coordination work
+T i nothing
+
+@ Applying the elements
+
+33 c compare need=2
+Q Abstraction and decomposition are often confused. How do they differ?
+A **Abstraction removes detail**; **decomposition splits the problem** into parts.
+P pair: abstraction ~ removes detail / remove detail / removing detail / hides detail / ignores detail / irrelevant detail / unnecessary detail / detail / simplifies
+P pair: decomposition ~ splits / split / splitting / breaks / break / breaking / divides / divide / parts / smaller / sub problems
+E Both make problems easier to solve.
+X Decomposition does not remove detail.
+T c abstraction removes detail, decomposition splits the problem into parts
+T p decomposition breaks it down
+T i abstraction splits the problem and decomposition removes detail
+
+34 c misc
+Q Choosing the order to solve sub problems belongs to which element of computational thinking?
+A **Thinking procedurally**.
+P procedurally / procedural
+W abstractly / ahead / logically / concurrently
+E Procedural thinking also finds reusable subroutines.
+X Thinking ahead plans inputs, outputs and preconditions.
+T c thinking procedurally
+T i thinking ahead
+
+35 c misc
+Q Identifying decision points and conditions belongs to which element of computational thinking?
+A **Thinking logically**.
+P logically / logical / logic
+W procedurally / ahead / abstractly / concurrently
+E It checks every path.
+X Thinking procedurally decides order and subroutines.
+T c thinking logically
+T i thinking procedurally
+
+36 c misc
+Q Asking which tasks can run at the same time belongs to which element of computational thinking?
+A **Thinking concurrently**.
+P concurrently / concurrent / concurrency / in parallel / parallel
+W procedurally / logically / ahead / abstractly
+E It also finds the dependencies that prevent it.
+X Thinking logically looks at decisions.
+T c thinking concurrently
+T i thinking logically
+
+37 c misc
+Q A satnav shows only roads, junctions and distances. Which element of computational thinking is this?
+A **Thinking abstractly**.
+P abstractly / abstraction / abstract
+W ahead / logically / concurrently / procedurally
+E Buildings and scenery are removed.
+X Thinking ahead plans what will be needed.
+T c thinking abstractly
+T i thinking ahead
+
+38 c misc need=2
+Q A game loads the next level while the player finishes the current one. Which two elements of computational thinking does this use?
+A **Thinking ahead** and **thinking concurrently**.
+P ahead / planning ahead / preloading
+P concurrently / concurrent / concurrency / parallel / at the same time
+E It prepares what is needed and does it alongside play.
+X Thinking logically is about decisions.
+T c thinking ahead and thinking concurrently
+T p thinking ahead
+T i thinking logically
+
+39 c scen
+Q A web browser keeps recently visited pages so they load instantly next time. Which technique is this?
+A **Caching**.
+P caching / cache / cached
+E It trades memory for speed.
+X Compression makes files smaller.
+T c caching
+T i compression
+
+40 c misc
+Q Give an example of representational abstraction.
+A A **Tube map**, a **satnav** map, or a **simulation**.
+P map / maps / tube / satnav / diagram / simulation / model / icon / icons
+E Each keeps only what its user needs.
+X A loop is a programming construct.
+T c a Tube map
+T c a satnav map
+T i a for loop
+
+41 s exam self exam=4
+Q A supermarket wants a program to route its delivery vans. Explain how thinking abstractly and thinking ahead apply.
+A **Abstractly**: represent roads as a **graph** of junctions and distances, removing **irrelevant detail** such as shop names and scenery, but keeping what matters, such as **distances and traffic**. **Ahead**: identify the **inputs**, such as orders and addresses, and the **outputs**, such as routes, and **cache** common routes.
+P Abstraction: roads as a graph, with irrelevant detail removed
+P Abstraction: relevant detail kept, such as distances and traffic
+P Thinking ahead: inputs and outputs identified
+P Thinking ahead: caching, preconditions or reusable components
+E Apply each element to the vans, not in general.
+X Definitions alone earn little.
+
+42 s exam self exam=4
+Q Evaluate using concurrency to process thousands of independent customer orders.
+A The orders are **independent**, so they can be processed **in parallel**, cutting the total time and keeping the processor **busy**. But shared data such as **stock levels** risks **race conditions**, so updates need **synchronisation**, which adds **overhead**. It is worthwhile if the sequential part is small and stock updates are protected.
+P Benefit: independent orders processed in parallel, so faster
+P Benefit: processor used more fully, system stays responsive
+P Cost: shared stock data risks race conditions and needs synchronisation
+P A conclusion with a condition
+E Weigh both sides, then decide.
+X Saying concurrency is always faster is wrong.
