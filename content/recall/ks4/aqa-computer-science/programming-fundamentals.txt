@@ -1,0 +1,199 @@
+@ Data types
+
++ 1-4 = ks4/computer-science/data-types-and-casting#1-4
++ 5-7 = ks4/computer-science/data-types-and-casting#5-7
+
+8 s explain
+Q What does the bit pattern 01000001 mean?
+A It **depends on the data type**: as an integer it is **65**, and as a character it is **A**.
+P depends / data type / type / 65 / character / letter
+E The bits alone mean nothing: the type gives them their meaning.
+X A bit pattern does not have one fixed meaning.
+T c it depends on the data type
+T c 65 as an integer or A as a character
+T i it always means 1000001
+
+9 c explain
+Q Why can the value 7 be multiplied, but the value "7" cannot?
+A "7" is a **string**: a character that only looks like a digit, not a number.
+P string / text / character / char / not a number / isn't a number / not an integer / isn't an integer
+E Multiplying a string either fails or repeats it, depending on the language.
+X The quotation marks are not decoration: they change the data type.
+T c because "7" is a string, not a number
+T c it is text
+T i because 7 is too small
+
++ 10 = ks4/computer-science/data-types-and-casting#13
+
+@ Variables and constants
+
++ 11-13 = ks4/computer-science/programming-fundamentals#1-3
+
+14 f term
+Q Which AQA pseudo code keyword declares a constant?
+A **CONSTANT**, as in `CONSTANT VAT ← 0.2`.
+P constant
+E The name of a constant is written in capitals.
+X const is used by other languages, not by AQA pseudo code.
+T c CONSTANT
+T c constant
+T i VAR
+
++ 15 = ks4/computer-science/programming-fundamentals#4
+
+16 c explain
+Q In Python, a program sets `VAT = 0.2` and a later line sets `VAT = 0.25`. What happens?
+A The value is simply **replaced**, with **no error**: Python does not enforce constants.
+P replaced / replaces / changes / changed / overwritten / overwrites / updated / new value / no error / not an error / allowed / lets you / becomes 0.25 / now 0.25
+E Capital letters in Python are a convention, not a protection.
+X Python does not stop the program: it accepts the new value.
+T c the value is replaced with no error
+T c VAT changes to 0.25
+T i Python reports an error
+
+17 s explain
+Q Languages such as C# enforce constants. When is an attempt to change a constant caught?
+A **Before the program runs**: the **compiler** reports an error.
+P compiler / compile / compiling / compiled / compilation / before it runs / before the program runs / before running / translation / translating
+E The mistake is caught before any user sees it.
+X It is not caught only when a user notices a wrong answer.
+T c before it runs, by the compiler
+T c when the program is compiled
+T i only when a user finds a bug
+
++ 18-19 = ks4/computer-science/programming-fundamentals#6-7
+
+20 c output
+Q What does `total ← total * 2` do?
+A It **doubles** total: the new value is stored back in total.
+P double / doubles / doubled / doubling / times 2 / multiplied by 2 / multiplies by 2 / multiply by 2 / multiplies total by 2 / multiply total by 2 / total by 2 / twice
+W equals / equal / compares / compare / checks whether / checks if / check whether / check if
+E Work out the right hand side first, then store it on the left.
+X It is not an equation to solve: the arrow means assignment.
+T c it doubles total
+T c it multiplies total by 2
+T i it checks whether total equals total times 2
+
+21 s explain
+Q Why is `count ← count + 1` sensible as assignment, but nonsense as mathematics?
+A The arrow does not mean equals: it **works out the value on the right** and **stores it** in the variable on the left.
+P store / stores / stored / storing / assign / assigns / assignment / put / puts / saves / right hand side / on the right
+E Take the current value of count, add one, and put the answer back.
+X The arrow is not a comparison: in AQA pseudo code, comparison uses =.
+T c it works out the right side and stores it in count
+T c the arrow means assignment, not equals
+T i because count can never equal count + 1
+
+22 c explain
+Q Why must a variable be given a value before it is used?
+A Statements run **in order**, so otherwise it would have **no value** yet and cause an **error**.
+P no value / doesn't have a value / not have a value / empty / undefined / not defined / error / crash / crashes / doesn't exist / does not exist / not exist / in order / order / sequence
+E This is why sequence matters in every program.
+X A variable does not start with a sensible value by itself.
+T c because it would have no value yet, causing an error
+T c the statements run in order
+T i to make it a constant
+
+@ Operators
+
++ 23-24 = ks4/computer-science/programming-fundamentals#18-19
+
+25 c explain
+Q What does `seconds DIV 60` work out?
+A The number of **whole minutes**.
+P minutes / minute / mins
+E DIV gives only the whole number part of the division.
+X It does not give the seconds left over: MOD does that.
+T c the whole minutes
+T c how many minutes
+T i the seconds left over
+
+26 c explain
+Q What does `seconds MOD 60` work out?
+A The **seconds left over** after the whole minutes.
+P left over / leftover / remaining / remainder / spare / extra seconds / seconds remaining
+E Together, DIV and MOD take a number apart.
+X MOD does not give the number of minutes.
+T c the seconds left over
+T c the remaining seconds
+T i the number of minutes
+
+27 c explain
+Q What does `n MOD 10` give?
+A The **last digit** of n.
+P last digit / final digit / units digit / ones digit / units / last number / end digit
+E 347 MOD 10 is 7.
+X It is not the first digit: MOD 10 is the remainder after dividing by 10.
+T c the last digit
+T c the units digit
+T i the first digit
+
+28 c calc
+Q What is `150 DIV 60`?
+A **2**: 60 goes into 150 twice.
+P 2
+E The remainder of 30 is thrown away.
+X It is not 2.5: DIV gives the whole number part only.
+T c 2
+T c two
+T i 2.5
+
+29 c calc
+Q What is `150 MOD 60`?
+A **30**, the remainder after 2 × 60 = 120.
+P 30 / thirty
+E 150 seconds is 2 minutes and 30 seconds.
+X MOD gives the remainder, not the number of times 60 goes in.
+T c 30
+T c thirty
+T i 2
+
+30 c output
+Q What type of value does every relational operator, such as `≥`, produce?
+A A **Boolean**: True or False.
+P boolean / bool / true or false / true false / true and false
+E That is why comparisons can control selection and iteration.
+X A comparison does not produce a number.
+T c a Boolean
+T c true or false
+T i an integer
+
+31 c explain
+Q What does `≠` mean in AQA pseudo code?
+A **Not equal to**.
+P not equal / isn't equal / not the same / doesn't equal / does not equal / unequal / different
+E `WHILE guess ≠ answer` repeats until the guess is right.
+X It is the opposite of =, which means equal to.
+T c not equal to
+T c the two values are different
+T i equal to
+
++ 32-33 = ks4/computer-science/programming-fundamentals#24-25
+
+34 s misc
+Q Rewrite `IF grade = 'A' OR 'B' THEN` so that it works.
+A `IF grade = 'A' OR grade = 'B' THEN`: each side of the OR must be a **complete comparison**.
+P or grade / grade on both sides / grade twice / repeat grade / grade again / both comparisons / complete comparison / full comparison
+E Examiners set this mistake on purpose.
+X OR cannot share one comparison between two values.
+T c IF grade = 'A' OR grade = 'B' THEN
+T c grade = 'A' OR grade = 'B'
+T i IF grade = 'A' OR 'B' THEN
+
+@ The three constructs
+
++ 35-39 = ks4/computer-science/programming-fundamentals#8-12
+
+40 c trace
+Q A mark of 80 meets `mark ≥ 70`, `mark ≥ 50` and `mark ≥ 40` in an IF ... ELSE IF chain. Why does it get Distinction, the first branch?
+A The Distinction test **comes first**: once one condition is true, the **rest are skipped**.
+P first / comes first / checked first / tested first / top / before / skips / skipped / rest are skipped / only one branch / not checked / never checked / order
+E Reverse the order and every passing student gets a Pass.
+X All three conditions are true, so the order is what decides the grade.
+T c because that test comes first and the rest are skipped
+T c the conditions are checked in order
+T i because 80 is the biggest
+
++ 41 = ks4/computer-science/designing-algorithms#17
++ 42 = ks4/computer-science/programming-fundamentals#15
++ 43 = ks4/computer-science/programming-fundamentals#17

@@ -1,0 +1,284 @@
+@ Procedures and functions
+
++ 1 = ks4/computer-science/additional-programming-techniques#29
+
+2 f def
+Q What is a procedure?
+A A subroutine that carries out a task and **does not return a value**.
+P doesn't return / does not return / not return / no value / returns nothing / no return / nothing back / doesn't give back / does not give back
+E `greet('Amira')` displays a message and sends nothing back.
+X A procedure can still take parameters.
+T c a subroutine that does a task but doesn't return a value
+T c it returns nothing
+T i a subroutine that returns a value
+
+3 f def
+Q What is a function?
+A A subroutine that carries out a calculation and **returns a value** to the code that called it.
+P returns / return / returning / gives back / give back / sends back / send back / passes back / pass back
+W doesn't return / does not return / returns nothing / no value
+E `size ← area(4, 7)` stores the value that area returns.
+X A function is not just a longer procedure: the return value is the difference.
+T c a subroutine that returns a value
+T c it gives a value back to the code that called it
+T i a subroutine that returns nothing
+
++ 4 = ks4/computer-science/additional-programming-techniques#30
+
+5 c misc
+Q `greet('Amira')` is called as a statement on its own, and nothing is stored. What kind of subroutine is greet?
+A A **procedure**: it carries out a task without returning a value.
+P procedure / procedures
+W function
+E A function call appears where a value is expected, such as on the right of an arrow.
+X Taking an argument does not make greet a function.
+T c a procedure
+T c procedure
+T i a function
+
+6 f term
+Q Which AQA pseudo code keyword sends a value back from a function?
+A **RETURN**.
+P return
+E `RETURN width * height` sends the area back to the caller.
+X OUTPUT displays a value; it does not send it back.
+T c RETURN
+T c return
+T i OUTPUT
+
+7 f term
+Q Which AQA pseudo code keyword ends a subroutine?
+A **ENDSUBROUTINE**.
+P endsubroutine / end subroutine
+E Every AQA block closes with an END keyword, apart from REPEAT.
+X ENDIF closes an IF, not a subroutine.
+T c ENDSUBROUTINE
+T c end subroutine
+T i ENDIF
+
+8 c def
+Q What is a return value?
+A The value a function **sends back** to the code that called it.
+P sends back / send back / sent back / gives back / give back / passes back / pass back / back to / caller / called it / result
+E The calling code can store it, output it or use it in a calculation.
+X A return value is not displayed unless the program outputs it.
+T c the value a function sends back to the code that called it
+T c the result the function gives back
+T i a value typed by the user
+
+@ Parameters and arguments
+
++ 9 = ks4/computer-science/additional-programming-techniques#31
+
+10 c term
+Q In `size ← area(4, 7)`, what are 4 and 7?
+A **Arguments**: the actual values passed in when the subroutine is called.
+P argument / arguments
+W parameter / parameters
+E The parameters width and height receive these values.
+X The parameters are the names in the definition, not these values.
+T c arguments
+T c they are the arguments
+T i parameters
+
+11 c output
+Q `SUBROUTINE area(width, height)` returns `width * height`. What does `area(4, 7)` return?
+A **28**, because 4 × 7 = 28.
+P 28 / twenty eight
+E 4 goes into width and 7 into height.
+X It is not 11: the subroutine multiplies, it does not add.
+T c 28
+T c twenty eight
+T i 11
+
+12 c explain
+Q Why would a subroutine that always works out the area of a 4 by 7 rectangle be useless?
+A It only handles **one fixed case**; with **parameters**, it can work for **any values**.
+P one case / fixed / only one / same answer / always the same / any values / any numbers / different values / different numbers / parameters / parameter / reuse / reused / reusable / can't be used for different / cannot be used for different / not be used for different / only works for / only work for / not reusable / can't be reused / cannot be reused
+E Parameters are what make a subroutine reusable.
+X The problem is not speed: it is that the subroutine cannot be reused.
+T c it only works for one case, so parameters are needed
+T c it can't be used for different values
+T i it would run too slowly
+
+13 s output
+Q What is output?
+```aqa
+SUBROUTINE double(n)
+  RETURN n * 2
+ENDSUBROUTINE
+OUTPUT double(double(3))
+```
+A **12**: the inner call gives 6, and doubling 6 gives 12.
+P 12 / twelve
+E Work out the inner call first.
+X It is not 6: double is called twice.
+T c 12
+T c twelve
+T i 6
+
+14 c output
+Q What is output?
+```aqa
+total ← 10
+SUBROUTINE addFive(x)
+  RETURN x + 5
+ENDSUBROUTINE
+OUTPUT addFive(total) + 1
+```
+A **16**: addFive returns 15, and 1 is added.
+P 16 / sixteen
+E The argument total gives x the value 10.
+X It is not 15: 1 is added after the function returns.
+T c 16
+T c sixteen
+T i 15
+
+@ Scope
+
+15 c def
+Q What is the scope of a variable?
+A The **region of the program** in which it can be **accessed**.
+P region / part of the program / parts of the program / area / section / accessed / access / can be used / visible / seen
+E A local variable's scope is its subroutine; a global variable's scope is the whole program.
+X Scope is not the size of the value a variable can hold.
+T c the part of the program where it can be accessed
+T c where in the program it can be used
+T i how big the value can be
+
++ 16 = ks4/computer-science/additional-programming-techniques#32
+
+17 c explain need=2
+Q When is a local variable created, and when is it destroyed?
+A It is created when the subroutine **starts** and destroyed when the subroutine **ends**.
+P start / starts / started / called / begins / begin / runs / run
+P end / ends / ended / finishes / finished / returns / stops / is over / done
+E That is why its memory is reclaimed as soon as the subroutine finishes.
+X A local variable does not last for the whole program.
+T c created when the subroutine starts and destroyed when it ends
+T p created when the subroutine is called
+T i it lasts for the whole program
+
+18 s trace
+Q What does this subroutine return the third time it is called?
+```aqa
+SUBROUTINE tally()
+  count ← 0
+  count ← count + 1
+  RETURN count
+ENDSUBROUTINE
+```
+A **1**: count is local, so it is created again as 0 on every call.
+P all: 1 ; all: one
+W or 3 / 3 or / or 2 / 2 or
+E It returns 1 every single time.
+X It does not count upwards: the local variable is not kept between calls.
+T c 1
+T c one, because count starts at 0 every time
+T i 3
+
+19 c explain
+Q Give one reason why local variables are a better default than global variables.
+A They cannot be changed **accidentally** by other parts of the program, their **memory is freed** when the subroutine ends, and they keep the subroutine **self contained**.
+P interfere / interference / accidental / accidentally / by accident / changed by / other parts / other subroutines / memory / reclaimed / freed / free / self contained / independent / reuse / reused / test / tested / safer / same name
+E Two subroutines can each have a variable called i without affecting each other.
+X Local variables are not faster to type: the benefits are safety and memory.
+T c other parts of the program can't change them by accident
+T c their memory is freed when the subroutine ends
+T i they are quicker to type
+
+20 c scen
+Q When is a global variable the right choice?
+A When **many parts** of the program genuinely need **one shared value**, such as a **running total** in a game.
+P many parts / several parts / lots of parts / shared / share / whole program / everywhere / lots of subroutines / several subroutines / many subroutines / running total / score / every subroutine
+E Any subroutine can change a global variable, so use them sparingly.
+X Global variables are not simply wrong: they suit truly shared values.
+T c when many parts of the program need one shared value
+T c for a running total that every part uses
+T i for a loop counter inside one subroutine
+
+@ Structured programming
+
+21 c def
+Q What is structured programming?
+A Building a program from **separate, self contained subroutines** with defined inputs and outputs.
+P subroutines / subroutine / modules / functions / procedures / separate / self contained / parts / pieces / inputs and outputs
+W one long block / single block / one block
+E The opposite is one long block of code.
+X Structured programming is not about indentation alone.
+T c building a program from separate self contained subroutines
+T c splitting a program into subroutines
+T i writing one long block of code
+
+22 c explain
+Q Why is a structured program easier to test?
+A Each subroutine can be **tested on its own** with a handful of values.
+P on its own / separately / individually / independently / own / one at a time / each subroutine / each part / each one / small / smaller
+E A tangled program can only be tested as a whole, so a fault could be anywhere.
+X Structured programs still need testing.
+T c each subroutine can be tested on its own
+T c you can test each part separately
+T i it does not need testing
+
+23 c explain
+Q Why is a structured program easier to maintain?
+A A change is made in **one subroutine**, not in every place the code was repeated.
+P one subroutine / one place / once / only one / single place / one part / not everywhere / just one / one function / one module
+E Because the subroutine is self contained, the change is unlikely to break anything else.
+X Being easier to maintain does not mean it never needs changing.
+T c a change only has to be made in one subroutine
+T c you only edit one place
+T i it never needs changing
+
+24 c explain
+Q How does structured programming help two programmers work on the same program?
+A They can write **different subroutines** at the **same time** without colliding.
+P different / same time / at once / parallel / split / share / separate / simultaneously / together
+E Each subroutine has defined inputs and outputs, so the parts fit together.
+X Two programmers cannot safely edit the same long block of code at once.
+T c they can work on different subroutines at the same time
+T c the work can be split between them
+T i they must both edit the same code
+
+25 c explain
+Q A main program reads `loadQuestions()`, `askQuestion()`, `updateScore()`. Why is it easy to read?
+A The subroutine **names explain** what each step does.
+P names / name / explains / explain / describes / describe / meaningful / tells you / says what / self explanatory / readable / clear
+E The same logic written out inline would hide what each part is for.
+X The main program is not easy to read because it is short alone.
+T c the names explain what each step does
+T c the subroutine names are meaningful
+T i because it uses capital letters
+
+26 c explain
+Q Why does structured programming make code reusable?
+A A subroutine **written once** can be **called** from anywhere it is needed, and used again in **other programs**.
+P call / called / calls / anywhere / other programs / another program / next program / again / written once / once / reuse
+E A validation subroutine can be called from every point that needs it.
+X Reuse does not mean copying and pasting the same code.
+T c it can be written once and called wherever it is needed
+T c it can be used again in other programs
+T i you can copy and paste it
+
+27 s explain
+Q What does it mean for a subroutine to be self contained?
+A Everything it needs comes in as **parameters** and everything it produces goes back as a **return value**, so it **does not depend** on the rest of the program.
+P parameters / parameter / return / returns / independent / doesn't depend / does not depend / not depend / on its own / by itself / no global / without global / separate
+E It can then be moved, tested and reused easily.
+X Self contained does not mean it has no inputs.
+T c everything it needs comes in as parameters and goes out as a return value
+T c it doesn't depend on the rest of the program
+T i it has no inputs
+
++ 28 = ks4/computer-science/additional-programming-techniques#33
++ 29 = ks4/computer-science/producing-robust-programs#22
+
+30 s exam self exam=4
+Q Explain two advantages of structured programming.
+A It is **easier to test**, because each subroutine can be tested on its own with a few values. It is **easier to maintain**, because a change is made only in the one subroutine responsible for that task.
+P Names one advantage, such as easier to test
+P Gives the reason for it, such as each subroutine can be tested on its own
+P Names a second, different advantage, such as easier to maintain
+P Gives the reason for it, such as a change is made in one subroutine only
+E Answer with the reason, not just the label.
+X "It is easier to maintain" on its own earns one mark at best.

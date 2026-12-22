@@ -1,0 +1,259 @@
+@ Arrays and records
+
++ 1-2 = ks4/computer-science/additional-programming-techniques#10-11
+
+3 c misc
+Q An array holds 9 items. What is the index of the last one?
+A **8**, because the indexes start at 0.
+P all: 8 ; eight
+W or 9 / 9 or / or 7 / 7 or
+E The items sit at indexes 0 to 8.
+X There is no index 9: asking for it is an out of range error.
+T c 8
+T c eight
+T i 9
+
+4 c explain
+Q Why should a loop over an array not run `FOR i ← 0 TO LEN(scores)`?
+A It runs **one step too far**: the last index is LEN minus 1, so `scores[LEN(scores)]` is **out of range**.
+P one too far / one step too far / too far / one too many / once too many / out of range / out of bounds / last index / doesn't exist / does not exist / error / off by one / len minus 1 / len(scores) - 1 / one extra
+E LEN gives the number of items, not the last index.
+X The loop does not miss the first item; it goes past the last one.
+T c it runs one step too far and goes out of range
+T c the last index is LEN minus 1
+T i it misses the first item
+
+5 c explain
+Q Why is an array better than 30 separate variables for 30 scores?
+A **One loop** can handle **any number of items**, instead of 30 names and 30 near identical lines.
+P loop / one loop / any number / fewer variables / one name / one identifier / less code / fewer lines / shorter / repeated code / repetition
+E Nothing breaks when the number of scores changes.
+X An array does not make each score use less memory.
+T c one loop can process any number of items
+T c it needs less code
+T i each score takes less memory
+
++ 6 = ks4/computer-science/additional-programming-techniques#12
++ 7-8 = ks4/computer-science/additional-programming-techniques#13-14
+
+9 c output
+Q `seats ← [['Ava', 'Ben', 'Cai'], ['Dev', 'Eli', 'Fay']]`. What is `seats[0][1]`?
+A **'Ben'**: row 0, seat 1.
+P ben
+W ava / cai / dev / eli / fay
+E Both indexes count from 0.
+X It is not 'Dev': the first index chooses the row.
+T c Ben
+T c 'Ben'
+T i Dev
+
+10 c def need=2
+Q What is a record?
+A A data structure holding several related values of **different data types**, each in a **named field**.
+P different / mixed / various / different types / different data types / not the same type
+P field / fields / named / name / related / together / belong / describe one / one thing / one person / one item
+E A student record might hold a name, a year and an average.
+X A record is not limited to one data type, unlike an array.
+T c several related values of different types, each in a named field
+T p values of different types
+T i a list of numbers of the same type
+
+11 c compare need=2
+Q How does a record differ from an array?
+A An array holds many values of the **same type**; a record holds several values of **different types** that describe one thing.
+P pair: array / arrays ~ same / same type / one type / same data type / single type
+P pair: record / records ~ different / mixed / various / different types / fields
+E An array of records stores one record per student.
+X A record is not just a longer array.
+T c an array holds values of the same type but a record holds different types
+T p a record holds different types
+T i they are the same
+
+12 c term
+Q In `student.year ← 10`, what is `year`?
+A A **field** of the record `student`.
+P field / fields / attribute / property
+E Each field has its own name and data type.
+X year is not a separate variable: it belongs to the record.
+T c a field
+T c a field in the student record
+T i a constant
+
+@ String handling
+
+13 f output
+Q What is `LEN('Computing')`?
+A **9**: there are nine characters.
+P 9 / nine
+E The last character, g, is at index 8.
+X LEN is not the last index: it counts the characters.
+T c 9
+T c nine
+T i 8
+
+14 c output
+Q What is `POSITION('Computing', 'u')`?
+A **4**: C is 0, o is 1, m is 2, p is 3 and u is 4.
+P 4 / four
+E POSITION returns the index of the first occurrence.
+X It is not 5: strings are indexed from 0.
+T c 4
+T c four
+T i 5
+
+15 s output
+Q What is `SUBSTRING(3, 6, 'Computing')`?
+A **'puti'**: indexes 3, 4, 5 and 6, both ends included.
+P puti
+E AQA SUBSTRING includes the finish position.
+X The 6 is a finish index, not a length.
+T c puti
+T c 'puti'
+T i put
+
+16 c output
+Q What does `STRING_TO_INT('25')` give?
+A The **integer** 25, which can be used in arithmetic.
+P integer / int / number / whole number / numeric
+E Data read from a file or typed by a user arrives as a string, so it often needs this.
+X The result is no longer a string.
+T c the integer 25
+T c 25 as a number
+T i the string '25'
+
+17 c output
+Q What does `INT_TO_STRING(25)` give?
+A The **string** '25'.
+P string / text / str / characters
+E It is needed before joining a number to other text.
+X The result cannot be used in arithmetic.
+T c the string '25'
+T c 25 as text
+T i the integer 25
+
+18 c calc
+Q What is `CHAR_TO_CODE('C')`, if the code for 'A' is 65?
+A **67**: the letters are coded in order.
+P 67 / sixty seven
+E 'A' is 65, 'B' is 66 and 'C' is 67.
+X It is not 3: the code is the number in the character set.
+T c 67
+T i 66
+
+19 c output
+Q What is `CODE_TO_CHAR(68)`, if the code for 'A' is 65?
+A **'D'**.
+P d
+W c / e
+E 65 is A, 66 is B, 67 is C and 68 is D.
+X CODE_TO_CHAR turns a code back into a character, not into a number.
+T c D
+T c 'D'
+T i C
+
+20 c calc
+Q In the character set, what is the gap between the code for an upper case letter and the code for its lower case partner?
+A **32**.
+P 32 / thirty two
+E 'A' is 65 and 'a' is 97.
+X The gap is the same for every letter.
+T c 32
+T c thirty two
+T i 26
+
+21 s explain
+Q Why can a program change a letter from upper case to lower case using arithmetic?
+A Characters are stored as **codes in order**, and the gap between the cases is always **32**.
+P codes / code / numbers / number / character codes / in order / 32 / ascii / unicode
+E Add 32 to the code of an upper case letter, then turn the code back into a character.
+X Letters are not stored as pictures: they are numbers underneath.
+T c because characters are stored as codes, and the gap is always 32
+T c letters are numbers underneath
+T i because the computer recognises letters
+
++ 22 = ks4/computer-science/data-types-and-casting#14
++ 23 = ks4/computer-science/data-types-and-casting#20
+
+@ Files and random numbers
+
+24 c explain
+Q Why does a program write data to a file?
+A So the data **persists** after the program closes.
+P persist / persists / saved / save / kept / keep / stays / remain / remains / after the program closes / after it closes / after it ends / next time / permanent / not lost / isn't lost
+E A program that forgets everything when it closes is of limited use.
+X Writing to a file does not make a program run faster.
+T c so the data is kept after the program closes
+T c so it is saved for next time
+T i to make it faster
+
+25 f term
+Q What must happen to a file before it can be read?
+A It must be **opened**.
+P open / opened / opening / opens
+E In AQA pseudo code: `scores ← OPEN('results.txt')`.
+X A file cannot be read straight from its name without opening it.
+T c it must be opened
+T c open it
+T i delete it
+
++ 26 = ks4/computer-science/additional-programming-techniques#20
+
+27 c explain
+Q Why must a loop that reads a file test for the end of file?
+A **Reading past the end** of a file is an **error**.
+P error / errors / crash / crashes / past the end / beyond the end / nothing left / no more data / no more lines / runs out / run out
+E `WHILE NOT scores.endOfFile()` stops at the right moment.
+X The end of file test does not delete the file.
+T c because reading past the end is an error
+T c there is no more data to read
+T i to delete the file
+
+28 c explain
+Q What data type is everything read from a text file?
+A A **string**.
+P string / text / str / strings
+E Numbers must be converted before arithmetic.
+X Digits in a file are not read as integers automatically.
+T c a string
+T c text
+T i an integer
+
+29 c output
+Q What does `RANDOM_INT(1, 6)` give?
+A A random whole number from **1 to 6**, including both 1 and 6.
+P all: 1 & 6 & including / inclusive / both / includes / included ; 1 to 6 / 1 up to 6 / 1 through 6 / up to and including 6 / dice
+E It works like rolling a dice.
+X It can give 6: both ends are included.
+T c a random whole number from 1 to 6
+T c like a dice roll
+T i always 6
+
+30 c def
+Q What is a seed for random numbers?
+A The **starting value** the algorithm uses to produce its sequence.
+P starting value / start value / starting number / start number / initial value / first value / starting point / start point / where it starts / begins
+E The same seed always gives the same sequence.
+X A seed is not a random number typed by the user each time.
+T c the starting value for the algorithm
+T c the number it starts from
+T i the last random number
+
+31 c explain
+Q What happens if a pseudo random number generator is given the same seed twice?
+A It produces **the same sequence** of numbers both times.
+P same sequence / same numbers / same order / same results / same list / repeats / repeat / identical
+E That is why the numbers are called pseudo random, not truly random.
+X The numbers are not different each time.
+T c it produces the same sequence
+T c the same numbers come out
+T i the numbers are different
+
+32 s explain
+Q Why does it matter for security that random numbers are only pseudo random?
+A A **predictable** sequence means **predictable keys**, which an attacker could work out.
+P predict / predictable / predicted / guess / guessed / guessable / work out / keys / key / attacker / attackers / hacker / hackers
+E For a dice game, it does not matter.
+X Pseudo random numbers are not weaker because they are smaller.
+T c attackers could predict the keys
+T c the numbers could be guessed
+T i the numbers are too small
