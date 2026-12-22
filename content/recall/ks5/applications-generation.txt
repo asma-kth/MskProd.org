@@ -1,0 +1,472 @@
+@ Translators
+
+1 c def
+Q What does an assembler do?
+A Translates **assembly language** into **machine code**, essentially **one to one**.
+P machine code / one to one / mnemonics / binary / object code
+W high level
+E Each mnemonic becomes one machine instruction.
+X It does not translate high level languages.
+T c translates assembly language into machine code, one to one
+T c turns mnemonics into binary
+T i translates Python
+
+2 c def
+Q How does a compiler translate a program?
+A It translates the **entire source** into machine code **before execution**, producing an **executable**.
+P entire / whole / all at once / all of it / before execution / before running / before it runs / executable / exe / in one go
+W line by line / one line at a time / one statement at a time
+E All errors are reported after the attempt.
+X Line by line translation is interpretation.
+T c the whole source before execution, producing an executable
+T c all at once into an exe
+T i line by line
+
+3 c def
+Q How does an interpreter translate a program?
+A It translates and executes **one statement at a time**, every time the program runs.
+P one statement at a time / line by line / one line at a time / statement by statement / each line / each statement / one at a time
+W whole program / all at once / executable
+E It stops at the first error.
+X It does not produce an executable.
+T c line by line every time it runs
+T c one statement at a time
+T i the whole program at once
+
+4 c misc need=2
+Q Give two advantages of a compiled program.
+A The executable **runs fast**, the **source stays private**, and **no translator** is needed to run it.
+P fast / faster / quick / quicker / speed
+P private / hidden / secret / protected / can't see the source / cannot see the source
+P no translator / no interpreter / doesn't need the compiler / does not need the compiler / standalone / runs on its own
+E Users only receive the executable.
+X Errors are not found one at a time by a compiler.
+T c it runs fast and the source stays private
+T c no interpreter needed and it is fast
+T p it runs fast
+T i errors are found one at a time
+
+5 c misc
+Q Give one disadvantage of a compiler.
+A A **separate build** is needed for **each platform**, and errors are reported only **after the whole attempt**.
+P each platform / every platform / different platforms / separate build / recompile / errors at the end / all errors / after compiling / at the end / platform
+E Developers must rebuild after every change.
+X Compiled programs run fast, not slowly.
+T c a separate build for each platform
+T c errors are only reported at the end
+T i it runs slowly
+
+6 c explain
+Q Why does an interpreter make development easier?
+A It **stops at the first error**, so mistakes are found where they happen.
+P stops at the first error / first error / stops at / error straight away / immediately / where the error is / line of the error / test as you go
+E Errors can be fixed one at a time.
+X It does not hide the source.
+T c it stops at the first error
+T c you see exactly where the error is
+T i it hides the source
+
+7 c misc need=2
+Q Give two disadvantages of interpreted programs.
+A **Slower** execution, and both the **source** and the **interpreter** are needed to run.
+P slower / slow / speed
+P source / source code / interpreter needed / need the interpreter / needs the interpreter / translator / both needed / can see the code / visible
+E Translation happens every time it runs.
+X Interpreters do not report all errors at once.
+T c slower, and the interpreter and source are needed
+T p slower
+T i errors are reported all at once
+
+@ The stages of compilation
+
+8 c misc
+Q Put the four stages of compilation in order.
+A **Lexical analysis**, **syntax analysis**, **code generation**, **optimisation**.
+P seq: lexical & syntax & code generation / generation & optimisation / optimization / optimise / optimize
+E Tokens, then a tree, then code, then better code.
+X Syntax analysis cannot come before the tokens exist.
+T c lexical, syntax, code generation, optimisation
+T i syntax, lexical, code generation, optimisation
+
+9 c misc need=2
+Q In lexical analysis, what is the source turned into, and what is removed?
+A **Tokens**; **whitespace and comments** are removed.
+P tokens / token / tokenised / tokenized
+P whitespace / white space / spaces / comments / comment
+E Identifiers and constants go into the symbol table.
+X Machine code comes much later.
+T c tokens, with whitespace and comments removed
+T p tokens
+T i machine code
+
+10 c misc
+Q During lexical analysis, where are identifiers and constants entered?
+A The **symbol table**.
+P symbol table / symbol
+W syntax tree / page table
+E It records each identifier's attributes, such as type and scope.
+X The syntax tree is built in the next stage.
+T c the symbol table
+T i the syntax tree
+
+11 c def
+Q What is a token?
+A A **categorised unit** of source code, such as a **keyword**, **identifier** or **operator**.
+P keyword / keywords / identifier / identifiers / operator / operators / unit / category / categorised / categorized / constant / literal
+E Lexical analysis produces a stream of them.
+X A token is not a line of machine code.
+T c a categorised unit such as a keyword or identifier
+T c a keyword, an identifier or an operator
+T i a line of machine code
+
+12 c misc
+Q What does syntax analysis build?
+A An **abstract syntax tree**.
+P abstract syntax tree / ast / syntax tree / parse tree / tree
+W symbol table
+E Anything that does not fit the grammar is a syntax error.
+X The symbol table is built during lexical analysis.
+T c an abstract syntax tree
+T c a parse tree
+T i the symbol table
+
+13 c misc
+Q A missing bracket is reported at which stage of compilation?
+A **Syntax analysis**.
+P syntax analysis / syntax / parsing / parser
+W lexical / code generation / optimisation
+E The tokens do not fit the grammar.
+X Lexical analysis only groups characters into tokens.
+T c syntax analysis
+T i lexical analysis
+
+14 c misc need=2
+Q Besides grammar, which semantic checks happen during syntax analysis?
+A **Type compatibility** and use of **undeclared variables**.
+P type / types / type compatibility / data types / type checking
+P undeclared / not declared / declared / declaration / declarations
+E Both depend on the symbol table.
+X Comments are already removed.
+T c type compatibility and undeclared variables
+T p type checking
+T i spelling in comments
+
+15 c misc
+Q What does code generation do?
+A It converts the **abstract syntax tree** into **machine code** or **object code**.
+P machine code / object code / binary / executable code / instructions
+W tokens
+E Optimisation follows.
+X Tokens are made in lexical analysis.
+T c converts the syntax tree into machine code
+T c produces object code
+T i makes tokens
+
+16 c misc need=2
+Q Give two things optimisation does.
+A **Removes redundant instructions**, moves **invariant calculations out of loops**, and **reuses registers** efficiently.
+P redundant / unnecessary / unused / dead code / remove instructions / removes instructions
+P loop / loops / invariant / out of loops
+P registers / register
+P faster / less memory / smaller / efficient
+E The aim is faster code or less memory.
+X It does not add comments.
+T c removes redundant instructions and moves calculations out of loops
+T c reuses registers and removes dead code
+T p it makes code faster
+T i adds comments
+
+17 c misc need=2
+Q Give two drawbacks of optimisation.
+A It **takes compilation time**, and it makes **debugging harder**.
+P compilation time / takes time / takes longer / slower to compile / longer to compile / compile time / compiling takes
+P debugging / debug / harder to debug / doesn't map / does not map / no longer maps
+E The generated code no longer maps neatly onto the source.
+X The program does not run slower.
+T c it takes compile time and makes debugging harder
+T p debugging is harder
+T i the program runs slower
+
+@ Linkers, loaders and libraries
+
+18 c def
+Q What is a library?
+A A collection of **pre compiled**, **pre tested** subroutines that can be **reused**.
+P pre compiled / precompiled / pre-compiled / pre tested / pretested / pre-tested / reused / reuse / reusable / ready made / subroutines / functions / routines
+E It saves development time.
+X It is not a room of books, here.
+T c pre compiled, pre tested subroutines that can be reused
+T c ready made functions you can reuse
+T i a room of books
+
+19 c misc need=2
+Q Give two benefits of using libraries.
+A They save **development time**, and the code is more **reliable**.
+P time / quicker / faster development / saves time / save time
+P reliable / tested / fewer bugs / bug free / trusted / proven
+P expertise / experts / complex / don't need to write / do not need to write
+E The code is generally more reliable than a fresh implementation.
+X Libraries do not always make the file smaller.
+T c saves time and is more reliable
+T p saves time
+T i makes the file smaller
+
+20 c misc
+Q What does a linker do?
+A It combines the compiled **object code** with the **library code** the program uses.
+P combines / combine / joins / join / library / libraries / object code / modules
+E Linking can be static or dynamic.
+X Copying into memory is the loader's job.
+T c combines object code with library code
+T c joins the program to its libraries
+T i copies it into memory
+
+21 c compare need=2
+Q How does static linking differ from dynamic linking?
+A **Static** linking **copies** the library code **into the executable**; **dynamic** linking stores a **reference** and **loads the library at run time**.
+P pair: static ~ copies / copied / into the executable / included / inside / bigger / larger / self contained
+P pair: dynamic ~ reference / run time / runtime / loaded / smaller / shared / at run
+E Static gives independence; dynamic gives smaller files and shared updates.
+X Dynamic linking does not copy the library in.
+T c static copies the library in, dynamic loads it at run time
+T p static copies the library into the file
+T i dynamic copies the library in and static loads it at run time
+
+22 c misc need=2
+Q Give two advantages of static linking.
+A The file is **self contained**, and **unaffected by later library changes**.
+P self contained / self-contained / standalone / no dependencies / independent / always works / reliable / reliability
+P unaffected / library changes / won't break / will not break / doesn't break / does not break
+E Reliability and independence, at the cost of size.
+X A statically linked file is larger, not smaller.
+T c self contained and unaffected by library changes
+T p self contained
+T i smaller file
+
+23 c misc
+Q Give one disadvantage of static linking.
+A A **larger** file, and the library code is **duplicated** in every program.
+P larger / bigger / size / duplicated / duplication / copies / wasted space / no updates / doesn't get updates / does not get updates
+E Each program carries its own copy.
+X Breaking when the library changes is a dynamic linking risk.
+T c larger files
+T c duplicated library code
+T i it breaks when the library changes
+
+24 c explain
+Q A shared library gets a security fix. How does dynamic linking help?
+A **Every program using it benefits** without being rebuilt.
+P every program / all programs / benefits / benefit / updated / without rebuilding / without recompiling / automatically / once
+E Only a reference is stored, so the new library loads at run time.
+X Statically linked programs keep the old copy.
+T c every program using it benefits without rebuilding
+T c all programs get the fix
+T i nothing changes
+
+25 c misc
+Q What is the risk of dynamic linking?
+A A **missing or incompatible library** breaks the program.
+P missing / incompatible / wrong version / not found / breaks / break / won't run / will not run / doesn't run / does not run / dependency
+E It is a run time dependency.
+X Dynamic linking makes files smaller, not bigger.
+T c a missing or incompatible library breaks the program
+T c it won't run without the library
+T i the file is bigger
+
+26 c misc
+Q Which program copies an executable into memory and resolves its addresses?
+A The **loader**.
+P loader / load
+W linker / compiler / assembler
+E It prepares the program to run.
+X The linker combines code before this.
+T c the loader
+T i the linker
+
+@ Development methodologies
+
+27 c misc need=2
+Q Give two features of the waterfall model.
+A **Sequential stages**, each **completed before the next** begins, with **documentation** at every stage.
+P sequential / in order / one after another / stages / linear
+P completed before / before the next / finish each / no going back / can't go back / cannot go back
+P documentation / documents / documented
+E Analysis, design, implementation, testing, evaluation, maintenance.
+X Short iterations belong to agile.
+T c sequential stages, each completed before the next
+T c full documentation at every stage
+T p documentation
+T i short iterations
+
+28 c misc
+Q When does the waterfall model suit a project?
+A When requirements are **fully known and stable**, such as **safety critical** systems.
+P fixed / known / stable / won't change / will not change / don't change / do not change / clear requirements / safety critical / regulated
+E Changing requirements late is very expensive.
+X It suits stable requirements, not changing ones.
+T c when requirements are known and stable
+T c safety critical systems
+T i when requirements keep changing
+
+29 c misc need=2
+Q Give two disadvantages of the waterfall model.
+A Very **inflexible**, and the client sees **nothing working until late**.
+P inflexible / not flexible / hard to change / expensive to change / changes are costly / rigid
+P late / nothing working / sees nothing / until the end / no early feedback / no prototype
+E Changes mean revisiting earlier stages.
+X Waterfall has little customer involvement, not too much.
+T c inflexible, and the client sees nothing until late
+T p inflexible
+T i too much customer involvement
+
+30 c def
+Q What is agile development?
+A **Iterative** development delivering **working software** in **short cycles**, with **continuous customer involvement**.
+P iterative / iterations / short cycles / sprints / increments / incremental / working software / customer involvement / customer feedback / continuous
+E It responds well to changing requirements.
+X One long sequence of stages is waterfall.
+T c iterative development in short cycles with the customer involved
+T c sprints delivering working software
+T i one long sequence of stages
+
+31 c misc
+Q What must the customer be able to give an agile team?
+A **Close, continuous availability**.
+P available / availability / time / feedback / involvement / regular contact / constant contact / meetings / continuous
+E Misunderstandings then surface quickly.
+X A fixed budget is not what agile depends on.
+T c close continuous availability
+T c regular feedback
+T i a fixed budget
+
+32 c misc need=2
+Q Give two drawbacks of agile development.
+A **Lighter documentation** can hurt long term maintenance, and the **final cost and date** are harder to predict.
+P documentation / documents / less documentation / lighter documentation / maintenance
+P cost / budget / date / deadline / predict / unpredictable / timescale
+P customer must be available / needs the customer / customer availability
+E It also needs the customer to be available.
+X Agile handles changes well.
+T c less documentation and hard to predict cost
+T p hard to predict the cost
+T i it cannot handle changes
+
+33 c misc
+Q In extreme programming, how do two developers share one machine?
+A **One writes** the code while the **other reviews** it continuously.
+P one writes / one types / one codes / other reviews / one reviews / reviews / checks / watches / navigator / driver / take turns
+E This is pair programming.
+X They do not work on separate tasks.
+T c one writes and the other reviews continuously
+T c one types while the other checks
+T i they work on separate tasks
+
+34 c def
+Q What is test driven development?
+A **Tests are written before the code**.
+P tests before / tests first / before the code / write tests first / tests are written first / test first
+W at the end
+E The code is then written to pass them.
+X Testing at the end is not test driven.
+T c tests are written before the code
+T i testing at the end
+
+35 c misc
+Q What is the main drawback of extreme programming?
+A It is **expensive** in developer time and demands **high discipline**.
+P expensive / cost / costly / developer time / two developers / discipline / disciplined
+E It produces high quality code.
+X Its code quality is high, not low.
+T c expensive in developer time
+T c needs high discipline
+T i low quality code
+
+36 c misc
+Q What does every cycle of the spiral model include?
+A **Explicit risk analysis**.
+P risk / risks / risk analysis / risk assessment
+E It suits large, high risk projects.
+X Pair programming belongs to extreme programming.
+T c risk analysis
+T i pair programming
+
+37 c misc need=2
+Q Give two features of rapid application development.
+A **Prototypes** built quickly and refined through **user feedback**.
+P prototype / prototypes / prototyping
+P user feedback / feedback / users / user involvement / refined / refine
+E Usability is usually good.
+X It does not start with full documentation.
+T c prototypes refined through user feedback
+T p prototypes
+T i full documentation first
+
+38 c misc
+Q What is the risk of rapid application development?
+A A **poorly structured** final system if prototypes are **patched rather than rebuilt**.
+P poorly structured / badly structured / poor structure / messy / patched / patching / not rebuilt / hard to maintain
+E It is not suited to large systems with complex integration.
+X It is fast to build, not slow.
+T c a poorly structured system from patched prototypes
+T c the code can be messy
+T i it is too slow to build
+
+39 c scen
+Q A medical device must meet regulations, and its requirements are fixed. Which methodology suits it?
+A **Waterfall**.
+P waterfall
+W agile / rad / rapid / extreme
+E Full documentation at every stage supports the regulations.
+X Agile's light documentation suits regulation badly.
+T c waterfall
+T i agile
+
+40 c scen
+Q A startup's requirements will keep changing, and its customer is available every week. Which methodology suits it?
+A **Agile**.
+P agile / extreme programming / xp / scrum
+W waterfall
+E Short cycles absorb the changes.
+X Waterfall is inflexible.
+T c agile
+T i waterfall
+
+41 c scen
+Q A large project carries significant risk. Which methodology suits it?
+A The **spiral** model.
+P spiral
+W waterfall / agile / rad
+E Risk is assessed at every turn.
+X Waterfall does not assess risk in every cycle.
+T c spiral
+T i waterfall
+
+42 c scen
+Q An app is interface heavy and its users are unsure what they need. Which methodology suits it?
+A **Rapid application development**.
+P rapid application development / rad / prototyping / prototypes
+W waterfall / spiral
+E Prototypes let users react to something real.
+X Waterfall needs fixed requirements first.
+T c rapid application development
+T c prototyping
+T i waterfall
+
+43 s exam self exam=4
+Q Describe the four stages of compilation.
+A **Lexical analysis** turns characters into tokens, removes whitespace and comments, and builds the symbol table. **Syntax analysis** parses the tokens into an abstract syntax tree and reports syntax errors. **Code generation** turns the tree into object code. **Optimisation** makes it faster or smaller.
+P Lexical analysis: tokens, whitespace and comments removed, symbol table built
+P Syntax analysis: tokens parsed into an abstract syntax tree; syntax errors reported
+P Code generation: the tree is turned into machine or object code
+P Optimisation: the code is made faster or to use less memory
+E One mark per stage, in order.
+X Listing the names without what each does earns little.
+
+44 s exam self exam=3
+Q A bank's software must run reliably for years and must not break when other software changes. Recommend static or dynamic linking and justify it.
+A **Static linking**: the library code is copied in, so the program is **self contained** and **unaffected by later library changes**. The cost is a **larger file**, which matters little here.
+P Recommends static linking
+P Justifies it: self contained and unaffected by later library changes
+P Acknowledges the cost: a larger file and no shared updates
+E Recommend, justify, then weigh the cost.
+X Recommending dynamic linking misses the requirement.

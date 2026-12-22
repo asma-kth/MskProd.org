@@ -1,0 +1,438 @@
+@ Memory management
+
+1 c def
+Q How does paging divide up memory?
+A Into **fixed size** pages, placed in equally sized **frames**.
+P fixed size / fixed sized / fixed / equal size / equal sized / same size / frames / frame
+W variable
+E Any page can go in any frame.
+X Variable sized blocks are segments.
+T c fixed size pages in equal frames
+T c fixed sized blocks
+T i variable sized segments
+
+2 c def
+Q How does segmentation divide up memory?
+A Into **variable sized** segments that reflect the **logical structure** of the program.
+P variable / variable sized / different sizes / logical / logical structure / function / functions / module / modules / array / arrays / structure of the program
+W fixed size / fixed
+E A segment might hold a function, an array or a module.
+X Fixed size blocks are pages.
+T c variable sized segments reflecting the program's structure
+T c chunks matching functions or modules
+T i fixed size blocks
+
+3 c explain
+Q Why need the pages of one process not be stored next to each other?
+A **Any page can go in any frame**, and the **page table** records where each one is.
+P any frame / any page / page table / mapped / mapping / maps / records where / anywhere
+E The page table maps logical pages to physical frames.
+X Pages are not compressed to fit.
+T c any page can go in any frame and the page table maps them
+T c the page table records where each is
+T i they are compressed
+
+4 c misc
+Q What does a page table map?
+A **Logical page numbers** to **physical frame numbers**.
+P all: page / logical & frame / physical
+E The address is a page number plus an offset.
+X It does not map files to folders.
+T c logical page numbers to physical frame numbers
+T i files to folders
+
+5 c misc need=2
+Q What type of fragmentation does paging cause, and why?
+A **Internal** fragmentation, since the **last page is rarely full**.
+P internal
+P last page / rarely full / not full / partly empty / partly full / unused space
+W external
+E Space is wasted inside the final page.
+X External fragmentation comes from segmentation.
+T c internal, because the last page is rarely full
+T p internal
+T i external
+
+6 c misc
+Q What type of fragmentation does segmentation cause?
+A **External** fragmentation: **gaps** appear between segments.
+P external / gaps / gaps between / holes / between segments
+W internal
+E Variable sizes leave awkward spaces.
+X Internal fragmentation comes from paging.
+T c external
+T c gaps between segments
+T i internal
+
+7 c misc
+Q How is an address given in paging?
+A As a **page number plus an offset**.
+P all: page number / page & offset
+E Segmentation uses a segment number plus an offset.
+X The segment number belongs to segmentation.
+T c page number plus offset
+T i segment number
+
+8 c misc need=2
+Q A program needs a page that is not in RAM. What is this event called, and what does the operating system do?
+A A **page fault**; the operating system **loads** the page from secondary storage, **evicting** another if necessary.
+P page fault / fault
+P loads / load / fetches / brings / reads / swaps / evicts / evicting / replaces / swapped
+E Too many page faults cause disk thrashing.
+X A page fault is not a crash.
+T c a page fault, and the OS loads it, evicting another page
+T p a page fault
+T i a crash
+
+@ Scheduling
+
+9 c misc need=2
+Q Give two aims of a scheduler.
+A **Maximise throughput**, keep the processor **busy**, be **fair** and stay **responsive**.
+P throughput / maximise / maximize / more processes
+P busy / utilisation / utilization / never idle / not idle
+P fair / fairness / equal
+P responsive / response / quick response / interactive
+E The algorithms balance these differently.
+X Using more memory is not an aim.
+T c fair and responsive
+T c maximise throughput and keep the processor busy
+T p fair
+T i use more memory
+
+10 c def
+Q How does round robin scheduling work?
+A Each process gets a **fixed time slice** in **turn**.
+P time slice / time slices / quantum / fixed time / set time / turn / turns / in turn / rotation
+E It is pre emptive.
+X Running the shortest job first is a different algorithm.
+T c each process gets a fixed time slice in turn
+T c they take turns with equal time
+T i the shortest goes first
+
+11 c misc
+Q What is the weakness of round robin?
+A It **ignores priority** and urgency.
+P priority / priorities / urgency / urgent / important / treats all equally
+E Every process is treated the same.
+X Round robin is fair, not unfair.
+T c it ignores priority
+T c urgent jobs wait like the rest
+T i it is unfair
+
+12 c def
+Q How does first come first served work?
+A Processes run in **arrival order** until they **finish or block**.
+P arrival order / order of arrival / order they arrive / arrive / arrived / queue / first in first out / fifo
+E It is simple and not pre emptive.
+X It does not choose the shortest job.
+T c in arrival order until they finish
+T c a queue, first in first out
+T i the shortest first
+
+13 c explain
+Q Under first come first served, what happens when a long job arrives first?
+A It **blocks** every shorter job behind it: the **convoy effect**.
+P blocks / blocked / wait / waits / waiting / stuck / held up / delayed / behind / convoy
+E This is first come first served's main weakness.
+X The long job is not split up.
+T c it blocks every shorter job behind it
+T c the others must wait
+T i it is split up
+
+14 c misc
+Q Which scheduling algorithm gives the best average waiting time?
+A **Shortest job first**.
+P shortest job first / sjf / shortest job
+W round robin / first come
+E It needs run times known in advance.
+X Round robin is fair, not optimal for waiting time.
+T c shortest job first
+T i round robin
+
+15 c misc need=2
+Q Give two weaknesses of shortest job first.
+A It needs **run times known in advance**, and it can **starve long jobs**.
+P known in advance / know run times / run time / run times / estimate / estimated / predict / how long
+P starve / starvation / starves / long jobs wait / long jobs never / long processes
+E Long jobs may wait indefinitely.
+X It is not unfair to short jobs.
+T c it needs run times in advance and can starve long jobs
+T p it can starve long jobs
+T i it is unfair to short jobs
+
+16 c def
+Q What is starvation?
+A A process **never getting processor time** because others are **continually prioritised**.
+P never gets / never get / never runs / never run / doesn't get / does not get / no processor time / waits forever / wait forever / indefinitely / continually / always prioritised / always skipped / keeps being skipped / left waiting
+E Shortest job first can starve long jobs.
+X Starvation is not running out of memory.
+T c a process never gets processor time because others keep being prioritised
+T c it waits forever
+T i it runs out of memory
+
+17 c misc
+Q Shortest remaining time is the pre emptive version of which algorithm?
+A **Shortest job first**.
+P shortest job first / sjf / shortest job
+W round robin / first come
+E It can interrupt a job when a shorter one arrives.
+X Round robin uses time slices.
+T c shortest job first
+T i round robin
+
+18 c misc need=2
+Q Give a strength and a weakness of shortest remaining time.
+A It is **very responsive**, but has **high overhead** and **worse starvation**.
+P responsive / response / quick / fast
+P overhead / switching / starvation / starve / starves
+E It keeps switching to newly arrived short jobs.
+X It is not fair to every process.
+T c very responsive but high overhead
+T p responsive
+T i fair to everyone
+
+19 c def
+Q How do multi level feedback queues work?
+A **Several queues** of differing **priority**, with processes **moved between them** based on behaviour.
+P several queues / multiple queues / many queues / different queues / priority / priorities / moved between / moves between / move between / behaviour / behavior / promoted / demoted
+E Flexible and adaptive, but complex to tune.
+X It is not one queue in arrival order.
+T c several queues of different priority, with processes moved between them
+T c processes move between priority levels
+T i one queue in arrival order
+
+20 c def
+Q What is a pre emptive scheduler?
+A One that can **interrupt** a running process to give the processor to **another**.
+P interrupt / interrupts / interrupted / stop / stops / pause / pauses / takes the processor / take the processor / switch / switches / swap
+E Round robin is pre emptive.
+X Running each process to completion is non pre emptive.
+T c it can interrupt a running process to give the processor to another
+T c it can stop a process mid run
+T i it runs each process to completion
+
+21 c misc need=2
+Q Name two pre emptive scheduling algorithms.
+A **Round robin**, **shortest remaining time**, and **multi level feedback queues**.
+P round robin
+P shortest remaining time / shortest remaining / srt
+P multi level feedback / multilevel / feedback queues / mlfq
+W first come first served / fcfs
+E Each can interrupt a running process.
+X First come first served is not pre emptive.
+T c round robin and shortest remaining time
+T p round robin
+T i first come first served
+
+22 c misc
+Q Which two scheduling algorithms are not pre emptive?
+A **First come first served** and **shortest job first**.
+P all: first come / fcfs & shortest job / sjf
+W round robin / shortest remaining
+E Each runs a process until it finishes or blocks.
+X Round robin is pre emptive.
+T c FCFS and SJF
+T i round robin
+
+@ Types of operating system
+
+23 c def
+Q What is a distributed operating system?
+A One system **spread across multiple networked machines**, appearing to the user as a **single system**.
+P multiple machines / several machines / many machines / multiple computers / several computers / networked / network / spread / shared across / single system / appears as one
+E The work is shared between the machines.
+X One computer with many users is multi user.
+T c one system spread across networked machines appearing as one
+T c several computers working as one
+T i one computer with many users
+
+24 c misc need=2
+Q Give two features of an embedded operating system.
+A **One dedicated task**, **minimal**, stored in **ROM**, highly **reliable** and **low power**.
+P dedicated / one task / single task / specific task
+P minimal / small / simple / limited
+P rom / firmware
+P reliable / reliability
+P low power / power efficient / battery
+E A washing machine controller is an example.
+X It does not run many general apps.
+T c a dedicated task and low power
+T c minimal and stored in ROM
+T p reliable
+T i runs many apps
+
+25 c def
+Q How does a multi tasking operating system make processes appear to run at once?
+A By **rapid context switching** between them.
+P context switching / context switch / switching / switches / time slices / rapidly / quickly between
+E One core can still appear to run many processes.
+X It does not need several processors.
+T c rapid context switching
+T c switching between them very quickly
+T i several processors
+
+26 c misc
+Q What does a multi user operating system need to keep users separated fairly?
+A **Scheduling** and **access control**.
+P access control / permissions / accounts / logins / user accounts / scheduling / security / separate
+E Many users share one system at the same time.
+X A bigger screen does not separate users.
+T c scheduling and access control
+T c permissions for each user
+T i a bigger screen
+
+27 c scen
+Q Why does an anti lock braking system need a real time operating system?
+A It needs a **guaranteed maximum response time**: a **late answer is a wrong answer**.
+P guaranteed / guarantee / maximum response time / response time / deadline / deadlines / late / too late / on time / immediately / instant
+E Pacemakers need the same guarantee.
+X It is about guaranteed timing, not storage.
+T c it needs a guaranteed maximum response time
+T c a late response would be dangerous
+T i it needs lots of storage
+
+@ Other functions and booting
+
+28 c explain
+Q Why can one operating system support thousands of different printers?
+A **Device drivers** translate generic operating system instructions into **commands each device understands**.
+P device driver / device drivers / driver / drivers / translate / translates / translation
+E Each printer model has its own driver.
+X Printers are not all the same.
+T c device drivers translate OS instructions for each printer
+T c each printer has a driver
+T i printers are all the same
+
+29 c misc need=2
+Q Give two jobs of file management.
+A **Directory structure**, **permissions**, **allocating blocks** and **tracking free space**.
+P directory / directories / folders / folder
+P permissions / access rights / access
+P allocating / allocation / blocks / where files are stored
+P free space / tracking space / space
+E The operating system does these for every file.
+X Scheduling processes is a different job.
+T c directories and permissions
+T c allocating blocks and tracking free space
+T p permissions
+T i scheduling processes
+
+30 c misc need=2
+Q Give two security functions of an operating system.
+A **Authentication**, **access rights**, **encryption** support and **auditing**.
+P authentication / passwords / password / login / log in / biometrics
+P access rights / permissions / access control
+P encryption / encrypt
+P auditing / audit / logs / logging
+E Together they protect data and accounts.
+X Defragmentation is not security.
+T c authentication and access rights
+T c encryption and auditing
+T p passwords
+T i defragmentation
+
+31 c misc
+Q What is the power on self test?
+A The BIOS **checking that essential hardware responds**.
+P checks / check / checking / essential hardware / hardware / responds / working / works / faults
+E It runs before the bootstrap loader.
+X It does not load the user's files.
+T c the BIOS checking essential hardware responds
+T c a check that the hardware works
+T i loading the user's files
+
+32 c misc
+Q In booting, what does the BIOS load, and what does that then load?
+A The **bootstrap loader**, which loads the **operating system kernel**.
+P seq: bootstrap / boot loader / bootloader & kernel / operating system / os
+E Control then passes to the kernel.
+X The kernel does not load the bootstrap.
+T c the bootstrap loader, which loads the kernel
+T i the kernel, which loads the bootstrap
+
+33 c misc
+Q Where does the processor begin executing when the power comes on?
+A At a **fixed address in ROM**.
+P rom / fixed address / bios / firmware / uefi
+W hard disk / ram
+E RAM is empty at power on.
+X It cannot start from RAM, which is empty.
+T c a fixed address in ROM
+T i the hard disk
+
+34 c misc need=2
+Q After the kernel takes control, what does it initialise?
+A **Drivers**, **memory management** and the **user interface**.
+P drivers / driver / devices
+P memory management / memory
+P user interface / ui / gui / desktop / interface
+E Booting then finishes.
+X The BIOS has already run.
+T c drivers and memory management
+T p the drivers
+T i the BIOS
+
+@ Virtual machines
+
+35 c def
+Q What is a virtual machine?
+A A **software implementation** of a computer.
+P software / emulation / emulates / emulated / simulated / simulates / computer in software / implementation
+E It runs intermediate code or a guest operating system.
+X It is not a particularly fast computer.
+T c a software implementation of a computer
+T c a computer emulated in software
+T i a very fast computer
+
+36 c explain
+Q Why is Java compiled to bytecode rather than machine code?
+A The **same compiled code runs on any platform** with a suitable virtual machine.
+P any platform / any machine / any computer / any device / any os / cross platform / portable / portability / runs anywhere / different platforms / same code
+E The cost is slower execution than native code.
+X Bytecode is not faster than native code.
+T c the same compiled code runs on any platform with a VM
+T c it is portable
+T i it runs faster
+
+37 c misc
+Q What is the cost of running intermediate code on a virtual machine?
+A **Slower execution** than native code.
+P slower / slow / less fast / speed / performance / overhead
+E The VM translates as it runs.
+X It is more portable, not less.
+T c slower execution than native code
+T i it is less portable
+
+38 c misc need=2
+Q Give two uses of system virtual machines.
+A Running **several operating systems** on one machine, **sandboxed testing** of untrusted software, and **consolidating servers**.
+P several operating systems / multiple operating systems / different operating systems / other operating systems / guest / another os
+P sandbox / sandboxed / testing / test / untrusted / malware / safe
+P consolidation / consolidate / consolidating / fewer servers / servers
+E A whole guest operating system runs in software.
+X They do not make games faster.
+T c several operating systems and sandboxed testing
+T c testing malware safely and consolidating servers
+T p server consolidation
+T i faster games
+
+39 s exam self exam=4
+Q Compare paging and segmentation.
+A **Paging** uses **fixed size** pages set by the operating system; **segmentation** uses **variable sized** segments that follow the program's logical structure. Paging causes **internal** fragmentation, segmentation **external**. Paging addresses are a page number plus offset; segmentation uses a segment number plus offset.
+P Paging: fixed size, chosen by the operating system
+P Segmentation: variable size, following the program's logical structure
+P Paging: internal fragmentation; segmentation: external fragmentation
+P Paging: page number plus offset; segmentation: segment number plus offset
+E Compare point by point.
+X Describing only one of them earns at most half.
+
+40 s exam self exam=4
+Q A school server runs jobs for many users. Evaluate round robin and shortest job first for it.
+A **Round robin** gives each job a **time slice** in turn, so it is **fair and responsive**, but it **ignores priority**. **Shortest job first** gives the **best average waiting time**, but needs **run times in advance** and can **starve long jobs**. Round robin suits many interactive users better.
+P Round robin: time slices in turn, fair and responsive
+P Round robin: ignores priority and urgency
+P Shortest job first: best average waiting time, but needs run times and can starve long jobs
+P A justified conclusion for the school server
+E Weigh both, then decide.
+X Choosing without comparing earns little.
