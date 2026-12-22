@@ -1,0 +1,239 @@
+@ Designing before building
+
+1 f misc
+Q In the development cycle, what comes straight after design?
+A **Implementation**: building it.
+P implementation / implement / implementing / build / building / coding / making it / programming
+W testing / analysis / evaluation
+E Analysis, design, implementation, testing, evaluation, maintenance.
+X Testing comes after the app is built.
+T c implementation
+T c building it
+T i testing
+
+2 c explain
+Q Why do real apps go round the development cycle many times?
+A To **fix problems** and **add features**, which is why apps update constantly.
+P fix / fixes / fixing / improve / improvements / new features / add features / updates / update / feedback / problems / bugs
+E Each round makes the app better.
+X The first version is never the last.
+T c to fix problems and add new features
+T c so they can keep improving it
+T i because they forgot a step
+
+3 c def
+Q What is a requirement?
+A A **specific, testable** statement of something the app **must do**.
+P testable / test / tested / specific / must do / statement / what it must do / measurable / check
+E The user can mark a task as complete.
+X A wish such as "make it good" is not a requirement.
+T c a specific, testable statement of what the app must do
+T c something the app must do that you can test
+T i a nice idea
+
+4 c explain
+Q Why is "make it good" not a requirement?
+A It **cannot be tested**: it is not specific.
+P can't be tested / cannot be tested / not testable / untestable / not specific / vague / can't measure / cannot measure / not measurable / opinion
+E "The user can add a task in two taps" can be tested.
+X Wanting a good app is fine; it just needs to be measurable.
+T c it cannot be tested
+T c it is too vague
+T i it is too long
+
+5 c exam self exam=1
+Q Turn the brief "easy to use" into one requirement that you could test.
+A For example: "A new user can add their first task within 30 seconds without help."
+P It names a user and a task, and has something measurable, such as a time limit or a number of taps.
+E A good requirement can be checked as met or not met.
+X "It should be easy" is still not testable.
+
+6 c explain
+Q Why is a wireframe deliberately ugly?
+A So discussion stays on **layout and flow**, not on colours.
+P layout / flow / where things go / structure / not colours / not the colours / not colour / not colors / focus
+E Nobody argues about the shade of blue at this stage.
+X A wireframe is not the finished design.
+T c so people focus on the layout, not the colours
+T c to show where things go
+T i because designers cannot draw
+
+7 c term
+Q Which diagram shows which buttons lead to which screens?
+A A **navigation diagram**.
+P navigation diagram / navigation / nav diagram / flow diagram / site map
+W wireframe
+E It shows how the screens connect.
+X A wireframe shows one screen's layout.
+T c a navigation diagram
+T i a wireframe
+
+@ User interface design
+
+8 c term
+Q Which design principle means every action produces a visible response?
+A **Feedback**.
+P feedback
+W consistency / clarity / simplicity / forgiveness
+E The user knows that their tap worked.
+X Consistency means the same action looks the same everywhere.
+T c feedback
+T i consistency
+
+9 c explain
+Q Why is a button labelled "Save changes" better than one labelled "OK"?
+A It **says what it does**.
+P says what it does / says what / clear / clearer / clarity / describes / tells you / explains / know what will happen / specific
+E This principle is clarity.
+X Shorter is not always clearer.
+T c it says what it does
+T c it is clearer
+T i it is longer
+
+10 c explain
+Q What does forgiveness mean in interface design?
+A Mistakes can be **undone**, and destructive actions ask for **confirmation**.
+P undo / undone / undoing / reverse / go back / fix mistakes / mistakes / confirmation / confirm / recover
+E Deleting everything should ask "Are you sure?".
+X Forgiveness does not mean ignoring errors.
+T c mistakes can be undone
+T c it asks you to confirm before deleting
+T i the app never has errors
+
+11 c explain
+Q Why is simplicity important in an interface?
+A Every extra button is another **decision** for the user.
+P decision / decisions / choices / confusing / confusion / fewer options / less to think / overwhelm / overwhelmed / clutter / cluttered
+E Fewer options is usually better.
+X More buttons do not make an app more useful.
+T c every extra button is another decision
+T c too many options are confusing
+T i so the app is smaller
+
+12 c misc need=2
+Q Give two accessibility features an app should have.
+A Large **tap targets**, strong **contrast** without relying on **colour alone**, support for **larger text**, **labels** for screen readers, and working **either way up**.
+P tap targets / large buttons / big buttons / bigger buttons / large targets
+P contrast
+P colour alone / color alone / not just colour / not only colour / not just color
+P larger text / bigger text / text size / font size / larger font
+P labels / screen reader / screen readers
+P either way / landscape / portrait / rotate / turned
+E These help people with limited vision or dexterity.
+X Bright animations are not an accessibility feature.
+T c big buttons and good contrast
+T c labels for screen readers and larger text
+T p good contrast
+
+13 c scen
+Q An app is for young children. Give one design feature it needs.
+A **Large simple controls**, **few words** and **instant feedback**.
+P large / big / simple / few words / fewer words / pictures / icons / instant feedback / feedback / sounds
+E An app for professionals can assume expertise instead.
+X Dense menus suit experts, not young children.
+T c large simple buttons
+T c few words and pictures
+T i lots of small menus
+
+14 c explain
+Q How should you test whether an interface works?
+A Give it to someone who has **never seen it**, say nothing, and **watch** where they hesitate.
+P watch / watching / someone new / someone else / never seen it / hesitate / hesitates / say nothing / observe
+E Wherever they hesitate is a design problem.
+X Using it yourself cannot show this.
+T c give it to someone new and watch where they hesitate
+T c watch someone else use it
+T i use it yourself
+
+15 c explain
+Q A new user hesitates on a screen. Whose problem is that?
+A A **design problem**, not a user problem.
+P design / designer / design problem / the app / the interface / not the user
+W user's fault / user problem / their fault
+E The screen needs to be clearer.
+X The user is not to blame.
+T c a design problem
+T c the designer's
+T i the user's fault
+
+@ Testing and evaluation
+
+16 c misc
+Q Other than functionality, give one thing to test in an app.
+A **Usability**, **compatibility** or **robustness**.
+P usability / usable / compatibility / compatible / different screens / devices / robustness / robust / no internet / offline / empty list / silly input
+E Robustness asks what happens with no internet or silly input.
+X The app icon colour is not a test area.
+T c usability
+T c what happens with no internet
+T i the icon colour
+
+17 c explain
+Q What does usability testing check?
+A Whether a **real person** can complete the task **without help**.
+P real person / real user / without help / on their own / easily / easy / complete / user can
+E Watch someone try it.
+X It does not check whether the code compiles.
+T c whether a real person can do the task without help
+T c whether it is easy to use
+T i whether the code compiles
+
+18 c explain
+Q What does compatibility testing check?
+A Whether it works on **different screen sizes** and **devices**.
+P different screen / screen sizes / screens / devices / phones / tablets / different devices / operating systems
+E A layout can break on a small phone.
+X It is not about whether users like it.
+T c whether it works on different screen sizes and devices
+T c it works on phones and tablets
+T i whether users like it
+
+19 c explain
+Q In a test plan, why are tests like an empty title and a 200 character title the useful ones?
+A They find where the app **breaks**.
+P break / breaks / crash / crashes / problems / bugs / errors / go wrong / goes wrong / find / found
+E Tests you know will pass are a waste of time.
+X Passing easy tests proves little.
+T c they find where it breaks
+T c they find bugs
+T i they always pass
+
+20 c misc
+Q In a test plan, what is recorded next to the expected result?
+A The **actual result**.
+P actual result / actual / what happened / what really happened
+E Comparing the two shows whether the test passed.
+X The expected result is decided before testing.
+T c the actual result
+T c what really happened
+T i the test date
+
+21 c misc
+Q For a task title, what type of test data is an empty title?
+A **Erroneous**: it should be rejected politely.
+P erroneous
+W normal / boundary
+E The app should ask for a title, not crash.
+X An empty title is not typical data.
+T c erroneous
+T i normal
+
+22 c explain
+Q How should you start evaluating an app?
+A Go back to the **original requirements** and check them **one at a time**.
+P requirements / requirement / original / check them / one at a time / brief
+E Then decide which are fully met, partly met or not met.
+X Evaluation is not just saying it is good.
+T c check the original requirements one at a time
+T c go back to the requirements
+T i say it is good
+
+23 c misc
+Q Give one honest question to ask when evaluating an app.
+A Which requirements are **met**, what users **struggled** with, what you would do **differently**, and what you would **add next**.
+P met / requirements / struggle / struggled / differently / add next / next / improve / improvement
+E Honest answers make the next version better.
+X "Is it perfect?" is not a useful question.
+T c what did users struggle with
+T c what would I do differently
+T i is it perfect

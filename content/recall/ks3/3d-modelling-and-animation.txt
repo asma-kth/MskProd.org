@@ -1,0 +1,297 @@
+@ How 3D models are built
+
+1 f def
+Q What is an edge in a 3D model?
+A A **straight line** joining two vertices.
+P line / straight line / joins / joining / connects / connecting / between two
+E A cube has 12 edges.
+X An edge is not a flat surface: that is a face.
+T c a straight line joining two vertices
+T c a line between two points
+T i a flat surface
+
+2 f def
+Q What is a face in a 3D model?
+A A **flat surface** enclosed by edges.
+P flat surface / surface / flat / enclosed / triangle / square / polygon
+E Faces are usually triangles or squares.
+X A face is not a single point.
+T c a flat surface enclosed by edges
+T c a flat triangle on the model
+T i a single point
+
+3 f def
+Q What is a mesh?
+A The **complete set** of vertices, edges and faces making up an object.
+P all: vertices / points & edges / lines & faces / surfaces ; complete set / whole set / all the / all of the / whole object / everything / set of / collection
+E A detailed character mesh may have hundreds of thousands of faces.
+X A mesh is not just one face.
+T c all the vertices, edges and faces of an object
+T c the whole set of points, lines and faces
+T i one face
+
+4 c output
+Q How many vertices does a cube have?
+A **8**.
+P 8
+E One at each corner.
+X 6 is the number of faces.
+T c 8
+T i 6
+
+5 c output
+Q How many edges does a cube have?
+A **12**.
+P 12
+E Four on the top, four on the bottom and four up the sides.
+X 8 is the number of vertices.
+T c 12
+T i 8
+
+6 c explain need=2
+Q What is the trade off with polygon count?
+A More polygons give more **detail**, but need more **processing power** and **memory**.
+P detail / detailed / smoother / smooth / realistic / quality
+P processing / processing power / memory / slower / slow / performance / lag / computer power
+E This is the central trade off in 3D work.
+X More polygons are not free.
+T c more detail, but more processing power and memory
+T c smoother, but slower
+T p more detail
+
+7 c calc
+Q A game runs at 60 frames per second. About how many milliseconds does it have to draw each frame?
+A About **16.7**: 1000 divided by 60.
+P 16.7 / 17 / 16.6 / 16.67
+W 60 or / or 60 / 1000 or / or 1000
+E Others aim for 30 or 120 frames per second.
+X It is not 60: that is the number of frames each second.
+T c 16.7
+T c about 17
+T i 60
+
+8 c explain
+Q Why can a film afford millions of polygons per character?
+A Each frame is **rendered once**, in **advance**, over hours.
+P rendered once / once / in advance / ahead / beforehand / hours / not live / not in real time / pre rendered / prerendered
+E A game must draw each frame while the player plays.
+X Film studios do not have magic computers: they have time.
+T c each frame is rendered once in advance, over hours
+T c it does not need to be live
+T i films have better artists
+
+9 c misc
+Q Give one primitive shape used to start a 3D model.
+A A **cube**, **sphere** or **cylinder**.
+P cube / sphere / cylinder / cone / plane / torus / pyramid
+E Most models start from a basic shape.
+X A dragon is not a primitive.
+T c a cube
+T c a sphere
+T i a dragon
+
+10 c term
+Q Which modelling technique pulls a face outwards to create new geometry?
+A **Extrude**.
+P extrude / extrusion / extruding
+W subdivide / loop cut
+E Extruding a square face makes a box shape grow out of it.
+X Subdivide splits faces instead.
+T c extrude
+T i subdivide
+
+11 c term
+Q Which technique splits faces into smaller ones to add detail?
+A **Subdivide**.
+P subdivide / subdivision / subdividing
+W extrude
+E It makes curves smoother.
+X Extrude pulls faces outwards.
+T c subdivide
+T i extrude
+
+12 c explain
+Q What does a mirror modifier do?
+A You build **one half**, and it **reflects** it automatically.
+P reflects / reflect / reflection / one half / half / copies / copy / symmetry / symmetrical / other side / flips
+E It is a non destructive effect.
+X It does not make the model shiny.
+T c you build one half and it reflects it
+T c it copies one side to the other
+T i it makes the model shiny
+
+13 c misc
+Q How many axes does 3D space use?
+A **3**: x, y and z.
+P all: 3 ; x y z / x y and z
+W 3 or / or 3 / 2 or / or 2 / 4 or / or 4
+E Every vertex has an x, y and z position.
+X Which axis is height varies between programs.
+T c 3
+T c x, y and z
+T i 2
+
+14 c misc
+Q Give one way an object can be changed along an axis.
+A It can be **moved**, **rotated** or **scaled**.
+P move / moved / moving / translate / rotate / rotated / rotating / scale / scaled / scaling / resize / resized
+E Every object can be transformed along each axis.
+X Deleting is not a transformation.
+T c rotated
+T c scaled
+T i deleted
+
+@ Materials, lighting and cameras
+
+15 c def
+Q What does a material describe in 3D?
+A How a surface **behaves with light**: its **colour**, how **shiny** or **rough** it is.
+P light / colour / color / shiny / shininess / rough / roughness / transparent / metallic / how it looks
+E Metal and glass need very different materials.
+X A material is not the shape of the object.
+T c how the surface behaves with light, like colour and shininess
+T c how shiny or rough it is
+T i the shape
+
+16 c explain
+Q Why is a brick wall often one flat face with a brick texture?
+A It adds detail **without adding geometry**, which is far **cheaper** than modelling every brick.
+P cheaper / cheap / less geometry / fewer polygons / less processing / faster / quicker / no extra geometry / without adding / saves / efficient / less memory
+E Textures are how a simple model gains detail cheaply.
+X Modelling thousands of bricks would slow everything down.
+T c it adds detail without adding geometry
+T c it needs fewer polygons
+T i bricks cannot be modelled
+
+17 c term
+Q Which light radiates in all directions from one spot, like a bulb?
+A A **point light**.
+P point
+W spot / sun / area / directional
+E It lights everything around it.
+X A spot light is a cone.
+T c a point light
+T i a spot light
+
+18 c term
+Q Which light gives parallel rays, as if from very far away?
+A A **sun** or **directional** light.
+P sun / directional
+W point / spot / area
+E It behaves like sunlight.
+X A point light spreads out from one spot.
+T c a directional light
+T c sun
+T i a point light
+
+19 c term
+Q Which light makes a cone, like a stage light?
+A A **spot light**.
+P spot / spotlight
+W point / area / sun
+E It lights one area strongly.
+X An area light is a soft light from a surface.
+T c a spot light
+T i an area light
+
+20 c misc
+Q Name the three lights in three point lighting.
+A The **key** light, the **fill** light and the **back** light.
+P key
+P fill
+P back / rim
+E The key light is the main source.
+X A spot light is a type of light, not one of the three roles.
+T c key, fill and back
+T p key and fill
+
+21 c explain
+Q What does the fill light do in three point lighting?
+A It **lifts the shadows** on the other side.
+P shadows / shadow / softer / soften / lift / lifts / other side
+E It is softer than the key light.
+X It does not separate the subject from the background: the back light does.
+T c it lifts the shadows on the other side
+T c it softens the shadows
+T i it separates the subject from the background
+
+22 c explain
+Q What does a low camera angle do to a subject?
+A Makes it look **powerful**.
+P powerful / strong / big / bigger / important / tall / taller / dominant / threatening / heroic / imposing
+W small / weak / tiny
+E A high angle makes a subject look small.
+X Camera angle changes how a scene feels.
+T c makes it look powerful
+T c it looks bigger and stronger
+T i it looks small
+
+@ Animation and rendering
+
+23 c def
+Q What is interpolation, or tweening?
+A The software **calculating the frames between** keyframes.
+P frames between / in between / between keyframes / between the keyframes / calculates / generates / works out / automatically
+E The animator only sets the keyframes.
+X The animator does not draw every frame.
+T c the software calculating the frames between keyframes
+T c it fills in the in between frames
+T i drawing every frame by hand
+
+24 c calc
+Q A ball has keyframes at frame 1 and frame 48. How many frames does the software generate in between?
+A **46**.
+P 46
+E Frames 2 to 47 are generated.
+X It is not 48: the two keyframes are set by the animator.
+T c 46
+T i 48
+
+25 c def
+Q What is anticipation in animation?
+A A small movement in the **opposite direction** before the main action.
+P opposite direction / opposite way / backwards / before the main / before the action / wind up / small movement / prepares / preparation / crouch / crouching / crouches / before a jump / before jumping / before moving / before it moves
+E A character crouches before jumping.
+X It is not the movement after the action.
+T c a small movement the opposite way before the main action
+T c crouching before a jump
+T i moving after stopping
+
+26 c def
+Q What is follow through in animation?
+A Parts **keep moving** after the main body stops.
+P keep moving / keeps moving / carry on / carries on / continue / continues / after the main / after it stops / after stopping
+E Hair and clothes keep swinging after a character stops.
+X Follow through happens after the action, not before.
+T c parts keep moving after the main body stops
+T c the hair carries on moving
+T i a movement before the action
+
+27 c explain
+Q Why do studios use render farms?
+A One frame can take **hours** to render, so **hundreds of computers** share the work.
+P hours / long time / slow / demanding / share / shared / split / many computers / hundreds of computers / faster / speed up / at the same time / in parallel
+E One minute at 30 minutes per frame would take 30 days on one computer.
+X A render farm does not grow anything.
+T c one frame takes hours, so many computers share the work
+T c to speed up rendering
+T i to store the files
+
+28 c calc
+Q How many frames are in a 10 second animation at 24 frames per second?
+A **240**.
+P 240
+E Frames per second times seconds.
+X 34 adds instead of multiplying.
+T c 240
+T i 34
+
+29 c explain
+Q Why do games and films look different?
+A **Time**: a game must render every frame in a **fraction of a second**, while a film can take hours per frame.
+P time / fraction of a second / real time / milliseconds / live / every frame / quickly / fast
+E The constraint is time, not talent.
+X Game artists are not less skilled.
+T c games must render each frame in a fraction of a second
+T c the constraint is time
+T i game artists are worse

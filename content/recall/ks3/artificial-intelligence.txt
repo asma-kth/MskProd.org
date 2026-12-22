@@ -1,0 +1,228 @@
+@ What AI actually is
+
+1 f def
+Q What is artificial intelligence?
+A Computer systems doing tasks that would normally need **human** intelligence.
+P human / humans / people / person / normally need / would need
+E Recognising objects and understanding language are examples.
+X AI is not a robot with feelings.
+T c computers doing tasks that would normally need a human
+T c a system that does things people normally do
+T i a robot with feelings
+
+2 c compare
+Q How is machine learning different from writing rules?
+A The system finds **patterns** in **examples** itself, instead of a programmer writing rules.
+P patterns / pattern / examples / data / finds / itself / by itself / training / trained
+E A cat recogniser is shown hundreds of thousands of labelled images.
+X Nobody writes a rule for every possible cat.
+T c it finds patterns in examples itself
+T c it is trained on data instead of being given rules
+T i it is programmed with rules
+
+3 c explain
+Q Why is a cat recognising system tested on images it has never seen?
+A To check it has learned something **general**, rather than **memorising** the training images.
+P general / generally / not memorising / not memorizing / not just memorised / hasn't memorised / not memorised / new images / new pictures / works on new / really learned / actually learned
+E Only then can it classify new images.
+X Testing on the training images would prove nothing.
+T c to check it learned something general and did not just memorise
+T c to see if it works on new pictures
+T i to make it faster
+
+4 c explain
+Q Why can an AI system be confidently and bizarrely wrong?
+A It has **no idea** what a cat is: it found **statistical patterns**, not understanding.
+P no idea / doesn't understand / does not understand / no understanding / not understand / patterns / statistical / statistics / correlation / correlate
+E The patterns usually match the label, but not always.
+X The system is not lying on purpose.
+T c it only finds patterns and does not understand
+T c it has no idea what a cat really is
+T i it is lying on purpose
+
+5 c misc
+Q Give one place where you already meet AI.
+A **Recommendations**, **voice assistants**, **face unlock**, **spam filters**, **sat nav**, **translation** or **text generation**.
+P recommendations / recommend / streaming / social media / voice assistant / voice assistants / alexa / siri / speech to text / face unlock / face id / spam / spam filter / sat nav / satnav / maps / translation / translate / chatbot / chatbots / image generation / text generation
+E Streaming services recommend what to watch next.
+X A calculator follows fixed rules; it is not machine learning.
+T c recommendations on streaming services
+T c face unlock
+T i a calculator
+
+@ Bias, error and responsibility
+
+6 c explain
+Q Where does bias in an AI system usually come from?
+A Its **training data**, which comes from a world that contains bias.
+P training data / data / examples / past decisions / history / the world
+E Facial recognition trained mostly on light skinned faces works worse on darker skin.
+X The system is not prejudiced by itself: it copies its data.
+T c its training data
+T c biased examples it learned from
+T i the screen
+
+7 c scen
+Q A hiring system is trained on twenty years of a company's decisions. Why might it discriminate?
+A It **learns the patterns** in those decisions, including any **discrimination** in them.
+P learns / learned / learnt / patterns / copies / copy / reproduces / repeats / past decisions / discrimination in / bias in / unfair decisions / biased decisions
+E It does exactly what it was built to do.
+X It is not choosing to be unfair.
+T c it learns the patterns in past decisions, including discrimination
+T c it copies biased decisions
+T i it is choosing to be unfair
+
+8 c explain
+Q Why is bias in an AI system especially dangerous?
+A The output looks **neutral and mathematical**, so people **trust** it.
+P looks neutral / neutral / looks fair / mathematical / maths / trusted / trust / objective / scientific / looks right / looks correct / not noticed / unnoticed / hidden
+E It is applied to everyone, consistently.
+X A machine's answer is not automatically fair.
+T c the output looks neutral, so people trust it
+T c it seems mathematical and fair
+T i computers are slow
+
+9 c explain
+Q Why can a text generating AI state false things with complete confidence?
+A It produces what is **statistically likely**, not what is **true**.
+P statistically likely / likely / probable / probability / statistics / patterns / not true / not checked / doesn't check / does not check
+E Anything important must be checked against a real source.
+X Sounding confident is not the same as being correct.
+T c it produces what is likely, not what is true
+T c it does not check facts
+T i it is always right
+
+10 c misc
+Q Give one party who could be held responsible when a self driving car crashes.
+A The **owner**, the **manufacturer**, the **programmer**, the **training data** supplier or the **regulator**.
+P owner / driver / manufacturer / maker / company / programmer / programmers / developer / developers / data supplier / training data / regulator / government
+E There is no settled answer.
+X The passengers sitting in the back are not the obvious answer.
+T c the manufacturer
+T c the programmer
+T i the weather
+
+11 c explain
+Q Why is responsibility for AI decisions so hard to settle?
+A **Many people** are involved, and the **law** is behind the technology.
+P many people / lots of people / several / law / laws / behind / not settled / unsettled / unclear / nobody / no one
+E The same question applies to loans and exam decisions.
+X It is not simply the computer's fault.
+T c many people are involved and the law has not caught up
+T c it is unclear who to blame
+T i the computer is to blame
+
+12 c misc
+Q Other than driving, give one decision where AI raises the question of who is responsible.
+A Refusing a **loan**, flagging a student for **cheating**, or recommending a longer **prison sentence**.
+P loan / loans / cheating / exam / student / prison / sentence / court / jobs / hiring / medical / diagnosis
+E These decisions change people's lives.
+X Choosing a song to play next matters far less.
+T c refusing someone a loan
+T c flagging a student for cheating
+T i choosing a song
+
+@ The wider impact of computing
+
+13 c explain
+Q Why is "technology creates as many jobs as it removes" not the whole story?
+A The new jobs need **different skills** in **different places**, so the people affected are not the people who benefit.
+P different skills / different places / different people / different areas / not the same people / not the people / not the ones / not the same / aren't the ones / other people / someone else / retrain / retraining / skills / places
+E A warehouse worker is not simply retrained as a robotics engineer.
+X The total number of jobs is not the real problem.
+T c the new jobs need different skills in different places
+T c the people who lose jobs are not the ones who get the new ones
+T i there are no new jobs
+
+14 c misc
+Q Give one kind of job that technology has replaced.
+A **Checkout** staff, **warehouse** workers or **translators**.
+P checkout / checkouts / cashier / cashiers / warehouse / translator / translators / translation / factory / assembly / bank teller / tellers / ticket / receptionist / drivers
+E Automated checkouts are a common example.
+X Teaching has changed, but teachers have not been replaced.
+T c checkout staff
+T c warehouse workers
+T i teachers
+
+15 c explain
+Q Location, purchases and searches each seem harmless. Why are they a privacy risk together?
+A Together they **describe a person** in extraordinary **detail**.
+P together / detail / detailed / describe / describes / picture / profile / identify / everything about / whole life
+E More of life is recorded than ever before.
+X One piece alone may say little; together they say a lot.
+T c together they describe you in great detail
+T c they build a profile of you
+T i they take up space
+
+16 c misc
+Q Give one environmental cost of AI and computing.
+A Training large models uses huge amounts of **electricity**, **data centres** need **cooling**, **mining** damages habitats, and **electronic waste** is toxic.
+P electricity / energy / power / data centres / data centers / cooling / mining / rare earth / metals / e waste / ewaste / waste / toxic
+E Training one large model can use as much electricity as several homes in a year.
+X Video calls replacing flights is a benefit, not a cost.
+T c training AI uses a lot of electricity
+T c toxic e-waste
+T i video calls
+
+17 c misc
+Q Give one way AI is being used to help the environment.
+A Designing more **efficient materials** and **predicting extreme weather**.
+P efficient materials / materials / weather / predict / predicting / forecasting / forecasts / climate / energy use / smart heating
+E Smart heating also cuts energy use.
+X AI is not only a cost to the environment.
+T c predicting extreme weather
+T c designing more efficient materials
+T i mining metals
+
+18 c misc need=2
+Q Give two of the four questions worth asking about any new technology.
+A **Who benefits**, **who bears the cost**, **who decided** and were they **consulted**, and what would make it **acceptable**.
+P benefits / benefit / gains
+P cost / costs / bears / harmed / loses / pays
+P decided / decision / consulted / asked / chose
+P acceptable / need to be true / conditions
+E Answering them gives a thoughtful argument rather than an opinion.
+X "Is it good or bad?" is not one of them.
+T c who benefits and who bears the cost
+T c who decided, and what would make it acceptable
+T p who benefits
+
+19 c explain
+Q Why is "is this technology good or bad" not a useful question?
+A It **depends** on **who benefits** and who bears the **cost**.
+P depends / who benefits / benefits / cost / costs / both / mixed / some people / different people / not simple / too simple
+E The same technology can help one group and harm another.
+X Most technology is neither simply good nor simply bad.
+T c it depends who benefits and who pays the cost
+T c it is both for different people
+T i technology is always good
+
+20 f def
+Q What is automation?
+A Using **machines or software** to do work that **people** used to do.
+P machines / machine / robots / software / computers / instead of people / done by people / replace / replaces / without people
+E Warehouse robots are automation.
+X Automation is not the same as a person working faster.
+T c using machines to do work people used to do
+T c robots replacing people's jobs
+T i people working faster
+
+21 c def
+Q What is accountability?
+A Being **answerable** for a decision.
+P answerable / responsible / responsibility / blame / to blame / explain / justify
+E It is hard when a machine made the decision.
+X Accountability is not the same as accuracy.
+T c being answerable for a decision
+T c being responsible for it
+T i being accurate
+
+22 c explain
+Q Why is accountability difficult when a machine made the decision?
+A It is **unclear** who is answerable: **no single person** made the decision directly.
+P unclear / not clear / no person / no single person / nobody / no one / who to blame / many people / can't explain / cannot explain
+E Owners, makers, programmers and regulators may all be involved.
+X The machine itself cannot be punished.
+T c it is unclear who is to blame
+T c no single person made the decision
+T i machines are always right
