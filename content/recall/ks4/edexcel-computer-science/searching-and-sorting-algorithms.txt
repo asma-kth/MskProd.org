@@ -1,0 +1,226 @@
+@ Linear search
+
++ 1-5 = ks4/computer-science/searching-and-sorting#1-5
+
+6 c trace
+Q How many comparisons does a linear search make to find 23 in [4, 8, 15, 16, 23, 42, 50]?
+A **5**: it checks 4, 8, 15, 16 and then 23.
+P 5 / five
+E A binary search finds it in 3.
+X It does not stop at 16: 16 is not the target.
+T c 5
+T i 4
+
+@ Binary search
+
++ 7-9 = ks4/computer-science/searching-and-sorting#6-8
++ 10-12 = ks4/computer-science/searching-and-sorting#10-12
+
+13 c explain
+Q In a binary search, why is the middle item discarded along with one half?
+A It has **already been compared** with the target.
+P already / compared / checked / looked at / examined / tested / not the target / isn't the target / is not the target
+E Discarding it stops the same item being checked twice.
+X The middle item is not discarded because it is the largest.
+T c it has already been compared with the target
+T c it has already been checked
+T i it is the largest item
+
+14 c trace
+Q A binary search looks for 23 in [4, 8, 15, 16, 23, 42, 50]. Which items are compared, in order?
+A **16**, then **42**, then **23**.
+P seq: 16 & 42 & 23
+E 23 is greater than 16, so the lower half goes; 23 is less than 42, so 42 and 50 go.
+X 15 is never compared: it is discarded with the lower half.
+T c 16, 42, 23
+T c 16 then 42 then 23
+T i 15, 42, 23
+
+15 s calc
+Q About how many comparisons does a binary search need at most for 50000 sorted items?
+A About **16**.
+P 16 / sixteen
+E Each comparison halves what is left, and 2 to the power 16 is 65536.
+X It is nowhere near 50000: that is the linear search worst case.
+T c 16
+T c about sixteen
+T i 25000
+
+@ Bubble sort
+
++ 16-17 = ks4/computer-science/searching-and-sorting#13-14
+
+18 c misc
+Q How many comparisons does one pass of a bubble sort make on a list of 8 items?
+A **7**: one fewer than the number of items.
+P all: 7 ; all: seven
+W 7 or / or 7 / 8 or / or 8 / seven or / or seven
+E Each neighbouring pair is compared once in a pass.
+X A pass is not a comparison: read which one the question asks for.
+T c 7
+T c seven comparisons
+T i 8
+
+19 c trace
+Q After the first pass of a bubble sort, [7, 3, 9, 2] has become [3, 7, 2, 9]. What is it after the second pass?
+A **[3, 2, 7, 9]**.
+P seq: 3 & 2 & 7 & 9
+E 7 and 2 swap, and 9 is already in place.
+X [2, 3, 7, 9] comes after the third pass.
+T c [3, 2, 7, 9]
+T c 3, 2, 7, 9
+T i 2, 3, 7, 9
+
+20 c trace
+Q How many passes does a bubble sort make on [7, 3, 9, 2], counting the final pass that checks the list?
+A **4**: three passes make swaps, and the fourth makes none.
+P 4 / four
+E A pass with no swaps tells the algorithm it has finished.
+X It is not 3: the algorithm cannot stop until a pass makes no swaps.
+T c 4
+T i 3
+
+21 c misc
+Q How many passes does a bubble sort with a swapped flag need on a list that is already in order?
+A **One** pass, which makes no swaps.
+P all: 1 ; all: one ; one pass / a single pass / single pass / just one / only one
+W 1 or / or 1 / one or / or one / 2 or / or 2
+E Without the flag, it would carry on making pointless passes.
+X It does not need as many passes as there are items.
+T c one
+T c a single pass with no swaps
+T i 2
+
++ 22-23 = ks4/computer-science/searching-and-sorting#16-17
+
+24 c scen
+Q When is a bubble sort a sensible choice?
+A For a **small** list, or one that is **nearly sorted** already.
+P small / short / few items / nearly sorted / almost sorted / mostly sorted / partly sorted / already sorted / little memory / not much memory / low memory
+W large / big / huge
+E It is simple to write and sorts in place.
+X On a large list, bubble sort is very slow.
+T c a small or nearly sorted list
+T c when there is little memory
+T i a huge list
+
+@ Merge sort
+
++ 25-26 = ks4/computer-science/searching-and-sorting#18-19
+
+27 f term
+Q Name the problem solving strategy that merge sort uses.
+A **Divide and conquer**.
+P divide and conquer / divide & conquer / divide and rule
+E The list is split into smaller lists, which are solved and combined.
+X Brute force tries every possibility; merge sort does not.
+T c divide and conquer
+T i brute force
+
+28 c explain
+Q Why is a list of one item useful to merge sort?
+A It is **already sorted**.
+P already sorted / sorted / in order / nothing to sort / can't be out of order / cannot be out of order
+E Merging sorted pieces back together builds the sorted list.
+X One item lists are not thrown away: they are merged.
+T c it is already sorted
+T c a single item is always in order
+T i it can be deleted
+
+29 c explain
+Q How are two sorted lists merged into one?
+A **Compare the first item** of each, **take the smaller**, and repeat.
+P first item / first items / front / start of each / compare / comparing / smaller / smallest / take the smaller / lowest
+E Because both lists are sorted, the smallest remaining item is always at the front of one of them.
+X The lists are not simply joined end to end.
+T c compare the first item of each list and take the smaller
+T c keep taking the smaller front item
+T i join one list on the end of the other
+
++ 30 = ks4/computer-science/searching-and-sorting#22
+
+31 c calc
+Q About how many rounds of splitting does a merge sort need for 1000 items?
+A About **10**.
+P 10 / ten
+E Each round halves the pieces, and 2 to the power 10 is 1024.
+X It is not 500: halving shrinks the list very quickly.
+T c 10
+T c about ten
+T i 500
+
+32 c explain
+Q Why does merge sort need more memory than bubble sort?
+A It holds the **sub lists separately** while it merges them.
+P sub lists / sublists / separately / separate / copies / copy / extra space / extra lists / new lists / holds / stores / store
+E The extra space is roughly the size of the original list.
+X Merge sort is not slower: memory is its cost.
+T c it holds the sub lists separately while it merges them
+T c it needs extra space for the copies
+T i it is slower
+
+33 c def
+Q What does "in place" mean for a sorting algorithm?
+A It rearranges the data using **almost no extra memory**.
+P no extra memory / little extra memory / almost no extra memory / hardly any extra memory / small amount of memory / same list / within the list / within the same list / one temporary variable / single temporary variable / temp
+E Bubble sort needs room for a single temporary variable.
+X In place does not mean the list is sorted already.
+T c it rearranges the data using almost no extra memory
+T c it sorts within the same list
+T i the list is sorted already
+
+34 c scen need=2
+Q A list must be sorted on a device with very little RAM. Which sort should be avoided, and why?
+A Avoid **merge sort**, because it needs **extra memory** for the sub lists.
+P merge
+P memory / ram / extra space / sub lists / sublists / space / copies
+E Bubble sort works in place, so it suits a device with little memory.
+X On such a device, the memory trade off can decide the choice.
+T c merge sort, because it needs extra memory
+T p merge sort
+
+35 c scen
+Q A huge list must be sorted as quickly as possible. Which sort should be used?
+A **Merge sort**.
+P merge
+W bubble
+E It stays fast on large lists, although it needs more memory.
+X Bubble sort becomes very slow as the list grows.
+T c merge sort
+T i bubble sort
+
+@ Choosing and comparing
+
++ 36 = ks4/computer-science/searching-and-sorting#27
+
+37 c explain
+Q Why does "binary search is faster" on its own earn only one mark?
+A It does not say **why** it is faster, that it needs a **sorted** list, or what **sorting first** would cost.
+P doesn't say why / does not say why / no reason / not explained / unexplained / sorted / sort / sorting / halves / half / discards / precondition / cost
+E Strong answers give the property of the data and the consequence.
+X Speed alone is only the first mark.
+T c it does not say why, or that the list must be sorted
+T c it needs a sorted list and that is not mentioned
+T i because it is wrong
+
+38 f def
+Q What is a pass, in a sorting algorithm?
+A One **complete run through the list**.
+P complete run / full run / one run / once through / one time through / whole list / entire list / through the list / go through / goes through
+E A bubble sort finishes after a pass with no swaps.
+X A pass is not a single comparison.
+T c one complete run through the list
+T c going through the whole list once
+T i one comparison
+
+39 c term
+Q What is the standard measure of how much work a search or sort does?
+A The number of **comparisons**.
+P comparisons / comparison / compares / compared / comparing
+E Fewer comparisons means a more efficient algorithm.
+X Lines of code do not measure the work done.
+T c the number of comparisons
+T c how many comparisons it makes
+T i the number of lines
+
++ 40-41 = ks4/computer-science/searching-and-sorting#30-31

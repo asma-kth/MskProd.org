@@ -1,0 +1,337 @@
+@ What an algorithm is
+
+1 f def
+Q What is an algorithm?
+A A **precise sequence of steps** that solves a problem or completes a task.
+P sequence / steps / step by step / set of instructions / series of instructions / list of instructions / instructions
+E The same algorithm can be written as a flowchart, as pseudocode or as Python.
+X An algorithm is not the same as a program.
+T c a precise sequence of steps that solves a problem
+T c a set of instructions to complete a task
+T i a computer
+
+2 c term need=2
+Q Which two things make an algorithm precise?
+A Every step is **unambiguous**, and the algorithm **always finishes**.
+P unambiguous / clear / one meaning / only one meaning / no ambiguity / not ambiguous / exact / no confusion
+P finish / finishes / finished / ends / end / terminate / terminates / stops / stop / finite / doesn't go on forever / does not go on forever
+E "Add some sugar" is ambiguous; a loop that never stops does not finish.
+X Being short does not make an algorithm precise.
+T c every step is unambiguous and it always finishes
+T p every step is clear
+
+3 c explain
+Q How is a program different from an algorithm?
+A A program is an algorithm **written in a programming language** so a **computer can run** it.
+P programming language / language / python / coded / code / computer can run / run / runs / executed / execute
+E "Write an algorithm" asks for correct logic, not perfect Python syntax.
+X A program is not always longer: it is the same logic in a language.
+T c a program is the algorithm written in a language a computer can run
+T c it is the algorithm coded in Python
+T i a program is always longer
+
+4 f misc
+Q Name the three parts every algorithm has.
+A **Input**, **processing** and **output**.
+P all: input / inputs & process / processing / processes / processed & output / outputs
+E Naming them first half writes the algorithm.
+X Storage is not one of the three.
+T c input, processing and output
+T c inputs, process, outputs
+T i input and output
+
+5 c explain
+Q Two algorithms both give the right answer. On what basis are they compared?
+A **Efficiency**: how many **steps** each one takes.
+P steps / number of steps / efficiency / efficient / how long / time / how quickly / faster / quicker / speed / comparisons / memory
+E An algorithm can be correct and still be poor.
+X Length of code is not the measure: a short loop can still take many steps.
+T c how many steps each one takes
+T c which is more efficient
+T i which one has more lines
+
+@ Flowcharts
+
++ 6-12 = ks4/computer-science/designing-algorithms#1-7
+
+13 c explain
+Q Why is `add one to count` wrong inside a decision diamond?
+A It is a **statement**; a decision must contain a **question or condition**.
+P question / condition / statement / instruction / not a question / yes or no / true or false / process / rectangle
+E `count > 10` is a correct decision.
+X A decision diamond never holds an instruction.
+T c it is a statement, but a decision must hold a question or condition
+T c it should be a question with a yes or no answer
+T i the words are too long
+
+14 c explain
+Q In a flowchart that asks for a password until it is correct, where must the No arrow rejoin the flow?
+A **Just above the input**, so the user is asked again.
+P above the input / before the input / back to the input / to the input / input again / asked again / ask again / asks again / enter again / re enter / reenter / back up
+W below the input / after the input / to the stop / to stop
+E Where a loop arrow rejoins is the most common place to lose a mark.
+X Rejoining below the input never asks again.
+T c just above the input, so the user is asked again
+T c back to the input box
+T i just below the input
+
+15 c explain
+Q What goes wrong if that No arrow rejoins below the password input?
+A It **loops forever**, comparing the **same wrong password**.
+P forever / infinite / never ends / never end / never stops / never stop / endless / same password / same wrong password / never asked again / never asks again / can't enter / cannot enter
+E The user is never given another chance to type.
+X The program does not crash straight away: it just never finishes.
+T c it loops forever comparing the same wrong password
+T c an infinite loop
+T i the password is accepted
+
+@ Pseudocode and Python
+
++ 16 = ks4/computer-science/designing-algorithms#8
+
+17 c term
+Q Which language do 1CP2 papers use for program code?
+A **Python**, following Pearson's Programming Language Subset.
+P python / programming language subset / pls
+W java / javascript / c sharp / scratch
+E There is no separate Edexcel pseudocode to learn.
+X 1CP2 has no fixed pseudocode language.
+T c Python
+T c Pearson's programming language subset of Python
+T i Java
+
+18 c explain
+Q When a question lets you write pseudocode, which style earns the marks?
+A **Any clear, consistent style**: the examiner marks the **logic**.
+P any clear / any style / any consistent / clear / consistent / logic / no fixed / no set / no particular / doesn't matter / does not matter / your own
+E Python is a safe choice, because it is the language the papers use.
+X Mixing styles halfway through an answer loses clarity.
+T c any clear and consistent style, because the logic is marked
+T c there is no set style
+T i only the older Edexcel pseudocode
+
+19 c output
+Q Write `SEND total TO DISPLAY` in Python.
+A `print(total)`
+P seq: print & total
+E SEND ... TO DISPLAY is output.
+X `input(total)` reads a value; it does not show one.
+T c print(total)
+T i input(total)
+
+20 c output
+Q Write `RECEIVE age FROM (INTEGER) KEYBOARD` in Python.
+A `age = int(input())`
+P seq: age & int & input
+E `int()` turns the typed text into a whole number.
+X Without `int()`, age would be a string.
+T c age = int(input())
+T c age = int(input("Enter age"))
+T i print(age)
+
+21 c explain
+Q In the older pseudocode, what does `&` do in `'Hello ' & name`?
+A It **joins** the values together.
+P join / joins / joined / joining / concatenate / concatenates / concatenation / combine / combines / combined / together / attach / glue / sticks
+E `'Hello ' & name` gives Hello Priya.
+X It does not add numbers.
+T c it joins the values together
+T c concatenation
+T i it adds numbers
+
+22 c explain
+Q Why can a `WHILE` loop run zero times?
+A It tests its condition **before** the body, so if it is **already false**, the body never runs.
+P before / at the start / first / beginning / already false / false at the start / top
+E The condition is tested before every pass, including the first.
+X A `REPEAT ... UNTIL` loop tests at the end instead.
+T c it tests the condition before the body, which may already be false
+T c the condition is checked first
+T i it tests at the end
+
+23 c explain
+Q Why does a `REPEAT ... UNTIL` loop always run at least once?
+A It tests its condition **after** the body.
+P after / at the end / end / bottom / afterwards / last
+W before / at the start / first
+E It suits asking for input until it is valid.
+X `WHILE` tests before the body, so it may never run.
+T c it tests its condition after the body
+T c the check is at the end
+T i it tests before the body
+
+24 c term
+Q What kind of iteration does a `FOR` loop give?
+A **Count controlled**: it runs a set number of times.
+P count / counted / counting / set number / fixed number / number of times / definite
+W condition controlled
+E `WHILE` and `REPEAT ... UNTIL` are condition controlled.
+X Use a condition controlled loop when you do not know how many passes are needed.
+T c count controlled
+T c it runs a fixed number of times
+T i condition controlled
+
+25 c explain
+Q What does a `FOREACH` loop do?
+A Goes through **every element** of a data structure, without handling an **index**.
+P every element / each element / every item / each item / all items / all the items / all elements / all the elements / each value / every value / without an index / no index
+E `FOREACH mark FROM marks` visits every mark in turn.
+X You do not need to count positions yourself.
+T c it visits every element without an index
+T c it goes through each item in a list
+T i it repeats forever
+
++ 26 = ks4/computer-science/designing-algorithms#10
+
+@ Trace tables
+
++ 27-28 = ks4/computer-science/designing-algorithms#19-20
+
+29 c explain
+Q Why should you never overwrite a value in a trace table?
+A The **history** of values is the point: write a **new row** whenever a value changes.
+P history / record / previous / earlier / old value / old values / every change / each change / see the changes / track / new row / working
+E Each row shows the state after one step.
+X Overwriting hides where the values went wrong.
+T c the history is the point, so write a new row
+T c you need to see every change
+T i it saves space
+
+30 c explain
+Q Why fill in every row of a trace table, even if you know the final answer?
+A The **rows earn the marks**: one slip can still leave credit for the rest.
+P rows / marks / marked / working / method / credit / slip / mistake / error / partial / still get marks
+E A wrong final answer alone earns nothing.
+X The final answer on its own is not enough.
+T c the rows earn the marks, so one slip still leaves credit
+T c the working is marked
+T i it looks neater
+
+31 c trace
+Q What is printed?
+```python
+total = 0
+count = 1
+while count <= 4:
+    total = total + count
+    count = count + 1
+print(total)
+```
+A **10**: it adds 1 + 2 + 3 + 4.
+P 10 / ten
+E The loop stops when count becomes 5.
+X 6 is the total after only three passes.
+T c 10
+T i 6
+
+32 c trace
+Q In that loop, what value does `count` finish on?
+```python
+total = 0
+count = 1
+while count <= 4:
+    total = total + count
+    count = count + 1
+```
+A **5**.
+P 5 / five
+E The final test, 5 <= 4, is false, so the loop ends.
+X It does not finish on 4: the last pass adds one more.
+T c 5
+T i 4
+
+33 c trace
+Q How many times does the body of this loop run?
+```python
+x = 10
+while x < 5:
+    print(x)
+    x = x + 2
+```
+A **0 times**: the condition is already false at the first test.
+P 0 / zero / zero times / no times / not once / never runs / never run / doesn't run / does not run
+E 10 < 5 is false, so the body never runs and nothing is printed.
+X It does not run once: the test comes before the body.
+T c 0
+T c zero times, because 10 is not less than 5
+T i 1
+
+@ Amending algorithms
+
+34 c explain
+Q You add a counter to an algorithm. Where should it be set to 0?
+A **Before the loop**, or it resets every pass.
+P before the loop / outside the loop / above the loop / before / start / beginning / top
+W inside the loop / in the loop
+E Initialise new variables before the loop starts.
+X Setting it inside the loop resets it every time.
+T c before the loop
+T c at the start, outside the loop
+T i inside the loop
+
+35 c explain
+Q A new statement must happen once, at the end. Where does it go?
+A **After the loop**.
+P after the loop / after / below the loop / outside the loop / end / at the end
+W inside the loop / in the loop
+E Statements inside the loop happen every pass.
+X Inside the loop, it would happen every time.
+T c after the loop
+T c below the loop, at the end
+T i inside the loop
+
+36 c explain
+Q What should you do after amending an algorithm, before moving on?
+A **Trace it** on a small example.
+P trace / traced / tracing / test / tested / testing / dry run / check / checking / small example / try it
+E It takes about ninety seconds and catches nearly every error.
+X Rewriting it in another language does not check it.
+T c trace it on a small example
+T c test it with a small example
+T i rewrite it
+
++ 37-38 = ks4/computer-science/designing-algorithms#25-26
++ 39 = ks4/computer-science/designing-algorithms#30
+
+@ Key terms
+
+40 f def need=2
+Q What is a variable?
+A A **named location in memory** whose value **can change** while the program runs.
+P location / memory / store / stores / storage / box / container / place / named
+P change / changes / changed / can change / vary / varies / updated / altered
+E `total = total + price` changes the value of total.
+X A value that cannot change is a constant.
+T c a named location in memory whose value can change
+T p a named location in memory
+
+41 f def
+Q What is a constant?
+A A named value set once that **cannot change** while the program runs.
+P cannot change / can't change / cannot be changed / can't be changed / doesn't change / does not change / never changes / fixed / stays the same / set once / same throughout
+W can change / changes while
+E A VAT rate is a typical constant.
+X A variable's value can change; a constant's cannot.
+T c a value that cannot change while the program runs
+T c a fixed named value
+T i a value that changes
+
+42 c def
+Q What is selection?
+A **Choosing** which instructions run, based on whether a **condition** is true.
+P choose / chooses / choosing / choice / decision / decide / decides / condition / branch / branches / which path / true or false
+E IF, ELSE IF and ELSE give selection.
+X Repeating instructions is iteration, not selection.
+T c choosing which instructions run based on a condition
+T c a decision between paths
+T i repeating instructions
+
+43 c def
+Q What is iteration?
+A **Repeating** a set of instructions, a fixed number of times or while a condition holds.
+P repeat / repeats / repeating / repeated / repetition / loops / looping / again / over and over / more than once
+E FOR, WHILE and REPEAT ... UNTIL give iteration.
+X Choosing between paths is selection, not iteration.
+T c repeating instructions
+T c doing the same steps again and again
+T i choosing between paths
