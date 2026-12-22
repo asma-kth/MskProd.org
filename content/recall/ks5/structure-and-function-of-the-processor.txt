@@ -1,0 +1,580 @@
+@ Components and registers
+
+1 f def
+Q What does the ALU do?
+A It performs **arithmetic** and **logical** operations, and the **shifts** used in multiplication and division.
+P arithmetic / calculations / calculation / add / addition / subtract / logic / logical / comparison / comparisons / compare / shifts / shift
+W decodes instructions / fetches
+E ALU stands for Arithmetic Logic Unit.
+X The ALU does not decode instructions; the Control Unit does.
+T c arithmetic and logical operations
+T c calculations and comparisons
+T i it decodes instructions
+
+2 c def
+Q What does the Control Unit do?
+A It **decodes** instructions, generates **control signals**, **synchronises** components to the clock and directs **data flow**.
+P decodes / decode / decoding / control signals / signals / coordinates / coordinate / synchronises / synchronizes / directs / manages / data flow
+W arithmetic / calculations
+E It coordinates every other part of the processor.
+X Arithmetic is done by the ALU.
+T c it decodes instructions and sends control signals
+T c coordinates the other components
+T i it does the arithmetic
+
+3 c def
+Q What are registers?
+A Extremely **fast** storage **inside the processor** holding values **currently in use**.
+P inside the processor / in the processor / inside the cpu / in the cpu / on the processor / fastest / currently in use / in use / being used / being processed
+E The PC, MAR, MDR, CIR and accumulator are registers.
+X Registers are not part of main memory.
+T c fast storage inside the processor holding values in use
+T c tiny memory locations in the CPU
+T i the hard drive
+
+4 c def
+Q What is cache?
+A Small, very fast memory holding **recently and frequently accessed** instructions and data.
+P recently / frequently / often used / commonly used / most used / regularly used / faster than ram / quicker than ram / between ram and / between the processor and
+E It saves slow trips to main memory.
+X Cache is not permanent storage.
+T c small fast memory holding frequently used data
+T c memory faster than RAM that stores recently used instructions
+T i permanent storage
+
+5 c def
+Q What does the clock do?
+A It generates the regular **pulse** that **synchronises** all operations.
+P pulse / pulses / tick / ticks / synchronise / synchronises / synchronize / synchronizes / in step / coordinates
+W time of day / date
+E Clock speed is measured in hertz.
+X It does not store the time of day.
+T c generates pulses that synchronise operations
+T c keeps everything in step
+T i stores the time of day
+
+6 f term
+Q Which register holds the address of the next instruction to be fetched?
+A The **PC**, the Program Counter.
+P pc / program counter / programme counter
+W mar / mdr / cir / accumulator / acc
+E It is incremented during each fetch.
+X The MAR holds the address currently being accessed.
+T c PC
+T c the program counter
+T i MAR
+
+7 f term
+Q Which register holds the address currently being read from or written to?
+A The **MAR**, the Memory Address Register.
+P mar / memory address register
+W mdr / pc / cir / memory data register
+E Its contents go to memory on the address bus.
+X The MDR holds the data, not the address.
+T c MAR
+T i MDR
+
+8 f term
+Q Which register holds the data or instruction transferred to or from memory?
+A The **MDR**, the Memory Data Register.
+P mdr / memory data register / memory buffer register / mbr
+W mar / pc / cir / memory address register
+E It sits between the processor and the data bus.
+X The MAR holds the address.
+T c MDR
+T i MAR
+
+9 c term
+Q Which register holds the result of ALU operations?
+A The **accumulator**.
+P accumulator / acc
+W mdr / mar / pc / cir
+E It is often written ACC.
+X The CIR holds the instruction, not results.
+T c the accumulator
+T i the CIR
+
+10 c misc
+Q What does the status register hold?
+A **Flags** such as **zero**, **negative**, **carry** and **overflow**, set by the last operation.
+P flags / flag / zero / negative / carry / overflow
+W next instruction
+E Conditional branches test these flags.
+X It does not hold the address of the next instruction.
+T c flags such as zero and carry
+T c the overflow flag
+T i the next instruction address
+
+11 s explain
+Q Why does the A Level model copy the instruction from the MDR into the CIR?
+A It **frees the MDR** for any **data** the instruction needs.
+P frees the mdr / free the mdr / mdr is free / mdr free / reuse the mdr / mdr can be used / data the instruction needs / operand / data needed / load data / fetch data
+E A load can then bring its value into the MDR while the CIR keeps the instruction.
+X The processor does not behave differently at GCSE; the model just adds detail.
+T c it frees the MDR for data the instruction needs
+T c so the MDR can fetch the operand
+T i it is faster
+
+@ Buses
+
+12 c misc
+Q Which bus is unidirectional?
+A The **address bus**.
+P address bus / address
+W data bus / control bus
+E Addresses only travel out from the processor.
+X The data and control buses are bidirectional.
+T c the address bus
+T i the data bus
+
+13 c explain
+Q What does the width of the address bus determine?
+A The **maximum addressable memory**: n lines can address 2^n^ locations.
+P addressable memory / maximum memory / amount of memory / how much memory / memory locations / number of locations / locations / addressable / 2^n / 2 to the power
+W speed / data per transfer / throughput
+E Each extra line doubles the locations.
+X It does not set how much data moves per transfer.
+T c the maximum addressable memory
+T c how many memory locations can be addressed
+T i how fast data moves
+
+14 c explain
+Q What does the width of the data bus determine?
+A **How much data** moves per **transfer**, so a wider bus increases **throughput**.
+P how much data / amount of data / data per transfer / more data / bits per transfer / throughput / bandwidth / data at once / at once / at a time
+W addressable memory / memory locations / how much memory
+E A 64 bit data bus moves 64 bits per transfer.
+X Addressable memory is set by the address bus.
+T c how much data moves per transfer
+T c throughput
+T i how much memory can be addressed
+
+15 c misc need=2
+Q Give two signals carried on the control bus.
+A **Read**, **write**, **clock**, **interrupt request** and **bus request**.
+P read
+P write
+P clock
+P interrupt / interrupt request / irq
+P bus request / bus grant
+E The control bus coordinates the other buses.
+X Addresses travel on the address bus.
+T c read and write
+T c clock and interrupt request
+T p read
+T i addresses
+
+16 c misc
+Q Which two buses are bidirectional?
+A The **data bus** and the **control bus**.
+P all: data & control
+W address
+E The address bus only carries addresses out.
+X The address bus is unidirectional.
+T c the data and control buses
+T i the address bus
+
+17 s calc
+Q A 24 bit address bus can address how many memory locations?
+A **2^24^**, which is **16,777,216**.
+P 2^24 / 2 to the power 24 / 2 to the power of 24 / 16777216 / 16.7 million / 16 million
+W 24 squared / 2^32 / 48
+E Each extra address line doubles the number of locations.
+X 24 squared is 576, not 2 to the power 24.
+T c 2^24
+T c 16,777,216
+T i 48
+
+18 c explain
+Q Why can a system limited to 32 bit addresses use at most about 4 GB of RAM?
+A 2^32^ locations of **one byte each** is about **4 billion** bytes.
+P 2^32 / 2 to the power 32 / 2 to the power of 32 / 4294967296 / one byte each / a byte each / 4 billion / four billion
+E 2^32 is 4,294,967,296.
+X The limit is set by addressing, not by the price of RAM.
+T c 2^32 locations of one byte each is about 4 GB
+T c it can only address about 4 billion locations
+T i RAM is expensive
+
+@ The fetch decode execute cycle
+
+19 c misc
+Q In fetch, what happens first to the PC's address, and what happens next to the PC?
+A The address is **copied into the MAR**, then the **PC is incremented**.
+P seq: mar / copied to the mar / into the mar & incremented / increment / increments / add 1 / adds 1 / plus 1 / plus one / goes up
+E The PC then points at the following instruction.
+X The PC is not incremented before its address is copied.
+T c it is copied to the MAR, then the PC is incremented
+T i the PC is incremented, then it is copied to the MAR
+
+20 c misc
+Q During fetch, the MAR's contents go to memory on which bus?
+A The **address bus**.
+P address bus / address
+W data bus / control bus
+E A read signal goes on the control bus at the same time.
+X The data bus carries the instruction back.
+T c the address bus
+T i the data bus
+
+21 c misc
+Q On which bus does the instruction arrive in the MDR?
+A The **data bus**.
+P data bus / data
+W address bus / control bus
+E It is then copied into the CIR.
+X The address bus only carries addresses.
+T c the data bus
+T i the address bus
+
+22 c misc
+Q Which bus carries the read signal during fetch?
+A The **control bus**.
+P control bus / control
+W address bus / data bus
+E Read, write and clock signals use it.
+X The read signal is not an address.
+T c the control bus
+T i the data bus
+
+23 c misc
+Q What does the Control Unit split the instruction in the CIR into?
+A The **opcode** and the **operand**.
+P all: opcode / op code / operation code & operand
+E This happens in the decode stage.
+X The instruction is not split into address and data buses.
+T c opcode and operand
+T i address and data
+
+24 c def
+Q What is an operand?
+A The **data**, or the **address** of the data, that the instruction uses.
+P data / address / value / number / location
+W the operation / which operation / opcode
+E In LDA 25, the operand is 25.
+X The operation itself is the opcode.
+T c the data or the address of the data
+T c the value to use
+T i the operation to perform
+
+25 c def
+Q What is an opcode?
+A The part of an instruction identifying **which operation** to perform.
+P operation / which operation / command / what to do / type of instruction / add / load / store
+W the data / the address
+E In LDA 25, the opcode is LDA.
+X The data or address is the operand.
+T c which operation to perform
+T c the command
+T i the data
+
+26 c explain
+Q What happens to the PC when a jump instruction executes?
+A The PC is **set to the jump's target address**.
+P changed / change / set / overwritten / replaced / loaded / new address / target / jump address / destination / updated
+E The next fetch then comes from the new address.
+X It is not simply incremented by one.
+T c it is set to the jump's target address
+T c it changes to a new address
+T i it is incremented by one
+
+27 c misc
+Q What is updated at the end of execute, after an ALU operation?
+A The **status register flags**.
+P flags / flag / status register / status
+E A zero result sets the zero flag.
+X The clock is not updated by an instruction.
+T c the status flags
+T i the clock
+
+@ Interrupts
+
+28 c def
+Q What is an interrupt?
+A A **signal** from a device or program **requesting the processor's attention**.
+P signal / request / requests / requesting / attention / needs the processor / needs the cpu
+E A printer running out of paper sends one.
+X An interrupt is not a crash.
+T c a signal requesting the processor's attention
+T c a request for attention
+T i a program crash
+
+29 c misc
+Q At what point in the cycle does the processor look at the interrupt register?
+A At the **end of each cycle**.
+P end of each cycle / end of the cycle / end of every cycle / end / after execute / after each cycle / after every cycle / between cycles
+W during fetch / continuously / beginning
+E The current instruction always finishes first.
+X Interrupts are not checked in the middle of an instruction.
+T c at the end of each cycle
+T c after execute
+T i continuously
+
+30 c misc
+Q What must an interrupt have for the processor to service it straight away?
+A A **higher priority** than the current task.
+P higher priority / priority / more important / more urgent
+W lower priority / lower / less important
+E Lower priority interrupts wait.
+X Every interrupt is not serviced at once.
+T c a higher priority than the current task
+T i a lower priority
+
+31 c misc
+Q When an interrupt is serviced, what happens to the registers before the ISR runs, and after it finishes?
+A They are **pushed onto a stack** first, then **popped back** afterwards.
+P seq: pushed / push / saved / stored / copied to the stack & popped / pop / restored / reloaded / copied back / put back
+E This saves and restores the current state.
+X The registers are not cleared.
+T c pushed onto the stack, then popped back
+T c saved first, then restored afterwards
+T i popped, then pushed
+
+32 c def
+Q What is an interrupt service routine?
+A The **code** executed in **response** to a particular interrupt.
+P code / program / instructions / handles / handler / deals with / respond / response / responds
+E Each kind of interrupt has its own.
+X It is software, not the device sending the interrupt.
+T c code that runs in response to an interrupt
+T c the program that handles it
+T i hardware that sends interrupts
+
+33 s explain
+Q Why can interrupts nest?
+A Because a **stack** is used: each saved state goes on top, and is popped in reverse order.
+P stack / stacks / lifo / last in first out / pushed / popped
+E A higher priority interrupt can interrupt an interrupt service routine.
+X Interrupts are not queued in arrival order.
+T c a stack is used, so states are saved in order
+T c last in first out
+T i interrupts are queued
+
+34 c misc
+Q After the ISR completes, where does the interrupted program carry on from?
+A **Exactly where it left off**.
+P where it left off / left off / where it stopped / same place / same point / previous point / restored
+E Its registers are popped back from the stack.
+X It does not restart from the beginning.
+T c exactly where it left off
+T c from the same point
+T i at the start of the program
+
+@ Performance
+
+35 c explain
+Q Why can clock speed not simply keep rising?
+A **Heat** and **power** use rise sharply.
+P heat / hot / overheat / overheating / temperature / power / energy / cooling
+E More cycles per second means more instructions per second, up to a point.
+X Clock speed is not limited by law.
+T c heat and power rise sharply
+T c it overheats
+T i it is illegal
+
+36 c explain
+Q What limits the benefit of adding more cores?
+A Whether software is **multi threaded**, and **Amdahl's law**.
+P multi threaded / multi-threaded / multithreaded / threads / threaded / parallel / divided / split / sequential / amdahl / software
+E A task that cannot be split runs on one core.
+X More cores do not always mean proportionally more speed.
+T c whether software is multi threaded
+T c Amdahl's law
+T i the colour of the case
+
+37 c explain
+Q Why does a larger cache improve performance?
+A A higher **hit rate** means fewer slow accesses to **main memory**.
+P hit rate / hits / found in cache / fewer accesses / less access / main memory / ram / fewer trips / slower memory / less waiting
+E Cache is much faster than RAM.
+X Cache does not store files permanently.
+T c higher hit rate, fewer slow RAM accesses
+T c data is found in cache more often
+T i it stores files permanently
+
+38 c explain
+Q Why does a longer word length improve performance?
+A **More data** is processed per **operation**.
+P more data / more bits / bigger numbers / larger numbers / per operation / at once / at a time / each operation / per instruction
+E A 64 bit processor handles 64 bits at a time.
+X Word length is not the number of cores.
+T c more data processed per operation
+T c more bits at once
+T i more cores
+
+@ Pipelining
+
+39 c def
+Q What is pipelining?
+A **Overlapping** the fetch, decode and execute of consecutive instructions.
+P overlap / overlapping / overlaps / at the same time / simultaneously / while / next is fetched / next instruction
+E While one instruction executes, the next is decoded and a third fetched.
+X Pipelining is not running two programs at once.
+T c overlapping fetch, decode and execute of different instructions
+T c fetching the next while executing the current
+T i running two programs
+
+40 c explain
+Q Why does pipelining raise throughput?
+A About **one instruction completes every cycle**, even though each still takes three.
+P one per cycle / one instruction per cycle / every cycle / each cycle / more instructions / overlap / overlapping / no idle / not idle / busy / all stages
+E Throughput rises; each instruction's own time does not shrink.
+X Each instruction is not executed faster.
+T c roughly one instruction completes every cycle
+T c no stage is left idle
+T i each instruction is faster
+
+41 c explain
+Q A conditional jump is taken. What happens to the instructions already in the pipeline, and why?
+A They are **wrong** and must be **discarded**: a **pipeline flush**.
+P discarded / discard / thrown away / removed / cleared / flushed / flush / emptied / wrong / wasted
+E Fetching starts again from the jump's target.
+X A taken branch does not speed the pipeline up.
+T c they are discarded because they are wrong
+T c the pipeline is flushed
+T i it speeds up
+
+42 c explain
+Q How do processors reduce the cost of branches in a pipeline?
+A **Branch prediction**.
+P branch prediction / predict / prediction / predicts / guess / guesses / guessing
+E The processor guesses which way a branch will go.
+X More RAM does not help.
+T c branch prediction
+T c it guesses which way the branch goes
+T i adding more RAM
+
+@ Architectures
+
+43 c compare need=2
+Q How do von Neumann and Harvard architectures store instructions and data?
+A **Von Neumann** uses **one shared memory**; **Harvard** uses **separate** memories and buses.
+P pair: von neumann / neumann ~ shared / one / single / same / together
+P pair: harvard ~ separate / two / different / split
+E Harvard can fetch an instruction and data at the same time.
+X Harvard does not share one memory.
+T c von Neumann shares one memory, Harvard has separate memories
+T p von Neumann has one shared memory
+T i von Neumann has separate memories and Harvard shares one
+
+44 c explain
+Q Why is the von Neumann architecture slower than Harvard?
+A Instructions and data **compete for the same bus**: the von Neumann bottleneck.
+P compete / competing / same bus / shared bus / one bus / single bus / share / sharing / bottleneck / one at a time / wait / waiting
+E Harvard fetches both at once on separate buses.
+X It is not about the size of memory.
+T c instructions and data compete for the same bus
+T c they share one bus so must wait
+T i it has less memory
+
+45 c misc
+Q Where is Harvard architecture typically used?
+A **Embedded systems** and **digital signal processors**.
+P embedded / embedded systems / dsp / digital signal processors / signal processing / microcontrollers / microcontroller
+W general purpose
+E It is faster but more expensive and complex.
+X General purpose computers use von Neumann main memory.
+T c embedded systems
+T c digital signal processors
+T i general purpose PCs
+
+46 c explain
+Q How are many real processors a hybrid of von Neumann and Harvard?
+A **Von Neumann** in main memory, **Harvard** at the **cache** level, with separate instruction and data caches.
+P cache / caches / separate caches / split cache
+E Level 1 cache is often split into instruction and data caches.
+X They do not use two clocks.
+T c von Neumann main memory with separate instruction and data caches
+T c Harvard style split caches
+T i they use two clocks
+
+47 c compare need=2
+Q How do RISC and CISC instruction sets differ?
+A **RISC**: a small set of **simple, fixed length** instructions. **CISC**: a large set of **complex, variable length** instructions.
+P pair: risc ~ simple / small / fixed / few / reduced / one cycle / single cycle
+P pair: cisc ~ complex / large / variable / many / several cycles / multiple cycles
+E ARM is RISC; x86 is CISC.
+X RISC does not mean fewer instructions per task; it usually needs more.
+T c RISC has simple fixed length instructions, CISC has complex variable ones
+T p RISC uses simple instructions
+T i RISC is complex and CISC is simple
+
+48 c explain
+Q Why is pipelining easier on RISC than on CISC?
+A RISC instructions are **uniform**, the **same length**; CISC lengths **vary**.
+P uniform / same length / fixed length / fixed / same size / predictable / regular / vary / varies / variable / different lengths
+E Uniform instructions move through the stages in step.
+X RISC does not have more instruction types.
+T c RISC instructions are all the same length
+T c CISC lengths vary
+T i RISC has more instructions
+
+49 c compare need=2
+Q Where does each design put the complexity?
+A **RISC** in the **compiler** and software; **CISC** in the **hardware**.
+P pair: risc ~ compiler / software / programmer
+P pair: cisc ~ hardware / processor / chip / circuitry / circuits
+E That is the trade off between them.
+X RISC hardware is the simpler of the two.
+T c RISC puts it in the compiler, CISC in the hardware
+T p RISC puts it in the compiler
+T i CISC puts it in the compiler and RISC in the hardware
+
+50 c explain
+Q Why does RISC dominate mobile devices?
+A Its **power efficiency** and suitability for **pipelining**.
+P power / battery / energy / efficient / efficiency / less heat / pipelining / pipeline
+E Simple instructions need simpler, cooler hardware.
+X RISC is not the more complex design.
+T c it is power efficient
+T c it uses less battery
+T i it is more complex
+
+51 c misc need=2
+Q Name a RISC architecture and a CISC architecture.
+A **RISC**: **ARM**. **CISC**: **x86**.
+P pair: risc ~ arm
+P pair: cisc ~ x86 / intel / amd
+E Phones mostly use ARM; most desktop PCs use x86.
+X x86 is not RISC.
+T c RISC is ARM and CISC is x86
+T p RISC is ARM
+T i x86 is RISC and ARM is CISC
+
+52 c explain
+Q What makes a GPU different from a CPU?
+A **Thousands of simple cores** performing the **same operation** on **large amounts of data** at once.
+P thousands / many cores / lots of cores / simple cores / same operation / same instruction / at once / simultaneously / large amounts / lots of data / simd
+E This suits graphics, machine learning and scientific simulation.
+X A GPU is not just a CPU with a faster clock.
+T c thousands of simple cores doing the same operation on lots of data
+T c many cores working on lots of data at once
+T i it has a faster clock
+
+53 s explain
+Q Amdahl's law limits the speedup from parallel processing. What limits it?
+A The **sequential fraction** of the task.
+P sequential / serial / can't be split / cannot be split / can't be divided / cannot be divided / one at a time / fraction / part that
+E The part that must run in order sets a ceiling on the speedup.
+X Clock speed is not what Amdahl's law describes.
+T c the sequential fraction of the task
+T c the part that cannot be split
+T i the clock speed
+
+54 s exam self exam=4
+Q Describe how the processor handles an interrupt of higher priority than the current task.
+A At the **end of the current cycle** the processor checks the interrupt register. The **registers are pushed onto a stack**, the **interrupt service routine** is loaded and run, then the saved state is **popped back** and execution resumes where it left off.
+P The interrupt is checked at the end of the fetch decode execute cycle
+P The registers, including the PC, are pushed onto a stack
+P The interrupt service routine is loaded and executed
+P The saved state is popped back and the program resumes where it left off
+E Four steps, in order.
+X The current instruction is not abandoned halfway.
+
+55 s exam self exam=3
+Q Explain why RISC processors are widely used in mobile phones.
+A RISC instructions are **simple and uniform**, so they **pipeline easily**. Simpler hardware uses **less power** and produces less heat, extending **battery** life. The complexity moves to the **compiler**.
+P Simple, fixed length instructions pipeline easily
+P Simpler hardware uses less power and makes less heat, so the battery lasts longer
+P The complexity is moved into the compiler and software
+E Link each feature to the phone.
+X "RISC is faster" without a reason earns nothing.
