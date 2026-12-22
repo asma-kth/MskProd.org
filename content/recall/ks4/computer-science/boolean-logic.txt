@@ -1,0 +1,330 @@
+@ The three gates
+
+1 f explain
+Q What does a NOT gate do to its input?
+A It **inverts** it: the output is the **opposite** of the input.
+P invert / inverts / inverted / inverting / opposite / reverse / reverses / reversed / flip / flips / flipped / swap / swaps / changes 1 to 0 / changes 0 to 1 / 1 becomes 0 / 0 becomes 1
+E An input of 1 gives 0, and an input of 0 gives 1.
+X A NOT gate does not always output 0: it depends on the input.
+T c it inverts the input
+T c it gives the opposite
+T i it always outputs 1
+
+2 f explain
+Q When does an AND gate output 1?
+A Only when **both** inputs are 1.
+P both / all inputs / all of its inputs / all the inputs / every input / all are 1 / all of them
+W at least one / either one / either input / one or both
+E Think of two switches in series: the light needs both closed.
+X One input of 1 is not enough for AND.
+T c only when both inputs are 1
+T c when all the inputs are 1
+T i when at least one input is 1
+
+3 f explain
+Q When does an OR gate output 1?
+A When **at least one** input is 1.
+P at least one / at least 1 / either / one or both / one or more / 1 or more / one of / any input / any of the inputs / one input
+W only when both / needs both / both must / both have to
+E OR outputs 0 only when every input is 0.
+X OR does not need both inputs to be 1.
+T c when at least one input is 1
+T c when either input is 1
+T i only when both inputs are 1
+
+4 c explain
+Q When does an OR gate output 0?
+A Only when **both** inputs are 0.
+P both / all inputs / all of its inputs / all the inputs / every input / all are 0 / neither input / neither of / none of the inputs / no input is 1 / no inputs are 1
+E A single 1 on either input makes the output 1.
+X One input of 0 is not enough to make OR output 0.
+T c only when both inputs are 0
+T c when neither input is 1
+T i when one input is 0
+
+5 c explain
+Q When does an AND gate output 0?
+A When **at least one** input is 0.
+P at least one / at least 1 / either / one or both / one or more / one of / any input / any of the inputs / one input
+W only when both / needs both / both must / both have to
+E AND outputs 1 only when every input is 1.
+X AND does not need both inputs to be 0 to output 0.
+T c when at least one input is 0
+T c if either input is 0
+T i only when both inputs are 0
+
+6 f term
+Q What is another name for a NOT gate?
+A An **inverter**.
+P inverter / invertor
+E It inverts the signal, turning 1 into 0 and 0 into 1.
+X It is not called a reverser or a switch.
+T c inverter
+T c an inverter
+T i a switch
+
+7 f calc
+Q How many inputs does an AND gate usually have?
+A **Two**.
+P 2
+E AND gates can have more, but exam questions use two.
+X A NOT gate has a single input; an AND gate usually has two.
+T c 2
+T c two
+T i 1
+
+8 f def
+Q What is a logic gate?
+A An electronic component that performs a **Boolean operation** on its **inputs** to give an **output**.
+P boolean / logic operation / logical operation / component / electronic / circuit / inputs / input / output / outputs
+E AND, OR and NOT are the three gates you need to know.
+X A logic gate is not a program: it is part of the hardware.
+T c a component that performs a Boolean operation on its inputs
+T c a circuit that turns inputs into an output
+T i a line of code
+
+9 c explain
+Q An AND gate is like two switches in series. Why?
+A The light only comes on if **both** switches are closed.
+P both / all switches / every switch / each switch
+E If either switch is open, no current flows.
+X One closed switch is not enough in series.
+T c the light only comes on if both switches are closed
+T c both have to be on
+T i only one switch is needed
+
+10 c explain
+Q How are two switches wired so that they behave like an OR gate?
+A In **parallel**: the light comes on if either switch is closed.
+P parallel
+E Current can flow through either path.
+X Switches in series behave like AND, not OR.
+T c in parallel
+T c side by side in parallel
+T i in series
+
+11 f output
+Q What is `NOT 0`?
+A **1**: NOT gives the opposite of its input.
+P 1 / true / not 0 = 1 / not 0 is 1 / not 0 gives 1 / not 0 equals 1 / not 0 makes 1 / not 0 becomes 1
+W 0 or / or 0
+E NOT 1 is 0.
+X The output of NOT is never the same as its input.
+T c 1
+T c true
+T i 0
+
+12 c output
+Q What is `1 AND NOT 1`?
+A **0**: NOT 1 is 0, and 1 AND 0 is 0.
+P all: 0 ; zero / false / off
+W 1 or / or 1
+E Work out the NOT first, then the AND.
+X AND needs both inputs to be 1, and NOT 1 is 0.
+T c 0
+T c false
+T i 1
+
+13 c output
+Q What is `NOT (0 OR 0)`?
+A **1**: 0 OR 0 is 0, and NOT 0 is 1.
+P 1 / true / not 0 = 1 / not 0 is 1 / not 0 gives 1 / not 0 equals 1 / not 0 makes 1 / not 0 becomes 1
+W 0 or 1 / 1 or 0
+E Work out the brackets first.
+X The answer is not 0: the NOT inverts the result of the OR.
+T c 1
+T c true
+T i 0
+
+@ Truth tables
+
+14 f def
+Q What is a truth table?
+A A table showing the output for **every possible combination** of inputs.
+P every combination / all combinations / all the combinations / each combination / every possible / all possible / all the possible / every input / all inputs / all the inputs
+E Each row is one combination of inputs.
+X A truth table does not show only the inputs that give 1.
+T c a table showing the output for every combination of inputs
+T c it shows every possible input and its output
+T i a table of answers
+
+15 f calc
+Q How many rows does a truth table for two inputs have?
+A **4** rows.
+P 4 / four
+E 2 inputs give 2 × 2 = 4 combinations.
+X It is not 2: each input doubles the number of rows.
+T c 4
+T c four
+T i 2
+
+16 c calc
+Q How many rows does a truth table for four inputs have?
+A **16**, because 2 to the power 4 is 16.
+P 16 / sixteen
+E Each input doubles the rows: 2, 4, 8, then 16.
+X It is not 8, which is the number for three inputs.
+T c 16
+T c sixteen
+T i 8
+
+17 c misc
+Q What happens to the number of rows in a truth table each time an input is added?
+A It **doubles**.
+P double / doubles / doubled / doubling / twice / times 2 / x 2 / multiplied by 2 / multiply by 2
+E Each new input can be 0 or 1 for every old row.
+X It does not go up by one each time.
+T c it doubles
+T c it is multiplied by 2
+T i it goes up by one
+
+18 c misc
+Q In what order should the inputs of a three input truth table be listed?
+A **Count up in binary**, from 000 to 111.
+P binary / count / counting / 000 to 111 / ascending
+E Counting in binary makes sure no combination is missed or repeated.
+X A random order makes it easy to miss a row.
+T c count up in binary from 000 to 111
+T c in binary order
+T i any order
+
+19 c explain
+Q Why add a column for each intermediate output in a truth table?
+A It **shows your working**, can earn **method marks** and makes **mistakes less likely**.
+P method marks / marks / working / mistakes / mistake / errors / accurate / accuracy / easier / step by step / check / checking
+E The last rows of a combined table are easy to get wrong without them.
+X The extra columns are not decoration: they are the method.
+T c to show working and avoid mistakes
+T c it earns method marks
+T i to make the table look bigger
+
+20 c output
+Q In the truth table for `Q = (A AND B) OR (NOT C)`, what is Q when A, B and C are all 1?
+A **1**: A AND B is 1, so the OR gives 1 even though NOT C is 0.
+P all: 1 ; true
+W 0 or 1
+E Intermediate columns for A AND B and NOT C make this row easy.
+X NOT C is 0, but OR needs only one input to be 1.
+T c 1
+T c true
+T i 0
+
+21 s output
+Q For `Q = (A OR B) AND NOT C`, what is Q when A is 1, B is 0 and C is 1?
+A **0**: A OR B is 1, but NOT C is 0, and 1 AND 0 is 0.
+P all: 0 ; zero / false / off
+W 0 or 1
+E Work out each bracket and the NOT before the final AND.
+X A OR B being 1 is not enough: the AND also needs NOT C to be 1.
+T c 0
+T c false
+T i 1
+
+@ Logic diagrams
+
+22 c explain
+Q When turning a logic diagram into an expression, where should you begin?
+A At the **inputs**, working towards the output.
+P inputs / input / left / left hand side
+E Name each intermediate signal as you go.
+X Starting at the output makes it easy to lose track.
+T c at the inputs
+T c from the left at the inputs
+T i at the output
+
+23 c explain
+Q In what order should the parts of an expression be turned into gates?
+A **Inside out**: the brackets first, just like brackets in maths.
+P inside out / inside / brackets first / bracket first / innermost / inner
+E For NOT (A OR B), draw the OR gate first, then feed it into the NOT gate.
+X Working left to right ignores the brackets.
+T c inside out, starting with the brackets
+T c brackets first
+T i from left to right
+
+24 s misc
+Q List the order of precedence in Boolean logic, from first to last.
+A **Brackets**, then **NOT**, then **AND**, then **OR**.
+P seq: brackets / bracket & not & and & or ; seq: not & and & or
+E So A OR B AND C means A OR (B AND C).
+X OR is done last, not first.
+T c brackets, not, and, or
+T c brackets then NOT then AND then OR
+T i or, and, not, brackets
+
+25 c explain
+Q Why use brackets in a Boolean expression even when the rules make them unnecessary?
+A They **remove any ambiguity**, so the order is **clear**.
+P ambiguity / ambiguous / clear / clearer / clarity / confusion / confusing / misread / misunderstand / order / obvious / no doubt
+E Brackets cost nothing and prevent misreading.
+X Brackets do not change the answer when they follow the precedence rules.
+T c to make the order clear
+T c so nobody misreads it
+T i to make it longer
+
+26 f misc
+Q Boolean logic represents every value as one of two states. What are they?
+A **1 and 0**, also written as **true and false**.
+P 1 and 0 / 0 and 1 / true and false / false and true / on and off / off and on / 1 or 0 / 0 or 1 / true or false / false or true
+E Every input and output in a logic circuit is one of these.
+X Boolean values are not numbers from 0 to 9.
+T c 1 and 0
+T c true and false
+T i positive and negative
+
+@ Applying logic
+
+27 c exam self exam=2
+Q A garden light turns on if it is dark AND movement is detected. Write a Boolean expression for the light.
+A `Light = Dark AND Movement`
+P Uses Dark and Movement as the two inputs
+P Joins them with AND
+E The word "and" in the description maps straight onto an AND gate.
+X OR would turn the light on in the dark even without movement.
+
+28 c exam self exam=2
+Q A school bell rings if it is break time OR the fire button is pressed. Write a Boolean expression for the bell.
+A `Bell = Break OR Fire`
+P Uses Break and Fire as the two inputs
+P Joins them with OR
+E Either condition on its own is enough to ring the bell.
+X AND would ring the bell only during a fire at break time.
+
+29 s exam self exam=3
+Q A vending machine gives a drink if a coin is inserted AND a button is pressed, but NOT if the machine is empty. Write a Boolean expression for the drink.
+A `Drink = Coin AND Button AND (NOT Empty)`
+P Joins Coin and Button with AND
+P Applies NOT to Empty
+P Joins NOT Empty to the rest with AND
+E "But not if" means the empty input must be 0 for a drink.
+X Leaving out the NOT would give a drink only when the machine is empty.
+
+30 s explain
+Q `Fan = (Temp OR Humidity) AND SystemOn`. Why are the brackets needed?
+A Without them, **AND would be done first**, so the fan could run on high temperature even when the system is **switched off**.
+P and first / and is done first / and would be done first / and comes first / and before or / precedence / order / switched off / system is off / turned off / system off
+E Brackets make the OR happen before the AND.
+X The brackets are not decoration: they change the result.
+T c because AND would be done first without them
+T c otherwise the fan could run with the system off
+T i to make it look neat
+
+31 c scen
+Q A door opens when Code AND Card are both 1. If Code is 1 and Card is 0, what happens to the door?
+A It **stays closed**: AND needs both inputs to be 1.
+P stays closed / stays shut / stays locked / closed / shut / locked / not open / won't open / doesn't open / does not open / remains closed / remains shut / remains locked
+E One wrong input is enough to keep an AND output at 0.
+X One correct input is not enough to open the door.
+T c it stays closed
+T c the door does not open
+T i it opens
+
+32 s explain
+Q A car starts if the key is present AND the bonnet is NOT open. Why is NOT needed for the bonnet?
+A The car must start only when the bonnet input is **0 (closed)**, so the bonnet signal is **inverted** before the AND.
+P invert / inverted / inverts / opposite / closed / shut / bonnet is 0 / bonnet is false / flip / flips / flipped / reverse / reverses / reversed / 0 becomes 1
+E Start = Key AND (NOT Bonnet).
+X Without NOT, the car would start only with the bonnet open.
+T c the bonnet must be closed, so its signal is inverted
+T c NOT flips the bonnet input so 0 becomes 1
+T i to make the car start faster

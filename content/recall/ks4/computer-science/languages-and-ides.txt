@@ -1,0 +1,348 @@
+@ High and low level languages
+
+1 f def
+Q What is a high level language?
+A A language **close to human language** that must be **translated** before the processor can run it.
+P close to human / human language / like english / english like / english words / similar to english / easy to read / easy for humans / readable / translated / translation / translate / compiled / interpreted
+E Python, Java and C# are high level languages.
+X A high level language is not binary: that is machine code.
+T c a language close to English that must be translated
+T c easy for humans to read
+T i binary code the processor runs directly
+
+2 f misc
+Q Name one high level language.
+A Any one, such as **Python**, **Java**, **C#**, **JavaScript** or **Visual Basic**.
+P python / java / javascript / c# / c++ / visual basic / vb / ruby / swift / php / kotlin / scratch / basic / rust / pascal / typescript / lua
+E All of these must be translated into machine code before they run.
+X Assembly language is low level, not high level.
+T c Python
+T c Java
+T i assembly language
+
+3 f def
+Q What is machine code?
+A **Binary instructions** that the processor can execute **directly**.
+P binary / 0s and 1s / 1s and 0s / ones and zeros / zeros and ones / directly / processor understands / cpu understands / without translation / no translation
+E Every program must become machine code before the CPU can run it.
+X Machine code is not readable words: it is all 1s and 0s.
+T c binary instructions the CPU runs directly
+T c 1s and 0s
+T i a language close to English
+
+4 c def
+Q What is assembly language?
+A A low level language that uses short **mnemonics** such as LDA and ADD, with about **one instruction per machine code instruction**.
+P mnemonic / mnemonics / short codes / short words / abbreviations / lda / sto / one to one / one instruction / each instruction
+E An assembler translates it into machine code.
+X Assembly is not machine code: it uses letters, not binary.
+T c a low level language that uses mnemonics
+T c short codes like LDA and ADD
+T i a high level language like Python
+
+5 c explain
+Q Give one advantage of a high level language over a low level language.
+A It is **easier to read, write and debug**, and it is **portable**.
+P easier / easy / readable / understand / understandable / debug / quicker to write / faster to write / faster to develop / portable / different processors / any processor / many processors / any computer / different computers
+E The same high level program can be translated for different processors.
+X Full control of the hardware is an advantage of low level languages.
+T c it is easier to read and write
+T c it is portable
+T i it gives full control of the hardware
+
+6 c explain
+Q Give one advantage of a low level language over a high level language.
+A **Complete control** over the hardware, and code that can be **highly optimised** for speed and memory.
+P control / optimise / optimised / optimize / optimized / efficient / efficiency / faster / quicker / less memory / smaller / speed / direct / directly
+W easier to read / easier to write / easier to debug / easier to understand / easy to read / easy to write / more portable / is portable
+E That is why device drivers and tiny embedded systems use low level code.
+X Low level code is not easier to write: it is much harder.
+T c full control over the hardware
+T c it can run faster and use less memory
+T i easier to read
+
+7 c explain
+Q Why is a program in a high level language described as portable?
+A It can **run on different types of processor** once it has been translated.
+P different processors / different types of processor / different computers / different machines / any processor / any computer / any machine / other computers / other processors / many processors / many computers / different hardware / any hardware / different platforms / any platform / different devices / any device
+E Assembly language is written for one processor, so it is not portable.
+X Portable here does not mean small enough to carry.
+T c it can run on different types of processor
+T c it works on any computer once translated
+T i it is small enough to carry
+
+8 c explain
+Q Why must a high level program be translated before it runs?
+A The processor only executes **machine code**.
+P machine code / binary / only understands / only runs / only executes / can't understand / cannot understand / doesn't understand / does not understand
+E A compiler or interpreter does the translation.
+X Translation does not make the program shorter.
+T c because the processor only understands machine code
+T c the CPU can only run binary
+T i to make it shorter
+
+9 c scen
+Q Give one situation where a low level language would be used.
+A **Device drivers**, **embedded systems** with very little memory, or **performance critical** parts of an operating system.
+P device driver / device drivers / driver / drivers / embedded / microcontroller / operating system / kernel / limited memory / little memory / small memory / tiny memory / performance / speed critical / controlling hardware / control hardware / washing machine / microwave / thermostat
+E These need precise control of the hardware or must squeeze into tiny memory.
+X Most applications and websites are written in high level languages.
+T c device drivers
+T c an embedded system with very little memory
+T i a website
+
+10 c compare need=2
+Q How does machine code differ from assembly language?
+A Machine code is **binary**; assembly language uses **mnemonics** (short words).
+P pair: machine code ~ binary / 0s and 1s / 1s and 0s / ones and zeros / zeros and ones / numbers
+P pair: assembly / assembly language ~ mnemonic / mnemonics / short words / short codes / abbreviations / words / letters / text
+E Each assembly instruction usually matches one machine code instruction.
+X They are not the same, although both are low level.
+T c machine code is binary but assembly uses mnemonics
+T p assembly uses mnemonics
+T i they are the same
+
+@ Translators
+
+11 f def
+Q What is a translator?
+A Software that **converts program code** from one language into another, usually into **machine code**.
+P convert / converts / converting / translate / translates / changes / turns / machine code / binary / another language / one language to another / different language
+E Compilers, interpreters and assemblers are all translators.
+X A translator does not run in the CPU instead of code: it prepares code to run.
+T c software that converts code into machine code
+T c it changes code from one language to another
+T i a program that draws pictures
+
+12 f term
+Q Which translator works on mnemonics such as LDA and ADD?
+A An **assembler**.
+P assembler
+E It turns each mnemonic into a machine code instruction.
+X A compiler translates high level languages, not assembly.
+T c assembler
+T c an assembler
+T i compiler
+
+13 f def
+Q How much of a program does a compiler translate at a time?
+A The **whole program**, in one go.
+P whole / entire / all of it / all at once / complete / in one go / everything / full program / all the code / whole thing
+W one line at a time / line by line / each line / a line at a time
+E The result is an executable file that runs without the compiler.
+X Translating one line at a time is what an interpreter does.
+T c the whole program at once
+T c all of it in one go
+T i one line at a time
+
+14 f def
+Q How does an interpreter translate a program?
+A **One line at a time**, running each line as it goes.
+P line by line / one line at a time / each line / a line at a time / single line / 1 line at a time / statement by statement / one statement at a time / one instruction at a time
+W whole program / all at once / in one go / entire program
+E It translates the program again every time it runs.
+X An interpreter does not produce an executable file.
+T c one line at a time
+T c line by line
+T i the whole program at once
+
+15 c explain
+Q Why does a compiled program usually run faster than an interpreted one?
+A It is **already translated**, so **no translation** happens while it runs.
+P already translated / already in machine code / already compiled / translated once / translated before / no translation / not translated / not need translating / doesn't need translating / doesn't translate / machine code / executable
+E An interpreter translates every line each time the program runs.
+X A compiled program is not faster because compilers are newer.
+T c because it is already in machine code
+T c no translation happens while it runs
+T i because compilers are newer
+
+16 c explain
+Q Why can a company sell a compiled program without giving away its source code?
+A The **executable** runs on its own, so the **source code is not needed** to run it.
+P executable / exe / runs on its own / standalone / stand alone / not needed / doesn't need / does not need / no source code / without the source / without source / machine code / already translated / compiled file
+E This protects the developer's work from being copied.
+X The compiler does not delete the source code: the developer keeps it.
+T c the executable runs without the source code
+T c it is already in machine code, so the source is not needed
+T i compilers delete the source code
+
+17 c explain
+Q Why does an interpreted program need the interpreter whenever it is run?
+A It is **translated every time** it runs, line by line.
+P every time / each time / translated as it runs / translates as it runs / while it runs / while running / when it runs / no executable / line by line
+E No separate machine code file is produced.
+X The interpreter does not store a translated copy.
+T c because it is translated every time it runs
+T c there is no executable, so it is translated each time
+T i because the interpreter stores the program
+
+18 c explain
+Q Give one advantage of an interpreter while a program is being developed.
+A It **stops at the first error** and reports it straight away, so errors are **easier to find and fix**.
+P first error / stops at / stops when / stops on / straight away / immediately / at once / instantly / easier to find / easier to fix / easier to debug / easy to debug / easier debugging / which line / line of the error / test as you go / test straight away
+E There is no long list of errors to work through at the end.
+X An interpreted program does not run faster.
+T c it stops at the first error so it is easier to debug
+T c errors are reported straight away
+T i it runs faster
+
+19 c explain
+Q Give one disadvantage of a compiler while a program is being developed.
+A **All errors are reported together at the end**, which can be **overwhelming**, and the program must be **recompiled** after each change.
+P all errors / all the errors / list of errors / at the end / together / overwhelming / recompile / recompiled / compile again / every change / each change / wait / slow to test / takes time to compile
+E An interpreter reports the first error as soon as it reaches it.
+X Running fast is an advantage of compiled code, not a disadvantage.
+T c it reports all the errors at the end
+T c you have to recompile after every change
+T i it runs too fast
+
+20 c term
+Q Which translator produces an executable file?
+A A **compiler**.
+P compiler / compilers
+W interpreter
+E The executable runs without the compiler or the source code.
+X An interpreter produces no separate file.
+T c compiler
+T c a compiler
+T i interpreter
+
+21 s explain
+Q Why might a developer give out source code to run with an interpreter, instead of compiled versions, for many different platforms?
+A The same source runs on **any platform with an interpreter**, but compiled code is **specific to one platform**.
+P any platform / any computer / any device / any machine / any operating system / different platforms / many platforms / different computers / different operating systems / one version / single version / platform specific / specific to one / separate versions / separate version / each platform / every platform
+E A compiled program needs a separate version for each platform.
+X Interpreted programs are not faster: they are more flexible.
+T c the same code works on any platform with an interpreter
+T c compiled code needs a separate version for each platform
+T i interpreters are faster
+
+22 c misc need=2
+Q Which translator would you use to sell a finished game to the public, and why?
+A A **compiler**, because the executable **runs fast** and **hides the source code**.
+P compiler / compiled / compile
+P fast / faster / quick / quicker / speed / hide / hides / hidden / source code / protect / protects / copy / copied / steal / stolen / standalone / executable
+E Players only need the executable, not the source or a translator.
+X An interpreter would mean giving away the source code.
+T c a compiler, because it runs faster and hides the source code
+T p a compiler
+T i an interpreter
+
+@ Integrated development environments
+
+23 f def
+Q What is an IDE?
+A Software that provides **tools for writing, testing and debugging** programs **in one place**.
+P tools / one place / single place / single program / write / writing / edit / editing / test / testing / debug / debugging / editor / translate
+E IDLE, Thonny and Visual Studio are IDEs.
+X An IDE is not a programming language: it is software for working in one.
+T c software with tools for writing and debugging code in one place
+T c a program for editing, running and testing code
+T i a programming language
+
+24 c misc need=2
+Q Give two features of an IDE.
+A Any two: an **editor**, **error diagnostics**, a **run time environment**, a **translator**, **debugging tools** such as breakpoints, and helpers such as **syntax highlighting**.
+P editor / editing / text editor / code editor
+P error diagnostics / diagnostics / error messages / error reporting / error checking
+P run time / runtime / run the program / run code / execute
+P translator / compiler / interpreter / translate
+P debug / debugger / debugging / breakpoint / breakpoints / stepping / step through / variable watch / watch
+P syntax highlighting / highlighting / colour / color / auto complete / autocomplete / line numbers / auto indent / indentation / bracket matching
+E Together they let you write, translate, run and debug in one place.
+X A word processor is not an IDE feature.
+T c an editor and a debugger
+T p syntax highlighting
+T i a web browser
+
+25 c explain
+Q What does a breakpoint do?
+A It **pauses** the program at a **chosen line** so the values of **variables** can be inspected.
+P pause / pauses / paused / stop / stops / halt / halts / freeze / freezes / chosen line / certain line / specific line / particular line / inspect / check variables / see variables / variables / values
+E You can then step through the code one line at a time.
+X A breakpoint does not delete or break any code.
+T c it pauses the program at a chosen line
+T c it stops the code so you can check the variables
+T i it deletes a line of code
+
+26 c explain
+Q What does stepping through a program do?
+A It runs the program **one line at a time** so the flow can be watched.
+P one line at a time / line by line / each line / a line at a time / single line / one at a time / one step at a time / 1 line at a time / slowly
+E It shows exactly which path the program takes.
+X Stepping does not run the whole program at full speed.
+T c it runs one line at a time
+T c it goes through the code line by line
+T i it runs the whole program at once
+
+27 c explain
+Q What does a variable watch show?
+A The **values of variables changing** as the program runs.
+P values / value / contents / changing / change / changes / live / as it runs / while it runs / current / holds / hold / stores / store
+E Watching values change helps find logic errors.
+X A variable watch does not list the files in a project.
+T c the values of variables as they change
+T c what each variable holds while the program runs
+T i the names of all the files
+
+28 c explain
+Q How does syntax highlighting help a programmer?
+A Keywords, strings and comments are **coloured differently**, so **typing errors stand out**.
+P colour / colours / coloured / color / colors / colored / stand out / stands out / spot / easier to see / easier to read / readable / mistakes / errors / typos / keywords
+W fixes errors / fixes mistakes / corrects errors / corrects mistakes / automatically fixes
+E An unclosed quotation mark turns the rest of the line the wrong colour.
+X Syntax highlighting does not fix logic errors.
+T c it colours keywords so errors stand out
+T c mistakes are easier to spot
+T i it fixes logic errors automatically
+
+29 c explain
+Q How does auto complete help a programmer?
+A It **suggests names** as you type, which **reduces spelling errors** and saves time.
+P suggest / suggests / suggestions / predicts / predict / finishes / completes / fills in / spelling / typos / mistakes / errors / saves time / faster / quicker / less typing
+E Typing the first few letters of a variable name offers the full name.
+X Auto complete does not write the whole program.
+T c it suggests names so there are fewer spelling mistakes
+T c it saves time typing
+T i it writes the whole program
+
+30 c explain
+Q Why are line numbers useful in an IDE's editor?
+A **Error messages refer to them**, so the error can be **found quickly**.
+P error messages / errors / error / find / found / locate / which line
+E A message such as "line 12: syntax error" leads straight to the problem.
+X Line numbers do not change how the program runs.
+T c error messages give the line number so you can find the error
+T c it helps you find errors quickly
+T i they make the code run faster
+
+31 c explain
+Q What do an IDE's error diagnostics do?
+A They **report problems**, giving the **line number** and **type of error**.
+P report / reports / identify / identifies / show / shows / highlight / highlights / line number / type of error / which line / suggest / suggests / causes / tells / point out / points out
+W fix every / fixes every / fix all / fixes all / automatically fix / automatically fixes
+E Some IDEs underline errors as you type.
+X Diagnostics point to errors; the programmer still fixes them.
+T c they report errors and the line number
+T c they show what type of error it is
+T i they fix every error automatically
+
+32 c explain
+Q Why does an IDE include a run time environment?
+A The program can be **run and tested inside the IDE**, so the write, run, fix cycle is **fast**.
+P run / runs / test / tests / tested / testing / inside / within / without leaving / same place / one place / quick / quicker / fast / faster
+E There is no need to leave the IDE or call a translator by hand.
+X A run time environment is not a timer.
+T c so you can run and test the code inside the IDE
+T c it makes testing quicker
+T i to time how long you spend coding
+
+33 c explain
+Q Why does an IDE include a translator?
+A So the code can be **converted and run** without a **separate installation or command**.
+P convert / converts / converted / machine code / binary / run / runs / separate / no need / not need / don't need / doesn't need / installation / install / built in / one place
+E The IDE contains the compiler or interpreter the language needs.
+X The translator does not change the code into another human language.
+T c so the code can be converted to machine code and run
+T c you don't need to install a separate translator
+T i to translate comments into French
