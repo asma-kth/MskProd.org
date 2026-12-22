@@ -1,0 +1,397 @@
+@ Image formats
+
+1 f def
+Q What is a raster image made of?
+A A **grid of pixels**.
+P pixels / pixel / grid / dots / squares
+W paths / mathematical
+E Photographs are raster images.
+X Vector images are made of paths.
+T c a grid of pixels
+T c pixels
+T i mathematical paths
+
+2 f def
+Q What is a vector image made of?
+A **Mathematical paths** and shapes.
+P paths / path / mathematical / maths / shapes / lines / curves / equations / points
+W pixels / pixel
+E Logos and icons are usually vectors.
+X Vector images are not made of pixels.
+T c mathematical paths and shapes
+T c lines and curves
+T i pixels
+
+3 c explain
+Q What happens to a raster image when it is enlarged?
+A It **blurs** or **pixelates**.
+P blurs / blurry / blurred / blur / pixelates / pixelated / pixellated / grainy / jagged / loses quality / loses detail / blocky / worse quality
+W no loss / stays sharp
+E It has a fixed number of pixels.
+X Vector images scale with no loss.
+T c it blurs or pixelates
+T c it loses quality
+T i it stays sharp
+
+4 c explain
+Q Why should a logo be stored as a vector?
+A It **scales to any size** with **no loss**.
+P scales / scale / any size / no loss / without losing / doesn't lose / does not lose / stays sharp / resize / resized / without blurring / not blur / not pixelate / doesn't blur / does not blur
+E The same logo may go on a pen or a billboard.
+X Vectors are not always smaller files.
+T c it scales to any size with no loss
+T c it stays sharp at any size
+T i it has more colours
+
+5 c misc
+Q Give one vector format.
+A **SVG**, **AI**, **EPS** or **PDF**.
+P svg / ai / eps / pdf
+W jpg / jpeg / png / gif / bmp / tiff / webp
+E SVG is used for logos and icons on the web.
+X JPG is a raster format.
+T c SVG
+T c EPS
+T i JPG
+
+6 c misc
+Q Give one raster format.
+A **JPG**, **PNG**, **GIF**, **TIFF**, **BMP** or **WEBP**.
+P jpg / jpeg / png / gif / tiff / tif / bmp / webp
+W svg / eps
+E Raster formats store pixels.
+X SVG is a vector format.
+T c PNG
+T c JPG
+T i SVG
+
+7 c scen
+Q Which format suits a photograph on a web page?
+A **JPG** or **WEBP**.
+P jpg / jpeg / webp
+W svg / gif / bmp
+E Small file size matters more than perfect fidelity.
+X SVG is for logos, icons and diagrams.
+T c JPG
+T c WEBP
+T i SVG
+
+8 c scen
+Q Which format would you use for a screenshot?
+A **PNG**.
+P png
+W jpg / jpeg / gif
+E PNG is lossless, so text stays crisp.
+X JPG blurs sharp edges and text.
+T c PNG
+T i JPG
+
+9 c misc
+Q What kind of compression does JPG use?
+A **Lossy** compression.
+P lossy
+W lossless
+E Detail the eye is least likely to notice is discarded.
+X PNG is lossless.
+T c lossy
+T i lossless
+
+10 c explain
+Q Why is GIF poor for photographs?
+A It only has **256 colours**.
+P 256 / limited colours / limited colors / few colours / few colors / not enough colours / not enough colors / 8 bit
+W lossy
+E Photographs need millions of colours.
+X GIF is lossless, so that is not the problem.
+T c it only has 256 colours
+T c not enough colours
+T i it is lossy
+
+11 c misc
+Q What is GIF still used for?
+A Simple **animation**.
+P animation / animations / animated / moving
+W photographs / photos
+E It is obsolete for still images.
+X It is a poor choice for photographs.
+T c simple animation
+T c animated images
+T i photographs
+
+12 c misc
+Q Which format suits print production and archive masters?
+A **TIFF**.
+P tiff / tif
+W jpg / jpeg / gif
+E It can be stored with no compression at all.
+X JPG discards detail every time it is saved.
+T c TIFF
+T i GIF
+
+13 c explain
+Q What is the advantage of WEBP over JPG?
+A **Smaller files** at the same quality.
+P smaller / smaller files / less space / lighter / same quality / better compression / transparency
+E It is a modern web format.
+X WEBP is not a vector format.
+T c smaller files at the same quality
+T c it supports transparency
+T i it is a vector
+
+14 c misc
+Q Which format sends a finished layout to print or to a client?
+A **PDF**.
+P pdf
+W psd / docx
+E It looks identical everywhere.
+X A PSD is a working file, not a final delivery.
+T c PDF
+T i PSD
+
+@ Audio, video and document formats
+
+15 c misc
+Q Which audio format suits distribution where file size matters?
+A **MP3** or **AAC**.
+P mp3 / aac / m4a
+W wav / aiff / flac
+E Both are lossy.
+X WAV is uncompressed and large.
+T c MP3
+T c AAC
+T i WAV
+
+16 c misc
+Q Which audio format is lossless and used for archiving?
+A **FLAC**.
+P flac
+W mp3 / aac
+E It keeps every detail but is smaller than WAV.
+X MP3 is lossy.
+T c FLAC
+T i MP3
+
+17 c compare need=2
+Q What is the difference between WAV and FLAC?
+A **WAV** is **uncompressed**; **FLAC** is compressed **losslessly**, so it is smaller with no quality loss.
+P pair: wav ~ uncompressed / no compression / not compressed / bigger / larger
+P pair: flac ~ lossless / losslessly / compressed / smaller
+E WAV is used for recording and editing masters.
+X FLAC is not lossy.
+T c WAV is uncompressed and FLAC is lossless compression
+T p WAV is uncompressed
+T i FLAC is uncompressed and WAV is compressed
+
+18 c misc
+Q Which video format is the universal delivery format?
+A **MP4** with H.264.
+P mp4 / h264 / h 264
+W avi / wmv / mkv
+E It plays almost everywhere.
+X MKV is less widely supported by browsers.
+T c MP4
+T i AVI
+
+19 c explain
+Q Two MP4 files both have the right extension, but one will not play. Why can that happen?
+A MP4 is a **container**: the streams inside can use **different codecs**.
+P codec / codecs / encoded differently / different encoding / container / inside / streams
+E The container holds streams encoded with a codec such as H.264 or AAC.
+X The extension does not say how the video is encoded.
+T c MP4 is a container and the codecs inside can differ
+T c it uses a different codec
+T i one file is too big
+
+20 c term
+Q In a video file, what kind of thing is H.264?
+A A **codec**.
+P codec / encoding / compression method
+W container
+E MP4 and MOV are containers.
+X H.264 is not a file extension.
+T c a codec
+T i a container
+
+21 c explain
+Q Why keep working project files such as PSD or PRPROJ?
+A They keep the **layers** and **edits**.
+P layers / layered / edits / editable / edit later / make changes / change later / without starting again
+E Exports flatten everything.
+X A project file is not the final delivery.
+T c they keep the layers and edits
+T c you can make changes later
+T i they are smaller
+
+22 c misc
+Q Which format delivers a set of files together without losing anything?
+A **ZIP**.
+P zip
+W jpg / mp3
+E ZIP is a lossless archive.
+X ZIP does not reduce quality.
+T c ZIP
+T i JPG
+
+@ Properties and compression
+
+23 c misc
+Q Which colour mode do screens use?
+A **RGB**.
+P rgb
+W cmyk
+E Printing presses use CMYK.
+X CMYK is for print.
+T c RGB
+T i CMYK
+
+24 c explain
+Q What happens when RGB artwork is sent to a printing press?
+A The **colours shift**: bright greens and oranges come back **dull**.
+P colours shift / colors shift / shift / shifts / change / changes / different / dull / duller / wrong colours / wrong colors / muddy / washed out
+E Converting to CMYK at the start shows the real colour.
+X The printer does not fix it automatically.
+T c the colours shift and come out dull
+T c the colours change
+T i nothing
+
+25 c calc
+Q About how many pixels per inch does print need at its final size?
+A About **300**.
+P all: 300
+W 300 or / or 300 / 72 or / or 72
+E Check the ppi at the final printed size.
+X 72 ppi only describes how big a screen image would print.
+T c 300
+T c about 300 ppi
+T i 72
+
+26 c explain
+Q Why does the ppi value saved in a screen image not matter?
+A A browser **ignores** it: what matters is the **pixel width** compared with the space on the page.
+P ignores / ignored / pixel width / pixel dimensions / number of pixels / width / dimensions / space on the page / display size
+E An image for a slot 600 CSS pixels wide might be saved 1,200 pixels wide.
+X Saving at 72 ppi does not make a screen image sharper.
+T c the browser ignores it and uses the pixel width
+T c only the pixel dimensions matter
+T i screens need 300 ppi
+
+27 s calc
+Q An image fills a slot 600 CSS pixels wide on a high density 2× screen. How many pixels wide should it be saved?
+A **1,200** pixels.
+P all: 1200
+W 1200 or / or 1200 / 600 or / or 600
+E Twice the slot width keeps it sharp on a 2× screen.
+X 600 would look soft on a high density screen.
+T c 1200
+T c 1,200 pixels
+T i 600
+
+28 c calc
+Q What colour depth gives 256 colours?
+A **8 bit**.
+P all: 8
+W 8 or / or 8 / 24 or / or 24 / 16 or / or 16
+E 24 bit gives 16.7 million colours.
+X 256 is the number of colours, not the number of bits.
+T c 8 bit
+T c 8
+T i 24 bit
+
+29 c misc
+Q What frame rate is used for UK broadcast?
+A **25** frames per second.
+P all: 25
+W 25 or / or 25 / 24 or / or 24 / 30 or / or 30
+E Cinema uses 24, and sport often 50 or 60.
+X 24 is the cinema rate.
+T c 25 fps
+T c 25
+T i 24
+
+30 c misc
+Q What sample rate is CD quality?
+A **44.1 kHz**.
+P 44.1 / 44100 / 44 100
+W 44.1 or / or 44.1 / 48 or / or 48
+E Audio bit depth is 16 bit for delivery.
+X 44.1 kHz is not the bit depth.
+T c 44.1 kHz
+T c 44,100 Hz
+T i 16 bit
+
+31 c explain
+Q Why does lowering the bit rate make a video file smaller?
+A **Less data** is used **per second**, which also lowers the **quality**.
+P less data / fewer bits / data per second / per second / less information / lower quality / quality
+E Bit rate is the main control over quality and size.
+X It does not change the number of frames.
+T c less data is used per second, so quality drops too
+T c fewer bits per second
+T i it removes frames
+
+32 c misc
+Q Which aspect ratio is standard widescreen landscape video?
+A **16:9**.
+P 16:9 / 16 to 9 / 16 by 9
+W 9:16 / 4:3 / 1:1
+E Vertical video is 9:16.
+X 9:16 is vertical, not landscape.
+T c 16:9
+T i 9:16
+
+@ Compression and fitness for purpose
+
+33 f def
+Q What is lossless compression?
+A Compression where **nothing is discarded**, so the original can be **restored exactly**.
+P nothing lost / no data lost / nothing discarded / nothing is discarded / no loss / without losing / restored exactly / restore / restored / exactly / no quality lost / doesn't lose / does not lose / keeps all / nothing is lost
+W discards / thrown away / permanently lost
+E PNG, FLAC, ZIP and TIFF use it.
+X JPG and MP3 are lossy.
+T c nothing is discarded, so the original can be restored exactly
+T c no data is lost
+T i data is thrown away
+
+34 c explain
+Q Why should you edit the master file rather than the exported JPG?
+A Lossy compression is **generational**: **each save** of a JPG discards **more detail**.
+P each save / every save / every time / each time / save again / saves again / discards more / loses more / more detail / generational / quality drops / gets worse / worse each time / degrades
+E Always export a new copy from the master.
+X Saving a JPG again does not restore lost detail.
+T c each save of a JPG discards more detail
+T c the quality gets worse every time it is saved
+T i the file gets bigger
+
+35 c misc need=2
+Q Give two things a print poster file needs.
+A **CMYK**, **300 ppi**, **PDF or TIFF**, and **bleed**.
+P cmyk
+P 300 / 300 ppi
+P pdf / tiff / tif
+P bleed
+E Fitness for purpose means matching where the file is going.
+X RGB at 72 ppi is for screens.
+T c CMYK and 300 ppi
+T c a PDF with bleed
+T p CMYK
+T i RGB
+
+36 c def
+Q What makes a file fit for purpose?
+A Its **format and properties match** where it is going.
+P match / matches / matching / suits / suitable / right for / where it is going / destination / correct format / right format
+E A print poster and a website image need different files.
+X The biggest file is not always the best.
+T c its format and properties match where it is going
+T c it suits its destination
+T i it is the biggest file
+
+37 c scen
+Q Which audio format should a podcast be delivered in?
+A **MP3**, exported from an uncompressed master.
+P mp3 / aac
+W flac / aiff
+E 128 kbps mono or stereo is typical.
+X The uncompressed master is too large to deliver.
+T c MP3
+T i FLAC

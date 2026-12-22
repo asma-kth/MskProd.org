@@ -1,0 +1,383 @@
+@ Copyright and intellectual property
+
+1 f def
+Q What does copyright protect?
+A **Original work**: photographs, video, music, text, artwork, software and designs.
+P original work / original / creative work / photographs / photos / video / videos / music / songs / text / writing / artwork / art / software / designs / films
+W invention / inventions
+E It protects the work automatically.
+X An invention is protected by a patent instead.
+T c original creative work
+T c photographs and music
+T i inventions
+
+2 c misc
+Q When does copyright start on a piece of music?
+A The **moment it is created**.
+P moment it is created / when it is created / created / made / written / recorded / straight away / immediately / automatically / as soon as
+W registered / published / when it is registered
+E It does not have to be registered or marked.
+X Copyright does not wait until the work is published.
+T c the moment it is created
+T c automatically, as soon as it is made
+T i when it is registered
+
+3 s calc
+Q A photographer dies in 2030. Until about which year does UK copyright on their photographs last?
+A About **2100**: the author's life plus 70 years.
+P 2100 / 70 years after their death / 70 years after death / 70 years after
+W 2100 or / or 2100 / 2101 or / or 2101
+E Most creative work is protected for life plus 70 years.
+X Copyright does not end when the creator dies.
+T c 2100
+T c 70 years after their death
+T i 2030
+
+4 c scen
+Q An employee designs a logo as part of their job. Who owns the copyright?
+A The **employer**, unless they agreed otherwise.
+P employer / company / business / boss / firm
+W employee / designer
+E Work made as part of a job belongs to the employer.
+X The employee does not own work made for their job.
+T c the employer
+T c the company
+T i the employee
+
+5 c explain
+Q A client paid for event photos, but nothing in writing mentions copyright. Why can the client not assume they own the photos?
+A A freelancer usually **keeps the copyright** unless it is **transferred in writing**.
+P transfer / transferred / in writing / written / keeps / keep / retains / creator owns / creator keeps / not transferred / photographer owns / photographer keeps
+W they own it / client owns / client owns it
+E Paying for work is not the same as owning its copyright.
+X Paying does not transfer copyright by itself.
+T c the photographer keeps copyright unless it is transferred in writing
+T c it was never transferred in writing
+T i they paid, so they own it
+
+6 c misc
+Q Give one copyright exception that allows use without permission.
+A **Criticism, review or quotation**, **reporting current events**, **parody**, or **illustration for teaching**.
+P criticism / review / reviews / quotation / quote / quoting / news / current events / reporting / parody / teaching / education / lesson
+E The use must be fair, and the source is usually credited.
+X Using a whole song in an advert is not an exception.
+T c review
+T c parody
+T i an advert
+
+7 c misc
+Q Which copyright exception does not cover photographs?
+A **Reporting current events**.
+P current events / news / reporting
+W parody / review / teaching
+E A news story cannot simply use someone else's photograph under this exception.
+X Review and parody can still apply to photographs.
+T c reporting current events
+T i parody
+
+8 c def
+Q What is copyright infringement?
+A Using a work **without permission**: copying, publishing, adapting or performing it.
+P without permission / no permission / not allowed / without asking / copying / copy / publishing / adapting / performing / illegally
+E Using an asset outside its licence terms is infringement too.
+X Crediting the creator does not make it permitted.
+T c using a work without permission
+T c copying it without asking
+T i crediting the creator
+
+9 c term
+Q Which right protects a brand's name, slogan or jingle?
+A A **trade mark**.
+P trade mark / trademark / trade marks / trademarks
+W patent / registered design
+E A logo is also protected as a trade mark.
+X A patent protects an invention.
+T c a trade mark
+T i a patent
+
+10 c term
+Q Which right protects an invention or technical process?
+A A **patent**.
+P patent / patents
+W trade mark / trademark / copyright
+E A new compression algorithm could be patented.
+X A trade mark protects a brand.
+T c a patent
+T i a trade mark
+
+11 c term
+Q Which right protects the shape of a bottle?
+A A **registered design**.
+P registered design / design
+W patent / trade mark / trademark
+E It protects how a product looks.
+X A patent protects how something works.
+T c a registered design
+T i a patent
+
+@ Licences
+
+12 c explain
+Q Why is a royalty free image not the same as a free one?
+A You still **pay once**; there is simply **no repeat fee** for using it again.
+P pay once / paid once / one fee / one payment / single payment / no repeat fee / no further fee / no more fees / still pay / still have to pay / costs money / not free / have to pay
+E It can be used many times within the licence terms.
+X Royalty free does not mean free of charge.
+T c you still pay once, but there is no repeat fee
+T c you have to pay for it
+T i it is free of charge
+
+13 c term
+Q Which licence lets you use a work freely as long as you credit the creator?
+A **Creative Commons BY**.
+P creative commons / cc by / attribution
+W cc0 / public domain / editorial
+E Most Creative Commons licences ask for credit.
+X Public domain needs no credit at all.
+T c Creative Commons BY
+T c CC BY
+T i editorial use only
+
+14 c misc
+Q What does a CC0 or public domain licence allow?
+A Use with **no restrictions**.
+P no restrictions / no restriction / anything / any use / no conditions / freely / free to use / unrestricted / whatever you want
+E It is the most open licence.
+X Public domain does not mean "editorial use only".
+T c use with no restrictions
+T c you can use it for anything
+T i news use only
+
+15 c misc
+Q What extra condition does `CC BY-SA` add to crediting the creator?
+A You must **share** anything you make from it under the **same licence**.
+P same licence / same license / share alike / same terms / same conditions
+E SA stands for share alike.
+X It does not ban commercial use; NC does.
+T c share anything you make under the same licence
+T c share alike
+T i non commercial only
+
+16 c misc
+Q Where must an "editorial use only" image never be used?
+A In **advertising**.
+P advertising / adverts / advert / ads / marketing / commercial / promotion
+W news
+E It is for news and comment only.
+X A news article is exactly where it may be used.
+T c in advertising
+T c in an advert
+T i in a news story
+
+17 c compare need=2
+Q What does a licence give you, and what does it not give you?
+A **Permission** to use the work, but **not ownership**.
+P permission / allowed / right to use / use it
+P not ownership / not own / don't own / do not own / doesn't own / does not own / owner keeps / no ownership / ownership stays / still owns
+E The copyright owner keeps the rights.
+X Buying a licence does not make you the owner.
+T c permission to use it, but not ownership
+T p permission to use it
+T i ownership
+
+18 c scen
+Q An image's licence covers use on a website. Why can it not go on a printed poster?
+A Using it **outside its licence terms** is infringement.
+P outside the terms / outside its terms / terms / licence terms / only for the website / only covers / not covered / different use / infringement / infringe / not allowed / not permitted / breaks the licence
+E The terms set what you may do, where, for how long and for what purpose.
+X Having paid once does not cover every use.
+T c it would be outside the licence terms
+T c the licence only covers the website
+T i posters are too big
+
+19 c def
+Q What is a rights managed licence?
+A A licence for a **specific use, place and period**.
+P specific use / specific / place / period / time / how long / particular use / one use
+E Using it beyond that use, place or time needs a new licence.
+X It is not the same as royalty free.
+T c a licence for a specific use, place and period
+T c it is only for one particular use
+T i use it as often as you like
+
+@ People, data and privacy
+
+20 c misc
+Q What do you need from an identifiable person before using their image?
+A A **model release**: their written consent.
+P model release / release / written consent / consent / permission / signed
+E Children also need consent from a parent or guardian.
+X Taking the photo in public does not replace a release for commercial use.
+T c a model release
+T c their written consent
+T i nothing
+
+21 c misc
+Q What document gives an owner's agreement for their building to be filmed?
+A A **property release**.
+P property release / location release / release
+W model release
+E Location permission is needed for most filming other than casual street use.
+X A model release is for a person's image.
+T c a property release
+T i a model release
+
+22 c explain
+Q Why do children in a production need more than their own consent?
+A They usually need consent from a **parent or guardian** as well.
+P parent / parents / guardian / guardians / parental
+E The bar is higher for children.
+X A child's own signature is not enough.
+T c a parent or guardian must agree too
+T c parental consent
+T i they do not
+
+23 c explain need=2
+Q Why does commercial music usually need two licences?
+A One for the **recording** and one for the **composition**.
+P recording / recorded / master
+P composition / song / songwriter / written / lyrics / publishing
+E Different people often own each part.
+X Buying a download is not a licence to use it in a product.
+T c one for the recording and one for the composition
+T p the recording
+T i it costs more
+
+24 c explain
+Q Why is a signed model release not the whole of the law on using someone's image?
+A Data protection still **applies separately** whenever a person can be **identified**: it needs a **lawful basis**, **secure** storage, and telling people how images are used.
+P applies separately / still applies / lawful basis / secure / security / identified / identifiable / tell people / privacy / withdraw / separate law / gdpr / separately
+E If consent is the lawful basis, people can withdraw it later.
+X A release does not cover how the images are stored.
+T c data protection still applies whenever someone can be identified
+T c the images must still be kept secure
+T i it is the whole law
+
+25 c misc need=2
+Q Give two data protection principles for a media product collecting names and emails.
+A Collect **only what you need**, for a **stated purpose**; keep it **accurate**, **secure** and **no longer than necessary**; and be **transparent** in a privacy notice.
+P only what you need / only what is needed / minimum / no more than
+P stated purpose / purpose / specific purpose
+P accurate / correct / up to date
+P secure / security / safe
+P no longer than necessary / not kept longer / delete / deleted
+P transparent / privacy notice / tell people / say what you collect
+E People can ask what you hold, correct it and ask for it to be deleted.
+X Selling the list to anyone who asks is not allowed.
+T c keep it secure and accurate
+T c only collect what you need and tell people in a privacy notice
+T p keep it secure
+T i sell it
+
+26 c calc
+Q A significant personal data breach happens. How long does the organisation have to report it to the ICO?
+A **72 hours**.
+P all: 72 ; 3 days
+W 72 or / or 72 / 24 or / or 24 / 48 or / or 48
+E The ICO oversees data protection.
+X It is not a week.
+T c 72 hours
+T c 3 days
+T i 7 days
+
+27 c misc
+Q Which law covers publishing an untrue statement that damages someone's reputation?
+A The **Defamation Act 2013**.
+P defamation / libel / slander
+W copyright / data protection
+E The statement must be untrue and damaging.
+X A true review is not defamation.
+T c the Defamation Act
+T i copyright
+
+28 c misc
+Q Which regulations cover misleading advertising claims?
+A The **Consumer Protection from Unfair Trading Regulations**.
+P consumer protection / unfair trading / consumer
+W data protection / copyright
+E The ASA also regulates advertising.
+X The Data Protection Act is about personal data.
+T c the Consumer Protection from Unfair Trading Regulations
+T c consumer protection
+T i data protection
+
+29 c misc
+Q Which law covers unauthorised access to systems and malware?
+A The **Computer Misuse Act 1990**.
+P computer misuse
+W data protection / equality
+E Hacking and spreading viruses fall under it.
+X The Data Protection Act covers personal data.
+T c the Computer Misuse Act
+T i the Data Protection Act
+
+@ Regulation and certification
+
+30 c misc
+Q Which body gives film and video age ratings in the UK?
+A The **BBFC**.
+P bbfc / british board of film classification
+W pegi / ofcom / asa
+E Ratings include U, PG, 12A, 15 and 18.
+X PEGI rates video games.
+T c the BBFC
+T i PEGI
+
+31 c misc
+Q Which body regulates advertising across all media?
+A The **ASA**.
+P asa / advertising standards
+W ofcom / bbfc / ipso
+E It deals with misleading or harmful adverts.
+X Ofcom regulates broadcasting standards.
+T c the ASA
+T i Ofcom
+
+32 c misc
+Q Which body regulates television, radio and video on demand standards?
+A **Ofcom**.
+P ofcom
+W bbfc / asa / ipso
+E It sets broadcasting standards.
+X The ASA regulates advertising.
+T c Ofcom
+T i the ASA
+
+33 c misc
+Q Which body regulates most of the UK press?
+A **IPSO**.
+P ipso / independent press standards
+W ofcom / asa / bbfc
+E It handles complaints about newspapers and magazines.
+X Ofcom covers broadcasting, not most newspapers.
+T c IPSO
+T i Ofcom
+
+34 c misc
+Q Which body oversees data protection and privacy?
+A The **ICO**.
+P ico / information commissioner
+W ofcom / asa / ipso
+E Significant breaches are reported to it.
+X Ofcom does not handle data protection.
+T c the ICO
+T i Ofcom
+
+35 c explain
+Q Why can a film aiming for a 12A not simply cut out 15 rated content at the end?
+A The content usually turns out to be **structural**, so the rating must be **designed for from the start**.
+P structural / structure / built in / part of the story / story / plot / from the start / designed for / can't remove / cannot remove / can't cut / cannot cut / whole film / beginning
+E The same applies to a game aiming for PEGI 7.
+X A rating is not applied only at the end.
+T c the content is structural, so the rating has to be planned from the start
+T c it is part of the story and cannot be cut
+T i the BBFC does not allow editing
+
+36 c exam self exam=3
+Q A website that carries advertising wants to use a photograph under a `CC BY-NC` licence. Explain whether it can.
+A No. The licence allows **non commercial** use only, and a site carrying **advertising** is **commercial use**, so it needs a **different image** or a **paid licence**.
+P States that the licence allows non commercial use only
+P Applies it: a site with advertising is commercial use
+P Reaches a conclusion: use a different image or buy a licence
+E Name the right, apply it, and reach a conclusion.
+X "Follow copyright law" on its own is a weak answer.
