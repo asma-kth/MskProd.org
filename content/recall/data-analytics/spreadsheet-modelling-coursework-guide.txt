@@ -1,0 +1,325 @@
+@ How the unit is assessed
+
+1 f def
+Q What is a non examined assessment?
+A **Coursework**: assessment with **no timed written exam**.
+P coursework / course work / project / assignment / no exam / not an exam / no written exam / no timed / no written paper / isn't an exam / without an exam
+E You complete an assignment instead.
+X It is still marked and still counts.
+T c coursework
+T i a multiple choice exam
+
+2 c compare need=2
+Q Who marks F202 work, and who checks the marking?
+A Your **teacher** marks it; **OCR** checks a **sample**.
+P pair: teacher / school / centre / college ~ marks / marked / mark / marking / first
+P pair: ocr / exam board / board ~ checks / check / checked / moderates / moderate / sample / moderation
+E This keeps marks fair between schools.
+X OCR does not mark each student's work from the start.
+T c your teacher marks it and OCR checks a sample
+T i OCR marks it and your teacher checks it
+
+3 c explain
+Q Why does OCR check samples of work from different schools?
+A So that marking is **fair** and meets the **same national standard**.
+P fair / fairness / same standard / national standard / standard / standards / consistent / consistency / same way / equal / equally / not too generous / not too harsh / accurate / accurately
+E The same work should earn the same marks anywhere.
+X It is not to choose the best student.
+T c to make sure marking is fair
+T i to pick the best student
+
+4 c def
+Q What does the brief for the assignment contain?
+A A **scenario** with a **client**, a **problem** and **tasks**.
+P scenario / client / problem / task / tasks / what to do / situation
+W the answers / a model answer
+E It is written by OCR and given to you by your teacher.
+X It does not contain the answers.
+T c a client and a problem to solve
+T i the answers
+
+5 c misc
+Q About how many of the unit's 75 hours are for completing the set assignment?
+A About **15**.
+P 15
+E The rest is for being taught the content.
+X All 75 hours are not spent on the assignment.
+T c 15
+T i 75
+
+@ Each stage
+
+6 c scen
+Q A student starts by copying the brief out word for word. What should they do instead?
+A Explain it in their **own words**, and draw out the needs it only **implies**.
+P own words / summarise / summary / explain / implies / implied / needs / identify / who the client / notes
+W copy it neatly
+E This shows that the problem has been understood.
+X A neat copy shows no understanding.
+T c put it in their own words
+T i copy it more neatly
+
+7 f misc
+Q Put these stages in order: create, evaluate, plan, deliver.
+A **Plan**, **create**, **deliver**, **evaluate**.
+P seq: plan & create / build / make & deliver / test & evaluate
+E Each stage uses the one before it.
+X Building before planning leads to rework.
+T c plan, create, deliver, evaluate
+T i create, plan, evaluate, deliver
+
+8 c misc need=3
+Q Give three pieces of evidence from the planning stage.
+A **Numbered requirements**, **sheet designs**, a **data dictionary**, a **processing plan** and a **test plan**.
+P requirement / requirements
+P design / designs / sketch / sketches / layout / layouts
+P dictionary
+P processing plan / formulas in words / planned formulas / planned formula / flowchart
+P test plan / planned tests / plan of tests
+E Expected test results are worked out by hand here.
+X The user guide belongs to a later stage.
+T c requirements, sheet designs and a test plan
+T p requirements and designs
+T i the user guide
+
+9 c scen
+Q Where does a completed test log, with fixes and retests, belong: create, deliver or evaluate?
+A The **deliver** stage.
+P deliver / delivering / delivery
+W create / evaluate / plan
+E Testing comes before the outcomes are presented.
+X The test plan was written earlier, in planning.
+T c deliver
+T i create
+
+10 c explain
+Q Why use several different techniques when creating the model?
+A Each part of the problem **needs a suitable one**, and it shows a **range of skills**.
+P range / suitable / different skills / skill / skills / right tool / right one / best one / appropriate / different problems / different needs / different requirements / variety / each requirement / shows what you
+E Use validation, lookups and what if tools where they help.
+X Adding a technique with no purpose earns little.
+T c to show a range of skills
+T i to make the file bigger
+
+11 c scen
+Q Every test in a student's log passed first time, and no fixes are recorded. What is the marker likely to think?
+A That the testing was **not honest**, or **not thorough**.
+P not honest / isn't honest / dishonest / not thorough / isn't thorough / not real / isn't real / not realistic / unrealistic / not believable / don't believe / doubt / suspicious / made up / fake / easy tests / too easy / not enough testing / not tested properly / wasn't tested properly / cheated / unlikely / didn't test it properly / did not test it properly
+E An honest failure with a fix is stronger evidence.
+X A perfect log does not earn full marks by itself.
+T c that it is made up
+T c they didn't test it properly
+T i that it is perfect
+
+12 c explain
+Q Why keep screenshots of work in progress?
+A They show **how the model developed**.
+P developed / develop / development / progress / how it was made / how you made / how it was built / how you built / changed / changes / stages / evidence / proof / prove / process
+E The final file alone cannot show this.
+X They are not for decoration.
+T c to show how it developed
+T i for decoration
+
+@ Your own work
+
+13 f misc
+Q What does signing the declaration say about your work?
+A That it is **your own**.
+P your own / my own / own work / i did it / did it myself / yourself / not copied / didn't copy / nobody else
+W that it is finished / that it is good
+E Your teacher must be able to confirm it.
+X It is not only a register of who took part.
+T c that it is my own work
+T i that it is finished
+
+14 c misc
+Q Give one thing a teacher is allowed to do while you complete the assignment.
+A **Teach** the content, **explain the marking criteria** or give **general feedback**.
+P teach / teaches / explain / explains / general feedback / general advice / general guidance / guidance / criteria / skills
+W correct your work / fix your / model answer / tell you exactly / do it for you / write it
+E They cannot correct the work for you.
+X A model answer to the assignment is not allowed.
+T c explain what the criteria mean
+T i correct your work
+
+15 c scen
+Q A friend asks to see your finished model "just for ideas". What should you do?
+A **Refuse**: sharing your work can be **malpractice** for both of you.
+P refuse / say no / don't share / do not share / not share / not let / don't let / don't show / not show / malpractice / against the rules / cheating / not allowed / isn't allowed
+W send it / show them / share it with
+E You could both lose marks.
+X Being the one who shared is no defence.
+T c say no, sharing is against the rules
+T i send it to them
+
+16 c misc
+Q A student changes a few words of an AI tool's answer and hands it in as their own. What is this called?
+A **Malpractice**.
+P malpractice / plagiarism / cheating / copying / against the rules
+W paraphrasing is fine / research / referencing / allowed
+E Changing the words does not make the work theirs.
+X Rewording is not the same as acknowledging.
+T c malpractice
+T c plagiarism
+T i research
+
+17 c misc need=3
+Q Your centre allows an AI tool for one task. What three things must you record about it?
+A **Which tool**, **what you asked** and **when**, and **how you used** the answer.
+P which tool / name of the tool / tool's name / name the tool / what tool / the tool / name of the ai / which ai
+P what you asked / what i asked / prompt / prompts / question asked / the questions
+P date / when you asked / when i asked / when you used / when i used / when it was / when they
+P how you used / how i used / how it was used / what you did with / what i did with
+E This is part of acknowledging your sources.
+X The price of the tool does not matter.
+T c the name of the tool, the prompt and how I used it
+T p the name of the tool
+T i the price
+
+18 c misc
+Q What can happen to a student in the most serious cases of malpractice?
+A They can be **disqualified** from the qualification.
+P disqualified / disqualify / disqualification / no marks / zero marks / lose all / lose the qualification / fail / removed from / banned
+W a detention
+E Even a less serious case can earn no marks.
+X It is not treated as a small matter.
+T c they are disqualified
+T i they get a detention
+
+@ Referencing
+
+19 f explain
+Q Why must sources be referenced?
+A To give **credit**, and let readers **check** them.
+P credit / plagiarism / not plagiarism / aren't accused / not accused / not copied / acknowledge / check / checked / find / own work / not yours / isn't yours / not your own / where it came from / where you got / where the information / evidence / reliable
+E It also separates your work from other people's.
+X A reference does not make the page look longer for marks.
+T c to give credit to the author
+T c so people can check where it came from
+T i to make it longer
+
+20 c misc
+Q Which of these need a reference: a data set, a photo, an idea from a book?
+A **All of them**.
+P all of them / all three / all of these / every one / each of them / everything / all need
+W only the / just the / none of them
+E Anything that is not your own needs one.
+X It is not only quotations that count.
+T c all of them
+T c all three
+T i only the photo
+
+21 c misc need=3
+Q Name three parts of a Harvard reference to a web page.
+A The **author** or organisation, the **year**, the **title**, the **URL** and the **date accessed**.
+P author / organisation / who wrote / writer / publisher
+P year / year published / date published
+P title / name of the page
+P url / link / web address / address
+P accessed / date you / date i / when you / when i / day you
+E Put it in the text and in the reference list.
+X The colour of the page is never needed.
+T c author, year and title
+T p the URL
+T i the colour
+
+22 c explain
+Q Why give the date you visited a web page?
+A The page may **change** or **disappear** later.
+P change / changes / changed / updated / update / edited / different / disappear / deleted / removed / taken down / moved / no longer
+E Readers then know which version you saw.
+X It is not the date the page was written.
+T c because the page might change
+T i because it was sunny
+
+23 c scen
+Q In the text, a source appears as (ONS, 2024). Where are the full details given?
+A In the **reference list**, at the end.
+P reference list / list of references / references / bibliography / at the end / end of
+W in the title / on the front
+E The short form points to the full entry.
+X The full details do not go in the sentence.
+T c in the reference list
+T i in the title
+
+@ Before you hand in
+
+24 c scen
+Q A formula contains the number 4000 for fixed costs. What should be changed before handing in?
+A Put 4000 in a **labelled input cell** and **refer to it**.
+P cell / input / named / named range / reference / refer / separate
+W delete it / write it in words
+E No formula should hide an assumption.
+X The answer it gives now may still be right.
+T c put it in its own cell and refer to it
+T i delete it
+
+25 c misc
+Q Who should try to follow your user guide before you hand it in?
+A Someone who has **never seen the model**.
+P never seen / not seen / hasn't seen / haven't seen / never used / not used / hasn't used / haven't used / new user / new person / someone new / somebody else / someone else / another person / a user / stranger
+W yourself / myself / me
+E They will find the gaps that you cannot see.
+X You already know what each step means.
+T c someone who hasn't seen the model before
+T i me
+
+26 c explain
+Q A student has one file, saved over each day. Why is this risky?
+A If it is **lost** or **damaged**, there is **no earlier version** to go back to.
+P lost / lose / loses / damaged / corrupt / corrupted / corrupts / deleted / no earlier / no older / no previous / no old / no backup / can't go back / cannot go back / go back / not go back / no evidence / can't show / cannot show / mistake / mistakes
+E It also hides how the work developed.
+X The size of the file is not the problem.
+T c if it gets corrupted they lose everything
+T c they can't go back to an older version
+T i the file gets too big
+
+27 c scen
+Q The test log has only normal data. What is missing?
+A **Boundary**, **invalid** and **erroneous** data.
+P boundary / extreme / edge / invalid / erroneous / wrong type / out of range
+W more normal
+E Tests that should be rejected are just as important.
+X More normal data would prove nothing new.
+T c boundary and invalid data
+T i more normal data
+
+28 c explain
+Q This site's examples use an invented festival. Why must you not reuse them in your work?
+A They would **not be your own work**, and your **brief is different**.
+P own work / not your own / not my own / isn't your own / isn't my own / not yours / copying / copied / copy / malpractice / plagiarism / cheating / different brief / brief is different / different client / different problem / own words
+E Use them to see what good evidence looks like.
+X Changing the festival's name would still be copying.
+T c it would be copying
+T c your brief is about something different
+T i festivals are loud
+
+29 c scen
+Q A finished model has no recommendation. Which question is left unanswered?
+A The **client's**: what should they **do**?
+P client / client's / what to do / what they should do / what should they do / what should i do / decision / decide / best choice / best option
+W how it was made / which formulas
+E The client asked for an answer, not for a workbook.
+X More formulas would not answer it.
+T c what the client should do
+T i how many formulas there are
+
+30 c misc
+Q Your plan changed halfway through. What should you do with the first version?
+A **Keep it**, and **explain why** it changed.
+P keep / kept / explain / explained / record / recorded / show both / include / note / reason / document
+W throw / delete / hide / bin
+E A plan that changes for a reason is good evidence.
+X Hiding the change loses that evidence.
+T c keep it and explain why it changed
+T i delete it
+
+31 s exam self exam=4
+Q A student has built a working model with no plan, and one evaluation sentence: "It went well". Advise them on what evidence is missing.
+A They have no **numbered requirements**, so nothing shows what the model was meant to do. There are no **annotated designs** or **data dictionary**, and no **test plan** with expected results. The evaluation needs a **verdict with evidence for each requirement**. They must not **write the plan afterwards and pretend** it came first: they should tell their teacher and record honestly what was done.
+P Names missing requirements or designs
+P Names the missing test plan or test evidence
+P Says the evaluation needs a verdict and evidence for each requirement
+P Advises honesty, or speaking to the teacher
+E Each stage has its own evidence.
+X Inventing a plan after the build would be malpractice.

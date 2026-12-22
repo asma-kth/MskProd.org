@@ -1,0 +1,351 @@
+@ Formulas and functions
+
+1 f calc
+Q What is the result of `=10+2*3`?
+A **16**.
+P 16
+W or 16 / 16 or
+E Multiplication comes before addition.
+X Working from left to right would give 36.
+T c 16
+T i 36
+
+2 f calc
+Q What is the result of `=(10+2)*3`?
+A **36**.
+P 36
+W or 36 / 36 or
+E The brackets are worked out first.
+X Without the brackets it would be 16.
+T c 36
+T i 16
+
+3 c calc
+Q Cell `B1` holds 200. What is the result of `=B1*1.05`?
+A **210**: a rise of 5%.
+P 210
+E Multiplying by 1.05 adds 5%.
+X Adding 5 would give 205.
+T c 210
+T i 205
+
+4 c misc
+Q What does the `&` operator do in a formula?
+A It **joins text** together.
+P join / joins / joined / joining / combine / combines / concatenate / concatenates / concatenation / put together / puts together / link text
+W adds numbers / multiplies
+E `=A2&" tickets"` might show 270 tickets.
+X It does not add numbers.
+T c joins text together
+T i adds two numbers
+
+5 f compare need=2
+Q What is the difference between a formula and a function?
+A A **formula** is a calculation **you write**; a **function** is **built in**.
+P pair: formula ~ you write / written by / write yourself / your own / own calculation / made by you / you make / you create / user / starts with an equals / any calculation
+P pair: function ~ built in / ready made / already / named / sum / if / provided / pre made / predefined / comes with
+E `=Revenue-Costs` is a formula. `SUM` is a function.
+X A formula can contain functions.
+T c a formula is written by you and a function is built in
+T i a function is written by you and a formula is built in
+
+6 f misc
+Q Which function counts how many cells meet a rule, such as "Child"?
+A `COUNTIF`.
+P countif / countifs
+W sumif / counta
+E `=COUNTIF(Type,"Child")` counts child tickets.
+X `SUMIF` adds up values and does not count cells.
+T c COUNTIF
+T i SUMIF
+
+7 c scen
+Q A column holds visitors' names. Which counting function tells you how many cells are filled?
+A `COUNTA`.
+P counta
+W countif / countblank
+E It counts every cell that is not empty, text included.
+X `COUNT` counts only cells holding numbers.
+T c COUNTA
+T i COUNT
+
+8 c scen
+Q One steward is needed for every 50 visitors, or part of 50. Which rounding function gives the right number?
+A `ROUNDUP`.
+P roundup / round up / ceiling
+W rounddown / round down / int
+E 120 visitors need 3 stewards, not 2.4 or 2.
+X Rounding down would leave some visitors without a steward.
+T c ROUNDUP
+T i ROUNDDOWN
+
+9 c trace
+Q Cell `A1` holds `Harbour`. What does `=UPPER(LEFT(A1,3))` return?
+A **HAR**.
+P har
+E `LEFT` takes the first three characters, then `UPPER` changes them to capitals.
+X The inner function is worked out first.
+T c HAR
+T i OUR
+
+10 c scen
+Q A loan's monthly repayment must be calculated. Which finance function does this?
+A `PMT`.
+P pmt
+W fv
+E It needs the interest rate, the number of payments and the amount.
+X `FV` gives a future value of savings.
+T c PMT
+T i FV
+
+11 c calc
+Q A shop's fixed costs are £900. Each item sells for £10 and costs £4 to make. How many items must be sold to break even?
+A **150**: each item brings in £6 more than it costs, and 900 ÷ 6 = 150.
+P 150
+E Each sale puts £6 towards the fixed costs.
+X Dividing by £10 ignores the cost of making the item.
+T c 150
+T i 90
+
+12 c explain
+Q A negative number of tickets was predicted. How does `MAX(0, …)` fix this?
+A It returns the **larger** value, so the result can **never be below 0**.
+P larger / largest / bigger / biggest / highest / greater / never below / not below / can't go below / cannot go below / can't be negative / cannot be negative / can't be less / cannot be less / at least 0 / at least zero / lowest is 0 / lowest is zero / minimum of 0 / minimum of zero
+E If demand works out as minus 20, 0 is used instead.
+X `MIN` is used for an upper limit such as capacity.
+T c it stops the answer going below zero because it can't be negative
+T c it picks the larger number
+T i it doubles the tickets
+
+@ Tables, decisions and lookups
+
+13 c misc
+Q What happens to a chart built on a table when a row is added?
+A It **includes the new row automatically**.
+P automatically / automatic / updates / update / updated / includes / include / added to the chart / new row / grows / expands
+E Tables grow, so charts and lists built on them follow.
+X A chart built on fixed cells would miss the new row.
+T c it updates automatically
+T i it is deleted
+
+14 c trace
+Q `B2` holds 12. What does `=IF(B2>=20,"High",IF(B2>=10,"Medium","Low"))` return?
+A **Medium**.
+P medium
+W high / low
+E The first test fails and the second succeeds.
+X Low is returned only when both tests fail.
+T c Medium
+T i Low
+
+15 s explain
+Q A nested `IF` tests `B2>=10` before `B2>=20`. Why does no one ever get the band for 20?
+A Every value of 20 or more **already passes the first test**, so the second is **never reached**.
+P already / first test / first condition / passes the first / meets the first / true first / never reached / not reached / never gets to / doesn't get to / stops / wrong order / also more than 10 / also greater than 10 / also at least 10 / bigger than 10
+E Test the largest threshold first.
+X The formula gives no error to warn you.
+T c 20 is also more than 10 so the first test is already true
+T i 20 is not a number
+
+16 c explain
+Q Prices often change. Why is a lookup better than a long chain of `IF`s?
+A The **table** can be **changed** without **touching the formula**.
+P table / without changing the formula / without touching the formula / without editing the formula / not the formula / easier to change / easy to change / easier to update / easy to update / easier to read / one place / simpler / shorter
+E It is also easier to read and check.
+X A lookup is not chosen because it looks clever.
+T c you only have to change the table
+T i it uses more brackets
+
+17 c misc
+Q Where must the matching value be for `VLOOKUP` to work?
+A In the **first column** of the table.
+P first column / left column / leftmost / left most / column 1 / first
+W last column / right column / any column
+E `INDEX` with `MATCH` can look to the left instead.
+X It cannot search the last column.
+T c the first column
+T i the last column
+
+18 c misc
+Q Which function looks along a row of headings instead of down a column?
+A `HLOOKUP`.
+P hlookup
+W vlookup / countif
+E The H stands for horizontal.
+X `VLOOKUP` works down a column.
+T c HLOOKUP
+T i VLOOKUP
+
+19 c misc
+Q In `=INDEX(Prices, MATCH(B2, Types, 0))`, what does the `0` ask for?
+A An **exact match**.
+P exact
+W approximate / near
+E Nothing close is accepted.
+X It does not mean that zero results are returned.
+T c an exact match
+T i an approximate match
+
+20 s explain
+Q Why can wrapping every formula in `IFERROR` be dangerous?
+A It **hides real mistakes** that should be fixed.
+P hides / hide / hidden / hiding / mask / masks / covers up / cover up / don't see / won't see / can't see / not see / not know there / won't know there / don't know there / wouldn't know there / not notice / won't notice / ignored
+E Use it only where an error is expected.
+X It does not repair the cause of the error.
+T c it hides mistakes
+T c you won't know there is an error
+T i it is slow to type
+
+@ Validation, formatting and protection
+
+21 c misc
+Q What does an input message on a validated cell do?
+A It tells the user **what to enter**, **before** they make a mistake.
+P what to enter / what to type / what can be entered / what they can enter / what you can enter / what they can type / what you can type / what is allowed / the rule / the rules / before / guide / guides / instructions / instruction / explains / explain / help / helps / hint
+E An error message appears only afterwards.
+X It does not reject the value itself.
+T c tells the user what to type in
+T i deletes the cell
+
+22 c scen
+Q A value is unusual but possible, so the user should be told and still allowed to enter it. Which error style suits this?
+A **Warning**, or Information.
+P warning / information
+W stop
+E Stop would refuse the value completely.
+X Stop suits values that are impossible.
+T c Warning
+T i Stop
+
+23 c scen
+Q A user must choose one of four ticket types. Which kind of validation is best?
+A A **drop down list**.
+P list / drop down / dropdown
+W whole number / decimal / text length
+E Nobody can misspell the choice.
+X Allowing any text invites errors.
+T c a drop-down list
+T i whole number
+
+24 c explain
+Q Why should conditional formatting be used sparingly?
+A If **everything** is highlighted, **nothing stands out**.
+P nothing stands out / stand out / stands out / everything / too many / too much / confusing / confuse / distracting / distract / cluttered / hard to read / lose / attention / important
+E Draw the eye to what needs action.
+X It is not limited by the software.
+T c if everything is coloured nothing stands out
+T i it costs money
+
+25 c misc
+Q Put these in order: protect the sheet, unlock the input cells.
+A **Unlock** the input cells, then **protect** the sheet.
+P seq: unlock / unlocking & protect / protecting / lock
+E Every cell starts locked.
+X Protecting first leaves nobody able to type anything.
+T c unlock the input cells and then protect the sheet
+T i protect the sheet and then unlock the cells
+
+26 c explain
+Q Is sheet protection enough to keep salaries secret? Explain why.
+A **No**: it only stops **accidents**, and it can be **removed**.
+P accidents / accident / accidental / accidentally / can be removed / easily removed / remove / removed / broken / bypassed / cracked / not secure / not security / isn't secure / not real security / encrypt / encrypted / encryption / copied / still read / still see / still be seen
+W yes it / is enough
+E Secret data needs encryption and access control.
+X A password on a sheet is weak.
+T c no, it only stops accidents
+T i yes it is enough
+
+27 f def
+Q What is a macro?
+A A **saved set of actions** that runs with **one click**.
+P set of actions / sequence of actions / series of actions / sequence of steps / set of steps / series of steps / recorded / records / record / automate / automates / automated / automatically / one click / a button / code / vba
+E Resetting the inputs is a typical use.
+X It is not a large font or a big file.
+T c recorded steps you can run with one click
+T i a big spreadsheet
+
+28 c explain
+Q Why must a user guide mention macros?
+A Users see a **security warning** and must know whether to **enable** them.
+P warning / security / enable / enabled / allow / blocked / disabled / turn on / turned on / message
+E A blocked macro makes its button do nothing.
+X The code itself belongs in the technical documentation.
+T c because a security warning appears when they open it
+T i because macros are fun
+
+@ What if analysis
+
+29 c scen
+Q "What price would give a profit of exactly £500?" Which tool answers this?
+A **Goal Seek**.
+P goal seek / goal seeking
+W scenario / data table / pivot
+E The output is known and the input is wanted.
+X A data table lists results for many prices.
+T c Goal Seek
+T i Scenario Manager
+
+30 c scen
+Q A committee wants the worst, expected and best cases side by side. Which tool answers this?
+A **Scenario Manager**.
+P scenario / scenarios
+W goal seek / pivot
+E Each case is a saved set of inputs.
+X Goal Seek gives one answer to one question.
+T c Scenario Manager
+T i Goal Seek
+
+31 c explain
+Q Raising demand by 10% moves profit by £1,350. Raising costs by 10% moves it by £135. What should be checked most carefully?
+A The **demand** figure, because profit is **most sensitive** to it.
+P demand
+W the costs / cost figure / check the cost
+E An error there changes the answer ten times as much.
+X The smaller effect matters less.
+T c the demand
+T i the costs
+
+@ Charts
+
+32 f misc need=2
+Q Give two things that every chart needs.
+A A **title** and **axis titles with units**.
+P title / titles / heading
+P axis / axes / labels / label / labelled
+P units / unit
+P legend / key
+E Add a legend only when there is more than one series.
+X A picture in the background makes it harder to read.
+T c a title and labels on the axes
+T p a title
+T i a picture
+
+33 c explain
+Q Why should the value axis of a column chart start at zero?
+A Otherwise the **differences look bigger** than they are.
+P bigger / larger / exaggerate / exaggerated / exaggerates / misleading / not misleading / isn't misleading / mislead / misleads / not mislead / doesn't mislead / distort / distorts / distorted / not distorted / look different / not fair / unfair / look huge / wrong impression
+E A column's height should match its value.
+X It is not because charts cannot show other numbers.
+T c it makes differences look bigger than they are
+T c it would be misleading
+T i because zero is a good number
+
+34 s explain
+Q A client relies on a total every day. Why is `SUMIFS` safer than a pivot table?
+A `SUMIFS` **always recalculates**; a pivot table must be **refreshed**.
+P recalculate / recalculates / updates / update / updated / don't update / doesn't update / does not update / do not update / not updated / automatic / automatically / refresh / refreshed / refreshing / out of date / old figures / up to date
+E A pivot table can show yesterday's figures without a warning.
+X The pivot table does not add up wrongly.
+T c a pivot table has to be refreshed
+T c SUMIFS updates automatically
+T i pivot tables cannot add
+
+35 s exam self exam=4
+Q A model must give students a discount, stop orders above 30 seats and let staff edit only two cells. Explain which features you would use.
+A A **lookup** or an `IF` finds the discount for each customer type, so rates can be changed in one table. **Data validation** allows only whole numbers from 1 to 30, with an input message. The two input cells are **unlocked** and then the sheet is **protected**, so no formula can be overwritten.
+P A lookup or IF for the discount
+P Validation with the limits stated
+P Input cells unlocked and the sheet protected
+P At least one choice justified by what it does for the staff
+E Name the feature and then say what it prevents.
+X Protecting the sheet first would lock the two input cells as well.

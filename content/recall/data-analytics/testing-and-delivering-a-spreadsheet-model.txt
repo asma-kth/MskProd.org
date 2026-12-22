@@ -1,0 +1,310 @@
+@ Carrying out the tests
+
+1 f misc
+Q Put these in order: fix the fault, run the test, retest, record the result.
+A **Run** the test, **record** the result, **fix** the fault, **retest**.
+P seq: run & record / write & fix & retest / test again
+E Testing goes round again until it passes.
+X Fixing with no retest proves nothing.
+T c run the test, record the result, fix the fault, retest
+T i fix the fault, retest, run the test, record the result
+
+2 c misc need=2
+Q Give two kinds of evidence for a test.
+A **Screenshots** of the inputs and outputs, the **formula view**, **before and after** pictures and **annotations**.
+P screenshot / screenshots / picture / pictures / screen shot / screen shots / photo / video
+P formula view / show formulas / formulas shown / formulas
+P before and after / after the fix / retest / retested
+P annotation / annotations / annotated / notes / labels / explanation / explanations
+P test log / log / table / actual result / actual results / expected
+E Label each one with its test number.
+X Saying "it works" is not evidence.
+T c screenshots and a test log
+T p a screenshot
+T i I say it works
+
+3 c explain
+Q Why should a screenshot be annotated?
+A To say **what it proves**.
+P what it proves / prove / proves / what it shows / shows / explain / explains / point out / points out / clear / what to look at / where to look / understand / which test
+E A marker should not have to guess.
+X Arrows with no words do not explain much.
+T c to explain what it shows
+T i to make it colourful
+
+4 c scen
+Q A formula is correct, but its answer is wrong. How can Trace Precedents help?
+A It shows **where its values come from**, so each one can be **checked**.
+P where its values / where the values / values come from / numbers come from / cells it uses / cells the formula uses / cells used / cells that feed / feed into / inputs / which cells / arrows / check each / wrong cell / wrong value
+W cells that use it / cells that depend / cells that rely
+E One of those cells may hold the mistake.
+X Trace Dependents looks the other way.
+T c it shows which cells the formula uses so you can check them
+T i it deletes the formula
+
+5 c scen
+Q A cost cell is about to be deleted. Which tool shows what would break?
+A **Trace Dependents**.
+P dependents / dependent
+W precedents / evaluate formula / show formulas
+E Its arrows lead to every cell that uses this one.
+X Trace Precedents shows where a formula's values come from.
+T c Trace Dependents
+T i Trace Precedents
+
+6 c scen
+Q A long formula gives the wrong answer. Which tool steps through it one part at a time?
+A **Evaluate Formula**.
+P evaluate
+W trace / show formulas
+E You see the moment when it goes wrong.
+X Show Formulas displays them all, but does not step through.
+T c Evaluate Formula
+T i Show Formulas
+
+@ Error values
+
+7 f misc
+Q What does `#DIV/0!` mean?
+A Something was **divided by zero**.
+P divided by zero / divide by zero / dividing by zero / division by zero / divided by 0 / divide by 0 / dividing by 0 / division by 0 / divided by nothing / divided by an empty / divide by an empty / divided by a blank
+W out of range / not found
+E An empty cell counts as zero here.
+X It does not mean that the answer is zero.
+T c it tried to divide by zero
+T i the answer is zero
+
+8 c misc
+Q What does `#N/A` usually mean after a lookup?
+A The value was **not found**.
+P not found / wasn't found / couldn't find / could not find / can't find / cannot find / didn't find / did not find / not available / not in the table / isn't in the table / no match / found nothing / doesn't exist / does not exist / missing
+E Check the spelling and any extra spaces.
+X It does not mean that the column is too narrow.
+T c it couldn't find the value
+T i the column is too narrow
+
+9 c scen
+Q `=A1+B1` shows `#VALUE!`. What is probably in one of the cells?
+A **Text**, where a number was expected.
+P text / letters / word / words / a string / not a number / isn't a number / wrong type / wrong data type
+W zero / a large
+E Words cannot be added.
+X An empty cell would count as 0 and give no error.
+T c text
+T i a large number
+
+10 c scen
+Q A formula returns `#NUM!`. What does this tell you?
+A The calculation gives an **impossible number**, with no valid answer.
+P impossible / no valid / not valid / invalid / no answer / not possible / too big / too large / too small / can't be calculated / cannot be calculated / can't calculate / cannot calculate / no solution
+E The square root of a negative number is an example.
+X A misspelt name gives `#NAME?` instead.
+T c the number is impossible
+T i the name is spelt wrongly
+
+11 c scen
+Q Break even is `=Fixed/(Price-CostPerHead)`. The price is set equal to the cost per head. Which error appears?
+A `#DIV/0!`.
+P div / divide by zero / division by zero / divided by zero / dividing by zero
+W ref / name / value
+E The bottom of the fraction becomes 0.
+X Nothing has been deleted, so it is not `#REF!`.
+T c #DIV/0!
+T i #REF!
+
+12 c explain
+Q Why is `IFERROR` the wrong answer to an unexpected error?
+A It **hides** the error and leaves the **cause** in place.
+P hides / hide / hidden / hiding / mask / masks / cover / covers / cause / not fixed / doesn't fix / does not fix / not fix / isn't fixed / still there / still wrong
+E Find the cause first.
+X It is useful where a lookup may reasonably find nothing.
+T c it hides the error and doesn't fix it
+T i it makes the file larger
+
+@ Users testing
+
+13 c explain
+Q In a user test, why give people a task and not a tour?
+A To see whether they can do it **without help**.
+P without help / no help / on their own / by themselves / themselves / alone / struggle / where they get stuck / get stuck / find problems / real / actually use / can use it / easy to use / real use
+E A tour shows only that you can use it.
+X It is not to save your own time.
+T c to see if they can do it on their own
+T i to save time
+
+14 c misc
+Q What should you do while a user struggles with a task?
+A **Watch**, **do not help**, and **write down** what happens.
+P watch / observe / write down / note / notes / record / don't help / do not help / not help / not helping / stay quiet / say nothing / let them
+W tell them / show them / do it for them
+E Each hesitation points to something to improve.
+X Helping hides the problem.
+T c watch and take notes
+T i show them where to click
+
+15 c scen
+Q Two of three users could not find the button. What should happen next?
+A **Change the design**, then **test again**.
+P change / move / redesign / improve / fix / bigger / clearer / label / retest / test again / make it easier / make the button
+W blame / ignore / train the users
+E Record what they said and what you changed.
+X The users have not failed: the design has.
+T c move the button and test it again
+T i ignore it
+
+@ Presenting the outcomes
+
+16 f def
+Q What is a dashboard?
+A **One screen** that **summarises** the outputs a client needs.
+P one screen / single screen / one page / single page / one place / summary / summarises / summarise / key figures / key results / main results / important results / charts / at a glance / overview
+E The workings stay on another sheet.
+X It is not the sheet where the inputs are typed.
+T c one screen that summarises the key results
+T i a list of every formula
+
+17 c explain
+Q Why is a workbook alone not a good answer to the client's question?
+A They asked for an **answer** to **act on**, not for the workings.
+P answer / recommendation / decision / decide / act on / what to do / explain / explained / explanation / conclusion / understand / not understand / interpret / meaning
+E Put the answer into words and support it with figures.
+X The client may never open the calculations sheet.
+T c they want an answer to help them decide
+T i workbooks are too small
+
+18 c misc need=3
+Q Give three parts of a strong recommendation.
+A It **answers the question**, quotes **figures with units**, states the **uncertainty**, **justifies** the choice and says **what would make it more certain**.
+P answer / answers / question / decision / choice / clear
+P figure / figures / number / numbers / output / outputs / evidence / data / results
+P uncertainty / uncertain / risk / risks / scenario / scenarios / what could go wrong / limitations
+P justify / justifies / justified / justification / reason / reasons / because / why it
+P more certain / next step / next steps / further / before deciding / check
+E Start with the decision.
+X A list of features is not a recommendation.
+T c it gives a decision, the figures and the risks
+T p it has figures from the model
+T i it lists the features
+
+19 c scen
+Q £25 earns £75 less than the best price, but loses less if few people come. Why might it be the better recommendation?
+A It carries **less risk**.
+P less risk / lower risk / less risky / not as risky / safer / safe / loses less / lose less / smaller loss / worst case / if demand is weak / if demand is low / few people come / fewer people come / pessimistic
+E The best expected profit is not the only thing that matters.
+X It does not make the most profit in the expected case.
+T c it is less risky
+T i it makes more profit
+
+20 c scen
+Q A client is busy and wants a decision. What should they be given?
+A A **one screen dashboard** with a **short written recommendation**.
+P dashboard / summary / short / recommendation / one page / brief
+W technical documentation / full workbook / every formula
+E Save the details for those who ask.
+X Technical documentation is for whoever maintains the model.
+T c a dashboard and a short recommendation
+T i the technical documentation
+
+@ Documentation
+
+21 f misc
+Q Who is a user guide written for?
+A The people who **use** the model.
+P people who use / people that use / who will use / person who uses / person using / people using / user / users / anyone using / enter data / volunteers / staff
+W maintain / maintains / programmer / developer / technician
+E They may know nothing about formulas.
+X The person who maintains it needs technical documentation.
+T c the people who will use it
+T i the programmer who maintains it
+
+22 c misc
+Q Where should the passwords for sheet protection be written down?
+A In the **technical documentation**.
+P technical
+W user guide / on the dashboard / on the sheet
+E Only the person maintaining the model needs them.
+X The user guide would give them to everyone.
+T c in the technical documentation
+T i in the user guide
+
+23 c misc
+Q How many actions should each numbered step in a user guide hold?
+A **One**.
+P all: 1 / one / single
+W two or / several / many
+E A step with three actions is easy to get lost in.
+X Fewer, longer steps are not simpler.
+T c one
+T i as many as possible
+
+24 c misc need=2
+Q Apart from the steps themselves, give two things a good user guide includes.
+A **Annotated screenshots**, **what the user should see**, and **common problems** with their fixes.
+P screenshot / screenshots / picture / pictures / images / diagrams
+P what they should see / what the user should see / what you should see / what it should look like / expected
+P problem / problems / troubleshooting / errors / error messages / fix / fixes / faq / help
+P contents / index / glossary / introduction / what the model is for / purpose
+E Plain English throughout.
+X The macro code belongs elsewhere.
+T c screenshots and common problems
+T p pictures
+T i the macro code
+
+25 c misc
+Q How should a user guide itself be tested?
+A Give it to someone who has **never seen the model** and **watch** them follow it.
+P never seen / not seen / hasn't seen / never used / not used / hasn't used / someone new / new user / somebody else / someone else / another person / a user / watch / follow it / follow the
+W read it yourself / spell check / check it yourself
+E The author already knows what each step means.
+X Reading it yourself will not find the gaps.
+T c give it to someone new and see if they can follow it
+T i read it yourself
+
+26 c explain
+Q Why should the source of each assumption be in the technical documentation?
+A So it can be **checked** and **updated** later.
+P check / checked / checks / update / updated / change / changed / verify / verified / trust / trusted / reliable / accurate / out of date / where it came from / where it comes from / look it up / evidence
+E A figure from last May's survey may need replacing.
+X It is not only to make the document longer.
+T c so someone can check or update it
+T i to make it longer
+
+@ Version control
+
+27 f explain
+Q Why save numbered versions of a model?
+A You can **go back** to an earlier one if a change goes wrong.
+P go back / return to / earlier version / previous version / old version / older version / undo / lost work / losing work / lose work / backup / back up / shows how / show how / progress / developed / recover
+E It also shows how the work developed.
+X It does not make the current version faster.
+T c so you can go back if something goes wrong
+T i so the file opens faster
+
+28 c misc
+Q What should be written in the log beside each new version?
+A **What changed**, and when.
+P changed / change / changes / date / reason / reasons / added / difference / differences / fixed
+E "v04: added MAX to stop negative tickets" is enough.
+X The whole workbook does not need to be described.
+T c what was changed
+T i the weather
+
+29 c scen
+Q A test log shows 20 tests, all passed first time. Why might a reader doubt it?
+A Real testing nearly always **finds faults**; the tests may have been **chosen to pass**.
+P finds faults / find faults / finds errors / find errors / finds problems / some fail / some would fail / should fail / failed / failures / chosen to pass / easy tests / only easy / not realistic / unrealistic / not believable / unlikely / too good / made up / fake / no mistakes / no errors / no failures
+E A failure with its fix and retest is stronger evidence.
+X Twenty tests is not too many.
+T c it's unlikely nothing failed
+T c they picked easy tests
+T i twenty is an even number
+
+30 s exam self exam=4
+Q A model says a school play makes most profit, £820, at £6 a ticket. If the hall is half empty, it loses £140. Write a recommendation.
+A I recommend **£6 a ticket**. At the expected audience this makes **£820**, the most of any price tested. The **risk** is a low turnout: with the hall half empty the play would **lose £140**. **Sell tickets online two weeks early**: if fewer than half have gone, spend more on advertising or cut costs.
+P A clear decision in the first sentence
+P Quotes the profit with its unit
+P States the risk, with the figure for a half empty hall
+P Says what to do to reduce the risk or be more certain
+E Decision, figures, uncertainty and next step.
+X "The model works well" is not a recommendation.

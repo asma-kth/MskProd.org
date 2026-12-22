@@ -1,0 +1,346 @@
+@ The client and the requirements
+
+1 f compare need=2
+Q Who are the client and the end user of a model?
+A The **client** needs the model to make a **decision**; the **end user** works with it **day to day**.
+P pair: client ~ decision / decisions / asks for / asked for / wants / needs / pays / ordered / requested / commissioned
+P pair: end user / user / users ~ day to day / uses it / use it / using it / types / enters / inputs / works with
+E They are often different people.
+X The person who builds it may be neither.
+T c the client asked for it to help a decision, the end user uses it day to day
+T i the end user asked for it to help a decision and the client types in the data
+
+2 c explain
+Q "The model should be good" is a poor requirement. Why?
+A It **cannot be tested** or measured.
+P can't be tested / cannot be tested / can't test / cannot test / not testable / can't be measured / cannot be measured / can't measure / cannot measure / not measurable / not specific / vague / unclear / opinion / subjective / can't prove / cannot prove / no way to
+E Say what a user must be able to do.
+X It is not poor because it is short.
+T c it can't be tested
+T c it is too vague
+T i it is too short
+
+3 c misc
+Q Rewrite "Make it safe" as a requirement that can be tested.
+A For example: "Users can edit **only the input cells**; every **formula is protected**."
+P only the input / only input cells / only edit / only change / protected / protect / locked / lock / password / can't edit / cannot edit / can't change / cannot change / validation / rejected / reject
+E A tester can try to type over a formula.
+X "Make it very safe" is no easier to test.
+T c users can only edit the input cells
+T c all formula cells must be locked
+T i make it very safe
+
+4 c scen
+Q "The text must be readable by people with low vision." Is this requirement functional or non functional?
+A **Non functional**.
+P non functional / nonfunctional / not functional
+W is functional / functional because
+E It says how well the model must work, not what it must do.
+X A calculation would be functional.
+T c non-functional
+T i functional
+
+5 c def
+Q What does a functional requirement describe?
+A Something the model must **do**.
+P what it must do / what the model must do / what it does / what it should do / what the model does / what the model should do / what it has to do / something it does / something it must do / something the model must do / must do / a task / tasks / an action / calculate
+W how well / how easy / how fast / how secure
+E "Compare three scenarios" is functional.
+X "Easy to read on a phone" says how well, so it is non functional.
+T c what the model must do
+T i how well the model works
+
+6 c explain
+Q Why give each requirement a number, such as R1?
+A So **designs, tests and evaluation** can **point back** to it.
+P point back / refer / refers / referred / reference / link / linked / trace / traced / match / matched / track / follow / find
+E Anyone marking the work can follow the thread.
+X It does not show which is most important.
+T c so tests can refer back to it
+T i so it looks longer
+
+@ Structure and sheets
+
+7 f misc
+Q Name the four kinds of sheet that a well planned model keeps apart.
+A **Inputs**, **data**, **calculations** and **outputs**.
+P all: inputs / input & calculations / calculation / calculating / workings / processing / process & outputs / output / dashboard / results
+E Each sheet has one job.
+X One sheet for each month mixes the jobs together.
+T c inputs, data, calculations and outputs
+T i Monday, Tuesday, Wednesday
+
+8 c misc need=3
+Q Give three things a sheet design should show.
+A The **layout**, **data types and formats**, **input cells and their validation**, **colours and fonts**, **navigation** and **annotations**.
+P layout / position / where everything / where each / where things
+P data type / data types / format / formats / currency
+P validation / input cells / inputs
+P colour / colours
+P fonts / font / text size
+P navigation / buttons / links / hyperlinks
+P annotation / annotations / notes / reasons / labels
+P chart / charts / graph / graphs / outputs
+E Sketch every sheet, not only the dashboard.
+X The finished figures are not needed yet.
+T c the layout, the colour scheme and where the buttons go
+T p the layout
+T i the final profit
+
+9 c explain
+Q Why should a design be annotated?
+A To explain **why** each choice was made and **which requirement** it meets.
+P why each / why you / why the / reason / reasons / explain / explains / justify / justifies / justified / requirement / requirements / purpose
+W to make it colourful
+E A sketch with no notes shows only what, not why.
+X Annotation is not decoration.
+T c to explain the reasons for each choice
+T i to fill the page
+
+10 c scen
+Q A formula contains `*5`, where 5 is the cost per person. Which design rule does this break?
+A **No typed numbers in formulas**: the 5 belongs in a **labelled cell**.
+P no typed / no numbers / not typed / no hard coded / not hard coded / never type / don't type / do not type / shouldn't type / should not type / shouldn't be typed / should not be typed / own cell / labelled cell / separate cell / cell reference / refer to a cell / hard coded
+E Then the cost can be seen and changed.
+X The arithmetic itself is not wrong.
+T c no numbers typed into formulas
+T c the 5 should be in its own cell
+T i formulas must be long
+
+11 c misc
+Q A label says "Capacity". What is missing from it?
+A Its **unit**: "Capacity (people)".
+P unit / units / people / measured in / what it is measured in
+E A number with no unit is easily misread.
+X Bold text would not make it clearer.
+T c the units
+T i a colour
+
+12 c explain
+Q Why should the same formula be copied down a column, not rewritten in each row?
+A The rows stay **consistent**, so there are **fewer mistakes**.
+P consistent / consistency / same calculation / mistake / mistakes / error / errors / easier to check / easy to check / checked once / quicker / faster / saves time
+E One check then covers them all.
+X It does not change the results of a correct formula.
+T c it stops mistakes
+T i it uses more memory
+
+13 c misc
+Q Which part of `festival-model-v03.xlsx` shows good version control?
+A `v03`, the **version number**.
+P v03 / version number / version / 03 / number
+W festival / xlsx
+E Older versions are kept, not overwritten.
+X The extension shows only the type of file.
+T c the v03
+T c the version number
+T i xlsx
+
+@ Data
+
+14 c misc need=3
+Q Give three things a data dictionary records about each field.
+A Its **name**, **data type**, **format**, **validation**, an **example** and its **source**.
+P name / names
+P type / types
+P format / formats
+P validation / rule / rules / limits / range
+P example / examples / sample
+P source / where it comes from / comes from
+P description / meaning / purpose
+E It is written before the model is built.
+X It does not hold the finished results.
+T c name, data type and validation
+T p name and type
+T i the colour of the sheet
+
+15 c scen
+Q A number of tickets must be whole and from 1 to 400. Write a suitable validation rule in words.
+A A **whole number** from **1 to 400**.
+P all: whole / integer & 400
+E State the type as well as the limits.
+X Allowing decimals would let someone book 2.5 tickets.
+T c whole number between 1 and 400
+T i any text
+
+16 c compare need=2
+Q What is the difference between primary and secondary data?
+A **Primary** data is collected **by you for this purpose**; **secondary** data was collected by **someone else**.
+P pair: primary ~ yourself / by you / you collect / you collected / own / first hand / this purpose / for this / new / survey
+P pair: secondary ~ someone else / somebody else / other people / others / already exists / existing / already collected / published
+E Your own survey is primary; official statistics are secondary.
+X Secondary does not mean less important.
+T c primary is collected by you and secondary is collected by someone else
+T i secondary is collected by you and primary is collected by someone else
+
+17 c misc need=2
+Q Give two things to check before using published data.
+A Is it **current**, from a **reliable** publisher and **free to reuse**?
+P current / up to date / date / recent / old / age
+P reliable / trustworthy / trusted / publisher / source / accurate / accuracy
+P licence / licenced / free to reuse / free to use / allowed / permission / copyright / legal
+P bias / biased / relevant / complete / sample
+E Official statistics usually state all three.
+X A neat table is no proof of quality.
+T c is it up to date and from a reliable source
+T p the date
+T i the font
+
+18 c scen
+Q A survey of 10 friends is used to predict demand for a whole town. What is wrong with this data?
+A The sample is **too small** and **not representative**.
+P too small / small sample / too few / not enough / not representative / unrepresentative / representative / biased / bias / only friends / not random / only ten / only 10
+E Friends may share the same tastes.
+X A survey is still primary data.
+T c the sample is too small
+T c it is biased because they are friends
+T i a survey is secondary data
+
+19 c misc need=2
+Q Give two problems to fix when cleaning imported data.
+A **Duplicates**, **blanks**, **inconsistent spellings**, **numbers stored as text** and **mixed date formats**.
+P duplicate / duplicates / repeated / same record
+P blank / blanks / missing / empty / gaps
+P spelling / spellings / inconsistent / typos / capitals
+P text / wrong type
+P date / dates / formats
+P spaces / extra spaces
+P errors / wrong values / outliers / impossible
+E Plan how each one will be handled.
+X The order of the columns is not an error.
+T c duplicates and missing values
+T p blanks
+T i too many colours
+
+20 c misc
+Q A name has extra spaces in front of it and behind it. Which spreadsheet function removes them?
+A `TRIM`.
+P trim
+W left / len / round
+E Extra spaces stop a lookup from matching.
+X `LEN` only counts the characters.
+T c TRIM
+T i LEN
+
+21 c scen
+Q A booking list will hold names and phone numbers. Which law must the plan consider?
+A **UK GDPR** or the **Data Protection Act 2018**.
+P gdpr / data protection
+W computer misuse / copyright / freedom of information
+E Collect only what is needed and keep it secure.
+X The Computer Misuse Act is about hacking.
+T c the Data Protection Act
+T i the Computer Misuse Act
+
+@ The processing plan
+
+22 c explain
+Q Why plan a formula in words before writing it in symbols?
+A To find **mistakes in the logic** early.
+P logic / mistake / mistakes / error / errors / think / understand / clear / check / checked / easier
+E "Never more than the capacity" becomes `MIN`.
+X It is not needed by the spreadsheet itself.
+T c it helps you spot mistakes in the logic
+T i the computer reads the words
+
+23 c calc
+Q Tickets sold is planned as `=MIN(Capacity, Demand)`. Capacity is 400 and demand is 480. What is the result?
+A **400**.
+P 400
+W or 400 / 400 or
+E `MIN` returns the smaller of the two.
+X 480 people cannot fit in the field.
+T c 400
+T i 480
+
+24 c misc
+Q A decision has several outcomes. What kind of diagram makes it clear in a design?
+A A **flowchart**, or a decision tree.
+P flowchart / flow chart / flow diagram / decision tree
+W pie / bar / line graph
+E A nested formula is much harder to read.
+X A chart of results shows values, not decisions.
+T c a flowchart
+T i a pie chart
+
+25 c misc need=2
+Q What two things should the plan for a macro describe?
+A What **starts** it, the **steps** it follows and what the user **sees** at the end.
+P starts / start / started / trigger / triggers / triggered / button / click / runs it
+P what it does / steps / actions / what happens / what it will do
+P sees / see / finished / finishes / end / message / result
+E Number the steps.
+X The macro's colour is part of the sheet design.
+T c what starts it and what it does
+T p the steps
+T i its favourite colour
+
+26 s explain
+Q Testing shows that a planned formula was wrong. What should happen to the original plan?
+A **Keep it** and **record the change** and the reason.
+P keep / kept / record / recorded / document / documented / note / write down / show the change / explain
+W delete it / throw it away / hide it
+E It is evidence of a real process.
+X A plan that changes is not a failure.
+T c keep it and record what changed
+T i delete it
+
+@ Planning the tests
+
+27 c compare need=2
+Q What is the difference between invalid and erroneous test data?
+A **Invalid** data is the right type but **out of range**; **erroneous** data is the **wrong type**.
+P pair: invalid ~ out of range / outside / range / right type / correct type / too high / too low / too big / too small / limits
+P pair: erroneous ~ wrong type / wrong data type / incorrect type / different type / text instead / letters
+E £75 is invalid; "twenty" is erroneous.
+X Both should be rejected.
+T c invalid is outside the range and erroneous is the wrong type
+T i erroneous is outside the range and invalid is the wrong type
+
+28 c scen
+Q Ages must be from 11 to 18. What type of test data is 14?
+A **Normal**.
+P normal / valid
+W boundary / erroneous / invalid
+E It is sensible data, well inside the range.
+X 11 and 18 would be boundary data.
+T c normal
+T i boundary
+
+29 c scen
+Q Ages must be from 11 to 18. Give two values that test the lower boundary from both sides.
+A **10** and **11**.
+P all: 10 & 11
+E One is rejected and the other accepted.
+X 18 and 19 test the upper boundary.
+T c 10 and 11
+T i 14 and 15
+
+30 c explain
+Q Why should a lookup be tested with a value that is not in its table?
+A To see what happens when it **finds nothing**.
+P finds nothing / find nothing / not found / nothing is found / error / errors / missing / no match / handles / handled / fails / fail
+E It may show `#N/A` or return a wrong match.
+X A value in the table proves only the easy case.
+T c to see if it gives an error
+T i to add it to the table
+
+31 c explain
+Q Why should tests be written before the model is built?
+A Later tests are **shaped by what the model already does**.
+P shaped by / already does / only confirm / just confirm / copy / copied / biased / bias / fit the model / match the model / requirements / independent / expected results / what it should do / fair / will pass / going to pass / make it pass / easy to pass / they pass
+E The requirements should decide the tests.
+X It is not because testing takes no time.
+T c otherwise you just write tests that you know will pass
+T c so they are based on the requirements
+T i because there is no time later
+
+32 s exam self exam=4
+Q A gym wants a model for its class prices. Write two testable requirements, then one test for one of them with an expected result.
+A **R1**: calculate the profit for any price from £2 to £15, to the nearest penny. **R2**: show FULL when bookings reach the room's limit of 20. **Test for R2**: enter **20** bookings, which is **boundary** data; expected result: **FULL**. Enter **19**; expected result: no message.
+P A first requirement that can be proved true or false
+P A second requirement that can be proved true or false
+P A test with exact data for one of them
+P The expected result is stated
+E Exact numbers make a requirement testable.
+X "The price page should be clear" could not be tested.

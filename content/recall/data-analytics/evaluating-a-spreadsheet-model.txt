@@ -1,0 +1,320 @@
+@ Against the requirements
+
+1 f def
+Q What is an evaluation?
+A A **judgement** of how well the model **meets its requirements**, backed by **evidence**.
+P judgement / judge / judges / judging / how well / how good / meets the requirements / met the requirements / meets its requirements / met its requirements / meets the needs / met the needs / whether it works / strengths and weaknesses / success
+W a list of features / a description of how it was made
+E A judgement with no evidence is only an opinion.
+X Describing what you built is not evaluating it.
+T c how well it meets the requirements
+T i a list of features
+
+2 f misc
+Q What are the three possible verdicts on a requirement?
+A **Fully** met, **partly** met or **not** met.
+P fully / completely / met in full / totally
+P partly / partially / part met / half met / mostly
+P not met / unmet / not at all / failed / isn't met / wasn't met
+E Use the same three words for every requirement.
+X "Good" and "bad" do not say whether it was met.
+T c fully met, partly met and not met
+T i good, bad and ugly
+
+3 c misc
+Q After the verdict and the evidence, what is the third part of a strong evaluation point?
+A An **improvement**.
+P improvement / improvements / improve / improved / what you would change / what to change / what could be better / suggestion / suggestions / recommendation
+W the date / the title
+E Verdict, evidence, improvement, each time.
+X The reader still needs to know what you would change.
+T c an improvement
+T i the date
+
+4 c scen
+Q "R2 needed PROFIT in green or LOSS in red. Test 6 shows both working." What is the right verdict?
+A **Fully met**.
+P fully / completely / full / met in full
+W partly / partially / not met
+E The evidence covers the whole requirement.
+X Partly met would need something missing.
+T c fully met
+T i partly met
+
+5 c scen
+Q "R4 needed a price for any target profit. It works up to £1,000 and fails above that." What is the right verdict?
+A **Partly met**.
+P partly / partially / part met / half met / mostly met
+W fully / completely
+E It works in some cases and not in others.
+X "Not met" ignores the cases that work.
+T c partly met
+T i fully met
+
+6 c explain
+Q "The model works well." Why does this earn little?
+A It names **no requirement** and gives **no evidence**.
+P no requirement / no requirements / doesn't mention / does not mention / no evidence / not backed / no proof / no example / no examples / no detail / not specific / isn't specific / vague / too general / opinion / generic / doesn't say how / does not say how / doesn't say why / does not say why / doesn't explain / does not explain
+E Say which requirement, and which test proves it.
+X The sentence is not wrong, only empty.
+T c it has no evidence
+T c it is too vague
+T i it is too long
+
+7 c misc need=2
+Q Give two kinds of evidence that can support a verdict.
+A **Test results**, **user feedback**, **screenshots** and **hand calculations**.
+P test / tests / test results / testing
+P feedback / comments / users said / client said / survey / questionnaire / interview
+P screenshot / screenshots / picture / pictures
+P calculation / calculations / calculated / by hand
+P timed / time taken / observation / observed / watching
+E Give the test number so that it can be found.
+X Your own opinion is not evidence.
+T c test results and feedback
+T p screenshots
+T i my opinion
+
+8 c explain
+Q Why go through the requirements one at a time?
+A So **none is missed** and each one gets its **own evidence**.
+P none is missed / none are missed / nothing is missed / not miss / don't miss / doesn't miss / don't forget / not forget / all of them / every requirement / each one / each requirement / covered / cover / organised / structured / own evidence / complete
+E The numbers R1, R2 and R3 give the order.
+X It is not because they were written in that order.
+T c so you don't miss any
+T i because it takes longer
+
+9 c misc
+Q What would be good evidence that a model is quick to use?
+A **Timed** results from real users, such as three people finishing in under a minute.
+P timed / time / times / how long / minute / minutes / second / seconds / stopwatch / users finished / users said / feedback
+W i think it / my opinion / i found it
+E It can be measured, and it comes from real users.
+X What the builder thinks proves nothing.
+T c timing how long users take
+T i I think it is quick
+
+@ Feedback
+
+10 c explain
+Q Why are friends poor people to ask for feedback?
+A They are **not the users**, and may be **too kind**.
+P not the users / not users / aren't users / aren't the users / not the client / not use it / won't use it / don't use it / won't use the model / don't use the model / not use the model / kind / nice / polite / biased / bias / not honest / won't be honest / aren't honest / be honest / hurt your feelings / hurt my feelings / lie / not real / don't know the problem
+E Ask the client and the people who will use the model.
+X It is not because friends cannot use computers.
+T c they might be too nice
+T c they won't use the model themselves
+T i they cannot use computers
+
+11 c misc
+Q Why is "Is it nice?" a poor question to ask a user?
+A It gets a **yes or no** and gives you **nothing to improve**.
+P yes or no / yes / closed / one word / nothing to improve / not specific / isn't specific / vague / opinion / too general / not useful / isn't useful / doesn't tell you / does not tell you / doesn't say what / does not say what / doesn't help / does not help / not detailed / no detail / polite
+E "Which step took you longest?" points to something you can change.
+X It is not poor because it is short.
+T c they can just say yes
+T c it doesn't tell you what to improve
+T i it is too short
+
+12 c explain
+Q Why watch people use the model as well as asking them about it?
+A They may **not mention**, or **not notice**, where they struggled.
+P not mention / don't mention / won't mention / not say / won't say / don't say / not tell / won't tell / don't tell / not notice / don't notice / forget / struggle / struggled / struggles / stuck / hesitate / hesitation / mistakes they make / where they / see what they / see how they / actually do / really do / problems / difficulties / difficulty
+E What people do and what they say can differ.
+X It is not to check that they are working hard.
+T c you can see where they get stuck
+T i to make sure they work hard
+
+13 c misc
+Q A user criticises your model. What should you do with the comment?
+A **Record** it, and say what you **did about it**.
+P record / recorded / write it down / write down / include / included / keep / note / respond / act on / did about / change / changed / fix / improve / use it
+W ignore / delete / leave it out / hide
+E Criticism is some of the best evidence you have.
+X Leaving it out makes the evaluation weaker.
+T c write it down and say what I changed
+T i ignore it
+
+14 s explain
+Q One user hated the colours, but nine liked them. Should you change them? Explain your answer.
+A **Probably not**, as one view is **not typical**, but check whether it is an **accessibility** problem first.
+P most / majority / nine / only one / one person / one user / typical / not typical / minority / accessibility / accessible / colour blind / colour blindness / eyesight / contrast / ask why / find out why / reason
+W 9 or / or 9 / or 10
+E Weigh how many people said it and why.
+X Changing everything for one comment may upset the rest.
+T c no, most people liked them
+T c find out why, they might be colour blind
+T i delete the model
+
+@ Limitations
+
+15 f def
+Q What is a limitation of a model?
+A A way in which it **simplifies**, or **cannot handle**, the real situation.
+P simplifies / simplify / simplified / simple / cannot handle / can't handle / cannot do / can't do / doesn't include / does not include / leaves out / left out / ignores / ignore / missing / not realistic / unrealistic / not accurate / doesn't match / does not match / weakness / weaknesses / not cover / doesn't cover
+E Every model has some.
+X It is not the same as a mistake in a formula.
+T c something the model can't do or leaves out
+T i the number of rows
+
+16 c scen
+Q A café model assumes the same number of customers each day. What does it ignore?
+A That some days are **busier** than others.
+P busier / busy / quieter / quiet / weekend / weekends / weekday / weekdays / different days / different numbers / varies / vary / changes / change / not the same / weather / seasons / season / holidays / holiday / more customers
+E Saturday may bring twice as many as Monday.
+X The formulas can be right and the picture still wrong.
+T c weekends are busier
+T i the price of the café
+
+17 c scen
+Q One extra guard is needed for each 100 people. A model charges security at a flat rate per person. What is wrong with this?
+A The real cost rises in **steps**, not smoothly.
+P steps / can't hire half / cannot hire half / can't have half / cannot have half / step / jumps / jump / jumps up / not smooth / not smoothly / every 100 / each 100 / per 100 / whole guard / whole guards / half a guard / part of a guard / 101
+E Person 101 brings in a whole new guard.
+X The rate itself may be right on average.
+T c the cost goes up in steps every 100 people
+T i guards are free
+
+18 c explain
+Q Why does listing limitations make an evaluation stronger?
+A It shows you **understand** what the model **can and cannot** do.
+P understand / understanding / honest / honesty / aware / know the / can and cannot / can and can't / realistic / trust / how far / careful / improve / improvements / better / improved
+E The client then knows how far to trust it.
+X It is not an admission of failure.
+T c it shows you understand your model
+T i it makes it longer
+
+19 c explain
+Q Two people build models from the same survey, and both pass every test. Why could both still give bad advice?
+A The **survey** may be **wrong**: tests check the formulas, not the **assumption** behind them.
+P survey / assumption / assumptions / data / inputs / input / wrong information / inaccurate / sample
+W formulas are wrong / formulas could be wrong / formulas might be wrong
+E Correct sums on wrong figures give wrong answers.
+X Agreement between two models proves little here.
+T c the survey could be wrong
+T c the assumptions might not be true
+T i the formulas are wrong
+
+20 c scen
+Q A price model is based on what 12 people said. How could this limitation be reduced?
+A **Ask more people**, or compare the result with **real sales**.
+P more people / larger sample / bigger sample / larger survey / bigger survey / ask more / more responses / more data / real sales / past sales / actual sales / pre sale / trial / other sources / similar
+E A bigger sample is more likely to be typical.
+X Better formulas cannot repair a weak survey.
+T c survey more people
+T i change the colours
+
+@ Improvements
+
+21 c misc need=2
+Q "I would improve the charts." Give two things this improvement needs.
+A **What** would change, **how** it would be done and what it would **achieve**.
+P what would change / what will change / which chart / which charts / exact change / exactly what / specific change / what is changed / what they would change / what you would change
+P how it / how they / how you / method / steps / how to do it / how to
+P achieve / result / effect / benefit / why it / why they / purpose / help / reason / impact
+E "Add axis titles, so that the units are clear" names the change and the gain.
+X Adding "a lot" to the sentence gives it no more detail.
+T c exactly what would change and what it would achieve
+T p the reason
+T i the word "really"
+
+22 c scen
+Q A model ignores rainy days. Suggest a specific improvement.
+A Add a **drop down** of weather types that **lowers demand** by a set percentage.
+P drop down / dropdown / list / input / scenario / scenarios / lookup / option / percentage / lower demand / reduce demand / reduces demand / fewer people / fewer visitors / fewer customers / weather
+E The committee could then see the risk of a wet day.
+X "Make it more realistic" does not say how.
+T c add a weather scenario that lowers demand
+T i make it better
+
+23 c scen
+Q "With more time I would add many features." Why is this not an improvement?
+A It is a **wish**: it names **no change** and **no benefit**.
+P not specific / isn't specific / vague / wish / wish list / doesn't say which / does not say which / doesn't say what / does not say what / doesn't name / does not name / no detail / no change / no benefit / general / generic / which features / what features / unclear / doesn't explain / does not explain
+E Name one change and say what it would do for the user.
+X Having more time is not the point.
+T c it doesn't say which features
+T i features are bad
+
+24 c misc
+Q After making an improvement for a user, what should you do?
+A **Test it again**, with the **same users** if possible.
+P test / tested / testing / retest / same users / same user / check / ask them again / try it again / try again
+E Only then do you know that it worked.
+X A change can also make things worse.
+T c test it again with the same users
+T i nothing
+
+@ Reflecting on your work
+
+25 c compare need=2
+Q How does an evaluation differ from a reflection?
+A An **evaluation** looks at the **model**; a **reflection** looks at **how you worked**.
+P pair: evaluation / evaluating / evaluate / evaluates ~ model / product / requirements / spreadsheet / what you made / result / what was made
+P pair: reflection / reflecting / reflect / reflects ~ how you worked / how i worked / you worked / i worked / yourself / myself / process / your work / time / skills / what you learned / what i learned / plan
+E Both should be specific.
+X Reflecting is not repeating the evaluation.
+T c evaluation is about the model and reflection is about how you worked
+T i reflection is about the model and evaluation is about how you worked
+
+26 c scen
+Q "I managed my time well and learned a lot." What is wrong with this reflection?
+A It could be about **any project**: it names **no example**.
+P any project / anything / anyone / generic / general / not specific / isn't specific / no example / no examples / vague / no detail / no details / no evidence / doesn't say what / does not say what / doesn't say how / does not say how / doesn't explain / does not explain
+E Name a real decision and what you would change.
+X It is not wrong to be positive.
+T c it is too generic
+T c it doesn't say what they learned
+T i it is too honest
+
+27 c scen
+Q You built charts before the calculations were tested, and had to build them again. What should you do differently next time?
+A **Test the calculations before** building the charts.
+P test the calculations / test calculations / tested the calculations / test the formulas / test formulas / test first / testing first / calculations first / formulas first / charts last / charts after / charts later / charts at the end / test before / test earlier / tested before
+E This is a specific lesson from a real decision.
+X Leaving the charts out would not help the client.
+T c test the formulas before making charts
+T i never make charts
+
+28 c misc need=2
+Q Give two things worth reflecting on at the end of a project.
+A Where the **plan** and reality **differed**, **decisions** you would change, **skills** gained and what to do **next time**.
+P plan / planned / time / longer / schedule / deadline / deadlines
+P decision / decisions / would change / do differently / mistakes / mistake / went wrong
+P skill / skills / learned / learnt
+P next time / in future / in the future
+P went well / strengths / problems / challenges / difficult
+E Use an example from the model for each.
+X The number of pages says nothing about how you worked.
+T c what took longer than planned and what I would do differently
+T p skills I learned
+T i the number of pages
+
+29 s explain
+Q Testing took twice as long as planned. How could this help with your next project?
+A **Plan more time** for testing, and **start it earlier**.
+P more time / longer / earlier / start testing / sooner / twice as long / extra time / allow / plan for / better plan / better estimate / realistic / as you go / as i go / along the way
+E Use what happened to make a better estimate.
+X It does not mean testing should be cut.
+T c I would allow more time for testing
+T i do no testing
+
+30 s exam self exam=4
+Q R5 said that users must not be able to change a formula. In testing, one user deleted a formula on the Data sheet, which was not protected. Write the evaluation point.
+A R5 is **partly met**. Test 9 shows that the Inputs and Calculations sheets **refuse any change** to a formula, but **one user deleted a formula on the Data sheet**, because that sheet had not been protected. I would **unlock its input cells and protect the sheet**, so that no formula can be overwritten, and then **repeat the test with the same user**.
+P Verdict: partly met
+P Evidence: what happened in testing
+P A specific improvement: protect the Data sheet
+P What the improvement achieves, or how it would be tested again
+E Verdict, evidence, improvement.
+X "R5 went well" hides the fault.
+
+31 s exam self exam=4
+Q A model predicts ice cream sales from last July's figures only. Describe two limitations and suggest an improvement for each.
+A It uses **one month**, so it cannot predict winter sales: **add figures for a whole year** and look up the month. It ignores the **temperature**: **record the temperature each day** and add an input for the forecast, so that hot and cold days give different predictions.
+P First limitation, linked to the data or the assumption
+P A specific improvement for it
+P Second limitation, different from the first
+P A specific improvement for it
+E Pair each limitation with its own improvement.
+X "Add more features" does not answer either limitation.
