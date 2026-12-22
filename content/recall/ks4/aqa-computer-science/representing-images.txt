@@ -1,0 +1,133 @@
+@ Bitmaps, resolution and colour depth
+
++ 1-12 = ks4/computer-science/storing-images#1-12
+
+13 c calc
+Q How many pixels are in an image that is 1920 by 1080?
+A 1920 × 1080 = **2073600** pixels.
+P 2073600 / 2,073,600
+E Resolution is a count of pixels: width times height.
+X Adding the width and the height does not give the number of pixels.
+T c 2073600
+T c 2,073,600
+T i 3000
+
+14 c explain
+Q The same 1920 by 1080 image can fill a wall or a phone screen. What changes between the two?
+A **How large each pixel appears**, not how many pixels there are.
+P size of each pixel / pixel size / how big each pixel / how large each pixel / bigger pixels / larger pixels / pixels are bigger / pixels look bigger / pixels appear / not the number
+W resolution changes / more pixels
+E Resolution is a count, not a size on screen.
+X The resolution stays the same: there are still 1920 by 1080 pixels.
+T c how big each pixel appears
+T c the pixels are bigger on the wall
+T i the resolution changes
+
+15 c calc
+Q How many different colours does a colour depth of 24 bits give?
+A **16777216**, about 16.7 million: 256 × 256 × 256.
+P 16777216 / 16,777,216 / 16.7 million / 16 million / 16.8 million / 17 million
+E This is called true colour.
+X 24 bits does not give 24 colours: colours double with each extra bit.
+T c 16777216
+T c about 16.7 million
+T i 24
+
+16 c calc
+Q In 24 bit colour, how many bits are given to each of red, green and blue?
+A **8** bits each.
+P 8 / eight
+E 8 bits give 256 levels for each colour.
+X The 24 bits are shared out, not given to each colour.
+T c 8
+T c 8 bits each
+T i 24
+
+17 c explain
+Q What happens to the number of colours available when one bit is added to the colour depth?
+A It **doubles**.
+P double / doubles / doubled / twice / times 2 / multiplied by 2
+E 4 bits give 16 colours, and 5 bits give 32.
+X One extra bit does not add just one colour.
+T c it doubles
+T c twice as many colours
+T i one more colour
+
+@ Metadata
+
++ 18-20 = ks4/computer-science/storing-images#13-15
+
+21 c misc
+Q Which three items of metadata must an image file hold so that software can display it?
+A The **width**, the **height** and the **colour depth**.
+P all: width & height & colour depth / bits per pixel
+E The width tells software where each row ends; the colour depth says how many bits belong to each pixel.
+X The date and the location are useful, but the image can be shown without them.
+T c width, height and colour depth
+T c the width, the height and the bits per pixel
+T i the date and the location
+
+22 c explain
+Q Why does an image file need to store its colour depth?
+A So software knows **how many bits belong to each pixel**.
+P how many bits / bits per pixel / bits for each pixel / bits belong / where each pixel starts / where one pixel ends / split the bits / each pixel
+E Without it, the stream of bits cannot be split into pixels.
+X The colour depth is not stored to make the file smaller.
+T c so software knows how many bits belong to each pixel
+T c to know where one pixel's bits end
+T i to make the file smaller
+
+23 c explain
+Q How can sharing a phone photograph reveal where it was taken?
+A Its **metadata** often records the **exact location**, and the time.
+P location / gps / coordinates / place / position / metadata
+E That metadata travels with the file when it is shared.
+X The location is not hidden in the colour of the pixels.
+T c the metadata records the exact location
+T c it stores GPS coordinates
+T i the colour depth shows the address
+
+@ Calculating image file size
+
++ 24-38 = ks4/computer-science/storing-images#16-30
+
+39 c calc
+Q An image is 800 by 600 pixels with a colour depth of 24 bits. What is its size in kilobytes, using AQA's convention?
+A 800 × 600 × 24 = 11520000 bits; ÷ 8 = 1440000 bytes; ÷ 1000 = **1440 kB**.
+P 1440 / 1,440
+E Show every line: there are method marks for each step.
+X Dividing by 1024 does not match AQA's mark scheme.
+T c 1440
+T c 1440 kB
+T i 11520000
+
+40 c explain
+Q What does the image size formula, width × height × colour depth, leave out?
+A The **metadata**, and any **compression**: it counts the raw pixel data only.
+P metadata / compression / compressed / header / extra data / file information / data about
+E A real file on disk can be bigger or smaller than the formula gives.
+X The formula does include the colour depth.
+T c the metadata
+T c it ignores compression
+T i the colour depth
+
+41 c explain
+Q A question gives an image's metadata size in bytes. What must you do before adding it to the image data?
+A Put both in the **same unit**: usually convert the image data into **bytes** first.
+P same unit / same units / bytes / convert / converting / divide by 8 / units match / bits
+E Then add, and convert the total to kilobytes if asked.
+X Adding bits to bytes gives a meaningless number.
+T c convert the image data into bytes first
+T c put both in the same unit
+T i add them straight away
+
+42 c explain
+Q A PNG file and an uncompressed bitmap of the same photograph have identical pixel values. Why is the PNG usually smaller?
+A It uses **lossless compression**, storing the same values **more efficiently**.
+P compression / compressed / compresses / lossless / more efficiently / efficient / encodes / patterns / repeated
+W fewer pixels / lower resolution / lower colour depth / lossy
+E The formula gives the size of the raw pixel data, not of every file holding the picture.
+X The PNG does not have fewer pixels or fewer colours.
+T c it uses lossless compression
+T c it stores the same values more efficiently
+T i it has fewer pixels

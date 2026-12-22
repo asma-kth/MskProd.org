@@ -1,0 +1,195 @@
+@ Why compress
+
++ 1-4 = ks4/computer-science/compression#1-4
+
+@ Lossy and lossless compression
+
++ 5-8 = ks4/computer-science/compression#5-8
+
+9 c explain
+Q What does MP3 compression remove from a recording?
+A **Frequencies** that most people **cannot hear**.
+P frequencies / frequency / sounds / can't hear / cannot hear / inaudible / not hear / quiet sounds
+E The file gets much smaller and most listeners notice little difference.
+X MP3 does not cut out whole sections of the song.
+T c frequencies most people cannot hear
+T c sounds you can't hear
+T i every other second
+
+10 c explain
+Q What does JPEG compression discard from a photograph?
+A **Fine colour detail** that the eye is poor at noticing.
+P colour detail / color detail / detail / fine detail / colours / colour / subtle / eye / notice / noticed
+E JPEG is lossy, so the discarded detail cannot be recovered.
+X JPEG does not crop the edges of the picture.
+T c fine colour detail
+T c detail the eye won't notice
+T i the edges of the picture
+
++ 11-18 = ks4/computer-science/compression#9-16
+
+@ Choosing a method
+
++ 19-32 = ks4/computer-science/compression#17-30
+
+@ Run length encoding
+
+33 c calc
+Q Write the pixels `W W W W W B B W W W W W W B B B` using run length encoding.
+A **5W 2B 6W 3B**: each run becomes a count and a value.
+P seq: 5 & w & 2 & b & 6 & w & 3 & b ; seq: w5 & b2 & w6 & b3 ; seq: w & 5 & b & 2 & w & 6 & b & 3 ; seq: 5 & white & 2 & black & 6 & white & 3 & black
+E Nothing is lost, so RLE is lossless.
+X The runs must stay in their original order.
+T c 5W 2B 6W 3B
+T c W5 B2 W6 B3
+T c 5 white, 2 black, 6 white, 3 black
+T i 5W 2B 3B 6W
+
+34 c calc
+Q How many values does the run length version `5W 2B 6W 3B` store, compared with 16 in the original?
+A **8** values: four pairs of a count and a value.
+P 8 / eight
+E Half as many values store exactly the same information.
+X It is not 4: each pair holds two values.
+T c 8
+T c 4 pairs, which is 8 values
+T i 4
+
+35 c calc
+Q Each character and each count costs one byte. What is the saving when `5W 2B 6W 3B` replaces the 16 byte original?
+A **8 bytes**, which is **50 per cent**.
+P 8 / 8 bytes / 50 / 50% / 50 per cent / half / halved
+E The compressed version is 4 pairs of 2 bytes, so 8 bytes.
+X Count both versions in the same unit before comparing.
+T c 8 bytes
+T c 50 per cent
+T i 16 bytes
+
+36 c explain
+Q Why does run length encoding make `A B A B A B A B` bigger?
+A Every run has **length one**, so each value needs a count too: 8 values become 16.
+P length one / length 1 / run of one / runs of one / runs of 1 / no runs / no repeated / not repeated / nothing repeats / never repeats / each value becomes / pair for every / doubles / twice / 16 / sixteen
+E RLE only helps when the data contains long runs.
+X The file grows because there are no runs, not because the letters are long.
+T c every run has length one, so each value needs a count too
+T c there are no repeated runs
+T i the letters are too long
+
+37 c scen
+Q Why does run length encoding suit simple graphics but not photographs?
+A Simple graphics have **long runs of the same colour**; neighbouring pixels in a photograph are rarely exactly the same.
+P runs / repeated / repeats / same colour / blocks / flat colour / long runs / few repeats / every pixel different / pixels differ / vary / varies
+E Flat blocks of colour compress well with RLE.
+X Photographs are not too big for RLE: they simply have few runs.
+T c simple graphics have long runs of the same colour
+T c photographs have few repeated pixels
+T i photographs are too big
+
+@ Huffman coding
+
+38 f misc
+Q In Huffman coding, which characters get the longest codes?
+A The **least frequent** ones.
+P least frequent / least common / rarest / rare / less frequent / less common / lowest frequency / appear least / used least / fewest times
+W most frequent / most common / most often
+E The most frequent characters get the shortest codes.
+X Codes do not depend on alphabetical order.
+T c the least frequent ones
+T c the rarest characters
+T i the most frequent ones
+
+39 c explain
+Q Why does Huffman coding reduce the number of bits needed?
+A The **most frequent** characters get the **shortest codes**, so the total falls.
+P frequent / common / often / most used / appear most / shortest code / shorter code / shortest codes / shorter codes
+E Rare characters get longer codes, but they appear less often.
+X Huffman coding does not remove any characters: it is lossless.
+T c the most frequent characters get the shortest codes
+T c common letters use shorter codes
+T i it removes letters
+
+40 c misc
+Q When building a Huffman tree, when do you stop joining nodes?
+A When only **one node** remains: that node is the **root**.
+P one node / single node / only one / root / one left / one remains / one tree
+E At each step, join the two lowest frequencies under a new node.
+X You do not stop as soon as every character has been used once.
+T c when only one node is left
+T c when you reach the root
+T i when you run out of letters
+
+41 f misc
+Q In a Huffman tree, what label is usually given to a left branch, and to a right branch?
+A **0** on a left branch and **1** on a right branch.
+P seq: left & 0 & right & 1 ; seq: 0 & left & 1 & right ; seq: right & 1 & left & 0 ; seq: 1 & right & 0 & left
+E A character's code is the labels from the root down to it.
+X Use the labels consistently, then read the codes off your own tree.
+T c left is 0 and right is 1
+T c 0 on the left, 1 on the right
+T i left is 1 and right is 0
+
+42 c explain
+Q How do you read a character's code off a Huffman tree?
+A Follow the branch labels from the **root down** to the character.
+P from the root / root / top / follow the branches / follow the labels / path / route / down
+E When you reach a leaf, go back to the root for the next character.
+X You do not count the letters: you follow the 0s and 1s.
+T c follow the labels from the root down to the character
+T c read the 0s and 1s on the path from the top
+T i count the letters
+
+43 c calc
+Q With the codes A = 0, N = 10 and B = 11, how many bits does `BANANA` need?
+A **9** bits: B uses 2, the three As use 3 and the two Ns use 4.
+P all: 9 ; all: nine
+W or 8 / 8 or / or 10 / 10 or / or 42 / 42 or
+E 2 + 3 + 4 = 9.
+X Count every character, not just each different character once.
+T c 9
+T c 2 + 3 + 4 = 9
+T i 5
+
+44 c calc
+Q How many bits does `BANANA` take in 7 bit ASCII?
+A 6 × 7 = **42** bits.
+P 42
+E Every character takes the same 7 bits in ASCII.
+X It is not 6: each character needs 7 bits.
+T c 42
+T i 6
+
+45 c calc
+Q `BANANA` takes 42 bits in ASCII and 9 bits with Huffman coding. How many bits are saved?
+A 42 bits take away 9 bits leaves **33** bits.
+P 33
+E Huffman questions usually ask for this comparison with ASCII.
+X Adding the two sizes does not give the saving.
+T c 33
+T i 51
+
+46 c calc
+Q A character has the Huffman code 110 and appears 4 times. How many bits does it use in total?
+A 3 × 4 = **12** bits.
+P 12
+E Multiply the length of the code by the number of times the character appears.
+X 110 is a code three bits long, not the number one hundred and ten.
+T c 12
+T i 7
+
+47 c output
+Q With the codes A = 0, N = 10 and B = 11, decode `11010`.
+A **BAN**: 11 is B, 0 is A and 10 is N.
+P ban
+E Start at the root, follow the bits, and return to the root at each leaf.
+X No code is the start of another, so there is only one way to split the bits.
+T c BAN
+T i NAB
+
+48 c calc
+Q A file compresses from 1000 bits to 400 bits. What is the percentage saving?
+A It saves 600 bits, and 600 ÷ 1000 = **60 per cent**.
+P 60 / 60% / 60 per cent / sixty
+E Divide the bits saved by the original size.
+X 40 per cent is the size that remains, not the saving.
+T c 60 per cent
+T i 40

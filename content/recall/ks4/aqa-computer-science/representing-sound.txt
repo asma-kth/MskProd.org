@@ -1,0 +1,243 @@
+@ Analogue sound and sampling
+
++ 1-3 = ks4/computer-science/storing-sound#1-3
+
+4 c def
+Q What does a single sample measure?
+A The **amplitude**, or height, of the sound wave at that instant.
+P amplitude / height / level / loudness / size of the wave / value of the wave
+W frequency / pitch
+E Each measurement is stored as a binary number.
+X A sample does not measure the frequency of the sound.
+T c the amplitude of the wave at that moment
+T c the height of the wave
+T i the frequency
+
++ 5 = ks4/computer-science/storing-sound#23
+
+6 c explain
+Q After sampling, what shape does the digital version of a smooth sound wave have?
+A A **staircase** that follows the shape of the wave without ever exactly matching it.
+P staircase / steps / stairs / step / stepped / blocky / jagged
+W smooth curve / identical / exactly the same
+E A higher sample rate gives narrower steps.
+X The digital version is never a perfect smooth copy.
+T c a staircase
+T c it goes up and down in steps
+T i a smooth curve
+
+7 c explain
+Q What is the error introduced when a sample is digitised?
+A The **difference** between the true height of the wave and the **level it is rounded to**.
+P difference / rounding / rounded / nearest level / true height / gap / not exact
+E More sample resolution means more levels, so smaller rounding errors.
+X The error is not a fault in the file: it comes from rounding.
+T c the difference between the true height and the recorded level
+T c the rounding to the nearest level
+T i a corrupted file
+
+@ Sample rate
+
+8 f def
+Q What is the sample rate of a recording?
+A The number of **samples taken each second**, measured in hertz.
+P samples per second / samples each second / samples every second / samples a second / per second / each second / every second / how often / times a second / hertz / hz
+W bits per sample / bits in each sample / bits for each sample / number of bits
+E CD quality uses 44100 samples every second.
+X Sample rate is not the number of bits in each sample: that is sample resolution.
+T c the number of samples taken each second
+T c how many samples per second
+T i the number of bits in each sample
+
+9 c explain
+Q What does a sample rate of 44100 Hz mean?
+A **44100 samples** are taken **every second**.
+P samples per second / samples each second / samples every second / per second / each second / every second / a second / measurements per second
+W bits per sample / bits for each sample / bits in each sample
+E Hertz means times per second.
+X It does not mean 44100 bits for each sample.
+T c 44100 samples are taken every second
+T c 44100 measurements per second
+T i 44100 bits per sample
+
++ 10 = ks4/computer-science/storing-sound#20
+
+11 c explain
+Q What does increasing the sample rate improve?
+A The digital wave follows the original **more closely** over time, and **higher frequencies** survive.
+P more closely / closer / higher frequencies / high frequencies / frequencies / detail / accurate / accuracy / more often / narrower steps / smaller steps / over time
+W more levels / levels
+E Sample rate controls detail across time.
+X A higher sample rate does not record each height more precisely: that is sample resolution.
+T c the digital wave follows the original more closely
+T c higher frequencies are captured
+T i each sample has more levels
+
++ 12-13 = ks4/computer-science/storing-sound#21-22
++ 14 = ks4/computer-science/storing-sound#28
++ 15 = ks4/computer-science/storing-sound#24
+
+@ Sample resolution
+
+16 f def
+Q Define sample resolution.
+A The **number of bits** used to store each sample.
+P bits / number of bits / how many bits
+W per second / each second / every second / how often
+E AQA uses the term sample resolution, so use it.
+X Sample resolution is not the number of samples per second.
+T c the number of bits used to store each sample
+T c how many bits each sample uses
+T i the number of samples per second
+
+17 f term
+Q What is another name for sample resolution?
+A **Bit depth**.
+P bit depth / bits per sample
+W sample rate
+E AQA uses sample resolution; other boards say bit depth.
+X Sample rate is a different setting.
+T c bit depth
+T c bits per sample
+T i sample rate
+
+18 c calc
+Q How many different levels can a sample resolution of 8 bits represent?
+A **256**, because 2 to the power 8 is 256.
+P 256
+E Each extra bit doubles the number of levels.
+X 8 bits do not give only 8 levels.
+T c 256
+T i 8
+
+19 s calc
+Q A recording needs at least 1000 different levels for each sample. What is the smallest sample resolution that allows this?
+A **10 bits**: 9 bits give only 512 levels, and 10 bits give 1024.
+P 10 / ten
+E Keep doubling from 2 until you reach at least 1000.
+X 9 bits is not enough, because 512 is less than 1000.
+T c 10 bits
+T c ten
+T i 9
+
+20 c explain
+Q Why does a higher sample resolution give a more faithful recording?
+A There are **more levels**, so each height is **rounded less**: the rounding error is smaller.
+P more levels / levels / rounding / rounded / precise / precisely / accurate / accurately / smaller error / less error / closer to the true
+W each second / per second / more often / every second
+E 16 bits give 65536 levels instead of the 256 from 8 bits.
+X A higher sample resolution does not take more samples each second.
+T c there are more levels, so each height is rounded less
+T c each sample is recorded more precisely
+T i more samples are taken each second
+
+21 c misc
+Q Which kind of detail does the sample rate control?
+A **Detail across time**: how often the wave is measured.
+P across time / over time / time / how often / often / frequent / frequently
+W amplitude / loudness / height / levels / precise / precisely
+E Sample resolution controls detail in amplitude.
+X Do not swap the two terms: mark schemes keep them apart.
+T c detail across time
+T c how often the wave is measured
+T i detail in amplitude
+
+@ Calculating sound file size
+
+22 f term
+Q Give the formula for the size of a mono sound file in bits.
+A **Sample rate × sample resolution × duration in seconds**.
+P all: rate & resolution / bit depth / bits per sample & duration / seconds / length / time
+E Multiply by 2 for stereo.
+X The duration must be in seconds, not minutes.
+T c sample rate × sample resolution × duration
+T c rate times resolution times seconds
+T i sample rate × duration
+
+23 c explain
+Q How does the sound file size formula change for a stereo recording?
+A **Multiply by 2**, for the two channels.
+P multiply by 2 / times 2 / x 2 / × 2 / double / doubled / doubles / twice / two channels
+E Mono has one channel and stereo has two.
+X Adding 2 is not the same as multiplying by 2.
+T c multiply by 2
+T c double it
+T i add 2
+
++ 24 = ks4/computer-science/storing-sound#19
++ 25 = ks4/computer-science/storing-sound#15
+
+26 c explain
+Q A recording's sample rate and sample resolution are both doubled. What happens to its file size?
+A It becomes **four times** as big: each doubling doubles the file.
+P 4 times / four times / quadruple / quadruples / quadrupled / 4x / x4 / × 4 / times 4 / 4
+E Recording in stereo would double it once more.
+X The file does not just double: two things doubled.
+T c four times as big
+T c it quadruples
+T i it doubles
+
+27 f calc
+Q A sound file question says a recording lasts 3 minutes. What duration goes into the formula?
+A **180** seconds.
+P 180
+W or 3 / 3 or
+E Convert minutes to seconds first: it is the most common error.
+X Putting 3 into the formula gives an answer 60 times too small.
+T c 180
+T c 180 seconds
+T c 3 minutes is 180 seconds
+T i 3
+T i 180 or 3
+
+28 c calc
+Q A 10 second mono recording uses a sample rate of 1000 Hz and a sample resolution of 8 bits. What is its size in bits?
+A 1000 × 8 × 10 = **80000** bits.
+P 80000 / 80,000
+E Sample rate × sample resolution × duration.
+X Adding the numbers does not give the size.
+T c 80000
+T c 80,000
+T i 18000
+
+29 c calc
+Q A 2 minute mono recording uses a sample rate of 8000 Hz and a sample resolution of 8 bits. What is its size in bytes?
+A 8000 × 8 × 120 = 7680000 bits; ÷ 8 = **960000** bytes.
+P 960000 / 960,000
+E 2 minutes is 120 seconds.
+X Using 2 instead of 120 gives 16000 bytes, which is far too small.
+T c 960000
+T c 960,000 bytes
+T i 16000
+
+30 s calc
+Q A 3 minute mono recording uses a sample rate of 44100 Hz and a sample resolution of 16 bits. What is its size in megabytes, using AQA's convention?
+A 44100 × 16 × 180 = 127008000 bits; ÷ 8 = 15876000 bytes; ÷ 1000 ÷ 1000 = **15.876 MB**.
+P 15.876
+E Show every line: there are method marks for each step.
+X Forgetting to convert 3 minutes into 180 seconds gives about 0.26 MB.
+T c 15.876
+T c 15.876 MB
+T i 0.2646
+
+31 s calc
+Q A 20 second stereo recording uses a sample rate of 22050 Hz and a sample resolution of 8 bits. What is its size in kilobytes, using AQA's convention?
+A 22050 × 8 × 20 × 2 = 7056000 bits; ÷ 8 = 882000 bytes; ÷ 1000 = **882 kB**.
+P 882
+E Multiply by 2 for the two stereo channels.
+X Forgetting the stereo doubling gives 441 kB.
+T c 882
+T c 882 kB
+T i 441
+
++ 32 = ks4/computer-science/storing-sound#26
+
+33 c explain
+Q Why is almost all music distributed in a compressed form?
+A Uncompressed audio files are **very large**: a few minutes of CD quality runs to tens of megabytes.
+P large / big / huge / size / megabytes / storage / space / download / bandwidth / smaller / faster / quicker
+E Doubling the rate, the resolution or the channels doubles the file each time.
+X Compression is not used to improve the quality.
+T c uncompressed files are very large
+T c to reduce the download size
+T i to improve the quality
