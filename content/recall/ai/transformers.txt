@@ -1,0 +1,283 @@
+@ The idea
+
+1 c misc
+Q What did the transformer of 2017 throw away, that earlier translators depended on?
+A **Recurrence**: reading the words **one at a time**.
+P recurrence / recurrent / one at a time / one by one / rnn / rnns / lstm / lstms / reading in order / word by word / step by step
+W attention / embeddings / training / softmax
+E It kept attention, and built everything around it.
+X Attention was the part that it kept.
+T c recurrence
+T i attention
+
+2 c explain
+Q Attention by itself cannot tell "dog bites man" from "man bites dog". Why not?
+A It **ignores the order** of the words.
+P doesn't know the order / does not know the order / not know the order / doesn't know where / doesn't see the order / doesn't look at the order / doesn't use the order / no order / not in order / no sense of order / no idea of order / no notice of the order / no position / doesn't know the position / order / position / positions / where the words / where a word / where each word / sequence / same words
+W the sentences mean the same / it cannot read dog / it is too slow
+E The same words give the same scores, wherever they stand.
+X It does know which words are there.
+T c because it ignores word order
+T i the sentences mean the same
+
+3 c misc
+Q What is added to each embedding, so that the model knows where a word stands?
+A A **positional encoding**.
+P positional / position
+W a label / a bias / a mask / a colour / a token
+E Each place has its own pattern of numbers.
+X The mask hides later words, and does not say where they are.
+T c a positional encoding
+T i a mask
+
+4 s explain
+Q The first numbers in a wave based positional encoding change quickly, and the last ones slowly. What everyday object works in the same way?
+A A **clock**: the **second hand** moves quickly, and the **hour hand** slowly.
+P clock / clocks / watch / hands / hour hand / second hand / odometer / mileometer / counter
+W a ruler / a compass / a calculator / a light switch
+E Together the hands give each moment its own pattern.
+X No single number would be enough to tell every position apart.
+T c the hands of a clock
+T i a ruler
+
+@ Inside a block
+
+5 c misc
+Q What are the two main parts of every transformer block?
+A **Attention**, and a **feed forward network**.
+P attention
+P feed forward / feedforward / mlp / dense
+W pooling / convolution / recurrence / lstm
+E Each one is followed or preceded by a normalisation step.
+X There is no convolution in it.
+T c attention and a feed forward network
+T p attention
+T i convolution and pooling
+
+6 c compare
+Q Which part of a block moves information between words, and which part works on each word alone?
+A **Attention** moves it between words, and the **feed forward** network works on each alone.
+P seq: attention & feed / pair: attention ~ between / moves / share / shares / exchange / first ; pair: feed forward ~ alone / separately / each / own / second
+W seq: feed & attention / pair: feed forward ~ between / moves ; pair: attention ~ alone
+E First the words talk to each other, and then each one thinks by itself.
+X The feed forward network never sees two words at once.
+T c attention moves information between words and the feed forward network works on each word alone
+T i the feed forward network moves information between words and attention works on each word alone
+
+7 c calc
+Q In the feed forward part, a vector of 512 numbers is widened 4 times and then narrowed again. How wide does it get, and how wide is it at the end?
+A **2048**, and then **512**.
+P seq: 2048 & 512
+W seq: 512 & 2048 / seq: 128 & 512 / seq: 2048 & 2048
+E 4 times 512 is 2048.
+X It must come out with its first length, so that the next block can use it.
+T c 2048 and then 512
+T i 128 and then 512
+
+8 c output
+Q What does this program display?
+```python
+x = [2, 5, 1]
+change = [0.5, -1, 0]
+print([a + b for a, b in zip(x, change)])
+```
+A `[2.5, 4, 1]`
+P seq: 2.5 & 4 & 1
+W seq: 1 & -5 & 0 / seq: 0.5 & -1 & 0 / seq: 2.5 & 6 & 1
+E This is a residual connection: the input is added to what the layer worked out.
+X Where the change is 0, the input goes straight through.
+T c [2.5, 4, 1]
+T i [0.5, -1, 0]
+
+9 c explain
+Q Give one reason for the residual connections around each part of a block.
+A They let the **gradient flow back** easily, so that **many blocks** can be stacked.
+P gradient / gradients / flow / flows / vanish / vanishes / vanishing / not vanish / deep / deeper / many blocks / many layers / more layers / stack / stacked / keep the input / keeps the input / original / not lost / isn't lost / doesn't lose
+W they delete the input / they save electricity / they hide the future
+E Each part only has to work out a change.
+X They have no weights of their own.
+T c so gradients can flow back through many layers
+T i they delete the input
+
+10 s explain
+Q What does layer normalisation do, and why is it useful?
+A It **rescales** each vector to a **steady size**, so that training is **stable**.
+P rescale / rescales / scale / scales / mean of 0 / mean 0 / standard deviation / same size / steady / stable / stability / too large / too big / too small / same range / similar range / in range / explode / exploding / normal size
+W it removes words / it puts the words in order / it makes the model smaller
+E Without it, numbers could grow or shrink from block to block.
+X It does not decide which words matter.
+T c it rescales the vectors so training is stable
+T i it removes words
+
+11 c explain
+Q Why must a block give out exactly the same shape as it takes in?
+A So that blocks can be **stacked** one on top of another.
+P stack / stacked / stacking / next block / another block / more blocks / many blocks / on top / fed into / goes into / repeated / repeat / joined
+W to save paper / so that it looks neat / because of the mask
+E The original GPT small model stacks 12, and larger ones stack about a hundred.
+X The numbers inside do change: only the shape stays.
+T c so the blocks can be stacked
+T i because of the mask
+
+12 s scen
+Q Think of each word as having its own lane on a road. In a transformer, when can information change lanes?
+A Only in the **attention** part.
+P attention
+W feed forward / normalisation / softmax / at any time
+E The feed forward part works inside each lane.
+X Without attention, no word would ever learn about another.
+T c during attention
+T i in the feed forward part
+
+@ Choosing the next word
+
+13 c misc
+Q After the last block, the model gives a score to every token in the vocabulary. What turns the scores into probabilities?
+A **Softmax**.
+P softmax / soft max
+W relu / attention / a mask / dropout
+E The scores are called logits.
+X The probabilities of all the tokens add up to 1.
+T c softmax
+T i ReLU
+
+14 c calc
+Q A vocabulary has 50 000 tokens, and each has an embedding of 768 numbers. How many parameters is this, in millions?
+A **38.4** million.
+P 38.4 / 38 400 000 / 38400000 / 38 / 38 million
+W 50768 / 3.84 / 384 / 0.768
+E 50 000 times 768.
+X This table is large, but the blocks hold even more.
+T c 38.4 million
+T i 3.84
+
+15 s misc
+Q In a typical transformer, which part holds the most parameters: the attention matrices, or the feed forward networks? What are these thought to store?
+A The **feed forward networks**: they are thought to store much of the model's **facts**.
+P feed / feedforward / second / mlp / fact / facts / knowledge
+W attention / first / the mask / positions
+E They have about twice as many as the attention parts.
+X Attention moves information around, but does not hold most of it.
+T c the feed forward networks, which store facts
+T i the attention matrices
+
+@ Three families
+
+16 c scen
+Q Which family suits a chatbot, and what is it trained to do: encoder only, or decoder only?
+A **Decoder only**: it is trained to **predict the next token**.
+P decoder / predict the next / next token / next word / gpt
+W encoder only / bert / fill in the hidden
+E Each token sees only those that came before it.
+X An encoder reads very well, but it is not made for writing.
+T c decoder only, trained to predict the next word
+T i encoder only
+
+17 c scen
+Q BERT is trained on "The cat [MASK] on the mat". What must it do, and which words can it look at?
+A **Fill in the hidden word**, looking at **both sides** of it.
+P fill / fills / guess / guesses / predict / predicts / missing / hidden / masked / work out
+P both sides / before and after / every word / all the words / all of the words / all words / whole sentence / entire sentence / everything / the rest / other words / left and right
+W only the words before / translate it / only the words after
+E That is why it is good at understanding, and not at writing.
+X It has no causal mask.
+T c fill in the missing word using the words on both sides
+T p guess the missing word
+T i translate it
+
+18 c compare
+Q Which kind of transformer has two halves, and what is it good at?
+A The **encoder decoder** kind: it is good at **turning one text into another**, as in translation.
+P encoder decoder / encoder and decoder / encoder and a decoder / t5 / translate / translation / translating / summarise / summarising / summary
+W decoder only / encoder only / image classification
+E One half reads the input, and the other writes the output.
+X A chatbot usually has only the second half.
+T c the encoder decoder, good at translation
+T i decoder only
+
+19 s explain
+Q Decoder only models turned out to be the most general. How can one of them do translation, when it only predicts the next word?
+A The task is **written as text**: "Translate into French: ...", and the **next words are the translation**.
+P written as text / as text / prompt / instruction / instructions / ask it / asked / tell it / next words are / continues / continue / carries on / carry on / text in / complete / completes / the answer is
+W it has a dictionary inside / it calls a translator / it needs a second model
+E Many tasks can be turned into "continue this text".
+X It does not need a new kind of layer for each task.
+T c you write the task as a prompt and it continues with the translation
+T i it needs a second model
+
+@ Why they won
+
+20 c explain
+Q Give one reason why transformers replaced recurrent networks.
+A They process **all the words at the same time**, so training is much **faster**; and **distant words** are joined directly.
+P same time / at once / parallel / fast / faster / quicker / gpu / gpus / distant / far apart / long range / long distance / directly / one step / scale / scales / larger / bigger / not forget / don't forget / doesn't forget / better memory / remember / accurate / better results
+W they need no data / they are smaller / they read more slowly / they are older
+E They also keep improving as they are made larger.
+X They are not smaller, and they do not need less data.
+T c they process all the words in parallel so they train faster
+T i they need no data
+
+21 c calc
+Q A text grows from 1000 tokens to 3000. How many times larger does the attention matrix become?
+A **9** times.
+P 9 / nine
+W 3 or / 6 or / 2000 / 27
+E The number of weights is the square of the number of tokens.
+X 3 times would be right only if each token looked at one other.
+T c 9
+T i 3
+
+22 s explain
+Q Why does this make very long texts expensive?
+A The work grows with the **square** of the length: **every token attends to every other** token.
+P square / squared / every other / every token / all the other / all other / each token / quadratic / quadratically / four times / grows faster / much faster than
+W long texts have harder words / paper is expensive / the vocabulary grows
+E Doubling the length makes about four times as much work.
+X The number of parameters does not change with the length.
+T c because every token has to attend to every other token
+T i the vocabulary grows
+
+23 c scen
+Q A transformer that was made for words is used on photos. What takes the place of the words?
+A Small square **patches** of the image.
+P patch / patches / squares / small squares / pieces of the image / parts of the image / tiles / blocks of pixels / sections of the image
+W the colours / the file name / the whole photo / captions
+E Each patch is treated as a token.
+X The photo is not described in words first.
+T c patches of the image
+T i captions
+
+24 c output
+Q What does this program display?
+```python
+size, patch = 224, 16
+print((size // patch) ** 2, patch * patch * 3)
+```
+A **196 768**.
+P seq: 196 & 768
+W seq: 14 & 768 / seq: 196 & 256 / seq: 14 & 256
+E There are 14 by 14 patches, and each has 16 by 16 pixels with 3 colours.
+X 14 is the number of patches along one side only.
+T c 196 768
+T i 14 768
+
+25 s compare
+Q Name one kind of data, apart from text and images, that can be turned into tokens for a transformer.
+A For example, **sound**, **proteins**, or the **movements of a robot**.
+P sound / audio / speech / music / protein / proteins / dna / robot / robots / movements / video / weather / chess / moves / code / game / games / time series / sensor / sensors
+W only text / nothing else / smells only
+E Anything that can be written as a sequence will do.
+X The architecture has nothing in it that belongs only to language.
+T c audio
+T i nothing else
+
+26 s exam self exam=5
+Q Describe what happens to the text "The moon is" inside a decoder only transformer, until the next word has been chosen.
+A The text is split into tokens, and each is given an embedding, with a positional encoding added. The vectors go through many blocks. In each one, masked attention lets every token take information from itself and from the earlier tokens, and then the feed forward network works on each token alone. Residual connections and normalisation keep the numbers steady. After the last block, the vector of "is" is turned into a score for every token in the vocabulary, softmax makes these into probabilities, and one token, such as "bright", is chosen.
+P Tokens and embeddings, with positions added
+P Masked attention takes information from earlier tokens
+P The feed forward network works on each token
+P The blocks are stacked, with residual connections or normalisation
+P Softmax gives probabilities for the next token, and one is chosen
+E Follow the last token upwards: its final vector makes the prediction.
+X The model does not choose the next word by looking it up in the training text.

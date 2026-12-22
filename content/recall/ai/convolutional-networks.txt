@@ -1,0 +1,278 @@
+@ Pooling
+
+1 c calc
+Q Max pooling is used on the block with the rows `2, 9` and `4, 1`. What is the result?
+A **9**.
+P 9
+W 16 / 4 or / 2 or / 1 or / 36 / 9 or / or 9
+E Only the largest value is kept.
+X 4 would be the average.
+T c 9
+T i 16
+
+2 c output
+Q What does this program display?
+```python
+grid = [[1, 5, 2, 0], [3, 4, 8, 1]]
+print([max(grid[r][c + k] for r in range(2) for k in range(2)) for c in (0, 2)])
+```
+A `[5, 8]`
+P seq: 5 & 8
+W seq: 5 & 2 / seq: 4 & 8 / seq: 13 & 11
+E Each 2 by 2 block gives one number.
+X Four columns become two.
+T c [5, 8]
+T i [13, 11]
+
+3 c explain
+Q Give one benefit of pooling.
+A The maps are **smaller**, so later layers have **less to calculate**; or a **small shift** of the object matters less.
+P smaller / less to calculate / fewer calculations / less calculation / faster / quicker / fewer values / less data / less memory / reduces the size / shrinks / shift / shifts / moved / moves / position / larger area / larger view / bigger area
+W it learns new weights / it adds colour / it makes the image larger
+E After 2 by 2 pooling, only a quarter of the values are left.
+X It does not learn anything.
+T c it makes the maps smaller so it's faster
+T i it learns new weights
+
+4 c scen
+Q How many weights does a max pooling layer have to learn?
+A **0**: it has **no weights**.
+P 0 / zero / no weights / no parameters / doesn't have any / does not have any / not any / doesn't learn / does not learn
+W 4 or / 9 or / 1 or / 27 / as many as the pixels
+E Finding the largest number needs no weights.
+X A convolutional layer does have weights.
+T c 0
+T i 4
+
+5 s misc
+Q What does global average pooling turn each feature map into?
+A **One number**: the **average** of the whole map.
+P one number / single number / one value / single value / average / mean
+W a smaller map / the largest value / a list of labels / a colour
+E Modern networks use it just before the last layer.
+X It does not keep the largest value.
+T c a single number, the average
+T i the largest value
+
+@ The shape of a network
+
+6 c misc
+Q Put these in the usual order: dense layers with softmax, pooling, convolution with ReLU.
+A **Convolution** with ReLU, **pooling**, **dense layers** with softmax.
+P seq: convolution & pooling & dense / seq: conv & pooling & dense / seq: convolution & pooling & softmax / seq: third & second & first / seq: 3 & 2 & 1 / seq: convolution & pool & dense
+W seq: dense & pooling / seq: pooling & convolution / seq: dense & convolution
+E The first two are repeated several times.
+X The dense layers come last, when the maps are small.
+T c convolution with ReLU, pooling, dense layers
+T i dense layers, pooling, convolution
+
+7 c scen
+Q Through the network, the sizes are 32 by 32 by 3, then 16 by 16 by 16, then 8 by 8 by 32. What is happening to the size and to the number of channels?
+A The **width and height shrink**, and the **channels increase**.
+P all: smaller & channels / all: shrink & more / all: shrinks & more / all: smaller & more / all: decrease & increase / all: decreases & increases / all: halves & channels / all: shrinks & increases / all: shrink & increase / all: smaller & increase / all: smaller & increases / all: smaller & larger / all: less & more / all: down & up / all: falls & rises / all: shrinks & grows / all: smaller & grows
+W seq: size & grows & channels & shrink
+E It gives up some of "where" to learn more about "what".
+X The number of channels is the number of kernels in the last layer.
+T c the size gets smaller and there are more channels
+T i the size grows and the channels shrink
+
+8 c calc
+Q A feature volume is 4 by 4 by 10. How long is the list after it has been flattened?
+A **160**.
+P 160
+W 18 / 40 / 16 or / 80
+E 4 times 4 times 10.
+X Flattening rearranges the values, and loses none of them.
+T c 160
+T i 18
+
+9 c explain
+Q Why is the volume flattened before the dense layers?
+A A dense layer takes a **single list** of numbers, and not a grid.
+P list / vector / one dimension / 1d / one row / single row / one line / not a grid / column
+W to make it prettier / to lose the colours / to sort the numbers
+E The values are laid out one after another.
+X Nothing is calculated in this step.
+T c because dense layers need a list of numbers
+T i to sort the numbers
+
+@ What each layer learns
+
+10 c def
+Q What is a value's receptive field?
+A The **part of the original image** that it **depends on**.
+P part of the image / part of the original / patch of the image / patch of the original / area of the image / area of the original / region of the image / region of the original / section of the image / pixels it depends / pixels that it depends / pixels that affect / pixels it can see / how much of the image / what it can see / can see
+W the whole network / the number of layers / the size of the file / the colour
+E It grows with every layer.
+X It is a part of the image, and not a part of the network.
+T c the area of the original image it can see
+T i the number of layers
+
+11 c calc
+Q Two 3 by 3 convolutions are stacked, with stride 1. How wide a patch of the image does one value in the second layer depend on?
+A **5** pixels.
+P 5 / five / 5 by 5 / 5x5
+W 6 or / 9 or / 3 or / 7 or
+E The second kernel sees 3 values, and the outer two each reach 1 pixel further.
+X Adding 3 and 3 forgets that the patches overlap.
+T c 5
+T i 6
+
+12 c misc
+Q Put these in order, from the first layer to the last: a wheel, an edge, a whole car.
+A An **edge**, a **wheel**, a **whole car**.
+P seq: edge & wheel & car / seq: 2 & 1 & 3 / seq: second & first & third
+W seq: car & wheel / seq: wheel & edge / seq: car & edge
+E Deeper layers see more of the image, and combine simpler things.
+X The first layer sees only a few pixels.
+T c an edge, a wheel, a car
+T i a car, a wheel, an edge
+
+13 s explain
+Q Nobody told the network to look for wheels. Why did a wheel detector appear?
+A It helped to **reduce the loss**: it was **useful** for telling the classes apart.
+P reduce the loss / reduces the loss / reduced the loss / lower the loss / lowers the loss / lower loss / useful / helps / helped / help / better predictions / fewer mistakes / right answers / learned / learnt
+W a programmer added it / by accident only / wheels are round
+E Training keeps whatever makes the predictions better.
+X It is not a rule that a person wrote.
+T c because finding wheels helped it reduce the loss
+T i a programmer added it
+
+@ Famous networks
+
+14 c scen
+Q What did LeNet read, many years before AlexNet?
+A **Handwritten digits**, on **cheques** and in postcodes.
+P digits / handwritten / handwriting / numbers / cheque / cheques / postcode / postcodes
+W faces / books / traffic signs / x rays
+E It showed that convolution and pooling work.
+X It was tiny: about 60 thousand parameters.
+T c handwritten digits
+T i faces
+
+15 c explain
+Q Before 2015, a network with 50 plain layers did worse than one with 20, even on its own training data. Why was this not overfitting?
+A Overfitting gives a **low training error**; here even the **training error was worse**.
+P low training error / training error / training data / training loss / good on training / well on training / training score / worse on training / bad on training / gradients / gradient
+W because it had more data / it was overfitting / because 50 is an even number
+E The gradients could not get through so many layers.
+X More layers should be able to do at least as well.
+T c overfitting would do well on the training data but this was worse on it
+T i it was overfitting
+
+16 c calc
+Q A residual block works out `F(x) + x`. If `F(x)` is 0.2 and x is 3, what comes out? And what if `F(x)` is 0?
+A **3.2**, and then **3**: the input passes straight through.
+P seq: 3.2 & 3
+W seq: 0.6 & 0 / seq: 3.2 & 0
+E So a block that is not needed can do nothing at all, without harm.
+X The input is added, and not multiplied.
+T c 3.2 and 3
+T i 0.6 and 0
+
+17 c explain
+Q How do shortcut connections help a very deep network to learn?
+A The **gradient flows straight back** along the shortcut, so the early layers still get a **strong signal**.
+P gradient / gradients / signal / flow / flows / not vanish / doesn't vanish / does not vanish / don't vanish / vanishing / pass through / passes through / straight through / early layers / skip
+W they remove half of the layers / they make the image larger / they need no training
+E Networks with more than a hundred layers became possible.
+X The layers are still used: the shortcut goes around them, and does not replace them.
+T c gradients can flow back through the shortcut without vanishing
+T i they remove half of the layers
+
+18 s misc
+Q What does a Vision Transformer treat patches of an image like?
+A Like **words** in a sentence.
+P word / words / token / tokens / sentence
+W pixels / colours / separate photos / kernels
+E It uses attention, and not convolution.
+X It does not read any text in the image.
+T c words in a sentence
+T i separate photos
+
+@ Making it work
+
+19 c scen
+Q You have 1000 photos of cats, and flip and crop each one in several ways. What is this called, and why does it help?
+A **Data augmentation**: the model sees **more variety**, and so **overfits less**.
+P augmentation / augment / augmented / more variety / more examples / more data / more images / more photos / variety / varied / overfit / overfits / overfitting / different positions / different angles / generalise
+W transfer learning / pooling / it saves memory / it makes the photos clearer
+E The label "cat" stays the same.
+X It does not replace the need for real photos.
+T c data augmentation, so the model gets more examples
+T i pooling
+
+20 s scen
+Q Why would it be a mistake to flip the images from left to right in a model that reads road signs or letters?
+A It can **change the meaning**: a flipped "turn left" sign says "turn right".
+P change the meaning / changes the meaning / different meaning / wrong meaning / meaning / wrong label / label would be wrong / label is wrong / turn right / opposite / b and d / d and b / not the same letter / backwards / different letter / different sign / wrong direction / mirror / other way
+W flipping loses pixels / flipping is slow / signs have no colour
+E An augmentation must never change the right answer.
+X Flipping works well for cats, because a flipped cat is still a cat.
+T c because it could change the meaning like left and right arrows
+T i flipping is slow
+
+21 c def
+Q What does dropout do during training?
+A It **switches off some neurons at random** at each step.
+P switches off / switch off / turns off / turn off / off some / removes some / remove some / ignores some / ignore some / drops some / disables / disable / random neurons / neurons at random
+W it deletes the training data / it stops training early / it removes layers for ever
+E The network cannot rely on any one neuron, so it overfits less.
+X All the neurons are used when the finished model makes a prediction.
+T c it randomly turns off neurons
+T i it deletes the training data
+
+22 c scen
+Q A school has 200 photos of local birds. What is the practical way to build a good classifier?
+A **Transfer learning**: start from a network that was trained on millions of photos, and retrain the **last layer**.
+P transfer learning / transfer / pretrained / already trained / already been trained / trained before / fine tune / fine tuning / last layer / final layer / existing network / existing model
+W train a deep network from nothing / use a dense network / use only 10 photos
+E It already knows edges, textures and shapes.
+X 200 photos are far too few to train a large network from random weights.
+T c use transfer learning from a pretrained network
+T i train a deep network from nothing
+
+23 c scen
+Q Which task is each of these: a box around every pedestrian, and a label for every pixel of a scan?
+A **Object detection**, and **segmentation**.
+P seq: detection & segmentation
+W seq: segmentation & detection / seq: classification & detection / seq: detection & classification
+E Classification gives only one label for the whole image.
+X A box is less exact than an outline made of pixels.
+T c object detection and segmentation
+T i segmentation and object detection
+
+24 s explain
+Q A phone does not store a photo of your face to unlock. What does it compare?
+A A **list of numbers**, an **embedding**, from your face: it checks how **close** the two lists are.
+P list of numbers / numbers / embedding / embeddings / vector / vectors / distance / close / closeness / measurements
+W the two photos, pixel by pixel / your name / your password / the colour of your eyes only
+E Two photos of one person give lists that are close together.
+X Comparing pixels would fail as soon as the light changed.
+T c an embedding, a list of numbers for your face
+T i your password
+
+25 c output
+Q What does this program display?
+```python
+image = [[1, 2], [3, 4]]
+print([row[::-1] for row in image])
+```
+A `[[2, 1], [4, 3]]`
+P seq: 2 & 1 & 4 & 3
+W seq: 3 & 4 & 1 & 2 / seq: 4 & 3 & 2 & 1
+E Each row is reversed, which flips the image from left to right.
+X Reversing the order of the rows would flip it upside down.
+T c [[2, 1], [4, 3]]
+T i [[3, 4], [1, 2]]
+
+26 s exam self exam=5
+Q A farm wants an app that recognises five plant diseases from photos of leaves, and has 400 labelled photos. Describe how you would build it.
+A I would use a convolutional network that has already been trained on a large collection of photos, because its early layers already find edges, colours and textures. I would replace its last layer with a new one that has five outputs and softmax, and train it on the leaf photos. I would keep back some of the photos for testing. To make the most of 400 photos, I would flip, rotate and change the brightness of the training images. I would test it on photos from different fields and cameras, and look at the result for each disease separately.
+P Transfer learning from a network that was trained on many photos
+P A new last layer with five outputs, and softmax
+P Data augmentation, with a suitable example
+P Some photos are kept back for testing
+P A check that suits the situation, such as testing each disease or other cameras
+E Explain why each choice suits a small collection.
+X "Collect a million photos" is not a practical answer for a farm.

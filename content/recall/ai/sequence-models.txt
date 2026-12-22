@@ -1,0 +1,281 @@
+@ Predicting the next word
+
+1 c def
+Q What is the main job of a language model?
+A To say **how likely** each possible **next token** is.
+P next word / next token / what comes next / what word comes / probability / probabilities / how likely / likely
+W to look up answers / to translate / to check grammar / to search the web
+E Everything that it writes comes from doing this again and again.
+X It does not look up its answers in a list.
+T c to predict the next word
+T i to look up answers
+
+2 c misc
+Q Put the steps of writing text in order: add it to the text, find the probabilities, choose one token.
+A **Find the probabilities**, **choose** one token, **add** it to the text; then repeat.
+P seq: probabilities & choose & add / seq: probability & choose & add / seq: 2 & 3 & 1 / seq: second & third & first / seq: find & choose & add
+W seq: add & choose / seq: choose & find / seq: add & find
+E The longer text is then the input for the next step.
+X The whole answer is not planned as one piece.
+T c find the probabilities, choose a token, add it to the text
+T i add it, choose one, find the probabilities
+
+3 c explain
+Q You ask a chatbot the same question twice, and get different answers. Why?
+A The next token is usually **chosen at random**, according to its **probability**.
+P random / randomly / chance / sample / samples / sampled / sampling / probability / probabilities / temperature
+W it forgot the answer / a different person replied / it learned from your question / the internet changed
+E At a very low temperature, the answers would be nearly the same.
+X It has not changed its mind.
+T c because it picks words at random based on their probabilities
+T i a different person replied
+
+4 c scen
+Q A chatbot writes a 300 word essay. Roughly how many separate predictions did it make?
+A About **400**: **one for each token**.
+P 400 / one for each token / one for every token / one per token / each token / every token / one for each word / each word / every word / one per word / 300 / hundreds
+W 1 or / just one / 10 / a million / 300 or / or 300
+E 300 words is about 400 tokens.
+X The essay does not appear in one go.
+T c about 400, one for each token
+T i just one
+
+@ Counting words
+
+5 c calc
+Q In some text, "ice" is followed by "cream" 6 times, by "cube" 3 times and by "is" once. What probability does a bigram model give to "cream" after "ice"?
+A **0.6**.
+P 0.6 / 60% / 6/10 / 3/5 / 6 out of 10
+W 6 or / 0.5 / 2/3 / 0.67
+E 6 out of the 10 times.
+X All of the followers must be counted, and not only the largest two.
+T c 0.6
+T i 6
+
+6 c output
+Q What does this program display?
+```python
+from collections import Counter
+text = "a cat and a dog and a cat".split()
+pairs = Counter(zip(text, text[1:]))
+print(pairs[("a", "cat")], pairs[("a", "dog")], pairs[("cat", "a")])
+```
+A **2 1 0**.
+P seq: 2 & 1 & 0
+W seq: 2 & 1 & 1 / seq: 3 & 1 & 0
+E "cat" is never followed directly by "a".
+X The order of the pair matters.
+T c 2 1 0
+T i 2 1 1
+
+7 c explain
+Q A bigram model writes "the cat sat on the log. the dog saw". Each pair is sensible, but the whole is not. Why?
+A It sees only **one word back**, so it **forgets** what came before.
+P one word / last word / previous word / word before / one back / only sees / only looks / only remembers / forgets / no memory / no context
+W it cannot spell / it has too much memory / it was written by a cat
+E It has no idea what the sentence is about.
+X More text to count from would not remove this limit.
+T c because it only looks at the previous word
+T i it cannot spell
+
+8 s explain
+Q Why not simply count sequences of ten words, to give the model a longer memory?
+A Nearly all of them **never appear** in the text, so the **counts are 0**.
+P never appear / never appears / not appear / don't appear / doesn't appear / never seen / not seen / never occur / counts are 0 / counts are zero / count is 0 / count is zero / too rare / rare / so rare / unique / too many possible / too many combinations / too many different / not enough text / not enough data / sparse
+W ten is an unlucky number / computers cannot count to ten / it is too short
+E People write new sentences all the time.
+X Storing the counts is a problem too, but the empty counts are the worse one.
+T c because most ten word sequences never appear in the data
+T i it is too short
+
+9 c scen
+Q On the same text, model A has a perplexity of 15 and model B has 60. Which is better, and what does the number mean?
+A **Model A**: it is **less surprised**, as if it were choosing between 15 likely words.
+P model a / 15 / lower / the letter a / first
+W model b / 60 / higher / second / 15 or / or 15
+E Lower perplexity means better predictions.
+X It is not a score where more is better.
+T c model A because it's less surprised
+T i model B
+
+10 s calc
+Q A model gives every one of 8 possible words the same probability. What is its perplexity?
+A **8**.
+P 8 / eight
+W 1/8 / 0.125 / 1 or / 64 / 3 or / 8 or / or 8
+E It is as unsure as somebody who picks one of 8 words by chance.
+X 0.125 is the probability of each word.
+T c 8
+T i 0.125
+
+@ Recurrent networks
+
+11 c def
+Q What is the hidden state of a recurrent network?
+A Its **memory** of **everything read so far**, kept as a list of numbers.
+P memory / remembers / remember / so far / previous words / earlier words / what it has read / what came before / what it has seen / summary
+W a secret password / the last layer / the next word / the training data
+E It is updated after every word.
+X It has a fixed size, however long the text is.
+T c its memory of the words so far
+T i the next word
+
+12 c explain
+Q A recurrent network uses the same weights at every step. What does this let it do?
+A Read a text of **any length**.
+P any length / different lengths / any size / long or short / however long / as long as / longer text / longer sentences / any number of words / variable length
+W read all of the words at once / remember for ever / work without weights
+E A sentence of 3 words and one of 300 need no change to the network.
+X It does not let it read all the words at the same time.
+T c it can handle sentences of any length
+T i read all of the words at once
+
+13 c output
+Q What does this program display?
+```python
+memory = 0
+for x in [8, 0, 0, 0]:
+    memory = 0.5 * memory + x
+print(memory)
+```
+A **1.0**.
+P 1
+W 8 / 0 or / 2 / 4
+E 8, then 4, then 2, then 1.
+X The memory of the first input fades at every step.
+T c 1.0
+T i 8
+
+14 c explain
+Q "The keys to the cabinet in the old hall were lost." Why does a plain recurrent network find "were" hard?
+A The word "keys" is **far back**, and its memory has **faded**.
+P far back / far away / long way / too far / distance / distant / fade / fades / faded / forget / forgets / forgotten / memory / vanish / vanishes / vanished / vanishing / earlier / long ago
+W it does not know the word keys / the sentence is too short / cabinets have no keys
+E "Hall" is close by, and would suggest "was".
+X More training alone does not cure it, because the gradients vanish.
+T c because keys is too far back and it has forgotten it
+T i the sentence is too short
+
+15 c explain
+Q Training a plain recurrent network on long texts is like training a very deep network. What goes wrong?
+A The **gradients vanish** on their way back through the steps.
+P vanish / vanishes / vanished / vanishing / shrink / shrinks / tiny / too small / smaller and smaller / explode / explodes / exploding
+W there are no gradients / it learns too fast / it uses too many labels
+E Each word is like another layer.
+X The number of weights does not grow with the length of the text.
+T c the gradients vanish
+T i it learns too fast
+
+@ LSTMs
+
+16 c misc
+Q What did the LSTM add to a recurrent network, so that it could remember for longer?
+A A separate **memory line**, the **cell state**, controlled by **gates**.
+P cell state / gate / gates / memory line / memory cell / separate memory / long term memory / extra memory
+W more words / a second language / attention only / a camera
+E Information can travel along it almost unchanged.
+X It is still a recurrent network, and reads one word at a time.
+T c a cell state with gates
+T i a second language
+
+17 c scen
+Q Match each to its LSTM gate: erasing old memory, and writing new information.
+A Erasing is the **forget gate**, and writing is the **input gate**.
+P seq: forget & input
+W seq: input & forget / seq: output & input / seq: forget & output
+E The output gate decides what is passed on now.
+X The input gate does not remove anything.
+T c the forget gate and the input gate
+T i the input gate and the forget gate
+
+18 s scen
+Q A gate in an LSTM gives the value 0.02 for one part of the memory. What happens to that part?
+A It is **almost completely blocked**, or erased.
+P blocked / block / blocks / erased / erase / erases / forgotten / forget / removed / nearly gone / almost gone / not let through / doesn't get through / does not get through / almost nothing / hardly / closed / shut / wiped
+W it is kept / it is let through / it is doubled / it is copied
+E 1 would let everything through.
+X The gate multiplies: it does not add.
+T c it is almost completely blocked
+T i it is let through
+
+@ From one sequence to another
+
+19 c misc
+Q In a translator made of two recurrent networks, what does the encoder do, and what does the decoder do?
+A The **encoder reads** the sentence, and the **decoder writes** the translation.
+P pair: encoder ~ reads / read / source / input / understands / original / squeezes / vector ; pair: decoder ~ writes / write / translation / output / generates / produces / creates
+W pair: encoder ~ writes ; pair: decoder ~ reads
+E Between them, there was only one vector.
+X The encoder does not produce any words of the translation.
+T c the encoder reads the sentence and the decoder writes the translation
+T i the encoder writes the translation and the decoder reads the sentence
+
+20 c explain
+Q Why did translations by these models get much worse for long sentences?
+A The **whole meaning** had to fit into **one vector** of a fixed size.
+P one vector / single vector / fixed size / fixed length / bottleneck / squeezed / squeeze / squashed / too much information / too much to fit / lost information / information is lost / not enough space / forget / forgets / forgot
+W long sentences have no meaning / the decoder was too fast / the words were too old
+E This was called the bottleneck.
+X A short sentence fits into the vector well.
+T c the whole sentence had to be squeezed into one vector
+T i the decoder was too fast
+
+21 c misc
+Q In 2014, a new idea let the decoder look back at every word of the source sentence. What is it called?
+A **Attention**.
+P attention
+W embedding / recursion / dropout / perplexity
+E At each step, the most relevant words are given the most weight.
+X It was added to recurrent networks at first, and only later replaced them.
+T c attention
+T i embedding
+
+22 s compare
+Q Give one advantage of a recurrent network over a bigram model.
+A It can use **words from much further back**, and not only the last one.
+P further back / longer memory / memory / remember / remembers / earlier words / more context / context / more than one word / whole sentence / all the words / previous words / everything before / not only the last / not just the last / longer
+W it needs no training / it is easier to understand / it never forgets
+E It also shares what it learns about similar words.
+X A bigram model is easier to understand and quicker to train.
+T c it can remember words from earlier in the sentence
+T i it never forgets
+
+23 s scen
+Q A phone suggests the next word as you type "see you". It suggests "tomorrow", "soon" and "later". How did it choose these?
+A They are the words with the **highest probability** after "see you", learned from **examples of text**.
+P highest probability / most likely / likely / most probable / probability / probabilities / most common / most often / often / frequent / common / learned / predict / predicts / training
+W it reads your mind / it uses alphabetical order / they are the longest words
+E It is a small language model.
+X It does not know whom you are writing to.
+T c they are the most likely words to come next
+T i it uses alphabetical order
+
+24 c misc
+Q Put these in order, from the earliest to the latest: LSTM, transformer, attention for translation.
+A **LSTM** (1997), **attention** (2014), **transformer** (2017).
+P seq: lstm & attention & transformer / seq: 1997 & 2014 & 2017 / seq: first & third & second / seq: 1 & 3 & 2
+W seq: transformer & attention / seq: attention & lstm / seq: transformer & lstm
+E The transformer kept attention and threw the recurrence away.
+X Attention is older than the transformer.
+T c LSTM, attention, transformer
+T i transformer, attention, LSTM
+
+25 s explain
+Q Give one reason why recurrent networks are slow to train on GPUs.
+A Each step must **wait for the one before it**, so the words **cannot be processed at the same time**.
+P wait / waits / one at a time / one by one / one after another / in order / in sequence / sequential / sequentially / not parallel / isn't parallel / can't be parallel / cannot be parallel / can't run in parallel / not at the same time / can't be done at the same time / cannot be processed at the same time / step by step / previous step
+W they have too few weights / GPUs cannot multiply / they use no numbers
+E Transformers removed this limit.
+X GPUs multiply very quickly: the trouble is the waiting.
+T c each word has to wait for the previous one so it can't be done in parallel
+T i GPUs cannot multiply
+
+26 s exam self exam=4
+Q Compare a bigram model, a recurrent network and an LSTM, when each has to finish the sentence "The bird that we saw in the garden this morning was ...".
+A A bigram model sees only "was", so it chooses a word that often follows "was", whatever the subject is. A recurrent network has read the whole sentence into its hidden state, but "bird" is far back, and its memory of the word may have faded. An LSTM has a separate cell state with gates, so it can keep "bird" for longer, and is more likely to choose a word such as "singing".
+P The bigram model uses only the last word
+P The recurrent network carries a memory of the earlier words
+P That memory fades over a long distance
+P The LSTM's gates and cell state keep important information for longer
+E Say what each model knows at the moment when it must choose.
+X It is wrong to say that the bigram model has forgotten "bird": it never knew it.

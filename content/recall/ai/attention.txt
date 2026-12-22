@@ -1,0 +1,280 @@
+@ Why context matters
+
+1 c scen
+Q "The trophy did not fit in the bag because it was too big." What does "it" stand for? And if "big" became "small"?
+A The **trophy**, and then the **bag**.
+P seq: trophy & bag
+W seq: bag & trophy / both the bag / both the trophy
+E One word changes the meaning of another that is far away.
+X The word "it" itself is exactly the same in both sentences.
+T c the trophy, then the bag
+T i the bag, then the trophy
+
+2 c explain
+Q An embedding table gives "bank" one fixed vector. What problem does this cause, and what does attention do about it?
+A "Bank" has **more than one meaning**; attention **updates its vector** with information from the **other words**.
+P more than one meaning / two meanings / different meanings / several meanings / river / money / context / other words / words around / surrounding / updates / update / nearby words
+W bank is spelled wrongly / it deletes the word / it makes the table larger
+E "River" nearby pulls the vector one way, and "money" pulls it the other way.
+X The table itself is not changed while the text is being read.
+T c bank can mean different things so attention uses the other words
+T i it deletes the word
+
+3 c compare
+Q Two related words are 60 words apart. How does the way that attention joins them differ from a recurrent network?
+A Attention joins them **directly**, in **one step**; a recurrent network must pass the information through **every word between**.
+P direct / directly / one step / single step / straight / any distance / no matter how far / however far / same time / at once / every word between / step by step / one at a time / one by one / fades / faded
+W attention is slower / they work in the same way / attention forgets
+E So nothing fades on the way.
+X The distance makes no difference to attention.
+T c attention connects them directly in one step
+T i they work in the same way
+
+@ Query, key and value
+
+4 c def
+Q In a library, you type words into the search box, and compare them with the labels on the books. Which is the query, and which are the keys?
+A The **search words** are the query, and the **labels** are the keys.
+P seq: query & keys & labels / pair: search / type / typed / box ~ query ; pair: label / labels / books ~ key / keys
+W seq: labels & query / pair: label / labels ~ query ; pair: search / type ~ key / keys
+E What is inside the book is the value.
+X In attention, every token has all three.
+T c the search words are the query and the labels are the keys
+T i the labels are the query and the search words are the keys
+
+5 c misc
+Q Which of a token's three vectors holds the information that is passed on to the others?
+A The **value**.
+P value / values
+W query / key
+E The query and the keys only decide how much of it is passed on.
+X The key is used for matching, and is not passed on.
+T c the value
+T i the key
+
+6 c misc
+Q Where do the numbers in the query, key and value matrices come from?
+A They are **learned in training**.
+P learn / learned / learnt / training / trained / backpropagation / gradient descent
+W a person writes them / a dictionary / they are always 1 / the user chooses them
+E So the model learns what to look for.
+X The same three matrices are used for every token.
+T c they are learned during training
+T i a person writes them
+
+@ The calculation
+
+7 c misc
+Q Put the four steps in order: softmax, blend the values, score, scale.
+A **Score**, **scale**, **softmax**, **blend**.
+P seq: score & scale & softmax & blend / seq: 3 & 4 & 1 & 2 / seq: third & fourth & first & second
+W seq: softmax & score / seq: blend & softmax / seq: scale & score
+E Match, make the numbers smaller, turn them into shares, and mix.
+X The blending needs the shares, so it comes last.
+T c score, scale, softmax, blend
+T i softmax, score, scale, blend
+
+8 c calc
+Q A query is `[2, 1]`, and a key is `[1, 3]`. What is the score?
+A **5**.
+P 5 / five
+W 7 / 6 or / 2 or / 3 or
+E The dot product: 2 times 1, plus 1 times 3.
+X It is one number, and not a list.
+T c 5
+T i [2, 3]
+
+9 c scen
+Q One query gives the scores 9, 1 and 0 with three keys. Which token will get the most attention, and why?
+A The **first**: its key **matches** the query best.
+P first / 9 / highest / largest / biggest
+W second / third / 0 or / last / all the same / 9 or / or 9
+E A large dot product means that the two vectors point the same way.
+X The others still get a little attention.
+T c the first because it has the highest score
+T i the last
+
+10 c misc
+Q What does the softmax do to the scores?
+A It turns them into **weights** between 0 and 1 that **add up to 1**.
+P add up to 1 / adds up to 1 / add to 1 / sum to 1 / total 1 / total of 1 / between 0 and 1 / probability / probabilities / weights / shares / percentages
+W makes them negative / sorts them / deletes the small ones / adds them all to the text
+E Each weight says what share of the blend a token gets.
+X The order of the scores does not change.
+T c turns them into weights that add up to 1
+T i sorts them
+
+11 c calc
+Q The weights are 0.75 and 0.25, and the values are `[4, 0]` and `[0, 8]`. What is the output?
+A `[3, 2]`
+P seq: 3 & 2
+W seq: 4 & 8 / seq: 2 & 4 / seq: 3 & 0
+E 0.75 times 4 is 3, and 0.25 times 8 is 2.
+X The output is a mixture of both values, and not the best one alone.
+T c [3, 2]
+T i [4, 0]
+
+12 c output
+Q What does this program display?
+```python
+query = [1, 2]
+keys = {"red": [2, 0], "car": [0, 3], "the": [0, 0]}
+scores = {w: sum(q * k for q, k in zip(query, key)) for w, key in keys.items()}
+print(scores["car"], max(scores, key=scores.get))
+```
+A **6 car**.
+P seq: 6 & car
+W seq: 3 & car / seq: 2 & red
+E The scores are 2 for "red", 6 for "car" and 0 for "the".
+X A key of zeros can never match anything.
+T c 6 car
+T i 2 red
+
+13 s explain
+Q Why are the scores divided by the square root of the length of the keys?
+A Long vectors give **large scores**, which would push the softmax to **nearly all or nothing**, and the **gradients would vanish**.
+P large / larger / big / bigger / huge / grow / grows / extreme / extremes / all or nothing / too high / too sharp / vanish / vanishes / vanishing / tiny gradients / small gradients / smaller
+W to make them whole numbers / to save memory / to put them in order
+E It keeps the scores in a sensible range.
+X It does not change which score is the largest.
+T c because big scores would push softmax to extremes
+T i to make them whole numbers
+
+14 s calc
+Q The keys have 16 numbers each, and a score is 12. What is the score after scaling?
+A **3**.
+P 3 / all: three
+W 0.75 / 192 / 48 / 4 or / 12
+E The square root of 16 is 4, and 12 divided by 4 is 3.
+X Dividing by 16 forgets the square root.
+T c 3
+T i 0.75
+
+@ All the tokens together
+
+15 c calc
+Q A sentence has 6 tokens. How many weights are in its attention matrix?
+A **36**.
+P 36
+W 6 or / 12 / 30 / 21
+E One row for each token, and one column for each token.
+X With a mask, some of them would be 0, but they are still there.
+T c 36
+T i 12
+
+16 c explain
+Q Why can a GPU work out attention for a whole sentence so quickly?
+A It is all **matrix multiplication**, done for every token **at the same time**.
+P matrix / matrices / same time / parallel / at once / simultaneously / not wait / don't wait / doesn't wait / no waiting
+W it skips most words / attention has no calculations / GPUs understand language
+E No token has to wait for the one before it.
+X None of the tokens is left out.
+T c because it's matrix multiplication done in parallel
+T i it skips most words
+
+17 c def
+Q What does a causal mask stop a token from doing?
+A Looking at the tokens that **come after** it.
+P after / future / later / ahead / next words / next word / next token / next tokens / following / peek / peeking
+W looking at itself / looking at earlier words / being changed / learning
+E So the model cannot simply copy the answer in training.
+X Earlier tokens can still be seen.
+T c looking at words that come after it
+T i looking at earlier words
+
+18 c output
+Q What does this program display?
+```python
+words = ["the", "cat", "sat"]
+print([[1 if key <= query else 0 for key in range(3)] for query in range(3)])
+```
+A `[[1, 0, 0], [1, 1, 0], [1, 1, 1]]`
+P seq: 1 & 0 & 0 & 1 & 1 & 0 & 1 & 1 & 1
+W seq: 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1
+E The first word sees only itself, and the last sees all three.
+X The 0s are the words in the future.
+T c [[1, 0, 0], [1, 1, 0], [1, 1, 1]]
+T i [[1, 1, 1], [0, 1, 1], [0, 0, 1]]
+
+19 s explain
+Q How is a masked score made to have a weight of exactly 0?
+A It is set to **minus infinity** before the softmax.
+P minus infinity / negative infinity / -infinity / infinity / -inf / very large negative / huge negative / very negative
+W it is set to 0 / it is set to 1 / it is deleted
+E e to the power of minus infinity is 0, and the other weights still add up to 1.
+X A score of 0 would still be given some weight.
+T c it is set to minus infinity before softmax
+T i it is set to 0
+
+20 c scen
+Q A translator is writing in French, and looks back at the English sentence. Which kind of attention is this?
+A **Cross attention**.
+P cross
+W self / masked / causal / multi head
+E The queries come from the French, and the keys and values come from the English.
+X In self attention, all three come from the same text.
+T c cross attention
+T i self attention
+
+@ Many heads
+
+21 c explain
+Q Why does a model use several attention heads, and not one?
+A Each head can follow a **different kind of relationship** between words.
+P different kind / different kinds / different relationship / different relationships / different things / different patterns / different pattern / different types / different type / different links / several relationships / many relationships / different aspects / focus on different / look for different / looks for different / learn different / learns different
+W in case one breaks / to use more electricity / to read faster
+E One may link "it" to its noun, while another links a verb to its subject.
+X All of the heads read the same tokens.
+T c each head can learn a different relationship
+T i in case one breaks
+
+22 c calc
+Q A model has 768 numbers for each token, and 12 heads. How many numbers does each head work with?
+A **64**.
+P 64
+W 768 / 9216 / 756 / 12
+E 768 divided by 12.
+X Each head does not get its own full copy.
+T c 64
+T i 768
+
+23 s misc
+Q What happens to the outputs of the heads at the end?
+A They are **joined together**, and **mixed** by one more matrix.
+P joined / join / concatenated / concatenate / combined / combine / put together / mixed / mix / merged / side by side / stuck together
+W the best one is kept / they are averaged only / they are printed / they are deleted
+E So each token has one vector again, as long as it was at the start.
+X None of the heads is thrown away.
+T c they are joined together and mixed
+T i the best one is kept
+
+24 s scen
+Q A head gives "it" a weight of 0.9 on "robot" and 0.1 spread over the rest. What has it probably learned to do?
+A To link a **pronoun** to the **thing it stands for**.
+P pronoun / pronouns / what it refers / refers to / refer to / stands for / stand for / what it means / noun / nouns / who it is
+W to count robots / to copy the last word / to ignore nouns / to delete the word it
+E Nobody told it to: this helped it to predict the next word.
+X The weights are not chosen by a person.
+T c it links pronouns to the noun they refer to
+T i to count robots
+
+25 s compare
+Q Attention weights add up to 1 for each token. What follows if one weight rises?
+A The **others must fall**.
+P fall / falls / lower / less / decrease / decreases / smaller / go down / goes down / drop / reduce / reduced / share
+W the others rise / nothing happens / the total becomes 2
+E Attention is shared out: a token cannot attend fully to everything.
+X The total stays at 1.
+T c the other weights must go down
+T i the others rise
+
+26 s exam self exam=5
+Q In "The bee landed on the flower because it was tired", explain step by step how attention can give "it" a vector that means "bee".
+A The token "it" makes a query, which says what it is looking for, such as a living thing. Every token has a key, and the dot product of the query with each key gives a score. The key of "bee" matches best, so its score is the highest. The scores are scaled and go through a softmax, which gives weights that add up to 1, with most of the weight on "bee". The new vector for "it" is the sum of all the value vectors, each multiplied by its weight, so it is made mostly of the information from "bee".
+P "it" makes a query, and every token has a key
+P The scores are dot products of the query with the keys
+P Softmax turns the scores into weights that add up to 1
+P The output is the weighted sum of the value vectors
+P Most of the weight is on "bee"
+E Use the words of the sentence at each step, and not only q, k and v.
+X The model does not look up a grammar rule about pronouns.

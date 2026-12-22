@@ -1,0 +1,288 @@
+@ Layers
+
+1 c misc
+Q Put the three kinds of layer in the order that data meets them.
+A **Input**, **hidden**, **output**.
+P seq: input & hidden & output
+W seq: hidden & input / seq: output & hidden / seq: input & output & hidden
+E There can be many hidden layers in the middle.
+X The hidden layer is not the first one.
+T c input, hidden, output
+T i hidden, input, output
+
+2 c def
+Q What makes a layer "dense", or fully connected?
+A **Every neuron** receives **every output** of the layer before it.
+P all: every neuron & every / all: all & connected / all: each neuron & every / all: every & connected / all: each & connected / all: all neurons & all / all: each neuron & all / connected to all / connected to every / connected to each
+W it has many neurons / it is heavy / the neurons are close together
+E So the number of weights grows very quickly.
+X It is about the connections, and not about the number of neurons.
+T c each neuron is connected to every neuron in the previous layer
+T i it has many neurons
+
+3 c explain
+Q Why are hidden layers called hidden?
+A Their outputs are **passed on inside** the network, and **never seen directly**.
+P not seen / never seen / aren't seen / can't see / cannot see / don't see / do not see / inside / in the middle / between / passed on / not shown / not the input or output / not visible / aren't visible / not input or output
+W they are secret / they are deleted / they are encrypted / nobody made them
+E Only the output layer gives the answer that we read.
+X Nothing is being kept secret: you can print their values.
+T c because they are in the middle and we don't see their outputs
+T i they are encrypted
+
+4 c scen
+Q A network sorts photos of 28 by 28 grey pixels into ten digits. How many values go in, and how many come out?
+A **784** in, and **10** out.
+P seq: 784 & 10 / seq: 784 & ten
+W seq: 28 & 10 / seq: 56 & 10 / seq: 10 & 784 / seq: 784 & 1
+E One input for each pixel, and one output for each class.
+X 28 plus 28 is not the number of pixels.
+T c 784 in and 10 out
+T i 28 in and 10 out
+
+5 c misc
+Q In the phrase "deep learning", what is deep?
+A The network: it has **many hidden layers**.
+P layers / layer
+W the ideas / the data / the thinking / the computer
+E A network with one hidden layer is usually called shallow.
+X It does not mean that the machine thinks deeply.
+T c it has many layers
+T i the thinking
+
+@ One layer, one multiplication
+
+6 c calc
+Q A layer has 6 inputs and 4 neurons. What is the shape of its weight matrix, if each row belongs to one neuron?
+A **4 by 6**.
+P seq: 4 & 6
+W seq: 6 & 4 / 24 by 1 / seq: 4 & 7
+E Each of the 4 neurons has a row of 6 weights.
+X 6 by 4 would have a row for each input.
+T c 4 by 6
+T i 6 by 4
+
+7 c calc
+Q Multiply the matrix with the rows `[1, 2]` and `[0, 3]` by the vector `[4, 5]`. What is the result?
+A `[14, 15]`
+P seq: 14 & 15
+W seq: 4 & 10 / seq: 4 & 23 / 29
+E 1 times 4 plus 2 times 5 is 14, and 0 times 4 plus 3 times 5 is 15.
+X Each row is used with the whole vector.
+T c [14, 15]
+T i [4, 23]
+
+8 c output
+Q What does this program display?
+```python
+W = [[1, -1], [2, 0]]
+b = [0, 1]
+x = [3, 5]
+z = [sum(w * v for w, v in zip(row, x)) + bias for row, bias in zip(W, b)]
+print([max(0, value) for value in z])
+```
+A `[0, 7]`
+P seq: 0 & 7
+W seq: 2 & 7 / seq: 0 & 6 / seq: -2 & 7
+E The sums are minus 2 and 7, and ReLU turns the first into 0.
+X The bias must be added before the activation.
+T c [0, 7]
+T i [2, 7]
+
+9 c explain
+Q Why does it help the hardware to write a layer as one matrix multiplication?
+A A **GPU** can do its thousands of multiplications **at the same time**.
+P same time / parallel / at once / gpu / gpus / simultaneously / graphics
+W it needs no memory / it uses fewer weights / it is easier to read
+E The answer is the same as working out each neuron in turn.
+X It does not change what the network has learned.
+T c GPUs can do matrix multiplications in parallel
+T i it uses fewer weights
+
+@ The forward pass
+
+10 c def
+Q What happens in a forward pass?
+A An input is carried **through the layers**, from the **input to the output**, to give a **prediction**.
+P through the network / through the layers / through each layer / through every layer / layer by layer / input to output / input to the output / prediction / predict / predicts / output is calculated / calculate the output / calculates the output / works out the output
+W the weights are updated / the errors go backwards / the network is deleted
+E Nothing is learned during it.
+X Changing the weights comes later.
+T c the input goes through each layer to get the output
+T i the weights are updated
+
+11 c calc
+Q For XOR, h1 is `ReLU(a + b)`, h2 is `ReLU(a + b - 1)`, and the output is `h1 - 2 * h2`. Work out h1, h2 and the output for `a = 1, b = 0`.
+A h1 is **1**, h2 is **0**, and the output is **1**.
+P seq: 1 & 0 & 1
+W seq: 1 & 0 & 0 / seq: 1 & 1 & 1 / seq: 0 & 0 & 0
+E 1 plus 0 minus 1 is 0, so h2 stays off.
+X h2 is on only when both inputs are 1.
+T c 1, 0, 1
+T i 1, 0, 0
+
+12 c output
+Q What does this program display?
+```python
+def relu(z):
+    return max(0, z)
+def network(a, b):
+    h1, h2 = relu(a + b), relu(a + b - 1)
+    return h1 - 2 * h2
+print([network(a, b) for a in (0, 1) for b in (0, 1)])
+```
+A `[0, 1, 1, 0]`
+P seq: 0 & 1 & 1 & 0
+W seq: 0 & 1 & 1 & 2 / seq: 0 & 0 & 0 & 1 / seq: 0 & 1 & 1 & 1
+E This is XOR, which a single neuron can never do.
+X For two 1s, h1 is 2 and h2 is 1, which gives 0.
+T c [0, 1, 1, 0]
+T i [0, 1, 1, 1]
+
+13 s explain
+Q How does a hidden layer make XOR easy for the output neuron?
+A It **moves the points** to new places, where **one straight line** can separate the classes.
+P moves the points / move the points / moves them / new places / new positions / new space / transforms / transform / straight line / one line / single line / rearranges / separable / separate
+W it removes two of the points / it adds more data / it guesses
+E Two of the four points even land on the same spot.
+X The original inputs are not changed.
+T c it moves the points so a straight line can separate them
+T i it removes two of the points
+
+@ Building up features
+
+14 c misc
+Q In a network that recognises faces, put these in order from the first layers to the last: eyes and noses, edges, whole faces.
+A **Edges**, **eyes and noses**, **whole faces**.
+P seq: edges & eyes & faces / seq: edges & noses & faces / seq: edges & eyes & face / seq: edge & eyes & face / seq: second & first & third / seq: 2 & 1 & 3
+W seq: faces & eyes / seq: eyes & edges / seq: faces & edges
+E Each layer builds on what the one before it has found.
+X The first layer sees only a few pixels at a time, so it cannot see a face.
+T c edges, eyes and noses, whole faces
+T i whole faces, eyes, edges
+
+15 c scen
+Q Who decided that one of the neurons should look for eyes?
+A **Nobody**: the network **learned** it, because it **reduced the loss**.
+P nobody / no one / learned / learnt / learns / training / trained / the network / itself / by itself / from the data / emerged
+W the programmer / an engineer / the user / a doctor
+E Useful detectors appear by themselves during training.
+X People choose the number of neurons, but not what each one looks for.
+T c nobody, it learned it from the data
+T i the programmer
+
+16 s explain
+Q One very wide hidden layer is enough in theory. Why are deep networks used instead?
+A They need **far fewer neurons**, because each layer **reuses** what the last one built.
+P fewer neurons / fewer parameters / fewer weights / less neurons / reuse / reuses / reused / build on / builds on / built on / combine / combines / efficient / more efficient / step by step / simple to complex / smaller
+W deep networks have no weights / one layer is illegal / wide layers are always wrong
+E Edges can be used again for eyes, for wheels and for letters.
+X It is not because a wide layer could not do the job.
+T c they need fewer neurons because layers build on each other
+T i deep networks have no weights
+
+@ Counting parameters
+
+17 c calc
+Q A dense layer has 10 inputs and 3 neurons. How many weights and how many biases does it have?
+A **30** weights and **3** biases.
+P seq: 30 & 3 / seq: 30 & three
+W seq: 30 & 10 / seq: 30 & 1 / seq: 13 & 3 / seq: 3 & 30
+E Each neuron has 10 weights and 1 bias.
+X The biases belong to the neurons, and not to the inputs.
+T c 30 weights and 3 biases
+T i 30 weights and 10 biases
+
+18 c calc
+Q A network has 4 inputs, a hidden layer of 5 neurons and 2 outputs. How many parameters does it have in all?
+A **37**.
+P 37
+W 30 / 11 / 40 / 25 or
+E The hidden layer has 4 times 5 plus 5, or 25, and the output layer has 5 times 2 plus 2, or 12.
+X 30 leaves out the biases.
+T c 37
+T i 30
+
+19 c output
+Q What does this program display?
+```python
+sizes = [3, 4, 1]
+print([a * b + b for a, b in zip(sizes, sizes[1:])])
+```
+A `[16, 5]`
+P seq: 16 & 5
+W seq: 12 & 4 / seq: 16 & 4
+E 3 times 4 plus 4, and 4 times 1 plus 1.
+X The part `+ b` counts the biases.
+T c [16, 5]
+T i [12, 4]
+
+20 s calc
+Q A model has 2 million parameters, and each takes 4 bytes. How many megabytes is that, using 1 MB as 1 million bytes?
+A **8** MB.
+P 8 / 8 mb / 8mb
+W 2 mb / 0.5 / 32 / 64 / 6 or
+E 2 million times 4 bytes is 8 million bytes.
+X Storing each number in 2 bytes would halve this.
+T c 8 MB
+T i 0.5 MB
+
+21 s scen
+Q The layer sizes are 784, 128, 64 and 10. Which layer has most of the parameters, and why?
+A The **first** one, from **784 to 128**: it joins the **largest number of inputs**.
+P first / 784 / 100480 / 100 480 / 100352 / 100 352
+W last / output / the 64 / second / the one with 10 / 784 or / or 784
+E It has about 100 000 of the 109 000.
+X More layers does not mean that each has the same share.
+T c the first layer because 784 times 128 is the biggest
+T i the last layer
+
+22 c scen
+Q Name the mistake: a student says that a layer with 100 inputs and 50 neurons has 5000 parameters.
+A The **biases** have been forgotten: there are **5050**.
+P didn't include the biases / did not include the biases / not include / no biases / without the biases / not added / didn't add the biases / bias / biases / 5050
+W the weights are wrong / it should be 150 / the answer is right
+E There are 50 more: one for each neuron.
+X 5000 is the correct number of weights.
+T c they forgot the 50 biases
+T i the answer is right
+
+23 s explain
+Q Several examples can go through the network together in one batch. What is gained?
+A **Speed**: one multiplication deals with **all of them at once**.
+P speed / faster / quicker / fast / at once / same time / parallel / efficient / less time / saves time
+W better accuracy on each one / fewer weights / no need for labels
+E They are stacked as the rows of one matrix.
+X Each example still gets its own answer.
+T c it is faster because they are all done at once
+T i fewer weights
+
+24 c scen
+Q How many output neurons would you use to predict tomorrow's temperature, and how many to choose between sunny, cloudy, rainy and snowy?
+A **1**, and **4**.
+P seq: 1 & 4 / seq: one & four / seq: 1 & four / seq: one & 4
+W seq: 4 & 1 / seq: 1 & 1 / seq: 4 & 4 / seq: 2 & 4
+E One number for regression, and one probability for each class.
+X The number of outputs depends on the question, and not on the inputs.
+T c 1 and 4
+T i 4 and 1
+
+25 s misc
+Q What does the input layer calculate?
+A **Nothing**: it only **holds the features**.
+P only holds / just holds / holds / stores / passes / pass / no calculation / no calculations / doesn't calculate / does not calculate / not calculate / no computing / no maths / just the features / just the input / just the data
+W the weighted sum / the loss / the average / the activation
+E That is why some people do not count it as a layer.
+X It has no weights of its own.
+T c it doesn't calculate anything, it just holds the input
+T i the weighted sum
+
+26 s exam self exam=4
+Q Explain how a network with several hidden layers can learn to recognise a bicycle in a photo, starting from nothing but pixels.
+A The input layer holds the brightness of the pixels. The first hidden layer learns to respond to simple things, such as edges at different angles. The next one combines the edges into curves, circles and corners. A later layer combines those into parts, such as a wheel, a saddle or handlebars, and the output layer gives a high probability for "bicycle" when enough of the parts are there. Nobody chose these features: they were found in training because they reduced the loss.
+P The first layers find simple features such as edges
+P Later layers combine them into shapes and parts
+P The output layer uses the parts to give the probability of a bicycle
+P The features are learned from examples, and not written by a person
+E Follow one object all the way through: edge, circle, wheel, bicycle.
+X Saying "the hidden layers process the image" explains nothing.

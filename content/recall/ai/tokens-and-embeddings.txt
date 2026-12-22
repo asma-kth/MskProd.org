@@ -1,0 +1,286 @@
+@ Tokens
+
+1 c def
+Q What does a tokeniser do to a piece of text?
+A It **splits** it into **tokens**, and gives each one an **ID number**.
+P split / splits / breaks / break / cuts / divides / divide / pieces / chunks / id / ids / number / numbers
+W translates it / deletes it / checks its spelling / encrypts it
+E The model then works with the numbers, and never with the letters.
+X It does not work out what the text means.
+T c it splits the text into tokens with ID numbers
+T i translates it
+
+2 c compare
+Q Give one drawback of using single characters as tokens, and one of using whole words.
+A Characters make the text **very long**, and each means **very little**; with whole words, a **new word is unknown**.
+P long / longer / no meaning / little meaning / meaningless / not much meaning / don't mean / too many tokens / more tokens / lots of tokens
+P unknown / new word / new words / won't know new words / doesn't know new words / don't know new words / can't read new words / can't deal with new words / can't handle new words / not in the vocabulary / isn't in the vocabulary / never seen / not seen / too many words / huge vocabulary / large vocabulary / hundreds of thousands / unseen / misspelt / misspelled / rare
+W characters are not allowed / words are too short
+E Pieces of words avoid both problems.
+X A longer list of words would never contain every name and typing mistake.
+T c characters make it too long and whole words can be unknown
+T p characters make the text very long
+T i characters are not allowed
+
+3 c scen
+Q A model has never seen the word "unclickable". How can it still read it?
+A It is built from **familiar pieces**, such as `un`, `click` and `able`.
+P pieces / piece / parts / part / split / splits / subword / subwords / smaller / chunks / un / prefix / broken
+W it looks in a dictionary / it skips it / it asks the user / it cannot read it
+E Common words stay whole, and rare words are split.
+X It does not have to be told the meaning of the new word.
+T c it splits it into smaller pieces that it knows
+T i it skips it
+
+4 c calc
+Q A token is about three quarters of an English word. About how many words is 2000 tokens?
+A About **1500**.
+P 1500 / 1 500
+W 2667 / 2000 / 500 / 2700 / 6000
+E Three quarters of 2000.
+X There are usually more tokens than words, and not fewer.
+T c 1500
+T i 2667
+
+5 c explain
+Q Why have language models been known to miscount the letters in "strawberry"?
+A They see it as **one or two tokens**, and **not as letters**.
+P token / tokens / not letters / not see letters / doesn't see / does not see / don't see / do not see / can't see / cannot see / pieces / chunks / whole word / as one / id / ids / numbers
+W they cannot count to ten / the word is too rare / they have no alphabet / they dislike fruit
+E The spelling is not directly visible to them.
+X It is not a sign that the model cannot do any arithmetic.
+T c because it sees tokens instead of letters
+T i they cannot count to ten
+
+6 c misc
+Q In byte pair encoding, which pair of neighbours is joined at each step?
+A The **most frequent** pair.
+P most frequent / most common / most often / highest count / happens most / appears most / occurs most / most times / biggest count
+W the first / the longest / the rarest / a random / alphabetical
+E The new symbol is added to the vocabulary, and the counting starts again.
+X The pairs are not chosen by their meaning.
+T c the most common pair
+T i the rarest
+
+7 c output
+Q What does this program display?
+```python
+from collections import Counter
+words = {"hug": 5, "mug": 3, "hut": 2}
+pairs = Counter()
+for word, n in words.items():
+    for a, b in zip(word, word[1:]):
+        pairs[a + b] += n
+print(pairs.most_common(1))
+```
+A `[('ug', 8)]`
+P seq: ug & 8
+W seq: hu & 7 / seq: ug & 2 / seq: hug & 5
+E "ug" is in "hug" 5 times and in "mug" 3 times.
+X "hu" comes second, with 7.
+T c [('ug', 8)]
+T i [('hu', 7)]
+
+8 s explain
+Q In a tokeniser made from English text, why does a sentence in another language often need more tokens?
+A Its words were **rare in the training text**, so they are **split into many small pieces**.
+P rare / rarer / less common / not common / aren't common / isn't common / fewer examples / not seen / less often / not in the vocabulary / aren't in the vocabulary / isn't in the vocabulary / small pieces / smaller pieces / more pieces / many pieces / split into more / split more / trained on english / mostly english
+W other languages have longer sentences / other languages have no words / it is translated first
+E That can make it slower, and more expensive, for people who use those languages.
+X It says nothing about how complicated the language is.
+T c its words were rare so they get split into more pieces
+T i it is translated first
+
+@ Why one hot fails
+
+9 c explain
+Q With one hot vectors, how far is "cat" from "kitten", compared with "cat" from "volcano"?
+A **Exactly as far**: every pair is the **same distance** apart.
+P same distance / same / equal / equally / exactly as far / no difference / not closer / isn't closer / identical / just as far
+W closer / nearer / kitten is closer / further away
+E So nothing that is learned about cats helps with kittens.
+X People know that the words are related, but the vectors do not show it.
+T c the same distance
+T i kitten is closer
+
+10 c calc
+Q A vocabulary has 30 000 tokens. How many 0s are there in the one hot vector of one token?
+A **29 999**.
+P 29999 / 29 999
+W 30000 / 30 000 / 1 or / 0
+E There is just one 1.
+X That is a great waste of memory.
+T c 29 999
+T i 30 000
+
+@ Embeddings
+
+11 c def
+Q What is an embedding?
+A A **list of numbers** that stands for the **meaning** of a token.
+P list of numbers / vector / vectors / numbers that represent / numbers representing / represents the meaning / represent the meaning / meaning / dense
+W a picture inside a page / the ID of a token / a translation / a password
+E Tokens with similar meanings have lists that are close together.
+X The ID is only one number, and says nothing about meaning.
+T c a vector of numbers that represents a word's meaning
+T i the ID of a token
+
+12 c scen
+Q In a good embedding space, which is nearest to "bus": "train", "banana" or "sing"? What does this show?
+A **Train**: words with **similar meanings** are **close together**.
+P train
+W banana / sing
+E Groups appear by themselves: vehicles, food, animals.
+X It is not because the words are spelled alike.
+T c train, because similar meanings are close together
+T i banana
+
+13 c output
+Q What does this program display?
+```python
+word = {"king": [9, 1], "man": [2, 1], "woman": [2, 8]}
+print([k - m + w for k, m, w in zip(word["king"], word["man"], word["woman"])])
+```
+A `[9, 8]`
+P seq: 9 & 8
+W seq: 13 & 10 / seq: 9 & 1 / seq: 7 & 0
+E 9 minus 2 plus 2, and 1 minus 1 plus 8.
+X In a real model, this place is close to "queen".
+T c [9, 8]
+T i [13, 10]
+
+14 s scen
+Q Paris minus France plus Italy lands near which word? What does the direction from "France" to "Paris" stand for?
+A Near **Rome**: the direction means "**capital of**".
+P rome
+W milan / venice / berlin / pizza / italy
+E The same step works for many countries.
+X Nobody taught the model what a capital is.
+T c Rome, the direction means capital city
+T i Milan
+
+15 c misc
+Q Cosine similarity is 1 for two vectors. What does this tell you? And what if it is 0?
+A 1: they point in the **same direction**, and are very similar. 0: they are **unrelated**.
+P same direction / same way / very similar / similar / identical / alike / same meaning / parallel
+P unrelated / not related / aren't related / no relation / nothing in common / right angle / right angles / 90 / perpendicular / not similar / aren't similar / different
+W seq: 1 & opposite / seq: 1 & unrelated & 0 & same
+E Minus 1 would mean that they are opposite.
+X 0 does not mean that they are equal.
+T c 1 means the same direction and 0 means unrelated
+T p 1 means they point the same way
+T i 1 means they are opposite
+
+16 s calc
+Q What is the cosine similarity of `[3, 4]` and `[4, 3]`? Both have a length of 5.
+A **0.96**.
+P 0.96 / 24/25
+W 24 / 1 or / 0.5 / 0.48
+E The dot product is 24, and 24 divided by 5 times 5 is 0.96.
+X 24 must still be divided by the two lengths.
+T c 0.96
+T i 24
+
+17 s explain
+Q Why does cosine similarity divide by the lengths of the vectors?
+A So that only their **direction** counts, and not how **long** they are.
+P direction / angle / length doesn't matter / length does not matter / length not matter / length shouldn't matter / ignore the length / ignores the length / ignoring the length / not the length / not how long / how long / size doesn't matter / fair
+W to make the numbers larger / to save memory / to make them negative
+E Two texts on one subject should match, even if one vector is longer.
+X It does not change the direction of either vector.
+T c so only the direction matters
+T i to save memory
+
+@ How they are learned
+
+18 c scen
+Q "I fed the ___ this morning." Why will a model give "cat" and "dog" similar embeddings?
+A They appear in **similar contexts**: the **same words** are found around them.
+P context / contexts / same sentences / similar sentences / same words around / similar words around / same places / similar places / around them / next to / surrounded / either fits / both fit / could both / same gap / used in the same way / used in similar ways / used the same way
+W they are both three letters long / a person told it / they look alike
+E Words that keep the same company have similar meanings.
+X Nobody labelled them as animals.
+T c they appear in the same kinds of sentences
+T i they are both three letters long
+
+19 c misc
+Q Word2vec learned good embeddings from ordinary text. What was it trained to predict?
+A The **words nearby**, or the **missing word** in the middle.
+P nearby / neighbouring / neighbour / neighbours / surrounding / around / next to / missing word / middle / context / next word
+W the meaning / the translation / the spelling / the author
+E The embeddings are the weights that made these predictions work.
+X No person had to write down any meanings.
+T c the words around a given word
+T i the translation
+
+20 c scen
+Q An embedding places "nurse" closer to "she" and "engineer" closer to "he". Where does this come from?
+A From the **text it learned from**: it **copies the stereotypes** in human writing.
+P text / training data / data / writing / human / humans / people / stereotype / stereotypes / bias / biased / learned from
+W the programmer typed it in / the grammar of english / it is a law of nature
+E A system that uses these embeddings can pass the bias on.
+X It is not a fact about nurses or engineers.
+T c the training text contained those stereotypes
+T i the programmer typed it in
+
+21 s explain
+Q Name one thing that a search engine can do with embeddings that it cannot do by matching words.
+A It can find a page with the **same meaning** but **different words**.
+P same meaning / similar meaning / similar meanings / meaning / different words / synonym / synonyms / related / other words / not the exact / without the exact / doesn't contain / does not contain
+W find a page faster than light / count the pages / find the exact word
+E "How to fix a flat tyre" can match "repairing a puncture".
+X Finding the exact word is what the old method does.
+T c find results with a similar meaning even if the words are different
+T i find the exact word
+
+22 c compare
+Q Compare the size of a one hot vector with that of an embedding, for a vocabulary of 50 000 tokens.
+A One hot: **50 000 numbers**, nearly all 0. Embedding: a few **hundred or thousand** numbers, all useful.
+P 50000 / 50 000 / much longer / far longer / longer / much bigger / bigger / larger / huge
+P hundred / hundreds / few hundred / thousand / 768 / much shorter / shorter / smaller / far fewer / fewer
+W seq: embedding & 50000 & one hot & hundred / they are the same size
+E Fewer numbers, and each of them carries some meaning.
+X The embedding is not a shortened list of 0s and 1s.
+T c one hot has 50000 numbers but an embedding only has a few hundred
+T p one hot has 50000 numbers
+T i they are the same size
+
+23 s misc
+Q How does a model get the embedding of the token whose ID is 57?
+A It **looks up row 57** of the **embedding matrix**.
+P row 57 / look up / looks up / lookup / row / table / matrix
+W it multiplies 57 by 2 / it asks the internet / it works out the spelling
+E The rows were learned in training, like all the other weights.
+X The number 57 has no meaning of its own.
+T c it looks up row 57 in the embedding matrix
+T i it asks the internet
+
+24 c explain
+Q Embeddings have hundreds of dimensions. Why do pictures of them show only 2 or 3?
+A **Nobody can picture** hundreds, so they are **squashed** down to be drawn.
+P can't picture / cannot picture / can't see / cannot see / can't draw / cannot draw / can't imagine / cannot imagine / can't visualise / cannot visualise / impossible to draw / squashed / squash / reduced / reduce / simplified / easier to see / only see 3 / see in 3 / picture / visualise / draw
+W the others are empty / the others are secret / to save ink
+E Some of the distances are changed when this is done.
+X The model itself uses all the dimensions.
+T c because we can't picture hundreds of dimensions
+T i the others are empty
+
+25 s scen
+Q Two reviews say "great film" and "not a great film". Why can comparing the average of their word embeddings go wrong?
+A The averages are **nearly the same**, but the **meanings are opposite**: the average ignores **order**, and hardly notices "not".
+P nearly the same / almost the same / very similar / similar / close / opposite / order / same words / one word
+W the words have no embeddings / films cannot be compared / averages are always 0
+E Models that look at context, such as transformers, do better.
+X The embeddings of the single words are not wrong.
+T c the averages are almost the same even though the meaning is opposite
+T i averages are always 0
+
+26 s exam self exam=4
+Q Explain how the sentence "The puppy slept" is prepared for a language model, and why embeddings are better than one hot vectors.
+A The sentence is split into tokens, for example `The`, `pup`, `py` and `slept`, and each is given its ID from the vocabulary. Each ID is used to look up a row of the embedding matrix, so that the model receives one vector for each token. A one hot vector would be as long as the whole vocabulary, nearly all zeros, and would make "puppy" as different from "dog" as from "bus". In an embedding, similar words are close together, so what is learned about one helps with the other.
+P The text is split into tokens, each with an ID
+P Each ID is used to look up an embedding
+P One hot vectors are very long, or are all equally far apart
+P Embeddings place similar meanings close together
+E Use the words of the sentence in your example.
+X The model does not read the letters p, u, p, p and y.

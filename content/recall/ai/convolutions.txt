@@ -1,0 +1,279 @@
+@ Why not a dense layer
+
+1 c explain
+Q Give one reason why a dense layer is a poor first layer for a large photo.
+A It would need a **huge number of weights**, and it **ignores which pixels are next to each other**.
+P too many weights / huge number / so many weights / millions of weights / many weights / millions / too many parameters / many parameters / lots of weights / lots of parameters / neighbour / neighbours / neighbouring / next to each other / close together / nearby / position / where the pixels / structure / layout
+W it cannot read colours / it is too small / photos have no numbers
+E It would also have to learn a cat again for every position.
+X It would run, but wastefully.
+T c it would need millions of weights
+T i it cannot read colours
+
+2 c explain
+Q In a convolutional layer, the same small set of weights is used all over the image. What is gained?
+A **Far fewer weights**, and a pattern is **recognised wherever it appears**.
+P fewer weights / fewer parameters / less weights / less parameters / anywhere / wherever / any position / everywhere / any place / every position / all positions / less memory
+W more weights / better colours / the image gets larger / no training is needed
+E This is called weight sharing.
+X Each position does not learn its own weights.
+T c it needs fewer weights and finds the pattern anywhere
+T i more weights
+
+3 c scen
+Q A cat moves from the left side of a photo to the right. Why can a convolutional layer still find its ear?
+A The **same kernel slides over every part** of the image.
+P slide / slides / slid / sliding / moves over / moves across / every part / every position / all positions / each position / whole image / entire image / everywhere / same kernel / same filter / same weights / shared weights / weight sharing
+W it has a separate kernel for each side / it remembers the first photo / cats have two ears
+E A dense layer would treat the two positions as completely different.
+X It does not need to see the cat in both places in training.
+T c the same kernel is used across the whole image
+T i it has a separate kernel for each side
+
+@ How it works
+
+4 c def
+Q What is a kernel?
+A A **small grid of weights** that **slides over** the image.
+P grid / weights / filter / small matrix / slides / slide / moves over / moves across / small window / 3 by 3 / 3 x 3 / 3x3
+W a whole image / one pixel / the core of the operating system / a label
+E It is often 3 by 3, and is also called a filter.
+X The word has another meaning in operating systems.
+T c a small grid of weights that slides over the image
+T i the core of the operating system
+
+5 c misc
+Q At each position, what does the kernel do with the pixels under it? Give both steps in order.
+A **Multiply** each pixel by its weight, and then **add up** the results.
+P seq: multiply & add / seq: multiplies & adds / seq: multiply & sum / seq: multiplies & sums / seq: multiplied & added / seq: times & add / seq: product & sum / seq: products & add / seq: multiply & total / dot product / weighted sum
+W seq: add & multiply / finds the largest / sorts them / averages only
+E Nine multiplications and one sum give one number.
+X Taking the largest value is pooling.
+T c multiply each pixel by the weight and add them up
+T i finds the largest
+
+6 c calc
+Q A 3 by 3 patch is all 2s, and the kernel is all 1s. What number comes out?
+A **18**.
+P 18
+W 9 or / 6 or / 2 or / 36
+E Nine lots of 2.
+X 6 would be only one row.
+T c 18
+T i 6
+
+7 c calc
+Q Each row of a patch is `0, 5, 5`, and each row of the kernel is `-1, 0, 1`. All three rows are the same. What number comes out?
+A **15**.
+P 15
+W 30 / 5 or / 0 or / 10
+E Each row gives 0 plus 0 plus 5, and there are three rows.
+X The middle column is multiplied by 0.
+T c 15
+T i 30
+
+8 c explain
+Q The kernel with rows `-1, 0, 1` is placed on a patch that is all one colour. What comes out, and why?
+A **0**: the left and right columns **cancel out**.
+P 0 / zero / cancel / cancels / nothing changes / no edge / no change
+W a large number / 9 / 255 / the colour itself / 0 or / or 0
+E It responds only where the brightness changes.
+X A bright patch gives 0 as well, if it is all equally bright.
+T c 0 because there's no edge
+T i a large number
+
+9 c output
+Q What does this program display?
+```python
+row = [0, 0, 9, 9, 9, 0]
+kernel = [-1, 0, 1]
+print([sum(row[i + j] * kernel[j] for j in range(3)) for i in range(4)])
+```
+A `[9, 9, 0, -9]`
+P seq: 9 & 9 & 0 & -9 / seq: 9 & 9 & 0 & minus 9
+W seq: 0 & 9 & 9 & 0 / seq: 9 & 18
+E Positive where it gets brighter, 0 where it is flat, and negative where it gets darker.
+X The output is shorter than the row, because the kernel must fit inside it.
+T c [9, 9, 0, -9]
+T i [0, 9, 9, 0]
+
+10 c def
+Q One kernel has slid over the whole image. What do we call the grid of its results, and what does it show?
+A A **feature map**: it shows **where the kernel's pattern appears**.
+P feature map / feature maps / activation map
+W the original image / a list of labels / a map of the world / the weights
+E Large values mean "the pattern is here".
+X It is not a picture of the features of a face.
+T c a feature map, showing where the pattern was found
+T i the original image
+
+@ Kernels
+
+11 c scen
+Q Every weight in a 3 by 3 kernel is one ninth. What does this kernel do to a photo?
+A It **blurs** it: each pixel becomes the **average** of its neighbours.
+P blur / blurs / blurred / blurry / smooth / smooths / softer / average / averages / mean / less noise
+W sharpens / finds edges / makes it brighter / rotates
+E Noise is smoothed out, and so are sharp edges.
+X The weights add up to 1, so the brightness does not change.
+T c it blurs it
+T i sharpens it
+
+12 c compare
+Q Engineers once designed kernels by hand. Where do the kernels of a modern network come from?
+A They are **learned in training**, by **backpropagation**.
+P learn / learned / learnt / learns / training / trained / backpropagation / gradient descent / from the data / from examples
+W engineers still write them / from the camera / they are random for ever
+E They start as random numbers.
+X People choose how many kernels there are, and their size.
+T c they are learned during training
+T i engineers still write them
+
+13 s scen
+Q What kind of edge does the kernel with the rows `-1, -1, -1`, `0, 0, 0` and `1, 1, 1` find?
+A A **horizontal** edge: the brightness changes from **top to bottom**.
+P horizontal / top to bottom / above and below / sideways line / across
+W vertical / diagonal / circle / left to right / no edge
+E It takes the top row away from the bottom row.
+X A vertical edge needs the weights to change from left to right.
+T c a horizontal edge
+T i a vertical edge
+
+@ Stride and padding
+
+14 c def
+Q What does a stride of 2 mean?
+A The kernel **moves 2 pixels** at a time.
+P 2 pixels / two pixels / moves 2 / moves two / moves by 2 / jumps 2 / jumps two / jump of 2 / jump of two / skips / every other / every second / steps of 2 / steps of two
+W the kernel is 2 wide / there are 2 kernels / the image has 2 colours
+E The output is about half as wide and half as high.
+X It is not the size of the kernel.
+T c it moves 2 pixels each time
+T i the kernel is 2 wide
+
+15 c calc
+Q A 3 by 3 kernel slides over an 8 by 8 image, with stride 1 and no padding. How wide is the output?
+A **6**.
+P 6 / 6 by 6 / 6x6 / six
+W 8 or / 5 or / 3 or / 9
+E 8 minus 3, plus 1.
+X It is smaller than the image, because the kernel must stay inside.
+T c 6
+T i 8
+
+16 s calc
+Q A 5 by 5 kernel is used on a 32 by 32 image, with padding 2 and stride 1. How wide is the output?
+A **32**.
+P 32
+W 28 / 30 / 36 / 27 / 32 or / or 32
+E 32 plus 4 minus 5, plus 1.
+X Without the padding it would be 28.
+T c 32
+T i 28
+
+17 c output
+Q What does this program display?
+```python
+def size(n, k, padding, stride):
+    return (n + 2 * padding - k) // stride + 1
+print(size(7, 3, 0, 2), size(10, 3, 1, 1))
+```
+A **3 10**.
+P seq: 3 & 10
+W seq: 5 & 10 / seq: 3 & 8 / seq: 4 & 10
+E 4 divided by 2, plus 1; and 9 plus 1.
+X Padding is added on both sides, so it is doubled.
+T c 3 10
+T i 5 10
+
+18 c explain
+Q Why might you add a border of zeros around an image?
+A So that the **output is not smaller**, and the **edges** of the image are used properly.
+P not smaller / isn't smaller / not shrink / doesn't shrink / does not shrink / same size / stays the same / keep the size / keeps the size / edge / edges / border pixels / corner / corners / centred
+W to make it prettier / to hide the edges / to remove noise / to add colour
+E This is called padding.
+X The zeros are not part of the picture, so the kernel must learn to cope with them.
+T c so the output stays the same size
+T i to make it prettier
+
+@ Colours and many filters
+
+19 c calc
+Q How many weights does one 3 by 3 kernel have for a colour image, not counting the bias?
+A **27**.
+P 27 / 3 x 3 x 3 / 3*3*3
+W 9 or / 81 / 12 / 28
+E It covers the red, green and blue values of each pixel.
+X 9 is right for a greyscale image.
+T c 27
+T i 9
+
+20 c scen
+Q A layer has 64 kernels. How many feature maps come out?
+A **64**: one for each kernel.
+P 64
+W 1 or / 192 / 3 or / 128 / 64 or / or 64
+E Each kernel looks for a different pattern.
+X The three colours do not give three maps for each kernel.
+T c 64
+T i 192
+
+21 s calc
+Q A layer has 16 kernels, each 3 by 3, over 3 channels, and each has a bias. How many parameters are there?
+A **448**.
+P 448
+W 432 / 144 / 160 / 27
+E 27 plus 1 is 28, and 28 times 16 is 448.
+X 432 leaves out the biases.
+T c 448
+T i 432
+
+22 s explain
+Q The image gets ten times wider. How does the number of weights in a convolutional layer change?
+A It **does not change**.
+P not change / doesn't change / does not change / no change / stays the same / stay the same / same number / unchanged / the same
+W ten times more / 100 times more / it doubles / it falls
+E The same kernels simply slide further.
+X The number of multiplications does grow.
+T c it stays the same
+T i ten times more
+
+23 s explain
+Q Why does a layer learn many kernels, and not just one?
+A Each finds a **different pattern**, such as edges at different angles, or a colour.
+P different pattern / different patterns / different feature / different features / different things / different edges / different shapes / different angles / many patterns / many features / several features / various / more patterns / more features
+W to make a copy in case one breaks / to use more memory / one is not allowed
+E One kernel can answer only one question about each patch.
+X Two identical kernels would be a waste.
+T c each one detects a different feature
+T i to make a copy in case one breaks
+
+24 c scen
+Q A neuron multiplies its inputs by weights and adds them up. How is one step of a convolution like this?
+A It is the **same calculation**, a **dot product**, on a **small patch**.
+P same / dot product / weighted sum / multiply and add / multiplies and adds / patch / also multiplies
+W it is completely different / it finds the maximum / it has no weights
+E A convolutional layer is like a small neuron that is used at every position.
+X The difference is that the same weights are used again and again.
+T c it is the same, a weighted sum of a patch
+T i it has no weights
+
+25 s scen
+Q A kernel gives a large value in the top left of the feature map, and values near 0 everywhere else. What does this tell you?
+A The pattern was found in the **top left** of the image, and **nowhere else**.
+P top left / corner / only there / one place / only in / found there / appears there / is there
+W the image is dark / the kernel is broken / the pattern is everywhere
+E The position in the map matches the position in the image.
+X Values near 0 are useful information as well.
+T c the pattern is in the top left of the image
+T i the pattern is everywhere
+
+26 s exam self exam=4
+Q Explain how a convolutional layer with one 3 by 3 kernel finds the vertical edges in a photo, and why it needs so few weights.
+A The kernel has negative weights on its left and positive weights on its right. It is placed on a patch, each pixel is multiplied by the weight above it, and the nine results are added. If the patch is the same on both sides, the result is 0, but if it gets brighter from left to right, the result is large. The kernel slides over the whole photo, and each result is written into the feature map, so the edges show up as large values. It needs only nine weights and a bias, because the same ones are used at every position.
+P The weights are multiplied by the pixels of a patch, and added
+P The result is large where the brightness changes from left to right, and 0 where it does not
+P The kernel slides over the image, and the results form a feature map
+P The same weights are shared by every position
+E Describe one patch first, and then the sliding.
+X The kernel does not know what an edge is: it only multiplies and adds.

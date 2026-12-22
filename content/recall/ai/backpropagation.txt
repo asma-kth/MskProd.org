@@ -1,0 +1,283 @@
+@ The blame problem
+
+1 c explain
+Q A network with a million weights gives a wrong answer. What must be found out before it can improve?
+A **How much each weight was to blame**, and so **how to change** it.
+P blame / to blame / each weight / which weight / which weights / every weight / how much / contributed / responsible / how to change / caused / credit
+W how many examples there are / who wrote the code / how fast it is
+E This is called the credit assignment problem.
+X Changing all the weights by the same amount would not work.
+T c which weights caused the error and by how much
+T i who wrote the code
+
+2 c def
+Q What does backpropagation calculate?
+A The **gradient of the loss** for **every weight**.
+P gradient / gradients / slope / slopes / derivative / derivatives / how the loss changes / how much each weight / how much the loss changes / contribution of each / effect of each / effect of every
+W the predictions / the accuracy / the learning rate / the number of layers
+E It finds them all in one sweep backwards.
+X It does not itself change any weight.
+T c the gradient for each weight
+T i the predictions
+
+3 c compare
+Q Backpropagation and gradient descent work together. Which one finds the gradients, and which one uses them to change the weights?
+A **Backpropagation finds** them, and **gradient descent uses** them.
+P seq: backpropagation & gradient descent / seq: backprop & gradient descent / pair: backpropagation / backprop ~ finds / find / calculates / works out / first ; pair: gradient descent ~ uses / changes / change / updates / update / second
+W seq: gradient descent & backpropagation / seq: descent finds & backpropagation / they are the same
+E They are two different steps of one loop.
+X Backpropagation is not another kind of gradient descent.
+T c backpropagation finds them and gradient descent uses them
+T i gradient descent finds them and backpropagation uses them
+
+4 s explain
+Q You could nudge each weight a little and see how the loss changes. Why is that hopeless for a million weights?
+A It needs at least **one forward pass for each weight**: a **million** for a single step.
+P each weight / every weight / million / one at a time / forward pass for / too slow / too long / slow / time / so many passes / too many
+W it gives random answers / weights cannot be nudged / it needs more labels
+E Backpropagation costs only about as much as two forward passes.
+X The method gives nearly the right gradients, but far too slowly.
+T c it would take a million forward passes so it's too slow
+T i weights cannot be nudged
+
+@ The chain rule
+
+5 c calc
+Q Gear B turns 4 times for each turn of A, and gear C turns 5 times for each turn of B. How many times does C turn for each turn of A?
+A **20**.
+P 20 / twenty
+W 9 / 1.25 / 0.8
+E Rates multiply along a chain.
+X Adding them would give 9.
+T c 20
+T i 9
+
+6 c calc
+Q `dy/du = 3` and `du/dx = -2`. What is `dy/dx`?
+A `-6`
+P -6 / minus 6 / negative 6
+W 1 / 6 with no sign / 5 / -1.5
+E The chain rule multiplies the two.
+X The minus sign is kept.
+T c -6
+T i 1
+
+7 c def
+Q State the chain rule in words, for y that depends on u, when u depends on x.
+A **Multiply** the rate of y with respect to u **by** the rate of u with respect to x.
+P multiply / multiplied / multiplying / times / product
+W add / divide / subtract / take away
+E That is why slopes multiply as they go back through the layers.
+X It is not a sum.
+T c you multiply the two derivatives
+T i you add the two derivatives
+
+@ Forward, then backward
+
+8 c misc
+Q Put these steps of training in order: update the weights, forward pass, backward pass, work out the loss.
+A **Forward pass**, **loss**, **backward pass**, **update**.
+P seq: forward & loss & backward & update / seq: 2 & 4 & 3 & 1 / seq: second & fourth & third & first
+W seq: backward & forward / seq: update & forward / seq: loss & forward / seq: update & backward
+E The loop is repeated for every batch.
+X The weights are changed only after the gradients are known.
+T c forward pass, loss, backward pass, update the weights
+T i update the weights, forward, backward, loss
+
+9 c misc
+Q In the backward pass, where does the calculation begin, and which way does it travel?
+A At the **loss**, or **output**, and it travels back **towards the input**.
+P seq: loss & input / seq: output & input / seq: loss & back / seq: output & back / seq: end & start / seq: end & beginning / seq: last & first / seq: loss & first / right to left
+W seq: input & output / seq: input & loss / left to right / seq: first & last
+E Each layer passes the message to the layer before it.
+X The forward pass is the one that begins at the input.
+T c it starts at the loss and goes back to the input
+T i it starts at the input and goes to the output
+
+10 c calc
+Q In `u = w * x`, x is 5, and a gradient of 0.2 arrives at u. What is the gradient for w?
+A **1**.
+P 1 / 1.0
+W 0.2 / 5.2 / 25 / 0.04
+E The gradient that arrives is multiplied by x.
+X A larger input makes its weight take more of the blame.
+T c 1
+T i 0.04
+
+11 c calc
+Q In `z = u + b`, a gradient of 0.3 arrives at z. What gradient is passed to b?
+A **0.3**.
+P 0.3
+W 0.15 / 0 or / 1 or / 0.6 / 0.3 or / or 0.3
+E An addition passes the gradient on, unchanged, to both of its inputs.
+X It is not shared out between them.
+T c 0.3
+T i 0.15
+
+12 s output
+Q What does this program display?
+```python
+w, x, b, y = 2, 3, 1, 5
+u = w * x
+z = u + b
+e = z - y
+de = 2 * e
+print([e * e, de * x, de])
+```
+A `[4, 12, 4]`
+P seq: 4 & 12 & 4
+W seq: 2 & 12 & 4 / seq: 4 & 6 & 2 / seq: 4 & 4 & 12
+E The loss is 4, the gradient for w is 12, and the gradient for b is 4.
+X e is 2, so its square and its double happen to be the same here.
+T c [4, 12, 4]
+T i [4, 4, 12]
+
+13 s explain
+Q Why must the values from the forward pass be remembered?
+A The backward pass **needs them** to work out the gradients: the gradient of a weight uses its **input**.
+P backward pass / backwards / backward / work out the gradient / work out the gradients / calculate the gradient / calculate the gradients / find the gradient / find the gradients / used later / needed later / gradient / gradients / derivative / derivatives
+W to print them / to save the predictions for the user / to use up memory
+E That is why training needs more memory than using the model.
+X They are not needed once the weights have been updated.
+T c they are needed to calculate the gradients in the backward pass
+T i to print them
+
+14 c calc
+Q A sigmoid neuron's output is 0.5. What is its local slope, `a * (1 - a)`?
+A **0.25**.
+P 0.25 / 1/4 / a quarter
+W 0.5 / 1 or / 0 or
+E This is the largest slope that a sigmoid can have.
+X At 0.9, the slope is only 0.09.
+T c 0.25
+T i 0.5
+
+15 s calc
+Q For one neuron, `dL/da = -0.4`, `da/dz = 0.2` and x is 3. What is `dL/dw`?
+A `-0.24`
+P -0.24 / minus 0.24 / negative 0.24
+W 2.8 / -0.08 / 0.24 with no sign / -1.2
+E Multiply all three: minus 0.4 times 0.2 times 3.
+X Stopping at minus 0.08 gives the gradient for the bias.
+T c -0.24
+T i -0.08
+
+16 c scen
+Q A weight's gradient is `-0.5`, and the learning rate is 0.1. Does the weight go up or down, and by how much?
+A **Up**, by **0.05**.
+P all: up & 0.05 / all: increases & 0.05 / all: increase & 0.05 / all: rises & 0.05 / all: higher & 0.05 / all: plus & 0.05
+W down / decreases / 0.5 / 5
+E Taking away a negative number makes it larger.
+X Always move against the gradient.
+T c up by 0.05
+T i down by 0.05
+
+@ When it goes wrong
+
+17 c scen
+Q In a very deep network, the first layers barely change. What is this problem called?
+A **Vanishing gradients**.
+P vanish / vanishes / vanished / vanishing
+W exploding / overfitting / leakage / underfitting
+E Many small slopes have been multiplied together.
+X Overfitting is about the data, and not about the depth.
+T c vanishing gradients
+T i exploding gradients
+
+18 c scen
+Q The loss is falling nicely, and then jumps to NaN. What has probably happened?
+A The **gradients exploded**.
+P exploded / explode / explodes / exploding / too large / too big / huge / overflow / infinity / learning rate too high
+W vanished / vanishing / it finished / it overfitted / too small
+E Many slopes larger than 1 were multiplied together.
+X NaN means "not a number", and is not a very good score.
+T c exploding gradients
+T i vanishing gradients
+
+19 c misc
+Q What does gradient clipping do?
+A It **limits the size** of the gradients.
+P limit / limits / cap / caps / maximum / too large / too big / cut / cuts / smaller / shrink / shrinks / restrict / restricts / reduce / reduces
+W deletes the layer / makes gradients larger / reverses them
+E It prevents one huge step from ruining the weights.
+X It keeps the direction and changes only the size.
+T c it caps how big the gradients can be
+T i makes gradients larger
+
+20 c output
+Q What does this program display?
+```python
+small = large = 1
+for layer in range(10):
+    small *= 0.5
+    large *= 2
+print(small < 0.001, large)
+```
+A **True 1024**.
+P seq: true & 1024
+W seq: false & 1024 / seq: true & 20 / seq: true & 512
+E Halving ten times gives about 0.00098, and doubling ten times gives 1024.
+X The same rule causes both vanishing and exploding.
+T c True 1024
+T i True 20
+
+21 c explain
+Q Every weight in a new network has been set to 0.5. What will go wrong?
+A All the neurons in a layer will **stay identical**, and learn the **same thing**.
+P identical / same thing / same as each other / the same / alike / copies / symmetry / no difference / like one neuron
+W the loss will be 0 / it will learn too fast / nothing will go wrong
+E Random starting weights make them different.
+X 0.5 is not too large or too small: the trouble is that they are all equal.
+T c every neuron will learn the same thing
+T i nothing will go wrong
+
+22 s misc
+Q Name one thing that helps to prevent vanishing gradients.
+A **ReLU**, **shortcut connections**, **normalisation** or **careful starting weights**.
+P relu / shortcut / shortcuts / residual / skip / normalisation / batch norm / initialisation / starting weights / random weights / gelu / fewer layers
+W sigmoid / more layers / a smaller dataset / nudging
+E ReLU has a slope of 1 for positive inputs.
+X Adding more sigmoid layers makes it worse.
+T c using ReLU
+T i sigmoid
+
+23 s misc
+Q In PyTorch, you write only the forward pass. How does the library know how to go backwards?
+A It **records the calculation**, as a graph, during the forward pass.
+P record / records / recorded / remembers / remember / graph / keeps track / tracks / automatic differentiation / autograd / stores / saves
+W it asks the user / it nudges each weight / it searches the internet / it guesses
+E Then one call, `loss.backward()`, works through it in reverse.
+X It does not nudge the weights one at a time.
+T c it records every operation in a graph
+T i it nudges each weight
+
+24 c scen
+Q After one update, the loss for the same example falls from 0.062 to 0.044. What does this show?
+A The step went the **right way**: the model has **learned a little**.
+P right way / right direction / learned / learning / learns / improve / improved / improving / improves / better / less wrong / closer / works / worked / working
+W it is getting worse / it is overfitting for certain / the model is finished
+E Training repeats this thousands of times.
+X One step is not enough to finish.
+T c it has improved a little
+T i it is getting worse
+
+25 s scen
+Q The output of a sigmoid is 0.9, the target is 1, and cross entropy is used. The gradient at the output is `p - y`. What is it?
+A `-0.1`
+P -0.1 / minus 0.1 / negative 0.1
+W 0.1 with no sign / 1.9 / 0.9 or / 0.09
+E It is small, because the answer was nearly right.
+X The sign says that the output should go up.
+T c -0.1
+T i 1.9
+
+26 s exam self exam=5
+Q Explain how one training step changes the weights of a network that has just called a photo of a dog a cat.
+A In the forward pass, the photo goes through the layers, and the network gives a high probability to "cat". The loss is worked out from the low probability that it gave to "dog", so it is large. In the backward pass, the chain rule carries the gradient from the loss back through the layers, and gives every weight a number that says how it affected the loss. Gradient descent then moves each weight a small step against its gradient. If the same photo is shown again, the probability of "dog" is a little higher.
+P The forward pass gives the wrong prediction
+P The loss measures how wrong it is
+P The gradient is passed backwards with the chain rule
+P Every weight gets its own gradient
+P The weights are moved a small step against the gradients
+E Keep the four stages in order, and use the dog and the cat throughout.
+X Do not say that the network is "told off": say what is calculated.
