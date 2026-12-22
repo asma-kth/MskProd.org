@@ -1,0 +1,158 @@
+@ Validation
+
++ 1 = ks4/computer-science/producing-robust-programs#3
++ 2 = ks4/computer-science/producing-robust-programs#6
++ 3-5 = ks4/computer-science/producing-robust-programs#7-9
++ 6 = ks4/computer-science/producing-robust-programs#10
++ 7-9 = ks4/computer-science/producing-robust-programs#11-13
+
+@ Authentication
+
++ 10-11 = ks4/computer-science/producing-robust-programs#15-16
+
+12 c misc need=2
+Q Give two ways to make a username and password system stronger.
+A Any two: a **minimum length** with a **mixture of character types**, **locking the account** after a number of failed attempts, asking for **specific characters** of a memorable word, and **two factor authentication**.
+P minimum length / length / long / longer / mixture / mix / character types / symbols / numbers / capitals / special characters
+P failed attempts / attempts / tries / locked / lock / locks / lockout
+P memorable word / specific characters / certain characters / particular characters
+P two factor / 2fa / two step / code sent / second device
+E Each one makes guessing or stealing a password harder.
+X Letting users choose any short password does not make a system stronger.
+T c a minimum length and locking the account after three failed attempts
+T p two factor authentication
+T i let users pick any password
+
+13 c explain need=2
+Q Two factor authentication combines which two kinds of thing?
+A Something you **know**, such as a password, and something you **have**, such as a phone.
+P know / knowledge / password / pin / passcode
+P something you have / you have / possess / own / phone / device / card / token / key fob / physical
+W two passwords / 2 passwords / second password / another password
+E A stolen password alone is then not enough to get in.
+X Two passwords are not two factors: both are things you know.
+T c something you know and something you have
+T p a password
+T i two passwords
+
+14 c explain
+Q Why should a program check permission before doing anything sensitive?
+A Otherwise an **unauthorised** user could carry out the action before anything stops them.
+P unauthorised / unauthorized / not allowed / anyone / wrong person / someone else / before / too late / already done / damage / prevent / stop
+E Authenticate before acting, not after.
+X Checking afterwards cannot undo what has already happened.
+T c otherwise someone unauthorised could do it before being stopped
+T c it would be too late afterwards
+T i to make the program faster
+
+@ Defensive design and maintainability
+
++ 15-16 = ks4/computer-science/producing-robust-programs#1-2
+
+17 c explain
+Q What does it mean for a program to fail helpfully?
+A It shows a **message** saying **what was wrong** and **what to do**, instead of crashing.
+P message / error message / tell / tells / telling / explain / explains / what was wrong / what went wrong / what to do / recover / instead of crashing / not crash / doesn't crash / does not crash
+E A clear message lets the user recover.
+X Failing helpfully does not mean hiding the error.
+T c it shows a message explaining what went wrong and what to do
+T c it tells the user instead of crashing
+T i it hides the error
+
++ 18-22 = ks4/computer-science/producing-robust-programs#18-22
+
+23 c explain
+Q Why does `count ← count + 1` not need a comment saying that it adds one?
+A It is **obvious** from the code: comments should explain **why**, not what.
+P obvious / clear / already clear / self explanatory / easy to see / code shows / code says / why not what / all: why
+E A useful comment might explain why the first record is skipped.
+X More comments are not always better.
+T c it is obvious from the code
+T c comments should say why, not what
+T i comments are not allowed in pseudo code
+
+@ Errors
+
++ 24-26 = ks4/computer-science/producing-robust-programs#25-27
+
+27 c explain
+Q What does a translator usually give when it reports a syntax error?
+A The **line number** where the error was found.
+P line number / which line / the line / line
+E That is why IDEs show line numbers next to the code.
+X It does not fix the error for you.
+T c the line number
+T c which line the error is on
+T i the correct code
+
+28 c misc
+Q Give one example of a runtime error.
+A **Dividing by zero**, **reading past the end of an array**, or **opening a file that does not exist**.
+P divide by zero / dividing by zero / division by zero / divide by 0 / dividing by 0 / divided by zero / divided by 0 / past the end / out of range / out of bounds / missing file / file not found / doesn't exist / does not exist / deleted file / index error
+E The program starts, then stops while it is running.
+X A missing bracket is a syntax error, not a runtime error.
+T c dividing by zero
+T c opening a file that doesn't exist
+T i a missing bracket
+
+29 c explain
+Q Why are logic errors more expensive to find than syntax errors?
+A **Nothing reports them**: the program runs normally and quietly gives the wrong answer.
+P nothing reports / not reported / no error message / no message / not detected / no warning / runs normally / still runs / wrong answer / quietly / unnoticed / not noticed / translator doesn't / no one tells / not flagged
+E Only testing with expected results can reveal them.
+X Logic errors do not stop the program running.
+T c nothing reports them, because the program still runs
+T c there is no error message
+T i they stop the program running
+
++ 30-31 = ks4/computer-science/producing-robust-programs#28-29
+
+@ Testing
+
++ 32 = ks4/computer-science/producing-robust-programs#23
+
+33 c explain need=2
+Q Why are both iterative testing and final testing needed?
+A **Iterative testing** finds faults **cheaply** as each part is written; **final testing** proves the **whole program** meets the original requirements.
+P cheap / cheaply / early / as you go / during / small / each part / each module / while writing
+P whole / requirements / complete / finished / does the job / everything / all of it / at the end
+E Each one catches problems the other would miss.
+X Final testing alone finds faults late, when they cost more to fix.
+T c iterative testing finds faults early and final testing checks the whole program meets the requirements
+T p iterative testing finds faults early
+T i one of them is enough
+
++ 34-37 = ks4/computer-science/producing-robust-programs#30-33
+
+38 c misc
+Q An age must be between 0 and 120. What type of test data is 3.5?
+A **Erroneous** data: the program should reject it, because an age must be a whole number.
+P erroneous / wrong type / not a whole number / isn't a whole number / decimal / should be rejected / reject / rejected
+E Other erroneous values include "cat" and an empty entry.
+X 3.5 is not normal data, even though it lies inside the range.
+T c erroneous
+T c erroneous, because it is not a whole number
+T i normal
+
+39 s misc need=2
+Q An age must be between 0 and 120. Which two boundary values lie just outside the range?
+A **Minus 1** and **121**.
+P minus 1 / -1 / negative 1 / negative one / minus one
+P 121
+E The boundary values just inside are 0 and 120.
+X 200 is outside the range, but it is not at the boundary.
+T c minus 1 and 121
+T p 121
+T i 0 and 120
+
+40 c explain
+Q A program that should accept ages from 0 to 120 is tested only with 35, and passes. Why might it still be faulty?
+A The **boundaries** were never tested, and almost every off by one error shows up only at a boundary.
+P boundary / boundaries / edge / edges / limits / limit / off by one / extreme / extremes
+E It might reject every newborn and accept 121 without anyone noticing.
+X Passing one normal test does not prove the validation is right.
+T c the boundary values were not tested
+T c it could have an off by one error at the edges
+T i 35 is too big
+
++ 41-42 = ks4/computer-science/producing-robust-programs#34-35

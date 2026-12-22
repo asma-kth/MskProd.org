@@ -1,0 +1,228 @@
+@ Why binary
+
++ 1-2 = ks4/computer-science/units-of-data#1-2
+
+3 c explain
+Q Why would a computer that stored ten different voltage levels be less reliable than one that uses two?
+A The levels would be **close together**, so a little **interference** could push a voltage across one of the **thresholds** and change the digit.
+P interference / noise / noisy / threshold / thresholds / misread / mistaken / confused / wrong value / wrong digit / harder to tell apart / hard to tell apart / harder to distinguish / close together / closer together / small change
+E Two states can be told apart even when the signal is weak or noisy.
+X Ten levels would not simply use more electricity: the problem is telling them apart.
+T c a little interference could push a value across a threshold
+T c the levels would be close together and easily confused
+T i ten levels use more electricity
+
+4 f misc
+Q Give one example of a component with two reliable states.
+A A **transistor**, which conducts or does not; a **voltage** above or below a threshold; or a **magnetised** region of a disc.
+P transistor / transistors / switch / switches / on or off / on and off / voltage / magnet / magnetised / magnetized / magnetic / pit / pits / capacitor / charge / charged
+E Two states are what make binary the natural choice.
+X A keyboard is an input device, not a two state component.
+T c a transistor, which is on or off
+T c a magnetised region of a disc
+T i a keyboard
+
+@ Number bases
+
+5 f term
+Q What is the base of the denary number system?
+A **10**: it uses the digits 0 to 9.
+P 10 / ten
+E Its place values are 1, 10, 100 and 1000.
+X Binary is base 2, not denary.
+T c 10
+T c base ten
+T i 2
+
+6 f term
+Q Which digits does hexadecimal use?
+A **0 to 9**, then the letters **A to F**.
+P a to f / a f / a through f / a up to f / letters
+E The letters stand for ten to fifteen.
+X Hexadecimal does not use the two digit numbers 10 to 15 as single digits.
+T c 0 to 9 and A to F
+T c 0-9 then A-F
+T i 0 to 15
+
+7 c term
+Q What do the hexadecimal digits A to F stand for in denary?
+A **10 to 15**: A is 10 and F is 15.
+P all: 10 & 15 ; ten to fifteen
+E B is 11, C is 12, D is 13 and E is 14.
+X A does not stand for 1: it follows on from 9.
+T c 10 to 15
+T c A is 10 and F is 15
+T i 1 to 6
+
+8 c term
+Q What are the place values of the three rightmost columns in hexadecimal?
+A **1, 16 and 256**.
+P all: 1 & 16 & 256
+E Each column is worth 16 times the one to its right.
+X They are not 1, 10 and 100: that is denary.
+T c 1, 16 and 256
+T c 256, 16, 1
+T i 1, 10, 100
+
++ 9 = ks4/computer-science/binary-and-hexadecimal#11
++ 10-13 = ks4/computer-science/binary-and-hexadecimal#7-10
+
+@ Binary and denary conversions
+
++ 14-19 = ks4/computer-science/binary-and-hexadecimal#1-6
+
+20 c bin
+Q Convert 01011101 into denary.
+A 64 + 16 + 8 + 4 + 1 = **93**.
+P 93
+E Add the place value of every column holding a 1.
+X Do not add the place values of the columns holding a 0.
+T c 93
+T c 64 + 16 + 8 + 4 + 1 = 93
+T i 94
+
+21 c bin
+Q Convert denary 150 into 8 bit binary.
+A 150 = 128 + 16 + 4 + 2, so **10010110**.
+P 10010110
+E 128 fits leaving 22; 64 and 32 do not fit; 16 fits leaving 6; 8 does not fit; 4 fits leaving 2; 2 fits.
+X Write all eight bits.
+T c 10010110
+T c 1001 0110
+T i 10010111
+
+@ Hexadecimal conversions
+
++ 22-29 = ks4/computer-science/binary-and-hexadecimal#12-19
+
+30 c bin
+Q Convert 10110100 into hexadecimal.
+A 1011 is 11, which is B, and 0100 is 4, so **B4**.
+P b4
+E Split into groups of four bits from the right.
+X 114 is not the answer: 11 must be written as the single digit B.
+T c B4
+T i 4B
+
+31 c bin
+Q Convert hexadecimal 2F into 8 bit binary.
+A 2 is 0010 and F is 1111, so **00101111**.
+P 00101111
+E Each hex digit becomes exactly four bits.
+X Keep the leading zeros of the first group.
+T c 00101111
+T c 0010 1111
+T i 00101110
+
+32 c bin
+Q Convert hexadecimal C8 into denary.
+A C is 12, and 12 × 16 + 8 = **200**.
+P 200
+E The left digit is worth 16 times its value.
+X C8 is not 128: C stands for 12, not for 1 and 2.
+T c 200
+T c 12 × 16 + 8 = 200
+T i 128
+
+33 c bin
+Q Convert denary 75 into hexadecimal.
+A 75 ÷ 16 = 4 remainder 11, and 11 is B, so **4B**.
+P 4b
+E The quotient gives the first digit and the remainder gives the second.
+X 411 is not the answer: 11 must be written as B.
+T c 4B
+T i B4
+
+34 c explain
+Q Why is it sensible to go through binary when converting between denary and hexadecimal?
+A You then only need **two conversion methods** rather than six.
+P two conversions / two conversion / two methods / two ways / only two / fewer conversions / fewer methods / less to learn / fewer to learn / fewer to remember / less to remember / one method
+E Denary to hex is denary to binary, then binary to hex.
+X Going through binary is not faster for the computer: it is simpler for you.
+T c you only need two conversion methods
+T c there is less to learn
+T i binary is faster
+
+@ Why hexadecimal is used
+
++ 35-38 = ks4/computer-science/binary-and-hexadecimal#20-23
+
+39 c explain
+Q Why is one byte always exactly two hexadecimal digits?
+A One hex digit stands for **four bits**, and a byte is eight bits.
+P four bits / 4 bits / nibble / nibbles / half a byte / 2 to the power 4 / 2 to the power of 4
+E Sixteen is two to the power of four.
+X It is not because hexadecimal is shorter in general: the four bit fit is exact.
+T c each hex digit is four bits and a byte is eight bits
+T c one hex digit is a nibble
+T i hexadecimal is shorter
+
+@ Units of information
+
++ 40 = ks4/computer-science/units-of-data#3
+
+41 f def
+Q What is a nibble?
+A **4 bits**, which is half a byte.
+P 4 bits / four bits / half a byte / 4 / four / one hex digit / one hexadecimal digit
+E One nibble is exactly one hexadecimal digit.
+X A nibble is not 8 bits: that is a byte.
+T c 4 bits
+T c half a byte
+T i 8 bits
+
+42 c calc
+Q How many nibbles are in a byte?
+A **2**: a byte is 8 bits and a nibble is 4 bits.
+P 2
+E That is also why a byte is two hexadecimal digits.
+X It is not 4: a nibble is 4 bits, but a byte holds only two nibbles.
+T c 2
+T c two
+T i 4
+
++ 43-46 = ks4/computer-science/units-of-data#6-9
+
+47 f calc
+Q Using AQA's convention, how many bytes are in one kilobyte?
+A **1000**.
+P 1000 / thousand / one thousand / a thousand
+W 1024
+E Divide by 1000 at every step up.
+X AQA does not use 1024, so answers using it will not match the mark scheme.
+T c 1000
+T c a thousand
+T i 1024
+
+48 c misc
+Q What are the three steps for working out a file size in kilobytes or megabytes?
+A Work out the total number of **bits**, **divide by 8** to get bytes, then **divide by 1000** for each unit you go up.
+P seq: bits / bit & 8 / eight & 1000 / thousand
+E The formulas for the bits come in the images, sound and compression topics.
+X Dividing by 8 comes before dividing by 1000, not after.
+T c work out the bits, divide by 8, then divide by 1000 for each unit
+T c bits, then divide by 8, then by 1000
+T i divide by 1024 then by 8
+
+49 c calc
+Q A file is 3,200,000 bytes. What is its size in megabytes, using AQA's convention?
+A 3,200,000 ÷ 1000 ÷ 1000 = **3.2 MB**.
+P 3.2
+E Divide by 1000 for kilobytes, then by 1000 again for megabytes.
+X Dividing by 1024 twice would give about 3.05, which does not match AQA's mark scheme.
+T c 3.2
+T c 3.2 MB
+T i 3200
+
+50 c calc
+Q Convert 2 gigabytes into megabytes, using AQA's convention.
+A 2 × 1000 = **2000 MB**.
+P 2000
+E Going down a unit means multiplying by 1000.
+X Dividing would give 0.002, which is far too small.
+T c 2000
+T c 2000 MB
+T i 2048
+
++ 51-58 = ks4/computer-science/units-of-data#11-18
++ 59 = ks4/computer-science/units-of-data#29

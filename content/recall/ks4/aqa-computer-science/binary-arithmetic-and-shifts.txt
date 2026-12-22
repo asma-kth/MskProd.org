@@ -1,0 +1,261 @@
+@ Binary addition
+
++ 1 = ks4/computer-science/binary-and-hexadecimal#26
+
+2 c def
+Q What is a carry in binary addition?
+A A **1 passed into the next column to the left** when a column's total is too large for one bit.
+P next column / column to the left / to the left / passed / moved / carried over / too large / too big / bigger than 1 / more than 1 / doesn't fit / does not fit / won't fit
+W to the right / on the right / right hand
+E 1 + 1 = 0 carry 1.
+X A carry is not thrown away: it is added into the next column.
+T c a 1 passed to the next column on the left
+T c when the column total is too big for one bit
+T i a bit that is deleted
+
+3 c calc
+Q Add the binary numbers 00110101 and 00011011.
+A **01010000** (53 + 27 = 80).
+P 01010000
+E Write the carry row above the sum as you go.
+X Forgetting one carry changes every column to its left.
+T c 01010000
+T c 0101 0000
+T i 01001110
+
++ 4-5 = ks4/computer-science/binary-and-hexadecimal#24-25
+
+6 c calc
+Q Add the binary numbers 00111111 and 00000001.
+A **01000000** (63 + 1 = 64): the carry ripples through six columns.
+P 01000000
+E Each 1 + 1 gives 0 carry 1, all the way along.
+X The answer is not 00111110: the carries must be added in.
+T c 01000000
+T i 00111110
+
+7 c calc
+Q Add the three binary numbers 00000111, 00000101 and 00000011.
+A **00001111** (7 + 5 + 3 = 15).
+P 00001111
+E Add the first two to get 00001100, then add the third.
+X Three 1s in a column give 1 carry 1, not 0 carry 1.
+T c 00001111
+T c 0000 1111
+T i 00001101
+
+8 s calc
+Q Add the three binary numbers 00101100, 00010011 and 00000110.
+A **01000101** (44 + 19 + 6 = 69).
+P 01000101
+E The first two make 00111111; adding 00000110 to that gives 01000101.
+X Check the answer by converting all three numbers to denary.
+T c 01000101
+T i 01000011
+
+9 c explain
+Q What is the safest way to add three binary numbers?
+A Add the **first two**, then add the **third** to that result.
+P first two / two first / two stages / two steps / in stages / then add the third / then the third / add the third / third to / two at a time
+E This is fully acceptable in an exam.
+X Adding all three at once makes it easy to lose a carry.
+T c add the first two, then add the third to the result
+T c do it in two stages
+T i add the biggest digits first
+
+10 c explain
+Q Why should you always write the carry row in a binary addition?
+A It earns **method marks**: the examiner can **see where** a correct method went wrong.
+P method / marks / mark / working / examiner / examiners / see where / see your / shows / show / mistakes / errors / keep track / forget / remember
+E Without the working, a wrong answer earns nothing.
+X The carry row does not change the answer: it shows how you got it.
+T c it earns method marks even if the answer is wrong
+T c the examiner can see your working
+T i it makes the answer bigger
+
+11 c explain
+Q How can you check the answer to a binary addition?
+A **Convert** the numbers and the answer **to denary**, and check the sum.
+P denary / decimal / base 10 / convert / converting / converted
+E 53 + 27 should come to 80, so the binary answer should be 80.
+X Counting the 1s does not check the value.
+T c convert everything to denary and check the sum
+T c change them into decimal
+T i count the ones
+
+@ Overflow
+
++ 12 = ks4/computer-science/binary-and-hexadecimal#27
+
+13 c calc
+Q 192 + 128 needs nine bits. Using 8 bits, what value is actually stored?
+A **64**: the carry out of the leftmost column is lost, leaving 01000000.
+P 64 / 01000000
+E 320 is 101000000; drop the ninth bit, worth 256, and 64 is left.
+X 320 cannot be stored: it needs nine bits.
+T c 64
+T c 01000000
+T i 320
+
+14 c explain
+Q If nothing checks for it, what happens to a program after an overflow?
+A It **carries on** using a **wrong value**: nothing is reported.
+P wrong value / wrong answer / wrong number / incorrect / carries on / continues / keeps going / no error / not reported / nothing reported / doesn't crash / does not crash / no crash / silently / unnoticed
+W crashes / crash / stops / halts
+E That is what makes overflow dangerous, not just inconvenient.
+X The program does not crash or warn anyone.
+T c it carries on using a wrong value
+T c nothing is reported, it just holds the wrong answer
+T i it crashes
+
++ 15 = ks4/computer-science/binary-and-hexadecimal#28
+
+16 s calc
+Q Add 10110000 and 01100000 using 8 bits. What is stored, and why?
+A **00010000** is stored: the total, 272, needs nine bits, so an **overflow** occurs and the carry out of the leftmost bit is **lost**.
+P 00010000 / 16
+P overflow / overflows / nine bits / 9 bits / ninth bit / too big / too large / doesn't fit / does not fit / carry is lost / lost
+E 176 + 96 = 272, and 272 minus 256 is 16.
+X 100010000 needs nine bits, so it cannot be stored.
+T c 00010000, because of overflow
+T p overflow
+T i 100010000
+
+@ Significant bits
+
+17 f term
+Q What is the place value of the least significant bit?
+A **1**.
+P all: 1 ; all: one
+W or 2 / 2 or / or 128 / 128 or / or 0 / 0 or
+E The least significant bit is the rightmost bit.
+X The most significant bit, on the left, has the largest place value.
+T c 1
+T c one
+T i 128
+
+18 f term
+Q Where is the least significant bit in a binary number?
+A It is the **rightmost** bit.
+P rightmost / right most / furthest right / far right / on the right / right hand / end on the right
+W leftmost / left most / far left / furthest left / on the left / left hand
+E It has the smallest place value, 1.
+X The leftmost bit is the most significant bit.
+T c the rightmost bit
+T c on the far right
+T i the leftmost bit
+
+@ Binary shifts
+
+19 f bin
+Q Shift 00001011 left by 1 place. Give the result in binary.
+A **00010110**: 11 becomes 22.
+P 00010110
+E A left shift of 1 place multiplies by 2.
+X A 0 comes in on the right, not a 1.
+T c 00010110
+T c 0001 0110
+T i 00000101
+
+20 c bin
+Q Shift 00000111 left by 3 places. What is the result in denary?
+A **56**: 7 × 8, which is 00111000.
+P 56 / 00111000
+E Three places multiply by 2 × 2 × 2 = 8.
+X A left shift of 3 places does not multiply by 3.
+T c 56
+T c 00111000
+T i 21
+
+21 c calc
+Q How many places left must a number be shifted to multiply it by 16?
+A **4**, because 2 × 2 × 2 × 2 = 16.
+P 4 / four
+E Each place left doubles the value.
+X It is not 16 places: each place multiplies by 2, not by 1.
+T c 4
+T c four places
+T i 16
+
+22 f misc
+Q After a left shift, what fills the empty places on the right?
+A **Zeros**.
+P 0 / zero / zeros / zeroes / 0s / noughts
+W ones / 1s
+E Bits shifted off the left hand end are lost.
+X The bits do not wrap round from the other end.
+T c zeros
+T c 0s
+T i ones
+
+23 s bin
+Q Shift 01100000 left by 2 places, using 8 bits. What is stored?
+A **10000000**: a 1 falls off the left hand end, so the stored value, 128, is wrong.
+P 10000000 / 128
+E 96 × 4 should be 384, which needs nine bits.
+X The lost 1 is not kept anywhere: this is overflow.
+T c 10000000
+T i 110000000
+
+24 c explain
+Q A left shift moves a 1 off the left hand end. What has happened to the value?
+A It is now **wrong**: this is **overflow**.
+P overflow / overflows / wrong / incorrect / too big / too large / not correct / isn't correct
+E The pattern of doubling holds only until a 1 falls off the end.
+X The value is not still doubled correctly.
+T c it is now wrong, because of overflow
+T c overflow
+T i it is still multiplied by 2 correctly
+
+25 c bin
+Q Shift 00110100 right by 2 places. Give the result in binary.
+A **00001101**: 52 becomes 13.
+P 00001101
+E A right shift of 2 places divides by 4.
+X Zeros come in on the left; the two 0s on the right fall off.
+T c 00001101
+T c 0000 1101
+T i 11010000
+
+26 c bin
+Q Shift 00011001 right by 1 place. What is the result in denary?
+A **12**: 25 ÷ 2 = 12.5, and the half is lost, leaving 00001100.
+P 12 / 00001100
+E The 1 that falls off the right hand end is the remainder.
+X There is nowhere to store a half, so it is not 12.5.
+T c 12
+T c 00001100
+T i 12.5
+
+27 c bin
+Q Shift 10110000 right by 4 places. Give the 8 bit result.
+A **00001011**: 176 becomes 11.
+P 00001011
+E Four places divide by 16.
+X Four zeros come in on the left.
+T c 00001011
+T i 00001010
+
++ 28 = ks4/computer-science/binary-and-hexadecimal#30
+
+29 c explain
+Q Why can a right shift lose precision?
+A The bits shifted off the right hand end are **lost**, so any **remainder** is thrown away.
+P lost / lose / loses / discarded / thrown away / falls off / fall off / remainder / fraction / decimal / rounded down / round down / integer division / nowhere / no room
+E 25 shifted right by 1 place gives 12, not 12.5.
+X A right shift never makes a number bigger.
+T c the bits shifted off the end are lost, so the remainder is lost
+T c there is nowhere to store the half
+T i the number gets bigger
+
+30 c explain
+Q Why do compilers replace multiplying by a power of two with a shift?
+A A shift is a **single hardware operation**, so it is much **faster** than a general multiply.
+P single / one operation / one step / single operation / faster / quicker / speed / fewer steps / less work / efficient / cheaper
+E Multiplying by 8 becomes a left shift of 3 places.
+X A shift is not more accurate: it is faster.
+T c a shift is a single hardware operation, so it is faster
+T c it is quicker
+T i it is more accurate
+
++ 31 = ks4/computer-science/binary-and-hexadecimal#31

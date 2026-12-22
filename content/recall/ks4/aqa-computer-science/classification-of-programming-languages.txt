@@ -1,0 +1,195 @@
+@ High and low level languages
+
++ 1-2 = ks4/computer-science/languages-and-ides#1-2
+
+3 f misc
+Q What is the only kind of code a processor can execute directly?
+A **Machine code**: binary instructions.
+P machine code / binary / machine language / ones and zeros / 1s and 0s / binary instructions
+W assembly / mnemonics / high level / python
+E Everything else must be translated into machine code first.
+X Assembly language must be translated by an assembler before it can run.
+T c machine code
+T c binary
+T i assembly language
+
++ 4 = ks4/computer-science/languages-and-ides#4
+
+5 c explain
+Q Why is assembly language classed as a low level language?
+A Each mnemonic becomes **one machine code instruction**, so it is **close to the hardware**.
+P one to one / one machine instruction / one machine code instruction / one instruction / each mnemonic / close to the hardware / close to hardware / close to machine code / near the hardware / specific processor / one processor / hardware
+E One high level statement, by contrast, becomes many machine code instructions.
+X Assembly is not low level because it is old or simple.
+T c each mnemonic becomes one machine code instruction
+T c it is close to the hardware
+T i because it uses English words
+
++ 6 = ks4/computer-science/languages-and-ides#10
+
+7 c explain
+Q One line of high level code usually becomes how many machine code instructions?
+A **Many**.
+P many / lots / several / more than one / multiple / a lot
+W exactly one / just one / only one / one instruction / single instruction / one or / or one
+E That one fact explains why high level code is quicker to write.
+X It is assembly language that is close to one to one, not high level code.
+T c many
+T c several machine code instructions
+T i exactly one
+T i one or many
+
++ 8-9 = ks4/computer-science/languages-and-ides#5-6
+
+10 c explain
+Q In which kind of language must the programmer manage memory themselves?
+A A **low level** language.
+P low level / assembly / machine code
+W high level
+E A high level language handles memory for you.
+X High level languages manage memory automatically.
+T c a low level language
+T c assembly language
+T i high level
+
+11 c explain
+Q Why is a program quicker to write in a high level language?
+A **One statement does a lot**, because it becomes many machine code instructions.
+P one statement / one line / does a lot / does more / many instructions / many machine / several instructions / fewer lines / less code / shorter / close to english / english / readable / easier to read / easier to understand
+E In a low level language, everything is done by hand.
+X High level code is quicker to write, not always quicker to run.
+T c one statement does a lot
+T c it needs fewer lines of code
+T i it runs faster
+
++ 12 = ks4/computer-science/languages-and-ides#7
+
+13 c explain
+Q Why might an assembly language program written for one processor not run on a different family of processor?
+A Each processor family has its **own instruction set**, so the program is **specific** to one family.
+P instruction set / own instructions / different instructions / different instruction / machine code / specific / not portable / isn't portable / opcodes / own set
+E A high level program can be translated again for the new processor instead.
+X Assembly does not fail because it is too slow.
+T c each processor family has its own instruction set
+T c assembly is specific to one processor
+T i assembly is too slow
+
++ 14 = ks4/computer-science/languages-and-ides#8
++ 15 = ks4/computer-science/languages-and-ides#9
+
+16 c explain
+Q Why might a device driver be written in a low level language?
+A It must control **specific hardware registers directly**.
+P hardware / registers / register / directly / direct control / control the / access
+E A driver lets the operating system talk to one particular piece of hardware.
+X Portability is not the reason: a driver is written for one device.
+T c it must access the hardware registers directly
+T c to control the hardware directly
+T i so it is portable
+
+17 c explain
+Q Why are low level languages used in embedded systems with very little memory?
+A The code can be made **compact and efficient**: every **byte** matters, and the programmer has precise control.
+P compact / small / smaller / less memory / fewer bytes / every byte / bytes / efficient / optimise / optimised / optimize / optimized / precise / control / tight
+E A washing machine controller may have only a few kilobytes of memory.
+X Low level code is not chosen for being easy to read.
+T c the code can be optimised to use as little memory as possible
+T c every byte matters, so the code must be compact
+T i because it is easy to read
+
+18 s explain
+Q Why might a security analyst studying malware need to understand low level code?
+A They often have only the **machine code**, not the source code.
+P machine code / no source / not the source / without the source / only the compiled / only the executable / executable / binary / don't have the source / do not have the source / not available / isn't available / unavailable
+E Malware authors do not hand over their source code.
+X The malware is not necessarily written in a low level language: it arrives compiled.
+T c they only have the machine code
+T c the source code is not available
+T i malware is always written in Python
+
+19 c explain
+Q Who decides how efficient the machine code produced from a high level program is?
+A The **translator**, usually a compiler.
+P translator / compiler / compilers / translators
+W programmer / programmers / user
+E In a low level language, the programmer controls every instruction.
+X The high level programmer has only indirect control over the final machine code.
+T c the translator
+T c the compiler
+T i the programmer
+
+@ Translators
+
++ 20-21 = ks4/computer-science/languages-and-ides#11-12
+
+22 f misc
+Q Name the three types of translator.
+A **Assembler**, **compiler** and **interpreter**.
+P all: assembler / assemblers & compiler / compilers & interpreter / interpreters
+E Each one turns code into machine code in a different way.
+X Assembly language is a language, not a translator.
+T c assembler, compiler and interpreter
+T c compiler, interpreter, assembler
+T i compiler and interpreter
+
++ 23-24 = ks4/computer-science/languages-and-ides#13-14
++ 25 = ks4/computer-science/languages-and-ides#15
+
+26 c explain
+Q Why does a loop in an interpreted program run slowly?
+A Each line is **translated again every time** round the loop.
+P every time / each time / again / every iteration / each iteration / repeatedly / over and over / translated again / translates again / every pass
+E A compiled loop was translated once, before the program ran.
+X Loops are allowed in interpreted programs: they are just slower.
+T c each line is translated again every time round the loop
+T c the interpreter translates the same lines over and over
+T i loops are not allowed in interpreted programs
+
++ 27-28 = ks4/computer-science/languages-and-ides#16-17
+
+29 c explain
+Q When does a compiler report the errors in a program?
+A **All together** at the **end** of compilation.
+P all together / together / at the end / all at once / at once / after / once it has finished / all the errors / every error / in one go
+W as soon as / line by line / one at a time / each line / when the line runs / when it is reached
+E A long list of errors at once can be daunting for a beginner.
+X An interpreter, not a compiler, stops at the first error it meets.
+T c all together at the end
+T c it lists every error after compiling
+T i one at a time as each line runs
+
++ 30-31 = ks4/computer-science/languages-and-ides#18-19
++ 32 = ks4/computer-science/languages-and-ides#20
+
+33 c explain
+Q What limits where a compiled executable can run?
+A It only runs on the **type of processor** it was **compiled for**.
+P compiled for / type of processor / processor type / same processor / same type / same kind / that type / specific / particular / made for / built for / designed for / instruction set / processor / operating system
+W any machine / any computer / every machine / all machines / any processor
+E To run elsewhere, the source code must be compiled again for that machine.
+X An executable is not portable in the way source code is.
+T c it only runs on the type of processor it was compiled for
+T c the processor type
+T i the size of the screen
+
+34 c explain
+Q Why must the users of an interpreted program be given its source code?
+A The interpreter **translates the source code every time** the program runs: there is **no executable**.
+P translates / translate / translated / translating / every time / each time / whenever / no executable / not compiled / isn't compiled / no machine code / reads the source / needs the source / need the source / needs it / runs from
+E This means the developer's work can be read and copied.
+X The source code is not given so that users can fix bugs.
+T c the interpreter translates the source code every time it runs
+T c there is no executable file
+T i to let users fix bugs
+
++ 35-36 = ks4/computer-science/languages-and-ides#21-22
+
+37 s exam self exam=4
+Q Compare how a compiler and an interpreter translate a program.
+A A compiler translates the **whole program in one go** into an **executable**, so it then runs quickly, but all errors are reported at the end. An interpreter translates and runs **one statement at a time**, so it is slower, but each error is reported as soon as its line is reached.
+P A compiler translates the whole program in one go
+P An interpreter translates and runs one statement at a time
+P A compiler produces an executable, so the finished program runs faster
+P An interpreter reports each error as soon as its line is reached, which makes debugging easier
+E Make each point a comparison: say what each translator does.
+X "A compiler is faster" earns little unless you say why.
