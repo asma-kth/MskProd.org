@@ -121,7 +121,7 @@ def star(cx, cy, r, n=5, inner=.45):
 
 
 def glass(cv, col):
-    """A see-through sheet: you can see what is behind a layer wherever it is empty."""
+    """A see through sheet: you can see what is behind a layer wherever it is empty."""
     return (cv.rect(0, 0, SHEET_W, SHEET_H, 10, "#FFFFFF", op=.88)
             + cv.rect(0, 0, SHEET_W, SHEET_H, 10, "none", stroke=col, sw=3.5, dash="10 7"))
 
@@ -315,7 +315,7 @@ def _stack():
     cv.add(P.gear(cv, PX + 150, 254, 20, "sun"), P.arrow(cv, [(PX + 92, 254), (PX + 122, 254)], INK, 3, 8), P.arrow(cv, [(PX + 178, 254), (PX + 206, 254)], INK, 3, 8))
     cv.add(cv.text(PX + 214, 244, "Aisha Khan", 13, 800, anchor="start", fill="#1F7A4F", mono=True), cv.text(PX + 214, 266, "12.50", 13, 800, anchor="start", fill="#1F7A4F", mono=True))
     x = PX + 322
-    cv.add(cv.text(x, 236, "clean · type", 12.5, 750, anchor="start", fill=INK), cv.text(x, 255, "join · de-duplicate", 12.5, 750, anchor="start", fill=INK))
+    cv.add(cv.text(x, 236, "clean · type", 12.5, 750, anchor="start", fill=INK), cv.text(x, 255, "join · deduplicate", 12.5, 750, anchor="start", fill=INK))
     cv.add(cv.text(x, 282, "the slow part", 12, 650, anchor="start", fill="#C84B43"))
     # lake: raw files in whatever shape
     cv.add(cv.rect(PX, 334, 444, 60, 10, "#FFFFFF"))

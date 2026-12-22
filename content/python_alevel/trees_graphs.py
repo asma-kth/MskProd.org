@@ -74,9 +74,9 @@ print(contains(root, 35), contains(root, 65))      # True False
 A **traversal** visits every node exactly once. The three depth first orders differ only in **when the node itself is visited**, relative to its two subtrees.
 
 | Traversal | Order | For the tree above | Use |
-| Pre-order | root, left, right | 50 30 20 40 35 70 60 80 | Copying a tree |
-| **In-order** | left, root, right | 20 30 35 40 50 60 70 80 | Reading a BST **in sorted order** |
-| Post-order | left, right, root | 20 35 40 30 60 80 70 50 | Deleting a tree, and postfix expressions |
+| Pre order | root, left, right | 50 30 20 40 35 70 60 80 | Copying a tree |
+| **In order** | left, root, right | 20 30 35 40 50 60 70 80 | Reading a BST **in sorted order** |
+| Post order | left, right, root | 20 35 40 30 60 80 70 50 | Deleting a tree, and postfix expressions |
 
 ```python
 class TreeNode:
@@ -124,7 +124,7 @@ print(post_order(root))
 print("height", height(root))
 ```
 
-The in-order result is sorted, which is the whole point of the structure: **inserting into a BST and reading it in order sorts the data**.
+The in order result is sorted, which is the whole point of the structure: **inserting into a BST and reading it in order sorts the data**.
 
 ### Deleting a node
 
@@ -133,7 +133,7 @@ There are three cases, and the third is the one that needs thought.
 | The node has | Do |
 | No children | Remove it |
 | One child | Replace it with that child |
-| Two children | Replace its value with its **in-order successor**, the smallest value in its right subtree, and delete that node instead |
+| Two children | Replace its value with its **in order successor**, the smallest value in its right subtree, and delete that node instead |
 
 ```python
 class TreeNode:
@@ -226,7 +226,7 @@ The same fifteen values, two different heights. Real systems use **self balancin
 
 ### An expression tree
 
-A tree can hold an arithmetic expression, with operators in the inner nodes and numbers in the leaves. Evaluating it is recursion, and a **post-order** traversal gives Reverse Polish notation.
+A tree can hold an arithmetic expression, with operators in the inner nodes and numbers in the leaves. Evaluating it is recursion, and a **post order** traversal gives Reverse Polish notation.
 
 ```python
 tree = ("*", ("+", 3, 4), 2)
@@ -425,7 +425,7 @@ print(shortest_path(adjacency, "A", "F"))
         ("Root", "The node at the top of a tree, which has no parent."),
         ("Leaf", "A node of a tree that has no children."),
         ("Traversal", "Visiting every node of a data structure exactly once in a defined order."),
-        ("In-order traversal", "Visiting the left subtree, then the node, then the right subtree. For a binary search tree this gives sorted order."),
+        ("In order traversal", "Visiting the left subtree, then the node, then the right subtree. For a binary search tree this gives sorted order."),
         ("Graph", "A set of vertices joined by edges, which may be directed or undirected, weighted or unweighted."),
         ("Adjacency matrix", "A table with a row and column for each vertex, with 1, or the weight, where there is an edge."),
         ("Adjacency list", "A record, for each vertex, of the vertices it is joined to."),
@@ -437,13 +437,13 @@ Trees and graphs are always examined as a trace, a drawing and a comparison, so 
 
 + Apply the BST rule at every node as you insert: smaller left, larger right
 + Write each traversal as its rule first, and then the order of nodes, for the same tree
-+ Say that in-order traversal of a binary search tree returns the values in sorted order
++ Say that in order traversal of a binary search tree returns the values in sorted order
 + Justify matrix against list with the graph's density: dense graphs suit a matrix, sparse ones a list
 + Name the data structure behind each traversal, and why, when asked to trace breadth first or depth first
 """,
     mistakes=[
         "Putting a smaller value on the right of its parent when drawing a binary search tree.",
-        "Mixing up pre-order, in-order and post-order, which differ only in where the root goes.",
+        "Mixing up pre order, in order and post order, which differ only in where the root goes.",
         "Forgetting to record visited vertices, so the traversal of a graph with a cycle never ends.",
         "Saying depth first search finds the shortest path.",
         "Choosing an adjacency matrix for a large sparse graph, where it wastes most of its memory.",
@@ -459,12 +459,12 @@ Trees and graphs are always examined as a trace, a drawing and a comparison, so 
           ["A node that has no children", "The node at the top of the tree", "A node that has exactly one child",
            "An edge that joins two nodes"], 0,
           "The root is at the top and the leaves are at the bottom, where the branches end."),
-        Q("What does an in-order traversal of a binary search tree produce?",
+        Q("What does an in order traversal of a binary search tree produce?",
           ["The values in ascending order", "The values in the order they were inserted",
            "The values in descending order", "The root followed by the leaves"], 0,
           "Left subtree, then node, then right subtree, visits the smaller values before the larger at every level."),
         Q("Which traversal visits the root first, then the left subtree, then the right subtree?",
-          ["Pre-order", "In-order", "Post-order", "Breadth first"], 0,
+          ["Pre order", "In order", "Post order", "Breadth first"], 0,
           "The name tells you where the root goes: before its subtrees."),
         Q("What is the worst case for searching an unbalanced binary search tree of n nodes?",
           ["Every node may have to be visited, so the time is proportional to n", "Only one node has to be visited",
@@ -489,12 +489,12 @@ Trees and graphs are always examined as a trace, a drawing and a comparison, so 
           "Recursion uses the call stack to back up, and an explicit stack does the same job in a loop."),
     ],
     exam=[
-        EQ("A binary search tree is built by adding the values 40, 25, 60, 10, 30, 50, 70 in that order to an empty tree. State the order in which the values are visited by an in-order traversal, and by a post-order traversal.", 4, [
-            MP("In-order: 10, 25, 30, 40, 50, 60, 70", ["10, 25, 30, 40, 50, 60, 70", "10 25 30 40 50 60 70"]),
-            MP("The in-order traversal is in ascending order", ["ascending", "sorted", "order"]),
-            MP("Post-order: 10, 30, 25, 50, 70, 60, 40", ["10, 30, 25, 50, 70, 60, 40", "10 30 25 50 70 60 40"]),
-            MP("In post-order each node is visited after both of its subtrees, so the root 40 is last", ["root is last", "last", "after", "40 last"]),
-        ], "The tree has 40 as the root, 25 and 60 as its children, 10 and 30 under 25, and 50 and 70 under 60. An in-order traversal visits the left subtree, the node, then the right subtree, which gives 10, 25, 30, 40, 50, 60, 70, the values in ascending order. A post-order traversal visits the left subtree, the right subtree and then the node, which gives 10, 30, 25, 50, 70, 60, 40, with the root last.",
+        EQ("A binary search tree is built by adding the values 40, 25, 60, 10, 30, 50, 70 in that order to an empty tree. State the order in which the values are visited by an in order traversal, and by a post order traversal.", 4, [
+            MP("In order: 10, 25, 30, 40, 50, 60, 70", ["10, 25, 30, 40, 50, 60, 70", "10 25 30 40 50 60 70"]),
+            MP("The in order traversal is in ascending order", ["ascending", "sorted", "order"]),
+            MP("Post order: 10, 30, 25, 50, 70, 60, 40", ["10, 30, 25, 50, 70, 60, 40", "10 30 25 50 70 60 40"]),
+            MP("In post order each node is visited after both of its subtrees, so the root 40 is last", ["root is last", "last", "after", "40 last"]),
+        ], "The tree has 40 as the root, 25 and 60 as its children, 10 and 30 under 25, and 50 and 70 under 60. An in order traversal visits the left subtree, the node, then the right subtree, which gives 10, 25, 30, 40, 50, 60, 70, the values in ascending order. A post order traversal visits the left subtree, the right subtree and then the node, which gives 10, 30, 25, 50, 70, 60, 40, with the root last.",
            command="State"),
         EQ("Write a recursive Python function called count_nodes that takes the root of a binary tree and returns the number of nodes in it. An empty tree is represented by None, and each node has the attributes left and right.", 4, [
             MP("Defines a function with the node as a parameter", ["def count_nodes", "def", "node"]),

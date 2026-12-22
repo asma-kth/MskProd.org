@@ -1,6 +1,6 @@
 """AI course diagrams, Level 14: AI engineering and architecture.
 
-The threshold trade-off uses the same simulated payments as the lesson's
+The threshold trade off uses the same simulated payments as the lesson's
 Python, and the search, latency and cost figures use the lesson's numbers.
 The system diagrams are illustrations of common designs.
 """
@@ -42,7 +42,7 @@ def _ml_system_boxes():
             "analysis tools, process management, and testing and debugging. In the middle, a small "
             "pink box labelled ML code, the model itself, takes up only a tiny part of the space.")
     return figure("ai-mlbox", 760, 300, "".join(body), "The parts of a machine learning system", desc,
-                  "After a well-known 2015 paper from Google: everything around the model is most of "
+                  "After a well known 2015 paper from Google: everything around the model is most of "
                   "the work.")
 
 
@@ -87,7 +87,7 @@ def _ml_lifecycle():
             "monitor back to the start, labelled drift found: back to data. In the centre: every stage "
             "is revisited, again and again.")
     return figure("ai-mllc", 760, 316, "".join(body), "The machine learning lifecycle", desc,
-                  "Monitoring is what turns a one-off model into a system that keeps working.")
+                  "Monitoring is what turns a one off model into a system that keeps working.")
 
 
 # ===================================================== threshold trade-off
@@ -140,14 +140,14 @@ def _threshold_tradeoff():
               ("“Never flag” is 98.9% accurate", tv(RED)), ("and catches nothing.", tv(RED))]
     for k, (s_, col) in enumerate(notes_):
         body.append(text(LX, 196 + k * 17 + (k // 2) * 6, s_, 9.8, 750 if col != MUTED else 600, fill=col, anchor="start"))
-    desc = ("Two bell-shaped distributions of risk scores: genuine payments, in blue, centred on 0.3, "
+    desc = ("Two bell shaped distributions of risk scores: genuine payments, in blue, centred on 0.3, "
             "and fraud, in pink, centred on 0.7 and drawn 20 times taller than its real size because "
             "only 1% of payments are fraud. A dashed red threshold at 0.6 flags everything to its "
             "right. A table gives precision and recall on 10,000 simulated payments: threshold 0.5, "
             "precision 9.4%, recall 90.7%; threshold 0.6, 24.5% and 75.0%; threshold 0.7, 54.5% and "
             "50.9%. Lowering the threshold catches more fraud but raises many more false alarms; a "
             "rule that never flags anything is 98.9% accurate and catches nothing.")
-    return figure("ai-thr", 760, 300, "".join(body), "The threshold trade-off", desc,
+    return figure("ai-thr", 760, 300, "".join(body), "The threshold trade off", desc,
                   "The same simulated payments as the lesson's Python.")
 
 
@@ -185,7 +185,7 @@ def _time_split():
             "through the whole year among blue training examples, so the model has seen the future. In "
             "a time split, January to September is training, October is validation, and November and "
             "December are the test, so the model is tested only on the future, as it will be in use.")
-    return figure("ai-tsplit", 760, 208, "".join(body), "A time-based split", desc,
+    return figure("ai-tsplit", 760, 208, "".join(body), "A time based split", desc,
                   "Test on what comes after the training data, exactly as in real use.")
 
 
@@ -278,7 +278,7 @@ def _parallelism():
             body.append(arrow(x + 52, 129, x + 74, 129, AMBER, 2))
     body.append(text(630, 262, "each GPU holds some layers", 9.6, 800, fill=tv(PINK)))
     body.append(text(630, 278, "activations passed along", 9.4, 650, fill=MUTED))
-    desc = ("Three panels. Data parallelism: three GPUs each hold a full copy of a three-layer model and "
+    desc = ("Three panels. Data parallelism: three GPUs each hold a full copy of a three layer model and "
             "train on different batches; their gradients are averaged. Tensor parallelism: two GPUs each "
             "hold half of every layer's matrices and swap results at every layer. Pipeline parallelism: "
             "three GPUs each hold one layer, passing activations from one to the next.")

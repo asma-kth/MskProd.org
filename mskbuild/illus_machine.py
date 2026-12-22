@@ -143,7 +143,7 @@ def _os():
              (14, 202, "Processor time", ("shares the CPU between", "the running programs"), "cpu"),
              (14, 328, "Files", ("folders, names and", "where data is stored"), "file"),
              (546, 76, "Devices", ("drivers let programs use", "printers, screens, disks"), "dev"),
-             (546, 202, "Security", ("log-ins, accounts and", "who can open what"), "lock"),
+             (546, 202, "Security", ("logins, accounts and", "who can open what"), "lock"),
              (546, 328, "User interface", ("windows, icons, menus", "or typed commands"), "ui")]
     # the spokes first, so that everything else sits on top of them
     for x, y, *_ in cards:
@@ -178,7 +178,7 @@ def _os():
         "The operating system sits between the applications above it and the hardware below it, with an arrow from the applications down into "
         "the operating system and another from the operating system down to the hardware. Six jobs surround it. Memory management decides "
         "which program gets which part of RAM. Processor scheduling shares the CPU between the running programs. File management looks after "
-        "folders, names and where data is stored. Device drivers let programs use printers, screens and disks. Security handles log-ins, "
+        "folders, names and where data is stored. Device drivers let programs use printers, screens and disks. Security handles logins, "
         "accounts and who can open what. The user interface provides windows, icons and menus, or typed commands.",
         ["The operating system sits between the applications and the hardware, so a program never has to deal with the hardware directly.",
          "It shares out the computer's resources: memory, processor time and storage.",

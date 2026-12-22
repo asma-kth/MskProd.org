@@ -928,7 +928,9 @@
   }
   function plainAnswer(s) {
     return String(s || "").toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim()
-      .replace(/^["']+|["']+$/g, "").replace(/\.$/, "").trim();
+      .replace(/^["']+|["']+$/g, "").replace(/\.$/, "").trim()
+      // a dashed word is the same answer as the word without its dash
+      .replace(/([a-z])[-\u2010-\u2015](?=[a-z]{2})/g, "$1 ").replace(/\be ?waste\b/g, "electronic waste");
   }
   function typedRight(value, accept) {
     var g = plainAnswer(value), sq = g.replace(/ /g, "");
@@ -1433,9 +1435,9 @@
     '<path d="M15 5.8c1.3 1.1 1.3 5.3 0 6.4" fill="none" stroke="#9A3412" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="8" r="1.5" fill="#1E293B"/></svg>';
   var HEART = '<svg viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.5S2 14.4 2 7.7A5.2 5.2 0 0 1 12 5.4a5.2 5.2 0 0 1 10 2.3c0 6.7-10 12.8-10 12.8Z" fill="#F472B6" stroke="#fff" stroke-width="1.6"/></svg>';
   var DROP = '<svg viewBox="0 0 16 22" aria-hidden="true" focusable="false"><path d="M8 1.5C10.5 7 14 10 14 14a6 6 0 0 1-12 0c0-4 3.5-7 6-12.5Z" fill="#7DD3FC" stroke="#fff" stroke-width="1.5"/></svg>';
-  var CAT_INTROS = ["Here's one for you.", "Paws for thought...", "Ooh, I like this one.", "Whisker-twister time!",
+  var CAT_INTROS = ["Here's one for you.", "Paws for thought...", "Ooh, I like this one.", "Whisker twister time!",
                     "Think carefully.", "Which one is it?", "Try this one.", "Ready? Here it comes."];
-  var CAT_RIGHT = ["Purr-fect!", "Paw-some!", "Meow-velous!", "Clawsome!", "Fur-tastic!", "You're the cat's whiskers!"];
+  var CAT_RIGHT = ["Purrfect!", "Pawsome!", "Meowvelous!", "Clawsome!", "Furtastic!", "You're the cat's whiskers!"];
   var CAT_WRONG = ["Oh, whiskers!", "Not that one.", "Hiss... so close.", "Not quite!"];
   var lastIntro = -1;
   function catIntro(i) {
@@ -1622,7 +1624,7 @@
     D.picks.forEach(function (q, i) { if (!G.answers[i]) missed.push(q.q + ' <span class="st-res-ans">' + q.r + "</span>"); });
     taskResults({
       stars: stars, pts: G.pts, pct: pct,
-      title: stars === 3 ? "Top cat! Every answer right" : stars === 2 ? "Purr-fectly good" : "A good start: play again to beat it",
+      title: stars === 3 ? "Top cat! Every answer right" : stars === 2 ? "Purrfectly good" : "A good start: play again to beat it",
       mood: stars === 3 ? "proud" : stars === 2 ? "cheer" : "happy", wear: stars === 3 ? ["crown"] : null,
       rows: [[freshIds(art("cat")), "Pixel's questions", G.right + " of " + n + " right", fmt(G.pts)],
              [FLAME, "Best streak", plural(G.bestStreak, "answer") + " in a row", ""]],

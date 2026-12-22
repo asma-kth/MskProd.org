@@ -1,7 +1,7 @@
 """Level Up Your Answer challenges: AQA GCSE Computer Science 8525, one for each
 of the 23 topics, in the order of the specification.
 
-The wording follows AQA's: pseudo-code with the assignment arrow, DIV and
+The wording follows AQA's: pseudocode with the assignment arrow, DIV and
 MOD, sample resolution, and 1000 for unit conversions. The command words are
 the ones 8525 papers use for extended answers: Explain, Compare and Discuss."""
 from content.level_up import C, K, M, B

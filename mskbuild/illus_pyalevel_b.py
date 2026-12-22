@@ -1,5 +1,5 @@
 """Illustrations for the A Level Python topics, set two: the Turing machine, the halting problem, the
-fetch-decode-execute cycle, race conditions, deadlock, public key cryptography, subnet masks and
+fetch decode execute cycle, race conditions, deadlock, public key cryptography, subnet masks and
 reliable delivery."""
 from .illus import Canvas, PAL, INK, ARROW, figure, illustration, _n
 from . import illus_props as P
@@ -236,7 +236,7 @@ def _deadlock():
     cv.add(cv.text(264, 296, "no task can move", 15, 800, cls="il-bad"))
     # conditions
     cv.add(P.card(cv, 534, 24, 252, 424, 20, "all four must be true", "plum"))
-    conds = [("mutual exclusion", "one holder at a time"), ("hold and wait", "keeps one lock while waiting"), ("no pre-emption", "a lock cannot be taken away"), ("circular wait", "a ring of tasks waiting")]
+    conds = [("mutual exclusion", "one holder at a time"), ("hold and wait", "keeps one lock while waiting"), ("no preemption", "a lock cannot be taken away"), ("circular wait", "a ring of tasks waiting")]
     for i, (c, d) in enumerate(conds):
         y = 70 + i * 74
         hot = i == 3
@@ -247,7 +247,7 @@ def _deadlock():
         "deadlock-cycle", cv, "Deadlock: each task holds one lock and waits for the other",
         "Two tasks, T1 and T2, and two locks, A and B. T1 holds lock A and wants lock B. T2 holds lock B and wants lock A. Drawn as a graph, the "
         "arrows form a circle: T1 wants B, B is held by T2, T2 wants A, and A is held by T1. Neither task can go on, and neither will ever let go. "
-        "Deadlock needs four things to be true at once: mutual exclusion, hold and wait, no pre-emption, and circular wait. It can be prevented by "
+        "Deadlock needs four things to be true at once: mutual exclusion, hold and wait, no preemption, and circular wait. It can be prevented by "
         "breaking one of them, most simply by making every task acquire the locks in the same order, so that a circle cannot form.",
         ["The wait for graph has a cycle: T1 wants B, T2 holds B and wants A, and T1 holds A. Nobody can move.",
          "Deadlock needs all four conditions. Break any one, for example circular wait by always locking A before B, and it cannot happen."],

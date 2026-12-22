@@ -347,7 +347,7 @@ def _stack():
         (56, "Application", "HTTP, HTTPS, FTP, SMTP, IMAP", TEAL),
         (126, "Transport", "TCP splits data into packets, adds port numbers", LILAC),
         (196, "Internet", "IP adds source and destination IP addresses", TEAL),
-        (266, "Link", "Ethernet or Wi-Fi, adds MAC addresses", MUTED),
+        (266, "Link", "Ethernet or WiFi, adds MAC addresses", MUTED),
     ]
     for y, name, note, col in layers:
         b.append(box(30, y, 280, 58, None, fill=FILL, stroke=col, r=8))
@@ -383,13 +383,13 @@ def _stack():
             "so the packet is now a TCP header followed by data. The internet layer adds "
             "an IP header carrying the source and destination IP addresses, so the packet "
             "is an IP header, a TCP header and the data. The link layer, Ethernet or "
-            "Wi-Fi, adds a frame header carrying MAC addresses and a frame end, giving "
+            "WiFi, adds a frame header carrying MAC addresses and a frame end, giving "
             "frame header, IP header, TCP header, data, frame end. Each layer wraps the "
             "one above it in its own header, and the receiving computer unwraps the "
             "layers in reverse order.")
     return figure("stack", 760, 370, "".join(b),
                   "The four layer TCP/IP model and packet encapsulation", desc,
-                  "Layers are independent. Changing from Wi-Fi to Ethernet swaps the link "
+                  "Layers are independent. Changing from WiFi to Ethernet swaps the link "
                   "layer only, and nothing above it has to change.")
 
 
@@ -723,26 +723,26 @@ def _tree():
                   10, 500, fill=MUTED))
 
     orders = [
-        (60, "Pre-order", "root, left, right", "8  3  1  6  4  7  10  14  13", TEAL),
-        (140, "In-order", "left, root, right", "1  3  4  6  7  8  10  13  14", LILAC),
-        (220, "Post-order", "left, right, root", "1  4  7  6  3  13  14  10  8", MUTED),
+        (60, "Pre order", "root, left, right", "8  3  1  6  4  7  10  14  13", TEAL),
+        (140, "In order", "left, root, right", "1  3  4  6  7  8  10  13  14", LILAC),
+        (220, "Post order", "left, right, root", "1  4  7  6  3  13  14  10  8", MUTED),
     ]
     for y, name, rule, seq, col in orders:
         b.append(box(452, y, 292, 62, None, fill="var(--dg-fill-2)", stroke=col, r=8))
         b.append(text(468, y + 20, name, 12, 700, anchor="start", fill=col))
         b.append(text(468, y + 36, rule, 9, 450, anchor="start", fill=MUTED))
         b.append(text(468, y + 54, seq, 11, 620, anchor="start", mono=True))
-    b.append(text(598, 300, "in-order always comes out in ascending order",
+    b.append(text(598, 300, "in order always comes out in ascending order",
                   10, 500, fill=LILAC))
 
     desc = ("A binary search tree with root 8. The root's left child is 3 and its right "
             "child is 10. Node 3 has children 1 and 6. Node 6 has children 4 and 7. Node "
             "10 has a right child 14, and 14 has a left child 13. Every value in a left "
             "subtree is smaller than its parent and every value in a right subtree is "
-            "larger. Traversing pre-order, which visits root then left then right, gives "
-            "8, 3, 1, 6, 4, 7, 10, 14, 13. Traversing in-order, which visits left then "
+            "larger. Traversing pre order, which visits root then left then right, gives "
+            "8, 3, 1, 6, 4, 7, 10, 14, 13. Traversing in order, which visits left then "
             "root then right, gives 1, 3, 4, 6, 7, 8, 10, 13, 14, which is ascending "
-            "order. Traversing post-order, which visits left then right then root, gives "
+            "order. Traversing post order, which visits left then right then root, gives "
             "1, 4, 7, 6, 3, 13, 14, 10, 8.")
     return figure("tree", 760, 314, "".join(b),
                   "A binary search tree and its three traversal orders", desc,
@@ -1502,7 +1502,7 @@ def _imedia_preprod():
     ]
     steps = [step(1, "".join(vis), L[0]), step(2, "".join(sb), L[1]),
              step(3, "".join(wf), L[2]), step(4, "".join(nav), L[3])]
-    desc = ("Four pre-production documents compared. A visualisation diagram is a sketch "
+    desc = ("Four pre production documents compared. A visualisation diagram is a sketch "
             "of one static product such as a poster or magazine page, annotated with "
             "colours, fonts, sizes and image sources. A storyboard is a sequence of "
             "frames showing shots in time order, each annotated with the shot type, "
@@ -1528,9 +1528,9 @@ def _imedia_pipeline():
     """Who does what, and in which phase."""
     base = [
         text(380, 28, "One product, three phases, and the roles in each", 12, 650, fill=MUTED),
-        box(40, 48, 220, 34, "PRE-PRODUCTION", fill="var(--dg-fill-2)", stroke=LINE, r=8, label_size=11),
+        box(40, 48, 220, 34, "PRE PRODUCTION", fill="var(--dg-fill-2)", stroke=LINE, r=8, label_size=11),
         box(270, 48, 220, 34, "PRODUCTION", fill="var(--dg-fill-2)", stroke=LINE, r=8, label_size=11),
-        box(500, 48, 220, 34, "POST-PRODUCTION", fill="var(--dg-fill-2)", stroke=LINE, r=8, label_size=11),
+        box(500, 48, 220, 34, "POST PRODUCTION", fill="var(--dg-fill-2)", stroke=LINE, r=8, label_size=11),
         line(262, 65, 268, 65, stroke=LINE, arrow=True),
         line(492, 65, 498, 65, stroke=LINE, arrow=True),
     ]
@@ -1542,9 +1542,9 @@ def _imedia_pipeline():
         (500, TEAL, TEAL_SOFT, "Finish it",
          ["Video editor assembles", "Sound editor mixes", "VFX artist composites", "QA tester finds faults"]),
     ]
-    L = ["Pre-production: everything decided before anything is made.",
+    L = ["Pre production: everything decided before anything is made.",
          "Production: the assets are actually captured or built.",
-         "Post-production: the pieces are assembled, polished and tested."]
+         "Post production: the pieces are assembled, polished and tested."]
     steps = []
     for n, (x, accent, soft, head, roles) in enumerate(phases, start=1):
         body = [box(x, 96, 220, 164, None, fill=FILL, stroke=accent, r=10),
@@ -1552,13 +1552,13 @@ def _imedia_pipeline():
                 text(x + 110, 116, head, 12, 700, fill=accent),
                 _lines(x + 14, 150, roles, size=11, gap=26)]
         steps.append(step(n, "".join(body), L[n - 1]))
-    desc = ("A media product moves through three phases. In pre-production everything is "
+    desc = ("A media product moves through three phases. In pre production everything is "
             "decided before anything is made: the client sets the brief, the producer "
             "plans the budget and schedule, the scriptwriter writes and the storyboard "
             "artist draws the planned shots. In production the assets are actually "
             "captured or built: the director makes the creative decisions, the camera "
             "operator shoots, the sound engineer records and the graphic designer builds "
-            "the visual assets. In post-production the pieces are brought together: the "
+            "the visual assets. In post production the pieces are brought together: the "
             "video editor assembles the footage, the sound editor mixes the audio, the "
             "visual effects artist composites, and the quality assurance tester finds "
             "faults before release.")
@@ -1591,12 +1591,12 @@ def _imedia_formats():
     steps = [
         step(1, card(24, "LOSSY", TEAL, TEAL_SOFT,
                      ["Data is permanently removed", "Much smaller files",
-                      "Quality drops each re-save"], "JPG   MP3   MP4")
+                      "Quality drops each resave"], "JPG   MP3   MP4")
              + text(380, 240, "Use for the final export, never for the master",
                     11, 600, fill=MUTED), L[0]),
         step(2, card(267, "LOSSLESS", LILAC, LILAC_SOFT,
                      ["Every bit is kept", "Larger files",
-                      "Re-saving costs nothing"], "PNG   WAV   TIFF")
+                      "Resaving costs nothing"], "PNG   WAV   TIFF")
              + text(380, 240, "Use while you are still working on it", 11, 600, fill=MUTED), L[1]),
         step(3, card(510, "VECTOR", TEAL, TEAL_SOFT,
                      ["Shapes stored as maths", "Scales to any size",
@@ -1613,10 +1613,10 @@ def _imedia_formats():
     ]
     desc = ("Three kinds of file format and how to choose between them. Lossy formats "
             "such as JPG, MP3 and MP4 permanently discard data to make files much "
-            "smaller, and quality drops a little more every time the file is re-saved, "
+            "smaller, and quality drops a little more every time the file is resaved, "
             "so they belong at the final export and never as the working master. "
             "Lossless formats such as PNG, WAV and TIFF keep every bit, so files are "
-            "larger but re-saving costs nothing, which is what you want while still "
+            "larger but resaving costs nothing, which is what you want while still "
             "working. Vector formats such as SVG store shapes as mathematics rather "
             "than pixels, so they scale to any size with no loss and stay tiny for flat "
             "graphics, which is why logos are vector. Choosing in an exam means reading "
@@ -1715,7 +1715,7 @@ def _imedia_nav():
     L = [
         "Linear: one route, start to finish. A guided tour or a quiz.",
         "Hierarchical: a home screen branching into sections. Most websites and apps.",
-        "Non-linear: any screen reaches any other. A reference product or a menu hub.",
+        "Non linear: any screen reaches any other. A reference product or a menu hub.",
     ]
     def node(x, y, label, accent=TEAL, soft=None, w=104, h=34):
         return box(x, y, w, h, label, fill=soft or FILL, stroke=accent, r=6, label_size=11)
@@ -1757,16 +1757,16 @@ def _imedia_nav():
             "tour, a tutorial or a quiz. A hierarchical structure has a home screen "
             "branching into sections, with further pages below each section, and is what "
             "most websites and apps use because it gives a clear top level and depth "
-            "underneath. A non-linear structure lets any screen reach any other, which "
+            "underneath. A non linear structure lets any screen reach any other, which "
             "suits a reference product or a menu hub where the user decides the order. "
             "The navigation diagram is the single most important planning document for "
             "an interactive product, because it is what proves every screen is reachable "
             "and every route returns.")
     return figure_steps("imedia-nav", 760, 286, "".join(base), steps,
-                        "Linear, hierarchical and non-linear navigation", desc,
+                        "Linear, hierarchical and non linear navigation", desc,
                         "Name the structure and say why it suits the product. "
                         "A quiz is linear, an app is hierarchical, a reference "
-                        "product is non-linear.",
+                        "product is non linear.",
                         labels=L)
 
 

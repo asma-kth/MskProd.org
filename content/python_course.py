@@ -761,7 +761,7 @@ same variable is usually clearer written this way.
         Q("What does `else` take as its condition?",
           ["Nothing, it runs when no condition above was true", "The opposite of the if",
            "Any condition you like", "The same condition as the if"], 0,
-          "else is the catch-all. Writing a condition after it is a syntax error."),
+          "else is the catch all. Writing a condition after it is a syntax error."),
         Q("Which is equivalent to `age >= 13 and age <= 19`?",
           ["13 <= age <= 19", "13 < age < 19", "age in (13, 19)", "age == 13 or age == 19"], 0,
           "Python allows comparisons to be chained, which reads much closer to the maths."),
@@ -1208,7 +1208,7 @@ else:
     print("That was not a whole number.")
 ```
 
-### f-strings
+### f strings
 
 The clearest way to build text that contains values.
 
@@ -1222,7 +1222,7 @@ print(f"As a percentage: {score / 100:.1%}")  # 92.0%
 print(f"Padded: {name:>10}")               # right aligned in 10 characters
 ```
 
-!grade Use f-strings for every piece of mixed output :: Building output with `+` and `str()` is longer, easier to get wrong, and crashes the moment you forget a conversion. An f-string handles the conversion for you and reads in the order the sentence is spoken.
+!grade Use f strings for every piece of mixed output :: Building output with `+` and `str()` is longer, easier to get wrong, and crashes the moment you forget a conversion. An f string handles the conversion for you and reads in the order the sentence is spoken.
 
 ### Two classic string problems
 
@@ -1262,7 +1262,7 @@ should not count, so the comparison is fair.
         ("Concatenation", "Joining two strings end to end with the + operator."),
         ("split", "A string method that breaks text into a list at a chosen separator."),
         ("join", "A string method, called on the separator, that combines a list of strings into one."),
-        ("f-string", "A string beginning with f where values written in braces are inserted directly."),
+        ("f string", "A string beginning with f where values written in braces are inserted directly."),
         ("isdigit", "A string method returning True only when every character is a digit."),
     ],
     grade="""
@@ -1270,7 +1270,7 @@ should not count, so the comparison is fair.
 + Remember that every string method returns a new string rather than changing the original
 + Use split and join to move between a line of text and a list of values
 + Validate text with isdigit before converting it, rather than letting int() crash
-+ Use f-strings, with formatting such as `:.2f`, for all output that mixes text and values
++ Use f strings, with formatting such as `:.2f`, for all output that mixes text and values
 """,
     mistakes=[
         "Writing `text.upper()` and expecting text to change. The result must be assigned.",
@@ -1278,7 +1278,7 @@ should not count, so the comparison is fair.
         "Forgetting that a slice excludes its end index.",
         "Calling join on the list instead of on the separator.",
         "Comparing input to \"yes\" without lowering the case first, so \"Yes\" fails.",
-        "Building output with lots of + and str() instead of an f-string.",
+        "Building output with lots of + and str() instead of an f string.",
     ],
     quiz=[
         Q("What does `\"Computing\"[0:4]` give?", ["Comp", "Compu", "omput", "puting"], 0,
@@ -1299,7 +1299,7 @@ should not count, so the comparison is fair.
         Q("What does `f\"Score: {points}\"` do?",
           ["Inserts the value of points into the text", "Prints the word points",
            "Creates a list", "Causes an error"], 0,
-          "An f-string evaluates whatever is inside the braces and inserts the result."),
+          "An f string evaluates whatever is inside the braces and inserts the result."),
         Q("What does `\"Computing\"[-1]` give?", ["g", "C", "9", "An error"], 0,
           "Negative indexes count backwards from the end, so -1 is the last character."),
         Q("How is join called?",
@@ -2772,8 +2772,8 @@ One loop updates everything, whatever it is. That is the pattern behind every ga
         ], "class Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nOverriding means defining a method in a subclass that has the same name as one in its parent class. When that method is called on an object of the subclass, Python uses the subclass version rather than the inherited one, so a Dog object returns Woof while another Animal subclass returns something different. The parent's version is not removed and can still be reached using super().speak() if the subclass wants to extend the original behaviour rather than replace it entirely.",
            command="Write"),
         EQ("Explain the difference between inheritance and composition, and state when each should be used.", 4, [
-            MP("Inheritance expresses an is a relationship", ["is a relationship", "is-a relationship", "is a kind of", "inherits", "subclass", "kind of"]),
-            MP("Composition expresses a has a relationship, where an object contains another", ["has a relationship", "has-a relationship", "contains", "made up of", "part of", "holds another", "attribute"]),
+            MP("Inheritance expresses an is a relationship", ["is a relationship", "is a relationship", "is a kind of", "inherits", "subclass", "kind of"]),
+            MP("Composition expresses a has a relationship, where an object contains another", ["has a relationship", "has a relationship", "contains", "made up of", "part of", "holds another", "attribute"]),
             MP("Use inheritance when the subclass genuinely is a kind of the parent", ["genuinely", "is a kind", "dog is an animal", "correct"]),
             MP("Use composition when one object simply uses or contains another", ["contains", "uses", "car has an engine", "part"]),
         ], "Inheritance expresses an is a relationship: a Dog is a kind of Animal, so making Dog a subclass of Animal makes sense and Dog inherits everything an Animal can do. Composition expresses a has a relationship, where one object holds another as an attribute: a Car has an Engine, so the Car class creates an Engine object and stores it. The test for which to use is whether the sentence with is a makes sense. A Car is not a kind of Engine, so inheriting from Engine would produce a class hierarchy that is confusing and would give Car methods that make no sense for it. Choosing the wrong one is a common source of class hierarchies that nobody can follow, so the general advice is to prefer composition unless the is a relationship is genuinely true.",
@@ -3576,7 +3576,7 @@ COURSE = Course(
              [_A["stacks-and-queues"], _A["linked-lists-and-hash-tables"], _A["trees-and-graphs"], _A["heaps-tries-and-disjoint-sets"]],
              icon="i-layers", term="A Level: OCR H446 1.4.2, AQA 7517"),
         Unit("alevel-algorithms", "A Level: Algorithms and Complexity",
-             "Big-O notation and what makes a problem tractable, the four sorting algorithms compared with counters, the shortest path algorithms, Dijkstra's and A star, and the greedy and dynamic programming strategies.",
+             "Big O notation and what makes a problem tractable, the four sorting algorithms compared with counters, the shortest path algorithms, Dijkstra's and A star, and the greedy and dynamic programming strategies.",
              [_A["big-o-and-complexity"], _A["sorting-algorithms"], _A["dijkstra-and-a-star"], _A["dynamic-programming-and-greedy"]],
              icon="i-gauge", term="A Level: OCR H446 2.3.1, AQA 7517"),
         Unit("alevel-data", "A Level: Data and Databases",
@@ -3584,11 +3584,11 @@ COURSE = Course(
              [_A["binary-and-bitwise-operations"], _A["relational-databases-and-sql"]],
              icon="i-binary", term="A Level: OCR H446 1.4.1 and 1.3.2, AQA 7517"),
         Unit("alevel-theory", "A Level: Theory of Computation",
-             "Finite state machines and regular expressions, Backus-Naur form with a small compiler built stage by stage, and Turing machines with the limits of what any computer can do.",
+             "Finite state machines and regular expressions, Backus Naur form with a small compiler built stage by stage, and Turing machines with the limits of what any computer can do.",
              [_A["finite-state-machines-and-regex"], _A["grammars-parsing-and-compilers"], _A["turing-machines-and-halting"]],
              icon="i-brain", term="A Level: AQA 7517 4.4, OCR H446 1.2 and 2.1"),
         Unit("alevel-systems", "A Level: Machines, Systems and Security",
-             "A working processor with its registers and fetch-decode-execute loop, how an operating system schedules programs and what goes wrong when they share data, compression, encryption and hashing written from scratch, and networks and the web from packets up to a web server.",
+             "A working processor with its registers and fetch decode execute loop, how an operating system schedules programs and what goes wrong when they share data, compression, encryption and hashing written from scratch, and networks and the web from packets up to a web server.",
              [_A["little-man-computer"], _A["scheduling-and-concurrency"], _A["compression-encryption-hashing"], _A["networks-and-the-web"]],
              icon="i-cpu", term="A Level: OCR H446 1.1 to 1.3, AQA 7517 4.7 and 4.9"),
         Unit("alevel-software", "A Level: Testing and the Project",

@@ -16,7 +16,7 @@ TOPIC = Topic(
         Section("Functions are values", r"""
 In **imperative** programming, a program is a sequence of commands that change variables. In **functional** programming, a program is built out of **functions**, in the maths sense: give one the same input and it always gives the same output, and it does nothing else.
 
-The idea that makes this work is that a function is a **first-class object**. It can be treated like any other value:
+The idea that makes this work is that a function is a **first class object**. It can be treated like any other value:
 
 - assigned to a variable
 - stored in a list or a dictionary
@@ -295,11 +295,11 @@ Each counter has its own `count`, hidden inside its closure where nothing else c
 """),
     ],
     keyterms=[
-        ("First-class object", "A value that can be assigned to a variable, stored in a data structure, passed as an argument and returned from a function. In functional languages, functions are first-class."),
-        ("Higher-order function", "A function that takes one or more functions as arguments, or returns a function as its result."),
-        ("Map", "A higher-order function that applies a function to every item of a list and returns the list of results."),
-        ("Filter", "A higher-order function that returns the items of a list for which a given function returns true."),
-        ("Reduce", "A higher-order function that combines all the items of a list into a single value by repeatedly applying a function."),
+        ("First class object", "A value that can be assigned to a variable, stored in a data structure, passed as an argument and returned from a function. In functional languages, functions are first class."),
+        ("Higher order function", "A function that takes one or more functions as arguments, or returns a function as its result."),
+        ("Map", "A higher order function that applies a function to every item of a list and returns the list of results."),
+        ("Filter", "A higher order function that returns the items of a list for which a given function returns true."),
+        ("Reduce", "A higher order function that combines all the items of a list into a single value by repeatedly applying a function."),
         ("Pure function", "A function that always gives the same result for the same arguments and has no side effects."),
         ("Side effect", "Any change a function makes outside itself, such as altering a global variable, its arguments, a file or the display."),
         ("Immutable", "Describes data that cannot be changed once it has been created."),
@@ -310,26 +310,26 @@ Each counter has its own `count`, hidden inside its closure where nothing else c
     grade="""
 Functional programming is a paradigm question: you are marked on defining each idea exactly and on using it.
 
-+ Define first-class, higher-order, pure and immutable separately and precisely, with an example of each
++ Define first class, higher order, pure and immutable separately and precisely, with an example of each
 + Give the type of map, filter and reduce results: a list, a shorter list, and a single value
 + Trace a pipeline stage by stage, writing down the intermediate list after each one
 + Connect purity to benefits: testing, reasoning, parallel processing and caching
-+ Remember that composition order matters, and apply the right-most function first
++ Remember that composition order matters, and apply the right most function first
 """,
     mistakes=[
         "Saying map changes the original list, when it builds a new one.",
         "Describing a function that prints, or changes a global, as pure.",
         "Applying composed functions in the wrong order.",
-        "Confusing a higher-order function with any function that is complicated.",
+        "Confusing a higher order function with any function that is complicated.",
         "Forgetting that reduce returns one value, not a list.",
     ],
     quiz=[
-        Q("What does it mean for a function to be a first-class object?",
+        Q("What does it mean for a function to be a first class object?",
           ["It can be stored in a variable, passed to a function and returned from a function",
            "It is the first function that the program calls when it starts to run",
            "It is a function that can only be called once and is then deleted",
            "It is a function that takes no parameters and returns no value"], 0,
-          "A first-class value is treated like any other value, and that is what makes higher-order functions possible."),
+          "A first class value is treated like any other value, and that is what makes higher order functions possible."),
         Q("What does `map(f, items)` return?",
           ["The results of applying f to every item", "Only the items for which f is true",
            "A single value combining every item", "The first item with f applied"], 0,
@@ -372,12 +372,12 @@ Functional programming is a paradigm question: you are marked on defining each i
           "Composing f and g gives a function that computes f(g(x)), applying g first."),
     ],
     exam=[
-        EQ("State what is meant by a first-class object.", 2, [
+        EQ("State what is meant by a first class object.", 2, [
             MP("A value that can be assigned to a variable", ["assigned", "variable", "stored", "store"]),
             MP("It can be passed as an argument to, or returned as the result of, a function", ["passed", "argument", "parameter", "returned", "result", "return"]),
-        ], "A first-class object is a value that can be treated like any other data. It can be assigned to a variable or stored in a data structure, passed as an argument to a function and returned as the result of a function. In functional programming, functions are first-class objects.",
+        ], "A first class object is a value that can be treated like any other data. It can be assigned to a variable or stored in a data structure, passed as an argument to a function and returned as the result of a function. In functional programming, functions are first class objects.",
            command="State"),
-        EQ("Describe what the higher-order function filter does.", 3, [
+        EQ("Describe what the higher order function filter does.", 3, [
             MP("It takes a function and a list as arguments", ["takes a function", "function and a list", "function as an argument", "two arguments", "function and list"]),
             MP("The function is applied to each item and returns true or false", ["true or false", "boolean", "test", "condition", "each item"]),
             MP("It returns a new list containing only the items for which the function returned true", ["new list", "only the items", "items for which", "keeps", "returns the items", "those items"]),

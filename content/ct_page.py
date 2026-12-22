@@ -66,12 +66,12 @@ def build(register, add_search):
 
 # ================================================================ teacher mode
 ACTIVITY = {
-    "group": "Drag-and-drop sorting", "order": "Put the steps in order", "tree": "Build a structure diagram",
-    "assembly": "Production-line simulation", "maze": "Plan a route, then steer through a maze",
+    "group": "Drag and drop sorting", "order": "Put the steps in order", "tree": "Build a structure diagram",
+    "assembly": "Production line simulation", "maze": "Plan a route, then steer through a maze",
     "select": "Keep or remove details", "identify": "Choose the details or sensors that tell things apart",
     "graph": "Find the quickest route on a graph", "fields": "Choose data columns, then make decisions",
     "model": "Design a product for a user", "datamaze": "Filter a database to unlock doors",
-    "quest": "Multi-stage challenge", "sequence": "Pattern gaps, predictions and bug hunts",
+    "quest": "Multi stage challenge", "sequence": "Pattern gaps, predictions and bug hunts",
     "dance": "Program a dance and write it as a loop", "snakepat": "Snake game: keep the pattern going",
     "codepat": "Replace repeated code with a loop", "program": "Program a robot on a grid",
     "flowbuild": "Build and run a flowchart", "flowfix": "Test, find and fix a flowchart bug",
@@ -86,8 +86,8 @@ GUIDE_ROWS = [
     ("Store a value", "score = 0"), ("Output", 'print("Hello")'), ("Input", 'name = input("Name? ")'),
     ("Text to a number", 'age = int(input("Age? "))'), ("Number to text", 'print("You are " + str(age))'),
     ("Selection", 'if x > 5 then\n    print("big")\nelseif x == 5 then\n    print("five")\nelse\n    print("small")\nendif'),
-    ("Count-controlled loop", "for i = 1 to 10 step 2\n    print(i)\nnext i"),
-    ("Condition-controlled loop", "while x < 100\n    x = x * 2\nendwhile"),
+    ("Count controlled loop", "for i = 1 to 10 step 2\n    print(i)\nnext i"),
+    ("Condition controlled loop", "while x < 100\n    x = x * 2\nendwhile"),
     ("Loop that runs at least once", "do\n    x = x - 1\nuntil x == 0"),
     ("Comparison", "==  !=  <  <=  >  >="), ("Arithmetic", "+  -  *  /  ^  MOD  DIV"), ("Boolean", "AND  OR  NOT"),
     ("Arrays", 'array names[3]\nnames[0] = "Ada"'),

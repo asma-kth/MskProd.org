@@ -103,7 +103,7 @@ The two "1" points sit on one diagonal and the two "0" points on the other. No s
 
 The fix was known in principle: use two neurons to draw two lines, and a third to combine them. A **hidden layer**. What was missing until 1986 was a way to train the hidden neurons. Level 7 builds that network and the algorithm that trains it.
 """),
-        Section("Hands-on: build and train a neuron", """
+        Section("Hands on: build and train a neuron", """
 ### A neuron in four lines
 
 ```python
@@ -201,7 +201,7 @@ The decision boundary of a neuron is the set of points where w · x + b = 0. Bec
 
 ### Hebb's rule and modern learning
 
-Donald Hebb's 1949 idea, often summarised as "cells that fire together wire together", strengthens a connection when both neurons are active. The perceptron rule adds the crucial ingredient Hebb lacked: an **error signal**. Change the weights only when the output is wrong, in the direction that reduces the error. Gradient descent and backpropagation are the grown-up version of that same idea.
+Donald Hebb's 1949 idea, often summarised as "cells that fire together wire together", strengthens a connection when both neurons are active. The perceptron rule adds the crucial ingredient Hebb lacked: an **error signal**. Change the weights only when the output is wrong, in the direction that reduces the error. Gradient descent and backpropagation are the grown up version of that same idea.
 """,
     quiz=[
         Q("What does an artificial neuron compute first, before its activation function?",
@@ -292,7 +292,7 @@ However many linear layers you stack, the result is still one linear function: o
 
 **Two straight line layers.** Suppose the first layer computes y = 2x and the second computes z = 3y + 1. Together they give z = 6x + 1: still one straight line. Put a ReLU between them, so the second layer receives max(0, y), and the result is flat at 1 for every input below zero, then rises along 6x + 1. One bend has appeared, and no stack of straight lines can make it.
 
-An activation function puts a **bend** (a non-linearity) between one layer and the next, usually in every hidden neuron. Bends can be combined into curves, and curves can be combined into any shape. That is where a neural network's power comes from. The output layer does not always bend: a network that predicts a number, such as a house price, usually ends with a plain **linear** output, while a classifier ends with sigmoid or softmax.
+An activation function puts a **bend** (a non linearity) between one layer and the next, usually in every hidden neuron. Bends can be combined into curves, and curves can be combined into any shape. That is where a neural network's power comes from. The output layer does not always bend: a network that predicts a number, such as a house price, usually ends with a plain **linear** output, while a classifier ends with sigmoid or softmax.
 """),
         Section("The activation functions you will meet", """
 !diagram ai-activations
@@ -357,7 +357,7 @@ Dividing the logits by a **temperature** T before softmax controls how peaked th
 | Output for yes or no, or several independent yes or no labels | Sigmoid |
 | Output for one class out of many | Softmax |
 """),
-        Section("Hands-on: activations in code", """
+        Section("Hands on: activations in code", """
 ### The functions, side by side
 
 ```python
@@ -437,12 +437,12 @@ for i in range(9):
 """),
     ],
     keyterms=[
-        ("Non-linearity", "A bend in a function. Activation functions add them between layers, usually in every hidden neuron, so that layers do not collapse into one."),
+        ("Non linearity", "A bend in a function. Activation functions add them between layers, usually in every hidden neuron, so that layers do not collapse into one."),
         ("Sigmoid", "1 ÷ (1 + e^-z^), squashing any number into the range 0 to 1."),
-        ("Tanh", "The hyperbolic tangent, an S-shaped function from −1 to 1, centred on zero."),
+        ("Tanh", "The hyperbolic tangent, an S shaped function from −1 to 1, centred on zero."),
         ("ReLU", "The rectified linear unit, max(0, z): the default activation for hidden layers."),
         ("Leaky ReLU", "Like ReLU but with a small slope for negative inputs, so neurons cannot die."),
-        ("GELU", "A smooth ReLU-like activation used in transformers."),
+        ("GELU", "A smooth ReLU like activation used in transformers."),
         ("Dead neuron", "A ReLU neuron whose input is negative for every example, so it outputs 0 and never learns."),
         ("Universal approximation theorem", "A network with one hidden layer of enough neurons can approximate any continuous function."),
         ("Vanishing gradient", "A learning signal that shrinks layer by layer until the early layers barely learn."),
@@ -451,7 +451,7 @@ for i in range(9):
         ("Temperature", "A number the logits are divided by before softmax; low values sharpen the probabilities, high values flatten them."),
     ],
     mistakes=[
-        "Thinking more layers always help without activations. Without a non-linearity, any number of layers equals one.",
+        "Thinking more layers always help without activations. Without a non linearity, any number of layers equals one.",
         "Using a step function in a network trained by gradient descent. Its slope is zero everywhere, so nothing learns.",
         "Putting softmax on a regression output. Regression outputs a raw number with no activation.",
         "Believing the universal approximation theorem means any network will learn anything. It only says a suitable network exists.",
@@ -460,7 +460,7 @@ for i in range(9):
     grade="""
 ### Numerical stability in softmax
 
-e to the power 1,000 overflows a computer's floating point numbers. Real implementations subtract the largest logit from every logit before exponentiating: softmax(z) = softmax(z − max(z)), which gives exactly the same probabilities because the common factor cancels. Libraries also combine softmax with the logarithm in cross-entropy (the log-softmax) to avoid ever computing tiny probabilities directly. If you implement these yourself and see NaN, "not a number", in your loss, this is usually why.
+e to the power 1,000 overflows a computer's floating point numbers. Real implementations subtract the largest logit from every logit before exponentiating: softmax(z) = softmax(z − max(z)), which gives exactly the same probabilities because the common factor cancels. Libraries also combine softmax with the logarithm in cross entropy (the log softmax) to avoid ever computing tiny probabilities directly. If you implement these yourself and see NaN, "not a number", in your loss, this is usually why.
 
 ### Why the slope of 1 matters so much
 
@@ -478,7 +478,7 @@ In a network of depth L, the gradient reaching the first layer is roughly a prod
           "ReLU(z) = max(0, z), so every negative input becomes 0."),
         Q("What is the output range of tanh?",
           ["−1 to 1", "0 to 1", "0 to infinity", "−infinity to infinity"], 0,
-          "Tanh is S-shaped like the sigmoid but centred on zero."),
+          "Tanh is S shaped like the sigmoid but centred on zero."),
         Q("Why did ReLU help deep networks train?",
           ["Its slope is 1 for positive inputs, so gradients do not shrink",
            "It outputs probabilities that always add up to 1",
@@ -514,12 +514,12 @@ In a network of depth L, the gradient reaching the first layer is roughly a prod
           "Dividing logits by a large T shrinks their differences before exponentiating."),
     ],
     exam=[
-        EQ("Explain why neural networks need non-linear activation functions.", 4,
+        EQ("Explain why neural networks need non linear activation functions.", 4,
            [MP("Without them each layer is a linear function / matrix multiply", ["linear", "matrix", "straight line"]),
             MP("Stacked linear layers collapse into a single linear layer", ["collapse", "single layer", "one layer", "equivalent to one"]),
             MP("So depth adds nothing / can only model straight lines or planes", ["depth", "straight", "planes", "only linear", "pointless"]),
-            MP("Non-linear activations add bends that combine into curves / any function", ["bend", "curve", "any function", "complex", "non-linear"])],
-           "Without an activation function, each layer only multiplies its inputs by a matrix and adds a bias, which is a linear function. Stacking linear functions gives another linear function, so however many layers the network had it would collapse to a single linear layer, and depth would add nothing: it could only ever model straight lines and flat planes. A non-linear activation puts a bend into every neuron, and many bends can be combined into curves that can approximate almost any function.",
+            MP("Non linear activations add bends that combine into curves / any function", ["bend", "curve", "any function", "complex", "non-linear"])],
+           "Without an activation function, each layer only multiplies its inputs by a matrix and adds a bias, which is a linear function. Stacking linear functions gives another linear function, so however many layers the network had it would collapse to a single linear layer, and depth would add nothing: it could only ever model straight lines and flat planes. A non linear activation puts a bend into every neuron, and many bends can be combined into curves that can approximate almost any function.",
            command="Explain"),
         EQ("Compare the sigmoid and ReLU activation functions for use in the hidden layers of a deep network.", 5,
            [MP("Sigmoid squashes outputs into 0 to 1", ["0 to 1", "0 and 1", "squash"]),

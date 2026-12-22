@@ -201,7 +201,7 @@ print("generator is smaller:", sys.getsizeof(small) < sys.getsizeof(big_list))
 
 When a generator expression is the only argument to a function, the extra brackets can go: `sum(n * n for n in ...)`.
 
-### Short-circuiting
+### Short circuiting
 
 `any` and `all` stop as soon as the answer is known. With a generator they also stop the *work*:
 
@@ -331,7 +331,7 @@ for record in pipeline:
     print("ERROR:  ", record["message"])
 ```
 
-Nothing happens when the pipeline is built. Then, as the loop asks for each error, a line is read, parsed and tested, and the process repeats. The reads and the results are interleaved. A normal function-by-function version would read, and store, every line first.
+Nothing happens when the pipeline is built. Then, as the loop asks for each error, a line is read, parsed and tested, and the process repeats. The reads and the results are interleaved. A normal function by function version would read, and store, every line first.
 
 Because each stage does one small job, each stage can be tested and reused on its own. The last stage can be any consumer: a loop, `sum`, `max`, `list`, or a `Counter`:
 
@@ -415,7 +415,7 @@ Generator questions ask what is produced, and in what order, and why it is worth
           "It delegates to another iterator, so a generator can be built from other generators."),
         Q("What does `any(check(n) for n in items)` do once check returns True?",
           ["Stops, without checking the remaining items", "Checks every item anyway", "Raises StopIteration", "Starts again from the first item"], 0,
-          "any short-circuits, and since the generator is lazy the remaining checks are never made."),
+          "any short circuits, and since the generator is lazy the remaining checks are never made."),
         Q("In a pipeline of generators, in what order are items processed?",
           ["Each item goes through every stage before the next is read", "Every item goes through the first stage, then the second", "The stages run at the same time on different items", "In the reverse order"], 0,
           "Values are pulled through the chain one at a time."),

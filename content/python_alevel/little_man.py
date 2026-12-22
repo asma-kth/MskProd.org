@@ -10,11 +10,11 @@ TOPIC = Topic(
     spec="A Level 17",
     icon="i-cpu",
     minutes=65,
-    blurb="Write a working processor in Python. Build a Little Man Computer emulator with the real registers, run the fetch-decode-execute cycle, write assembly programs with loops and decisions, build the assembler that turns labels into addresses, then add addressing modes and see how pipelining overlaps instructions.",
+    blurb="Write a working processor in Python. Build a Little Man Computer emulator with the real registers, run the fetch decode execute cycle, write assembly programs with loops and decisions, build the assembler that turns labels into addresses, then add addressing modes and see how pipelining overlaps instructions.",
     fact="The Little Man Computer was invented in 1965 by Stuart Madnick at MIT to teach how a computer works. A little man sits in a room of 100 numbered mailboxes with a calculator, and follows instructions one at a time. It is still used for teaching because every part of a real processor has a matching part in the room.",
     sections=[
         Section("Inside the processor: fetch, decode, execute", r"""
-A processor does one thing, over and over, billions of times a second: it **fetches** an instruction from memory, **decodes** it to see what it means, and **executes** it. This is the **fetch-decode-execute cycle**. To follow it you need to know the places where the processor keeps things, called **registers**:
+A processor does one thing, over and over, billions of times a second: it **fetches** an instruction from memory, **decodes** it to see what it means, and **executes** it. This is the **fetch decode execute cycle**. To follow it you need to know the places where the processor keeps things, called **registers**:
 
 | Register | Name | Holds |
 | **PC** | Program counter | the address of the **next** instruction |
@@ -310,7 +310,7 @@ Look at the cycle counts. Multiplying is slow because the processor can only add
 
 A decision becomes a conditional branch past the code it guards. A loop becomes a branch back to its start. Always give the branch a **label**: you never work out an address yourself.
 
-| High-level idea | Assembly pattern |
+| High level idea | Assembly pattern |
 | `if x >= 0:` | load x, then `BRP` to the code for the true case |
 | `if x == 0:` | load x, then `BRZ` |
 | `while count > 0:` | at the bottom, subtract 1, test, and branch back |
@@ -390,7 +390,7 @@ The assembler also reports mistakes before anything runs, such as a branch to a 
 | Level | Example | Translator |
 | Machine code | `901 306 901 106` | none: the processor runs it directly |
 | Assembly language | `STA first` | **assembler**, one assembly instruction for one machine instruction |
-| High-level language | `total = first + second` | **compiler** or **interpreter**, one statement for many instructions |
+| High level language | `total = first + second` | **compiler** or **interpreter**, one statement for many instructions |
 
 Assembly is **machine specific**: an LMC program will not run on any other processor, and ARM assembly is different from x86. It is used where speed or size is critical, such as embedded systems and device drivers.
 """),
@@ -461,21 +461,21 @@ The LMC and most computers use the **von Neumann architecture**: one memory for 
 """),
     ],
     keyterms=[
-        ("Fetch-decode-execute cycle", "The repeated cycle in which the processor fetches an instruction from memory, decodes it and carries it out."),
+        ("Fetch decode execute cycle", "The repeated cycle in which the processor fetches an instruction from memory, decodes it and carries it out."),
         ("Program counter (PC)", "The register holding the address of the next instruction to be fetched."),
         ("Memory address register (MAR)", "The register holding the address of the memory location about to be read or written."),
         ("Memory data register (MDR)", "The register holding the data that has just been read from, or is about to be written to, memory."),
         ("Current instruction register (CIR)", "The register holding the instruction that is being decoded and executed."),
         ("Accumulator (ACC)", "The register that holds the results of calculations made by the ALU."),
         ("Opcode and operand", "The two parts of an instruction: what to do, and the data or address to do it to."),
-        ("Assembly language", "A low-level language in which each instruction is a mnemonic that matches one machine code instruction."),
+        ("Assembly language", "A low level language in which each instruction is a mnemonic that matches one machine code instruction."),
         ("Assembler", "A translator that converts assembly language into machine code."),
         ("Addressing mode", "The way the operand of an instruction is used to find the data: immediate, direct, indirect or indexed."),
         ("Pipelining", "Overlapping the stages of several instructions, so that fetching, decoding and executing happen at the same time."),
         ("Von Neumann architecture", "A design in which instructions and data are stored in the same memory."),
     ],
     grade="""
-Fetch-decode-execute is asked every year, and the marks go to the order and to the register names.
+Fetch decode execute is asked every year, and the marks go to the order and to the register names.
 
 + Describe the cycle as register transfers: PC to MAR, memory to MDR, PC incremented, MDR to CIR
 + Say what happens at decode (the opcode and operand are separated) and at execute (the instruction is carried out)
@@ -523,7 +523,7 @@ Fetch-decode-execute is asked every year, and the marks go to the order and to t
           "The stages of different instructions overlap, which increases throughput. A single instruction takes just as long."),
     ],
     exam=[
-        EQ("Describe the fetch stage of the fetch-decode-execute cycle, naming the registers that are used.", 4, [
+        EQ("Describe the fetch stage of the fetch decode execute cycle, naming the registers that are used.", 4, [
             MP("The address in the program counter (PC) is copied to the memory address register (MAR)", ["pc to mar", "program counter", "copied to the mar", "memory address register"]),
             MP("The instruction at that address is fetched from memory (via the data bus) into the memory data register (MDR)", ["mdr", "memory data register", "data bus", "fetched from memory"]),
             MP("The program counter is incremented", ["incremented", "increased", "pc + 1", "plus one", "next instruction"]),

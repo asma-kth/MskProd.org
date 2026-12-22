@@ -1,6 +1,6 @@
 """Creative iMedia J834: the two coursework units, R094 and R097.
 
-Both units are internally assessed through an OCR-set assignment: a brief from
+Both units are internally assessed through an OCR set assignment: a brief from
 a fictional client, with tasks, marked by the centre and moderated by OCR.
 
   R094  Visual identity and digital graphics   25%  two tasks, 50 marks
@@ -75,12 +75,12 @@ M_R094_IDENTITY = Topic(
 
 ### Logo types worth naming
 
-- **Wordmark** — the name itself, styled. Google, Coca-Cola
-- **Lettermark** — initials. BBC, IBM
-- **Pictorial mark** — a recognisable object. Apple, Shell
-- **Abstract mark** — a shape with no literal meaning. Nike, Pepsi
-- **Mascot** — a character
-- **Combination mark** — a symbol beside or above the name, which is the safest choice for a new brand because the symbol can later stand alone
+- **Wordmark**: the name itself, styled. Google, Coca-Cola
+- **Lettermark**: initials. BBC, IBM
+- **Pictorial mark**: a recognisable object. Apple, Shell
+- **Abstract mark**: a shape with no literal meaning. Nike, Pepsi
+- **Mascot**: a character
+- **Combination mark**: a symbol beside or above the name, which is the safest choice for a new brand because the symbol can later stand alone
 
 !key A logo has to work at both extremes :: Legible as a favicon at 16 pixels, and sharp on the side of a van. If it only works at one size it is not finished, which is why detail is removed rather than added as a logo develops.
 """),
@@ -127,9 +127,9 @@ The assessment rewards **analysis**, not collection. A screenshot with no commen
 
 ### Defining the identity
 
-Once the logo is settled, define the identity precisely enough that anyone could apply it consistently: the **logo and its versions**, with clear space and a minimum size; the **colour palette** as exact values; the **typefaces** by name, with their uses and licences; the **slogan**; and **rules** for how the logo must never be used. The [Task 1 guide](/ks4/imedia/r094-task-1-visual-identity/) shows a complete example as a one-page style guide.
+Once the logo is settled, define the identity precisely enough that anyone could apply it consistently: the **logo and its versions**, with clear space and a minimum size; the **colour palette** as exact values; the **typefaces** by name, with their uses and licences; the **slogan**; and **rules** for how the logo must never be used. The [Task 1 guide](/ks4/imedia/r094-task-1-visual-identity/) shows a complete example as a one page style guide.
 
-!grade What the top band looks like :: Every decision traced to the brief. "The palette is a deep green with a warm orange accent, because the client is a community bike workshop that wants to feel sustainable and friendly rather than technical. Green carries the environmental message, and orange gives the energy of a volunteer-run project, where the black and grey of most cycle shops would read as expensive and specialist." Taste is never a justification; the brief always is.
+!grade What the top band looks like :: Every decision traced to the brief. "The palette is a deep green with a warm orange accent, because the client is a community bike workshop that wants to feel sustainable and friendly rather than technical. Green carries the environmental message, and orange gives the energy of a volunteer run project, where the black and grey of most cycle shops would read as expensive and specialist." Taste is never a justification; the brief always is.
 """),
         Section("Sources and further reading", OCR_LINKS + """
 - [Adobe Color](https://color.adobe.com/create/color-wheel): build a palette from colour harmony rules and read off the exact values.
@@ -296,8 +296,8 @@ The logo and any type should be **vector**, so they scale to any size. Photograp
 | **PSD**, **XCF**, **AFPHOTO** | Raster, layered | Working files | Keep layers, masks and live text |
 | **PNG** | Raster | Screen graphics that need transparency | Lossless, so larger than JPG |
 | **JPG** | Raster | Photographs on screen | Lossy compression; no transparency |
-| **PDF** | Either | Print-ready files | Embeds fonts and keeps vectors |
-| **TIFF** | Raster | High-quality print images | Large, lossless |
+| **PDF** | Either | Print ready files | Embeds fonts and keeps vectors |
+| **TIFF** | Raster | High quality print images | Large, lossless |
 | **GIF** | Raster | Simple animation | Only 256 colours |
 
 !diagram imedia-compression-types
@@ -321,14 +321,14 @@ One for each product, annotated well enough that somebody else could produce the
 | Asset | Type | Source | Format | Dimensions | Licence |
 | logo-mark | Vector | Own work | SVG | scalable | Own work |
 | hero-photo | Raster | Unsplash | JPG | 4000 x 2667 | Unsplash licence, commercial use permitted |
-| heading-font | Font | Google Fonts | WOFF2 | — | SIL Open Font Licence |
+| heading-font | Font | Google Fonts | WOFF2 | n/a | SIL Open Font Licence |
 
 Every row completed, fonts included, because fonts are licensed software and a commercial project needs a licence that covers commercial use.
 
 ### Legal considerations
 
 - **Copyright** protects images, fonts, music and video automatically, from the moment they are created. Using an asset without permission is infringement, even in a school project.
-- A **licence** says what you may do with an asset. Creative Commons, stock library and font licences all set conditions, such as crediting the creator or non-commercial use only.
+- A **licence** says what you may do with an asset. Creative Commons, stock library and font licences all set conditions, such as crediting the creator or non commercial use only.
 - A recognisable **person** in a photograph needs their permission, and another organisation's **trademark** cannot be used as if it were your client's.
 - Record the source and licence of every asset in the asset table **as you find it**, not at the end.
 
@@ -496,7 +496,7 @@ Raster software: Photoshop, GIMP, Affinity Photo or Photopea. This is where phot
 | **Text and typography** | Live text in the identity's fonts, kept editable |
 | **Filters and effects** | Applied on their own layer, at a judged opacity |
 
-**Non-destructive editing** means the original pixels are never overwritten: adjustments live on their own layers, and masks hide rather than delete. It is the difference between a file you can revise and a file you have to redo.
+**Non destructive editing** means the original pixels are never overwritten: adjustments live on their own layers, and masks hide rather than delete. It is the difference between a file you can revise and a file you have to redo.
 
 ### Evidencing what you did
 
@@ -518,7 +518,7 @@ Screenshots of the process, with the tool, the settings and the reason, are the 
 | Commercial print | PDF | The printer's specification: often CMYK, images at about 300 ppi at final size, bleed included, fonts embedded |
 | Website or app | PNG or SVG for graphics, JPG for photographs | RGB, exact pixel dimensions, compressed |
 | Social media | JPG or PNG | RGB, the platform's pixel dimensions |
-| Logo for the client | SVG, plus PNG with transparency | A full-colour and a one-colour version |
+| Logo for the client | SVG, plus PNG with transparency | A full colour and a one colour version |
 
 !key ppi is the image, dpi is the printer :: **ppi**, pixels per inch, describes a raster image: how many of its pixels cover each inch once it is printed at a chosen size. **dpi**, dots per inch, describes the printer: how many dots of ink it places in each inch. Many people say dpi for both, but they measure different things.
 
@@ -546,7 +546,7 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
     keyterms=[
         ("Boolean operation", "Combining shapes using union, difference, intersection or exclusion."),
         ("Node editing", "Adjusting the individual points of a vector path to shape a curve."),
-        ("Non-destructive editing", "Editing with layers, masks and adjustment layers so original pixels are never overwritten."),
+        ("Non destructive editing", "Editing with layers, masks and adjustment layers so original pixels are never overwritten."),
         ("Layer mask", "A greyscale layer that hides part of another layer without deleting it."),
         ("Adjustment layer", "A colour or tone change stored as its own editable layer."),
         ("Convert to paths", "Turning editable text into vector outlines so it no longer needs the font."),
@@ -556,7 +556,7 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
         ("Naming convention", "A consistent pattern for file names, including a version number."),
     ],
     grade="""
-+ Work non-destructively, so every change can be revised rather than redone
++ Work non destructively, so every change can be revised rather than redone
 + Evidence a genuine range of techniques, not one tool used repeatedly
 + Show the tool, the settings, the result and the reason for each technique
 + Keep the layered master and export separately for each destination, with the right settings
@@ -574,7 +574,7 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
         Q("Which Boolean operation cuts one shape out of another?",
           ["Difference", "Union", "Intersection", "Exclusion"], 0,
           "A crescent, a hole or a counter is usually made with difference."),
-        Q("What is non-destructive editing?",
+        Q("What is non destructive editing?",
           ["Using layers and masks so the original pixels are not overwritten",
            "Saving frequently", "Working only in vector software",
            "Backing up before editing"], 0,
@@ -615,11 +615,11 @@ A naming convention that sorts correctly, such as `spokes-logo-v04-horizontal.sv
           "The process and the reasoning are what show understanding."),
     ],
     exam=[
-        EQ("Explain why a designer works non-destructively when editing a photograph.", 3,
+        EQ("Explain why a designer works non destructively when editing a photograph.", 3,
            [MP("Original pixels are not altered", ["original", "pixels", "not changed", "preserved", "intact"]),
             MP("Changes can be adjusted or removed later", ["adjust", "undo", "remove", "change later", "revise", "two minute change", "minute change", "can be changed"]),
             MP("The consequence of destructive editing", ["start again", "cannot undo", "redo", "from the original", "lost"])],
-           "Working non-destructively means the edits live on their own layers, as adjustment layers and masks, rather than being baked into the image, so the original pixels are never overwritten. That matters because design is iterative: a client asking for the crop to be less tight or the colour to be warmer is a two minute change on a masked, layered file. If the same edits had been applied directly to the pixels and the file flattened, the only way to make that change is to go back to the original photograph and redo every step.",
+           "Working non destructively means the edits live on their own layers, as adjustment layers and masks, rather than being baked into the image, so the original pixels are never overwritten. That matters because design is iterative: a client asking for the crop to be less tight or the colour to be warmer is a two minute change on a masked, layered file. If the same edits had been applied directly to the pixels and the file flattened, the only way to make that change is to go back to the original photograph and redo every step.",
            command="Explain"),
         EQ("Describe how a poster should be saved and exported for printing and for social media.", 4,
            [MP("The layered master is kept and never overwritten", ["master", "layered", "working file", "keep", "not overwrite"]),
@@ -651,7 +651,7 @@ M_R094_TASK1 = Topic(
     fact="The Nike swoosh was designed in 1971 by Carolyn Davidson, a graphic design student at the time, for a fee of 35 dollars.",
     sections=[
         Section("What Task 1 asks you to do", """
-R094 is assessed by an **OCR-set assignment**: a brief from a fictional client, with tasks to complete. Your teacher marks it, OCR moderates the marking, and it is worth a quarter of the qualification. Your teacher gives you the current assignment. Its wording, its tasks and its marking grid are what you are assessed against, so read them first and keep them open while you work.
+R094 is assessed by an **OCR set assignment**: a brief from a fictional client, with tasks to complete. Your teacher marks it, OCR moderates the marking, and it is worth a quarter of the qualification. Your teacher gives you the current assignment. Its wording, its tasks and its marking grid are what you are assessed against, so read them first and keep them open while you work.
 
 !diagram r094-tasks-map
 
@@ -681,7 +681,7 @@ Task 1 assesses Topic Area 1 and the planning in Topic Area 2. On OCR's current 
         Section("A worked example on a different brief", """
 These extracts use an invented client, **Spokes**: a community bike repair workshop run by volunteers, whose brand values are friendly, sustainable and practical, and whose audience is local commuters, students and families. Do not copy them. Your client is different, and it is your decisions that are assessed.
 
-!info Interpreting the requirements :: Spokes is a not-for-profit workshop, so the identity must feel welcoming rather than expert: most bike shops look technical and expensive, which would put off the families and students Spokes most wants to reach. The brief asks for something that works on a shop sign, on stickers and on social media, so the logo has to read at a few centimetres across and in one colour.
+!info Interpreting the requirements :: Spokes is a not for profit workshop, so the identity must feel welcoming rather than expert: most bike shops look technical and expensive, which would put off the families and students Spokes most wants to reach. The brief asks for something that works on a shop sign, on stickers and on social media, so the logo has to read at a few centimetres across and in one colour.
 
 !diagram r094-logo-development
 
@@ -723,7 +723,7 @@ The client also needs an A4 poster for free repair Saturdays. This is the plan f
 """),
     ],
     keyterms=[
-        ("OCR-set assignment", "A brief with a fictional client and tasks, written by OCR, completed and marked in your school."),
+        ("OCR set assignment", "A brief with a fictional client and tasks, written by OCR, completed and marked in your school."),
         ("Moderation", "OCR checking a sample of a school's marking against the national standard."),
         ("Brand values", "The qualities an organisation wants to be known for."),
         ("Concept", "A distinct design idea, developed far enough to be judged against the brief."),
@@ -842,7 +842,7 @@ Task 2 assesses Topic Area 3, applying what Topic Area 2 teaches about the prope
         Section("Creating, step by step", """
 1. **Set up the document from the plan**: size, resolution, colour mode and bleed.
 2. **Build the logo in vector software**: shapes, paths, node editing and Boolean operations. Keep an editable version.
-3. **Prepare the images in raster software**: crop, adjust and remove backgrounds with masks, non-destructively.
+3. **Prepare the images in raster software**: crop, adjust and remove backgrounds with masks, non destructively.
 4. **Assemble the graphic** on a grid, following the visualisation diagram and applying the identity consistently.
 5. **Check it**: at 100%, at its final size, printed as a proof, and against the brief. Explain any change from the plan.
 6. **Save the layered master, then export** a version for each destination, named with a convention.
@@ -880,13 +880,13 @@ The Spokes example continues: the client needs an A4 poster advertising free rep
     ],
     keyterms=[
         ("Technique", "A particular use of a software tool to achieve an effect, such as masking or Boolean shaping."),
-        ("Non-destructive editing", "Editing with layers, masks and adjustment layers so original pixels are never overwritten."),
+        ("Non destructive editing", "Editing with layers, masks and adjustment layers so original pixels are never overwritten."),
         ("Layered master", "The working file, with its layers and live text, from which every export is made."),
         ("Export", "Saving a copy of the work in a format and with settings suited to one destination."),
     ],
     grade="""
 + Build from your Task 1 plan, and explain every change you make from it
-+ Build the logo as a vector and edit images non-destructively
++ Build the logo as a vector and edit images non destructively
 + Evidence a range of techniques, each with the tool, the settings and the reason
 + Explain every change from the plan, and export properly for each destination
 """,
@@ -929,7 +929,7 @@ The Spokes example continues: the client needs an A4 poster advertising free rep
           ["A layer mask, so the background can be restored",
            "The eraser tool", "Painting over it in white",
            "Cropping it out"], 0,
-          "Masking is non-destructive; erasing is not."),
+          "Masking is non destructive; erasing is not."),
         Q("What should every row of the asset table include?",
           ["The source and the licence", "Only the file name",
            "The colour of the asset", "The date you finished"], 0,
@@ -968,7 +968,7 @@ M_R097_PLAN = Topic(
         Section("Types of interactive product and their structures", """
 ### What counts as interactive
 
-Websites, apps, kiosks and exhibits, e-learning, interactive video, games, quizzes, virtual tours. The common property is that the user's choices change what happens next.
+Websites, apps, kiosks and exhibits, elearning, interactive video, games, quizzes, virtual tours. The common property is that the user's choices change what happens next.
 
 !diagram r097-product-types
 
@@ -976,7 +976,7 @@ Websites, apps, kiosks and exhibits, e-learning, interactive video, games, quizz
 
 | Structure | Shape | Suits | Risk |
 | **Linear** | One screen after another | A tutorial, a story, a quiz | Frustrating if the user wants to skip ahead |
-| **Hierarchical** | Home, sections, sub-sections | Most websites | Content buried too deep |
+| **Hierarchical** | Home, sections, sub sections | Most websites | Content buried too deep |
 | **Hub and spoke** | A centre with branches that return | Apps, kiosks, menus | The hub becomes crowded |
 | **Networked** | Many screens linked many ways | Reference material, wikis | Users lose track of where they are |
 
@@ -991,7 +991,7 @@ Most real products mix them: a hierarchical site with a linear checkout inside i
 | **Navigation diagram** | Every screen, every link. The most important document here |
 | **Wireframes** | The layout of each distinct screen, without styling |
 | **Storyboard** | Any video or animated sequence inside the product |
-| **Script** | Narration, dialogue and on-screen text |
+| **Script** | Narration, dialogue and on screen text |
 | **Asset table** | Every asset, with source, format and licence |
 | **Work plan** | Tasks, order, dependencies, milestones, contingency |
 """),
@@ -1019,13 +1019,13 @@ Wireframe **every distinct screen**: the home screen, a content screen, a form, 
         Section("Interface design and accessibility", """
 ### Principles that get credited
 
-- **Consistency** — the same element looks and behaves the same everywhere
-- **Feedback** — every action produces a visible response, so nobody taps twice
-- **Clarity** — buttons say what they do; "Submit" is worse than "Send message"
-- **Affordance** — things that can be tapped look tappable
-- **Forgiveness** — mistakes can be undone and destructive actions confirm first
-- **Efficiency** — the common task takes the fewest steps
-- **Recognition over recall** — show the options rather than making people remember them
+- **Consistency**: the same element looks and behaves the same everywhere
+- **Feedback**: every action produces a visible response, so nobody taps twice
+- **Clarity**: buttons say what they do; "Submit" is worse than "Send message"
+- **Affordance**: things that can be tapped look tappable
+- **Forgiveness**: mistakes can be undone and destructive actions confirm first
+- **Efficiency**: the common task takes the fewest steps
+- **Recognition over recall**: show the options rather than making people remember them
 
 !diagram r097-ui-conventions
 
@@ -1165,7 +1165,7 @@ Tasks in order, with their **dependencies** (navigation before content, content 
             MP("Dead ends and depth are addressed", ["dead end", "route back", "shallow", "two taps", "depth"]),
             MP("Wireframes for each distinct screen", ["wireframe", "each screen", "topic screen", "menu screen"]),
             MP("A kiosk specific consideration", ["timeout", "reset", "idle", "no keyboard", "tap targets", "standing", "children", "height"])],
-           "A hub and spoke structure is the right choice. The menu is the hub, each of the six topics is a spoke, and every topic screen returns directly to the menu, which means the deepest the visitor ever goes is two taps and they can always get back in one. That suits a public kiosk specifically: visitors arrive with no instructions, stay for a minute or two, and the next person needs to find the exhibit in its starting state. A hierarchical structure with sub-sections would bury content and leave people stranded; a linear structure would force them through topics they do not care about. I would plan it with a navigation diagram showing the attract screen, the menu, the six topic screens and the video on each, with arrows in both directions, which makes it easy to confirm there are no dead ends and no screen more than two steps from the menu. Then I would wireframe each distinct screen rather than just the menu: the attract loop, the menu, a topic screen with text, image and video, and the video playing state with its own controls. Being a kiosk adds requirements that belong in the plan rather than being discovered later: an idle timeout that returns to the attract screen after a minute of no input, tap targets large enough for a visitor who is standing and not looking closely, no reliance on a keyboard, and a layout that works for both a child and an adult at a fixed screen height.",
+           "A hub and spoke structure is the right choice. The menu is the hub, each of the six topics is a spoke, and every topic screen returns directly to the menu, which means the deepest the visitor ever goes is two taps and they can always get back in one. That suits a public kiosk specifically: visitors arrive with no instructions, stay for a minute or two, and the next person needs to find the exhibit in its starting state. A hierarchical structure with sub sections would bury content and leave people stranded; a linear structure would force them through topics they do not care about. I would plan it with a navigation diagram showing the attract screen, the menu, the six topic screens and the video on each, with arrows in both directions, which makes it easy to confirm there are no dead ends and no screen more than two steps from the menu. Then I would wireframe each distinct screen rather than just the menu: the attract loop, the menu, a topic screen with text, image and video, and the video playing state with its own controls. Being a kiosk adds requirements that belong in the plan rather than being discovered later: an idle timeout that returns to the attract screen after a minute of no input, tap targets large enough for a visitor who is standing and not looking closely, no reliance on a keyboard, and a layout that works for both a child and an adult at a fixed screen height.",
            command="Justify"),
     ],
 )
@@ -1247,7 +1247,7 @@ The product has to run where the client needs it, on the device and in the softw
 
 | Product | How it is delivered |
 | Website | A folder of HTML, CSS, images and media, opened from `index.html`, with relative paths throughout |
-| Kiosk or presentation | A show-mode file, or a PDF with working links, that opens straight into the first screen |
+| Kiosk or presentation | A show mode file, or a PDF with working links, that opens straight into the first screen |
 | Prototype | An exported or shared version that opens without editing tools |
 | Game | An exported build that runs without the editor |
 
@@ -1282,7 +1282,7 @@ The product has to run where the client needs it, on the device and in the softw
     mistakes=[
         "Styling before the structure is complete, which means restyling it all later.",
         "Using local absolute paths, such as C:/Users/..., so the copied project breaks on another machine.",
-        "Dropping full-size photographs and videos straight into the product.",
+        "Dropping full size photographs and videos straight into the product.",
         "Buttons that give no feedback when pressed.",
         "Testing only inside the editing software, never the exported product.",
         "Keeping only the exported product and losing the source files.",
@@ -1524,7 +1524,7 @@ M_R097_TASK1 = Topic(
     fact="The idea of a page of linked 'trails' through information was described by Vannevar Bush in 1945, in an essay called As We May Think, decades before the first website.",
     sections=[
         Section("What Task 1 asks you to do", """
-R097 is assessed by an **OCR-set assignment** in three tasks, marked by your teacher and moderated by OCR, and it is worth 35% of the qualification. Your teacher gives you the current assignment; its wording and marking grid are what you are assessed against. In OCR's sample assignment, Task 1 carries 20 of the unit's 70 marks.
+R097 is assessed by an **OCR set assignment** in three tasks, marked by your teacher and moderated by OCR, and it is worth 35% of the qualification. Your teacher gives you the current assignment; its wording and marking grid are what you are assessed against. In OCR's sample assignment, Task 1 carries 20 of the unit's 70 marks.
 
 !diagram r097-tasks-map
 
@@ -1549,7 +1549,7 @@ Task 1 assesses Topic Area 1: planning the interactive product. In outline:
         Section("A worked example on a different brief", """
 The example is an invented client: **Castle Hill Community Garden** wants a touchscreen guide in its visitor hut, for families and older visitors, showing what is growing, the wildlife, events and a short quiz. Do not copy it; your brief is different.
 
-!info Choosing the structure :: A hub and spoke structure, because visitors stand at the kiosk for a minute or two with no instructions: every section is one tap from Home, every screen carries a Home button, and the kiosk resets itself after a minute so the next visitor starts at the beginning. A hierarchical site with sub-menus would bury the content these visitors want most.
+!info Choosing the structure :: A hub and spoke structure, because visitors stand at the kiosk for a minute or two with no instructions: every section is one tap from Home, every screen carries a Home button, and the kiosk resets itself after a minute so the next visitor starts at the beginning. A hierarchical site with sub menus would bury the content these visitors want most.
 
 !diagram r097-garden-navigation
 
@@ -1620,7 +1620,7 @@ The example is an invented client: **Castle Hill Community Garden** wants a touc
           ["So the next visitor starts at the beginning",
            "To save electricity", "To delete the content",
            "Because kiosks cannot stay on"], 0,
-          "A public product has to recover from being left mid-way."),
+          "A public product has to recover from being left midway."),
         Q("Which belongs in the asset table?",
           ["A photograph's source, format, size and licence",
            "The client's phone number", "The test results",
@@ -1663,7 +1663,7 @@ M_R097_TASK2 = Topic(
     minutes=22,
     exam_title=NEA,
     blurb="What Task 2 of the R097 set assignment asks for, how to build the product step by step from your plan, how to evidence the process, and a worked example on an invented brief.",
-    fact="Most usability problems in interactive products are found by watching people use them, not by reading the code. That is why professional teams test half-built versions with real users rather than waiting until the end.",
+    fact="Most usability problems in interactive products are found by watching people use them, not by reading the code. That is why professional teams test half built versions with real users rather than waiting until the end.",
     sections=[
         Section("What Task 2 asks you to do", """
 Task 2 assesses Topic Area 2: creating the interactive product from your plan, using a range of skills, and saving and exporting it so it runs. Work from your current assignment and its marking grid.
@@ -1726,7 +1726,7 @@ Task 2 assesses Topic Area 2: creating the interactive product from your plan, u
 """,
     mistakes=[
         "Building screens that are not in the plan, or leaving planned screens out without explanation.",
-        "Full-size assets dropped straight into the product.",
+        "Full size assets dropped straight into the product.",
         "Evidence of the finished product only, with nothing on how it was built.",
         "Interactive features that give no feedback.",
         "Never testing the exported version.",

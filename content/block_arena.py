@@ -160,7 +160,7 @@ def terms(key, st):
     """Memory Flash's pairs whose term can be typed: [(index into its pairs,
     answers to accept)], leaving out any term that is also one of Code Word's
     words. The term is accepted as the game shows it and as the lesson writes
-    it, so Self driving car and Self-driving car are both right."""
+    it, so Self driving car and Self driving car are both right."""
     if tuple(st.pair_names) not in TERM_PAIRS:
         return []
     words = {w.word.lower() for w in st.words}

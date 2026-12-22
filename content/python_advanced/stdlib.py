@@ -450,7 +450,7 @@ with zipfile.ZipFile(io.BytesIO(buffer.getvalue())) as archive:
         ("JSON", "A text format for structured data using objects, arrays, strings, numbers, true, false and null."),
         ("CSV", "Comma separated values: a text format for tables, with one row per line."),
         ("Decimal", "A number type that stores decimal fractions exactly, used for money."),
-        ("Seed", "A starting value that makes a pseudo-random number generator produce the same sequence every time."),
+        ("Seed", "A starting value that makes a pseudo random number generator produce the same sequence every time."),
         ("Command line argument", "A value or option supplied when a program is started, read by a program with argparse."),
         ("SQL injection", "An attack in which input is treated as part of an SQL command. It is prevented by using parameters in queries."),
         ("Parameterised query", "An SQL statement with placeholders for values, which are supplied separately and never treated as SQL."),

@@ -94,7 +94,7 @@ def _cells(x0, y, cols, values, fills, h=24, size=9.4, tones=None, mono=None,
 
 @diagram("f202-model-ipo")
 def _model_ipo():
-    """Inputs and assumptions, processing, outputs, and the what-if loop."""
+    """Inputs and assumptions, processing, outputs, and the what if loop."""
     p = 27.5
     t = tickets(p)
     rev = t * p
@@ -150,7 +150,7 @@ def _model_ipo():
     body.append(text(626, 137, money(rev - cost), 20, 750, fill=TEAL))
     for i, s in enumerate(["Tickets sold: %d of %d" % (t, CAPACITY),
                            "Status: PROFIT (green)",
-                           "Break-even: £15.00 to £40.65",
+                           "Break even: £15.00 to £40.65",
                            "Chart: profit against price"]):
         body.append(box(528, 158 + i * 34, 196, 28, None, fill=FILL,
                         stroke=TEAL, r=4))
@@ -183,7 +183,7 @@ def _model_ipo():
             "pounds. Costs are the fixed costs plus 5 pounds per ticket, 5,350 "
             "pounds. Profit is revenue minus costs, 2,075 pounds. On the right, "
             "the outputs the client reads: profit of 2,075 pounds, 270 of 400 "
-            "tickets sold, a green profit status, the break-even prices of 15 "
+            "tickets sold, a green profit status, the break even prices of 15 "
             "pounds and 40 pounds 65, and a chart of profit against price. A "
             "dashed arrow runs from the outputs back to the inputs: change any "
             "input and every output recalculates. At a price of 35 pounds the "
@@ -204,7 +204,7 @@ def _model_uses():
              "planned against actual, by month", TEAL, TEAL_SOFT),
             ("Cash flow forecast", "When does the money run out?",
              "opening balance + in − out", LILAC, LILAC_SOFT),
-            ("Break-even", "How many sales cover the costs?",
+            ("Break even", "How many sales cover the costs?",
              "fixed costs ÷ (price − cost per unit)", TEAL, TEAL_SOFT),
             ("Pricing", "Which price makes the most profit?",
              "demand changes as price changes", LILAC, LILAC_SOFT),
@@ -227,13 +227,13 @@ def _model_uses():
                      "answered, not from the spreadsheet features you know.",
                      10.6, 700, fill=TEAL))
     body.append(text(378, 324, "The question decides the inputs, the outputs and "
-                     "which what-if tools the model needs.", 9.8, 500,
+                     "which what if tools the model needs.", 9.8, 500,
                      fill=MUTED))
     desc = ("Six kinds of spreadsheet model, each with the question it answers "
             "and how it works. A budget answers 'will we overspend this year?' by "
             "comparing planned and actual spending month by month. A cash flow "
             "forecast answers 'when does the money run out?' by adding money in "
-            "and subtracting money out from an opening balance. A break-even "
+            "and subtracting money out from an opening balance. A break even "
             "model answers 'how many must we sell to cover our costs?' by "
             "dividing fixed costs by the difference between price and cost per "
             "unit. A pricing model answers 'which price makes the most profit?' "
@@ -243,7 +243,7 @@ def _model_uses():
             "what we expect?' with scenarios and random variation. The lesson "
             "underneath: start from the question the client needs answered, "
             "because the question decides the inputs, the outputs and which "
-            "what-if tools the model needs.")
+            "what if tools the model needs.")
     return figure("f202-uses", 760, 346, "".join(body),
                   "Kinds of spreadsheet model", desc,
                   "A model exists to answer a question. Name the question first.")
@@ -376,7 +376,7 @@ def _workbook():
           "locked and protected", "no one types here"]),
         (536, 50, "DASHBOARD", TEAL, TEAL_SOFT,
          ["the four numbers that matter", "charts, traffic lights",
-          "scenario drop-down"]),
+          "scenario drop down"]),
         (536, 196, "GUIDE", LILAC, LILAC_SOFT,
          ["how to use the model", "what each output means",
           "assumptions and limits"]),
@@ -417,7 +417,7 @@ def _workbook():
             "rather than typed numbers, and is locked so that no one types "
             "there. Calculations feeds the Dashboard, which shows the four "
             "numbers that matter, charts, traffic light formatting and a "
-            "scenario drop-down. A Guide sheet explains how to use the model, "
+            "scenario drop down. A Guide sheet explains how to use the model, "
             "what each output means and the assumptions and limits. A colour key "
             "underneath: input cells unlocked with a pale fill and validation; "
             "formula cells locked and never typed over; output cells bold and "
@@ -692,7 +692,7 @@ def _validation():
                      anchor="start", fill=WARN))
     body.append(text(542, 140, "Ticket prices must be between", 9.4, 500,
                      anchor="start"))
-    body.append(text(542, 156, "£5 and £60. Please re-enter.", 9.4, 500,
+    body.append(text(542, 156, "£5 and £60. Please retype.", 9.4, 500,
                      anchor="start"))
     for i, b in enumerate(["Retry", "Cancel"]):
         body.append(box(600 + i * 66, 170, 58, 22, b, fill=FILL2, stroke=LINE,
@@ -797,7 +797,7 @@ def _what_if_chart():
     # Break-even points.
     for p, cx in ((15.0, 196), (40.65, 664)):
         body.append(circle(_px(p), _py(0), 5, fill=WARN, stroke=WARN, w=0))
-        body.append(chip(cx, 164, "break-even £%.2f" % p, fill=FILL,
+        body.append(chip(cx, 164, "break even £%.2f" % p, fill=FILL,
                          stroke=WARN, text_fill=WARN, size=9.6))
     # The capacity kink.
     kink = (DEMAND_AT_ZERO - CAPACITY) / float(LOST_PER_POUND)
@@ -822,20 +822,20 @@ def _what_if_chart():
             "From 5 pounds to 16 pounds 67 the line is straight and rising, "
             "because demand is higher than the capacity of 400, so the festival "
             "sells out whatever the price and every extra pound is extra profit. "
-            "It crosses zero, the first break-even point, at exactly 15 pounds. "
+            "It crosses zero, the first break even point, at exactly 15 pounds. "
             "Above 16 pounds 67 the line curves: each price rise brings more per "
             "ticket but fewer people. Profit peaks at 2,075 pounds at 27 pounds "
             "50, with 270 tickets sold, then falls, crossing zero again at the "
-            "second break-even point of 40 pounds 65 and reaching a loss of "
+            "second break even point of 40 pounds 65 and reaching a loss of "
             "4,000 pounds at 50 pounds, where nobody comes. A dashed line joins "
             "two points of equal profit: 20 pounds with 360 tickets sold and 35 "
             "pounds with 180 sold both make 1,400 pounds, so the higher price "
             "earns the same with half the crowd. The area between the two "
-            "break-even points, where the event makes a profit, is shaded.")
+            "break even points, where the event makes a profit, is shaded.")
     return figure("f202-whatif", 760, 472, "".join(body),
                   "Profit against ticket price", desc,
                   "A chart of the model's output against one input is the "
-                  "quickest way to see the best value, the break-even points "
+                  "quickest way to see the best value, the break even points "
                   "and how sensitive the result is.")
 
 
@@ -924,7 +924,7 @@ def _goal_seek():
             "answer should be checked by putting it back into the model." % (low, high))
     return figure("f202-goal", 760, 364, "".join(body),
                   "Goal Seek on the ticket model", desc,
-                  "What-if analysis runs forwards: change an input, read the "
+                  "What if analysis runs forwards: change an input, read the "
                   "output. Goal Seek runs backwards.")
 
 
@@ -1093,7 +1093,7 @@ def _test_plan():
                        TEAL_SOFT, h=26, size=9.4, tones=[TEAL] * 6))
     ROWS = [("1", "Profit at expected price", "price 27.50", "Normal",
              "270 tickets, profit £2,075", "As expected", True),
-            ("2", "Hand-checked calculation", "price 20.00", "Normal",
+            ("2", "Hand checked calculation", "price 20.00", "Normal",
              "360 tickets, revenue £7,200,\nprofit £1,400",
              "As expected", True),
             ("3", "Capacity limit applied", "price 10.00", "Normal",
@@ -1108,7 +1108,7 @@ def _test_plan():
              "rejected with stop alert", "As expected", True),
             ("7", "Wrong data type", "\"twenty\"", "Erroneous",
              "rejected with stop alert", "As expected", True),
-            ("8", "Break-even check", "price 15.00", "Normal",
+            ("8", "Break even check", "price 15.00", "Normal",
              "400 tickets, profit £0", "As expected", True)]
     for i, (n, pur, dat, typ, exp, act, ok) in enumerate(ROWS):
         y = 66 + i * 36
@@ -1141,7 +1141,7 @@ def _test_plan():
             "alert, and was. Test 7, erroneous: the text 'twenty' should be "
             "rejected with a stop alert, and was. Test 8, normal: a price of 15.00 "
             "should give 400 tickets and a profit of exactly zero, the "
-            "break-even point, and did. Expected results are worked "
+            "break even point, and did. Expected results are worked "
             "out by hand before the test is run, and the failed test, with its "
             "fault, fix and retest, is what makes the log believable.")
     return figure("f202-tests", 760, 432, "".join(body),
@@ -1152,7 +1152,7 @@ def _test_plan():
 
 @diagram("f202-dashboard")
 def _dashboard():
-    """A one-screen dashboard with its design decisions annotated."""
+    """A one screen dashboard with its design decisions annotated."""
     body = [text(380, 22, "A dashboard: the decisions the client needs, on one "
                  "screen", 12, 650, fill=MUTED)]
     X, Y, W, H = 24, 40, 500, 338
@@ -1167,7 +1167,7 @@ def _dashboard():
     body.append('<path d="M%g %g h8 l-4 5 z" fill="%s"/>' % (X + 474, Y + 10, LILAC))
     KPI = [("PROFIT", money(profit(27.5)), TEAL, TEAL_SOFT),
            ("TICKETS", "270 / 400", INK, FILL2),
-           ("BREAK-EVEN", "£15.00–£40.65", INK, FILL2),
+           ("BREAK EVEN", "£15.00 to £40.65", INK, FILL2),
            ("SPARE PLACES", "130", INK, FILL2)]
     for i, (k, v, tone, soft) in enumerate(KPI):
         x = X + 12 + i * 120
@@ -1221,13 +1221,13 @@ def _dashboard():
         ("Four numbers the client asked", "for, most important first"),
         ("Conditional formatting turns", "the status red below £0"),
         ("The chart shows where the", "current price sits"),
-        ("A validation drop-down", "switches the scenario"),
+        ("A validation drop down", "switches the scenario"),
         ("A macro button runs Goal Seek", "for users who never would")]))
     desc = ("A one screen dashboard for the ticket model, with its design "
-            "decisions annotated. Across the top, a scenario drop-down set to "
+            "decisions annotated. Across the top, a scenario drop down set to "
             "Expected, built with a validation list. Below it, four tiles in "
             "order of importance: profit 2,075 pounds, highlighted; tickets 270 "
-            "of 400; break-even prices 15 pounds to 40 pounds 65; and 130 spare "
+            "of 400; break even prices 15 pounds to 40 pounds 65; and 130 spare "
             "places. A small chart of profit against price marks "
             "where the current price sits on the curve. A side panel holds a "
             "ticket price control set to 27 pounds 50, a status box reading "
@@ -1235,7 +1235,7 @@ def _dashboard():
             "macro. The annotations explain each choice: the four numbers the "
             "client asked for, most important first; conditional formatting "
             "that turns the tile and status red when profit falls below zero; "
-            "the chart showing the current price in context; the drop-down that "
+            "the chart showing the current price in context; the drop down that "
             "switches scenario; and a macro button that runs Goal Seek for users "
             "who would never open the Goal Seek dialog themselves.")
     return figure("f202-dash", 760, 390, "".join(body),
@@ -1257,9 +1257,9 @@ def _evaluation():
                                       "Evidence", "Improvement and effect"],
                        TEAL_SOFT, h=26, size=9.4, tones=[TEAL] * 4))
     ROWS = [("Calculate profit for any price", "Fully",
-             "Tests 1 and 2 match my\nhand calculations", "—"),
-            ("Show the break-even price", "Fully",
-             "Dashboard tile; test 8:\n£0 profit at £15", "Mark both break-even\npoints on the chart"),
+             "Tests 1 and 2 match my\nhand calculations", "None needed"),
+            ("Show the break even price", "Fully",
+             "Dashboard tile; test 8:\n£0 profit at £15", "Mark both break even\npoints on the chart"),
             ("Compare best and worst cases", "Partly",
              "Scenario summary exists;\nthe client wanted a chart",
              "Add a scenario bar chart:\nthe range seen at a glance"),
@@ -1267,7 +1267,7 @@ def _evaluation():
              "2 of 3 testers needed\nhelp to run Goal Seek",
              "Macro button 'Find price':\nno dialog to learn"),
             ("Protect the formulas", "Fully",
-             "Sheet protection: typing in\na formula cell is refused", "—")]
+             "Sheet protection: typing in\na formula cell is refused", "None needed")]
     for i, (req, met, ev, imp) in enumerate(ROWS):
         y = 66 + i * 42
         tone = TEAL if met == "Fully" else WARN
@@ -1285,10 +1285,10 @@ def _evaluation():
     desc = ("An evaluation table with the columns requirement, quoted from the "
             "brief; met; evidence; and improvement with its effect. Calculate "
             "profit for any price: fully met, because tests 1 and 2 match the "
-            "hand calculations. Show the break-even price: fully met, shown on "
+            "hand calculations. Show the break even price: fully met, shown on "
             "a dashboard tile and checked by test 8, which gives zero profit at "
             "15 pounds; the improvement is "
-            "to mark both break-even points on the chart. Compare best and worst "
+            "to mark both break even points on the chart. Compare best and worst "
             "cases: partly met, because a scenario summary exists but the client "
             "wanted a chart; the improvement is a scenario bar chart so the "
             "range is seen at a glance. Usable by untrained volunteers: partly "
@@ -1319,7 +1319,7 @@ def _journey():
                                           "data dictionary", "test plan"], TEAL,
                TEAL_SOFT),
               ("3 CREATE", "Topic Area 3", ["formulas, lookups", "validation",
-                                            "automation", "charts, what-if"],
+                                            "automation", "charts, what if"],
                TEAL, TEAL_SOFT),
               ("4 DELIVER", "Topic Area 4", ["tests run, fixed", "dashboard",
                                              "user guide", "results presented"],
@@ -1352,7 +1352,7 @@ def _journey():
             "client is, the problem, and what success means. Two, plan, which is "
             "Topic Area 2: a requirements list, sheet designs, a data dictionary "
             "and a test plan. Three, create, Topic Area 3: formulas and lookups, "
-            "validation, automation, and charts and what-if analysis. Four, "
+            "validation, automation, and charts and what if analysis. Four, "
             "deliver, Topic Area 4: tests run and faults fixed, a dashboard, a "
             "user guide, and the results presented to the client. Five, "
             "evaluate, Topic Area 5: against each requirement, using feedback, "

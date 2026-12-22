@@ -192,7 +192,7 @@ def _attention_steps():
     out = [sum(w * v[i] for w, v in zip(wts, _STEP_VALS)) for i in range(2)]
     ys = [128, 176, 224, 272]
     cols = {"tok": 78, "key": 172, "dot": 256, "scl": 336, "bar": 400, "val": 640}
-    base = [text(380, 22, "Scaled dot-product attention for the token “it”", 12, 650, fill=MUTED)]
+    base = [text(380, 22, "Scaled dot product attention for the token “it”", 12, 650, fill=MUTED)]
     base.append(solid(28, 38, 214, 30, PINK, "query of “it”:  q = [2, 1]", r=8, size=11.5))
     for name, x, lab in [("tok", cols["tok"], "token"), ("key", cols["key"], "key"),
                          ("dot", cols["dot"], "q · k"), ("scl", cols["scl"], "÷ √2"),
@@ -270,7 +270,7 @@ def _attention_steps():
             "are blended by those weights into the new vector 3.20, 0.44, which is mostly the "
             "value of animal.")
     return figure_steps("ai-atts", 760, 356, "".join(base), stages,
-                        "Scaled dot-product attention, step by step", desc,
+                        "Scaled dot product attention, step by step", desc,
                         "Score, scale, softmax, blend: the whole of attention for one token.",
                         labels=labels)
 
@@ -459,7 +459,7 @@ def _multi_head():
     """Three heads with their own weights, concatenated and mixed by W_O."""
     rnd = random.Random(3)
     tone = [[rnd.random() for _ in range(6)] for _ in range(4)]
-    body = [text(380, 22, "Multi-head attention: several heads look for different things at "
+    body = [text(380, 22, "Multi head attention: several heads look for different things at "
                  "once", 12, 650, fill=MUTED)]
     # input
     body.append(text(84, 128, "input", 10.5, 800, fill=INK))
@@ -505,7 +505,7 @@ def _multi_head():
             "concatenated into 6 numbers, coloured violet, pink and teal, then multiplied by W O "
             "to give the output, 4 tokens by 6 numbers. The patterns are illustrations of the "
             "kinds of pattern found in trained models.")
-    return figure("ai-mha", 760, 360, "".join(body), "Multi-head attention", desc,
+    return figure("ai-mha", 760, 360, "".join(body), "Multi head attention", desc,
                   "Illustrative patterns: trained models contain heads much like these.")
 
 
@@ -556,8 +556,8 @@ def _positional_encoding():
         body.append(line(lx, ly - 4, lx + 18, ly - 4, stroke=tv(col), w=3))
         body.append(text(lx + 24, ly, s, 9.8, 700, fill=INK, anchor="start"))
     desc = ("Left: a grid of 20 rows, positions 0 to 19, by 24 columns, dimensions 0 to 23, "
-            "coloured blue for minus 1, white for 0 and pink for plus 1. The left-hand columns "
-            "alternate colour quickly down the rows; the right-hand columns hardly change. "
+            "coloured blue for minus 1, white for 0 and pink for plus 1. The left hand columns "
+            "alternate colour quickly down the rows; the right hand columns hardly change. "
             "Right: four of the columns drawn as waves against position: dimension 0 in pink "
             "repeats about every 6 positions, dimension 2 in violet every 13 or so, dimension 4 "
             "in blue more slowly, and dimension 8 in teal is almost flat. Together they give "
@@ -593,11 +593,11 @@ def _transformer_block():
     body.append(text(96, 310, "12 in GPT-2 small", 9, 650, fill=MUTED))
     body.append(text(96, 323, "96 in GPT-3", 9, 650, fill=MUTED))
     body.append(arrow(290, 423, 290, 406, LINE, 1.8))
-    body.append(cube(190, 366, 200, 38, 14, VIOLET, "Multi-head self-attention", size=11.5))
+    body.append(cube(190, 366, 200, 38, 14, VIOLET, "Multi head self attention", size=11.5))
     body.append(arrow(290, 360, 290, 343, LINE, 1.8))
     body.append(cube(190, 318, 200, 22, 10, TEAL, "Add & norm", size=10.5))
     body.append(arrow(290, 312, 290, 289, LINE, 1.8))
-    body.append(cube(190, 249, 200, 38, 14, PINK, "Feed-forward network", size=11.5))
+    body.append(cube(190, 249, 200, 38, 14, PINK, "Feed forward network", size=11.5))
     body.append(arrow(290, 243, 290, 226, LINE, 1.8))
     body.append(cube(190, 201, 200, 22, 10, TEAL, "Add & norm", size=10.5))
     # residual connections
@@ -634,16 +634,16 @@ def _transformer_block():
     body.append(text(490, 504, "residual connection", 10, 750, fill=INK, anchor="start"))
     desc = ("A tall diagram read from bottom to top. Tokens The, cat, sat enter a blue block, "
             "token embeddings, then a positional encoding is added. A dashed violet box marked "
-            "times N, 12 in GPT-2 small and 96 in GPT-3, contains: multi-head self-attention, "
+            "times N, 12 in GPT-2 small and 96 in GPT-3, contains: multi head self attention, "
             "where tokens exchange information, about 4 d squared parameters; add and norm; a "
-            "feed-forward network that processes each token on its own, d to 4d to d, about 8 d "
+            "feed forward network that processes each token on its own, d to 4d to d, about 8 d "
             "squared parameters; and add and norm again. Amber residual connections run around "
             "the right side of each sublayer from its input to its add and norm. Above the stack, "
             "a linear unembedding layer gives a score for every vocabulary token and a softmax "
-            "turns the scores into next-token probabilities, shown as bars for on, down and "
+            "turns the scores into next token probabilities, shown as bars for on, down and "
             "still.")
     return figure("ai-tblk", 760, 556, "".join(body), "A transformer block", desc,
-                  "Attention, then a feed-forward network, each wrapped in a residual connection "
+                  "Attention, then a feed forward network, each wrapped in a residual connection "
                   "and normalisation, stacked N times.")
 
 
@@ -651,7 +651,7 @@ def _transformer_block():
 
 @diagram("ai-residual-stream")
 def _residual_stream():
-    """Token lanes flowing up; attention between lanes, feed-forward on each."""
+    """Token lanes flowing up; attention between lanes, feed forward on each."""
     toks = ["The", "cat", "sat", "on"]
     xs = [130, 240, 350, 460]
     body = [text(380, 22, "The residual stream: one lane per token, flowing upward", 12, 650,
@@ -689,7 +689,7 @@ def _residual_stream():
     body.append(path("M468 40 C 480 40, 488 41, 498 41", stroke=tv(ORANGE), w=2))
     notes_ = [(312, "attention: the only place", tv(VIOLET)),
               (327, "information moves between lanes", tv(VIOLET)),
-              (258, "feed-forward: each lane", tv(PINK)),
+              (258, "feed forward: each lane", tv(PINK)),
               (273, "processed on its own", tv(PINK)),
               (142, "+ every sublayer adds its", INK),
               (157, "result into the stream", INK),
@@ -702,11 +702,11 @@ def _residual_stream():
             "flowing upward along each. Two layers cross the lanes. In each, a violet attention "
             "band carries curved arrows from earlier lanes to later ones: attention is the only "
             "place information moves between lanes. Above each band, every lane passes through "
-            "its own pink feed-forward box, marked with a plus sign because each sublayer adds "
+            "its own pink feed forward box, marked with a plus sign because each sublayer adds "
             "its result into the stream. At the top, the lane for the last token, on, leads to "
             "the prediction of the next token, the.")
     return figure("ai-rstr", 760, 420, "".join(body), "The residual stream", desc,
-                  "Attention moves information between tokens; feed-forward layers work on each "
+                  "Attention moves information between tokens; feed forward layers work on each "
                   "token; everything is added into the stream.")
 
 
@@ -714,7 +714,7 @@ def _residual_stream():
 
 @diagram("ai-transformer-family")
 def _transformer_family():
-    """Encoder-only, encoder-decoder and decoder-only, with their masks."""
+    """Encoder only, encoder decoder and decoder only, with their masks."""
     body = [text(380, 22, "Three families built from the same block", 12, 650, fill=MUTED)]
     rnd = random.Random(8)
 
@@ -727,12 +727,12 @@ def _transformer_family():
                 out.append('<rect x="%d" y="%d" width="%d" height="%d" rx="2" fill="%s"/>'
                            % (x0 + j * (cell + 2), y0 + i * (cell + 2), cell, cell, fillc))
         return "".join(out)
-    cards = [("Encoder-only", BLUE, ["sees every token, both ways", "trained to fill in hidden words",
+    cards = [("Encoder only", BLUE, ["sees every token, both ways", "trained to fill in hidden words",
                                      "BERT (2018)", "good at understanding:", "classifying, searching"]),
-             ("Encoder-decoder", VIOLET, ["encoder sees everything; the", "decoder is masked and looks",
-                                          "back with cross-attention", "2017 transformer, T5 (2019)",
+             ("Encoder decoder", VIOLET, ["encoder sees everything; the", "decoder is masked and looks",
+                                          "back with cross attention", "2017 transformer, T5 (2019)",
                                           "good at translating, summarising"]),
-             ("Decoder-only", PINK, ["each token sees only earlier", "tokens: a causal mask",
+             ("Decoder only", PINK, ["each token sees only earlier", "tokens: a causal mask",
                                      "trained to predict the next token", "the GPT series, most chatbots",
                                      "good at generating text and code"])]
     for c, (title, col, lines) in enumerate(cards):
@@ -754,12 +754,12 @@ def _transformer_family():
         for k, s in enumerate(lines):
             body.append(text(x0 + 110, 222 + k * 19, s, 10, 750 if k in (2, 3) else 600,
                              fill=INK if k != 3 else tv(col)))
-    desc = ("Three cards. Encoder-only, in blue: a 5 by 5 grid fully coloured, because every token "
+    desc = ("Three cards. Encoder only, in blue: a 5 by 5 grid fully coloured, because every token "
             "sees every token both ways; trained to fill in hidden words; BERT, 2018; good at "
-            "understanding tasks such as classifying and searching. Encoder-decoder, in violet: a "
-            "full encoder grid and a lower-triangle decoder grid joined by an amber cross-attention "
+            "understanding tasks such as classifying and searching. Encoder decoder, in violet: a "
+            "full encoder grid and a lower triangle decoder grid joined by an amber cross attention "
             "arc; the 2017 transformer and T5, 2019; good at translating and summarising. "
-            "Decoder-only, in pink: a lower-triangle grid, the causal mask, where each token sees "
+            "Decoder only, in pink: a lower triangle grid, the causal mask, where each token sees "
             "only earlier tokens; trained to predict the next token; the GPT series and most "
             "chatbots; good at generating text and code.")
     return figure("ai-tfam", 760, 334, "".join(body), "Three families of transformer", desc,

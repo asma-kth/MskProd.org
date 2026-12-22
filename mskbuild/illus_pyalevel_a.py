@@ -1,4 +1,4 @@
-"""Illustrations for the A Level Python topics, set one: heaps, tries, union-find, spanning trees,
+"""Illustrations for the A Level Python topics, set one: heaps, tries, union find, spanning trees,
 greedy and dynamic programming, finite state machines and the syntax tree."""
 from .illus import Canvas, PAL, INK, ARROW, figure, illustration, _n
 from . import illus_props as P
@@ -67,7 +67,7 @@ def _heap_array():
     cv.add(cv.text(400, 438, "highlighted: the item at index 1 and its two children, found by arithmetic alone, with no pointers", 13.5, 650, cls="il-ink2"))
     return figure(
         "heap-array", cv, "A binary heap drawn as a tree and stored in a list",
-        "A min-heap holding 1, 3, 2, 5, 9 and 8. Drawn as a tree, 1 is at the top with 3 and 2 below it, and 5, 9 and 8 below those. Every parent is "
+        "A min heap holding 1, 3, 2, 5, 9 and 8. Drawn as a tree, 1 is at the top with 3 and 2 below it, and 5, 9 and 8 below those. Every parent is "
         "no bigger than its children, so the smallest item is always at the top. The same heap is stored in a list, level by level, as 1, 3, 2, 5, "
         "9, 8 at indexes 0 to 5, so a heap needs no pointers. The position of an item gives the position of its relatives: the left child of index "
         "i is at 2 times i plus 1, the right child at 2 times i plus 2, and the parent at i minus 1, divided by 2 and rounded down. For the item 3 "
@@ -117,7 +117,7 @@ def _trie():
         "trie-tree", cv, "A trie of seven words, and the suggestions after typing car",
         "A trie is a tree in which each node is a letter and each path from the root spells a prefix. This one holds car, card, care, cart, cat, do "
         "and dog. Words that share a beginning share nodes: c, a and r are used by car, card, care and cart. A double ring marks a node where a word "
-        "ends. Typing the letters c, a, r follows the highlighted path, and every word in the sub-tree below that node is a suggestion: car, card, "
+        "ends. Typing the letters c, a, r follows the highlighted path, and every word in the sub tree below that node is a suggestion: car, card, "
         "care and cart. The words cat, do and dog are not below that node and are not suggested.",
         ["Each path from the root spells a prefix, and words that begin the same way share their first nodes.",
          "A double ring marks the end of a word, so car is a word and ca is not.",
@@ -172,14 +172,14 @@ def _union_find():
     cv.add(node(cv, 660, 500, "8", "mint", 18, 16), node(cv, 660, 538, "7", "sky", 16, 14))
     cv.add(cv.text(720, 454, "one group,", 13, 700, cls="il-ink2", anchor="middle"), cv.text(720, 472, "still shallow", 13, 700, cls="il-ink2", anchor="middle"))
     return figure(
-        "union-find", cv, "Union-find: a chain of four links, the same group after path compression, and joining two groups by size",
+        "union-find", cv, "Union find: a chain of four links, the same group after path compression, and joining two groups by size",
         "Five items, 0 to 4, in one group. Before: the items form a chain, 0 points to 1, 1 to 2, 2 to 3 and 3 to 4, and 4 is the root of the group, "
         "so find of 0 has to follow four links. After the search, path compression has made every item on the way point straight at the root: 0, 1, 2 "
         "and 3 all point at 4, so the next find from any of them takes a single step. At the bottom, two groups are joined. A group of three items "
         "with root 4 and a group of two items with root 8 are merged by hanging the smaller group under the root of the bigger one, so the "
         "combined tree stays shallow.",
         ["A group is a tree stored in a list. Each item points at its parent, and a root points at itself.",
-         "Path compression: while find walks up to the root it re-points every item it passes straight at the root.",
+         "Path compression: while find walks up to the root it repoints every item it passes straight at the root.",
          "Union by size: the smaller tree is hung under the bigger one, so trees stay shallow."],
         "Together these make find and union take almost constant time, however large the groups become.")
 
@@ -224,7 +224,7 @@ def _mst():
         "and takes them in order: A D, C E, D F, A B and B E are kept. B C, E F and B D are rejected because each would join two towns that are "
         "already connected, making a cycle. E G is kept.",
         ["The thick edges are the minimum spanning tree: every vertex joined, no cycles, the smallest total weight.",
-         "Kruskal sorts the edges, then takes each in turn unless it would make a cycle. Union-find answers that question."],
+         "Kruskal sorts the edges, then takes each in turn unless it would make a cycle. Union find answers that question."],
         "A spanning tree of seven vertices always has six edges. It is not the same as a shortest path: it connects everything cheaply, not one place to another.")
 
 
@@ -303,7 +303,7 @@ def _dp_table():
         "are already filled in.",
         ["Try each coin as the last coin used. Each leaves a smaller amount whose answer is already in the table.",
          "Take 1 plus the smallest of those answers. Every box is worked out once, from the boxes before it."],
-        "Storing sub-answers instead of recalculating them turns an exponential search into a table with one box per amount.")
+        "Storing sub answers instead of recalculating them turns an exponential search into a table with one box per amount.")
 
 
 # ------------------------------------------------------------------ finite state machines

@@ -161,7 +161,7 @@ LESSONS = [
                            "A dotted line along the bottom"],
                   explain="An arrow that returns to an earlier box makes those steps happen again."),
             Blitz("What is output when the score is exactly 50?", kind="choice",
-                  code="Start\nInput score\nIs score >= 50?\n    Yes -> Output \"Pass\"\n    No  -> Output \"Fail\"\nStop", lang="text",
+                  code="Start\nInput score\nIs score >= 50?\n    Yes → Output \"Pass\"\n    No  → Output \"Fail\"\nStop", lang="text",
                   options=["Pass", "Fail", "Nothing is output", "Pass, then Fail"],
                   explain=">= means greater than or equal to, so 50 passes. Boundary values like this are where bugs hide."),
             Blitz("Trace the flowchart. Type every number it outputs, with spaces between them.",
@@ -227,7 +227,7 @@ LESSONS = [
                frame=["The flowchart starts with", "The number is input using", "The first decision asks", "Because there are three outcomes"]),
             Written("Compare flowcharts and pseudocode as ways of planning an algorithm. Which would you use for a long program, and why?", 6, [
                 MP("Flowcharts are visual, so the flow is easy to see", ["visual", "diagram", "picture", "see the flow", "easy to follow", "shapes", "arrows"]),
-                MP("Flowcharts are easier for beginners or non-programmers to understand", ["beginner", "beginners", "non-programmer", "anyone", "easy to understand", "people who can't code", "people who cannot code"]),
+                MP("Flowcharts are easier for beginners or non programmers to understand", ["beginner", "beginners", "non-programmer", "anyone", "easy to understand", "people who can't code", "people who cannot code"]),
                 MP("Flowcharts get large and messy for long programs", ["messy", "large", "big", "lots of space", "huge", "cluttered", "hard to draw", "pages", "complicated"]),
                 MP("Pseudocode is close to real code, so it is easy to turn into a program", ["close to", "like code", "easy to convert", "translate", "turn into code", "similar to code", "real code", "convert"]),
                 MP("Pseudocode is quicker to write and edit, and more compact", ["quicker to write", "faster to write", "edit", "compact", "less space", "shorter", "type", "change"]),

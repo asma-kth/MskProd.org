@@ -18,7 +18,7 @@ People imagined thinking machines long before anyone could build one: the bronze
 
 | Year | Who | What they contributed |
 | **1843** | Ada Lovelace | In her notes on Charles Babbage's Analytical Engine, she suggested it might compose music if the rules of harmony could be expressed in its language, and also warned that it "has no pretensions whatever to originate anything" |
-| **1936** | Alan Turing | Described a universal machine that can carry out any step-by-step procedure, the idea behind every computer since |
+| **1936** | Alan Turing | Described a universal machine that can carry out any step by step procedure, the idea behind every computer since |
 | **1943** | Warren McCulloch and Walter Pitts | The first mathematical model of a brain cell: a unit that fires when enough of its inputs are on. Every artificial neuron descends from it |
 | **1949** | Donald Hebb | Proposed that connections between brain cells strengthen when the cells fire together, the first idea of how learning might happen in a network |
 
@@ -51,7 +51,7 @@ In 1965 Herbert Simon predicted that "machines will be capable, within twenty ye
 
 ### Why the winter came
 
-- In **1969** Minsky and Papert's book *Perceptrons* proved that a single-layer perceptron cannot learn simple functions such as XOR. Interest in neural networks collapsed for over a decade.
+- In **1969** Minsky and Papert's book *Perceptrons* proved that a single layer perceptron cannot learn simple functions such as XOR. Interest in neural networks collapsed for over a decade.
 - Programs that worked on toy problems failed on real ones: the number of possibilities exploded, and computers were far too slow and small.
 - In **1973** the **Lighthill Report** told the UK government that AI had failed to deliver on its promises, and funding was cut. American funding was redirected too.
 
@@ -62,7 +62,7 @@ The years from about **1974 to 1980** are called the **first AI winter**: less m
         Section("Expert systems, a second winter, and learning machines", """
 ### The expert systems boom
 
-In the 1980s AI found money again with **expert systems**: programs that stored a specialist's knowledge as hundreds or thousands of IF-THEN rules.
+In the 1980s AI found money again with **expert systems**: programs that stored a specialist's knowledge as hundreds or thousands of IF THEN rules.
 
 | System | What it did |
 | **MYCIN** (Stanford, 1970s) | Diagnosed blood infections and recommended antibiotics using about 600 rules. It matched specialists in tests but was never used on patients |
@@ -83,7 +83,7 @@ But rules were expensive to write, brittle when the world changed, and impossibl
 - **2009**: **ImageNet**, led by Fei-Fei Li, labelled over 14 million images, giving vision researchers the data deep learning would need.
 - **2011**: IBM's **Watson** won the quiz show *Jeopardy!*, and Apple's **Siri** put a voice assistant in millions of pockets.
 """),
-        Section("Hands-on: rules versus learning", """
+        Section("Hands on: rules versus learning", """
 ### Build ELIZA in ten lines
 
 ELIZA had no understanding at all: it matched patterns and reflected your words back as questions. This version follows the same idea. Run it, then add your own rules.
@@ -147,7 +147,7 @@ Before moving on, make sure you can:
         ("Perceptron", "Rosenblatt's 1958 learning machine: a single artificial neuron that adjusts its weights from examples."),
         ("Machine learning", "Programs that improve at a task from data or experience rather than from rules written by a person. Coined by Arthur Samuel in 1959."),
         ("Symbolic AI", "AI built from explicit rules and symbols written by people, such as ELIZA and expert systems."),
-        ("Expert system", "A program storing a specialist's knowledge as many IF-THEN rules."),
+        ("Expert system", "A program storing a specialist's knowledge as many IF THEN rules."),
         ("AI winter", "A period of reduced funding and interest after AI failed to meet its promises: roughly 1974 to 1980, and 1987 to the early 1990s."),
         ("ELIZA effect", "The tendency to believe a program understands us when it is only matching patterns."),
         ("Backpropagation", "The method for training networks with hidden layers by passing the error backwards, popularised in 1986."),
@@ -167,7 +167,7 @@ Turing's 1950 paper *Computing Machinery and Intelligence* is short and readable
 
 ### Symbolic versus connectionist AI
 
-The history of AI is a long argument between two camps. **Symbolic AI**, nicknamed "good old-fashioned AI", holds that intelligence is the manipulation of symbols by rules. **Connectionism** holds that it emerges from many simple units learning the strengths of their connections. Symbolic AI dominated until the late 1980s; connectionism, as deep learning, dominates now. Many researchers expect the future to combine both, with neural networks that can also search, use tools and reason explicitly, a direction called **neuro-symbolic AI**.
+The history of AI is a long argument between two camps. **Symbolic AI**, nicknamed "good old fashioned AI", holds that intelligence is the manipulation of symbols by rules. **Connectionism** holds that it emerges from many simple units learning the strengths of their connections. Symbolic AI dominated until the late 1980s; connectionism, as deep learning, dominates now. Many researchers expect the future to combine both, with neural networks that can also search, use tools and reason explicitly, a direction called **neurosymbolic AI**.
 """,
     quiz=[
         Q("Who wrote in 1843 that the Analytical Engine 'has no pretensions whatever to originate anything'?",
@@ -186,7 +186,7 @@ The history of AI is a long argument between two camps. **Symbolic AI**, nicknam
            "A computer beat the world chess champion for the first time"], 0,
           "The 1955 proposal for the 1956 workshop first used the phrase artificial intelligence."),
         Q("What did Minsky and Papert show in 1969?",
-          ["A single-layer perceptron cannot learn functions such as XOR",
+          ["A single layer perceptron cannot learn functions such as XOR",
            "Computers can never think", "Backpropagation works",
            "Expert systems are better than people"], 0,
           "Their result helped push neural network research into the shadows for over a decade."),
@@ -203,7 +203,7 @@ The history of AI is a long argument between two camps. **Symbolic AI**, nicknam
            "A yearly contest where AI programs compete on hard problems"], 0,
           "The first ran roughly from 1974 to 1980, the second from 1987 into the early 1990s."),
         Q("How did an expert system such as MYCIN work?",
-          ["It applied hundreds of IF-THEN rules written by experts",
+          ["It applied hundreds of IF THEN rules written by experts",
            "It learned from millions of examples", "It searched every possibility",
            "It copied a human brain"], 0,
           "Rules were powerful but expensive to write and brittle when things changed."),
@@ -230,14 +230,14 @@ The history of AI is a long argument between two camps. **Symbolic AI**, nicknam
            [MP("Funding and interest in AI fell sharply", ["funding", "money", "cut", "interest fell", "less"]),
             MP("Because AI had failed to meet its promises", ["promise", "overpromis", "hype", "failed", "expectations"]),
             MP("A specific cause, such as the Lighthill Report, Perceptrons, or computing limits", ["Lighthill", "Perceptrons", "XOR", "slow", "toy problems", "computing power"])],
-           "It is called an AI winter because funding and interest in the field fell sharply after the confident predictions of the 1950s and 1960s were not met. Programs that worked on small toy problems failed on real ones, because the number of possibilities exploded and computers were far too slow. In the UK the 1973 Lighthill Report told the government AI had not delivered, and funding was cut, while Minsky and Papert's 1969 book Perceptrons had already shown the limits of single-layer neural networks.",
+           "It is called an AI winter because funding and interest in the field fell sharply after the confident predictions of the 1950s and 1960s were not met. Programs that worked on small toy problems failed on real ones, because the number of possibilities exploded and computers were far too slow. In the UK the 1973 Lighthill Report told the government AI had not delivered, and funding was cut, while Minsky and Papert's 1969 book Perceptrons had already shown the limits of single layer neural networks.",
            command="Explain"),
         EQ("Compare symbolic AI, such as an expert system, with machine learning.", 4,
            [MP("Symbolic AI uses rules written by people", ["rules", "written", "expert", "programmed"]),
             MP("Machine learning learns patterns or rules from data", ["learn", "data", "examples", "patterns"]),
             MP("Rules are brittle or expensive to write and maintain", ["brittle", "expensive", "maintain", "change", "thousands"]),
             MP("Learning needs lots of data, or is harder to explain", ["data", "explain", "black box", "examples", "labelled"])],
-           "In symbolic AI, such as an expert system, people write the knowledge down as explicit IF-THEN rules, so its decisions are easy to trace. In machine learning, the program works the rules out for itself from examples, so nobody has to write them. Rules are expensive to write, break when the world changes and become inconsistent at large scale, which is why the expert systems boom ended in the second AI winter. Machine learning avoids that, but it needs large amounts of good data and its decisions can be much harder to explain.",
+           "In symbolic AI, such as an expert system, people write the knowledge down as explicit IF THEN rules, so its decisions are easy to trace. In machine learning, the program works the rules out for itself from examples, so nobody has to write them. Rules are expensive to write, break when the world changes and become inconsistent at large scale, which is why the expert systems boom ended in the second AI winter. Machine learning avoids that, but it needs large amounts of good data and its decisions can be much harder to explain.",
            command="Compare"),
         EQ("Describe **three** milestones between 1986 and 2011 that made later deep learning possible.", 6,
            [MP("Backpropagation in 1986", ["backprop", "1986", "hidden layers"]),
@@ -246,7 +246,7 @@ The history of AI is a long argument between two camps. **Symbolic AI**, nicknam
             MP("What it showed", ["vision", "real use", "images", "practical"]),
             MP("ImageNet in 2009, or LSTM in 1997, or deep belief nets in 2006", ["ImageNet", "LSTM", "2006", "2009", "data"]),
             MP("Why it mattered", ["labelled", "data", "memory", "sequences", "deep"])],
-           "In 1986 Rumelhart, Hinton and Williams showed that backpropagation could train neural networks with hidden layers, solving the problem Minsky and Papert had exposed and making multi-layer networks practical. In 1989 Yann LeCun trained a convolutional neural network to read handwritten postcodes, showing that networks could solve real vision problems; its descendants were reading cheques by the late 1990s. In 2009 ImageNet labelled over 14 million images, giving deep networks the huge quantity of data they need, which made the 2012 breakthrough possible.",
+           "In 1986 Rumelhart, Hinton and Williams showed that backpropagation could train neural networks with hidden layers, solving the problem Minsky and Papert had exposed and making multi layer networks practical. In 1989 Yann LeCun trained a convolutional neural network to read handwritten postcodes, showing that networks could solve real vision problems; its descendants were reading cheques by the late 1990s. In 2009 ImageNet labelled over 14 million images, giving deep networks the huge quantity of data they need, which made the 2012 breakthrough possible.",
            command="Describe"),
     ],
 )
@@ -262,7 +262,7 @@ L1_2 = Topic(
     fact="AlexNet, the network that won the 2012 ImageNet contest, was trained on two gaming graphics cards in a bedroom at the home of one of its creators. Gaming hardware turned out to be exactly what deep learning needed.",
     sections=[
         Section("2012: the year everything changed", """
-Every year from 2010 the **ImageNet** challenge asked programs to sort a million and more photographs into 1,000 categories. In **2012** a deep convolutional network called **AlexNet**, built by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, made a top-5 error of **15.3%**. The next best entry made **26.2%**.
+Every year from 2010 the **ImageNet** challenge asked programs to sort a million and more photographs into 1,000 categories. In **2012** a deep convolutional network called **AlexNet**, built by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, made a top 5 error of **15.3%**. The next best entry made **26.2%**.
 
 The gap was so large that within two years almost every computer vision team had switched to deep learning. AlexNet had about 60 million learned numbers, called **parameters**, and was trained on two gaming graphics cards.
 
@@ -310,13 +310,13 @@ The computation used to train the most notable AI models has grown by roughly **
 
 ### Scale, and the bitter lesson
 
-Researchers kept finding that **bigger models trained on more data with more compute** improved predictably. The computer scientist Rich Sutton called this the **bitter lesson**: over decades, general methods that make use of more computation have beaten approaches built on human cleverness. It is bitter because so much clever hand-designed work was overtaken.
+Researchers kept finding that **bigger models trained on more data with more compute** improved predictably. The computer scientist Rich Sutton called this the **bitter lesson**: over decades, general methods that make use of more computation have beaten approaches built on human cleverness. It is bitter because so much clever hand designed work was overtaken.
 
 ### What has not changed
 
 The core ideas in this course are old: neurons from 1943, learning from examples from 1958, backpropagation from 1986, convolution from 1989. What changed was scale, and a handful of new ideas, attention above all. Understand the ideas and you understand the machines, whatever they are called next year.
 """),
-        Section("Hands-on: how fast is exponential?", """
+        Section("Hands on: how fast is exponential?", """
 ### Run the numbers
 
 If training compute grows four times a year, how long does it take to double, and how much bigger is it after a decade?
@@ -360,8 +360,8 @@ Choose one milestone from this lesson. Write a 150 word explainer for a Year 7 s
         ("Transformer", "The 2017 neural network architecture, built on attention, behind modern language models."),
         ("Generative AI", "AI that creates new content, such as text, images, audio or video."),
         ("Large language model", "A very large transformer trained to predict the next word on huge amounts of text."),
-        ("Bitter lesson", "Rich Sutton's observation that general methods using more computation have beaten hand-crafted cleverness."),
-        ("AI agent", "A system that plans and carries out multi-step tasks, often by using tools."),
+        ("Bitter lesson", "Rich Sutton's observation that general methods using more computation have beaten hand crafted cleverness."),
+        ("AI agent", "A system that plans and carries out multi step tasks, often by using tools."),
     ],
     mistakes=[
         "Thinking the 2012 breakthrough came from a brand new idea. Convolutional networks existed in 1989; data and GPUs were what was new.",
@@ -376,14 +376,14 @@ In 2020 researchers at OpenAI (Kaplan and colleagues) showed that a language mod
 
 ### Benchmarks saturate
 
-Every era has a test that seemed hard and then fell: ImageNet between 2012 and 2015, the GLUE and SuperGLUE language tests around 2019, then exam-style and coding tests. When a benchmark saturates, researchers build a harder one. Treat headline scores with care: benchmark questions can leak onto the web and end up in training data, so a model may have seen the answers.
+Every era has a test that seemed hard and then fell: ImageNet between 2012 and 2015, the GLUE and SuperGLUE language tests around 2019, then exam style and coding tests. When a benchmark saturates, researchers build a harder one. Treat headline scores with care: benchmark questions can leak onto the web and end up in training data, so a model may have seen the answers.
 """,
     quiz=[
         Q("What happened at the 2012 ImageNet challenge?",
           ["AlexNet, a deep network, won by a huge margin",
            "A human beat every computer", "The contest was cancelled",
            "ChatGPT was released"], 0,
-          "AlexNet made a 15.3% top-5 error against 26.2% for the next best entry."),
+          "AlexNet made a 15.3% top 5 error against 26.2% for the next best entry."),
         Q("Which three ingredients came together to start the deep learning era?",
           ["Data, compute and algorithms", "Robots, sensors and batteries",
            "Rules, logic and search", "Keyboards, mice and screens"], 0,
@@ -399,7 +399,7 @@ Every era has a test that seemed hard and then fell: ImageNet between 2012 and 2
           "Deep Blue beat Kasparov at chess in 1997; AlphaGo conquered Go in 2016."),
         Q("Which 2017 paper introduced the Transformer?",
           ["Attention Is All You Need", "Computing Machinery and Intelligence",
-           "Perceptrons", "Learning Representations by Back-propagating Errors"], 0,
+           "Perceptrons", "Learning Representations by Backpropagating Errors"], 0,
           "It is the architecture behind modern language models."),
         Q("What did AlphaFold 2 achieve in 2020?",
           ["Predicted protein structures with near laboratory accuracy",
@@ -413,10 +413,10 @@ Every era has a test that seemed hard and then fell: ImageNet between 2012 and 2
           "At four times a year, compute doubles about every six months."),
         Q("What does the 'bitter lesson' say?",
           ["General methods that use more computation win over time",
-           "Hand-written rules always beat learning in the end",
+           "Hand written rules always beat learning in the end",
            "Small, carefully designed models are always better",
            "AI progress always stalls once data runs out"], 0,
-          "It is bitter because so much careful hand-designed work was overtaken by scale."),
+          "It is bitter because so much careful hand designed work was overtaken by scale."),
         Q("Who won the 2024 Nobel Prize in Physics for work on neural networks?",
           ["John Hopfield and Geoffrey Hinton", "Alan Turing and Ada Lovelace",
            "Marvin Minsky and Seymour Papert", "Yann LeCun and Fei-Fei Li"], 0,
@@ -434,7 +434,7 @@ Every era has a test that seemed hard and then fell: ImageNet between 2012 and 2
             MP("It won by a very large margin", ["15.3", "26.2", "large margin", "huge", "far better"]),
             MP("It combined large labelled data with GPUs", ["data", "GPU", "graphics", "compute"]),
             MP("Researchers switched to deep learning as a result", ["switched", "everyone", "within two years", "field changed", "adopted"])],
-           "AlexNet was a deep convolutional neural network that entered the 2012 ImageNet challenge and won it by a huge margin, with a top-5 error of 15.3% against 26.2% for the next best method. It showed that a large network, trained on millions of labelled images using graphics cards, could beat years of hand-designed approaches. The result was so clear that within about two years almost every computer vision group had switched to deep learning, and the same approach then spread to speech, language and games.",
+           "AlexNet was a deep convolutional neural network that entered the 2012 ImageNet challenge and won it by a huge margin, with a top 5 error of 15.3% against 26.2% for the next best method. It showed that a large network, trained on millions of labelled images using graphics cards, could beat years of hand designed approaches. The result was so clear that within about two years almost every computer vision group had switched to deep learning, and the same approach then spread to speech, language and games.",
            command="Explain"),
         EQ("Describe the three ingredients that drove the deep learning era, with an example of each.", 6,
            [MP("Data", ["data", "labelled", "examples"]),

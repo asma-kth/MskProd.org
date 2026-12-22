@@ -23,7 +23,7 @@ A **neural network** connects neurons in **layers**. In the networks on this pag
 | **Hidden layers** | Neurons whose outputs are passed on, never seen directly. They learn useful intermediate features |
 | **Output layer** | One neuron per thing to predict: one number for regression, one probability per class for classification |
 
-A network with at least one hidden layer is often called a **multi-layer perceptron (MLP)**. "Deep" learning simply means many hidden layers. The values computed by the hidden neurons for an input are called its **activations**.
+A network with at least one hidden layer is often called a **multi layer perceptron (MLP)**. "Deep" learning simply means many hidden layers. The values computed by the hidden neurons for an input are called its **activations**.
 """),
         Section("A layer is a matrix multiplication", """
 Each neuron in a layer computes a weighted sum of the same inputs, with its own weights. Stack each neuron's weights as a row of a **weight matrix** W, and the whole layer is one calculation:
@@ -63,7 +63,7 @@ The hidden layer **transforms the space**. It moves each input point to a new po
 
 In the input space the XOR classes sit on opposite diagonals and no line separates them. In the hidden space (h₁, h₂), the points (0, 1) and (1, 0) land on the same spot, and a single straight line now divides the classes. The output neuron only has to draw that line.
 
-This is the deep idea of deep learning. Each layer re-represents the data so that the next layer's job is simpler. In an image network, early layers turn pixels into edges, later layers turn edges into textures and shapes, and the last layers turn shapes into "cat" or "aeroplane". Nobody programs these features: training discovers them.
+This is the deep idea of deep learning. Each layer rewrites the data so that the next layer's job is simpler. In an image network, early layers turn pixels into edges, later layers turn edges into textures and shapes, and the last layers turn shapes into "cat" or "aeroplane". Nobody programs these features: training discovers them.
 
 ### Width and depth
 
@@ -84,9 +84,9 @@ A classic network for handwritten digits, with 784 inputs, hidden layers of 128 
 
 !diagram ai-model-sizes
 
-Stored as 32-bit floating point numbers (4 bytes each), that network takes about 0.44 MB. A model with 70 billion parameters takes 280 GB in that format, which is why large models are stored in 16-bit or smaller formats (Level 14).
+Stored as 32 bit floating point numbers (4 bytes each), that network takes about 0.44 MB. A model with 70 billion parameters takes 280 GB in that format, which is why large models are stored in 16 bit or smaller formats (Level 14).
 """),
-        Section("Hands-on: a network from lists", """
+        Section("Hands on: a network from lists", """
 ### A dense layer as matrix times vector
 
 ```python
@@ -122,7 +122,7 @@ def count_parameters(sizes):
 
 for sizes in [[784, 128, 64, 10], [784, 512, 512, 10], [2, 3, 1]]:
     total = count_parameters(sizes)
-    print(f"{sizes}: {total:,} parameters, {total * 4 / 1e6:.2f} MB as 32-bit numbers\\n")
+    print(f"{sizes}: {total:,} parameters, {total * 4 / 1e6:.2f} MB as 32 bit numbers\\n")
 ```
 
 ### A forward pass on a batch
@@ -156,11 +156,11 @@ print("hidden activations for the whole batch:", hidden)
         ("Neural network", "Layers of artificial neurons, each layer feeding the next."),
         ("Dense layer", "A layer in which every neuron receives every output of the previous layer; also called fully connected."),
         ("Hidden layer", "A layer between input and output whose values are internal to the network."),
-        ("Multi-layer perceptron (MLP)", "A network of dense layers with at least one hidden layer."),
+        ("Multi layer perceptron (MLP)", "A network of dense layers with at least one hidden layer."),
         ("Weight matrix", "The weights of a whole layer, one row per neuron and one column per input."),
         ("Forward pass", "Computing a network's output from an input, layer by layer."),
         ("Activations", "The outputs of a layer's neurons for a particular input."),
-        ("Representation", "The way data is encoded at some layer; each layer re-represents the data for the next."),
+        ("Representation", "The way data is encoded at some layer; each layer rewrites the data for the next."),
         ("Parameter count", "The total number of weights and biases, which sets a model's size and memory."),
         ("Deep learning", "Machine learning with neural networks that have many hidden layers."),
     ],
@@ -191,7 +191,7 @@ Multiplying an (n × k) matrix by a (k × m) one takes about n × k × m multipl
           ["3 × 5", "5 × 3", "3 × 3", "5 × 5"], 0,
           "One row per neuron (3) and one column per input (5)."),
         Q("How is a matrix multiplied by a vector?",
-          ["Each row of the matrix is dot-producted with the vector",
+          ["Each row of the matrix is dot producted with the vector",
            "Each entry of the matrix is added to the vector",
            "The matrix is turned into a vector first",
            "Only the first row is used"], 0,
@@ -213,7 +213,7 @@ Multiplying an (n × k) matrix by a (k × m) one takes about n × k × m multipl
            "GPUs have more memory than any other kind of chip",
            "GPUs can run Python code faster than processors can",
            "GPUs store the training data permanently"], 0,
-          "Thousands of multiply-adds at once is exactly what graphics chips were built for."),
+          "Thousands of multiply adds at once is exactly what graphics chips were built for."),
         Q("What do the early layers of an image network typically learn?",
           ["Simple features such as edges and colours", "Whole objects such as faces",
            "The labels of the training images", "Nothing until the last layer has trained"], 0,
@@ -222,9 +222,9 @@ Multiplying an (n × k) matrix by a (k × m) one takes about n × k × m multipl
           ["The network has many hidden layers", "The network is trained for a long time",
            "The network understands meaning deeply", "The network uses a lot of data"], 0,
           "Depth is the number of layers, each building on the representation before it."),
-        Q("A model has 1 million parameters stored as 32-bit numbers. Roughly how much memory is that?",
+        Q("A model has 1 million parameters stored as 32 bit numbers. Roughly how much memory is that?",
           ["4 MB", "1 MB", "32 MB", "4 GB"], 0,
-          "Each 32-bit number is 4 bytes, so 1,000,000 × 4 bytes = 4 MB."),
+          "Each 32 bit number is 4 bytes, so 1,000,000 × 4 bytes = 4 MB."),
     ],
     exam=[
         EQ("Explain why a layer of a neural network can be written as a single matrix multiplication.", 4,
@@ -246,7 +246,7 @@ Multiplying an (n × k) matrix by a (k × m) one takes about n × k × m multipl
             MP("Later layers combine these into textures, parts or shapes", ["combine", "texture", "shape", "part"]),
             MP("The final layers represent whole objects or classes", ["object", "whole", "class", "face", "cat"]),
             MP("These features are learned in training, not programmed", ["learned", "learnt", "not programmed", "training", "automatically"])],
-           "Each layer re-represents the image for the next. The early layers learn to detect simple features such as edges, lines and patches of colour. Later layers combine those into more complex features such as textures, corners and parts of objects, like an eye or a wheel. The final layers combine parts into whole objects, so the output layer can decide between classes such as cat or aeroplane. None of these features is programmed by a person: they are learned automatically during training.",
+           "Each layer rewrites the image for the next. The early layers learn to detect simple features such as edges, lines and patches of colour. Later layers combine those into more complex features such as textures, corners and parts of objects, like an eye or a wheel. The final layers combine parts into whole objects, so the output layer can decide between classes such as cat or aeroplane. None of these features is programmed by a person: they are learned automatically during training.",
            command="Explain"),
     ],
 )
@@ -282,7 +282,7 @@ Write any calculation as a **computational graph**: a diagram of simple operatio
 
 !diagram ai-backprop-graph
 
-The example computes the squared error of a one-weight model, L = (w × x + b − y)², with x = 2, w = 0.5, b = 0.1 and target y = 1.
+The example computes the squared error of a one weight model, L = (w × x + b − y)², with x = 2, w = 0.5, b = 0.1 and target y = 1.
 
 1. **Forward pass**, left to right: compute each node's value. u = w × x = 1, z = u + b = 1.1, e = z − y = 0.1, L = e² = 0.01.
 2. **Backward pass**, right to left: start with dL/dL = 1, and at each node multiply the incoming gradient by the node's **local** derivative.
@@ -346,13 +346,13 @@ for epoch in range(2000):
     optimiser.step()                # gradient descent update
 ```
 
-This is called **automatic differentiation**, or autograd. The hands-on section builds a tiny version from scratch.
+This is called **automatic differentiation**, or autograd. The hands on section builds a tiny version from scratch.
 """),
         Section("When gradients misbehave", """
 Backpropagation multiplies many local derivatives together, so the gradient can shrink or grow exponentially with depth.
 
 | Problem | Symptom | Fixes |
-| **Vanishing gradients** | Early layers barely change; training stalls | ReLU-family activations, careful initialisation, normalisation layers, residual connections |
+| **Vanishing gradients** | Early layers barely change; training stalls | ReLU family activations, careful initialisation, normalisation layers, residual connections |
 | **Exploding gradients** | Loss suddenly jumps to huge values or NaN | Gradient clipping (cap the gradient's size), lower learning rate, normalisation |
 | **Bad initialisation** | All neurons learn the same thing, or the network is stuck from the start | Random starting weights scaled to the layer size (Xavier or He initialisation) |
 
@@ -362,7 +362,7 @@ Backpropagation multiplies many local derivatives together, so the gradient can 
 
 Use the playground above to watch backpropagation shape a network's decision boundary in real time. Try a spiral with one hidden neuron, then with eight, then with two layers.
 """),
-        Section("Hands-on: backpropagation from scratch", """
+        Section("Hands on: backpropagation from scratch", """
 ### A tiny automatic differentiation engine
 
 Each Value remembers how it was made. Calling backward() walks the graph in reverse and applies the chain rule at every node.
@@ -473,7 +473,7 @@ for x, y in data:
     print(x, "->", round(forward(x)[1], 3), " target", y)
 ```
 
-With sigmoid outputs and cross-entropy loss, the gradient at the output is simply p − y, one of the neat results that makes this pairing so popular.
+With sigmoid outputs and cross entropy loss, the gradient at the output is simply p − y, one of the neat results that makes this pairing so popular.
 
 ### Try this
 
@@ -512,7 +512,7 @@ With sigmoid outputs and cross-entropy loss, the gradient at the output is simpl
     grade="""
 ### Reverse mode versus forward mode
 
-There are two ways to apply the chain rule to a graph. **Forward mode** pushes derivatives from one input to all the outputs; **reverse mode** pulls derivatives from one output back to all the inputs. A network has millions of inputs (its weights) and one output (the loss), so reverse mode gets every gradient in one sweep, while forward mode would need one sweep per weight. Backpropagation is reverse-mode automatic differentiation.
+There are two ways to apply the chain rule to a graph. **Forward mode** pushes derivatives from one input to all the outputs; **reverse mode** pulls derivatives from one output back to all the inputs. A network has millions of inputs (its weights) and one output (the loss), so reverse mode gets every gradient in one sweep, while forward mode would need one sweep per weight. Backpropagation is reverse mode automatic differentiation.
 
 ### Memory is the price
 
@@ -558,7 +558,7 @@ Reverse mode needs the activations from the forward pass, so training stores eve
            "Runs the network's forward pass on new data",
            "Resets every gradient back to zero"], 0,
           "optimiser.step() then applies the update, and zero_grad() clears old gradients."),
-        Q("With a sigmoid output and cross-entropy loss, what is the gradient of the loss with respect to the output's z?",
+        Q("With a sigmoid output and cross entropy loss, what is the gradient of the loss with respect to the output's z?",
           ["p − y", "y − p", "p(1 − p)", "2(p − y)"], 0,
           "The sigmoid's derivative cancels neatly, which is one reason this pairing is standard."),
     ],

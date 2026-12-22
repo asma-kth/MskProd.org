@@ -11,8 +11,8 @@
 
   var MODELS = {
     m7: { label: "7B, full attention (32 layers)", params: 7e9, layers: 32, kv: 4096 },
-    m8: { label: "8B, grouped-query attention (32 layers)", params: 8e9, layers: 32, kv: 1024 },
-    m70: { label: "70B, grouped-query attention (80 layers)", params: 70e9, layers: 80, kv: 1024 }
+    m8: { label: "8B, grouped query attention (32 layers)", params: 8e9, layers: 32, kv: 1024 },
+    m70: { label: "70B, grouped query attention (80 layers)", params: 70e9, layers: 80, kv: 1024 }
   };
   var GPUS = {
     g24: { label: "24 GB gaming GPU, about 1 TB/s", mem: 24, bw: 1.0e12 },
@@ -43,7 +43,7 @@
     }
     var sModel = select(Object.keys(MODELS).map(function (k) { return [k, MODELS[k].label]; }), "m8");
     field("Model", sModel);
-    var sBits = select([["16", "16-bit"], ["8", "8-bit"], ["4", "4-bit"]], "16");
+    var sBits = select([["16", "16 bit"], ["8", "8 bit"], ["4", "4 bit"]], "16");
     field("Weights stored as", sBits);
     var sCtx = select([["2048", "2,000 tokens"], ["8192", "8,000 tokens"], ["32768", "32,000 tokens"], ["131072", "128,000 tokens"]], "8192");
     field("Context per conversation", sCtx);

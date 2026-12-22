@@ -68,7 +68,7 @@ This machine inverts every bit: it walks right, replacing 0 with 1 and 1 with 0,
 
 ### A machine that adds one
 
-A more useful machine goes to the right-hand end of a binary number, then walks back left turning 1s into 0s until it finds a 0 (or the blank before the number) to turn into a 1. That is column addition with a carry.
+A more useful machine goes to the right hand end of a binary number, then walks back left turning 1s into 0s until it finds a 0 (or the blank before the number) to turn into a 1. That is column addition with a carry.
 
 ```python
 BLANK = "_"
@@ -177,20 +177,20 @@ print(run_turing(load(machine), "0110"))
 
 `run_turing` is now a **universal Turing machine**: a machine that reads the description of *another* machine, as data, and behaves exactly like it. Turing described this idea in 1936. It is the **stored program concept**: instructions and data held in the same kind of memory. A modern computer is a universal machine. The program you download is data until the processor fetches it and treats it as instructions.
 
-### The Church-Turing thesis
+### The Church Turing thesis
 
 Turing and the logician Alonzo Church, working separately, reached the same conclusion: anything that can be computed by following a clear, step by step method can be computed by a Turing machine. It is called a **thesis**, not a theorem, because "a clear step by step method" is an informal idea that cannot be proved equal to a mathematical definition. Every attempt to find a more powerful model of computation has failed.
 
 A language or machine is **Turing complete** if it can simulate a Turing machine. Python is, and so is a spreadsheet with loops, and so is Conway's Game of Life. Turing completeness means it can compute *anything* that can be computed, given enough time and memory. It does not make it fast.
 
-!key Why bother with a machine nobody builds? :: Because it is simple enough to prove things about. If a problem cannot be solved by a Turing machine, then by the Church-Turing thesis no computer, however fast or large, and in any language, will ever solve it. The next section is a problem like that.
+!key Why bother with a machine nobody builds? :: Because it is simple enough to prove things about. If a problem cannot be solved by a Turing machine, then by the Church Turing thesis no computer, however fast or large, and in any language, will ever solve it. The next section is a problem like that.
 """),
         Section("The halting problem", r"""
 Every programmer has written a loop that never ends. A natural wish: *a tool that reads any program and its input and warns you whether it will ever finish.* This is the **halting problem**:
 
 > Given a program and an input, decide whether the program will eventually **halt** or will run **forever**.
 
-Some cases are easy. `countdown(5)` stops. `forever()` plainly does not. Others are not. The Collatz process (halve even numbers, triple-and-add-one to odd ones, stop at 1) is a three line loop, and nobody on Earth knows whether it halts for *every* starting number.
+Some cases are easy. `countdown(5)` stops. `forever()` plainly does not. Others are not. The Collatz process (halve even numbers, triple and add one to odd ones, stop at 1) is a three line loop, and nobody on Earth knows whether it halts for *every* starting number.
 
 Here are programs written as generators, so that each `yield` is one step. A runner can then give a program a limit on the steps it may take:
 
@@ -266,7 +266,7 @@ Both checkers are wrong about `paradox`. The proof works for *any* checker, beca
 
 ### What this means
 
-A problem that no algorithm can solve is **undecidable** (or **non-computable**). The halting problem was the first one found, and it has consequences:
+A problem that no algorithm can solve is **undecidable** (or **non computable**). The halting problem was the first one found, and it has consequences:
 
 - No tool can find *every* infinite loop in *every* program.
 - No tool can decide, for every program, whether it will ever do something harmful. A perfect virus scanner is impossible.
@@ -441,10 +441,10 @@ print(len(route) - 1, "stops")
         ("Transition function", "The table of rules that says, for each state and symbol read, what to write, which way to move and which state to enter."),
         ("Universal Turing machine", "A Turing machine that reads the description of any other Turing machine and simulates it."),
         ("Stored program concept", "Holding instructions and data in the same memory, so the instructions can be fetched and changed like data."),
-        ("Church-Turing thesis", "The claim that anything that can be computed by a clear step by step method can be computed by a Turing machine."),
+        ("Church Turing thesis", "The claim that anything that can be computed by a clear step by step method can be computed by a Turing machine."),
         ("Turing complete", "Able to simulate a Turing machine, and so able to compute anything that is computable."),
         ("Halting problem", "The problem of deciding, for any program and input, whether the program will halt or run forever. It is undecidable."),
-        ("Undecidable (non-computable)", "A problem for which no algorithm can give a correct answer for every input."),
+        ("Undecidable (non computable)", "A problem for which no algorithm can give a correct answer for every input."),
         ("Tractable", "A problem that can be solved by an algorithm whose running time grows polynomially with the input size."),
         ("Intractable", "A problem whose only known algorithms take exponential or worse time, so they are impractical for large inputs."),
         ("Abstraction", "Removing unnecessary detail so that you can concentrate on what matters."),
@@ -524,9 +524,9 @@ S0      blank  blank   -      HALT
         EQ("Explain what is meant by the halting problem, and why it is important.", 4, [
             MP("It is the problem of deciding whether a given program, with a given input, will eventually stop or run forever", ["stop", "finish", "halt", "run forever", "infinite loop"]),
             MP("Turing proved that it is impossible to write one algorithm that answers correctly for every program and input", ["impossible", "no algorithm", "cannot be solved", "proved", "undecidable", "not possible"]),
-            MP("So it is an example of a problem that is non-computable (undecidable)", ["non-computable", "noncomputable", "undecidable", "not computable"]),
+            MP("So it is an example of a problem that is non computable (undecidable)", ["non-computable", "noncomputable", "undecidable", "not computable"]),
             MP("It shows there are limits to what computers can do, for example a program cannot be written that finds every infinite loop (or every virus)", ["limits", "infinite loops", "virus", "bugs", "every", "cannot be written"]),
-        ], "The halting problem is the problem of deciding, for any program and any input, whether the program will eventually stop or will run forever. Alan Turing proved, by contradiction, that it is impossible to write a single algorithm that gives the correct answer for every program and input, which makes it an example of an undecidable, or non-computable, problem. It is important because it shows that there are limits to what computers can do, whatever their speed or memory. For example, it is impossible to write a program that is able to find every infinite loop in every other program.",
+        ], "The halting problem is the problem of deciding, for any program and any input, whether the program will eventually stop or will run forever. Alan Turing proved, by contradiction, that it is impossible to write a single algorithm that gives the correct answer for every program and input, which makes it an example of an undecidable, or non computable, problem. It is important because it shows that there are limits to what computers can do, whatever their speed or memory. For example, it is impossible to write a program that is able to find every infinite loop in every other program.",
            command="Explain"),
         EQ("Explain the difference between a tractable problem and an intractable problem, giving an example of an intractable problem.", 4, [
             MP("A tractable problem can be solved by an algorithm in polynomial time (a reasonable amount of time)", ["polynomial", "reasonable", "practical", "n squared", "n^2"]),

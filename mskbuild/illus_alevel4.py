@@ -28,7 +28,7 @@ def account(cv, x, y, name, amount, col="sky", w=92):
 @illustration("acid")
 def _acid():
     cv = Canvas(800, 500).backdrop()
-    spec = [("Atomicity", "coral", "all or nothing"), ("Consistency", "sky", "the rules always hold"), ("Isolation", "sun", "no peeking at half-finished work"), ("Durability", "mint", "once committed, it stays")]
+    spec = [("Atomicity", "coral", "all or nothing"), ("Consistency", "sky", "the rules always hold"), ("Isolation", "sun", "no peeking at half finished work"), ("Durability", "mint", "once committed, it stays")]
     for n, (title, col, rule) in enumerate(spec):
         x, y = (14, 406)[n % 2], (30, 258)[n // 2]
         cv.add(P.card(cv, x, y, 380, 214, 20, title, col), P.badge(cv, x + 22, y + 24, n + 1))

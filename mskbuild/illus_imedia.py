@@ -133,7 +133,7 @@ def _story():
     clip = cv._def("fclip", '<clipPath id="{id}"><rect width="%d" height="%d" rx="9"/></clipPath>' % (FW, FH))
     frames = [("Wide shot", "teal", "wide", False, "pan left", 4, "café chatter", "cut"),
               ("Mid shot", "sky", "mid", False, "static", 3, "dialogue", "cut"),
-              ("Close-up", "coral", "close", False, "static", 2, "gasp", "cut"),
+              ("Close up", "coral", "close", False, "static", 2, "gasp", "cut"),
               ("Wide shot", "plum", "wide", True, "static", 3, "music swells", "fade out")]
     for i, (title, col, kind, fade, move, secs, sound, nxt) in enumerate(frames):
         x = 14 + i * 194
@@ -157,7 +157,7 @@ def _story():
     for i, (title, col, kind, fade, move, secs, sound, nxt) in enumerate(frames):
         w = secs * scale
         cv.add(P.lift(cv, x + 1.5, 342, w - 3, 34, col, 9, 5, hl=False))
-        short = {"Wide shot": "wide", "Mid shot": "mid", "Close-up": "close-up"}[title]
+        short = {"Wide shot": "wide", "Mid shot": "mid", "Close up": "close up"}[title]
         cv.add(cv.text(x + w / 2, 364, "%d · %s · %d s" % (i + 1, short, secs), 13, 800, fill=P._on(col)))
         # the sound track under it
         cv.add(P.lift(cv, x + 1.5, 436, w - 3, 30, col, 9, 4, hl=False))
@@ -251,9 +251,9 @@ def tag(cv, cx, y, label):
 def _phases():
     cv = Canvas(800, 500).backdrop()
     floors = [  # top to bottom
-        (36, "plum", ("Post-", "production"), "finishes it"),
+        (36, "plum", ("Post", "production"), "finishes it"),
         (170, "coral", ("Production", ""), "makes it"),
-        (304, "sky", ("Pre-", "production"), "plans it"),
+        (304, "sky", ("Pre", "production"), "plans it"),
     ]
     for y, col, (l1, l2), verb in floors:
         cv.add(P.lift(cv, 24, y, 512, 122, col, 16, 8))
@@ -302,18 +302,18 @@ def _phases():
         cv.add(cv.text(671, 432 + i * 18, t, 13, 700, cls="il-ink"))
     cv.add(P.badge(cv, 30, 308, 1), P.badge(cv, 30, 174, 2), P.badge(cv, 30, 40, 3), P.badge(cv, 262, 297, 4), P.badge(cv, 570, 36, 5))
     return figure(
-        "imedia-phases", cv, "Pre-production, production, post-production",
-        "The three phases of production drawn as three floors of a building. The bottom floor is pre-production, which plans the work: the "
+        "imedia-phases", cv, "Pre production, production, post production",
+        "The three phases of production drawn as three floors of a building. The bottom floor is pre production, which plans the work: the "
         "brief, the research, the shot list, the schedule and the licences for anything borrowed. The middle floor is production, which makes "
-        "it: filming, recording, designing and building. The top floor is post-production, which finishes it: editing, mixing, grading and "
+        "it: filming, recording, designing and building. The top floor is post production, which finishes it: editing, mixing, grading and "
         "testing before the export. Each floor hands something specific to the one above it, and those handovers are dependencies: "
-        "pre-production hands production a shot list, and production hands post-production the footage. That is why the order cannot be "
+        "pre production hands production a shot list, and production hands post production the footage. That is why the order cannot be "
         "rearranged. A bar chart on the right shows what happens when planning is skipped: the same change costs a little at the planning "
         "stage, more once it has been shot, and most of all in the edit, because every decision that should have been made early has to be "
         "made late with more already built on top of it.",
-        ["Pre-production plans it: brief, research, documents, schedule, licences.",
+        ["Pre production plans it: brief, research, documents, schedule, licences.",
          "Production makes it: filming, recording, designing, building.",
-         "Post-production finishes it: editing, mixing, testing, export.",
+         "Post production finishes it: editing, mixing, testing, export.",
          "Each floor hands something specific to the one above it.",
          "Skip the bottom floor and the decisions do not disappear: they arrive late."],
         "Each phase exists to hand the next one something. That is the whole reason for the order.")

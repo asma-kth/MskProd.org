@@ -1,8 +1,8 @@
-"""F202 Spreadsheet data modelling: a non-examined unit of Data Analytics.
+"""F202 Spreadsheet data modelling: a non examined unit of Data Analytics.
 
 F202 is mandatory in both the Certificate (H019) and the Extended Certificate
 (H119); the Extended Certificate also requires optional NEA units. It is 75
-guided learning hours, approximately 15 of them for completing an OCR-set
+guided learning hours, approximately 15 of them for completing an OCR set
 assignment that the centre marks and OCR moderates. The five topic areas
 follow OCR's published unit structure:
 
@@ -57,9 +57,9 @@ A **spreadsheet model** is a simplified version of a real situation, built from 
 | **Assumption** | A value the model takes as true, which may turn out to be wrong | 600 people would come if it were free, and 12 fewer come for every £1 on the price |
 | **Constant** | A value that does not change while the model is in use | The licensed capacity of 400 people |
 | **Process** | A formula that turns inputs into results | Tickets sold, revenue, costs |
-| **Output** | A result the client reads and acts on | Profit, the break-even price, a chart |
+| **Output** | A result the client reads and acts on | Profit, the break even price, a chart |
 
-The worked example used across this unit is invented, and deliberately unlike any OCR brief: **Harbour Lights**, a one-day community music festival deciding what to charge for a ticket. A survey of local residents suggests demand of `600 − 12 × price`. The field is licensed for 400 people. Each attendee costs £5 in wristbands, toilets and security, and the stage, the licence and the insurance cost £4,000 whatever happens.
+The worked example used across this unit is invented, and deliberately unlike any OCR brief: **Harbour Lights**, a one day community music festival deciding what to charge for a ticket. A survey of local residents suggests demand of `600 − 12 × price`. The field is licensed for 400 people. Each attendee costs £5 in wristbands, toilets and security, and the stage, the licence and the insurance cost £4,000 whatever happens.
 
 !diagram f202-model-ipo
 
@@ -67,7 +67,7 @@ The worked example used across this unit is invented, and deliberately unlike an
 
 ### Modelling vocabulary
 
-- **What-if analysis**: changing an input to see the effect on the outputs.
+- **What if analysis**: changing an input to see the effect on the outputs.
 - **Goal seeking**: working backwards from the output you want to the input that produces it.
 - **Scenario**: a named set of input values, such as pessimistic, expected and optimistic.
 - **Sensitivity analysis**: changing one assumption a little at a time to see how much the result depends on it.
@@ -79,8 +79,8 @@ The worked example used across this unit is invented, and deliberately unlike an
 
 | Organisation | Question | What the model does |
 | A sports club | Can we afford a new minibus? | A cash flow forecast, with the loan repayment worked out by `PMT` |
-| A school | What must a trip cost so every expense is covered? | Break-even on the number of students who sign up |
-| A café | What happens to profit if milk goes up 20%? | What-if analysis on one cost |
+| A school | What must a trip cost so every expense is covered? | Break even on the number of students who sign up |
+| A café | What happens to profit if milk goes up 20%? | What if analysis on one cost |
 | A charity | How many volunteers do we need on each shift? | A staffing model driven by expected visitors |
 | A small online shop | When must we reorder each product? | Stock levels, lead times and reorder points |
 | An event organiser | Which ticket price makes the most profit? | Demand that changes with price, plus scenarios |
@@ -92,17 +92,17 @@ The person who **builds** a model is usually not the person who **uses** it. The
         Section("Spreadsheets: strengths, limits and risks", """
 ### Why a spreadsheet
 
-- **Immediate recalculation**: change one cell and everything that depends on it updates, which is exactly what what-if analysis needs.
+- **Immediate recalculation**: change one cell and everything that depends on it updates, which is exactly what what if analysis needs.
 - **Flexible and quick to build**: a working model can exist in an afternoon.
 - **Familiar**: most clients already have spreadsheet software and know the basics.
-- **Built-in tools**: functions, charts, validation, Goal Seek, scenarios, pivot tables and macros, with no programming environment to install.
+- **Built in tools**: functions, charts, validation, Goal Seek, scenarios, pivot tables and macros, with no programming environment to install.
 - **Transparent**: a user can click any cell and see the formula behind it.
 
 ### When a spreadsheet is the wrong tool
 
 | Need | Better tool | Why |
 | Millions of records, edited by many users at once | A database | Integrity rules, controlled access, no practical row limit |
-| The same processing of large data, repeated exactly | Python or R | Code can be tested, version controlled and re-run |
+| The same processing of large data, repeated exactly | Python or R | Code can be tested, version controlled and rerun |
 | Live reports for a whole organisation | A business intelligence tool such as Power BI or Tableau | Live data connections, permissions, shared dashboards |
 | A calculation that must never be altered | A program or a locked system | Somebody can always edit a spreadsheet |
 
@@ -110,7 +110,7 @@ An Excel worksheet holds at most 1,048,576 rows and 16,384 columns, and the olde
 
 ### Spreadsheet risk is real
 
-Errors in spreadsheets are common, quiet and expensive, because a wrong formula still produces a confident-looking number.
+Errors in spreadsheets are common, quiet and expensive, because a wrong formula still produces a confident looking number.
 
 - In 2020, almost 16,000 positive COVID-19 test results in England were left out of the daily figures, because data was being handled in the old `.xls` format and ran out of rows.
 - A widely cited 2010 economics paper on government debt and growth was found in 2013 to contain a spreadsheet error: an average had been calculated over the wrong range of rows, leaving countries out.
@@ -124,13 +124,13 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
 | **Absolute reference** | A reference that must not move when the formula is copied | `=A2*$F$1` |
 | **Named range** | A meaningful name for a cell or range | `TicketPrice`, `Capacity` |
 | **Formula** | A calculation you write | `=Revenue-TotalCosts` |
-| **Function** | A built-in calculation | `SUM`, `MIN`, `IF`, `XLOOKUP` |
+| **Function** | A built in calculation | `SUM`, `MIN`, `IF`, `XLOOKUP` |
 | **Data validation** | Restricting what can be entered | The price must be from £5 to £60 |
 | **Conditional formatting** | Formatting that changes with the value | Profit turns red below zero |
 | **Lookup** | Finding a value in a table | The price of a Concession ticket |
 | **Chart** | Showing a pattern visually | Profit against price |
 | **Pivot table** | Summarising a long list | Tickets sold by type |
-| **What-if tools** | Goal Seek, Scenario Manager, data tables | The price that gives a £1,000 profit |
+| **What if tools** | Goal Seek, Scenario Manager, data tables | The price that gives a £1,000 profit |
 | **Macro** | Automating a sequence of steps | A button that runs Goal Seek |
 | **Protection** | Stopping cells from being changed | Formulas locked, inputs open |
 | **Sort and filter** | Putting a list in order, or showing part of it | The bookings for one date |
@@ -156,7 +156,7 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
 - [Microsoft Excel help and learning](https://support.microsoft.com/en-us/excel): official guidance on every function and tool.
 - [Google Sheets function list](https://support.google.com/docs/table/25273): every Sheets function, with examples.
 - [LibreOffice Help](https://help.libreoffice.org/): documentation for LibreOffice Calc, a free alternative.
-- [GCF Global Excel tutorials](https://edu.gcfglobal.org/en/excel/): free step-by-step lessons, from the basics upwards.
+- [GCF Global Excel tutorials](https://edu.gcfglobal.org/en/excel/): free step by step lessons, from the basics upwards.
 - [European Spreadsheet Risks Interest Group](https://eusprig.org/): research into spreadsheet errors and how to prevent them.
 """ % (OCR_PAGE, OCR_SPEC)),
     ],
@@ -165,7 +165,7 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
         ("Input variable", "A value the user is expected to change in order to explore a question."),
         ("Assumption", "A value the model treats as true, which may later prove to be wrong."),
         ("Constant", "A value that stays fixed while the model is in use."),
-        ("What-if analysis", "Changing one or more inputs to see the effect on the outputs."),
+        ("What if analysis", "Changing one or more inputs to see the effect on the outputs."),
         ("Goal seeking", "Working backwards from a target output to the input value that produces it."),
         ("Scenario", "A named set of input values, such as pessimistic, expected and optimistic."),
         ("Sensitivity analysis", "Changing one assumption at a time to see how strongly the result depends on it."),
@@ -194,7 +194,7 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
           ["Its outputs are calculated from inputs that can be changed",
            "It contains a chart", "It has more than one worksheet",
            "It uses colour formatting"], 0,
-          "A model answers what-if questions: change an input and the outputs recalculate."),
+          "A model answers what if questions: change an input and the outputs recalculate."),
         Q("In the festival model, 'demand falls by 12 people for every £1' is:",
           ["An assumption", "An output", "A constant", "A macro"], 0,
           "It is taken as true for the model and could turn out to be wrong, so it needs a source."),
@@ -216,8 +216,8 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
           "Formatting changes what you see. Use ROUND when stored values must be exact."),
         Q("Which need points to a database rather than a spreadsheet?",
           ["Millions of records edited by many users at once",
-           "A quick what-if model for one manager",
-           "A chart of monthly sales", "A break-even calculation"], 0,
+           "A quick what if model for one manager",
+           "A chart of monthly sales", "A break even calculation"], 0,
           "A database enforces integrity and controls access for many users at scale."),
         Q("What is sensitivity analysis?",
           ["Changing one assumption at a time to see how much the output depends on it",
@@ -245,18 +245,18 @@ Errors in spreadsheets are common, quiet and expensive, because a wrong formula 
         EQ("Explain why named ranges and absolute references make a spreadsheet model more reliable.", 4,
            [MP("An absolute reference does not change when a formula is copied", ["does not change", "fixed", "copied", "dollar", "$", "pinned"]),
             MP("This prevents copied formulas pointing at the wrong or empty cells", ["wrong cell", "empty", "zero", "error", "mistake", "refers to"]),
-            MP("A named range makes a formula readable or self-documenting", ["readable", "meaning", "understand", "explains", "check", "self"]),
+            MP("A named range makes a formula readable or self documenting", ["readable", "meaning", "understand", "explains", "check", "self"]),
             MP("Each value is stored once, so changing it updates every formula", ["once", "one place", "updates", "every formula", "change it", "consistent"])],
            "An absolute reference such as $F$1 stays fixed when a formula is copied, so a cost per head stored in one cell is used by every row; with a relative reference the copies would slide down to empty cells and silently calculate zero. A named range does the same job and adds meaning: =TicketsSold*CostPerHead can be read and checked as a sentence, whereas =B10*$F$1 has to be traced cell by cell, so errors are far easier to spot. Both mean each value is stored in exactly one place, so changing an assumption updates every formula that depends on it, with no copies left behind holding an old value.",
            command="Explain"),
         EQ("A small charity is deciding whether to plan its fundraising budget with a spreadsheet model or a database.\n\nJustify the use of a spreadsheet model, and describe one risk the charity must manage.", 6,
-           [MP("A spreadsheet recalculates immediately, which suits what-if planning", ["recalculate", "what if", "change", "instantly", "automatically"]),
+           [MP("A spreadsheet recalculates immediately, which suits what if planning", ["recalculate", "what if", "change", "instantly", "automatically"]),
             MP("It is familiar, available and cheap for a small charity", ["familiar", "already", "cheap", "cost", "available", "no training"]),
             MP("It is quick and flexible to build and change", ["quick", "flexible", "easy to change", "build", "adapt"]),
             MP("The data volume is small, so a database's strengths are not needed", ["small", "few", "volume", "not millions", "one user", "not needed"]),
             MP("A risk: undetected errors, overwriting or version confusion", ["error", "overwrite", "version", "wrong formula", "accident", "copies"]),
             MP("How the risk is managed", ["test", "protect", "validation", "lock", "version control", "check", "hand calculation"])],
-           "A spreadsheet model suits the charity because budget planning is a what-if problem: trustees want to see what happens if an event raises less than hoped or a grant is late, and a spreadsheet recalculates every total the moment an input changes. It is also software the charity already has and its volunteers already know, so it costs nothing and needs little training, and it can be built and adapted quickly as plans change during the year. A database would be the better choice for thousands of donor records edited by many people at once, but a budget is a few hundred figures used by one or two people, so its strengths would be wasted. The main risk is an undetected error: a formula that misses a row or a value typed over a formula still produces a believable total, and decisions would be made on it. The charity should manage that by testing the model against totals worked out by hand, validating the input cells, protecting every formula cell, and keeping one clearly named current version so nobody works from an old copy.",
+           "A spreadsheet model suits the charity because budget planning is a what if problem: trustees want to see what happens if an event raises less than hoped or a grant is late, and a spreadsheet recalculates every total the moment an input changes. It is also software the charity already has and its volunteers already know, so it costs nothing and needs little training, and it can be built and adapted quickly as plans change during the year. A database would be the better choice for thousands of donor records edited by many people at once, but a budget is a few hundred figures used by one or two people, so its strengths would be wasted. The main risk is an undetected error: a formula that misses a row or a value typed over a formula still produces a believable total, and decisions would be made on it. The charity should manage that by testing the model against totals worked out by hand, validating the input cells, protecting every formula cell, and keeping one clearly named current version so nobody works from an old copy.",
            command="Justify"),
     ],
 )
@@ -281,7 +281,7 @@ Every decision in a model should trace back to something the client needs. Befor
 | **Who are the end users?** | They will type the inputs, so the design has to suit them | Three volunteers, none of them confident with spreadsheets |
 | **What is the problem?** | The question the model must answer | "What should we charge, and how risky is it?" |
 | **What are the inputs?** | Everything that varies or is assumed | Price, survey results, costs, capacity |
-| **What are the outputs?** | What the client will read and act on | Profit, tickets sold, break-even price, a chart |
+| **What are the outputs?** | What the client will read and act on | Profit, tickets sold, break even price, a chart |
 | **What are the constraints?** | Limits the solution must respect | It must run in the committee's spreadsheet software, and be ready by March |
 
 ### Requirements that can be tested
@@ -296,10 +296,10 @@ A requirement is only useful if you can later prove whether it was met. "The mod
 | Safe | R5. Users can edit only the input cells; every formula is protected |
 | Easy to use | R6. A volunteer can change the price, or find the price for a target profit, without help |
 
-### Functional and non-functional requirements
+### Functional and non functional requirements
 
 - **Functional** requirements say what the model must **do**: calculate, look up, validate, compare, chart.
-- **Non-functional** requirements say how **well** it must do it: how easy to use, how secure, how accessible, which software it must run in.
+- **Non functional** requirements say how **well** it must do it: how easy to use, how secure, how accessible, which software it must run in.
 
 !key Number your requirements :: R1, R2, R3. Every design decision, every test and every paragraph of your evaluation can then point back to a numbered requirement, and whoever marks the work can follow the thread from the brief to the finished model.
 """),
@@ -414,7 +414,7 @@ Write the test plan **before** building, from the requirements, and work out eve
         ("Client", "The person or organisation whose decision the model is built to support."),
         ("End user", "A person who will use the model day to day, such as entering inputs."),
         ("Functional requirement", "Something the model must do, such as calculate a value or validate an input."),
-        ("Non-functional requirement", "How well the model must work, such as how easy, secure or accessible it is."),
+        ("Non functional requirement", "How well the model must work, such as how easy, secure or accessible it is."),
         ("Data dictionary", "A table describing every field's name, data type, format, validation, example and source."),
         ("Processing plan", "A description of how each output is calculated, in words and as the intended formula."),
         ("Test plan", "A table of planned tests, each with its purpose, test data, type and expected result."),
@@ -447,7 +447,7 @@ Write the test plan **before** building, from the requirements, and work out eve
            "The model should be good"], 0,
           "You can watch a volunteer try it and record whether they needed help."),
         Q("Which of these is a functional requirement?",
-          ["The model must calculate the break-even price",
+          ["The model must calculate the break even price",
            "Only the input cells can be edited", "Text must have strong contrast",
            "It must run in the client's spreadsheet software"], 0,
           "A functional requirement says what the model does. The others say how well, or under what limits."),
@@ -501,7 +501,7 @@ Write the test plan **before** building, from the requirements, and work out eve
             MP("Data types, formats and units", ["format", "currency", "type", "unit", "£", "percentage"]),
             MP("Validation rules and input messages", ["validation", "rule", "range", "input message", "drop-down", "list"]),
             MP("Colour coding, protection, or annotations linked to requirements", ["colour", "unlocked", "protect", "annotat", "requirement", "key"])],
-           "The design should show the layout of the sheet, with every label and input cell in position, so the builder knows exactly where everything goes. Each input should have its data type, format and unit stated, such as currency to two decimal places in pounds. The validation rule for each input should be given, for example a decimal from 5 to 60 with an input message explaining it, or a drop-down list fed from a named range. Finally, the design should show the colour coding that marks input cells as unlocked and editable, and be annotated to explain each choice and the requirement it meets.",
+           "The design should show the layout of the sheet, with every label and input cell in position, so the builder knows exactly where everything goes. Each input should have its data type, format and unit stated, such as currency to two decimal places in pounds. The validation rule for each input should be given, for example a decimal from 5 to 60 with an input message explaining it, or a drop down list fed from a named range. Finally, the design should show the colour coding that marks input cells as unlocked and editable, and be annotated to explain each choice and the requirement it meets.",
            command="Describe"),
         EQ("A café owner says: \"I want a spreadsheet to help me plan my prices.\"\n\nExplain how you would turn this into requirements that can be tested. Give **two** examples of testable requirements.", 6,
            [MP("Find out more from the client, such as by an interview", ["interview", "ask", "question", "meet", "discuss", "find out"]),
@@ -524,7 +524,7 @@ F_CREATING = Topic(
     icon="i-table",
     minutes=36,
     exam_title=NEA,
-    blurb="Building the model: formulas and functions, decisions and lookups, validation, protection and macros, what-if analysis with Goal Seek, scenarios and data tables, and the charts that show the answer.",
+    blurb="Building the model: formulas and functions, decisions and lookups, validation, protection and macros, what if analysis with Goal Seek, scenarios and data tables, and the charts that show the answer.",
     fact="Excel stores dates as numbers counting days from 1 January 1900, and it treats 1900 as a leap year, which it was not. The error was copied on purpose from an older spreadsheet, Lotus 1-2-3, so that old files would still give the same answers.",
     sections=[
         Section("Formulas, functions and references", """
@@ -563,7 +563,7 @@ Status          =IF(Profit >= 0, "PROFIT", "LOSS")
 BreakEvenTickets =ROUNDUP(FixedCosts / (TicketPrice - CostPerHead), 0)
 ```
 
-Every formula refers to a named cell, so it reads as a sentence. `MAX(0, …)` was not in the original design: test 5 found that a price of £60 gave −120 tickets, and this is the fix. `BreakEvenTickets` is the classic break-even calculation: at £27.50 the festival needs `4000 ÷ 22.50`, rounded up to 178 tickets, to cover its costs.
+Every formula refers to a named cell, so it reads as a sentence. `MAX(0, …)` was not in the original design: test 5 found that a price of £60 gave −120 tickets, and this is the fix. `BreakEvenTickets` is the classic break even calculation: at £27.50 the festival needs `4000 ÷ 22.50`, rounded up to 178 tickets, to cover its costs.
 
 ### Tables and structured references
 
@@ -606,7 +606,7 @@ When the answer comes from a table, a lookup is better than a chain of IFs: the 
 
 - Give each input cell an **input message**, so the rule is visible before anybody breaks it.
 - Choose the **error style** deliberately. **Stop** refuses the value. **Warning** and **Information** let it through after a message, which suits values that are unusual rather than impossible.
-- Feed **drop-down lists** from a named range, so the list can grow without editing the rule.
+- Feed **drop down lists** from a named range, so the list can grow without editing the rule.
 
 ### Conditional formatting
 
@@ -639,16 +639,16 @@ End Sub
 - Assign each macro to a clearly labelled button, and test it like any other feature.
 - Users see a security warning when they open a file containing macros, so the user guide has to tell them what to do.
 """),
-        Section("What-if analysis", """
-What-if analysis is the reason a model exists. There are four ways to do it, and each answers a different kind of question.
+        Section("What if analysis", """
+What if analysis is the reason a model exists. There are four ways to do it, and each answers a different kind of question.
 
 | Tool | The question it answers | Where it is in Excel |
 | **Changing an input** | What happens if the price is £30? | Type a new value |
-| **Goal Seek** | What price gives a £1,000 profit? | Data, What-If Analysis, Goal Seek |
-| **Scenario Manager** | How do the pessimistic, expected and optimistic cases compare? | Data, What-If Analysis, Scenario Manager |
-| **Data table** | What is the profit at every price from £10 to £50? | Data, What-If Analysis, Data Table |
+| **Goal Seek** | What price gives a £1,000 profit? | Data, What If Analysis, Goal Seek |
+| **Scenario Manager** | How do the pessimistic, expected and optimistic cases compare? | Data, What If Analysis, Scenario Manager |
+| **Data table** | What is the profit at every price from £10 to £50? | Data, What If Analysis, Data Table |
 
-LibreOffice Calc has the same tools under different names: Goal Seek and Scenarios on the Tools menu, and Multiple Operations for data tables. Google Sheets has no built-in Scenario Manager or data table, so there the grid of results is built with ordinary formulas.
+LibreOffice Calc has the same tools under different names: Goal Seek and Scenarios on the Tools menu, and Multiple Operations for data tables. Google Sheets has no built in Scenario Manager or data table, so there the grid of results is built with ordinary formulas.
 
 !tool what-if-model
 
@@ -665,14 +665,14 @@ The chart shows what a single answer cannot. The best price is £27.50, but the 
 Change each assumption by the same amount, 10% here, and see how far the profit moves.
 
 | Assumption changed by 10% | Profit at £27.50 | Change |
-| None: the expected case | £2,075 | — |
+| None: the expected case | £2,075 | none |
 | Demand at £0 falls from 600 to 540 | £725 | −£1,350 |
 | Fixed costs rise from £4,000 to £4,400 | £1,675 | −£400 |
 | Cost per head rises from £5.00 to £5.50 | £1,940 | −£135 |
 
 The model is far more sensitive to the demand assumption than to either cost, so the survey behind it deserves the closest checking, and the evaluation should say so.
 
-For harder questions, such as the most profitable price that still sells at least 300 tickets, Excel's **Solver** add-in and LibreOffice's Solver find the best value of an output while keeping to constraints you set.
+For harder questions, such as the most profitable price that still sells at least 300 tickets, Excel's **Solver** add in and LibreOffice's Solver find the best value of an output while keeping to constraints you set.
 """),
         Section("Charts and pivot tables", """
 ### Choosing the chart
@@ -696,13 +696,13 @@ A pivot table is the quickest way to explore a long list: drag fields into rows,
 - [Microsoft Excel help and learning](https://support.microsoft.com/en-us/excel): functions, Goal Seek, Scenario Manager, data tables, validation, protection and macros, each with worked examples.
 - [Google Sheets function list](https://support.google.com/docs/table/25273): every function in Sheets, including XLOOKUP and the IF family.
 - [LibreOffice Help](https://help.libreoffice.org/): Calc's Goal Seek, Scenarios, Multiple Operations and Solver.
-- [GCF Global Excel tutorials](https://edu.gcfglobal.org/en/excel/): free lessons on functions, charts, pivot tables and what-if analysis.
-- [The what-if model on its own page](/tools/what-if-model/): the interactive model above, with room to explore.
+- [GCF Global Excel tutorials](https://edu.gcfglobal.org/en/excel/): free lessons on functions, charts, pivot tables and what if analysis.
+- [The what if model on its own page](/tools/what-if-model/): the interactive model above, with room to explore.
 """),
     ],
     keyterms=[
         ("Formula", "A calculation written by the user, starting with an equals sign."),
-        ("Function", "A built-in calculation, such as SUM, IF or XLOOKUP."),
+        ("Function", "A built in calculation, such as SUM, IF or XLOOKUP."),
         ("Nested IF", "An IF function placed inside another, to choose between more than two outcomes."),
         ("Lookup", "A function that finds a value in a table, such as XLOOKUP or VLOOKUP."),
         ("Exact match", "A lookup that returns a result only when the value is found exactly."),
@@ -722,7 +722,7 @@ A pivot table is the quickest way to explore a long list: drag fields into rows,
 + Use the right tool for each job: a lookup for a table, IF for a decision, validation for an input
 + Validate every input, with input messages and a deliberate choice of error style
 + Protect the formulas and leave only the inputs editable
-+ Use what-if tools to answer the client's question, and explain what each result means
++ Use what if tools to answer the client's question, and explain what each result means
 + Show a range of techniques used well, each one justified by a requirement
 """,
     mistakes=[
@@ -752,7 +752,7 @@ A pivot table is the quickest way to explore a long list: drag fields into rows,
           "Every cell starts locked. Protection only takes effect on locked cells."),
         Q("Which tool shows the profit for every price from £10 to £50 in one grid?",
           ["A data table", "Goal Seek", "Conditional formatting", "A macro"], 0,
-          "A one-variable data table runs the model once for each value in the list."),
+          "A one variable data table runs the model once for each value in the list."),
         Q("Goal Seek finds £18.04 starting from £20, and £36.96 starting from £35. Why?",
           ["It changes one input from its starting value and stops at the first answer it reaches",
            "The model has an error", "Goal Seek is random",
@@ -787,7 +787,7 @@ A pivot table is the quickest way to explore a long list: drag fields into rows,
             MP("Together, only valid data goes in, and only in the right places", ["together", "only", "input cells", "right place", "both"])],
            "Data validation restricts what each input cell will accept, for example a decimal from 5 to 60 for a ticket price or a choice from a list for a ticket type, so invalid or wrongly typed data is rejected before it can reach any calculation. Cell protection locks every formula cell and protects the sheet, so a user cannot type over a formula by accident, which would replace a calculation with a fixed number and break the model without any warning. Together they mean that data can only be entered in the input cells, and only valid data at that, which removes the two most common ways a working model is broken by its users.",
            command="Explain"),
-        EQ("Compare Goal Seek and Scenario Manager as ways of carrying out what-if analysis.", 4,
+        EQ("Compare Goal Seek and Scenario Manager as ways of carrying out what if analysis.", 4,
            [MP("Goal Seek works backwards from a target output to an input", ["backwards", "target", "goal", "find the input", "value you want"]),
             MP("Goal Seek changes only one input and finds one answer", ["one cell", "one input", "single", "one answer", "starting value"]),
             MP("Scenario Manager stores several named sets of input values", ["sets", "several inputs", "named", "stores", "best case", "worst case"]),
@@ -839,7 +839,7 @@ Testing is carrying out the test plan, recording what actually happened, fixing 
 ### Error values, and what they usually mean
 
 | Error | Meaning | A typical cause in a model |
-| `#DIV/0!` | Division by zero | Break-even tickets when the price equals the cost per head |
+| `#DIV/0!` | Division by zero | Break even tickets when the price equals the cost per head |
 | `#N/A` | A value is not available | A lookup that found nothing |
 | `#VALUE!` | The wrong type of value | Text in a cell used in arithmetic |
 | `#REF!` | A reference is no longer valid | A row or sheet the formula used has been deleted |
@@ -861,7 +861,7 @@ The client did not ask for a spreadsheet. They asked a question, and the model e
 
 ### A recommendation built from the model
 
-!info A worked recommendation, for the invented festival brief :: At the expected demand, a price of £27.50 makes the most profit, £2,075, from 270 tickets. The profit curve is flat near the top, so a round £25 or £30 makes £2,000, only £75 less. The risk is in the demand survey: if 10% fewer people want to come, profit at £27.50 falls to £725, and in the pessimistic scenario the festival loses £845. I recommend £25. It sells 300 tickets at the expected demand, keeps the event affordable, and does better than £27.50 if demand is weak: £800 rather than £725 with 10% less demand, and a loss of £700 rather than £845 in the pessimistic case. Before deciding, the committee should test the survey with a short pre-sale.
+!info A worked recommendation, for the invented festival brief :: At the expected demand, a price of £27.50 makes the most profit, £2,075, from 270 tickets. The profit curve is flat near the top, so a round £25 or £30 makes £2,000, only £75 less. The risk is in the demand survey: if 10% fewer people want to come, profit at £27.50 falls to £725, and in the pessimistic scenario the festival loses £845. I recommend £25. It sells 300 tickets at the expected demand, keeps the event affordable, and does better than £27.50 if demand is weak: £800 rather than £725 with 10% less demand, and a loss of £700 rather than £845 in the pessimistic case. Before deciding, the committee should test the survey with a short pre sale.
 
 What makes that a strong recommendation:
 
@@ -874,7 +874,7 @@ What makes that a strong recommendation:
 ### Choosing how to present
 
 | Audience | Format |
-| A busy client who wants a decision | A one-screen dashboard and a short written recommendation |
+| A busy client who wants a decision | A one screen dashboard and a short written recommendation |
 | A committee meeting | Three or four slides: the question, the answer, the risk, the recommendation |
 | The people entering data | A user guide with annotated screenshots |
 | Whoever maintains the model | Technical documentation |
@@ -1005,7 +1005,7 @@ Test the guide the way you test the model: give it to somebody who has never see
             MP("The curve is flat near the top, so other prices are nearly as good", ["flat", "£25", "£30", "2,000", "nearly as", "round"]),
             MP("Other factors outside the model matter", ["afford", "community", "weather", "competitor", "aims", "fair"]),
             MP("The recommendation should give a range or a justified choice with its uncertainty", ["range", "recommend", "uncertain", "pre-sale", "test the survey", "justify", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "£27.50 is only the best price if the model's assumptions are right, and the most important assumption, how many people come at each price, is an estimate from a survey. The sensitivity analysis shows how much rests on it: if 10% fewer people want to come, profit at £27.50 falls from £2,075 to £725, and in the pessimistic scenario the event makes a loss of £845. The profit curve is also flat near the top, so £25 and £30 both make £2,000, only £75 less than the maximum, and £25 actually does better than £27.50 when demand is weak. There are also things the model does not include at all, such as whether the price is affordable for a community event, the weather and competing events. So rather than a single number, the client should be given a recommendation with its reasoning and its risk: for example £25, with the evidence that it gives up little profit in the expected case and loses less if demand disappoints, and a suggestion to test the survey with a pre-sale before committing.",
+           "£27.50 is only the best price if the model's assumptions are right, and the most important assumption, how many people come at each price, is an estimate from a survey. The sensitivity analysis shows how much rests on it: if 10% fewer people want to come, profit at £27.50 falls from £2,075 to £725, and in the pessimistic scenario the event makes a loss of £845. The profit curve is also flat near the top, so £25 and £30 both make £2,000, only £75 less than the maximum, and £25 actually does better than £27.50 when demand is weak. There are also things the model does not include at all, such as whether the price is affordable for a community event, the weather and competing events. So rather than a single number, the client should be given a recommendation with its reasoning and its risk: for example £25, with the evidence that it gives up little profit in the expected case and loses less if demand disappoints, and a suggestion to test the survey with a pre sale before committing.",
            command="Explain"),
     ],
 )
@@ -1039,7 +1039,7 @@ An evaluation is a judgement backed by evidence. Go through the requirements one
 ### Getting feedback worth using
 
 - Ask the **client** and the **users**, not your friends.
-- Ask **specific questions**: "Could you find the break-even price? How long did it take?" rather than "Did you like it?"
+- Ask **specific questions**: "Could you find the break even price? How long did it take?" rather than "Did you like it?"
 - **Watch** someone use the model, as well as asking them about it.
 - **Record** what was said, criticism included, and what you did about it.
 
@@ -1048,7 +1048,7 @@ An evaluation is a judgement backed by evidence. Go through the requirements one
 Every model simplifies. Saying where yours does is evidence of understanding, not an admission of failure.
 
 | Limitation | Its effect | An improvement |
-| Demand falls by exactly 12 people per £1 | Real demand is rarely a straight line | Fit the line to more survey data, or check it with a pre-sale |
+| Demand falls by exactly 12 people per £1 | Real demand is rarely a straight line | Fit the line to more survey data, or check it with a pre sale |
 | One price for everybody | It ignores child and concession tickets | Add ticket types with their own demand, using a lookup |
 | No weather and no competing events | The biggest risks to attendance are outside the model | Add a weather scenario with lower demand |
 | Costs are fixed per head | Security costs really rise in steps, not smoothly | Add a lookup of stewards needed per 100 attendees |
@@ -1056,7 +1056,7 @@ Every model simplifies. Saying where yours does is evidence of understanding, no
 
 ### Improvements that score
 
-An improvement is specific when it names the change, how it would be made and what it would achieve: "Add a weather drop-down that applies a 30% fall in demand from a lookup table of weather scenarios, so the committee can see the risk of a wet day before setting the price." A list of things you would have done with more time is not an improvement.
+An improvement is specific when it names the change, how it would be made and what it would achieve: "Add a weather drop down that applies a 30% fall in demand from a lookup table of weather scenarios, so the committee can see the risk of a wet day before setting the price." A list of things you would have done with more time is not an improvement.
 """),
         Section("Reflecting on your own process", """
 The last part of an evaluation looks at how you worked, not only at what you made.
@@ -1115,7 +1115,7 @@ The last part of an evaluation looks at how you worked, not only at what you mad
            "Only the developer", "Nobody: the tests are enough"], 0,
           "The people the model was built for are the ones whose experience matters."),
         Q("Which question gets the most useful feedback?",
-          ["Could you find the break-even price, and how long did it take?",
+          ["Could you find the break even price, and how long did it take?",
            "Did you like it?", "Is it good?", "Would you use it?"], 0,
           "A specific task gives a specific, checkable answer."),
         Q("Which is a limitation of the festival model?",
@@ -1161,7 +1161,7 @@ The last part of an evaluation looks at how you worked, not only at what you mad
             MP("A specific improvement for it", ["more data", "pre-sale", "ticket types", "lookup", "larger sample", "fit"]),
             MP("A second limitation of the model", ["weather", "competing", "steps", "security", "fixed per head", "sample", "static"]),
             MP("A specific improvement for it", ["scenario", "drop-down", "lookup", "stewards", "per 100", "compare"])],
-           "The model assumes demand falls by exactly 12 people for every pound added to the price, but real demand is rarely a straight line, so the model could be improved by collecting more survey responses at different prices and fitting the line to them, or by checking it against a small pre-sale. It also ignores the weather, which is probably the biggest single risk to attendance at an outdoor event, so a weather drop-down could apply a fall in demand taken from a lookup table of weather scenarios, letting the committee see the risk of a wet day before setting the price.",
+           "The model assumes demand falls by exactly 12 people for every pound added to the price, but real demand is rarely a straight line, so the model could be improved by collecting more survey responses at different prices and fitting the line to them, or by checking it against a small pre sale. It also ignores the weather, which is probably the biggest single risk to attendance at an outdoor event, so a weather drop down could apply a fall in demand taken from a lookup table of weather scenarios, letting the committee see the risk of a wet day before setting the price.",
            command="Describe"),
         EQ("Evaluate the usefulness of user feedback when evaluating a spreadsheet model.", 6,
            [MP("Feedback reveals usability problems the developer cannot see", ["cannot see", "developer", "familiar", "own model", "blind", "know how it works"]),
@@ -1188,13 +1188,13 @@ F_GUIDE = Topic(
     fact="The phrase 'garbage in, garbage out' dates from the early days of computing, and it applies in full to coursework: a beautifully built model resting on an unchecked assumption is still wrong.",
     sections=[
         Section("How F202 is assessed", """
-F202 is a **non-examined assessment** unit, so there is no written paper. You complete an **OCR-set assignment**, your teacher **marks** it against OCR's marking criteria, and OCR **moderates** a sample of your centre's work to check that the marking matches the national standard.
+F202 is a **non examined assessment** unit, so there is no written paper. You complete an **OCR set assignment**, your teacher **marks** it against OCR's marking criteria, and OCR **moderates** a sample of your centre's work to check that the marking matches the national standard.
 
 | Feature | Detail |
 | **Unit** | F202 Spreadsheet data modelling |
 | **Qualifications** | Mandatory in both the Certificate (H019) and the Extended Certificate (H119). The Extended Certificate also requires optional units, assessed as NEA. This guide covers F202 only |
 | **Size** | 75 guided learning hours (GLH) for the whole unit, which includes being taught the content. Approximately 15 of those hours are for completing the set assignment |
-| **Assessment** | OCR-set assignment, centre-assessed and OCR-moderated |
+| **Assessment** | OCR set assignment, centre assessed and OCR moderated |
 | **The brief** | A scenario with a client, a problem and tasks, published by OCR and given to you by your teacher |
 
 Set assignments are replaced over time, and each is valid for a stated period. Your teacher will give you the version your centre is using, with its tasks, any templates OCR supplies, and your deadlines. Everything on these pages is general teaching: the examples use an invented brief, so they show the **quality** of each kind of evidence without answering yours.
@@ -1205,7 +1205,7 @@ Set assignments are replaced over time, and each is valid for a stated period. Y
 | Stage | The evidence you produce | What makes it strong | The common gap |
 | **Understand the brief** | Notes on the client, the users, the problem and the purpose | In your own words, with the needs the brief only implies drawn out | Copying the brief back out |
 | **Plan (TA2)** | Numbered requirements, sheet designs, a data dictionary, a processing plan, a test plan | Every design choice linked to a requirement; expected results worked out by hand | Designs with no annotation; tests written after the build |
-| **Create (TA3)** | The working model, with evidence of how it was built | Named cells, validation, protection, lookups and what-if tools, each one justified | One technique used over and over; numbers typed into formulas |
+| **Create (TA3)** | The working model, with evidence of how it was built | Named cells, validation, protection, lookups and what if tools, each one justified | One technique used over and over; numbers typed into formulas |
 | **Deliver (TA4)** | The completed test log with fixes and retests, the outputs presented to the client, the user guide | Honest failures with fixes; a recommendation that answers the question | Every test passing first time; no recommendation at all |
 | **Evaluate (TA5)** | A verdict for every requirement, feedback, limitations, improvements and reflection | Evidence behind every verdict; specific improvements | "It went well", with nothing to support it |
 
@@ -1245,7 +1245,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
         Section("Before you hand in", """
 + Every requirement is numbered, testable, and traced through the design, the tests and the evaluation
 + Every sheet has an annotated design, and every input is in the data dictionary
-+ No formula contains a typed-in assumption
++ No formula contains a typed in assumption
 + Every input is validated, and every formula cell is protected
 + The test log includes boundary, invalid and erroneous data, with failures, fixes and retests
 + The outputs answer the client's question, with a recommendation and its uncertainty
@@ -1257,15 +1257,15 @@ These extracts show each kind of evidence at its best. They come from the Harbou
         Section("Sources and further reading", """
 - [OCR: IT Data Analytics (H019, H119)](%s)
 - [The H019 and H119 specification (PDF)](%s): F202's content and how it is assessed.
-- [JCQ: instructions for conducting non-examination assessments](https://www.jcq.org.uk/exams-office/non-examination-assessments/): the rules every centre follows for coursework.
+- [JCQ: instructions for conducting non examination assessments](https://www.jcq.org.uk/exams-office/non-examination-assessments/): the rules every centre follows for coursework.
 - [JCQ: artificial intelligence](https://www.jcq.org.uk/exams-office/malpractice/artificial-intelligence/): what counts as misuse of AI, and how to acknowledge permitted use.
 - [Office for National Statistics](https://www.ons.gov.uk/) and [data.gov.uk](https://www.data.gov.uk/): reliable data that is free to reuse, if your brief allows you to bring in data of your own.
 """ % (OCR_PAGE, OCR_SPEC)),
     ],
     keyterms=[
-        ("Non-examined assessment", "Assessment completed as coursework rather than as a timed written paper."),
-        ("OCR-set assignment", "A brief with a scenario and tasks written by OCR and completed by students in centres."),
-        ("Centre-assessed", "Marked first by the student's own teachers, against the board's criteria."),
+        ("Non examined assessment", "Assessment completed as coursework rather than as a timed written paper."),
+        ("OCR set assignment", "A brief with a scenario and tasks written by OCR and completed by students in centres."),
+        ("Centre assessed", "Marked first by the student's own teachers, against the board's criteria."),
         ("Moderation", "The board checking a sample of a centre's marking against the national standard."),
         ("Malpractice", "Breaking the assessment rules, such as submitting work that is not your own."),
         ("Harvard referencing", "A system that cites sources by author and year in the text, with full details in a reference list."),
@@ -1286,7 +1286,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
         "Keeping one file that is overwritten all the way through.",
     ],
     quiz=[
-        Q("What does 'OCR-moderated' mean?",
+        Q("What does 'OCR moderated' mean?",
           ["OCR checks a sample of the centre's marking against the national standard",
            "OCR marks every student's work",
            "The work is sat as an exam",
@@ -1295,7 +1295,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
         Q("Who marks F202 work first?",
           ["Your teacher, against OCR's marking criteria",
            "An OCR examiner", "Another student", "The client in the brief"], 0,
-          "It is centre-assessed, then moderated."),
+          "It is centre assessed, then moderated."),
         Q("Which of these can your teacher NOT do?",
           ["Tell you exactly what to change in your work",
            "Explain what the criteria mean", "Give general feedback",
@@ -1335,11 +1335,11 @@ These extracts show each kind of evidence at its best. They come from the Harbou
           "It is far easier to ask first than to undo malpractice afterwards."),
     ],
     exam=[
-        EQ("Explain what is meant by an OCR-set assignment that is centre-assessed and OCR-moderated.", 3,
+        EQ("Explain what is meant by an OCR set assignment that is centre assessed and OCR moderated.", 3,
            [MP("OCR writes the assignment and its tasks", ["OCR writes", "OCR sets", "set by OCR", "scenario", "tasks"]),
             MP("The centre's teachers mark the work against OCR's criteria", ["teacher", "centre", "marks", "criteria", "assessed"]),
             MP("OCR checks a sample of the marking against the national standard", ["sample", "check", "standard", "consistent", "moderat"])],
-           "An OCR-set assignment is a brief written by OCR, with a scenario, a client and tasks, which every centre uses rather than writing its own. Centre-assessed means the work is marked first by the student's own teachers, using OCR's marking criteria. OCR-moderated means OCR then checks a sample of each centre's marked work, and adjusts the marks if the centre has been more generous or more severe than the national standard, so that a mark means the same thing in every school.",
+           "An OCR set assignment is a brief written by OCR, with a scenario, a client and tasks, which every centre uses rather than writing its own. Centre assessed means the work is marked first by the student's own teachers, using OCR's marking criteria. OCR moderated means OCR then checks a sample of each centre's marked work, and adjusts the marks if the centre has been more generous or more severe than the national standard, so that a mark means the same thing in every school.",
            command="Explain"),
         EQ("Explain why you must reference the sources you use in your coursework.", 3,
            [MP("It shows which work is yours and which is from others", ["your own", "others", "distinguish", "credit", "whose"]),
@@ -1348,7 +1348,7 @@ These extracts show each kind of evidence at its best. They come from the Harbou
            "Referencing makes clear which parts of the work are your own and which come from other people, so you get credit for your own thinking and others get credit for theirs. Using someone else's words, images or data without saying so is plagiarism, which is malpractice and can lose you the marks or even the qualification. A reference also lets the reader find and check the source, which matters in a model whose assumptions rest on data: a demand figure taken from a named, reliable publisher is far more convincing than one with no source at all.",
            command="Explain"),
         EQ("Describe what makes test evidence convincing in a spreadsheet modelling assignment.", 4,
-           [MP("Tests planned in advance from the requirements, with hand-calculated expected results", ["planned", "before", "expected", "by hand", "requirement"]),
+           [MP("Tests planned in advance from the requirements, with hand calculated expected results", ["planned", "before", "expected", "by hand", "requirement"]),
             MP("A range of test data: normal, boundary, invalid and erroneous", ["normal", "boundary", "invalid", "erroneous", "range of"]),
             MP("Screenshots or formula views showing the actual results, annotated", ["screenshot", "formula view", "annotat", "actual", "show formulas"]),
             MP("Failures recorded with the cause, the fix and the retest", ["fail", "fix", "retest", "cause", "honest"])],

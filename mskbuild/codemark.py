@@ -21,7 +21,7 @@ A check is a Python expression worth one mark, evaluated with these names:
                          value the test code puts in a variable called result
     has(text, *parts)    every part appears in the text (case and spacing ignored)
     nums(text)           the numbers in a piece of text, as floats
-    lines(text)          the non-blank lines of a piece of text
+    lines(text)          the non blank lines of a piece of text
     src                  the program's source, with comments removed
     uses(*patterns)      the source matches any of these regular expressions
     count(kind)          how many AST nodes of a kind, eg count("For")
@@ -41,7 +41,7 @@ statement, run against a fresh copy of the question's database. Its checks see:
                          model clause picks, so any equivalent condition passes
     same_order(tables, order, where="")   the student's ORDER BY gives the same order
     same_rows(sql, ordered=False)   the student's result equals the model query's
-    src, uses(*patterns) the statement without comments; a case-blind regex search
+    src, uses(*patterns) the statement without comments; a case blind regex search
 """
 import ast
 import contextlib

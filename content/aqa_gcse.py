@@ -1,6 +1,6 @@
 """AQA GCSE Computer Science 8525 revision content.
 
-Written to the AQA 8525 subject content headings 3.1 to 3.8. Pseudo-code
+Written to the AQA 8525 subject content headings 3.1 to 3.8. Pseudocode
 follows AQA's own reference language, not OCR's, and units of information use
 AQA's decimal convention in which 1 kB is 1000 bytes.
 """
@@ -32,7 +32,7 @@ Two consequences follow from that definition, and both get examined.
 
 If you design the algorithm first you can check it works before writing a line of code. Tracing a plan on paper takes two minutes. Debugging an unplanned program takes an afternoon, because you end up guessing at what the code was supposed to do at the same time as working out what it actually does.
 
-This is also why AQA can set a question that says "write an algorithm" and accept pseudo-code, program code or a flowchart. It is testing whether you can produce the method, not whether you can remember Python punctuation.
+This is also why AQA can set a question that says "write an algorithm" and accept pseudocode, program code or a flowchart. It is testing whether you can produce the method, not whether you can remember Python punctuation.
 """),
         Section("Decomposition", """
 **Decomposition** means breaking a problem down into smaller, more manageable sub problems, each of which is easier to solve than the whole.
@@ -161,7 +161,7 @@ This topic looks easy and is marked strictly, which is why it separates candidat
            "Its steps must be unambiguous",
            "Its steps must be in a definite order",
            "It must eventually finish"], 0,
-          "An algorithm can be written in pseudo-code, in English or as a flowchart. Being written in a programming language is what turns it into a program."),
+          "An algorithm can be written in pseudocode, in English or as a flowchart. Being written in a programming language is what turns it into a program."),
         Q("A student writes: 'Decomposition means removing detail you do not need.' What is wrong with this?",
           ["That is the definition of abstraction, not decomposition",
            "Nothing, it is correct",
@@ -186,7 +186,7 @@ This topic looks easy and is marked strictly, which is why it separates candidat
                ["method", "sequence of steps", "plan", "set of steps", "solution design"]),
             MP("A program is an implementation of that algorithm in a programming language",
                ["implementation", "written in a programming language", "code", "programming language", "implemented"]),
-        ], "An algorithm is the method itself: the sequence of steps that solves the problem, which can be written as pseudo-code, as a flowchart or in plain English. A computer program is an implementation of that algorithm in a particular programming language, so that a computer can actually execute it. The same algorithm can therefore be implemented as many different programs.",
+        ], "An algorithm is the method itself: the sequence of steps that solves the problem, which can be written as pseudocode, as a flowchart or in plain English. A computer program is an implementation of that algorithm in a particular programming language, so that a computer can actually execute it. The same algorithm can therefore be implemented as many different programs.",
            command="Explain"),
         EQ("A team is writing software for an online supermarket. Describe how decomposition would help them develop the software.", 4, [
             MP("The problem is broken down into smaller sub problems",
@@ -228,15 +228,15 @@ T_REPRESENT = Topic(
     spec="3.1.1",
     icon="i-flow",
     minutes=36,
-    blurb="AQA pseudo-code written the way AQA writes it, the six flowchart symbols and what each one is for, and a method for trace tables that does not fall apart under time pressure.",
-    fact="AQA publishes its own pseudo-code guide and uses it in every exam paper, so the pseudo-code you read in a question is guaranteed to follow it. You are not required to answer in AQA pseudo-code, but you are required to be able to read it.",
+    blurb="AQA pseudocode written the way AQA writes it, the six flowchart symbols and what each one is for, and a method for trace tables that does not fall apart under time pressure.",
+    fact="AQA publishes its own pseudocode guide and uses it in every exam paper, so the pseudocode you read in a question is guaranteed to follow it. You are not required to answer in AQA pseudocode, but you are required to be able to read it.",
     sections=[
-        Section("AQA pseudo-code", """
-Pseudo-code is a way of writing an algorithm that has the structure of a program without the fussy punctuation of a real language. AQA publishes its own version and every algorithm printed in an exam paper uses it, so being able to read it fluently is worth marks on every paper.
+        Section("AQA pseudocode", """
+Pseudocode is a way of writing an algorithm that has the structure of a program without the fussy punctuation of a real language. AQA publishes its own version and every algorithm printed in an exam paper uses it, so being able to read it fluently is worth marks on every paper.
 
 The single most important thing to notice is the **assignment arrow**. AQA never uses `=` for assignment. It uses a left arrow, so `=` only ever means "is equal to".
 
-```aqa pseudo-code
+```aqa pseudocode
 score ← 0
 score ← score + 10
 name ← USERINPUT
@@ -245,7 +245,7 @@ OUTPUT 'Hello ' + name
 
 ### Selection
 
-```aqa pseudo-code
+```aqa pseudocode
 IF mark > 79 THEN
     grade ← 9
 ELSE IF mark > 69 THEN
@@ -259,7 +259,7 @@ Note `ELSE IF` as two words, and `ENDIF` as one. Every AQA block structure close
 
 ### Iteration
 
-```aqa pseudo-code
+```aqa pseudocode
 # definite iteration: you know how many times before you start
 FOR i ← 1 TO 10
     OUTPUT i
@@ -280,7 +280,7 @@ The difference between the last two is examined constantly. A `WHILE` loop may r
 
 ### Arrays, subroutines and strings
 
-```aqa pseudo-code
+```aqa pseudocode
 scores ← [4, 8, 15, 16, 23, 42]
 OUTPUT scores[0]
 OUTPUT LEN(scores)
@@ -308,7 +308,7 @@ AQA arrays and strings are **indexed from 0**. Three string routines appear repe
 !key Arithmetic you must recognise :: `DIV` is integer division, so `17 DIV 5` is 3. `MOD` gives the remainder, so `17 MOD 5` is 2. Ordinary `/` gives the real answer 3.4.
 """),
         Section("Flowcharts", """
-A flowchart shows the same algorithm as a diagram. AQA can ask you to complete one, to read one, or to convert between a flowchart and pseudo-code, so you need the symbols exactly.
+A flowchart shows the same algorithm as a diagram. AQA can ask you to complete one, to read one, or to convert between a flowchart and pseudocode, so you need the symbols exactly.
 
 | Symbol | Shape | Used for |
 | Terminal | Rounded rectangle | Start and Stop, one of each |
@@ -324,7 +324,7 @@ Loops in a flowchart are drawn as an arrow going backwards from somewhere below 
 
 The decision diamond is where marks are lost. Every diamond must contain a question that can only be answered Yes or No, and both exits must be labelled. A diamond containing `total` is wrong. A diamond containing `total > 100` is right.
 
-!exam Converting a flowchart into pseudo-code :: Work out first whether the decision is a loop or an `IF`. If an arrow comes back to it from below, it is a loop, so write `WHILE` or `REPEAT`. If both exits carry on downwards and meet again lower down, it is an `IF`.
+!exam Converting a flowchart into pseudocode :: Work out first whether the decision is a loop or an `IF`. If an arrow comes back to it from below, it is a loop, so write `WHILE` or `REPEAT`. If both exits carry on downwards and meet again lower down, it is an `IF`.
 
 !warn One Start and one Stop :: A flowchart with two Stop terminals is usually a sign that you have drawn an `IF` where the two branches never rejoin. It is not automatically wrong, but check the logic before you leave it.
 """),
@@ -340,7 +340,7 @@ The method that works under pressure has four rules.
 
 ### Worked example
 
-```aqa pseudo-code
+```aqa pseudocode
 a ← 12
 b ← 8
 WHILE b ≠ 0
@@ -367,12 +367,12 @@ Reading the table back: `12 MOD 8` is 4, so b becomes 4 and a becomes 8. Then `8
 """),
     ],
     keyterms=[
-        ("Pseudo-code", "A way of writing an algorithm that has the structure of program code but is not tied to any one programming language."),
-        ("Assignment", "Storing a value in a variable, written in AQA pseudo-code with a left arrow."),
+        ("Pseudocode", "A way of writing an algorithm that has the structure of program code but is not tied to any one programming language."),
+        ("Assignment", "Storing a value in a variable, written in AQA pseudocode with a left arrow."),
         ("Flowchart", "A diagram that represents an algorithm using standard symbols joined by flow lines."),
         ("Decision", "A flowchart symbol, drawn as a diamond, containing a question with exactly two exits labelled Yes and No."),
         ("Trace table", "A table that records the value of every variable after each step of an algorithm so that its behaviour can be checked by hand."),
-        ("Definite iteration", "A loop that repeats a known number of times, written in AQA pseudo-code with FOR and ENDFOR."),
+        ("Definite iteration", "A loop that repeats a known number of times, written in AQA pseudocode with FOR and ENDFOR."),
         ("Indefinite iteration", "A loop that repeats until a condition is met, written with WHILE or REPEAT."),
         ("DIV", "The integer division operator, which gives the whole number of times one value divides into another."),
         ("MOD", "The modulus operator, which gives the remainder after integer division."),
@@ -381,7 +381,7 @@ Reading the table back: `12 MOD 8` is 4, so b becomes 4 and a becomes 8. Then `8
     grade="""
 Two things separate top answers here, and both are habits rather than knowledge.
 
-**Read AQA pseudo-code as AQA wrote it.** The arrow means assignment, `=` means comparison, indexes start at 0 and `SUBSTRING` takes a finishing index rather than a length. Candidates who quietly translate the code into Python in their heads lose marks on exactly these four points, because Python does the opposite on two of them.
+**Read AQA pseudocode as AQA wrote it.** The arrow means assignment, `=` means comparison, indexes start at 0 and `SUBSTRING` takes a finishing index rather than a length. Candidates who quietly translate the code into Python in their heads lose marks on exactly these four points, because Python does the opposite on two of them.
 
 **Trace mechanically, interpret afterwards.** Strong candidates fill in the whole table without thinking about meaning, then read the output column and describe what the algorithm does. Weak candidates decide what the algorithm probably does, then fill the table in to match, and get both parts wrong together.
 
@@ -393,7 +393,7 @@ Two things separate top answers here, and both are habits rather than knowledge.
 + Complete a trace table for a nested loop without losing track of the inner counter
 """,
     mistakes=[
-        "Using = for assignment in AQA pseudo-code. AQA uses a left arrow, and = only ever means equal to.",
+        "Using = for assignment in AQA pseudocode. AQA uses a left arrow, and = only ever means equal to.",
         "Reading the second argument of SUBSTRING as a length. It is the index of the last character, and it is included.",
         "Starting array or string indexing at 1. AQA indexes from 0.",
         "Filling in only the final value of each variable in a trace table instead of a row per change, which throws away most of the marks.",
@@ -401,7 +401,7 @@ Two things separate top answers here, and both are habits rather than knowledge.
         "Saying a WHILE loop always runs at least once. That is REPEAT. A WHILE loop can run zero times.",
     ],
     quiz=[
-        Q("In AQA pseudo-code, what does the left arrow mean?",
+        Q("In AQA pseudocode, what does the left arrow mean?",
           ["Assignment: store the value on the right in the variable on the left",
            "Comparison: test whether two values are equal",
            "Output the value to the screen",
@@ -464,8 +464,8 @@ Two things separate top answers here, and both are habits rather than knowledge.
                ["two paths", "two exits", "labelled", "yes and no", "true and false"]),
         ], "The diamond is the decision symbol and it contains a condition that can only evaluate to true or false, such as whether a total is greater than one hundred. Exactly two flow lines leave the symbol, one followed when the condition is true and one when it is false, and both must be clearly labelled Yes and No so that the reader can tell which path is which. If a backward flow line returns to the diamond from below then the decision is controlling a loop rather than a simple selection.",
            command="Describe"),
-        EQ("Explain two advantages of writing an algorithm in pseudo-code before writing it in a programming language.", 4, [
-            MP("Pseudo-code is not tied to one programming language",
+        EQ("Explain two advantages of writing an algorithm in pseudocode before writing it in a programming language.", 4, [
+            MP("Pseudocode is not tied to one programming language",
                ["not tied", "any language", "language independent", "not specific", "no particular language"]),
             MP("So the same design can be implemented in Python, C# or VB.NET",
                ["python", "different languages", "implemented in", "translated into", "any programmer"]),
@@ -473,7 +473,7 @@ Two things separate top answers here, and both are habits rather than knowledge.
                ["checked", "logic", "before coding", "test the design", "spot errors early"]),
             MP("Which saves time because errors in the method are corrected on paper rather than debugged in code",
                ["saves time", "on paper", "cheaper to fix", "easier to correct", "less debugging", "couple of minutes", "takes far longer", "minutes to fix", "found by debugging", "quicker to fix", "faster to fix", "cheaper to correct"]),
-        ], "The first advantage is that pseudo-code is not tied to any one programming language, so the designer does not have to worry about the exact syntax of Python or C# while working out the method. The same pseudo-code can then be handed to any programmer and implemented in whichever language the project uses. The second advantage is that the logic of the solution can be checked, for example with a trace table, before a single line of real code exists. A mistake in the method costs a couple of minutes to fix while it is still pseudo-code, but once it has been built into working code it has to be found by debugging, which takes far longer.",
+        ], "The first advantage is that pseudocode is not tied to any one programming language, so the designer does not have to worry about the exact syntax of Python or C# while working out the method. The same pseudocode can then be handed to any programmer and implemented in whichever language the project uses. The second advantage is that the logic of the solution can be checked, for example with a trace table, before a single line of real code exists. A mistake in the method costs a couple of minutes to fix while it is still pseudocode, but once it has been built into working code it has to be found by debugging, which takes far longer.",
            command="Explain"),
         EQ("Look at this algorithm.\n\nn ← 5\ntotal ← 1\nWHILE n > 1\n    total ← total * n\n    n ← n - 1\nENDWHILE\nOUTPUT total\n\nState the value output and explain what the algorithm calculates.", 3, [
             MP("The output is 120",
@@ -519,7 +519,7 @@ A faster algorithm does not need faster hardware. Changing from linear search to
         Section("Linear search", """
 A **linear search** starts at the beginning of the list and compares each item in turn with the value being looked for, stopping when it finds a match or when it reaches the end of the list.
 
-```aqa pseudo-code
+```aqa pseudocode
 SUBROUTINE linearSearch(items, target)
     FOR i ← 0 TO LEN(items) - 1
         IF items[i] = target THEN
@@ -745,7 +745,7 @@ A pass then completes with no swaps at all, which tells the algorithm the list i
 
 !key The stopping condition :: A bubble sort finishes when a complete pass is made with no swaps. Mentioning this earns a mark, because it is the only way the algorithm knows it is done.
 
-```aqa pseudo-code
+```aqa pseudocode
 SUBROUTINE bubbleSort(items)
     swapped ← True
     WHILE swapped = True
@@ -1000,7 +1000,7 @@ total ← price + (price * VAT)
 OUTPUT total
 ```
 
-AQA pseudo-code declares a constant with the keyword `CONSTANT` and writes its name in capitals.
+AQA pseudocode declares a constant with the keyword `CONSTANT` and writes its name in capitals.
 
 ### Why constants exist at all
 
@@ -1016,7 +1016,7 @@ You could simply write `0.2` everywhere it is needed. Three reasons not to:
 
 ### Assignment
 
-The `←` symbol in AQA pseudo-code means assignment: work out the value on the right, then store it in the name on the left. It does not mean equality.
+The `←` symbol in AQA pseudocode means assignment: work out the value on the right, then store it in the name on the left. It does not mean equality.
 
 ```aqa
 count ← count + 1
@@ -1135,9 +1135,9 @@ Top answers on this topic are precise in three ways.
     mistakes=[
         "Writing IF x = 1 OR 2. Each side of a Boolean operator must be a complete comparison.",
         "Confusing DIV and MOD. DIV gives the whole number of times it goes in, MOD gives what is left over.",
-        "Treating = as equality in an assignment. In pseudo-code AQA uses an arrow precisely to stop this confusion.",
+        "Treating = as equality in an assignment. In pseudocode AQA uses an arrow precisely to stop this confusion.",
         "Saying a WHILE loop always runs at least once. It is REPEAT UNTIL that guarantees one pass.",
-        "Calling something a constant because it does not happen to change. A constant is declared as one, with CONSTANT in AQA pseudo-code, and must not be reassigned.",
+        "Calling something a constant because it does not happen to change. A constant is declared as one, with CONSTANT in AQA pseudocode, and must not be reassigned.",
     ],
     quiz=[
         Q("What is the result of 17 DIV 5?", ["3", "3.4", "2", "85"], 0,
@@ -1177,7 +1177,7 @@ Top answers on this topic are precise in three ways.
             MP("Condition controlled iteration repeats while a condition is true, for an unknown number of repeats", ["condition", "while", "until", "unknown", "not known"]),
             MP("Gives a sensible count controlled example, such as processing every item in a list of known length", ["list", "every item", "ten times", "known length"]),
             MP("Gives a sensible condition controlled example, such as repeating until valid input is entered", ["valid input", "password", "until correct", "user enters", "keeps asking"]),
-        ], "Count controlled iteration repeats a fixed number of times that is known before the loop begins, so a FOR loop is used. Working through all forty names in a list is a count controlled task, because the length of the list is known. Condition controlled iteration repeats for as long as a condition remains true, and the number of repeats is not known in advance. Asking a user to re-enter a password until it matches is condition controlled, because there is no way to know how many attempts they will need.", command="Explain"),
+        ], "Count controlled iteration repeats a fixed number of times that is known before the loop begins, so a FOR loop is used. Working through all forty names in a list is a count controlled task, because the length of the list is known. Condition controlled iteration repeats for as long as a condition remains true, and the number of repeats is not known in advance. Asking a user to retype a password until it matches is condition controlled, because there is no way to know how many attempts they will need.", command="Explain"),
         EQ("A student writes IF temperature > 30 OR temperature < 10 THEN. Explain what this condition tests and give one situation in which it would be false.", 3, [
             MP("It is true when the temperature is above 30", ["above 30", "greater than 30", "over 30", "hot"]),
             MP("It is also true when the temperature is below 10", ["below 10", "less than 10", "under 10", "cold"]),
@@ -1312,9 +1312,9 @@ Three points get marks:
 roll ← RANDOM_INT(1, 6)
 ```
 
-Computers cannot produce genuinely random numbers. They produce **pseudo-random** numbers from an algorithm and a starting value called a seed, which means the same seed gives the same sequence every time.
+Computers cannot produce genuinely random numbers. They produce **pseudo random** numbers from an algorithm and a starting value called a seed, which means the same seed gives the same sequence every time.
 
-!key Why pseudo-random matters :: For a dice game it does not matter. For anything security related it matters enormously, because a predictable sequence means predictable keys. That is the reason AQA distinguishes the two words.
+!key Why pseudo random matters :: For a dice game it does not matter. For anything security related it matters enormously, because a predictable sequence means predictable keys. That is the reason AQA distinguishes the two words.
 """),
     ],
     keyterms=[
@@ -1326,7 +1326,7 @@ Computers cannot produce genuinely random numbers. They produce **pseudo-random*
         ("SUBSTRING", "An operation returning the characters of a string between two given positions."),
         ("Casting", "Converting a value from one data type to another, such as a string to an integer."),
         ("End of file", "The marker showing that there is no more data to read from a file."),
-        ("Pseudo-random", "Generated by an algorithm so that it appears random, but is fully determined by the starting seed."),
+        ("Pseudo random", "Generated by an algorithm so that it appears random, but is fully determined by the starting seed."),
     ],
     grade="""
 The strongest answers here are the ones that keep types straight.
@@ -1342,7 +1342,7 @@ The strongest answers here are the ones that keep types straight.
         "Using an array for values of different types. That is a record's job.",
         "Forgetting that data read from a file is a string and must be converted before arithmetic.",
         "Forgetting to close a file, which can leave buffered output unwritten.",
-        "Saying computers generate random numbers. They generate pseudo-random numbers from a seed.",
+        "Saying computers generate random numbers. They generate pseudo random numbers from a seed.",
     ],
     quiz=[
         Q("An array called names holds 6 items. What is the index of the last one?", ["5", "6", "7", "0"], 0,
@@ -1355,8 +1355,8 @@ The strongest answers here are the ones that keep types straight.
           "LEN counts every character including the space, so Computer is 8, the space is 1 and Science is 7, giving 16."),
         Q("Why must a number read from a text file be converted before it is used in a calculation?", ["Everything read from a text file arrives as a string", "Files store numbers in hexadecimal", "Text files cannot contain numbers", "The file must be closed first"], 0,
           "A text file holds characters, so a line read from it is a string. It must be cast to an integer or real before arithmetic will behave correctly."),
-        Q("Why are computer generated random numbers described as pseudo-random?", ["They are produced by an algorithm from a seed, so the same seed always gives the same sequence", "They are not really numbers", "They only work for small ranges", "They repeat after exactly one hundred values"], 0,
-          "A deterministic algorithm cannot produce true randomness. Given the same starting seed it produces the same sequence, which is why the numbers are called pseudo-random."),
+        Q("Why are computer generated random numbers described as pseudo random?", ["They are produced by an algorithm from a seed, so the same seed always gives the same sequence", "They are not really numbers", "They only work for small ranges", "They repeat after exactly one hundred values"], 0,
+          "A deterministic algorithm cannot produce true randomness. Given the same starting seed it produces the same sequence, which is why the numbers are called pseudo random."),
         Q("A two dimensional array board is stored as a list of rows. What does board[2][0] refer to?", ["The first item of the third row", "The third item of the first row", "The second row and the first column of a one based grid", "An error, since two indexes are not allowed"], 0,
           "Here each inner array is a row, so the first index selects the row and the second the position within it. Counting from zero, index 2 is the third row and index 0 is its first item."),
         Q("What is the value of CHAR_TO_CODE('B') if 'A' is 65?", ["66", "65", "97", "42"], 0,
@@ -1388,11 +1388,11 @@ The strongest answers here are the ones that keep types straight.
             MP("Uses an array to hold the 200 records", ["array", "list", "200", "collection"]),
             MP("Justifies the array because every member has the same set of fields and a loop can process them all", ["same fields", "loop", "iterate", "process all", "one identifier"]),
         ], "The right structure is an array of records. Each member is one record with three named fields: name as a string, age as an integer and email as a string. A record is needed rather than an array for the individual member because the three values have different data types and belong together as a description of one person. The two hundred records are then held in an array, because every member has exactly the same set of fields, which means one loop can process all of them and the program does not have to change if the club gains or loses members.", command="Describe"),
-        EQ("Explain why pseudo-random numbers are unsuitable for generating encryption keys.", 3, [
+        EQ("Explain why pseudo random numbers are unsuitable for generating encryption keys.", 3, [
             MP("They are produced by an algorithm from a seed value", ["algorithm", "seed", "formula", "deterministic"]),
             MP("The same seed always produces the same sequence, so the numbers are predictable", ["same seed", "predictable", "repeat", "same sequence", "can be worked out"]),
             MP("An attacker who works out or guesses the seed can reproduce the keys", ["attacker", "reproduce", "guess the seed", "recreate", "break", "predict the key"]),
-        ], "Pseudo-random numbers come from a deterministic algorithm applied to a starting seed, so they only appear random. Give the algorithm the same seed and it produces exactly the same sequence every time. If an attacker can work out or guess the seed, perhaps because it was taken from the system clock, they can regenerate the whole sequence and therefore every key the program produced. Cryptographic use requires a source of genuine unpredictability rather than a repeatable formula.", command="Explain"),
+        ], "Pseudo random numbers come from a deterministic algorithm applied to a starting seed, so they only appear random. Give the algorithm the same seed and it produces exactly the same sequence every time. If an attacker can work out or guess the seed, perhaps because it was taken from the system clock, they can regenerate the whole sequence and therefore every key the program produced. Cryptographic use requires a source of genuine unpredictability rather than a repeatable formula.", command="Explain"),
     ],
 )
 
@@ -1517,7 +1517,7 @@ There are two things that separate a full mark answer here.
           "Local variables are created when the subroutine starts and destroyed when it ends, so the two are separate storage locations that happen to share a name."),
         Q("Which of these is a genuine advantage of structured programming?", ["A fault in one task only needs correcting in the subroutine responsible for it", "Programs written this way always run faster", "It removes the need for testing", "It means variables never need names"], 0,
           "Because each task lives in one subroutine, a change or a correction is made in one place rather than everywhere the logic was repeated."),
-        Q("A subroutine returns 1 every time it is called, even though it should count upwards. What is the most likely cause?", ["The counter is a local variable that is re-created each call", "The subroutine is a procedure", "The parameter is missing", "The return statement is in the wrong place"], 0,
+        Q("A subroutine returns 1 every time it is called, even though it should count upwards. What is the most likely cause?", ["The counter is a local variable that is recreated each call", "The subroutine is a procedure", "The parameter is missing", "The return statement is in the wrong place"], 0,
           "A local variable is created fresh each time the subroutine runs, so initialising it inside the subroutine resets it on every call."),
         Q("What is passed to a subroutine when it is called?", ["Arguments", "Parameters", "Fields", "Records"], 0,
           "The values supplied at the point of the call are arguments. They are received by the parameters named in the definition."),
@@ -1845,7 +1845,7 @@ Two things lift an answer here.
         EQ("A programmer is developing and testing a new program. Explain why they might prefer an interpreter during this stage.", 3, [
             MP("An interpreter translates and runs one statement at a time", ["line by line", "one statement", "as it goes", "statement at a time"]),
             MP("It stops and reports an error as soon as the line containing it is reached", ["stops", "reports immediately", "as soon as", "straight away", "at that line"]),
-            MP("So the fault is easy to locate and the program can be re-run quickly after a change", ["easy to find", "locate", "quick", "re-run", "no recompiling", "faster to test", "exactly where", "where the fault is", "where the error is", "tested immediately", "run again", "running the program again", "no compilation step"]),
+            MP("So the fault is easy to locate and the program can be rerun quickly after a change", ["easy to find", "locate", "quick", "re-run", "no recompiling", "faster to test", "exactly where", "where the fault is", "where the error is", "tested immediately", "run again", "running the program again", "no compilation step"]),
         ], "An interpreter translates and executes one statement at a time, so when it meets a line it cannot process, it stops there and reports the problem. That tells the programmer exactly where the fault is, rather than presenting a list of errors after a full compilation. It also means a small change can be tested immediately by running the program again, with no compilation step in between, which makes the write, test, correct cycle much faster while the program is still being developed.", command="Explain"),
         EQ("A company is writing software to control a washing machine, which has a very small amount of memory. Discuss whether they should use a high level or a low level language.", 6, [
             MP("A low level language gives direct control over the hardware", ["direct control", "hardware", "registers", "precise"]),
@@ -2839,7 +2839,7 @@ Because the photo editor never needs the details of the printer, the same progra
 | Defragmentation | Rearranges files so their parts are stored together | Reduces the movement a mechanical drive's head must make, so files load faster |
 | Data compression | Reduces file sizes | Saves storage and transmission time |
 | Backup | Copies files to a separate location, often on a schedule | Allows recovery after failure, deletion or a ransomware attack |
-| Anti-malware | Scans for and removes malicious software | Detects known threats before they run |
+| Anti malware | Scans for and removes malicious software | Detects known threats before they run |
 
 !warn Defragmentation is for mechanical drives :: A solid state drive has no moving head, so there is nothing to be gained by moving files together, and the extra writes actually shorten the drive's life. AQA has asked exactly this.
 """),
@@ -3254,7 +3254,7 @@ T_NETWORKS = Topic(
     icon="i-network",
     minutes=26,
     blurb="Local and wide area networks, star and bus topologies compared properly, wired against wireless, and the three ways a wireless network is secured.",
-    fact="Wi-Fi is not short for anything. The name was invented by a branding company in 1999 because the standard's real name, IEEE 802.11b Direct Sequence, was never going to appear on a box in a shop.",
+    fact="WiFi is not short for anything. The name was invented by a branding company in 1999 because the standard's real name, IEEE 802.11b Direct Sequence, was never going to appear on a box in a shop.",
     sections=[
         Section("Networks", """
 A **network** is two or more computers connected together so that they can share data and resources such as files, printers and an internet connection.
@@ -3340,7 +3340,7 @@ AQA names three measures:
         ("Switch", "A device that joins computers on a LAN and forwards each frame only to its destination."),
         ("Router", "A device that joins networks together and directs packets between them."),
         ("MAC address filtering", "Allowing only devices whose hardware addresses appear on an approved list to join a network."),
-        ("WPA2", "A wireless encryption standard that protects data travelling over a Wi-Fi network."),
+        ("WPA2", "A wireless encryption standard that protects data travelling over a WiFi network."),
     ],
     grade="""
 Marks here come from causal links rather than lists.
@@ -3422,7 +3422,7 @@ That is more than a definition. It is why standards matter: a laptop made in one
 
 | Protocol | Stands for | What it does |
 | Ethernet | | The family of protocols for wired LANs, defining how frames are sent over cable |
-| Wi-Fi | | The family of protocols for wireless LANs |
+| WiFi | | The family of protocols for wireless LANs |
 | TCP | Transmission Control Protocol | Splits data into packets, checks they all arrive, and reassembles them in order |
 | UDP | User Datagram Protocol | Sends packets with no checking and no reassembly, which is faster |
 | IP | Internet Protocol | Addresses packets and routes them between networks |
@@ -3456,7 +3456,7 @@ A four layer model is used:
 | Application | Provides services to the user's software | HTTP, HTTPS, FTP, SMTP, IMAP |
 | Transport | Splits data into packets and manages the connection | TCP, UDP |
 | Network | Adds addresses and routes packets between networks | IP |
-| Link | Sends the data over the physical medium | Ethernet, Wi-Fi |
+| Link | Sends the data over the physical medium | Ethernet, WiFi |
 
 Each layer wraps what it receives from the layer above in its own header. The receiving computer unwraps them in the reverse order, so each layer only ever deals with the header its counterpart added.
 
@@ -3464,7 +3464,7 @@ Each layer wraps what it receives from the layer above in its own header. The re
 
 **It divides a huge problem into manageable parts.** Nobody has to understand the whole of networking at once.
 
-**Layers can be changed independently.** Moving a laptop from Ethernet to Wi-Fi changes the link layer only. HTTP, TCP and IP carry on exactly as before, and no application has to be rewritten.
+**Layers can be changed independently.** Moving a laptop from Ethernet to WiFi changes the link layer only. HTTP, TCP and IP carry on exactly as before, and no application has to be rewritten.
 
 **It allows specialisation and competition.** Different manufacturers can build products for different layers, and as long as each follows the standard for its layer, everything interoperates.
 
@@ -3490,7 +3490,7 @@ This topic rewards knowing why, not just what.
 
 **Justify TCP or UDP from the consequence of loss.** Ask what happens if a packet goes missing. If the result is corrupt data, TCP. If the result is a moment that has already passed, UDP.
 
-**Explain layering with a change.** The clearest evidence of understanding is an example: swapping Wi-Fi for Ethernet changes the link layer and nothing above it, so no application needs rewriting.
+**Explain layering with a change.** The clearest evidence of understanding is an example: swapping WiFi for Ethernet changes the link layer and nothing above it, so no application needs rewriting.
 
 **Give HTTPS its mechanism.** Not "it is secure" but "the data is encrypted before transmission, so intercepted traffic cannot be read without the key".
 """,
@@ -3515,12 +3515,12 @@ This topic rewards knowing why, not just what.
         Q("What is added by each layer as data passes down the stack?", ["Its own header", "A copy of the data", "A checksum only", "The user's IP address"], 0,
           "Each layer wraps what it received in its own header, and the receiving machine unwraps them in reverse order."),
         Q("Why is layering used in network protocols?", ["It breaks a complex task into parts that can be changed independently", "It makes the network transmit faster", "It reduces the number of protocols needed to one", "It encrypts data automatically"], 0,
-          "Layering means each layer can be replaced without disturbing the others, which is why switching from Ethernet to Wi-Fi needs no change to any application."),
+          "Layering means each layer can be replaced without disturbing the others, which is why switching from Ethernet to WiFi needs no change to any application."),
         Q("What does HTTPS add to HTTP?", ["Encryption, so intercepted traffic cannot be read", "Faster page loading", "Automatic compression of images", "A guarantee that packets arrive"], 0,
           "HTTPS is HTTP carried over an encrypted connection, so anyone intercepting the traffic sees only unreadable data."),
         Q("Which protocol would be most appropriate for downloading a program installer?", ["TCP, because every byte must arrive intact", "UDP, because speed matters most", "SMTP, because it handles large files", "IMAP, because it leaves a copy on the server"], 0,
           "A single missing byte would corrupt the installer, so the guaranteed delivery and reordering TCP provides is essential."),
-        Q("A laptop is moved from a wired connection to Wi-Fi and everything still works. Which principle does this demonstrate?", ["Layers can be changed independently of one another", "Protocols are optional", "TCP converts itself to UDP", "Wireless and wired use the same cable standard"], 0,
+        Q("A laptop is moved from a wired connection to WiFi and everything still works. Which principle does this demonstrate?", ["Layers can be changed independently of one another", "Protocols are optional", "TCP converts itself to UDP", "Wireless and wired use the same cable standard"], 0,
           "Only the link layer changed. The transport, network and application layers above it were untouched, which is exactly what layering is for."),
     ],
     exam=[
@@ -3537,8 +3537,8 @@ This topic rewards knowing why, not just what.
             MP("Each layer handles one part of the task, so the problem is broken into manageable parts", ["one part", "manageable", "divide", "simpler", "specialise"]),
             MP("Developers can work on one layer without understanding the whole system", ["one layer", "specialists", "focus"]),
             MP("A layer can be changed or replaced without affecting the layers above or below", ["can be changed", "changed without", "replaced", "swap", "independent", "without affecting", "not affect"]),
-            MP("Gives an example, such as changing from Ethernet to Wi-Fi affecting only the link layer", ["ethernet", "wi-fi", "link layer", "example", "no change to"]),
-        ], "The first reason is that layering divides a very large problem into parts small enough to handle. Each layer is responsible for one aspect of communication and only has to interact with the layer directly above and below it, so a developer working on an email client does not need to understand how a signal is placed onto a cable. The second is independence. Because each layer only relies on the interface the next one presents, a layer can be replaced entirely without disturbing the others. Moving a laptop from an Ethernet cable to Wi-Fi changes the link layer completely, but IP, TCP and HTTP carry on unchanged, which is why no application has to be rewritten when the connection type changes.", command="Describe"),
+            MP("Gives an example, such as changing from Ethernet to WiFi affecting only the link layer", ["ethernet", "wi-fi", "link layer", "example", "no change to"]),
+        ], "The first reason is that layering divides a very large problem into parts small enough to handle. Each layer is responsible for one aspect of communication and only has to interact with the layer directly above and below it, so a developer working on an email client does not need to understand how a signal is placed onto a cable. The second is independence. Because each layer only relies on the interface the next one presents, a layer can be replaced entirely without disturbing the others. Moving a laptop from an Ethernet cable to WiFi changes the link layer completely, but IP, TCP and HTTP carry on unchanged, which is why no application has to be rewritten when the connection type changes.", command="Describe"),
         EQ("A school website changes from HTTP to HTTPS. Explain the benefit to users.", 3, [
             MP("HTTPS encrypts the data before it is transmitted", ["encrypts", "encryption", "scrambled", "coded"]),
             MP("Intercepted traffic cannot be read without the key", ["intercepted", "cannot be read", "unreadable", "meaningless", "without the key"]),
@@ -3606,7 +3606,7 @@ T_CYBER = Topic(
 | Email confirmations | Confirms that the person requesting an account or a change controls that address |
 | Automatic software updates | Closes known weaknesses promptly, without relying on anyone remembering |
 | Penetration testing | Authorised simulated attacks that find weaknesses before an attacker does |
-| Anti-malware software | Scans files against known threats and removes them before they run |
+| Anti malware software | Scans files against known threats and removes them before they run |
 | Firewalls | Inspect traffic entering and leaving the network and block anything not permitted |
 | User access levels | Give each user only the permissions their role requires, limiting the damage one compromised account can do |
 | Encryption | Scrambles data so it is unreadable without the key, even if it is stolen |
@@ -3618,7 +3618,7 @@ T_CYBER = Topic(
 
 **Penetration testing is authorised.** The same actions without permission are a criminal offence under the Computer Misuse Act. Questions rely on that distinction.
 
-!key Defence in depth :: No single measure is sufficient. A firewall does not help against a user who installs a trojan, anti-malware does not help against a stolen laptop, and encryption does not help against a phished password. The answer to "how should this organisation protect itself" is always several measures, each covering a different route in.
+!key Defence in depth :: No single measure is sufficient. A firewall does not help against a user who installs a trojan, anti malware does not help against a stolen laptop, and encryption does not help against a phished password. The answer to "how should this organisation protect itself" is always several measures, each covering a different route in.
 """),
     ],
     keyterms=[
@@ -3646,7 +3646,7 @@ Three things lift an answer on this topic.
 """,
     mistakes=[
         "Calling every attack 'hacking'. The specification names the individual threats and expects them.",
-        "Saying anti-malware prevents all attacks. It detects known threats, so a brand new one may get through.",
+        "Saying anti malware prevents all attacks. It detects known threats, so a brand new one may get through.",
         "Saying encryption stops data being stolen. It stops stolen data being read.",
         "Describing penetration testing as illegal hacking. It is carried out with permission, which is precisely the difference.",
         "Offering only one measure when a question asks how an organisation should protect itself. Different routes in need different defences.",
@@ -4075,11 +4075,11 @@ COURSE = Course(
     goal="Grade 9",
     icon="i-cpu",
     accent="var(--purple)",
-    blurb="Every section of the AQA 8525 specification, from 3.1 fundamentals of algorithms through to 3.8 impacts, written to AQA's own conventions: AQA pseudo-code, AQA's decimal units, and Huffman and RLE worked through in full.",
+    blurb="Every section of the AQA 8525 specification, from 3.1 fundamentals of algorithms through to 3.8 impacts, written to AQA's own conventions: AQA pseudocode, AQA's decimal units, and Huffman and RLE worked through in full.",
     intro="",
     units=[
         Unit("fundamentals-of-algorithms", "3.1 Fundamentals of Algorithms",
-             "What an algorithm is, how to express one in pseudo-code and as a flowchart, and the four searching and sorting algorithms AQA names.",
+             "What an algorithm is, how to express one in pseudocode and as a flowchart, and the four searching and sorting algorithms AQA names.",
              [T_COMPTHINK, T_REPRESENT, T_SEARCH, T_SORT], icon="i-brain", term="Paper 1"),
         Unit("programming", "3.2 Programming",
              "Everything from data types and the three constructs to arrays, files, subroutines, robust programming and the languages themselves.",

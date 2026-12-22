@@ -260,7 +260,7 @@ def ram_stick(cv, x, y, w=230, h=62, s=1.0, chips=6, label=None):
 
 
 def hdd(cv, x, y, w=230, s=1.0):
-    """A hard disk drive with its lid off: platter, spindle and the read-write arm."""
+    """A hard disk drive with its lid off: platter, spindle and the read write arm."""
     h = w * .76
     body = cv.shadow(w / 2, h + 10, w * .5, 7)
     body += cv.rect(0, 0, w, h, 14, cv.g("metal"))

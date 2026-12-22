@@ -46,9 +46,9 @@ def microphone(cv, cx, y):
 @illustration("media-products")
 def _products():
     cv = Canvas(800, 500).backdrop()
-    spec = [("Print", "coral", "magazines, posters, leaflets", "static"), ("Moving image", "sky", "film, TV, adverts, video", "time-based"), ("Audio", "plum", "podcasts, radio, music", "time-based"),
-            ("Interactive", "mint", "websites, apps, games, kiosks", "interactive"), ("Digital graphics", "sun", "logos, social posts, infographics", "static"), ("Animation", "teal", "cartoons, GIFs, motion graphics", "time-based")]
-    tags = {"static": "sun", "time-based": "sky", "interactive": "mint"}
+    spec = [("Print", "coral", "magazines, posters, leaflets", "static"), ("Moving image", "sky", "film, TV, adverts, video", "time based"), ("Audio", "plum", "podcasts, radio, music", "time based"),
+            ("Interactive", "mint", "websites, apps, games, kiosks", "interactive"), ("Digital graphics", "sun", "logos, social posts, infographics", "static"), ("Animation", "teal", "cartoons, GIFs, motion graphics", "time based")]
+    tags = {"static": "sun", "time based": "sky", "interactive": "mint"}
     for n, (title, col, ex, tag) in enumerate(spec):
         x, y = GRID_X[n % 3], GRID_Y[n // 3]
         cv.add(P.card(cv, x, y, 246, 200, 18, title, col), P.badge(cv, x + 16, y + 24, n + 1))

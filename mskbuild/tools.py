@@ -92,27 +92,27 @@ TOOLS = {
                 "the quickest way to see how much damage a single outlier does.",
     },
     "what-if-model": {
-        "title": "What-if model",
+        "title": "What if model",
         "icon": "i-chart",
         "blurb": "Change the inputs of a spreadsheet model and watch every output, "
-                 "the break-even prices and the graph recalculate.",
+                 "the break even prices and the graph recalculate.",
         "long": "A ticket price model with its assumptions laid out like an input "
                 "sheet. Move the price or any assumption, switch between "
                 "pessimistic, expected and optimistic scenarios, run Goal Seek "
                 "for a target profit, and open the data table or the formulas "
                 "behind every output. It is the spreadsheet modelling unit's "
-                "what-if analysis, made something you can push around.",
+                "what if analysis, made something you can push around.",
     },
     "kmeans-lab": {
-        "title": "k-means clustering lab",
+        "title": "k means clustering lab",
         "icon": "i-target",
-        "blurb": "Drop centroids onto a scatter of points and run k-means one "
+        "blurb": "Drop centroids onto a scatter of points and run k means one "
                  "assign and update at a time.",
         "long": "Choose a dataset and a number of clusters, place the centroids, "
                 "then press Assign to colour every point by its nearest centroid "
                 "and Update to move each centroid to the middle of its points. "
                 "Shuffle the start to see different results, try the datasets "
-                "k-means gets wrong, and draw an elbow chart to choose k.",
+                "k means gets wrong, and draw an elbow chart to choose k.",
     },
     "loss-landscape": {
         "title": "Loss landscape lab",
@@ -142,7 +142,7 @@ TOOLS = {
                  "decision boundary form, weight by weight.",
         "long": "Choose a dataset, from two clouds to two interlocking spirals, "
                 "set the number of hidden layers, neurons and the activation, and "
-                "press Train. Every frame runs real forward passes, cross-entropy "
+                "press Train. Every frame runs real forward passes, cross entropy "
                 "loss, backpropagation and a gradient step, and the shading shows "
                 "the network's output across the whole plane.",
     },
@@ -161,7 +161,7 @@ TOOLS = {
         "icon": "i-language",
         "blurb": "Spin a 3D space of word vectors, find each word's nearest "
                  "neighbours and test analogies like king − man + woman.",
-        "long": "Thirty-four words placed as points in three dimensions. Pick a "
+        "long": "Thirty four words placed as points in three dimensions. Pick a "
                 "word and its nearest neighbours by cosine similarity light up; "
                 "choose three words and the lab computes a − b + c, draws the "
                 "parallelogram and names the word it lands on. Drag the space to "
@@ -172,7 +172,7 @@ TOOLS = {
         "icon": "i-target",
         "blurb": "Drag a query and some keys, and watch the dot products, the "
                  "softmax and the blended output change.",
-        "long": "Scaled dot-product attention you can push around. Drag the query "
+        "long": "Scaled dot product attention you can push around. Drag the query "
                 "and key arrows, turn the sharpness up and down, and switch on a "
                 "causal mask. Every score, weight and the blended output update "
                 "as you move, and each token's value is a colour, so the output "
@@ -181,11 +181,11 @@ TOOLS = {
     "token-sampler": {
         "title": "Token sampler",
         "icon": "i-sparkle",
-        "blurb": "Turn the temperature, top-k and top-p dials and watch a toy "
+        "blurb": "Turn the temperature, top k and top p dials and watch a toy "
                  "language model write, one sampled word at a time.",
         "long": "A small language model you can steer. Every step shows the "
                 "probability of each possible next word, as trained and after your "
-                "temperature, top-k and top-p settings, then samples one. Each "
+                "temperature, top k and top p settings, then samples one. Each "
                 "written word is shaded by how likely it was, so you can see high "
                 "temperatures produce surprising words and low ones repeat "
                 "themselves.",
@@ -202,12 +202,12 @@ TOOLS = {
                 "few steps are enough.",
     },
     "q-learning-grid": {
-        "title": "Q-learning grid lab",
+        "title": "Q learning grid lab",
         "icon": "i-route",
         "blurb": "Train an agent to cross a grid world from rewards alone, and "
                  "watch its values spread out from the goal.",
-        "long": "Real tabular Q-learning in a grid you can redraw. Each cell shows "
-                "the agent's Q-value for all four moves as coloured triangles. Train "
+        "long": "Real tabular Q learning in a grid you can redraw. Each cell shows "
+                "the agent's Q value for all four moves as coloured triangles. Train "
                 "one episode or a hundred, change the learning rate, discount and "
                 "exploration, paint walls and traps, then watch the agent follow "
                 "the arrows it has learned.",

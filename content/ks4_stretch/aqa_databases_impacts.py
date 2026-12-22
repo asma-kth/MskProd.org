@@ -266,10 +266,10 @@ LESSONS = [
                                                                             "privacy", "tracking"]),
                 MP("Efficient driving and electric power could cut emissions", ["emissions", "fuel", "efficient",
                                                                                 "electric", "pollution", "carbon"]),
-                MP("Making them uses rare metals, and batteries become e-waste", ["rare metals", "manufacturing",
+                MP("Making them uses rare metals, and batteries become electronic waste", ["rare metals", "manufacturing",
                                                                                   "e-waste", "batteries", "waste"]),
                 MP("A justified conclusion weighing the stakeholders", ["on balance", "overall", "in conclusion", "stakeholder", "stakeholders", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-            ], "Autonomous vehicles could reduce collisions caused by human error, such as tiredness, making roads safer. However, the van drivers would lose their jobs, an ethical cost to them and their families. Legally, it is unclear who is liable when one crashes: the company, the manufacturer or the programmer. The vehicles must also be programmed in advance for situations where harm is unavoidable, and they could be hacked. Environmentally, they could drive more efficiently and are likely to be electric, cutting emissions, but making them uses rare metals and their batteries become e-waste. On balance, the company gains most while the drivers lose most, so it should only go ahead with a plan to retrain its staff.",
+            ], "Autonomous vehicles could reduce collisions caused by human error, such as tiredness, making roads safer. However, the van drivers would lose their jobs, an ethical cost to them and their families. Legally, it is unclear who is liable when one crashes: the company, the manufacturer or the programmer. The vehicles must also be programmed in advance for situations where harm is unavoidable, and they could be hacked. Environmentally, they could drive more efficiently and are likely to be electric, cutting emissions, but making them uses rare metals and their batteries become electronic waste. On balance, the company gains most while the drivers lose most, so it should only go ahead with a plan to retrain its staff.",
                command="Discuss",
                frame=["Autonomous vehicles could", "However", "Legally", "On balance"]),
             Written("A supermarket wants to collect customers' shopping data through a loyalty card and use it to send personalised offers. Discuss the legal and ethical issues, referring to the Data Protection Act.", 6, [
@@ -329,7 +329,7 @@ LESSONS = [
             prompt="Which Act does each action break?",
             bins=["Data Protection Act", "Computer Misuse Act", "Copyright Act"],
             items=[
-                SortItem("A shop keeps ex-customers' details for ten years for no reason", 0,
+                SortItem("A shop keeps ex customers' details for ten years for no reason", 0,
                          "Personal data must be kept no longer than necessary."),
                 SortItem("A company passes your data to a marketing firm without telling you", 0,
                          "Data must be used only for the purpose it was collected for."),

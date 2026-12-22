@@ -83,7 +83,7 @@
   }
 
   function pct(x) {
-    if (!isFinite(x)) return "–";
+    if (!isFinite(x)) return "none";
     return (Math.round(x * 1000) / 10).toFixed(1) + "%";
   }
 
@@ -215,7 +215,7 @@
       legend.innerHTML = '<span class="cm-key cm-key-pos"></span> '
         + sc.positive + ' <span class="cm-key cm-key-neg"></span> '
         + sc.negative
-        + ' — anything at or right of the line is flagged as '
+        + ': anything at or right of the line is flagged as '
         + sc.positive + '.';
 
       grid.textContent = "";

@@ -10,11 +10,11 @@ TOPIC = Topic(
     spec="Advanced 3",
     icon="i-tools",
     minutes=60,
-    blurb="Functions that carry memory with them, functions that wrap other functions, and the with statement that guarantees clean-up. Build a counter from a closure, write decorators for counting, validating, retrying and registering, then make your own context managers, including a database transaction that rolls back.",
+    blurb="Functions that carry memory with them, functions that wrap other functions, and the with statement that guarantees clean up. Build a counter from a closure, write decorators for counting, validating, retrying and registering, then make your own context managers, including a database transaction that rolls back.",
     fact="The at sign decorator syntax was added to Python in version 2.4 in 2004, after one of the longest debates in the language's history. The same idea, wrapping a function in another one, is what lets web frameworks such as Flask turn a function into a web page with a single line above it.",
     sections=[
         Section("Functions are objects, and closures", r"""
-In Python a function is an **object** like any other. You can give it a second name, store it in a list or dictionary, pass it to another function and return it from one. A function that takes or returns functions is a **higher-order function**, such as the `key=` argument of `sorted`.
+In Python a function is an **object** like any other. You can give it a second name, store it in a list or dictionary, pass it to another function and return it from one. A function that takes or returns functions is a **higher order function**, such as the `key=` argument of `sorted`.
 
 That makes something powerful possible. A function defined **inside** another can use the variables of the outer one, and it **keeps them** even after the outer function has finished. This is a **closure**: a function bundled together with the variables it uses from the scope around it.
 
@@ -40,7 +40,7 @@ print("the closure holds:", first.__code__.co_freevars, first.__closure__[0].cel
 
 ### Where Python looks for a name: LEGB
 
-When a name is used, Python searches four scopes in order: **L**ocal (the current function), **E**nclosing (any functions around it), **G**lobal (the module) and **B**uilt-in (`len`, `print`, ...). The first match wins.
+When a name is used, Python searches four scopes in order: **L**ocal (the current function), **E**nclosing (any functions around it), **G**lobal (the module) and **B**uilt in (`len`, `print`, ...). The first match wins.
 
 ```python
 x = "global"
@@ -268,7 +268,7 @@ print(fib.cache_info())
 
 ### Registries: decorators that collect functions
 
-A decorator does not have to wrap anything. It can simply **record** the function in a table, and return it unchanged. This is how web frameworks know which function handles which address, and how plug-in systems and command lines are built.
+A decorator does not have to wrap anything. It can simply **record** the function in a table, and return it unchanged. This is how web frameworks know which function handles which address, and how plug in systems and command lines are built.
 
 ```python
 commands = {}
@@ -326,7 +326,7 @@ print(add.calls, add.__name__)
 ```
 """),
         Section("Context managers and the with statement", r"""
-Some things must be undone however a block of code ends: a file closed, a lock released, a database change committed or abandoned. Writing `try` and `finally` every time is easy to forget. The **`with` statement** guarantees the clean-up.
+Some things must be undone however a block of code ends: a file closed, a lock released, a database change committed or abandoned. Writing `try` and `finally` every time is easy to forget. The **`with` statement** guarantees the clean up.
 
 ```python
 with open("notes.txt", "w") as handle:       # the file is closed when the block ends,
@@ -503,12 +503,12 @@ Adding a new reaction, such as saving a high score, means writing one more funct
 """),
     ],
     keyterms=[
-        ("Higher-order function", "A function that takes another function as an argument, or returns one."),
+        ("Higher order function", "A function that takes another function as an argument, or returns one."),
         ("Closure", "A function together with the variables it uses from its enclosing scope, which it keeps after the outer function has finished."),
         ("nonlocal", "A statement that makes an assignment in an inner function use a variable of the enclosing function."),
         ("Decorator", "A function that takes a function and returns a new function that adds behaviour around it, applied with the @ syntax."),
         ("functools.wraps", "A decorator for wrappers that copies the original function's name and docstring onto the wrapper."),
-        ("Context manager", "An object with __enter__ and __exit__ methods, used with `with` so that clean-up always happens."),
+        ("Context manager", "An object with __enter__ and __exit__ methods, used with `with` so that clean up always happens."),
         ("Transaction", "A group of database changes that are either all made (commit) or all undone (rollback)."),
         ("Callback", "A function passed to other code, to be called when something happens."),
         ("Partial application", "Fixing some of a function's arguments to make a new function that needs fewer."),

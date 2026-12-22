@@ -3,7 +3,7 @@ gradient descent.
 
 Where a figure shows what an algorithm does, the algorithm is run here, at
 build time, on the figure's own data: the least squares line, the decision
-boundaries, the k-means rounds and the descent paths are computed, not drawn
+boundaries, the k means rounds and the descent paths are computed, not drawn
 by eye, so the pictures always agree with the code in the lessons.
 """
 import math
@@ -350,7 +350,7 @@ def _fit_three():
             "hump, and two unseen test points. In the first, a straight line underfits: "
             "it misses the curve, so both its training and test errors are high. In "
             "the second, a gentle curve fits well, with low training and test errors. "
-            "In the third, a high-degree polynomial passes exactly through every "
+            "In the third, a high degree polynomial passes exactly through every "
             "training point, giving zero training error, but swings wildly between "
             "them, so its test error is large.")
     return figure("ai-fit3", 760, 296, "".join(body),
@@ -428,7 +428,7 @@ def _tree(data, depth):
 def _boundaries():
     """Logistic regression, kNN and a decision tree on the same data."""
     models = [("Logistic regression", "a straight boundary", _logistic(_CLS)),
-              ("k-nearest neighbours, k = 3", "follows the data closely", _knn_prob(_CLS, 3)),
+              ("k nearest neighbours, k = 3", "follows the data closely", _knn_prob(_CLS, 3)),
               ("Decision tree, depth 3", "boxes with straight sides", _tree(_CLS, 3))]
     body = [text(380, 22, "Same data, three classifiers, three kinds of boundary", 12, 650,
                  fill=MUTED)]
@@ -477,7 +477,7 @@ def _boundaries():
             "with some mixing in the middle. The background of each panel is shaded "
             "pink or blue by the class each model would predict there. Logistic "
             "regression divides the square with one straight diagonal boundary. "
-            "k-nearest neighbours with k equal to 3 draws a wiggly boundary that bends "
+            "k nearest neighbours with k equal to 3 draws a wiggly boundary that bends "
             "around individual points. A decision tree of depth 3 divides the square "
             "into rectangles with edges parallel to the axes.")
     return figure("ai-bound", 760, 306, "".join(body), "Three kinds of decision boundary",
@@ -551,7 +551,7 @@ def _knn():
             "neighbours: %d pink and %d blue, so with k equal to 7 the prediction is "
             "%s." % (results[0][1], results[0][2], results[0][3], results[1][1],
                      results[1][2], results[1][3]))
-    return figure("ai-knn", 760, 330, "".join(body), "k-nearest neighbours voting", desc,
+    return figure("ai-knn", 760, 330, "".join(body), "k nearest neighbours voting", desc,
                   "k is a setting you choose, a hyperparameter, and it changes the "
                   "model's answers.")
 
@@ -597,7 +597,7 @@ def _sigmoid():
                          fill=MUTED))
         body.append(text(724, 144 + i * 26, lab, 9.6, 750, anchor="end", fill=INK))
     desc = ("A graph of the sigmoid function for scores z from minus 6 to 6. The curve "
-            "is S-shaped, rising from almost 0 on the left through exactly 0.5 at z "
+            "is S shaped, rising from almost 0 on the left through exactly 0.5 at z "
             "equal to 0 to almost 1 on the right. Marked points: z equal to minus 2 "
             "gives 0.12, z equal to 0 gives 0.50 and z equal to 2 gives 0.88. A "
             "dashed threshold line at 0.5 divides the graph: the left half, shaded "
@@ -708,10 +708,10 @@ def _kmeans_rounds(points, cents, rounds=8):
 
 @diagram("ai-kmeans-steps")
 def _kmeans_steps():
-    """k-means on four clusters from a poor start, one stage at a time."""
+    """k means on four clusters from a poor start, one stage at a time."""
     hist = _kmeans_rounds(_KM_PTS, _KM_START)
     P = Plot(150, 40, 300, 260, (0, 9), (0, 9))
-    base = [text(380, 22, "k-means with k = 4: assign, update, repeat", 12, 650,
+    base = [text(380, 22, "k means with k = 4: assign, update, repeat", 12, 650,
                  fill=MUTED)]
     base.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="8" fill="%s" '
                 'fill-opacity="0.5" stroke="%s"/>' % (P.x, P.y, P.w, P.h, FILL2, LINE))
@@ -750,7 +750,7 @@ def _kmeans_steps():
                     body += arrow(P.px(ox), P.py(oy), P.px(nx), P.py(ny), tv(_KM_COLOURS[i]), 2)
             body += "".join(cross(P.px(x), P.py(y), _KM_COLOURS[i]) for i, (x, y) in enumerate(new))
             lab = ("Round %d, update: centroids move to the mean of their points" % rnd
-                   if moved else "Converged: nothing moves, so k-means stops")
+                   if moved else "Converged: nothing moves, so k means stops")
         stages.append(step(len(stages) + 1, body, lab))
         labels.append(lab)
     n_rounds = rnd
@@ -763,7 +763,7 @@ def _kmeans_steps():
             text(609, 222, "Two centroids started in the", 9.4, 600, fill=MUTED),
             text(609, 238, "same cluster; watch one leave.", 9.4, 600, fill=MUTED)]
     base.extend(note)
-    desc = ("A stepped animation of k-means with k equal to 4 on 24 unlabelled points "
+    desc = ("A stepped animation of k means with k equal to 4 on 24 unlabelled points "
             "that form four groups: bottom left, top right, top left and bottom right. "
             "The four starting centroids are badly placed, two in the bottom left group "
             "and two in the top right group. In each round every point is coloured by "
@@ -771,7 +771,7 @@ def _kmeans_steps():
             "shown by arrows. Over %d rounds the centroids spread out until there is "
             "one in each group, and then nothing moves, so the algorithm stops." % n_rounds)
     return figure_steps("ai-km", 760, 320, "".join(base), stages,
-                        "k-means clustering step by step", desc,
+                        "k means clustering step by step", desc,
                         "Press Play to watch the centroids find the four groups.",
                         labels=labels)
 
@@ -821,7 +821,7 @@ def _loss_curve():
     desc = ("On the left, three small plots of the revision data with three candidate "
             "lines, all with b equal to 33.2: w equal to 3 is far too shallow, w equal "
             "to 6.5 fits well, and w equal to 10 is far too steep. On the right, the "
-            "mean squared error plotted against w is a U-shaped bowl. The three lines "
+            "mean squared error plotted against w is a U shaped bowl. The three lines "
             "appear as points on it: w equal to 3 has loss %.0f, w equal to 6.5 has "
             "loss %.0f at the bottom of the bowl, and w equal to 10 has loss %.0f."
             % (_mse_b(3), _mse_b(6.5), _mse_b(10)))
@@ -835,7 +835,7 @@ def _loss_curve():
 def _cross_entropy():
     """−ln p: tiny when confident and right, huge when confident and wrong."""
     P = Plot(80, 44, 520, 220, (0, 1), (0, 5))
-    body = [text(380, 22, "Cross-entropy: −ln(probability given to the right answer)",
+    body = [text(380, 22, "Cross entropy: −ln(probability given to the right answer)",
                  12, 650, fill=MUTED)]
     body.append(P.axes([0, 0.2, 0.4, 0.6, 0.8, 1.0], range(0, 6),
                        "probability the model gave the correct answer", "loss"))
@@ -868,14 +868,14 @@ def _cross_entropy():
     for i, (a, b) in enumerate(rows):
         body.append(text(640, 116 + i * 22, a, 10, 650, anchor="start", fill=INK, mono=True))
         body.append(text(722, 116 + i * 22, b, 10, 650, anchor="end", fill=INK, mono=True))
-    desc = ("A graph of cross-entropy loss, minus the natural log of p, against p, the "
+    desc = ("A graph of cross entropy loss, minus the natural log of p, against p, the "
             "probability the model gave the correct answer. The curve is near zero at "
             "p equal to 1 and shoots upwards as p approaches 0. Marked points: "
             "confident and right, p equal to 0.9, loss 0.11; unsure, p equal to 0.5, "
             "loss 0.69; confident and wrong, p equal to 0.05, loss 3.00. A table "
             "lists p of 0.99, 0.9, 0.5, 0.1 and 0.01 with losses 0.01, 0.11, 0.69, "
             "2.30 and 4.61.")
-    return figure("ai-ce", 760, 306, "".join(body), "The cross-entropy loss curve", desc,
+    return figure("ai-ce", 760, 306, "".join(body), "The cross entropy loss curve", desc,
                   "Halving an already small probability costs far more than halving a "
                   "large one.")
 
@@ -982,7 +982,7 @@ def _tangent():
         body.append(text(600, y, a, 10, 800, anchor="start", fill=tv(colour)))
         body.append(text(600, y + 16, b, 9.6, 650, anchor="start", fill=INK))
     body.append(text(656, 244, "dL/dw = 2(w − 3)", 10, 750, fill=INK, mono=True))
-    desc = ("A U-shaped curve, the loss L of w equals w minus 3 squared, for w from 0 "
+    desc = ("A U shaped curve, the loss L of w equals w minus 3 squared, for w from 0 "
             "to 6. Dashed tangent lines touch it at three points. At w equal to 1 the "
             "tangent slopes down with slope minus 4, and an arrow points right: move "
             "right to go downhill. At w equal to 3, the bottom, the tangent is flat, "
@@ -1060,7 +1060,7 @@ def _gradient_field():
     body.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-size="9.6" '
                 'font-weight="650" fill="%s" transform="rotate(-90 %.1f %.1f)">bias b</text>'
                 % (cx, cy, MUTED, cx, cy))
-    desc = ("A contour map of a bowl-shaped loss: nested tilted ovals around the "
+    desc = ("A contour map of a bowl shaped loss: nested tilted ovals around the "
             "minimum, marked with a green dot. A grid of small arrows shows the negative "
             "gradient at each point; they all point downhill towards the minimum and "
             "are longer where the slope is steeper. At one highlighted point two "
@@ -1137,7 +1137,7 @@ def _descent_steps():
                "Step %d: w = %.2f, loss %.2f, the steps shrink as the slope flattens" % (k, w, L(w)))
         stages.append(step(k + 1, "".join(out), lab))
         labels.append(lab)
-    desc = ("A stepped animation of gradient descent on a U-shaped loss curve with its "
+    desc = ("A stepped animation of gradient descent on a U shaped loss curve with its "
             "minimum at w equal to 4. A ball starts at w equal to minus 2, high on the "
             "left, where the slope is steep. At each step a dashed green tangent shows "
             "the slope and an orange arrow shows the step, minus 0.4 times the slope. "
@@ -1183,7 +1183,7 @@ def _learning_rates():
                                fill=AMBER if i == 0 else ORANGE, stroke=FILL, w=1.2))
         body.append(text(x0 + 116, 268, "after 8 steps: loss %.2f" % L(ws[8]) if L(ws[8]) < 100
                          else "after 8 steps: loss %.0f and rising" % L(ws[8]), 9.4, 750, fill=INK))
-    desc = ("Three panels show the same U-shaped loss curve, with the minimum at w equal "
+    desc = ("Three panels show the same U shaped loss curve, with the minimum at w equal "
             "to 3, and the path of eight gradient descent steps. With a learning rate "
             "that is too small, 0.05, the steps creep down from w equal to 0 and are "
             "still far from the bottom after 8 steps. With a learning rate of about "
@@ -1368,5 +1368,5 @@ def _momentum():
             "moves steadily along the valley floor, reaching a loss of %.4f."
             % (f(*pf), f(*mf)))
     return figure("ai-mom", 760, 300, "".join(body), "Momentum in a ravine", desc,
-                  "The velocity averages the gradients: back-and-forth parts cancel, "
+                  "The velocity averages the gradients: back and forth parts cancel, "
                   "the consistent part adds up.")

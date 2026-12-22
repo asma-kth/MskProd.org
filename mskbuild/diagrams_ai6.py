@@ -56,9 +56,9 @@ def _llm_pipeline():
     """Pretraining, instruction tuning, preference tuning, with what each adds."""
     body = [text(380, 22, "From a transformer to an assistant: three stages of training", 12,
                  650, fill=MUTED)]
-    stages = [(130, BLUE, "Pretraining", "next-token prediction", 100, 92,
+    stages = [(130, BLUE, "Pretraining", "next token prediction", 100, 92,
                "trillions of tokens", "web, books, code", "most of the compute"),
-              (380, VIOLET, "Instruction tuning", "supervised fine-tuning", 74, 46,
+              (380, VIOLET, "Instruction tuning", "supervised fine tuning", 74, 46,
                "example conversations", "prompt + ideal reply", "a small fraction"),
               (630, PINK, "Preference tuning", "RLHF or DPO", 56, 28,
                "people's comparisons", "answer A or answer B?", "a small fraction")]
@@ -81,13 +81,13 @@ def _llm_pipeline():
     body.append(_bubble(286, 312, 188, 50, VIOLET, ["“The capital of France", "is Paris.”"]))
     body.append(_bubble(536, 312, 188, 50, PINK, ["“The capital of France is", "Paris. Want to know more?”"]))
     desc = ("Three stages left to right, each a 3D block under a drum of data whose size shows how "
-            "much there is. Pretraining, in blue: next-token prediction on trillions of tokens of "
+            "much there is. Pretraining, in blue: next token prediction on trillions of tokens of "
             "web pages, books and code, using most of the compute; it produces a base model. "
-            "Instruction tuning, in violet: supervised fine-tuning on example conversations, a prompt "
+            "Instruction tuning, in violet: supervised fine tuning on example conversations, a prompt "
             "and an ideal reply, using a small fraction of the compute. Preference tuning, in pink: "
             "RLHF or DPO on people's comparisons of answers. Below, asked what the capital of France "
-            "is, the base model continues with more quiz questions; the instruction-tuned model "
-            "answers that it is Paris; the preference-tuned model answers and offers more help.")
+            "is, the base model continues with more quiz questions; the instruction tuned model "
+            "answers that it is Paris; the preference tuned model answers and offers more help.")
     return figure("ai-llmp", 760, 374, "".join(body), "Building a language model assistant",
                   desc, "Knowledge comes from pretraining; the later stages shape how it is used.")
 
@@ -218,7 +218,7 @@ def _scaling_laws():
             "billion, 100 billion and 1 trillion parameters, each fall as compute grows and then "
             "level off at a floor set by the model's size; bigger models start higher but reach "
             "lower. A dashed amber line along the lower edge of all the curves is the "
-            "compute-optimal frontier, a smooth downward trend. Chinchilla, 70 billion parameters "
+            "compute optimal frontier, a smooth downward trend. Chinchilla, 70 billion parameters "
             "on 1.4 trillion tokens, sits on the frontier, below Gopher, 280 billion parameters on "
             "300 billion tokens, which used about the same compute.")
     return figure("ai-scl", 760, 330, "".join(body), "Scaling laws", desc,
@@ -284,7 +284,7 @@ _SAMPLE_LOGITS = [("mat", 3.0), ("floor", 2.0), ("sofa", 1.6), ("roof", 0.5), ("
 @diagram("ai-temperature")
 def _temperature():
     """The same logits at three temperatures."""
-    body = [text(380, 22, "Temperature reshapes the next-token probabilities for "
+    body = [text(380, 22, "Temperature reshapes the next token probabilities for "
                  "“The cat sat on the …”", 12, 650, fill=MUTED)]
     panels = [(0.5, BLUE, "T = 0.5: cold, sharp"), (1.0, VIOLET, "T = 1: as trained"),
               (2.0, RED, "T = 2: hot, flat")]
@@ -315,9 +315,9 @@ def _temperature():
 
 @diagram("ai-top-p")
 def _top_p():
-    """Sorted probabilities, the running total, and where top-k and top-p cut."""
+    """Sorted probabilities, the running total, and where top k and top p cut."""
     probs = _softmax([v for _, v in _SAMPLE_LOGITS])
-    body = [text(380, 22, "Top-k and top-p decide which tokens may be sampled at all", 12, 650,
+    body = [text(380, 22, "Top k and top p decide which tokens may be sampled at all", 12, 650,
                  fill=MUTED)]
     pl = Plot(90, 50, 420, 210, (0, 5), (0, 1.0))
     body.append(pl.axes(yticks=(0, 0.25, 0.5, 0.75, 1.0), fmt="%g"))
@@ -342,10 +342,10 @@ def _top_p():
     body.append(_halo(pl.px(0) + 6, pl.py(0.9) - 6, "p = 0.9", 9.6, 800, "start"))
     body.append(_halo(pts[2][0] + 10, pl.py(0.9) + 16, "running total 0.942", 9.6, 750, "start"))
     body.append(path("M%.1f 46 V 40 H %.1f V 46" % (pl.px(0) + 8, pl.px(2) - 8), stroke=tv(BLUE), w=1.8))
-    body.append(text((pl.px(0) + pl.px(2)) / 2.0, 36, "top-k = 2", 9.6, 800, fill=tv(BLUE)))
+    body.append(text((pl.px(0) + pl.px(2)) / 2.0, 36, "top k = 2", 9.6, 800, fill=tv(BLUE)))
     LX = 548
-    notes_ = [("Top-k = 2 keeps mat and floor.", INK, 750),
-              ("Top-p = 0.9 keeps tokens until", INK, 750),
+    notes_ = [("Top k = 2 keeps mat and floor.", INK, 750),
+              ("Top p = 0.9 keeps tokens until", INK, 750),
               ("the running total reaches 0.9:", INK, 750),
               ("mat, floor and sofa.", INK, 750),
               ("Rescaled to add up to 1:", MUTED, 650),
@@ -358,12 +358,12 @@ def _top_p():
                          fill=col, anchor="start"))
     desc = ("Bars for mat 0.583, floor 0.215, sofa 0.144, roof 0.048 and moon 0.011, sorted from "
             "most to least likely, with a violet line showing the running total: 0.583, 0.798, "
-            "0.942, 0.989 and 1. A dashed red line marks 0.9. Top-k = 2 keeps mat and floor. "
-            "Top-p = 0.9 keeps tokens until the running total reaches 0.9, so mat, floor and sofa "
+            "0.942, 0.989 and 1. A dashed red line marks 0.9. Top k = 2 keeps mat and floor. "
+            "Top p = 0.9 keeps tokens until the running total reaches 0.9, so mat, floor and sofa "
             "are kept, in amber, and rescaled to 0.619, 0.228 and 0.153; roof and moon, in grey, "
             "can never be chosen.")
-    return figure("ai-topp", 760, 300, "".join(body), "Top-k and top-p sampling", desc,
-                  "Top-p adapts: when the model is sure, it keeps few tokens; when it is unsure, "
+    return figure("ai-topp", 760, 300, "".join(body), "Top k and top p sampling", desc,
+                  "Top p adapts: when the model is sure, it keeps few tokens; when it is unsure, "
                   "it keeps many.")
 
 
@@ -412,7 +412,7 @@ def _context_window():
     desc = ("A long bar representing the context window, for example 128,000 tokens or about "
             "96,000 words, divided into a system prompt, retrieved documents, the conversation so "
             "far, the question, and the answer, with some free space at the end. "
-            "Above it, a schematic U-shaped dashed curve shows that information at the start and end "
+            "Above it, a schematic U shaped dashed curve shows that information at the start and end "
             "of a long context is used best, and information in the middle less well. Every token in "
             "the window is processed on every request, and when the window is full, old turns are "
             "dropped or summarised.")
@@ -435,7 +435,7 @@ def _doc(x, y, col, w=26, h=32):
 @diagram("ai-rag")
 def _rag():
     """Index once; retrieve and generate for each question."""
-    body = [text(380, 22, "Retrieval-augmented generation", 12, 650, fill=MUTED)]
+    body = [text(380, 22, "Retrieval augmented generation", 12, 650, fill=MUTED)]
     body.append(tint(16, 38, 728, 120, TEAL, op=0.05, r=14))
     body.append(text(30, 58, "1. Index, once", 11, 800, fill=tv(TEAL), anchor="start"))
     for k in range(3):
@@ -493,7 +493,7 @@ def _rag():
             "the database returns the chunks most similar by cosine similarity; the top chunks and "
             "the question are put into a prompt; and the language model answers, up to three days "
             "with your student card, citing the laptops document.")
-    return figure("ai-rag", 760, 350, "".join(body), "Retrieval-augmented generation", desc,
+    return figure("ai-rag", 760, 350, "".join(body), "Retrieval augmented generation", desc,
                   "The model answers from text it has just been shown, so it can be current, "
                   "private and cited.")
 
@@ -538,7 +538,7 @@ def _function_calling():
 
 @diagram("ai-lora")
 def _lora():
-    """A frozen matrix plus a low-rank update B × A."""
+    """A frozen matrix plus a low rank update B × A."""
     rnd = random.Random(21)
     body = [text(380, 22, "LoRA: keep W frozen and learn a thin update B × A", 12, 650, fill=MUTED)]
     n, c = 12, 11
@@ -594,14 +594,14 @@ def _lora():
     body.append(text(DX + n * c + 30, WY + 30, "new", 10, 800, fill=INK, anchor="start"))
     body.append(text(DX + n * c + 30, WY + 44, "weights =", 10, 800, fill=INK, anchor="start"))
     body.append(text(DX + n * c + 30, WY + 58, "W + B × A", 10, 800, fill=tv(PINK), anchor="start"))
-    desc = ("A grey-blue 12 by 12 grid labelled W, frozen, d by d, 16,777,216 numbers when d is "
+    desc = ("A grey blue 12 by 12 grid labelled W, frozen, d by d, 16,777,216 numbers when d is "
             "4,096, marked with a snowflake. Plus a tall thin matrix B, d by r, times a short wide "
             "matrix A, r by d. Together B and A hold 2 times 4,096 times 8 = 65,536 numbers when r "
             "is 8, which is 0.39% of W. Their product, the update B times A, has the same shape as "
             "W but only rank r, which shows as a strongly patterned grid. The new weights are W plus "
             "B times A.")
     return figure("ai-lora", 760, 270, "".join(body), "LoRA", desc,
-                  "Only B and A are trained, so fine-tuning needs a tiny fraction of the memory.")
+                  "Only B and A are trained, so fine tuning needs a tiny fraction of the memory.")
 
 
 # ===================================================== quantisation
@@ -638,7 +638,7 @@ def _quantisation():
     pl = Plot(470, 56, 250, 170, (0, 4), (0, 30))
     body.append(pl.axes(yticks=(0, 10, 20, 30), fmt="%g"))
     body.append(text(434, 141, "GB", 9.6, 700, fill=MUTED))
-    fmts = [("32-bit", 28, BLUE), ("16-bit", 14, VIOLET), ("8-bit", 7, PINK), ("4-bit", 3.5, ORANGE)]
+    fmts = [("32 bit", 28, BLUE), ("16 bit", 14, VIOLET), ("8 bit", 7, PINK), ("4 bit", 3.5, ORANGE)]
     for i, (name, gb, col) in enumerate(fmts):
         x0 = pl.px(i) + 10
         w = pl.px(i + 1) - pl.px(i) - 20
@@ -654,11 +654,11 @@ def _quantisation():
     body.append(text(595, 262, "memory for a 7 billion parameter model's weights", 9.6, 700,
                      fill=MUTED))
     desc = ("Left: a number line from minus 1 to plus 1 with 16 violet tick marks, the levels a "
-            "4-bit number can hold. Pink weights above the line each curve down to the nearest "
+            "4 bit number can hold. Pink weights above the line each curve down to the nearest "
             "level: rounding loses a little precision. Right: memory needed for the weights of a 7 "
             "billion parameter model: 28 GB at 32 bits, 14 GB at 16 bits, 7 GB at 8 bits and 3.5 GB "
-            "at 4 bits. A dashed line at 16 GB, a typical laptop, shows that only the 8-bit and "
-            "4-bit versions fit.")
+            "at 4 bits. A dashed line at 16 GB, a typical laptop, shows that only the 8 bit and "
+            "4 bit versions fit.")
     return figure("ai-quant", 760, 276, "".join(body), "Quantisation", desc,
-                  "Halving the bits halves the memory: 4-bit weights let a 7 billion parameter model "
+                  "Halving the bits halves the memory: 4 bit weights let a 7 billion parameter model "
                   "run on a laptop.")

@@ -34,7 +34,7 @@ LESSONS = [
                   options=["Vector, so it stays sharp at both sizes", "Bitmap, because photos print better",
                            "JPG, because it is smaller", "BMP, for the best detail"],
                   explain="Vectors scale to any size without losing quality."),
-            Blitz("Which three-letter vector file type is used on web pages?", kind="type",
+            Blitz("Which three letter vector file type is used on web pages?", kind="type",
                   accept=["svg", ".svg"],
                   explain="SVG, Scalable Vector Graphics, works in every web browser."),
             Blitz("Four bitmaps use the same colour depth. Put them in order of file size, smallest first.", kind="order",

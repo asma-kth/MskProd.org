@@ -10,7 +10,7 @@ TOPIC = Topic(
     spec="A Level 18",
     icon="i-timer",
     minutes=65,
-    blurb="How an operating system shares one processor between many programs, and what goes wrong when they share data. Simulate first come first served, shortest job first, shortest remaining time, round robin and multi-level queues, then reproduce a race condition and a deadlock deterministically, and finish with real threads and processes.",
+    blurb="How an operating system shares one processor between many programs, and what goes wrong when they share data. Simulate first come first served, shortest job first, shortest remaining time, round robin and multi level queues, then reproduce a race condition and a deadlock deterministically, and finish with real threads and processes.",
     fact="The first computer to be taken down by a race condition may be the Therac-25, a radiation therapy machine in the 1980s. An operator who typed quickly could change the settings after the software had checked them but before it had acted, and several patients were given doses far larger than intended.",
     sections=[
         Section("Sharing one processor: scheduling", r"""
@@ -24,7 +24,7 @@ A scheduling algorithm tries to balance several goals, and they pull in differen
 - **turnaround time**: from arrival to completion
 - **waiting time**: the time spent in the ready queue, which is *turnaround time minus the time actually running*
 
-A scheduler is **pre-emptive** if it can take the processor away from a running process. A **non-pre-emptive** one lets a process run until it finishes or waits.
+A scheduler is **preemptive** if it can take the processor away from a running process. A **non preemptive** one lets a process run until it finishes or waits.
 
 ### Four algorithms
 
@@ -37,8 +37,8 @@ Take four processes, each with an **arrival time** and a **burst time** (how lon
 | D | 3 | 5 |
 
 - **First come first served (FCFS).** Run them in order of arrival. Simple and fair in its way, but one long job at the front delays every short one behind it (the *convoy effect*).
-- **Shortest job first (SJF).** When the processor is free, run the waiting process with the smallest burst. It gives the best average waiting time for a non-pre-emptive scheduler, but needs to know how long each job will take, and long jobs may be starved.
-- **Shortest remaining time (SRT).** A pre-emptive SJF: whenever a process arrives that needs less time than the one running has left, switch to it.
+- **Shortest job first (SJF).** When the processor is free, run the waiting process with the smallest burst. It gives the best average waiting time for a non preemptive scheduler, but needs to know how long each job will take, and long jobs may be starved.
+- **Shortest remaining time (SRT).** A preemptive SJF: whenever a process arrives that needs less time than the one running has left, switch to it.
 
 ```python
 procs = [("A", 0, 8), ("B", 1, 4), ("C", 2, 9), ("D", 3, 5)]      # name, arrival, burst
@@ -102,9 +102,9 @@ report("shortest left", srt(procs), procs)
 
 Each letter in the line is one unit of time, so the line is a **Gantt chart** of who had the processor. Notice that SRT has the lowest waiting time of the three, and that FCFS has the worst: process D waited behind everything.
 
-### Round robin and multi-level queues
+### Round robin and multi level queues
 
-**Round robin** is built for sharing. Each process gets a fixed slice of time called the **quantum**. If it is not finished when the quantum ends, it is pre-empted and joins the back of the queue. Nobody waits long to *start*, so it suits interactive systems.
+**Round robin** is built for sharing. Each process gets a fixed slice of time called the **quantum**. If it is not finished when the quantum ends, it is preempted and joins the back of the queue. Nobody waits long to *start*, so it suits interactive systems.
 
 ```python
 procs = [("A", 0, 8), ("B", 1, 4), ("C", 2, 9), ("D", 3, 5)]
@@ -147,19 +147,19 @@ for quantum in (1, 3, 8):
     report("quantum " + str(quantum), round_robin(procs, quantum), procs)
 ```
 
-Round robin has a *worse* average waiting time than FCFS here, but a far better **response time**: every process starts within a few units. The quantum is a trade-off. If it is too long, round robin behaves like FCFS (look at the quantum of 8). If it is too short, the processor wastes more and more time on context switches.
+Round robin has a *worse* average waiting time than FCFS here, but a far better **response time**: every process starts within a few units. The quantum is a trade off. If it is too long, round robin behaves like FCFS (look at the quantum of 8). If it is too short, the processor wastes more and more time on context switches.
 
-A **multi-level feedback queue** (MLFQ) has several queues of different priorities, so it can serve both kinds of job:
+A **multi level feedback queue** (MLFQ) has several queues of different priorities, so it can serve both kinds of job:
 
 1. A new process enters the **top** queue, which has the shortest quantum.
 2. The scheduler always runs a process from the highest queue that is not empty.
 3. A process that uses its whole quantum is **demoted** to the queue below, which has a longer quantum.
 4. A process that gives up the processor early, for example to wait for the keyboard, stays where it is.
-5. To stop low-priority processes starving, a process that waits too long is moved **up** again (this is called **aging**).
+5. To stop low priority processes starving, a process that waits too long is moved **up** again (this is called **aging**).
 
 Short and interactive jobs finish in the top queues, while long calculations sink to the bottom and run in big slices.
 
-!key Which is best? :: None of them. FCFS is simple, SJF and SRT minimise waiting but need to know the future and can starve long jobs, round robin gives fair sharing and good response, and a multi-level queue tries to combine them. Choose by what the system is for.
+!key Which is best? :: None of them. FCFS is simple, SJF and SRT minimise waiting but need to know the future and can starve long jobs, round robin gives fair sharing and good response, and a multi level queue tries to combine them. Choose by what the system is for.
 """),
         Section("Tasks that take turns", r"""
 **Concurrency** means several tasks are *in progress* at the same time, whether or not any two are being executed at the same instant. On one core the processor switches rapidly between them. **Parallelism** means tasks really are executing at the same instant, on separate cores. A concurrent program may run in parallel, but does not need to.
@@ -266,10 +266,10 @@ A deadlock needs four conditions at once (the Coffman conditions):
 
 1. **Mutual exclusion.** A resource can be used by only one task at a time.
 2. **Hold and wait.** A task holds one resource while waiting for another.
-3. **No pre-emption.** A resource cannot be forcibly taken from the task holding it.
+3. **No preemption.** A resource cannot be forcibly taken from the task holding it.
 4. **Circular wait.** A ring of tasks, each waiting for a resource held by the next.
 
-Here is a tiny simulation. Each task is a generator that yields requests to acquire or release a lock, and the scheduler grants them if it can. If a whole round passes with no progress, the tasks are deadlocked. The scheduler then builds the **wait-for graph** and looks for a cycle.
+Here is a tiny simulation. Each task is a generator that yields requests to acquire or release a lock, and the scheduler grants them if it can. If a whole round passes with no progress, the tasks are deadlocked. The scheduler then builds the **wait for graph** and looks for a cycle.
 
 ```python
 def worker(first, second):
@@ -336,12 +336,12 @@ In the first run T1 holds A and wants B, while T2 holds B and wants A: a cycle, 
 | Approach | How |
 | **Prevention** | Make one of the four conditions impossible. The usual way: every task acquires locks in the **same global order**. |
 | **Avoidance** | Only grant a request if the system will still be in a safe state afterwards. |
-| **Detection and recovery** | Allow deadlocks, find them (a cycle in the wait-for graph), then end one task or take a resource back. Databases do this. |
+| **Detection and recovery** | Allow deadlocks, find them (a cycle in the wait for graph), then end one task or take a resource back. Databases do this. |
 | **Ignore it** | Many operating systems leave it to the programmer, on the grounds that it is rare. |
 
-A related problem is **starvation**: a task that never gets a turn, because others keep being chosen first. The ageing in a multi-level queue is there to prevent it.
+A related problem is **starvation**: a task that never gets a turn, because others keep being chosen first. The ageing in a multi level queue is there to prevent it.
 """),
-        Section("Threads, processes and parallel speed-up", r"""
+        Section("Threads, processes and parallel speed up", r"""
 A **process** is a running program with its own memory. A **thread** is a path of execution *inside* a process. Threads of one process share its memory, which makes them quick to create and easy to share data between, and also the source of every race condition above. Separate processes do not share memory, so they are safer and slower to communicate.
 
 Python's real `threading` module runs in a browser tab only as a simulation, so the examples in this section need your own computer. The first uses a lock to protect a counter shared between four threads:
@@ -447,9 +447,9 @@ if __name__ == "__main__":
 
 ### How much faster can parallel processing be?
 
-If a program is split between n processors, you might expect n times the speed. **Amdahl's law** says why not: part of any program cannot be split up (reading the input, combining the results). If a fraction `p` of the work can be run in parallel, the best possible speed-up with `n` processors is:
+If a program is split between n processors, you might expect n times the speed. **Amdahl's law** says why not: part of any program cannot be split up (reading the input, combining the results). If a fraction `p` of the work can be run in parallel, the best possible speed up with `n` processors is:
 
-`speed-up = 1 / ((1 - p) + p / n)`
+`speed up = 1 / ((1 - p) + p / n)`
 
 ```python
 def speedup(p, n):
@@ -467,10 +467,10 @@ A program that is 90% parallel can never go more than ten times faster, even wit
     keyterms=[
         ("Scheduler", "The part of the operating system that decides which process uses the processor, and for how long."),
         ("Context switch", "Saving the state of the running process and loading the state of the next one."),
-        ("Pre-emption", "The operating system taking the processor away from a running process before it has finished."),
+        ("Preemption", "The operating system taking the processor away from a running process before it has finished."),
         ("Round robin", "A scheduling algorithm that gives each process in turn a fixed time slice, the quantum."),
         ("Shortest job first", "A scheduling algorithm that runs the waiting process with the shortest burst time."),
-        ("Multi-level feedback queue", "A scheduler with several queues of different priorities, in which processes move between queues according to how they behave."),
+        ("Multi level feedback queue", "A scheduler with several queues of different priorities, in which processes move between queues according to how they behave."),
         ("Turnaround time", "The time from a process arriving to its completion."),
         ("Concurrency", "Having several tasks in progress at once, by taking turns or by running at the same time."),
         ("Parallelism", "Tasks actually executing at the same instant on separate processors or cores."),
@@ -502,7 +502,7 @@ Scheduling is examined as calculation and as comparison. Concurrency is examined
           "The scheduler must save the registers and program counter of the old process so that it can carry on later."),
         Q("Which scheduling algorithm gives each process a fixed time slice in turn?",
           ["Round robin", "First come first served", "Shortest job first", "Priority scheduling"], 0,
-          "Round robin pre-empts a process when its quantum expires and puts it at the back of the queue."),
+          "Round robin preempts a process when its quantum expires and puts it at the back of the queue."),
         Q("What is a disadvantage of shortest job first scheduling?",
           ["Long processes may be starved, and burst times must be known in advance", "It cannot run more than one process", "It always has the longest average waiting time", "It needs more than one processor"], 0,
           "If short jobs keep arriving, a long job may never be chosen, and the scheduler has to estimate how long each will take."),
@@ -520,20 +520,20 @@ Scheduling is examined as calculation and as comparison. Concurrency is examined
           "Other tasks must wait until the lock is released before entering the critical section."),
         Q("Which of these is one of the four conditions needed for deadlock?",
           ["Circular wait", "Starvation", "Time slicing", "Thrashing"], 0,
-          "The conditions are mutual exclusion, hold and wait, no pre-emption and circular wait."),
+          "The conditions are mutual exclusion, hold and wait, no preemption and circular wait."),
         Q("How can deadlock be prevented in a program that needs several locks?",
           ["Make every task acquire the locks in the same order", "Use more locks", "Release every lock after a random delay", "Run every task at the same priority"], 0,
           "A fixed order makes a circular wait impossible."),
-        Q("Amdahl's law says that 80% of a program can run in parallel. What is the greatest possible speed-up, however many processors there are?",
+        Q("Amdahl's law says that 80% of a program can run in parallel. What is the greatest possible speed up, however many processors there are?",
           ["5 times", "80 times", "1.25 times", "2 times"], 0,
           "The limit is 1 / (1 - 0.8) = 1 / 0.2 = 5. The part that cannot run in parallel sets the limit."),
     ],
     exam=[
         EQ("Describe how a round robin scheduling algorithm works.", 3, [
             MP("Each process is given a fixed amount of processor time (a time slice or quantum)", ["time slice", "quantum", "fixed", "amount of time"]),
-            MP("When the time is used up the process is pre-empted and put at the back of the queue", ["back of the queue", "end of the queue", "pre-empted", "interrupted", "removed"]),
+            MP("When the time is used up the process is preempted and put at the back of the queue", ["back of the queue", "end of the queue", "pre-empted", "interrupted", "removed"]),
             MP("The next process in the queue then runs, and processes that finish leave the queue", ["next process", "front of the queue", "leave", "next in the queue", "in turn"]),
-        ], "Each process in the ready queue is allowed to use the processor for a fixed amount of time called a time slice or quantum. When the time slice is used up, the process is pre-empted and placed at the back of the queue, and the process at the front of the queue is given the processor next. A process that finishes before the end of its time slice leaves the queue.",
+        ], "Each process in the ready queue is allowed to use the processor for a fixed amount of time called a time slice or quantum. When the time slice is used up, the process is preempted and placed at the back of the queue, and the process at the front of the queue is given the processor next. A process that finishes before the end of its time slice leaves the queue.",
            command="Describe"),
         EQ("Three processes, P1, P2 and P3, all arrive at time 0. They need 5, 3 and 1 units of processor time respectively. Calculate the average waiting time when they are scheduled using (a) first come first served, in the order P1, P2, P3 and (b) shortest job first. State which gives the lower average.", 4, [
             MP("FCFS: waiting times of 0, 5 and 8 for P1, P2 and P3", ["0, 5", "5 and 8", "0, 5, 8", "5, 8"]),
@@ -559,12 +559,12 @@ Scheduling is examined as calculation and as comparison. Concurrency is examined
            command="Explain"),
         EQ("A photo editing program applies a filter to a very large image. Discuss the use of parallel processing to make it faster.", 6, [
             MP("The image can be divided into sections, each processed on a separate core (or processor) at the same time", ["sections", "divided", "split", "separate core", "at the same time", "simultaneously"]),
-            MP("The work on each section is independent, so the speed-up could be close to the number of cores", ["independent", "close to", "number of cores", "faster", "each pixel"]),
+            MP("The work on each section is independent, so the speed up could be close to the number of cores", ["independent", "close to", "number of cores", "faster", "each pixel"]),
             MP("There is overhead in splitting up the image and combining the results", ["overhead", "combining", "combine", "split", "communication"]),
-            MP("Some parts cannot be run in parallel, such as loading and saving the file, which limits the speed-up (Amdahl's law)", ["cannot be", "limits", "amdahl", "serial", "sequential", "loading"]),
+            MP("Some parts cannot be run in parallel, such as loading and saving the file, which limits the speed up (Amdahl's law)", ["cannot be", "limits", "amdahl", "serial", "sequential", "loading"]),
             MP("The software must be written to use several cores, and the computer must have them", ["written to", "designed to", "multiple cores", "hardware", "software"]),
             MP("A reasoned conclusion: worthwhile for a large image because the filter can be shared out, but gains tail off as more cores are added", ["conclusion", "worthwhile", "overall", "diminishing", "tail off", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "The image can be divided into sections, with each section processed by a separate core at the same time. Because the filter is applied to each pixel independently, the work can be shared out very evenly and the speed-up could be close to the number of cores. There is some overhead, though, in splitting up the image and combining the results, and some parts of the program, such as loading and saving the file, cannot be done in parallel, which limits the overall speed-up as described by Amdahl's law. The software must be written to use several cores, and the computer must have them. Overall, parallel processing is worthwhile for a very large image because the filter can be shared out easily, but the gains tail off as more cores are added, because the part that cannot be parallelised takes up a bigger share of the total time.",
+        ], "The image can be divided into sections, with each section processed by a separate core at the same time. Because the filter is applied to each pixel independently, the work can be shared out very evenly and the speed up could be close to the number of cores. There is some overhead, though, in splitting up the image and combining the results, and some parts of the program, such as loading and saving the file, cannot be done in parallel, which limits the overall speed up as described by Amdahl's law. The software must be written to use several cores, and the computer must have them. Overall, parallel processing is worthwhile for a very large image because the filter can be shared out easily, but the gains tail off as more cores are added, because the part that cannot be parallelised takes up a bigger share of the total time.",
            command="Discuss"),
     ],
 )

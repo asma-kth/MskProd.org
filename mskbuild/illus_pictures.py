@@ -175,7 +175,7 @@ def _hdd(cv):
     h = w * .76
     cx, cy, r = x0 + w * .42, y0 + h * .5, h * .4
     cv.add(note(cv, cx - r * .6, cy - r * .5, 24, 52, "platter", "start", "a mirror disc that stores the data"))
-    cv.add(note(cv, cx + r * .06, cy + r * .28, 776, 52, "read-write head", "end", "floats above the platter"))
+    cv.add(note(cv, cx + r * .06, cy + r * .28, 776, 52, "read write head", "end", "floats above the platter"))
     cv.add(note(cv, cx, cy, 24, 452, "spindle motor", "start", "spins the platter at 7,200 rpm"))
     cv.add(note(cv, x0 + w * .87, y0 + h * .84, 776, 452, "actuator arm", "end", "swings the head across"))
 

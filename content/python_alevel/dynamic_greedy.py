@@ -10,7 +10,7 @@ TOPIC = Topic(
     spec="A Level 11",
     icon="i-route",
     minutes=55,
-    blurb="Two ways of solving optimisation problems: the greedy algorithm that grabs the best choice now, and dynamic programming that remembers sub-answers. Coin change, the knapsack problem, edit distance and the travelling salesperson, each with runnable code and a table to read.",
+    blurb="Two ways of solving optimisation problems: the greedy algorithm that grabs the best choice now, and dynamic programming that remembers sub answers. Coin change, the knapsack problem, edit distance and the travelling salesperson, each with runnable code and a table to read.",
     fact="Richard Bellman invented dynamic programming in the 1950s while working for a government research organisation. He picked the word 'dynamic' partly because it sounded impressive and could not be used in a negative way, which helped when he needed funding for mathematics.",
     sections=[
         Section("Greedy algorithms", r"""
@@ -101,11 +101,11 @@ for a, n in enumerate(table):
     print("amount", a, "needs", n, "coins")
 ```
 
-This **bottom-up** method fills a table from the smallest amount upwards. Every entry takes only a few steps because the entries it needs are already there. It costs O(amount x number of coins), and it gets 6p right: two coins.
+This **bottom up** method fills a table from the smallest amount upwards. Every entry takes only a few steps because the entries it needs are already there. It costs O(amount x number of coins), and it gets 6p right: two coins.
 
-### Top-down: recursion with memoisation
+### Top down: recursion with memoisation
 
-The same idea can be written as a recursive function with a cache, which is exactly the **memoisation** from the recursion topic. This is **top-down**: start from the question and only work out the sub-answers that are actually needed.
+The same idea can be written as a recursive function with a cache, which is exactly the **memoisation** from the recursion topic. This is **top down**: start from the question and only work out the sub answers that are actually needed.
 
 ```python
 from functools import lru_cache
@@ -126,9 +126,9 @@ print(fewest(40), "coins for 40p, using", calls, "calls")
 
 Without the cache, `fewest(40)` would make over 300 million calls. With it, each of the 41 amounts is worked out once.
 
-| | Top-down (memoisation) | Bottom-up (tabulation) |
+| | Top down (memoisation) | Bottom up (tabulation) |
 | Written as | Recursion plus a cache | Loops filling a table |
-| Works out | Only the sub-answers needed | Every sub-answer |
+| Works out | Only the sub answers needed | Every sub answer |
 | Risk | Deep recursion can overflow the stack | None |
 
 ### Counting the ways
@@ -341,7 +341,7 @@ print("nearest first ", quick, round(length(quick), 1))
 
 The shortcut found a route about a third longer than the best one. For a few towns you can afford to be exact. For hundreds you accept a good answer. Knowing which situation you are in, and being able to explain the trade, is the skill the examiner is looking for.
 
-!exam Name the strategy and justify it :: Questions on algorithm choice reward a named strategy and a reason tied to the problem: 'dynamic programming, because the same sub-problems are needed repeatedly', or 'a heuristic, because checking every route is not feasible for this many towns'.
+!exam Name the strategy and justify it :: Questions on algorithm choice reward a named strategy and a reason tied to the problem: 'dynamic programming, because the same sub problems are needed repeatedly', or 'a heuristic, because checking every route is not feasible for this many towns'.
 """),
     ],
     keyterms=[
@@ -351,8 +351,8 @@ The shortcut found a route about a third longer than the best one. For a few tow
         ("Dynamic programming", "Solving a problem by solving its overlapping smaller problems once each and storing the answers."),
         ("Overlapping subproblems", "A property of a problem where the same smaller problem has to be solved many times."),
         ("Optimal substructure", "A property where the best answer to a problem is built from the best answers to smaller versions of it."),
-        ("Memoisation (top-down)", "Recursion that stores each result when it is first worked out."),
-        ("Tabulation (bottom-up)", "Filling in a table from the smallest sub-problem upwards."),
+        ("Memoisation (top down)", "Recursion that stores each result when it is first worked out."),
+        ("Tabulation (bottom up)", "Filling in a table from the smallest sub problem upwards."),
         ("Knapsack problem", "Choosing items of different weights and values to give the greatest value within a weight limit."),
         ("Edit distance", "The fewest single letter insertions, deletions and substitutions that turn one string into another."),
         ("Brute force", "Trying every possible answer and keeping the best."),
@@ -360,7 +360,7 @@ The shortcut found a route about a third longer than the best one. For a few tow
     grade="""
 These problems are about choosing and justifying an approach, so the top marks are for reasons.
 
-+ Name the strategy, then tie it to a property of the problem: overlapping sub-problems for dynamic programming, a provable local choice for greedy
++ Name the strategy, then tie it to a property of the problem: overlapping sub problems for dynamic programming, a provable local choice for greedy
 + Give a counter example when asked why greedy fails: coins 1, 3 and 4 making 6, where greedy gives 4 + 1 + 1 but 3 + 3 is better
 + Compare costs in numbers: 2^n subsets against an n x W table
 + Say what the trade is. Dynamic programming exchanges memory for time
@@ -368,7 +368,7 @@ These problems are about choosing and justifying an approach, so the top marks a
 """,
     mistakes=[
         "Assuming a greedy algorithm always finds the best answer. It only does when the greedy choice is provably safe.",
-        "Describing dynamic programming as 'just recursion'. The point is that the sub-answers are stored and reused.",
+        "Describing dynamic programming as 'just recursion'. The point is that the sub answers are stored and reused.",
         "Forgetting that memoisation and tabulation need memory to hold the results.",
         "Saying a heuristic is wrong because it is not optimal. It is a deliberate trade of quality for speed.",
         "Mixing up divide and conquer with dynamic programming. The first has independent pieces, the second overlapping ones.",
@@ -390,9 +390,9 @@ These problems are about choosing and justifying an approach, so the top marks a
            "A base case and a stack", "A large number of loops and a queue"], 0,
           "The same smaller problems recur, and the best answer is built from the best smaller answers."),
         Q("What is the difference between memoisation and tabulation?",
-          ["Memoisation is top-down recursion with a cache; tabulation fills a table from the smallest case up", "Memoisation uses loops and tabulation uses recursion",
+          ["Memoisation is top down recursion with a cache; tabulation fills a table from the smallest case up", "Memoisation uses loops and tabulation uses recursion",
            "Memoisation is faster for every problem", "Tabulation does not store any results"], 0,
-          "Both store sub-answers. They differ in direction: from the question downwards, or from the smallest case upwards."),
+          "Both store sub answers. They differ in direction: from the question downwards, or from the smallest case upwards."),
         Q("Why does dynamic programming make the naive recursive Fibonacci function so much quicker?",
           ["Each value is calculated once and then looked up", "It uses fewer variables", "It removes the base case", "It sorts the values first"], 0,
           "The number of calls drops from exponential to linear because repeated calls are answered from the store."),
@@ -441,7 +441,7 @@ fewest coins:  0  1  2  1  1  2  ?  ?
             MP("So the answer to each is stored and reused instead of being recalculated", ["stored", "store", "reuse", "remember", "table", "cache", "memoisation"]),
             MP("Optimal substructure: the best solution is made from the best solutions to the smaller problems", ["optimal substructure", "substructure", "best solution", "built from"]),
             MP("An example such as Fibonacci, knapsack or edit distance", ["fibonacci", "knapsack", "edit distance", "coin", "longest common"]),
-        ], "The first feature is overlapping sub-problems: the same smaller problem has to be solved many times, as fib(3) is needed by both fib(4) and fib(5). Dynamic programming stores each answer in a table or cache the first time it is worked out and reuses it, instead of recalculating it. The second feature is optimal substructure: the best solution to the whole problem can be built from the best solutions to its smaller sub-problems, as the fewest coins for 6p is built from the fewest for smaller amounts.",
+        ], "The first feature is overlapping sub problems: the same smaller problem has to be solved many times, as fib(3) is needed by both fib(4) and fib(5). Dynamic programming stores each answer in a table or cache the first time it is worked out and reuses it, instead of recalculating it. The second feature is optimal substructure: the best solution to the whole problem can be built from the best solutions to its smaller sub problems, as the fewest coins for 6p is built from the fewest for smaller amounts.",
            command="Describe"),
         EQ("A programmer must write a program to choose which of 40 items to load onto a lorry so that the total value is as high as possible without exceeding the weight limit. Discuss the approaches the programmer could take.", 6, [
             MP("Brute force would test every combination, 2^40 of them, which is over a trillion", ["brute force", "every combination", "2^40", "trillion", "all subsets", "every subset"]),

@@ -127,7 +127,7 @@ LESSONS = [
                  "Yes: indentation is the syntax", "No: it is just tidiness",
                  "In Python, indentation decides which block a line is inside."),
             Pick("Which is clearer for a message with several values?",
-                 "An f-string", "Many commas",
+                 "An f string", "Many commas",
                  'f"You scored {score} out of {total}" reads like the finished sentence.'),
         ],
         pairs=[
@@ -136,7 +136,7 @@ LESSONS = [
             Pair("Casting", "Converting a value's data type"),
             Pair("Modulus", "The remainder after division"),
             Pair("Integer division", "Whole number part only"),
-            Pair("f-string", "A string with values in braces"),
+            Pair("f string", "A string with values in braces"),
         ],
         pair_names=("Term", "Meaning"),
         sort=Sort(
@@ -343,7 +343,7 @@ LESSONS = [
                   options=["Logic error", "Syntax error", "Runtime error", "Authentication error"],
                   explain="Nothing reports a logic error, which is why they are expensive."),
             Blitz("Dividing by zero stops a running program. Which kind of error is this?", kind="type",
-                  accept=["runtime", "runtime error", "run-time error", "run time error"],
+                  accept=["runtime", "runtime error", "run time error", "run time error"],
                   explain="The program starts, then stops."),
             Blitz("For a mark from 0 to 100, which TWO are boundary test data?", kind="multi", n=2,
                   options=["100", "101", "55", "cat", "3.5"],

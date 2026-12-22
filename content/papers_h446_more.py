@@ -624,7 +624,7 @@ H446_02_C = Paper(
               figure="**Fig. 1**\n\n" + MERGE_SORT, label="1(c)(i)"),
         ans("Identify the type of iteration used in lines 14 to 22.",
             ["condition controlled", "condition controlled iteration", "condition controlled loop", "condition-controlled",
-             "condition-controlled iteration", "while", "while loop", "indefinite", "indefinite iteration"],
+             "condition controlled iteration", "while", "while loop", "indefinite", "indefinite iteration"],
             model="A while loop, which is condition controlled iteration.", width=22, label="1(c)(ii)"),
         write("Describe the role of the procedure merge in the merge sort.", 3, [
             ("It combines two adjacent sections of the array that are already sorted, low to middle and middle + 1 to high", ["sorted", "sections", "halves", "sublists", "combine", "adjacent"]),

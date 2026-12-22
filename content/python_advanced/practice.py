@@ -71,7 +71,7 @@ The two give the same answer. The second is far easier to trust, because every n
 
 ### Docstrings
 
-A **docstring** is a string in the first line of a function, class or module. It becomes the object's built-in documentation, shown by `help()` and by editors. The first line is a short summary. After it come the arguments and what is returned.
+A **docstring** is a string in the first line of a function, class or module. It becomes the object's built in documentation, shown by `help()` and by editors. The first line is a short summary. After it come the arguments and what is returned.
 
 ### Doctests: documentation that tests itself
 
@@ -455,7 +455,7 @@ Documentation has different readers, and each needs something different:
 | **Docstrings** | whoever calls a function | what it takes and returns |
 | **Changelog** | users upgrading | what is new, changed and fixed in each version |
 
-For a coursework project the final report is made of exactly these. A project that keeps its README, its tests and its commit history up to date while it is built finds the write-up is largely done by the end.
+For a coursework project the final report is made of exactly these. A project that keeps its README, its tests and its commit history up to date while it is built finds the write up is largely done by the end.
 
 !exam Name the practice and its benefit :: Professional practice questions ask you to link a practice to a benefit for a project: version control to history and teamwork, a virtual environment to isolation, tests to confidence when changing code, documentation to maintainability.
 """),

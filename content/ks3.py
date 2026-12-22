@@ -1403,8 +1403,8 @@ A **flowchart** shows an algorithm as a diagram.
     Start
     Input number
     Is number MOD 2 = 0?
-        Yes -> Output "Even"
-        No  -> Output "Odd"
+        Yes → Output "Even"
+        No  → Output "Odd"
     Stop
 
 !warn Label both branches :: An unlabelled diamond means the reader cannot tell which way is yes. It is the most common mistake in flowchart questions.
@@ -2643,7 +2643,7 @@ This affects some groups far more than others: low income households, elderly pe
 
 - Manufacturing devices uses rare earth metals, and mining them damages habitats and pollutes water
 - Data centres consume enormous amounts of electricity
-- **E-waste** contains toxic materials such as lead and mercury, and much of it is shipped to countries with weaker environmental protections
+- **Electronic waste** contains toxic materials such as lead and mercury, and much of it is shipped to countries with weaker environmental protections
 - Replacing devices every two years makes all of this worse
 
 Positives exist too: video calls replace flights, digital documents replace paper, and smart systems reduce energy use in buildings.
@@ -2659,7 +2659,7 @@ Positives exist too: video calls replace flights, digital documents replace pape
         ("Cookie", "A small file stored on your device by a website, used to remember settings or to track you."),
         ("Creative Commons", "A licence where the creator gives permission in advance for their work to be used, usually with conditions."),
         ("Digital divide", "The gap between those with reliable access to technology and those without."),
-        ("E-waste", "Discarded electronic equipment, often containing toxic materials."),
+        ("Electronic waste", "Discarded electronic equipment, often containing toxic materials."),
     ],
     grade="""
 The top level here is about **arguing, not listing**.
@@ -2712,7 +2712,7 @@ The top level here is about **arguing, not listing**.
            "The gap between wired and wireless networks"], 0,
           "It matters because services increasingly assume everyone has a device and a connection."),
         Q("Which is an environmental impact of computing?",
-          ["E-waste containing toxic materials being shipped to developing countries",
+          ["Electronic waste containing toxic materials being shipped to developing countries",
            "Employers reading employee emails",
            "Software being copied illegally",
            "Cookies tracking your browsing"], 0,
@@ -3591,7 +3591,7 @@ More of life is recorded than ever before: location, purchases, searches, messag
 - Training a single large AI model can use as much electricity as several households use in a year
 - Data centres run continuously and need enormous cooling
 - Device manufacturing consumes rare earth metals, and mining damages habitats
-- E-waste contains toxic materials and is often exported to countries with weaker protections
+- Electronic waste contains toxic materials and is often exported to countries with weaker protections
 
 Against this: video calls replace flights, digital documents replace paper, smart heating cuts energy use, and AI is being used to design more efficient materials and predict extreme weather.
 
@@ -3614,7 +3614,7 @@ Answer those four and you have a genuinely thoughtful argument rather than an op
         ("Bias", "Systematic unfairness in an AI system's output, usually caused by unrepresentative training data."),
         ("Algorithm", "A set of step by step rules for solving a problem or making a decision."),
         ("Automation", "Using machines or software to perform work previously done by people."),
-        ("E-waste", "Discarded electronic equipment, often containing toxic materials."),
+        ("Electronic waste", "Discarded electronic equipment, often containing toxic materials."),
         ("Accountability", "Being answerable for a decision, which becomes difficult when a machine made it."),
     ],
     grade="""
@@ -3680,7 +3680,7 @@ The top level here is about **thinking clearly, not having strong opinions**.
         Q("Which is a positive environmental impact of computing?",
           ["Video calls reducing the need for business flights",
            "Data centres consuming electricity",
-           "E-waste being exported",
+           "Electronic waste being exported",
            "Mining rare earth metals"], 0,
           "The others are all costs. A good answer includes both sides."),
         Q("Who is responsible when a self driving car causes a crash?",

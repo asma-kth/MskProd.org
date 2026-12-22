@@ -158,7 +158,7 @@ def _types():
     # Structure.
     body.append(text(380, 376, "STRUCTURE", 11, 700, fill=MUTED))
     STRUCT = [("Structured", "fixed rows and columns", "database, CSV", TEAL),
-              ("Semi-structured", "tags, no fixed schema", "JSON, XML, logs", LILAC),
+              ("Semi structured", "tags, no fixed schema", "JSON, XML, logs", LILAC),
               ("Unstructured", "no model at all", "text, image, audio", WARN)]
     for i, (k, v, ex, tone) in enumerate(STRUCT):
         x = 28 + i * 238
@@ -179,7 +179,7 @@ def _types():
             "a median, interval allows addition, subtraction and a mean, and ratio "
             "allows everything including meaningful ratios because it has a true "
             "zero. Finally, data is classified by structure: structured data has "
-            "fixed rows and columns, as in a database or CSV; semi-structured data "
+            "fixed rows and columns, as in a database or CSV; semi structured data "
             "has tags but no fixed schema, as in JSON, XML or log files; and "
             "unstructured data has no model at all, as in free text, images and "
             "audio.")
@@ -225,7 +225,7 @@ def _pipeline():
     steps, L = [], []
     for i, (name, _, note) in enumerate(STEPS):
         y = 46 + i * 44
-        L.append("%d. %s — %s" % (i + 1, name, note))
+        L.append("%d. %s: %s" % (i + 1, name, note))
         steps.append(step(i + 1,
                           box(24, y - 4, 712, 42, None, fill="none",
                               stroke=TEAL, r=8)
@@ -286,7 +286,7 @@ def _cleaning():
                 out.append(box(x_off + x, y, w, 24, None, fill=FILL,
                                stroke=LINE, r=3))
                 out.append(text(x_off + x + w / 2, y + 16,
-                                val if val else "—", 9.5, 450,
+                                val if val else "blank", 9.5, 450,
                                 fill="var(--dg-text)" if val else WARN))
         return "".join(out)
 
@@ -338,7 +338,7 @@ def _cleaning():
 
 @diagram("data-distribution")
 def _distribution():
-    """A real right-skewed histogram with the mean and median marked.
+    """A real right skewed histogram with the mean and median marked.
 
     The gap between the two is the whole point, and it is only convincing when
     the bars are drawn from actual numbers rather than suggested, and when the
@@ -363,7 +363,7 @@ def _distribution():
     span = len(COUNTS) * BAND
     bw = W / float(len(COUNTS))
 
-    body = [text(380, 24, "Order values: a right-skewed distribution", 12, 650,
+    body = [text(380, 24, "Order values: a right skewed distribution", 12, 650,
                  fill=MUTED)]
     body.append(axes(X0, Y0, W, H, "order value (\u00a3)", "number of orders",
                      xticks=[(i / float(len(COUNTS)), str(i * BAND))
@@ -584,7 +584,7 @@ def _etl():
                        ("Load", "only modelled data lands")],
                       TEAL, TEAL_SOFT,
                       "Only clean data ever reaches the warehouse. If you need a "
-                      "field you discarded, you re-extract from the source."))
+                      "field you discarded, you extract it again from the source."))
     body.append(chain(176, "ELT",
                       [("Extract", "read from the source"),
                        ("Load", "raw data lands first"),
@@ -751,7 +751,7 @@ def _access():
     body.append(text(558, 423, "public, or a role nobody ever reviewed.",
                      10, 450, fill=MUTED))
     desc = ("Access control drawn as five layers every request passes through. "
-            "Authentication asks who you are, using a password with multi-factor "
+            "Authentication asks who you are, using a password with multi factor "
             "authentication, a passkey, a token or a certificate. Authorisation "
             "asks what you may do, expressed through role based access control on "
             "the principle of least privilege. Row and column level security asks "
@@ -856,7 +856,7 @@ def _anon():
         for r, row in enumerate(rows):
             y = 100 + r * 28
             for (x, w, label), val in zip(COLS, row):
-                shown = "—" if label in hide else val
+                shown = "removed" if label in hide else val
                 out.append(box(x, y, w, 26, None, fill=FILL, stroke=LINE, r=4))
                 out.append(text(x + w / 2, y + 18, shown, 9.6, 450,
                                 fill=MUTED if label in hide
@@ -884,7 +884,7 @@ def _anon():
              + text(380, 212, "Date of birth + postcode + sex identifies the "
                     "large majority of the UK population.", 11, 650, fill=WARN),
              L[2]),
-        step(4, text(380, 212, "So you generalise, suppress or add noise — "
+        step(4, text(380, 212, "So you generalise, suppress or add noise, "
                      "and lose some precision on purpose.", 11, 650, fill=TEAL),
              L[3]),
     ]
@@ -892,7 +892,7 @@ def _anon():
            ("Aggregate", "report counts by ward, not individual records"),
            ("Suppress", "hide any cell with fewer than five people in it"),
            ("Add noise", "differential privacy: deliberate, measured randomness"),
-           ("Pseudonymise", "a study ID, key held separately — still "
+           ("Pseudonymise", "a study ID, key held separately: still "
             "personal data")]
     for i, (k, v) in enumerate(FIX):
         y = 236 + i * 26
@@ -1066,7 +1066,7 @@ def _five_vs():
            "breaks single machine storage and processing", TEAL),
           ("VELOCITY", "arriving continuously, needing a fast answer",
            "breaks nightly batch processing", LILAC),
-          ("VARIETY", "structured, semi-structured and unstructured together",
+          ("VARIETY", "structured, semi structured and unstructured together",
            "breaks a fixed relational schema", TEAL),
           ("VERACITY", "noise, gaps, duplicates, bias",
            "breaks the assumption that stored data is correct", LILAC),
@@ -1087,7 +1087,7 @@ def _five_vs():
     body.append(box(28, 388, 704, 50, None, fill=FILL, stroke=TEAL, r=8))
     body.append(text(380, 408, "The working definition: data whose volume, "
                      "velocity or variety prevents processing by conventional "
-                     "single-machine methods.", 10.8, 700, fill=TEAL))
+                     "single machine methods.", 10.8, 700, fill=TEAL))
     body.append(text(380, 426, "Which is why distributed storage and distributed "
                      "processing are not optional extras but the definition.",
                      10, 500, fill=MUTED))
@@ -1095,14 +1095,14 @@ def _five_vs():
             "conventional approach it breaks. Volume, terabytes to petabytes and "
             "growing, breaks single machine storage and processing. Velocity, data "
             "arriving continuously and needing a fast answer, breaks nightly batch "
-            "processing. Variety, structured, semi-structured and unstructured data "
+            "processing. Variety, structured, semi structured and unstructured data "
             "held together, breaks a fixed relational schema. Veracity, meaning "
             "noise, gaps, duplicates and bias, breaks the assumption that stored "
             "data is correct. Value, the worth that has to be extracted "
             "deliberately, breaks the idea that collecting data is the same as "
             "benefiting from it. Taken together they give the working definition: "
             "big data is data whose volume, velocity or variety prevents "
-            "processing by conventional single-machine methods, which is why "
+            "processing by conventional single machine methods, which is why "
             "distributed storage and distributed processing are part of the "
             "definition rather than an optional extra.")
     return figure("data-vs", 760, 450, "".join(body),
@@ -1547,7 +1547,7 @@ def _overfitting():
             "signal. A new unseen point lands far from the overfitted curve while "
             "sitting close to the good fit. Overfitting is reduced by training on "
             "more data, by using a simpler model with fewer features, and by "
-            "stopping training when performance on a held-back validation set "
+            "stopping training when performance on a held back validation set "
             "stops improving.")
     return figure_steps("data-overfit", 760, 360, "".join(base), steps,
                         "Underfitting, a good fit and overfitting", desc,
@@ -1586,7 +1586,7 @@ def _bias():
                      9.8, 600, fill=WARN))
 
     KINDS = [("Historic", "the data records past unfair human decisions"),
-             ("Sampling", "a group is under-represented, so accuracy is lower "
+             ("Sampling", "a group is underrepresented, so accuracy is lower "
               "for them"),
              ("Measurement", "the proxy is not the thing: arrests are not "
               "crime, clicks are not interest"),
@@ -1627,7 +1627,7 @@ def _bias():
             "into a feedback loop, where the model's own decisions become the next "
             "training set and the bias compounds. The named kinds are historic "
             "bias, where the data records past unfair human decisions; sampling "
-            "bias, where a group is under-represented so accuracy is lower for "
+            "bias, where a group is underrepresented so accuracy is lower for "
             "them; measurement bias, where the chosen proxy is not the thing that "
             "matters, since arrests are not crime and clicks are not interest; "
             "label bias, where the labels carry the assumptions of whoever applied "
@@ -1696,8 +1696,8 @@ def _energy():
               "training cost"),
              ("Water", "evaporative cooling consumes fresh water, sometimes "
               "where it is scarce"),
-             ("Materials", "mined metals, a 3 to 5 year refresh, and e-waste"),
-             ("Grid", "the same job emits several times more on a coal-heavy "
+             ("Materials", "mined metals, a 3 to 5 year refresh, and electronic waste"),
+             ("Grid", "the same job emits several times more on a coal heavy "
               "grid")]
     body.append(text(380, 262, "The costs beyond the servers themselves", 11,
                      700, fill=MUTED))
@@ -1729,8 +1729,8 @@ def _energy():
             "repeated at every retrain; inference is tiny per query but billions of "
             "queries exceed the training cost; evaporative cooling consumes fresh "
             "water, sometimes where it is scarce; hardware depends on mined metals "
-            "with a three to five year refresh cycle and produces e-waste; and the "
-            "same job emits several times more carbon on a coal-heavy grid than on "
+            "with a three to five year refresh cycle and produces electronic waste; and the "
+            "same job emits several times more carbon on a coal heavy grid than on "
             "a clean one. The honest caveat is the rebound effect: efficiency has "
             "improved steadily while total data centre energy use has kept rising, "
             "because cheaper computing simply gets used more.")
@@ -1759,8 +1759,8 @@ def _green():
          "partition and column pruning: a query touching one column costs a "
          "fraction of a full scan", TEAL),
         ("Reuse a pretrained model", 72,
-         "fine-tuning instead of training from scratch avoids the single largest "
-         "one-off cost", LILAC),
+         "fine tuning instead of training from scratch avoids the single largest "
+         "one off cost", LILAC),
         ("Carbon aware placement", 64,
          "run flexible batch work where and when the grid is cleanest", LILAC),
         ("Consolidate and virtualise", 58,
@@ -1769,7 +1769,7 @@ def _green():
          "free air and liquid cooling cut the overhead; waste heat can warm "
          "buildings", TEAL),
         ("Longer hardware life", 34,
-         "repair, resell and recycle: this is the materials and e-waste side, "
+         "repair, resell and recycle: this is the materials and electronic waste side, "
          "not the energy side", LILAC),
     ]
     for i, (name, weight, note, tone) in enumerate(MEASURES):
@@ -1804,14 +1804,14 @@ def _green():
             "than a cluster idling overnight. Scanning less per query follows, "
             "since partition and column pruning mean a query touching one column "
             "costs a fraction of a full scan. Reusing a pretrained model by fine "
-            "tuning avoids the single largest one-off cost of training from "
+            "tuning avoids the single largest one off cost of training from "
             "scratch. Carbon aware placement runs flexible batch work where and "
             "when the electricity grid is cleanest. Consolidation and "
             "virtualisation put many workloads on fewer machines so fewer servers "
             "sit idle. Better cooling, including free air and liquid cooling, cuts "
             "the facility overhead, and waste heat can be reused to warm "
             "buildings. Extending hardware life through repair, resale and "
-            "recycling addresses the materials and e-waste side rather than "
+            "recycling addresses the materials and electronic waste side rather than "
             "energy. The caveat underneath is the rebound effect: data centre "
             "efficiency has improved markedly while total energy use has kept "
             "rising, because cheaper computing simply gets used more, so "
@@ -1863,7 +1863,7 @@ def _sources():
                      "transactions explains a sales dip that neither explains "
                      "alone.", 11, 700, fill=TEAL))
     body.append(text(380, 426, "And so is the risk, because joining datasets is "
-                     "exactly what makes individuals re-identifiable.", 10, 500,
+                     "exactly what makes individuals reidentifiable.", 10, 500,
                      fill=WARN))
     desc = ("Sources of big data, each with the characteristic it stresses and "
             "the question it answers. Transactional systems produce every order, "
@@ -1883,7 +1883,7 @@ def _sources():
             "cannot generate itself. The value is concentrated in the join: "
             "weather data combined with transaction data explains a sales dip that "
             "neither explains alone. So is the risk, because joining datasets is "
-            "precisely what makes individuals re-identifiable.")
+            "precisely what makes individuals reidentifiable.")
     return figure("data-sources", 760, 456, "".join(body),
                   "Sources of big data and what each one answers", desc,
                   "One source answers a narrow question. Two joined answer a "
@@ -1944,9 +1944,9 @@ def _formats():
             "carry type information, whether they support nesting, whether "
             "they are human readable, and what each is for. CSV is structured, "
             "carries no types, cannot nest, is readable, and is for sharing a "
-            "small table with anyone. JSON is semi-structured, carries some "
+            "small table with anyone. JSON is semi structured, carries some "
             "type information, supports nesting, is readable, and is for API "
-            "responses and anything nested. XML is semi-structured, typed with "
+            "responses and anything nested. XML is semi structured, typed with "
             "a schema, supports nesting, is readable, and is for documents that "
             "must validate. XLSX is structured, typed, does not nest, is "
             "readable only in a spreadsheet application, and is for a model a "
@@ -2177,8 +2177,8 @@ def _processing():
     MODELS = [("BATCH", "hours to a day", "a large volume on a schedule",
                ["monthly billing", "model retraining", "overnight reports"],
                TEAL, TEAL_SOFT, 0.18),
-              ("MICRO-BATCH", "seconds to minutes", "small batches, often",
-               ["near-live dashboards", "frequent aggregates"],
+              ("MICRO BATCH", "seconds to minutes", "small batches, often",
+               ["near live dashboards", "frequent aggregates"],
                LILAC, LILAC_SOFT, 0.45),
               ("STREAM", "milliseconds", "each event as it arrives",
                ["fraud blocking", "sensor alerts", "live routing"],
@@ -2211,9 +2211,9 @@ def _processing():
     desc = ("Four processing models arranged by how quickly an answer is "
             "needed. Batch processes a large volume on a schedule with a "
             "latency of hours to a day, and suits monthly billing, model "
-            "retraining and overnight reports. Micro-batch processes small "
+            "retraining and overnight reports. Micro batch processes small "
             "batches frequently with a latency of seconds to minutes, and suits "
-            "near-live dashboards and frequent aggregates. Stream processing "
+            "near live dashboards and frequent aggregates. Stream processing "
             "handles each event as it arrives with a latency of milliseconds, "
             "and suits fraud blocking, sensor alerts and live routing. "
             "Interactive query answers while a person waits, and suits "
@@ -2222,7 +2222,7 @@ def _processing():
             "answer decays: a fraudulent transaction has been authorised and "
             "settled before a nightly batch ever sees it.")
     return figure("data-proc", 760, 362, "".join(body),
-                  "Batch, micro-batch, stream and interactive processing", desc,
+                  "Batch, micro batch, stream and interactive processing", desc,
                   "Pick the model from how fast the answer goes stale, not "
                   "from how much data there is.")
 

@@ -18,9 +18,9 @@ AI systems now help decide who gets a loan, a job interview, a medical test or a
 
 | Year | Case | What happened |
 | 2016 | Criminal risk scores (COMPAS) | A news investigation found that Black defendants who did not reoffend were almost twice as likely as white defendants to have been labelled high risk |
-| 2018 | A recruiting tool | A large company dropped an experimental CV-screening model that had learned to mark down CVs containing the word "women's" |
-| 2018 | Face analysis (Gender Shades) | Commercial systems misjudged the gender of darker-skinned women up to 34.7% of the time, and of lighter-skinned men 0.8% of the time |
-| 2020 | A-level grades in England | An algorithm replaced cancelled exams and lowered about 39% of teachers' predicted grades; after protests, it was withdrawn |
+| 2018 | A recruiting tool | A large company dropped an experimental CV screening model that had learned to mark down CVs containing the word "women's" |
+| 2018 | Face analysis (Gender Shades) | Commercial systems misjudged the gender of darker skinned women up to 34.7% of the time, and of lighter skinned men 0.8% of the time |
+| 2020 | A level grades in England | An algorithm replaced cancelled exams and lowered about 39% of teachers' predicted grades; after protests, it was withdrawn |
 
 None of these systems was built to discriminate. Each learned from data that reflected an unequal world, or was judged by a measure that hid who it failed. Responsible AI is not a separate subject added at the end: it is part of doing the engineering properly.
 """),
@@ -42,7 +42,7 @@ In the example in the figure, both groups have the same precision, 75%, so by on
 !tool fairness-lab
 """),
         Section("Where bias comes from, and what to do", """
-Bias can enter at every stage (Level 3): **historical** bias in the world the data records, **representation** bias when some groups are scarce in the data, **measurement** bias when a label is a poor stand-in (arrests are not the same as crimes), and **deployment** bias when a model is used on people unlike those it learned from.
+Bias can enter at every stage (Level 3): **historical** bias in the world the data records, **representation** bias when some groups are scarce in the data, **measurement** bias when a label is a poor stand in (arrests are not the same as crimes), and **deployment** bias when a model is used on people unlike those it learned from.
 
 Engineers have three places to intervene:
 
@@ -50,7 +50,7 @@ Engineers have three places to intervene:
 - **During training**: add a fairness constraint or penalty to the loss.
 - **After training**: adjust decision thresholds per group, as the lab above lets you do.
 
-Each has costs, often a little overall accuracy, and some, such as treating groups differently, are restricted by law in some settings. Just as important are the non-technical steps: involving the people affected, auditing results by group before and after release, and being willing to decide that a system should not be built at all.
+Each has costs, often a little overall accuracy, and some, such as treating groups differently, are restricted by law in some settings. Just as important are the non technical steps: involving the people affected, auditing results by group before and after release, and being willing to decide that a system should not be built at all.
 """),
         Section("Explaining decisions", """
 People affected by a decision often have a right to an explanation, and engineers need explanations to find bugs.
@@ -66,11 +66,11 @@ People affected by a decision often have a right to an explanation, and engineer
 Explanations of complex models are approximations, and a convincing explanation can still be wrong. They help, but they do not replace testing.
 """),
         Section("Privacy", """
-Models can leak the data they were trained on. In 2021 researchers extracted names, phone numbers and email addresses that GPT-2 had memorised word for word from its training text. And "anonymised" data is often not anonymous: in 2008, researchers re-identified people in a dataset of film ratings released by Netflix by matching it against public reviews.
+Models can leak the data they were trained on. In 2021 researchers extracted names, phone numbers and email addresses that GPT-2 had memorised word for word from its training text. And "anonymised" data is often not anonymous: in 2008, researchers reidentified people in a dataset of film ratings released by Netflix by matching it against public reviews.
 
 Two techniques protect privacy by design:
 
-- **Differential privacy** adds carefully measured random noise to results, so that no answer reveals much about any one person. A parameter ε (epsilon) sets the trade-off: smaller ε means more noise and more privacy. The 2020 US Census used it.
+- **Differential privacy** adds carefully measured random noise to results, so that no answer reveals much about any one person. A parameter ε (epsilon) sets the trade off: smaller ε means more noise and more privacy. The 2020 US Census used it.
 
 !diagram ai-differential-privacy
 
@@ -105,20 +105,20 @@ Laws already apply to AI, and new ones are arriving.
 
 !diagram ai-eu-ai-act
 
-Uses with **unacceptable risk**, such as social scoring by governments, have been banned since February 2025. **High-risk** uses, such as screening job applicants, credit scoring, marking exams and safety components of medical devices, must meet requirements for data quality, documentation, human oversight and accuracy. **Limited-risk** systems must be transparent: people must be told they are talking to a chatbot, and deepfakes must be labelled.
+Uses with **unacceptable risk**, such as social scoring by governments, have been banned since February 2025. **High risk** uses, such as screening job applicants, credit scoring, marking exams and safety components of medical devices, must meet requirements for data quality, documentation, human oversight and accuracy. **Limited risk** systems must be transparent: people must be told they are talking to a chatbot, and deepfakes must be labelled.
 
 Copyright is still being argued in courts and parliaments: whether training on copyrighted books, art and music without permission is lawful, and who owns what an AI produces.
 """),
         Section("AI and society", """
 - **Work**: AI automates some tasks and assists with others. Most jobs are bundles of tasks, so many will change more than disappear, but the benefits and costs will not fall evenly.
 - **Information**: cheap fluent text, images and voices make misinformation and scams easier, and make provenance (Level 12) more important.
-- **Energy and resources**: the International Energy Agency estimated that data centres used about 415 terawatt-hours of electricity in 2024, around 1.5% of the world's electricity, with AI a fast-growing share; cooling also uses water.
+- **Energy and resources**: the International Energy Agency estimated that data centres used about 415 terawatt hours of electricity in 2024, around 1.5% of the world's electricity, with AI a fast growing share; cooling also uses water.
 - **Power**: training frontier models costs so much that few organisations can do it, which concentrates influence.
 - **Benefits**: AI already helps detect disease in scans, predict protein structures, translate between languages, make technology accessible to people with disabilities, and speed up science.
 
 Engineers do not decide all of these questions alone, but they decide many of the details that settle them.
 """),
-        Section("Hands-on: auditing a model", """
+        Section("Hands on: auditing a model", """
 ### Fairness metrics for two groups
 
 ```python
@@ -217,7 +217,7 @@ Adding or removing one student changes the true count by at most 1, and with ε 
     mistakes=[
         "Thinking a model is fair because it ignores protected characteristics. Postcodes, names and other proxies can carry the same information.",
         "Assuming one fairness measure settles the question. The definitions conflict, so the choice is a judgement about the situation.",
-        "Treating anonymised data as safe. Records can often be re-identified by matching them with other data.",
+        "Treating anonymised data as safe. Records can often be reidentified by matching them with other data.",
         "Trusting a high test score as proof of safety. Adversarial and unusual inputs can still break the model.",
         "Believing AI law is only coming in the future. Data protection and equality law already apply to automated decisions.",
     ],
@@ -228,11 +228,11 @@ Precision, recall and the false positive rate are linked by the base rate p, the
 
 FPR = p ÷ (1 − p) × (1 − precision) ÷ precision × TPR
 
-If two groups have the same precision and the same TPR but different base rates p, the right-hand side differs, so their false positive rates must differ. Equal precision and equal error rates cannot all hold at once unless the base rates are equal or the model is perfect. You can check it with the hands-on numbers: group A has p = 0.4, group B has p = 0.2.
+If two groups have the same precision and the same TPR but different base rates p, the right hand side differs, so their false positive rates must differ. Equal precision and equal error rates cannot all hold at once unless the base rates are equal or the model is perfect. You can check it with the hands on numbers: group A has p = 0.4, group B has p = 0.2.
 
 ### Model collapse of the commons
 
-As more of the web is written by AI, future models trained on web text learn partly from earlier models, and rare voices, languages and ideas risk being drowned out. Careful data curation, provenance labels and preserving human-written archives are becoming part of responsible AI too.
+As more of the web is written by AI, future models trained on web text learn partly from earlier models, and rare voices, languages and ideas risk being drowned out. Careful data curation, provenance labels and preserving human written archives are becoming part of responsible AI too.
 """,
     quiz=[
         Q("What does equal opportunity require across groups?",
@@ -256,7 +256,7 @@ As more of the web is written by AI, future models trained on web text learn par
         Q("In differential privacy, what happens as ε gets smaller?",
           ["More noise is added, giving more privacy and less accuracy", "Less noise is added and privacy falls",
            "The data is deleted after training", "The model trains faster"], 0,
-          "ε sets the trade-off between privacy and accuracy."),
+          "ε sets the trade off between privacy and accuracy."),
         Q("What does federated learning send from each phone to the server?",
           ["Updates to the model, not the raw data", "Every message typed on the phone",
            "A copy of the phone's photos", "Nothing at all"], 0,
@@ -265,7 +265,7 @@ As more of the web is written by AI, future models trained on web text learn par
           ["An input changed slightly, often invisibly, so the model gets it wrong", "A training example with a missing label",
            "A test question copied into the training data", "An example chosen at random from the data"], 0,
           "A faint pattern of noise turned a panda into a \"gibbon\" for an image classifier."),
-        Q("Under the EU AI Act, which of these is treated as high-risk?",
+        Q("Under the EU AI Act, which of these is treated as high risk?",
           ["Screening job applicants", "A spam filter", "A video game opponent", "Recommending songs"], 0,
           "Employment, credit, education and medical uses must meet strict requirements."),
         Q("Which right gives people protection against decisions made solely by automated means with significant effects?",
@@ -284,18 +284,18 @@ As more of the web is written by AI, future models trained on web text learn par
            command="Explain"),
         EQ("Compare differential privacy and federated learning as ways of protecting people's data.", 4,
            [MP("Differential privacy adds measured random noise to results or training", ["noise", "random"]),
-            MP("So no output reveals much about any one person; ε sets the privacy/accuracy trade-off", ["one person", "individual", "ε", "epsilon", "trade-off"]),
+            MP("So no output reveals much about any one person; ε sets the privacy/accuracy trade off", ["one person", "individual", "ε", "epsilon", "trade-off"]),
             MP("Federated learning keeps raw data on the devices and sends only model updates", ["device", "phone", "updates", "raw data", "local"]),
             MP("Federated learning alone can still leak information through updates; the two are often combined", ["leak", "combined", "together", "still"])],
            "Differential privacy adds carefully measured random noise to statistics or to the training process, so that no released result reveals much about whether any one person's data was included; the parameter ε controls how much noise, trading privacy against accuracy. Federated learning instead keeps the raw data on people's own devices: each device improves the model locally and sends only the changes to a server, which averages them. Federated learning stops raw data being collected in one place, but the updates themselves can still leak information, so the two are often combined, with noise added to the updates.",
            command="Compare"),
-        EQ("Evaluate the risk-based approach of the EU AI Act.", 5,
+        EQ("Evaluate the risk based approach of the EU AI Act.", 5,
            [MP("Systems are sorted into tiers: unacceptable (banned), high, limited and minimal risk", ["tier", "banned", "unacceptable", "high", "limited", "minimal"]),
-            MP("High-risk uses (jobs, credit, education, medical) must meet requirements such as data quality, documentation and human oversight", ["data quality", "documentation", "oversight", "requirement"]),
-            MP("Strength: focuses effort on uses that can harm people, while leaving low-risk uses free to innovate", ["focus", "proportion", "innovat", "low-risk"]),
-            MP("Weakness: classifying systems can be hard, general-purpose models fit awkwardly, and compliance costs burden small firms", ["hard to classify", "general-purpose", "cost", "small", "burden"]),
+            MP("High risk uses (jobs, credit, education, medical) must meet requirements such as data quality, documentation and human oversight", ["data quality", "documentation", "oversight", "requirement"]),
+            MP("Strength: focuses effort on uses that can harm people, while leaving low risk uses free to innovate", ["focus", "proportion", "innovat", "low-risk"]),
+            MP("Weakness: classifying systems can be hard, general purpose models fit awkwardly, and compliance costs burden small firms", ["hard to classify", "general-purpose", "cost", "small", "burden"]),
             MP("A judgement weighing protection against innovation and enforcement", ["judgement", "overall", "balance", "enforce", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The EU AI Act sorts AI systems by the harm they could do: uses with unacceptable risk, such as government social scoring, are banned; high-risk uses, such as screening job applicants, credit scoring and marking exams, must meet requirements for data quality, documentation, accuracy and human oversight; limited-risk systems such as chatbots must be transparent; and minimal-risk uses such as spam filters face no new rules. Its strength is proportion: the strictest rules fall on uses that affect people's lives, while low-risk innovation is left alone. Its weaknesses are that deciding which tier a system belongs to can be hard, general-purpose models that can be used for anything fit the tiers awkwardly, and compliance costs fall heavily on small companies. Overall it is a sensible framework, but its success will depend on clear guidance and on enforcement.",
+           "The EU AI Act sorts AI systems by the harm they could do: uses with unacceptable risk, such as government social scoring, are banned; high risk uses, such as screening job applicants, credit scoring and marking exams, must meet requirements for data quality, documentation, accuracy and human oversight; limited risk systems such as chatbots must be transparent; and minimal risk uses such as spam filters face no new rules. Its strength is proportion: the strictest rules fall on uses that affect people's lives, while low risk innovation is left alone. Its weaknesses are that deciding which tier a system belongs to can be hard, general purpose models that can be used for anything fit the tiers awkwardly, and compliance costs fall heavily on small companies. Overall it is a sensible framework, but its success will depend on clear guidance and on enforcement.",
            command="Evaluate"),
     ],
 )
@@ -330,7 +330,7 @@ Pick a project you care about, small enough to finish. Some ideas, with the leve
 | Digit recogniser | Reads handwritten digits from a small drawn grid | Levels 6, 7 and 8 |
 | Review sentiment | Decides whether a review is positive or negative | Levels 4 and 9 |
 | Book or film recommender | Suggests items from what similar people liked | Levels 4 and 9 |
-| Game-playing agent | Learns to play a simple game you design | Level 13 |
+| Game playing agent | Learns to play a simple game you design | Level 13 |
 | Notes assistant | Answers questions about your own notes with retrieval | Levels 9 and 11 |
 | Image filter explorer | Designs kernels that find features in pictures | Level 8 |
 | Fairness audit | Measures how a model or dataset treats different groups | Levels 3, 4 and 15 |
@@ -398,7 +398,7 @@ def predict(text):
 for epoch in range(300):
     for text, label in train:
         x = features(text)
-        error = predict(text) - label                 # gradient of the cross-entropy loss
+        error = predict(text) - label                 # gradient of the cross entropy loss
         w = [wi - 0.1 * error * xi for wi, xi in zip(w, x)]
         b -= 0.1 * error
 
@@ -481,7 +481,7 @@ Whichever path you take: keep building small things, read widely, test everythin
     ],
     keyterms=[
         ("Capstone project", "A final project that brings together everything a course has taught."),
-        ("Project canvas", "A one-page plan of a project's problem, users, data, success measure, model, risks and demo."),
+        ("Project canvas", "A one page plan of a project's problem, users, data, success measure, model, risks and demo."),
         ("Baseline", "The simplest approach a model must beat to be worth building."),
         ("End to end", "A version of the whole system that runs from raw input to final output, however simple."),
         ("Error analysis", "Studying a model's mistakes to find patterns and decide what to improve."),

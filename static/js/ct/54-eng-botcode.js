@@ -168,7 +168,7 @@
           CT.el("button", { type: "button", class: "ct-btn ct-btn-mini", onclick: function () { practice = null; render(); } }, "Start again")]);
       }
       function codePanel() {
-        var panel = CT.el("div", { class: "cbc-code" }, [CT.el("p", { class: "ct-tray-h" }, typing ? "Your algorithm (OCR-style pseudocode)" : "Your algorithm: choose for each gap")]);
+        var panel = CT.el("div", { class: "cbc-code" }, [CT.el("p", { class: "ct-tray-h" }, typing ? "Your algorithm (OCR style pseudocode)" : "Your algorithm: choose for each gap")]);
         if (typing) {
           panel.appendChild(CT.el("textarea", { class: "cbc-ta", rows: "12", spellcheck: "false", "aria-label": "Your algorithm", oninput: function () { code = this.value; status = d.boards.map(function () { return null; }); } }, code));
         } else {
@@ -180,7 +180,7 @@
               if (!m) { if (p) c.appendChild(CT.el("span", { html: CT.hilite(p) })); return; }
               var b = m[1];
               var sel = CT.el("select", { class: "cbc-sel", "data-blank": b, "aria-label": "Gap on line " + (li + 1), onchange: function () { picks[b] = this.value || null; status = d.boards.map(function () { return null; }); } },
-                [CT.el("option", { value: "" }, "— choose —")].concat(d.choices[b].map(function (o) { return CT.el("option", { value: o, selected: picks[b] === o ? true : null }, o); })));
+                [CT.el("option", { value: "" }, "Choose")].concat(d.choices[b].map(function (o) { return CT.el("option", { value: o, selected: picks[b] === o ? true : null }, o); })));
               c.appendChild(sel);
             });
             ol.appendChild(CT.el("li", null, [CT.el("span", { class: "ct-ln", "aria-hidden": "true" }, String(li + 1)), c]));

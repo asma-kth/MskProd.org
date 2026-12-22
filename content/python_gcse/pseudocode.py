@@ -311,7 +311,7 @@ while guess != secret:
 print("Found in " + str(tries))     # Found in 3
 ```
 
-`guess` is set to 0 before the loop so that the first test has something to compare. A test-first loop needs its variable to exist, and to start at a value that lets the loop begin.
+`guess` is set to 0 before the loop so that the first test has something to compare. A test first loop needs its variable to exist, and to start at a value that lets the loop begin.
 
 ### 4. Random numbers
 
@@ -335,12 +335,12 @@ print(1 <= roll <= 6)     # True, whichever number came up
 """),
     ],
     keyterms=[
-        ("Pseudocode", "A way of writing an algorithm in structured, language-neutral English so it can be read without knowing a programming language."),
+        ("Pseudocode", "A way of writing an algorithm in structured, language neutral English so it can be read without knowing a programming language."),
         ("Casting", "Converting a value from one data type to another, such as int(\"7\") or str(7)."),
         ("MOD", "The remainder after whole number division. 17 MOD 5 is 2. Written % in Python."),
         ("DIV", "Whole number division, discarding the remainder. 17 DIV 5 is 3. Written // in Python."),
-        ("Count-controlled loop", "A loop that repeats a set number of times, such as for i = 1 to 5."),
-        ("Condition-controlled loop", "A loop that repeats until or while a condition is met, such as while or do...until."),
+        ("Count controlled loop", "A loop that repeats a set number of times, such as for i = 1 to 5."),
+        ("Condition controlled loop", "A loop that repeats until or while a condition is met, such as while or do...until."),
         ("Concatenation", "Joining two strings end to end, using + in the exam and in Python."),
         ("Substring", "A part of a string, taken by position and length."),
         ("ASCII code", "The number that stands for a character. ord gives it and chr turns it back into a character."),

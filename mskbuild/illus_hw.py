@@ -245,7 +245,7 @@ def _secondary_storage():
         cv.add(P.card(cv, 14 + i * 262, 34, 250, 372, 20, t, c))
     # the three devices
     cv.add(P.hdd(cv, 34, 86, 210))
-    cv.add(P.pill(cv, 62, 100, "platters", "paper", 12.5, 8, 22, 700), P.pill(cv, 212, 214, "read-write head", "paper", 12.5, 8, 22, 700))
+    cv.add(P.pill(cv, 62, 100, "platters", "paper", 12.5, 8, 22, 700), P.pill(cv, 212, 214, "read write head", "paper", 12.5, 8, 22, 700))
     cv.add(P.ssd(cv, 304, 96, 214))
     cv.add(P.pill(cv, 410, 78 + 38, "flash memory chips", "paper", 12.5, 8, 22, 700))
     cv.add(P.disc(cv, 663, 160, 72))

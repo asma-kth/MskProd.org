@@ -44,9 +44,9 @@ LESSONS = [
             Blitz("The main program calls grade_for(65). Put what happens in order.", kind="order",
                   options=["grade_for(65) is called", "65 >= 70 is checked: False", "65 >= 50 is checked: True",
                            "Pass is returned to the main program"],
-                  explain="An if-elif chain checks each condition in turn and stops at the first one that is true."),
-            Blitz("Why does the main program of a well-structured program read almost like English?",
-                  options=["The details are hidden inside well-named subroutines", "Python translates it into English",
+                  explain="An if elif chain checks each condition in turn and stops at the first one that is true."),
+            Blitz("Why does the main program of a well structured program read almost like English?",
+                  options=["The details are hidden inside well named subroutines", "Python translates it into English",
                            "It does not use any variables", "It is written entirely in comments"],
                   explain="get_valid_mark and grade_for say what they do, so the main program reads as a list of steps."),
             Blitz("What is printed?", kind="type", accept=["7"],
@@ -61,8 +61,8 @@ LESSONS = [
         short=[
             Written("Explain why local variables are usually better than global ones.", 2, [
                 MP("They can only be changed inside their own subroutine, so nothing else changes them by accident", ["by accident", "accidentally", "only inside", "can't be changed", "cannot be changed", "other parts", "elsewhere", "outside"]),
-                MP("Each subroutine is self-contained, so it is easier to test and debug, and names can be reused", ["test", "debug", "same name", "reuse", "self-contained", "independent", "easier to find"]),
-            ], "A local variable can only be changed inside its own subroutine, so no other part of the program can change it by accident. That keeps each subroutine self-contained, which makes it easier to test and debug.",
+                MP("Each subroutine is self contained, so it is easier to test and debug, and names can be reused", ["test", "debug", "same name", "reuse", "self-contained", "independent", "easier to find"]),
+            ], "A local variable can only be changed inside its own subroutine, so no other part of the program can change it by accident. That keeps each subroutine self contained, which makes it easier to test and debug.",
                command="Explain"),
             Written("Explain what return does in a function.", 2, [
                 MP("It sends a value back to the code that called the function", ["sends back", "gives back", "back to", "passes back", "returns a value", "where it was called", "caller"]),
@@ -94,7 +94,7 @@ LESSONS = [
                command="Explain",
                code="def get_valid_mark(prompt):\n    while True:\n        entry = input(prompt)\n        if entry.isdigit() and 0 <= int(entry) <= 100:\n            return int(entry)\n        print(\"Please enter a whole number between 0 and 100.\")\n\n" + GRADES + "\n\nmark = get_valid_mark(\"Enter the mark: \")\nprint(\"Grade:\", grade_for(mark))",
                frame=["get_valid_mark", "grade_for", "The main program", "This structure helps because"]),
-            Written("A 200-line game has all of its code in one long block, using global variables. Explain how you would restructure it, and why.", 6, [
+            Written("A 200 line game has all of its code in one long block, using global variables. Explain how you would restructure it, and why.", 6, [
                 MP("Split it into subroutines that each do one job", ["subroutines", "functions", "procedures", "one job", "def", "split"]),
                 MP("Pass data in with parameters and back out with return", ["parameter", "parameters", "return", "pass"]),
                 MP("Replace the globals with local variables", ["local", "locals"]),
@@ -335,7 +335,7 @@ LESSONS = [
                command="Explain",
                code="with open(\"scores.txt\", \"r\") as file:\n    for line in file:\n        name, score = line.strip().split(\",\")\n        print(name, \"scored\", score)",
                frame=["The first line", "The for loop", "strip and split", "Finally, it prints"]),
-            Written("Plan a high-score program for a game that remembers scores between sessions. Explain the subroutines, the data structure and the file handling you would use.", 6, [
+            Written("Plan a high score program for a game that remembers scores between sessions. Explain the subroutines, the data structure and the file handling you would use.", 6, [
                 MP("A dictionary of names and scores", ["dictionary", "key", "names"]),
                 MP("A load subroutine reads the file when the program starts", ["load", "read", "start", "beginning"]),
                 MP("try and except handle the file not existing on the first run", ["try", "except", "filenotfounderror", "doesn't exist", "does not exist", "first run", "first time"]),

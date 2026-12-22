@@ -210,6 +210,13 @@ def _tokens(text):
     s = re.sub(r"([0-9]),(?=[0-9]{3}(?![0-9]))", r"\1", s)
     s = re.sub(r"([0-9])x(?=[0-9])", r"\1 x ", s)
     s = re.sub(r"([a-z0-9])-(?=[a-z])", r"\1 ", s)
+    # one spelling for words written joined, dashed or apart: e-waste, Wi-Fi, pseudo-code
+    s = re.sub(r"\be ?waste\b", "electronic waste", s, flags=re.A)
+    s = re.sub(r"\b(wi|pseudo) (fi|code)\b", r"\1\2", s, flags=re.A)
+    s = re.sub(r"\be (books?|learning)\b", r"e\1", s, flags=re.A)
+    s = re.sub(r"\b(co|pre|auto|under|look) (processor|empt|complet|represented|alike)", r"\1\2", s, flags=re.A)
+    s = re.sub(r"\bre (run|runs|running|save|saving|read|create|created|creates|use|uses|used|test|testing|tests|insert|process|processing|enter|"
+               r"identif[a-z]*)\b", r"re\1", s, flags=re.A)
     s = re.sub(r"\.(?![0-9])", _full_stop, s)
     out, sen, seg, cl, co = [], 0, 0, 0, 0
     for m in TOKEN.finditer(s):

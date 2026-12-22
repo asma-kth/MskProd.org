@@ -10,7 +10,7 @@ L9_1 = Topic(
     icon="i-language",
     minutes=38,
     exam_title=NEA,
-    blurb="How text is split into tokens with byte pair encoding, why one-hot vectors cannot capture meaning, how embeddings place words in a space where meaning becomes geometry, cosine similarity, vector arithmetic like king − man + woman, and how embeddings are learned.",
+    blurb="How text is split into tokens with byte pair encoding, why one hot vectors cannot capture meaning, how embeddings place words in a space where meaning becomes geometry, cosine similarity, vector arithmetic like king − man + woman, and how embeddings are learned.",
     fact="In 1957 the linguist J. R. Firth wrote, \"You shall know a word by the company it keeps.\" Sixty years later that one sentence describes exactly how word embeddings are learned: from the words that appear around them.",
     sections=[
         Section("From text to tokens", """
@@ -28,7 +28,7 @@ A model cannot read letters. Text is first split into **tokens**, and each token
 
 Modern language models use subword tokens, often built up from bytes so that no text is ever unknown, with vocabularies of roughly 30,000 to 200,000 tokens. A rule of thumb for English: a token is about three quarters of a word, so 100 tokens is roughly 75 words.
 
-!warn Tokens explain some strange mistakes :: A model sees "strawberry" as one or two tokens, not ten letters, which is one reason language models have struggled to count letters in words. Text in many non-English languages also splits into more tokens per word, so it costs more to process.
+!warn Tokens explain some strange mistakes :: A model sees "strawberry" as one or two tokens, not ten letters, which is one reason language models have struggled to count letters in words. Text in many non English languages also splits into more tokens per word, so it costs more to process.
 """),
         Section("Byte pair encoding", """
 The most common way to build a subword vocabulary is **byte pair encoding (BPE)**, an old data compression trick adapted for neural translation in 2015.
@@ -47,15 +47,15 @@ On a tiny corpus of "low" ×5, "lower" ×2, "newest" ×6 and "widest" ×3:
 | 4 | lo + w (7 times) | low | low, low e r |
 | 5 | n + e (6 times) | ne | ne w est |
 
-After a few merges, frequent endings like "est" and whole frequent words like "low" are single tokens, while a word the tokeniser has never seen can still be built from pieces. The hands-on section runs this algorithm.
+After a few merges, frequent endings like "est" and whole frequent words like "low" are single tokens, while a word the tokeniser has never seen can still be built from pieces. The hands on section runs this algorithm.
 """),
-        Section("Why one-hot is not enough", """
-Level 3 turned categories into **one-hot** vectors. For a 50,000-token vocabulary, each token becomes a list of 50,000 numbers with a single 1.
+        Section("Why one hot is not enough", """
+Level 3 turned categories into **one hot** vectors. For a 50,000 token vocabulary, each token becomes a list of 50,000 numbers with a single 1.
 
 That has two fatal problems:
 
 - **Size**: almost every number is zero, which wastes memory and compute.
-- **No meaning**: every pair of one-hot vectors is exactly the same distance apart. "Cat" is as far from "kitten" as from "volcano", so nothing the model learns about cats helps it with kittens.
+- **No meaning**: every pair of one hot vectors is exactly the same distance apart. "Cat" is as far from "kitten" as from "volcano", so nothing the model learns about cats helps it with kittens.
 
 We want vectors where **similar meanings are close together**.
 """),
@@ -70,7 +70,7 @@ In a good embedding space:
 - Groups form: animals, foods, vehicles, places.
 - **Directions** carry meaning: the step from "man" to "woman" is roughly the same as the step from "king" to "queen".
 
-Real embeddings have hundreds of dimensions, which no one can picture. The 3D views here use a few hand-placed words to show the idea; researchers squash real embeddings down to 2D or 3D with methods such as t-SNE or UMAP to look at them.
+Real embeddings have hundreds of dimensions, which no one can picture. The 3D views here use a few hand placed words to show the idea; researchers squash real embeddings down to 2D or 3D with methods such as t-SNE or UMAP to look at them.
 
 !tool embedding-space
 
@@ -106,14 +106,14 @@ Embeddings rest on the **distributional hypothesis**: words that appear in simil
 
 **word2vec** turned that into a training task:
 
-- **Skip-gram**: given a word, predict the words around it.
+- **Skip gram**: given a word, predict the words around it.
 - **CBOW** (continuous bag of words): given the surrounding words, predict the word in the middle.
 
 The embeddings are the weights that make these predictions work. No one labels any meanings: the structure emerges from billions of words of ordinary text.
 
 In a modern language model the embedding matrix is simply the first layer, learned along with every other parameter while the model learns to predict the next token. Later layers then refine each token's vector using its context, so that "bank" ends up with a different vector in "river bank" and "bank account". That is the job of attention, in Level 10.
 """),
-        Section("Hands-on: tokens and embeddings in code", """
+        Section("Hands on: tokens and embeddings in code", """
 ### Byte pair encoding
 
 ```python
@@ -188,7 +188,7 @@ print("prince - boy + girl =", analogy("prince", "boy", "girl"))
         Section("Level check", """
 + Compare character, word and subword tokenisation and explain why subwords are used
 + Carry out two steps of byte pair encoding on a small corpus
-+ Explain two problems with one-hot vectors for words
++ Explain two problems with one hot vectors for words
 + Describe what an embedding is and what nearness and direction mean in an embedding space
 + Calculate a cosine similarity and interpret it
 + Explain how word2vec learns embeddings, and why embeddings can contain bias
@@ -208,7 +208,7 @@ print("prince - boy + girl =", analogy("prince", "boy", "girl"))
     ],
     mistakes=[
         "Thinking a token is always a whole word. Most tokens are common words or pieces of words.",
-        "Using one-hot vectors as if they carried meaning. Every one-hot vector is equally far from every other.",
+        "Using one hot vectors as if they carried meaning. Every one hot vector is equally far from every other.",
         "Believing embeddings are written by people. They are learned from patterns in text.",
         "Expecting every analogy to work. The famous examples are among the best; many others fail.",
         "Forgetting that embeddings inherit the biases in the text they were learned from.",
@@ -216,11 +216,11 @@ print("prince - boy + girl =", analogy("prince", "boy", "girl"))
     grade="""
 ### The embedding layer is just a matrix multiply
 
-Looking up row i of the embedding matrix E is exactly the same as multiplying a one-hot vector for token i by E. So an embedding layer is a dense layer with no bias and no activation, applied to one-hot input, implemented as a fast lookup. Many language models also **tie** their weights, reusing the same matrix (transposed) in the final layer that turns hidden vectors back into scores for every token, which saves a large share of the parameters in small models.
+Looking up row i of the embedding matrix E is exactly the same as multiplying a one hot vector for token i by E. So an embedding layer is a dense layer with no bias and no activation, applied to one hot input, implemented as a fast lookup. Many language models also **tie** their weights, reusing the same matrix (transposed) in the final layer that turns hidden vectors back into scores for every token, which saves a large share of the parameters in small models.
 
 ### Sentence and document embeddings
 
-The same idea extends from words to whole sentences, paragraphs and images. Models are trained so that texts with similar meanings get nearby vectors, regardless of wording: "How do I reset my password?" lands near "I forgot my login details". These **sentence embeddings** power semantic search and retrieval-augmented generation (Level 11), and models such as CLIP (Level 12) put images and text in the same space, so a picture of a dog lands near the words "a photo of a dog".
+The same idea extends from words to whole sentences, paragraphs and images. Models are trained so that texts with similar meanings get nearby vectors, regardless of wording: "How do I reset my password?" lands near "I forgot my login details". These **sentence embeddings** power semantic search and retrieval augmented generation (Level 11), and models such as CLIP (Level 12) put images and text in the same space, so a picture of a dog lands near the words "a photo of a dog".
 """,
     quiz=[
         Q("Why do modern language models use subword tokens?",
@@ -238,7 +238,7 @@ The same idea extends from words to whole sentences, paragraphs and images. Mode
            "Every pair of vowels in every word",
            "The two least common letters in the corpus"], 0,
           "Frequent pairs such as e + s become single symbols, then grow into longer pieces."),
-        Q("What is wrong with one-hot vectors for words?",
+        Q("What is wrong with one hot vectors for words?",
           ["Every word is equally far from every other, so meaning is lost",
            "They can only represent a handful of different words",
            "They contain negative numbers that confuse the model",
@@ -270,12 +270,12 @@ The same idea extends from words to whole sentences, paragraphs and images. Mode
           "Engineers measure and reduce such biases before deploying embeddings."),
     ],
     exam=[
-        EQ("Explain what a word embedding is and why it is more useful than a one-hot vector.", 4,
+        EQ("Explain what a word embedding is and why it is more useful than a one hot vector.", 4,
            [MP("An embedding is a dense vector of learned numbers for each word / token", ["dense", "vector", "learned", "list of numbers"]),
             MP("Similar meanings have nearby vectors", ["similar", "close", "near"]),
-            MP("One-hot vectors are all equally distant / carry no meaning", ["equally", "same distance", "no meaning", "unrelated"]),
-            MP("One-hot vectors are huge and sparse; embeddings are compact", ["huge", "large", "sparse", "zeros", "compact", "smaller"])],
-           "A word embedding represents each word, or token, as a dense vector of a few hundred learned numbers, positioned so that words with similar meanings have nearby vectors and directions in the space carry meaning. A one-hot vector, by contrast, has one position per word in the vocabulary, so it is huge and almost entirely zeros, and every pair of one-hot vectors is exactly the same distance apart, so it carries no information about meaning. With embeddings, what a model learns about one word helps it with similar words.",
+            MP("One hot vectors are all equally distant / carry no meaning", ["equally", "same distance", "no meaning", "unrelated"]),
+            MP("One hot vectors are huge and sparse; embeddings are compact", ["huge", "large", "sparse", "zeros", "compact", "smaller"])],
+           "A word embedding represents each word, or token, as a dense vector of a few hundred learned numbers, positioned so that words with similar meanings have nearby vectors and directions in the space carry meaning. A one hot vector, by contrast, has one position per word in the vocabulary, so it is huge and almost entirely zeros, and every pair of one hot vectors is exactly the same distance apart, so it carries no information about meaning. With embeddings, what a model learns about one word helps it with similar words.",
            command="Explain"),
         EQ("Calculate the cosine similarity of a = [3, 4] and b = [4, 3].", 3,
            [MP("Dot product 3 × 4 + 4 × 3 = 24", ["24"]),
@@ -300,7 +300,7 @@ L9_2 = Topic(
     icon="i-repeat",
     minutes=38,
     exam_title=NEA,
-    blurb="What a language model is, from simple n-gram counts to recurrent neural networks that carry a memory from word to word, why they forget, how LSTMs fixed that, and the bottleneck in sequence-to-sequence translation that led to attention.",
+    blurb="What a language model is, from simple n gram counts to recurrent neural networks that carry a memory from word to word, why they forget, how LSTMs fixed that, and the bottleneck in sequence to sequence translation that led to attention.",
     fact="Claude Shannon generated surprisingly readable fake English in 1948 by choosing each word based on the word before it, using statistics he counted by hand from books. It was the first language model.",
     sections=[
         Section("What a language model does", """
@@ -314,9 +314,9 @@ To **generate** text, a model repeats one simple loop:
 2. Choose one, usually by sampling from those probabilities.
 3. Add it to the text, and go back to step 1.
 
-Generating one token at a time, each time feeding the output back in as input, is called **autoregressive** generation. Every chatbot works this way: an essay is hundreds of next-token predictions in a row.
+Generating one token at a time, each time feeding the output back in as input, is called **autoregressive** generation. Every chatbot works this way: an essay is hundreds of next token predictions in a row.
 """),
-        Section("N-gram models: counting what comes next", """
+        Section("N gram models: counting what comes next", """
 The simplest language model just counts. A **bigram** model estimates the chance of each word from the word before it:
 
 !info Bigram probability :: P(next word | previous word) = count(previous, next) ÷ count(previous)
@@ -329,14 +329,14 @@ In the sentence set "the cat sat on the mat . the dog sat on the log . the cat s
 | mat | 2 | 0.22 |
 | log | 1 | 0.11 |
 
-An **n-gram** model looks at the previous n − 1 words. Longer contexts predict better but become hopelessly **sparse**: most five-word sequences never appear in any training text at all, so the counts are zero. Smoothing tricks help, but n-gram models can never use more than a few words of context.
+An **n gram** model looks at the previous n − 1 words. Longer contexts predict better but become hopelessly **sparse**: most five word sequences never appear in any training text at all, so the counts are zero. Smoothing tricks help, but n gram models can never use more than a few words of context.
 """),
         Section("Perplexity: how surprised is the model?", """
 Language models are compared by **perplexity**, which measures how surprised a model is by real text:
 
-!info Perplexity :: perplexity = e to the power of the average cross-entropy loss per token
+!info Perplexity :: perplexity = e to the power of the average cross entropy loss per token
 
-A perplexity of 20 means the model is, on average, as uncertain as if it were choosing uniformly among 20 equally likely words. Lower is better. On a standard benchmark of news text, the best n-gram models scored perplexities well over 100; neural language models brought that down to the teens and below.
+A perplexity of 20 means the model is, on average, as uncertain as if it were choosing uniformly among 20 equally likely words. Lower is better. On a standard benchmark of news text, the best n gram models scored perplexities well over 100; neural language models brought that down to the teens and below.
 """),
         Section("Recurrent neural networks", """
 A **recurrent neural network (RNN)** reads a sequence one token at a time and carries a **hidden state**, a vector that acts as its memory of everything so far.
@@ -352,7 +352,7 @@ The same weights W and U are used at every step, so an RNN can handle sequences 
 The gradient from a word 50 steps back passes through 50 multiplications by W and 50 tanh slopes. Just as in deep networks (Level 6), it usually vanishes, so a plain RNN struggles to connect "The keys to the cabinet, which I left in the kitchen last week, ___" back to "keys" when choosing between "is" and "are".
 """),
         Section("LSTMs: learning what to remember", """
-The **long short-term memory** network (LSTM), invented by Sepp Hochreiter and Jürgen Schmidhuber in 1997, adds a separate **cell state**, a memory line running along the sequence that information can travel on almost unchanged, plus three **gates** that learn what to do with it:
+The **long short term memory** network (LSTM), invented by Sepp Hochreiter and Jürgen Schmidhuber in 1997, adds a separate **cell state**, a memory line running along the sequence that information can travel on almost unchanged, plus three **gates** that learn what to do with it:
 
 !diagram ai-lstm-cell
 
@@ -366,9 +366,9 @@ Each gate is a sigmoid layer outputting values between 0 (block) and 1 (let thro
 LSTMs powered the 2016 version of Google Translate, speech recognition in phones and much more, until transformers replaced them.
 """),
         Section("Sequence to sequence, and the bottleneck", """
-For translation, a **sequence-to-sequence** model (2014) uses two RNNs:
+For translation, a **sequence to sequence** model (2014) uses two RNNs:
 
-- an **encoder** reads the whole source sentence and squeezes it into its final hidden state, one fixed-size vector;
+- an **encoder** reads the whole source sentence and squeezes it into its final hidden state, one fixed size vector;
 - a **decoder** generates the translation word by word, starting from that vector.
 
 !diagram ai-seq2seq
@@ -377,7 +377,7 @@ The weakness is obvious from the picture: the meaning of the entire sentence, ho
 
 In 2014 Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio let the decoder **look back** at every encoder state, weighting them by relevance at each step. They called it **attention**. Three years later, a team at Google asked what would happen if you kept the attention and threw the recurrence away. That is Level 10.
 """),
-        Section("Hands-on: language models from scratch", """
+        Section("Hands on: language models from scratch", """
 ### A bigram model that writes
 
 ```python
@@ -433,7 +433,7 @@ for s in ["the cat sat on the mat", "the dog sat on the log", "mat the on sat ca
 
 ### A recurrent memory
 
-This one-number RNN state remembers that it saw a "1", and that memory fades with every step, which is the forgetting problem in miniature.
+This one number RNN state remembers that it saw a "1", and that memory fades with every step, which is the forgetting problem in miniature.
 
 ```python
 import math
@@ -457,21 +457,21 @@ for t, x in enumerate(sequence):
 + Explain what perplexity measures and whether lower or higher is better
 + Describe how an RNN carries a hidden state, and why plain RNNs forget
 + Describe the three gates of an LSTM and why its cell state helps
-+ Explain the bottleneck in sequence-to-sequence models and how attention began
++ Explain the bottleneck in sequence to sequence models and how attention began
 """),
     ],
     keyterms=[
         ("Language model", "A model that assigns probabilities to text, usually by predicting the next token."),
         ("Autoregressive generation", "Producing text one token at a time, feeding each output back in as input."),
-        ("N-gram", "A sequence of n words; an n-gram model predicts a word from the n − 1 before it."),
+        ("N gram", "A sequence of n words; an n gram model predicts a word from the n − 1 before it."),
         ("Sparsity", "Most possible word sequences never appear in training data, so their counts are zero."),
-        ("Perplexity", "e to the power of the average cross-entropy per token: how many choices the model is effectively unsure between."),
+        ("Perplexity", "e to the power of the average cross entropy per token: how many choices the model is effectively unsure between."),
         ("Recurrent neural network (RNN)", "A network that processes a sequence step by step, carrying a hidden state forward."),
         ("Hidden state", "The vector an RNN passes from step to step as its memory of the sequence so far."),
         ("Backpropagation through time", "Training an RNN by backpropagating through its unrolled steps."),
-        ("LSTM", "Long short-term memory: an RNN with a cell state and gates that learn what to forget, store and output."),
+        ("LSTM", "Long short term memory: an RNN with a cell state and gates that learn what to forget, store and output."),
         ("Sequence to sequence", "An encoder network that reads an input sequence and a decoder that generates an output sequence."),
-        ("Bottleneck", "Forcing all of a sequence's information through one fixed-size vector."),
+        ("Bottleneck", "Forcing all of a sequence's information through one fixed size vector."),
     ],
     mistakes=[
         "Thinking a language model looks up answers. It predicts likely next tokens, one at a time.",
@@ -487,7 +487,7 @@ When training a sequence model, the input at each step is the **real** previous 
 
 ### Why RNNs were slow to train
 
-An RNN must compute step 2 after step 1, step 3 after step 2, and so on, so a 1,000-token sequence takes 1,000 sequential steps that cannot run in parallel, leaving most of a GPU idle. The transformer's attention compares all positions at once, turning a sequence into one big matrix multiplication. That parallelism, more than any other single factor, is why transformers could be trained on vastly more data and replaced RNNs almost everywhere after 2017.
+An RNN must compute step 2 after step 1, step 3 after step 2, and so on, so a 1,000 token sequence takes 1,000 sequential steps that cannot run in parallel, leaving most of a GPU idle. The transformer's attention compares all positions at once, turning a sequence into one big matrix multiplication. That parallelism, more than any other single factor, is why transformers could be trained on vastly more data and replaced RNNs almost everywhere after 2017.
 """,
     quiz=[
         Q("What does a language model predict?",
@@ -503,7 +503,7 @@ An RNN must compute step 2 after step 1, step 3 after step 2, and so on, so a 1,
         Q("'the' appears 10 times before another word, followed by 'cat' 4 times. What is P(cat | the) in a bigram model?",
           ["0.4", "4", "0.1", "0.04"], 0,
           "count(the, cat) ÷ count(the) = 4 ÷ 10."),
-        Q("Why can n-gram models not use long contexts?",
+        Q("Why can n gram models not use long contexts?",
           ["Most long word sequences never appear, so the counts are zero",
            "Computers cannot store sequences longer than three words",
            "Long contexts always make the predictions less accurate",
@@ -526,15 +526,15 @@ An RNN must compute step 2 after step 1, step 3 after step 2, and so on, so a 1,
           ["Decides which parts of the cell state to erase", "Deletes training examples",
            "Resets the model after each sentence", "Chooses the next word"], 0,
           "The input gate decides what to write and the output gate what to pass on."),
-        Q("What was the bottleneck in early sequence-to-sequence translation?",
-          ["The whole source sentence had to fit into one fixed-size vector",
+        Q("What was the bottleneck in early sequence to sequence translation?",
+          ["The whole source sentence had to fit into one fixed size vector",
            "The decoder could only produce one word per sentence",
            "The vocabulary held fewer than one hundred words",
            "The encoder could not read punctuation marks"], 0,
           "Long sentences lost information, which attention fixed by letting the decoder look back."),
         Q("Who first generated text with word statistics, in 1948?",
           ["Claude Shannon", "Alan Turing", "John McCarthy", "Geoffrey Hinton"], 0,
-          "His paper founding information theory included the first n-gram style language model."),
+          "His paper founding information theory included the first n gram style language model."),
     ],
     exam=[
         EQ("Explain how a language model generates a paragraph of text.", 4,
@@ -551,12 +551,12 @@ An RNN must compute step 2 after step 1, step 3 after step 2, and so on, so a 1,
             MP("RNNs generalise through learned weights but forget over long sequences / vanishing gradients", ["vanish", "forget", "long", "learned", "generalis"])],
            "A bigram model simply counts how often each word follows each other word, so it predicts the next word from only the previous one, and it cannot handle combinations it never saw because their counts are zero. A recurrent neural network instead reads the sequence one token at a time and carries a hidden state vector that summarises everything so far, so in principle it can use the whole context, and its learned weights let it generalise to new combinations. However, plain RNNs suffer from vanishing gradients, so in practice they forget words more than a few dozen steps back, which LSTMs improved.",
            command="Compare"),
-        EQ("Explain the bottleneck problem in sequence-to-sequence models and how attention addressed it.", 4,
-           [MP("The encoder compresses the whole input into one fixed-size vector", ["one vector", "single vector", "fixed-size", "fixed size", "final hidden state"]),
+        EQ("Explain the bottleneck problem in sequence to sequence models and how attention addressed it.", 4,
+           [MP("The encoder compresses the whole input into one fixed size vector", ["one vector", "single vector", "fixed-size", "fixed size", "final hidden state"]),
             MP("Information is lost for long sentences", ["long", "lost", "worse", "information"]),
             MP("Attention lets the decoder look at all encoder states", ["look", "every", "encoder states", "back"]),
             MP("Weighted by how relevant each is at each step", ["weight", "relevant", "relevance", "focus"])],
-           "In a sequence-to-sequence model the encoder reads the whole source sentence and squeezes it into its final hidden state, a single fixed-size vector, which is all the decoder receives. However long the sentence, its meaning must pass through that one vector, so information is lost and translation quality falls for long sentences. Attention removes the bottleneck by letting the decoder look back at every one of the encoder's hidden states at each step, weighting them by how relevant each is to the word being produced, so it can focus on the right part of the source.",
+           "In a sequence to sequence model the encoder reads the whole source sentence and squeezes it into its final hidden state, a single fixed size vector, which is all the decoder receives. However long the sentence, its meaning must pass through that one vector, so information is lost and translation quality falls for long sentences. Attention removes the bottleneck by letting the decoder look back at every one of the encoder's hidden states at each step, weighting them by how relevant each is to the word being produced, so it can focus on the right part of the source.",
            command="Explain"),
     ],
 )

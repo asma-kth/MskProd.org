@@ -675,7 +675,7 @@ def _examq_html(q: EQ, i: int, slug: str) -> str:
              self_mark, quote(label, safe=""), ico("i-camera"))
 
 
-def render_exam(topic_slug: str, questions: List[EQ], title: str = "Exam-style questions",
+def render_exam(topic_slug: str, questions: List[EQ], title: str = "Exam style questions",
                 lead: str = "", heading_level: str = "h2") -> str:
     if not questions:
         return ""
@@ -909,7 +909,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     if topic.exam:
         # Coursework topics have no exam, so their written practice is not
         # counted as exam marks.
-        kind = "exam marks" if topic.exam_title == "Exam-style questions" else "marks of written practice"
+        kind = "exam marks" if topic.exam_title == "Exam style questions" else "marks of written practice"
         badges.append('<span class="badge">%s %d %s</span>' % (ico("i-paper"), sum(q.marks for q in topic.exam), kind))
 
     nav_html = ""
@@ -969,7 +969,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
                  % (stretch_all, ico("i-target"))) if stretch_all else "")) if (worksheet_link or stretch_all) else "",
              _unit_exams_aside(topic))
 
-    desc = topic.blurb if len(topic.blurb) > 70 else topic.blurb + " Full explanation, a ten question check and five auto marked exam-style questions."
+    desc = topic.blurb if len(topic.blurb) > 70 else topic.blurb + " Full explanation, a ten question check and five auto marked exam style questions."
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org",
         "@type": "LearningResource",

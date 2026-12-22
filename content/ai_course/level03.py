@@ -57,11 +57,11 @@ A microphone measures air pressure thousands of times a second. CD quality audio
 
 Every character already has a number (its Unicode code point: "A" is 65). Models usually work with bigger pieces called **tokens**, each given an ID from a fixed vocabulary. Level 9 shows how modern models split text into tokens and turn each one into a list of meaningful numbers.
 
-### Categories: one-hot encoding
+### Categories: one hot encoding
 
 You cannot just number categories, because the numbers imply an order and a size that are not there. If red = 1, green = 2 and blue = 3, a model may conclude blue is "three times" red, or that green is the average of red and blue.
 
-**One-hot encoding** gives each category its own column, with a 1 in the column that applies and 0 everywhere else:
+**One hot encoding** gives each category its own column, with a 1 in the column that applies and 0 everywhere else:
 
 | Colour | is_red | is_green | is_blue |
 | red | 1 | 0 | 0 |
@@ -70,7 +70,7 @@ You cannot just number categories, because the numbers imply an order and a size
 
 For **ordinal** categories, where the order is real (small, medium, large), plain numbers 0, 1, 2 are fine.
 
-!warn One-hot gets big :: A vocabulary of 50,000 words one-hot encoded makes every word a list of 50,000 numbers with a single 1. Worse, every word is equally different from every other: "cat" is as far from "kitten" as from "volcano". Embeddings, in Level 9, fix both problems.
+!warn One hot gets big :: A vocabulary of 50,000 words one hot encoded makes every word a list of 50,000 numbers with a single 1. Worse, every word is equally different from every other: "cat" is as far from "kitten" as from "volcano". Embeddings, in Level 9, fix both problems.
 """),
         Section("Scalars, vectors, matrices and tensors", """
 AI engineers describe data by its **shape**.
@@ -101,14 +101,14 @@ Features are often on wildly different scales. House size might run from 50 to 3
 ### Two standard fixes
 
 | Method | Formula | Result |
-| **Min-max normalisation** | (x − min) ÷ (max − min) | Every value between 0 and 1 |
-| **Standardisation (z-score)** | (x − mean) ÷ standard deviation | Mean 0, standard deviation 1; values usually between −3 and 3 |
+| **Min max normalisation** | (x − min) ÷ (max − min) | Every value between 0 and 1 |
+| **Standardisation (z score)** | (x − mean) ÷ standard deviation | Mean 0, standard deviation 1; values usually between −3 and 3 |
 
-Standardisation copes better with outliers, because one huge value would squash every other min-max value towards 0.
+Standardisation copes better with outliers, because one huge value would squash every other min max value towards 0.
 
 !key Fit on training data only :: Work out the min, max, mean and standard deviation from the **training** data, then apply those same numbers to the validation and test data and to every future input. Computing them from all the data lets information from the test set leak into training.
 """),
-        Section("Hands-on: turning things into numbers", """
+        Section("Hands on: turning things into numbers", """
 ### An image is a list of lists
 
 ```python
@@ -135,7 +135,7 @@ inverted = [[255 - p for p in row] for row in image]
 show(inverted)
 ```
 
-### One-hot encoding, scaling and distance
+### One hot encoding, scaling and distance
 
 ```python
 import math
@@ -151,7 +151,7 @@ for c in colours:
 A, B, C = (100, 2), (102, 5), (130, 2)
 print("Unscaled: A to B", round(math.dist(A, B), 2), " A to C", round(math.dist(A, C), 2))
 
-# Min-max scale each feature using ranges from the training data
+# Min max scale each feature using ranges from the training data
 size_lo, size_hi, bed_lo, bed_hi = 50, 300, 1, 6
 def scale(h):
     return ((h[0] - size_lo) / (size_hi - size_lo), (h[1] - bed_lo) / (bed_hi - bed_lo))
@@ -173,10 +173,10 @@ A school wants to predict whether a student will be late tomorrow. In a group, l
         Section("Level check", """
 + Describe a dataset in terms of examples, features and labels
 + Explain how a colour image is stored as numbers, and work out its size from its shape
-+ Explain why categories need one-hot encoding, and when plain numbers are fine
++ Explain why categories need one hot encoding, and when plain numbers are fine
 + Name and give the shape of a scalar, vector, matrix and tensor
 + Calculate a dot product and say what it measures
-+ Explain why features are scaled and the difference between min-max and standardisation
++ Explain why features are scaled and the difference between min max and standardisation
 """),
     ],
     keyterms=[
@@ -186,7 +186,7 @@ A school wants to predict whether a student will be late tomorrow. In a group, l
         ("Feature engineering", "Choosing, building and transforming features so a model can learn from them."),
         ("Pixel", "One point in an image, stored as a brightness or as red, green and blue values from 0 to 255."),
         ("Channel", "One layer of an image's values, such as its red, green or blue values."),
-        ("One-hot encoding", "Turning a category into a vector with a 1 in its own position and 0 everywhere else."),
+        ("One hot encoding", "Turning a category into a vector with a 1 in its own position and 0 everywhere else."),
         ("Tensor", "A block of numbers with any number of dimensions; scalars, vectors and matrices are tensors of rank 0, 1 and 2."),
         ("Dot product", "The sum of the products of two vectors' matching entries, measuring how much they point the same way."),
         ("Normalisation", "Rescaling a feature into a fixed range, usually 0 to 1, with (x − min) ÷ (max − min)."),
@@ -202,7 +202,7 @@ A school wants to predict whether a student will be late tomorrow. In a group, l
     grade="""
 ### The curse of dimensionality
 
-Every feature adds a dimension. With 784 pixel features, each MNIST digit is a point in 784-dimensional space, and high-dimensional spaces behave strangely. The volume grows so fast that data becomes sparse: to keep the same density of examples, doubling the number of features can require squaring the amount of data. Distances also become less meaningful, because most points end up roughly the same distance apart.
+Every feature adds a dimension. With 784 pixel features, each MNIST digit is a point in 784 dimensional space, and high dimensional spaces behave strangely. The volume grows so fast that data becomes sparse: to keep the same density of examples, doubling the number of features can require squaring the amount of data. Distances also become less meaningful, because most points end up roughly the same distance apart.
 
 This is why engineers reduce dimensions (Level 4 mentions principal component analysis), choose features carefully, and why deep learning's ability to **learn** compact features from raw data was such a breakthrough. A network's hidden layers are, in effect, automatic feature engineering.
 """,
@@ -216,7 +216,7 @@ This is why engineers reduce dimensions (Level 4 mentions principal component an
         Q("How many numbers does a 224 × 224 colour image contain?",
           ["150,528", "50,176", "672", "224"], 0,
           "224 × 224 pixels × 3 channels (red, green, blue) = 150,528."),
-        Q("Why is one-hot encoding used for a feature such as 'favourite sport'?",
+        Q("Why is one hot encoding used for a feature such as 'favourite sport'?",
           ["Numbering sports would imply a false order and sizes",
            "It makes the dataset smaller and faster to train on",
            "Models are not able to store any text in memory",
@@ -225,7 +225,7 @@ This is why engineers reduce dimensions (Level 4 mentions principal component an
         Q("Which of these is a matrix?",
           ["A greyscale image of 28 × 28 pixels", "A single temperature reading",
            "One house described by three features", "A batch of 32 colour images"], 0,
-          "A matrix has two dimensions. One house is a vector; a batch of colour images is a 4-dimensional tensor."),
+          "A matrix has two dimensions. One house is a vector; a batch of colour images is a 4 dimensional tensor."),
         Q("What is [2, 0, 1] · [3, 5, 4]?",
           ["10", "9", "15", "24"], 0,
           "2×3 + 0×5 + 1×4 = 6 + 0 + 4 = 10."),
@@ -233,7 +233,7 @@ This is why engineers reduce dimensions (Level 4 mentions principal component an
           ["They point in a similar direction", "They point in opposite directions",
            "They are unrelated", "One of them is zero"], 0,
           "Positive means similar direction, zero means unrelated, negative means opposite."),
-        Q("What does min-max normalisation do?",
+        Q("What does min max normalisation do?",
           ["Rescales a feature so its values lie between 0 and 1",
            "Removes the largest and smallest values",
            "Makes the mean of a feature equal to its maximum",
@@ -245,7 +245,7 @@ This is why engineers reduce dimensions (Level 4 mentions principal component an
            "The training data has no outliers", "It makes training faster"], 0,
           "The test set must be unseen to give an honest result, so it cannot shape any part of training, scaling included."),
         Q("Which feature is ordinal?",
-          ["T-shirt size: small, medium or large",
+          ["T shirt size: small, medium or large",
            "Eye colour: blue, brown or green",
            "Country of birth: UK, India or Brazil",
            "Height in centimetres: 152, 167 or 181"], 0,
@@ -265,9 +265,9 @@ This is why engineers reduce dimensions (Level 4 mentions principal component an
         EQ("A model predicts house prices using floor area in square metres and number of bedrooms. Explain why the features should be scaled, and describe one way to scale them.", 4,
            [MP("The features are on very different scales / ranges", ["different scale", "range", "bigger numbers", "larger values", "runs to hundreds", "run from 1 to", "hundreds", "different ranges", "different sizes"]),
             MP("The larger feature dominates distances or slows training", ["dominate", "distance", "slow", "outweigh", "unequal"]),
-            MP("Min-max: (x − min) ÷ (max − min), or standardise: (x − mean) ÷ standard deviation", ["min", "max", "mean", "standard deviation", "z-score"]),
+            MP("Min max: (x − min) ÷ (max − min), or standardise: (x − mean) ÷ standard deviation", ["min", "max", "mean", "standard deviation", "z-score"]),
             MP("Using statistics from the training data only", ["training data", "training set", "train only", "leak"])],
-           "Floor area runs to hundreds while bedrooms run from 1 to about 6, so without scaling the floor area would dominate any distance calculation and gradient descent would train slowly and unevenly. Min-max normalisation fixes this by replacing each value with (x − min) ÷ (max − min), putting both features between 0 and 1. The min and max must be taken from the training data only and then applied unchanged to test data and new inputs.",
+           "Floor area runs to hundreds while bedrooms run from 1 to about 6, so without scaling the floor area would dominate any distance calculation and gradient descent would train slowly and unevenly. Min max normalisation fixes this by replacing each value with (x − min) ÷ (max − min), putting both features between 0 and 1. The min and max must be taken from the training data only and then applied unchanged to test data and new inputs.",
            command="Explain"),
         EQ("Calculate the dot product of [3, −1, 2] and [1, 4, 2], showing your working, and state what the sign of the answer tells you.", 3,
            [MP("3×1 + (−1)×4 + 2×2", ["3 - 4 + 4", "3 -4 +4", "3×1", "3x1", "(-1)", "-4"]),
@@ -357,9 +357,9 @@ A model learns the patterns in its data, including the unfair ones. Bias can ent
 !diagram ai-bias-pipeline
 
 | Type | What happens | Real example |
-| **Sampling bias** | The data does not represent the people the system will serve | The 2018 Gender Shades study found commercial face analysis systems misclassified the gender of darker-skinned women up to **34.7%** of the time, against **0.8%** for lighter-skinned men |
+| **Sampling bias** | The data does not represent the people the system will serve | The 2018 Gender Shades study found commercial face analysis systems misclassified the gender of darker skinned women up to **34.7%** of the time, against **0.8%** for lighter skinned men |
 | **Historical bias** | The data accurately records an unfair past | An experimental recruiting tool, reported in 2018, learned from ten years of mostly male CVs to mark down CVs containing the word "women's". It was scrapped |
-| **Measurement bias** | The feature measured is a poor stand-in for what matters | A 2019 study in *Science* found a widely used US health algorithm used past healthcare **spending** to stand in for health **need**, so it underestimated the needs of Black patients who had less spent on them |
+| **Measurement bias** | The feature measured is a poor stand in for what matters | A 2019 study in *Science* found a widely used US health algorithm used past healthcare **spending** to stand in for health **need**, so it underestimated the needs of Black patients who had less spent on them |
 | **Labelling bias** | Labellers' assumptions become the "truth" | Different groups of labellers rate the same text as offensive at very different rates |
 | **Feedback loops** | The model's decisions shape the next data | Sending more patrols where a model predicts crime records more crime there, which "confirms" the prediction |
 
@@ -368,9 +368,9 @@ A model learns the patterns in its data, including the unfair ones. Bias can ent
 - Check who and what is **missing** from the data before training
 - **Audit by subgroup**: a good overall accuracy can hide a much worse result for one group
 - Document datasets with a **datasheet** (what was collected, how, by whom, and its gaps), an idea proposed by Timnit Gebru and colleagues in 2018
-- Keep people involved in high-stakes decisions, and let those affected challenge them
+- Keep people involved in high stakes decisions, and let those affected challenge them
 """),
-        Section("Hands-on: splitting, auditing and the accuracy trap", """
+        Section("Hands on: splitting, auditing and the accuracy trap", """
 ### A reproducible split
 
 ```python
@@ -451,7 +451,7 @@ An overall score of 94.5% looks excellent, until the audit shows one group gets 
 
 ### Activity: who is missing?
 
-A company trains a voice assistant on 10,000 hours of speech recorded by its own staff in one city. In groups, list who is likely to be under-represented, what would go wrong for them, and what data you would collect to fix it.
+A company trains a voice assistant on 10,000 hours of speech recorded by its own staff in one city. In groups, list who is likely to be underrepresented, what would go wrong for them, and what data you would collect to fix it.
 """),
         Section("Level check", """
 + Describe four sources of training data and a risk of each
@@ -472,7 +472,7 @@ A company trains a voice assistant on 10,000 hours of speech recorded by its own
         ("Label noise", "Training examples whose labels are wrong."),
         ("Sampling bias", "Data that does not represent the population the system will be used on."),
         ("Historical bias", "Data that accurately records an unfair past, which a model then learns to repeat."),
-        ("Measurement bias", "Using a feature that is a poor stand-in for the thing that really matters."),
+        ("Measurement bias", "Using a feature that is a poor stand in for the thing that really matters."),
         ("Datasheet for a dataset", "A document describing how a dataset was made, what it contains, and its gaps and intended uses."),
     ],
     mistakes=[
@@ -484,9 +484,9 @@ A company trains a voice assistant on 10,000 hours of speech recorded by its own
         "Reporting one overall score without checking how the model does for each group of people it affects.",
     ],
     grade="""
-### Data-centric AI
+### Data centric AI
 
-For years research competed on better models for fixed datasets. Andrew Ng and others have argued for **data-centric AI**: hold the model fixed and systematically improve the data. In practice, cleaning labels, adding examples of the cases the model gets wrong and making the data consistent often helps more than a cleverer architecture.
+For years research competed on better models for fixed datasets. Andrew Ng and others have argued for **data centric AI**: hold the model fixed and systematically improve the data. In practice, cleaning labels, adding examples of the cases the model gets wrong and making the data consistent often helps more than a cleverer architecture.
 
 Professional teams also **version** their data the way they version code, so every model can be traced back to exactly which data trained it. When a model misbehaves months later, that record is the first thing anyone asks for.
 """,
@@ -523,7 +523,7 @@ Professional teams also **version** their data the way they version code, so eve
            "Set it to 0", "Set it to the largest age in the data",
            "Delete the age column from every row"], 0,
           "0 or the maximum would create false outliers; the median or dropping the row are standard fixes."),
-        Q("A face recognition system was trained mostly on photos of lighter-skinned men. Which bias is this?",
+        Q("A face recognition system was trained mostly on photos of lighter skinned men. Which bias is this?",
           ["Sampling bias", "Measurement bias", "Label noise", "Data leakage"], 0,
           "The data does not represent the people the system will be used on."),
         Q("A recruiting model learns from ten years of past hiring decisions that favoured men. Which bias is this?",
@@ -562,7 +562,7 @@ Professional teams also **version** their data the way they version code, so eve
             MP("A valid example of it", ["face", "recruit", "CV", "health", "spending", "police", "labeller"]),
             MP("A second, different type named and described", ["sampling", "historical", "measurement", "labelling", "feedback"]),
             MP("A valid example of the second", ["face", "recruit", "CV", "health", "spending", "police", "labeller"])],
-           "Sampling bias happens when the data does not represent the people the system will be used on. For example, face analysis systems trained mostly on lighter-skinned faces were found in 2018 to misclassify darker-skinned women far more often. Historical bias happens when data accurately records an unfair past. For example, a recruiting tool trained on ten years of mostly male CVs learned to mark down CVs containing the word women's.",
+           "Sampling bias happens when the data does not represent the people the system will be used on. For example, face analysis systems trained mostly on lighter skinned faces were found in 2018 to misclassify darker skinned women far more often. Historical bias happens when data accurately records an unfair past. For example, a recruiting tool trained on ten years of mostly male CVs learned to mark down CVs containing the word women's.",
            command="Describe"),
     ],
 )

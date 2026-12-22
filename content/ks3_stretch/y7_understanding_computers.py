@@ -140,7 +140,7 @@ LESSONS = [
             Blitz("What is binary 01001010 in denary?",
                   options=["74", "75", "37", "148"],
                   explain="64 + 8 + 2 = 74."),
-            Blitz("What is 12 in 8-bit binary?",
+            Blitz("What is 12 in 8 bit binary?",
                   options=["00001100", "00001010", "00001110", "00011000"],
                   explain="12 = 8 + 4."),
             Blitz("In binary, each column is worth twice the column to its right.", kind="tf", answer=True,
@@ -150,7 +150,7 @@ LESSONS = [
                   explain="Each column is worth twice the one to its right."),
             Blitz("Convert binary 00010001 to denary.", kind="type", accept=["17"],
                   explain="16 + 1 = 17."),
-            Blitz("What is 50 in 8-bit binary?",
+            Blitz("What is 50 in 8 bit binary?",
                   options=["00110010", "00110001", "00101010", "01010000"],
                   explain="50 = 32 + 16 + 2."),
             Blitz("Which TWO of these binary numbers are even?", kind="multi", n=2,
@@ -175,7 +175,7 @@ LESSONS = [
                 MP("Working: the 64, 32 and 1 columns hold a 1", ["64", "32"]),
                 MP("The answer is 97", ["97"]),
             ], "64 + 32 + 1 = 97.", command="Convert"),
-            Written("Convert 100 to 8-bit binary, showing your working.", 2, [
+            Written("Convert 100 to 8 bit binary, showing your working.", 2, [
                 MP("Working: 100 = 64 + 32 + 4", ["64", "32"]),
                 MP("The answer is 01100100", ["01100100", "1100100"]),
             ], "100 = 64 + 32 + 4, so it is 01100100.", command="Convert"),
@@ -186,7 +186,7 @@ LESSONS = [
                command="Explain"),
         ],
         long=[
-            Written("Explain, step by step, how to convert 77 into 8-bit binary.", 4, [
+            Written("Explain, step by step, how to convert 77 into 8 bit binary.", 4, [
                 MP("Write down the place values from 128 to 1", ["place values", "128"]),
                 MP("Work from the left, asking whether each place value fits", ["from the left", "fit", "fits", "biggest first"]),
                 MP("64 fits, leaving 13", ["64", "13"]),
@@ -215,13 +215,13 @@ LESSONS = [
             Pick("Which binary number is bigger?",
                  "10000000", "01111111",
                  "10000000 is 128. 01111111 is 127."),
-            Pick("What is 6 in 4-bit binary?",
+            Pick("What is 6 in 4 bit binary?",
                  "0110", "0101",
                  "6 = 4 + 2. 0101 is 5."),
             Pick("Is binary 00001001 odd or even?",
                  "Odd", "Even",
                  "The last bit is 1, so it is odd: 8 + 1 = 9."),
-            Pick("What is the leftmost column worth in 8-bit binary?",
+            Pick("What is the leftmost column worth in 8 bit binary?",
                  "128", "256",
                  "The eight columns are 1, 2, 4, 8, 16, 32, 64 and 128."),
             Pick("Why is binary used inside computers?",

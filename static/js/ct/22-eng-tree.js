@@ -23,12 +23,12 @@
     var wrongHead = slots.filter(function (s) { return s && headIds(d).indexOf(s) < 0; });
     if (wrongHead.length) {
       var h = find(d, wrongHead[0]);
-      return { ok: false, wrong: wrongHead, stage: slots.indexOf(wrongHead[0]), msg: (h && h.why) || "That is not one of the sub-problems." };
+      return { ok: false, wrong: wrongHead, stage: slots.indexOf(wrongHead[0]), msg: (h && h.why) || "That is not one of the sub problems." };
     }
-    if (empty) return { ok: false, incomplete: true, msg: "Fill every sub-problem box first." };
+    if (empty) return { ok: false, incomplete: true, msg: "Fill every sub problem box first." };
     if (d.ordered) {
       for (var i = 0; i < d.heads.length; i++) {
-        if (slots[i] !== d.heads[i].id) return { ok: false, wrong: [slots[i]], stage: i, msg: d.orderWhy || "The sub-problems are in the wrong order." };
+        if (slots[i] !== d.heads[i].id) return { ok: false, wrong: [slots[i]], stage: i, msg: d.orderWhy || "The sub problems are in the wrong order." };
       }
     }
     var wrong = [], missing = 0, firstWhy = "", stage = -1;
@@ -98,14 +98,14 @@
         st.slots.forEach(function (hid, i) {
           var col = CT.el("div", { class: "ctr-col" });
           var head = CT.el("div", { class: "ctr-head" + (hid ? " is-full" : "") + (hid && given(hid) ? " is-given" : ""),
-            "data-zone": given(hid) ? null : "slot-" + i, "data-zone-label": "sub-problem box " + (i + 1) });
+            "data-zone": given(hid) ? null : "slot-" + i, "data-zone-label": "sub problem box " + (i + 1) });
           if (hid) {
             var hd = find(d, hid);
             if (given(hid)) head.appendChild(CT.el("div", { class: "ctr-headtxt" }, [hd.icon ? CT.ico(hd.icon) : null, " ", hd.text]));
             else { var hc = CT.card(hd); hc.classList.add("is-head"); if (wrong[hid]) hc.classList.add("is-wrong"); head.appendChild(hc); }
           } else {
-            head.appendChild(CT.el("span", { class: "ctr-empty" }, "Sub-problem " + (i + 1)));
-            head.appendChild(CT.el("button", { type: "button", class: "ct-drop", "aria-label": "Put the picked card in sub-problem box " + (i + 1) }, "Put here"));
+            head.appendChild(CT.el("span", { class: "ctr-empty" }, "Sub problem " + (i + 1)));
+            head.appendChild(CT.el("button", { type: "button", class: "ct-drop", "aria-label": "Put the picked card in sub problem box " + (i + 1) }, "Put here"));
           }
           col.appendChild(head);
           var under = CT.el("div", { class: "ctr-under ct-zone" + (hid ? "" : " is-off"), "data-zone": hid ? "under-" + i : null,

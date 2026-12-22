@@ -222,7 +222,7 @@ def _life():
         cv.add(cv.text(x0 + 117, 442, l1, 12.5, 700, fill=INK), cv.text(x0 + 117, 462, l2, 12.5, 700, fill=INK))
     cv.add(P.badge(cv, 42, 312, 2))
     return figure(
-        "life-glider", cv, "Conway's Game of Life: a five-cell glider moves across the grid because of three simple rules",
+        "life-glider", cv, "Conway's Game of Life: a five cell glider moves across the grid because of three simple rules",
         "Five small grids show the same five live cells, the glider, in generations 0 to 4. Its shape changes in each of the first four steps and "
         "in generation 4 it is the original shape again, moved one square down and one square right. A red dashed outline in the last grid marks "
         "where it started. Below, the three rules. A live cell with 2 or 3 live neighbours survives. A live cell with fewer than 2 or more than 3 "
@@ -308,13 +308,13 @@ def _knn():
         cv.add(cv.text(750, y + 18, str(votes[label]), 15, 800, anchor="end", fill=INK, mono=True))
     cv.add(P.badge(cv, 528, 66, 2))
     return figure(
-        "knn-vote", cv, "k-nearest neighbours: a new fruit is classified by a vote of the three stored fruits closest to it",
+        "knn-vote", cv, "k nearest neighbours: a new fruit is classified by a vote of the three stored fruits closest to it",
         "A scatter chart of stored fruit with weight along the bottom and sweetness up the side. Apples are red circles, mostly high up, and lemons "
         "are yellow squares, mostly low down. A purple star marks a new fruit that has not been classified yet, in the middle of the chart. A "
         "dashed circle around it holds its three nearest neighbours, joined to it by lines: one lemon and two apples. On the right, the three "
         "steps: measure the distance to every stored fruit, keep the three nearest, and let them vote. Apple gets 2 votes and lemon gets 1, so the "
         "new fruit is predicted to be an apple. The single nearest neighbour is a lemon, so with k equal to 1 the answer would have been wrong.",
-        ["k-NN stores the examples and does no training. To classify a new item it looks at the items closest to it.",
+        ["k NN stores the examples and does no training. To classify a new item it looks at the items closest to it.",
          "The k nearest each get one vote and the most common label wins. A small k trusts one odd neighbour, so a larger k is steadier."],
         "Both features must be scaled to the same range first, or the one with the biggest numbers decides every distance.")
 

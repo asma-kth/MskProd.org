@@ -73,7 +73,7 @@ class CodeTask:
 
 @dataclass
 class EQ:
-    """One exam-style question.
+    """One exam style question.
 
     Most questions are written answers, marked against mark points. A paper can
     also use the closed formats the real papers print, each marked exactly:
@@ -292,7 +292,7 @@ class Topic:
     minutes: int = 25
     # R094 and R097 are internally assessed: there is no written paper, so
     # their written practice is not called "exam-style questions".
-    exam_title: str = "Exam-style questions"
+    exam_title: str = "Exam style questions"
 
 
 @dataclass

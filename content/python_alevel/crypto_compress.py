@@ -10,7 +10,7 @@ TOPIC = Topic(
     spec="A Level 19",
     icon="i-lock",
     minutes=70,
-    blurb="Data exchange from the inside. Write run length encoding, dictionary coding and Huffman coding, break a Caesar cipher by frequency analysis, use the unbreakable one-time pad, build RSA and Diffie-Hellman with tiny numbers, and learn why passwords are salted and stretched, with every algorithm short enough to read.",
+    blurb="Data exchange from the inside. Write run length encoding, dictionary coding and Huffman coding, break a Caesar cipher by frequency analysis, use the unbreakable one time pad, build RSA and Diffie Hellman with tiny numbers, and learn why passwords are salted and stretched, with every algorithm short enough to read.",
     fact="The Caesar cipher is named after Julius Caesar, who used a shift of three to send military messages. It was strong enough then because most enemies could not read at all. Today a computer breaks it in less time than it takes to blink, which is why it is only ever used to teach.",
     sections=[
         Section("Compression: run length and dictionary coding", r"""
@@ -275,9 +275,9 @@ print(vigenere(secret, "LEMON", decrypt=True))
 
 Notice that the three `A`s in the message came out as `L`, `C` and `W`. It is stronger, but not unbreakable: the key repeats, and an attacker who works out its length can break the message into several Caesar ciphers.
 
-### XOR and the one-time pad
+### XOR and the one time pad
 
-**XOR** has a useful property: `a XOR b XOR b` gives back `a`. So the same operation both encrypts and decrypts. If the key is **truly random, as long as the message, and never used twice**, the result is a **one-time pad**, and it is the only cipher proved to be perfectly secure. Every possible plaintext is equally likely for any ciphertext, so there is nothing for an attacker to find.
+**XOR** has a useful property: `a XOR b XOR b` gives back `a`. So the same operation both encrypts and decrypts. If the key is **truly random, as long as the message, and never used twice**, the result is a **one time pad**, and it is the only cipher proved to be perfectly secure. Every possible plaintext is equally likely for any ciphertext, so there is nothing for an attacker to find.
 
 ```python
 import random
@@ -313,7 +313,7 @@ print(bytes(a ^ b for a, b in zip(mixed, guess)))  # ...and reads the start of t
 
 Reusing the key let the attacker remove it entirely. This is a real mistake, made by real systems.
 
-!warn Never invent your own :: Everything in this section is for understanding. Real systems use well tested ciphers such as **AES**, from libraries that other people have checked for years. Home-made cryptography is almost always breakable.
+!warn Never invent your own :: Everything in this section is for understanding. Real systems use well tested ciphers such as **AES**, from libraries that other people have checked for years. Home made cryptography is almost always breakable.
 """),
         Section("Public key cryptography", r"""
 All the ciphers so far are **symmetric**: the sender and the receiver use the **same key**. That has a problem. How does the key get to the receiver in the first place? If you could send it safely, you could send the message safely.
@@ -396,9 +396,9 @@ changed = "pay Sam 90 pounds"
 print("changed message accepted:", pow(signature, e, n) == toy_hash(changed))
 ```
 
-### Agreeing a key in public: Diffie-Hellman
+### Agreeing a key in public: Diffie Hellman
 
-**Diffie-Hellman** lets two people create a shared secret key by talking in the open. Each keeps a private number, sends a public value built from it, and combines the other's value with their own secret. Both arrive at the same number, which no eavesdropper can work out.
+**Diffie Hellman** lets two people create a shared secret key by talking in the open. Each keeps a private number, sends a public value built from it, and combines the other's value with their own secret. Both arrive at the same number, which no eavesdropper can work out.
 
 ```python
 P, G = 23, 5                       # public numbers, agreed in the open
@@ -418,7 +418,7 @@ print("Bob works out:  ", pow(alice_sends, bob_secret, P))
 Asymmetric encryption is slow, and symmetric encryption is fast. So when your browser connects to a secure site, they use an asymmetric method to agree a **session key**, and then encrypt all the traffic with a fast symmetric cipher such as AES. The site proves who it is with a **digital certificate**, a public key signed by a trusted **certificate authority**.
 """),
         Section("Hashing and storing passwords", r"""
-A **hash function** turns any input into a fixed-size output called a **hash** or **digest**. A good cryptographic hash such as SHA-256 has these properties:
+A **hash function** turns any input into a fixed size output called a **hash** or **digest**. A good cryptographic hash such as SHA-256 has these properties:
 
 - **Deterministic**: the same input always gives the same hash
 - **Fixed length**: 256 bits, whatever the size of the input
@@ -569,7 +569,7 @@ print(hmac.compare_digest(tag, hmac.new(key, altered, hashlib.sha256).hexdigest(
         ("Huffman coding", "A lossless method that gives shorter bit patterns to more frequent symbols, built from a tree."),
         ("Symmetric encryption", "Encryption in which the same key is used to encrypt and decrypt."),
         ("Asymmetric (public key) encryption", "Encryption that uses a pair of keys: a public key to encrypt and a private key to decrypt."),
-        ("One-time pad", "An encryption using a truly random key as long as the message and used only once, which is perfectly secure."),
+        ("One time pad", "An encryption using a truly random key as long as the message and used only once, which is perfectly secure."),
         ("Digital signature", "A hash of a message encrypted with the sender's private key, proving who sent it and that it has not changed."),
         ("Hash function", "A function that turns data of any size into a fixed size value, which cannot practically be reversed."),
         ("Salt", "A random value, added to a password before it is hashed, so that identical passwords give different hashes."),
@@ -611,7 +611,7 @@ These topics are asked as explanations of method, so the marks are for the steps
           ["There are only 25 possible keys and letter frequencies show through", "It needs a very long key", "It cannot encrypt spaces", "It can only be used once"], 0,
           "An attacker can simply try every shift, or use the fact that the commonest letter is probably E."),
         Q("Which cipher is perfectly secure if used correctly?",
-          ["The one-time pad", "The Caesar cipher", "The Vigenere cipher", "Any cipher with a 128 bit key"], 0,
+          ["The one time pad", "The Caesar cipher", "The Vigenere cipher", "Any cipher with a 128 bit key"], 0,
           "A truly random key as long as the message and used once leaves nothing for an attacker to find."),
         Q("In public key encryption, how does Ali send Bea a message that only she can read?",
           ["Encrypt it with Bea's public key", "Encrypt it with Ali's private key", "Encrypt it with Ali's public key", "Encrypt it with Bea's private key"], 0,

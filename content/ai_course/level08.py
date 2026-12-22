@@ -16,7 +16,7 @@ L8_1 = Topic(
         Section("Why not a plain dense network?", """
 A modest 224 × 224 colour photo has 150,528 input numbers (Level 3). A dense first layer of just 1,000 neurons would need **150 million** weights, before the network has learned anything. Worse, a dense layer ignores the structure of an image:
 
-- It treats the pixel in the top-left corner and its neighbour as unrelated inputs, though neighbouring pixels belong together.
+- It treats the pixel in the top left corner and its neighbour as unrelated inputs, though neighbouring pixels belong together.
 - A cat in the corner and a cat in the centre activate completely different weights, so it would have to learn "cat" separately for every position.
 
 Two ideas fix both problems:
@@ -55,8 +55,8 @@ Different kernels detect different patterns.
 !diagram ai-kernels
 
 | Kernel | Weights | What it finds |
-| **Vertical edges** (Sobel) | −1 0 1 / −2 0 2 / −1 0 1 | Left-to-right changes in brightness |
-| **Horizontal edges** (Sobel) | −1 −2 −1 / 0 0 0 / 1 2 1 | Top-to-bottom changes |
+| **Vertical edges** (Sobel) | −1 0 1 / −2 0 2 / −1 0 1 | Left to right changes in brightness |
+| **Horizontal edges** (Sobel) | −1 −2 −1 / 0 0 0 / 1 2 1 | Top to bottom changes |
 | **Blur** | every weight 1/9 | The average of the neighbourhood, smoothing noise |
 | **Sharpen** | 0 −1 0 / −1 5 −1 / 0 −1 0 | Exaggerates differences from the neighbours |
 
@@ -93,7 +93,7 @@ A convolutional layer uses **many** kernels, often 32, 64 or more, each learning
 
 A layer of 64 filters of size 3 × 3 over a colour image has (3 × 3 × 3 + 1) × 64 = **1,792** parameters, whatever the size of the image. Compare that with the 150 million of the dense layer, and you see why convolution made computer vision practical.
 """),
-        Section("Hands-on: convolution from scratch", """
+        Section("Hands on: convolution from scratch", """
 ### Finding the edges of a bar
 
 ```python
@@ -181,13 +181,13 @@ print(f"Dense layer, 224x224x3 to 1,000 neurons: {dense_params(224 * 224 * 3, 10
         "Confusing a feature map with the kernel. The kernel is the small grid of weights; the feature map is its output.",
     ],
     grade="""
-### Convolution or cross-correlation?
+### Convolution or cross correlation?
 
-Strictly, the operation in this lesson is **cross-correlation**: a true mathematical convolution flips the kernel first. Because a CNN learns its kernels, the flip makes no difference (it would simply learn the flipped kernel), so deep learning libraries implement cross-correlation and call it convolution. It is worth knowing when you read signal-processing texts.
+Strictly, the operation in this lesson is **cross correlation**: a true mathematical convolution flips the kernel first. Because a CNN learns its kernels, the flip makes no difference (it would simply learn the flipped kernel), so deep learning libraries implement cross correlation and call it convolution. It is worth knowing when you read signal processing texts.
 
 ### Translation equivariance
 
-Because the same kernel is applied everywhere, shifting the input shifts the feature map by the same amount: convolution is **translation equivariant**. That is the built-in assumption, the inductive bias, that makes CNNs so data-efficient for images. Pooling and the final layers then make the overall answer roughly **invariant** to position: a cat is a cat wherever it sits. Vision transformers (Level 10) drop this assumption and must learn it from much more data.
+Because the same kernel is applied everywhere, shifting the input shifts the feature map by the same amount: convolution is **translation equivariant**. That is the built in assumption, the inductive bias, that makes CNNs so data efficient for images. Pooling and the final layers then make the overall answer roughly **invariant** to position: a cat is a cat wherever it sits. Vision transformers (Level 10) drop this assumption and must learn it from much more data.
 """,
     quiz=[
         Q("Why is a dense layer a poor first layer for photos?",
@@ -233,7 +233,7 @@ Because the same kernel is applied everywhere, shifting the input shifts the fea
            "Engineers copy them from photo editing software",
            "They are chosen at random and never changed",
            "They are calculated from the image's colours"], 0,
-          "Trained first-layer kernels often end up as edge and colour detectors, discovered automatically."),
+          "Trained first layer kernels often end up as edge and colour detectors, discovered automatically."),
     ],
     exam=[
         EQ("Explain how a convolutional layer processes an image.", 4,
@@ -267,7 +267,7 @@ L8_2 = Topic(
     minutes=40,
     exam_title=NEA,
     blurb="How convolutions, ReLU and pooling stack into a full image classifier, what each layer learns, the famous architectures from LeNet to ResNet, the residual connections that made very deep networks trainable, and the tricks that make vision models work in practice.",
-    fact="In 2015 a ResNet with 152 layers made only 3.57% top-5 errors on the ImageNet challenge, lower than the roughly 5% error rate estimated for a careful human on the same task.",
+    fact="In 2015 a ResNet with 152 layers made only 3.57% top 5 errors on the ImageNet challenge, lower than the roughly 5% error rate estimated for a careful human on the same task.",
     sections=[
         Section("Pooling: keeping the strongest signal", """
 After a convolution and ReLU, a **pooling** layer shrinks each feature map. **Max pooling** with a 2 × 2 window and stride 2 keeps only the largest value in each 2 × 2 block.
@@ -304,7 +304,7 @@ So deeper layers can detect larger and more complex things. Researchers who visu
 | Depth | Typical features |
 | Layer 1 | Edges at different angles, colour blobs |
 | Layer 2 | Corners, curves, simple textures |
-| Layer 3 | Repeating patterns, mesh, text-like marks |
+| Layer 3 | Repeating patterns, mesh, text like marks |
 | Layer 4 | Object parts: eyes, wheels, legs |
 | Layer 5 | Whole objects and faces |
 
@@ -346,11 +346,11 @@ Show the network modified copies of each training image: flipped, cropped, rotat
 
 | Task | Output | Example |
 | **Classification** | One label for the image | "golden retriever" |
-| **Object detection** | A box and a label for every object | A self-driving car finding pedestrians; YOLO (2015) does it in real time |
+| **Object detection** | A box and a label for every object | A self driving car finding pedestrians; YOLO (2015) does it in real time |
 | **Segmentation** | A label for every pixel | Outlining a tumour on a scan; U-Net (2015) |
 | **Face recognition** | An embedding per face, compared by distance | Phone unlock |
 """),
-        Section("Hands-on: a hand-built CNN", """
+        Section("Hands on: a hand built CNN", """
 ### Max pooling
 
 ```python
@@ -458,7 +458,7 @@ In a plain deep network the gradient reaching layer 1 is a product of one factor
 
 ### The cost of convolution
 
-A convolutional layer's parameter count is small, but its compute is not: a 3 × 3 kernel with 64 input and 64 output channels on a 112 × 112 map needs about 3 × 3 × 64 × 64 × 112 × 112, roughly 460 million multiply-adds, for one image. Efficient architectures such as MobileNet split it into a cheap per-channel convolution and a 1 × 1 convolution that mixes channels (a **depthwise separable** convolution), cutting the cost about eightfold, which is how vision models run on phones.
+A convolutional layer's parameter count is small, but its compute is not: a 3 × 3 kernel with 64 input and 64 output channels on a 112 × 112 map needs about 3 × 3 × 64 × 64 × 112 × 112, roughly 460 million multiply adds, for one image. Efficient architectures such as MobileNet split it into a cheap per channel convolution and a 1 × 1 convolution that mixes channels (a **depthwise separable** convolution), cutting the cost about eightfold, which is how vision models run on phones.
 """,
     quiz=[
         Q("What does 2 × 2 max pooling do to the block [1, 3 / 4, 6]?",
@@ -487,7 +487,7 @@ A convolutional layer's parameter count is small, but its compute is not: a 3 ×
           "The block learns only the change to its input, and the gradient can flow straight along the shortcut."),
         Q("Which network introduced residual connections in 2015?",
           ["ResNet", "LeNet-5", "AlexNet", "VGG-16"], 0,
-          "ResNets with 152 layers won ImageNet 2015 with 3.57% top-5 error."),
+          "ResNets with 152 layers won ImageNet 2015 with 3.57% top 5 error."),
         Q("Which is a sensible data augmentation for photos of cats and dogs?",
           ["Flipping each image left to right", "Changing the label to the other animal",
            "Deleting half of the images", "Turning every image upside down and relabelling it"], 0,
@@ -522,8 +522,8 @@ A convolutional layer's parameter count is small, but its compute is not: a 3 ×
         EQ("Explain how transfer learning helps when only a small dataset is available.", 3,
            [MP("Start from a network pretrained on a large dataset such as ImageNet", ["pretrained", "pre-trained", "ImageNet", "large dataset"]),
             MP("Its early layers already detect general features such as edges and shapes", ["features", "edges", "shapes", "general"]),
-            MP("Only a new final layer, or a little fine-tuning, is trained on the small dataset", ["final layer", "last layer", "new layer", "fine-tun", "only train"])],
-           "Transfer learning starts from a network that has already been trained on a huge dataset such as ImageNet. Its convolutional layers have already learned to detect general features such as edges, textures, shapes and object parts, which are useful for almost any image task. So only a new final layer, plus perhaps a little fine-tuning of the later layers, needs to be trained on the small dataset, which can work well with only a few hundred examples and far less computing.",
+            MP("Only a new final layer, or a little fine tuning, is trained on the small dataset", ["final layer", "last layer", "new layer", "fine-tun", "only train"])],
+           "Transfer learning starts from a network that has already been trained on a huge dataset such as ImageNet. Its convolutional layers have already learned to detect general features such as edges, textures, shapes and object parts, which are useful for almost any image task. So only a new final layer, plus perhaps a little fine tuning of the later layers, needs to be trained on the small dataset, which can work well with only a few hundred examples and far less computing.",
            command="Explain"),
     ],
 )

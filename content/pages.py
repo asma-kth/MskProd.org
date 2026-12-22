@@ -303,7 +303,7 @@ The following may be stored locally:
 
 | What | Why |
 | Your quiz scores | So you can see which topics you have completed and how you did |
-| Your exam-style answer marks | So your progress on written questions is not lost when you close the tab |
+| Your exam style answer marks | So your progress on written questions is not lost when you close the tab |
 | Your answers and the time left on a timed exam paper | So a paper you are part way through is still there if you close the tab or lose power |
 | Which topics you have opened | So the course pages can show a small marker next to topics you have visited |
 | Whether you asked Pixel to stay quiet | So the mascot respects that |
@@ -358,7 +358,7 @@ For the data Google collects through the adverts, Google is the data controller.
 
 This site is written for school age students, including Key Stage 3 pupils who may be as young as eleven, and it asks for no personal information from anybody of any age.
 
-Because the site carries advertising, adverts here are served as non-personalised: they are chosen from the content of the page rather than from any profile of the reader, and they are not used to build one. If you are a parent or a teacher and have a question about this, please email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
+Because the site carries advertising, adverts here are served as non personalised: they are chosen from the content of the page rather than from any profile of the reader, and they are not used to build one. If you are a parent or a teacher and have a question about this, please email [a.kethiri@mskprod.org](mailto:a.kethiri@mskprod.org).
 
 ## Changes to this policy
 

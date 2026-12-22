@@ -133,7 +133,7 @@ Many real processors are **hybrid**: von Neumann in main memory, Harvard at the 
 
 The trade off is where the complexity sits. RISC pushes it into the compiler, CISC builds it into the hardware. RISC dominates mobile devices because of its power efficiency and its suitability for pipelining.
 
-### Co-processors and parallel systems
+### Coprocessors and parallel systems
 
 - A **GPU** has thousands of simple cores optimised for performing the same operation on large amounts of data at once, which suits graphics, machine learning and scientific simulation.
 - **Multicore** systems run genuinely parallel threads.
@@ -364,7 +364,7 @@ A CPU has few powerful cores optimised for complex sequential work with sophisti
         ("Multicore", "A processor containing several complete cores capable of independent execution."),
         ("Parallel processing", "Dividing a task so that parts execute simultaneously on different processors."),
         ("Amdahl's law", "The principle that speedup is limited by the fraction of a task that must be sequential."),
-        ("Co-processor", "A secondary processor handling specific tasks to relieve the main processor."),
+        ("Coprocessor", "A secondary processor handling specific tasks to relieve the main processor."),
     ],
     grade="""
 + Explain RISC and CISC as a trade off about where complexity sits, not as good against bad
@@ -449,11 +449,11 @@ A CPU has few powerful cores optimised for complex sequential work with sophisti
             MP("The software may not divide the work evenly, leaving some cores idle", ["evenly", "unbalanced", "idle", "load", "not written", "single threaded parts"]),
         ], "Only part of a program can usually be parallelised. Any section that must execute sequentially, such as reading the input, setting up data structures or producing the final output, takes exactly the same time regardless of how many cores are available, and Amdahl's law states that this sequential fraction places a hard ceiling on the achievable speedup. Within the parallel section, data dependencies further limit what can genuinely run at once, because a calculation that requires the result of an earlier step cannot begin until that step has completed. On top of this, running work across four cores introduces overhead that did not exist with one: threads must be created and scheduled, access to shared data must be synchronised to prevent corruption, and results must be gathered and combined at the end, all of which consumes time that grows as more cores are added. Finally, the work may not divide into four equal parts, so some cores finish early and sit idle while the slowest thread completes, and the overall time is determined by that slowest thread rather than by the average.",
            command="Explain"),
-        EQ("Explain what is meant by a co-processor and give an example of its use.", 3, [
+        EQ("Explain what is meant by a coprocessor and give an example of its use.", 3, [
             MP("A secondary processor that handles specific tasks", ["secondary", "additional", "specific tasks", "specialised"]),
             MP("It relieves the main processor of that work", ["relieves", "frees", "offload", "main processor", "cpu"]),
-            MP("Gives a valid example such as a GPU or a maths co-processor", ["gpu", "graphics", "maths", "floating point", "sound", "ai accelerator"]),
-        ], "A co-processor is an additional processor that works alongside the main CPU and is specialised for a particular class of task, taking that work off the CPU so it is free to do other things. Because it is designed for one kind of computation it can perform that work far more efficiently than a general purpose processor would. The most familiar example is a GPU, which handles the rendering calculations for graphics and, increasingly, the matrix arithmetic for machine learning, allowing the CPU to run the operating system and application logic without being blocked by that work.",
+            MP("Gives a valid example such as a GPU or a maths coprocessor", ["gpu", "graphics", "maths", "floating point", "sound", "ai accelerator"]),
+        ], "A coprocessor is an additional processor that works alongside the main CPU and is specialised for a particular class of task, taking that work off the CPU so it is free to do other things. Because it is designed for one kind of computation it can perform that work far more efficiently than a general purpose processor would. The most familiar example is a GPU, which handles the rendering calculations for graphics and, increasingly, the matrix arithmetic for machine learning, allowing the CPU to run the operating system and application logic without being blocked by that work.",
            command="Explain"),
     ],
 )
@@ -657,10 +657,10 @@ The scheduler decides which process gets the processor and for how long, aiming 
 | **Round robin** | Each process gets a fixed time slice in turn | Fair and responsive, but ignores priority and urgency |
 | **First come first served** | Processes run in arrival order until they finish or block | Simple, but one long job blocks everything behind it, the convoy effect |
 | **Shortest job first** | The process with the shortest total time runs next | Best average waiting time, but requires knowing run times in advance and can starve long jobs |
-| **Shortest remaining time** | Pre-emptive version of shortest job first | Very responsive, but high overhead and worse starvation |
+| **Shortest remaining time** | Preemptive version of shortest job first | Very responsive, but high overhead and worse starvation |
 | **Multi level feedback queues** | Several queues of differing priority, with processes moved between them based on behaviour | Flexible and adaptive, but complex to tune |
 
-!key Pre-emptive against non pre-emptive :: A pre-emptive scheduler can interrupt a running process to give the processor to another. Round robin, shortest remaining time and multi level feedback queues are pre-emptive. First come first served and shortest job first are not.
+!key Preemptive against non preemptive :: A preemptive scheduler can interrupt a running process to give the processor to another. Round robin, shortest remaining time and multi level feedback queues are preemptive. First come first served and shortest job first are not.
 """),
         Section("Types of operating system and other functions", """
 ### Types
@@ -699,7 +699,7 @@ A **virtual machine** is a software implementation of a computer.
         ("Segmentation", "Dividing memory into variable sized segments reflecting the logical structure of a program."),
         ("Page fault", "An event raised when a required page is not present in physical memory."),
         ("Scheduler", "The operating system component deciding which process runs and for how long."),
-        ("Pre-emptive", "A scheduling approach that can interrupt a running process to give the processor to another."),
+        ("Preemptive", "A scheduling approach that can interrupt a running process to give the processor to another."),
         ("Round robin", "Scheduling giving each process an equal time slice in turn."),
         ("Starvation", "A process never receiving processor time because others are continually prioritised."),
         ("Device driver", "Software translating operating system instructions into commands for specific hardware."),
@@ -710,7 +710,7 @@ A **virtual machine** is a software implementation of a computer.
     grade="""
 + Compare paging and segmentation on size, who decides the division, and the kind of fragmentation each causes
 + Name each scheduling algorithm with both a strength and a weakness, including starvation and the convoy effect
-+ Identify which algorithms are pre-emptive and explain what that means
++ Identify which algorithms are preemptive and explain what that means
 + Explain intermediate code and virtual machines in terms of portability against execution speed
 + Explain a real time operating system as one where a late answer is a wrong answer
 """,
@@ -740,7 +740,7 @@ A **virtual machine** is a software implementation of a computer.
            "Several processes share a time slice",
            "Pages are swapped repeatedly"], 0,
           "It is the classic weakness of first come first served scheduling."),
-        Q("Which scheduling algorithm is NOT pre-emptive?",
+        Q("Which scheduling algorithm is NOT preemptive?",
           ["First come first served", "Round robin", "Shortest remaining time", "Multi level feedback queues"], 0,
           "First come first served runs each process until it finishes or blocks, with no interruption."),
         Q("What defines a real time operating system?",
@@ -763,7 +763,7 @@ A **virtual machine** is a software implementation of a computer.
         Q("Round robin scheduling is best described as:",
           ["Fair and responsive, giving each process an equal time slice",
            "The most efficient possible algorithm",
-           "Prioritising the shortest job", "Non pre-emptive"], 0,
+           "Prioritising the shortest job", "Non preemptive"], 0,
           "Its strength is fairness and responsiveness rather than throughput, and it ignores priority entirely."),
     ],
     exam=[
@@ -776,10 +776,10 @@ A **virtual machine** is a software implementation of a computer.
            command="Explain"),
         EQ("Describe how round robin scheduling works and state one advantage and one disadvantage.", 4, [
             MP("Each process is given a fixed time slice or quantum", ["time slice", "quantum", "fixed", "equal"]),
-            MP("When the slice expires the process is pre-empted and moved to the back of the queue", ["pre-empted", "back of the queue", "next process", "interrupted"]),
+            MP("When the slice expires the process is preempted and moved to the back of the queue", ["pre-empted", "back of the queue", "next process", "interrupted"]),
             MP("Advantage: it is fair and gives good responsiveness for interactive processes", ["fair", "responsive", "equal", "no starvation"]),
             MP("Disadvantage: it ignores priority and urgency, and context switching adds overhead", ["priority", "ignores", "urgency", "overhead", "context switch"]),
-        ], "In round robin scheduling every ready process is placed in a queue and each is given the processor for a fixed period known as a time slice or quantum. When that slice expires the process is pre-empted, its state is saved, and it is moved to the back of the queue while the next process runs. The cycle continues so that every process receives processor time regularly. Its main advantage is fairness and responsiveness: no process can monopolise the processor and none can be starved, which makes an interactive system feel consistently responsive to user input. Its main disadvantage is that it takes no account of priority or urgency, so a critical process waits exactly as long as a trivial one, and the frequent context switching consumes processor time that does no useful work, which becomes significant if the quantum is set too short.",
+        ], "In round robin scheduling every ready process is placed in a queue and each is given the processor for a fixed period known as a time slice or quantum. When that slice expires the process is preempted, its state is saved, and it is moved to the back of the queue while the next process runs. The cycle continues so that every process receives processor time regularly. Its main advantage is fairness and responsiveness: no process can monopolise the processor and none can be starved, which makes an interactive system feel consistently responsive to user input. Its main disadvantage is that it takes no account of priority or urgency, so a critical process waits exactly as long as a trivial one, and the frequent context switching consumes processor time that does no useful work, which becomes significant if the quantum is set too short.",
            command="Describe"),
         EQ("Explain what is meant by a real time operating system and give an example of where one would be used.", 3, [
             MP("It guarantees a response within a defined maximum time", ["guarantee", "maximum time", "deadline", "within", "deterministic"]),
@@ -834,7 +834,7 @@ A_APPGEN = Topic(
 
 ### Linkers, loaders and libraries
 
-- A **library** is a collection of pre-compiled, pre-tested subroutines that can be reused. It saves development time and the code is generally more reliable than a fresh implementation.
+- A **library** is a collection of pre compiled, pre tested subroutines that can be reused. It saves development time and the code is generally more reliable than a fresh implementation.
 - A **linker** combines the compiled object code with the library code the program uses.
   - **Static linking** copies the library code into the executable. The file is larger but self contained, and it is unaffected by later library changes.
   - **Dynamic linking** stores only a reference, and the library is loaded at run time. The executable is smaller and a library update benefits every program using it, but a missing or incompatible library breaks the program.
@@ -995,7 +995,7 @@ Prototypes are built quickly and refined through user feedback.
             MP("Notes that a methodology such as agile would produce insufficient documentation for approval", ["agile", "insufficient documentation", "not suitable", "would not meet", "lighter documentation"]),
         ], "The company should use the waterfall methodology. Its central weakness, inflexibility in the face of changing requirements, does not apply here because the requirements are fixed by regulation and cannot change during development, so the risk of an expensive late revision is minimal. Waterfall's sequential structure, completing analysis, design, implementation, testing and evaluation fully in turn, produces a formal signed off deliverable at the end of each stage, and this is precisely what a regulator needs: a complete audit trail demonstrating that every requirement was specified, designed for, implemented and tested. In a medical device context this documentation is not overhead, it is a legal necessity, and its absence would prevent approval regardless of how good the software actually was. An agile approach would be a poor fit here even though it is often preferable elsewhere. Agile deliberately produces lighter documentation and expects requirements to evolve through customer feedback, neither of which is appropriate when the specification is externally imposed and immutable. Its strength, responding rapidly to change, has no value in this project. The one adjustment worth making is to include rigorous verification within each waterfall stage rather than leaving all testing to the end, since defects found late in a safety critical system are extremely expensive to correct.",
            command="Justify"),
-        EQ("Explain two advantages of using a library of pre-written subroutines.", 4, [
+        EQ("Explain two advantages of using a library of pre written subroutines.", 4, [
             MP("Development time is reduced because the code does not have to be written", ["saves time", "development time", "less time", "faster", "quicker", "not written", "already exists", "already written", "does not have to write", "no need to write"]),
             MP("The developer can concentrate on the parts specific to their application", ["concentrate", "focus", "specific", "own problem"]),
             MP("Library code is widely used and tested, so it is more reliable", ["well tested", "already tested", "been tested", "thoroughly tested", "reliable", "proven", "widely used", "fewer bugs", "reliability", "large numbers of developers", "defects have been found", "found and corrected", "used by many developers"]),
@@ -1674,7 +1674,7 @@ A_NETWORKS = Topic(
 | **Application** | Provides services to user software and formats data | HTTP, HTTPS, FTP, SMTP, IMAP, POP3, DNS |
 | **Transport** | Splits data into segments, adds port numbers, ensures reliable delivery | TCP, UDP |
 | **Network** or Internet | Adds source and destination IP addresses, routes packets across networks | IP, ICMP |
-| **Link** or Data link | Handles physical transmission on the local medium, adds MAC addresses | Ethernet, Wi-Fi |
+| **Link** or Data link | Handles physical transmission on the local medium, adds MAC addresses | Ethernet, WiFi |
 
 Data passes **down** the stack at the sender, gaining a header at each layer, and **up** the stack at the receiver, with each header removed by the corresponding layer. This is **encapsulation**.
 
@@ -1850,7 +1850,7 @@ The calculation is iterative: every page starts with an equal rank and the formu
             MP("The transport layer splits data into segments and ensures reliable delivery", ["transport", "segments", "packets", "tcp", "reliable", "ports"]),
             MP("The network layer adds IP addresses and routes packets between networks", ["network", "internet layer", "ip address", "routes", "routing"]),
             MP("The link layer handles physical transmission and uses MAC addresses", ["link", "physical", "mac", "ethernet", "wifi", "transmission"]),
-        ], "The application layer is where the protocols used directly by software operate, such as HTTP for web pages and SMTP for sending mail, and it is responsible for formatting the data appropriately for the service being used. The transport layer takes that data and divides it into segments, adding port numbers so the receiving machine knows which application the data belongs to, and where TCP is used it also numbers the segments and manages acknowledgements and retransmission to guarantee complete, correctly ordered delivery. The network layer, sometimes called the internet layer, attaches the source and destination IP addresses and is responsible for routing each packet across the intervening networks towards its destination. The link layer handles the actual transmission over the physical medium, adding MAC addresses so that frames reach the correct device on the local network, and it is where Ethernet and Wi-Fi operate.",
+        ], "The application layer is where the protocols used directly by software operate, such as HTTP for web pages and SMTP for sending mail, and it is responsible for formatting the data appropriately for the service being used. The transport layer takes that data and divides it into segments, adding port numbers so the receiving machine knows which application the data belongs to, and where TCP is used it also numbers the segments and manages acknowledgements and retransmission to guarantee complete, correctly ordered delivery. The network layer, sometimes called the internet layer, attaches the source and destination IP addresses and is responsible for routing each packet across the intervening networks towards its destination. The link layer handles the actual transmission over the physical medium, adding MAC addresses so that frames reach the correct device on the local network, and it is where Ethernet and WiFi operate.",
            command="Describe"),
         EQ("Explain why a live video call would use UDP rather than TCP.", 4, [
             MP("UDP is connectionless and does not guarantee delivery or ordering", ["connectionless", "no guarantee", "does not retransmit", "no acknowledgement"]),
@@ -2403,7 +2403,7 @@ Naming a framework and applying it turns an opinion into an argument, which is w
 - **Algorithmic decision making.** Systems trained on historical data reproduce historical bias while appearing objective. Accountability is unclear when nobody can explain a decision.
 - **Privacy and surveillance.** Individually harmless data points combine into a detailed picture of a person's life.
 - **The digital divide.** Moving services online excludes those without access, who are frequently those most dependent on the services.
-- **Environmental cost.** Manufacturing, energy consumption and e-waste, weighed against reduced travel and more efficient systems.
+- **Environmental cost.** Manufacturing, energy consumption and electronic waste, weighed against reduced travel and more efficient systems.
 - **Censorship and free expression.** Who decides what is removed, and by what process.
 - **Intellectual property in the age of AI.** Whether training a model on copyrighted work is fair use, and who owns what a model generates.
 

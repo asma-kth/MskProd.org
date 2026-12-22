@@ -81,8 +81,8 @@
     rows.sort(function (a, b) { return b.temp - a.temp; });
     var run = 0;
     rows.forEach(function (r, i) {
-      if (k && i >= k) r.cut = "top-k";
-      else if (p < 1 && run >= p - 1e-9) r.cut = "top-p";
+      if (k && i >= k) r.cut = "top k";
+      else if (p < 1 && run >= p - 1e-9) r.cut = "top p";
       if (!r.cut) run += r.temp;
     });
     rows.forEach(function (r) { r.p = r.cut ? 0 : r.temp / run; });
@@ -108,10 +108,10 @@
     field("Temperature", temp, tOut);
     var sK = el("select");
     [["0", "off"], ["1", "1 (greedy)"], ["2", "2"], ["3", "3"], ["5", "5"]].forEach(function (o) { var n = el("option", null, o[1]); n.value = o[0]; sK.appendChild(n); });
-    field("Top-k", sK);
+    field("Top k", sK);
     var topp = el("input"); topp.type = "range"; topp.min = "0.1"; topp.max = "1"; topp.step = "0.05"; topp.value = "1";
     var pOut = el("span", "ts-num", "1.00 (off)");
-    field("Top-p", topp, pOut);
+    field("Top p", topp, pOut);
 
     var btns = el("div", "tool-btns");
     var bOne = el("button", "tool-btn is-primary", "Pick the next word"); bOne.type = "button";
@@ -133,7 +133,7 @@
     var hi = el("span", "ts-swatch"); hi.style.background = plasma(0.95); legend.appendChild(hi);
     legend.appendChild(document.createTextNode(" very likely."));
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "This toy model looks only at the last word, like the bigram model in Level 9, but temperature, top-k and top-p work the same way in a real language model.");
+    var note = el("p", "tool-note", "This toy model looks only at the last word, like the bigram model in Level 9, but temperature, top k and top p work the same way in a real language model.");
 
     function settings() { return { T: parseFloat(temp.value), k: parseInt(sK.value, 10), p: parseFloat(topp.value) }; }
     function last() { return st.words.length ? st.words[st.words.length - 1].w : "."; }

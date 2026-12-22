@@ -123,7 +123,7 @@ def _highlight(code: str, lang: str) -> str:
 # give the answer away: "pycode" is Python with no Run button, "aqa" is AQA
 # pseudo-code and "scratch" is Scratch blocks written out as text.
 LANG_LABEL = {"python": "Python", "pylocal": "Python (on your computer)", "pseudo": "OCR reference language", "text": "",
-              "pycode": "Python code", "aqa": "AQA pseudo-code", "scratch": "Scratch blocks",
+              "pycode": "Python code", "aqa": "AQA pseudocode", "scratch": "Scratch blocks",
               "sql": "SQL", "html": "HTML", "css": "CSS", "js": "JavaScript",
               "assembly": "Assembly", "trace": "Trace table",
               "formula": "Spreadsheet formulas", "vba": "VBA macro"}
@@ -354,6 +354,8 @@ def render(src: str) -> str:
                 r"^(```|### |!(\w+)\s|\||- |\+ |\d+\.\s)", lines[i].strip()):
             buf.append(lines[i].strip())
             i += 1
+        if not buf:  # a directive this page does not know would be read for ever
+            raise ValueError("cannot read this line of a lesson: %r" % stripped)
         out.append("<p>%s</p>" % inline(" ".join(buf)))
 
     return "\n".join(out)

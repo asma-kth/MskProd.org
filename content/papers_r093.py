@@ -29,7 +29,7 @@ R093_B = Paper(
     title="Creative iMedia R093 Paper B: Creative iMedia in the Media Industry",
     course="Creative iMedia", board="OCR", code="R093",
     minutes=90, marks=70, accent=ACC, spec="R093", full=True,
-    blurb="A full length R093 paper. Section A: ten one mark questions. Section B: a brief for an adventure centre's promotional video and poster, covering requirements, audience, research, work planning, pre-production documents, copyright and permissions, file formats, and two 9 mark extended responses.",
+    blurb="A full length R093 paper. Section A: ten one mark questions. Section B: a brief for an adventure centre's promotional video and poster, covering requirements, audience, research, work planning, pre production documents, copyright and permissions, file formats, and two 9 mark extended responses.",
     calculator="You do not need a calculator.",
     instructions=["The 9 mark questions earn a mark for each relevant point here; the real exam marks them in levels."],
     questions=[
@@ -37,15 +37,15 @@ R093_B = Paper(
         tick("Which **one** of these is a print based product?", ["*A magazine", "A podcast", "A video game", "A website"],
              "A magazine is printed. A podcast is audio, and games and websites are digital and interactive.",
              label="1", section="Section A", section_note=NOTE_A),
-        tick("Which **one** job role works in post-production?", ["*Video editor", "Scriptwriter", "Camera operator", "Storyboard artist"],
-             "The video editor assembles the footage after filming. Scriptwriters and storyboard artists work in pre-production, and camera operators in production.",
+        tick("Which **one** job role works in post production?", ["*Video editor", "Scriptwriter", "Camera operator", "Storyboard artist"],
+             "The video editor assembles the footage after filming. Scriptwriters and storyboard artists work in pre production, and camera operators in production.",
              label="2"),
         tick("Which **one** of these is primary research?",
              ["*A focus group run by the design team", "A government census report", "A competitor's website", "A published book about families"],
              "Primary research is collected by you, for this project. The others were collected by someone else.", label="3"),
         tick("Which **one** of these is a demographic characteristic of an audience?", ["*Age", "Interests", "Values", "Attitudes"],
              "Demographics are measurable facts such as age. Interests, values and attitudes are psychographics.", label="4"),
-        ans("Name the pre-production document that shows each shot of a video, in order, as a series of drawn frames.",
+        ans("Name the pre production document that shows each shot of a video, in order, as a series of drawn frames.",
             ["storyboard", "storyboards", "story board"], model="A storyboard.", width=16, label="5"),
         tick("Which **one** image file format supports transparency and uses lossless compression?", ["*PNG", "JPG", "BMP", "MP3"],
              "PNG is lossless and supports transparency. JPG is lossy, BMP is usually uncompressed, and MP3 is audio.", label="6"),
@@ -89,7 +89,7 @@ R093_B = Paper(
              ["Demographic", "Psychographic"],
              [("Families living within 50 miles of the centre", "Demographic"), ("Enjoys outdoor adventure", "Psychographic"),
               ("Children aged 8 to 14", "Demographic"), ("Values safety", "Psychographic")],
-             marks=2, model="Where people live and how old they are are demographic facts. What they enjoy and value are psychographic.",
+             marks=2, model="Ages and where people live are demographic facts. What they enjoy and value are psychographic.",
              label="12(a)"),
         write("Identify **three** components that the work plan for this project should contain.", 3, [
             ("The tasks or activities to be done", ["task", "activit"]),
@@ -171,7 +171,7 @@ R093_B = Paper(
             ("A justified conclusion, such as social media and the website together", ["conclusion", "overall", "most suitable", "best", "recommend", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Social media is where many parents of 8 to 14 year olds already spend time, and a short, exciting video of children on the zip line is the kind of content families share, which spreads it for free. Paid posts can be targeted at families living within reach of the Lake District, and the analytics show how many people watched. However, the video has to compete with everything else in the feed, so it must grab attention in the first few seconds and make sense with the sound off, using captions. Each platform also needs its own aspect ratio, so square and vertical versions would be needed as well as the 16:9 original.\n\nThe centre's own website is free to use and reaches people who are already interested, such as parents comparing activity centres, and it can sit next to the booking button, which makes it very effective at turning interest into bookings. Its weakness is that it only reaches people who already know about the centre.\n\nLocal television would reach a large audience across the region, including grandparents and families who do not use social media, and it carries credibility. But airtime is expensive, far beyond a £4,000 budget, and it cannot be targeted at families as closely.\n\nOverall social media is the most suitable, because it reaches and targets the audience cheaply, with the website as the place where interested families watch the full video and book. Television is not realistic for this budget.",
               command="Discuss", label="16"),
-        write("The company must plan the filming of the promotional video at the centre. Explain how it should plan the shoot, including the pre-production documents, the legal issues and health and safety.", 9, [
+        write("The company must plan the filming of the promotional video at the centre. Explain how it should plan the shoot, including the pre production documents, the legal issues and health and safety.", 9, [
             ("A script for any voiceover or dialogue, and a storyboard showing every shot", ["script", "storyboard"]),
             ("A shot list or schedule saying what is filmed where and when", ["shot list", "schedule", "call sheet", "order of filming"]),
             ("A work plan with tasks, timings and milestones that fits the six week deadline", ["work plan", "gantt", "milestone", "deadline", "six weeks", "timing"]),
@@ -196,7 +196,7 @@ Harbour Lights is a three day music festival on the seafront in a coastal town, 
 - a 30 second audio advert for local radio and online streaming services
 - a set of graphics for social media, and a banner for the festival's website.
 
-The products must use the festival's logo, a night-time seaside theme and the colours navy and gold, and must name the headline acts and the ticket website. Some of the music in the advert must be by bands who are playing at the festival. Everything must be ready eight weeks before the festival."""
+The products must use the festival's logo, a night time seaside theme and the colours navy and gold, and must name the headline acts and the ticket website. Some of the music in the advert must be by bands who are playing at the festival. Everything must be ready eight weeks before the festival."""
 
 R093_C = Paper(
     slug="r093-paper-c",
@@ -219,7 +219,7 @@ R093_C = Paper(
         tick("Which **one** of these is a psychographic characteristic of an audience?",
              ["*An interest in live music", "Age", "Income", "Where they live"],
              "Psychographics are interests, values and lifestyle. Age, income and location are demographics.", label="4"),
-        ans("Name the pre-production document, made from a collage of images, colours, fonts and textures, that is used to agree the look and feel of a product.",
+        ans("Name the pre production document, made from a collage of images, colours, fonts and textures, that is used to agree the look and feel of a product.",
             ["mood board", "moodboard", "mood boards", "moodboards"], model="A mood board.", width=16, label="5"),
         tick("Which **one** audio file format is uncompressed?", ["*WAV", "MP3", "AAC", "MP4"],
              "WAV stores audio uncompressed. MP3 and AAC are lossy, and MP4 is a video container.", label="6"),
@@ -237,7 +237,7 @@ R093_C = Paper(
         # ---------------------------------------------------- Section B
         write("Identify **two** constraints on the project, from the brief.", 2, [
             ("Time: everything must be ready eight weeks before the festival", ["eight weeks", "8 weeks", "deadline", "time"]),
-            ("House style: the logo, the night-time seaside theme and the navy and gold colours must be used", ["logo", "navy", "gold", "theme", "colour", "house style"]),
+            ("House style: the logo, the night time seaside theme and the navy and gold colours must be used", ["logo", "navy", "gold", "theme", "colour", "house style"]),
             ("Content: the headline acts and the ticket website must be named", ["headline", "acts", "ticket website", "website"]),
             ("The advert must use music by bands playing at the festival, and be 30 seconds long", ["music", "bands", "30 seconds", "thirty"]),
         ], "Everything must be ready eight weeks before the festival, and the products must use the festival's logo and its navy and gold colours.",
@@ -247,7 +247,7 @@ R093_C = Paper(
             ("Because the audience will recognise the music and be excited to see the bands live", ["recognise", "excite", "fans", "live", "want to see", "know"]),
             ("Use a young, energetic, informal voiceover, with sound effects such as a cheering crowd or waves", ["voiceover", "presenter", "informal", "energetic", "young", "crowd", "waves", "sound effect"]),
             ("Because it creates the festival atmosphere and speaks to them in their own style", ["atmosphere", "feel", "their own", "relate", "style", "immerse", "picture"]),
-        ], "The advert should be built around short clips of upbeat tracks by the headline bands, because the audience will recognise them and want to see those bands live. The voiceover should be young, fast and informal, over the sound of a cheering crowd and the sea, so listeners picture themselves at a night-time seaside festival.",
+        ], "The advert should be built around short clips of upbeat tracks by the headline bands, because the audience will recognise them and want to see those bands live. The voiceover should be young, fast and informal, over the sound of a cheering crowd and the sea, so listeners picture themselves at a night time seaside festival.",
               command="Explain", label="11(b)"),
         write("The company wants to find out which acts the target audience would most like to see. Describe how it could collect this information.", 2, [
             ("An online survey or poll, for example on the festival's social media", ["survey", "poll", "questionnaire", "social media", "online", "vote"]),
@@ -282,10 +282,10 @@ R093_C = Paper(
         ], "For each asset: what it is, where it came from, and the licence or permission that allows it to be used.",
               command="Identify", label="12(d)"),
         rows("Tick (✓) one box in each row to show the phase of production each task belongs to.",
-             ["Pre-production", "Production", "Post-production"],
-             [("Writing the script", "Pre-production"), ("Recording the voiceover in a studio", "Production"),
-              ("Mixing the voiceover with the music", "Post-production"), ("Booking the voiceover artist", "Pre-production")],
-             marks=2, model="Planning and booking happen in pre-production, recording in production, and mixing in post-production.",
+             ["Pre production", "Production", "Post production"],
+             [("Writing the script", "Pre production"), ("Recording the voiceover in a studio", "Production"),
+              ("Mixing the voiceover with the music", "Post production"), ("Booking the voiceover artist", "Pre production")],
+             marks=2, model="Planning and booking happen in pre production, recording in production, and mixing in post production.",
              label="12(e)"),
         write("Explain how the company can legally use music by the festival's bands in the advert.", 3, [
             ("The music is protected by copyright, owned by the band, songwriter or record label", ["copyright", "owned", "band", "record label", "songwriter", "owner"]),
@@ -298,7 +298,7 @@ R093_C = Paper(
             ("So the company needs the photographer's permission, a licence, possibly for a fee; using them without it is infringement", ["permission", "licence", "license", "fee", "pay", "infring", "sued"]),
             ("People in the photographs can be identified, so their privacy is affected", ["identif", "privacy", "people in", "faces", "recognis"]),
             ("So permission or model releases are needed before using them in an advert", ["release", "consent", "permission from the people", "agree", "model release"]),
-        ], "First, the photographer owns the copyright in the photographs, so the company must get permission and a licence, probably for a fee; using them without one is copyright infringement and could lead to legal action. Second, festival-goers can be recognised in the photographs. Using their images to advertise without their consent affects their privacy, so the company would need model releases or should choose photographs in which no one can be identified.",
+        ], "First, the photographer owns the copyright in the photographs, so the company must get permission and a licence, probably for a fee; using them without one is copyright infringement and could lead to legal action. Second, festival goers can be recognised in the photographs. Using their images to advertise without their consent affects their privacy, so the company would need model releases or should choose photographs in which no one can be identified.",
               command="Explain", label="13(b)"),
         rows("Tick (✓) one box in each row to show the legal issue each situation raises.",
              ["Defamation", "Copyright", "Data protection", "Trade mark"],
@@ -352,9 +352,9 @@ R093_C = Paper(
             ("Licensing the bands' music early, because permission can take time", ["licen", "permission", "rights", "copyright", "early"]),
             ("Booking the voiceover artist and the recording studio, the resources needed", ["book", "voiceover artist", "studio", "resource", "equipment"]),
             ("An asset log of every sound and music clip, its source and its licence", ["asset log", "asset list", "assets"]),
-            ("Post-production: editing and mixing to exactly 30 seconds, then a client review", ["edit", "mix", "30 seconds", "review", "post-production", "feedback"]),
+            ("Post production: editing and mixing to exactly 30 seconds, then a client review", ["edit", "mix", "30 seconds", "review", "post-production", "feedback"]),
             ("Exporting in the formats the radio station and streaming services require, and testing it", ["export", "format", "mp3", "wav", "test", "radio station", "specification"]),
-        ], "The company should start by working back from the deadline, eight weeks before the festival, to build a work plan or Gantt chart listing every task, how long it takes and which tasks depend on others, with contingency time in case something is delayed. Milestones should include the client approving the script and approving the final mix.\n\nIn pre-production the scriptwriter writes the 30 second script, setting out the voiceover and the cues for the music and sound effects. Because some of the music must be by the festival's bands, licences should be requested at the very start, as permission can take weeks, and every clip should be recorded in an asset log with its source and licence. The voiceover artist and the studio must be booked for the recording day.\n\nAfter recording, the editor mixes the voiceover with the music and effects, cutting it to exactly 30 seconds, and the client reviews it. Finally it is exported in the formats the radio station and streaming services require, and tested on phone speakers and car radios, before the deadline.",
+        ], "The company should start by working back from the deadline, eight weeks before the festival, to build a work plan or Gantt chart listing every task, how long it takes and which tasks depend on others, with contingency time in case something is delayed. Milestones should include the client approving the script and approving the final mix.\n\nIn pre production the scriptwriter writes the 30 second script, setting out the voiceover and the cues for the music and sound effects. Because some of the music must be by the festival's bands, licences should be requested at the very start, as permission can take weeks, and every clip should be recorded in an asset log with its source and licence. The voiceover artist and the studio must be booked for the recording day.\n\nAfter recording, the editor mixes the voiceover with the music and effects, cutting it to exactly 30 seconds, and the client reviews it. Finally it is exported in the formats the radio station and streaming services require, and tested on phone speakers and car radios, before the deadline.",
               command="Explain", label="16"),
     ],
 )

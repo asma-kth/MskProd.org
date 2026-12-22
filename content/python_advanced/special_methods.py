@@ -10,11 +10,11 @@ TOPIC = Topic(
     spec="Advanced 4",
     icon="i-cube",
     minutes=65,
-    blurb="Make your own classes behave like built-in types, with operators, len, indexing and sorting. Then use properties, class methods, dataclasses and enums to cut boilerplate, add type hints and write your own runtime checker, and finish with modern syntax: match statements, unpacking and the walrus operator.",
+    blurb="Make your own classes behave like built in types, with operators, len, indexing and sorting. Then use properties, class methods, dataclasses and enums to cut boilerplate, add type hints and write your own runtime checker, and finish with modern syntax: match statements, unpacking and the walrus operator.",
     fact="Python's special methods are nicknamed 'dunder' methods, short for double underscore. When you write a + b, Python really calls a.__add__(b). Every operator, every len(), every for loop and even printing an object is a call to one of them, which is why your own classes can behave exactly like numbers or lists.",
     sections=[
         Section("The data model: special methods", r"""
-Built-in types seem to have powers that your own classes lack: you can add numbers, take the `len` of a list, loop over a string, compare and sort. None of this is magic. Each is a call to a **special method**, whose name starts and ends with two underscores. If your class defines the right ones, it joins in too.
+Built in types seem to have powers that your own classes lack: you can add numbers, take the `len` of a list, loop over a string, compare and sort. None of this is magic. Each is a call to a **special method**, whose name starts and ends with two underscores. If your class defines the right ones, it joins in too.
 
 | You write | Python calls |
 | `print(x)`, `str(x)` | `x.__str__()` |
@@ -350,7 +350,7 @@ print(double.__annotations__)
 The call with `"ha"` worked, and returned `haha`. The hints are stored on the function, and ignored when it runs. Their value is elsewhere:
 
 - **documentation** that can never be out of date with the code the way a comment can
-- **editors** use them for auto-completion and to underline mistakes as you type
+- **editors** use them for autocompletion and to underline mistakes as you type
 - **checkers** such as mypy and pyright read the whole program and report type errors *before* it runs
 
 ```text
@@ -503,9 +503,9 @@ print(defaults | {"size": 5})             # merge two dictionaries
 print(list(zip(*[[1, 2, 3], [4, 5, 6]]))) # transpose a table
 ```
 
-### Formatting with f-strings
+### Formatting with f strings
 
-An f-string can format as it inserts. After the colon come a width, alignment, precision and type:
+An f string can format as it inserts. After the colon come a width, alignment, precision and type:
 
 ```python
 name, score, ratio, big = "Ana", 82.456, 0.4567, 1234567
@@ -538,7 +538,7 @@ print("test_file.py".removesuffix(".py"), max([], default=0), 0 <= 5 < 10)
 """),
     ],
     keyterms=[
-        ("Special (dunder) method", "A method with double underscores at each end, such as __add__, that Python calls for an operator or built-in function."),
+        ("Special (dunder) method", "A method with double underscores at each end, such as __add__, that Python calls for an operator or built in function."),
         ("__repr__ and __str__", "Special methods that give the programmer's and the user's text forms of an object."),
         ("Operator overloading", "Defining special methods such as __add__ so that operators work on objects of your own class."),
         ("Property", "A method accessed like an attribute, used to validate a value being set or to calculate one when it is read."),
@@ -642,11 +642,11 @@ The constructor stores x and y as attributes. The special method __add__ is call
         EQ("A team is deciding whether to add type hints to a large Python program. Discuss the advantages and disadvantages of doing so.", 6, [
             MP("Type hints document what types each function expects and returns", ["document", "documentation", "what types", "clear", "self-documenting"]),
             MP("A checker such as mypy can find type errors before the program is run", ["mypy", "checker", "before", "find errors", "static", "catch"]),
-            MP("Editors can use them to give better auto-completion and warnings, helping developers", ["editor", "auto-completion", "autocomplete", "ide", "warnings"]),
+            MP("Editors can use them to give better autocompletion and warnings, helping developers", ["editor", "auto-completion", "autocomplete", "ide", "warnings"]),
             MP("Disadvantage: Python does not enforce them, so wrong types can still be used while the program runs", ["not enforce", "does not enforce", "not checked", "ignored", "still run"]),
             MP("Disadvantage: extra code and effort to write and keep up to date, and hints that are wrong are misleading", ["extra", "effort", "time", "out of date", "misleading", "longer"]),
             MP("A reasoned conclusion: worthwhile in a large program with several developers, if a checker is used", ["conclusion", "worthwhile", "large program", "overall", "i would", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "Type hints document what type each function expects and returns, which makes a large program easier for a team to understand. A checker such as mypy can use them to find type errors before the program is run, and editors can use them to give better auto-completion and warnings. The disadvantages are that Python does not enforce them, so a value of the wrong type can still be used when the program runs, and that they take extra effort to write and keep up to date, and hints that are out of date or wrong are misleading. For a large program with several developers, type hints are worthwhile, provided a checker is run regularly so that they are kept correct.",
+        ], "Type hints document what type each function expects and returns, which makes a large program easier for a team to understand. A checker such as mypy can use them to find type errors before the program is run, and editors can use them to give better autocompletion and warnings. The disadvantages are that Python does not enforce them, so a value of the wrong type can still be used when the program runs, and that they take extra effort to write and keep up to date, and hints that are out of date or wrong are misleading. For a large program with several developers, type hints are worthwhile, provided a checker is run regularly so that they are kept correct.",
            command="Discuss"),
     ],
 )

@@ -32,9 +32,9 @@ def _sectors():
 
     SECTORS = ["Television and film", "Publishing", "Advertising",
                "Music", "Video games", "Web and apps"]
-    PRODUCTS = ["Trailer, series, advert", "Magazine, book, e-book",
+    PRODUCTS = ["Trailer, series, advert", "Magazine, book, ebook",
                 "Campaign, banner, post", "Album art, music video",
-                "Game, in-game assets", "Website, mobile app"]
+                "Game, in game assets", "Website, mobile app"]
     PURPOSE = ["Entertain", "Inform", "Educate", "Advertise",
                "Persuade", "Provide a service"]
 
@@ -62,7 +62,7 @@ def _sectors():
             "those sectors makes, such as trailers and series for television and "
             "film, magazines and books for publishing, campaigns and banner "
             "adverts for advertising, album artwork and music videos for music, "
-            "games and in-game assets for video games, and websites and mobile "
+            "games and in game assets for video games, and websites and mobile "
             "apps for web and app development. The right column lists the purposes "
             "a product can have: to entertain, inform, educate, advertise, persuade "
             "or provide a service. A question asking for a sector is not answered "
@@ -262,7 +262,7 @@ def _research():
              text(590, 72, "words: why, how it felt", 10, 450, fill=MUTED)]
 
     CELLS = [
-        (200, 84, TEAL, TEAL_SOFT, ["Your closed-question survey",
+        (200, 84, TEAL, TEAL_SOFT, ["Your closed question survey",
                                     "Counts from your own test",
                                     "Your analytics setup"]),
         (470, 84, TEAL, TEAL_SOFT, ["Your interviews",
@@ -576,7 +576,7 @@ def _vis():
                (PY + 70, "CMYK, 300 ppi"),
                (PY + 128, "Safe margin 10mm"),
                (PY + 200, "Grid: 2 columns, 6mm gutter"),
-               (PY + 290, "Export: press-ready PDF")]
+               (PY + 290, "Export: press ready PDF")]
     for y, t in NOTES_R:
         body.append(line(PX + PW + 14, y, 560, y, stroke=TEAL, w=1.1, dash="3 3"))
         body.append(circle(PX + PW + 14, y, 3.5, fill=TEAL, stroke=TEAL))
@@ -799,7 +799,7 @@ def _colour():
             ("Gamut", "wider: bright greens and cyans", "narrower: those colours "
              "dull down"),
             ("Resolution", "72 to 144 ppi is plenty", "about 300 ppi at final size"),
-            ("Deliver as", "JPG, PNG, WEBP, SVG", "press-ready PDF or TIFF")]
+            ("Deliver as", "JPG, PNG, WEBP, SVG", "press ready PDF or TIFF")]
     for i, (k, a, b) in enumerate(ROWS):
         y = 292 + i * 30
         body.append(box(28, y, 704, 26, None,
@@ -957,7 +957,7 @@ def _compression():
         body.append(blocks(x, 264, 7, WARN if i else TEAL, step_fade=0.12 * i))
         if i < 3:
             body.append(line(x + 120, 276, x + 168, 276, stroke=WARN, arrow=True))
-            body.append(text(x + 144, 266, "re-save", 9, 550, fill=WARN))
+            body.append(text(x + 144, 266, "resave", 9, 550, fill=WARN))
     body.append(text(380, 322, "Each save discards more. The detail is gone and "
                      "cannot be recovered, which is why you edit the master and "
                      "export a copy.", 10.5, 600, fill=WARN))
@@ -967,14 +967,14 @@ def _compression():
             "identical to the original, because nothing was discarded. The lossy "
             "row, covering JPG, MP3, MP4 and AAC, shows the original being saved "
             "three times in succession, and the blocks fade a little more with each "
-            "save: every re-save discards more detail permanently, so the quality "
+            "save: every resave discards more detail permanently, so the quality "
             "degrades generation by generation and nothing can be recovered. That "
             "is the practical reason for keeping a lossless master and exporting a "
-            "lossy copy for delivery, rather than editing and re-saving the "
+            "lossy copy for delivery, rather than editing and resaving the "
             "export.")
     return figure("imedia-comp", 760, 362, "".join(body),
                   "Lossless and lossy compression compared", desc,
-                  "Open and re-save the same JPG two hundred times and it turns "
+                  "Open and resave the same JPG two hundred times and it turns "
                   "into coloured blocks.")
 
 
@@ -1012,9 +1012,9 @@ def _distribution():
                        ["CMYK, 300 ppi, bleed and trim",
                         "Press deadline, no late changes",
                         "Manufacturing, storage, shipping",
-                        "A separate large-print version",
+                        "A separate large print version",
                         "Barcode, price, legal lines"],
-                       "tangible, no device, reaches ad-blocked audiences",
+                       "tangible, no device, reaches ad blocked audiences",
                        "costs money, slow, cannot be corrected"))
     body.append(branch(400, "ONLINE", TEAL, TEAL_SOFT,
                        ["RGB, right aspect ratio per platform",
@@ -1596,13 +1596,13 @@ def _testrecord():
 
 @diagram("imedia-doc-essentials")
 def _doc_essentials():
-    """The nine things every pre-production document has to carry.
+    """The nine things every pre production document has to carry.
 
     Students hand in a drawing and call it a document. The difference is the
     header block and the annotations, and both are worth marks, so here is a
-    filled-in one rather than a list of bullet points about one.
+    filled in one rather than a list of bullet points about one.
     """
-    body = [text(380, 24, "Nine things every pre-production document carries, "
+    body = [text(380, 24, "Nine things every pre production document carries, "
                  "whatever kind it is", 12, 650, fill=MUTED)]
 
     # A worked header block, filled in.
@@ -1611,15 +1611,15 @@ def _doc_essentials():
     body.append(text(44, 70, "STORYBOARD", 12, 780, anchor="start", fill=TEAL))
     body.append(text(430, 70, "page 1 of 2", 9.6, 500, anchor="end",
                      fill=MUTED))
-    FIELDS = [("Project", "Northgate Bakery — 60 second promo"),
+    FIELDS = [("Project", "Northgate Bakery, 60 second promo"),
               ("Client", "Northgate Bakery Ltd (A. Rahimi)"),
               ("Author", "S. Mihai"),
               ("Version / date", "v03 · 14 March 2026 · supersedes v02"),
               ("Purpose", "Drive online orders from local residents"),
-              ("Audience", "Adults 25–55 within 3 miles, on a phone"),
+              ("Audience", "Adults 25 to 55 within 3 miles, on a phone"),
               ("Specification", "1920×1080 and 1080×1920 · 25 fps · 60 s · MP4 H.264"),
-              ("Assets", "see asset table v03 — all licences cleared"),
-              ("Sign-off", "Client: ______________   Date: __________")]
+              ("Assets", "see asset table v03, all licences cleared"),
+              ("Sign off", "Client: ______________   Date: __________")]
     for i, (k, v) in enumerate(FIELDS):
         y = 92 + i * 24
         body.append(text(44, y + 12, k, 9.6, 700, anchor="start", fill=TEAL))
@@ -1637,7 +1637,7 @@ def _doc_essentials():
            ("Audience", "and against this one"),
            ("Specification", "the measurable constraints, as numbers"),
            ("Assets and licences", "the evidence the work is legal"),
-           ("Sign-off", "after which a change costs money")]
+           ("Sign off", "after which a change costs money")]
     body.append(text(600, 64, "AND WHY EACH ONE IS THERE", 10.5, 750,
                      fill=MUTED))
     for i, (k, v) in enumerate(WHY):
@@ -1655,7 +1655,7 @@ def _doc_essentials():
                      "“Poppins SemiBold 42pt, because it still reads at "
                      "arm's length on a phone” is an annotation.", 10,
                      500, fill=MUTED))
-    desc = ("A filled-in pre-production document header beside the reason for "
+    desc = ("A filled in pre production document header beside the reason for "
             "each field. The header reads: STORYBOARD, page 1 of 2; project, "
             "Northgate Bakery 60 second promo; client, Northgate Bakery Limited, "
             "contact A. Rahimi; author, S. Mihai; version 3 dated 14 March 2026, "
@@ -1663,7 +1663,7 @@ def _doc_essentials():
             "residents; audience, adults 25 to 55 within three miles, viewing on "
             "a phone; specification, 1920 by 1080 and 1080 by 1920, 25 frames "
             "per second, 60 seconds, MP4 H.264; assets, see asset table version "
-            "3, all licences cleared; and a sign-off line for the client's name "
+            "3, all licences cleared; and a sign off line for the client's name "
             "and date. The reasons given alongside are: the document type and "
             "page so a loose sheet can be put back; the project so it is filed "
             "against the right job; the client and contact so a question reaches "
@@ -1672,13 +1672,13 @@ def _doc_essentials():
             "audience because every decision is checked against those two lines; "
             "the specification because it states the measurable constraints as "
             "numbers; the assets and licences because they are the evidence the "
-            "work is legal; and the sign-off because after it a change costs "
+            "work is legal; and the sign off because after it a change costs "
             "money. The tenth requirement, and the one that is actually "
             "assessed, is annotation that says why: naming a typeface is a "
             "label, while saying it was chosen because it still reads at arm's "
             "length on a phone is an annotation.")
     return figure("imedia-essentials", 760, 392, "".join(body),
-                  "What every pre-production document must carry", desc,
+                  "What every pre production document must carry", desc,
                   "A drawing becomes a document when somebody else could pick "
                   "it up, know what it is for, and build from it.")
 
@@ -1698,10 +1698,10 @@ def _storyboard_example():
          "Slow push in", "5s", "VO: “…we start again from nothing.”",
          "Music in, low", "Cut"),
         ("3", "CU", "Hands dusting flour over the bench",
-         "Static", "3s", "—",
+         "Static", "3s", "None",
          "Flour, cloth, breath", "Cut"),
         ("4", "ECU", "Scored crust of one loaf, filling frame",
-         "Static", "2s", "—",
+         "Static", "2s", "None",
          "Crust crackling, close", "Cut"),
         ("5", "MS", "Baker hands a paper bag to a customer",
          "Handheld, slight", "5s", "Dialogue: “Same as always?” “Always.”",
@@ -1964,11 +1964,11 @@ def _script_example():
     body.append(text(X0 + W1 / 2, 59, "TIME", 9.6, 750, fill=TEAL))
     body.append(box(X0 + W1, 42, W2, 26, None, fill=TEAL_SOFT, stroke=TEAL,
                     r=4))
-    body.append(text(X0 + W1 + W2 / 2, 59, "VISUAL — what is seen", 9.6,
+    body.append(text(X0 + W1 + W2 / 2, 59, "VISUAL: what is seen", 9.6,
                      750, fill=TEAL))
     body.append(box(X0 + W1 + W2, 42, W3, 26, None, fill=LILAC_SOFT,
                     stroke=LILAC, r=4))
-    body.append(text(X0 + W1 + W2 + W3 / 2, 59, "AUDIO — what is heard",
+    body.append(text(X0 + W1 + W2 + W3 / 2, 59, "AUDIO: what is heard",
                      9.6, 750, fill=LILAC))
     ROWS = [
         ("00:00", ["WS shop front, dawn. Street empty.",
@@ -2129,19 +2129,19 @@ def _asset_table_example():
             (96, "dimensions"), (100, "licence"), (130, "cleared?")]
     ROWS = [
         (("hero-shopfront", "Video", "Own footage", "MP4", "1920×1080",
-          "Own work", "Yes — 14/03"), True),
+          "Own work", "Yes, 14/03"), True),
         (("logo-primary", "Vector", "Client supplied", "SVG", "scalable",
-          "Client owned", "Yes — 02/03"), True),
+          "Client owned", "Yes, 02/03"), True),
         (("baker-portrait", "Image", "Own photograph", "JPG", "4000×2667",
           "Own work", "Release signed 09/03"), True),
         (("bread-texture", "Image", "Unsplash", "JPG", "3200×2133",
-          "Unsplash licence", "Yes — commercial ok"), True),
+          "Unsplash licence", "Yes, commercial ok"), True),
         (("backing-track", "Audio", "Free Music Archive", "MP3", "2:14",
-          "CC BY 4.0", "Yes — credit required"), True),
-        (("heading-font", "Font", "Google Fonts", "WOFF2", "—",
+          "CC BY 4.0", "Yes, credit required"), True),
+        (("heading-font", "Font", "Google Fonts", "WOFF2", "n/a",
           "SIL Open Font", "Yes"), True),
         (("street-shot-02", "Image", "Found on a blog", "JPG", "1200×800",
-          "Unknown", "NO — do not use"), False),
+          "Unknown", "NO, do not use"), False),
     ]
     x0 = (760 - sum(c[0] for c in COLS)) / 2
     cx = x0

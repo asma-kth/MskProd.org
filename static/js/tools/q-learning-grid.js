@@ -89,7 +89,7 @@
                           "aria-label": "Grid world: arrow keys move the cursor and Enter paints the chosen cell type." });
     var stats = el("p", "ql-stats");
     var status = el("p", "tool-status"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
-    var note = el("p", "tool-note", "Each cell's triangles show the Q-value of moving up, right, down and left (blue bad, amber good), and each step costs 0.1 while the goal pays 10, a trap costs 10 and both end the episode.");
+    var note = el("p", "tool-note", "Each cell's triangles show the Q value of moving up, right, down and left (blue bad, amber good), and each step costs 0.1 while the goal pays 10, a trap costs 10 and both end the episode.");
 
     var cells = [];
     function drawGrid() {
@@ -215,7 +215,7 @@
       stopWatch();
       st.Q = new Float64Array(R * C * 4); st.episodes = 0; st.recent = [];
       paint();
-      status.textContent = "Every Q-value is back to 0, so train the agent.";
+      status.textContent = "Every Q value is back to 0, so train the agent.";
     }
     function paintCell(r, c) {
       var v = sPaint.value;

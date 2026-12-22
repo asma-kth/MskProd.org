@@ -183,7 +183,7 @@ def _bias():
     cv.add(P.card(cv, 14, 342, 772, 140, 20))
     cv.add(G.warning(cv, 54, 388, 1.1))
     cv.add(cv.text(90, 380, "The system is not prejudiced. It copies the patterns in its data.", 16, 800, anchor="start", cls="il-ink"))
-    cv.add(cv.text(90, 406, "If the data under-represents a group, the system works worse for that group,", 13.5, 650, anchor="start", cls="il-ink2"))
+    cv.add(cv.text(90, 406, "If the data underrepresents a group, the system works worse for that group,", 13.5, 650, anchor="start", cls="il-ink2"))
     cv.add(cv.text(90, 426, "and the answers still look neutral and mathematical.", 13.5, 650, anchor="start", cls="il-ink2"))
     cv.add(P.tick(cv, 54, 456, 11), cv.text(76, 461, "The fix: more varied training data, and testing every group.", 14.5, 750, anchor="start", cls="il-ink"))
     cv.add(P.badge(cv, 36, 54, 1), P.badge(cv, 322, 54, 2), P.badge(cv, 558, 54, 3))
@@ -191,7 +191,7 @@ def _bias():
         "ai-bias", cv, "A sorting model trained mostly on apples is much worse at pears",
         "How bias gets into an AI system. The training data has twenty pieces of fruit but only two of them are pears: eighteen apples and two "
         "pears. The model learns the patterns in that data. When tested it is right 98 percent of the time for apples but only 40 percent of the "
-        "time for pears. The system is not prejudiced, it copies the patterns in its data. If the data under-represents a group, the system "
+        "time for pears. The system is not prejudiced, it copies the patterns in its data. If the data underrepresents a group, the system "
         "works worse for that group while its answers still look neutral. The fix is more varied training data and testing every group.",
         ["The training data is unbalanced: 18 apples and only 2 pears.", "The model copies the patterns it finds in its data.",
          "So it is right 98% of the time for apples but only 40% for pears."],

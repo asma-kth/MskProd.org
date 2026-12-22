@@ -31,15 +31,15 @@
       ["Store a value", "score = 0"], ["Output", 'print("Hello")'], ["Input", 'name = input("Name? ")'],
       ["Text to number", 'age = int(input("Age? "))'], ["Number to text", 'print("You are " + str(age))'],
       ["Selection", "if x > 5 then\n    print(\"big\")\nelseif x == 5 then\n    print(\"five\")\nelse\n    print(\"small\")\nendif"],
-      ["Count-controlled loop", "for i = 1 to 10 step 2\n    print(i)\nnext i"],
-      ["Condition-controlled loop", "while x < 100\n    x = x * 2\nendwhile"],
+      ["Count controlled loop", "for i = 1 to 10 step 2\n    print(i)\nnext i"],
+      ["Condition controlled loop", "while x < 100\n    x = x * 2\nendwhile"],
       ["Loop at least once", "do\n    x = x - 1\nuntil x == 0"],
       ["Comparison", "==  !=  <  <=  >  >="], ["Maths", "+  -  *  /  ^  MOD (remainder)  DIV (whole number division)"],
       ["Boolean", "AND  OR  NOT"], ["Arrays", "array names[3]\nnames[0] = \"Ada\""],
       ["Strings", "s.length  s.upper  s.lower  s.substring(start, length)  s.left(n)  s.right(n)"],
       ["Comments", "// this line is a note for humans"]
     ];
-    return CT.el("details", { class: "clab-guide" }, [CT.el("summary", null, "OCR-style pseudocode guide"),
+    return CT.el("details", { class: "clab-guide" }, [CT.el("summary", null, "OCR style pseudocode guide"),
       CT.el("p", null, "Pseudocode here follows the OCR Exam Reference Language (J277), where = stores a value and == compares two values."),
       CT.el("table", { class: "cfl-table clab-ref" }, [CT.el("tbody", null, rows.map(function (r) {
         return CT.el("tr", null, [CT.el("th", { scope: "row" }, r[0]), CT.el("td", null, CT.el("pre", null, r[1]))]);

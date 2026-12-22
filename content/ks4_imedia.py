@@ -11,7 +11,7 @@ have one: the written practice on those topics is headed "Check you could
 explain this" and is aimed at understanding the work rather than at sitting a
 paper.
 
-A note on the exam-style questions. They are written to match the real
+A note on the exam style questions. They are written to match the real
 paper's command words, mark tariffs and scenario style, and the extended
 answers use the same levels-of-response shape. They are not copies of OCR
 past papers, which are OCR's copyright; they are practice in the same form.
@@ -35,7 +35,7 @@ The media industry is split into sectors. A sector is a group of companies makin
 
 | Sector | What it makes |
 | **Television and film** | Programmes, feature films, adverts, trailers, streaming series |
-| **Publishing** | Books, magazines, newspapers, e-books, digital editions |
+| **Publishing** | Books, magazines, newspapers, ebooks, digital editions |
 | **Advertising and marketing** | Campaigns, banner adverts, social media content, branding |
 | **Music** | Recordings, streaming releases, music videos, cover artwork |
 | **Video games** | Console, PC and mobile games, and the assets inside them |
@@ -55,7 +55,7 @@ Products are grouped by the form they take, and this is the other half of the sa
 | Type | Examples |
 | **Audio visual** | Film, television, animation, video, streaming content |
 | **Print based** | Magazines, books, posters, packaging, leaflets, newspapers |
-| **Digital and interactive** | Websites, apps, games, interactive multimedia, e-learning |
+| **Digital and interactive** | Websites, apps, games, interactive multimedia, elearning |
 | **Audio** | Podcasts, radio programmes, music, sound effects |
 | **Multimedia** | Products combining several of the above, such as a museum kiosk |
 
@@ -64,12 +64,12 @@ A product can belong to more than one type. A music video is audio visual and au
         Section("Purpose", """
 Every media product exists to do something. The specification lists these, and a question asking for "the purpose" wants one of them, not a description of the product.
 
-- **Entertain** — a drama series, a game, a comedy podcast
-- **Inform** — a news bulletin, a documentary, an instruction leaflet
-- **Educate** — a revision website, a training video, an e-learning module
-- **Advertise or promote** — a poster, a trailer, a sponsored social post
-- **Persuade or influence** — a charity appeal, a political broadcast
-- **Provide a service** — online banking, a council website, a booking app
+- **Entertain**: a drama series, a game, a comedy podcast
+- **Inform**: a news bulletin, a documentary, an instruction leaflet
+- **Educate**: a revision website, a training video, an elearning module
+- **Advertise or promote**: a poster, a trailer, a sponsored social post
+- **Persuade or influence**: a charity appeal, a political broadcast
+- **Provide a service**: online banking, a council website, a booking app
 
 ### Most products have more than one purpose
 
@@ -170,7 +170,7 @@ M_ROLES = Topic(
     blurb="Who does what, how the specification groups roles as creative, technical or senior, the stages they work in, and the difference between being employed and being freelance. Expect to name roles and say what they are responsible for.",
     fact="The job title 'best boy' on a film crew is the chief assistant to the gaffer, who runs the lighting department. Neither title tells you anything about the job, which is why the exam asks you to describe responsibilities rather than recognise names.",
     sections=[
-        Section("Pre-production roles", """
+        Section("Pre production roles", """
 ### Grouped by main responsibility
 
 The specification sorts job roles into three groups, by what each role is mainly responsible for.
@@ -182,9 +182,9 @@ The specification sorts job roles into three groups, by what each role is mainly
 
 Many roles span several stages of a production, and on a small project one person may take on more than one role. The tables below show the stage where each role does most of its work.
 
-### Pre-production
+### Pre production
 
-Pre-production is everything before anything is made. These roles plan it.
+Pre production is everything before anything is made. These roles plan it.
 
 | Role | Responsible for |
 | **Client** | Commissioning the work and defining what is needed |
@@ -197,9 +197,9 @@ Pre-production is everything before anything is made. These roles plan it.
 
 !key Producer against director :: The producer is responsible for the project: money, people and deadlines. The director is responsible for the creative decisions: how it looks, sounds and performs. A question asking you to distinguish them is asking for exactly that split.
 
-**Following one producer.** On a short promotional video, the producer agrees the budget and deadline with the client and hires the crew in pre-production. During production they keep the shoot on schedule and solve problems such as a cancelled location. In post-production they check the edit against the brief, arrange the client's sign off and deliver the final file. One role works across all three stages; it sits under pre-production here only because planning is where most of its decisions are made.
+**Following one producer.** On a short promotional video, the producer agrees the budget and deadline with the client and hires the crew in pre production. During production they keep the shoot on schedule and solve problems such as a cancelled location. In post production they check the edit against the brief, arrange the client's sign off and deliver the final file. One role works across all three stages; it sits under pre production here only because planning is where most of its decisions are made.
 """),
-        Section("Production and post-production roles", """
+        Section("Production and post production roles", """
 ### Production
 
 | Role | Responsible for |
@@ -213,7 +213,7 @@ Pre-production is everything before anything is made. These roles plan it.
 | **Animator** | Creating moving images from drawings, models or rigs |
 | **Photographer** | Taking the photographs the brief requires |
 
-### Post-production
+### Post production
 
 | Role | Responsible for |
 | **Video editor** | Assembling the footage into the finished sequence |
@@ -236,10 +236,10 @@ You need the difference between these, and the advantages and drawbacks of each,
 
 ### Contract types
 
-- **Permanent** — ongoing, no end date
-- **Fixed term** — a contract ending on a set date, common for one production
-- **Freelance** — self employed, working for a client on a contract basis
-- **Part time and shift work** — common in broadcast, where output is continuous
+- **Permanent**: ongoing, no end date
+- **Fixed term**: a contract ending on a set date, common for one production
+- **Freelance**: self employed, working for a client on a contract basis
+- **Part time and shift work**: common in broadcast, where output is continuous
 
 !grade Say why it suits the industry :: Media work is project based: a drama needs forty people for ten weeks and none of them afterwards. That is the reason freelancing is so common, and saying it is what lifts an answer from listing differences to explaining them.
 """),
@@ -248,11 +248,11 @@ You need the difference between these, and the advantages and drawbacks of each,
         ("Producer", "The person responsible for the project as a whole: budget, schedule, staffing and delivery."),
         ("Director", "The person responsible for the creative decisions and for directing cast and crew."),
         ("Freelance", "Self employed, working for clients job by job rather than for one employer."),
-        ("Post-production", "Everything done after filming or capture: editing, sound, effects and grading."),
+        ("Post production", "Everything done after filming or capture: editing, sound, effects and grading."),
         ("Quality assurance", "Systematic testing to find faults before a product is released."),
     ],
     grade="""
-Top answers attach the role to the **stage** and to a **consequence**. Not "the editor edits the video" but "the video editor works in post-production, assembling the footage into the final sequence, so if the camera operator failed to shoot enough coverage the editor has nothing to cut to and the problem surfaces weeks after the shoot has wrapped."
+Top answers attach the role to the **stage** and to a **consequence**. Not "the editor edits the video" but "the video editor works in post production, assembling the footage into the final sequence, so if the camera operator failed to shoot enough coverage the editor has nothing to cut to and the problem surfaces weeks after the shoot has wrapped."
 """,
     mistakes=[
         "Confusing the producer with the director. Producer is money, people and deadlines; director is creative.",
@@ -265,8 +265,8 @@ Top answers attach the role to the **stage** and to a **consequence**. Not "the 
           ["The producer", "The director", "The editor", "The client"], 0,
           "The producer runs the project: money, people and deadlines."),
         Q("At which stage does a storyboard artist work?",
-          ["Pre-production", "Production", "Post-production", "Distribution"], 0,
-          "The storyboard is drawn before anything is shot, so it is pre-production."),
+          ["Pre production", "Production", "Post production", "Distribution"], 0,
+          "The storyboard is drawn before anything is shot, so it is pre production."),
         Q("A freelancer is ill for a week. What happens to their pay?",
           ["They are not paid", "They receive sick pay", "Their client pays half", "They are paid as normal"], 0,
           "Freelancers are self employed, so there is no sick pay. That is the main drawback."),
@@ -275,7 +275,7 @@ Top answers attach the role to the **stage** and to a **consequence**. Not "the 
           "That is the director's job. The camera operator executes it."),
         Q("Which role would add explosions and composite a background into live footage?",
           ["VFX artist", "Colourist", "Sound editor", "Animator"], 0,
-          "Visual effects and compositing are the VFX artist's work, in post-production."),
+          "Visual effects and compositing are the VFX artist's work, in post production."),
         Q("Why is freelancing so common in the media industry?",
           ["Work is project based, so teams are needed only for a period",
            "Companies are not allowed to employ people permanently",
@@ -288,21 +288,21 @@ Top answers attach the role to the **stage** and to a **consequence**. Not "the 
         Q("A contract runs for the eight weeks of one production and then ends. What type is it?",
           ["Fixed term", "Permanent", "Freelance", "Part time"], 0,
           "A contract with a set end date is fixed term."),
-        Q("Which of these is a pre-production role?",
+        Q("Which of these is a pre production role?",
           ["Concept artist", "Colourist", "Video editor", "Sound editor"], 0,
-          "Concept art is produced during planning. The other three are post-production."),
+          "Concept art is produced during planning. The other three are post production."),
         Q("What does a colourist do?",
           ["Grades footage so colour is consistent and intentional",
            "Chooses the colours for a logo",
            "Paints backgrounds for animation",
            "Decides the colour mode for printing"], 0,
-          "Colour grading is a post-production job on moving image."),
+          "Colour grading is a post production job on moving image."),
     ],
     exam=[
-        EQ("Identify **two** job roles involved in the pre-production stage and describe the responsibility of each.", 4,
-           [MP("A genuine pre-production role is named", ["scriptwriter", "storyboard artist", "producer", "concept artist", "researcher", "project manager", "client", "storyboard", "concept"]),
+        EQ("Identify **two** job roles involved in the pre production stage and describe the responsibility of each.", 4,
+           [MP("A genuine pre production role is named", ["scriptwriter", "storyboard artist", "producer", "concept artist", "researcher", "project manager", "client", "storyboard", "concept"]),
             MP("Its responsibility is described, not just restated", ["writes", "plans", "draws", "coordinates", "defines", "finds", "responsible for", "produces", "manages", "researches"]),
-            MP("A second, different pre-production role is named", ["storyboard", "concept", "researcher", "producer", "scriptwriter", "storyboard artist", "concept artist", "project manager", "client"]),
+            MP("A second, different pre production role is named", ["storyboard", "concept", "researcher", "producer", "scriptwriter", "storyboard artist", "concept artist", "project manager", "client"]),
             MP("The second responsibility is described", ["responsible for", "draws", "produces", "manages", "researches", "writes", "plans", "coordinates", "defines", "finds"])],
            "A scriptwriter is responsible for writing the script, including the dialogue and the scene descriptions the crew will work from. A storyboard artist is responsible for drawing the planned shots in sequence, so that the director, camera operator and editor can all see the intended framing and order before anything is filmed.",
            command="Identify"),
@@ -420,7 +420,7 @@ Every job has limits. Naming them is a one mark answer; explaining what each one
         ("House style", "A client's existing rules for fonts, colours and logo use."),
     ],
     grade="""
-The top band answers tie every requirement to a **consequence for the work**. A brief is not a list to be repeated back; it is a set of instructions that each rule out some options and force others. Show that chain — requirement, decision, effect on the audience — and the marks follow.
+The top band answers tie every requirement to a **consequence for the work**. A brief is not a list to be repeated back; it is a set of instructions that each rule out some options and force others. Show that chain (requirement, decision, effect on the audience) and the marks follow.
 """,
     mistakes=[
         "Confusing explicit and implicit. Explicit is written down; implicit is assumed.",
@@ -515,7 +515,7 @@ M_AUDIENCE = Topic(
     icon="i-user",
     minutes=24,
     blurb="How audiences are described and divided up, and how each description changes the product. Expect to justify design choices against a named audience.",
-    fact="Audience segmentation is why the same supermarket sells an identical bag of pasta under three different labels at three different prices. The pasta is the segment-blind part; the packaging is doing all the work.",
+    fact="Audience segmentation is why the same supermarket sells an identical bag of pasta under three different labels at three different prices. The pasta is the segment blind part; the packaging is doing all the work.",
     sections=[
         Section("Describing an audience", """
 Audiences are described in three ways, and strong answers use all three.
@@ -562,13 +562,13 @@ Around one in five people in the UK has a disability. Designing for the audience
         Section("Finding out who the audience is", """
 You are not supposed to guess. The specification expects you to know where audience information comes from.
 
-- **Client knowledge** — they usually know their customers better than anyone
-- **Analytics** — real data on who visits, on what device, for how long
-- **Surveys and questionnaires** — quick, cheap, large samples, but shallow
-- **Interviews and focus groups** — slow, small, but reveal reasons
-- **Observation and user testing** — what people do, rather than what they say they do
-- **Competitor analysis** — who the similar products are clearly aimed at
-- **Published market research** — industry reports, census data, Ofcom and ASA research
+- **Client knowledge**: they usually know their customers better than anyone
+- **Analytics**: real data on who visits, on what device, for how long
+- **Surveys and questionnaires**: quick, cheap, large samples, but shallow
+- **Interviews and focus groups**: slow, small, but reveal reasons
+- **Observation and user testing**: what people do, rather than what they say they do
+- **Competitor analysis**: who the similar products are clearly aimed at
+- **Published market research**: industry reports, census data, Ofcom and ASA research
 
 ### Why what people say and what they do differ
 
@@ -717,9 +717,9 @@ Analytics show that 70% of users leave the booking page. That is quantitative, a
 
 ### Sampling
 
-- **Sample size** — small samples swing wildly; a survey of ten people proves almost nothing
-- **Representative** — the sample has to resemble the audience; the wrong fifty people are worse than the right five
-- **Random** — choosing who to ask by convenience builds in bias before the first question
+- **Sample size**: small samples swing wildly; a survey of ten people proves almost nothing
+- **Representative**: the sample has to resemble the audience; the wrong fifty people are worse than the right five
+- **Random**: choosing who to ask by convenience builds in bias before the first question
 """),
         Section("Judging a source", """
 Secondary research is only as good as its source, and the specification expects you to be able to assess one.
@@ -734,10 +734,10 @@ Secondary research is only as good as its source, and the specification expects 
 
 ### Where bias comes from
 
-- **Funded research** — a study paid for by an industry rarely harms that industry
-- **Leading questions** — the wording suggests the answer
-- **Self selection** — only people who already care fill in the survey
-- **Cherry picking** — quoting the one favourable figure from a mixed report
+- **Funded research**: a study paid for by an industry rarely harms that industry
+- **Leading questions**: the wording suggests the answer
+- **Self selection**: only people who already care fill in the survey
+- **Cherry picking**: quoting the one favourable figure from a mixed report
 
 !warn Reliable is not the same as relevant :: Ofcom data is extremely reliable, and still tells you nothing if it is about a different age group in a different year. Say why a source fits your audience, not just that it is trustworthy.
 """),
@@ -834,7 +834,7 @@ The mark is in the **justification of the method**. Not "I did a survey" but "I 
             MP("Qualitative research is used to find the reason", ["interview", "observation", "user testing", "focus group", "watch", "open questions"]),
             MP("A specific qualitative method is described in context", ["watch five users", "ask them to book", "record where they hesitate", "think aloud"]),
             MP("The findings are turned into a change", ["redesign", "fix", "change the", "simplify", "larger", "fewer steps"]),
-            MP("Re-testing or measuring after the change", ["test again", "re-measure", "compare", "A/B", "monitor", "repeated afterwards", "measurement is repeated", "confirm the completion rate", "to verify", "quantitative again"]),
+            MP("Retesting or measuring after the change", ["test again", "re-measure", "compare", "A/B", "monitor", "repeated afterwards", "measurement is repeated", "confirm the completion rate", "to verify", "quantitative again"]),
             MP("A judgement about how the two methods relate", ["both needed", "together", "neither alone", "most useful", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
            "The company should start with the quantitative data it already has, because analytics will show exactly where customers are being lost: the completion rate for each step of the booking funnel, the percentage abandoning on each page, the time spent before leaving and the device being used. That identifies the problem precisely, for instance that 70% of abandonment happens on the date selection step and that nearly all of it is on mobile. What the numbers cannot do is explain the cause, since a drop off figure is identical whether the page is confusing, slow or broken. The qualitative stage answers that: recruit five or six people from the real audience, ask them to make a booking on their own phones while talking through what they are doing, and record every point at which they hesitate, backtrack or guess. That typically produces a single concrete finding, such as the date picker requiring a tap on a target too small for a thumb, which no amount of analytics would have revealed. The change is then made on the basis of that finding, and the quantitative measurement is repeated afterwards to confirm the completion rate actually improved rather than assuming it did. Neither method is sufficient alone: the numbers say where to look and how much the problem is worth, and the observation says what to change, so the sensible order is quantitative first to locate, qualitative second to diagnose, quantitative again to verify.",
            command="Discuss"),
@@ -864,9 +864,9 @@ M_STYLE = Topic(
 
 These associations are **cultural, not universal**. White signifies mourning in parts of East Asia; red is lucky in China and a warning in the UK. An international product cannot assume a UK reading.
 
-- **Colour palette** — a primary colour, one or two secondaries, and a neutral range
-- **Contrast** — essential for legibility, not a style choice; the WCAG minimum is 4.5:1 for body text
-- **Colour blindness** — around 8% of men; never use colour alone to carry meaning
+- **Colour palette**: a primary colour, one or two secondaries, and a neutral range
+- **Contrast**: essential for legibility, not a style choice; the WCAG minimum is 4.5:1 for body text
+- **Colour blindness**: around 8% of men; never use colour alone to carry meaning
 
 ### Typography
 
@@ -887,16 +887,16 @@ These associations are **cultural, not universal**. White signifies mourning in 
         Section("Layout and composition", """
 Layout is how the eye is directed. These conventions are what the exam means by layout.
 
-- **Grid** — columns and gutters that every element aligns to. The single biggest difference between amateur and professional layout
-- **Rule of thirds** — a 3 by 3 grid; placing the subject on an intersection is more dynamic than centring it
-- **Lead room and headroom** — space in front of a moving or looking subject, and above their head
-- **Visual hierarchy** — size, weight, colour and position establishing what is read first, second and third
-- **White space** — deliberate emptiness; it creates focus and makes a product read as premium
-- **Alignment** — things that relate line up; things that line up look related
-- **Proximity** — elements near each other are read as belonging together
-- **Repetition** — repeated styling ties a multi-page product into one thing
-- **Z pattern and F pattern** — how eyes scan a poster and a web page respectively
-- **Focal point** — the one element the composition is built around
+- **Grid**: columns and gutters that every element aligns to. The single biggest difference between amateur and professional layout
+- **Rule of thirds**: a 3 by 3 grid; placing the subject on an intersection is more dynamic than centring it
+- **Lead room and headroom**: space in front of a moving or looking subject, and above their head
+- **Visual hierarchy**: size, weight, colour and position establishing what is read first, second and third
+- **White space**: deliberate emptiness; it creates focus and makes a product read as premium
+- **Alignment**: things that relate line up; things that line up look related
+- **Proximity**: elements near each other are read as belonging together
+- **Repetition**: repeated styling ties a multi page product into one thing
+- **Z pattern and F pattern**: how eyes scan a poster and a web page respectively
+- **Focal point**: the one element the composition is built around
 
 ### Layout conventions by product
 
@@ -1043,7 +1043,7 @@ Every design observation needs an **effect on the audience** attached. The struc
 
 M_DOCS = Topic(
     slug="pre-production-documents",
-    title="R093 TA3: Pre-production Documents",
+    title="R093 TA3: Pre production Documents",
     spec="R093 TA3",
     icon="i-pen",
     minutes=28,
@@ -1091,13 +1091,13 @@ A visualisation diagram is not a sketch. Another designer should be able to prod
 
 One frame per shot, in order, each annotated with:
 
-- **Shot type** — wide, mid, close up, extreme close up, over the shoulder
-- **Camera angle** — high, low, eye level, Dutch
-- **Camera movement** — pan, tilt, track, dolly, zoom, static
+- **Shot type**: wide, mid, close up, extreme close up, over the shoulder
+- **Camera angle**: high, low, eye level, Dutch
+- **Camera movement**: pan, tilt, track, dolly, zoom, static
 - **Duration** in seconds
 - **Dialogue or voiceover** for that shot
-- **Sound** — music, effects, ambience
-- **Transition** into the next shot — cut, fade, dissolve, wipe
+- **Sound**: music, effects, ambience
+- **Transition** into the next shot: cut, fade, dissolve, wipe
 
 !warn The error that costs the most marks :: A storyboard for a poster, or a visualisation diagram for a video. Static product means visualisation diagram. Moving image means storyboard. Interactive means wireframe plus navigation diagram. Get this wrong and a whole question goes.
 """),
@@ -1119,7 +1119,7 @@ Three structures are worth knowing:
 
 | Structure | Shape | Suits |
 | **Linear** | One screen after another | A tutorial, a quiz, a story |
-| **Hierarchical** | A home screen with sections and sub-sections | Most websites |
+| **Hierarchical** | A home screen with sections and sub sections | Most websites |
 | **Hub and spoke** | A central screen with branches that return to it | Apps, kiosks, menus |
 
 ### Asset tables
@@ -1133,7 +1133,7 @@ One row per asset, and these columns:
 
 The **licence column** is the one that matters. It is the evidence that nothing in the product infringes copyright, and an incomplete one can invalidate the whole piece of work.
 """),
-        Section("What every pre-production document must carry", """
+        Section("What every pre production document must carry", """
 A drawing is not a document. What turns one into the other is a **header block** saying what this is and who it is for, and **annotations** saying why each decision was taken. Both are assessed, and both are what gets left off.
 
 ### The nine things every document carries, whatever kind it is
@@ -1148,7 +1148,7 @@ A drawing is not a document. What turns one into the other is a **header block**
 | **Audience** | One line. Every decision is checked against this as well |
 | **Specification** | The measurable constraints, as numbers: size, format, duration, colour mode |
 | **Assets and licences** | The evidence that the work can lawfully be published |
-| **Sign-off** | A name and a date, after which a change costs money |
+| **Sign off** | A name and a date, after which a change costs money |
 
 ### Then the elements specific to that document
 
@@ -1174,7 +1174,7 @@ A drawing is not a document. What turns one into the other is a **header block**
         ("Navigation diagram", "A diagram of every screen in an interactive product and the links between them."),
         ("Asset table", "A record of every asset with its source, format, dimensions and licence."),
         ("Dead end", "A screen from which the user cannot continue or return."),
-        ("Hierarchical structure", "A navigation structure with a home screen, sections and sub-sections."),
+        ("Hierarchical structure", "A navigation structure with a home screen, sections and sub sections."),
     ],
     grade="""
 Two things separate the top band. First, **matching the document to the product** without hesitation. Second, explaining a document's purpose in terms of **what it prevents**: a storyboard prevents arriving on a shoot without knowing the shot list; an asset table prevents discovering at the end that an image cannot be used. Purpose expressed as risk avoided always outscores purpose expressed as "to plan it".
@@ -1229,7 +1229,7 @@ Two things separate the top band. First, **matching the document to the product*
           "The navigation diagram gives the structure; wireframes give each screen."),
     ],
     exam=[
-        EQ("State the pre-production document used to plan each of the following:\n\n(a) a cinema poster\n(b) a two minute animation\n(c) the structure of a website", 3,
+        EQ("State the pre production document used to plan each of the following:\n\n(a) a cinema poster\n(b) a two minute animation\n(c) the structure of a website", 3,
            [MP("(a) visualisation diagram", ["visualisation", "visualization", "visual diagram"]),
             MP("(b) storyboard", ["storyboard"]),
             MP("(c) navigation diagram, or site map", ["navigation diagram", "site map", "sitemap", "structure diagram"])],
@@ -1249,7 +1249,7 @@ Two things separate the top band. First, **matching the document to the product*
             MP("Development of that reason", ["reshoot costs", "wasted day", "missing shot", "editor has nothing", "reshoot", "hiring the crew", "crew and location again"])],
            "One reason is communication: the storyboard shows the camera operator, director, sound recordist and editor exactly which shots are needed, in what order and for how long, so everyone arrives with the same understanding and the shoot works to a list rather than improvising. The second is cost: a problem spotted on a storyboard, such as a sequence that will not cut together because there is no establishing shot, takes minutes to fix with a pencil, whereas the same problem discovered in the edit means hiring the crew and location again for a reshoot.",
            command="Explain"),
-        EQ("A college has commissioned an interactive website where students can browse courses, watch a short video about each one and apply online.\n\nDiscuss the pre-production documents the developers should produce, and justify why each is needed for this product.", 8,
+        EQ("A college has commissioned an interactive website where students can browse courses, watch a short video about each one and apply online.\n\nDiscuss the pre production documents the developers should produce, and justify why each is needed for this product.", 8,
            [MP("A navigation diagram is identified", ["navigation diagram", "site map", "structure"]),
             MP("Justified for this product", ["every screen", "reachable", "dead end", "route back", "courses", "depth"]),
             MP("Wireframes are identified", ["wireframe"]),
@@ -1306,19 +1306,19 @@ A Gantt chart answers the two questions a client asks: what are you doing now, a
 Every media product moves through the same three phases, and knowing what belongs in each is examinable.
 
 | Phase | Contains |
-| **Pre-production** | Brief, research, ideas, planning documents, asset sourcing, scheduling, booking, risk assessment |
+| **Pre production** | Brief, research, ideas, planning documents, asset sourcing, scheduling, booking, risk assessment |
 | **Production** | Filming, recording, photographing, designing, building, writing code |
-| **Post-production** | Editing, grading, mixing, effects, testing, review, export, distribution |
+| **Post production** | Editing, grading, mixing, effects, testing, review, export, distribution |
 
 ### Why the order cannot be rushed
 
-Teams that skip pre-production to "get started" spend the saved time three times over in post-production, because every missing decision has to be made late, with less information and more already built on top of it.
+Teams that skip pre production to "get started" spend the saved time three times over in post production, because every missing decision has to be made late, with less information and more already built on top of it.
 
 ### Version control
 
 - Save a new version at each significant stage rather than overwriting
 - Use a naming convention that sorts correctly: `poster-v03-client-review.svg`
-- Never use "final" in a file name. There is always a `final-final-2`
+- Never use "final" in a file name. There is always a `final final 2`
 - Keep the layered working file as well as every export
 - Back up in a second location, because one copy is not a backup
 """),
@@ -1360,7 +1360,7 @@ Answers reach the top band by being **specific to the product described**. Not "
         "Listing tasks with no durations, order or dependencies, which is a to do list rather than a work plan.",
         "Planning to finish exactly on the deadline, which leaves no contingency at all.",
         "Calling 'working harder' a contingency plan.",
-        "Putting post-production tasks in the production phase.",
+        "Putting post production tasks in the production phase.",
         "Overwriting one file throughout instead of keeping versions.",
         "Using 'final' in a filename.",
     ],
@@ -1381,13 +1381,13 @@ Answers reach the top band by being **specific to the product described**. Not "
            "Hoping nothing goes wrong", "Starting the project earlier"], 0,
           "Contingency names a risk and provides a specific alternative."),
         Q("In which phase does colour grading happen?",
-          ["Post-production", "Pre-production", "Production", "Distribution"], 0,
-          "Grading is done to footage that already exists, so it is post-production."),
+          ["Post production", "Pre production", "Production", "Distribution"], 0,
+          "Grading is done to footage that already exists, so it is post production."),
         Q("Why should 'final' never appear in a file name?",
           ["There is always another version after it",
            "It is too long", "Software cannot read it",
            "It breaks version control software"], 0,
-          "Names like final-final-2 are the result, and nobody can tell which is current."),
+          "Names like final final 2 are the result, and nobody can tell which is current."),
         Q("What is a milestone?",
           ["A fixed checkpoint such as a client sign off",
            "The longest task in a project", "The project deadline only",
@@ -1403,7 +1403,7 @@ Answers reach the top band by being **specific to the product described**. Not "
            "The order of shots in an edit"], 0,
           "Any delay to a task on the critical path delays the whole project."),
         Q("Risk assessment belongs in which phase?",
-          ["Pre-production", "Production", "Post-production", "Distribution"], 0,
+          ["Pre production", "Production", "Post production", "Distribution"], 0,
           "It is a planning activity, done before anyone is on location."),
         Q("Why keep the layered working file as well as the export?",
           ["Changes can be made without starting again",
@@ -1644,7 +1644,7 @@ M_FORMATS = Topic(
     icon="i-disk",
     minutes=26,
     blurb="Which format for which job, how compression works, and the properties that decide whether a file is fit for purpose. Reliable marks if you know the table.",
-    fact="A JPG loses a little quality every time it is saved. Open and re-save the same photograph two hundred times and it degrades into coloured blocks, which is why the working file is never a JPG.",
+    fact="A JPG loses a little quality every time it is saved. Open and resave the same photograph two hundred times and it degrades into coloured blocks, which is why the working file is never a JPG.",
     sections=[
         Section("Image formats", """
 ### Raster and vector
@@ -1692,10 +1692,10 @@ A **container** such as MP4 or MOV holds streams encoded with a **codec** such a
 
 ### Document and project formats
 
-- **PDF** — fixed layout, looks identical everywhere, for final delivery
-- **DOCX, ODT, RTF, TXT** — editable text, in descending order of features
-- **PSD, XCF, AI, SVG, PRPROJ, AEP** — working project files, keeping layers and edits
-- **ZIP** — a lossless archive, used to deliver a set of files together
+- **PDF**: fixed layout, looks identical everywhere, for final delivery
+- **DOCX, ODT, RTF, TXT**: editable text, in descending order of features
+- **PSD, XCF, AI, SVG, PRPROJ, AEP**: working project files, keeping layers and edits
+- **ZIP**: a lossless archive, used to deliver a set of files together
 """),
         Section("Properties, compression and fitness for purpose", """
 ### Properties that get examined
@@ -1713,10 +1713,10 @@ A **container** such as MP4 or MOV holds streams encoded with a **codec** such a
 
 ### Compression
 
-- **Lossless** — nothing is discarded, the original can be restored exactly. PNG, FLAC, ZIP, TIFF
-- **Lossy** — detail the eye or ear is least likely to notice is thrown away permanently. JPG, MP3, MP4, AAC
+- **Lossless**: nothing is discarded, the original can be restored exactly. PNG, FLAC, ZIP, TIFF
+- **Lossy**: detail the eye or ear is least likely to notice is thrown away permanently. JPG, MP3, MP4, AAC
 
-Lossy compression is **generational**: each re-save of a JPG discards more. Always edit the master and export a new copy, rather than editing the export.
+Lossy compression is **generational**: each resave of a JPG discards more. Always edit the master and export a new copy, rather than editing the export.
 
 ### Fitness for purpose
 
@@ -1754,7 +1754,7 @@ Format questions are marked on **justification**. Never give the format alone. "
         "Using JPG where transparency is needed. JPG cannot store it.",
         "Sending RGB files to a commercial printer instead of CMYK.",
         "Supplying a logo as a JPG with no vector master.",
-        "Repeatedly editing and re-saving a JPG, which compounds the quality loss.",
+        "Repeatedly editing and resaving a JPG, which compounds the quality loss.",
         "Confusing resolution with dimensions. 300 ppi tells you nothing on its own about how big the image is.",
     ],
     quiz=[
@@ -1778,7 +1778,7 @@ Format questions are marked on **justification**. Never give the format alone. "
            "They are the same thing", "The codec holds the container",
            "A container is only for audio"], 0,
           "MP4 is a container; H.264 is a codec that might be inside it."),
-        Q("Why should you not edit and re-save a JPG repeatedly?",
+        Q("Why should you not edit and resave a JPG repeatedly?",
           ["Each save discards more detail permanently",
            "The file gets larger each time", "It changes the dimensions",
            "It converts to CMYK"], 0,
@@ -1808,7 +1808,7 @@ Format questions are marked on **justification**. Never give the format alone. "
             MP("A correct lossy example", ["jpg", "jpeg", "mp3", "mp4", "aac"]),
             MP("Lossless defined as reducing size with nothing lost", ["nothing lost", "restored exactly", "identical", "no loss", "original can be", "exact copy", "decompressed back", "same information", "back to an exact"]),
             MP("A correct lossless example", ["png", "flac", "zip", "tiff", "gif"])],
-           "Lossy compression reduces file size by permanently throwing away data that the eye or ear is least likely to notice, so the original can never be recovered and quality drops further with each re-save. JPG is a lossy format, and so is MP3. Lossless compression reduces size by storing the same information more efficiently, so the file can be decompressed back to an exact copy of the original. PNG and FLAC are lossless, as is ZIP. The choice is a trade: lossy gives much smaller files for delivery, lossless keeps the master intact for editing and archiving.",
+           "Lossy compression reduces file size by permanently throwing away data that the eye or ear is least likely to notice, so the original can never be recovered and quality drops further with each resave. JPG is a lossy format, and so is MP3. Lossless compression reduces size by storing the same information more efficiently, so the file can be decompressed back to an exact copy of the original. PNG and FLAC are lossless, as is ZIP. The choice is a trade: lossy gives much smaller files for delivery, lossless keeps the master intact for editing and archiving.",
            command="Explain"),
         EQ("A designer has produced a poster that will be printed professionally and also published on the client's website.\n\nExplain the properties the two versions must have, and why they differ.", 6,
            [MP("The print version needs CMYK", ["CMYK"]),
@@ -1828,7 +1828,7 @@ Format questions are marked on **justification**. Never give the format alone. "
             MP("A suitable audio format is named with properties", ["MP3", "AAC", "kbps", "44.1", "mono", "stereo"]),
             MP("The master versus delivery distinction is made", ["WAV", "master", "export", "working file", "layered", "archive"]),
             MP("An overall judgement about fitness for purpose", ["fit for purpose", "destination", "overall", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "Each deliverable goes to a different destination, and the destination decides the format rather than any general idea of quality. The leaflet is going to a commercial printer, so the artwork should be built in CMYK at around 300 ppi at final trimmed size and delivered as a press ready PDF with bleed, crop marks and fonts embedded or converted to outlines. That specification exists because print is a single irreversible process: a low resolution image or an unexpected colour conversion cannot be corrected after the run, and a missing font substituted by the printer's system would change the design. The social video should be exported as MP4 using the H.264 codec, because that combination plays on effectively every phone, browser and platform, and it should be mastered in the aspect ratio of the feed it is made for rather than cropped later, so a vertical 9:16 or square 1:1 version is framed as such at the shoot. Bit rate should be high enough that motion stays clean after the platform re-encodes it, which it always does, and captions should be supplied or burned in because most feed video is watched with the sound off. The podcast should be recorded and edited as uncompressed WAV at 44.1 kHz and 24 bit, then exported to MP3 at around 128 kbps for distribution, because podcast listeners are usually on mobile data and speech survives that compression well, while editing a lossy file would compound its artefacts. Running through all three is the same principle: the master is kept lossless and layered, and each delivery file is a separate export matched to its destination. Judging fitness for purpose means asking what the file has to survive, a printing press, a platform's own re-encoding, or a listener's data allowance, and choosing the format that survives it.",
+           "Each deliverable goes to a different destination, and the destination decides the format rather than any general idea of quality. The leaflet is going to a commercial printer, so the artwork should be built in CMYK at around 300 ppi at final trimmed size and delivered as a press ready PDF with bleed, crop marks and fonts embedded or converted to outlines. That specification exists because print is a single irreversible process: a low resolution image or an unexpected colour conversion cannot be corrected after the run, and a missing font substituted by the printer's system would change the design. The social video should be exported as MP4 using the H.264 codec, because that combination plays on effectively every phone, browser and platform, and it should be mastered in the aspect ratio of the feed it is made for rather than cropped later, so a vertical 9:16 or square 1:1 version is framed as such at the shoot. Bit rate should be high enough that motion stays clean after the platform compresses it again, which it always does, and captions should be supplied or burned in because most feed video is watched with the sound off. The podcast should be recorded and edited as uncompressed WAV at 44.1 kHz and 24 bit, then exported to MP3 at around 128 kbps for distribution, because podcast listeners are usually on mobile data and speech survives that compression well, while editing a lossy file would compound its artefacts. Running through all three is the same principle: the master is kept lossless and layered, and each delivery file is a separate export matched to its destination. Judging fitness for purpose means asking what the file has to survive, a printing press, a platform's own recompression, or a listener's data allowance, and choosing the format that survives it.",
            command="Discuss"),
     ],
 )
@@ -1844,7 +1844,7 @@ M_DIST = Topic(
     sections=[
         Section("Physical and online distribution", """
 | | Physical | Online |
-| **Examples** | Print, DVD and Blu-ray, USB, cinema, billboards, packaging | Websites, streaming, downloads, social media, apps, email |
+| **Examples** | Print, DVD and Blu ray, USB, cinema, billboards, packaging | Websites, streaming, downloads, social media, apps, email |
 | **Reach** | Limited by logistics and geography | Global and immediate |
 | **Cost** | Manufacturing, storage, shipping, retail margin | Hosting and bandwidth, usually far lower |
 | **Updating** | Impossible once produced | Can be corrected or replaced at any time |
@@ -1892,7 +1892,7 @@ A platform decision answers four questions:
 3. **What does the platform cost?** In money, in production work, and in the cut it takes.
 4. **How will success be measured?** Views, completion rate, click through, sales, enquiries.
 
-### Multi-platform campaigns
+### Multi platform campaigns
 
 Most real campaigns run on several platforms at once, with a different cut or crop for each. That is not laziness; it is matching the asset to the context. The things to keep constant are the message, the palette and the logo. The things to change are the aspect ratio, the length and the call to action.
 
@@ -1916,7 +1916,7 @@ Most real campaigns run on several platforms at once, with a different cut or cr
         ("Downloading", "Transferring a complete file to a device before it is used."),
         ("Responsive design", "A layout that adapts to the screen size it is viewed on."),
         ("Native upload", "Posting a video directly to a platform rather than linking to it elsewhere."),
-        ("Multi-platform", "Releasing a product across several platforms, adapted for each."),
+        ("Multi platform", "Releasing a product across several platforms, adapted for each."),
     ],
     grade="""
 Comparison questions need a **judgement**, not a list. Two balanced paragraphs ending with "therefore" and a reason will outscore six bullet points. Name the audience, name the platform, name one drawback, and say how you would manage it.
@@ -2024,19 +2024,19 @@ COURSE = Course(
     goal="Distinction star",
     icon="i-palette",
     accent="var(--purple)",
-    blurb="OCR Cambridge National in Creative iMedia J834. R093, the written paper, covered topic area by topic area with quizzes and exam-style questions, and the coursework units R094 and R097 covered topic area by topic area, with a step by step guide to every task, worked examples and checklists.",
+    blurb="OCR Cambridge National in Creative iMedia J834. R093, the written paper, covered topic area by topic area with quizzes and exam style questions, and the coursework units R094 and R097 covered topic area by topic area, with a step by step guide to every task, worked examples and checklists.",
     intro="",
     units=[
         Unit("r093", "R093: Creative iMedia in the Media Industry",
-             "The written paper: 70 marks, 1 hour 30 minutes. The media industry, the factors that shape product design, pre-production planning, and distribution.",
+             "The written paper: 70 marks, 1 hour 30 minutes. The media industry, the factors that shape product design, pre production planning, and distribution.",
              [M_SECTORS, M_ROLES, M_CLIENT, M_AUDIENCE, M_RESEARCH, M_STYLE,
               M_DOCS, M_PLAN, M_LEGAL, M_FORMATS, M_DIST],
              icon="i-video", term="Exam unit"),
         Unit("r094", "R094: Visual Identity and Digital Graphics",
-             "Coursework, 25% of the qualification: an OCR-set assignment in two tasks. Developing a visual identity, planning digital graphics, and creating them, with a guide to Task 1 and Task 2.",
+             "Coursework, 25% of the qualification: an OCR set assignment in two tasks. Developing a visual identity, planning digital graphics, and creating them, with a guide to Task 1 and Task 2.",
              R094_TOPICS, icon="i-palette", term="Coursework"),
         Unit("r097", "R097: Interactive Digital Media",
-             "Coursework, 35% of the qualification: an OCR-set assignment in three tasks. Planning, creating, and testing and reviewing an interactive product, with a guide to Tasks 1, 2 and 3.",
+             "Coursework, 35% of the qualification: an OCR set assignment in three tasks. Planning, creating, and testing and reviewing an interactive product, with a guide to Tasks 1, 2 and 3.",
              R097_TOPICS, icon="i-web", term="Coursework"),
     ],
 )

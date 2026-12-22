@@ -557,7 +557,7 @@ def _augmentation():
         body.append(text(x0 + 132, y0 + 48, "still", 9.4, 650, fill=MUTED))
         body.append(text(x0 + 132, y0 + 62, "a cat", 9.4, 800, fill=INK))
         body.append(text(x0 + 86, y0 + 108, name, 9.6, 750, fill=INK))
-    desc = ("A pixel-art cat on a blue background, labelled cat, becomes six training "
+    desc = ("A pixel art cat on a blue background, labelled cat, becomes six training "
             "examples: flipped left to right, rotated slightly, cropped and zoomed, made "
             "brighter, with its colours shifted, and with random noise added. Each is "
             "still labelled cat.")
@@ -689,7 +689,7 @@ def _embedding_3d():
             "queen, point the same way and are the same length: the same step in "
             "meaning.")
     return figure("ai-emb3d", 760, 360, "".join(body), "Word embeddings in 3D", desc,
-                  "Real embeddings have hundreds of dimensions; this hand-placed 3D toy "
+                  "Real embeddings have hundreds of dimensions; this hand placed 3D toy "
                   "shows the idea.")
 
 
@@ -814,7 +814,7 @@ def _next_token():
             "loop: choose one, such as are, add it to the text, and predict again, which "
             "is how every chatbot writes its answers. The model must look back past "
             "cabinet to keys to choose the plural are.")
-    return figure("ai-next", 760, 300, "".join(body), "Next-token prediction", desc,
+    return figure("ai-next", 760, 300, "".join(body), "Next token prediction", desc,
                   "To choose “are”, the model must remember that the subject was “keys”, "
                   "not “cabinet”.")
 
@@ -873,7 +873,7 @@ def _lstm_cell():
     CY, HY = 80, 248
     # the cell state highway along the top, the hidden state and input along the bottom
     body.append(path("M30 %d L740 %d" % (CY, CY), stroke=tv(TEAL), w=6))
-    body.append(text(30, CY - 12, "cell state: long-term memory", 10, 800, anchor="start",
+    body.append(text(30, CY - 12, "cell state: long term memory", 10, 800, anchor="start",
                      fill=tv(TEAL)))
     body.append(path("M30 %d L640 %d" % (HY, HY), stroke=tv(ORANGE), w=3))
     body.append(text(30, HY + 18, "previous hidden state hₜ₋₁ and input xₜ", 9.6, 750,
@@ -909,7 +909,7 @@ def _lstm_cell():
     body.append(text(380, 292, "the memory line is changed only by × (forget) and + (add), so "
                      "gradients travel along it far better than through a plain RNN", 9.6, 700,
                      fill=INK))
-    desc = ("A schematic LSTM cell. A thick teal line, the cell state or long-term memory, "
+    desc = ("A schematic LSTM cell. A thick teal line, the cell state or long term memory, "
             "runs across the top. It passes a red multiply node, controlled by the forget "
             "gate, a sigmoid deciding what to erase, then a green add node, where new "
             "information enters: the input gate, a sigmoid deciding what to write, "
@@ -967,5 +967,5 @@ def _seq2seq():
             "dort. Dashed amber curves of different thicknesses show attention: while "
             "writing noir, the decoder looks back at every encoder state, most strongly at "
             "black.")
-    return figure("ai-s2s", 760, 304, "".join(body), "The sequence-to-sequence bottleneck",
+    return figure("ai-s2s", 760, 304, "".join(body), "The sequence to sequence bottleneck",
                   desc, "Attention removed the bottleneck, and then replaced the RNNs entirely.")

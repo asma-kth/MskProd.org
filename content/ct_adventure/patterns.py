@@ -7,7 +7,7 @@ pattern (a bug), and finally to replace repeated code with a loop.
 
 KS3 = "KS3 Computing: computational thinking (pattern recognition)"
 J277 = "OCR J277 2.1.1: computational thinking"
-J277_ITER = "OCR J277 2.2.1: iteration (count- and condition-controlled loops)"
+J277_ITER = "OCR J277 2.2.1: iteration (count and condition controlled loops)"
 J277_ERR = "OCR J277 2.1.2 and 2.3.2: finding logic errors and testing"
 
 LIGHTS = [
@@ -101,7 +101,7 @@ LEVELS = [
         watch=dict(say="Watch: red, yellow, blue repeats, so after red comes yellow.", moves=[[0, "y"]]),
         hints=[
             "Count how many beads are in the part that repeats.",
-            "For a far-away bead, divide its number by the length of the repeating part and look at what is left over.",
+            "For a far away bead, divide its number by the length of the repeating part and look at what is left over.",
             "Pixel has filled in one bead for you.",
         ],
         skill="You used the length of a repeating pattern to predict any position.",
@@ -311,7 +311,7 @@ LEVELS = [
                      seq=["R", "RA", "G", "A"],
                      q="The light turns red at 0 seconds. What does it show at 95 seconds?",
                      options=["R", "RA", "G", "A"], answer=2,
-                     hint="Take away one whole 60-second cycle from 95 seconds first, then count through red, red and amber, green.",
+                     hint="Take away one whole 60 second cycle from 95 seconds first, then count through red, red and amber, green.",
                      why=("One cycle lasts 30 + 2 + 25 + 3 = 60 seconds, so 95 seconds is 35 seconds into the second cycle. "
                           "That is after 30 seconds of red and 2 of red and amber, so the light is green.")),
                 dict(type="odd", text="This log from a faulty light shows each step in order.",
@@ -331,7 +331,7 @@ LEVELS = [
                       answer=0,
                       why="The UK cycle is red, red and amber, green, amber."),
         curriculum=[KS3, J277],
-        solution=("Round 1: red and amber, amber, green. Round 2: green (95 seconds is 35 seconds into a 60-second cycle). "
+        solution=("Round 1: red and amber, amber, green. Round 2: green (95 seconds is 35 seconds into a 60 second cycle). "
                   "Round 3: step 7 is the fault; it should be green."),
     ),
     # 8 -----------------------------------------------------------------
@@ -371,7 +371,7 @@ LEVELS = [
         ],
         skill="You found where output broke its pattern and fixed the line that caused it.",
         cheer=("BUG SQUASHED: you fixed every bug by spotting where the pattern broke!"),
-        remember=dict(q="A times-table program prints 4, 8, 12, 15, 20. What does the 15 tell you?",
+        remember=dict(q="A times table program prints 4, 8, 12, 15, 20. What does the 15 tell you?",
                       options=["There is a bug: the pattern says it should be 16",
                                "The program is correct",
                                "The pattern changed on purpose",

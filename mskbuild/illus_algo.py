@@ -193,7 +193,7 @@ def _decomposition():
          "Split it into a few main parts.",
          "Keep splitting until every part is small enough to solve.",
          "Why bother: parts can be built in parallel, tested separately and reused."],
-        "Decomposition is top-down: big problem, main parts, small jobs. Say what each small part is for.")
+        "Decomposition is top down: big problem, main parts, small jobs. Say what each small part is for.")
 
 
 # ---------------------------------------------------------------- flowcharts

@@ -79,8 +79,8 @@ T c say how long it should be and who it is for
 T i write it in capitals
 
 8 f def
-Q What is few shot prompting?
-A Putting a **few worked examples** of the task in the prompt.
+Q What do you put in a prompt to make it a few shot prompt?
+A A **few worked examples** of the task.
 P example / examples / show it / shows it / demonstrate / samples
 W asking three times / a very short prompt / training the model again / taking a few photos
 E The model copies the pattern, and no weights change.

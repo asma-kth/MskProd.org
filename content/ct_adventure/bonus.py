@@ -70,7 +70,7 @@ BONUS = [
             rounds=[dict(start="ship", end="gold", say="Find the quickest way to the treasure!"),
                     dict(start="ship", end="gold", closed=[["rock", "volcano"]],
                          say="A rock fall blocks the path from Skull Rock to the Volcano. Find the new quickest way!")]),
-        hints=["Add up the minutes on each path.", "The straightest-looking route is not always the quickest.", "Pixel has walked the first path for you."],
+        hints=["Add up the minutes on each path.", "The straightest looking route is not always the quickest.", "Pixel has walked the first path for you."],
         skill="You used a graph to find the quickest route.",
         cheer="YO HO HO! You found the treasure by the quickest route.",
         remember=dict(q="What does a graph keep from a map?", options=["Places, paths and how long each path takes", "Every tree", "The colour of the sea", "The pirates' names"], answer=0, why="A graph keeps only what decides the route."),
@@ -78,7 +78,7 @@ BONUS = [
                                  "Round 2: Ship, Palms, Skull Rock, Treasure (17 minutes).")),
     dict(
         world="algorithms", title="Rally Cross", engine="botcode",
-        objective="Reuse one algorithm on brand-new tracks.",
+        objective="Reuse one algorithm on brand new tracks.",
         learn="A good algorithm works on tracks it has never seen. Fill the gaps once, and the same rules should get the car round both rally tracks.",
         task="Fill the gaps so one algorithm finishes both rally tracks.",
         data=dict(look="car", maxSteps=500,

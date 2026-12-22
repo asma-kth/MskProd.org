@@ -99,7 +99,7 @@ def _unittest():
         "test failed because the answer was wrong, and an E means an error where the code crashed. The cycle is to run the tests, read the message, "
         "fix the code and run all the tests again.",
         ["Each test method checks one thing with assertEqual(actual, expected).", "The runner prints a dot for a pass and an F for a failure, then the message.",
-         "Read the symbols: a dot passed, F is a wrong answer, E is a crash.", "Run, read, fix, run again. Re-run every test, so a fix cannot break something else."],
+         "Read the symbols: a dot passed, F is a wrong answer, E is a crash.", "Run, read, fix, run again. Rerun every test, so a fix cannot break something else."],
         "A failing test is useful information. It tells you exactly what the code got wrong.")
 
 

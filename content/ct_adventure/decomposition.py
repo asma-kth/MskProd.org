@@ -2,8 +2,8 @@
 
 Every level asks the student to split a big problem into smaller problems that
 can be solved one at a time, and the levels hand over more of that splitting as
-they go: sorting steps into given sub-problems first, then choosing the
-sub-problems, then building a whole structure diagram unaided.
+they go: sorting steps into given sub problems first, then choosing the
+sub problems, then building a whole structure diagram unaided.
 """
 
 KS3 = "KS3 National Curriculum: use computational thinking to break problems into parts"
@@ -15,7 +15,7 @@ LEVELS = [
     dict(
         title="Build a Sandwich",
         engine="group",
-        objective="Split one job into smaller sub-problems.",
+        objective="Split one job into smaller sub problems.",
         learn=("Decomposition means breaking a big problem into smaller problems. "
                "Each small problem is easier to understand and solve on its own. "
                "Solve all the small ones and the big problem is solved too."),
@@ -55,7 +55,7 @@ LEVELS = [
             "Washing, slicing and grating all change the food itself. They belong together.",
             "Pixel has put one step in the right place for you. Find the others like it.",
         ],
-        skill="You broke one big job into three smaller sub-problems.",
+        skill="You broke one big job into three smaller sub problems.",
         cheer=("MEOWTASTIC: you split one big job into three small ones!"),
         remember=dict(q="What is decomposition?",
                       options=["Breaking a problem into smaller, more manageable parts",
@@ -63,7 +63,7 @@ LEVELS = [
                                "Spotting things that repeat",
                                "Writing instructions in the right order"],
                       answer=0,
-                      why="Decomposition means breaking a big problem down into smaller sub-problems."),
+                      why="Decomposition means breaking a big problem down into smaller sub problems."),
         curriculum=[KS3, J277],
         solution=("Gather: bread, cheese and tomato, knife and plate. Prepare: wash the tomato, slice it, "
                   "grate the cheese. Put together: lay the fillings, add the top slice, cut in half."),
@@ -72,7 +72,7 @@ LEVELS = [
     dict(
         title="Organise My Morning",
         engine="order",
-        objective="Order sub-tasks so each one comes after the tasks it depends on.",
+        objective="Order sub tasks so each one comes after the tasks it depends on.",
         learn=("A big task like getting ready for school is made of smaller tasks. "
                "Some small tasks depend on others, so those must happen first. "
                "Others can go in any order."),
@@ -109,7 +109,7 @@ LEVELS = [
             "Look for pairs: shower before getting dressed, breakfast before brushing your teeth.",
             "Pixel has put one task in its place. Work outwards from it.",
         ],
-        skill="You ordered sub-tasks so that each one happens after the tasks it depends on.",
+        skill="You ordered sub tasks so that each one happens after the tasks it depends on.",
         cheer=("PURRFECT timing: you spotted which tasks depend on others!"),
         remember=dict(q="Why can 'Pack your school bag' go in several places in the morning?",
                       options=["It only has to happen before you leave",
@@ -126,10 +126,10 @@ LEVELS = [
     dict(
         title="Fix the Robot",
         engine="group",
-        objective="Split a broken system into sub-systems you can fix one at a time.",
+        objective="Split a broken system into sub systems you can fix one at a time.",
         learn=("When something complicated breaks, split the problem by its parts. "
                "Each part can then be tested and fixed on its own. "
-               "Engineers call this working on one sub-system at a time."),
+               "Engineers call this working on one sub system at a time."),
         task="Sort each repair job into the part of the robot it belongs to.",
         data=dict(
             problem="The school robot will not work. Split the repair job into smaller problems.",
@@ -148,7 +148,7 @@ LEVELS = [
                      why="The microphone is a sensor: it is how the robot hears."),
                 dict(id="batt", text="Charge the flat battery", icon="battery", zone="power",
                      why="The battery supplies power to everything else."),
-                dict(id="fuse", text="Replace the burnt-out fuse", icon="bolt", zone="power",
+                dict(id="fuse", text="Replace the burnt out fuse", icon="bolt", zone="power",
                      why="A fuse protects the power supply, so it is part of the power problem."),
                 dict(id="cable", text="Plug the loose power cable back in", icon="plug", zone="power",
                      why="A loose power cable stops power reaching the robot."),
@@ -167,7 +167,7 @@ LEVELS = [
             "Cameras, microphones and distance sensors are how a robot senses the world.",
             "Pixel has sorted one job. Batteries, fuses and cables all bring power.",
         ],
-        skill="You split a broken system into sub-systems that can be fixed one at a time.",
+        skill="You split a broken system into sub systems that can be fixed one at a time.",
         cheer=("BEEP BOOP MEOW: splitting the fault into smaller parts fixed the robot!"),
         remember=dict(q="Why do engineers check a broken robot one part at a time?",
                       options=["Each part is a smaller problem that is easier to test and fix",
@@ -184,8 +184,8 @@ LEVELS = [
         title="Build a Dream House",
         engine="tree",
         objective="Draw a structure diagram: stages in order, with tasks under each.",
-        learn=("A structure diagram shows a problem at the top and its sub-problems underneath. "
-               "Each sub-problem splits into smaller tasks below it. "
+        learn=("A structure diagram shows a problem at the top and its sub problems underneath. "
+               "Each sub problem splits into smaller tasks below it. "
                "Reading across can also show the order the work happens in."),
         task="Choose the four building stages, put them in order, then put each task under its stage.",
         data=dict(
@@ -236,10 +236,10 @@ LEVELS = [
         skill="You built a structure diagram: a problem, its stages and the tasks under each one.",
         cheer=("HOUSETASTIC: your structure diagram turns one huge project into stages a builder can follow!"),
         remember=dict(q="In a structure diagram, what goes directly under the main problem?",
-                      options=["Its sub-problems", "The final answer", "A list of variables",
+                      options=["Its sub problems", "The final answer", "A list of variables",
                                "The flowchart symbols"],
                       answer=0,
-                      why="A structure diagram puts the problem at the top and its sub-problems on the next level down."),
+                      why="A structure diagram puts the problem at the top and its sub problems on the next level down."),
         curriculum=[KS3, J277, J277_SD],
         solution=("Ground work: dig trenches, pour foundations. Walls and roof: brick walls, roof. "
                   "Pipes and wires: water pipes, electric cables. Finishing: paint, carpets. "
@@ -250,7 +250,7 @@ LEVELS = [
         title="School Trip Planner",
         engine="group",
         objective="Split a project so that a team can work on its parts at the same time.",
-        learn=("Big projects are split into sub-problems that different people can work on. "
+        learn=("Big projects are split into sub problems that different people can work on. "
                "Each person focuses on one part, at the same time as everyone else. "
                "The parts still fit back together into one plan."),
         task="Sort the planning jobs into the four parts of the plan, then answer Pixel's question.",
@@ -295,7 +295,7 @@ LEVELS = [
                          "Then nobody needs to talk to anybody else",
                          "It means the trip can happen sooner than planned"],
                 answer=0,
-                why=("Not quite. Decomposition lets people solve smaller sub-problems at the same time, "
+                why=("Not quite. Decomposition lets people solve smaller sub problems at the same time, "
                      "but the parts still need to share information, such as how many students are going."),
             ),
         ),
@@ -309,12 +309,12 @@ LEVELS = [
         skill="You decomposed a project so that a team can work on its parts at the same time.",
         cheer="TEAMWORK MEOWGIC: four smaller problems, four people working at once, one brilliant trip!",
         remember=dict(q="What is one big benefit of decomposing a project for a team?",
-                      options=["Different people can work on different sub-problems at the same time",
+                      options=["Different people can work on different sub problems at the same time",
                                "There is no longer any need for a plan",
                                "Every task becomes the same size",
                                "The project can never change"],
                       answer=0,
-                      why="Separate sub-problems can be shared out and worked on in parallel."),
+                      why="Separate sub problems can be shared out and worked on in parallel."),
         curriculum=[KS3, J277],
         solution=("Transport: coach, journey time, where the coach stops. Money: cost, payments, lunch budget. "
                   "Safety: consent forms, medical needs, risk assessment. Timetable: galleries, lunch, leaving time. "
@@ -372,7 +372,7 @@ LEVELS = [
                                "Whatever it likes, in any order",
                                "Nothing unless the line is slow"],
                       answer=0,
-                      why="Each station solves one sub-problem; together they solve the whole problem."),
+                      why="Each station solves one sub problem; together they solve the whole problem."),
         curriculum=[KS3, J277],
         solution=("Order: body shop, paint shop, engine and wheels, quality check. Body: weld panels, doors and bonnet. "
                   "Paint: base coat, clear coat. Engine and wheels: engine, wheels. Check: brakes and lights, paint inspection."),
@@ -381,10 +381,10 @@ LEVELS = [
     dict(
         title="Rescue the Cat",
         engine="maze",
-        objective="Plan a mission as sub-goals, then solve them one at a time.",
-        learn=("A tricky mission is easier as a list of sub-goals, solved one after another. "
-               "Each sub-goal is a small problem with a clear finish line. "
-               "Some sub-goals must come before others, so the order matters."),
+        objective="Plan a mission as sub goals, then solve them one at a time.",
+        learn=("A tricky mission is easier as a list of sub goals, solved one after another. "
+               "Each sub goal is a small problem with a clear finish line. "
+               "Some sub goals must come before others, so the order matters."),
         task="Plan the rescue as four steps in order, leaving out ideas that do not help, then steer the robot through your plan.",
         data=dict(
             grid=["###########",
@@ -410,21 +410,21 @@ LEVELS = [
             orderWhy=("Think about what each step needs: the gate needs the key, Pixel is behind the gate, "
                       "and you can only lead Pixel out after reaching Pixel."),
         ),
-        watch=dict(say="Watch: the gate is locked, so getting the key has to be the first sub-goal."),
+        watch=dict(say="Watch: the gate is locked, so getting the key has to be the first sub goal."),
         hints=[
             "Look at the map: what is stopping you from reaching Pixel?",
             "The gate needs the key, and you can only lead Pixel out after you have reached Pixel.",
-            "Pixel has put the first sub-goal in place. What does that let you do next?",
+            "Pixel has put the first sub goal in place. What does that let you do next?",
         ],
-        skill="You decomposed a mission into ordered sub-goals and completed them one by one.",
+        skill="You decomposed a mission into ordered sub goals and completed them one by one.",
         cheer="YOU SAVED ME: breaking the rescue into smaller goals made the maze easy!",
-        remember=dict(q="Why does the order of sub-goals matter in a plan?",
-                      options=["Some sub-goals need others to be finished first",
+        remember=dict(q="Why does the order of sub goals matter in a plan?",
+                      options=["Some sub goals need others to be finished first",
                                "It does not matter at all",
-                               "The longest sub-goal must go first",
-                               "Sub-goals are always done in alphabetical order"],
+                               "The longest sub goal must go first",
+                               "Sub goals are always done in alphabetical order"],
                       answer=0,
-                      why="When one sub-problem depends on another, the one it depends on must be solved first."),
+                      why="When one sub problem depends on another, the one it depends on must be solved first."),
         curriculum=[KS3, J277],
         solution="Plan: get the key, unlock the gate, reach Pixel, lead Pixel to the exit. Leave out the coins and visiting every room.",
     ),
@@ -472,8 +472,8 @@ LEVELS = [
                      why="Making the jump work is programming: game code."),
                 dict(id="score", text="Program the scoring system", icon="numbers", kind="leaf", parent="code",
                      why="Scoring is calculated by the game code."),
-                dict(id="playtest", text="Play-test every level", icon="joystick", kind="leaf", parent="test",
-                     why="Play-testing is the testing part."),
+                dict(id="playtest", text="Playtest every level", icon="joystick", kind="leaf", parent="test",
+                     why="Playtesting is the testing part."),
                 dict(id="bugs", text="Fix the bugs testers find", icon="wrench", kind="leaf", parent="test",
                      why="Finding and fixing bugs is part of testing."),
                 dict(id="film", text="Watch a film about pirates", icon="clapper", kind="leaf", parent=None,
@@ -508,20 +508,20 @@ LEVELS = [
                                "So nobody needs to test it",
                                "So the code is always shorter"],
                       answer=0,
-                      why="Decomposition lets each specialist work on the sub-problem that matches their skills."),
+                      why="Decomposition lets each specialist work on the sub problem that matches their skills."),
         curriculum=[KS3, J277, J277_SD],
         solution=("Graphics: player, scenery (artist). Sound: theme tune, sound effects (sound designer). "
                   "Level design: platforms, enemies and coins (level designer). Game code: jump physics, scoring (programmer). "
-                  "Testing: play-test, fix bugs (tester)."),
+                  "Testing: playtest, fix bugs (tester)."),
     ),
     # 9 -----------------------------------------------------------------
     dict(
         title="Space Mission",
         engine="tree",
-        objective="Decompose a complex mission into ordered sub-problems with their own tasks.",
-        learn=("Complex missions are decomposed into sub-problems, and those into smaller tasks. "
-               "Each team solves its sub-problem, and the mission runs them in order. "
-               "If a sub-problem is missing, the mission fails at that point."),
+        objective="Decompose a complex mission into ordered sub problems with their own tasks.",
+        learn=("Complex missions are decomposed into sub problems, and those into smaller tasks. "
+               "Each team solves its sub problem, and the mission runs them in order. "
+               "If a sub problem is missing, the mission fails at that point."),
         task="Build the mission's structure diagram, with four sub problems in mission order and three tasks under each, then launch!",
         data=dict(
             root="Land a rover on Mars and report home",
@@ -542,7 +542,7 @@ LEVELS = [
                 dict(id="paintjob", text="Paint the rocket in team colours", icon="crayon", kind="head", parent=None,
                      why="The colour of the rocket does not help it reach Mars."),
                 dict(id="party", text="Plan the crew's birthday party", icon="cake", kind="head", parent=None,
-                     why="A party is not one of the mission's sub-problems."),
+                     why="A party is not one of the mission's sub problems."),
                 dict(id="count", text="Count down and fire the engines", icon="stopwatch", kind="leaf", parent="launch",
                      why="Firing the engines is part of the launch."),
                 dict(id="boost", text="Separate the booster rockets", icon="rocket", kind="leaf", parent="launch",
@@ -573,22 +573,22 @@ LEVELS = [
                      why="Souvenirs are not part of the mission."),
             ],
         ),
-        watch=dict(say="Watch: launch is the first sub-problem, and the countdown belongs to it.",
+        watch=dict(say="Watch: launch is the first sub problem, and the countdown belongs to it.",
                    moves=[["launch", "slot-0"], ["count", "under-0"]]),
         hints=[
             "What has to happen first in any space mission?",
-            "Parachutes and landing rockets belong to one sub-problem. Antennas and photos belong to another.",
-            "Pixel has placed one card for you. Every sub-problem needs three tasks.",
+            "Parachutes and landing rockets belong to one sub problem. Antennas and photos belong to another.",
+            "Pixel has placed one card for you. Every sub problem needs three tasks.",
         ],
-        skill="You decomposed a complex mission into ordered sub-problems, each with its own tasks.",
+        skill="You decomposed a complex mission into ordered sub problems, each with its own tasks.",
         cheer="3, 2, 1, MEOW OFF: your decomposition landed a rover on Mars!",
-        remember=dict(q="What happens if a decomposition misses out a sub-problem?",
+        remember=dict(q="What happens if a decomposition misses out a sub problem?",
                       options=["The overall problem is not fully solved",
                                "Nothing: the other parts make up for it",
                                "The solution runs faster",
                                "The structure diagram just looks smaller"],
                       answer=0,
-                      why="Every sub-problem is needed: solve all of them and the big problem is solved."),
+                      why="Every sub problem is needed: solve all of them and the big problem is solved."),
         curriculum=[KS3, J277, J277_SD],
         solution=("Launch: countdown, boosters, orbit. Navigation: route, thrusters, stars. Landing: parachute, "
                   "landing rockets, touch down. Communication: antenna, photos, commands. Leave out the paint job, "
@@ -598,9 +598,9 @@ LEVELS = [
     dict(
         title="Ultimate Decomposition Challenge",
         engine="tree",
-        objective="Decompose a real-world project into a full structure diagram on your own.",
-        learn=("Expert decomposition means choosing the sub-problems yourself. "
-               "A good sub-problem is a meaningful part of the goal, and every task sits under exactly one of them. "
+        objective="Decompose a real world project into a full structure diagram on your own.",
+        learn=("Expert decomposition means choosing the sub problems yourself. "
+               "A good sub problem is a meaningful part of the goal, and every task sits under exactly one of them. "
                "Anything that does not help solve the problem is left out."),
         task="Build the whole structure diagram yourself, with three tasks under each of four sub problems and nothing that does not belong.",
         data=dict(
@@ -659,9 +659,9 @@ LEVELS = [
             "The four big parts are safety, money, publicity and the day itself.",
             "Pixel has placed one card for you.",
         ],
-        skill="You independently decomposed a real-world project into a full structure diagram.",
+        skill="You independently decomposed a real world project into a full structure diagram.",
         cheer=("ULTIMATE DECOMPOSER: you broke down a messy real project all by yourself, so World 1 is yours!"),
-        remember=dict(q="Which of these is a good sub-problem for organising a charity fun run?",
+        remember=dict(q="Which of these is a good sub problem for organising a charity fun run?",
                       options=["Raising money", "Buying a minibus", "Learning to juggle", "Choosing next year's timetable"],
                       answer=0,
                       why="Raising money is a meaningful part of the goal; the others do not help solve it."),

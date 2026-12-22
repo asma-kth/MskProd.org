@@ -292,8 +292,8 @@ def _logo_dev():
 
 @diagram("r094-style-guide")
 def _style_guide():
-    """A one-page style guide: logo, clear space, palette, type, do and don't."""
-    body = [text(380, 22, "A one-page style guide: the visual identity, defined "
+    """A one page style guide: logo, clear space, palette, type, do and don't."""
+    body = [text(380, 22, "A one page style guide: the visual identity, defined "
                  "so anyone can apply it", 12, 650, fill=MUTED)]
     # Logo and clear space.
     body.append(box(24, 40, 300, 160, None, fill=FILL, stroke=LINE, r=8))
@@ -355,10 +355,10 @@ def _style_guide():
     for x in (446, 560, 676):
         body.append(path("M%d 238 l9 9 m0 -9 l-9 9" % (x + 30), stroke=WARN,
                          w=2.2))
-    desc = ("A one-page style guide for the invented client Spokes, a community "
+    desc = ("A one page style guide for the invented client Spokes, a community "
             "bike repair workshop. The logo, a green badge containing a white "
             "wheel with one orange spoke beside the name 'spokes, bike kitchen', "
-            "is shown inside a dashed clear-space box, with the rule: keep clear "
+            "is shown inside a dashed clear space box, with the rule: keep clear "
             "space equal to the badge's radius, and never use it narrower than "
             "30 millimetres. The colour palette has four colours, each with its "
             "hex code and RGB values: Spokes Green, hex 1F6F50, RGB 31, 111, 80; "
@@ -414,7 +414,7 @@ def _properties():
     SIZES = [("Square social post", "1080 × 1080"),
              ("Story or reel", "1080 × 1920"),
              ("Web banner", "1500 × 500"),
-             ("Full-screen slide", "1920 × 1080")]
+             ("Full screen slide", "1920 × 1080")]
     for i, (k, v) in enumerate(SIZES):
         y = 74 + i * 38
         body.append(box(520, y, 204, 32, None, fill=LILAC_SOFT, stroke=LILAC, r=5))
@@ -439,7 +439,7 @@ def _properties():
             "captured. Third, screen: only pixel dimensions count, and the ppi "
             "setting is ignored. Typical sizes are a square social post of 1080 by 1080, a "
             "story or reel of 1080 by 1920, a web banner of 1500 by 500 and a "
-            "full-screen slide of 1920 by 1080. The formula: pixels needed "
+            "full screen slide of 1920 by 1080. The formula: pixels needed "
             "equals print size in inches times ppi, where inches are "
             "millimetres divided by 25.4. Work it out at the planning stage, so "
             "that images big enough are sourced before they are needed.")
@@ -479,7 +479,7 @@ def _poster():
     # Focal image.
     body.append(_bike(X + 66, Y + 222, 1.55, GREEN, w=3))
     # Details.
-    body.append(text(X + 22, Y + 280, "Every Saturday, 10am–2pm", 13, 750,
+    body.append(text(X + 22, Y + 280, "Every Saturday, 10am to 2pm", 13, 750,
                      anchor="start", fill=TARMAC))
     body.append(text(X + 22, Y + 300, "Bring your bike. Learn to fix it.", 11,
                      500, anchor="start", fill=TARMAC))
@@ -499,8 +499,8 @@ def _poster():
          "palette's two strongest colours, read first"),
         ("Focal point: the bike sits on the lower third",
          "line and leads the eye to the details"),
-        ("Alignment: everything sits on a three-column",
-         "grid, left-aligned to the same margin"),
+        ("Alignment: everything sits on a three column",
+         "grid, left aligned to the same margin"),
         ("Call to action: what, when and where, with",
          "white space around it so it stands out"),
         ("Identity: logo, colours and fonts all come",
@@ -514,7 +514,7 @@ def _poster():
             "two strongest colours, so it is read first. Two, focal point: a "
             "drawing of a bicycle sits on the lower third line and leads the eye "
             "down to the details. Three, alignment: every element sits on a "
-            "three-column grid, left-aligned to the same margin. Four, call to "
+            "three column grid, left aligned to the same margin. Four, call to "
             "action: 'Every Saturday, 10am to 2pm. Bring your bike. Learn to fix "
             "it.' and the address, Unit 4, Mill Lane, in an orange pill, with "
             "white space around them so they stand out. Five, identity: the "
@@ -531,7 +531,7 @@ def _poster():
 def _technique():
     """Evidence of one technique, as four annotated stages."""
     body = [text(380, 22, "Evidencing a technique: removing a background, "
-                 "non-destructively", 12, 650, fill=MUTED)]
+                 "non destructively", 12, 650, fill=MUTED)]
     STAGES = [("1  ORIGINAL", "own photo, 4000 × 3000"),
               ("2  SELECTION", "quick selection, then refine edge"),
               ("3  LAYER MASK", "mask hides, nothing deleted"),
@@ -579,7 +579,7 @@ def _technique():
             "selection: made with the quick selection tool and then refined at "
             "the edges, shown as a dashed outline. Three, the layer mask: the "
             "background is hidden by a mask, shown as a checkerboard of "
-            "transparency, and nothing is deleted. Four, placed: the cut-out "
+            "transparency, and nothing is deleted. Four, placed: the cut out "
             "bike on the poster, on its own layer. For each technique, show the "
             "tool, the settings and the result, and say why it was used, for "
             "example: 'I used a layer mask rather than the eraser so the "
@@ -605,7 +605,7 @@ def _exports():
             ("SOCIAL", "spokes-poster-social-1080.jpg",
              ["1080 × 1080 pixels", "RGB, compressed", "text resized to read"]),
             ("LOGO PACK", "spokes-logo-primary.svg + .png",
-             ["SVG: any size", "PNG with transparency", "one-colour version"])]
+             ["SVG: any size", "PNG with transparency", "one colour version"])]
     for i, (k, fname, items) in enumerate(OUTS):
         y = 40 + i * 92
         body.append(box(268, y, 468, 80, None, fill=FILL, stroke=TEAL, r=8))
@@ -630,7 +630,7 @@ def _exports():
             "spokes-poster-social-1080.jpg, 1080 by 1080 pixels, RGB and "
             "compressed, with the text resized so it can be read on a phone. A "
             "logo pack: spokes-logo-primary as an SVG that works at any size and "
-            "a PNG with transparency, plus a one-colour version. Underneath, the "
+            "a PNG with transparency, plus a one colour version. Underneath, the "
             "naming rule: a convention that sorts, says what each file is for "
             "and never contains the word final; lower case, no spaces, and a "
             "version number, so spokes-poster-v07 rather than 'poster FINAL new "
@@ -654,7 +654,7 @@ def _product_types():
                          "works offline"]),
          ("Information kiosk", ["large touch targets", "attract loop",
                                 "resets when idle"]),
-         ("E-learning", ["progress tracking", "quizzes with feedback",
+         ("Elearning", ["progress tracking", "quizzes with feedback",
                          "next and back"]),
          ("Interactive video", ["hotspots and choices", "branching paths",
                                 "play, pause, captions"]),
@@ -699,7 +699,7 @@ def _product_types():
             "a layout that works on any screen. A mobile app: a tab bar and "
             "gestures, notifications, and working offline. An information "
             "kiosk: large touch targets, an attract loop, and resetting itself "
-            "when idle. E-learning: progress tracking, quizzes with feedback, "
+            "when idle. Elearning: progress tracking, quizzes with feedback, "
             "and next and back controls. Interactive video: hotspots and "
             "choices, branching paths, and play, pause and captions. A game or "
             "quiz: controls and a score, levels and lives, and instant feedback. "
@@ -1082,7 +1082,7 @@ def _graphic_workflow():
               "document settings"),
              ("2  BUILD THE LOGO", ["vector shapes, paths,", "nodes and Booleans"],
               "editable master kept"),
-             ("3  PREPARE IMAGES", ["crop, adjust, mask,", "non-destructively"],
+             ("3  PREPARE IMAGES", ["crop, adjust, mask,", "non destructively"],
               "before and after"),
              ("4  ASSEMBLE", ["on a grid, following the", "visualisation diagram"],
               "changes explained"),
@@ -1116,7 +1116,7 @@ def _graphic_workflow():
             "from the plan; evidence, the document settings. Two, build the "
             "logo: vector shapes, paths, node editing and Boolean operations; "
             "evidence, an editable master kept. Three, prepare the images: "
-            "crop, adjust and mask, non-destructively; evidence, before and "
+            "crop, adjust and mask, non destructively; evidence, before and "
             "after. Four, assemble: on a grid, following the visualisation "
             "diagram; evidence, the changes from the plan explained. Five, "
             "check: at 100 percent, at final size, as a printed proof and "
@@ -1236,7 +1236,7 @@ def _user_testing():
              "Paused on Home, then chose Events."),
             ("T3", "Retired volunteer", "32 s", "5", "with a hint",
              "Tried Garden map first. “I wanted 'What's on'.”"),
-            ("T4", "First-time visitor", "9 s", "2", "unaided",
+            ("T4", "First time visitor", "9 s", "2", "unaided",
              "No hesitation."),
             ("T5", "Year 11 student", "7 s", "2", "unaided",
              "“Could the text be bigger?”")]
@@ -1273,7 +1273,7 @@ def _user_testing():
             "'Easy' and went straight to Events. T2, a parent with a toddler: 11 "
             "seconds, 2 taps, unaided, paused on Home and then chose Events. T3, "
             "a retired volunteer: 32 seconds, 5 taps, needed a hint, tried "
-            "Garden map first and said 'I wanted What's on'. T4, a first-time "
+            "Garden map first and said 'I wanted What's on'. T4, a first time "
             "visitor: 9 seconds, 2 taps, unaided, no hesitation. T5, a Year 11 "
             "student: 7 seconds, 2 taps, unaided, asked whether the text could "
             "be bigger. The finding: four of five completed the task unaided, "

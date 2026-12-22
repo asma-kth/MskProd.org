@@ -275,7 +275,7 @@
       row("Revenue", money(c.rev, true));
       row("Variable costs", money(c.vc, true));
       row("Total costs", money(c.tc, true));
-      row("Break-even price" + (be.length === 1 ? "" : "s"),
+      row("Break even price" + (be.length === 1 ? "" : "s"),
           be.length ? be.map(function (p) { return money(p, true); }).join(" and ")
                     : "none: it never breaks even");
       row("Best price", money(bst.p, true) + " → " + money(bst.v)
@@ -357,7 +357,7 @@
     function fillTable() {
       dt.textContent = "";
       var t = el("table", "wim-dt-table");
-      var cap = el("caption", null, "One-variable data table: profit at each "
+      var cap = el("caption", null, "One variable data table: profit at each "
         + "price, with every other input held as it is now");
       t.appendChild(cap);
       var head = el("tr");

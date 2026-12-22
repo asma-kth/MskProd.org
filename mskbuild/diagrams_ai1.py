@@ -236,8 +236,8 @@ def _timeline_modern():
           (2017, VIOLET, "The Transformer", "Attention Is All You Need: the engine of LLMs"),
           (2018, VIOLET, "BERT and GPT", "pretrain on text, then adapt to many tasks"),
           (2020, VIOLET, "GPT-3", "175 billion parameters; learns from examples"),
-          (2020, GREEN, "AlphaFold 2", "protein shapes at near-laboratory accuracy"),
-          (2022, PINK, "Stable Diffusion", "text-to-image generation on a home computer"),
+          (2020, GREEN, "AlphaFold 2", "protein shapes at near laboratory accuracy"),
+          (2022, PINK, "Stable Diffusion", "text to image generation on a home computer"),
           (2022, ORANGE, "ChatGPT", "a chat window brings LLMs to millions"),
           (2023, VIOLET, "GPT-4 and open models", "text and images; open weights spread fast"),
           (2023, BLUE, "Bletchley Park safety summit", "28 countries and the EU sign a declaration"),
@@ -270,8 +270,8 @@ def _timeline_modern():
             "All You Need, becomes the engine of large language models. 2018: "
             "BERT and GPT pretrain on text and adapt to many tasks. 2020: GPT-3 "
             "has 175 billion parameters and learns from examples; AlphaFold 2 "
-            "predicts protein shapes at near-laboratory accuracy. 2022: Stable "
-            "Diffusion brings text-to-image generation to home computers, and "
+            "predicts protein shapes at near laboratory accuracy. 2022: Stable "
+            "Diffusion brings text to image generation to home computers, and "
             "ChatGPT brings language models to millions. 2023: GPT-4 handles text "
             "and images and open model weights spread fast; at the Bletchley Park "
             "safety summit 28 countries and the EU sign a declaration. 2024: AI "
@@ -371,7 +371,7 @@ def _family():
               "intelligently: search, rules, learning"),
              ("Machine learning", "learns its behaviour from data",
               "instead of following written rules"),
-             ("Deep learning", "machine learning with many-",
+             ("Deep learning", "machine learning with many",
               "layered neural networks"),
              ("Generative AI", "deep learning that creates text,",
               "images, audio, video and code")]
@@ -406,7 +406,7 @@ def _family():
             "to make machines act intelligently, including search, rules and "
             "learning. On it sits machine learning, which learns its behaviour from "
             "data instead of following written rules. On that sits deep learning, "
-            "machine learning with many-layered neural networks. On top is "
+            "machine learning with many layered neural networks. On top is "
             "generative AI, deep learning that creates text, images, audio, video "
             "and code.")
     return figure("ai-family", 760, 380, "".join(body),
@@ -682,8 +682,8 @@ def _self_supervised():
             "label. Training nudges the parameters so the real word gets a higher "
             "probability next time, repeated for every word in trillions of words of "
             "text, with no person labelling anything.")
-    return figure("ai-ssl", 760, 250, "".join(body), "Self-supervised learning", desc,
-                  "Next-word prediction: the training method behind GPT-style models.")
+    return figure("ai-ssl", 760, 250, "".join(body), "Self supervised learning", desc,
+                  "Next word prediction: the training method behind GPT style models.")
 
 
 # ================================================ Level 3: a dataset table
@@ -1080,7 +1080,7 @@ def _bias_pipeline():
               ("Labelling", "what counts as right", VIOLET, "labelling bias",
                "labellers' assumptions"),
               ("Features", "what is measured", INDIGO, "measurement bias",
-               "a poor stand-in, e.g. spend for need"),
+               "a poor stand in, e.g. spend for need"),
               ("Training", "what is optimised", PINK, "evaluation bias",
                "one average hides groups"),
               ("Decisions", "what happens next", ORANGE, "feedback loops",
@@ -1112,7 +1112,7 @@ def _bias_pipeline():
             "what happens next. Under each a warning sign names the bias that can "
             "enter there: historical bias, past unfairness faithfully recorded; "
             "sampling bias, some people missing or rare; labelling bias, labellers' "
-            "assumptions; measurement bias, a poor stand-in such as spending for need; "
+            "assumptions; measurement bias, a poor stand in such as spending for need; "
             "evaluation bias, one average hiding groups; and feedback loops, decisions "
             "shaping new data. A dashed arrow runs from decisions back to the world, "
             "because the system's decisions change what happens, which becomes "

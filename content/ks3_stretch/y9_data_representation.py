@@ -9,7 +9,7 @@ LESSONS = [
         blitz=[
             Blitz("Convert binary 10110101 to denary.", kind="type", accept=["181"],
                   explain="128 + 32 + 16 + 4 + 1 = 181."),
-            Blitz("Convert denary 200 to 8-bit binary.", kind="type", accept=["11001000"],
+            Blitz("Convert denary 200 to 8 bit binary.", kind="type", accept=["11001000"],
                   explain="200 = 128 + 64 + 8, so the 128, 64 and 8 columns hold a 1: 11001000."),
             Blitz("What is hex B in denary?", options=["11", "12", "10", "13"],
                   explain="A is 10, so B is 11. F, the last hex digit, is 15."),
@@ -31,7 +31,7 @@ LESSONS = [
                   explain="15, 31, 42 and 60. Converting everything to denary makes them easy to compare."),
             Blitz("How many different values can 4 bits represent?", options=["16", "15", "8", "4"],
                   explain="Each extra bit doubles the values: 2 x 2 x 2 x 2 = 16, from 0000 to 1111."),
-            Blitz("Convert hex 2A to 8-bit binary.", kind="type", accept=["00101010"],
+            Blitz("Convert hex 2A to 8 bit binary.", kind="type", accept=["00101010"],
                   explain="2 is 0010 and A, which is 10, is 1010. Put the nibbles together: 00101010."),
             Blitz("A web page colour is #FF0000. Which colour is it?", options=["Red", "Green", "Blue", "White"],
                   explain="Web colours are red, green, blue in hex. FF is full red, and 00 means no green and no blue."),
@@ -48,11 +48,11 @@ LESSONS = [
             ], "Split it into nibbles of four bits: 1001 and 1100. 1001 is 9 and 1100 is 12, which is C, so the answer is 9C.",
                command="Show"),
             Written("Why can 8 bits not store the number 300?", 2, [
-                MP("The largest 8-bit number is 255", ["255"]),
+                MP("The largest 8 bit number is 255", ["255"]),
                 MP("300 would need 9 bits", ["9 bits", "nine bits", "more bits", "another bit", "extra bit", "too big", "too large"]),
             ], "The largest number 8 bits can store is 255, so 300 is too big: it would need 9 bits.",
                command="Explain"),
-            Written("Convert denary 77 to 8-bit binary. Show your working.", 2, [
+            Written("Convert denary 77 to 8 bit binary. Show your working.", 2, [
                 MP("Working: 77 = 64 + 8 + 4 + 1", ["64 8 4 1", "64 + 8 + 4 + 1", "64+8+4+1", "place values", "place value"]),
                 MP("01001101", ["01001101", "1001101"]),
             ], "77 = 64 + 8 + 4 + 1, so there is a 1 in the 64, 8, 4 and 1 columns: 01001101.",
@@ -118,7 +118,7 @@ LESSONS = [
     Stretch(
         lesson="Binary addition and units",
         blitz=[
-            Blitz("Add 00110110 and 00011011. Give the 8-bit answer.", kind="type", accept=["01010001"],
+            Blitz("Add 00110110 and 00011011. Give the 8 bit answer.", kind="type", accept=["01010001"],
                   explain="54 + 27 = 81, which is 01010001. Check by converting both ways."),
             Blitz("In binary addition, what is 1 + 1 + 1?",
                   options=["1 carry 1", "0 carry 1", "1 carry 0", "11 carry 1"],
@@ -151,7 +151,7 @@ LESSONS = [
                   explain="16 GB is 16,000 MB, and 16,000 / 4 = 4,000 songs."),
         ],
         short=[
-            Written("Add 01011010 and 00101101. Give the answer in 8-bit binary, with your working.", 2, [
+            Written("Add 01011010 and 00101101. Give the answer in 8 bit binary, with your working.", 2, [
                 MP("Uses carries correctly, working from right to left", ["carry", "carries", "carried", "right to left"]),
                 MP("10000111", ["10000111"]),
             ], "Working from right to left and carrying 1 whenever a column adds to 2 or 3 gives 10000111. Check: 90 + 45 = 135, which is 10000111.",
@@ -199,7 +199,7 @@ LESSONS = [
             Pick("Which is bigger, a nibble or a byte?",
                  "A byte", "A nibble",
                  "A nibble is 4 bits and a byte is 8 bits."),
-            Pick("An 8-bit addition comes to more than 255. What happens?",
+            Pick("An 8 bit addition comes to more than 255. What happens?",
                  "An overflow error", "A ninth bit is added",
                  "There are only 8 bits, so the carry out of the leftmost column is lost and the answer stored is wrong."),
             Pick("How many megabytes make a gigabyte?",
@@ -243,7 +243,7 @@ LESSONS = [
                   explain="In Unicode's usual encoding, A takes one byte, the same as ASCII, but é takes two bytes and emoji take four. Extra bytes for those characters are how Unicode fits over a million in."),
             Blitz("How many colours can an image with 4 bits per pixel show?", kind="type", accept=["16"],
                   explain="n bits give 2 to the power n colours: 2 x 2 x 2 x 2 = 16."),
-            Blitz("An image is 100 x 50 pixels with 8-bit colour depth. What is its size in bytes?",
+            Blitz("An image is 100 x 50 pixels with 8 bit colour depth. What is its size in bytes?",
                   options=["5,000 bytes", "40,000 bytes", "400 bytes", "500 bytes"],
                   explain="8 x 100 x 50 = 40,000 bits. Divide by 8 for bytes: 5,000."),
             Blitz("Which TWO changes make an image file bigger?", kind="multi", n=2,
@@ -258,8 +258,8 @@ LESSONS = [
                   kind="type", accept=["80000"],
                   explain="1,000 x 10 x 8 = 80,000 bits."),
             Blitz("Order these images from the smallest file to the largest.", kind="order",
-                  options=["10 x 10 pixels, 1-bit colour", "10 x 10 pixels, 8-bit colour",
-                           "100 x 100 pixels, 1-bit colour", "100 x 100 pixels, 24-bit colour"],
+                  options=["10 x 10 pixels, 1 bit colour", "10 x 10 pixels, 8 bit colour",
+                           "100 x 100 pixels, 1 bit colour", "100 x 100 pixels, 24 bit colour"],
                   explain="100, 800, 10,000 and 240,000 bits. Multiply width, height and colour depth each time."),
             Blitz("Doubling the sample rate roughly doubles the size of a sound file.", kind="tf", answer=True,
                   explain="Twice as many samples each second means twice as many numbers to store."),
@@ -279,12 +279,12 @@ LESSONS = [
                 MP("80,000 / 8 = 10,000 bytes", ["10000", "10,000"]),
             ], "4 x 200 x 100 = 80,000 bits. 80,000 / 8 = 10,000 bytes.",
                command="Calculate"),
-            Written("Explain the trade-off when the sample rate of a recording is increased.", 2, [
+            Written("Explain the trade off when the sample rate of a recording is increased.", 2, [
                 MP("The quality is better: closer to the original sound", ["better quality", "quality", "accurate", "closer", "more detail", "realistic", "better"]),
                 MP("The file is bigger", ["bigger", "larger", "file size", "more storage", "more space"]),
             ], "More samples each second capture the sound wave more accurately, so the quality is better and closer to the original. But there are more numbers to store, so the file is bigger.",
                command="Explain"),
-            Written("How many colours can an image with a 24-bit colour depth show? Explain.", 2, [
+            Written("How many colours can an image with a 24 bit colour depth show? Explain.", 2, [
                 MP("16,777,216, about 16.7 million", ["16777216", "16,777,216", "16.7 million", "16 million", "16.8 million", "over 16 million"]),
                 MP("Because n bits give 2 to the power n colours, and each extra bit doubles them", ["2 to the power", "to the power", "doubles", "doubling", "two to the"]),
             ], "Each extra bit doubles the number of colours, so n bits give 2 to the power n colours. 2 to the power 24 is 16,777,216, about 16.7 million colours.",
@@ -317,7 +317,7 @@ LESSONS = [
             Pick("Which character set can store emoji and every major writing system?",
                  "Unicode", "ASCII",
                  "ASCII has only 128 characters. Unicode has over a million."),
-            Pick("How many different characters can 7-bit ASCII represent?",
+            Pick("How many different characters can 7 bit ASCII represent?",
                  "128", "256",
                  "7 bits give 2 to the power 7 different codes, which is 128."),
             Pick("What does resolution mean for an image?",

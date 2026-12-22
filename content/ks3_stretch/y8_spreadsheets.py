@@ -48,7 +48,7 @@ LESSONS = [
                   explain="A range runs from its first cell to its last: here across row 2 from column B to column D."),
         ],
         short=[
-            Written("Explain why formulas should use cell references instead of typed-in numbers.", 2, [
+            Written("Explain why formulas should use cell references instead of typed in numbers.", 2, [
                 MP("The answer updates automatically when the data changes", ["updates", "automatically", "recalculates", "changes automatically", "change the data", "update"]),
                 MP("A value only needs changing in one place, so there are fewer mistakes", ["one place", "once", "fewer errors", "fewer mistakes", "less mistakes", "no need to retype", "don't have to retype", "do not have to retype"]),
             ], "If a formula uses cell references, the answer updates automatically whenever the data changes. A value only has to be changed once, in one place, so there are fewer mistakes than retyping numbers in every formula.",

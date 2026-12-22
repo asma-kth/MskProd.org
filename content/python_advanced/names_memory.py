@@ -405,7 +405,7 @@ print("rows are separate objects:", board.cells[0] is not board.cells[1])
         ("Heap", "The area of memory where objects are created."),
     ],
     grade="""
-This topic produces unexpected-output questions. The marks are for explaining the cause in terms of objects and names.
+This topic produces unexpected output questions. The marks are for explaining the cause in terms of objects and names.
 
 + Use the words object, name and reference, rather than saying a variable 'contains' a list
 + Say whether an operation mutates an existing object or rebinds a name to a new one

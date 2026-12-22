@@ -45,7 +45,7 @@ def _tcpip():
         ("Application", "HTTP · SMTP · DNS", "shows the page", "sky"),
         ("Transport", "TCP · UDP · ports", "puts the pieces in order", "teal"),
         ("Internet", "IP · addresses", "checks it is for me", "plum"),
-        ("Link", "Wi-Fi · Ethernet · MAC", "reads the frame", "coral"),
+        ("Link", "WiFi · Ethernet · MAC", "reads the frame", "coral"),
     ]
     y0, step, th = 104, 76, 60
     # the two ends
@@ -89,7 +89,7 @@ def _tcpip():
     wire = "M138 %d L138 %d Q138 %d 152 %d L648 %d Q662 %d 662 %d L662 %d" % (yb, yb + 38, yb + 52, yb + 52, yb + 52, yb + 52, yb + 38, yb)
     cv.add(P.cable(cv, wire, "slate", 9))
     cv.add(P.envelope(cv, 366, yb + 22, 1, 68, 44, "paper", "coral"))
-    cv.add(P.pill(cv, 400, yb + 83, "cable or Wi-Fi: bits on the wire", "paper", 14.5))
+    cv.add(P.pill(cv, 400, yb + 83, "cable or WiFi: bits on the wire", "paper", 14.5))
     for (bx, by, n) in ((22, y0 - 8, 1), (260, y0 + step - 8, 2), (260, y0 + 2 * step - 8, 3), (260, y0 + 3 * step - 8, 4), (780, y0 - 8, 5)):
         pass
     cv.add(P.badge(cv, 30, y0 - 4, 1), P.badge(cv, 250, y0 + step - 4, 2), P.badge(cv, 250, y0 + 2 * step - 4, 3),
@@ -327,7 +327,7 @@ def feature(cv, x, y, label, color, icon):
 @illustration("client-server")
 def _client_server():
     cv = Canvas(800, 500).backdrop()
-    cv.add(P.card(cv, 14, 40, 380, 440, 20, "Client–server", "teal"))
+    cv.add(P.card(cv, 14, 40, 380, 440, 20, "Client server", "teal"))
     cv.add(P.card(cv, 406, 40, 380, 440, 20, "Peer to peer", "plum"))
     # ---- client server
     clients = [(36, 326), (124, 342), (212, 342), (300, 326)]
@@ -358,7 +358,7 @@ def _client_server():
     cv.add(P.tick(cv, 454, 428, 14), cv.text(478, 434, "One down: the rest carry on", 15.5, 650, anchor="start"))
     cv.add(P.badge(cv, 60, 40, 1), P.badge(cv, 206, 96, 2), P.badge(cv, 450, 40, 3), P.badge(cv, 34, 406, 4))
     return figure(
-        "client-server", cv, "Client–server compared with peer to peer",
+        "client-server", cv, "Client server compared with peer to peer",
         "Two ways of organising a network. In a client server network, four client machines all connect to one central server, which stores "
         "the files, checks logins and runs the backups. That makes everything central: one place to back up, one place to set security, one "
         "place to update. It also makes the server a single point of failure, so when it goes down nobody can work. In a peer to peer "

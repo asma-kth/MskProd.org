@@ -44,7 +44,7 @@ print(divide(1, 0))
 print(divide("a", 2))
 ```
 
-Watch the order of the output. `else` runs only when there was no exception, so the *success* code goes there, which keeps `try` as short as possible and stops it hiding unrelated errors. `finally` runs **always**, even if the function returns or an error is not caught, which is why it is where clean-up goes.
+Watch the order of the output. `else` runs only when there was no exception, so the *success* code goes there, which keeps `try` as short as possible and stops it hiding unrelated errors. `finally` runs **always**, even if the function returns or an error is not caught, which is why it is where clean up goes.
 
 ```python
 def f():
@@ -79,9 +79,9 @@ except KeyError:
 
 !warn Never write a bare except :: `except:` on its own catches everything, including the keyboard interrupt that lets you stop a runaway program, and hides real bugs. Catch the specific errors you can deal with, and let the rest crash loudly where you can see them.
 
-### Raising, re-raising and chaining
+### Raising, reraising and chaining
 
-`raise` throws an exception of your own. Inside an `except` block, a bare `raise` re-throws the one being handled, which is useful for logging an error and then letting it carry on. `raise ... from ...` throws a *new* exception while keeping the original as its **cause**, so nothing is lost:
+`raise` throws an exception of your own. Inside an `except` block, a bare `raise` rethrows the one being handled, which is useful for logging an error and then letting it carry on. `raise ... from ...` throws a *new* exception while keeping the original as its **cause**, so nothing is lost:
 
 ```python
 def load_age(text):
@@ -100,7 +100,7 @@ except ValueError as error:
 The new message is meaningful to whoever called `load_age`, and the technical reason is still attached.
 """),
         Section("Custom exceptions and where to catch them", r"""
-The built-in exceptions describe *Python's* problems: `ValueError`, `KeyError`. Your program has its own: an overdrawn account, an unknown product, a game that is over. A **custom exception** is a class that inherits from `Exception`, and it names a problem in your program's own words.
+The built in exceptions describe *Python's* problems: `ValueError`, `KeyError`. Your program has its own: an overdrawn account, an unknown product, a game that is over. A **custom exception** is a class that inherits from `Exception`, and it names a problem in your program's own words.
 
 ```python
 class BankError(Exception):
@@ -420,7 +420,7 @@ print("tests run:", result.testsRun, "| failures:", len(result.failures), "| err
     ],
     keyterms=[
         ("Exception", "An object that represents an error or unusual event, which interrupts normal flow until it is caught."),
-        ("try / except / else / finally", "The statement that runs code, handles errors, runs code only on success, and always runs clean-up code."),
+        ("try / except / else / finally", "The statement that runs code, handles errors, runs code only on success, and always runs clean up code."),
         ("Custom exception", "A class that inherits from Exception and names a problem specific to a program."),
         ("Exception chaining", "Raising a new exception from inside a handler while keeping the original as its cause, with raise ... from ..."),
         ("Assertion", "A statement that a condition must be true, which stops the program with an AssertionError if it is false."),
@@ -435,7 +435,7 @@ Error handling questions reward knowing which tool is for which job.
 
 + Say that `else` runs only when no exception was raised and `finally` always runs
 + Put the specific except clauses before the general one, and say why
-+ Distinguish exceptions (bad input and run-time failures) from assertions (programmer mistakes, which can be switched off)
++ Distinguish exceptions (bad input and run time failures) from assertions (programmer mistakes, which can be switched off)
 + For logging, name the level and say what the handler and formatter do
 + For a traceback, say you read it from the bottom: the error first, then where
 """,
@@ -452,7 +452,7 @@ Error handling questions reward knowing which tool is for which job.
           "else is for the code that should run only if the try block succeeded."),
         Q("When does a `finally` block run?",
           ["Always, whether or not an exception occurred", "Only if there was an error", "Only if there was no error", "Only when the program ends"], 0,
-          "It is used for clean-up that must happen however the block ends."),
+          "It is used for clean up that must happen however the block ends."),
         Q("Why should `except KeyError` be placed before `except LookupError`?",
           ["Python uses the first matching handler, and KeyError is a kind of LookupError", "KeyError is faster", "LookupError cannot be caught", "It makes no difference"], 0,
           "If LookupError came first it would catch the KeyError and the more specific handler would never run."),
@@ -460,7 +460,7 @@ Error handling questions reward knowing which tool is for which job.
           ["Raises a new exception while keeping the original as its cause", "Ignores the original error", "Raises the original error again", "Logs the error to a file"], 0,
           "The cause is stored in __cause__, so the technical detail is not lost."),
         Q("Why create a custom exception class, such as InsufficientFunds?",
-          ["It names the problem in the program's own terms and can carry data", "It runs faster than a built-in one", "Python requires it", "It stops the error being raised"], 0,
+          ["It names the problem in the program's own terms and can carry data", "It runs faster than a built in one", "Python requires it", "It stops the error being raised"], 0,
           "Callers can catch it precisely, and the object can hold facts such as the balance."),
         Q("Which is the correct use of an assertion?",
           ["Checking something that should never be false unless the code has a bug", "Checking that the user typed a valid age", "Checking that a file exists", "Checking that a network connection works"], 0,
@@ -483,8 +483,8 @@ Error handling questions reward knowing which tool is for which job.
             MP("try contains the code that might cause an error (raise an exception)", ["try", "may cause", "could fail", "risky"]),
             MP("except contains the code that handles a particular error if one occurs", ["except", "handles", "handle", "catch", "deals with"]),
             MP("else runs only if no exception occurred in the try block", ["else", "no exception", "no error", "only if"]),
-            MP("finally always runs, whether or not an exception occurred, and is used for clean-up", ["finally", "always", "clean", "whether or not"]),
-        ], "The try block contains the code that might cause an error. The except block contains the code that handles a particular error if one occurs. The else block runs only if no exception occurred in the try block. The finally block always runs, whether or not an exception occurred, and is used for clean-up such as closing a file.",
+            MP("finally always runs, whether or not an exception occurred, and is used for clean up", ["finally", "always", "clean", "whether or not"]),
+        ], "The try block contains the code that might cause an error. The except block contains the code that handles a particular error if one occurs. The else block runs only if no exception occurred in the try block. The finally block always runs, whether or not an exception occurred, and is used for clean up such as closing a file.",
            command="Describe"),
         EQ("The subprogram divide is called three times, as shown. State the output of the program.", 4, [
             MP("The first call outputs division worked, then done with 10 2, then 5.0", ["division worked", "5.0"]),

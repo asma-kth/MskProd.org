@@ -22,7 +22,7 @@ scores[1] = 18
 scores[4] = 7
 ```
 
-Python has no fixed-size array. A **list** does the same job and can also grow, so when you write an exam answer in Python, *behave like an array*: make the list the right size at the start, and do not use `append` or `insert`.
+Python has no fixed size array. A **list** does the same job and can also grow, so when you write an exam answer in Python, *behave like an array*: make the list the right size at the start, and do not use `append` or `insert`.
 
 ```python
 # array scores[5]

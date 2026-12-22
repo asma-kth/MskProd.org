@@ -355,7 +355,7 @@ Do the same for each factor:
           ["Heat and power consumption rise sharply", "Cache becomes too small",
            "The address bus becomes too narrow", "Programs stop being compatible"], 0,
           "Higher clock speeds generate substantially more heat and draw more power, and beyond about 4 GHz this becomes very difficult to cool reliably."),
-        Q("Which component would most improve performance for a computer that constantly re-uses the same small set of instructions?",
+        Q("Which component would most improve performance for a computer that constantly reuses the same small set of instructions?",
           ["A larger cache", "A larger hard disk", "More USB ports", "A higher resolution monitor"], 0,
           "Repeatedly used instructions are exactly what cache is for. A larger cache raises the hit rate so the CPU waits on RAM less often."),
         Q("A core contains its own:",
@@ -867,12 +867,12 @@ USB flash drives and memory cards use the same flash technology.
 
 ### Optical
 
-**CDs, DVDs and Blu-ray discs** store data as physical pits and lands burned into a reflective layer, read by a laser.
+**CDs, DVDs and Blu ray discs** store data as physical pits and lands burned into a reflective layer, read by a laser.
 
 | Format | Typical capacity |
 | CD | 700 MB |
 | DVD | 4.7 GB single layer |
-| Blu-ray | 25 GB single layer |
+| Blu ray | 25 GB single layer |
 
 - Very cheap per disc and extremely portable
 - Low capacity by modern standards
@@ -911,7 +911,7 @@ Conclusion: SSD, justified by durability and speed, accepting the higher cost.
         ("Secondary storage", "Non volatile storage used to keep programs and data permanently, even when the computer is switched off."),
         ("Magnetic storage", "Storage that represents data by magnetising regions of a surface, such as a hard disk drive or tape."),
         ("Solid state storage", "Storage using flash memory with no moving parts, such as an SSD or USB flash drive."),
-        ("Optical storage", "Storage read by a laser from pits and lands on a disc, such as a CD, DVD or Blu-ray."),
+        ("Optical storage", "Storage read by a laser from pits and lands on a disc, such as a CD, DVD or Blu ray."),
         ("Durability", "How well a storage device withstands physical damage such as being dropped."),
         ("Portability", "How easily a storage device can be carried and moved between computers."),
         ("Capacity", "The total amount of data a device can hold."),
@@ -955,7 +955,7 @@ Also know the reason each device is fast or slow. SSD is fast because there is n
           ["Solid state", "Magnetic hard disk", "Optical disc", "Magnetic tape"], 0,
           "SSDs store data in flash memory using transistors. Nothing spins or moves, which is why they are fast and shock resistant."),
         Q("A charity needs to archive 200 TB of records cheaply, with retrieval expected only rarely. Which is most suitable?",
-          ["Magnetic tape", "Solid state drive", "Blu-ray disc", "USB flash drive"], 0,
+          ["Magnetic tape", "Solid state drive", "Blu ray disc", "USB flash drive"], 0,
           "Tape has by far the lowest cost per terabyte. Its slow serial access does not matter when data is almost never retrieved."),
         Q("Which characteristic makes an SSD more suitable than an HDD for a laptop used on building sites?",
           ["Durability, because it has no moving parts to be damaged by knocks",
@@ -965,7 +965,7 @@ Also know the reason each device is fast or slow. SSD is fast because there is n
           "The key risk is physical shock. A spinning platter with a head hovering above it is vulnerable, flash memory is not."),
         Q("Approximately how much data does a single layer DVD hold?",
           ["4.7 GB", "700 MB", "25 GB", "1 TB"], 0,
-          "A single layer DVD holds about 4.7 GB, roughly seven times a CD, and a single layer Blu-ray holds about 25 GB."),
+          "A single layer DVD holds about 4.7 GB, roughly seven times a CD, and a single layer Blu ray holds about 25 GB."),
         Q("How does a magnetic hard disk represent binary data?",
           ["By magnetising tiny regions of a spinning platter",
            "By burning pits into a reflective surface",
@@ -1666,7 +1666,7 @@ The application marks come from choosing correctly for a scenario. A global soci
             MP("ASCII only covers English letters, digits and basic symbols", ["ascii", "english only", "128", "limited", "latin"]),
             MP("Unicode can represent the characters of virtually all writing systems", ["unicode", "all languages", "over a million", "any script", "worldwide"]),
             MP("Drawback: larger files, so more storage and bandwidth is used", ["larger", "storage", "bandwidth", "slower", "more space", "file size"]),
-        ], "The company should use Unicode because its customers are spread across the world and will enter names, addresses and messages in many different writing systems. Standard ASCII can only represent 128 characters, which covers English letters, digits and basic punctuation, so any customer writing in Arabic, Chinese, Greek or Russian would find their text could not be stored or displayed correctly. Unicode can represent over a million characters and covers essentially every major script, so all customers are supported equally. The drawback is that Unicode can use more bits per character than ASCII: characters from other writing systems take two to four bytes each in UTF-8, so stored text grows and more bandwidth is needed needed to send pages, adding to hosting costs and slightly slowing page loads.",
+        ], "The company should use Unicode because its customers are spread across the world and will enter names, addresses and messages in many different writing systems. Standard ASCII can only represent 128 characters, which covers English letters, digits and basic punctuation, so any customer writing in Arabic, Chinese, Greek or Russian would find their text could not be stored or displayed correctly. Unicode can represent over a million characters and covers essentially every major script, so all customers are supported equally. The drawback is that Unicode can use more bits per character than ASCII: characters from other writing systems take two to four bytes each in UTF-8, so stored text grows and more bandwidth is needed to send pages, adding to hosting costs and slightly slowing page loads.",
            command="Explain"),
     ],
 )
@@ -2439,7 +2439,7 @@ In a **full mesh** every device connects to every other. In a **partial mesh** o
 - Very expensive in cabling for a wired mesh
 - Complex to set up and maintain
 
-Wireless mesh networks avoid the cabling cost, which is why mesh is now common in smart home and large scale Wi-Fi systems.
+Wireless mesh networks avoid the cabling cost, which is why mesh is now common in smart home and large scale WiFi systems.
 
 !key The comparison sentence :: A star topology fails completely if the central switch fails, whereas a mesh has no single point of failure because data can be rerouted through alternative paths.
 """),
@@ -2597,7 +2597,7 @@ T_PROTOCOLS = Topic(
     spec="1.3.2",
     icon="i-layers",
     minutes=30,
-    blurb="Wi-Fi against Ethernet, IP and MAC addressing, every protocol on the specification with what it actually does, and why layering makes the internet possible.",
+    blurb="WiFi against Ethernet, IP and MAC addressing, every protocol on the specification with what it actually does, and why layering makes the internet possible.",
     fact="A network card's MAC address is set at the factory, and its first half identifies the manufacturer. Because a fixed address lets networks recognise the same device wherever it goes, many phones now use a randomised MAC address for each wireless network.",
     sections=[
         Section("Wired and wireless", """
@@ -2609,7 +2609,7 @@ T_PROTOCOLS = Topic(
 - **Lower latency**, important for gaming and video calls
 - But: devices cannot move, and installing cabling is expensive and disruptive
 
-### Wireless, Wi-Fi or Bluetooth
+### Wireless, WiFi or Bluetooth
 
 - **Convenient**, devices can move freely
 - **Cheaper and quicker to install**, no cabling needed
@@ -2619,7 +2619,7 @@ T_PROTOCOLS = Topic(
 
 !key The trade off in one line :: Wired networks offer speed, reliability and security. Wireless offers convenience, mobility and lower installation cost.
 
-**Bluetooth** is short range wireless, typically under 10 metres, designed for connecting a small number of devices directly, such as headphones to a phone. Wi-Fi is longer range and higher bandwidth, designed to connect devices to a network.
+**Bluetooth** is short range wireless, typically under 10 metres, designed for connecting a small number of devices directly, such as headphones to a phone. WiFi is longer range and higher bandwidth, designed to connect devices to a network.
 """),
         Section("IP addresses and MAC addresses", """
 ### IP address
@@ -2691,7 +2691,7 @@ The four layer TCP/IP model:
 | Application | Provides services to the user's software | HTTP, HTTPS, FTP, SMTP, IMAP |
 | Transport | Splits data into packets and ensures reliable delivery | TCP, UDP |
 | Internet | Adds addresses and routes packets across networks | IP |
-| Link | Handles the physical transmission over the medium | Ethernet, Wi-Fi |
+| Link | Handles the physical transmission over the medium | Ethernet, WiFi |
 
 ### Why layering is used
 
@@ -2722,7 +2722,7 @@ Two things earn the top marks here.
 
 **Never define a protocol as 'a set of rules' and stop.** Every protocol is a set of rules. Say what the rules are for. TCP is the set of rules for splitting data into packets and ensuring they arrive complete and in order.
 
-**On layering, give a consequence not just a description.** The strongest phrasing names a change and says what is unaffected: "Because Wi-Fi and Ethernet both sit at the link layer, a network can switch from cable to wireless without any change to HTTP, TCP or IP above it."
+**On layering, give a consequence not just a description.** The strongest phrasing names a change and says what is unaffected: "Because WiFi and Ethernet both sit at the link layer, a network can switch from cable to wireless without any change to HTTP, TCP or IP above it."
 
 The email protocols come up almost every year, and the discriminator is IMAP against POP. Learn the scenario: multiple devices means IMAP.
 
@@ -2798,7 +2798,7 @@ The email protocols come up almost every year, and the discriminator is IMAP aga
             MP("Each layer has a specific role and only interacts with adjacent layers", ["specific role", "own job", "adjacent", "above and below", "defined"]),
             MP("A layer can be changed or replaced without affecting the others", ["changed", "replaced", "independently", "without affecting", "swap"]),
             MP("It allows equipment and software from different manufacturers to work together", ["different manufacturers", "interoperability", "compatible", "work together", "standards", "different companies", "interoperate", "interoperable", "other companies", "different vendors", "any manufacturer"]),
-        ], "Network communication is a very complex process, and layering divides it into smaller self contained parts so that each part can be designed, understood and maintained separately. Each layer is given one specific responsibility and only interacts with the layers immediately above and below it, which means a layer can be changed or replaced entirely without the rest of the stack being affected. For example, a network can switch from Ethernet cabling to Wi-Fi at the link layer while HTTP, TCP and IP continue to work exactly as before. Layering also allows manufacturers to build hardware and software that only has to comply with the rules of one layer, which means equipment from different companies can interoperate, and it makes fault finding easier because a problem can be isolated to a single layer.",
+        ], "Network communication is a very complex process, and layering divides it into smaller self contained parts so that each part can be designed, understood and maintained separately. Each layer is given one specific responsibility and only interacts with the layers immediately above and below it, which means a layer can be changed or replaced entirely without the rest of the stack being affected. For example, a network can switch from Ethernet cabling to WiFi at the link layer while HTTP, TCP and IP continue to work exactly as before. Layering also allows manufacturers to build hardware and software that only has to comply with the rules of one layer, which means equipment from different companies can interoperate, and it makes fault finding easier because a problem can be isolated to a single layer.",
            command="Explain"),
         EQ("A hotel is installing a network for its guests. Discuss whether it should use a wired or a wireless network.", 6, [
             MP("Recommends wireless", ["wireless", "wifi", "wi-fi", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
@@ -2868,7 +2868,7 @@ A **DDoS**, distributed denial of service, uses many compromised machines at onc
 
 ### Data interception and theft
 
-Data is captured while travelling across a network, for example by **packet sniffing** on an unencrypted public Wi-Fi network. The attacker reads the traffic and extracts passwords or personal information.
+Data is captured while travelling across a network, for example by **packet sniffing** on an unencrypted public WiFi network. The attacker reads the traffic and extracts passwords or personal information.
 
 Defence: encryption. Intercepted data is then unreadable.
 
@@ -3320,7 +3320,7 @@ The effect on the **planet**.
 
 - Manufacturing devices consumes rare earth metals, and mining causes habitat destruction and pollution
 - Data centres and devices consume enormous amounts of electricity
-- **E-waste**: discarded electronics contain toxic substances such as lead and mercury, and much of it is shipped to countries with weak environmental controls
+- **Electronic waste**: discarded electronics contain toxic substances such as lead and mercury, and much of it is shipped to countries with weak environmental controls
 - Short replacement cycles worsen all of the above
 - Positives: video conferencing reduces travel, smart systems cut energy use, digital documents reduce paper
 """),
@@ -3402,14 +3402,14 @@ Notice: category named, point made, consequence explained, group affected identi
         ("Ethical issue", "A question of right and wrong where no law dictates the answer."),
         ("Legal issue", "Something governed by law, such as the use of personal data or unauthorised access."),
         ("Cultural issue", "The effect of technology on how groups of people live, work and interact."),
-        ("Environmental issue", "The effect of technology on the natural world, including energy use and e-waste."),
+        ("Environmental issue", "The effect of technology on the natural world, including energy use and electronic waste."),
         ("Data Protection Act 2018", "Legislation controlling how organisations collect, store and use personal data."),
         ("Computer Misuse Act 1990", "Legislation making unauthorised access to and modification of computer material a criminal offence."),
         ("Copyright, Designs and Patents Act 1988", "Legislation protecting the intellectual property of creators, including software."),
         ("Open source software", "Software distributed with its source code, which anyone may view, modify and redistribute."),
         ("Proprietary software", "Software distributed without source code, under a licence restricting how it may be used."),
         ("Digital divide", "The gap between those with reliable access to technology and the internet and those without."),
-        ("E-waste", "Discarded electronic equipment, often containing toxic materials, much of it exported to developing countries."),
+        ("Electronic waste", "Discarded electronic equipment, often containing toxic materials, much of it exported to developing countries."),
     ],
     grade="""
 This topic separates students more than any other on Paper 1, because it is marked by levels.
@@ -3457,7 +3457,7 @@ This topic separates students more than any other on Paper 1, because it is mark
            "The gap between open source and proprietary software"], 0,
           "It matters because services increasingly assume everyone has a device and a connection, which excludes those who do not."),
         Q("Which is an environmental impact of computing?",
-          ["E-waste containing toxic materials being exported to developing countries",
+          ["Electronic waste containing toxic materials being exported to developing countries",
            "Employees having their emails monitored",
            "Software being copied without permission",
            "Users being unable to modify proprietary software"], 0,
@@ -3486,7 +3486,7 @@ This topic separates students more than any other on Paper 1, because it is mark
            "It is always easier to use than proprietary software",
            "It automatically updates all hardware drivers"], 0,
           "No per machine licence cost is a substantial saving when deploying to hundreds of computers."),
-        Q("Which statement about e-waste is correct?",
+        Q("Which statement about electronic waste is correct?",
           ["It often contains toxic substances and is frequently exported to countries with weaker regulations",
            "It is always safely recycled in the country where it is used",
            "It contains no valuable materials",
@@ -3527,7 +3527,7 @@ This topic separates students more than any other on Paper 1, because it is mark
             MP("Benefit: less travel to meetings", ["travel", "flights", "driving", "commute", "journeys"]),
             MP("Which reduces fuel use and carbon emissions", ["emissions", "carbon", "fuel", "pollution", "co2", "greenhouse"]),
             MP("Drawback: servers and networks consume electricity continuously", ["servers", "electricity", "energy", "data centres", "power"]),
-            MP("Devices must be manufactured and eventually disposed of, using resources and creating e-waste", ["manufacture", "e-waste", "disposal", "resources", "rare earth", "mining", "devices"]),
+            MP("Devices must be manufactured and eventually disposed of, using resources and creating electronic waste", ["manufacture", "e-waste", "disposal", "resources", "rare earth", "mining", "devices"]),
         ], "The environmental benefit is a reduction in travel. Meetings that previously required employees to drive across the country or fly abroad can be held from a desk, which cuts fuel consumption and the carbon emissions associated with road and air travel, and also reduces the demand for large office buildings that must be heated and lit. The drawback is that video conferencing is not free of environmental cost. The data centres that host the service run continuously and consume very large amounts of electricity, both for the servers themselves and for the cooling systems that keep them at a safe temperature, and video is one of the most data intensive services on the internet. In addition, every participant needs a device with a camera and a reliable connection, and manufacturing those devices consumes rare earth metals extracted through environmentally damaging mining, while their eventual disposal adds to the growing volume of electronic waste.",
            command="Explain"),
     ],
@@ -3630,7 +3630,7 @@ Step 4 must come before step 5. Step 7 must come after step 6. Order is not deco
 Then the parts are combined into a working program.
 """),
         Section("Practise it as a game", """
-Play the [Computational Thinking Adventure](/computational-thinking/): forty short game levels on decomposition, abstraction, pattern recognition and algorithms, with flowcharts and OCR-style pseudocode.
+Play the [Computational Thinking Adventure](/computational-thinking/): forty short game levels on decomposition, abstraction, pattern recognition and algorithms, with flowcharts and OCR style pseudocode.
 Pixel the robot cat cheers every win, hints are free, and your progress saves in your browser with no account.
 """),
     ],
@@ -3923,7 +3923,7 @@ Making an algorithm **more efficient** or **more robust**:
     ],
     keyterms=[
         ("Algorithm", "A sequence of unambiguous, ordered steps that solves a problem or completes a task."),
-        ("Pseudocode", "A structured description of an algorithm in English-like statements, independent of any programming language."),
+        ("Pseudocode", "A structured description of an algorithm in English like statements, independent of any programming language."),
         ("Flowchart", "A diagram representing an algorithm using standard symbols connected by arrows."),
         ("Trace table", "A table recording the value of each variable after every step of an algorithm."),
         ("Function", "A subroutine that returns a value to the code that called it."),
@@ -5890,7 +5890,7 @@ This topic is factual, so accuracy is everything.
            "It runs directly on the processor with no translation",
            "It is specific to one type of processor",
            "It uses only binary digits"], 0,
-          "High level languages use English-like keywords and are portable, but they always require translation."),
+          "High level languages use English like keywords and are portable, but they always require translation."),
         Q("What does a compiler do?",
           ["Translates the whole program into machine code before it is run",
            "Translates and executes one line at a time",
@@ -5954,9 +5954,9 @@ This topic is factual, so accuracy is everything.
            command="Explain"),
         EQ("Explain why a program written in a high level language must be translated before it can be executed.", 3, [
             MP("A processor can only execute machine code", ["machine code", "binary", "only understands", "processor executes"]),
-            MP("High level languages use English-like statements the processor cannot execute directly", ["english", "human", "keywords", "cannot understand", "not binary"]),
+            MP("High level languages use English like statements the processor cannot execute directly", ["english", "human", "keywords", "cannot understand", "not binary"]),
             MP("A translator such as a compiler or interpreter converts it into machine code", ["translator", "compiler", "interpreter", "converts", "translates"]),
-        ], "A processor is built to execute only machine code, which consists of binary instructions drawn from its own instruction set. A high level language uses English-like keywords and statements such as if, while and print, which are designed to be readable by people rather than by hardware, and the processor has no way of acting on them directly. A translator, either a compiler or an interpreter, is therefore required to convert the high level source code into the machine code instructions that the processor can actually execute.",
+        ], "A processor is built to execute only machine code, which consists of binary instructions drawn from its own instruction set. A high level language uses English like keywords and statements such as if, while and print, which are designed to be readable by people rather than by hardware, and the processor has no way of acting on them directly. A translator, either a compiler or an interpreter, is therefore required to convert the high level source code into the machine code instructions that the processor can actually execute.",
            command="Explain"),
         EQ("Describe three features of an integrated development environment and explain how each helps a programmer.", 6, [
             MP("An editor for writing code", ["editor", "write code", "typing"]),
@@ -5990,7 +5990,7 @@ COURSE = Course(
     goal="Grade 9",
     icon="i-cpu",
     accent="var(--teal)",
-    blurb="Everything on the OCR J277 specification, written as a route to a grade 9. Every topic has a full explanation, key terms, a ten question knowledge check and five auto marked exam-style questions with real mark schemes.",
+    blurb="Everything on the OCR J277 specification, written as a route to a grade 9. Every topic has a full explanation, key terms, a ten question knowledge check and five auto marked exam style questions with real mark schemes.",
     intro="",
     units=[
         Unit("systems-architecture", "1.1 Systems Architecture",

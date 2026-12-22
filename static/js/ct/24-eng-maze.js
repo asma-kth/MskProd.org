@@ -61,7 +61,7 @@
         addPixel(pv, map.one("C"));
         addRescuer(pv, map.one("S"));
         var right = CT.el("div", { class: "cmz-plan" });
-        right.appendChild(CT.el("p", { class: "ct-tray-h" }, "Your rescue plan: one sub-problem per step"));
+        right.appendChild(CT.el("p", { class: "ct-tray-h" }, "Your rescue plan: one sub problem per step"));
         var ol = CT.el("ol", { class: "cmz-slots" });
         plan.forEach(function (id, i) {
           var li = CT.el("li", { class: "cmz-slot", "data-zone": "slot-" + i, "data-zone-label": "plan step " + (i + 1) }, [CT.el("span", { class: "cas-num" }, String(i + 1))]);
@@ -116,7 +116,7 @@
         CT.append(board, [CT.el("div", { class: "cmz-wrap" }, [left, right])]);
         CT.grid.controls(left, move);
         left.focus({ preventScroll: true });
-        api.say("Plan approved! Now steer me through it, one sub-goal at a time.", "happy", 2400);
+        api.say("Plan approved! Now steer me through it, one sub goal at a time.", "happy", 2400);
       }
       function tick(i) {
         var li = game.list.children[i];
@@ -125,14 +125,14 @@
         if (game.list.children[i + 1]) game.list.children[i + 1].className = "is-now";
         game.step = i + 1;
         CT.sound.play("good");
-        CT.announce("Sub-goal " + (i + 1) + " done: " + CT.byId(d.cards, d.plan[i]).text + ".");
+        CT.announce("Sub goal " + (i + 1) + " done: " + CT.byId(d.cards, d.plan[i]).text + ".");
       }
       function goalIndex(g) { for (var i = 0; i < d.plan.length; i++) if (CT.byId(d.cards, d.plan[i]).goal === g) return i; return -1; }
       function move(dir) {
         if (!game || game.done) return;
         var nx = game.pos[0] + CT.grid.DIRS[dir][0], ny = game.pos[1] + CT.grid.DIRS[dir][1], ch = map.at(nx, ny);
         if (ch === "#") { game.view.bump("hero"); CT.sound.play("bad"); return; }
-        if (ch === "G" && !game.hasKey) { game.view.bump("hero"); api.say("Locked! The key comes first: that's sub-goal 1.", "think", 2200); CT.sound.play("bad"); return; }
+        if (ch === "G" && !game.hasKey) { game.view.bump("hero"); api.say("Locked! The key comes first: that's sub goal 1.", "think", 2200); CT.sound.play("bad"); return; }
         var prev = game.pos.slice();
         game.pos = [nx, ny]; game.moves++;
         game.view.move("hero", nx, ny);

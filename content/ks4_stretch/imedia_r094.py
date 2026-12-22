@@ -181,7 +181,7 @@ LESSONS = [
             Blitz("What does a call to action tell the audience?",
                   options=["What to do next, and how", "Who designed it", "The file format", "The print size"],
                   explain="An advert leads with the offer and the call to action."),
-            Blitz("Which format is best for print-ready files?",
+            Blitz("Which format is best for print ready files?",
                   options=["PDF", "GIF", "JPG", "PNG"],
                   explain="A PDF embeds fonts and keeps vectors."),
             Blitz("What is the element that draws the eye first called?", kind="type",
@@ -294,13 +294,13 @@ LESSONS = [
         ],
         pair_names=("Term", "Meaning"),
         sort=Sort(
-            prompt="Does each setting belong to a printed graphic or an on-screen one?",
+            prompt="Does each setting belong to a printed graphic or an on screen one?",
             bins=["Print", "Screen"],
             items=[
                 SortItem("CMYK colour mode", 0, "Printing presses use CMYK."),
                 SortItem("300 ppi at print size", 0, "Print usually needs about 300 ppi."),
                 SortItem("Bleed and safe margins", 0, "Bleed is only needed for print."),
-                SortItem("A print-ready PDF with embedded fonts", 0, "PDF is the print-ready format."),
+                SortItem("A print ready PDF with embedded fonts", 0, "PDF is the print ready format."),
                 SortItem("Size given in millimetres", 0, "Physical sizes are for print."),
                 SortItem("A proof checked before the run", 0, "Proofs check printed colour."),
                 SortItem("RGB colour mode", 1, "Screens display RGB."),
@@ -339,7 +339,7 @@ LESSONS = [
             Blitz("At what size should a finished logo be checked?",
                   options=["16 pixels, and in one colour", "Only at full size", "Only when zoomed in", "At 400%"],
                   explain="If it fails small, it is not finished."),
-            Blitz("Which TWO are non-destructive techniques?", kind="multi", n=2,
+            Blitz("Which TWO are non destructive techniques?", kind="multi", n=2,
                   options=["Adjustment layers", "Layer masks", "Erasing pixels", "Painting over the original",
                            "Flattening the image"],
                   explain="The original pixels are never overwritten."),
@@ -357,12 +357,12 @@ LESSONS = [
                   explain="Your own machine has every font installed."),
         ],
         short=[
-            Written("Explain what non-destructive editing is and why it matters.", 2, [
+            Written("Explain what non destructive editing is and why it matters.", 2, [
                 MP("Original pixels are never overwritten, using adjustment layers and masks",
                    ["never overwritten", "original", "adjustment layer", "adjustment layers", "mask", "masks"]),
                 MP("So changes can be revised or removed later",
                    ["revise", "revised", "undo", "undone", "change later", "altered", "removed", "go back"]),
-            ], "Non-destructive editing means the original pixels are never overwritten: changes live on adjustment layers, and masks hide rather than delete. The file can then be revised later, or a change removed, instead of the work having to be redone.",
+            ], "Non destructive editing means the original pixels are never overwritten: changes live on adjustment layers, and masks hide rather than delete. The file can then be revised later, or a change removed, instead of the work having to be redone.",
                command="Explain"),
             Written("Explain why a logo should be delivered as an SVG and a PNG, not only a JPG.", 2, [
                 MP("An SVG is a vector master that scales to any size", ["vector", "scales", "any size", "master"]),
@@ -471,7 +471,7 @@ LESSONS = [
                 SortItem("Layer masks", 1, "Masks hide parts of a raster layer."),
                 SortItem("Clone and healing tools", 1, "Retouching photographs is raster work."),
                 SortItem("Refining a selection edge", 1, "Cutting out a subject from a photo."),
-                SortItem("Adjustment layers on a photograph", 1, "Non-destructive raster editing."),
+                SortItem("Adjustment layers on a photograph", 1, "Non destructive raster editing."),
                 SortItem("Cropping a photograph", 1, "Photographs are raster images."),
             ]),
     ),

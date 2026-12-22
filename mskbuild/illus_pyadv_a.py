@@ -289,14 +289,14 @@ def _dunder():
         cv.add(P.arrow(cv, [(368, y + 15), (418, y + 15)], ARROW, 2.8, 9))
         cv.add(P.lift(cv, 426, y, 330, 30, "mint", 10, 3, hl=False), cv.text(591, y + 21, call, 16, 800, fill=INK, mono=True))
     cv.add(P.badge(cv, 42, 64, 1))
-    cv.add(cv.text(400, 494, "define the methods in your class and your objects join in like the built-in types", 14, 750, cls="il-ink"))
+    cv.add(cv.text(400, 494, "define the methods in your class and your objects join in like the built in types", 14, 750, cls="il-ink"))
     return figure(
-        "dunder-map", cv, "Operators and built-in functions are calls to special methods",
+        "dunder-map", cv, "Operators and built in functions are calls to special methods",
         "Ten rows, each pairing something you write with the special method that Python calls. a plus b calls a dot __add__ of b. 3 times a calls "
         "a dot __rmul__ of 3. a equals equals b calls __eq__. a less than b calls __lt__. len of a calls __len__. a with an index in square "
         "brackets calls __getitem__. A for loop calls __iter__. x in a calls __contains__. print of a calls __str__. a called like a function with "
-        "5 calls __call__. If your own class defines these methods, its objects behave like the built-in types.",
-        ["Each operator, built-in function and loop is a call to a special method with double underscores at each end."],
+        "5 calls __call__. If your own class defines these methods, its objects behave like the built in types.",
+        ["Each operator, built in function and loop is a call to a special method with double underscores at each end."],
         "That is why a class that defines __len__ and __getitem__ can be indexed, sliced, looped over and sorted without any more code.")
 
 

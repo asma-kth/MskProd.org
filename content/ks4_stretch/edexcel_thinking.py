@@ -533,7 +533,7 @@ LESSONS = [
             Blitz("A fire door unlocks if the alarm (A) sounds, or if the release (M) is pressed and there is no lockdown (L). Which expression?",
                   options=["A OR (M AND NOT L)", "(A OR M) AND NOT L", "A AND M AND NOT L", "NOT A OR M OR L"],
                   explain="With the alarm sounding the door must unlock, whatever else is true."),
-            Blitz("In a three-input truth table, how does the last input column run?",
+            Blitz("In a three input truth table, how does the last input column run?",
                   options=["0, 1, 0, 1 ... changing every row", "0, 0, 0, 0, then 1, 1, 1, 1", "0, 0, 1, 1 ... in pairs",
                            "All 1s"],
                   explain="Last column alternates, middle in pairs, first in fours."),
@@ -542,7 +542,7 @@ LESSONS = [
                   explain="The three are AND, OR and NOT."),
             Blitz("Why should each bracket get its own working column?",
                   options=["It prevents errors, and each correct column can earn a mark", "Brackets cannot be worked out otherwise",
-                           "It makes the table shorter", "It is needed for two-input tables only"],
+                           "It makes the table shorter", "It is needed for two input tables only"],
                   explain="Do not evaluate a combined expression in your head."),
         ],
         short=[
@@ -576,7 +576,7 @@ LESSONS = [
                code="if age >= 13 and has_consent or is_supervised:\n    allow_access()", lang="python"),
         ],
         long=[
-            Written("Describe a method for building a truth table for a three-input expression such as (A AND B) OR (NOT C) that avoids errors, and explain why each step helps.", 6, [
+            Written("Describe a method for building a truth table for a three input expression such as (A AND B) OR (NOT C) that avoids errors, and explain why each step helps.", 6, [
                 MP("Work out the rows: 2 x 2 x 2 = 8", ["8 rows", "eight rows", "2 3", "2 to the power", "2 x 2 x 2"]),
                 MP("So every combination appears exactly once", ["every combination", "all combinations", "no repeats",
                                                                  "never repeat", "already wrong", "exactly once"]),

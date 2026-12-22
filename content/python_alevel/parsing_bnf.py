@@ -10,13 +10,13 @@ TOPIC = Topic(
     spec="A Level 15",
     icon="i-language",
     minutes=65,
-    blurb="How a language is defined and how a program is translated. Write grammars in Backus-Naur form, then build every stage of a small compiler in Python: a tokeniser, a recursive descent parser, a syntax tree, a code generator for a stack machine, and an optimiser.",
-    fact="Backus-Naur form is named after John Backus, who led the team that built FORTRAN, and Peter Naur, who used the notation to define ALGOL 60 in 1960. Almost every programming language since has had its syntax written down in a version of it.",
+    blurb="How a language is defined and how a program is translated. Write grammars in Backus Naur form, then build every stage of a small compiler in Python: a tokeniser, a recursive descent parser, a syntax tree, a code generator for a stack machine, and an optimiser.",
+    fact="Backus Naur form is named after John Backus, who led the team that built FORTRAN, and Peter Naur, who used the notation to define ALGOL 60 in 1960. Almost every programming language since has had its syntax written down in a version of it.",
     sections=[
         Section("Describing a language with BNF", r"""
 Every language has **syntax**, the rules for what is allowed, and **semantics**, what it means. `print("hi"` has a syntax error because a bracket is missing. `1 / 0` is perfectly good syntax and still fails when it runs.
 
-To define syntax precisely, enough that a program can check it, we write a **grammar**. The standard notation is **Backus-Naur form** (BNF). A grammar is a list of **rules**:
+To define syntax precisely, enough that a program can check it, we write a **grammar**. The standard notation is **Backus Naur form** (BNF). A grammar is a list of **rules**:
 
 ```text
 <digit>   ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
@@ -25,7 +25,7 @@ To define syntax precisely, enough that a program can check it, we write a **gra
 <number>  ::= <integer> | <sign> <integer>
 ```
 
-- `<name>` in angle brackets is a **non-terminal**: something defined by another rule.
+- `<name>` in angle brackets is a **non terminal**: something defined by another rule.
 - Anything else, such as `0` or `+`, is a **terminal**: it appears in the text exactly as written.
 - `::=` means *is defined as*
 - `|` means *or*
@@ -34,7 +34,7 @@ Rule two is the clever one. An `<integer>` is either a single digit, or a digit 
 
 ### Deriving a string
 
-To show that `-407` is a `<number>`, start from `<number>` and rewrite one non-terminal at a time using a rule. This is a **derivation**:
+To show that `-407` is a `<number>`, start from `<number>` and rewrite one non terminal at a time using a rule. This is a **derivation**:
 
 ```text
 <number>
@@ -101,7 +101,7 @@ for text in ["(())()", "(()", "())(", "", "((()))"]:
     print(repr(text), is_balanced(text))
 ```
 
-!key Syntax diagrams :: The same rules can be drawn as **syntax diagrams** (railroad diagrams), with a path to follow through boxes for non-terminals and ovals for terminals. They carry the same information as BNF. Questions on either one are common.
+!key Syntax diagrams :: The same rules can be drawn as **syntax diagrams** (railroad diagrams), with a path to follow through boxes for non terminals and ovals for terminals. They carry the same information as BNF. Questions on either one are common.
 
 """),
         Section("Lexical analysis: from text to tokens", r"""
@@ -273,7 +273,7 @@ The simplest target is a **stack machine**. It has a handful of instructions and
 | `ADD` `SUB` `MUL` `DIV` | pops two numbers, pushes the result |
 | `NEG` | pops one number, pushes its negative |
 
-Visiting the tree *left, then right, then the operator* (a **post-order traversal**) gives exactly the order a stack machine needs. It is also the **Reverse Polish notation** from the stacks and queues topic: a compiler is a conversion from infix to postfix with a tree in the middle.
+Visiting the tree *left, then right, then the operator* (a **post order traversal**) gives exactly the order a stack machine needs. It is also the **Reverse Polish notation** from the stacks and queues topic: a compiler is a conversion from infix to postfix with a tree in the middle.
 
 ```python
 import re
@@ -617,9 +617,9 @@ The first line, `print 100`, runs in the good program and the runtime error prog
     keyterms=[
         ("Syntax", "The rules that decide whether a program is correctly formed."),
         ("Semantics", "The meaning of a program, which decides what it does when it runs."),
-        ("Backus-Naur form (BNF)", "A notation for writing the syntax rules of a language, using non-terminals, terminals, ::= and |."),
+        ("Backus Naur form (BNF)", "A notation for writing the syntax rules of a language, using non terminals, terminals, ::= and |."),
         ("Terminal", "A symbol that appears in the language exactly as written, such as 0 or +."),
-        ("Non-terminal", "A symbol, written in angle brackets, that is defined by another rule."),
+        ("Non terminal", "A symbol, written in angle brackets, that is defined by another rule."),
         ("Lexical analysis", "The first stage of translation, which splits the source text into tokens and removes spaces and comments."),
         ("Token", "The smallest meaningful unit of a program, such as a name, a number or an operator."),
         ("Syntax analysis (parsing)", "Checking that the tokens follow the grammar, usually building a tree."),
@@ -640,8 +640,8 @@ Translation questions are mostly about getting the stages and their jobs right, 
 + Compare compilers and interpreters in both directions: speed against ease of testing, one executable against the same source anywhere
 """,
     mistakes=[
-        "Writing a BNF rule that is recursive but has no non-recursive alternative, so no string can ever be derived from it.",
-        "Putting terminals in angle brackets, or non-terminals without them.",
+        "Writing a BNF rule that is recursive but has no non recursive alternative, so no string can ever be derived from it.",
+        "Putting terminals in angle brackets, or non terminals without them.",
         "Saying the lexer checks grammar. The lexer only splits the text into tokens.",
         "Confusing a syntax error, found before the program runs, with a runtime error, found while it runs.",
         "Claiming an interpreter produces an executable file. It does not: it runs the source directly.",
@@ -655,7 +655,7 @@ Translation questions are mostly about getting the stages and their jobs right, 
           "Recursion lets a rule describe a string of any length: an integer is a digit followed by another integer."),
         Q("What is a terminal in a BNF grammar?",
           ["A symbol that appears in the language exactly as written", "The last rule in the grammar", "A symbol defined by another rule", "A rule that can never be used"], 0,
-          "Digits and operators are terminals. Non-terminals are written in angle brackets and defined by rules."),
+          "Digits and operators are terminals. Non terminals are written in angle brackets and defined by rules."),
         Q("What is the output of the lexical analysis stage?",
           ["A sequence of tokens", "Machine code", "A syntax tree", "A list of syntax errors only"], 0,
           "The lexer splits the source text into tokens and discards spaces and comments."),
@@ -681,8 +681,8 @@ Translation questions are mostly about getting the stages and their jobs right, 
     exam=[
         EQ("The grammar for a variable name states that it must start with a letter, followed by any number of letters or digits. Write a BNF definition for a variable name, including definitions for a letter and for a digit. You may use ... to shorten a list of alternatives.", 4, [
             MP("A definition of <letter> as a | b | ... | z (and capitals) and <digit> as 0 | ... | 9", ["<letter>", "<digit>", "a | b", "0 | 1"]),
-            MP("Uses ::= and | correctly and the angle brackets for non-terminals", ["::=", "|", "<"]),
-            MP("A rule where a name can be just a letter (a non-recursive base case)", ["<letter>", "base", "single letter", "just a letter"]),
+            MP("Uses ::= and | correctly and the angle brackets for non terminals", ["::=", "|", "<"]),
+            MP("A rule where a name can be just a letter (a non recursive base case)", ["<letter>", "base", "single letter", "just a letter"]),
             MP("A recursive rule that extends a name by a letter or digit", ["<name> <letter>", "<variable> <letter>", "<name> <digit>", "<variable> <digit>", "recursive", "recursion"]),
         ], r"""```text
 <letter>   ::= a | b | c | ... | z | A | B | ... | Z
@@ -701,7 +701,7 @@ A variable is either a single letter, or a variable followed by a letter, or a v
            figure="""```text
 total = price * 2 + 1
 ```"""),
-        EQ("Describe the purpose of two stages in the compilation of a high-level language program.", 4, [
+        EQ("Describe the purpose of two stages in the compilation of a high level language program.", 4, [
             MP("Lexical analysis: splits the source code into tokens", ["lexical", "tokens", "token"]),
             MP("and removes spaces and comments (or reports invalid symbols)", ["spaces", "comments", "white space", "invalid", "remove"]),
             MP("Syntax analysis: checks the tokens follow the rules (grammar) of the language, reporting syntax errors", ["syntax analysis", "grammar", "rules", "syntax errors", "parser"]),

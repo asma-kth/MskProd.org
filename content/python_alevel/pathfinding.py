@@ -197,7 +197,7 @@ Dijkstra's algorithm answers "how far is it to everywhere?" `A*` answers "what i
     ],
     keyterms=[
         ("Shortest path", "The route between two vertices of a weighted graph with the lowest total weight."),
-        ("Dijkstra's algorithm", "An algorithm that finds the shortest distance from a start vertex to every other vertex in a graph with non-negative weights."),
+        ("Dijkstra's algorithm", "An algorithm that finds the shortest distance from a start vertex to every other vertex in a graph with non negative weights."),
         ("Priority queue", "A queue from which the item with the highest priority, here the smallest distance, is always removed first."),
         ("Greedy algorithm", "An algorithm that makes the best looking choice at each step, without reconsidering it."),
         ("A* search", "A shortest path algorithm that uses a heuristic to prefer vertices that appear to lead towards the goal."),

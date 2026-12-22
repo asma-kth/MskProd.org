@@ -95,7 +95,7 @@ BANK = [
       ["def seconds_to_clock(total):\n    hours = total // 3600\n    minutes = (total % 3600) // 60\n    seconds = total % 60\n    return str(hours) + \":\" + str(minutes) + \":\" + str(seconds)\n",
        "def seconds_to_clock(total):\n    return \"%d:%02d\" % (total // 60, total % 60)\n"],
       ["Hours are total // 3600. What is left after taking the hours away is total % 3600, and the minutes come from that.",
-       "`:02d` after a whole number in an f-string pads it with a zero to two digits, so `{minutes:02d}` is always two characters."]),
+       "`:02d` after a whole number in an f string pads it with a zero to two digits, so `{minutes:02d}` is always two characters."]),
     C("average_of_three", 2, "The average of three",
       "A bridge needs three planks of equal length. Find the average length of the three you have.",
       "Write `average_of_three(a, b, c)`. It returns the mean of the three numbers.",

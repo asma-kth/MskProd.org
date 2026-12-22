@@ -43,7 +43,7 @@ The most dangerous data mistake is **leakage**: information reaching the model i
 | A feature recorded after the outcome, such as "account closed" when predicting fraud | It will never be known at prediction time |
 | Random splits of data that is ordered in time | The model is tested on the past using the future |
 | The same patient's scans in both training and test sets | The test measures memory of that patient, not skill |
-| Scaling with statistics from the whole dataset | Test-set information leaks into training |
+| Scaling with statistics from the whole dataset | Test set information leaks into training |
 
 !diagram ai-time-split
 
@@ -70,7 +70,7 @@ Large models need many accelerators, GPUs or Google's TPUs, working together. Th
 | **Tensor parallelism** | Each layer's big matrices are split across GPUs | When one layer is too big for one GPU |
 | **Pipeline parallelism** | Different GPUs hold different layers, passing activations along | When the whole model is too big for one GPU |
 
-**Mixed precision** training does most arithmetic in 16-bit numbers, roughly halving memory and doubling speed, while keeping a 32-bit master copy of the weights so small updates are not lost. Long runs save **checkpoints** regularly, because with thousands of GPUs, something fails every day.
+**Mixed precision** training does most arithmetic in 16 bit numbers, roughly halving memory and doubling speed, while keeping a 32 bit master copy of the weights so small updates are not lost. Long runs save **checkpoints** regularly, because with thousands of GPUs, something fails every day.
 """),
         Section("Deployment", """
 A trained model is **deployed** so that it can make predictions:
@@ -98,7 +98,7 @@ Two short documents make models safer to use and to hand over:
 
 Writing them forces the questions that prevent harm, such as "does this work as well for everyone?", to be asked before release rather than after.
 """),
-        Section("Hands-on: engineering checks", """
+        Section("Hands on: engineering checks", """
 ### Why accuracy misleads
 
 ```python
@@ -168,7 +168,7 @@ for name, live in [("this month, same customers", same), ("after the new app lau
 import math, random
 
 def validation_score(learning_rate, dropout):
-    # A made-up stand-in for "train a model and measure it": the learning rate matters a lot,
+    # A made up stand in for "train a model and measure it": the learning rate matters a lot,
     # dropout hardly at all. The best learning rate is about 0.003.
     return 0.9 - 0.08 * (math.log10(learning_rate) + 2.5) ** 2 - 0.01 * (dropout - 0.3) ** 2
 
@@ -211,7 +211,7 @@ Both searches ran nine trials, but the grid only ever tried three learning rates
         ("Hyperparameter", "A setting chosen before training, such as the learning rate, rather than learned."),
         ("Random search", "Trying hyperparameter combinations sampled at random, usually better than a grid for the same budget."),
         ("Data parallelism", "Training copies of a model on different examples on several GPUs and averaging their gradients."),
-        ("Mixed precision", "Training mostly with 16-bit numbers while keeping a 32-bit master copy of the weights."),
+        ("Mixed precision", "Training mostly with 16 bit numbers while keeping a 32 bit master copy of the weights."),
         ("Canary release", "Sending a small share of real traffic to a new model before switching everyone over."),
         ("Data drift", "A change over time in the inputs a model receives."),
         ("Concept drift", "A change over time in the relationship between the inputs and the correct output."),
@@ -220,7 +220,7 @@ Both searches ran nine trials, but the grid only ever tried three learning rates
     ],
     mistakes=[
         "Reporting accuracy on rare events. A model that never predicts the rare class can still look 99% accurate.",
-        "Splitting time-ordered data at random, so the model is tested on the past using knowledge of the future.",
+        "Splitting time ordered data at random, so the model is tested on the past using knowledge of the future.",
         "Tuning hyperparameters on the test set, which stops it being a fair test.",
         "Treating deployment as the finish line. Without monitoring, drift quietly erodes performance.",
         "Skipping documentation. Without a model card, nobody knows what the model should not be used for.",
@@ -246,7 +246,7 @@ Some models change the very data they will be retrained on. A recommendation sys
           ["Using a feature only recorded after the outcome happened", "Training on more examples",
            "Normalising features using only the training data", "Testing on data from after the training period"], 0,
           "That information will not exist when the model makes real predictions."),
-        Q("Why is a time-based split used for data that changes over time?",
+        Q("Why is a time based split used for data that changes over time?",
           ["The model must be tested on data from after its training data", "It makes the test set larger",
            "It removes the need for a validation set", "It stops the model overfitting"], 0,
           "That matches real use, where the model always predicts the future."),
@@ -261,7 +261,7 @@ Some models change the very data they will be retrained on. A recommendation sys
         Q("Why is mixed precision used in training?",
           ["It cuts memory use and speeds training up", "It makes the model more accurate on every task",
            "It removes the need for a GPU", "It stops the model overfitting"], 0,
-          "Most arithmetic is done in 16 bits, with a 32-bit master copy of the weights."),
+          "Most arithmetic is done in 16 bits, with a 32 bit master copy of the weights."),
         Q("What is a canary release?",
           ["Sending a small share of real traffic to a new model first", "Releasing a model with no testing",
            "Retraining a model every night", "Deleting the old model straight away"], 0,
@@ -340,7 +340,7 @@ A product built on a language model has many layers around the model itself:
 Two numbers describe how fast a language model feels:
 
 - **Time to first token (TTFT)**: how long before the first word appears. It includes the network, any retrieval, and reading the whole prompt.
-- **Tokens per second**: how fast the rest arrives. A 300-token answer at 60 tokens per second takes 5 seconds.
+- **Tokens per second**: how fast the rest arrives. A 300 token answer at 60 tokens per second takes 5 seconds.
 
 !diagram ai-latency-budget
 
@@ -353,7 +353,7 @@ Explore how model size, precision, context length and the number of users decide
 !tool inference-planner
 """),
         Section("Estimating cost", """
-Model providers usually charge per million tokens, with output tokens costing more than input tokens. A back-of-the-envelope estimate needs only multiplication:
+Model providers usually charge per million tokens, with output tokens costing more than input tokens. A back of the envelope estimate needs only multiplication:
 
 !info Monthly API cost :: (input tokens per request × input price + output tokens per request × output price) × requests per month ÷ 1,000,000
 
@@ -368,18 +368,18 @@ The main ways to cut that bill:
 
 !diagram ai-model-cascade
 
-Self-hosting replaces token prices with the cost of GPUs, which only pays off when the GPUs are kept busy.
+Self hosting replaces token prices with the cost of GPUs, which only pays off when the GPUs are kept busy.
 """),
         Section("Design patterns", """
 | Pattern | Use it when | Watch out for |
 | **Retrieval (RAG)** | Answers must come from your own, changing documents | Poor retrieval; users seeing documents they should not |
 | **Agent with tools** | The task needs several steps and actions | Compounding errors, cost, and unsafe actions |
 | **Model cascade or router** | Most requests are easy and cost matters | The router sending hard questions to the small model |
-| **Fine-tuned small model** | A narrow task with plenty of examples | Keeping it up to date |
+| **Fine tuned small model** | A narrow task with plenty of examples | Keeping it up to date |
 | **Human in the loop** | Mistakes are costly: medical, legal, financial | Reviewers trusting the model too much |
 | **Classic ML model** | Structured data such as tables of numbers | Reaching for a language model when a simple model would do |
 
-The last row matters: many problems, from credit scoring to demand forecasting, are better solved by a gradient-boosted tree or a logistic regression than by a language model, more cheaply, faster and more explainably.
+The last row matters: many problems, from credit scoring to demand forecasting, are better solved by a gradient boosted tree or a logistic regression than by a language model, more cheaply, faster and more explainably.
 """),
         Section("Guardrails and security", """
 AI systems face familiar security threats and some new ones. The **OWASP Top 10 for Large Language Model Applications** (2023) lists **prompt injection** first.
@@ -405,20 +405,20 @@ Before release and after every change, an AI system is tested like any other sof
 5. **Monitoring**: cost, latency, errors, refusals, user feedback and safety flags, with alerts.
 """),
         Section("Case study: a homework helper for a school", """
-**The brief**: a chatbot that helps 1,000 students with homework using the school's own course materials. It must start answering within 2 seconds, cost under £1,000 a month, be safe for 11 to 18-year-olds, and never give the answers to set assessments.
+**The brief**: a chatbot that helps 1,000 students with homework using the school's own course materials. It must start answering within 2 seconds, cost under £1,000 a month, be safe for 11 to 18 year olds, and never give the answers to set assessments.
 
 | Decision | Choice | Reason |
 | **Knowledge** | RAG over the school's course notes | Answers match what is taught, can cite the notes, and update when notes change |
 | **Model** | A cascade: a small model for most questions, a larger one for hard ones | Keeps cost near £720 a month, using the prices above |
 | **Speed** | Streaming, with retrieval limited to 5 chunks | First words in under a second |
-| **Safety** | Age-appropriate input and output filters; assessment questions in a blocked list; tutoring style that guides rather than tells | Protects students and academic honesty |
+| **Safety** | Age appropriate input and output filters; assessment questions in a blocked list; tutoring style that guides rather than tells | Protects students and academic honesty |
 | **Privacy** | No access to grades or contact details; conversations kept for 30 days for safety review only | Least privilege and data minimisation |
 | **Oversight** | Teacher dashboard of common questions and flagged chats | People stay responsible |
 | **Evaluation** | 300 golden questions from teachers, monthly red teaming, student feedback buttons | Catches regressions and new attacks |
 
-Every choice is a trade-off: a larger model would answer harder questions but blow the budget; storing conversations longer would help improve the system but holds more personal data. Good design means making those trade-offs openly and writing down why.
+Every choice is a trade off: a larger model would answer harder questions but blow the budget; storing conversations longer would help improve the system but holds more personal data. Good design means making those trade offs openly and writing down why.
 """),
-        Section("Hands-on: a designer's calculator", """
+        Section("Hands on: a designer's calculator", """
 ### Cost: API, smaller model, cascade
 
 ```python
@@ -485,10 +485,10 @@ The last question gets straight past the keyword filter. That is why the design 
 ### Try this
 
 1. Change the cascade so the small model handles 90% of questions. What is the monthly cost?
-2. How many tokens per second would the model need for the whole 300-token answer to arrive within 4 seconds?
+2. How many tokens per second would the model need for the whole 300 token answer to arrive within 4 seconds?
 """),
         Section("Level check", """
-+ Write functional and non-functional requirements for an AI system
++ Write functional and non functional requirements for an AI system
 + Describe the layers of a language model application
 + Explain time to first token, tokens per second and streaming
 + Explain why generation is limited by memory bandwidth, and why batching helps
@@ -499,7 +499,7 @@ The last question gets straight past the keyword filter. That is why the design 
 """),
     ],
     keyterms=[
-        ("Non-functional requirement", "A requirement about how well a system works, such as speed, cost, safety or privacy."),
+        ("Non functional requirement", "A requirement about how well a system works, such as speed, cost, safety or privacy."),
         ("Orchestration", "The layer that builds prompts, chooses models and tools, and runs agent loops."),
         ("Time to first token", "How long a user waits before the first token of an answer appears."),
         ("Streaming", "Sending each token to the user as soon as it is generated."),
@@ -520,16 +520,16 @@ The last question gets straight past the keyword filter. That is why the design 
         "Letting retrieval return documents the user is not allowed to see.",
     ],
     grade="""
-### Build, buy or fine-tune?
+### Build, buy or fine tune?
 
-Calling a provider's API is fastest to start and needs no GPUs, but costs grow with use and data leaves your systems. Self-hosting an open-weights model gives control over data and cost at scale, but needs engineers and busy GPUs to pay off. Fine-tuning a small model can beat a large general one on a narrow task at a fraction of the running cost, but needs good data and upkeep. Many systems combine all three: an API model for hard cases, and a small self-hosted model for the bulk of simple ones.
+Calling a provider's API is fastest to start and needs no GPUs, but costs grow with use and data leaves your systems. Self hosting an open weights model gives control over data and cost at scale, but needs engineers and busy GPUs to pay off. Fine tuning a small model can beat a large general one on a narrow task at a fraction of the running cost, but needs good data and upkeep. Many systems combine all three: an API model for hard cases, and a small self hosted model for the bulk of simple ones.
 
 ### Designing for failure
 
 Every component will fail eventually: the model provider has an outage, the vector database is slow, a new model version behaves differently. Good designs **degrade gracefully**: fall back to a second provider or a smaller model, show cached answers, or say clearly that the service is unavailable. They also **pin model versions**, so behaviour does not change silently underneath a tested system.
 """,
     quiz=[
-        Q("Which of these is a non-functional requirement?",
+        Q("Which of these is a non functional requirement?",
           ["The first words must appear within 2 seconds", "Answer questions about the course notes",
            "Let students ask questions in plain English", "Explain science topics step by step"], 0,
           "It is about how well the system works, not what it does."),
@@ -574,10 +574,10 @@ Every component will fail eventually: the model provider has an outage, the vect
             MP("Gateway: authentication and rate limiting", ["gateway", "authenticat", "rate limit"]),
             MP("Retrieval: manuals chunked, embedded and stored in a vector database; relevant chunks found for each question", ["retriev", "vector", "embed", "RAG", "chunk"]),
             MP("Orchestration builds the prompt from the question and retrieved chunks", ["orchestrat", "prompt", "build"]),
-            MP("Model serving: an LLM generates the answer (API or self-hosted)", ["model", "LLM", "API", "generate"]),
+            MP("Model serving: an LLM generates the answer (API or self hosted)", ["model", "LLM", "API", "generate"]),
             MP("Guardrails check inputs and outputs (safety, personal data, prompt injection)", ["guardrail", "filter", "check", "safety"]),
             MP("Monitoring/logging of cost, latency, errors and feedback; evaluation set", ["monitor", "log", "feedback", "evaluat"])],
-           "Customers use a chat interface on the company's website or app. Requests pass through a gateway that authenticates users and applies rate limits to prevent abuse. The product manuals are split into chunks, embedded and stored in a vector database; for each question, an orchestration layer embeds the question, retrieves the most relevant chunks and builds a prompt from them with clear instructions. A language model, either a provider's API or a self-hosted model, generates the answer, citing the manual sections. Guardrails check the question for attacks such as prompt injection and the answer for unsafe content or leaked personal data. Finally, logging and monitoring track cost, latency, errors and customer feedback, and a set of golden questions is re-run after every change.",
+           "Customers use a chat interface on the company's website or app. Requests pass through a gateway that authenticates users and applies rate limits to prevent abuse. The product manuals are split into chunks, embedded and stored in a vector database; for each question, an orchestration layer embeds the question, retrieves the most relevant chunks and builds a prompt from them with clear instructions. A language model, either a provider's API or a self hosted model, generates the answer, citing the manual sections. Guardrails check the question for attacks such as prompt injection and the answer for unsafe content or leaked personal data. Finally, logging and monitoring track cost, latency, errors and customer feedback, and a set of golden questions is rerun after every change.",
            command="Describe"),
         EQ("A school's chatbot would cost £2,700 a month using a large model for every question. Evaluate ways to reduce the cost.", 5,
            [MP("Use a smaller model where it is good enough; much cheaper", ["smaller model", "small model", "cheaper model"]),

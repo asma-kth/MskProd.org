@@ -120,7 +120,7 @@ def _keyframes():
         xx = 90 + t * 620
         cv.add(cv.poly([(xx, 256), (xx + 11, 268), (xx, 280), (xx - 11, 268)], cv.g("sun", "deep"), stroke="#8C6400", sw=1.6))
         cv.add(cv.text(xx, 300, "frame %d" % f, 13.5, 800, cls="il-ink", mono=True))
-    cv.add(P.pill(cv, 400, 150, "keyframe: a key moment you set", "sun", 13, 12, 26, 750), P.pill(cv, 400, 188, "in-between frames: worked out for you", "paper", 13, 12, 26, 700))
+    cv.add(P.pill(cv, 400, 150, "keyframe: a key moment you set", "sun", 13, 12, 26, 750), P.pill(cv, 400, 188, "in between frames: worked out for you", "paper", 13, 12, 26, 700))
     cv.add(P.badge(cv, 36, 54, 1))
     # easing
     for x, title, col, ease in ((14, "Linear: constant speed", "slate", False), (406, "Easing: slow in, slow out", "teal", True)):
@@ -140,7 +140,7 @@ def _keyframes():
     return figure(
         "keyframes", cv, "A bouncing ball animated with three keyframes, and the difference between linear motion and easing",
         "How keyframe animation works. An animator sets keyframes at the key moments: here frame 1 with the ball on the left, frame 24 with the "
-        "ball at the top of its arc, and frame 48 with the ball on the right. The software works out all the in-between frames, drawn as "
+        "ball at the top of its arc, and frame 48 with the ball on the right. The software works out all the in between frames, drawn as "
         "faded balls along the arc. Below, two graphs of position against time compare linear motion, a straight line where the dots are "
         "evenly spaced, so it starts and stops suddenly like a machine, with easing, an S shaped curve where the dots bunch up at the start "
         "and end, so it starts and stops gently like real things do.",

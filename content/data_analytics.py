@@ -4,8 +4,8 @@ The two externally assessed units, and the mandatory coursework unit:
 
   F200  Fundamentals of data analytics   75 GLH   written exam, 1h 15m, 60 marks
   F201  Big data and machine learning    70 GLH   written exam, 1h 30m, 60 marks
-  F202  Spreadsheet data modelling       75 GLH   OCR-set assignment, centre-assessed
-                                                  and OCR-moderated
+  F202  Spreadsheet data modelling       75 GLH   OCR set assignment, centre assessed
+                                                  and OCR moderated
 
 F200 and F202 are mandatory in both the Certificate (H019) and the Extended
 Certificate (H119). F201 is part of the Extended Certificate. F202 lives in
@@ -18,7 +18,7 @@ revise specifications, so check the current H019 and H119 specification on
 ocr.org.uk against this before relying on a heading or a mark total; the
 teaching content itself is standard data analytics and does not move.
 
-The exam-style questions here match the command words, tariffs and scenario
+The exam style questions here match the command words, tariffs and scenario
 style of the real papers, and the extended answers use the same
 levels-of-response shape. They are practice in that form, not copies of OCR
 past papers, which are OCR's copyright.
@@ -79,7 +79,7 @@ The level decides which calculations are legitimate. A mean of nominal data is m
 
 | Structure | What it means | Examples |
 | **Structured** | Fits a fixed schema of rows and columns | Relational database tables, CSV files, spreadsheets |
-| **Semi-structured** | Has tags or markers but no fixed schema | JSON, XML, email, log files |
+| **Semi structured** | Has tags or markers but no fixed schema | JSON, XML, email, log files |
 | **Unstructured** | No predefined model at all | Free text, images, audio, video, documents |
 
 Most of the data an organisation holds is unstructured, and most of the data it actually analyses is structured. Closing that gap is a large part of what data engineering is.
@@ -97,8 +97,8 @@ The format decides what can be stored, how large the file is, and what can read 
 | Format | Structure | Good at | Weak at |
 | **CSV** | Structured, plain text | Universally readable, tiny, simple | No types, no nesting, breaks on commas in fields |
 | **TSV** | Structured, plain text | As CSV, safer with commas | Same limitations otherwise |
-| **JSON** | Semi-structured | Nesting, APIs, mixed types, human readable | Verbose, slow to parse at scale |
-| **XML** | Semi-structured | Schemas, validation, long-lived documents | Very verbose |
+| **JSON** | Semi structured | Nesting, APIs, mixed types, human readable | Verbose, slow to parse at scale |
+| **XML** | Semi structured | Schemas, validation, long lived documents | Very verbose |
 | **XLSX** | Structured | Formulas, formatting, multiple sheets | Proprietary, size limits, easy to corrupt by hand |
 | **SQL / database** | Structured | Relationships, integrity, concurrent access, querying | Needs a server and a schema |
 | **Parquet** | Structured, columnar, binary | Compressed, fast on huge analytic queries | Not human readable, needs tooling |
@@ -107,7 +107,7 @@ The format decides what can be stored, how large the file is, and what can read 
 
 ### Row stores and column stores
 
-A **row-oriented** file or table keeps each record together, which suits writing one order at a time and reading whole records. A **column-oriented** format such as Parquet keeps each field together, which suits reading one column across ten million records. If the question is "what is the average order value this year", a columnar format reads one column instead of every field of every row, and that is why analytic warehouses are built that way.
+A **row oriented** file or table keeps each record together, which suits writing one order at a time and reading whole records. A **column oriented** format such as Parquet keeps each field together, which suits reading one column across ten million records. If the question is "what is the average order value this year", a columnar format reads one column instead of every field of every row, and that is why analytic warehouses are built that way.
 
 ### Choosing a format
 
@@ -126,13 +126,13 @@ A **row-oriented** file or table keeps each record together, which suits writing
         ("Information", "Data given context and structure so that it carries meaning."),
         ("Knowledge", "Information combined with experience and interpretation."),
         ("Quantitative data", "Numerical data that can be calculated with."),
-        ("Qualitative data", "Descriptive, non-numerical data such as words, categories or images."),
+        ("Qualitative data", "Descriptive, non numerical data such as words, categories or images."),
         ("Discrete data", "Data that can take only particular values, usually whole numbers."),
         ("Continuous data", "Data that can take any value within a range."),
         ("Nominal data", "Named categories with no inherent order."),
         ("Ordinal data", "Ordered categories where the gaps between them are not equal."),
         ("Structured data", "Data that fits a fixed schema of rows and columns."),
-        ("Semi-structured data", "Data with tags or markers but no fixed schema, such as JSON or XML."),
+        ("Semi structured data", "Data with tags or markers but no fixed schema, such as JSON or XML."),
         ("Unstructured data", "Data with no predefined model, such as free text, images or video."),
         ("Metadata", "Data about data: its size, origin, structure, author or capture time."),
         ("Open data", "Data published for anyone to use, usually under a permissive licence."),
@@ -163,7 +163,7 @@ The marks at Level 3 are in **precision of vocabulary and consequence**. Not "JS
           ["Continuous ratio data", "Discrete nominal data",
            "Continuous ordinal data", "Discrete interval data"], 0,
           "It can take any value in a range and has a true zero, so it is continuous and ratio."),
-        Q("Which of these is semi-structured data?",
+        Q("Which of these is semi structured data?",
           ["An XML document", "A relational database table",
            "A photograph", "A CSV file"], 0,
           "XML has tags and hierarchy but no fixed row and column schema."),
@@ -247,7 +247,7 @@ Data has a life, and each stage has its own risks and its own legal duties.
 | **Create or capture** | Data is generated or collected | Collecting more than you need, or capturing it wrong |
 | **Store** | It is written somewhere durable | Insecure storage, no backup, wrong location |
 | **Use and process** | It is queried, analysed, shared | Using it for a purpose it was not collected for |
-| **Share or publish** | It goes to another system or person | Disclosure, re-identification, loss in transit |
+| **Share or publish** | It goes to another system or person | Disclosure, reidentification, loss in transit |
 | **Archive** | It is moved to cheaper, colder storage | Forgetting it exists while remaining responsible for it |
 | **Destroy** | It is securely deleted | Keeping it past its retention period |
 
@@ -283,10 +283,10 @@ Data has a life, and each stage has its own risks and its own legal duties.
 | **Relational database (OLTP)** | Running the business: many small reads and writes, strict integrity |
 | **Data warehouse (OLAP)** | Analysing the business: large reads over structured, modelled data |
 | **Data lake** | Keeping everything, structured or not, in its raw form for later |
-| **Data mart** | A subject-specific slice of a warehouse for one team |
-| **NoSQL store** | Documents, key-values, graphs or wide columns, where a fixed schema does not fit |
+| **Data mart** | A subject specific slice of a warehouse for one team |
+| **NoSQL store** | Documents, key values, graphs or wide columns, where a fixed schema does not fit |
 | **Cloud object storage** | Cheap, durable storage of files at any scale |
-| **Spreadsheet** | A model, a prototype or a small one-off. Not a database |
+| **Spreadsheet** | A model, a prototype or a small one off. Not a database |
 
 ### Schema on write and schema on read
 
@@ -297,8 +297,8 @@ A warehouse enforces the structure when data is **written**, so everything in it
         Section("Transformation, data quality and assurance", """
 ### ETL and ELT
 
-- **ETL** — Extract, Transform, Load. Clean and reshape the data on the way in, so only modelled data lands. Traditional warehouse practice.
-- **ELT** — Extract, Load, Transform. Land the raw data first, transform it inside the warehouse. Cheaper compute makes this the common modern choice, and it keeps the raw data for re-processing.
+- **ETL**: Extract, Transform, Load. Clean and reshape the data on the way in, so only modelled data lands. Traditional warehouse practice.
+- **ELT**: Extract, Load, Transform. Land the raw data first, transform it inside the warehouse. Cheaper compute makes this the common modern choice, and it keeps the raw data for reprocessing.
 
 ### What cleaning actually involves
 
@@ -325,7 +325,7 @@ A warehouse enforces the structure when data is **written**, so everything in it
 ### Validation and verification
 
 - **Validation** is automated and checks that data is *reasonable*: a range check, a type check, a format check, a presence check, a lookup against a list, a check digit.
-- **Verification** checks that data is *correct*: double entry, a read-back, a visual check against the source document.
+- **Verification** checks that data is *correct*: double entry, a read back, a visual check against the source document.
 
 Validation will happily accept a perfectly formatted wrong answer. Verification is the only thing that catches it, and it needs a human or a second source.
 
@@ -375,7 +375,7 @@ Top answers treat cleaning as a set of **decisions with consequences**, not a ch
         Q("Which is the best description of a data lake?",
           ["Raw data of any structure, kept for later processing",
            "Modelled, structured data optimised for queries",
-           "A subject-specific slice of a warehouse",
+           "A subject specific slice of a warehouse",
            "A database used to run day to day operations"], 0,
           "A lake applies structure on read; a warehouse applies it on write."),
         Q("A form rejects a date of 31/02/2026. What kind of check is that?",
@@ -392,7 +392,7 @@ Top answers treat cleaning as a set of **decisions with consequences**, not a ch
           ["It may be the most important record in the set",
            "Removing data is never allowed", "Outliers are always errors",
            "It will reappear after cleaning"], 0,
-          "A fraud, a fault or a record-breaking order all look like outliers."),
+          "A fraud, a fault or a record breaking order all look like outliers."),
         Q("Which data quality dimension asks whether two systems agree?",
           ["Consistency", "Accuracy", "Validity", "Timeliness"], 0,
           "Consistency is about agreement between sources holding the same fact."),
@@ -443,7 +443,7 @@ Top answers treat cleaning as a set of **decisions with consequences**, not a ch
             MP("A single source of truth is proposed", ["single source of truth", "one source", "warehouse", "agreed dataset"]),
             MP("Governance measures are proposed", ["data dictionary", "owner", "definition", "lineage", "audit", "automate", "reconcil"]),
             MP("A judgement about the root cause", ["most likely", "root cause", "usually", "the real problem", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The most common cause is not an error at all but a difference in definition: the sales report may be counting gross order value including VAT at the point of order, while finance counts net revenue excluding VAT and only once the order has shipped and not been returned. Both numbers are correct and they measure different things. Timing is the next candidate: a month-end cut off taken at midnight in one timezone and at close of business in another will move orders between months, as will counting by order date in one system and posting date in the other. Beyond definition and timing come genuine quality problems: duplicated rows from a reimported export, missing records from a channel whose feed failed silently, and the two teams drawing from different systems, typically an operational database on one side and a warehouse or a hand-built spreadsheet on the other. Manual handling makes all of this worse, because every copy, paste and sort is an opportunity for a row to be lost without trace. Prevention is mostly governance rather than technology. The company should agree a single source of truth for sales and publish a data dictionary defining the measure precisely, including VAT treatment, returns, cancellations and the cut off rule. Each dataset needs a named owner, automated extraction rather than manual export, recorded lineage so any figure can be traced to its source, and a monthly reconciliation between the two reports that has to be explained rather than ignored. The root cause in cases like this is almost always definitional, which is why the fix is a written definition both teams have signed up to, not a more sophisticated report.",
+           "The most common cause is not an error at all but a difference in definition: the sales report may be counting gross order value including VAT at the point of order, while finance counts net revenue excluding VAT and only once the order has shipped and not been returned. Both numbers are correct and they measure different things. Timing is the next candidate: a month end cut off taken at midnight in one timezone and at close of business in another will move orders between months, as will counting by order date in one system and posting date in the other. Beyond definition and timing come genuine quality problems: duplicated rows from a reimported export, missing records from a channel whose feed failed silently, and the two teams drawing from different systems, typically an operational database on one side and a warehouse or a hand built spreadsheet on the other. Manual handling makes all of this worse, because every copy, paste and sort is an opportunity for a row to be lost without trace. Prevention is mostly governance rather than technology. The company should agree a single source of truth for sales and publish a data dictionary defining the measure precisely, including VAT treatment, returns, cancellations and the cut off rule. Each dataset needs a named owner, automated extraction rather than manual export, recorded lineage so any figure can be traced to its source, and a monthly reconciliation between the two reports that has to be explained rather than ignored. The root cause in cases like this is almost always definitional, which is why the fix is a written definition both teams have signed up to, not a more sophisticated report.",
            command="Discuss"),
     ],
 )
@@ -484,7 +484,7 @@ An **API**, an application programming interface, is a defined way for one syste
 ### Why an organisation uses an API rather than a file
 
 - **Live** rather than a snapshot that is stale the moment it is written
-- **Only the data you asked for**, filtered server-side
+- **Only the data you asked for**, filtered server side
 - **Controlled**: keys can be scoped, logged, revoked and rate limited
 - **Stable contract**: the provider can change their internals without breaking you
 - **Auditable**: every request is attributable to a key
@@ -512,7 +512,7 @@ Semantic failures are the dangerous ones, because nothing errors.
 ### Patterns for getting data from A to B
 
 | Pattern | How it works | Suits |
-| **Manual export and import** | Somebody downloads a file and uploads it | One-off work only |
+| **Manual export and import** | Somebody downloads a file and uploads it | One off work only |
 | **Scheduled batch** | A file or extract transferred on a timetable | Nightly reporting |
 | **API pull** | Your system requests data when it needs it | Live lookups, moderate volume |
 | **Webhook push** | Their system notifies yours when something changes | Near real time, low volume |
@@ -528,9 +528,9 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
 
 | Control | What it does |
 | **Authentication** | Establishes identity: password, passkey, certificate, token |
-| **Multi-factor authentication** | Requires something else as well as the password |
+| **Multi factor authentication** | Requires something else as well as the password |
 | **Authorisation** | Decides what that identity may do |
-| **Role-based access control** | Permissions attach to roles, and people are given roles |
+| **Role based access control** | Permissions attach to roles, and people are given roles |
 | **Least privilege** | Everyone gets the minimum access their job needs, and no more |
 | **Row and column level security** | Restricts which rows or which fields a user can see within one table |
 | **Audit logging** | Records who accessed what, which is itself a control |
@@ -544,24 +544,24 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
 - **Masking and redaction**: showing only the last four digits of a card
 - **Pseudonymisation**: replacing identifiers with a key held separately. Still personal data
 - **Anonymisation**: changing the data so that no one can be identified from it by any means reasonably likely to be used, including linking it with other data. Only then is it no longer personal data. Removing names and other direct identifiers is not enough on its own, so it is genuinely hard to achieve
-- **Backup**: the 3-2-1 rule, three copies, two media, one off site, and a restore that has actually been tested
+- **Backup**: the 3 2 1 rule, three copies, two media, one off site, and a restore that has actually been tested
 
 **Think about it.** A table of hospital visits is shared with names removed but postcode, date of birth and gender kept. A second table, such as a membership list, holds names with the same three fields. If the two were joined on those fields, could a person be identified? Often yes, which is why removing direct identifiers alone does not make data anonymous.
 
-### Cloud and on-premise
+### Cloud and on premise
 
-| | Cloud | On-premise |
+| | Cloud | On premise |
 | **Cost shape** | Operating cost, pay for use | Capital cost up front |
 | **Scaling** | Minutes, and down again | Buy, rack and configure |
 | **Maintenance** | The provider patches the platform | Your team patches everything |
 | **Resilience** | Multiple regions available by default | Whatever you build and pay for |
 | **Control** | Constrained by the provider's options | Complete |
 | **Data location** | Must be chosen and checked | Known by definition |
-| **Risk** | Provider outage, lock-in, misconfiguration | Your own failures, and no one else to call |
+| **Risk** | Provider outage, lock in, misconfiguration | Your own failures, and no one else to call |
 
 **Hybrid** is the common reality: sensitive or regulated data on premise, elastic analytics workloads in the cloud.
 
-!warn The most common cloud breach is not an attack :: It is a storage bucket left public by mistake. The platform's security was never the weak point; the configuration was. Which is why access review is a scheduled task, not a one-off.
+!warn The most common cloud breach is not an attack :: It is a storage bucket left public by mistake. The platform's security was never the weak point; the configuration was. Which is why access review is a scheduled task, not a one off.
 """),
     ],
     keyterms=[
@@ -573,7 +573,7 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
         ("Webhook", "A message sent by one system to another when an event occurs."),
         ("Authentication", "Establishing who a user or system is."),
         ("Authorisation", "Determining what an authenticated user or system is permitted to do."),
-        ("Role-based access control", "Granting permissions to roles and assigning roles to people."),
+        ("Role based access control", "Granting permissions to roles and assigning roles to people."),
         ("Least privilege", "Giving each user only the access their role requires."),
         ("Encryption in transit", "Protecting data while it moves across a network, usually with TLS."),
         ("Encryption at rest", "Protecting stored data so the files or disks are unreadable without a key."),
@@ -581,7 +581,7 @@ Shared formats (JSON, XML, CSV), shared identifiers (ISO country codes, ISBN, UU
         ("Anonymisation", "Changing data so that no one can be identified from it, even by linking it with other data; only then is it no longer personal data."),
     ],
     grade="""
-Questions here are nearly always **applied**. Name the mechanism, then say what attack or failure it prevents and what it costs. "Role-based access control, so a new analyst inherits exactly the permissions of their role rather than being granted them individually, which means access can be audited by role and removed in one change when they leave."
+Questions here are nearly always **applied**. Name the mechanism, then say what attack or failure it prevents and what it costs. "Role based access control, so a new analyst inherits exactly the permissions of their role rather than being granted them individually, which means access can be audited by role and removed in one change when they leave."
 """,
     mistakes=[
         "Treating authentication and authorisation as the same thing.",
@@ -622,7 +622,7 @@ Questions here are nearly always **applied**. Name the mechanism, then say what 
           ["Hashed and salted", "Encrypted with a reversible key",
            "In plain text with restricted access", "In a separate spreadsheet"], 0,
           "Hashing is one way, so a breach does not expose the passwords themselves."),
-        Q("What does the 3-2-1 backup rule say?",
+        Q("What does the 3 2 1 backup rule say?",
           ["Three copies, two media, one off site",
            "Three backups a day, two weekly, one monthly",
            "Three administrators, two sites, one key",
@@ -631,7 +631,7 @@ Questions here are nearly always **applied**. Name the mechanism, then say what 
         Q("Which is the most common cause of cloud data exposure?",
           ["Misconfigured access permissions", "Weak provider encryption",
            "Physical theft of servers", "Network interception"], 0,
-          "Public buckets and over-broad permissions cause far more incidents than attacks on the platform."),
+          "Public buckets and overly broad permissions cause far more incidents than attacks on the platform."),
         Q("Why would an organisation use an API rather than a nightly CSV export?",
           ["The data is live and only the records requested are transferred",
            "APIs are always cheaper", "CSV cannot be automated",
@@ -652,13 +652,13 @@ Questions here are nearly always **applied**. Name the mechanism, then say what 
            "Authentication establishes who a user or system is, using something they know, have or are: a password with a second factor, a passkey, a certificate or an API token. Authorisation then determines what that identity is permitted to do, which is usually expressed through roles, so an analyst can read the sales table but not delete it and cannot see the payroll table at all. The distinction matters because the two fail differently: an HTTP 401 means the system does not recognise you, while a 403 means it recognises you perfectly well and the answer is still no, and fixing one would not fix the other.",
            command="Explain"),
         EQ("A hospital wants to give its research team access to patient records for analysis.\n\nExplain **three** access control measures that should be applied, and why each is necessary.", 6,
-           [MP("Least privilege or role-based access control", ["least privilege", "role", "RBAC", "minimum"]),
+           [MP("Least privilege or role based access control", ["least privilege", "role", "RBAC", "minimum"]),
             MP("Why it is necessary here", ["only what they need", "limit", "sensitive", "not all records", "damage"]),
             MP("Pseudonymisation or masking of identifiers", ["pseudonym", "mask", "remove name", "de-identif", "ID instead", "pseudonymised", "pseudonymise", "study identifier", "replaced by an identifier"]),
             MP("Why it is necessary here", ["special category", "health data", "identify a patient", "not needed for research", "GDPR"]),
             MP("Audit logging, or row and column level security", ["audit", "log", "who accessed", "row level", "column level"]),
             MP("Why it is necessary here", ["accountab", "detect misuse", "investigate", "evidence", "only their cohort"])],
-           "The team's access should be role based and set to least privilege: a research role granted read-only access to the specific dataset the approved study needs, rather than individual grants on the live clinical system. That matters because health records are special category data under the UK GDPR, the research purpose is narrower than clinical care, and a role can be audited and withdrawn in one change when the study ends. The data should be pseudonymised before it reaches them, with names, addresses and NHS numbers replaced by a study identifier and the linking key held separately by the clinical team, because researchers almost never need to know which individual a record belongs to and removing that need removes most of the risk. Finally every access should be logged and reviewed, with row level security limiting each researcher to their approved cohort, because logging is what makes misuse detectable and investigable rather than merely prohibited, and a hospital has to be able to evidence who looked at a record and why.",
+           "The team's access should be role based and set to least privilege: a research role granted read only access to the specific dataset the approved study needs, rather than individual grants on the live clinical system. That matters because health records are special category data under the UK GDPR, the research purpose is narrower than clinical care, and a role can be audited and withdrawn in one change when the study ends. The data should be pseudonymised before it reaches them, with names, addresses and NHS numbers replaced by a study identifier and the linking key held separately by the clinical team, because researchers almost never need to know which individual a record belongs to and removing that need removes most of the risk. Finally every access should be logged and reviewed, with row level security limiting each researcher to their approved cohort, because logging is what makes misuse detectable and investigable rather than merely prohibited, and a hospital has to be able to evidence who looked at a record and why.",
            command="Explain"),
         EQ("A growing company is deciding whether to keep its data warehouse on its own servers or move it to a cloud provider.\n\nDiscuss the factors it should consider and recommend an approach.", 8,
            [MP("Cost shape is compared", ["capital", "up front", "operating", "pay for use", "subscription", "cost"]),
@@ -669,7 +669,7 @@ Questions here are nearly always **applied**. Name the mechanism, then say what 
             MP("Legal or data location issues are addressed", ["GDPR", "data location", "residency", "transfer", "jurisdiction", "contract", "processor"]),
             MP("A clear recommendation is made", ["recommend", "I would", "best", "recommendation", "my recommendation", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "to sum up", "in summary", "all things considered"]),
             MP("The recommendation is justified against the drawbacks raised", ["because", "addresses", "outweigh", "however", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The decision turns on five factors. Cost shape comes first: on premise is a capital purchase that has to be sized for the busiest hour of the year and then sits idle, while cloud is an operating cost that tracks use, which suits a company whose volumes are growing and unpredictable but which becomes expensive if a steady, heavy workload is left running continuously. Scalability follows from that: cloud capacity changes in minutes and can be reduced again, whereas on premise growth means specifying, buying, racking and configuring hardware weeks in advance. Maintenance matters more than it first appears, because a growing company rarely has staff to spare: a managed cloud warehouse removes patching, backup and hardware replacement from a small team, and that reclaimed time is a real saving rather than an accounting one. Resilience favours cloud too, since multi-region redundancy and tested restores are available as configuration rather than as a second data centre. Against all that sit two genuine risks. Security does not improve automatically; the dominant cause of cloud data exposure is misconfiguration, so the company would need enforced encryption, role-based access, least privilege and scheduled access reviews. Legally, it must know and control where data physically sits, put a processor contract with appropriate safeguards in place, and check whether any dataset is subject to restrictions on international transfer. My recommendation is a cloud warehouse with a hybrid exception: move the analytical warehouse to the cloud, where the elasticity and reduced maintenance burden genuinely fit a growing company, and keep any regulated or special category data on premise or in a specifically contracted region. That answers the two drawbacks directly, because the configuration risk is addressed by governance the company needs in any case, and the legal risk is addressed by not moving the data that creates it.",
+           "The decision turns on five factors. Cost shape comes first: on premise is a capital purchase that has to be sized for the busiest hour of the year and then sits idle, while cloud is an operating cost that tracks use, which suits a company whose volumes are growing and unpredictable but which becomes expensive if a steady, heavy workload is left running continuously. Scalability follows from that: cloud capacity changes in minutes and can be reduced again, whereas on premise growth means specifying, buying, racking and configuring hardware weeks in advance. Maintenance matters more than it first appears, because a growing company rarely has staff to spare: a managed cloud warehouse removes patching, backup and hardware replacement from a small team, and that reclaimed time is a real saving rather than an accounting one. Resilience favours cloud too, since multi region redundancy and tested restores are available as configuration rather than as a second data centre. Against all that sit two genuine risks. Security does not improve automatically; the dominant cause of cloud data exposure is misconfiguration, so the company would need enforced encryption, role based access, least privilege and scheduled access reviews. Legally, it must know and control where data physically sits, put a processor contract with appropriate safeguards in place, and check whether any dataset is subject to restrictions on international transfer. My recommendation is a cloud warehouse with a hybrid exception: move the analytical warehouse to the cloud, where the elasticity and reduced maintenance burden genuinely fit a growing company, and keep any regulated or special category data on premise or in a specifically contracted region. That answers the two drawbacks directly, because the configuration risk is addressed by governance the company needs in any case, and the legal risk is addressed by not moving the data that creates it.",
            command="Discuss"),
     ],
 )
@@ -683,7 +683,7 @@ D_LEGAL = Topic(
     icon="i-scales",
     minutes=28,
     blurb="The UK GDPR and the Data Protection Act 2018 applied to real analytics work, plus the other legislation an analyst has to know by name.",
-    fact="The UK GDPR gives people the right to ask what an organisation holds about them, and the organisation has one month to answer. A single such request has forced more data clean-ups than any internal policy ever has, because you cannot answer it if you do not know what you hold.",
+    fact="The UK GDPR gives people the right to ask what an organisation holds about them, and the organisation has one month to answer. A single such request has forced more data clean ups than any internal policy ever has, because you cannot answer it if you do not know what you hold.",
     sections=[
         Section("The UK GDPR and the Data Protection Act 2018", """
 The **Data Protection Act 2018** implements the **UK GDPR**. Together they govern the processing of **personal data**, which is any information relating to an identified or identifiable living person.
@@ -705,7 +705,7 @@ Data needing extra protection: racial or ethnic origin, political opinions, reli
 
 ### The seven lawful bases
 
-Consent, contract, legal obligation, vital interests, public task, legitimate interests, and **recognised legitimate interests**. The seventh was added by the Data (Use and Access) Act 2025 for a short list of purposes set out in the law, such as safeguarding vulnerable people, preventing crime and responding to emergencies, where no balancing test is needed. **Consent** must be freely given, specific, informed and as easy to withdraw as to give; a pre-ticked box is not consent. Most analytics on existing customer data relies on **legitimate interests**, which requires a documented balancing test weighing the organisation's interest against the individual's rights.
+Consent, contract, legal obligation, vital interests, public task, legitimate interests, and **recognised legitimate interests**. The seventh was added by the Data (Use and Access) Act 2025 for a short list of purposes set out in the law, such as safeguarding vulnerable people, preventing crime and responding to emergencies, where no balancing test is needed. **Consent** must be freely given, specific, informed and as easy to withdraw as to give; a pre ticked box is not consent. Most analytics on existing customer data relies on **legitimate interests**, which requires a documented balancing test weighing the organisation's interest against the individual's rights.
 
 ### Individual rights
 
@@ -731,12 +731,12 @@ A record of processing activities, a privacy notice, a **Data Protection Impact 
 | **Copyright, Designs and Patents Act 1988** | Protects original works, including a database whose selection or arrangement is original | Copying original text, images or code without permission can infringe copyright, but facts on their own are not protected |
 | **Copyright and Rights in Databases Regulations 1997** | Create the **database right**, separate from copyright, for a database that took substantial investment to obtain, check or present | Extracting or reusing a substantial part of someone else's database without permission can infringe it, so check the licence and the site's terms before scraping |
 | **Equality Act 2010** | Prohibits discrimination and requires reasonable adjustments | A model that disadvantages a protected group can be unlawful discrimination, however it was trained |
-| **Consumer Rights Act 2015** | Governs fairness in consumer contracts and digital content | Constrains what a terms-of-service click can be held to have agreed |
-| **Privacy and Electronic Communications Regulations** | Covers cookies, tracking and electronic marketing | Consent is needed for most non-essential cookies and most marketing email |
+| **Consumer Rights Act 2015** | Governs fairness in consumer contracts and digital content | Constrains what a terms of service click can be held to have agreed |
+| **Privacy and Electronic Communications Regulations** | Covers cookies, tracking and electronic marketing | Consent is needed for most non essential cookies and most marketing email |
 
 ### Working with a data processor
 
-If another organisation processes personal data on your behalf, a cloud provider or an analytics vendor, you remain the **controller** and stay accountable. That relationship needs a written contract specifying the purpose, the security measures, the use of sub-processors, assistance with individual rights, breach notification and what happens to the data at the end.
+If another organisation processes personal data on your behalf, a cloud provider or an analytics vendor, you remain the **controller** and stay accountable. That relationship needs a written contract specifying the purpose, the security measures, the use of sub processors, assistance with individual rights, breach notification and what happens to the data at the end.
 
 !warn The Computer Misuse Act applies to employees :: "I had the password" is not authorisation. Looking up a relative's record, or querying a database your role does not cover, is unauthorised access, and prosecutions of insiders are routine.
 """),
@@ -772,7 +772,7 @@ Every dataset needs a documented retention period, derived from the purpose and 
 | **Suppression** | Hides cells below a minimum count | Can be defeated by differencing two reports |
 | **Noise or differential privacy** | Adds controlled randomness | Trades accuracy for protection, deliberately |
 
-Re-identification is easier than it looks: a date of birth, a postcode and a gender identify most individuals in the UK population. Removing the name is not anonymisation.
+Reidentification is easier than it looks: a date of birth, a postcode and a gender identify most individuals in the UK population. Removing the name is not anonymisation.
 """),
     ],
     keyterms=[
@@ -789,7 +789,7 @@ Re-identification is easier than it looks: a date of birth, a postcode and a gen
         ("Computer Misuse Act 1990", "The law making unauthorised access to computer systems an offence."),
         ("Database right", "Protection for a database whose contents required substantial investment to assemble."),
         ("Retention period", "The documented length of time a dataset is kept before secure destruction."),
-        ("Re-identification", "Linking supposedly anonymous data back to the individuals it describes."),
+        ("Reidentification", "Linking supposedly anonymous data back to the individuals it describes."),
     ],
     grade="""
 Marks come from **applying a named law to the scenario and reaching a conclusion**. Identify the data, name the principle or Act, say whether the activity is lawful, and say what has to change. An answer that lists the seven principles without touching the scenario scores a fraction of one that applies two of them properly.
@@ -839,7 +839,7 @@ Marks come from **applying a named law to the scenario and reaching a conclusion
           ["A date of birth, postcode and gender together identify most people",
            "Names can be recovered from the file", "Anonymisation requires encryption",
            "It is anonymisation if the name is deleted"], 0,
-          "Re-identification works through combinations of ordinary fields."),
+          "Reidentification works through combinations of ordinary fields."),
         Q("'We keep everything in case it becomes useful' breaches which principle?",
           ["Storage limitation", "Lawfulness", "Accuracy", "Portability"], 0,
           "Data must be kept no longer than necessary, with a documented retention period."),
@@ -856,7 +856,7 @@ Marks come from **applying a named law to the scenario and reaching a conclusion
             MP("The processor acts on the controller's instructions", ["on behalf", "instructions", "for the controller", "only what"]),
             MP("A valid example of each", ["cloud", "payroll", "analytics provider", "company and", "hospital and"]),
             MP("Accountability remains with the controller", ["accountable", "remains", "still responsible", "contract", "does not transfer"])],
-           "The controller is the organisation that decides why personal data is processed and how, and the processor is an organisation that processes it on the controller's behalf and only within its instructions. A retailer that stores its customer database with a cloud provider is the controller, and the cloud provider is the processor. The distinction matters because accountability does not transfer with the data: the retailer remains responsible for having a lawful basis, for answering subject access requests and for the security of the processing, and must have a written contract requiring the provider to apply appropriate security, use no further sub-processors without permission, and report any breach to it promptly.",
+           "The controller is the organisation that decides why personal data is processed and how, and the processor is an organisation that processes it on the controller's behalf and only within its instructions. A retailer that stores its customer database with a cloud provider is the controller, and the cloud provider is the processor. The distinction matters because accountability does not transfer with the data: the retailer remains responsible for having a lawful basis, for answering subject access requests and for the security of the processing, and must have a written contract requiring the provider to apply appropriate security, use no further sub processors without permission, and report any breach to it promptly.",
            command="Explain"),
         EQ("A fitness app collects users' step counts, heart rate and location. The company wants to sell aggregated insights to insurers.\n\nExplain the legal issues this raises and what the company must do.", 6,
            [MP("Health data is identified as special category data", ["special category", "health", "heart rate", "sensitive"]),
@@ -876,7 +876,7 @@ Marks come from **applying a named law to the scenario and reaching a conclusion
             MP("An ethical issue beyond legality is raised", ["surpris", "trust", "stigma", "harm", "false positive", "wrongly", "chilling", "surveillance"]),
             MP("Technical and governance safeguards are proposed", ["access control", "least privilege", "pseudonym", "audit", "retention", "training", "named owner", "review"]),
             MP("A judgement about whether and how it should proceed", ["should proceed", "only if", "recommend", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The council is likely to have a lawful basis here, since safeguarding and support are part of its public task rather than something requiring consent, but a basis for processing each dataset separately is not automatically a basis for combining them. All three were collected for different statutory purposes, so purpose limitation has to be addressed explicitly: the council must be able to point to the function the combined processing serves and show that it is compatible with the original collection. Data minimisation then constrains the design, because the temptation is to join everything available when the actual question needs a small number of fields; a system built on three indicators is both more lawful and more likely to work than one built on forty. The data involved is among the most sensitive a council holds: school admissions concerns children, housing records can reveal health and disability, and the combination is capable of inferring special category information even where no such field is present, which brings additional conditions into play. Because this is large scale processing of sensitive data about vulnerable people, a Data Protection Impact Assessment is mandatory and should be completed before any system is built, not written up afterwards. Beyond legality there are ethical questions the law does not settle. Families would be surprised to learn that their rent account and their child's school application had been joined to score them, and that surprise matters, because a council depends on people reporting difficulties honestly. A false positive risks stigmatising a family, while a false negative gives false assurance, and the people affected have least power to challenge either. The council should therefore keep a human decision in the loop at all times rather than acting on a score. The safeguards follow: role-based access on least privilege so only the support team sees identified records while analysts work on pseudonymised extracts, full audit logging of every access, a documented retention period with automatic deletion, a named owner for the combined dataset, published information about what is being done and how to object, and a scheduled review of whether the system is producing better outcomes. On balance the council can proceed, but only with the DPIA completed first, the field list cut to the minimum that works, and a standing commitment that the output prompts a human conversation rather than triggering an automated consequence.",
+           "The council is likely to have a lawful basis here, since safeguarding and support are part of its public task rather than something requiring consent, but a basis for processing each dataset separately is not automatically a basis for combining them. All three were collected for different statutory purposes, so purpose limitation has to be addressed explicitly: the council must be able to point to the function the combined processing serves and show that it is compatible with the original collection. Data minimisation then constrains the design, because the temptation is to join everything available when the actual question needs a small number of fields; a system built on three indicators is both more lawful and more likely to work than one built on forty. The data involved is among the most sensitive a council holds: school admissions concerns children, housing records can reveal health and disability, and the combination is capable of inferring special category information even where no such field is present, which brings additional conditions into play. Because this is large scale processing of sensitive data about vulnerable people, a Data Protection Impact Assessment is mandatory and should be completed before any system is built, not written up afterwards. Beyond legality there are ethical questions the law does not settle. Families would be surprised to learn that their rent account and their child's school application had been joined to score them, and that surprise matters, because a council depends on people reporting difficulties honestly. A false positive risks stigmatising a family, while a false negative gives false assurance, and the people affected have least power to challenge either. The council should therefore keep a human decision in the loop at all times rather than acting on a score. The safeguards follow: role based access on least privilege so only the support team sees identified records while analysts work on pseudonymised extracts, full audit logging of every access, a documented retention period with automatic deletion, a named owner for the combined dataset, published information about what is being done and how to object, and a scheduled review of whether the system is producing better outcomes. On balance the council can proceed, but only with the DPIA completed first, the field list cut to the minimum that works, and a standing commitment that the output prompts a human conversation rather than triggering an automated consequence.",
            command="Discuss"),
     ],
 )
@@ -948,7 +948,7 @@ Median household income and mean household income differ by thousands of pounds,
 | **Teamwork** | Analysis is a relay: engineer, analyst, decision maker |
 | **Time management** | A good answer on Tuesday beats a perfect one next month |
 
-### Communicating to a non-technical audience
+### Communicating to a non technical audience
 
 1. **Lead with the answer.** The conclusion first, the method afterwards, and the caveats with it rather than buried.
 2. **One chart, one message.** If a chart needs a paragraph to interpret, it is the wrong chart.
@@ -1017,7 +1017,7 @@ Role questions are marked on **responsibility and boundary**, not on job titles.
         Q("Which chart shows the distribution of a single numeric variable?",
           ["A histogram", "A line chart", "A pie chart", "A bar chart"], 0,
           "A histogram buckets values and shows how many fall in each bucket."),
-        Q("What should a report to a non-technical director lead with?",
+        Q("What should a report to a non technical director lead with?",
           ["The conclusion and what should change",
            "The data sources used", "The cleaning method",
            "The statistical technique"], 0,
@@ -1025,7 +1025,7 @@ Role questions are marked on **responsibility and boundary**, not on job titles.
         Q("Which role decides how data is modelled across the whole organisation?",
           ["The data architect", "The data analyst",
            "The information security analyst", "The BI analyst"], 0,
-          "Architecture is organisation-wide design rather than a single project."),
+          "Architecture is organisation wide design rather than a single project."),
         Q("Why is scepticism listed as a professional attribute?",
           ["A convenient result is the one most likely to be wrong",
            "Analysts should distrust colleagues",
@@ -1052,7 +1052,7 @@ Role questions are marked on **responsibility and boundary**, not on job titles.
             MP("A valid example is given", ["ice cream", "weather", "example", "both caused by"])],
            "A correlation shows only that two variables move together, which can happen for several reasons other than one causing the other. A third factor may drive both: ice cream sales and drowning deaths rise and fall together across the year, but neither causes the other, because hot weather causes both more ice cream buying and more swimming. The relationship can also run the opposite way to the one assumed, or be coincidence in a small sample. Establishing cause needs a mechanism and ideally a controlled experiment, not a correlation coefficient.",
            command="Explain"),
-        EQ("A data analyst has found that customer complaints rise sharply in the three days after each software release.\n\nDescribe how the analyst should communicate this to a non-technical management team.", 5,
+        EQ("A data analyst has found that customer complaints rise sharply in the three days after each software release.\n\nDescribe how the analyst should communicate this to a non technical management team.", 5,
            [MP("Lead with the finding, not the method", ["lead with", "conclusion first", "headline", "state the finding", "open with the finding", "finding in one sentence", "finding first", "start with the finding"]),
             MP("Quantify it in business terms", ["number", "how many", "percentage", "cost", "per release", "complaints per day"]),
             MP("Use one clear visual", ["chart", "line", "bar", "visual", "graph", "one chart"]),
@@ -1091,11 +1091,11 @@ Big data is not simply a large file. The usual definition is a set of characteri
 | Characteristic | What it means | What it breaks |
 | **Volume** | Terabytes to petabytes, growing continuously | Single machine storage and processing |
 | **Velocity** | Arriving continuously, needing a fast response | Batch processing on a nightly schedule |
-| **Variety** | Structured, semi-structured and unstructured together | A fixed relational schema |
+| **Variety** | Structured, semi structured and unstructured together | A fixed relational schema |
 | **Veracity** | Uncertain accuracy, gaps, noise, duplicates, bias | The assumption that stored data is correct |
 | **Value** | The business worth that has to be extracted | The assumption that collecting is the same as benefiting |
 
-Variability and visualisation are sometimes added. The examinable point is that any one of these alone can make a dataset unmanageable with ordinary tools, which is the working definition of big data: **data that cannot be stored, processed or analysed with conventional single-machine methods**.
+Variability and visualisation are sometimes added. The examinable point is that any one of these alone can make a dataset unmanageable with ordinary tools, which is the working definition of big data: **data that cannot be stored, processed or analysed with conventional single machine methods**.
 
 ### Volume, in proportion
 
@@ -1123,7 +1123,7 @@ Variability and visualisation are sometimes added. The examinable point is that 
 
 ### Why combining sources is where the value is
 
-Each source answers a narrow question. Joined, they answer a different kind of question entirely: weather data plus transaction data explains a sales dip; transport data plus footfall data decides where a shop goes; sensor data plus maintenance records predicts a failure before it happens. The combination is also where the privacy risk concentrates, because joining datasets is exactly what makes individuals re-identifiable.
+Each source answers a narrow question. Joined, they answer a different kind of question entirely: weather data plus transaction data explains a sales dip; transport data plus footfall data decides where a shop goes; sensor data plus maintenance records predicts a failure before it happens. The combination is also where the privacy risk concentrates, because joining datasets is exactly what makes individuals reidentifiable.
 """),
         Section("The impacts of big data", """
 ### On organisations
@@ -1145,19 +1145,19 @@ The benefits are real: services that work better, prices that reflect demand, he
 
 ### On society and sectors
 
-- **Healthcare** — population screening, drug discovery, outbreak detection
-- **Transport** — live routing, congestion charging, autonomous vehicles
-- **Retail** — demand forecasting, dynamic pricing, supply chains that react in hours
-- **Finance** — credit scoring, fraud detection, algorithmic trading
-- **Energy** — smart grids balancing supply and demand minute by minute
-- **Public services** — targeting support, planning capacity, detecting fraud
-- **Employment** — some roles automated away, others created, and a persistent shortage of the new ones
+- **Healthcare**: population screening, drug discovery, outbreak detection
+- **Transport**: live routing, congestion charging, autonomous vehicles
+- **Retail**: demand forecasting, dynamic pricing, supply chains that react in hours
+- **Finance**: credit scoring, fraud detection, algorithmic trading
+- **Energy**: smart grids balancing supply and demand minute by minute
+- **Public services**: targeting support, planning capacity, detecting fraud
+- **Employment**: some roles automated away, others created, and a persistent shortage of the new ones
 
 !warn Collecting is not the same as benefiting :: Most organisations store far more than they analyse. Value is a characteristic that has to be extracted deliberately, and the storage bill arrives whether or not anybody ever asks the data a question.
 """),
     ],
     keyterms=[
-        ("Big data", "Data whose volume, velocity or variety prevents processing by conventional single-machine methods."),
+        ("Big data", "Data whose volume, velocity or variety prevents processing by conventional single machine methods."),
         ("Volume", "The sheer quantity of data, typically terabytes to petabytes."),
         ("Velocity", "The speed at which data arrives and must be processed."),
         ("Variety", "The range of data types and structures held together."),
@@ -1191,7 +1191,7 @@ Define big data by **what it breaks**, not by how large it is, and then tie each
           ["Veracity", "Variety", "Value", "Volume"], 0,
           "Veracity covers noise, gaps, duplicates and bias."),
         Q("What is the best definition of big data?",
-          ["Data that cannot be processed with conventional single-machine methods",
+          ["Data that cannot be processed with conventional single machine methods",
            "Any dataset over one terabyte",
            "Data collected from the internet",
            "Data used for machine learning"], 0,
@@ -1205,7 +1205,7 @@ Define big data by **what it breaks**, not by how large it is, and then tie each
            "An archive of scanned documents"], 0,
           "Continuous high frequency readings have to be handled as a stream."),
         Q("Why is combining datasets both valuable and risky?",
-          ["It answers new questions, and it makes individuals re-identifiable",
+          ["It answers new questions, and it makes individuals reidentifiable",
            "It always reduces data quality",
            "It is prohibited by law",
            "It increases storage costs only"], 0,
@@ -1219,7 +1219,7 @@ Define big data by **what it breaks**, not by how large it is, and then tie each
         Q("Which is a genuine cost of a big data strategy?",
           ["Ongoing storage, compute, specialist staff and governance",
            "The purchase price of the data only",
-           "A one-off software licence",
+           "A one off software licence",
            "There are no significant ongoing costs"], 0,
           "All of those recur monthly whether or not any analysis is done."),
         Q("Why is 'value' listed as a characteristic rather than an outcome?",
@@ -1252,7 +1252,7 @@ Define big data by **what it breaks**, not by how large it is, and then tie each
             MP("It is explained with the mechanism", ["because", "allows", "data shows", "identif"]),
             MP("A genuine risk is identified", ["privacy", "re-identif", "breach", "trust", "surprise", "discriminat", "bias", "dependency"]),
             MP("The risk is explained and a mitigation or judgement offered", ["because", "mitigat", "transparen", "minimis", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The first benefit is demand forecasting. Joining till data to weather feeds lets the chain predict, store by store, that a forecast of 24 degrees on a Friday raises barbecue and salad sales by a known proportion, so orders are placed before demand arrives rather than after; that cuts both empty shelves and waste on short-life products, which is where a supermarket's margin actually sits. The second is personalisation. Loyalty data shows what each household buys and how often, so offers can be targeted at products a customer already buys or is likely to switch to, which gives a far higher redemption rate than a uniform discount and costs less in lost margin. The third is operational: combining transaction data with supply chain data identifies which lines sell in which stores at which times, which informs range decisions, shelf layout and staffing, and lets distribution be planned against real rather than assumed demand. The risk that comes with all of this is privacy, and it is concentrated precisely where the value is. Individually, a weather feed and a basket are innocuous; joined to a loyalty card they produce a detailed and sensitive record of a household, capable of revealing pregnancy, illness, religious observance and financial difficulty as inferences the customer never disclosed. That creates both a legal exposure, since inferred health information is special category data and the processing must be transparent and minimised, and a trust exposure, because customers who feel watched stop using the card and the data disappears. The chain should therefore be explicit in its privacy notice about what it infers and why, hold the minimum it needs with a real retention period, keep identified data tightly access controlled, and avoid using inferences in ways a customer would find intrusive even where doing so would be lawful.",
+           "The first benefit is demand forecasting. Joining till data to weather feeds lets the chain predict, store by store, that a forecast of 24 degrees on a Friday raises barbecue and salad sales by a known proportion, so orders are placed before demand arrives rather than after; that cuts both empty shelves and waste on short life products, which is where a supermarket's margin actually sits. The second is personalisation. Loyalty data shows what each household buys and how often, so offers can be targeted at products a customer already buys or is likely to switch to, which gives a far higher redemption rate than a uniform discount and costs less in lost margin. The third is operational: combining transaction data with supply chain data identifies which lines sell in which stores at which times, which informs range decisions, shelf layout and staffing, and lets distribution be planned against real rather than assumed demand. The risk that comes with all of this is privacy, and it is concentrated precisely where the value is. Individually, a weather feed and a basket are innocuous; joined to a loyalty card they produce a detailed and sensitive record of a household, capable of revealing pregnancy, illness, religious observance and financial difficulty as inferences the customer never disclosed. That creates both a legal exposure, since inferred health information is special category data and the processing must be transparent and minimised, and a trust exposure, because customers who feel watched stop using the card and the data disappears. The chain should therefore be explicit in its privacy notice about what it infers and why, hold the minimum it needs with a real retention period, keep identified data tightly access controlled, and avoid using inferences in ways a customer would find intrusive even where doing so would be lawful.",
            command="Explain"),
     ],
 )
@@ -1265,7 +1265,7 @@ B_INFRA = Topic(
     spec="F201 TA2",
     icon="i-memory",
     minutes=28,
-    blurb="Storage, network and processing at a scale where one machine is not an option, and the trade-offs each choice forces.",
+    blurb="Storage, network and processing at a scale where one machine is not an option, and the trade offs each choice forces.",
     fact="Moving a petabyte over a fast internet connection takes months. Cloud providers therefore sell a service where they post you a ruggedised storage appliance, you fill it and post it back, because a lorry has a higher effective bandwidth than a fibre link.",
     sections=[
         Section("Storage at scale", """
@@ -1283,10 +1283,10 @@ Big data is defined by having passed the point where scaling up works, so every 
 | **Object storage** | Files as objects with metadata, addressed by key, effectively unlimited | Cheap durable storage of anything, the usual basis of a data lake |
 | **Data lake** | Raw data of any structure, schema applied on read | Keeping everything now, deciding later |
 | **Data warehouse** | Structured, modelled, columnar, optimised for queries | The questions you already know you will ask |
-| **Lakehouse** | A warehouse-style engine over lake storage | Both, which is why it is now the common design |
-| **NoSQL document store** | Flexible JSON-like records, no fixed schema | Variety, rapidly changing structure |
-| **Key-value store** | A key and a blob, extremely fast | Caching, sessions, lookups |
-| **Column-family store** | Wide sparse rows across a cluster | Time series and very high write rates |
+| **Lakehouse** | A warehouse style engine over lake storage | Both, which is why it is now the common design |
+| **NoSQL document store** | Flexible JSON like records, no fixed schema | Variety, rapidly changing structure |
+| **Key value store** | A key and a blob, extremely fast | Caching, sessions, lookups |
+| **Column family store** | Wide sparse rows across a cluster | Time series and very high write rates |
 | **Graph database** | Nodes and relationships as first class things | Networks, fraud rings, recommendations |
 | **Time series database** | Optimised for timestamped measurements | Sensors, telemetry, monitoring |
 
@@ -1303,7 +1303,7 @@ Data has weight. Moving it is often the binding constraint rather than storing o
 | **Bandwidth** | How much data can move per second. A petabyte over a gigabit link takes months |
 | **Latency** | The delay before a response. Irreducible below the speed of light over distance |
 | **Throughput** | What is actually achieved, usually below the bandwidth because of protocol overheads, congestion and the slowest link on the route |
-| **Egress cost** | Cloud providers charge to move data out, which is what makes lock-in real |
+| **Egress cost** | Cloud providers charge to move data out, which is what makes lock in real |
 | **Congestion and contention** | Shared links slow under load, and backups compete with users |
 | **Reliability** | A long transfer should be resumable. If one fails at 94% and cannot resume, it must restart from the beginning, so the time and bandwidth already spent are wasted |
 
@@ -1318,11 +1318,11 @@ Where velocity and bandwidth are both constrained, processing happens at the **e
         Section("Processing and computing power", """
 ### Distributed processing
 
-The pattern underneath most big data processing has three steps: **split** the data across machines, **process** each part locally in parallel, **combine** the partial results. Map-reduce is the classic expression of it, and modern engines do the same thing in memory rather than via disk, which is why they are far faster.
+The pattern underneath most big data processing has three steps: **split** the data across machines, **process** each part locally in parallel, **combine** the partial results. Map reduce is the classic expression of it, and modern engines do the same thing in memory rather than via disk, which is why they are far faster.
 
 | Approach | How it runs | Suits |
 | **Batch** | A large volume processed on a schedule | Reporting, retraining, billing |
-| **Micro-batch** | Small batches every few seconds | A compromise where near real time is enough |
+| **Micro batch** | Small batches every few seconds | A compromise where near real time is enough |
 | **Stream** | Each event handled as it arrives | Fraud, alerting, live dashboards, sensors |
 | **Interactive query** | A human waiting for an answer | Exploration and dashboards |
 
@@ -1331,7 +1331,7 @@ The pattern underneath most big data processing has three steps: **split** the d
 | Resource | What it is good for |
 | **CPU** | General purpose logic, branching, coordination |
 | **GPU** | Thousands of identical calculations at once, which is exactly what training a model is |
-| **TPU and accelerators** | Purpose-built for machine learning workloads |
+| **TPU and accelerators** | Purpose built for machine learning workloads |
 | **Memory** | Holding working data in RAM instead of reading from disk, the main source of modern speedups |
 | **Cluster** | Many machines coordinated as one, which is how all of the above is scaled |
 
@@ -1343,7 +1343,7 @@ The cloud's real advantage for big data is **elasticity**: a cluster of two hund
 
 Replication across **availability zones**, automatic failover, retried and idempotent jobs, checkpointing so a failed job resumes rather than restarts, and backups that are tested. At this scale component failure is not an incident, it is the normal operating condition, so the system is designed to continue through it.
 
-!grade The trade-off is the answer :: Every infrastructure question is a trade. Scale out buys capacity and costs consistency. Streaming buys immediacy and costs simplicity. The lake buys flexibility and costs governance. Naming the trade and then choosing, with a reason tied to the scenario, is what the top band looks like.
+!grade The trade off is the answer :: Every infrastructure question is a trade. Scale out buys capacity and costs consistency. Streaming buys immediacy and costs simplicity. The lake buys flexibility and costs governance. Naming the trade and then choosing, with a reason tied to the scenario, is what the top band looks like.
 """),
     ],
     keyterms=[
@@ -1351,7 +1351,7 @@ Replication across **availability zones**, automatic failover, retried and idemp
         ("Scaling out", "Adding more machines that work together as a cluster."),
         ("Distributed file system", "A system splitting files into blocks replicated across many machines."),
         ("Object storage", "Effectively unlimited storage of files as keyed objects with metadata."),
-        ("Lakehouse", "An architecture applying warehouse-style querying directly to data lake storage."),
+        ("Lakehouse", "An architecture applying warehouse style querying directly to data lake storage."),
         ("Partitioning", "Splitting data across machines so it can be processed in parallel."),
         ("Replication", "Keeping copies of data on several machines so a failure loses nothing."),
         ("Eventual consistency", "A guarantee that replicas will agree in time, but may briefly disagree."),
@@ -1403,13 +1403,13 @@ Answers reach the top band by **quantifying** the constraint and then choosing. 
         Q("Why are GPUs used to train machine learning models?",
           ["They perform thousands of identical calculations in parallel",
            "They have more storage", "They use less electricity",
-           "They have faster single-core speed"], 0,
+           "They have faster single core speed"], 0,
           "Training is overwhelmingly matrix arithmetic, which parallelises perfectly."),
         Q("What is egress cost?",
           ["A charge for moving data out of a cloud provider",
            "The cost of storing data", "The cost of a failed query",
            "The price of additional processing"], 0,
-          "It is what makes cloud lock-in a financial reality rather than a technical one."),
+          "It is what makes cloud lock in a financial reality rather than a technical one."),
         Q("What is edge processing?",
           ["Processing data on or near the device that produced it",
            "Processing at the edge of a data centre",
@@ -1448,12 +1448,12 @@ Answers reach the top band by **quantifying** the constraint and then choosing. 
             MP("Aggregation or filtering at the edge is described", ["aggregate", "average", "only send", "threshold", "summar", "exceptions"]),
             MP("A suitable store is named for the retained data", ["time series", "data lake", "object storage", "cloud", "warehouse"]),
             MP("Stream processing for alerts, with a reason", ["stream", "alert", "real time", "before failure", "immediately", "threshold"])],
-           "Four thousand sensors at one reading a second is 4,000 values every second, around 345 million a day, and a limited connection will not carry that continuously, so the design has to reduce the data before it leaves the site. Processing should therefore start at the edge: a local gateway ingests every reading, applies threshold rules immediately so an out of range vibration raises an alert on site within milliseconds, and aggregates the rest into, say, one-minute summaries holding the mean, minimum, maximum and standard deviation per sensor. That cuts the uploaded volume by roughly sixty times while keeping the statistical shape of the signal, and it means the line keeps being monitored when the connection drops, which a cloud-only design would not. Full resolution readings should be buffered locally for a short window and uploaded only around an event, because that is when per-second detail is actually needed for diagnosis. In the cloud the summaries belong in a time series store, which is built for timestamped measurements and compresses them far better than a relational table, with the raw event windows in object storage as a lake for later model training. Alerting should be stream processed rather than batched, because the entire value of the data is in acting before a component fails, and a nightly batch would discover the failure after it had already stopped the line.",
+           "Four thousand sensors at one reading a second is 4,000 values every second, around 345 million a day, and a limited connection will not carry that continuously, so the design has to reduce the data before it leaves the site. Processing should therefore start at the edge: a local gateway ingests every reading, applies threshold rules immediately so an out of range vibration raises an alert on site within milliseconds, and aggregates the rest into, say, one minute summaries holding the mean, minimum, maximum and standard deviation per sensor. That cuts the uploaded volume by roughly sixty times while keeping the statistical shape of the signal, and it means the line keeps being monitored when the connection drops, which a cloud only design would not. Full resolution readings should be buffered locally for a short window and uploaded only around an event, because that is when per second detail is actually needed for diagnosis. In the cloud the summaries belong in a time series store, which is built for timestamped measurements and compresses them far better than a relational table, with the raw event windows in object storage as a lake for later model training. Alerting should be stream processed rather than batched, because the entire value of the data is in acting before a component fails, and a nightly batch would discover the failure after it had already stopped the line.",
            command="Explain"),
-        EQ("Discuss the infrastructure challenges an organisation faces when moving from a single-server database to a big data platform.", 8,
+        EQ("Discuss the infrastructure challenges an organisation faces when moving from a single server database to a big data platform.", 8,
            [MP("Storage must be distributed rather than enlarged", ["distributed", "cluster", "scale out", "no longer fits", "partition"]),
             MP("Partitioning and replication are explained", ["partition", "shard", "replicat", "copies", "parallel"]),
-            MP("The consistency trade-off is identified", ["consistency", "eventual", "disagree", "ACID", "immediate"]),
+            MP("The consistency trade off is identified", ["consistency", "eventual", "disagree", "ACID", "immediate"]),
             MP("Network bandwidth or data movement is addressed", ["bandwidth", "move the data", "transfer", "egress", "latency"]),
             MP("Processing model change is addressed", ["batch", "stream", "parallel", "map", "distributed processing", "move the computation"]),
             MP("Cost and skills are addressed", ["cost", "bill", "staff", "skills", "expertise", "training"]),
@@ -1592,7 +1592,7 @@ For regression, the equivalent measures are **mean absolute error** and **root m
         ("Feature", "An input variable used by a model."),
         ("Label", "The known correct answer attached to a training example."),
         ("Training data", "The data a model learns from."),
-        ("Test data", "Held-back data, never seen in training, used to estimate real performance."),
+        ("Test data", "Held back data, never seen in training, used to estimate real performance."),
         ("Overfitting", "Learning the training data including its noise, so performance on new data collapses."),
         ("Confusion matrix", "A table of true and false positives and negatives for a classifier."),
         ("Precision", "Of the cases predicted positive, the proportion that really are."),
@@ -1694,7 +1694,7 @@ This topic area rewards **arithmetic and judgement together**. Be able to comput
             MP("Bias in the training data is addressed", ["bias", "under-represent", "deprived", "ethnic", "historic inequal", "unfair"]),
             MP("Explainability and clinical oversight are addressed", ["explain", "black box", "clinician", "human", "decision support", "accountab"]),
             MP("Legal, ethical or monitoring issues with a judgement", ["special category", "GDPR", "DPIA", "consent", "monitor", "drift", "retrain", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The task is supervised classification, and the labels already exist in the hospital's own history: for every past discharge it is known whether the patient was readmitted within thirty days. Features would come from the records the hospital already holds, such as age, primary and secondary diagnoses, length of stay, number of previous admissions, prescribed medication, and whether the patient lives alone, with feature engineering likely to matter more than the choice of algorithm. The data would be split into training, validation and test sets, and the split should be by time rather than at random, training on earlier years and testing on the most recent, because that is the only way to estimate how the model will behave on future patients rather than on contemporaries of its training data. Evaluation must not rest on accuracy. Readmission is a minority outcome, so a model predicting that nobody is readmitted would score well and be worthless; the hospital needs the confusion matrix and both precision and recall. Recall should be prioritised, because a missed high risk patient is a patient who comes back seriously unwell, while a false positive costs a follow-up phone call, so the threshold should be set to catch cases and the resulting workload planned for. Three issues then need settling before any use. The first is bias: if historic care was less effective for a deprived or minority group, the model learns that pattern as though it were clinical fact, so performance has to be measured separately for each group rather than only overall, and an unequal error rate treated as a defect. The second is explainability: a clinician cannot act on a score with no reason attached, and the hospital cannot defend a decision it cannot explain, so a model whose contributing factors can be surfaced is worth more here than a slightly more accurate opaque one. The third is legal and operational: this is special category health data, which means a Data Protection Impact Assessment, transparency with patients, and no solely automated decision with significant effects. Taken together, the model should be deployed as decision support that flags patients for a clinician to review, never as an automated discharge or intervention decision, with its performance and its error rates by group monitored continuously and the model retrained as practice and population change.",
+           "The task is supervised classification, and the labels already exist in the hospital's own history: for every past discharge it is known whether the patient was readmitted within thirty days. Features would come from the records the hospital already holds, such as age, primary and secondary diagnoses, length of stay, number of previous admissions, prescribed medication, and whether the patient lives alone, with feature engineering likely to matter more than the choice of algorithm. The data would be split into training, validation and test sets, and the split should be by time rather than at random, training on earlier years and testing on the most recent, because that is the only way to estimate how the model will behave on future patients rather than on contemporaries of its training data. Evaluation must not rest on accuracy. Readmission is a minority outcome, so a model predicting that nobody is readmitted would score well and be worthless; the hospital needs the confusion matrix and both precision and recall. Recall should be prioritised, because a missed high risk patient is a patient who comes back seriously unwell, while a false positive costs a follow up phone call, so the threshold should be set to catch cases and the resulting workload planned for. Three issues then need settling before any use. The first is bias: if historic care was less effective for a deprived or minority group, the model learns that pattern as though it were clinical fact, so performance has to be measured separately for each group rather than only overall, and an unequal error rate treated as a defect. The second is explainability: a clinician cannot act on a score with no reason attached, and the hospital cannot defend a decision it cannot explain, so a model whose contributing factors can be surfaced is worth more here than a slightly more accurate opaque one. The third is legal and operational: this is special category health data, which means a Data Protection Impact Assessment, transparency with patients, and no solely automated decision with significant effects. Taken together, the model should be deployed as decision support that flags patients for a clinician to review, never as an automated discharge or intervention decision, with its performance and its error rates by group monitored continuously and the model retrained as practice and population change.",
            command="Discuss"),
     ],
 )
@@ -1738,7 +1738,7 @@ Consent must be freely given, specific and informed, and withdrawable. None of t
 
 | Source | How it happens |
 | **Historic bias** | The training data records past human decisions, including unfair ones |
-| **Sampling bias** | A group is under-represented, so the model performs worse for them |
+| **Sampling bias** | A group is underrepresented, so the model performs worse for them |
 | **Measurement bias** | The chosen proxy is not the thing you care about: arrests are not crime, clicks are not interest |
 | **Label bias** | The labels were applied by people with their own assumptions |
 | **Aggregation bias** | One model applied to groups that genuinely behave differently |
@@ -1755,7 +1755,7 @@ Measure performance **per group**, not just overall. If recall is 88% for one gr
 
 - **Explainability**: can the factors behind an individual decision be stated?
 - **Interpretability**: can a person understand how the model works overall?
-- **The black box problem**: the most accurate models are often the least inspectable, which is a genuine trade-off, not a technical gap waiting to be closed
+- **The black box problem**: the most accurate models are often the least inspectable, which is a genuine trade off, not a technical gap waiting to be closed
 - **Safeguards for automated decisions**: where a significant decision is made solely by automated means, the person must be told about it and be able to make representations, obtain human intervention and challenge it
 
 !key Accuracy is not the only criterion :: A slightly less accurate model whose reasoning can be explained and audited is frequently the better choice, because a decision that cannot be explained cannot be defended, corrected or appealed.
@@ -1774,7 +1774,7 @@ Measure performance **per group**, not just overall. If recall is 88% for one gr
 The impact of a breach scales with what you kept. The specific big data risks:
 
 - **Concentration**: one lake holds what used to be in twenty systems, so one failure exposes everything
-- **Re-identification**: datasets individually anonymous become identifying when joined
+- **Reidentification**: datasets individually anonymous become identifying when joined
 - **Misconfiguration**: the public storage bucket, which causes more exposure than any attack
 - **Insider access**: analysts with broad access to the whole estate
 - **Supply chain**: a compromised vendor or library reaching your pipeline
@@ -1784,7 +1784,7 @@ The impact of a breach scales with what you kept. The specific big data risks:
 
 - **Workplace monitoring**: keystrokes, location, productivity scores, and the question of proportionality
 - **Behavioural advertising**: profiles built across sites and apps, mostly invisible to the person profiled
-- **Dark patterns**: interfaces designed so that the privacy-protecting choice is the hard one
+- **Dark patterns**: interfaces designed so that the privacy protecting choice is the hard one
 - **Price discrimination**: different prices for different people, from inferred willingness to pay
 - **Filter bubbles**: optimisation for engagement narrowing what a person is shown
 - **Chilling effects**: people behaving differently because they believe they are observed
@@ -1793,7 +1793,7 @@ The impact of a breach scales with what you kept. The specific big data risks:
 
 Somebody has to be answerable. In practice that means: a named owner for each model and dataset; a documented impact assessment before deployment; a human in the loop for consequential decisions; monitoring for drift and for unequal outcomes; an appeal route for the person affected; and an audit trail showing what the model did and on what data.
 
-!grade The structure that scores on an ethics question :: Identify the specific harm and who bears it. Name the law or principle engaged. Weigh the benefit honestly rather than dismissing it. Reach a conclusion with a safeguard attached. A balanced answer that decides outscores a one-sided one every time.
+!grade The structure that scores on an ethics question :: Identify the specific harm and who bears it. Name the law or principle engaged. Weigh the benefit honestly rather than dismissing it. Reach a conclusion with a safeguard attached. A balanced answer that decides outscores a one sided one every time.
 """),
     ],
     keyterms=[
@@ -1804,7 +1804,7 @@ Somebody has to be answerable. In practice that means: a named owner for each mo
         ("Proxy variable", "A field that stands in for a protected characteristic, such as postcode for ethnicity."),
         ("Explainability", "The ability to state the factors behind an individual automated decision."),
         ("Black box model", "A model whose internal reasoning cannot practically be inspected."),
-        ("Re-identification", "Linking anonymised data back to individuals, often by joining datasets."),
+        ("Reidentification", "Linking anonymised data back to individuals, often by joining datasets."),
         ("Database right", "Protection for a database whose contents required substantial investment to assemble."),
         ("Dark pattern", "An interface designed to steer users away from the choice that protects them."),
         ("Data poisoning", "Deliberately corrupting training data so a model behaves as the attacker intends."),
@@ -1819,7 +1819,7 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
         "Reporting only overall accuracy, which hides unequal performance between groups.",
         "Treating 'the algorithm decided' as an explanation or a defence.",
         "Assuming aggregated data is automatically anonymous.",
-        "Writing a one-sided answer. The marks are for weighing both sides and concluding.",
+        "Writing a one sided answer. The marks are for weighing both sides and concluding.",
     ],
     quiz=[
         Q("A model infers that a customer is probably pregnant. What is that data?",
@@ -1848,7 +1848,7 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
            "Models cannot store their training data",
            "Encrypted models cannot be audited",
            "Models fail without warning"], 0,
-          "It is a genuine trade-off between accuracy and explainability."),
+          "It is a genuine trade off between accuracy and explainability."),
         Q("Why should model performance be measured per group?",
           ["Overall accuracy can hide a model that works for some people and not others",
            "To reduce training time", "The law requires equal accuracy",
@@ -1860,10 +1860,10 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
            "Introducing noise for privacy"], 0,
           "It attacks the model through its inputs rather than through its code."),
         Q("What is a dark pattern?",
-          ["An interface that steers users away from the privacy-protecting choice",
+          ["An interface that steers users away from the privacy protecting choice",
            "A hidden data processing activity", "An unexplainable model",
            "A security vulnerability"], 0,
-          "Accept-all in one tap and refuse in six is the classic example."),
+          "Accept all in one tap and refuse in six is the classic example."),
         Q("What is model drift?",
           ["Performance declining as the world the model was trained on changes",
            "A model gradually using more memory",
@@ -1881,7 +1881,7 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
         EQ("State **two** sources of bias in a machine learning model.", 2,
            [MP("One valid source", ["historic", "training data", "sampling", "under-represent", "label", "measurement", "proxy", "deployment", "feedback"]),
             MP("A second, different source", ["sampling", "label", "measurement", "deployment", "feedback", "historic", "training data", "under-represent", "proxy"])],
-           "Historic bias, where the training data records past unfair human decisions, and sampling bias, where a group is under-represented in the training data.",
+           "Historic bias, where the training data records past unfair human decisions, and sampling bias, where a group is underrepresented in the training data.",
            command="State"),
         EQ("Explain why data inferred by a model about an individual is still subject to data protection law.", 4,
            [MP("Inferred information relates to an identifiable person", ["relates to", "about a person", "identifiable", "individual"]),
@@ -1899,7 +1899,7 @@ Top band answers are **balanced and decisive**. State the benefit, state the har
             MP("Accuracy and the harm of a wrong inference are addressed", ["accuracy", "wrong", "incorrect", "cannot challenge", "false"]),
             MP("Specific safeguards are proposed", ["DPIA", "human review", "appeal", "explain", "audit", "per group", "minimis"]),
             MP("A judgement weighing the insurer's interest against the harm", ["legitimate", "risk pricing", "however", "on balance", "should not", "only if", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The insurer has a genuine interest here, since pricing risk accurately is what insurance is, and a model that prices more precisely can lower premiums for lower-risk customers. But the proposal has serious problems. The data was not collected for this: posts and purchases were made for social and commercial purposes, and reusing them to price insurance is a different and incompatible purpose, which engages purpose limitation and means the insurer cannot simply help itself to data that happens to be accessible. Transparency compounds it, because customers would have no realistic idea that their shopping history was affecting their premium, and a privacy notice that technically mentions it does not make the processing fair. The inferences themselves are the legal centre of the problem: shopping and social data are highly revealing, and a model will infer pregnancy, mental health, alcohol consumption and religious observance whether or not it is asked to, which means the insurer would be processing special category data and needs a specific condition for doing so. Because the outcome, a price or a refusal, has a significant effect on the individual, the rules on solely automated decision making apply, so the customer must be given information about the decision, be able to make representations, obtain human intervention and contest the result. Discrimination is the ethical core. Removing protected characteristics from the model does not help, because postcode, store, brand and vocabulary are proxies, and under the Equality Act it is the outcome that matters: a model that prices higher for an ethnic group or a disabled customer is unlawful however innocent the feature list looks. Accuracy makes it worse rather than better, because a wrong inference, a gift bought for someone else, a parody account, produces a real financial penalty the customer cannot see, understand or appeal. The safeguards would have to be substantial: a Data Protection Impact Assessment before anything is built; the feature set cut to data the customer knowingly provided for insurance purposes; explicit exclusion of inferred special category data; testing of error and pricing rates per protected group with unequal outcomes treated as a defect; human review and a published appeal route for every adverse decision; and an audit trail allowing any individual price to be reconstructed and explained. On balance, the social media element should not proceed at all, because the purpose mismatch and the unavoidable inference of sensitive characteristics cannot be safeguarded away, while a narrow use of data the customer supplies for the policy itself can be defended provided the safeguards above are real rather than documentary.",
+           "The insurer has a genuine interest here, since pricing risk accurately is what insurance is, and a model that prices more precisely can lower premiums for lower risk customers. But the proposal has serious problems. The data was not collected for this: posts and purchases were made for social and commercial purposes, and reusing them to price insurance is a different and incompatible purpose, which engages purpose limitation and means the insurer cannot simply help itself to data that happens to be accessible. Transparency compounds it, because customers would have no realistic idea that their shopping history was affecting their premium, and a privacy notice that technically mentions it does not make the processing fair. The inferences themselves are the legal centre of the problem: shopping and social data are highly revealing, and a model will infer pregnancy, mental health, alcohol consumption and religious observance whether or not it is asked to, which means the insurer would be processing special category data and needs a specific condition for doing so. Because the outcome, a price or a refusal, has a significant effect on the individual, the rules on solely automated decision making apply, so the customer must be given information about the decision, be able to make representations, obtain human intervention and contest the result. Discrimination is the ethical core. Removing protected characteristics from the model does not help, because postcode, store, brand and vocabulary are proxies, and under the Equality Act it is the outcome that matters: a model that prices higher for an ethnic group or a disabled customer is unlawful however innocent the feature list looks. Accuracy makes it worse rather than better, because a wrong inference, a gift bought for someone else, a parody account, produces a real financial penalty the customer cannot see, understand or appeal. The safeguards would have to be substantial: a Data Protection Impact Assessment before anything is built; the feature set cut to data the customer knowingly provided for insurance purposes; explicit exclusion of inferred special category data; testing of error and pricing rates per protected group with unequal outcomes treated as a defect; human review and a published appeal route for every adverse decision; and an audit trail allowing any individual price to be reconstructed and explained. On balance, the social media element should not proceed at all, because the purpose mismatch and the unavoidable inference of sensitive characteristics cannot be safeguarded away, while a narrow use of data the customer supplies for the policy itself can be defended provided the safeguards above are real rather than documentary.",
            command="Discuss"),
     ],
 )
@@ -1932,11 +1932,11 @@ B_ENV = Topic(
 
 ### Water and materials
 
-Evaporative cooling consumes fresh water, which matters where data centres sit in water-stressed regions. Hardware manufacture needs mined metals including rare earths, with their own extraction impact, and a three to five year replacement cycle produces **e-waste** containing both valuable and hazardous materials. Only a minority of global e-waste is formally recycled.
+Evaporative cooling consumes fresh water, which matters where data centres sit in water stressed regions. Hardware manufacture needs mined metals including rare earths, with their own extraction impact, and a three to five year replacement cycle produces **electronic waste** containing both valuable and hazardous materials. Only a minority of global electronic waste is formally recycled.
 
 ### Carbon, and why location matters
 
-The same workload produces very different emissions depending on the grid it runs on. A job run where the grid is coal-heavy can emit several times what it would on a grid dominated by wind, hydro or nuclear, which is why the location and the timing of a workload are now genuine environmental decisions rather than purely technical ones.
+The same workload produces very different emissions depending on the grid it runs on. A job run where the grid is coal heavy can emit several times what it would on a grid dominated by wind, hydro or nuclear, which is why the location and the timing of a workload are now genuine environmental decisions rather than purely technical ones.
 
 !warn Storing everything has a carbon cost, not just a bill :: A data lake nobody queries still draws power every second of every year. Deleting data that serves no purpose is both a data protection duty under storage limitation and the simplest environmental saving available.
 """),
@@ -1949,16 +1949,16 @@ The same workload produces very different emissions depending on the grid it run
 | **Efficient hardware** | Newer processors and accelerators do far more work per watt |
 | **Renewable supply** | Buying or generating clean power, ideally matched hour by hour rather than annually |
 | **Carbon aware scheduling** | Running flexible batch jobs when and where the grid is cleanest |
-| **Better cooling** | Free air cooling, liquid cooling, warm-water loops, cold climates |
+| **Better cooling** | Free air cooling, liquid cooling, warm water loops, cold climates |
 | **Heat reuse** | Waste heat piped to district heating or swimming pools |
 | **Efficient code and queries** | A query scanning one column instead of a whole table costs a fraction of the energy |
 | **Model efficiency** | Smaller models, pruning, quantisation, reusing a pretrained model rather than training from scratch |
-| **Data retention** | Deleting what has no purpose, and archiving cold data to lower-power storage |
+| **Data retention** | Deleting what has no purpose, and archiving cold data to lower power storage |
 | **Hardware lifecycle** | Longer refresh cycles, repair, resale, certified recycling |
 
 ### The analyst's own contribution
 
-- Do not re-run the query every five minutes if the data updates daily
+- Do not rerun the query every five minutes if the data updates daily
 - Filter and aggregate at the source rather than pulling everything and discarding most of it
 - Partition tables so a query touches the partitions it needs
 - Cache results that many people request
@@ -1973,7 +1973,7 @@ Efficiency does not automatically reduce total consumption, because cheaper comp
 ### Employment
 
 | Effect | Detail |
-| **Automation of routine work** | Data entry, basic reporting, first-line support, routine document review |
+| **Automation of routine work** | Data entry, basic reporting, first line support, routine document review |
 | **New roles** | Data engineers, analysts, scientists, ML engineers, governance and AI ethics roles |
 | **Changed roles** | Most jobs gain a data component rather than disappearing: clinicians, farmers, marketers, mechanics |
 | **Polarisation** | Growth at both ends of the skill range and hollowing in the middle |
@@ -1985,7 +1985,7 @@ Efficiency does not automatically reduce total consumption, because cheaper comp
 - **Personalisation and filter bubbles**: recommendation optimised for engagement narrows what people see, and the effect is strongest on contested topics
 - **Misinformation**: synthetic text, images and video are cheap to produce and hard to detect, which shifts the burden to verification
 - **The digital divide**: benefits accrue to people and regions with connectivity, devices and skills; those without fall further behind, and public services moving online deepens it
-- **Public health and research**: population-scale data has produced genuine advances in outbreak detection, screening and treatment
+- **Public health and research**: population scale data has produced genuine advances in outbreak detection, screening and treatment
 - **Smart cities**: transport, energy and waste optimised against real demand, alongside the surveillance that comes with it
 - **Trust**: a visible breach or a visibly unfair algorithm damages trust across the whole sector, not just the organisation responsible
 - **Attention and wellbeing**: systems optimised to maximise time spent have measurable effects on sleep and mental health, particularly for younger users
@@ -1994,14 +1994,14 @@ Efficiency does not automatically reduce total consumption, because cheaper comp
 
 Big data is not a force with a single direction. The same capability that detects an outbreak early also enables surveillance; the same recommendation engine that helps somebody find work also narrows what they see. The examinable skill is weighing a specific application rather than judging the technology as a whole, and strong answers do exactly that: name the benefit, name the cost, say who carries each, and conclude with what would have to be true for it to be worth doing.
 
-!grade What a top band answer looks like here :: It quantifies something, names a measure such as PUE or a retention period, acknowledges a rebound effect or a trade-off, and reaches a clear conclusion that somebody could act on. Lists of advantages and disadvantages with no judgement stay in the middle bands.
+!grade What a top band answer looks like here :: It quantifies something, names a measure such as PUE or a retention period, acknowledges a rebound effect or a trade off, and reaches a clear conclusion that somebody could act on. Lists of advantages and disadvantages with no judgement stay in the middle bands.
 """),
     ],
     keyterms=[
         ("PUE", "Power usage effectiveness: total facility power divided by power used by the computing equipment."),
         ("Green computing", "Designing and operating computing to reduce its environmental impact."),
         ("Carbon aware scheduling", "Running flexible workloads when or where the electricity grid is cleanest."),
-        ("E-waste", "Discarded electronic equipment, containing both valuable and hazardous materials."),
+        ("Electronic waste", "Discarded electronic equipment, containing both valuable and hazardous materials."),
         ("Virtualisation", "Running several logical machines on one physical machine to reduce idle hardware."),
         ("Heat reuse", "Capturing waste heat from a data centre for another purpose such as district heating."),
         ("Rebound effect", "The tendency for efficiency gains to be offset by increased use."),
@@ -2032,7 +2032,7 @@ Quantify, name a measure, and decide. "Their PUE is 1.6, so 60% overhead on top 
            "Training, because it takes weeks",
            "Storage of the training data",
            "Network transfer"], 0,
-          "Each query is small, but billions of them exceed the one-off training cost."),
+          "Each query is small, but billions of them exceed the one off training cost."),
         Q("What is carbon aware scheduling?",
           ["Running flexible jobs when or where the grid is cleanest",
            "Measuring a data centre's total emissions",
@@ -2057,7 +2057,7 @@ Quantify, name a measure, and decide. "Their PUE is 1.6, so 60% overhead on top 
           "Using outside air avoids running refrigeration at all for much of the year."),
         Q("What is the digital divide?",
           ["The gap between those with access to technology and skills and those without",
-           "The split between cloud and on-premise systems",
+           "The split between cloud and on premise systems",
            "The difference between analogue and digital data",
            "The gap between data scientists and analysts"], 0,
           "It widens as essential services move online."),
@@ -2067,7 +2067,7 @@ Quantify, name a measure, and decide. "Their PUE is 1.6, so 60% overhead on top 
            "Employment is unaffected",
            "Only technology jobs are affected"], 0,
           "Routine work is automated, new specialist roles appear, and most existing roles change."),
-        Q("Why is e-waste a particular concern for data centres?",
+        Q("Why is electronic waste a particular concern for data centres?",
           ["Hardware is replaced every few years and contains hazardous materials",
            "Servers cannot be recycled at all",
            "Data centres produce more waste than households",
@@ -2091,18 +2091,18 @@ Quantify, name a measure, and decide. "Their PUE is 1.6, so 60% overhead on top 
             MP("The same workload can emit several times as much on a dirtier grid", ["same workload", "several times", "more", "differen", "varies"]),
             MP("Climate affects the cooling energy required", ["climate", "cool", "temperature", "free air", "hot country"]),
             MP("A consequence, such as carbon aware placement or scheduling", ["locate", "schedule", "move the workload", "choose a region", "flexible jobs"])],
-           "The emissions from a computing workload come almost entirely from the electricity it consumes, and the carbon intensity of electricity varies enormously by grid: a kilowatt hour on a coal-dominated grid can carry several times the emissions of the same kilowatt hour on a grid dominated by wind, hydro or nuclear. The identical job therefore has a very different footprint depending only on where it runs. Location also changes how much electricity is needed in the first place, because a facility in a cool climate can use outside air for much of the year while one in a hot climate runs refrigeration continuously, and cooling has historically been a large share of total consumption. The practical consequence is that placement and timing become environmental decisions: flexible batch work and model training can be scheduled into regions and hours when the grid is cleanest, without changing the work itself.",
+           "The emissions from a computing workload come almost entirely from the electricity it consumes, and the carbon intensity of electricity varies enormously by grid: a kilowatt hour on a coal dominated grid can carry several times the emissions of the same kilowatt hour on a grid dominated by wind, hydro or nuclear. The identical job therefore has a very different footprint depending only on where it runs. Location also changes how much electricity is needed in the first place, because a facility in a cool climate can use outside air for much of the year while one in a hot climate runs refrigeration continuously, and cooling has historically been a large share of total consumption. The practical consequence is that placement and timing become environmental decisions: flexible batch work and model training can be scheduled into regions and hours when the grid is cleanest, without changing the work itself.",
            command="Explain"),
         EQ("Discuss the environmental impact of big data and machine learning, and evaluate what organisations can realistically do to reduce it.", 8,
            [MP("Energy use of servers and cooling is addressed", ["electricity", "power", "cooling", "servers", "idle"]),
             MP("A measure such as PUE is named and used", ["PUE", "power usage effectiveness", "1.1", "overhead"]),
             MP("Storage's continuous cost is addressed", ["storage", "continuous", "kept", "never read", "retention"]),
             MP("Training and inference are distinguished", ["training", "inference", "queries", "retrain", "GPU"]),
-            MP("Water, materials or e-waste are addressed", ["water", "e-waste", "rare earth", "mining", "hardware", "recycl"]),
+            MP("Water, materials or electronic waste are addressed", ["water", "e-waste", "rare earth", "mining", "hardware", "recycl"]),
             MP("Realistic mitigations are proposed", ["virtualis", "elastic", "renewable", "carbon aware", "efficient", "delete", "smaller model", "pretrained"]),
             MP("The rebound effect or a limitation is acknowledged", ["rebound", "offset", "still rising", "demand grows", "however", "not enough", "limitation", "continued to rise", "efficiency alone", "gets used more", "not reduced total"]),
             MP("A clear evaluative judgement", ["most effective", "biggest", "on balance", "realistically", "judged overall", "largest certain effect", "largest effect", "overall", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"])],
-           "The impact is larger and broader than the electricity bill suggests. Servers draw power continuously and an idle machine still consumes a substantial share of its peak, while cooling adds an overhead measured by power usage effectiveness: a facility at a PUE of 1.8 spends eighty per cent as much again on cooling and losses as it does on computing, where the best modern designs run near 1.1. Storage is the cost organisations most often overlook, because data kept for years draws power every second whether or not a single query ever reads it, which makes a neglected data lake a continuing environmental liability as well as a compliance one. In machine learning the headline figure is training, which can occupy thousands of accelerators for weeks and is repeated at every retrain, but for any widely used model the cumulative energy of inference across billions of individual queries exceeds it. Beyond energy there is water, since evaporative cooling consumes fresh water in regions that may be water stressed, and materials, since a three to five year hardware cycle depends on mined metals and produces a continuous stream of e-waste of which only a minority is formally recycled. What organisations can realistically do divides into the effective and the cosmetic. The genuinely effective measures are consolidating workloads through virtualisation so fewer machines idle, using elastic capacity that is released when a job finishes rather than running overnight, scheduling flexible batch work and training into regions and hours when the grid is cleanest, enforcing retention policies so unused data is deleted and cold data moved to lower-power storage, writing queries that scan partitions and columns rather than whole tables, and reusing or fine-tuning a pretrained model instead of training from scratch. Procuring renewable supply matters, though matching it hour by hour is far stronger than an annual accounting claim, and extending hardware life with repair and certified recycling addresses the materials side that energy measures ignore. The limitation has to be stated honestly: efficiency alone has not reduced total consumption, because data centre efficiency has improved markedly while total data centre energy use has continued to rise, as cheaper computing simply gets used more. Judged overall, the measures with the largest certain effect are the unglamorous ones, deleting data that serves no purpose, not running what does not need to run, and sizing models and queries to the question, because they reduce the work itself rather than making the same growing workload marginally cheaper to perform.",
+           "The impact is larger and broader than the electricity bill suggests. Servers draw power continuously and an idle machine still consumes a substantial share of its peak, while cooling adds an overhead measured by power usage effectiveness: a facility at a PUE of 1.8 spends eighty per cent as much again on cooling and losses as it does on computing, where the best modern designs run near 1.1. Storage is the cost organisations most often overlook, because data kept for years draws power every second whether or not a single query ever reads it, which makes a neglected data lake a continuing environmental liability as well as a compliance one. In machine learning the headline figure is training, which can occupy thousands of accelerators for weeks and is repeated at every retrain, but for any widely used model the cumulative energy of inference across billions of individual queries exceeds it. Beyond energy there is water, since evaporative cooling consumes fresh water in regions that may be water stressed, and materials, since a three to five year hardware cycle depends on mined metals and produces a continuous stream of electronic waste of which only a minority is formally recycled. What organisations can realistically do divides into the effective and the cosmetic. The genuinely effective measures are consolidating workloads through virtualisation so fewer machines idle, using elastic capacity that is released when a job finishes rather than running overnight, scheduling flexible batch work and training into regions and hours when the grid is cleanest, enforcing retention policies so unused data is deleted and cold data moved to lower power storage, writing queries that scan partitions and columns rather than whole tables, and reusing or fine tuning a pretrained model instead of training from scratch. Procuring renewable supply matters, though matching it hour by hour is far stronger than an annual accounting claim, and extending hardware life with repair and certified recycling addresses the materials side that energy measures ignore. The limitation has to be stated honestly: efficiency alone has not reduced total consumption, because data centre efficiency has improved markedly while total data centre energy use has continued to rise, as cheaper computing simply gets used more. Judged overall, the measures with the largest certain effect are the unglamorous ones, deleting data that serves no purpose, not running what does not need to run, and sizing models and queries to the question, because they reduce the work itself rather than making the same growing workload marginally cheaper to perform.",
            command="Discuss"),
     ],
 )
@@ -2120,7 +2120,7 @@ COURSE = Course(
     goal="Distinction star",
     icon="i-chart",
     accent="var(--teal)",
-    blurb="OCR Cambridge Advanced National in IT: Data Analytics. Both exam units covered topic area by topic area, F200 Fundamentals of data analytics and F201 Big data and machine learning, plus the mandatory coursework unit F202 Spreadsheet data modelling, with quizzes, graphs, interactive models, exam-style questions and a guide to the set assignment.",
+    blurb="OCR Cambridge Advanced National in IT: Data Analytics. Both exam units covered topic area by topic area, F200 Fundamentals of data analytics and F201 Big data and machine learning, plus the mandatory coursework unit F202 Spreadsheet data modelling, with quizzes, graphs, interactive models, exam style questions and a guide to the set assignment.",
     intro="",
     units=[
         Unit("f200", "F200: Fundamentals of Data Analytics",
@@ -2132,7 +2132,7 @@ COURSE = Course(
              [B_SCOPE, B_INFRA, B_ML, B_ETHICS, B_ENV],
              icon="i-brain", term="Exam unit"),
         Unit("f202", "F202: Spreadsheet Data Modelling",
-             "Coursework, 75 guided learning hours: an OCR-set assignment, marked by your teacher and moderated by OCR. The principles of modelling, planning, creating, testing and delivering, evaluating, and a guide to the assignment itself.",
+             "Coursework, 75 guided learning hours: an OCR set assignment, marked by your teacher and moderated by OCR. The principles of modelling, planning, creating, testing and delivering, evaluating, and a guide to the assignment itself.",
              F202_TOPICS, icon="i-table", term="Coursework"),
     ],
 )

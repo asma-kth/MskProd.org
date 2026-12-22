@@ -263,7 +263,7 @@ Each key is 1 more than a multiple of 7, so every one of them hashes to slot 1. 
 | Deleting | Remove from the list | Needs a marker, or later searches stop too early |
 | Weakness | Long chains | Clusters |
 
-The **load factor**, the fraction of slots in use, is what decides performance. When it passes about three quarters, real hash tables **rehash**: build a bigger table and re-insert every key, since each key's index depends on the table size.
+The **load factor**, the fraction of slots in use, is what decides performance. When it passes about three quarters, real hash tables **rehash**: build a bigger table and reinsert every key, since each key's index depends on the table size.
 """),
         Section("Dictionaries, sets and JSON", r"""
 A Python **dictionary** is a hash table. The rule for keys is that they must be **hashable**: Python must be able to calculate a hash for the key, and that hash must not change while the key is stored, or the key would no longer be in the slot its hash points to. Immutable built in types such as `int`, `str` and `tuple` are hashable, but a tuple only if everything inside it is hashable too. So `(1, 2)` can be a key, while `(1, [2])` cannot, because it contains a list.

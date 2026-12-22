@@ -1,7 +1,7 @@
 """AQA GCSE Computer Science 8525: a full length Paper 1 (Python) and Paper 2.
 
 Modelled on the 8525 past papers. Paper 1, Computational thinking and
-programming skills, is 90 marks in 2 hours: algorithms in AQA pseudo-code to
+programming skills, is 90 marks in 2 hours: algorithms in AQA pseudocode to
 trace and explain, Python to read, and programs to write, building to a long
 programming task. Paper 2, Computing concepts, is 90 marks in 1 hour 45 minutes
 across data representation, computer systems, networks, cyber security,
@@ -105,14 +105,14 @@ AQA_1 = Paper(
     title="GCSE Computer Science Paper 1: Computational Thinking and Programming Skills (Python)",
     course="GCSE Computer Science", board="AQA", code="8525/1B",
     minutes=120, marks=90, accent=ACC, spec="8525", full=True,
-    blurb="A full length 8525/1B paper: algorithms in AQA pseudo-code, data types, Boolean expressions, trace tables, searching and sorting, subroutines, testing, string handling, records, 2D lists, an authentication routine and a 9 mark car park program.",
+    blurb="A full length 8525/1B paper: algorithms in AQA pseudocode, data types, Boolean expressions, trace tables, searching and sorting, subroutines, testing, string handling, records, 2D lists, an authentication routine and a 9 mark car park program.",
     calculator="You must not use a calculator.",
     instructions=["Answer the questions that ask for program code in Python, using meaningful variable names and indentation.",
-                  "Algorithms in the figures are written in AQA pseudo-code or Python, as labelled."],
+                  "Algorithms in the figures are written in AQA pseudocode or Python, as labelled."],
     questions=[
         # ---------------------------------------------------- 01 algorithms
         tick("Shade **one** lozenge to show the best definition of an algorithm.",
-             ["*A sequence of steps that can be followed to complete a task", "A program written in a high-level language",
+             ["*A sequence of steps that can be followed to complete a task", "A program written in a high level language",
               "A diagram that shows how the parts of a system are connected", "A set of data used to test a program"],
              "An algorithm is a sequence of steps that solves a problem or completes a task. It is not tied to any language.",
              label="01.1"),
@@ -218,7 +218,7 @@ AQA_1 = Paper(
             ("A subroutine can be called many times, so code is reused rather than written again", ["reuse", "re-use", "called", "again", "many times", "rewrit", "repeat"]),
             ("Each subroutine can be written and tested on its own, or by different programmers, which makes the program easier to debug and maintain",
              ["test", "separately", "on its own", "independent", "different programmers", "team", "debug", "maintain", "decompos"]),
-        ], "A subroutine can be called whenever it is needed, so the code is written once and reused. Each subroutine is a small, self-contained part that can be tested on its own, or written by a different member of a team, so errors are easier to find and the program is easier to maintain.",
+        ], "A subroutine can be called whenever it is needed, so the code is written once and reused. Each subroutine is a small, self contained part that can be tested on its own, or written by a different member of a team, so errors are easier to find and the program is easier to maintain.",
               command="Explain", label="06.3"),
 
         # ---------------------------------------------------- 07 errors and testing
@@ -354,10 +354,10 @@ AQA_1 = Paper(
 
 FILMS = db(
     ("Film", ["FilmID INTEGER", "Title TEXT", "Genre TEXT", "Year INTEGER", "Minutes INTEGER"],
-     [(1, "Star Quest", "Sci-fi", 2019, 128), (2, "The Last Laugh", "Comedy", 2021, 95),
-      (3, "Deep Water", "Thriller", 2018, 110), (4, "Robot Rising", "Sci-fi", 2022, 141),
-      (5, "Holiday Mix-up", "Comedy", 2017, 88), (6, "Night Train", "Thriller", 2023, 102),
-      (7, "Moon Base", "Sci-fi", 2015, 150)]),
+     [(1, "Star Quest", "Sci fi", 2019, 128), (2, "The Last Laugh", "Comedy", 2021, 95),
+      (3, "Deep Water", "Thriller", 2018, 110), (4, "Robot Rising", "Sci fi", 2022, 141),
+      (5, "Holiday Mix up", "Comedy", 2017, 88), (6, "Night Train", "Thriller", 2023, 102),
+      (7, "Moon Base", "Sci fi", 2015, 150)]),
     ("Showing", ["ShowID INTEGER", "FilmID INTEGER", "Screen INTEGER", "StartTime TEXT"],
      [(101, 4, 1, "18:00"), (102, 2, 2, "18:30"), (103, 4, 2, "20:45"), (104, 6, 1, "21:00"), (105, 1, 3, "17:15")]),
 )
@@ -392,7 +392,7 @@ AQA_2 = Paper(
     questions=[
         # ---------------------------------------------------- 01 number bases and binary arithmetic
         boxes("Complete each conversion.",
-              [("1011 0101 in denary", "181"), ("200 as an 8-bit binary number", ["11001000"]),
+              [("1011 0101 in denary", "181"), ("200 as an 8 bit binary number", ["11001000"]),
                ("hexadecimal B7 in binary", ["10110111"]), ("0110 1110 in hexadecimal", ["6E"])],
               model="1011 0101 = 128 + 32 + 16 + 4 + 1 = 181. 200 = 128 + 64 + 8 = 1100 1000. B is 1011 and 7 is 0111. 0110 is 6 and 1110 is E: 6E.",
               label="01.1"),
@@ -401,11 +401,11 @@ AQA_2 = Paper(
             ("so it is easier for people to read and remember, and fewer mistakes are made copying it", ["easier", "read", "remember", "fewer mistakes", "fewer errors", "less likely"]),
         ], "Each hexadecimal digit stands for exactly four bits, so a byte is two hex digits instead of eight binary digits. That makes values much easier for people to read and remember, and fewer mistakes are made when copying them.",
               command="Explain", label="01.2"),
-        boxes("Add together the three binary numbers 0010 1101, 0100 0110 and 0001 0011. Give your answer as an 8-bit binary number, in two halves.",
+        boxes("Add together the three binary numbers 0010 1101, 0100 0110 and 0001 0011. Give your answer as an 8 bit binary number, in two halves.",
               [("Most significant four bits", ["1000"]), ("Least significant four bits", ["0110"])],
               model="Adding column by column, carrying where needed, gives 1000 0110. Check in denary: 45 + 70 + 19 = 134, and 134 = 128 + 4 + 2.",
               label="01.3"),
-        ans("Apply a logical left shift of three places to the binary number 0001 0110. Give the 8-bit result.", ["10110000"],
+        ans("Apply a logical left shift of three places to the binary number 0001 0110. Give the 8 bit result.", ["10110000"],
             model="Every bit moves three places left and zeros fill the gap on the right: 1011 0000.", width=10, label="01.4"),
         tick("Shade **one** lozenge to show the effect of the shift in 01.4 on the value of the number.",
              ["*It multiplies it by 8", "It multiplies it by 3", "It divides it by 8", "It adds 3 to it"],
@@ -453,9 +453,9 @@ AQA_2 = Paper(
              ["13"], 2, [("Multiplies each character's frequency by the length of its code", ["3 x 1", "3x1", "2 x 2", "2x2", "1 x 3", "1x3", "3 + 3 + 4 + 3", "3+3+4+3"])],
              model="A: 3 x 1 bit = 3. N: 2 x 2 bits = 4. B: 1 x 3 bits = 3. S: 1 x 3 bits = 3. 3 + 4 + 3 + 3 = 13 bits.",
              unit="bits", label="03.3"),
-        calc("Calculate how many bits are saved by storing BANANAS using Huffman coding instead of 7-bit ASCII. Show your working.",
-             ["36"], 2, [("Works out that 7-bit ASCII needs 49 bits", ["49", "7 x 7", "7x7", "7 × 7"])],
-             model="BANANAS has 7 characters, so 7-bit ASCII needs 7 x 7 = 49 bits. 49 - 13 = 36 bits saved.",
+        calc("Calculate how many bits are saved by storing BANANAS using Huffman coding instead of 7 bit ASCII. Show your working.",
+             ["36"], 2, [("Works out that 7 bit ASCII needs 49 bits", ["49", "7 x 7", "7x7", "7 × 7"])],
+             model="BANANAS has 7 characters, so 7 bit ASCII needs 7 x 7 = 49 bits. 49 - 13 = 36 bits saved.",
              unit="bits", label="03.4"),
 
         # ---------------------------------------------------- 04 Boolean logic
@@ -479,7 +479,7 @@ AQA_2 = Paper(
               ("A tiny, very fast storage location inside the CPU", "Register")],
              model="The ALU calculates and compares, the control unit coordinates, the clock keeps time, and registers hold the values being worked on.",
              label="05.1"),
-        write("Describe the fetch-execute cycle.", 3, [
+        write("Describe the fetch execute cycle.", 3, [
             ("The next instruction is fetched from main memory, using its address", ["fetch", "main memory", "ram", "address"]),
             ("The instruction is decoded by the control unit", ["decode"]),
             ("The instruction is executed, and the cycle repeats for the next instruction", ["execute", "carried out", "repeat", "next instruction"]),
@@ -492,16 +492,16 @@ AQA_2 = Paper(
         ], "A laptop gets carried around and knocked, and an SSD has no moving parts to damage. It is also faster, lighter and uses less power than a hard disk, so the laptop starts and loads quickly and its battery lasts longer.",
               command="Explain", label="05.3"),
         rows("Shade one lozenge in each row to show the type of translator described.", ["Compiler", "Interpreter", "Assembler"],
-             [("Translates a whole high-level program into machine code before it is run", "Compiler"),
-              ("Translates and executes a high-level program one line at a time", "Interpreter"),
+             [("Translates a whole high level program into machine code before it is run", "Compiler"),
+              ("Translates and executes a high level program one line at a time", "Interpreter"),
               ("Translates assembly language into machine code", "Assembler")],
              model="A compiler translates everything first, an interpreter translates and runs line by line, and an assembler translates assembly language.",
              label="05.4"),
-        write("Explain why most programs are written in high-level languages rather than low-level languages.", 2, [
-            ("High-level code uses English-like statements, so it is easier to read, write, understand and debug", ["english", "easier", "understand", "read", "debug", "quicker to write"]),
+        write("Explain why most programs are written in high level languages rather than low level languages.", 2, [
+            ("High level code uses English like statements, so it is easier to read, write, understand and debug", ["english", "easier", "understand", "read", "debug", "quicker to write"]),
             ("It is portable: it is not tied to one type of processor, and one statement can do the work of many machine code instructions",
              ["portable", "any processor", "different processors", "machine independent", "not specific", "many instructions", "different computers"]),
-        ], "High-level languages use English-like keywords, so programs are quicker to write and much easier to read and debug. They are also portable: the same program can be translated for different types of processor, whereas low-level code is written for one processor.",
+        ], "High level languages use English like keywords, so programs are quicker to write and much easier to read and debug. They are also portable: the same program can be translated for different types of processor, whereas low level code is written for one processor.",
               command="Explain", label="05.5"),
         tick("Shade **two** lozenges to show which statements about embedded systems are true.",
              ["*They are built into a larger device", "*They usually carry out one dedicated task",
@@ -550,12 +550,12 @@ AQA_2 = Paper(
               ("Secretly records what a user does, such as the keys they press", "Spyware")],
              model="A virus copies itself into other files, a trojan is disguised as something useful, and spyware secretly gathers information.",
              label="07.2"),
-        write("Describe the difference between black-box and white-box penetration testing.", 2, [
-            ("Black-box testing simulates an external attack by someone with no knowledge of the system and no login details",
+        write("Describe the difference between black box and white box penetration testing.", 2, [
+            ("Black box testing simulates an external attack by someone with no knowledge of the system and no login details",
              ["no knowledge", "external", "outside", "no information", "no credentials", "no login", "outsider"]),
-            ("White-box testing simulates an attack by a malicious insider who knows about the system and has some login details",
+            ("White box testing simulates an attack by a malicious insider who knows about the system and has some login details",
              ["insider", "employee", "inside", "knowledge of the system", "credentials", "knows", "login details", "staff"]),
-        ], "Black-box testing simulates an attack from outside: the testers are given no knowledge of the system and no login details. White-box testing simulates a malicious insider, such as an employee, who knows how the system works and has basic login details.",
+        ], "Black box testing simulates an attack from outside: the testers are given no knowledge of the system and no login details. White box testing simulates a malicious insider, such as an employee, who knows how the system works and has basic login details.",
               command="Describe", label="07.3"),
         write("Explain why automatic software updates help to protect a computer.", 2, [
             ("Updates contain patches that fix security vulnerabilities", ["patch", "fix", "vulnerab", "security hole", "weakness", "bug", "loophole"]),
@@ -574,15 +574,15 @@ AQA_2 = Paper(
               figure="**Figure 8**\n\n" + FILMS[1],
               model="FilmID uniquely identifies each film, so it is the primary key of Film. Showing uses FilmID to link each showing to a film, so in Showing it is a foreign key.",
               label="08.1"),
-        sql("Write an SQL query to find the Title and Year of every film in the Sci-fi genre. The newest film must be shown first.",
-            FILMS, "SELECT Title, Year\nFROM Film\nWHERE Genre = 'Sci-fi'\nORDER BY Year DESC",
+        sql("Write an SQL query to find the Title and Year of every film in the Sci fi genre. The newest film must be shown first.",
+            FILMS, "SELECT Title, Year\nFROM Film\nWHERE Genre = 'Sci fi'\nORDER BY Year DESC",
             [("SELECT Title, Year", "sorted(fields()) == ['title', 'year']"),
              ("FROM Film", "tables() == ['film']"),
-             ("WHERE Genre = 'Sci-fi'", "same_where('Film', \"Genre = 'Sci-fi'\")"),
-             ("ORDER BY Year DESC", "same_order('Film', 'Year DESC', \"Genre = 'Sci-fi'\")")],
+             ("WHERE Genre = 'Sci fi'", "same_where('Film', \"Genre = 'Sci fi'\")"),
+             ("ORDER BY Year DESC", "same_order('Film', 'Year DESC', \"Genre = 'Sci fi'\")")],
             model="Each clause earns its own mark. DESC puts the largest year, the newest film, first.",
-            wrong=["SELECT Title, Year FROM Film WHERE Genre = 'Sci-fi' ORDER BY Year",
-                   "SELECT * FROM Film WHERE Genre = 'Sci-fi' ORDER BY Year DESC"],
+            wrong=["SELECT Title, Year FROM Film WHERE Genre = 'Sci fi' ORDER BY Year",
+                   "SELECT * FROM Film WHERE Genre = 'Sci fi' ORDER BY Year DESC"],
             figure="", label="08.2"),
         sql("Write an SQL query to find the Title of the film and the StartTime of every showing on Screen 2.",
             FILMS, "SELECT Title, StartTime\nFROM Film, Showing\nWHERE Film.FilmID = Showing.FilmID\nAND Screen = 2",
@@ -619,10 +619,10 @@ AQA_2 = Paper(
              ["data protection", "gdpr", "consent", "lawful", "secure", "request", "subject access"]),
             ("Devices could be hacked to listen in or reach the home network, an offence under the Computer Misuse Act", ["hack", "computer misuse", "unauthorised", "security", "breach"]),
             ("Benefits: they help disabled, blind or elderly people, and are convenient", ["disab", "elderly", "older", "blind", "accessib", "convenien", "independen"]),
-            ("Environmental: always-on devices and the data centres behind them use energy", ["energy", "electricity", "data centre", "always on", "power", "carbon"]),
-            ("Manufacturing uses mined materials, and replaced devices become e-waste", ["e-waste", "waste", "landfill", "recycl", "materials", "manufactur", "mining", "rare"]),
+            ("Environmental: always on devices and the data centres behind them use energy", ["energy", "electricity", "data centre", "always on", "power", "carbon"]),
+            ("Manufacturing uses mined materials, and replaced devices become electronic waste", ["e-waste", "waste", "landfill", "recycl", "materials", "manufactur", "mining", "rare"]),
             ("Reaches a balanced conclusion", ["overall", "conclusion", "on balance", "however", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "Smart speakers are always listening for their wake word, which raises obvious privacy concerns: recordings of private conversations can be stored on the company's servers, and the data gathered about a household can be used to target advertising. Legally, the company must follow the Data Protection Act 2018, processing personal data lawfully, keeping it secure, not keeping it for longer than needed and letting users see what is held about them. Poorly secured devices could also be hacked to listen in or to reach the rest of the home network, which is an offence under the Computer Misuse Act 1990. On the other hand, voice control is a real benefit for people who are blind, disabled or elderly, helping them live independently. Environmentally, the devices are always on, and every request is processed in energy-hungry data centres; making them uses mined materials, and old devices add to e-waste. On balance smart speakers are useful, especially for accessibility, but users should review privacy settings and companies must handle the data responsibly.",
+        ], "Smart speakers are always listening for their wake word, which raises obvious privacy concerns: recordings of private conversations can be stored on the company's servers, and the data gathered about a household can be used to target advertising. Legally, the company must follow the Data Protection Act 2018, processing personal data lawfully, keeping it secure, not keeping it for longer than needed and letting users see what is held about them. Poorly secured devices could also be hacked to listen in or to reach the rest of the home network, which is an offence under the Computer Misuse Act 1990. On the other hand, voice control is a real benefit for people who are blind, disabled or elderly, helping them live independently. Environmentally, the devices are always on, and every request is processed in energy hungry data centres; making them uses mined materials, and old devices add to electronic waste. On balance smart speakers are useful, especially for accessibility, but users should review privacy settings and companies must handle the data responsibly.",
               command="Discuss", label="09"),
     ],
 )

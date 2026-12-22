@@ -347,8 +347,8 @@ PLACEMENTS = {
         "Purpose": ["!diagram imedia-purpose-wheel"],
     },
     ("ks4/imedia", "job-roles-in-media"): {
-        "Pre-production roles": ["!diagram imedia-production-pipeline"],
-        "Production and post-production roles": ["!illus imedia-phases"],
+        "Pre production roles": ["!diagram imedia-production-pipeline"],
+        "Production and post production roles": ["!illus imedia-phases"],
     },
     ("ks4/imedia", "client-requirements-and-the-brief"): {
         "What a client brief contains": ["!diagram imedia-brief-anatomy"],
@@ -381,7 +381,7 @@ PLACEMENTS = {
             "!diagram imedia-navigation-structures",
             "!illus imedia-navigation-depth",
             "!diagram imedia-asset-table-example"],
-        "What every pre-production document must carry": [
+        "What every pre production document must carry": [
             "!diagram imedia-doc-essentials"],
     },
     ("ks4/imedia", "work-planning-and-workflow"): {

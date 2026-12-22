@@ -198,7 +198,7 @@ def _superellipse(cx, cy, rx, ry, n, colour, pts=48):
 
 @diagram("ai-latent-space")
 def _latent_space():
-    """A grid of shapes decoded from a two-number latent space."""
+    """A grid of shapes decoded from a two number latent space."""
     body = [text(380, 22, "A latent space: every point decodes to something, and neighbours look "
                  "alike", 12, 650, fill=MUTED)]
     N, C = 7, 40
@@ -225,7 +225,7 @@ def _latent_space():
     body.append(circle(b[0], b[1], 7, fill=AMBER, stroke=FILL, w=2))
     LX = 400
     body.append(text(LX, 74, "Each cell shows what the decoder makes", 10.5, 750, fill=INK, anchor="start"))
-    body.append(text(LX, 90, "from that point of a two-number latent space.", 10.5, 750, fill=INK, anchor="start"))
+    body.append(text(LX, 90, "from that point of a two number latent space.", 10.5, 750, fill=INK, anchor="start"))
     body.append(text(LX, 120, "Moving right makes shapes squarer;", 10.5, 650, fill=MUTED, anchor="start"))
     body.append(text(LX, 136, "moving down makes them wider.", 10.5, 650, fill=MUTED, anchor="start"))
     body.append(text(LX, 166, "The amber walk between two codes morphs", 10.5, 750, fill=tv(ORANGE), anchor="start"))
@@ -233,7 +233,7 @@ def _latent_space():
     body.append(text(LX, 198, "through every shape in between.", 10.5, 750, fill=tv(ORANGE), anchor="start"))
     body.append(text(LX, 228, "In a model of faces, directions like these", 10.5, 650, fill=MUTED, anchor="start"))
     body.append(text(LX, 244, "might add a smile, or turn the head.", 10.5, 650, fill=MUTED, anchor="start"))
-    desc = ("An illustration of a decoder's two-number latent space as a 7 by 7 grid. Each cell shows "
+    desc = ("An illustration of a decoder's two number latent space as a 7 by 7 grid. Each cell shows "
             "the shape decoded from that point: from left to right the shapes change from diamonds "
             "through circles to rounded squares, and from top to bottom from tall and narrow to wide, "
             "with colours shifting gradually. A dashed amber line from one code to another crosses "
@@ -485,7 +485,7 @@ def _diffusion_forward():
             "and 0.96, mostly noise; and step 1000, pure noise. Adding noise needs no learning; the "
             "network learns the reverse.")
     return figure("ai-dfwd", 760, 240, "".join(body), "The forward process", desc,
-                  "Amounts from the 1,000-step schedule of the 2020 diffusion paper.")
+                  "Amounts from the 1,000 step schedule of the 2020 diffusion paper.")
 
 
 # ===================================================== denoiser training
@@ -618,7 +618,7 @@ def _diffusion_reverse():
 @diagram("ai-guidance")
 def _guidance():
     """Guided noise = unconditional + w × (conditional − unconditional)."""
-    body = [text(380, 22, "Classifier-free guidance: go further in the direction the prompt points",
+    body = [text(380, 22, "Classifier free guidance: go further in the direction the prompt points",
                  12, 650, fill=MUTED)]
     O = (100, 232)
     U = (240, 196)
@@ -635,7 +635,7 @@ def _guidance():
     body.append(arrow(O[0], O[1], G[0], G[1], AMBER, 3.2))
     body.append(_halo(G[0] - 12, G[1] - 6, "guided step, w = 3", 10.5, 800, "end"))
     LX = 500
-    lines_ = [("w = 1: plain prompt-following,", INK, 750), ("varied results", MUTED, 650),
+    lines_ = [("w = 1: plain prompt following,", INK, 750), ("varied results", MUTED, 650),
               ("w ≈ 7: a common setting:", INK, 750), ("closely matches the prompt", MUTED, 650),
               ("w = 20: very literal, little", INK, 750), ("variety, harsh colours", MUTED, 650)]
     for k, (s, col, wgt) in enumerate(lines_):
@@ -649,7 +649,7 @@ def _guidance():
             "follows the prompt plainly with varied results; w around 7 is common and matches the "
             "prompt closely; w = 20 is very literal with little variety. The formula: guided equals "
             "no prompt plus w times, with prompt minus no prompt.")
-    return figure("ai-guide", 760, 276, "".join(body), "Classifier-free guidance", desc,
+    return figure("ai-guide", 760, 276, "".join(body), "Classifier free guidance", desc,
                   "Two predictions per step, combined: the price of guidance is twice the work.")
 
 
@@ -684,7 +684,7 @@ def _latent_diffusion():
     body.append(text(538, 108, "× 30 steps", 10.5, 800, fill=tv(VIOLET), anchor="start"))
     body.append(path("M164 180 C 230 240, 330 200, 360 140", stroke=AMBER, w=2, dash="5 4"))
     body.append(arrow(357, 148, 362, 136, AMBER, 2))
-    body.append(text(244, 240, "cross-attention reads the words", 9.6, 750, fill=tv(ORANGE)))
+    body.append(text(244, 240, "cross attention reads the words", 9.6, 750, fill=tv(ORANGE)))
     body.append(arrow(416, 140, 416, 176, LINE, 1.6))
     for i in range(6):
         for j in range(6):
@@ -702,7 +702,7 @@ def _latent_diffusion():
                      "times less work per step.", 10, 700, fill=MUTED))
     desc = ("A prompt, a red fox in the snow, goes through a pink text encoder into word embeddings. "
             "A random latent of 64 by 64 by 4 numbers goes into a violet denoiser, a U-Net or "
-            "transformer, which runs about 30 times, reading the words through cross-attention, "
+            "transformer, which runs about 30 times, reading the words through cross attention, "
             "shown as a dashed amber line. The clean latent goes through a blue decoder, which "
             "outputs a 512 by 512 picture of a fox. Denoising 16,384 latent numbers instead of "
             "786,432 pixel values is 48 times less work per step.")

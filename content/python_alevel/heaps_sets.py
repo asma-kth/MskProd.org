@@ -10,13 +10,13 @@ TOPIC = Topic(
     spec="A Level 7",
     icon="i-layers",
     minutes=50,
-    blurb="Three structures that make real programs fast: the binary heap behind every priority queue, the trie behind autocomplete, and union-find for spotting connected groups, finishing with Kruskal's and Prim's minimum spanning trees.",
+    blurb="Three structures that make real programs fast: the binary heap behind every priority queue, the trie behind autocomplete, and union find for spotting connected groups, finishing with Kruskal's and Prim's minimum spanning trees.",
     fact="Every time your phone suggests the rest of a word, a structure very like a trie is doing the work. Typing three letters narrows millions of words to a handful, and the lookup takes the same few steps whether the dictionary holds a thousand words or a billion.",
     sections=[
         Section("The binary heap", r"""
 A priority queue has to answer one question again and again: *which waiting item is the smallest?* A sorted list answers it instantly but is slow to insert into, because everything after the new item has to shift along. An unsorted list inserts instantly but needs a full scan to find the smallest. A **binary heap** is the compromise: it keeps the items only *partly* ordered, which is just enough.
 
-A heap is a **complete binary tree**: every level is full except possibly the last, which fills from the left. In a **min-heap** it also obeys the **heap property**:
+A heap is a **complete binary tree**: every level is full except possibly the last, which fills from the left. In a **min heap** it also obeys the **heap property**:
 
 !key The heap property :: Every parent is less than or equal to both of its children. So the smallest item is always at the root, and nothing is promised about the order of items that are not directly above or below each other.
 
@@ -116,11 +116,11 @@ def heap_sort(values):
 print(heap_sort([9, 4, 7, 1, 8, 2, 6]))
 ```
 
-`heapq` is Python's built in heap. It works on an ordinary list and keeps a **min-heap**. `heapify` builds a heap from a list in O(n), faster than pushing items one at a time.
+`heapq` is Python's built in heap. It works on an ordinary list and keeps a **min heap**. `heapify` builds a heap from a list in O(n), faster than pushing items one at a time.
 
 ### The top k problem
 
-How would you find the five highest scores out of a hundred thousand? Sorting everything costs O(n log n) and holds every score in memory. A heap does better. Keep a small min-heap of the best k seen so far. Its root is the *weakest* of the best, so a new score only matters if it beats the root, and then it replaces it.
+How would you find the five highest scores out of a hundred thousand? Sorting everything costs O(n log n) and holds every score in memory. A heap does better. Keep a small min heap of the best k seen so far. Its root is the *weakest* of the best, so a new score only matters if it beats the root, and then it replaces it.
 
 ```python
 import heapq
@@ -221,16 +221,16 @@ Looking up a word takes one step per letter, so the cost depends on the **length
 
 | | Hash table of words | Trie |
 | Is this exact word present? | O(1) on average | O(length) |
-| All words starting with a prefix | Must check every key, O(n) | Follow the prefix, then walk the sub-tree |
+| All words starting with a prefix | Must check every key, O(n) | Follow the prefix, then walk the sub tree |
 | Words in alphabetical order | Needs a separate sort | Free, by visiting letters in order |
 | Memory | Compact | Heavier: a node for every letter, though shared prefixes are stored once |
 
 !key When to choose a trie :: Choose it when the questions are about *prefixes*: autocomplete, spell checking suggestions, phone number lookup, IP routing tables. If you only ever ask "is this exact key here?", a dictionary is simpler and smaller.
 """),
-        Section("Disjoint sets and union-find", r"""
+        Section("Disjoint sets and union find", r"""
 A social network wants to know whether two people are connected through a chain of friends. A game wants to know whether two rooms are joined. A network engineer wants to know whether adding a cable would join two groups that are already connected. All are asking: **are these two items in the same group?**, with groups that keep merging.
 
-A **disjoint set** structure, usually called **union-find**, answers it with two operations:
+A **disjoint set** structure, usually called **union find**, answers it with two operations:
 
 - `find(x)` returns the **representative** (the root) of the group that holds x
 - `union(a, b)` merges the groups that hold a and b
@@ -303,7 +303,7 @@ Both algorithms below are **greedy**: they repeatedly take the cheapest choice a
 
 ### Kruskal's algorithm
 
-Sort all edges by weight. Take them in order, and **accept an edge unless it would form a cycle**. Union-find answers "would it form a cycle?" in one call: if both ends are already in the same group, the edge is a cycle.
+Sort all edges by weight. Take them in order, and **accept an edge unless it would form a cycle**. Union find answers "would it form a cycle?" in one call: if both ends are already in the same group, the edge is a cycle.
 
 ```python
 class DisjointSets:
@@ -387,18 +387,18 @@ Different algorithms, same total: when edge weights tie, there can be more than 
 
 | | Kruskal | Prim |
 | Grows | a forest of trees that merge | one tree |
-| Key structure | sorted edges and union-find | priority queue |
+| Key structure | sorted edges and union find | priority queue |
 | Suits | sparse graphs, few edges | dense graphs, many edges |
 """),
     ],
     keyterms=[
         ("Heap", "A complete binary tree stored in a list, in which every parent is ordered with respect to its children."),
-        ("Heap property", "In a min-heap, every parent is less than or equal to its children, so the smallest item is at the root."),
+        ("Heap property", "In a min heap, every parent is less than or equal to its children, so the smallest item is at the root."),
         ("Sift up", "Swapping a newly added item with its parent until the heap property holds."),
         ("Sift down", "Swapping the item moved to the root with its smaller child until the heap property holds."),
         ("Heap sort", "Sorting by building a heap and repeatedly removing the smallest item. O(n log n)."),
         ("Trie", "A tree in which each node is a letter and each path from the root spells a prefix, used to search by prefix."),
-        ("Disjoint set (union-find)", "A structure that keeps items in non overlapping groups, supporting find (which group?) and union (merge two groups)."),
+        ("Disjoint set (union find)", "A structure that keeps items in non overlapping groups, supporting find (which group?) and union (merge two groups)."),
         ("Path compression", "Making every item passed during a find point directly at the root, so later finds are quicker."),
         ("Spanning tree", "A tree that connects every vertex of a graph using the fewest edges, with no cycles."),
         ("Minimum spanning tree", "The spanning tree with the smallest total edge weight."),
@@ -421,7 +421,7 @@ Heaps and trees of this kind are an extension beyond the specification list, so 
         "Mixing up a minimum spanning tree with a shortest path: one connects everything cheaply, the other goes from A to B cheaply.",
     ],
     quiz=[
-        Q("In a min-heap, which item is always at the root?",
+        Q("In a min heap, which item is always at the root?",
           ["The smallest item", "The largest item", "The item added first", "The item added most recently"], 0,
           "The heap property says every parent is no larger than its children, so the smallest item rises to the root."),
         Q("A heap is stored in a list with the first item at index 0. Where is the left child of the item at index 3?",
@@ -441,11 +441,11 @@ Heaps and trees of this kind are an extension beyond the specification list, so 
         Q("What is a trie mainly used for?",
           ["Finding all the words that begin with a given prefix", "Sorting numbers into ascending order",
            "Finding the shortest path in a weighted graph", "Detecting cycles in a graph"], 0,
-          "Following the prefix letter by letter leads to a node whose sub-tree holds every word with that prefix."),
+          "Following the prefix letter by letter leads to a node whose sub tree holds every word with that prefix."),
         Q("A trie holds 50 000 words. About how many steps does it take to check whether the 4 letter word 'care' is in it?",
           ["About 4", "About 50 000", "About 16", "About 200 000"], 0,
           "One step per letter. The cost depends on the length of the word, not on the number of words stored."),
-        Q("What does path compression do in a union-find structure?",
+        Q("What does path compression do in a union find structure?",
           ["Points every item passed during a find straight at the root", "Merges two groups into one",
            "Removes an item from its group", "Sorts the groups by size"], 0,
           "It flattens the tree, so the next find from any of those items takes a single step."),
@@ -455,15 +455,15 @@ Heaps and trees of this kind are an extension beyond the specification list, so 
         Q("In Kruskal's algorithm, when is the next cheapest edge rejected?",
           ["When both of its ends are already in the same group, so it would form a cycle", "When it is the heaviest edge in the graph",
            "When it touches the starting vertex", "When another edge has the same weight"], 0,
-          "Union-find reports that the two ends are already connected, so adding the edge would only create a cycle."),
+          "Union find reports that the two ends are already connected, so adding the edge would only create a cycle."),
     ],
     exam=[
-        EQ("State what is meant by the heap property of a min-heap.", 2, [
+        EQ("State what is meant by the heap property of a min heap.", 2, [
             MP("Every parent is less than or equal to (smaller than) its children", ["parent", "less than", "smaller", "children", "child", "no larger"]),
             MP("So the smallest item is at the root", ["root", "smallest", "top", "minimum", "lowest"]),
-        ], "In a min-heap every parent node is less than or equal to each of its children. This means that the smallest item in the heap is always at the root.",
+        ], "In a min heap every parent node is less than or equal to each of its children. This means that the smallest item in the heap is always at the root.",
            command="State"),
-        EQ("The array shown holds a min-heap, with the first item at index 0. The value 3 is added to the heap and the heap property is restored by sifting up. Show the contents of the array after the value has been added and the heap property restored.", 4, [
+        EQ("The array shown holds a min heap, with the first item at index 0. The value 3 is added to the heap and the heap property is restored by sifting up. Show the contents of the array after the value has been added and the heap property restored.", 4, [
             MP("3 is added at the end of the array (index 6)", ["end", "index 6", "last", "added at"]),
             MP("3 is compared with its parent 4 (index 2) and the two are swapped", ["4", "swap", "parent", "index 2"]),
             MP("3 is compared with its new parent 2 and no swap is needed", ["2", "no swap", "stops", "smaller than 3", "less than 3"]),
@@ -506,7 +506,7 @@ If x is its own parent it is the root and is returned. Otherwise find is called 
             MP("The trie returns the suggestions in alphabetical order without extra sorting", ["alphabetical", "order", "sorted", "sort"]),
             MP("A trie uses more memory because it has a node for each letter, although shared prefixes are stored once", ["memory", "space", "nodes", "shared", "more"]),
             MP("A reasoned conclusion: a trie is better for suggestions, a hash table for exact matches only", ["conclusion", "trie is better", "better choice", "overall", "i would", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "A trie is the better choice. As the user types, the program follows the letters typed so far down the trie, and every term in the sub-tree below that point is a suggestion. The time taken depends on the length of the prefix and not on how many terms are stored, and the terms can be produced in alphabetical order without sorting them. A hash table can only look up a whole key, so to find the terms starting with a prefix it would have to check every key, which is O(n) for each keystroke. The trie does use more memory, because it needs a node for every letter, although terms that share a beginning share those nodes. A hash table would only be better if the program needed exact matches, so for search suggestions the trie should be used.",
+        ], "A trie is the better choice. As the user types, the program follows the letters typed so far down the trie, and every term in the sub tree below that point is a suggestion. The time taken depends on the length of the prefix and not on how many terms are stored, and the terms can be produced in alphabetical order without sorting them. A hash table can only look up a whole key, so to find the terms starting with a prefix it would have to check every key, which is O(n) for each keystroke. The trie does use more memory, because it needs a node for every letter, although terms that share a beginning share those nodes. A hash table would only be better if the program needed exact matches, so for search suggestions the trie should be used.",
            command="Discuss"),
     ],
 )

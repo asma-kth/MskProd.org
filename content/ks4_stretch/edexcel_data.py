@@ -42,7 +42,7 @@ LESSONS = [
                   explain="It is also used for memory addresses and machine code listings."),
         ],
         short=[
-            Written("Explain why computers use binary rather than a ten-state system.", 2, [
+            Written("Explain why computers use binary rather than a ten state system.", 2, [
                 MP("Components have two stable states, such as on and off",
                    ["two states", "two stable", "on and off", "on or off", "transistor", "switch", "charged"]),
                 MP("Two states are reliable even with noise, while ten would be misread",
@@ -321,7 +321,7 @@ LESSONS = [
                            "It is easier to divide by", "It was chosen at random"],
                   explain="1024 is the nearest power of two to a thousand."),
             Blitz("Which storage is volatile?",
-                  options=["RAM", "A hard disk drive", "A solid state drive", "A Blu-ray disc"],
+                  options=["RAM", "A hard disk drive", "A solid state drive", "A Blu ray disc"],
                   explain="RAM loses its contents when the power is removed."),
             Blitz("Why is a solid state drive faster than a hard disk drive?",
                   options=["It has no moving head to position", "It spins faster", "It stores less data",
@@ -329,7 +329,7 @@ LESSONS = [
                   explain="Access takes the same time wherever the data is stored."),
             Blitz("Which is the cheapest to post out to customers, disc by disc?",
                   options=["Optical", "Solid state", "Magnetic", "RAM"],
-                  explain="CDs, DVDs and Blu-ray discs cost very little each."),
+                  explain="CDs, DVDs and Blu ray discs cost very little each."),
             Blitz("Lossy compression lets the original file be recovered exactly.", kind="tf", answer=False,
                   explain="It removes data permanently."),
             Blitz("Which file must use lossless compression?",
@@ -347,7 +347,7 @@ LESSONS = [
                   explain="3072 / 1024 = 3."),
             Blitz("Which storage reads pits and lands with a laser?",
                   options=["Optical", "Magnetic", "Solid state", "RAM"],
-                  explain="CDs, DVDs and Blu-ray discs are optical."),
+                  explain="CDs, DVDs and Blu ray discs are optical."),
         ],
         short=[
             Written("Explain the difference between lossy and lossless compression.", 2, [
@@ -387,11 +387,11 @@ LESSONS = [
                 MP("Review copies: optical discs", ["optical", "blu-ray", "dvd", "disc", "discs"]),
                 MP("Because discs are cheap to post, and read only", ["post", "posted", "distribute", "read only",
                                                                       "cannot be altered", "cheap per disc"]),
-                MP("A trade-off: solid state costs more per gigabyte", ["expensive", "cost more", "costs more",
+                MP("A trade off: solid state costs more per gigabyte", ["expensive", "cost more", "costs more",
                                                                         "price"]),
-                MP("A trade-off: magnetic is slower, but the archive is rarely accessed",
+                MP("A trade off: magnetic is slower, but the archive is rarely accessed",
                    ["slower", "moving head", "rarely", "speed matters less"]),
-            ], "For the 50 TB archive, magnetic hard disk drives, because they have the lowest cost per terabyte and very large capacities; they are slower, because a head must move, but archived footage is rarely accessed, so speed matters less. For the editors' workstations, solid state drives, because they have the fastest access, so huge video files load quickly; they cost more per gigabyte, but the editors' time is worth it. For the review copies, optical Blu-ray discs, because they are cheap per disc, easy to post, and read only, so critics cannot alter the film.",
+            ], "For the 50 TB archive, magnetic hard disk drives, because they have the lowest cost per terabyte and very large capacities; they are slower, because a head must move, but archived footage is rarely accessed, so speed matters less. For the editors' workstations, solid state drives, because they have the fastest access, so huge video files load quickly; they cost more per gigabyte, but the editors' time is worth it. For the review copies, optical Blu ray discs, because they are cheap per disc, easy to post, and read only, so critics cannot alter the film.",
                command="Recommend",
                frame=["For the archive", "For the workstations", "For the review copies", "This is because"]),
             Written("A school sends three files by email: a photo of the school play, a spreadsheet of pupils' marks and a recording of the choir. Discuss which type of compression suits each file, and why compression is used at all.", 6, [
@@ -459,7 +459,7 @@ LESSONS = [
                 SortItem("Fast access wherever the data is stored", 1, "No head to move means equal speed everywhere."),
                 SortItem("Silent, durable and low power for laptops", 1, "Solid state suits portable devices."),
                 SortItem("A finite number of write cycles per cell", 1, "Flash cells wear out eventually."),
-                SortItem("Pits and lands read by a laser", 2, "That is a CD, DVD or Blu-ray disc."),
+                SortItem("Pits and lands read by a laser", 2, "That is a CD, DVD or Blu ray disc."),
                 SortItem("Cheap to post out to customers", 2, "Optical discs cost very little each."),
                 SortItem("Read only formats cannot be altered", 2, "Useful for distributing software or films."),
                 SortItem("Low capacity and slow", 2, "Optical is the slowest and smallest of the three."),

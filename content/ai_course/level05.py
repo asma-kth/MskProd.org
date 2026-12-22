@@ -10,8 +10,8 @@ L5_1 = Topic(
     icon="i-gauge",
     minutes=36,
     exam_title=NEA,
-    blurb="How a model measures its own mistakes with a single number, why cross-entropy punishes confident errors, what a loss landscape looks like in 3D, and how derivatives and gradients point the way downhill.",
-    fact="Every large language model is trained by making one number smaller: the average cross-entropy loss of its next-word predictions. Months of computing and billions of parameters, all in the service of nudging that single number down.",
+    blurb="How a model measures its own mistakes with a single number, why cross entropy punishes confident errors, what a loss landscape looks like in 3D, and how derivatives and gradients point the way downhill.",
+    fact="Every large language model is trained by making one number smaller: the average cross entropy loss of its next word predictions. Months of computing and billions of parameters, all in the service of nudging that single number down.",
     sections=[
         Section("What a loss function is", """
 To improve, a model needs to know how wrong it is, as one number. That number is the **loss** (also called the cost or error), and the formula that produces it is the **loss function**. Training means changing the parameters to make the loss as small as possible.
@@ -26,14 +26,14 @@ For the revision data from Level 4, with b held at 33.2, a slope of 3 badly unde
 | Task | Loss function | Formula for one example |
 | Regression | **Mean squared error** | (y − prediction)² |
 | Regression with outliers | **Mean absolute error** | the size of (y − prediction) |
-| Yes or no classification | **Binary cross-entropy** (log loss) | −[y × log p + (1 − y) × log(1 − p)] |
-| Choosing one of many classes | **Categorical cross-entropy** | −log(probability given to the correct class) |
+| Yes or no classification | **Binary cross entropy** (log loss) | −[y × log p + (1 − y) × log(1 − p)] |
+| Choosing one of many classes | **Categorical cross entropy** | −log(probability given to the correct class) |
 
 Here p is the probability the model gave to "yes", and y is 1 for yes and 0 for no. The loss over a dataset is the average over all the examples.
 
-### Why cross-entropy?
+### Why cross entropy?
 
-Cross-entropy only looks at the probability the model gave to the **right** answer, and takes the negative logarithm.
+Cross entropy only looks at the probability the model gave to the **right** answer, and takes the negative logarithm.
 
 !diagram ai-cross-entropy
 
@@ -44,10 +44,10 @@ Cross-entropy only looks at the probability the model gave to the **right** answ
 | 0.1 | 2.30 |
 | 0.01 | 4.61 |
 
-Being confidently wrong is punished brutally: the loss heads to infinity as p heads to 0. That pushes a classifier to be honest about uncertainty. A language model's training loss is exactly this, averaged over every next-word prediction it makes.
+Being confidently wrong is punished brutally: the loss heads to infinity as p heads to 0. That pushes a classifier to be honest about uncertainty. A language model's training loss is exactly this, averaged over every next word prediction it makes.
 """),
         Section("The loss landscape", """
-With two parameters, w and b, the loss is a **surface** over the w-b plane: a landscape whose height at each point is the loss of that line.
+With two parameters, w and b, the loss is a **surface** over the plane of w and b: a landscape whose height at each point is the loss of that line.
 
 !diagram ai-loss-surface
 
@@ -101,7 +101,7 @@ You can estimate a derivative without any calculus: nudge the parameter a tiny a
 
 This is how engineers check that their gradient code is correct, called **gradient checking**. But it is far too slow to train with: a model with a billion parameters would need two billion loss calculations for a single step. **Backpropagation** (Level 7) gets every partial derivative at once for the cost of about one extra pass through the model, which is what makes deep learning possible at all.
 """),
-        Section("Hands-on: losses and gradients in code", """
+        Section("Hands on: losses and gradients in code", """
 ### The loss curve, drawn in text
 
 ```python
@@ -152,7 +152,7 @@ for w, b in [(0, 0), (10, 40), (6.52, 33.23)]:
 
 At (0, 0) both gradients are large and negative, so increasing w and b reduces the loss. At (10, 40) they are positive: the line is too high. At the least squares answer they are almost exactly zero, which is how you recognise the bottom of the bowl.
 
-### Cross-entropy
+### Cross entropy
 
 ```python
 import math
@@ -164,7 +164,7 @@ for p in [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]:
         Section("Level check", """
 + Explain what a loss function is and why it is a function of the parameters
 + Choose a suitable loss for regression and for classification
-+ Calculate cross-entropy for a prediction and explain why confident mistakes cost so much
++ Calculate cross entropy for a prediction and explain why confident mistakes cost so much
 + Describe a loss landscape and what its lowest point represents
 + Calculate a derivative with the power rule and explain what its sign and size mean
 + Explain what the gradient is and why we step in the opposite direction
@@ -173,7 +173,7 @@ for p in [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]:
     keyterms=[
         ("Loss function", "A formula giving one number that measures how wrong a model's predictions are; training minimises it."),
         ("Mean squared error", "The average of the squared differences between predictions and true values."),
-        ("Cross-entropy", "A classification loss: the negative logarithm of the probability given to the correct answer."),
+        ("Cross entropy", "A classification loss: the negative logarithm of the probability given to the correct answer."),
         ("Loss landscape", "The surface formed by the loss over every possible setting of the parameters."),
         ("Minimum", "The lowest point of the loss: the best parameters for the training data."),
         ("Derivative", "The slope of a function at a point: how fast its output changes as its input changes."),
@@ -185,18 +185,18 @@ for p in [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]:
     mistakes=[
         "Thinking the loss is a function of the input data. During training the data is fixed and the loss changes with the parameters.",
         "Stepping in the direction of the gradient. The gradient points uphill; descent goes the opposite way.",
-        "Using mean squared error for a classifier that outputs probabilities. Cross-entropy trains them far better.",
+        "Using mean squared error for a classifier that outputs probabilities. Cross entropy trains them far better.",
         "Assuming a zero gradient always means the best answer. It can also be a saddle point or a local minimum.",
         "Believing numerical gradients are used for training. They are only used to check code, because they are far too slow.",
     ],
     grade="""
-### Where cross-entropy comes from
+### Where cross entropy comes from
 
-Cross-entropy comes from **information theory**, founded by Claude Shannon in 1948. The information in an event with probability p is −log₂ p bits: a fair coin flip carries 1 bit, a 1 in 1,024 event carries 10. Cross-entropy measures how many bits, on average, you would need to encode what really happened using the model's probabilities. A perfect model needs the fewest. So when a language model's loss falls, it is literally becoming a better compressor of text, which is why some researchers describe prediction and compression as two sides of the same coin.
+Cross entropy comes from **information theory**, founded by Claude Shannon in 1948. The information in an event with probability p is −log₂ p bits: a fair coin flip carries 1 bit, a 1 in 1,024 event carries 10. Cross entropy measures how many bits, on average, you would need to encode what really happened using the model's probabilities. A perfect model needs the fewest. So when a language model's loss falls, it is literally becoming a better compressor of text, which is why some researchers describe prediction and compression as two sides of the same coin.
 
 ### Maximum likelihood
 
-Minimising cross-entropy is the same as choosing the parameters that make the training data most probable under the model, called **maximum likelihood estimation**. Minimising mean squared error is maximum likelihood too, if the noise is assumed to follow a normal distribution. Behind the formulas sits one idea: choose the model under which what you saw was most likely.
+Minimising cross entropy is the same as choosing the parameters that make the training data most probable under the model, called **maximum likelihood estimation**. Minimising mean squared error is maximum likelihood too, if the noise is assumed to follow a normal distribution. Behind the formulas sits one idea: choose the model under which what you saw was most likely.
 """,
     quiz=[
         Q("During training, what is the loss a function of?",
@@ -206,13 +206,13 @@ Minimising cross-entropy is the same as choosing the parameters that make the tr
            "The time the model has been training"], 0,
           "Each setting of the parameters gives a different model and so a different loss."),
         Q("Which loss is the usual choice for a classifier that outputs probabilities?",
-          ["Cross-entropy", "Mean squared error", "Mean absolute error",
+          ["Cross entropy", "Mean squared error", "Mean absolute error",
            "Accuracy"], 0,
-          "Cross-entropy uses the probability given to the correct class and punishes confident mistakes heavily."),
-        Q("A model gives the correct class a probability of 0.5. What is its cross-entropy loss, −ln 0.5?",
+          "Cross entropy uses the probability given to the correct class and punishes confident mistakes heavily."),
+        Q("A model gives the correct class a probability of 0.5. What is its cross entropy loss, −ln 0.5?",
           ["About 0.69", "About 0.05", "About 2.30", "Exactly 0.5"], 0,
           "ln 0.5 ≈ −0.693, so the loss is about 0.69."),
-        Q("What happens to cross-entropy loss as the probability given to the right answer approaches 0?",
+        Q("What happens to cross entropy loss as the probability given to the right answer approaches 0?",
           ["It grows towards infinity", "It falls towards 0",
            "It stays at a constant value", "It becomes negative"], 0,
           "−ln p grows without limit as p shrinks, so confident mistakes are punished brutally."),
@@ -247,12 +247,12 @@ Minimising cross-entropy is the same as choosing the parameters that make the tr
           "Like height contours on a walking map, the rings close in on the minimum."),
     ],
     exam=[
-        EQ("Explain why cross-entropy is a better loss than accuracy for training a classifier.", 4,
-           [MP("Cross-entropy uses the predicted probability of the correct class", ["probability", "confidence", "how sure"]),
+        EQ("Explain why cross entropy is a better loss than accuracy for training a classifier.", 4,
+           [MP("Cross entropy uses the predicted probability of the correct class", ["probability", "confidence", "how sure"]),
             MP("It gives larger loss for confident wrong answers", ["confident", "punish", "large loss", "infinity", "heavily"]),
             MP("It changes smoothly, so gradients exist / small improvements are rewarded", ["smooth", "gradient", "small change", "continuous", "derivative"]),
             MP("Accuracy only counts right or wrong / is flat so gives no gradient", ["right or wrong", "flat", "no gradient", "does not change", "step", "count"])],
-           "Cross-entropy uses the probability the model gave to the correct class, so it measures how confident the model was as well as whether it was right, and it punishes confident wrong answers very heavily. Because it changes smoothly as the probabilities change, it has a gradient, so even a small improvement lowers the loss and gradient descent knows which way to move. Accuracy only counts right or wrong, so it stays flat while the model improves slightly, giving no gradient to learn from.",
+           "Cross entropy uses the probability the model gave to the correct class, so it measures how confident the model was as well as whether it was right, and it punishes confident wrong answers very heavily. Because it changes smoothly as the probabilities change, it has a gradient, so even a small improvement lowers the loss and gradient descent knows which way to move. Accuracy only counts right or wrong, so it stays flat while the model improves slightly, giving no gradient to learn from.",
            command="Explain"),
         EQ("For L(w) = (w − 4)², calculate dL/dw at w = 1 and explain what the answer tells you.", 3,
            [MP("dL/dw = 2(w − 4)", ["2(w - 4)", "2(w−4)", "2(w-4)", "2w - 8", "2w-8"]),
@@ -308,9 +308,9 @@ The **learning rate**, often written η (eta), sets the size of each step. It is
 | About right | Steady progress to the minimum |
 | Too large | Each step overshoots the valley and lands higher up the other side; the loss bounces or explodes |
 
-There is no formula for the right value. Engineers try values spaced by factors of about 3 or 10 (0.1, 0.03, 0.01, 0.003) and watch the loss. Large models also change the learning rate during training with a **schedule**: a short **warm-up** from almost zero, then a slow **decay**, often following a cosine curve, so the final steps are small and careful.
+There is no formula for the right value. Engineers try values spaced by factors of about 3 or 10 (0.1, 0.03, 0.01, 0.003) and watch the loss. Large models also change the learning rate during training with a **schedule**: a short **warm up** from almost zero, then a slow **decay**, often following a cosine curve, so the final steps are small and careful.
 
-Settings like this, which are chosen by people rather than learned, are called **hyperparameters**. The learning rate, the number of layers and k in k-nearest neighbours are all hyperparameters.
+Settings like this, which are chosen by people rather than learned, are called **hyperparameters**. The learning rate, the number of layers and k in k nearest neighbours are all hyperparameters.
 """),
         Section("Batches, epochs and stochastic gradient descent", """
 Calculating the gradient over the **whole** dataset for every single step is accurate but slow when there are millions of examples. Instead:
@@ -318,11 +318,11 @@ Calculating the gradient over the **whole** dataset for every single step is acc
 | Method | Gradient calculated from | Character |
 | **Batch gradient descent** | Every example | Smooth, accurate, slow per step |
 | **Stochastic gradient descent (SGD)** | One random example | Very noisy, very fast per step |
-| **Mini-batch gradient descent** | A random batch, often 32 to 4,096 examples | The standard compromise, and what GPUs are built for |
+| **Mini batch gradient descent** | A random batch, often 32 to 4,096 examples | The standard compromise, and what GPUs are built for |
 
 One pass through the whole training set is an **epoch**. With 50,000 examples and a batch size of 100, one epoch is 500 steps.
 
-The noise in mini-batch gradients is not only a cost. It jiggles the parameters out of narrow dips and flat regions and seems to help models generalise, which is one reason the method works as well as it does.
+The noise in mini batch gradients is not only a cost. It jiggles the parameters out of narrow dips and flat regions and seems to help models generalise, which is one reason the method works as well as it does.
 """),
         Section("Watching training: loss curves", """
 Engineers watch two curves while a model trains: the loss on the **training** data and the loss on the **validation** data.
@@ -367,7 +367,7 @@ Plain gradient descent forgets its past: each step depends only on the slope rig
 
 **Adam** (adaptive moment estimation, 2014, by Diederik Kingma and Jimmy Ba) combines momentum with a separate, automatically adjusted step size for every parameter: parameters whose gradients are consistently large take smaller steps, and rarely updated ones take larger steps. It is forgiving about the learning rate and is the default optimiser for most deep learning, including large language models, usually in a variant called **AdamW**.
 """),
-        Section("Hands-on: gradient descent from scratch", """
+        Section("Hands on: gradient descent from scratch", """
 ### Training the revision model
 
 Level 4 found the best line with a formula: w ≈ 6.52, b ≈ 33.23. Gradient descent should find the same line without one.
@@ -444,7 +444,7 @@ for m in [0.0, 0.5, 0.9]:
         Section("Level check", """
 + Write the gradient descent update and explain each part
 + Describe the effect of a learning rate that is too small and one that is too large
-+ Explain batch, stochastic and mini-batch gradient descent, and calculate steps per epoch
++ Explain batch, stochastic and mini batch gradient descent, and calculate steps per epoch
 + Interpret training and validation loss curves, and explain early stopping
 + Describe local minima, saddle points, plateaus and ravines
 + Explain how momentum and Adam improve on plain gradient descent
@@ -455,7 +455,7 @@ for m in [0.0, 0.5, 0.9]:
         ("Learning rate", "The hyperparameter that sets how big each gradient descent step is."),
         ("Hyperparameter", "A setting chosen by people rather than learned, such as the learning rate or the batch size."),
         ("Epoch", "One complete pass through the training data."),
-        ("Mini-batch", "A small random subset of the training data used to estimate the gradient for one step."),
+        ("Mini batch", "A small random subset of the training data used to estimate the gradient for one step."),
         ("Stochastic gradient descent", "Gradient descent using the gradient from one example or a small random batch at each step."),
         ("Early stopping", "Stopping training when the validation loss stops improving, and keeping the best parameters."),
         ("Local minimum", "A point lower than everything near it but not the lowest point overall."),
@@ -473,11 +473,11 @@ for m in [0.0, 0.5, 0.9]:
     grade="""
 ### Why descent works in a billion dimensions
 
-A neural network's loss landscape is not a bowl, and nothing guarantees that gradient descent finds the global minimum. It works in practice for several reasons researchers are still unpicking: in huge dimensions most critical points are saddles rather than traps; heavily over-parameterised networks have vast connected valleys of near-equally good solutions; and the noise of mini-batches steers training towards wide, flat valleys, whose solutions tend to generalise better than those in sharp, narrow ones.
+A neural network's loss landscape is not a bowl, and nothing guarantees that gradient descent finds the global minimum. It works in practice for several reasons researchers are still unpicking: in huge dimensions most critical points are saddles rather than traps; heavily overparameterised networks have vast connected valleys of near equally good solutions; and the noise of mini batches steers training towards wide, flat valleys, whose solutions tend to generalise better than those in sharp, narrow ones.
 
-### Second-order methods
+### Second order methods
 
-Gradient descent uses only the slope. **Newton's method** also uses the curvature (the second derivatives, collected in a matrix called the Hessian) to jump straight towards the bottom of a bowl. For a model with n parameters the Hessian has n² entries, which is impossible for a billion parameters, so deep learning uses cheap approximations of curvature instead. Adam's per-parameter step sizes are one such approximation.
+Gradient descent uses only the slope. **Newton's method** also uses the curvature (the second derivatives, collected in a matrix called the Hessian) to jump straight towards the bottom of a bowl. For a model with n parameters the Hessian has n² entries, which is impossible for a billion parameters, so deep learning uses cheap approximations of curvature instead. Adam's per parameter step sizes are one such approximation.
 """,
     quiz=[
         Q("What is the gradient descent update for a parameter?",
@@ -509,12 +509,12 @@ Gradient descent uses only the slope. **Newton's method** also uses the curvatur
            "A point where the loss becomes infinitely large",
            "The place on the landscape where training always starts"], 0,
           "Like the pass between two hills: downhill in two directions, uphill in two others."),
-        Q("Why does mini-batch gradient descent use random batches rather than the whole dataset?",
+        Q("Why does mini batch gradient descent use random batches rather than the whole dataset?",
           ["Each step is far cheaper, and the noise can help training",
            "Using every example would give the wrong gradient",
            "Random batches guarantee the global minimum is found",
            "The whole dataset cannot be stored on any computer"], 0,
-          "A batch gives a good-enough estimate of the gradient for a fraction of the cost."),
+          "A batch gives a good enough estimate of the gradient for a fraction of the cost."),
         Q("How does momentum help in a long narrow ravine?",
           ["Zigzags across the ravine cancel while progress along it builds up",
            "It makes the learning rate larger every step",

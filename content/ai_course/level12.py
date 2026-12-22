@@ -82,15 +82,15 @@ Because there is no single loss that falls steadily, judging progress is hard to
 | Year | Model | Milestone |
 | 2014 | GAN | Blurry but recognisable digits and faces |
 | 2015 | DCGAN | Convolutional GANs that train reliably |
-| 2016 | pix2pix | Image-to-image translation: sketches to photos, day to night |
+| 2016 | pix2pix | Image to image translation: sketches to photos, day to night |
 | 2017 | CycleGAN | Translation without paired examples: horses into zebras |
 | 2017 | Progressive GAN | Photorealistic faces at 1024 × 1024 pixels |
 | 2018 | StyleGAN | Control over pose, hair and age; the faces behind thispersondoesnotexist.com |
 
 The same power enables harm. **Deepfakes**, a word coined in 2017, put real people's faces and voices into fake videos, and have been used for fraud, harassment and misinformation. Level 15 covers detection, watermarking and the law; Lesson 12.2 shows the newer method that has largely replaced GANs for image generation.
 """),
-        Section("Hands-on: an autoencoder and a GAN", """
-### A two-into-one autoencoder
+        Section("Hands on: an autoencoder and a GAN", """
+### A two into one autoencoder
 
 Forty points lie close to the line y = 2x. The encoder squeezes each point's two numbers into one, and the decoder rebuilds two numbers from that one. To rebuild well, the network has to discover the line.
 
@@ -219,11 +219,11 @@ For a fixed generator, the best possible discriminator can be written down exact
 
 D*(x) = p~data~(x) ÷ (p~data~(x) + p~g~(x))
 
-Where the generator makes too many of something, D* is below 0.5; where it makes too few, above 0.5. Training the generator against this D* turns out to minimise the **Jensen–Shannon divergence**, a measure of the difference between the two distributions, which is zero exactly when they are equal, and then D*(x) = 0.5 everywhere.
+Where the generator makes too many of something, D* is below 0.5; where it makes too few, above 0.5. Training the generator against this D* turns out to minimise the **Jensen Shannon divergence**, a measure of the difference between the two distributions, which is zero exactly when they are equal, and then D*(x) = 0.5 everywhere.
 
 ### Wasserstein GANs
 
-When the real and fake distributions barely overlap, the Jensen–Shannon divergence stops changing and the generator's gradients vanish. **Wasserstein GANs** (2017) instead measure the "earth mover's distance": how much probability has to be moved, and how far, to turn one distribution into the other. It keeps shrinking smoothly as the fakes improve, which made GAN training far more stable.
+When the real and fake distributions barely overlap, the Jensen Shannon divergence stops changing and the generator's gradients vanish. **Wasserstein GANs** (2017) instead measure the "earth mover's distance": how much probability has to be moved, and how far, to turn one distribution into the other. It keeps shrinking smoothly as the fakes improve, which made GAN training far more stable.
 """,
     quiz=[
         Q("What does a generative model learn?",
@@ -325,7 +325,7 @@ Training is a simple loop:
 
 !diagram ai-denoiser-training
 
-The network is usually a **U-Net**, a convolutional network that shrinks the image to find its overall layout and then grows it back, with skip connections carrying fine detail across; newer models use transformers instead. Because the network only ever has to remove a little noise, every training example is a small, well-defined task.
+The network is usually a **U-Net**, a convolutional network that shrinks the image to find its overall layout and then grows it back, with skip connections carrying fine detail across; newer models use transformers instead. Because the network only ever has to remove a little noise, every training example is a small, well defined task.
 """),
         Section("Generating: noise to picture", """
 To generate, start with pure random noise and repeat: predict the noise, remove some of it, and add back a little less noise than before. Over 20 to 1,000 steps an image condenses out of the static.
@@ -339,15 +339,15 @@ The lab below does exactly this to points on a plane: drag the steps, pick a sha
 !tool diffusion-lab
 """),
         Section("Steering with words", """
-To draw "a red fox in the snow", the denoiser needs to know what was asked. The prompt is turned into embeddings by a **text encoder**, and the denoiser reads them through **cross-attention** (Level 10): every patch of the image can attend to every word.
+To draw "a red fox in the snow", the denoiser needs to know what was asked. The prompt is turned into embeddings by a **text encoder**, and the denoiser reads them through **cross attention** (Level 10): every patch of the image can attend to every word.
 
-**Classifier-free guidance** (2021) makes the image follow the prompt more closely. At each step the network predicts the noise twice, once with the prompt and once without, and the step is pushed further in the direction the prompt made:
+**Classifier free guidance** (2021) makes the image follow the prompt more closely. At each step the network predicts the noise twice, once with the prompt and once without, and the step is pushed further in the direction the prompt made:
 
-!info Classifier-free guidance :: noise used = noise without prompt + w × (noise with prompt − noise without prompt), with a guidance scale w often around 7
+!info Classifier free guidance :: noise used = noise without prompt + w × (noise with prompt − noise without prompt), with a guidance scale w often around 7
 
 !diagram ai-guidance
 
-A higher guidance scale follows the prompt more literally but gives less varied, sometimes over-saturated images.
+A higher guidance scale follows the prompt more literally but gives less varied, sometimes oversaturated images.
 """),
         Section("Latent diffusion", """
 A 512 × 512 colour image holds 786,432 numbers, and denoising all of them for every step is slow. **Latent diffusion** (2021), the method behind Stable Diffusion (2022), first trains an autoencoder (Lesson 12.1) that squeezes an image into a 64 × 64 × 4 latent: 16,384 numbers, 48 times fewer. Diffusion then happens entirely in that latent space, and the decoder turns the final latent into the picture.
@@ -357,17 +357,17 @@ A 512 × 512 colour image holds 786,432 numbers, and denoising all of them for e
 | Year | Model | Milestone |
 | 2020 | DDPM | Diffusion makes convincing images |
 | 2021 | Guided diffusion | Diffusion beats GANs on image quality |
-| 2022 | DALL·E 2, Imagen, Midjourney, Stable Diffusion | Text-to-image for everyone; Stable Diffusion's weights are released openly |
-| 2024 | Video diffusion transformers | Minute-long video clips from text |
+| 2022 | DALL·E 2, Imagen, Midjourney, Stable Diffusion | Text to image for everyone; Stable Diffusion's weights are released openly |
+| 2024 | Video diffusion transformers | Minute long video clips from text |
 """),
         Section("CLIP: one space for pictures and words", """
 How does a text encoder know which words go with which pictures? **CLIP** (2021) was trained on 400 million images with their captions from the web. It has two encoders, one for images and one for text, trained with **contrastive learning**:
 
 !diagram ai-clip
 
-In every batch, the true image–caption pairs, on the diagonal, are pushed to have high cosine similarity, and every mismatched pair is pushed low. The result is one shared space where a photo of a dog lands near the words "a photo of a dog".
+In every batch, the true image and caption pairs, on the diagonal, are pushed to have high cosine similarity, and every mismatched pair is pushed low. The result is one shared space where a photo of a dog lands near the words "a photo of a dog".
 
-That enables **zero-shot classification**: to sort images into new categories, embed captions such as "a photo of a fox" and "a photo of a hare", and pick the caption closest to the image, with no extra training.
+That enables **zero shot classification**: to sort images into new categories, embed captions such as "a photo of a fox" and "a photo of a hare", and pick the caption closest to the image, with no extra training.
 """),
         Section("Models that see, hear and speak", """
 A **multimodal** model works with more than one kind of data: text, images, audio or video.
@@ -376,7 +376,7 @@ A **multimodal** model works with more than one kind of data: text, images, audi
 | Image + text | Text | Describe a photo, read a chart, answer a question about a diagram |
 | Text | Image | Generate an illustration from a description |
 | Speech | Text | Speech recognition: Whisper (2022) was trained on 680,000 hours of audio |
-| Text | Speech | Natural-sounding reading aloud in many voices |
+| Text | Speech | Natural sounding reading aloud in many voices |
 | Text | Video | Short clips generated by diffusion over space and time |
 
 The common trick is to turn every kind of data into tokens or embeddings: image patches (Level 10's Vision Transformer), slices of audio, frames of video. Once everything is a sequence of vectors, one transformer can attend across all of them.
@@ -389,7 +389,7 @@ Generated images and voices are now good enough to fool people, and detectors th
 
 Generative AI also raises questions of **consent and copyright**: models are trained on artists' work, photographers' photos and people's faces, often without asking. Level 15 returns to these questions.
 """),
-        Section("Hands-on: diffusion from scratch", """
+        Section("Hands on: diffusion from scratch", """
 ### How much image is left?
 
 ```python
@@ -410,7 +410,7 @@ for t in [1, 50, 100, 250, 500, 750, 1000]:
 
 ### Noise into a ring
 
-The training data are 60 points on a ring. With so little data, the best possible denoiser can be written exactly: a softmax-weighted average of the data points, weighted by how well each explains the noisy point. That is the same softmax you used for attention. Each generated point starts as pure random noise.
+The training data are 60 points on a ring. With so little data, the best possible denoiser can be written exactly: a softmax weighted average of the data points, weighted by how well each explains the noisy point. That is the same softmax you used for attention. Each generated point starts as pure random noise.
 
 ```python
 import math, random
@@ -423,7 +423,7 @@ def alpha_bar(t):                       # how much of the clean point survives a
     return math.cos((t / T + 0.008) / 1.008 * math.pi / 2) ** 2
 
 def denoise(x, t):
-    # The best possible guess of the clean point: a softmax-weighted average of the data
+    # The best possible guess of the clean point: a softmax weighted average of the data
     a, s = math.sqrt(alpha_bar(t)), math.sqrt(1 - alpha_bar(t))
     scores = [-((x[0] - a * d[0]) ** 2 + (x[1] - a * d[1]) ** 2) / (2 * s * s) for d in data]
     m = max(scores)
@@ -457,7 +457,7 @@ radius = sum(math.hypot(x, y) for x, y in samples) / len(samples)
 print(f"average distance from the centre: {radius:.3f} (the ring has radius 1)")
 ```
 
-### Zero-shot matching, CLIP style
+### Zero shot matching, CLIP style
 
 The embeddings below are made up, four numbers each, to show the idea; CLIP's have 512.
 
@@ -488,9 +488,9 @@ for text, vec in sorted(captions.items(), key=lambda kv: -cosine(photo, kv[1])):
         Section("Level check", """
 + Describe the forward and reverse processes of a diffusion model
 + Explain how the denoiser is trained to predict noise
-+ Explain how text steers generation through cross-attention and classifier-free guidance
++ Explain how text steers generation through cross attention and classifier free guidance
 + Explain why latent diffusion is faster than diffusion on pixels
-+ Describe how CLIP is trained with contrastive learning and how zero-shot classification works
++ Describe how CLIP is trained with contrastive learning and how zero shot classification works
 + Give examples of multimodal models and how they turn every kind of data into vectors
 + Explain watermarking and provenance for generated media
 """),
@@ -498,14 +498,14 @@ for text, vec in sorted(captions.items(), key=lambda kv: -cosine(photo, kv[1])):
     keyterms=[
         ("Diffusion model", "A generative model that creates data by learning to remove noise, step by step."),
         ("Forward process", "Adding noise to data over many steps until only noise remains; it involves no learning."),
-        ("Reverse process", "The learned, step-by-step removal of noise that turns pure noise into data."),
+        ("Reverse process", "The learned, step by step removal of noise that turns pure noise into data."),
         ("Noise schedule", "How much noise is added at each step of the forward process."),
         ("U-Net", "A convolutional network that shrinks and then regrows an image, with skip connections, used as a denoiser."),
-        ("Classifier-free guidance", "Pushing each denoising step further in the direction the prompt makes, to follow the prompt more closely."),
+        ("Classifier free guidance", "Pushing each denoising step further in the direction the prompt makes, to follow the prompt more closely."),
         ("Latent diffusion", "Running diffusion on an autoencoder's small latent version of an image instead of its pixels."),
         ("CLIP", "A pair of image and text encoders trained so that matching images and captions have similar embeddings."),
         ("Contrastive learning", "Training that pulls matching pairs together and pushes mismatched pairs apart."),
-        ("Zero-shot classification", "Classifying into categories never trained on, by comparing with embeddings of their descriptions."),
+        ("Zero shot classification", "Classifying into categories never trained on, by comparing with embeddings of their descriptions."),
         ("Multimodal model", "A model that works with more than one kind of data, such as text, images and audio."),
         ("Watermark", "A hidden signal in generated content that software can detect."),
         ("Provenance", "A signed record of where a piece of media came from and how it was edited."),
@@ -514,13 +514,13 @@ for text, vec in sorted(captions.items(), key=lambda kv: -cosine(photo, kv[1])):
         "Thinking a diffusion model pastes together pieces of training images. It starts from random noise and removes it step by step.",
         "Believing the forward process is learned. Adding noise is fixed; only the removal is learned.",
         "Assuming more guidance is always better. High guidance scales reduce variety and can make images look harsh.",
-        "Thinking latent diffusion makes lower-quality images because the latent is small. The decoder restores the detail.",
+        "Thinking latent diffusion makes lower quality images because the latent is small. The decoder restores the detail.",
         "Trusting that a detector can always spot generated media. Watermarks and provenance records are more reliable than guessing from pixels.",
     ],
     grade="""
 ### Memorising versus generalising
 
-The ring program's denoiser is perfect for its 60 training points, and that is a problem: every generated point lands exactly on a training point, so it can only ever reproduce its data. Real diffusion models generalise because their networks cannot store billions of images exactly and are forced to learn smooth rules instead. Researchers have still found that large models occasionally reproduce near-copies of images that appeared many times in their training data, which matters for privacy and copyright.
+The ring program's denoiser is perfect for its 60 training points, and that is a problem: every generated point lands exactly on a training point, so it can only ever reproduce its data. Real diffusion models generalise because their networks cannot store billions of images exactly and are forced to learn smooth rules instead. Researchers have still found that large models occasionally reproduce near copies of images that appeared many times in their training data, which matters for privacy and copyright.
 
 ### Fewer steps
 
@@ -540,16 +540,16 @@ A thousand network evaluations per image is slow. Deterministic samplers such as
            "The prompt is shuffled before each run", "The model picks a random training image"], 0,
           "Different starting noise leads the reverse process to a different picture."),
         Q("How does a text prompt influence the denoiser?",
-          ["Through cross-attention from the image to the prompt's embeddings", "It is added to the final image as pixels",
+          ["Through cross attention from the image to the prompt's embeddings", "It is added to the final image as pixels",
            "It replaces the random starting noise", "It chooses which training image to copy"], 0,
           "Every part of the image can attend to every word, as in Level 10."),
-        Q("What happens when the classifier-free guidance scale is raised?",
+        Q("What happens when the classifier free guidance scale is raised?",
           ["Images follow the prompt more closely but vary less", "Images ignore the prompt",
            "Generation needs no steps at all", "The images become larger"], 0,
           "The step is pushed further in the direction the prompt makes."),
         Q("Why is latent diffusion faster than diffusion on pixels?",
           ["It denoises a small latent with far fewer numbers than the image", "It skips the decoder",
-           "It uses only one denoising step", "It works on black-and-white images only"], 0,
+           "It uses only one denoising step", "It works on black and white images only"], 0,
           "A 64 × 64 × 4 latent holds 16,384 numbers, 48 times fewer than a 512 × 512 colour image."),
         Q("How is CLIP trained?",
           ["Matching pairs of images and captions are pulled together, others apart", "By generating images from captions",
@@ -558,7 +558,7 @@ A thousand network evaluations per image is slow. Deterministic samplers such as
         Q("How can CLIP classify images into categories it was never trained on?",
           ["By picking the caption embedding closest to the image embedding", "By retraining the model on each new category first",
            "By asking people to label the images", "By guessing at random"], 0,
-          "Captions such as \"a photo of a fox\" are embedded and compared: zero-shot classification."),
+          "Captions such as \"a photo of a fox\" are embedded and compared: zero shot classification."),
         Q("A 512 × 512 colour image holds how many numbers?",
           ["786,432", "262,144", "16,384", "1,536"], 0,
           "512 × 512 pixels × 3 colour channels = 786,432."),
@@ -579,10 +579,10 @@ A thousand network evaluations per image is slow. Deterministic samplers such as
            command="Explain"),
         EQ("Explain how CLIP is trained and how it can be used to classify images without further training.", 4,
            [MP("An image encoder and a text encoder map images and captions into one shared space", ["two encoders", "image encoder", "text encoder", "shared space"]),
-            MP("Trained on many image–caption pairs: matching pairs are pulled together, mismatched pairs pushed apart", ["matching", "contrastive", "pull", "push", "mismatch"]),
+            MP("Trained on many image and caption pairs: matching pairs are pulled together, mismatched pairs pushed apart", ["matching", "contrastive", "pull", "push", "mismatch"]),
             MP("To classify, captions such as 'a photo of a ...' are written for each category and embedded", ["a photo of", "caption", "each category", "label"]),
             MP("The category whose caption embedding is most similar to the image embedding is chosen", ["most similar", "closest", "cosine", "highest"])],
-           "CLIP has an image encoder and a text encoder that map into one shared embedding space. It was trained on hundreds of millions of images with their captions using contrastive learning: in each batch, the true image–caption pairs are pushed to have high cosine similarity and every mismatched pair low. To classify an image into new categories, a caption such as \"a photo of a fox\" is written for each category and embedded, the image is embedded, and the category whose caption is most similar to the image is chosen, with no extra training: zero-shot classification.",
+           "CLIP has an image encoder and a text encoder that map into one shared embedding space. It was trained on hundreds of millions of images with their captions using contrastive learning: in each batch, the true image and caption pairs are pushed to have high cosine similarity and every mismatched pair low. To classify an image into new categories, a caption such as \"a photo of a fox\" is written for each category and embedded, the image is embedded, and the category whose caption is most similar to the image is chosen, with no extra training: zero shot classification.",
            command="Explain"),
         EQ("Evaluate two ways of telling whether an image was made by AI.", 4,
            [MP("Detectors that guess from the pixels can be fooled and become outdated as generators improve", ["detector", "pixels", "unreliable", "fooled", "outdated"]),

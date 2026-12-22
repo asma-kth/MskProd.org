@@ -87,7 +87,7 @@
         big.innerHTML = CT.pics[name]();
         picBox.appendChild(big);
         if (rd.look === "icon") {
-          var row = CT.el("div", { class: "csel-sizes", "aria-label": "Previews at app-icon sizes" });
+          var row = CT.el("div", { class: "csel-sizes", "aria-label": "Previews at app icon sizes" });
           [64, 32, 16].forEach(function (px) {
             var f = CT.el("figure", { class: "csel-size" });
             var tile = CT.el("div", { class: "csel-tile", style: { width: px + "px", height: px + "px" } });

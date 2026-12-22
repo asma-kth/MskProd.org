@@ -18,7 +18,7 @@
     for (var i = 0; i < 30; i++) heads += '<circle cx="' + (6 + i * 12) + '" cy="' + (i % 2 ? 58 : 65) + '" r="5" fill="' + cols[i % cols.length] + '"/>';
     var stripes = "";
     for (var s = 0; s < 6; s++) stripes += '<rect x="' + s * 60 + '" y="72" width="30" height="148" fill="#16A34A" opacity=".35"/>';
-    return svg(360, 220, "A football match at Riverside Park: a scoreboard, a clock, a cloud, a crowd, players, a dog and an ice-cream van",
+    return svg(360, 220, "A football match at Riverside Park: a scoreboard, a clock, a cloud, a crowd, players, a dog and an ice cream van",
       '<rect width="360" height="220" fill="#BAE6FD"/><rect y="72" width="360" height="148" fill="#22C55E"/>' + stripes +
       '<g fill="none" stroke="#F0FDF4" stroke-width="2"><rect x="8" y="82" width="344" height="132"/><line x1="180" y1="82" x2="180" y2="214"/><circle cx="180" cy="148" r="22"/><rect x="318" y="118" width="34" height="60"/></g>' +
       '<rect x="348" y="130" width="8" height="36" fill="#fff" opacity=".8"/>' +

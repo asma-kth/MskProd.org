@@ -138,7 +138,7 @@ def build(register, add_search):
                % (len(ORDER) + len(AI_ORDER)),
                "tools converter binary hex logic gates simulator sorting trace table "
                "little man computer file size calculator interactive ai labs neural "
-               "network k-means gradient descent attention embeddings")
+               "network k means gradient descent attention embeddings")
 
     # ------------------------------------------------------ one per tool
     for name in ORDER + AI_ORDER:

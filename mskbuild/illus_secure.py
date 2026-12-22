@@ -103,7 +103,7 @@ def _threats():
         "reads data while it travels, for example from an unencrypted wireless connection.",
         ["Malware: virus, worm, trojan, ransomware and spyware.", "Social engineering: phishing, blagging and shouldering trick people instead of computers.",
          "Brute force: try every combination until one works.", "Denial of service: flood a server so real users cannot get in.",
-         "SQL injection: database code typed into an input box.", "Interception: reading data as it travels, for example on public Wi-Fi."],
+         "SQL injection: database code typed into an input box.", "Interception: reading data as it travels, for example on public WiFi."],
         "Every threat has a matching defence. Learn them as pairs: the picture on the next page of defences shows which goes with which.")
 
 
@@ -172,7 +172,7 @@ def _phish():
 def _defences():
     cv = Canvas(800, 500).backdrop()
     cx, cy = 240, 258
-    layers = [(222, "Physical security", "slate"), (188, "Firewall", "coral"), (154, "Anti-malware", "sun"), (120, "Access levels", "mint"), (86, "Passwords and 2FA", "sky")]
+    layers = [(222, "Physical security", "slate"), (188, "Firewall", "coral"), (154, "Anti malware", "sun"), (120, "Access levels", "mint"), (86, "Passwords and 2FA", "sky")]
     for r, name, col in layers:
         cv.add(cv.circle(cx, cy, r + 2, "#10303A", op=.07), cv.circle(cx, cy, r, "var(--il-card)", stroke=PAL[col][2], sw=3.2))
         cv.add(cv.rect(cx - len(name) * 4.1 - 10, cy - r + 8, len(name) * 8.2 + 20, 22, 11, "var(--il-bg1)", op=.9))
@@ -182,7 +182,7 @@ def _defences():
     cv.add(cv.text(cx, cy + 74, "encrypted data", 12.5, 750, cls="il-ink"))
     # which defence answers which threat
     cv.add(P.card(cv, 500, 24, 286, 458, 18, "Defence for each threat", "teal"))
-    pairs = [("Brute force", "long password, 2FA, limit tries"), ("Phishing", "staff training, spam filters"), ("Malware", "anti-malware, keep it updated"),
+    pairs = [("Brute force", "long password, 2FA, limit tries"), ("Phishing", "staff training, spam filters"), ("Malware", "anti malware, keep it updated"),
              ("SQL injection", "validate every input"), ("Interception", "encrypt the data"), ("Unauthorised access", "firewall, access levels")]
     for i, (threat, fix) in enumerate(pairs):
         yy = 74 + i * 66
@@ -192,10 +192,10 @@ def _defences():
     cv.add(P.badge(cv, 40, 70, 1), P.badge(cv, 518, 28, 2))
     return figure(
         "cyber-defences", cv, "Layers of defence around encrypted data, and the defence that answers each threat",
-        "Defence in depth drawn as rings around the data. From the outside in the rings are physical security, a firewall, anti-malware "
+        "Defence in depth drawn as rings around the data. From the outside in the rings are physical security, a firewall, anti malware "
         "software, user access levels, and passwords with two factor authentication, and at the centre the data itself is encrypted. An attacker "
         "has to get through every layer. On the right each threat is matched with its defence: brute force is stopped by a long password, "
-        "two factor authentication and a limit on login attempts; phishing by staff training and spam filters; malware by anti-malware "
+        "two factor authentication and a limit on login attempts; phishing by staff training and spam filters; malware by anti malware "
         "software that is kept up to date; SQL injection by validating every input; interception by encrypting the data; and unauthorised "
         "access by a firewall and user access levels.",
         ["No single defence is enough, so several layers are used. An attacker has to get past all of them.",

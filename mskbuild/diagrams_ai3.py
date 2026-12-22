@@ -273,7 +273,7 @@ def _neuron_gates():
         body.append(text(x0 + 116, 272, "pink: output 1 · hollow: output 0", 9, 650,
                          fill=MUTED))
     desc = ("Three panels, each showing the four input pairs 00, 01, 10 and 11 as "
-            "points on a square, with the neuron's boundary line and its output-1 side "
+            "points on a square, with the neuron's boundary line and its output 1 side "
             "shaded pink. AND, with weights 1 and 1 and bias minus 1.5: only 11 is on "
             "the pink side. OR, with weights 1 and 1 and bias minus 0.5: everything "
             "except 00 is on the pink side. NAND, with weights minus 1 and minus 1 and "
@@ -379,8 +379,8 @@ def _activations():
             body.append('<path d="%s" fill="none" stroke="%s" stroke-width="3.2" '
                         'stroke-linecap="round"/>' % (P.curve(f, 120), tv(colour)))
     desc = ("Six small graphs, each of an activation function for inputs from minus 3 "
-            "to 3. Step jumps from 0 to 1 at zero. Sigmoid is an S-curve from 0 to 1. "
-            "Tanh is an S-curve from minus 1 to 1. ReLU is flat at zero for negative "
+            "to 3. Step jumps from 0 to 1 at zero. Sigmoid is an S curve from 0 to 1. "
+            "Tanh is an S curve from minus 1 to 1. ReLU is flat at zero for negative "
             "inputs and a straight line of slope 1 for positive inputs. Leaky ReLU is "
             "the same but with a small slope below zero. GELU is a smooth version of "
             "ReLU that dips slightly below zero, to about minus 0.17, before rising.")
@@ -449,7 +449,7 @@ def _relu_sum():
     body.append(text(482, 290, "target curve", 9.4, 650, anchor="start", fill=MUTED))
     body.append(line(582, 286, 606, 286, stroke=tv(VIOLET), w=2.6))
     body.append(text(612, 290, "network output", 9.4, 650, anchor="start", fill=MUTED))
-    desc = ("On the left, six straight-line pieces, each a ReLU neuron that is zero up "
+    desc = ("On the left, six straight line pieces, each a ReLU neuron that is zero up "
             "to its hinge point and then rises or falls with its own weight; the hinges "
             "are evenly spaced from 0 to about 5.3. On the right, the sum of the six "
             "pieces plus a constant, drawn as a violet line made of straight segments "
@@ -575,7 +575,7 @@ def _mlp_anatomy():
     sizes = [4, 6, 6, 3]
     weights = [[[rnd.uniform(-1, 1) for _ in range(sizes[l + 1])] for _ in range(sizes[l])]
                for l in range(3)]
-    body = [text(380, 22, "A multi-layer perceptron: every neuron feeds every neuron in the "
+    body = [text(380, 22, "A multi layer perceptron: every neuron feeds every neuron in the "
                  "next layer", 12, 650, fill=MUTED)]
     xs = [90, 270, 450, 610]
     colours = [BLUE, VIOLET, PINK, ORANGE]
@@ -611,7 +611,7 @@ def _mlp_anatomy():
             "giving probabilities cat 0.71, dog 0.21 and fox 0.08 as bars. Every neuron "
             "connects to every neuron in the next layer; lines are pink for positive "
             "weights and blue for negative weights, thicker for larger weights.")
-    return figure("ai-mlpa", 760, 330, "".join(body), "A multi-layer perceptron", desc,
+    return figure("ai-mlpa", 760, 330, "".join(body), "A multi layer perceptron", desc,
                   "4 × 6 + 6 × 6 + 6 × 3 = 78 weights and 15 biases: 93 parameters.")
 
 
@@ -732,7 +732,7 @@ def _xor_solved():
             "to (2, 1). Now a single green line, h1 minus 2 h2 equals 0.5, separates the "
             "pink point from the hollow ones.")
     return figure("ai-xorsol", 760, 304, "".join(body), "How a hidden layer solves XOR", desc,
-                  "Each layer re-represents the data so the next layer's job is easier.")
+                  "Each layer rewrites the data so the next layer's job is easier.")
 
 
 # ============================================ Level 7: model sizes
@@ -744,9 +744,9 @@ def _model_sizes():
               ("Digit MLP, 784-128-64-10", "this lesson", 109386),
               ("LeNet-5 (1998)", "read handwritten cheques", 60000),
               ("AlexNet (2012)", "the ImageNet breakthrough", 6.0e7),
-              ("BERT-large (2018)", "language understanding", 3.4e8),
+              ("BERT large (2018)", "language understanding", 3.4e8),
               ("GPT-2 (2019)", "fluent paragraphs", 1.5e9),
-              ("GPT-3 (2020)", "few-shot learning", 1.75e11)]
+              ("GPT-3 (2020)", "few shot learning", 1.75e11)]
     models.sort(key=lambda m: m[2])
     body = [text(380, 22, "How many parameters? Every grid line is ten times the last", 12,
                  650, fill=MUTED)]
@@ -775,7 +775,7 @@ def _model_sizes():
             "one before, from 1 to 1 trillion parameters: a perceptron for AND, 3; "
             "LeNet-5 from 1998, which read handwritten cheques, about 60 thousand; the "
             "digit network from this lesson, 109,386; AlexNet from 2012, about 60 "
-            "million; BERT-large from 2018, 340 million; GPT-2 from 2019, 1.5 billion; "
+            "million; BERT large from 2018, 340 million; GPT-2 from 2019, 1.5 billion; "
             "and GPT-3 from 2020, 175 billion.")
     return figure("ai-msize", 760, 330, "".join(body), "Model sizes, from 3 to 175 billion",
                   desc, "Modern frontier models are larger still, though most of their "

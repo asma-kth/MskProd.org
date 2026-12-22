@@ -10,7 +10,7 @@ TOPIC = Topic(
     spec="Advanced 9",
     icon="i-brain",
     minutes=75,
-    blurb="Machine learning with no libraries, so nothing is hidden. Split data into training and test sets, classify with k-nearest neighbours, fit a line by gradient descent, train a perceptron and a small neural network to learn XOR, then measure a model with a confusion matrix and see how bias in the data becomes bias in the answers.",
+    blurb="Machine learning with no libraries, so nothing is hidden. Split data into training and test sets, classify with k nearest neighbours, fit a line by gradient descent, train a perceptron and a small neural network to learn XOR, then measure a model with a confusion matrix and see how bias in the data becomes bias in the answers.",
     fact="The perceptron, the ancestor of every neural network, was demonstrated in 1958 on a machine that filled a room and learned to tell the left of a card from the right. A newspaper reported it as the embryo of a computer that would one day walk, talk and be conscious. The hype faded for decades, but the idea outlasted it.",
     sections=[
         Section("What it means for a machine to learn", r"""
@@ -34,7 +34,7 @@ A model that is tested on the examples it learned from will look brilliant, beca
 - the **training set**, used to build the model
 - the **test set**, kept back, and used once at the end to measure how good the model really is
 
-Here is a made-up fruit data set, with the two kinds of fruit overlapping, as real data does:
+Here is a made up fruit data set, with the two kinds of fruit overlapping, as real data does:
 
 ```python
 import random
@@ -63,8 +63,8 @@ That last line is the **baseline**: what you would score by always giving the mo
 
 !key Never test on training data :: If the same data is used to build and to judge, you cannot tell learning from memorising. The test set must be kept apart and used only to judge the finished model.
 """),
-        Section("k-nearest neighbours", r"""
-The simplest classifier needs no training at all. To classify a new item, **find the k items in the training set that are most similar to it, and let them vote**. This is **k-nearest neighbours** (k-NN).
+        Section("k nearest neighbours", r"""
+The simplest classifier needs no training at all. To classify a new item, **find the k items in the training set that are most similar to it, and let them vote**. This is **k nearest neighbours** (k NN).
 
 1. Measure the **distance** from the new item to every training item. For two features this is the ordinary distance on a graph (Euclidean distance), which `math.dist` gives.
 2. Take the `k` nearest.
@@ -142,7 +142,7 @@ Now more neighbours helps, and accuracy reaches about 97%.
 
 The last two lines show **overfitting**. With `k = 1`, every training item is its own nearest neighbour, so the model scores 100% on the data it has seen. It has memorised, noise and all, and scores lower on new data. A good model **generalises**: it learns the pattern, not the particular examples. Larger k smooths over the noise.
 
-| | k-NN |
+| | k NN |
 | Training | none: it just stores the data |
 | Predicting | slow: it measures the distance to every stored item |
 | Needs | scaled features, and a choice of k |
@@ -430,7 +430,7 @@ The model is 97% accurate, which sounds excellent, and it is wrong about **three
         ("Feature and label", "A feature is an input the model looks at. The label is the answer it is trying to predict."),
         ("Training and test sets", "The data used to build the model, and the separate data kept back to measure how well it works on new examples."),
         ("Overfitting", "When a model fits its training data, including the noise, so well that it does badly on new data."),
-        ("k-nearest neighbours", "A classifier that gives a new item the most common label among the k most similar items in the training data."),
+        ("k nearest neighbours", "A classifier that gives a new item the most common label among the k most similar items in the training data."),
         ("Gradient descent", "Repeatedly changing the parameters of a model a small step in the direction that reduces its error."),
         ("Learning rate", "The size of each step in gradient descent."),
         ("Perceptron", "A single artificial neuron that outputs 1 if the weighted sum of its inputs plus a bias is above zero."),
@@ -450,7 +450,7 @@ Machine learning questions combine definitions with judgment about data and fair
     mistakes=[
         "Testing a model on the data that it was trained on, and reporting that accuracy as if it were the real performance.",
         "Judging a model by accuracy alone when one outcome is rare.",
-        "Using unscaled features in k-nearest neighbours, so that one feature drowns out the others.",
+        "Using unscaled features in k nearest neighbours, so that one feature drowns out the others.",
         "Setting a learning rate so large that gradient descent diverges.",
         "Saying a model is unbiased because it is run by a computer. It learns whatever is in its training data.",
     ],
@@ -464,10 +464,10 @@ Machine learning questions combine definitions with judgment about data and fair
         Q("What is overfitting?",
           ["The model fits the training data, noise included, so does badly on new data", "The model is too small to learn anything", "The training takes too long", "The test set is too large"], 0,
           "It has memorised instead of generalising."),
-        Q("How does the k-nearest neighbours algorithm classify a new item?",
+        Q("How does the k nearest neighbours algorithm classify a new item?",
           ["By the most common label among the k closest items in the training data", "By drawing a straight line through the data", "By choosing the label at random", "By averaging all the labels"], 0,
           "The k nearest neighbours vote."),
-        Q("Why should features be scaled before using k-nearest neighbours?",
+        Q("Why should features be scaled before using k nearest neighbours?",
           ["So that a feature with large values does not dominate the distance", "To make the labels numbers", "To reduce the amount of data", "To remove the test set"], 0,
           "Weight in grams would otherwise swamp sweetness measured from 1 to 10."),
         Q("In gradient descent, what happens if the learning rate is too large?",
@@ -483,7 +483,7 @@ Machine learning questions combine definitions with judgment about data and fair
           ["The accuracy is high but the test finds none of the ill patients (recall 0)", "The accuracy is actually 5%", "Accuracy cannot be calculated", "There is nothing wrong"], 0,
           "Accuracy hides the fact that every positive case was missed."),
         Q("A loan model is accurate overall but wrong far more often for a small group. What is the most likely cause?",
-          ["The small group was under-represented in the training data", "The computer made a calculation error", "The model was too complicated", "The learning rate was too low"], 0,
+          ["The small group was underrepresented in the training data", "The computer made a calculation error", "The model was too complicated", "The learning rate was too low"], 0,
           "The model fitted the majority, and the overall accuracy hid the poor results for the minority."),
     ],
     exam=[
@@ -512,7 +512,7 @@ Machine learning questions combine definitions with judgment about data and fair
 actually positive           40                   20
 actually negative           10                  130
 ```"""),
-        EQ("Describe how the k-nearest neighbours algorithm decides which class a new item belongs to.", 4, [
+        EQ("Describe how the k nearest neighbours algorithm decides which class a new item belongs to.", 4, [
             MP("The distance from the new item to every item in the training data is calculated", ["distance", "every item", "all the items", "measure"]),
             MP("The k items that are closest (the nearest neighbours) are selected", ["closest", "nearest", "k items", "k neighbours", "selected"]),
             MP("The class of each of those k items is counted", ["count", "class of each", "vote", "labels"]),

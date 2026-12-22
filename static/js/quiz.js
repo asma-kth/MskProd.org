@@ -324,7 +324,11 @@
       .replace(/_/g, " ")
       .replace(/([0-9]),(?=[0-9]{3}(?![0-9]))/g, "$1")
       .replace(/([0-9])x(?=[0-9])/g, "$1 x ")
-      .replace(/([a-z0-9])-(?=[a-z])/g, "$1 ");
+      .replace(/([a-z0-9])-(?=[a-z])/g, "$1 ")
+      // one spelling for words written joined, dashed or apart: e-waste, Wi-Fi, pseudo-code
+      .replace(/\be ?waste\b/g, "electronic waste").replace(/\b(wi|pseudo) (fi|code)\b/g, "$1$2")
+      .replace(/\be (books?|learning)\b/g, "e$1").replace(/\b(co|pre|auto|under|look) (processor|empt|complet|represented|alike)/g, "$1$2")
+      .replace(/\bre (run|runs|running|save|saving|read|create|created|creates|use|uses|used|test|testing|tests|insert|process|processing|enter|identif[a-z]*)\b/g, "re$1");
     s = s.replace(/\.(?![0-9])/g, function (m, i) { var c = s.charAt(i + 1); return c === "" || c === " " || c === "\n" ? " . " : " "; });
     var out = [], sen = 0, seg = 0, cl = 0, co = 0, m;
     TOKEN.lastIndex = 0;
@@ -756,6 +760,7 @@
       .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
       .replace(/\s+/g, " ").trim()
       .replace(/^["']+|["']+$/g, "").replace(/\.$/, "").trim()
+      .replace(/([a-z])[-\u2010-\u2015](?=[a-z]{2})/g, "$1 ").replace(/\be ?waste\b/g, "electronic waste")
       .replace(/^(the|a|an) /, "");
   }
   function blankRight(inp) {

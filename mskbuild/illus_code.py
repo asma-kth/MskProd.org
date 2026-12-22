@@ -770,7 +770,7 @@ def _authentication():
         cv.add(cv.text(x + 118, 198, ex, 13, 700, cls="il-ink"))
     cv.add(P.badge(cv, 36, 42, 1))
     # two factor login
-    cv.add(P.card(cv, 24, 244, 456, 236, 18, "Two-factor login", "teal"))
+    cv.add(P.card(cv, 24, 244, 456, 236, 18, "Two factor login", "teal"))
     steps = [("username +", "password", "sky", 44), ("code sent to", "your phone", "mint", 190), ("access", "granted", "green", 336)]
     for i, (a_, b_, col, x) in enumerate(steps):
         cv.add(P.lift(cv, x, 296, 110, 74, col, 14, 6, hl=False))
@@ -858,7 +858,7 @@ def _testdata():
 @illustration("language-levels")
 def _levels():
     cv = Canvas(800, 500).backdrop()
-    rungs = [("High-level", "Python, Java, C#", ["English-like.", "One line, many instructions.", "Runs on any machine."], "sky"),
+    rungs = [("High level", "Python, Java, C#", ["English like.", "One line, many instructions.", "Runs on any machine."], "sky"),
              ("Assembly language", "LDA 7, ADD 3, STA 9", ["Short codes, one per", "instruction: one line,", "one instruction. One CPU."], "mint"),
              ("Machine code", "10110001 00000111", ["Binary: the only thing", "a processor can run.", "Hard for people to read."], "plum")]
     for i, (t, ex, d, col) in enumerate(rungs):
@@ -888,19 +888,19 @@ def _levels():
     cv.add(P.pill(cv, 658, 436, "a translator turns the top", "sun", 12, 12, 24, 800), cv.text(658, 464, "one into the bottom one", 12.5, 700, cls="il-ink"))
     cv.add(P.badge(cv, 96, 50, 1), P.badge(cv, 96, 192, 2), P.badge(cv, 96, 334, 3), P.badge(cv, 556, 42, 4))
     return figure(
-        "language-levels", cv, "High-level, assembly and machine code",
-        "Three levels of programming language drawn as a ladder. At the top is high-level language, such as Python, Java or C sharp: it is "
-        "English-like, one line becomes many machine instructions and it runs on any machine. Below it is assembly language, with short codes such "
+        "language-levels", cv, "High level, assembly and machine code",
+        "Three levels of programming language drawn as a ladder. At the top is high level language, such as Python, Java or C sharp: it is "
+        "English like, one line becomes many machine instructions and it runs on any machine. Below it is assembly language, with short codes such "
         "as LDA, ADD and STA: one line is one instruction and it is tied to one type of processor. At the bottom is machine code, binary such as "
         "1011 0001, the only thing a processor can run, and very hard for people to read. A green arrow up the left side points towards easier to "
         "write, and a coral arrow down points towards closer to the hardware. The panel on the right shows the same sum, total equals a plus b: "
         "one line of Python, three lines of assembly, load a, add b, store total, and three binary machine instructions. A translator turns the "
         "top form into the bottom one.",
-        ["High-level: English-like, portable, one line becomes many instructions.",
+        ["High level: English like, portable, one line becomes many instructions.",
          "Assembly: one short code per instruction, tied to one processor.",
          "Machine code: binary, the only thing the processor runs.",
          "The same sum at each level. A translator turns the top into the bottom."],
-        "High-level is for people to write. Machine code is for the processor to run. Translators connect them.")
+        "High level is for people to write. Machine code is for the processor to run. Translators connect them.")
 
 
 @illustration("translators")
@@ -929,7 +929,7 @@ def _translators():
     cv.add(P.lift(cv, 540 + 40, 284, 166, 54, "paper", 12, 5, hl=False), cv.text(540 + 123, 308, "10110001 00000111", 11.5, 800, fill=INK, mono=True), cv.text(540 + 123, 326, "machine code, one to one", 11.5, 650, fill="#4A6470"))
     facts = [["translates it all first", "then it runs fast, again and again", "source code stays private"],
              ["translates as it goes", "runs straight away, so easy to test", "stops at the first error"],
-             ["one line is one instruction", "for low-level control of hardware", "output only fits one processor"]]
+             ["one line is one instruction", "for low level control of hardware", "output only fits one processor"]]
     for i, (t, col, x) in enumerate(cols):
         for k, f in enumerate(facts[i]):
             cv.add(P.tick(cv, x + 24, 382 + k * 34, 8), cv.text(x + 42, 387 + k * 34, f, 12, 650, anchor="start", cls="il-ink"))
@@ -940,7 +940,7 @@ def _translators():
         "machine code. The file can then be run again and again without the compiler, and it runs fast and keeps the source code private. An "
         "interpreter translates and runs the source code one line at a time, line 1 then line 2 then line 3, so it runs straight away, which makes "
         "it easy to test, but it stops at the first error and is slower because the translation happens every time. An assembler translates "
-        "assembly language into machine code, with one line of assembly becoming one machine instruction, which gives low-level control of the "
+        "assembly language into machine code, with one line of assembly becoming one machine instruction, which gives low level control of the "
         "hardware but produces code that only fits one type of processor.",
         ["Compiler: translates everything first, then the program runs fast and the source stays private.",
          "Interpreter: translates and runs one line at a time, so it is easy to test and stops at the first error.",
@@ -956,7 +956,7 @@ def _ide():
     cv.add(cv.rect(24, 34, 548, 34, 16, "#3C505B"), cv.rect(24, 52, 548, 16, 0, "#3C505B"))
     for i, c in enumerate(("#FF7B72", "#FFCB47", "#5BD58B")):
         cv.add(cv.circle(44 + i * 16, 51, 4.5, c))
-    cv.add(cv.text(298, 56, "my_project — IDE", 12, 700, fill="#D7E3E8", mono=True))
+    cv.add(cv.text(298, 56, "my_project · IDE", 12, 700, fill="#D7E3E8", mono=True))
     # toolbar
     cv.add(P.lift(cv, 36, 78, 68, 26, "green", 8, 4, hl=False), cv.poly([(48, 85), (48, 97), (58, 91)], P._on("green")), cv.text(82, 96, "Run", 13, 800, fill=P._on("green")))
     cv.add(P.lift(cv, 114, 78, 82, 26, "sun", 8, 4, hl=False), G.bug(cv, 131, 91, .42), cv.text(166, 96, "Debug", 13, 800, fill=INK))
@@ -986,7 +986,7 @@ def _ide():
         cv.add(cv.text(160, 360 + i * 30, n, 14, 800, anchor="start", fill=INK, mono=True), cv.text(330, 360 + i * 30, v, 14, 800, anchor="end", fill="#1B6F3E", mono=True))
     cv.add(G.terminal(cv, 352, 310, 212, [("paused at line 4", "#FFDA8A"), ("NameError: name", "#FF9A91"), ("'totl' is not defined", "#FF9A91")], "console", 12))
     # the list beside it
-    items = [("Editor", "colour and line numbers"), ("Auto-complete", "suggests as you type"), ("Error check", "red line before you run"),
+    items = [("Editor", "colour and line numbers"), ("Autocomplete", "suggests as you type"), ("Error check", "red line before you run"),
              ("Debugger", "breakpoint, step, watch"), ("Console", "output and error messages"), ("Project files", "all in one place")]
     for i, (t, d) in enumerate(items):
         y = 44 + i * 74
@@ -1001,13 +1001,13 @@ def _ide():
     return figure(
         "ide-tour", cv, "What an integrated development environment gives you",
         "A mock up of an integrated development environment, an IDE, with six features picked out. The editor colours the code and numbers the lines. "
-        "Auto-complete offers names as you type, here suggesting prices and print. The error check underlines a mistake in red before the program is "
+        "Autocomplete offers names as you type, here suggesting prices and print. The error check underlines a mistake in red before the program is "
         "run: in the picture totl is underlined with the message totl is not defined, because the function is called total. The debugger lets you set "
         "a breakpoint, shown as a red dot beside line 4, run to it, step through the code and watch the values of the variables, here t equal to 2, "
         "p equal to 3 and prices equal to the list 2, 3. The console shows output and error messages. A file explorer keeps all the project files in "
         "one place. A Run button runs the program, a Debug button runs it under the debugger, and Stop ends it.",
         ["Editor: colours the code and numbers the lines.",
-         "Auto-complete: suggests names as you type, which saves typing and typos.",
+         "Autocomplete: suggests names as you type, which saves typing and typos.",
          "Error check: underlines mistakes in red before you run the program.",
          "Debugger: breakpoints, stepping and a watch window to see what the variables hold.",
          "Console: where output and error messages appear.",

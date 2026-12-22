@@ -283,7 +283,7 @@ print(bisect_left(data, 25), bisect_left(data, 26))
         ("Quick sort", "A divide and conquer sort that partitions a list around a pivot and then sorts each part recursively."),
         ("Pivot", "The item in quick sort that the others are compared with when the list is partitioned."),
         ("Partition", "Rearranging a list so that items smaller than the pivot come before it and the others after it."),
-        ("In-place sort", "A sort that rearranges the items within the original list, using only a small amount of extra memory."),
+        ("In place sort", "A sort that rearranges the items within the original list, using only a small amount of extra memory."),
         ("Stable sort", "A sort that keeps equal items in the same relative order that they had before the sort."),
         ("Best case", "The input of a given size for which an algorithm does the least work."),
         ("Worst case", "The input of a given size for which an algorithm does the most work."),

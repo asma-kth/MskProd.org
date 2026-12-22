@@ -171,7 +171,7 @@ def _impact():
     spec = [("Ethical", "plum", scales, ("AI bias and fairness", "privacy and surveillance", "who is responsible for harm")),
             ("Legal", "sky", gavel, ("Data Protection Act and GDPR", "Computer Misuse Act", "Copyright, Designs & Patents Act")),
             ("Cultural", "sun", globe, ("the digital divide", "how social media changes us", "jobs changed by automation")),
-            ("Environmental", "green", leaf, ("e-waste and rare materials", "energy used by data centres", "remote work saves travel"))]
+            ("Environmental", "green", leaf, ("electronic waste", "energy used by data centres", "remote work saves travel"))]
     for n, (title, col, icon, bullets) in enumerate(spec):
         x, y = (14, 406)[n % 2], (34, 262)[n // 2]
         cv.add(P.card(cv, x, y, 380, 212, 20, title, col))
@@ -186,7 +186,7 @@ def _impact():
         "The four categories of impact that technology has, one card each. Ethical, shown as a set of scales: AI bias and fairness, privacy "
         "and surveillance, and who is responsible for harm. Legal, shown as a gavel: the Data Protection Act and GDPR, the Computer Misuse Act, "
         "and the Copyright, Designs and Patents Act. Cultural, shown as a globe: the digital divide, how social media changes us, and jobs "
-        "changed by automation. Environmental, shown as a leaf: e-waste and rare materials, the energy used by data centres, and the fact "
+        "changed by automation. Environmental, shown as a leaf: electronic waste and rare materials, the energy used by data centres, and the fact "
         "that remote work saves travel.",
         ["Ethical: questions of right and wrong, such as fairness, privacy and responsibility.", "Legal: the laws that apply, which you must be able to name.",
          "Cultural: how technology changes the way people live, communicate and work.", "Environmental: the materials and energy technology uses, and the savings it can make."],

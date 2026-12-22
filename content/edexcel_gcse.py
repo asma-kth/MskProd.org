@@ -1537,7 +1537,7 @@ A solid state drive stores data in flash memory cells with no moving parts.
 
 ### Optical
 
-CDs, DVDs and Blu-ray discs store data as pits and lands read by a laser.
+CDs, DVDs and Blu ray discs store data as pits and lands read by a laser.
 
 - Very cheap per disc and easy to distribute or post.
 - Low capacity and slow.
@@ -1820,7 +1820,7 @@ T_SOFTWARE = Topic(
     icon="i-layers",
     minutes=28,
     blurb="System software against application software, the four jobs of an operating system, utilities, and how high and low level languages are translated into something a processor can run.",
-    fact="The first compiler was written in 1952 by Grace Hopper, who was told repeatedly that computers could not understand English-like instructions. Every high level language since exists because she was right and they were wrong.",
+    fact="The first compiler was written in 1952 by Grace Hopper, who was told repeatedly that computers could not understand English like instructions. Every high level language since exists because she was right and they were wrong.",
     sections=[
         Section("System and application software", """
 **System software** manages the computer itself and includes the operating system and utility programs. **Application software** lets a user carry out a particular task: a browser, a word processor, a game.
@@ -1848,7 +1848,7 @@ It also provides the **user interface**, graphical or command line, through whic
 
 | Utility | Purpose |
 | Backup | Copies files to a separate location so they can be restored after loss, failure or ransomware |
-| Anti-malware | Scans for and removes malicious software before it runs |
+| Anti malware | Scans for and removes malicious software before it runs |
 | Encryption | Scrambles data so it is unreadable without the key |
 | Compression | Reduces file sizes to save storage and transmission time |
 | Defragmentation | Rearranges the parts of files on a mechanical drive so each file is stored together |
@@ -2021,7 +2021,7 @@ A **protocol** is a set of rules governing communication. Both ends must follow 
 
 | Protocol | Purpose |
 | Ethernet | Wired local area networking |
-| Wi-Fi | Wireless local area networking |
+| WiFi | Wireless local area networking |
 | TCP | Splits data into packets, checks delivery and reassembles them in order |
 | IP | Addresses packets and routes them between networks |
 | HTTP | Requests and delivers web pages |
@@ -2038,9 +2038,9 @@ Protocols are organised into layers, each handling one part of the job and passi
 | Application | Services for the user's software: HTTP, FTP, SMTP, IMAP |
 | Transport | Splitting into packets and managing the connection: TCP |
 | Network | Addressing and routing: IP |
-| Link | Sending over the physical medium: Ethernet, Wi-Fi |
+| Link | Sending over the physical medium: Ethernet, WiFi |
 
-Layering divides a huge problem into manageable parts, and lets any one layer be replaced without disturbing the others. Moving a laptop from Ethernet to Wi-Fi changes the link layer only: HTTP, TCP and IP carry on unchanged and no application has to be rewritten.
+Layering divides a huge problem into manageable parts, and lets any one layer be replaced without disturbing the others. Moving a laptop from Ethernet to WiFi changes the link layer only: HTTP, TCP and IP carry on unchanged and no application has to be rewritten.
 
 !warn Layers do not make a network faster :: They make it manageable, interoperable and independently changeable, and that is what the mark scheme rewards.
 """),
@@ -2063,7 +2063,7 @@ Layering divides a huge problem into manageable parts, and lets any one layer be
 
 | Measure | What it achieves |
 | Firewall | Inspects traffic entering and leaving and blocks what is not permitted |
-| Anti-malware | Detects and removes known malicious software |
+| Anti malware | Detects and removes known malicious software |
 | Encryption | Makes intercepted or stolen data unreadable without the key |
 | Strong passwords and authentication | Makes guessing and brute force impractical |
 | User access levels | Limit what one compromised account can reach |
@@ -2096,7 +2096,7 @@ Network questions reward causal reasoning and precise vocabulary.
 
 **Match the defence to the threat in the question.** A stolen laptop needs encryption and physical security. Staff clicking links needs training and filtering. An input box needs validation. Listing every measure you know earns fewer marks than choosing two and justifying them.
 
-**Explain layering with an example of change.** Swapping Wi-Fi for Ethernet changes the link layer and nothing above it, so no application needs rewriting. That single example demonstrates the whole idea.
+**Explain layering with an example of change.** Swapping WiFi for Ethernet changes the link layer and nothing above it, so no application needs rewriting. That single example demonstrates the whole idea.
 """,
     mistakes=[
         "Calling every attack 'hacking' rather than naming the specific threat.",
@@ -2123,8 +2123,8 @@ Network questions reward causal reasoning and precise vocabulary.
         Q("Why is wireless less secure than wired by default?", ["The signal travels through the air and can be received by anyone in range", "Wireless cannot be encrypted", "Wireless uses weaker passwords", "Wireless has no protocols"], 0,
           "Intercepting a wireless signal requires only proximity, whereas intercepting a cable requires physical access to it."),
         Q("What does a firewall do?", ["Inspects traffic entering and leaving a network and blocks what is not permitted", "Removes malware already on a machine", "Encrypts stored files", "Backs up data automatically"], 0,
-          "A firewall filters network traffic against rules. It does not clean an infected machine, which is anti-malware's job."),
-        Q("A laptop is moved from a wired connection to Wi-Fi and every application still works. Which principle does this show?", ["Layers can be replaced independently of one another", "Protocols are optional", "TCP converts itself to Wi-Fi", "Applications contain their own drivers"], 0,
+          "A firewall filters network traffic against rules. It does not clean an infected machine, which is anti malware's job."),
+        Q("A laptop is moved from a wired connection to WiFi and every application still works. Which principle does this show?", ["Layers can be replaced independently of one another", "Protocols are optional", "TCP converts itself to WiFi", "Applications contain their own drivers"], 0,
           "Only the link layer changed. Everything above it was untouched, which is precisely why networking is layered."),
     ],
     exam=[
@@ -2138,8 +2138,8 @@ Network questions reward causal reasoning and precise vocabulary.
             MP("Each layer handles one part of the communication task", ["one part", "one job", "divides", "separate"]),
             MP("So a very complex problem is broken into manageable pieces", ["manageable", "simpler", "complex", "easier to develop", "divides the problem", "into parts", "whole of networking", "understand the whole", "different specialists"]),
             MP("A layer can be changed without affecting the layers above and below it", ["can be changed", "changed without", "replaced", "swapped", "independent", "without affecting", "not affect"]),
-            MP("Gives an example such as swapping Ethernet for Wi-Fi", ["ethernet", "wi-fi", "wifi", "wireless", "link layer", "cable", "fibre"]),
-        ], "Layering divides the problem of network communication into parts, each of which handles one aspect and interacts only with the layer directly above and below it. That means nobody has to understand the whole of networking at once, and different specialists can work on different layers. It also gives independence: because each layer only depends on the interface the next presents, one can be replaced entirely without disturbing the others. Moving a laptop from an Ethernet cable to Wi-Fi replaces the link layer completely, yet IP, TCP and HTTP carry on exactly as before and no application has to be rewritten.", command="Explain"),
+            MP("Gives an example such as swapping Ethernet for WiFi", ["ethernet", "wi-fi", "wifi", "wireless", "link layer", "cable", "fibre"]),
+        ], "Layering divides the problem of network communication into parts, each of which handles one aspect and interacts only with the layer directly above and below it. That means nobody has to understand the whole of networking at once, and different specialists can work on different layers. It also gives independence: because each layer only depends on the interface the next presents, one can be replaced entirely without disturbing the others. Moving a laptop from an Ethernet cable to WiFi replaces the link layer completely, yet IP, TCP and HTTP carry on exactly as before and no application has to be rewritten.", command="Explain"),
         EQ("An online shop finds that an attacker has read its entire customer table by typing text into the site's search box. Name the attack and explain how it could be prevented.", 4, [
             MP("Names SQL injection", ["sql injection", "injection"]),
             MP("Explains that text entered by the user is being executed as part of a database query", ["executed", "part of the query", "database", "runs as sql", "passed to the database"]),
@@ -2176,7 +2176,7 @@ T_IMPACT = Topic(
 
 **Energy in use.** Data centres consume very large quantities of electricity, both to run the servers and to cool them, and demand grows every year as more services move online.
 
-**Electronic waste.** Devices are replaced long before they stop working. Much e-waste is exported and dismantled by hand without protection, releasing lead, mercury and cadmium into the ground and into the people doing the work.
+**Electronic waste.** Devices are replaced long before they stop working. Much electronic waste is exported and dismantled by hand without protection, releasing lead, mercury and cadmium into the ground and into the people doing the work.
 
 ### The benefits
 
@@ -2191,7 +2191,7 @@ T_IMPACT = Topic(
         Section("Ethical, cultural and privacy issues", """
 ### Privacy
 
-Almost every service collects data, and much of it is collected as a by-product of use rather than being asked for. Location history, search terms, purchase records and messages together build a picture more detailed than most people realise they have given away.
+Almost every service collects data, and much of it is collected as a byproduct of use rather than being asked for. Location history, search terms, purchase records and messages together build a picture more detailed than most people realise they have given away.
 
 Three questions run through every privacy issue: **who holds the data**, **what may they do with it**, and **what happens when it leaks**. Data once released cannot be recalled.
 
@@ -2270,7 +2270,7 @@ This is where the largest marks on Paper 1 are, and where most are lost.
         Q("What is a disadvantage of storing personal data in the cloud?", ["The data is held by another company, possibly under a different country's laws", "It cannot be backed up", "It can only be accessed from one device", "It cannot be encrypted"], 0,
           "Convenience comes at the cost of control: the data sits on infrastructure the user does not own, in a jurisdiction they may not have chosen."),
         Q("Why is electronic waste an environmental problem?", ["It contains toxic materials and is often dismantled unsafely", "It takes up too much space in offices", "It cannot be transported", "It is always incinerated in the UK"], 0,
-          "Lead, mercury and cadmium in discarded devices are released when equipment is broken up by hand without protection, which is common where e-waste is exported."),
+          "Lead, mercury and cadmium in discarded devices are released when equipment is broken up by hand without protection, which is common where electronic waste is exported."),
         Q("Which is an environmental benefit of computing?", ["Video conferencing removing the need to travel", "Rare metal extraction for device manufacture", "Growth in data centre electricity use", "Exporting electronic waste"], 0,
           "Removing journeys avoids carbon that would otherwise have been emitted, and the saving is often much larger than the energy the meeting itself uses."),
         Q("What must an extended evaluate answer contain to reach the top band?", ["Developed arguments on both sides and a justified conclusion", "The maximum possible number of separate points", "Only the strongest side of the argument", "A list of relevant legislation"], 0,
@@ -2280,7 +2280,7 @@ This is where the largest marks on Paper 1 are, and where most are lost.
     ],
     exam=[
         EQ("State two environmental impacts of the increasing use of computer technology.", 2, [
-            MP("A negative impact such as energy use by data centres, e-waste or resource extraction", ["energy", "electricity", "data centres", "e-waste", "waste", "mining", "rare metals"]),
+            MP("A negative impact such as energy use by data centres, electronic waste or resource extraction", ["energy", "electricity", "data centres", "e-waste", "waste", "mining", "rare metals"]),
             MP("A positive impact such as fewer journeys or less paper", ["travel", "journeys", "video conferencing", "paper", "commuting", "digital documents"]),
         ], "One negative impact is the very large amount of electricity consumed by data centres, both to run servers and to cool them, which continues for as long as a service exists. One positive impact is the reduction in travel that video conferencing and remote working allow, which removes carbon that would otherwise have been emitted by commuting and business flights.", command="State"),
         EQ("Explain why an artificial intelligence system used to shortlist job applicants might produce unfair results.", 4, [
@@ -2368,7 +2368,7 @@ For a school, the argument for open source is cost and freedom to install on any
         Section("Privacy in practice", """
 Legislation sets the floor. In practice, most privacy loss happens through choices that are entirely lawful.
 
-**Data collected as a by-product.** Location history, search terms and browsing are collected because the service works better with them, and then retained.
+**Data collected as a byproduct.** Location history, search terms and browsing are collected because the service works better with them, and then retained.
 
 **Consent that is not really a choice.** A service that is unusable without agreeing to tracking has not obtained a meaningful choice, which is why, when an organisation relies on consent, data protection law requires it to be freely given.
 
@@ -2447,10 +2447,10 @@ Legislation questions are applied questions, and the marks are for applying rath
             MP("Continuous location data is highly revealing about a person's life", ["revealing", "where they live", "routine", "detailed", "sensitive"]),
             MP("Users may not realise how much is collected or what it is used for", ["not realise", "unaware", "buried in terms", "did not know", "transparency", "unlikely to appreciate", "nobody reads", "did not anticipate", "buried in a long agreement", "not informed"]),
             MP("Where consent is the lawful basis, it must be freely given, specific and informed", ["consent", "freely given", "informed", "specific", "lawful"]),
-            MP("Anonymised location data can often be re-identified from patterns", ["re-identified", "identify", "pattern", "home and work", "not truly anonymous"]),
+            MP("Anonymised location data can often be reidentified from patterns", ["re-identified", "identify", "pattern", "home and work", "not truly anonymous"]),
             MP("The Data Protection Act requires a specified purpose and adequate security", ["data protection", "purpose", "secure", "gdpr", "principles"]),
             MP("Reaches a reasoned conclusion about what the company should do", ["conclusion", "opt in", "clear", "stop", "recommend", "on balance", "in conclusion", "to conclude", "overall", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
-        ], "Continuous location data is among the most revealing information a person can give away. Where a phone spends every night is a home address, where it spends every weekday is a workplace or a school, and a regular visit to a particular clinic or place of worship reveals things a person may never have chosen to disclose. Users are unlikely to appreciate that when they install a fitness app, because the collection is a by-product of a feature they wanted and the resale is described in terms almost nobody reads. That matters legally as well as ethically: where a company relies on consent as its lawful basis, data protection law requires that consent to be freely given, specific and informed, and consent buried in a long agreement for a purpose the user did not anticipate does not meet that standard. The company's claim that the data is anonymous deserves particular scrutiny. Stripping names from location traces does not make them anonymous, because the pattern itself identifies the person: the combination of one home and one workplace is close to unique. Data sold as anonymous can therefore be re-identified, at which point the protection the company relied on has never existed. The company should stop selling location data by default. If it wants to offer it commercially, it should be a separate, clearly explained, opt-in choice that is not required to use the app, the data should be genuinely aggregated rather than merely de-named, and the company should be able to show that it meets the requirements of purpose limitation and security under the Data Protection Act 2018.", command="Discuss"),
+        ], "Continuous location data is among the most revealing information a person can give away. Where a phone spends every night is a home address, where it spends every weekday is a workplace or a school, and a regular visit to a particular clinic or place of worship reveals things a person may never have chosen to disclose. Users are unlikely to appreciate that when they install a fitness app, because the collection is a byproduct of a feature they wanted and the resale is described in terms almost nobody reads. That matters legally as well as ethically: where a company relies on consent as its lawful basis, data protection law requires that consent to be freely given, specific and informed, and consent buried in a long agreement for a purpose the user did not anticipate does not meet that standard. The company's claim that the data is anonymous deserves particular scrutiny. Stripping names from location traces does not make them anonymous, because the pattern itself identifies the person: the combination of one home and one workplace is close to unique. Data sold as anonymous can therefore be reidentified, at which point the protection the company relied on has never existed. The company should stop selling location data by default. If it wants to offer it commercially, it should be a separate, clearly explained, opt in choice that is not required to use the app, the data should be genuinely aggregated rather than merely denamed, and the company should be able to show that it meets the requirements of purpose limitation and security under the Data Protection Act 2018.", command="Discuss"),
     ],
 )
 
@@ -2503,7 +2503,7 @@ print("You scored", score, "out of", total)
 print(f"You scored {score} out of {total}")
 ```
 
-The second form is an f-string, and it is the clearer one once a message contains more than a couple of values.
+The second form is an f string, and it is the clearer one once a message contains more than a couple of values.
 """),
         Section("Operators", """
 ### Arithmetic
@@ -2599,7 +2599,7 @@ Two things make a while loop work: the variable in the condition must have a val
         ("Modulus", "The remainder after an integer division, written % in Python."),
         ("Selection", "Choosing between paths through a program using if, elif and else."),
         ("Iteration", "Repeating statements, using for when the count is known and while when it is not."),
-        ("f-string", "A Python string prefixed with f, in which values in braces are substituted."),
+        ("f string", "A Python string prefixed with f, in which values in braces are substituted."),
     ],
     grade="""
 Paper 2 is marked on a program that works, so the habits that matter are the ones that prevent it not working.

@@ -291,7 +291,7 @@ def _eu_ai_act():
 
 @diagram("ai-project-canvas")
 def _project_canvas():
-    """A one-page plan for an AI project."""
+    """A one page plan for an AI project."""
     body = [text(380, 22, "A project canvas: plan the whole project on one page", 12, 650, fill=MUTED)]
     boxes = [("1. Problem", "What decision or task?", "Why does it matter?", BLUE),
              ("2. Users", "Who uses it?", "Who else is affected?", TEAL),

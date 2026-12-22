@@ -6,7 +6,7 @@ EXPECT = {}
 
 TOPIC = Topic(
     slug="testing-and-tdd",
-    title="Testing, Unit Tests and Test-Driven Development",
+    title="Testing, Unit Tests and Test Driven Development",
     spec="A Level 21",
     icon="i-check-circle",
     minutes=55,
@@ -199,8 +199,8 @@ print(result.testsRun, "tests,", len(result.failures) + len(result.errors), "pro
 
 !key A test is a specification you can run :: Reading the test names above tells you what a `Stack` must do. That is the point of writing tests with the **expected** result decided first. If the test and the code disagree, the specification says which one is wrong.
 """),
-        Section("Test-driven development", r"""
-**Test-driven development** (TDD) turns the order of work round. You write the **test first**, watch it **fail**, and only then write the code. It is a short cycle repeated many times:
+        Section("Test driven development", r"""
+**Test driven development** (TDD) turns the order of work round. You write the **test first**, watch it **fail**, and only then write the code. It is a short cycle repeated many times:
 
 1. **Red.** Write one small test for a behaviour that does not exist yet. Run it. It **fails**, which proves that the test can fail.
 2. **Green.** Write the **simplest** code that makes the test pass. No more.
@@ -323,7 +323,7 @@ Catching the **specific** exception matters. A bare `except:` hides every bug, i
         ("Black box testing", "Testing based only on the specification, without knowledge of the code."),
         ("White box testing", "Testing designed using knowledge of the code, so that chosen parts of it, such as every statement or every branch, are run."),
         ("Regression testing", "Repeating earlier tests after a change, to check that nothing has been broken."),
-        ("Test-driven development", "A way of working in which a failing test is written first, then the code to pass it, then the code is tidied."),
+        ("Test driven development", "A way of working in which a failing test is written first, then the code to pass it, then the code is tidied."),
         ("Exception", "An event that stops the normal flow of a program, raised when something cannot be done and handled elsewhere."),
     ],
     grade="""

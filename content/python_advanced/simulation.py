@@ -30,7 +30,7 @@ A **model** is a simplified version of something real, an abstraction that keeps
 
 ### Random numbers that are not random
 
-Many simulations need chance: when a customer arrives, whether a virus spreads. A computer is deterministic, so it uses a **pseudo-random number generator**: a formula whose output *looks* random. A simple one is the **linear congruential generator**. Each number is made from the last by multiplying, adding and taking a remainder:
+Many simulations need chance: when a customer arrives, whether a virus spreads. A computer is deterministic, so it uses a **pseudo random number generator**: a formula whose output *looks* random. A simple one is the **linear congruential generator**. Each number is made from the last by multiplying, adding and taking a remainder:
 
 ```python
 class LCG:
@@ -284,7 +284,7 @@ for tills in (1, 2, 3):
     print(tills, "till(s): average wait", round(average, 2), "minutes, worst", round(worst, 1))
 ```
 
-One till cannot cope, since customers arrive faster than they can be served, so the queue grows without limit: an average wait of **hundreds of minutes**. Two tills cope but with a short wait. A third makes the wait almost vanish. Notice how **non-linear** this is: the step from one till to two changes everything, and the step from two to three still matters. Intuition about queues is often wrong, which is exactly why we simulate them.
+One till cannot cope, since customers arrive faster than they can be served, so the queue grows without limit: an average wait of **hundreds of minutes**. Two tills cope but with a short wait. A third makes the wait almost vanish. Notice how **non linear** this is: the step from one till to two changes everything, and the step from two to three still matters. Intuition about queues is often wrong, which is exactly why we simulate them.
 
 The arrival and service times were drawn from an **exponential distribution** (`expovariate`), which is the standard model of "events happening at random at a steady average rate".
 
@@ -338,8 +338,8 @@ The five seeds give different answers, between about 1.4 and 1.8 minutes. Each i
     keyterms=[
         ("Model", "A simplified representation of a real system that includes what matters and leaves out the rest."),
         ("Simulation", "Running a model over time on a computer to see how the system behaves."),
-        ("Pseudo-random number generator", "An algorithm that produces a sequence of numbers that appear random but are determined by a starting seed."),
-        ("Seed", "The starting value of a pseudo-random number generator. The same seed always gives the same sequence."),
+        ("Pseudo random number generator", "An algorithm that produces a sequence of numbers that appear random but are determined by a starting seed."),
+        ("Seed", "The starting value of a pseudo random number generator. The same seed always gives the same sequence."),
         ("Monte Carlo method", "Estimating an answer by running many random trials and averaging the results."),
         ("Chaos", "Behaviour that follows exact rules but is unpredictable in practice, because tiny differences in the start grow rapidly."),
         ("Cellular automaton", "A grid of cells that all update at once according to a rule based on their neighbours."),
@@ -353,20 +353,20 @@ The five seeds give different answers, between about 1.4 and 1.8 minutes. Each i
 Simulation questions want a reason why, and a limitation.
 
 + Give a reason for simulating: too dangerous, too expensive, too slow, impossible or unethical to try for real
-+ Say that pseudo-random numbers come from a formula and the same seed gives the same sequence
++ Say that pseudo random numbers come from a formula and the same seed gives the same sequence
 + For Monte Carlo, say many random trials are averaged, and more trials give a better answer
 + Keep verification (is the program right?) and validation (does the model match reality?) separate
 + Name a limitation: an assumption, the quality of the input data, or the need for repeated runs
 """,
     mistakes=[
-        "Saying a pseudo-random number generator is truly random. It is a formula, and repeats if the seed repeats.",
+        "Saying a pseudo random number generator is truly random. It is a formula, and repeats if the seed repeats.",
         "Treating the result of one run of a random simulation as the answer, instead of averaging many.",
         "Confusing verification with validation.",
         "Assuming a simulation is accurate because it is detailed. It is only as good as its assumptions and data.",
         "Forgetting to say what was left out of the model, and why it was safe to leave out.",
     ],
     quiz=[
-        Q("Why are pseudo-random number generators used in simulations, rather than truly random numbers?",
+        Q("Why are pseudo random number generators used in simulations, rather than truly random numbers?",
           ["They can be repeated by using the same seed, so results can be checked", "They are more random", "They are cheaper to calculate", "They use less memory"], 0,
           "Repeatability makes it possible to reproduce a result and to find a bug."),
         Q("Which of these is a good reason to use a simulation?",
@@ -405,11 +405,11 @@ Simulation questions want a reason why, and a limitation.
             MP("Tests can be repeated exactly, and conditions that are hard to create in real life can be modelled", ["repeat", "exactly", "conditions", "hard to create", "impossible", "controlled"]),
         ], "A simulation is cheaper, because it avoids the cost of building physical prototypes which may be destroyed in testing. It is also safer, because dangerous situations, such as a crash, can be tested without any risk to people. A simulation can also be faster, as many different designs can be tried in a short time, and the tests can be repeated exactly or under conditions that would be difficult or impossible to create in real life.",
            command="Explain"),
-        EQ("Explain what is meant by a pseudo-random number generator, and why using the same seed twice gives the same sequence of numbers.", 3, [
+        EQ("Explain what is meant by a pseudo random number generator, and why using the same seed twice gives the same sequence of numbers.", 3, [
             MP("It uses a formula (algorithm) to produce a sequence of numbers that appear random", ["formula", "algorithm", "appear random", "looks random", "calculation"]),
             MP("Each number is calculated from the previous number (the state), starting from the seed", ["previous", "starting", "seed", "state", "starting value"]),
             MP("So the whole sequence is determined by the seed, and the same seed gives the same sequence", ["determined", "same seed", "same sequence", "same numbers", "repeat"]),
-        ], "A pseudo-random number generator uses a formula to produce a sequence of numbers that appear to be random. Each number is calculated from the previous one, starting from a value called the seed. Because the whole sequence is completely determined by the formula and the seed, using the same seed twice gives exactly the same sequence of numbers.",
+        ], "A pseudo random number generator uses a formula to produce a sequence of numbers that appear to be random. Each number is calculated from the previous one, starting from a value called the seed. Because the whole sequence is completely determined by the formula and the seed, using the same seed twice gives exactly the same sequence of numbers.",
            command="Explain"),
         EQ("Describe how a Monte Carlo simulation could be used to estimate the probability of rolling a double six when two dice are thrown.", 4, [
             MP("Simulate the throw of two dice by generating two random numbers between 1 and 6", ["random number", "1 and 6", "two dice", "simulate", "generate"]),

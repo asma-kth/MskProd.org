@@ -1,7 +1,7 @@
 """AI course diagrams, Level 13: reinforcement learning, game search and agents.
 
-The grid world values, the corridor backups, the Q-learning step, the bandit
-run and the minimax and alpha-beta trees are computed here, with the same
+The grid world values, the corridor backups, the Q learning step, the bandit
+run and the minimax and alpha beta trees are computed here, with the same
 rules and seeds as the lesson's Python. The robot, the Atari screen, the boat
 race and the agent loop are illustrations.
 """
@@ -113,7 +113,7 @@ def _discounting():
     body.append(text(660, 112, "patient", 9.6, 650, fill=MUTED, anchor="start"))
     body.append('<rect x="660" y="140" width="14" height="14" rx="3" fill="%s"/>' % PINK)
     body.append(text(680, 152, "γ = 0.5", 10.5, 800, fill=INK, anchor="start"))
-    body.append(text(660, 172, "short-sighted", 9.6, 650, fill=MUTED, anchor="start"))
+    body.append(text(660, 172, "short sighted", 9.6, 650, fill=MUTED, anchor="start"))
     desc = ("Paired bars show what a reward of 10 is worth today if it arrives on step 1 to 7. With "
             "gamma 0.9, in violet: 10, 9, 8.1, 7.29, 6.56, 5.9 and 5.31, a slow decline. With gamma "
             "0.5, in pink: 10, 5, 2.5, 1.25, 0.63, 0.31 and 0.16, falling away fast.")
@@ -258,8 +258,8 @@ def _bellman_backup():
 
 @diagram("ai-q-update")
 def _q_update():
-    """The worked Q-learning update, as a flow of numbers."""
-    body = [text(380, 22, "One Q-learning update, worked through", 12, 650, fill=MUTED)]
+    """The worked Q learning update, as a flow of numbers."""
+    body = [text(380, 22, "One Q learning update, worked through", 12, 650, fill=MUTED)]
 
     def qrow(x, y, name, vals, hi=None):
         out = [text(x - 8, y + 21, name, 11, 800, fill=INK, anchor="end")]
@@ -294,12 +294,12 @@ def _q_update():
                                         ("A positive error means", tv(GREEN), 750),
                                         ("“better than expected”", tv(GREEN), 750)]):
         body.append(text(LX, 64 + k * 20 + (k // 2) * 10, s_, 10.5, wgt, fill=col, anchor="start"))
-    desc = ("Two rows of Q-values. In state s, Q(s, left) is 0.5 and Q(s, right) is 2.0. The agent took "
+    desc = ("Two rows of Q values. In state s, Q(s, left) is 0.5 and Q(s, right) is 2.0. The agent took "
             "right, received a reward of minus 1, and landed in s prime, where Q is 1.5 for left and "
             "6.0 for right, the best. The target is minus 1 plus 0.9 times 6.0, which is 4.4. The "
             "error is 4.4 minus 2.0, which is 2.4. With alpha 0.5, the new Q(s, right) is 2.0 plus "
             "0.5 times 2.4, which is 3.2.")
-    return figure("ai-qup", 760, 236, "".join(body), "A Q-learning update", desc,
+    return figure("ai-qup", 760, 236, "".join(body), "A Q learning update", desc,
                   "The same three lines of arithmetic run millions of times in a real agent.")
 
 
@@ -322,9 +322,9 @@ def _bandit_run():
 
 @diagram("ai-bandit")
 def _bandit():
-    """Five slot machines: true payout, estimate and pulls after ε-greedy."""
+    """Five slot machines: true payout, estimate and pulls after ε greedy."""
     true_p, est, pulls = _bandit_run()
-    body = [text(380, 22, "A five-armed bandit after 1,000 pulls with ε-greedy (ε = 0.1)", 12, 650,
+    body = [text(380, 22, "A five armed bandit after 1,000 pulls with ε greedy (ε = 0.1)", 12, 650,
                  fill=MUTED)]
     cols = [BLUE, VIOLET, TEAL, PINK, ORANGE]
     for k in range(5):
@@ -346,13 +346,13 @@ def _bandit():
     body.append(text(380, 306, "Machine 1 was tried only %d times, so its estimate (%.2f) is well below its true "
                      "rate (%.2f)." % (pulls[1], est[1], true_p[1]), 10, 700, fill=MUTED))
     desc = ("Five slot machines. Under each, a bar shows the estimated payout after 1,000 pulls with "
-            "epsilon-greedy, and a dashed line the true payout. Machine 0: estimate %.2f, true %.2f, "
+            "epsilon greedy, and a dashed line the true payout. Machine 0: estimate %.2f, true %.2f, "
             "%d pulls. Machine 1: %.2f, %.2f, %d pulls. Machine 2: %.2f, %.2f, %d pulls. Machine 3, "
             "the best: %.2f, %.2f, %d pulls. Machine 4: %.2f, %.2f, %d pulls. The best machine got "
             "most of the pulls, but machine 1 was tried so rarely that its estimate is well below "
             "its true rate."
             % tuple(v for k in range(5) for v in (est[k], true_p[k], pulls[k])))
-    return figure("ai-band", 760, 318, "".join(body), "A multi-armed bandit", desc,
+    return figure("ai-band", 760, 318, "".join(body), "A multi armed bandit", desc,
                   "Exploit too soon and you misjudge the options you rarely try.")
 
 
@@ -376,8 +376,8 @@ _BREAKOUT_PAL = {"R": "#EF4444", "O": "#F97316", "Y": "#FACC15", "G": "#22C55E",
 
 @diagram("ai-dqn")
 def _dqn():
-    """Pixels in, a Q-value for each action out."""
-    body = [text(380, 22, "A deep Q-network: the screen goes in, a Q-value for every action comes out",
+    """Pixels in, a Q value for each action out."""
+    body = [text(380, 22, "A deep Q network: the screen goes in, a Q value for every action comes out",
                  12, 650, fill=MUTED)]
     s = 11
     for i, row in enumerate(_BREAKOUT):
@@ -406,10 +406,10 @@ def _dqn():
     body.append(text(640, 210, "pick the highest:", 10, 800, fill=tv(ORANGE)))
     body.append(text(640, 224, "move right", 10, 800, fill=tv(ORANGE)))
     desc = ("A pixel game screen with rows of coloured bricks, a ball and a paddle goes into "
-            "convolutional layers, then dense layers, which output one Q-value per action: move left "
+            "convolutional layers, then dense layers, which output one Q value per action: move left "
             "2.1, stay still 3.4, move right 5.8. The agent picks the highest, move right. The "
-            "Q-values here are illustrative.")
-    return figure("ai-dqn", 760, 240, "".join(body), "A deep Q-network", desc,
+            "Q values here are illustrative.")
+    return figure("ai-dqn", 760, 240, "".join(body), "A deep Q network", desc,
                   "One network replaces a table with more rows than there are atoms in the universe.")
 
 
@@ -579,9 +579,9 @@ def _minimax():
 
 @diagram("ai-alpha-beta")
 def _alpha_beta():
-    """The same tree, with the two branches alpha-beta never looks at."""
+    """The same tree, with the two branches alpha beta never looks at."""
     root, mins, leaves = _tree_layout()
-    body = [text(380, 22, "Alpha-beta pruning: the same answer, without looking at everything", 12, 650,
+    body = [text(380, 22, "Alpha beta pruning: the same answer, without looking at everything", 12, 650,
                  fill=MUTED)]
     pruned = {(1, 1), (1, 2)}
     for i, ((mx, my), lv) in enumerate(zip(mins, leaves)):
@@ -598,15 +598,15 @@ def _alpha_beta():
     body.append(_node(root[0], root[1], "max", "3", BLUE))
     body.append(_bubble(150, 292, 460, 52, RED, ["MAX already has 3 from the left. The middle MIN node's first leaf is 2,",
                                                   "so it is worth at most 2, and its other leaves cannot matter."]))
-    body.append(text(380, 366, "Minimax looked at 9 leaves; alpha-beta needed 7, and chose the same move.",
+    body.append(text(380, 366, "Minimax looked at 9 leaves; alpha beta needed 7, and chose the same move.",
                      10.5, 750, fill=INK))
     desc = ("The same game tree as the minimax figure. After the left MIN node's value of 3 is known, "
             "the middle MIN node's first leaf is 2, so that node will be worth at most 2, which is "
             "worse for MAX than the 3 it already has. Its other two leaves, 4 and 6, are skipped, drawn "
             "faintly with dashed branches. The root still gets 3. Minimax looked at 9 leaves; "
-            "alpha-beta needed only 7 and chose the same move.")
-    return figure("ai-abp", 760, 378, "".join(body), "Alpha-beta pruning", desc,
-                  "In big games, good move ordering lets alpha-beta skip most of the tree.")
+            "alpha beta needed only 7 and chose the same move.")
+    return figure("ai-abp", 760, 378, "".join(body), "Alpha beta pruning", desc,
+                  "In big games, good move ordering lets alpha beta skip most of the tree.")
 
 
 # ===================================================== MCTS
@@ -636,7 +636,7 @@ def _mcts():
     edges = [(0, 1), (0, 2), (1, 3), (1, 4), (2, 5)]
     lab_before = {0: "5/9", 1: "3/5", 2: "2/4", 3: "1/2", 4: "2/3", 5: "1/2"}
     lab_after = {0: "6/10", 1: "4/6", 2: "2/4", 3: "1/2", 4: "3/4", 5: "1/2", 6: "1/1"}
-    phases = [("1. Selection", "follow the best-looking", "children down the tree", BLUE),
+    phases = [("1. Selection", "follow the best looking", "children down the tree", BLUE),
               ("2. Expansion", "add one new move", "as a new node", GREEN),
               ("3. Simulation", "play quick random moves", "to the end of the game", ORANGE),
               ("4. Backpropagation", "add the result to every", "node on the path", PINK)]
@@ -665,11 +665,11 @@ def _mcts():
             body.append(solid(x0 + 50, 100 + 258, 60, 22, ORANGE, "win", r=6, size=10))
     desc = ("Four panels show the same small tree, each node labelled wins over visits. 1, Selection: "
             "a path from the root, 5 out of 9, through 3 out of 5 to 2 out of 3, is highlighted. 2, "
-            "Expansion: a new green node is added below. 3, Simulation: a dotted zig-zag of quick "
+            "Expansion: a new green node is added below. 3, Simulation: a dotted zigzag of quick "
             "random moves runs from the new node to the end of the game, a win. 4, Backpropagation: "
             "every node on the path gains a win and a visit, so the root becomes 6 out of 10.")
     return figure("ai-mcts", 760, 396, "".join(body), "Monte Carlo tree search", desc,
-                  "After thousands of iterations, the most-visited move at the root is played.")
+                  "After thousands of iterations, the most visited move at the root is played.")
 
 
 # ===================================================== AlphaZero loop
@@ -681,7 +681,7 @@ def _alphazero_loop():
     cx, cy, R = 380, 166, 112
     items = [(-90, "neural network", "suggests moves, judges positions", VIOLET),
              (30, "tree search", "plays better moves than the network alone", BLUE),
-             (150, "self-play games", "millions of them, against itself", TEAL)]
+             (150, "self play games", "millions of them, against itself", TEAL)]
     for ang, title, sub, col in items:
         a = math.radians(ang)
         x, y = cx + R * math.cos(a) * 1.9, cy + R * math.sin(a)
@@ -705,11 +705,11 @@ def _alphazero_loop():
                      "superhuman at chess within 24 hours.", 10, 700, fill=MUTED))
     desc = ("A loop of three boxes joined by amber arrows. A violet neural network, which suggests moves "
             "and judges positions, guides a blue tree search, which plays better moves than the "
-            "network alone. The search generates teal self-play games, millions of them against "
+            "network alone. The search generates teal self play games, millions of them against "
             "itself. The games train the network on the search's moves and the winners, which brings "
             "the loop back to the network. In the centre: only the rules are given.")
     return figure("ai-azero", 760, 330, "".join(body), "The AlphaZero loop", desc,
-                  "Self-play needs no human data, so it can keep improving beyond human play.")
+                  "Self play needs no human data, so it can keep improving beyond human play.")
 
 
 # ===================================================== agent loop

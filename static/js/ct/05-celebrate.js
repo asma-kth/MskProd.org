@@ -10,7 +10,7 @@
 
   var HEADLINES = ["AMAZING WORK, COMPUTER SCIENTIST!", "BRILLIANT THINKING!", "YOU NAILED IT!",
                    "SUPERB PROBLEM SOLVING!", "PAWSOME WORK!", "OUTSTANDING!", "THAT WAS GENIUS!",
-                   "TOP-CLASS THINKING!", "YOU'RE ON FIRE!", "SPECTACULAR!"];
+                   "TOP CLASS THINKING!", "YOU'RE ON FIRE!", "SPECTACULAR!"];
 
   // ------------------------------------------------------------ confetti
   function confetti(canvas, colours, ms) {
@@ -203,7 +203,7 @@
         starRow(Math.round(3 * st.stars / Math.max(1, st.maxStars))),
         CT.el("p", { class: "ct-cel-xp" }, st.stars + " of " + st.maxStars + " stars in " + world.name),
         CT.el("blockquote", { class: "ct-cel-say" }, [CT.el("b", null, "Pixel says: "),
-          "“You conquered " + world.place + "! " + world.about + " You can do that now. Purr-fect!”"]),
+          "“You conquered " + world.place + "! " + world.about + " You can do that now. Purrfect!”"]),
         CT.el("div", { class: "ct-cel-btns" }, [
           CT.el("a", { class: "ct-btn ct-btn-big", href: "/computational-thinking/certificate/?world=" + world.id }, "Get your certificate"),
           button("Back to the map", "ct-btn-ghost", function () { o.close(false); on.map(); })

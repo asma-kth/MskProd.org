@@ -346,7 +346,7 @@ LEVELS = [
                                "It counts the cars",
                                "It ends the program straight away"],
                       answer=0,
-                      why="A condition-controlled loop repeats until its condition, button pressed, becomes true."),
+                      why="A condition controlled loop repeats until its condition, button pressed, becomes true."),
         curriculum=[KS3, J277_ALG],
         solution=("Box 1: Button pressed? Box 2: Lights: amber. Box 3: Lights: red. Box 4: Man: green. Box 5: Man: red."),
     ),
@@ -355,7 +355,7 @@ LEVELS = [
         title="Car Driving Challenge",
         engine="botcode",
         objective="Use selection inside a loop so one algorithm drives every track.",
-        learn=("A self-driving car repeats the same check again and again: is there road ahead? "
+        learn=("A self driving car repeats the same check again and again: is there road ahead? "
                "A while loop repeats until the car reaches the finish, and if, elseif and else choose what to do each time. "
                "One good algorithm should work on every track, not just one."),
         task="Fill the gaps so one algorithm drives all three tracks, practising on track 1 first if you like.",
@@ -614,7 +614,7 @@ LEVELS = [
                      why="A mark of exactly 50 passes, so the test must be mark >= 50."),
             ])),
             dict(title="Choose the test data", engine="group", data=dict(
-                problem="A program accepts whole-number exam marks from 0 to 100.",
+                problem="A program accepts whole number exam marks from 0 to 100.",
                 kicker="The rule",
                 zones=[dict(id="normal", label="Normal", icon="tick"),
                        dict(id="boundary", label="Boundary", icon="ruler"),

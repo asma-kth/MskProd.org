@@ -537,8 +537,8 @@ def _bst():
         return [] if n is None else ino(n["l"]) + [n["v"]] + ino(n["r"])
     def post(n):
         return [] if n is None else post(n["l"]) + post(n["r"]) + [n["v"]]
-    for i, (name, seq, tone) in enumerate([("Pre-order", pre(root), INK), ("In-order", ino(root), TEAL),
-                                           ("Post-order", post(root), INK)]):
+    for i, (name, seq, tone) in enumerate([("Pre order", pre(root), INK), ("In order", ino(root), TEAL),
+                                           ("Post order", post(root), INK)]):
         yy = 306 + i * 22
         body.append(text(30, yy, name, 10.5, 700, anchor="start", fill=tone))
         body.append(text(130, yy, "  ".join(str(v) for v in seq), 11, 600 if tone == INK else 750,
@@ -549,12 +549,12 @@ def _bst():
             "70 has children 60 and 80. 35 is the left child of 40. Everything to the left of any "
             "node is smaller, and everything to the right is larger. A search for 35 goes from "
             "50 to the left to 30, right to 40 and left to 35, visiting four of the eight nodes. "
-            "The pre-order traversal is %s. The in-order traversal is %s, which is sorted. The "
-            "post-order traversal is %s." % (", ".join(map(str, pre(root))),
+            "The pre order traversal is %s. The in order traversal is %s, which is sorted. The "
+            "post order traversal is %s." % (", ".join(map(str, pre(root))),
                                               ", ".join(map(str, ino(root))),
                                               ", ".join(map(str, post(root)))))
     return figure("py-bst", 760, 372, "".join(body), "A binary search tree", desc,
-                  "In-order traversal reads a binary search tree in sorted order.")
+                  "In order traversal reads a binary search tree in sorted order.")
 
 
 # ===================================================== graphs: breadth first against depth first

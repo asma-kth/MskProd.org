@@ -6,12 +6,12 @@ EXPECT = {}
 
 TOPIC = Topic(
     slug="oop-design",
-    title="Object-Oriented Design",
+    title="Object Oriented Design",
     spec="A Level 3",
     icon="i-cube",
     minutes=50,
     blurb="Class and instance attributes, access levels, abstract classes and overriding, then the A Level design questions: composition against inheritance, association and aggregation, and reading and drawing UML class diagrams.",
-    fact="Alan Kay, who coined the term object-oriented in the 1960s, later said he had in mind something closer to cells that send each other messages than to the class hierarchies most people now call OOP. The big idea, he said, was messaging.",
+    fact="Alan Kay, who coined the term object oriented in the 1960s, later said he had in mind something closer to cells that send each other messages than to the class hierarchies most people now call OOP. The big idea, he said, was messaging.",
     sections=[
         Section("Class members and access levels", r"""
 You have already built classes with a constructor, methods and properties. The A Level specification asks for the vocabulary and the precision on top of that.
@@ -118,7 +118,7 @@ print(sorted([Card(9), Card(2), Card(5)]))
 `__lt__` is all `sorted` needs to put your own objects in order. That is **polymorphism** at its most practical: `sorted` does not know what a `Card` is, and does not need to.
 """),
         Section("Inheritance, overriding and abstract classes", r"""
-**Inheritance** lets a class take on the attributes and methods of another. The new class is the **subclass** (or child, or derived class) and the one it inherits from is the **superclass** (parent, or base class). It models an **is-a** relationship: a `Circle` *is a* `Shape`.
+**Inheritance** lets a class take on the attributes and methods of another. The new class is the **subclass** (or child, or derived class) and the one it inherits from is the **superclass** (parent, or base class). It models an **is a** relationship: a `Circle` *is a* `Shape`.
 
 A subclass can **override** a method, supplying its own version, and it can call the original with `super()`.
 
@@ -202,7 +202,7 @@ shape = Shape()
 !key An abstract class is a contract :: It does not say how each shape calculates its area, only that every shape must. Code that is written against `Shape` never needs to change when a `Triangle` is added.
 """),
         Section("Composition, aggregation and association", r"""
-Inheritance is the relationship people reach for first and the one they most often misuse. There are three others, and all of them are **has-a** or **uses-a** relationships rather than is-a.
+Inheritance is the relationship people reach for first and the one they most often misuse. There are three others, and all of them are **has a** or **uses a** relationships rather than is a.
 
 | Relationship | Meaning | Test | Example |
 | **Association** | One object uses another | Can the two exist with no lasting link? | A `Teacher` marks a `Student`'s work |
@@ -263,7 +263,7 @@ class Walks:
 class Bird:
     def __init__(self, name, movement):
         self.name = name
-        self.movement = movement          # has-a: how it moves is a part
+        self.movement = movement          # has a: how it moves is a part
 
     def move(self):
         return self.name + " " + self.movement.move()
@@ -279,7 +279,7 @@ A new way of moving, swimming perhaps, is one new small class, and no existing c
 | Principle | In practice |
 | Encapsulate what varies | Put the part that changes, such as how a bird moves, in its own class |
 | Program to an interface | Write code against the abstract class, not against one concrete subclass |
-| Favour composition over inheritance | Use is-a only where it is really true for the whole life of the object |
+| Favour composition over inheritance | Use is a only where it is really true for the whole life of the object |
 | Single responsibility | A class should have one reason to change |
 """),
         Section("UML class diagrams", r"""
@@ -295,7 +295,7 @@ The **Unified Modelling Language** draws a design before any code is written. A 
 The lines between classes carry the meaning:
 
 | Line | Relationship |
-| Solid line with a hollow triangle at the parent end | Inheritance: is-a |
+| Solid line with a hollow triangle at the parent end | Inheritance: is a |
 | Solid line with a filled diamond at the whole | Composition: owns, and the parts die with it |
 | Solid line with a hollow diamond at the whole | Aggregation: has, and the parts live on |
 | Plain solid line, often with an arrow | Association: uses |
@@ -348,13 +348,13 @@ print(c.get_name(), c.area())              # Circle 12.57
 Object oriented answers reward exact vocabulary tied to the code in front of you.
 
 + Define encapsulation, inheritance and polymorphism separately, then show each in the given code
-+ Say whether a relationship is is-a, or has-a, and name it: inheritance, composition or aggregation
++ Say whether a relationship is is a, or has a, and name it: inheritance, composition or aggregation
 + Use the correct UML symbols for public, private and protected, and draw the arrow for inheritance towards the parent
-+ In a design question, justify a choice: composition because behaviour might change, inheritance because it is truly is-a
++ In a design question, justify a choice: composition because behaviour might change, inheritance because it is truly is a
 + Write super().__init__ in a subclass constructor, and mark abstract methods as abstract
 """,
     mistakes=[
-        "Using inheritance for a has-a relationship, such as making Car a subclass of Engine.",
+        "Using inheritance for a has a relationship, such as making Car a subclass of Engine.",
         "Saying a private attribute in Python cannot be accessed at all, when it is only renamed.",
         "Drawing the inheritance arrow towards the subclass instead of the superclass.",
         "Forgetting to call super().__init__ in the subclass, so the inherited attributes are never set.",
@@ -465,8 +465,8 @@ Vehicle keeps registration private and speed protected, so the subclass can use 
         ], "Polymorphism means that the same method can be called on objects of different classes and each responds in its own way. Each subclass provides its own version of the method, overriding the one in the superclass. For shapes, calling area() on a Circle object calculates pi times the radius squared and calling it on a Rectangle calculates width times height, and the program does not need to know which class it has because the object's class decides which version runs.",
            command="Explain"),
         EQ("A game has a Character class. Some characters can fly, some can swim and some can do both. Discuss whether inheritance or composition is the better way to model how a character moves.", 4, [
-            MP("Inheritance gives a fixed is-a hierarchy, and a character that can do both cannot easily inherit from two separate parents", ["fixed", "hierarchy", "both", "multiple", "is-a hierarchy", "is a hierarchy", "two parents", "multiple inheritance"]),
-            MP("Composition lets each ability be a separate class held as a part", ["separate class", "ability", "part", "attribute", "held", "has-a relationship", "has a relationship"]),
+            MP("Inheritance gives a fixed is a hierarchy, and a character that can do both cannot easily inherit from two separate parents", ["fixed", "hierarchy", "both", "multiple", "is a hierarchy", "is a hierarchy", "two parents", "multiple inheritance"]),
+            MP("Composition lets each ability be a separate class held as a part", ["separate class", "ability", "part", "attribute", "held", "has a relationship", "has a relationship"]),
             MP("New abilities can be added or swapped without changing existing classes", ["add", "swap", "change", "without changing", "new ability", "flexible", "at run time"]),
             MP("Reasoned conclusion: composition is better because the abilities vary and combine", ["better", "conclusion", "composition because", "overall", "i would", "composition suits", "better choice", "on balance", "in conclusion", "to conclude", "i recommend", "would recommend", "my recommendation", "to sum up", "in summary", "all things considered"]),
         ], "Composition is the better choice. With inheritance, flying and swimming would each be a subclass, and a character that can do both would need to inherit from two parents or have a third class made for the combination, and every new ability would multiply the hierarchy. With composition each ability, such as Flying or Swimming, is its own class and a character holds the ones it has as attributes, so any combination is possible. A new ability can be added, or one swapped at run time, without changing any existing class, so composition suits behaviour that varies and combines.",

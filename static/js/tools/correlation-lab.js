@@ -140,7 +140,7 @@
 
     var side = el("div", "cl-side");
     var rBig = el("div", "cl-r");
-    var rVal = el("strong", "cl-r-val", "–");
+    var rVal = el("strong", "cl-r-val", "none");
     var rWord = el("span", "cl-r-word", "");
     rBig.appendChild(el("span", "cl-r-name", "r"));
     rBig.appendChild(rVal);
@@ -211,7 +211,7 @@
         live.textContent = "r is " + s.r.toFixed(2) + ", which is "
           + strength(s.r) + ", from " + s.n + " points.";
       } else {
-        rVal.textContent = "–";
+        rVal.textContent = "none";
         rWord.textContent = pts.length < 2 ? "add at least two points"
                                            : "no variation to measure";
         eqn.textContent = "";

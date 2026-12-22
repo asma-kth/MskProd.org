@@ -94,7 +94,7 @@ But flexibility is dangerous.
 | Test error | High | Low | High |
 | What it learned | Not even the main pattern | The pattern | The pattern **and the noise** |
 
-An overfitted model has memorised its training examples, including their random noise, so it fails on new data. This tension is the **bias-variance trade-off**: simple models are consistently wrong (high bias), while very flexible models change wildly with each sample of data (high variance).
+An overfitted model has memorised its training examples, including their random noise, so it fails on new data. This tension is the **bias variance trade off**: simple models are consistently wrong (high bias), while very flexible models change wildly with each sample of data (high variance).
 
 ### Regularisation
 
@@ -112,7 +112,7 @@ R² compares the model with the laziest possible baseline: always predicting the
 
 Finally, plot the residuals. If they show a pattern, such as a curve or a funnel shape, the model has missed something systematic.
 """),
-        Section("Hands-on: build a regression model from scratch", """
+        Section("Hands on: build a regression model from scratch", """
 ### Least squares, by hand
 
 ```python
@@ -296,8 +296,8 @@ L4_2 = Topic(
     icon="i-grid",
     minutes=40,
     exam_title=NEA,
-    blurb="How models sort things into categories: decision boundaries, k-nearest neighbours, logistic regression, decision trees and forests, the confusion matrix, and k-means clustering for data with no labels at all.",
-    fact="Gradient boosted decision trees, an idea from around 2000, still win most machine learning competitions on spreadsheet-style data. On tables of numbers, deep learning often loses to a forest of small, well-tuned trees.",
+    blurb="How models sort things into categories: decision boundaries, k nearest neighbours, logistic regression, decision trees and forests, the confusion matrix, and k means clustering for data with no labels at all.",
+    fact="Gradient boosted decision trees, an idea from around 2000, still win most machine learning competitions on spreadsheet style data. On tables of numbers, deep learning often loses to a forest of small, well tuned trees.",
     sections=[
         Section("Classification and decision boundaries", """
 A classifier sorts inputs into categories. Picture each example as a point, with one axis per feature, coloured by its class. A classifier carves this space into **regions**, one per class, and the edges between regions are **decision boundaries**.
@@ -308,11 +308,11 @@ Different algorithms draw different kinds of boundary:
 
 | Algorithm | Boundary shape | Strength | Weakness |
 | **Logistic regression**, basic form | A straight line (a hyperplane) in its feature space | Fast, gives probabilities, easy to explain | Cannot bend unless new features, such as squares, are added |
-| **k-nearest neighbours** | Any shape, following the data | No training at all | Slow to predict, needs scaled features |
+| **k nearest neighbours** | Any shape, following the data | No training at all | Slow to predict, needs scaled features |
 | **Decision tree** | Boxes with edges parallel to the axes | Readable as a list of rules | Overfits if grown deep |
 """),
-        Section("k-nearest neighbours", """
-**k-nearest neighbours (kNN)** is the simplest classifier there is, and a surprisingly good one.
+        Section("k nearest neighbours", """
+**k nearest neighbours (kNN)** is the simplest classifier there is, and a surprisingly good one.
 
 1. Store all the training examples. That is the whole of training.
 2. For a new point, measure its distance to every stored example.
@@ -334,7 +334,7 @@ Despite its name, **logistic regression** classifies. It computes a linear score
 
 - A large positive z gives a probability near 1, a large negative z gives one near 0, and z = 0 gives exactly 0.5.
 - The model predicts the class when the probability passes a **threshold**, usually 0.5. The boundary where z = 0 is a straight line in the space of the features it is given, or a flat hyperplane with more features. Give it extra features, such as x₁², and the boundary can curve when drawn against the original features.
-- It is trained with **log loss** (cross-entropy), which punishes confident wrong answers severely. Level 5 explains why.
+- It is trained with **log loss** (cross entropy), which punishes confident wrong answers severely. Level 5 explains why.
 
 Look closely and you will see a weighted sum, a bias, and a squashing function. That is exactly an **artificial neuron**, which is Level 6.
 """),
@@ -377,8 +377,8 @@ Raising the threshold makes the model more cautious: precision usually rises and
 
 !tool confusion-matrix
 """),
-        Section("Clustering with k-means", """
-Every classifier above learned from **labelled** examples: each training point came with its answer, such as fruit or vegetable, and the model learned to predict that answer. That is supervised learning. Clustering is unsupervised: the points have **no labels**, and **k-means** finds k groups of similar points on its own. The groups come back numbered, not named, so a person decides what each one means, if anything.
+        Section("Clustering with k means", """
+Every classifier above learned from **labelled** examples: each training point came with its answer, such as fruit or vegetable, and the model learned to predict that answer. That is supervised learning. Clustering is unsupervised: the points have **no labels**, and **k means** finds k groups of similar points on its own. The groups come back numbered, not named, so a person decides what each one means, if anything.
 
 1. Choose k, and place k **centroids** (cluster centres), for example at k random data points.
 2. **Assign** every point to its nearest centroid.
@@ -397,8 +397,8 @@ Each round can only reduce the total squared distance from points to their centr
 - Different starting centroids can give different answers, so it is run several times and the best result kept.
 - It assumes clusters are roughly round and similar in size, and it will happily split random noise into k clusters.
 """),
-        Section("Hands-on: classify and cluster from scratch", """
-### k-nearest neighbours
+        Section("Hands on: classify and cluster from scratch", """
+### k nearest neighbours
 
 ```python
 import math
@@ -445,7 +445,7 @@ for threshold in sorted(set(sleep)):
 print("Best question: is sleep <", best[1], "hours?")
 ```
 
-### k-means
+### k means
 
 ```python
 import math
@@ -461,7 +461,7 @@ for step in range(1, 10):
     new = [(sum(x for x, y in c) / len(c), sum(y for x, y in c) / len(c)) for c in clusters]
     print(f"round {step}:", [(round(x, 2), round(y, 2)) for x, y in new])
     if new == centroids:
-        print("No change, so k-means has converged.")
+        print("No change, so k means has converged.")
         break
     centroids = new
 ```
@@ -478,21 +478,21 @@ As a class, think of an animal. A volunteer may only ask yes or no questions abo
 + Explain how logistic regression turns a linear score into a probability
 + Calculate Gini impurity and explain how a tree chooses a split
 + Calculate precision and recall from a confusion matrix and say when each matters more
-+ Describe the k-means algorithm and two of its limitations
++ Describe the k means algorithm and two of its limitations
 """),
     ],
     keyterms=[
         ("Classifier", "A model that predicts which category an input belongs to."),
         ("Decision boundary", "The edge between the regions a classifier assigns to different classes."),
-        ("k-nearest neighbours", "Classifying a point by a vote of the k training examples closest to it."),
+        ("k nearest neighbours", "Classifying a point by a vote of the k training examples closest to it."),
         ("Logistic regression", "A classifier that passes a linear score through the sigmoid function to give a probability."),
-        ("Sigmoid", "The S-shaped function 1 ÷ (1 + e^-z^) that squashes any number into the range 0 to 1."),
+        ("Sigmoid", "The S shaped function 1 ÷ (1 + e^-z^) that squashes any number into the range 0 to 1."),
         ("Decision tree", "A model that predicts by asking a sequence of yes or no questions about the features."),
         ("Gini impurity", "A measure of how mixed the classes in a group are; 0 means all one class."),
         ("Random forest", "Many decision trees trained on random samples of the data, voting together."),
         ("Precision", "Of the examples predicted positive, the fraction that really are positive."),
         ("Recall", "Of the examples that really are positive, the fraction the model found."),
-        ("k-means", "A clustering algorithm that repeatedly assigns points to the nearest of k centroids and moves each centroid to the mean of its points."),
+        ("k means", "A clustering algorithm that repeatedly assigns points to the nearest of k centroids and moves each centroid to the mean of its points."),
         ("Centroid", "The centre of a cluster: the mean of the points in it."),
     ],
     mistakes=[
@@ -500,16 +500,16 @@ As a class, think of an animal. A volunteer may only ask yes or no questions abo
         "Using kNN on features with very different scales, so one feature decides every distance.",
         "Growing a decision tree until every leaf is pure. It will memorise the training data.",
         "Judging a classifier by accuracy alone when false positives and false negatives have very different costs.",
-        "Believing k-means discovers the true number of groups. You choose k, and it will always produce k clusters.",
+        "Believing k means discovers the true number of groups. You choose k, and it will always produce k clusters.",
     ],
     grade="""
 ### Support vector machines
 
-Before deep learning, the most celebrated classifier was the **support vector machine** (SVM, 1990s). Of all the straight lines that separate two classes, it chooses the one with the widest **margin**, the gap to the nearest points on either side, which tends to generalise well. The **kernel trick** lets an SVM draw curved boundaries by implicitly mapping the data into a higher-dimensional space where a flat boundary works.
+Before deep learning, the most celebrated classifier was the **support vector machine** (SVM, 1990s). Of all the straight lines that separate two classes, it chooses the one with the widest **margin**, the gap to the nearest points on either side, which tends to generalise well. The **kernel trick** lets an SVM draw curved boundaries by implicitly mapping the data into a higher dimensional space where a flat boundary works.
 
 ### Why trees still win on tables
 
-On images, sound and text, deep learning dominates because those inputs have structure (neighbouring pixels, word order) that networks exploit. Spreadsheet-style data has no such structure, features are often on wildly different scales, and datasets are often small. Gradient boosted trees handle all of that with little tuning. A good engineer tries a boosted tree baseline on any table before reaching for a neural network.
+On images, sound and text, deep learning dominates because those inputs have structure (neighbouring pixels, word order) that networks exploit. Spreadsheet style data has no such structure, features are often on wildly different scales, and datasets are often small. Gradient boosted trees handle all of that with little tuning. A good engineer tries a boosted tree baseline on any table before reaching for a neural network.
 """,
     quiz=[
         Q("What is a decision boundary?",
@@ -521,7 +521,7 @@ On images, sound and text, deep learning dominates because those inputs have str
         Q("In kNN with k = 5, a new point's nearest neighbours are 3 cats and 2 dogs. What is predicted?",
           ["Cat", "Dog", "A tie, so no prediction", "60% cat"], 0,
           "The majority of the 5 neighbours are cats, so the prediction is cat."),
-        Q("What is the risk of using k = 1 in k-nearest neighbours?",
+        Q("What is the risk of using k = 1 in k nearest neighbours?",
           ["One mislabelled example creates wrong answers around it",
            "The model becomes far too slow to train",
            "Every point is given the most common class",
@@ -551,13 +551,13 @@ On images, sound and text, deep learning dominates because those inputs have str
            "A true positive, so accuracy is favoured",
            "A true negative, so the F1 score is favoured"], 0,
           "Missing a real cancer costs far more than an extra check, so finding every case matters most."),
-        Q("In k-means, what happens in the update step?",
+        Q("In k means, what happens in the update step?",
           ["Each centroid moves to the mean of the points assigned to it",
            "Each point moves to the centroid it is nearest to",
            "The number of clusters k increases by one",
            "The points with the largest distances are deleted"], 0,
           "Assign points to the nearest centroid, then move centroids to the mean of their points, and repeat."),
-        Q("Why is k-means usually run several times with different starting centroids?",
+        Q("Why is k means usually run several times with different starting centroids?",
           ["Different starts can settle on different, worse clusterings",
            "It needs several runs before it can find any clusters",
            "Each run adds one more cluster to the result",
@@ -565,12 +565,12 @@ On images, sound and text, deep learning dominates because those inputs have str
           "It always converges, but sometimes to a poor arrangement, so the best of several runs is kept."),
     ],
     exam=[
-        EQ("Describe how the k-nearest neighbours algorithm classifies a new example.", 4,
+        EQ("Describe how the k nearest neighbours algorithm classifies a new example.", 4,
            [MP("Calculate the distance from the new example to every training example", ["distance", "every", "all training"]),
             MP("Select the k closest examples", ["k closest", "k nearest", "nearest", "closest"]),
             MP("Count the classes of those neighbours / vote", ["vote", "count", "majority"]),
             MP("Predict the most common class among them", ["most common", "majority", "most frequent", "most of"])],
-           "The algorithm calculates the distance, usually the straight-line distance, from the new example to every example in the training data. It selects the k closest of these, its nearest neighbours. It then counts which class each neighbour belongs to, a vote, and predicts the class that is most common among the k neighbours.",
+           "The algorithm calculates the distance, usually the straight line distance, from the new example to every example in the training data. It selects the k closest of these, its nearest neighbours. It then counts which class each neighbour belongs to, a vote, and predicts the class that is most common among the k neighbours.",
            command="Describe"),
         EQ("A spam filter is tested on 1,000 emails. It correctly flags 90 of the 100 spam emails and wrongly flags 30 genuine emails. Calculate its precision and recall, and explain which matters more for a spam filter.", 5,
            [MP("Recall = 90 ÷ 100 = 90%", ["90%", "0.9", "90 / 100", "90/100"]),

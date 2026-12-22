@@ -495,7 +495,7 @@ def designer_html(app, select=None, drag=None, props=(), hi=None, open_cat=None,
     nonvis = [c for c in comps if c.kind not in VISIBLE]
     nv = ""
     if nonvis:
-        nv = '<div class="aid-nonvis">Non-visible components<div>%s</div></div>' % "".join(
+        nv = '<div class="aid-nonvis">Non visible components<div>%s</div></div>' % "".join(
             '<span><i class="aid-ico ico-%s"></i>%s</span>' % (c.kind.lower(), esc(c.name)) for c in nonvis)
     arrow = ""
     if drag and not hi:
@@ -953,7 +953,7 @@ def blocks_html(app, drawer=None, flyout=None, pick=None, new=(), hi=None, only=
         is_new = any(b == n for n in new)
         work.append('<div class="aik-top">%s</div>' % _block(b, is_new))
     return ('<div class="ai-win">%s<div class="aik-grid"><div class="aik-pane"><div class="aid-h">Blocks</div><div class='
-            '"aik-tree"><div class="aik-group">Built-in</div>%s<div class="aik-group">Screen1</div>%s<div class="aik-item">'
+            '"aik-tree"><div class="aik-group">Built in</div>%s<div class="aik-group">Screen1</div>%s<div class="aik-item">'
             '<i class="aid-ico ico-any"></i>Any component</div></div><div class="aid-btns"><span>Rename</span><span>'
             'Delete</span></div></div><div class="aik-work"%s>%s<div class="aik-blocks">%s</div><span class="aik-bin">'
             '</span><span class="aik-warn">Show Warnings</span></div></div></div>'

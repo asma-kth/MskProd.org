@@ -43,7 +43,7 @@
     for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]);
     return n;
   }
-  function pct(v) { return isFinite(v) ? Math.round(100 * v) + "%" : "–"; }
+  function pct(v) { return isFinite(v) ? Math.round(100 * v) + "%" : "none"; }
   function textWidth(s) { return s.length * 6.6; }
 
   function build(body) {
@@ -72,7 +72,7 @@
     var sB = slider(), oB = el("span", "fl-num", "0.50"); field("Group B threshold", sB, oB);
     var checks = el("div", "tool-field fl-checks");
     var lab = el("label"), cBias = el("input"); cBias.type = "checkbox";
-    lab.appendChild(cBias); lab.appendChild(document.createTextNode(" The model under-scores group B"));
+    lab.appendChild(cBias); lab.appendChild(document.createTextNode(" The model scores group B too low"));
     checks.appendChild(lab); row.appendChild(checks);
 
     var btns = el("div", "tool-btns");
@@ -139,7 +139,7 @@
         tr.appendChild(el("td", null, pct(m[0][k])));
         tr.appendChild(el("td", null, pct(m[1][k])));
         tr.appendChild(isFinite(d) ? el("td", "fl-gap " + (ok[k] ? "is-ok" : "is-bad"), Math.round(100 * d) + " pts")
-                                   : el("td", "fl-gap", "–"));
+                                   : el("td", "fl-gap", "none"));
         tb.appendChild(tr);
       });
       table.appendChild(tb);

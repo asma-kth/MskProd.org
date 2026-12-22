@@ -5,7 +5,7 @@ first by sorting details for a stated purpose, then by choosing the features
 that tell things apart, then by building and using models of real systems.
 """
 
-KS3 = "KS3 National Curriculum: design, use and evaluate computational abstractions that model real-world problems"
+KS3 = "KS3 National Curriculum: design, use and evaluate computational abstractions that model real world problems"
 J277 = "OCR J277 2.1.1: abstraction"
 J277_DB = "OCR J277 2.1.1 and 1.2: abstraction in data and records"
 
@@ -40,13 +40,13 @@ LEVELS = [
             picture="football",
             details=[
                 dict(id="teams", text="Team names: Oakfield v Riverside", icon="school"),
-                dict(id="score", text="Final score: 3-2", icon="numbers"),
-                dict(id="kickoff", text="Kick-off time: 2 pm", icon="clock-2"),
+                dict(id="score", text="Final score: 3 to 2", icon="numbers"),
+                dict(id="kickoff", text="Kick off time: 2 pm", icon="clock-2"),
                 dict(id="ground", text="Ground: Riverside Park", icon="pin"),
                 dict(id="weather", text="It was cloudy", icon="cloud"),
                 dict(id="socks", text="Oakfield wore green socks", icon="socks"),
                 dict(id="dog", text="A dog ran onto the pitch", icon="dog"),
-                dict(id="icecream", text="The ice-cream van sold out", icon="icecream"),
+                dict(id="icecream", text="The ice cream van sold out", icon="icecream"),
                 dict(id="crowd", text="120 people watched", icon="crowd"),
                 dict(id="scorer", text="Mia scored the winning goal", icon="football"),
             ],
@@ -79,7 +79,7 @@ LEVELS = [
                       why="Abstraction means hiding or removing the details that are not needed for the problem."),
         curriculum=[KS3, J277],
         solution=("League table: keep the team names and the final score. A new fan: keep the ground and the "
-                  "kick-off time. Every other detail is removed both times."),
+                  "kick off time. Every other detail is removed both times."),
     ),
     # 2 -----------------------------------------------------------------
     dict(
@@ -120,13 +120,13 @@ LEVELS = [
         watch=dict(say="Watch: every teddy is soft, so Pixel leaves that out and puts brown fur on the poster instead.",
                    moves=[["brown", "slot-0"]]),
         hints=[
-            "Look at the line-up. Which details does your teddy share with lots of other teddies?",
+            "Look at the line up. Which details does your teddy share with lots of other teddies?",
             "A detail only helps if some of the teddies do not have it.",
             "Pixel has put one useful detail on the poster for you.",
         ],
         skill="You chose the few details that pick out one thing from many similar things.",
         cheer=("FIRST CLASS detective work: your poster kept only the details that matter!"),
-        remember=dict(q="Why is 'soft and cuddly' a poor detail for a lost-teddy poster?",
+        remember=dict(q="Why is 'soft and cuddly' a poor detail for a lost teddy poster?",
                       options=["Every teddy is soft, so it does not help tell them apart",
                                "It is too long to write",
                                "Teddies are never soft",
@@ -174,7 +174,7 @@ LEVELS = [
                 ],
             )],
             followup=dict(q="Which symbol should the map use for the library?",
-                          options=["A simple open-book symbol",
+                          options=["A simple open book symbol",
                                    "A detailed drawing of the library's front door",
                                    "A photo of the librarian",
                                    "The library's opening times in small print"],
@@ -246,7 +246,7 @@ LEVELS = [
             ],
         ),
         hints=[
-            "Look at the 16-pixel preview. Which parts have turned into blur?",
+            "Look at the 16 pixel preview. Which parts have turned into blur?",
             "Keep only the shapes you would draw if you had three seconds.",
             "Pixel has removed one detail for you.",
         ],
@@ -285,7 +285,7 @@ LEVELS = [
                 dict(id="metal", text="Metal detector", icon="antenna", why="Only metal makes the detector beep."),
                 dict(id="water", text="Water drop test", icon="drop", why="Only paper goes soggy when it gets wet."),
                 dict(id="squash", text="Squash test", icon="squeeze", why="Glass stays rigid. Paper, plastic and thin metal bend."),
-                dict(id="light", text="See-through test", icon="torch", why="Clear plastic and glass are both see-through."),
+                dict(id="light", text="See through test", icon="torch", why="Clear plastic and glass are both see through."),
                 dict(id="colour", text="Colour camera", icon="palette", why="Different materials can be the same colour, like the red cup and the red can."),
                 dict(id="weight", text="Weighing scale", icon="scales", why="A small glass bottle weighs about the same as a plastic one."),
                 dict(id="temp", text="Thermometer", icon="thermometer", why="Everything on the belt is at room temperature."),
@@ -296,7 +296,7 @@ LEVELS = [
                 dict(id="bag", text="Red paper bag", icon="shopping-bag", cls="paper",
                      r=dict(metal="silent", water="goes soggy", squash="bends", light="blocks light", colour="red", weight="light", temp="room temperature")),
                 dict(id="bottle", text="Clear plastic bottle", icon="bottle-plastic", cls="plastic",
-                     r=dict(metal="silent", water="stays dry", squash="bends", light="see-through", colour="clear", weight="light", temp="room temperature")),
+                     r=dict(metal="silent", water="stays dry", squash="bends", light="see through", colour="clear", weight="light", temp="room temperature")),
                 dict(id="cup", text="Red plastic cup", icon="cup", cls="plastic",
                      r=dict(metal="silent", water="stays dry", squash="bends", light="blocks light", colour="red", weight="light", temp="room temperature")),
                 dict(id="can", text="Red drinks can", icon="can", cls="metal",
@@ -304,9 +304,9 @@ LEVELS = [
                 dict(id="tray", text="Foil food tray", icon="tray", cls="metal",
                      r=dict(metal="beeps", water="stays dry", squash="bends", light="blocks light", colour="silver", weight="light", temp="room temperature")),
                 dict(id="jar", text="Glass jam jar", icon="jar", cls="glass",
-                     r=dict(metal="silent", water="stays dry", squash="stays rigid", light="see-through", colour="clear", weight="heavy", temp="room temperature")),
+                     r=dict(metal="silent", water="stays dry", squash="stays rigid", light="see through", colour="clear", weight="heavy", temp="room temperature")),
                 dict(id="perfume", text="Small glass perfume bottle", icon="vial", cls="glass",
-                     r=dict(metal="silent", water="stays dry", squash="stays rigid", light="see-through", colour="clear", weight="light", temp="room temperature")),
+                     r=dict(metal="silent", water="stays dry", squash="stays rigid", light="see through", colour="clear", weight="light", temp="room temperature")),
             ],
             mystery=[
                 dict(id="m1", label="Mystery item A", reveal="a squashed tin", cls="metal",
@@ -494,17 +494,17 @@ LEVELS = [
         data=dict(
             features=[
                 dict(id="bigtext", text="Big text and buttons", icon="letters-big"),
-                dict(id="loud", text="Extra-loud speaker", icon="speaker"),
-                dict(id="battery", text="Three-day battery", icon="battery"),
+                dict(id="loud", text="Extra loud speaker", icon="speaker"),
+                dict(id="battery", text="Three day battery", icon="battery"),
                 dict(id="sos", text="SOS emergency button", icon="sos"),
                 dict(id="gaming", text="Gaming processor", icon="gamepad"),
                 dict(id="camera", text="Pro video camera", icon="videocam"),
                 dict(id="fast", text="Fast charging", icon="bolt"),
-                dict(id="tough", text="Drop-proof case", icon="shield"),
+                dict(id="tough", text="Drop proof case", icon="shield"),
                 dict(id="stylus", text="Drawing stylus", icon="pen"),
                 dict(id="fold", text="Folding screen", icon="open-book"),
-                dict(id="gold", text="Gold-plated finish", icon="coin"),
-                dict(id="projector", text="Built-in projector", icon="projector"),
+                dict(id="gold", text="Gold plated finish", icon="coin"),
+                dict(id="projector", text="Built in projector", icon="projector"),
             ],
             rounds=[
                 dict(name="Grandad Joe", age=78, icon="grandad", needs=[
@@ -552,8 +552,8 @@ LEVELS = [
                       answer=0,
                       why="A good model keeps only what matters for its purpose and its user."),
         curriculum=[KS3, J277],
-        solution=("Grandad Joe: big text and buttons, extra-loud speaker, three-day battery, SOS button. "
-                  "Zara: gaming processor, pro video camera, fast charging, drop-proof case."),
+        solution=("Grandad Joe: big text and buttons, extra loud speaker, three day battery, SOS button. "
+                  "Zara: gaming processor, pro video camera, fast charging, drop proof case."),
     ),
     # 9 -----------------------------------------------------------------
     dict(

@@ -181,7 +181,7 @@ def bin_(cv, cx, cy):
 def _life():
     cv = Canvas(800, 500).backdrop()
     nodes = [("Mining", "rare metals, damage to land", pickaxe_rock, "sun"), ("Making", "energy, water and chemicals", factory, "coral"),
-             ("Using", "electricity for charging and data centres", None, "sky"), ("Throwing away", "e-waste: toxic metals in landfill", bin_, "slate"), ("Recycling", "recover metals, repair and reuse", None, "mint")]
+             ("Using", "electricity for charging and data centres", None, "sky"), ("Throwing away", "toxic metals in landfill", bin_, "slate"), ("Recycling", "recover metals, repair and reuse", None, "mint")]
     xs = [92 + i * 154 for i in range(5)]
     for i, ((name, sub, icon, col), x) in enumerate(zip(nodes, xs)):
         cv.add(cv.circle(x, 123, 46, "#10303A", op=.14), cv.circle(x, 120, 46, "var(--il-card)", stroke=PAL[col][2], sw=3.4))
@@ -212,12 +212,12 @@ def _life():
         "tech-lifecycle", cv, "The life of a device, from mining to recycling, and its environmental impact at each stage",
         "The life of a device in five stages, left to right. One, mining the rare metals it needs, which damages land. Two, making it, which "
         "uses energy, water and chemicals. Three, using it, which uses electricity for charging and for the data centres behind online services. "
-        "Four, throwing it away, which creates e-waste, with toxic metals that end up in landfill. Five, recycling, which recovers metals and lets "
+        "Four, throwing it away, which creates electronic waste, with toxic metals that end up in landfill. Five, recycling, which recovers metals and lets "
         "devices be repaired and reused, and the recovered metals go back into making new devices. Below, the three ways to reduce the impact: "
         "reduce, by buying only what you need and keeping it longer; reuse, by repairing, reselling or giving it away; and recycle, by recovering "
         "the materials at the end.",
         ["Mining rare metals damages land.", "Making a device uses energy, water and chemicals.", "Using it needs electricity, including at the data centres.",
-         "Throwing it away creates e-waste, with toxic metals in landfill.", "Recycling recovers materials, which go back into making new devices.",
+         "Throwing it away creates electronic waste, with toxic metals in landfill.", "Recycling recovers materials, which go back into making new devices.",
          "Reduce, reuse and recycle, in that order of importance."],
         "The biggest saving is to use a device for longer. Recycling is the last resort, not the first.")
 

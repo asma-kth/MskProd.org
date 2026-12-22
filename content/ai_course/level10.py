@@ -10,8 +10,8 @@ L10_1 = Topic(
     icon="i-target",
     minutes=40,
     exam_title=NEA,
-    blurb="How attention lets every token look at every other token: queries, keys and values, scaled dot-product attention worked through by hand, the attention matrix, causal masks, cross-attention and multi-head attention.",
-    fact="In a recurrent network, information from the first word of a 1,000-word text has to survive 999 steps to reach the last word. With attention it takes one step, however far apart the two words are.",
+    blurb="How attention lets every token look at every other token: queries, keys and values, scaled dot product attention worked through by hand, the attention matrix, causal masks, cross attention and multi head attention.",
+    fact="In a recurrent network, information from the first word of a 1,000 word text has to survive 999 steps to reach the last word. With attention it takes one step, however far apart the two words are.",
     sections=[
         Section("Why context changes meaning", """
 Read these two sentences:
@@ -43,7 +43,7 @@ Each token's embedding x is multiplied by three learned weight matrices to make 
 
 The same three matrices are used for every token. Training adjusts them so that a token's query lines up with the keys of the tokens it needs: a pronoun's query might come to match the keys of nouns, and a verb's query might match its subject.
 """),
-        Section("Scaled dot-product attention, step by step", """
+        Section("Scaled dot product attention, step by step", """
 For one token, attention takes four steps:
 
 1. **Score**: take the dot product of its query with every key. Vectors pointing the same way give large scores.
@@ -70,9 +70,9 @@ The new vector for "it" is now mostly made of "animal".
 !key Why divide by √d~k~? :: Dot products grow with the length of the vectors. For two random vectors of 64 numbers, the dot product is typically about 8 times (√64) larger than for vectors of one number. Big scores push softmax to give almost all the weight to one token, where its gradient is almost zero and learning stalls. Dividing by √d~k~ keeps the scores in a range where softmax still learns.
 """),
         Section("Every token at once: the attention matrix", """
-In **self-attention** every token does this at the same time. Stack all the queries as the rows of a matrix Q, the keys as K and the values as V, and the whole calculation is two matrix multiplications and a softmax:
+In **self attention** every token does this at the same time. Stack all the queries as the rows of a matrix Q, the keys as K and the values as V, and the whole calculation is two matrix multiplications and a softmax:
 
-!info Scaled dot-product attention :: Attention(Q, K, V) = softmax(Q × K^T^ ÷ √d~k~) × V
+!info Scaled dot product attention :: Attention(Q, K, V) = softmax(Q × K^T^ ÷ √d~k~) × V
 
 Here K^T^ is K **transposed**, its rows turned into columns, so that Q × K^T^ holds the dot product of every query with every key. After the softmax this is the **attention matrix**: one row per token, showing how much it attends to every token. Every row adds up to 1.
 
@@ -94,14 +94,14 @@ The fix is a **causal mask**. Before the softmax, every score where the key come
 Transformers use attention in three ways:
 
 | Kind | Queries from | Keys and values from | Used for |
-| **Self-attention** | The sequence | The same sequence | Understanding a whole text at once |
-| **Masked self-attention** | The sequence | Only the same and earlier positions | Generating text one token at a time |
-| **Cross-attention** | The text being written | The input text | Translation: looking back at the source sentence |
+| **Self attention** | The sequence | The same sequence | Understanding a whole text at once |
+| **Masked self attention** | The sequence | Only the same and earlier positions | Generating text one token at a time |
+| **Cross attention** | The text being written | The input text | Translation: looking back at the source sentence |
 
-Cross-attention is the 2014 idea from Level 9: while writing each word, the decoder looks back at the whole source sentence.
+Cross attention is the 2014 idea from Level 9: while writing each word, the decoder looks back at the whole source sentence.
 """),
-        Section("Multi-head attention", """
-One attention calculation gives each token one weighted mix. But a word has many relationships at once: "it" needs the noun it refers to, a verb needs its subject, and every word benefits from its neighbours. **Multi-head attention** runs several attention calculations, called **heads**, side by side, each with its own W~Q~, W~K~ and W~V~.
+        Section("Multi head attention", """
+One attention calculation gives each token one weighted mix. But a word has many relationships at once: "it" needs the noun it refers to, a verb needs its subject, and every word benefits from its neighbours. **Multi head attention** runs several attention calculations, called **heads**, side by side, each with its own W~Q~, W~K~ and W~V~.
 
 !diagram ai-multi-head
 
@@ -113,7 +113,7 @@ The original transformer used 8 heads of 64 numbers, so d~model~ = 512. Because 
 
 Researchers who look inside trained models find heads with recognisable jobs: heads that attend to the previous token, heads that link a pronoun to its noun, and **induction heads**, which spot that a pattern appeared earlier in the text and predict that it will repeat.
 """),
-        Section("Hands-on: attention from scratch", """
+        Section("Hands on: attention from scratch", """
 ### One query, four keys
 
 This is the worked example from the table above, in code. Check every number against the table.
@@ -143,7 +143,7 @@ print("weights add up to", round(sum(weights), 6))
 print("new vector for 'it':", [round(x, 2) for x in output])
 ```
 
-### Self-attention with matrices, with and without a mask
+### Self attention with matrices, with and without a mask
 
 Every token gets a query, a key and a value from the same three matrices, and the whole attention matrix comes out at once. The weights here are random, so the pattern means nothing yet: training is what gives it meaning.
 
@@ -239,8 +239,8 @@ print("each head gives", d_model // h, "numbers; joined:", len(concat[0]), "numb
 + Calculate attention weights from scores using softmax, and the blended output
 + Explain why scores are divided by √d~k~
 + Explain what a causal mask does and why generation needs it
-+ Distinguish self-attention, masked self-attention and cross-attention
-+ Describe how multi-head attention splits, computes and recombines
++ Distinguish self attention, masked self attention and cross attention
++ Describe how multi head attention splits, computes and recombines
 """),
     ],
     keyterms=[
@@ -248,13 +248,13 @@ print("each head gives", d_model // h, "numbers; joined:", len(concat[0]), "numb
         ("Query", "The vector a token uses to search the other tokens: what it is looking for."),
         ("Key", "The vector each token is matched against queries with: what it offers."),
         ("Value", "The information a token passes on when other tokens attend to it."),
-        ("Scaled dot-product attention", "softmax(Q × K^T^ ÷ √d~k~) × V: dot-product scores, scaled, turned into weights, used to blend the values."),
+        ("Scaled dot product attention", "softmax(Q × K^T^ ÷ √d~k~) × V: dot product scores, scaled, turned into weights, used to blend the values."),
         ("Attention weights", "The softmax outputs: for each token, numbers between 0 and 1 that add up to 1."),
-        ("Self-attention", "Attention in which the queries, keys and values all come from the same sequence."),
-        ("Cross-attention", "Attention in which the queries come from one sequence and the keys and values from another."),
+        ("Self attention", "Attention in which the queries, keys and values all come from the same sequence."),
+        ("Cross attention", "Attention in which the queries come from one sequence and the keys and values from another."),
         ("Causal mask", "Setting the scores for later positions to minus infinity, so no token can attend to the future."),
-        ("Multi-head attention", "Several attention heads with their own weights, run side by side and combined."),
-        ("Head", "One attention calculation inside multi-head attention, with its own W~Q~, W~K~ and W~V~."),
+        ("Multi head attention", "Several attention heads with their own weights, run side by side and combined."),
+        ("Head", "One attention calculation inside multi head attention, with its own W~Q~, W~K~ and W~V~."),
     ],
     mistakes=[
         "Thinking someone sets the attention weights by hand. W~Q~, W~K~ and W~V~ are learned, so the model learns what to attend to.",
@@ -270,7 +270,7 @@ A Python dictionary does hard lookup: a key matches exactly or not at all, and y
 
 ### The cost of attention
 
-Every token attends to every token, so n tokens need an n × n attention matrix: double the context and the work quadruples. That quadratic cost long limited context windows to a few thousand tokens. **FlashAttention** (2022) computes exactly the same result in tiles that fit the GPU's fastest memory, and **sliding-window** and **sparse** attention let each token attend to only some of the others. Together with similar engineering, they are how modern models handle contexts of hundreds of thousands of tokens.
+Every token attends to every token, so n tokens need an n × n attention matrix: double the context and the work quadruples. That quadratic cost long limited context windows to a few thousand tokens. **FlashAttention** (2022) computes exactly the same result in tiles that fit the GPU's fastest memory, and **sliding window** and **sparse** attention let each token attend to only some of the others. Together with similar engineering, they are how modern models handle contexts of hundreds of thousands of tokens.
 """,
     quiz=[
         Q("In attention, what does a token's query represent?",
@@ -299,11 +299,11 @@ Every token attends to every token, so n tokens need an n × n attention matrix:
           ["Stops each token attending to tokens that come after it", "Removes rare words from the vocabulary",
            "Hides the labels from the model in testing", "Blocks the first token from attending to anything"], 0,
           "Scores for later positions become minus infinity, so their weights are 0."),
-        Q("In cross-attention in a translation model, where do the keys and values come from?",
+        Q("In cross attention in a translation model, where do the keys and values come from?",
           ["The encoded source sentence", "The words the decoder has written so far",
            "A separate dictionary of translations", "Random noise added for robustness"], 0,
           "The queries come from the decoder, so each output word can look back at the source."),
-        Q("Why does multi-head attention use several heads?",
+        Q("Why does multi head attention use several heads?",
           ["Each head can learn a different kind of relationship", "Each head handles a different sentence",
            "Extra heads let the model skip the softmax", "One head is needed for each word in the vocabulary"], 0,
           "One head might track the previous word while another links pronouns to nouns."),
@@ -312,7 +312,7 @@ Every token attends to every token, so n tokens need an n × n attention matrix:
           "512 ÷ 8 = 64, and the 8 outputs are concatenated back to 512."),
     ],
     exam=[
-        EQ("Explain how scaled dot-product attention calculates the new vector for one token.", 4,
+        EQ("Explain how scaled dot product attention calculates the new vector for one token.", 4,
            [MP("The token's query is compared with every key by a dot product, giving a score", ["dot product", "score", "query", "key"]),
             MP("The scores are divided by the square root of d_k", ["square root", "√", "scale", "divide"]),
             MP("Softmax turns the scores into weights between 0 and 1 that add up to 1", ["softmax", "add up to 1", "sum to 1", "weights"]),
@@ -342,11 +342,11 @@ L10_2 = Topic(
     icon="i-layers",
     minutes=42,
     exam_title=NEA,
-    blurb="The 2017 transformer and what followed it: positional encoding, the transformer block with residual connections, layer normalisation and feed-forward layers, the residual stream, counting GPT-2's 124 million parameters, the three families of transformer, and why this one architecture took over AI.",
+    blurb="The 2017 transformer and what followed it: positional encoding, the transformer block with residual connections, layer normalisation and feed forward layers, the residual stream, counting GPT-2's 124 million parameters, the three families of transformer, and why this one architecture took over AI.",
     fact="The 2017 paper \"Attention Is All You Need\" listed its eight authors with a footnote saying that they had contributed equally and that the order was random. Its title has been borrowed by many later papers, all called something \"Is All You Need\".",
     sections=[
         Section("Attention is all you need", """
-In June 2017 eight researchers working at Google published "Attention Is All You Need". Their model, the **transformer**, threw recurrence away completely and built a translator from attention and simple feed-forward layers. It beat the best translation systems of the time while training in a fraction of the time, because every position in a sentence could be processed in parallel.
+In June 2017 eight researchers working at Google published "Attention Is All You Need". Their model, the **transformer**, threw recurrence away completely and built a translator from attention and simple feed forward layers. It beat the best translation systems of the time while training in a fraction of the time, because every position in a sentence could be processed in parallel.
 
 | Year | Model | What it showed |
 | 2017 | Transformer | Attention alone beats recurrent networks at translation |
@@ -354,7 +354,7 @@ In June 2017 eight researchers working at Google published "Attention Is All You
 | 2019 | GPT-2 | 1.5 billion parameters writing convincing paragraphs |
 | 2020 | GPT-3 | 175 billion parameters, learning new tasks from a few examples in the prompt |
 | 2020 | Vision Transformer (ViT) | The same architecture classifies images, treating patches as tokens |
-| 2021 | AlphaFold 2 | Attention-based networks predict the 3D shapes of proteins |
+| 2021 | AlphaFold 2 | Attention based networks predict the 3D shapes of proteins |
 | 2022 | ChatGPT | A transformer tuned to follow instructions reaches an estimated 100 million users in about two months |
 
 This lesson takes the architecture apart, piece by piece.
@@ -377,9 +377,9 @@ A transformer is a stack of identical **blocks**. Each block has two sublayers, 
 
 !diagram ai-transformer-block
 
-1. **Multi-head self-attention**: the tokens exchange information.
+1. **Multi head self attention**: the tokens exchange information.
 2. **Add and normalise**: add the sublayer's input back onto its output (the residual connection from Level 8's ResNets), then apply **layer normalisation**, which rescales each token's vector to a mean of 0 and a standard deviation of 1.
-3. **Feed-forward network**: the same small two-layer network, applied to every token separately. It widens each vector to 4 × d~model~ numbers, applies an activation such as ReLU or GELU, and narrows it back.
+3. **Feed forward network**: the same small two layer network, applied to every token separately. It widens each vector to 4 × d~model~ numbers, applies an activation such as ReLU or GELU, and narrows it back.
 4. **Add and normalise** again.
 
 The output has exactly the same shape as the input: one vector of d~model~ numbers for each token. That is what lets blocks stack. GPT-2 small stacks 12 of them, and GPT-3 stacks 96.
@@ -390,7 +390,7 @@ A helpful way to picture a transformer is as a **residual stream**. Each token h
 !diagram ai-residual-stream
 
 - **Attention** is the only place where information moves **between** lanes, from one token to another.
-- The **feed-forward** layers work on each lane **on its own**. Research suggests that much of a model's factual knowledge is stored in their weights.
+- The **feed forward** layers work on each lane **on its own**. Research suggests that much of a model's factual knowledge is stored in their weights.
 
 By the top of the stack, the vector in the last token's lane holds everything needed to predict what comes next.
 """),
@@ -403,29 +403,29 @@ Here is where every one of GPT-2 small's parameters lives (d~model~ = 768, 12 bl
 | Token embeddings | 50,257 × 768 | 38,597,376 |
 | Position embeddings | 1,024 × 768 | 786,432 |
 | Attention, per block | 4 × 768^2^ weights + 4 × 768 biases | 2,362,368 |
-| Feed-forward, per block | 8 × 768^2^ weights + 5 × 768 biases | 4,722,432 |
+| Feed forward, per block | 8 × 768^2^ weights + 5 × 768 biases | 4,722,432 |
 | Two layer norms, per block | 4 × 768 | 3,072 |
 | All 12 blocks | 12 × 7,087,872 | 85,054,464 |
 | Final layer norm | 2 × 768 | 1,536 |
 | **Total** | | **124,439,808** |
 
-About two thirds of the parameters are in the blocks, and two thirds of each block is its feed-forward network. Attention moves information around; the feed-forward layers do most of the storing.
+About two thirds of the parameters are in the blocks, and two thirds of each block is its feed forward network. Attention moves information around; the feed forward layers do most of the storing.
 """),
         Section("Three families of transformer", """
 The same block is used in three different arrangements:
 
 | Family | Attention | Trained to | Examples | Good at |
-| **Encoder-only** | Full: every token sees every token | Fill in hidden (masked) words | BERT (2018) | Understanding: classifying, searching, tagging |
-| **Encoder-decoder** | Encoder full; decoder masked, plus cross-attention | Turn one sequence into another | The 2017 transformer, T5 (2019) | Translating, summarising |
-| **Decoder-only** | Masked: each token sees only earlier tokens | Predict the next token | The GPT series and most chatbots | Generating text, code and conversation |
+| **Encoder only** | Full: every token sees every token | Fill in hidden (masked) words | BERT (2018) | Understanding: classifying, searching, tagging |
+| **Encoder decoder** | Encoder full; decoder masked, plus cross attention | Turn one sequence into another | The 2017 transformer, T5 (2019) | Translating, summarising |
+| **Decoder only** | Masked: each token sees only earlier tokens | Predict the next token | The GPT series and most chatbots | Generating text, code and conversation |
 
 !diagram ai-transformer-family
 
-Decoder-only models turned out to be the most general, because almost any task can be written as text in, text out: translation is "Translate into French: …", and classification is "Is this review positive or negative? …".
+Decoder only models turned out to be the most general, because almost any task can be written as text in, text out: translation is "Translate into French: …", and classification is "Is this review positive or negative? …".
 """),
         Section("Why transformers won", """
 - **Parallel training**: a whole sequence is processed in one pass of matrix multiplications, which GPUs are built for. An RNN has to go one step at a time.
-- **Short paths**: any token reaches any other token in one attention step, so long-range connections are easy to learn.
+- **Short paths**: any token reaches any other token in one attention step, so long range connections are easy to learn.
 - **They scale**: performance kept improving as models, data and computing power grew, as Level 11 explores.
 - **One architecture for everything**: text, images, audio, protein sequences and robot actions can all be turned into sequences of tokens.
 
@@ -437,7 +437,7 @@ The weakness is cost. Every token attends to every token, so the attention matri
 
 !diagram ai-attention-cost
 """),
-        Section("Hands-on: a transformer from scratch", """
+        Section("Hands on: a transformer from scratch", """
 ### Positional encodings
 
 ```python
@@ -466,7 +466,7 @@ Column d0 changes fast and d6 barely moves, like clock hands. The dot product fa
 
 ### A stack of transformer blocks
 
-Each block below is the real recipe: layer norm, masked self-attention, add; layer norm, feed-forward, add. Each block has its own random weights.
+Each block below is the real recipe: layer norm, masked self attention, add; layer norm, feed forward, add. Each block has its own random weights.
 
 ```python
 import math, random
@@ -538,50 +538,50 @@ These are exactly the sizes of the four GPT-2 models released in 2019.
 ### Try this
 
 1. Remove the two `add(X, ...)` calls in the block, keeping only the sublayer outputs. Stack 12 blocks instead of 3. What happens to the numbers?
-2. GPT-3 has 96 blocks with d = 12,288 and the same 50,257-token vocabulary, with 2,048 positions. Use the function to estimate its size. How close is it to 175 billion?
+2. GPT-3 has 96 blocks with d = 12,288 and the same 50,257 token vocabulary, with 2,048 positions. Use the function to estimate its size. How close is it to 175 billion?
 """),
         Section("Level check", """
 + Explain why attention needs positional encoding, and describe two ways of adding it
 + Draw and label a transformer block, including the residual connections
-+ Explain what layer normalisation and the feed-forward network do
++ Explain what layer normalisation and the feed forward network do
 + Describe the residual stream and which sublayer moves information between tokens
 + Count the parameters of a transformer from its sizes
-+ Compare encoder-only, encoder-decoder and decoder-only transformers
++ Compare encoder only, encoder decoder and decoder only transformers
 + Explain why transformers replaced RNNs, and the cost of long contexts
 """),
     ],
     keyterms=[
-        ("Transformer", "A neural network built from stacked blocks of attention and feed-forward layers, introduced in 2017."),
+        ("Transformer", "A neural network built from stacked blocks of attention and feed forward layers, introduced in 2017."),
         ("Positional encoding", "A vector added to each token's embedding that tells the model where the token is."),
-        ("Transformer block", "Multi-head attention and a feed-forward network, each with a residual connection and layer normalisation."),
-        ("Feed-forward network", "Two linear layers with an activation between them, applied to each token separately."),
+        ("Transformer block", "Multi head attention and a feed forward network, each with a residual connection and layer normalisation."),
+        ("Feed forward network", "Two linear layers with an activation between them, applied to each token separately."),
         ("Layer normalisation", "Rescaling each token's vector to mean 0 and standard deviation 1, then applying a learned scale and shift."),
-        ("Residual stream", "The per-token vectors flowing up through the network, which every sublayer reads from and adds to."),
+        ("Residual stream", "The per token vectors flowing up through the network, which every sublayer reads from and adds to."),
         ("Logit", "The raw score for one vocabulary token, before softmax turns the scores into probabilities."),
         ("Weight tying", "Reusing the embedding matrix as the unembedding matrix that produces the logits."),
-        ("Encoder-only", "A transformer in which every token sees every other, such as BERT, used for understanding tasks."),
-        ("Decoder-only", "A transformer with masked attention trained to predict the next token, such as GPT."),
+        ("Encoder only", "A transformer in which every token sees every other, such as BERT, used for understanding tasks."),
+        ("Decoder only", "A transformer with masked attention trained to predict the next token, such as GPT."),
         ("Vision Transformer (ViT)", "A transformer that classifies images by treating patches of pixels as tokens."),
     ],
     mistakes=[
         "Thinking a transformer reads text left to right like an RNN. It processes every position at once; only the mask limits what each position can see.",
         "Forgetting positional information. Without it, attention cannot tell \"dog bites man\" from \"man bites dog\".",
-        "Believing every transformer generates text. Encoder-only models such as BERT are built for understanding, not generation.",
-        "Thinking the feed-forward layers mix information between tokens. They work on each token on its own; only attention moves information between tokens.",
+        "Believing every transformer generates text. Encoder only models such as BERT are built for understanding, not generation.",
+        "Thinking the feed forward layers mix information between tokens. They work on each token on its own; only attention moves information between tokens.",
         "Assuming long contexts are cheap. The attention matrix grows with the square of the number of tokens.",
     ],
     grade="""
-### Pre-norm and post-norm
+### Pre norm and post norm
 
-The 2017 transformer normalised **after** each residual addition (post-norm). Deep post-norm stacks are hard to train without carefully warming up the learning rate, so most modern models normalise the **input** of each sublayer instead (pre-norm), as the code above does. That leaves the residual stream itself untouched: a clean path for gradients to travel down, exactly as in a ResNet. Many models also swap layer norm for the simpler **RMSNorm**, and ReLU for **GELU** or **SwiGLU**.
+The 2017 transformer normalised **after** each residual addition (post norm). Deep post norm stacks are hard to train without carefully warming up the learning rate, so most modern models normalise the **input** of each sublayer instead (pre norm), as the code above does. That leaves the residual stream itself untouched: a clean path for gradients to travel down, exactly as in a ResNet. Many models also swap layer norm for the simpler **RMSNorm**, and ReLU for **GELU** or **SwiGLU**.
 
 ### The KV cache
 
-When generating, a decoder-only model would naively recompute the keys and values of every earlier token at every step. Because of the mask, those never change, so they are stored in a **KV cache** and only the newest token's query, key and value are computed. Each new token becomes cheap, but the cache grows with the context and is a large part of the memory needed to serve a model to many users.
+When generating, a decoder only model would naively recompute the keys and values of every earlier token at every step. Because of the mask, those never change, so they are stored in a **KV cache** and only the newest token's query, key and value are computed. Each new token becomes cheap, but the cache grows with the context and is a large part of the memory needed to serve a model to many users.
 
 ### Mixture of experts
 
-Some large models replace each feed-forward network with many smaller **expert** networks and a **router** that sends each token to just one or two of them. The model can hold far more parameters than it uses on any single token, gaining knowledge without a matching rise in the computation per token.
+Some large models replace each feed forward network with many smaller **expert** networks and a **router** that sends each token to just one or two of them. The model can hold far more parameters than it uses on any single token, gaining knowledge without a matching rise in the computation per token.
 """,
     quiz=[
         Q("What did the 2017 transformer remove that earlier translation models relied on?",
@@ -592,7 +592,7 @@ Some large models replace each feed-forward network with many smaller **expert**
           ["Attention on its own ignores word order", "To reduce the size of the vocabulary",
            "To make the training data more varied", "To decide which tokens to mask out"], 0,
           "Without it, \"dog bites man\" and \"man bites dog\" would look identical."),
-        Q("What does the feed-forward network in a transformer block do?",
+        Q("What does the feed forward network in a transformer block do?",
           ["Processes each token's vector on its own", "Moves information between tokens",
            "Converts tokens into ID numbers", "Chooses which tokens to mask out"], 0,
           "Only attention moves information between tokens."),
@@ -605,10 +605,10 @@ Some large models replace each feed-forward network with many smaller **expert**
            "So that the model uses less memory", "So that softmax can be skipped"], 0,
           "GPT-2 small stacks 12 identical blocks, and GPT-3 stacks 96."),
         Q("Which family of transformer does BERT belong to?",
-          ["Encoder-only", "Decoder-only", "Encoder-decoder", "Recurrent"], 0,
+          ["Encoder only", "Decoder only", "Encoder decoder", "Recurrent"], 0,
           "BERT sees the whole sentence at once and is trained to fill in masked words."),
         Q("Which kind of transformer is trained to predict the next token using masked attention?",
-          ["Decoder-only, such as GPT", "Encoder-only, such as BERT",
+          ["Decoder only, such as GPT", "Encoder only, such as BERT",
            "A convolutional network, such as ResNet", "An LSTM, such as early Google Translate"], 0,
           "Its causal mask means each token sees only the tokens before it."),
         Q("How does a Vision Transformer read an image?",
@@ -621,18 +621,18 @@ Some large models replace each feed-forward network with many smaller **expert**
           ["16 times", "4 times", "2 times", "It stays the same size"], 0,
           "The matrix is n × n, so 4 times as many tokens gives 4^2^ = 16 times as many entries."),
         Q("In GPT-2 small, which part holds the most parameters?",
-          ["The feed-forward networks in its blocks", "The token embedding table",
+          ["The feed forward networks in its blocks", "The token embedding table",
            "The attention layers in its blocks", "The final layer normalisation"], 0,
           "12 × 4,722,432 ≈ 56.7 million, against 38.6 million in the token embeddings and 28.3 million in attention."),
     ],
     exam=[
         EQ("Describe the structure of one transformer block.", 4,
-           [MP("Multi-head self-attention, in which tokens exchange information", ["attention"]),
+           [MP("Multi head self attention, in which tokens exchange information", ["attention"]),
             MP("A residual connection adds each sublayer's input to its output", ["residual", "add", "skip"]),
             MP("Layer normalisation rescales each token's vector", ["norm"]),
-            MP("A feed-forward network is applied to each token separately", ["feed-forward", "feed forward", "each token", "separately"]),
+            MP("A feed forward network is applied to each token separately", ["feed-forward", "feed forward", "each token", "separately"]),
             MP("The output has the same shape as the input, so blocks can be stacked", ["same shape", "stack", "same size"])],
-           "A transformer block has two sublayers. The first is multi-head self-attention, in which every token gathers information from the other tokens. The second is a feed-forward network, two linear layers with an activation between them, applied to each token's vector separately. Each sublayer is wrapped in a residual connection that adds its input to its output, and in layer normalisation, which rescales each token's vector to mean 0 and standard deviation 1. The output has the same shape as the input, one vector per token, so many identical blocks can be stacked.",
+           "A transformer block has two sublayers. The first is multi head self attention, in which every token gathers information from the other tokens. The second is a feed forward network, two linear layers with an activation between them, applied to each token's vector separately. Each sublayer is wrapped in a residual connection that adds its input to its output, and in layer normalisation, which rescales each token's vector to mean 0 and standard deviation 1. The output has the same shape as the input, one vector per token, so many identical blocks can be stacked.",
            command="Describe"),
         EQ("Explain why transformers replaced recurrent neural networks for language tasks.", 4,
            [MP("Transformers process every token in parallel, using matrix multiplications that suit GPUs", ["parallel", "at once", "GPU", "matrix"]),
@@ -642,12 +642,12 @@ Some large models replace each feed-forward network with many smaller **expert**
             MP("Transformers keep improving as they are scaled up with more data and computing power", ["scale", "more data", "bigger", "compute"])],
            "An RNN must read a sequence one token after another, because each hidden state depends on the one before, so training cannot be spread across a GPU and is slow. A transformer processes every token at once with large matrix multiplications, which GPUs do extremely quickly, so it can be trained on far more data. Attention also connects any two tokens directly in a single step, whereas in an RNN information from a distant word has to pass through many steps and gradients vanish, so it is forgotten. Because transformers train efficiently, they could be scaled up, and their performance kept improving with size.",
            command="Explain"),
-        EQ("Compare encoder-only and decoder-only transformers.", 3,
-           [MP("In an encoder-only model every token attends to every other token / full attention", ["every token", "all tokens", "full", "whole sentence", "both directions"]),
-            MP("Encoder-only models such as BERT are trained to fill in masked words and used for understanding tasks such as classification", ["BERT", "masked word", "fill in", "classif", "understand"]),
-            MP("Decoder-only models use a causal mask, so each token sees only earlier tokens", ["causal", "mask", "earlier", "previous", "before"]),
-            MP("Decoder-only models such as GPT are trained to predict the next token and used for generation", ["GPT", "next token", "generat"])],
-           "Both are built from the same transformer blocks. In an encoder-only model such as BERT, every token can attend to every other token, before and after it, and the model is trained by filling in words that have been hidden, so it is suited to understanding tasks such as classifying text or searching. A decoder-only model such as GPT uses a causal mask, so each token sees only the tokens before it, and it is trained to predict the next token, which makes it suited to generating text one token at a time.",
+        EQ("Compare encoder only and decoder only transformers.", 3,
+           [MP("In an encoder only model every token attends to every other token / full attention", ["every token", "all tokens", "full", "whole sentence", "both directions"]),
+            MP("Encoder only models such as BERT are trained to fill in masked words and used for understanding tasks such as classification", ["BERT", "masked word", "fill in", "classif", "understand"]),
+            MP("Decoder only models use a causal mask, so each token sees only earlier tokens", ["causal", "mask", "earlier", "previous", "before"]),
+            MP("Decoder only models such as GPT are trained to predict the next token and used for generation", ["GPT", "next token", "generat"])],
+           "Both are built from the same transformer blocks. In an encoder only model such as BERT, every token can attend to every other token, before and after it, and the model is trained by filling in words that have been hidden, so it is suited to understanding tasks such as classifying text or searching. A decoder only model such as GPT uses a causal mask, so each token sees only the tokens before it, and it is trained to predict the next token, which makes it suited to generating text one token at a time.",
            command="Compare"),
     ],
 )

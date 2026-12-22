@@ -19,7 +19,7 @@ There is no single agreed definition, which is part of why arguments about AI ge
 | Source | Definition |
 | **John McCarthy**, who coined the term | "The science and engineering of making intelligent machines, especially intelligent computer programs" |
 | **A practical definition** | Computer systems that do tasks which would need intelligence if a person did them: seeing, understanding language, reasoning, learning and deciding |
-| **The EU AI Act (2024)** | In summary, a machine-based system that works with some level of autonomy and **infers** from the input it receives how to produce outputs such as predictions, content, recommendations or decisions |
+| **The EU AI Act (2024)** | In summary, a machine based system that works with some level of autonomy and **infers** from the input it receives how to produce outputs such as predictions, content, recommendations or decisions |
 
 The key word in the legal definition is **infers**. A calculator follows a fixed formula. An AI system works out *how* to turn its input into an output, usually because it learned how from examples.
 
@@ -40,7 +40,7 @@ The four terms you hear most fit inside each other like nesting bowls.
 !diagram ai-family
 
 | Term | What it is | Example |
-| **Artificial intelligence** | The whole field: any technique that makes a machine act intelligently, including hand-written rules and search | A chess program searching moves, a route planner |
+| **Artificial intelligence** | The whole field: any technique that makes a machine act intelligently, including hand written rules and search | A chess program searching moves, a route planner |
 | **Machine learning (ML)** | AI that learns its behaviour from data instead of being given rules | A spam filter that learns from emails people have marked |
 | **Deep learning** | Machine learning with **neural networks** of many layers | Face unlock, speech recognition |
 | **Generative AI** | Deep learning models that **create** new content: text, images, audio, video, code | A chatbot, an image generator |
@@ -84,7 +84,7 @@ In the most widely used AI textbook, *Artificial Intelligence: A Modern Approach
 !diagram ai-agent-loop
 
 | Agent | Sensors (perceive) | Decides | Actuators (act) |
-| Self-driving car | Cameras, radar, GPS | Where to steer, when to brake | Steering, brakes, accelerator |
+| Self driving car | Cameras, radar, GPS | Where to steer, when to brake | Steering, brakes, accelerator |
 | Robot vacuum | Bump sensors, cliff sensors, camera | Which way to go next | Wheels, brushes |
 | Chess program | The board position | Which move scores best | Making the move |
 | Video recommender | What you watched, skipped and liked | What to show next | The thumbnails on your screen |
@@ -93,9 +93,9 @@ In the most widely used AI textbook, *Artificial Intelligence: A Modern Approach
 ### From simple to clever
 
 - A **simple reflex agent** reacts to what it senses now: a thermostat switches the heating on below 19 °C.
-- A **model-based agent** keeps track of things it cannot currently see: a robot remembers where the stairs were.
-- A **goal-based agent** plans actions to reach a goal: a satnav.
-- A **utility-based agent** weighs how good each outcome is: a satnav that trades speed against tolls.
+- A **model based agent** keeps track of things it cannot currently see: a robot remembers where the stairs were.
+- A **goal based agent** plans actions to reach a goal: a satnav.
+- A **utility based agent** weighs how good each outcome is: a satnav that trades speed against tolls.
 - A **learning agent** improves its own behaviour from experience. Most of this course is about how that learning works.
 """),
         Section("What today's AI is good and bad at", """
@@ -113,7 +113,7 @@ In the most widely used AI textbook, *Artificial Intelligence: A Modern Approach
 
 Reasoning that humans find hard can be easy for computers, while perception and movement that humans find effortless can be very hard. A computer beat the world chess champion in 1997. A robot that can tidy any child's bedroom still does not exist.
 """),
-        Section("Hands-on: a spam filter written two ways", """
+        Section("Hands on: a spam filter written two ways", """
 ### Rules versus learning, in code
 
 Both filters below decide whether a message is spam. The first uses rules a person wrote. The second counts how often each word appeared in eight labelled examples and learns which words point to spam.
@@ -204,7 +204,7 @@ Before any model is built, a good engineer asks four questions:
 3. **Is there data?** Usually thousands of examples, with labels if the task is supervised.
 4. **Can mistakes be tolerated?** A model will be wrong some of the time. A film recommendation can afford that. A dose of medicine needs a human check.
 
-Google's well-known *Rules of Machine Learning* guide opens with exactly this advice: do not be afraid to launch a product without machine learning.
+Google's well known *Rules of Machine Learning* guide opens with exactly this advice: do not be afraid to launch a product without machine learning.
 """,
     quiz=[
         Q("What does the word 'infers' add to the EU AI Act's definition of an AI system?",
@@ -231,7 +231,7 @@ Google's well-known *Rules of Machine Learning* guide opens with exactly this ad
            "Only rules go in; data comes out",
            "Answers go in; data comes out"], 0,
           "Traditional programming turns rules and data into answers. Supervised learning turns data and answers into rules."),
-        Q("Which problem is best solved with hand-written rules rather than machine learning?",
+        Q("Which problem is best solved with hand written rules rather than machine learning?",
           ["Calculating VAT at 20% on a bill",
            "Recognising handwriting", "Translating between languages",
            "Detecting faces in photos"], 0,
@@ -242,7 +242,7 @@ Google's well-known *Rules of Machine Learning* guide opens with exactly this ad
            "The data used to train the agent", "The goals the agent is given"], 0,
           "Sensors perceive and actuators act: a car's cameras are sensors, its brakes and steering are actuators."),
         Q("A thermostat switches the heating on whenever the room is below 19 °C. What kind of agent is it?",
-          ["A simple reflex agent", "A learning agent", "A utility-based agent",
+          ["A simple reflex agent", "A learning agent", "A utility based agent",
            "A general AI"], 0,
           "It reacts only to what it senses right now, with one fixed rule and no memory, planning or learning."),
         Q("What is a hallucination in AI?",
@@ -270,20 +270,20 @@ Google's well-known *Rules of Machine Learning* guide opens with exactly this ad
             MP("It learns the rules, the model, itself", ["learns the rules", "model", "works out", "learns"])],
            "In traditional programming a person writes the rules, and the computer applies those rules to data to produce answers. In machine learning, for example supervised learning, the person supplies data together with the correct answers, as labelled examples, and the computer works out the rules for itself. The learned rules are called a model, which is then used to produce answers for new data it has never seen.",
            command="Explain"),
-        EQ("A school wants software that recognises which student is in a photo. Discuss whether it should use hand-written rules or machine learning.", 6,
+        EQ("A school wants software that recognises which student is in a photo. Discuss whether it should use hand written rules or machine learning.", 6,
            [MP("Rules for faces are very hard to write", ["hard to write", "too many rules", "exceptions", "fuzzy", "cannot describe"]),
             MP("Faces vary: lighting, angle, expression, glasses, hair", ["lighting", "angle", "expression", "glasses", "vary", "different"]),
             MP("Machine learning can learn patterns from labelled photos", ["learn", "labelled", "examples", "photos", "data"]),
             MP("It needs enough photos of each student", ["enough", "many photos", "data needed", "lots of"]),
             MP("It will sometimes be wrong, so mistakes need handling", ["wrong", "mistakes", "errors", "accuracy", "check"]),
             MP("Privacy or consent concerns about storing faces", ["privacy", "consent", "biometric", "GDPR", "permission"])],
-           "Hand-written rules would be almost impossible here, because nobody can describe a particular face precisely enough, and the same face changes with lighting, angle, expression, glasses and hair. Every rule would have exceptions. Machine learning suits the problem, because it can learn the patterns that distinguish each student from labelled photos. However, it needs several photos of every student, it will sometimes misidentify someone, so there must be a way to handle mistakes, and storing biometric data about children raises serious privacy and consent issues under data protection law. Machine learning is the right technique, but only with consent, security and a human fallback.",
+           "Hand written rules would be almost impossible here, because nobody can describe a particular face precisely enough, and the same face changes with lighting, angle, expression, glasses and hair. Every rule would have exceptions. Machine learning suits the problem, because it can learn the patterns that distinguish each student from labelled photos. However, it needs several photos of every student, it will sometimes misidentify someone, so there must be a way to handle mistakes, and storing biometric data about children raises serious privacy and consent issues under data protection law. Machine learning is the right technique, but only with consent, security and a human fallback.",
            command="Discuss"),
-        EQ("Describe a self-driving car as an AI agent.", 3,
+        EQ("Describe a self driving car as an AI agent.", 3,
            [MP("Sensors such as cameras, radar or GPS perceive the environment", ["camera", "radar", "lidar", "GPS", "sensor"]),
             MP("It decides what to do, such as when to brake or where to steer", ["decide", "brake", "steer", "plan", "choose"]),
             MP("Actuators such as steering, brakes or accelerator act", ["actuator", "steering", "brakes", "accelerator", "wheels", "motor"])],
-           "A self-driving car perceives its environment through sensors such as cameras, radar and GPS. Its software decides what to do next, such as when to brake, how fast to go and where to steer, to reach its goal safely. It then acts on the world through actuators: the steering, brakes and accelerator.",
+           "A self driving car perceives its environment through sensors such as cameras, radar and GPS. Its software decides what to do next, such as when to brake, how fast to go and where to steer, to reach its goal safely. It then acts on the world through actuators: the steering, brakes and accelerator.",
            command="Describe"),
     ],
 )
@@ -295,7 +295,7 @@ L2_2 = Topic(
     icon="i-bulb",
     minutes=30,
     exam_title=NEA,
-    blurb="What it means for a program to learn, the three main kinds of machine learning, the self-supervised trick behind modern AI, and your first learning program.",
+    blurb="What it means for a program to learn, the three main kinds of machine learning, the self supervised trick behind modern AI, and your first learning program.",
     fact="The labels for modern language models cost nothing: the label for every word is simply the word that comes next in the text. That is why they can learn from trillions of words that nobody ever labelled.",
     sections=[
         Section("What it means for a machine to learn", """
@@ -356,14 +356,14 @@ In **reinforcement learning (RL)** an **agent** takes **actions** in an **enviro
 
 Two things make RL hard. The reward is often **delayed**: a Go game lasts about 200 moves and the reward comes only at the end, so which moves deserved the credit? And the agent must balance **exploring** new actions against **exploiting** the ones it already knows work. Level 13 builds a reinforcement learner from scratch.
 """),
-        Section("Self-supervised learning: the trick behind modern AI", """
+        Section("Self supervised learning: the trick behind modern AI", """
 Labels are expensive. Rewards are slow. So how did language models learn from trillions of words?
 
-**Self-supervised learning** creates labels from the data itself. Hide part of the input and train the model to predict the hidden part. The hidden part *is* the label, and it costs nothing.
+**Self supervised learning** creates labels from the data itself. Hide part of the input and train the model to predict the hidden part. The hidden part *is* the label, and it costs nothing.
 
 !diagram ai-self-supervised
 
-- **Next-word prediction**: "The cat sat on the ..." The label is the word that really came next. This is how GPT-style models are trained.
+- **Next word prediction**: "The cat sat on the ..." The label is the word that really came next. This is how GPT style models are trained.
 - **Masked words**: "The cat [MASK] on the mat." Predict the missing word. This is how BERT was trained.
 - **Images**: hide patches of a photo and predict them, or predict whether two crops come from the same photo.
 
@@ -372,9 +372,9 @@ To predict the next word well across all of the internet, a model has to pick up
 ### Two more terms you will meet
 
 - **Transfer learning**: start from a model trained on a huge general task, then train it a little more on your small specific task. Almost all practical AI works this way now.
-- **Semi-supervised learning**: a few labelled examples plus many unlabelled ones.
+- **Semi supervised learning**: a few labelled examples plus many unlabelled ones.
 """),
-        Section("Hands-on: your first learning program", """
+        Section("Hands on: your first learning program", """
 ### Learning a threshold
 
 Twelve students recorded their hours of revision and whether they passed. The program tries every possible threshold and **learns** the one that best separates pass from fail. That search is training, in miniature.
@@ -425,7 +425,7 @@ This is the **nearest neighbour** classifier. Level 4 improves it by letting sev
 
 ### Activity: which kind of learning?
 
-Decide whether each is supervised, unsupervised, reinforcement or self-supervised learning, and say what the labels or rewards are: predicting exam grades from past records; grouping songs by sound; a drone learning to hover; predicting the next frame of a video; sorting X-rays labelled by doctors; finding unusual network traffic; training a model to fill in missing words.
+Decide whether each is supervised, unsupervised, reinforcement or self supervised learning, and say what the labels or rewards are: predicting exam grades from past records; grouping songs by sound; a drone learning to hover; predicting the next frame of a video; sorting X rays labelled by doctors; finding unusual network traffic; training a model to fill in missing words.
 """),
         Section("Level check", """
 + State Mitchell's definition of learning and apply it to a new example
@@ -433,7 +433,7 @@ Decide whether each is supervised, unsupervised, reinforcement or self-supervise
 + Describe supervised learning and the difference between classification and regression
 + Describe unsupervised learning, with two techniques and examples
 + Describe reinforcement learning and explain why delayed rewards make it hard
-+ Explain how self-supervised learning creates its own labels
++ Explain how self supervised learning creates its own labels
 """),
     ],
     keyterms=[
@@ -447,7 +447,7 @@ Decide whether each is supervised, unsupervised, reinforcement or self-supervise
         ("Regression", "Predicting a number."),
         ("Unsupervised learning", "Finding structure, such as clusters, in data that has no labels."),
         ("Reinforcement learning", "An agent learning which actions earn the most reward by trial and error."),
-        ("Self-supervised learning", "Learning by hiding part of the data and predicting it, so the data provides its own labels."),
+        ("Self supervised learning", "Learning by hiding part of the data and predicting it, so the data provides its own labels."),
         ("Transfer learning", "Starting from a model trained on a large general task and adapting it to a specific one."),
     ],
     mistakes=[
@@ -460,7 +460,7 @@ Decide whether each is supervised, unsupervised, reinforcement or self-supervise
     grade="""
 ### Inductive bias: why every learner makes assumptions
 
-No learner can generalise without assumptions. The threshold learner assumes one cut-off separates the classes. Nearest neighbour assumes similar inputs have similar labels. A convolutional network assumes nearby pixels matter together. These built-in assumptions are called **inductive bias**, and choosing a model is choosing its assumptions.
+No learner can generalise without assumptions. The threshold learner assumes one cutoff separates the classes. Nearest neighbour assumes similar inputs have similar labels. A convolutional network assumes nearby pixels matter together. These built in assumptions are called **inductive bias**, and choosing a model is choosing its assumptions.
 
 The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over every possible problem, no learning algorithm beats any other. A method wins only because its assumptions fit the problems we actually have. That is why engineers try several models, and why understanding the assumptions matters more than memorising algorithm names.
 """,
@@ -484,7 +484,7 @@ The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over 
           ["Grouping customers into segments by their shopping habits",
            "Predicting a house price from labelled sales",
            "Teaching a robot to walk with rewards",
-           "Sorting X-rays that doctors have labelled"], 0,
+           "Sorting X rays that doctors have labelled"], 0,
           "No labels are given: the algorithm finds the groups itself."),
         Q("Why are delayed rewards a problem in reinforcement learning?",
           ["It is hard to tell which earlier actions deserve the credit",
@@ -492,7 +492,7 @@ The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over 
            "Delayed rewards are always negative",
            "The environment stops while it waits"], 0,
           "In Go the reward comes after about 200 moves. Which of them won the game? This is the credit assignment problem."),
-        Q("How does self-supervised learning get its labels?",
+        Q("How does self supervised learning get its labels?",
           ["By hiding part of the data and using the hidden part as the label",
            "By paying people to label every example",
            "By rewarding the model for good answers",
@@ -534,12 +534,12 @@ The **no free lunch theorem** (Wolpert, 1996) makes this precise: averaged over 
             MP("Unsupervised finds structure such as clusters or anomalies", ["clusters", "groups", "structure", "patterns", "anomal"])],
            "Supervised learning trains on examples that include the correct answer, the label, so the model learns to predict a known kind of output, either a category in classification or a number in regression. Unsupervised learning has no labels, so instead of predicting answers it looks for structure in the inputs, such as clusters of similar examples or unusual anomalies. Supervised learning needs costly labelling, while unsupervised results need a person to judge whether the structure found is meaningful.",
            command="Compare"),
-        EQ("Explain why self-supervised learning made large language models possible.", 4,
+        EQ("Explain why self supervised learning made large language models possible.", 4,
            [MP("Labelling trillions of words by hand would be impossible / too costly", ["impossible", "cost", "expensive", "too much", "by hand"]),
-            MP("Self-supervised learning hides part of the text and predicts it", ["hide", "predict", "next word", "masked", "missing"]),
+            MP("Self supervised learning hides part of the text and predicts it", ["hide", "predict", "next word", "masked", "missing"]),
             MP("So the labels come free from the text itself", ["free", "text itself", "data itself", "no labelling", "automatically"]),
             MP("Predicting text well requires learning grammar, facts or patterns", ["grammar", "facts", "patterns", "knowledge", "reasoning"])],
-           "Large language models learn from trillions of words, and paying people to label that much text would be impossible. Self-supervised learning avoids labelling altogether: the model is shown text with the next word hidden and learns to predict it, so every word in the text is a free label. To predict the next word well across so much varied text, the model has to pick up grammar, facts and patterns of reasoning, which is what makes it useful.",
+           "Large language models learn from trillions of words, and paying people to label that much text would be impossible. Self supervised learning avoids labelling altogether: the model is shown text with the next word hidden and learns to predict it, so every word in the text is a free label. To predict the next word well across so much varied text, the model has to pick up grammar, facts and patterns of reasoning, which is what makes it useful.",
            command="Explain"),
     ],
 )

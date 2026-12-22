@@ -1,7 +1,7 @@
 """Printable worksheets, generated from the question banks already on the site.
 
 Each worksheet is one page per topic: the ten knowledge check questions with no
-answers, the exam-style questions with ruled answer space, and a mark scheme on
+answers, the exam style questions with ruled answer space, and a mark scheme on
 a fresh sheet so it can be printed and handed out without the answers attached.
 """
 from mskbuild import markup
@@ -126,7 +126,7 @@ def _worksheet(course, unit, topic):
              esc(SITE_NAME), esc(topic.title))
 
     desc = ("A printable worksheet for %s, with %d multiple choice questions, %d "
-            "exam-style questions and a full mark scheme."
+            "exam style questions and a full mark scheme."
             % (topic.title, len(topic.quiz), len(topic.exam)))
     return path, layout(title=title, description=desc, path=path, body=body,
                         active="/%s/" % course.slug, jsonld=[crumbs_ld(trail)])
@@ -161,7 +161,7 @@ def build(register, add_search, courses):
                 % (esc(course.title), "".join(rows)))
 
     trail = [("Home", "/"), ("Worksheets", None)]
-    lead = ("Every topic as a printable worksheet: the knowledge check, the exam-style "
+    lead = ("Every topic as a printable worksheet: the knowledge check, the exam style "
             "questions and the mark scheme.")
     body = """<div class="wrap">
   %s

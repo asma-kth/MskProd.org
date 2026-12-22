@@ -1,4 +1,4 @@
-"""A Level Python: algorithm complexity and Big-O notation."""
+"""A Level Python: algorithm complexity and Big O notation."""
 from mskbuild.models import Topic, Section, Q, EQ, MP
 
 INPUTS = {}
@@ -6,7 +6,7 @@ EXPECT = {}
 
 TOPIC = Topic(
     slug="big-o-and-complexity",
-    title="Big-O and Algorithm Complexity",
+    title="Big O and Algorithm Complexity",
     spec="A Level 8",
     icon="i-gauge",
     minutes=50,
@@ -16,12 +16,12 @@ TOPIC = Topic(
         Section("Counting steps, not seconds", r"""
 How long a program takes depends on the computer, the language, what else is running, and the input. None of that tells you whether the **algorithm** is any good. **Complexity** measures it directly: how the number of basic steps grows as the **size of the input**, *n*, grows.
 
-**Big-O notation** writes down that growth, using two simplifications:
+**Big O notation** writes down that growth, using two simplifications:
 
 1. **Drop constant factors.** Doing 3 steps per item or 5 steps per item is the same *shape* of growth.
 2. **Keep only the fastest growing term.** For large *n* the biggest term swamps the rest.
 
-So an algorithm that takes 3n² + 5n + 2 steps is **O(n²)**, said "order n squared". Big-O gives an **upper bound** on that growth, and the bound depends on which case you mean, so say which one.
+So an algorithm that takes 3n² + 5n + 2 steps is **O(n²)**, said "order n squared". Big O gives an **upper bound** on that growth, and the bound depends on which case you mean, so say which one.
 
 **One search, two cases.** A linear search of 1,000 items makes 1 comparison if the target is first: that is its **best case**, O(1). If the target is last or missing, it makes 1,000: that is its **worst case**, O(n). When no case is stated, the worst case is meant, and the table below gives worst cases unless a row says otherwise.
 
@@ -243,7 +243,7 @@ A better algorithm beats a better computer. Moving from O(n²) to O(n log n) on 
     ],
     keyterms=[
         ("Complexity", "A measure of how the resources an algorithm needs, time or memory, grow as the size of its input grows."),
-        ("Big-O notation", "A way of describing the upper bound on the growth of an algorithm's cost, ignoring constants and lower order terms."),
+        ("Big O notation", "A way of describing the upper bound on the growth of an algorithm's cost, ignoring constants and lower order terms."),
         ("Time complexity", "How the number of steps an algorithm takes grows as the size of the input grows."),
         ("Space complexity", "How the amount of memory an algorithm needs grows as the size of the input grows."),
         ("Constant time", "A cost that does not depend on the size of the input, written O(1)."),
@@ -271,7 +271,7 @@ Complexity questions are about shape, so show your reasoning rather than just th
         "Claiming a faster computer solves an exponential problem, when it adds only one more item.",
     ],
     quiz=[
-        Q("What does Big-O notation describe?",
+        Q("What does Big O notation describe?",
           ["How the cost of an algorithm grows as the size of the input grows", "The exact time an algorithm takes in seconds",
            "The number of lines of code in an algorithm", "The amount of memory a computer has available"], 0,
           "It is about the shape of the growth, which is why constants and the speed of the computer do not matter."),
@@ -309,12 +309,12 @@ Complexity questions are about shape, so show your reasoning rather than just th
           "An intractable problem can be solved in principle, but not in a practical time for any but small inputs."),
     ],
     exam=[
-        EQ("State what is meant by Big-O notation.", 2, [
+        EQ("State what is meant by Big O notation.", 2, [
             MP("It describes how the time or memory an algorithm needs grows as the size of the input grows", ["grows", "growth", "increases", "scale", "size of the input"]),
             MP("It ignores constants and gives an upper bound, usually the worst case", ["upper bound", "worst case", "ignores constants", "constants", "lower terms", "dominant"]),
-        ], "Big-O notation describes how the time, or the memory, that an algorithm needs grows as the size of its input grows. It ignores constant factors and smaller terms and gives an upper bound, which is usually the worst case.",
+        ], "Big O notation describes how the time, or the memory, that an algorithm needs grows as the size of its input grows. It ignores constant factors and smaller terms and gives an upper bound, which is usually the worst case.",
            command="State"),
-        EQ("State the time complexity, using Big-O notation, of each of the following. (a) Reading an item from an array when its index is known. (b) A linear search of a list of n items. (c) A binary search of a sorted list of n items. (d) A bubble sort of n items, in the worst case.", 4, [
+        EQ("State the time complexity, using Big O notation, of each of the following. (a) Reading an item from an array when its index is known. (b) A linear search of a list of n items. (c) A binary search of a sorted list of n items. (d) A bubble sort of n items, in the worst case.", 4, [
             MP("(a) O(1)", ["o(1)", "constant"]),
             MP("(b) O(n)", ["o(n)", "linear"]),
             MP("(c) O(log n)", ["o(log n)", "logarithmic", "log n", "log2 n"]),

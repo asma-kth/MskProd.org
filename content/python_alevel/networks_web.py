@@ -20,7 +20,7 @@ Two computers can only talk if they agree on the rules. Those rules are **protoc
 | **Application** | the service the user wants | HTTP, HTTPS, SMTP, IMAP, FTP, DNS |
 | **Transport** | breaks the data into pieces, and delivers them to the right program (the **port**) reliably or not | TCP, UDP |
 | **Internet** | addresses and **routing** across networks | IP |
-| **Link** | sends bits over one physical connection | Ethernet, Wi-Fi |
+| **Link** | sends bits over one physical connection | Ethernet, WiFi |
 
 As data goes down the stack at the sender, each layer wraps it with its own **header**. This is **encapsulation**. At the receiver each layer strips the header off the front and passes the rest up.
 
@@ -349,15 +349,15 @@ print("who is that?", sessions.get(token))
 print("a guessed token:", sessions.get("0123456789abcdef"))
 ```
 
-### Client-side or server-side?
+### Client side or server side?
 
-| | Client-side | Server-side |
+| | Client side | Server side |
 | Runs | in the browser (JavaScript) | on the web server (Python, PHP, and others) |
 | Good for | instant checks, animations, menus | databases, passwords, anything private |
 | Trustworthy? | **No**: the user can change it | **Yes**: the user cannot see or edit it |
 | Load | on the user's device | on the server |
 
-Always check input on the server as well. A client-side check is a convenience for the user, never a security measure.
+Always check input on the server as well. A client side check is a convenience for the user, never a security measure.
 """),
         Section("Sockets and servers on your own computer", r"""
 A browser tab cannot open raw network connections or run a server, so the programs in this section need your own computer. Save each one as a file and run them in separate terminals.
@@ -484,14 +484,14 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
 + For reliability, give all four: sequence numbers, acknowledgements, timeouts and retransmission
 + Show subnet working: write the mask and the address in binary, AND them, then count the host bits
 + For HTTP, state the method and the status code family, not just 'it sends a request'
-+ Say why a server-side check is needed even when the browser has already checked
++ Say why a server side check is needed even when the browser has already checked
 """,
     mistakes=[
         "Saying the internet and the web are the same. The web is one service that runs on the internet.",
         "Forgetting to subtract two from 2^h when counting usable hosts in a subnet.",
         "Describing TCP as faster than UDP. TCP is more reliable; UDP is faster.",
         "Treating a 404 as a server fault. It is a client error: the address does not exist.",
-        "Relying on client-side validation alone for anything that matters.",
+        "Relying on client side validation alone for anything that matters.",
     ],
     quiz=[
         Q("What is encapsulation in the TCP/IP model?",
@@ -522,7 +522,7 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
           ["404", "200", "301", "500"], 0,
           "404 Not Found is a client error: the address does not match anything on the server."),
         Q("Why should input be validated on the server as well as in the browser?",
-          ["Client-side checks can be bypassed by the user", "Servers can validate faster", "Browsers cannot validate text", "It is required by HTTP"], 0,
+          ["Client side checks can be bypassed by the user", "Servers can validate faster", "Browsers cannot validate text", "It is required by HTTP"], 0,
           "Anyone can change the code in their browser or send requests directly, so only the server's checks can be trusted."),
     ],
     exam=[
@@ -547,12 +547,12 @@ Networking answers need the vocabulary used precisely, and a sense of what each 
             MP("A checksum is used to detect damaged packets, which are discarded and so resent", ["checksum", "damaged", "corrupt", "error check"]),
         ], "TCP gives the data in each segment a sequence number, so that the receiver can put it in the right order and tell if any is missing. The receiver sends an acknowledgement for the packets that arrive. If the sender does not receive an acknowledgement before a timeout, it assumes the packet was lost and sends it again. A checksum is used to detect packets that were damaged on the way, which are discarded and so are sent again.",
            command="Explain"),
-        EQ("Explain the difference between client-side processing and server-side processing, giving an example of each.", 4, [
-            MP("Client-side processing is carried out on the user's device, usually by the browser", ["client", "browser", "user's device", "user's computer"]),
+        EQ("Explain the difference between client side processing and server side processing, giving an example of each.", 4, [
+            MP("Client side processing is carried out on the user's device, usually by the browser", ["client", "browser", "user's device", "user's computer"]),
             MP("An example such as checking a form field as it is typed, or animating a menu", ["form", "validation", "animation", "menu", "javascript"]),
-            MP("Server-side processing is carried out on the web server before the page is sent", ["server", "web server", "before"]),
+            MP("Server side processing is carried out on the web server before the page is sent", ["server", "web server", "before"]),
             MP("An example such as checking a password, or searching a database", ["password", "database", "login", "search", "payment"]),
-        ], "Client-side processing is carried out on the user's own device, usually in the browser using JavaScript. An example is checking that a form field has been filled in while the user is typing, or animating a menu. Server-side processing is carried out on the web server, which then sends the result to the browser. An example is checking a user's password against the database when they log in, which must be done on the server because the user cannot be allowed to see or change the code.",
+        ], "Client side processing is carried out on the user's own device, usually in the browser using JavaScript. An example is checking that a form field has been filled in while the user is typing, or animating a menu. Server side processing is carried out on the web server, which then sends the result to the browser. An example is checking a user's password against the database when they log in, which must be done on the server because the user cannot be allowed to see or change the code.",
            command="Explain"),
         EQ("A user types the address https://www.example.org/news into a web browser and presses enter. Discuss what happens, from the browser to the page appearing on the screen.", 6, [
             MP("The browser uses DNS to look up the IP address of www.example.org", ["dns", "domain name", "ip address", "look up"]),
