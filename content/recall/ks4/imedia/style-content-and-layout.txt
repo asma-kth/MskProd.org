@@ -1,0 +1,379 @@
+@ Style: colour and typography
+
+1 c misc
+Q Give one meaning commonly associated with blue.
+A **Trust**, **calm**, **stability**, **technology** or **finance**.
+P trust / trustworthy / calm / calming / stability / stable / technology / tech / finance / banks / banking / reliable / professional / corporate
+W danger / urgency / nature
+E Banks often use blue for this reason.
+X Red, not blue, suggests urgency.
+T c trust
+T c calm
+T i danger
+
+2 c misc
+Q Give one meaning commonly associated with green.
+A **Nature**, **health**, **sustainability**, **growth** or **permission**.
+P nature / natural / health / healthy / sustainability / sustainable / eco / environment / environmental / growth / permission / safe
+W danger / luxury
+E A recycling brand might use green.
+X Purple, not green, suggests luxury.
+T c nature
+T c health
+T i luxury
+
+3 c misc
+Q Give one meaning commonly associated with red.
+A **Urgency**, **passion**, **danger**, **appetite** or a **sale**.
+P urgency / urgent / passion / love / danger / warning / appetite / food / hunger / sale / sales / stop / anger / excitement / energy
+W calm / trust
+E Sale signs are often red.
+X Blue, not red, suggests calm.
+T c urgency
+T c danger
+T i calm
+
+4 c misc
+Q Which colour is associated with luxury, creativity and imagination?
+A **Purple**.
+P purple / violet
+W black / green
+E Black suggests premium and authority.
+X Green suggests nature.
+T c purple
+T i green
+
+5 c explain
+Q Why can an international product not assume a UK reading of colour?
+A Colour meanings are **cultural, not universal**.
+P cultural / culture / cultures / not universal / different countries / different cultures / differ / differs / different meanings / mean different things / varies / vary
+E Red is lucky in China but a warning in the UK.
+X A colour does not mean the same thing everywhere.
+T c colour meanings are cultural, not universal
+T c colours mean different things in different countries
+T i colours look different abroad
+
+6 c misc
+Q In parts of East Asia, what can white signify?
+A **Mourning**.
+P mourning / death / funerals / funeral / grief / sadness
+W purity / weddings / wedding / cleanliness
+E In the UK, white more often suggests simplicity and cleanliness.
+X White does not mean the same everywhere.
+T c mourning
+T c death
+T i purity
+
+7 c misc
+Q About what percentage of men are colour blind?
+A Around **8%**.
+P all: 8 ; 1 in 12
+W 8 or / or 8 / 10 or / or 10
+E That is why colour should never carry meaning alone.
+X Colour blindness is not rare.
+T c 8%
+T c about 8 percent
+T i 50%
+
+8 c def
+Q What is a serif?
+A A **small stroke** on the ends of letters.
+P small strokes / small stroke / strokes / stroke / lines on the ends / ends of letters / tails / feet / little lines / flicks / extra lines
+W no strokes / without strokes / handwriting
+E Serif type looks traditional and authoritative.
+X Sans serif type has no strokes.
+T c small strokes on the ends of letters
+T c little lines at the ends
+T i a handwriting style
+
+9 c term
+Q Which typeface class is clean, modern and the default on screen?
+A **Sans serif**.
+P sans serif / sans
+W slab / script / display / monospace
+E It has no strokes on the letter ends.
+X Serif type is used more for long print text.
+T c sans serif
+T i script
+
+10 c term
+Q Which typeface class has every character the same width?
+A **Monospace**.
+P monospace / monospaced / fixed width
+W display / script
+E It is used for code, data and technical text.
+X Display type is for headlines.
+T c monospace
+T i display
+
+11 c explain
+Q Why is a script typeface poor for long passages?
+A It is **hard to read** in quantity.
+P hard to read / difficult to read / harder to read / legibility / legible / readability / readable / hard to follow / tiring
+E Script suits short personal or luxury touches.
+X Script is not poor everywhere, only in quantity.
+T c it is hard to read in quantity
+T c poor legibility
+T i it is too modern
+
+12 c term
+Q What is kerning?
+A The space between **two specific letters**.
+P two letters / two specific letters / pair of letters / between letters / letter pair / between two / 2 letters
+W between lines / line spacing / whole run / all the text
+E Kerning fixes awkward gaps, such as between A and V.
+X The space between lines is leading.
+T c the space between two specific letters
+T c the gap between a pair of letters
+T i the space between lines
+
+13 c compare need=2
+Q What is the difference between kerning and tracking?
+A **Kerning** is the space between **two specific letters**; **tracking** is letter spacing across a **whole run** of text.
+P pair: kerning ~ two letters / two specific letters / pair / pairs / individual / specific / 2 letters
+P pair: tracking ~ whole / all / across / run of text / every letter / all letters / overall / block / everything
+E Both adjust letter spacing, at different scales.
+X Neither is the space between lines: that is leading.
+T c kerning is between two letters, tracking is across the whole text
+T p kerning is between two letters
+T i kerning is across the whole text and tracking is between two letters
+
+14 c explain
+Q Why should a product use only two typefaces?
+A Used **consistently**, one for headings and one for body, they make it look **designed** rather than assembled.
+P consistent / consistency / consistently / looks designed / designed / professional / not messy / less messy / tidy / clean / headings and body / one for headings / unified / system
+E Two typefaces is a system; five is a mess.
+X More typefaces do not make a product more interesting.
+T c it looks consistent and designed
+T c one for headings and one for body keeps it professional
+T i it is cheaper
+
+15 c explain
+Q What does leading that is too tight harm?
+A **Legibility**: the text becomes hard to read.
+P legibility / legible / readability / readable / hard to read / harder to read / difficult to read / cramped
+E It is the most common legibility error.
+X It does not change the colour.
+T c legibility
+T c the text is hard to read
+T i the colour
+
+@ Layout and composition
+
+16 c def
+Q What is a grid in layout?
+A **Columns and gutters** that every element **aligns** to.
+P columns / column / gutters / align / aligns / aligned / alignment / lines up / line up / structure / guides
+E It is the biggest difference between amateur and professional layout.
+X A grid is not a background pattern.
+T c columns and gutters that everything aligns to
+T c a structure that elements line up with
+T i a background pattern
+
+17 c explain
+Q Why is placing a subject on a rule of thirds intersection better than centring it?
+A It is more **dynamic**.
+P dynamic / interesting / more interesting / natural / balanced / energy / movement / draws the eye / eye catching / engaging
+E The rule of thirds uses a 3 by 3 grid.
+X Centring is not wrong, but it is more static.
+T c it is more dynamic
+T c it looks more interesting
+T i it uses less space
+
+18 c def
+Q What is lead room?
+A Space **in front of** a moving or looking subject.
+P space in front / in front / room in front / ahead / direction they are looking / where they are looking / direction of movement / space ahead
+W above / headroom
+E Headroom is the space above the head.
+X Lead room is not the space behind the subject.
+T c space in front of a moving or looking subject
+T c room in the direction they are looking
+T i the space above their head
+
+19 c misc
+Q Give one way visual hierarchy is created.
+A **Size**, **weight**, **colour** or **position**.
+P size / bigger / larger / weight / bold / colour / color / position / placement / contrast
+E Hierarchy sets what is read first, second and third.
+X Using every element at the same size removes hierarchy.
+T c size
+T c position
+T i making everything the same
+
+20 c misc
+Q What does white space do in a design?
+A It creates **focus** and **separation**, and makes a product read as **premium**.
+P focus / separation / separates / premium / luxury / clean / clarity / uncluttered / draws attention / stand out / stands out / breathing room
+E Empty space is deliberate, not wasted.
+X White space is not wasted space.
+T c it creates focus and looks premium
+T c it makes things stand out
+T i it wastes space
+
+21 c def
+Q What does proximity mean in layout?
+A Elements **near each other** are read as **belonging together**.
+P belong together / belonging together / related / grouped / group / together / near each other / close together / close
+E A caption sits close to its image.
+X Proximity is not the same as alignment.
+T c elements near each other are read as belonging together
+T c things close together look related
+T i lining things up
+
+22 c misc
+Q How do eyes usually scan a web page?
+A In an **F pattern**.
+P f pattern / f shape / f shaped / letter f / f
+W z pattern / z shape / or z / z or
+E Posters are usually scanned in a Z pattern.
+X Readers do not read every word.
+T c an F pattern
+T i a Z pattern
+
+23 c misc
+Q How do eyes usually scan a poster?
+A In a **Z pattern**.
+P z pattern / z shape / z shaped / letter z / z
+W f pattern / f shape / or f / f or
+E Web pages are usually scanned in an F pattern.
+X Readers do not start at the bottom.
+T c a Z pattern
+T i an F pattern
+
+24 c misc
+Q Give one convention of a magazine cover.
+A The **masthead** at the top, a **cover star**, **cover lines** down one side, and a **barcode** and **price**.
+P masthead / cover star / main image / cover lines / coverlines / barcode / price / issue date
+E Readers expect these conventions.
+X A footer with legal links belongs on a web page.
+T c the masthead at the top
+T c cover lines down one side
+T i a footer with legal links
+
+25 c misc
+Q Where does an app screen conventionally put its navigation?
+A At the **bottom**, within **thumb** reach.
+P bottom / thumb
+W top
+E Each screen does one task.
+X A web page puts navigation across the top; an app usually does not.
+T c at the bottom
+T c within thumb reach
+T i at the top
+
+26 c explain
+Q When is it acceptable to break a layout convention?
+A Only **deliberately**, for an **effect**.
+P deliberately / on purpose / intentionally / for an effect / effect / purposefully / good reason / reason
+W by accident / accidentally
+E Broken by accident, a convention reads as a mistake.
+X Conventions are not unbreakable rules.
+T c only deliberately, for an effect
+T c on purpose
+T i never
+
+@ Media codes and conventions
+
+27 c misc
+Q Name the three types of media code.
+A **Technical**, **symbolic** and **written** codes.
+P technical
+P symbolic
+P written / language
+E The audience reads them without being taught.
+X Genre is not a type of media code.
+T c technical, symbolic and written
+T p technical and symbolic
+
+28 c scen
+Q Which type of media code is the costume a character wears?
+A A **symbolic** code.
+P symbolic
+W technical / written
+E Colour, objects, setting and body language are symbolic codes too.
+X A costume is not a technical code.
+T c symbolic
+T i technical
+
+29 c scen
+Q Which type of media code is editing pace?
+A A **technical** code.
+P technical
+W symbolic / written
+E Camera angle, lighting and sound are technical codes too.
+X Editing pace is not a symbolic code.
+T c technical
+T i symbolic
+
+30 c scen
+Q Which type of media code is a slogan?
+A A **written** code.
+P written / language
+W technical / symbolic
+E Headlines and captions are written codes too.
+X A slogan is not a technical code.
+T c written
+T i symbolic
+
+31 c misc
+Q What does a high angle shot usually convey?
+A **Vulnerability** or **smallness**.
+P vulnerable / vulnerability / small / smallness / weak / weakness / powerless / inferior / helpless / insignificant
+W powerful / power / dominance / dominant / threat / threatening
+E A low angle conveys power.
+X A high angle does not make a subject look powerful.
+T c vulnerability
+T c it makes them look small
+T i powerful
+
+32 c misc
+Q What does a close up usually convey?
+A **Emotion**, **detail** or **intimacy**.
+P emotion / emotions / emotional / detail / details / intimacy / intimate / feelings / reaction / reactions
+W context / isolation / scale
+E A wide shot conveys context and scale.
+X A close up does not show the setting.
+T c emotion
+T c detail
+T i context
+
+33 c misc
+Q What does low key lighting usually convey?
+A **Mystery**, **threat** or **drama**.
+P mystery / mysterious / threat / threatening / drama / dramatic / tension / suspense / fear / scary / danger / dark
+W safety / cheerful / cheerfulness / openness / happy
+E High key lighting conveys openness and safety.
+X Low key lighting does not feel cheerful.
+T c mystery
+T c threat
+T i cheerfulness
+
+34 c misc
+Q What does fast cutting usually convey?
+A **Energy**, **urgency** or **excitement**.
+P energy / energetic / urgency / urgent / excitement / exciting / tension / action / pace
+W calm / time passing / memory
+E A slow dissolve conveys time passing or calm.
+X Fast cutting does not feel calm.
+T c energy
+T c excitement
+T i calm
+
+35 c explain
+Q What happens when a product contradicts the codes its genre's audience expects?
+A The audience **misreads** what the product is, so it **fails**.
+P confused / confuses / confusing / misread / misreads / wrong idea / doesn't fit / does not fit / fails / fail / won't recognise / will not recognise / not recognise / mislead / misleads / misleading / wrong message
+E The audience, not the designer, decides what a convention means.
+X A contradiction is not automatically creative.
+T c the audience misreads what it is, so it fails
+T c it confuses the audience
+T i it looks more original
+
+36 c exam self exam=2
+Q Analyse the effect of a low angle shot of a villain.
+A The low angle makes the figure **fill the frame** and **look down** at the viewer, which makes them appear **threatening** before any dialogue.
+P Describes what the shot does, such as the figure looking down at the viewer
+P Explains the effect on the audience, such as the villain seeming powerful or threatening
+E Name the code and the effect.
+X "A low angle shot was used" is description, not analysis.

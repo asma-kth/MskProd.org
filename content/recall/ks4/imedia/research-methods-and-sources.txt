@@ -1,0 +1,341 @@
+@ Primary and secondary research
+
+1 f def
+Q What is primary research?
+A Data collected **first hand** for **this project**, by you or by a researcher you commission.
+P first hand / firsthand / yourself / you collect / collected by you / by you / for this project / for the project / your own / commissioned / new data
+W for their own / already published
+E Surveys, interviews and your own test shoots are primary.
+X It is not about what the data is, but why it was collected.
+T c data collected first hand for this project
+T c research you collect yourself
+T i data someone else published
+
+2 f def
+Q What is secondary research?
+A Data collected by **somebody else** for **their own purposes**.
+P somebody else / someone else / other people / another person / another organisation / another company / already exists / existing / already published / published / their own purposes / for their own / not you / already collected
+W first hand / yourself
+E Books, industry reports and census data are secondary.
+X Secondary does not mean less important.
+T c data collected by somebody else for their own purposes
+T c research that already exists
+T i data you collect yourself
+
+3 c scen
+Q A team making a revision app surveys pupils at a local school. What kind of research is that?
+A **Primary** research.
+P primary
+W secondary
+E It was collected first hand for this project.
+X A small sample does not make it secondary.
+T c primary
+T i secondary
+
+4 c scen
+Q The same team reads published audience figures for a popular teen website. What kind of research is that?
+A **Secondary** research.
+P secondary
+W primary
+E Another organisation collected the figures for its own purposes.
+X Reading data is not the same as collecting it.
+T c secondary
+T i primary
+
+5 c scen
+Q You pay a research company to run a questionnaire for your project. What kind of research is it?
+A **Primary**: it is collected first hand for this project.
+P primary
+W secondary
+E Who runs the questionnaire does not change why it was collected.
+X Paying someone else does not make it secondary.
+T c primary
+T i secondary
+
+6 c explain
+Q A questionnaire's published results are read by a different team a year later. Why are they secondary research to that team?
+A **Somebody else** collected them, for **their own purposes**.
+P someone else / somebody else / other people / didn't collect / did not collect / not collected by them / not first hand / for their own / other purposes / different purpose / another project / not for them / not for their project
+E Primary is about why the data was collected, not what it is.
+X Being a questionnaire does not make it primary.
+T c somebody else collected them for their own purposes
+T c they did not collect it themselves
+T i because it is a questionnaire
+
+7 c misc need=2
+Q Give two advantages of primary research.
+A It asks **exactly your question**, it is **current**, and you **control the quality**.
+P exact / exactly / your question / your questions / specific / relevant / tailored
+P current / up to date / recent / new
+P control / controls / quality / reliable / trust
+E You decide what is asked and who is asked.
+X It is not usually cheap or fast.
+T c it asks exactly your questions and is up to date
+T p it is up to date
+T i it is free
+
+8 c misc need=2
+Q Give two drawbacks of primary research.
+A It is **slow**, it **costs money**, samples are often **small**, and it is **easy to do badly**.
+P slow / takes time / time consuming / time
+P costs / cost / money / expensive
+P small samples / small sample / small / few people
+P easy to do badly / done badly / mistakes / poorly
+E That is why projects start with secondary research.
+X Primary research is not out of date.
+T c it is slow and expensive
+T c small samples and easy to do badly
+T p it is slow
+T i it is out of date
+
+9 c misc need=2
+Q Give two advantages of secondary research.
+A It is **fast**, **cheap or free**, and often **large scale** and professionally conducted.
+P fast / quick / quickly / instant
+P cheap / free / cheaper / low cost
+P large / large scale / big samples / lots of people / many people / professional / professionally
+E It shows what is already known.
+X It does not always answer your exact question.
+T c it is quick and free
+T c cheap and large scale
+T p it is quick
+T i it answers exactly your question
+
+10 c misc
+Q Give one drawback of secondary research.
+A It may be **out of date**, about a **different audience**, or **biased** towards whoever paid for it.
+P out of date / old / outdated / different audience / wrong audience / not your audience / biased / bias / doesn't answer / does not answer / not your question / not specific / not relevant / irrelevant
+E Always check who published it and when.
+X Secondary research is not slow to collect.
+T c it may be out of date
+T c it may be about a different audience
+T i it is slow
+
+11 c explain
+Q Why do real projects usually start with secondary research?
+A It is **free** and shows **what is already known**.
+P free / cheap / cheaper / already known / what is known / existing / background / quick / fast / overview
+E Primary research then answers the questions left open.
+X Starting with primary research wastes time on what is already known.
+T c it is free and shows what is already known
+T c it is quick and cheap
+T i it is always more accurate
+
+12 c explain
+Q After the secondary research, what is primary research used for?
+A To answer the questions the secondary research **left open**.
+P left open / unanswered / gaps / gap / questions left / missing / specific questions / your own questions / not answered / fill in
+E An answer that explains the order is stronger than one that picks only one.
+X Primary research does not just repeat the secondary research.
+T c to answer the questions it left open
+T c to fill the gaps
+T i to repeat it
+
+@ Quantitative and qualitative data
+
+13 f def
+Q What is quantitative data?
+A **Numbers** and **counts**.
+P numbers / number / numerical / counts / count / measurements / ratings / statistics / percentages / amounts
+W opinions / reasons
+E It answers how many, how often and how long.
+X It cannot say why.
+T c numbers and counts
+T c numerical data
+T i opinions
+
+14 f def
+Q What is qualitative data?
+A **Words**, **opinions** and **reasons**.
+P words / opinions / opinion / reasons / descriptions / feelings / views / thoughts / quotes / not numbers / non numerical
+W numbers / counts
+E It answers why, and how something felt.
+X It is not made of numbers.
+T c words, opinions and reasons
+T c people's opinions
+T i numbers
+
+15 c misc
+Q Which kind of data answers how many, how often and how long?
+A **Quantitative** data.
+P quantitative
+W qualitative
+E It is comparable and can show a trend.
+X Qualitative data answers why.
+T c quantitative
+T i qualitative
+
+16 c misc
+Q Give one way of collecting qualitative data.
+A **Open questions**, **interviews**, **focus groups** or **observation**.
+P open questions / open question / open / interviews / interview / focus groups / focus group / observation / observe / observing / watching
+W closed questions / analytics / ratings
+E These let people explain in their own words.
+X Closed questions collect quantitative data.
+T c interviews
+T c open questions
+T i closed questions
+
+17 c explain
+Q What is the main weakness of quantitative data?
+A It says **nothing about why**.
+P doesn't give reasons / does not give reasons / no reasons / not the reasons / doesn't explain / does not explain / can't explain / cannot explain / no explanation / doesn't say why / does not say why / says nothing about why / no reason / doesn't tell / does not tell / don't tell / do not tell / doesn't show / does not show / can't tell / cannot tell
+E Numbers show what happened, not the reason.
+X It is not hard to compare: that is a weakness of qualitative data.
+T c it says nothing about why
+T c it does not explain the reasons
+T i it is hard to compare
+
+18 c misc need=2
+Q Give two weaknesses of qualitative data.
+A It is **hard to compare**, samples are **small**, and interpretation can be **subjective**.
+P hard to compare / difficult to compare / can't compare / cannot compare / compare
+P small samples / small sample / few people / small
+P subjective / interpretation / interpret / opinion based / biased
+P slow / takes time / time consuming
+E It explains the numbers, but it is hard to measure.
+X It does say why.
+T c it is hard to compare and subjective
+T p it is subjective
+T i it says nothing about why
+
+19 c explain
+Q Analytics show that 70% of users leave a booking page. Why is that useless on its own?
+A It does **not say why** they leave.
+P doesn't say why / does not say why / doesn't explain / does not explain / no reason / no reasons / not the reason / reason / reasons / cause / causes / what to fix / don't know why / do not know why / doesn't tell / does not tell / don't tell / do not tell / doesn't show / does not show / can't tell / cannot tell
+E Watching people try to book reveals the reason.
+X More analytics will not explain the reason.
+T c it does not say why they leave
+T c you do not know the reason
+T i 70% is too low
+
+20 c explain need=2
+Q Why do you need quantitative and qualitative data together?
+A The number shows **where to look**; the words show **what to fix**.
+P where to look / where the problem is / which page / find the problem / shows the problem / what is happening / how many
+P what to fix / how to fix / reason / reasons / explains / explain / cause / causes
+E They are a pair, not a choice.
+X Neither kind is enough on its own.
+T c the numbers show where to look and the words explain what to fix
+T p the numbers show where to look
+T i you only need one
+
+@ Sampling
+
+21 c explain
+Q Why does a survey of ten people prove almost nothing?
+A Small samples **swing wildly**.
+P small / too small / too few / swing / swings / unreliable / not reliable / chance / luck / not enough / not representative
+E A few unusual answers change the result.
+X Ten people is not a fair test of an audience.
+T c small samples swing wildly
+T c it is too small to be reliable
+T i ten is plenty
+
+22 c def
+Q What is a representative sample?
+A A group whose makeup **resembles the audience** being studied.
+P resembles / like the audience / matches / match / same as the audience / similar / reflects / mirrors / typical
+E The wrong fifty people are worse than the right five.
+X A big sample is not automatically representative.
+T c a group that resembles the audience
+T c people who match the target audience
+T i a very large group
+
+23 c explain
+Q Why is choosing who to ask by convenience a problem?
+A It builds in **bias** before the first question.
+P bias / biased / not random / not representative / unrepresentative / skews / skewed / same kind of people / people like you / only certain people
+E Choosing at random avoids this.
+X Convenience sampling does not save the results.
+T c it builds in bias
+T c the sample is not representative
+T i it is too slow
+
+24 c explain
+Q Why are the wrong fifty people worse than the right five?
+A The sample must **represent the audience**; the wrong people give **misleading** answers.
+P not the audience / not representative / wrong audience / don't represent / do not represent / misleading / mislead / misleads / not relevant / irrelevant / resemble / represent / representative / not the target audience
+E Representative matters more than large.
+X More people do not fix the wrong people.
+T c the wrong people do not represent the audience
+T c their answers are misleading
+T i fifty is too many to ask
+
+@ Judging a source
+
+25 c misc need=2
+Q Give two tests for judging a source.
+A **Authority**, **currency**, **purpose**, **evidence**, **corroboration** and **bias**.
+P authority / who wrote / author / expert
+P currency / date / how old / up to date / recent
+P purpose / why it was published / who paid / funded / funding
+P evidence / where its numbers / sources
+P corroboration / independent / another source / other sources / agree / cross check / cross reference
+P bias / biased / gain / benefits
+E Secondary research is only as good as its source.
+X Looking professional does not make a source reliable.
+T c authority and currency
+T c check the date and whether another source agrees
+T p authority
+T i it looks professional
+
+26 c explain
+Q Why do platform statistics go out of date so fast?
+A Platform usage **changes within months**.
+P months / changes / change / changing / trends / new platforms / habits / move / moves
+E Always check the date of a source about social media.
+X Last year's figures may describe a different picture.
+T c usage changes within months
+T c trends change all the time
+T i they do not
+
+27 c term
+Q A study paid for by an industry rarely harms that industry. Which source of bias is that?
+A **Funded research**.
+P funded / funding / funder / sponsored / sponsorship / conflict of interest
+W self selection / leading question
+E Ask who paid for a study.
+X The study may still be accurate, but you should note its funder.
+T c funded research
+T i self selection
+
+28 c def
+Q What is a leading question?
+A A question worded so that it **suggests its own answer**.
+P suggests / suggest / suggesting / pushes / push / steers / steer / implies / answer it wants / wanted answer / expected answer / leads you / influence / influences / own answer
+E "Don't you agree the logo looks dated?" is leading.
+X A difficult question is not the same as a leading one.
+T c a question worded so it suggests its own answer
+T c it pushes you towards an answer
+T i a hard question
+
+29 c term
+Q Which kind of bias happens when people decide for themselves whether to take part?
+A **Self selection**.
+P self selection / self selecting / volunteer / volunteers
+W funded / leading
+E Only people who already care fill in the survey.
+X It is not caused by the wording of the questions.
+T c self selection
+T i a leading question
+
+30 c term
+Q What is quoting the one favourable figure from a mixed report called?
+A **Cherry picking**.
+P cherry picking / cherry pick / cherry picked / cherrypicking
+W self selection
+E The rest of the report may say the opposite.
+X It is not lying about the figure, but it misleads.
+T c cherry picking
+T i self selection
+
+31 c explain
+Q Ofcom data is very reliable. Why might it still not help your project?
+A It may be about a **different audience** or a **different year**: reliable is not the same as **relevant**.
+P different audience / wrong audience / different age / different age group / different year / out of date / old / not relevant / irrelevant / relevant / not your audience / doesn't fit / does not fit
+E Say why a source fits your audience, not just that it is trustworthy.
+X Trustworthy data can still be about the wrong people.
+T c it may be about a different audience or year
+T c reliable is not the same as relevant
+T i Ofcom is biased
