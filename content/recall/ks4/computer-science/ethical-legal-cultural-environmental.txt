@@ -1,0 +1,300 @@
+@ The four categories
+
+1 f def
+Q What is an ethical issue?
+A A question of **right and wrong** where **no law** decides the answer.
+P right and wrong / right or wrong / moral / morals / morally / morality / fair / unfair / fairness
+P no law / not the law / not covered by law / not illegal / law doesn't / law does not / not a legal / no legal / not against the law / not law
+E Should an employer read staff emails? That is ethical: the law does not settle it.
+X An ethical issue is not the same as a legal one.
+T c whether something is right or wrong when there is no law about it
+T p whether something is right or wrong
+
+2 f def
+Q What is a legal issue in computing?
+A Something the **law** requires or forbids, such as how personal data is used.
+P law / laws / legislation / illegal / act of parliament / acts / against the law / crime / offence
+W right and wrong / right or wrong / moral
+E The four named acts belong here.
+X A legal issue is not a matter of opinion.
+T c something covered by the law
+T i whether it is right or wrong
+
+3 c def
+Q What is a cultural issue in computing?
+A How technology changes the way **groups of people live, work and interact**.
+P groups / society / people / communities / culture / how people live / way people live / interact / socialise / lifestyle / communicate / relationships
+W the planet / pollution / energy use / electricity
+E The digital divide and changes to how people socialise are cultural issues.
+X Energy use is environmental, not cultural.
+T c how technology changes the way people live and interact
+T i the effect on the planet
+
+4 f def
+Q What is an environmental issue in computing?
+A The effect of technology on the **planet**, such as **energy use** and **electronic waste**.
+P planet / natural world / nature / pollution / energy / electricity / waste / e waste / carbon / climate / mining / resources / habitats / emissions / landfill
+E Both harms and benefits count, such as less travel thanks to video calls.
+X How people socialise online is cultural, not environmental.
+T c the effect on the planet, like energy use and e-waste
+T i how people socialise
+
+5 c scen
+Q Should an algorithm decide who gets a loan? Which category of issue is this?
+A **Ethical**: it is a question of fairness, not law.
+P ethical / ethics / ethically / moral / morals
+W legal / cultural / environmental
+E The algorithm might treat some groups unfairly, which is a question of right and wrong.
+X No law forbids using an algorithm for this, so it is not mainly legal.
+T c ethical
+T i legal
+
+6 c explain
+Q Explain the digital divide.
+A The **gap** between people who have reliable **access to technology and the internet** and those who do not.
+P gap / difference / unequal / inequality / split between / between those / between people
+P access / internet / technology / devices / computers / afford / online / broadband / connection / without the internet / without internet / without access / no internet / no access / without devices / without a computer / without computers / can't afford / cannot afford / not online / no broadband / no connection / do not have internet / do not have access
+E The divide can be between rich and poor, young and old, or city and countryside.
+X It is not about how fast computers are.
+T c the gap between people who have internet access and people who don't
+T p people without the internet
+
+7 c explain
+Q How can the digital divide leave some people behind?
+A They are **excluded from services** that assume everyone is online, such as **banking**, **job applications** and **education**.
+P excluded / miss out / can't access / cannot access / services / banking / bank / jobs / job applications / apply for jobs / education / homework / school / cheaper prices / deals / information / government / healthcare / doctors
+E Many services now expect everyone to have a device and an internet connection.
+X Having no internet does not mean a person is less able.
+T c they can't access online banking or apply for jobs
+T i they spend too long online
+
+8 c explain
+Q Give two environmental problems caused by making and using computers.
+A **Mining** rare earth metals destroys habitats and causes pollution, and **data centres** use huge amounts of **electricity**. Discarded devices also create **toxic electronic waste**.
+P mining / mined / rare earth / metals / habitat / habitats / pollution / pollutes / electricity / energy / power / carbon / emissions / e waste / electronic waste / toxic / landfill / lead / mercury / raw materials / data centres / water / plastic
+P mining / mined / rare earth / metals / habitat / habitats / pollution / pollutes / electricity / energy / power / carbon / emissions / e waste / electronic waste / toxic / landfill / lead / mercury / raw materials / data centres / water / plastic
+E Short replacement cycles make every one of these problems worse.
+X Screen time is a cultural concern, not an environmental one.
+T c Mining metals causes pollution and data centres use lots of electricity.
+T p It uses electricity.
+
+9 c def
+Q What is electronic waste, and why is it harmful?
+A **Discarded** electronic equipment. It contains **toxic substances** such as lead and mercury.
+P discarded / thrown away / old / unwanted / broken / dumped / disposed / throw away / get rid / scrapped
+P toxic / lead / mercury / poisonous / chemicals / pollution / pollutes / contaminate / contaminates / dangerous / poison
+E Much of it is shipped to countries with weak environmental controls.
+X Electronic waste is not harmless just because it is small.
+T c old electronics that are thrown away, and they contain toxic metals like lead
+T p old phones that get thrown away
+
+10 c explain
+Q Why does buying a new phone every year harm the environment?
+A More devices are **manufactured**, using more **raw materials** and energy, and more **electronic waste** is created.
+P more waste / e waste / electronic waste / landfill / more devices / more phones / manufacturing / manufactured / made / mining / raw materials / resources / energy / thrown away / metals / factories
+E Keeping a device longer reduces mining, energy use and waste.
+X A new phone does not use less energy over its whole life just because it is newer.
+T c more phones are made and more are thrown away
+T i phones get slower
+
+11 c adv
+Q Give one way that technology can help the environment.
+A **Video conferencing** reduces travel, **smart systems** cut energy use, and **digital documents** reduce paper.
+P video conferencing / video calls / less travel / reduces travel / travel less / working from home / work from home / smart / less energy / reduce energy / save energy / saves energy / paper / paperless / less paper / digital documents / sensors / thermostat / efficient / monitor pollution
+E Smart thermostats and lighting switch off when nobody needs them.
+X Technology is not purely harmful to the environment.
+T c video calls mean people travel less
+T i it uses lots of electricity
+
+12 c explain
+Q Give one cultural impact of technology on how people work or socialise.
+A People can **work from home**, **shop and socialise online**, and join **online communities** across borders.
+P work from home / working from home / remote working / online / social media / shop online / online shopping / communities / communicate / video calls / messaging / socialise / news / borders / screen time / misinformation / face to face / friends
+E Some impacts are positive, like staying in touch; some are negative, like misinformation.
+X Using more electricity is environmental, not cultural.
+T c people can work from home
+T i it uses lots of power
+
+@ Legislation
+
+13 f term
+Q Which act controls how organisations use personal data?
+A The **Data Protection Act 2018**.
+P data protection act / data protection / dpa / gdpr
+W computer misuse / copyright
+E It works together with the UK GDPR.
+X The Computer Misuse Act covers hacking, not personal data.
+T c the Data Protection Act
+T i the Computer Misuse Act
+
+14 c term
+Q Give three principles of the Data Protection Act 2018.
+A Data must be used **fairly and lawfully**, collected for a **specified purpose**, kept **accurate and up to date**, kept **no longer than necessary** and kept **secure**.
+P fairly / lawfully / lawful / fair / specified purpose / purpose / accurate / up to date / no longer than necessary / as long as necessary / as long as needed / only as long / secure / securely / adequate / not excessive / relevant / safe / safely
+P fairly / lawfully / lawful / fair / specified purpose / purpose / accurate / up to date / no longer than necessary / as long as necessary / as long as needed / only as long / secure / securely / adequate / not excessive / relevant / safe / safely
+P fairly / lawfully / lawful / fair / specified purpose / purpose / accurate / up to date / no longer than necessary / as long as necessary / as long as needed / only as long / secure / securely / adequate / not excessive / relevant / safe / safely
+E Organisations must follow every principle, not just one.
+X The act does not ban collecting personal data. It controls how it is used.
+T c used fairly, kept accurate and kept secure
+T p kept secure
+
+15 c term
+Q Give two rights a person has over the data an organisation holds about them.
+A The right to **see** the data held about them, to have **errors corrected**, and to have data **erased** in some circumstances.
+P see / access / view / copy / request / find out / correct / corrected / correction / errors / mistakes / changed / updated / erased / deleted / removed / forgotten / object / stop
+P see / access / view / copy / request / find out / correct / corrected / correction / errors / mistakes / changed / updated / erased / deleted / removed / forgotten / object / stop
+E These rights come from the Data Protection Act 2018 and the UK GDPR.
+X People cannot demand to see anyone else's data.
+T c to see their data and have mistakes corrected
+T p to see it
+
+16 c term
+Q The Computer Misuse Act 1990 created three offences. Name them.
+A **Unauthorised access** to computer material; unauthorised access **with intent** to commit a further offence; **unauthorised modification** of computer material.
+P unauthorised access / access without permission / accessing without permission / hacking / gaining access
+P intent / intention / intending / further offence / further crime / commit a crime / commit fraud / another crime / another offence
+P modification / modify / modifying / modifies / changing / change / changes / deleting / delete / deletes / altering / alter / virus / malware
+E The offences rise in seriousness from the first to the third.
+X Illegal downloading is copyright, not computer misuse.
+T c unauthorised access, access with intent to commit a further crime, and unauthorised modification
+T p unauthorised access
+
+17 c scen
+Q A student guesses a friend's password and reads their files but changes nothing. Which law have they broken?
+A The **Computer Misuse Act 1990**: unauthorised access.
+P computer misuse / computer misuse act / cma
+W data protection / copyright
+E Gaining access without permission is an offence even if nothing is changed.
+X Changing nothing does not make it legal.
+T c the Computer Misuse Act
+T i the Data Protection Act
+T i nothing, they didn't change anything
+
+18 c scen
+Q Someone copies a paid computer game and sells the copies. Which act are they breaking?
+A The **Copyright, Designs and Patents Act 1988**.
+P copyright / copyright designs and patents / cdpa
+W computer misuse / data protection
+E Software is protected in the same way as music, films and books.
+X Copying software is not computer misuse unless they also gained unauthorised access.
+T c copyright law
+T i the Computer Misuse Act
+
+19 c explain
+Q What does the Copyright, Designs and Patents Act 1988 protect?
+A The **intellectual property** of creators: software, music, films, books and images.
+P intellectual property / ip / creators / creator's / original work / software / music / films / books / images / ideas / inventions / their work / people's work / artists
+W personal data / hacking / unauthorised access
+E Copying, distributing or using such work without permission is illegal.
+X It does not protect personal data. That is the Data Protection Act.
+T c people's original work like music and software
+T i personal data
+
+20 c misc need=1
+Q A student says the Computer Misuse Act covers illegally downloading films. Correct them.
+A Illegal downloads break **copyright** law, the Copyright, Designs and Patents Act. The Computer Misuse Act covers **hacking**: unauthorised access and modification.
+P copyright
+P hacking / unauthorised access / modification / break into / breaking into / hackers / without permission
+E Downloading is about copying someone's work, not breaking into a computer.
+X Downloading a film is not unauthorised access to a computer.
+T c It's copyright law, not computer misuse.
+T c Copyright.
+
+21 f def
+Q What is open source software?
+A Software distributed with its **source code**, which anyone may view, **modify** and redistribute.
+P source code / code / see the code / view the code
+P modify / modified / change / changed / edit / edited / adapt / adapted / redistribute / share / shared / anyone can
+E Linux, LibreOffice, Firefox and VLC are open source.
+X Open source does not simply mean free to download.
+T c the source code is available and anyone can change it
+T p you can see the code
+
+22 f def
+Q What is proprietary software?
+A Software distributed as a **compiled program only**: the source code is **kept secret** and the **licence restricts** what users can do.
+P secret / hidden / not available / not shared / closed / no source code / without source code / without the source code / compiled / can't see the code / cannot see the code / not released
+P licence / restricted / restricts / restrict / can't modify / cannot modify / can't change / cannot change / paid / pay / buy / owned by a company / company owns / not allowed
+E Microsoft Windows and Adobe Photoshop are proprietary.
+X Proprietary software is not always expensive, but it is always restricted.
+T c the code is kept secret and you can't change it
+T p you have to pay for it
+
+23 c adv
+Q Give two advantages of open source software.
+A It is usually **free**, it can be **adapted** to exact needs, and a large **community** may fix bugs quickly.
+P free / no cost / cheap / costs nothing / adapt / adapted / modify / customise / customised / change it / community / bugs fixed / fix bugs / many people / see the code / transparent
+P free / no cost / cheap / costs nothing / adapt / adapted / modify / customise / customised / change it / community / bugs fixed / fix bugs / many people / see the code / transparent
+E A school with a small budget may choose open source to save money.
+X Open source support is not guaranteed.
+T c it is free and you can change it
+T p it is free
+
+24 c adv
+Q Give two advantages of proprietary software.
+A **Professional support** and **regular tested updates**.
+P support / professional support / help / helpline / updates / tested / reliable / well tested / warranty / customer service / documentation / training / quality
+P support / professional support / help / helpline / updates / tested / reliable / well tested / warranty / customer service / documentation / training / quality
+E Businesses often pay for the security of guaranteed support.
+X Users cannot modify proprietary software.
+T c you get professional support and regular updates
+T p you get support
+
+25 c adv
+Q Give one disadvantage of open source software.
+A Weaknesses are **visible to everyone**, including **attackers**, and support is community based rather than **guaranteed**.
+P attackers / hackers / weaknesses / vulnerabilities / visible / anyone can see / no guaranteed support / no support / not guaranteed / community support / less support / bugs / not tested / no warranty / no official support / no help
+E Many large open source projects are still very secure.
+X Open source is not usually expensive.
+T c hackers can see the code and find weaknesses
+T i it is expensive
+
+26 c adv
+Q Give one disadvantage of proprietary software.
+A It is usually **paid for**, it **cannot be modified**, and users **depend on the vendor** to keep supporting it.
+P paid / pay / cost / costs / expensive / subscription / price / can't modify / cannot modify / can't change / cannot change / can't adapt / cannot adapt / depend / dependent / vendor / stops supporting / support ends / can't see the code / cannot see the code
+E If the vendor stops updating it, users have no way to fix it themselves.
+X Proprietary software does usually come with professional support.
+T c it costs money and you can't change it
+T i it is free
+
+@ Writing about impacts
+
+27 c scen
+Q A supermarket replaces its staffed checkouts with self service tills. Give one ethical issue this raises.
+A **Workers may lose their jobs** to machines purely to cut costs, which raises questions of **fairness**.
+P jobs / job / unemployment / unemployed / redundant / redundancy / workers / employees / lose their jobs / fairness / fair / unfair / replaced by machines
+E The company is not legally obliged to keep the staff, so it is an ethical question.
+X Using more electricity is environmental, not ethical.
+T c staff could lose their jobs
+T i it uses more electricity
+
+28 c scen
+Q The same self service tills could disadvantage some customers. Give one cultural issue they raise.
+A **Elderly customers** or people with **visual impairments** may find touchscreens **hard to use**, and isolated customers **lose social contact**.
+P elderly / older / old people / disabled / disabilities / visual impairments / visually impaired / blind / partially sighted / touchscreens / hard to use / difficult / social contact / talk / lonely / isolated / interaction / conversation / human contact
+E For some customers, the chat at the checkout is genuine social contact.
+X Saving the shop money is not a cultural issue.
+T c elderly people may find them hard to use
+T i they cost a lot
+
+29 c explain
+Q Impact questions worth eight marks are marked by levels. What do the highest levels reward?
+A A **balanced** discussion with **developed** points applied to the context, and a **conclusion**.
+P balanced / both sides / counterpoints / counterarguments / for and against / pros and cons / advantages and disadvantages / other side
+P developed / development / explained / explain / conclusion / judgement / context / applied / evaluate / evaluation / detail / detailed / consequences
+E Four well developed points with a conclusion beat eight bare assertions.
+X Simply listing many points does not reach the top level.
+T c a balanced discussion with developed points and a conclusion
+T p a conclusion
+T i lots of points
+
+30 s exam self exam=8
+Q A council plans to move all its services online and close its offices. Discuss the impacts of this plan.
+A **Ethically**, residents without the internet may be treated unfairly, and office staff may lose their jobs. **Culturally**, the **digital divide** excludes elderly and low income residents, though many people gain faster, easier access at any time. **Environmentally**, less travel and paper are offset by the energy used by data centres. A fair conclusion: go online, but keep some help in person.
+P An ethical point developed, such as fairness to staff or to residents without internet access
+P A cultural point developed, such as the digital divide excluding elderly or low income residents
+P An environmental point developed, such as less travel and paper against more energy use
+P A balanced discussion with a justified conclusion
+E Name each category, make the point, explain the consequence and say who is affected.
+X Eight bare points without development or a conclusion stay in the lowest level.

@@ -1,0 +1,301 @@
+@ Abstraction
+
+1 f def
+Q Define abstraction.
+A **Removing unnecessary detail** from a problem so you can focus on what matters.
+P removing / remove / removes / ignoring / ignore / ignores / hiding / hide / leaving out / leave out / filtering out / focus on / keeping only / only keeping / keep only / simplify / simplifying / simplifies / strip
+P unnecessary / irrelevant / not needed / unimportant / not important / doesn't matter / does not matter / don't matter / what matters / only what is needed / extra detail / essential
+E The skill is deciding which details are unnecessary.
+X Abstraction is not just simplifying: say what is removed and why.
+T c removing details that are not needed
+T p simplifying the problem
+
+2 c scen
+Q A satnav app uses abstraction. Give two details it keeps.
+A **Roads**, **junctions**, **distances**, **speed limits** and one way systems.
+P roads / road / junctions / junction / distances / distance / speed limits / one way / traffic / routes / turns / roundabouts / road names / directions / locations / street names
+P roads / road / junctions / junction / distances / distance / speed limits / one way / traffic / routes / turns / roundabouts / road names / directions / locations / street names
+W what buildings look like / weather / who lives / colour of the road
+E Every detail it keeps helps to find a route.
+X The look of the buildings does not help find a route, so it is removed.
+T c roads and speed limits
+T p roads
+T i the weather
+
+3 c scen
+Q Give one detail a satnav leaves out, and say why it can be left out.
+A **What the buildings look like**: it does **not help** to find the route.
+P buildings / weather / who lives / colour / colours / trees / scenery / shop names / people / houses
+P not help / doesn't help / does not help / irrelevant / unnecessary / not needed / not affect / doesn't affect / does not affect / no effect / not important / unimportant / no use / useless / doesn't change the route
+E Including such details would make the problem enormous and slow.
+X Roads and junctions are kept, not removed.
+T c the colour of buildings, because it doesn't help find the route
+T p the weather
+
+4 c explain
+Q Why does abstraction make a problem quicker to solve?
+A There is **less detail** to deal with, so the problem is **simpler** and smaller.
+P simpler / less to / fewer details / less detail / smaller / less complex / easier / only the essential / only what matters / less information / less data / focus / less to think about
+E The solver concentrates only on what affects the answer.
+X Abstraction does not make the computer itself run faster.
+T c there is less detail to think about
+T i the computer runs faster
+
+5 c explain
+Q How does abstraction make a solution more general?
+A A program built on the essentials **works for many different situations**, not just one.
+P many situations / many different / different situations / other situations / reused / reuse / lots of problems / other problems / many problems / works for more / lots of situations / similar problems / any situation / any problem
+E A route finder built on roads and junctions works for any city.
+X Adding more detail makes a solution less general, not more.
+T c it can work for lots of different situations
+T i it adds more detail
+
+6 c misc need=2
+Q A student writes that abstraction is simplifying a problem. What two things must they add to earn the mark?
+A Say **what detail is removed**, and the **reason** it is not needed for this problem.
+P what is removed / which details / what detail / the detail removed / what details / removed / removing / what to remove / what was removed / which detail
+P reason / reasons / because / not needed / irrelevant / unnecessary / not important / unimportant / no effect / doesn't matter / does not matter / not matter
+E The second half, why the detail does not matter, is where the mark is.
+X Repeating the word simplify adds nothing.
+T c say what detail is removed and why it is not needed
+T p say what is removed
+
+7 c scen
+Q A chess program uses abstraction. Give one detail it keeps and one detail it removes.
+A It **keeps the position of each piece**, and it **removes what the pieces are made of**.
+P pair: keeps / keep / kept / keeping / needs / uses ~ position / positions / where each piece is / where the pieces are / whose turn / legal moves / moves / rules / squares
+P pair: removes / remove / removed / ignores / ignore / ignored / leaves out / does not need / doesn't need ~ made of / material / weight / heavy / wood / plastic / design of the board / board design / colour / size / what the pieces look like / look
+E The program needs only what affects the game.
+X The material of the pieces never changes a move.
+T c It keeps where each piece is and removes what they are made of.
+T p It keeps whose turn it is.
+T i It keeps what the pieces are made of and removes the positions.
+
+@ Decomposition
+
+8 f def
+Q Define decomposition.
+A **Breaking** a large, complex problem down into **smaller sub problems** that are easier to solve.
+P breaking / break / breaks / split / splitting / splits / divide / dividing / divides / separating / separate
+P smaller / sub problems / subproblems / parts / pieces / chunks / sections / tasks / modules
+E Each sub problem can be solved separately and the solutions combined.
+X Decomposition does not remove detail. That is abstraction.
+T c splitting a problem into smaller parts
+T p making a problem smaller
+
+9 c adv
+Q Give two benefits of decomposition.
+A Each part is **easier to understand**, parts can be **tested separately**, **different people** can work on parts at the same time, and parts can be **reused**.
+P easier to understand / easier to solve / simpler / different people / team / teams / at the same time / in parallel / tested / test / testing / independently / separately / reused / reuse / bugs / errors / debug / progress / maintain / manageable / easier to manage
+P easier to understand / easier to solve / simpler / different people / team / teams / at the same time / in parallel / tested / test / testing / independently / separately / reused / reuse / bugs / errors / debug / progress / maintain / manageable / easier to manage
+E The validation routine from one program can be reused in another.
+X Decomposition does not make the finished program run faster.
+T c parts can be tested separately and different people can work on them
+T p different people can work on it
+
+10 c scen
+Q A programmer decomposes a quiz game. Give three sub problems they might identify.
+A **Load the questions**, **display a question**, **check the answer**, **keep the score** and **show the final result**.
+P load / loading / questions / display / show / input / answer / answers / validate / check / checking / score / scores / scoring / result / results / next question / timer / menu / save / lives / levels / options
+P load / loading / questions / display / show / input / answer / answers / validate / check / checking / score / scores / scoring / result / results / next question / timer / menu / save / lives / levels / options
+P load / loading / questions / display / show / input / answer / answers / validate / check / checking / score / scores / scoring / result / results / next question / timer / menu / save / lives / levels / options
+E Each part is small enough to write and test on its own.
+X Writing the whole game is the problem, not a sub problem.
+T c display the question, check the answer, keep the score
+T p keep the score
+T i make a game
+
+11 c explain
+Q Why does decomposition make bugs easier to find?
+A Each part can be **tested on its own**, so a bug can be traced to **one small part**.
+P tested / test / testing / independently / separately / on its own / one part / small part / smaller part / isolate / each part / individually / narrow down
+E Testing small parts is much easier than testing the whole program at once.
+X Decomposition does not stop bugs from happening.
+T c each part can be tested on its own
+T i there are no bugs
+
+12 c explain
+Q How does decomposition help a team of programmers?
+A **Different people** can work on **different parts at the same time**.
+P different people / different parts / at the same time / simultaneously / in parallel / each person / share the work / split the work / divide the work / own part / separate parts / each member
+E The project finishes sooner when parts are built in parallel.
+X It does not make the code shorter.
+T c each person can work on a different part at the same time
+T i it makes the code shorter
+
+13 c misc
+Q A school timetable program is split into separate modules for rooms, teachers and lessons. Which computational thinking technique is this?
+A **Decomposition**.
+P decomposition / decomposing / decompose / decomposed
+W abstraction / algorithmic thinking
+E The problem has been broken into smaller parts.
+X Abstraction removes detail; it does not split the problem up.
+T c decomposition
+T i abstraction
+
+14 c misc
+Q A fire drill plan shows the exits and corridors but not the furniture. Which computational thinking technique is this?
+A **Abstraction**.
+P abstraction / abstract / abstracted / abstracting
+W decomposition / algorithmic thinking
+E The furniture does not affect the route out, so it is removed.
+X The plan has not been split into parts, so it is not decomposition.
+T c abstraction
+T i decomposition
+
+@ Algorithmic thinking
+
+15 f def
+Q Define algorithmic thinking.
+A Identifying the **steps** needed to solve a problem and putting them in the **correct order**.
+P steps / step / instructions / actions / stages
+P order / ordered / ordering / sequence / in turn
+E It turns a decomposed problem into something a computer can run.
+X It is not the same as writing code in a particular language.
+T c working out the steps and putting them in the right order
+T p working out the steps
+
+16 c term
+Q An algorithm must be unambiguous. What does this mean?
+A **Every step has exactly one meaning**.
+P one meaning / only one meaning / single meaning / exactly one meaning / clear / not confusing / no confusion / can't be misunderstood / cannot be misunderstood / only one way / one way / precise / not vague / no doubt
+E A step such as add some sugar is ambiguous: how much is some?
+X Unambiguous does not mean short.
+T c each step has only one meaning
+T i it must stop
+
+17 c term
+Q What does it mean for an algorithm to be complete?
+A **No steps are missing**.
+P no missing / no steps missing / no steps are missing / nothing missing / nothing is missing / not missing / all the steps / every step / all steps / nothing left out / no gaps / everything needed / all the instructions
+E A missing step means the problem is never fully solved.
+X Complete does not mean the algorithm stops. That is finite.
+T c it has all the steps it needs
+T i it stops
+
+18 c term
+Q Give the four properties an algorithm must have.
+A **Unambiguous**, **correctly ordered**, **complete** and **finite**.
+P unambiguous / clear / one meaning / precise
+P ordered / correct order / right order / correctly ordered / in order / sequence
+P complete / no missing / all steps / all the steps / nothing missing
+P finite / stops / ends / terminates / finishes
+E Each property is a separate requirement.
+X Fast is not one of the four properties.
+T c unambiguous, in the right order, complete and finite
+T p finite and complete
+
+19 c explain
+Q In a hot drink algorithm, why must waiting for the kettle to boil come before pouring the water?
+A Pouring **depends on the result** of the earlier step: otherwise you would pour **cold water**.
+P depends / depend / dependent / boiled first / boil first / needs to boil / needs to be boiled / hot / boiling / otherwise / cold / not hot / not ready / earlier step / result / previous step
+E Steps that depend on earlier results must come after them.
+X Order is not decoration: it is the algorithm.
+T c otherwise you would pour cold water
+T i it doesn't matter
+
+20 c compare
+Q What is the difference between decomposition and abstraction?
+A **Decomposition breaks** a problem into **smaller parts**. **Abstraction removes unnecessary detail**.
+P pair: decomposition ~ breaks / breaking / break / split / splits / splitting / smaller / parts / sub problems / divides / dividing
+P pair: abstraction ~ removes / removing / remove / unnecessary / detail / details / ignore / ignores / irrelevant / hide / hides / not needed
+E The two are often used together.
+X They are not two names for the same technique.
+T c Decomposition splits the problem into parts, abstraction removes detail that isn't needed.
+T i Decomposition removes detail and abstraction splits the problem up.
+
+21 c def
+Q What is a sub problem?
+A One of the **smaller parts** a problem has been broken into.
+P smaller / part / parts / piece / pieces / section / chunk / broken into / split / smaller problem
+E Decomposition produces sub problems.
+X A sub problem is not a harder problem. It is a smaller one.
+T c a smaller part of a bigger problem
+T i a hard problem
+
+22 c def
+Q What is computational thinking?
+A Approaching a problem in a way that lets a **computer** solve it, using **abstraction**, **decomposition** and **algorithmic thinking**.
+P computer / computers / abstraction / decomposition / algorithmic / algorithms / algorithm / logically / logical / step by step
+E The three techniques work together to produce a solution.
+X It does not mean thinking like a computer or using a calculator.
+T c thinking about a problem so a computer could solve it
+T i using a calculator
+
+23 c scen
+Q A pizza ordering app is broken into menu, basket, payment and delivery parts. Which technique is this, and give one benefit.
+A **Decomposition**: each part can be written and **tested separately**.
+P decomposition / decomposing / decompose / decomposed
+P tested / test / separately / independently / different people / at the same time / easier / simpler / reuse / reused / manageable / bugs / on its own
+E Payment code could even be reused in another shop app.
+X It is not abstraction: no detail has been removed.
+T c decomposition, each part can be tested separately
+T p decomposition
+
+24 c scen
+Q A cycling map shows hills and cycle lanes but not shop names. Which technique is this, and why are shop names left out?
+A **Abstraction**: shop names **do not help** a cyclist choose a route.
+P abstraction / abstract / abstracted
+P not help / doesn't help / does not help / irrelevant / unnecessary / not needed / not important / unimportant / no use / useless / don't help / do not help / no effect / not affect
+E Hills and cycle lanes matter to a cyclist, so they stay.
+X It is not decomposition: nothing has been split into parts.
+T c abstraction, because shop names don't help plan a route
+T p abstraction
+
+25 c trace
+Q An algorithm to make buttered toast reads: 1 Butter the bread. 2 Put the bread in the toaster. 3 Toast the bread. Which step is in the wrong place, and where should it go?
+A **Step 1**: buttering should come **after** toasting, as the **last** step.
+P seq: butter / buttering / buttered & after / last / end / third / final ; seq: step 1 / first step & last / end / after / third / final
+E Steps must come in the order that makes them work.
+X Buttering bread before it goes in the toaster would melt the butter in the toaster.
+T c Buttering should be last.
+T c Step 1 should go at the end.
+T i Step 2
+
+26 c explain
+Q Why must an algorithm be finite?
+A So it eventually **stops** and produces a result, instead of **running forever**.
+P stops / stop / ends / end / finishes / finish / terminates / result / forever / never ends / never end / infinite / eventually / never stop / never stops
+E An algorithm that never stops never gives an answer.
+X Finite does not mean fast. It means it ends.
+T c so it stops eventually instead of running forever
+T i so it is fast
+
+27 c misc
+Q A step in an algorithm says: add some sugar. Why is this step a problem?
+A It is **ambiguous**: some could mean **different amounts**.
+P ambiguous / ambiguity / unclear / vague / not precise / not specific / how much / different amounts / different meanings / more than one meaning / unambiguous / exact amount / not clear / amount
+E A better step is: add 1 teaspoon of sugar.
+X The problem is not the sugar itself. It is the unclear amount.
+T c it is ambiguous because it doesn't say how much
+T i sugar is unhealthy
+
+28 c explain
+Q How do decomposition, abstraction and algorithmic thinking work together?
+A **Decomposition** breaks the problem into **parts**, **abstraction** strips each part to **what matters**, and **algorithmic thinking** works out the **ordered steps** for each part.
+P pair: decomposition ~ breaks / breaking / break / parts / split / splits / splitting / smaller
+P pair: abstraction ~ removes / removing / strips / detail / details / what matters / unnecessary / ignore / irrelevant
+P pair: algorithmic thinking / algorithmic ~ steps / order / ordered / sequence / instructions
+E Then the parts are combined into a working program.
+X The three techniques are not alternatives: they are used together.
+T c Decomposition splits it into parts, abstraction removes unnecessary detail, and algorithmic thinking puts the steps in order.
+T p Decomposition splits it into parts.
+
+29 c explain
+Q Why is abstraction a matter of judgement rather than a fixed rule?
+A A detail that is **irrelevant to one problem** may be **essential to another**, so you must decide each time.
+P depends / depending / different problems / different problem / another problem / other problems / essential / decide / context / may matter / might matter / relevant / each problem / every problem / in another / for another / matter in another / important in another / needed in another
+E The colour of a road does not matter to a satnav, but it might to an artist.
+X No detail is unnecessary for every problem.
+T c a detail that doesn't matter in one problem may matter in another
+T i it is always the same
+
+30 s exam self exam=4
+Q A programmer is creating a revision quiz app. Explain how they could use decomposition and abstraction.
+A **Decomposition**: break the app into parts such as loading questions, checking answers and scoring, which can be written and **tested separately**. **Abstraction**: keep only what matters, such as the question, the options and the correct answer, and **remove** details like the colour of the screen, because they **do not affect** the quiz.
+P Describes decomposing the app into named sub problems
+P Gives a benefit of decomposition, such as testing parts separately
+P Describes an abstraction: a detail kept and a detail removed
+P Explains why the removed detail does not matter to the problem
+E Apply each technique to the app, not just define it.
+X Definitions alone, with no link to the quiz app, earn little.
