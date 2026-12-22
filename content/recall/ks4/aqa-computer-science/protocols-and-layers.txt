@@ -1,0 +1,210 @@
+@ Protocols
+
++ 1-2 = ks4/computer-science/protocols-and-layers#17-18
+
+3 c explain
+Q Why can a laptop made in one country communicate with a server made in another?
+A Both follow the **same agreed protocols**.
+P same rules / same protocols / same protocol / same standards / same standard / standards / standard / agreed / both follow / common rules / protocols / protocol
+E That is why standards matter.
+X It has nothing to do with the language spoken in each country.
+T c both follow the same agreed protocols
+T c they use the same standards
+T i they use the same language
+
+4 c term
+Q What are Ethernet and WiFi?
+A Families of **protocols** for **LANs**: Ethernet for wired networks and WiFi for wireless ones.
+P protocols / protocol / families / family / standards / standard / rules
+E Both work at the link layer.
+X Ethernet is not a type of cable: it is a set of rules for sending frames.
+T c families of protocols for LANs
+T c protocols for wired and wireless networks
+T i types of cable
+
+@ TCP, UDP and IP
+
++ 5-6 = ks4/computer-science/protocols-and-layers#19-20
+
+7 c term
+Q What does UDP do?
+A It sends packets **without checking** that they arrive: nothing is acknowledged, resent or reordered.
+P no checking / doesn't check / does not check / without checking / not checked / no acknowledgement / not acknowledged / no reassembly / not reordered / not resent / doesn't resend / does not resend / without resending / unreliable / no guarantee / not guaranteed
+E That makes it faster than TCP.
+X UDP does not encrypt data.
+T c it sends packets without checking that they arrive
+T c nothing is acknowledged or resent
+T i it encrypts the data
+
+8 c explain
+Q How does TCP make sure every packet arrives?
+A It **numbers** each packet, waits for the receiver to **acknowledge** it, and **resends** any that do not arrive.
+P acknowledge / acknowledges / acknowledged / acknowledgement / acknowledgment / ack / resend / resends / resent / retransmit / numbers / numbered / sequence numbers / confirm / confirms / confirmed
+E It then puts the packets back into order.
+X TCP does not simply send every packet twice.
+T c it waits for each packet to be acknowledged and resends any that are missing
+T c it numbers the packets and resends lost ones
+T i it sends each packet twice
+
+9 c scen
+Q Name one use of TCP.
+A Loading a **web page**, **downloading a file**, sending an **email** or making a **bank transfer**.
+P web / website / web page / download / downloading / file / files / email / bank / transfer / transfers
+W video call / live video / gaming / games / voice call
+E Use TCP when every byte must arrive.
+X A live video call uses UDP, because speed matters more than completeness.
+T c downloading a file
+T c loading a web page
+T i a live video call
+
+10 c scen
+Q Name one use of UDP.
+A **Live video**, **voice calls** or **online gaming**.
+P video / voice / calls / call / gaming / games / game / streaming / live
+W download / file / email / web page / bank
+E Use UDP when speed matters more than completeness.
+X Downloading a program needs TCP, because a missing byte corrupts it.
+T c live video calls
+T c online games
+T i downloading a program
+
+11 c explain
+Q In a live video call, why would resending a lost frame be useless?
+A It would arrive **too late**: the moment it belonged to would already have **passed**.
+P too late / late / after the moment / moment has passed / already passed / passed / out of date / delay / lag
+E Waiting for it would also add delay to the whole call.
+X "UDP is faster" alone does not explain why resending is pointless.
+T c it would arrive too late to be useful
+T c the moment would have passed
+T i it would be encrypted
+
+@ Application protocols
+
++ 12 = ks4/computer-science/protocols-and-layers#21
+
+13 c term
+Q What does IMAP do?
+A It **retrieves** email, leaving it **on the server** so it stays in step across devices.
+P retrieves / retrieve / retrieving / receive / receives / read / reading / download / downloads / fetch / fetches / collect / collects / on the server / sync / syncs / synchronise / synchronises
+W sends / send / sending
+E SMTP sends email; IMAP retrieves it.
+X IMAP does not send email.
+T c it retrieves email and leaves it on the server
+T c it is used to read email from the server
+T i it sends email
+
+14 c scen
+Q Why does IMAP suit someone who reads email on both a phone and a laptop?
+A The messages **stay on the server**, so **every device** shows the same mailbox.
+P on the server / server / sync / syncs / synced / synchronise / synchronised / same / every device / all devices / both devices
+E Reading or deleting a message on one device shows on the other.
+X IMAP does not make sending email faster.
+T c the email stays on the server, so both devices show the same messages
+T c it syncs across devices
+T i it sends email faster
+
++ 15-16 = ks4/computer-science/protocols-and-layers#24-25
++ 17 = ks4/computer-science/protocols-and-layers#26
+
+18 f term
+Q Which protocol transfers files between computers?
+A **FTP**, the File Transfer Protocol.
+P ftp / file transfer protocol
+W http / smtp / imap
+E It is an application layer protocol.
+X SMTP sends email, not general files.
+T c FTP
+T c file transfer protocol
+T i SMTP
+
+@ Layers
+
+19 c trace
+Q List the four layers of the networking model, from top to bottom.
+A **Application**, **transport**, **network**, **link**.
+P seq: application & transport & network / internet & link / data link
+E Each layer passes its result to the layer below.
+X The link layer is at the bottom, where data goes over the physical medium.
+T c application, transport, network, link
+T i link, network, transport, application
+
+20 c term
+Q Which layer of the four layer model does IP belong to?
+A The **network** layer.
+P network / internet
+W transport / application / link
+E It adds addresses and routes packets between networks.
+X TCP and UDP work at the transport layer, not IP.
+T c the network layer
+T c network
+T i transport
+
+21 c term
+Q Which layer do Ethernet and WiFi belong to?
+A The **link** layer.
+P link
+W application / transport / network
+E It sends the data over the physical medium.
+X They do not work at the application layer.
+T c the link layer
+T c link
+T i the application layer
+
+22 c term
+Q Which layer do TCP and UDP belong to?
+A The **transport** layer.
+P transport
+W application / network / link
+E It splits data into packets and manages the connection.
+X IP, not TCP, works at the network layer.
+T c the transport layer
+T c transport
+T i application
+
++ 23 = ks4/computer-science/protocols-and-layers#28
+
+24 c term
+Q What does the application layer do?
+A It provides **services to the user's software**, using protocols such as HTTP and SMTP.
+P services / service / user's software / user / software / programs / http / https / smtp / imap / ftp / browser / email / web
+E It is the top layer.
+X It does not send bits along the cable: the link layer does.
+T c it provides services to the user's software
+T c it is where HTTP and email work
+T i it sends bits along the cable
+
+25 c trace
+Q When data arrives, in what order are the layer headers removed?
+A In the **reverse order**: from the link layer up to the application layer.
+P reverse / reversed / opposite / backwards / link first / bottom up / from the bottom / upwards / bottom to top ; seq: link & application
+E Each layer only deals with the header its counterpart added.
+X They are not removed in the same order they were added.
+T c in the reverse order
+T c from the link layer up to the application layer
+T i in the same order they were added
+
++ 26 = ks4/computer-science/protocols-and-layers#29
++ 27 = ks4/computer-science/protocols-and-layers#30
+
+28 c explain
+Q Why is "layers make the network faster" a wrong answer?
+A Layering is about **manageability** and **independent change**, not speed.
+P manage / manageable / manageability / independent / independently / interoperate / interoperability / compatible / divide / divides / split / smaller parts / organise / organised / fault / faults / isolate
+E It divides a huge problem into parts that can be changed separately.
+X Layers are not slow either: speed is simply not their purpose.
+T c layering is about manageability and independent change, not speed
+T c it divides the job into manageable parts
+T i because layers are slow
+
+29 s scen
+Q A website loads when typed as its IP address but not by its name. Where is the problem?
+A In **name resolution**, the DNS, not in the cable.
+P name resolution / dns / domain name system / domain name / name server / resolving / resolution / looking up the name / translating the name
+W cable / link layer / physical
+E Layering makes faults like this easier to isolate.
+X The cable must be working, because the IP address loads.
+T c in name resolution, the DNS
+T c the domain name system
+T i the cable
+
++ 30 = ks4/computer-science/protocols-and-layers#31

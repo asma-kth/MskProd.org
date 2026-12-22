@@ -1,0 +1,173 @@
+@ The CPU and the von Neumann architecture
+
++ 1-6 = ks4/computer-science/architecture-of-the-cpu#1-6
+
+7 c explain
+Q Before the stored program concept, how was a computer's task changed?
+A By **physically rewiring** the machine.
+P rewiring / rewire / rewired / wiring / wires / physically / plugboard / cables / plugs
+E Now a new program is simply loaded into memory.
+X Early machines could not just load a new program.
+T c by physically rewiring it
+T c changing the wires
+T i by installing an app
+
+8 c def
+Q What is the von Neumann bottleneck?
+A Instructions and data **share one bus** to memory, so they **compete** for it and the processor **waits**.
+P share / shared / sharing / one bus / same bus / single bus / compete / competing / wait / waits / waiting / queue
+E The processor can spend a large part of its time waiting.
+X The bottleneck is not a shortage of registers.
+T c instructions and data share one bus, so the CPU has to wait
+T c they compete for the same bus
+T i the CPU overheats
+
+@ The ALU and the control unit
+
++ 9-13 = ks4/computer-science/architecture-of-the-cpu#7-11
+
+14 c term
+Q Which part of the CPU decodes an instruction?
+A The **control unit**.
+P control unit / cu
+W alu / arithmetic
+E It works out what operation is needed and what data it applies to.
+X The ALU carries out calculations; it does not decode instructions.
+T c the control unit
+T c CU
+T i the ALU
+
+@ Registers
+
++ 15-17 = ks4/computer-science/architecture-of-the-cpu#17-19
++ 18-19 = ks4/computer-science/architecture-of-the-cpu#21-22
+
+20 f term
+Q What does the accumulator hold?
+A The **result** of the most recent calculation.
+P result / answer / calculation / output / most recent / latest
+W address / next instruction
+E The ALU puts its result into the accumulator.
+X The address of the next instruction is in the program counter.
+T c the result of the latest calculation
+T c the answer from the ALU
+T i the address of the next instruction
+
+@ Buses
+
++ 21-23 = ks4/computer-science/architecture-of-the-cpu#23-25
+
+@ The fetch execute cycle
+
+24 c trace
+Q What is the first step of the fetch stage?
+A The address in the **PC** is copied into the **MAR**.
+P seq: pc / program counter & mar / memory address register ; seq: mar / memory address register & from the pc / from the program counter
+E Next, the PC is incremented.
+X The MDR is not involved until the instruction comes back from memory.
+T c the address in the PC is copied into the MAR
+T c PC to MAR
+T i the MDR is copied into the PC
+
++ 25-29 = ks4/computer-science/architecture-of-the-cpu#26-30
+
+30 s explain
+Q Why is the PC incremented during the fetch stage rather than at the end of the cycle?
+A So that a **jump** carried out later can write its **new address** into the PC without it being **overwritten**.
+P jump / jumps / branch / branches / overwritten / overwrite / overwrites / new address / ready / already points / next instruction
+E The PC then already points at the next instruction.
+X Incrementing early has nothing to do with saving power.
+T c so a jump's new address is not overwritten
+T c it is ready, pointing at the next instruction
+T i to save electricity
+
+31 c trace
+Q When a jump instruction is executed, what happens to the PC?
+A A **new address** is written into it.
+P new address / changed / changes / overwritten / replaced / set to / loaded / jumps to / different address / address of the
+E The next fetch then starts from that new address.
+X The PC is not simply incremented as usual.
+T c a new address is written into the PC
+T c it is changed to the jump's address
+T i it is reset to zero
+
+@ Clock speed
+
++ 32-35 = ks4/computer-science/cpu-performance#1-4
++ 36 = ks4/computer-science/cpu-performance#6
+
+37 c explain
+Q Why does doubling the clock speed rarely double real performance?
+A Time spent **waiting for memory** does not shrink.
+P waiting / wait / waits / memory / ram / bottleneck / does not shrink / doesn't shrink / other parts / slower parts / bus
+E Heat and power also rise faster than the speed does.
+X The clock is doubled, but the rest of the system is not.
+T c time spent waiting for memory does not shrink
+T c the CPU still waits for RAM
+T i the clock stops working
+
+@ Cores
+
++ 38-41 = ks4/computer-science/cpu-performance#9-12
+
+42 c explain
+Q Why do some tasks gain nothing from extra cores?
+A They are **sequential**: each step needs the **result of the last**.
+P sequential / sequence / each step needs / previous result / result of the last / result of the previous / depends on / depend on / in order / one after another / can't be split / cannot be split / not split
+E Software must also be written to split its work across cores.
+X Extra cores do not slow such a task down: they simply sit idle.
+T c each step needs the result of the one before
+T c the task is sequential
+T i the cores are too small
+
+@ Cache
+
++ 43-44 = ks4/computer-science/architecture-of-the-cpu#12-13
++ 45-46 = ks4/computer-science/cpu-performance#16-17
+
+47 c explain
+Q Cache does not make the processor itself faster. How does it improve performance?
+A It **reduces the time spent waiting** for data, so more instructions are completed each second.
+P waiting / wait / waits / less time / close by / closer / nearby / quicker to fetch / faster to fetch / faster access / quicker access / more instructions
+W increases the clock / raises the clock / higher clock speed
+E Fetching from cache takes a fraction of the time of fetching from RAM.
+X Cache does not change the clock speed.
+T c it reduces the time spent waiting for data
+T c data is fetched from close by
+T i it increases the clock speed
+
+48 c explain
+Q Why is a CPU not simply given much more cache?
+A Cache is **expensive** per byte.
+P expensive / cost / costs / costly / price / pricey
+E More cache helps, but each byte costs far more than RAM.
+X Cache can hold both instructions and data.
+T c it is expensive per byte
+T c it costs too much
+T i cache cannot hold instructions
+
+@ Comparing processors
+
++ 49-50 = ks4/computer-science/cpu-performance#19-20
++ 51-53 = ks4/computer-science/cpu-performance#23-25
++ 54 = ks4/computer-science/cpu-performance#30
+
+@ Embedded systems
+
++ 55-59 = ks4/computer-science/embedded-systems#2-6
++ 60-63 = ks4/computer-science/embedded-systems#8-11
+
+64 c explain
+Q Why can an embedded system use a much less powerful processor than a laptop?
+A Its **task is fixed** and simple: it only ever does **one job**.
+P fixed / one task / single task / dedicated / one job / single job / simple / only does / specific / one thing
+E That also makes it cheaper and more power efficient.
+X Having no screen is not the reason.
+T c its task is fixed and simple
+T c it only does one job
+T i it has no screen
+
++ 65-69 = ks4/computer-science/embedded-systems#20-24
++ 70 = ks4/computer-science/embedded-systems#26
++ 71 = ks4/computer-science/embedded-systems#27
++ 72 = ks4/computer-science/embedded-systems#29
