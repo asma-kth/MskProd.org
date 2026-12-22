@@ -1,0 +1,353 @@
+@ Physical and online distribution
+
+1 f misc
+Q Give one example of physical distribution.
+A **Print**, **DVD and Blu ray**, **USB**, **cinema**, **billboards** or **packaging**.
+P print / printed / dvd / blu ray / bluray / usb / cinema / billboard / billboards / packaging / cd / cds / magazine / newspaper / poster / posters / leaflet / leaflets
+W streaming / website / download / social media / email
+E Physical distribution uses tangible media.
+X Streaming is online distribution.
+T c a billboard
+T c packaging
+T i streaming
+
+2 f misc
+Q Give one example of online distribution.
+A **Websites**, **streaming**, **downloads**, **social media**, **apps** or **email**.
+P website / websites / streaming / stream / downloads / download / social media / apps / app / email
+W dvd / billboard / cinema / print
+E Online reach is global and immediate.
+X A DVD is physical distribution.
+T c streaming
+T c social media
+T i a DVD
+
+3 c explain
+Q Why does a print project need more checking than an online one?
+A Print **cannot be corrected** once produced; online can be fixed at any time.
+P can't be corrected / cannot be corrected / can't be changed / cannot be changed / can't be fixed / cannot be fixed / can't update / cannot update / can't be updated / cannot be updated / permanent / once printed / no corrections / can't edit / cannot edit / mistakes stay
+E That is the real difference between the two.
+X Print is not more popular; it is less forgiving.
+T c it cannot be corrected once it is printed
+T c mistakes cannot be fixed after printing
+T i print is more popular
+
+4 c misc need=2
+Q Give two advantages of online distribution.
+A **Global reach**, **low cost**, **measurable**, **updateable**, **interactive** and **shareable**.
+P global / worldwide / reach / anywhere / immediate / instant
+P cheap / low cost / cheaper / lower cost
+P measurable / measured / measure / analytics / data / track / tracked
+P update / updateable / updated / corrected / fixed / changed
+P interactive / interaction
+P shareable / share / sharing / shared
+E Spending can be judged because results are measurable.
+X Online products are not tangible.
+T c global reach and low cost
+T c it can be updated and measured
+T p global reach
+T i it is tangible
+
+5 c misc need=2
+Q Give two drawbacks of online distribution.
+A Easy to **pirate**, depends on a **connection**, enormous **competition** for attention, and **platform rules** can change without notice.
+P pirate / piracy / pirated / copied / stolen
+P connection / internet / wifi / signal / offline
+P competition / crowded / attention / noise / competitors
+P platform rules / rules change / algorithm / algorithms / platform changes
+E A post can sink among thousands of others.
+X Online distribution is not expensive to deliver.
+T c piracy and needing a connection
+T c lots of competition and changing platform rules
+T p piracy
+T i it is expensive
+
+6 c misc need=2
+Q Give two drawbacks of physical distribution.
+A **Manufacturing and distribution costs**, it is **slow**, it **cannot be corrected**, its **reach is limited**, and its **environmental impact**.
+P manufacturing / production costs / cost / costs / expensive / shipping / storage / postage
+P slow / slower / takes time
+P can't be corrected / cannot be corrected / can't be updated / cannot be updated / can't change / cannot change / permanent / no corrections
+P limited reach / reach / geography / local only
+P environment / environmental / waste / paper / plastic
+E Every copy has to be made and moved.
+X Physical products do not need a device to use.
+T c it is expensive and slow
+T c it cannot be corrected and has limited reach
+T p it is expensive
+T i it needs a device
+
+7 c explain
+Q Which audience can a billboard reach that online adverts cannot?
+A People who have **blocked** every advert online.
+P block / blocks / blocked / blockers / ad blockers / ad block / adblock / offline / not online / no internet / passersby / passers by / drivers / walking past / commuters
+E Physical has not disappeared for this reason.
+X Billboards are not cheaper than online adverts.
+T c people who block online adverts
+T c people who use ad blockers
+T i nobody
+
+8 c explain
+Q Why is packaging still important to a brand?
+A It reaches the customer at the **moment of choosing**.
+P moment of choosing / choosing / chooses / point of sale / in the shop / in store / when they buy / when buying / decide / deciding / on the shelf / shelf
+E No other medium is there at that moment.
+X Packaging is not just protection.
+T c it reaches the customer at the moment of choosing
+T c it is there on the shelf when they decide
+T i it keeps the product dry
+
+9 c compare need=2
+Q A band has recorded its album. How does the cost of one more CD compare with the cost of one more stream?
+A One more **CD** needs another **disc, case and insert**, plus **storage, postage** and the shop's share; one more **stream** costs **almost nothing**.
+P pair: cd / cds ~ disc / case / insert / postage / storage / shop / manufacturing / costs more / expensive / money / materials / more
+P pair: stream / streams / streaming ~ almost nothing / nothing / bandwidth / little / cheap / free / tiny / less
+E Each stream usually earns the band very little too.
+X A stream is not free to provide, but it is close.
+T c a CD needs a disc and postage, a stream costs almost nothing
+T p a CD costs more
+T i they cost the same
+
+10 c misc
+Q Which kind of distribution gives detailed analytics about its audience?
+A **Online** distribution.
+P online / digital / internet / websites / streaming
+W physical / print
+E Physical distribution gives almost no audience data.
+X A printed leaflet cannot report who read it.
+T c online
+T i physical
+
+11 c explain
+Q Why might an online product not last as long as a physical object?
+A It depends on a **service** continuing to **exist**.
+P service / platform / company / server / servers / continue / continuing / shut down / shuts down / closes / disappear / disappears / exist / exists / power / electricity
+E A printed book persists and needs no power.
+X Online files do not last forever by default.
+T c it depends on a service continuing to exist
+T c the platform could shut down
+T i it lasts forever
+
+@ Platforms and what they demand
+
+12 c misc need=2
+Q Give two things a website must provide.
+A A **responsive** layout, **fast loading**, **SEO**, **accessibility** and **HTTPS**.
+P responsive / adapts / mobile
+P fast / fast loading / loads quickly / quick
+P seo / search engine / search engines
+P accessibility / accessible / alt text
+P https / secure / security
+E Each platform imposes its own requirements.
+X A printer's bleed is not a website requirement.
+T c a responsive layout and fast loading
+T c accessibility and HTTPS
+T p fast loading
+T i bleed
+
+13 c term
+Q What is a layout that adapts to the screen it is viewed on called?
+A **Responsive** design.
+P responsive
+W native / multi platform
+E One site works on a phone and a desktop.
+X Responsive does not mean fast.
+T c responsive design
+T i native
+
+14 c misc need=2
+Q Give two demands of social media feeds.
+A The correct **aspect ratio**, **captions**, the point made in the **first seconds**, and a **native upload**.
+P aspect ratio / ratio / crop / size
+P captions / subtitles
+P first seconds / first few seconds / straight away / start
+P native upload / native / natively / upload natively / upload directly / directly
+E Many viewers watch with the sound off.
+X A link to another site performs worse than a native upload.
+T c captions and the right aspect ratio
+T c make the point in the first seconds and upload natively
+T p captions
+T i a link to another site
+
+15 c def
+Q What is a native upload?
+A Posting a video **directly to a platform** rather than **linking** to it elsewhere.
+P directly / straight to / onto the platform / on the platform / not a link / not linking / instead of a link / rather than a link / upload it there / upload to the platform / uploaded there
+E Native uploads play automatically in the feed.
+X Sharing a link is not a native upload.
+T c posting a video directly to the platform
+T c uploading it there instead of a link
+T i sharing a link
+
+16 c misc need=2
+Q Give two things an email campaign needs.
+A **Small images**, **alt text**, a **plain text** fallback, and an **unsubscribe** link.
+P small images / small / light
+P alt text / alt / image descriptions
+P plain text / text version / fallback
+P unsubscribe / opt out
+E Many email programs block images by default.
+X Autoplay video does not suit email.
+T c alt text and an unsubscribe link
+T c small images and a plain text version
+T p an unsubscribe link
+T i autoplay video
+
+17 c misc need=2
+Q Give two things an app store demands before release.
+A **Store artwork**, **screenshots**, an **age rating**, a **privacy declaration**, and passing the **review process**.
+P store artwork / artwork / icon
+P screenshots / screenshot
+P age rating / rating
+P privacy / privacy declaration / privacy policy
+P review / review process / approval / approved
+E The platform imposes these, not the client.
+X Bleed and trim are print requirements.
+T c screenshots and an age rating
+T c a privacy declaration and store artwork
+T p an age rating
+T i bleed
+
+18 c explain
+Q Why should a designer check the printer's own specification before designing?
+A **Every printer** publishes **its own** requirements; common figures such as 300 ppi are not fixed rules.
+P own specification / own requirements / every printer / each printer / different / differ / differs / varies / vary / not fixed / not the same / their own
+E Figures such as CMYK, 300 ppi and 3 mm of bleed are common.
+X The numbers in a textbook are not guaranteed to match.
+T c every printer has its own requirements
+T c the specification varies between printers
+T i printers are all the same
+
+19 c misc
+Q Give one demand of a video on demand platform.
+A A **high bit rate master**, **thumbnail** artwork, **subtitle files** and **metadata**.
+P high bit rate / bit rate / master / thumbnail / thumbnails / artwork / subtitle / subtitles / subtitle files / captions / metadata
+E Subtitle files protect users with hearing impairments.
+X A press deadline is a print demand.
+T c subtitle files
+T c thumbnail artwork
+T i a press deadline
+
+20 c misc
+Q Give one demand of a podcast platform.
+A Correct **loudness**, **episode artwork**, **RSS metadata** and **chapters**.
+P loudness / loud / volume / artwork / episode artwork / rss / metadata / chapters
+E Platforms reject audio that is too loud or too quiet.
+X Bleed is a print demand.
+T c episode artwork
+T c correct loudness
+T i bleed
+
+@ Streaming and downloading
+
+21 c compare need=2
+Q How do streaming and downloading differ in when playback can start?
+A **Streaming** starts **almost at once**; **downloading** must **finish first**.
+P pair: streaming / stream / streams ~ at once / straight away / immediately / almost at once / instantly / as it arrives / right away / while
+P pair: downloading / download / downloads ~ finish / finished / finishes / complete / completed / whole file / first / wait
+E Streaming plays as it arrives.
+X Downloading is not faster to start.
+T c streaming starts at once, downloading must finish first
+T p streaming starts straight away
+T i downloading starts at once and streaming must finish first
+
+22 c misc
+Q Which delivery method needs a connection the whole time it is used?
+A **Streaming**.
+P streaming / stream / streamed
+W downloading / download
+E A download needs a connection only while downloading.
+X Downloaded files can be used offline.
+T c streaming
+T i downloading
+
+23 c misc
+Q Which delivery method suits offline use and repeat listening?
+A **Downloading**.
+P downloading / download / downloads / downloaded
+W streaming / stream
+E The user holds a copy of the file.
+X Streaming needs a continuous connection.
+T c downloading
+T i streaming
+
+24 c misc
+Q When media is streamed, who keeps the file?
+A The **platform**.
+P platform / service / company / provider / server / servers
+W the user / the viewer / the listener
+E The user holds a copy only when downloading.
+X Streaming does not store the whole file on the device.
+T c the platform
+T i the user
+
+@ Choosing and comparing platforms
+
+25 c misc need=2
+Q Give two of the four questions a platform decision answers.
+A **Where is the audience** already? **What must the product do** there? What does it **cost**? How will **success be measured**?
+P where the audience / audience already / audience is / where they are
+P needs to do / need to do / what it must do / must do / do there
+P cost / costs / money
+P measured / measure / success / views / sales / results
+E Reaching an audience where it is beats moving it.
+X "Which platform is newest?" is not one of them.
+T c where the audience is and what it costs
+T c what it must do there and how success is measured
+T p what it costs
+T i which platform is newest
+
+26 c explain
+Q Why choose a platform where the audience already is?
+A Reaching them there is **cheaper** than **moving them**.
+P cheaper / cheap / easier / less effort / costs less / moving them / move them / already there / don't have to move / do not have to move
+E The audience will not move platform for one product.
+X The newest platform is not always the best.
+T c reaching them is cheaper than moving them
+T c it is easier because they are already there
+T i it is the newest
+
+27 c misc need=2
+Q In a campaign across several platforms, what should stay the same everywhere?
+A The **message**, the **palette** and the **logo**.
+P message
+P palette / colours / colors / colour
+P logo / branding / brand
+E These keep the campaign recognisable.
+X The aspect ratio should change for each platform.
+T c the message and the logo
+T c the palette and the message
+T p the logo
+T i the aspect ratio
+
+28 c misc
+Q Give one thing that should be adapted for each platform in a campaign.
+A The **aspect ratio**, the **length**, or the **call to action**.
+P aspect ratio / ratio / crop / size / length / duration / call to action / cta
+W logo / message / palette
+E Matching the asset to its context is not laziness.
+X The logo should stay the same.
+T c the aspect ratio
+T c the length
+T i the logo
+
+29 c explain
+Q A question asks which platform is most appropriate. What is it really marked on?
+A The **justification**, not the choice.
+P justification / justify / justified / justifying / reasons / reasoning / explanation / explaining
+W the choice
+E Name the platform, tie it to the audience, and handle a drawback.
+X A one word answer earns little.
+T c the justification
+T c the reasons you give
+T i the choice
+
+30 c exam self exam=4
+Q A local bakery wants to promote a new delivery service to people in its town. Recommend one platform and justify it.
+A **A local community social media group**: the audience is **already there** and checks it daily. The post must make its point in the **first seconds** with a clear **call to action** to order. Reach is limited to members, so a **leaflet** through local doors would back it up.
+P Names a platform
+P Ties it to where the audience already is
+P Says what the product must do on that platform
+P Acknowledges a drawback and how it would be handled
+E Decide, then defend.
+X Naming a platform without reasons earns little.

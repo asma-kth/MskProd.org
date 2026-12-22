@@ -1,0 +1,328 @@
+@ What visual identity is
+
+1 f def
+Q What is visual identity?
+A The set of visual elements that make an organisation **recognisable** and show what it **stands for**.
+P recognisable / recognizable / recognise / recognize / recognition / visual elements / stands for / values / logo and colours / colours and fonts
+E It includes the logo, colours, typography and imagery.
+X Visual identity is not just the logo.
+T c the visual elements that make an organisation recognisable
+T c the colours and fonts that show what a brand stands for
+T i just the logo
+
+2 c misc
+Q Name the three purposes of a visual identity.
+A Brand **recognition**, brand **values** and brand **loyalty**.
+P recognition / recognise / recognize / recognisable
+P values / stands for
+P loyalty / loyal / trust / come back / return
+E Consistency builds familiarity, and familiarity builds trust.
+X Selling more is a result, not one of the three purposes.
+T c recognition, values and loyalty
+T p recognition and loyalty
+
+3 c scen
+Q People know a business from its van across the road before they read the name. Which purpose of visual identity is this?
+A Brand **recognition**.
+P recognition / recognise / recognize / recognisable / recognizable
+W loyalty / values
+E People know who it is at a glance.
+X Loyalty is about customers coming back.
+T c brand recognition
+T i brand loyalty
+
+4 c scen
+Q Earthy colours and plain type tell customers that a business is sustainable and practical. Which purpose of visual identity is this?
+A Brand **values**.
+P values / what it stands for
+W loyalty / recognition
+E The identity communicates what the organisation stands for.
+X Recognition is about being known at a glance.
+T c brand values
+T i brand recognition
+
+5 c explain
+Q How does a consistent visual identity build brand loyalty?
+A Consistency builds **familiarity**, and familiarity builds **trust**.
+P familiarity / familiar / trust / trusted / trusts / used to it / know it
+E Customers come back to what they recognise and trust.
+X Changing the look often does not build loyalty.
+T c consistency builds familiarity, and familiarity builds trust
+T c people trust what they know
+T i it makes the logo bigger
+
+6 c misc need=2
+Q Besides the logo, give two elements of a visual identity.
+A The **name**, a **slogan**, the **colour palette**, **typography**, **graphics and imagery**, and **layout**.
+P name
+P slogan / strapline / tagline
+P colour palette / palette / colours / colors
+P typography / typeface / typefaces / fonts / font
+P graphics / imagery / images / photography / illustration
+P layout / grid / margins / clear space
+E Each element is defined precisely.
+X A navigation diagram is not part of a visual identity.
+T c the colour palette and typography
+T c a slogan and imagery
+T p the colour palette
+T i a navigation diagram
+
+7 c misc
+Q Give one variation of a logo that an identity might define.
+A **Stacked**, **horizontal**, **icon only** or **single colour**.
+P stacked / horizontal / icon / icon only / single colour / one colour / mono / monochrome / black and white / reversed / white version
+E Different spaces need different versions.
+X A version in every colour of the rainbow is not a defined variation.
+T c single colour
+T c icon only
+T i rainbow colours
+
+8 c def
+Q What is a slogan or strapline?
+A A **short line** that expresses the brand's **promise** or **personality**.
+P short line / short phrase / phrase / line / catchphrase / promise / personality / sentence / tagline / words
+E It is part of the visual identity.
+X A slogan is not the company's full name.
+T c a short line expressing the brand's promise
+T c a short phrase about the brand
+T i the full company name
+
+9 c misc
+Q How should the colours in a brand palette be defined?
+A As **exact values**.
+P exact values / exact / values / hex / hex codes / codes / rgb / cmyk / precise
+E A primary colour, an accent and neutrals, each with a value.
+X "Dark green" is not precise enough.
+T c as exact values
+T c with hex codes
+T i dark green
+
+@ Logo types
+
+10 c term
+Q What is a logo made from the organisation's name, styled distinctively, called?
+A A **wordmark**.
+P wordmark / word mark / logotype
+W lettermark / letter mark / pictorial / abstract
+E The name itself is the logo.
+X A lettermark uses initials only.
+T c a wordmark
+T i a lettermark
+
+11 c term
+Q Which logo type uses initials, such as BBC?
+A A **lettermark**.
+P lettermark / letter mark / monogram
+W wordmark / word mark / pictorial
+E IBM is another lettermark.
+X A wordmark uses the whole name.
+T c a lettermark
+T i a wordmark
+
+12 c term
+Q Which logo type is a shape with no literal meaning?
+A An **abstract mark**.
+P abstract
+W pictorial / wordmark / lettermark
+E It has to be learned through use.
+X A pictorial mark shows a recognisable object.
+T c an abstract mark
+T i a pictorial mark
+
+13 c term
+Q Which logo type shows a recognisable object, such as a shell?
+A A **pictorial mark**.
+P pictorial / pictorial mark / picture mark
+W abstract / wordmark / lettermark
+E The object stands for the brand.
+X An abstract mark has no literal meaning.
+T c a pictorial mark
+T i an abstract mark
+
+14 c explain
+Q Why is a combination mark the safest logo type for a new brand?
+A The **name** sits beside the symbol, so people **learn** the symbol, which can **later stand alone**.
+P name / with the name / shows the name / learn / learns / learned / associate / connect / link / later stand alone / stand alone / on its own / recognise / recognize
+E A new brand's symbol means nothing yet.
+X An abstract mark alone would leave people guessing.
+T c the name sits beside the symbol, so it can later stand alone
+T c people learn to link the symbol with the name
+T i it is the cheapest
+
+15 c misc need=2
+Q At which two extremes must a logo still work?
+A **Tiny**, such as a 16 pixel favicon, and **huge**, such as the side of a van.
+P small / tiny / favicon / 16 / smallest
+P large / big / huge / van / billboard / side of a van / biggest
+E That is why detail is removed rather than added.
+X Working at one size means it is not finished.
+T c tiny as a favicon and huge on a van
+T p tiny as a favicon
+T i only on the website
+
+@ Interpreting the brief and researching
+
+16 c misc need=2
+Q Before designing, give two client requirements you should write down.
+A The **business type**, **brand values**, **target audience**, **purpose and message**, required **content**, **constraints**, and **implicit** requirements.
+P business type / what the organisation does / sector / business
+P brand values / values
+P target audience / audience
+P purpose / message
+P content / name / slogan / wording
+P constraints / deadline / print or screen / existing colours
+P implicit
+E Write them in your own words.
+X Your favourite colour is not a client requirement.
+T c the brand values and the target audience
+T c the business type and the constraints
+T p the target audience
+T i my favourite colour
+
+17 c explain
+Q Why is a screenshot of a competitor's logo, with nothing written about it, worth nothing?
+A Marks reward **analysis**, not collection.
+P analysis / analyse / analyze / analysed / analyzed / explain / explanation / evaluate / evaluation / not analysed / no analysis / collection / just collecting / only collecting
+E Say what each competitor does and what gap that leaves.
+X More screenshots do not earn more marks.
+T c marks reward analysis, not collection
+T c there is no analysis
+T i it needs to be bigger
+
+18 c misc
+Q Give one thing to note when analysing a competitor's identity.
+A Its **colour**, **type** and **tone**, what it is doing, and the **gap** that leaves.
+P colour / colours / colors / type / typography / font / fonts / tone / gap / gaps / what they do / what it does
+E Three or four direct competitors are enough.
+X Their opening hours are not part of the identity.
+T c its colours and typography
+T c the gap it leaves
+T i its opening hours
+
+19 c explain
+Q Why research the conventions of a sector?
+A To know what the audience **already expects** from that kind of organisation.
+P expects / expect / expectations / expected / already used to / used to / familiar / norms / what similar
+E Breaking a convention should be deliberate.
+X Conventions are not rules you must copy.
+T c to know what the audience already expects
+T c to see what people are used to
+T i to copy them exactly
+
+20 c explain
+Q A blue palette with a geometric sans suits a lab. Why might it feel wrong for a children's nursery?
+A It looks **clinical**, which feels **unwelcoming** for young children and parents.
+P clinical / unwelcoming / not welcoming / unfriendly / not friendly / serious / scary / sterile / formal / medical / cold
+E The same choice can suit one audience and fail another.
+X Blue is not wrong in itself.
+T c it looks clinical and unwelcoming
+T c it is too serious and unfriendly
+T i blue is ugly
+
+@ Developing the identity
+
+21 c misc
+Q How many thumbnail sketches should you make, at least, before judging any of them?
+A At least **6**.
+P all: 6
+W 6 or / or 6 / 3 or / or 3
+E Work quickly, before judging.
+X One sketch is not exploring.
+T c 6
+T c at least six
+T i 1
+
+22 c misc
+Q How many genuinely distinct concepts should you develop before choosing one?
+A **3**.
+P all: 3
+W 3 or / or 3 / 1 or / or 1 / 2 or / or 2 / 6 or / or 6
+E Three versions of one idea do not count.
+X One polished concept limits the marks.
+T c 3
+T c three
+T i 1
+
+23 c explain
+Q Why is developing only one idea the most expensive mistake in this unit?
+A Exploring **alternatives** is **assessed**, and the **first idea** is rarely the best.
+P alternatives / alternative / assessed / marks / limits / first idea / rarely the best / not the best / worse work / explore / exploring / compare / options
+E A single concept limits the marks however good it is.
+X Polishing one idea more does not fix this.
+T c alternatives are assessed and the first idea is rarely the best
+T c it limits the marks
+T i it takes too long
+
+24 c misc
+Q Give one test of a chosen logo during refinement.
+A Check it works at its **smallest size**, in **one colour**, on real **backgrounds**, with a **legible** typeface.
+P smallest / small / one colour / single colour / backgrounds / background / white / photograph / legible / legibility
+E Simplify until it works at its smallest size.
+X Making it more detailed is the wrong direction.
+T c check it works at its smallest size
+T c test it in one colour
+T i add more detail
+
+25 c explain
+Q Why keep every version of the logo in your portfolio?
+A It shows the **development**, and **why** each version **changed**.
+P development / developed / shows how / progress / why it changed / changes / changed / decisions / process
+E Development is part of what is assessed.
+X Only the final logo does not show your process.
+T c it shows the development and why it changed
+T c it shows the decisions you made
+T i it fills pages
+
+26 c misc need=2
+Q Give two things a style guide must define.
+A The **logo** and its versions, the **colour palette** as exact values, the **typefaces**, the **slogan**, and **rules** for misuse.
+P logo / versions / clear space / minimum size
+P colour palette / palette / colours / colors / exact values / hex
+P typefaces / typeface / fonts / font
+P slogan / strapline
+P rules / misuse / how not to use / do not use / don'ts
+E Anyone should be able to apply the identity consistently.
+X A style guide does not list the software used.
+T c the logo and the colour palette
+T c the typefaces and the rules
+T p the colour palette
+T i the software
+
+27 c term
+Q What is the empty margin kept around a logo in any layout called?
+A **Clear space**.
+P clear space / clearspace / exclusion zone / safe area / breathing space
+W bleed
+E It stops other elements crowding the logo.
+X Bleed is extra artwork beyond the trim for print.
+T c clear space
+T i bleed
+
+28 c explain
+Q Why does a visual identity need a style guide?
+A So **anyone** can apply it **consistently**.
+P anyone / anybody / everyone / consistently / consistent / consistency / same way / correctly / other designers
+E It defines the logo, colours, typefaces and rules.
+X A style guide is not decoration.
+T c so anyone can apply it consistently
+T c to keep it consistent
+T i to look nice
+
+29 c explain
+Q Why is "I chose green because I like it" a weak justification?
+A It is **taste**: it is not traced to the **brief**, the **audience** or the research.
+P taste / personal / opinion / preference / not linked / no link / not traced / brief / audience / research / client
+E Taste is never a justification; the brief always is.
+X Green is not the problem.
+T c it is taste, not linked to the brief or audience
+T c it is just a personal opinion
+T i green is a bad colour
+
+30 c exam self exam=3
+Q Justify a deep green and warm orange palette for a community bike workshop that wants to feel sustainable and friendly.
+A **Green** carries the **environmental** message the client wants. **Orange** adds the **energy and friendliness** of a volunteer run project. Together they avoid the **black and grey** of most cycle shops, which would read as **expensive and specialist**.
+P Links the green to the sustainable brand value
+P Links the orange to friendliness or energy
+P Compares with competitors or the audience, such as avoiding an expensive specialist look
+E Every decision is traced to the brief.
+X "It looks nice" earns nothing.
