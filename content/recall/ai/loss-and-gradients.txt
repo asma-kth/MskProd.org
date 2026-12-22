@@ -1,0 +1,286 @@
+@ What loss is
+
+1 c def
+Q What does a loss function tell you about a model?
+A How **wrong** its predictions are, as **one number**.
+P wrong / error / errors / far off / far away / how bad / how badly / mistakes / difference / inaccurate / accuracy / accurate / close to the right / how good / how well
+W how fast it is / how large it is / how much data it has
+E The lower the loss, the better the predictions.
+X A loss of 0 would mean no error at all on those examples.
+T c how wrong the model's predictions are
+T i how fast it is
+
+2 c compare
+Q During training, which one changes and which one stays fixed: the data, or the parameters?
+A The **parameters change**, and the **data stays fixed**.
+P pair: parameters / weights ~ change / changes / changed / vary / varies / adjusted / updated ; pair: data ~ fixed / same / stay / stays / constant
+W pair: data ~ change / changes / changed / vary ; pair: parameters ~ fixed / constant
+E So the loss is a function of the parameters.
+X The model does not alter its examples to make them easier.
+T c the parameters change and the data stays the same
+T i the data changes and the parameters are fixed
+
+3 c scen
+Q Two models have losses of 12.4 and 3.1 on the same data. Which one is better?
+A The one with a loss of **3.1**.
+P 3.1 / lower / smaller / second
+W 12.4 / higher / larger / first / 3.1 or / or 3.1
+E Training tries to make the loss as small as it can.
+X A loss is not a score, where more would be better.
+T c the one with 3.1
+T i the one with 12.4
+
+4 c scen
+Q Which loss would you choose for predicting a house price, and which for deciding between spam and not spam?
+A **Mean squared error** for the price, and **cross entropy** for the spam.
+P seq: squared & entropy / seq: mse & entropy / seq: absolute & entropy / seq: mae & entropy / seq: squared & log loss / seq: mse & log loss / pair: price ~ squared / mse / absolute ; pair: spam ~ entropy / log loss
+W seq: entropy & squared / seq: entropy & mse / seq: log loss & mse
+E Squared error suits a number, and cross entropy suits a probability.
+X Accuracy is not a loss that can be used for training.
+T c mean squared error for the price and cross entropy for spam
+T i cross entropy for the price and mean squared error for spam
+
+5 s scen
+Q A set of prices has a few that are typing mistakes, far too large. Why might mean absolute error be a better loss than mean squared error?
+A It does **not square** the errors, so a few **huge ones matter less**.
+P not square / doesn't square / does not square / not squared / aren't squared / isn't squared / without squaring / less affected / less effect / less influence / less sensitive / matter less / matters less / less impact / outliers / outlier / not as affected / isn't as affected / squaring
+W it is always smaller / it ignores all errors / it is newer
+E An error of 1000 counts as 1000, and not as 1 000 000.
+X The strange prices still count for something.
+T c because it doesn't square them so the outliers have less effect
+T i it ignores all errors
+
+@ Cross entropy
+
+6 c misc
+Q Cross entropy looks at just one of the probabilities that a classifier gives. Which one?
+A The probability given to the **correct answer**.
+P correct answer / right answer / correct class / right class / true class / true answer / correct one / right one / actual class / actual answer
+W the largest / the smallest / the first / the average
+E If the true class got 0.9, the loss is small, whatever the others got.
+X It is not always the largest probability.
+T c the probability of the correct class
+T i the largest
+
+7 c compare
+Q The true answer is "cat". Model A gives cat 0.8, and model B gives cat 0.1. Which has the higher loss?
+A **Model B**.
+P b / model b / second / 0.1
+W model a / 0.8 / first / both the same / 0.1 or / or 0.1
+E The less probability the right answer gets, the higher the loss.
+X A higher probability for the truth means a lower loss.
+T c model B
+T i model A
+
+8 c explain
+Q What does cross entropy do to a model that is very sure and wrong?
+A It gives a **very large loss**.
+P large / huge / high / big / massive / enormous / severe / severely / heavily / harsh / harshly / punish / punishes / penalise / penalises / infinity / brutal
+W a small loss / no loss / rewards it / nothing happens
+E The loss grows without limit as the probability of the truth nears 0.
+X Being unsure and wrong costs much less.
+T c it punishes it with a huge loss
+T i a small loss
+
+9 c output
+Q What does this program display?
+```python
+import math
+print(round(-math.log(0.5), 2), round(-math.log(0.9), 2), -math.log(1) == 0)
+```
+A **0.69 0.11 True**.
+P seq: 0.69 & 0.11 & true
+W seq: 0.11 & 0.69 / seq: 0.69 & 0.11 & false
+E A probability of 1 for the right answer gives no loss at all.
+X The smaller probability gives the larger loss.
+T c 0.69 0.11 True
+T i 0.11 0.69 True
+
+10 s explain
+Q Two classifiers both get 80 out of 100 right. Why might one of them still have a much lower cross entropy?
+A It gave **higher probabilities** to the right answers, or was **less sure** when it was wrong.
+P higher probability / higher probabilities / more confident / more sure / more certain / less confident / less sure / less certain / confidence / confident / probability / probabilities / how sure / how certain
+W it had more data / it is a larger model / accuracy is always equal to loss
+E Accuracy counts right and wrong only, and cross entropy also looks at how sure the model was.
+X The same accuracy does not mean the same loss.
+T c it was more confident in its right answers
+T i it is a larger model
+
+@ The landscape
+
+11 c def
+Q In a loss landscape, what does the height at a point tell you, and what does the lowest point stand for?
+A The height is the **loss**, and the lowest point is the **best model**.
+P seq: loss & best / seq: error & best / seq: wrong & best / seq: loss & least / seq: loss & smallest / seq: loss & lowest loss / seq: loss & minimum / seq: error & smallest / seq: error & least / seq: wrong & least
+W seq: accuracy & worst / the number of examples
+E Every place on the floor is a different choice of weight and bias.
+X The high places are the bad models.
+T c the height is the loss and the lowest point is the best parameters
+T i the number of examples
+
+12 c misc
+Q For a straight line model, the landscape has one simple shape. What is it?
+A A **bowl**, with a single lowest point.
+P bowl / bowl shaped / u shape / u shaped / valley / parabola / cup / one minimum / single minimum / one lowest
+W mountain / flat / a staircase / a line / many valleys
+E A neural network has a far more complicated one.
+X It has no other valleys to get stuck in.
+T c a bowl
+T i many valleys
+
+13 s misc
+Q On a contour map of the loss, what do all the points on one ring have in common?
+A They have the **same loss**.
+P same loss / same error / equal loss / same height / equal height / equal error / same value
+W the same weight / the same bias / the same model / the same data
+E It is like a ring on a walking map that joins places of the same height.
+X They are different models, with different weights.
+T c they all have the same loss
+T i the same weight
+
+@ Slopes
+
+14 c calc
+Q What is the derivative of `x^2` when `x = 6`?
+A **12**.
+P 12
+W 36 / 6 or / 2 or / 8
+E The derivative of x squared is 2x.
+X 36 is the value of the function, and not its slope.
+T c 12
+T i 36
+
+15 c calc
+Q The loss is `(w - 3)^2`, and its slope is `2(w - 3)`. What is the slope at `w = 1`?
+A `-4`
+P -4 / minus 4 / negative 4
+W 4 with no sign / 2 / 6
+E 1 minus 3 is minus 2, and doubling it gives minus 4.
+X The minus sign is the important part: it says which way is down.
+T c -4
+T i 2
+
+16 c scen
+Q The slope is negative at the present weight. Should the weight be made larger or smaller to reduce the loss?
+A **Larger**.
+P larger / bigger / increase / increased / increases / higher / up / raise / raised / right
+W smaller / decrease / lower / down / left / stay the same
+E A negative slope means that the loss falls as w grows.
+X Always move against the sign of the slope.
+T c larger
+T i smaller
+
+17 c explain
+Q What does it mean if the slope of the loss is 0?
+A The curve is **flat** there: it may be the **lowest point**.
+P flat / minimum / lowest point / lowest / bottom / best / no slope / no change / not change / doesn't change / does not change / stationary / level
+W the loss is 0 / the model is broken / the weight is 0
+E No small step in either direction lowers the loss.
+X A slope of 0 does not mean that the loss is 0.
+T c it is at the minimum
+T i the loss is 0
+
+18 s calc
+Q What is the derivative of `5x^2` when `x = 2`?
+A **20**.
+P 20
+W 10 or / 40 / 100 / 4 or
+E The derivative is 10x.
+X The 5 stays as a multiplier.
+T c 20
+T i 40
+
+19 c output
+Q What does this program display?
+```python
+def loss(w):
+    return (w - 4) ** 2
+h = 0.001
+print(round((loss(7 + h) - loss(7 - h)) / (2 * h), 3))
+```
+A **6.0**.
+P 6
+W 9 or / 3 or / 0.001 / 12 / 6 or / or 6
+E Nudging the weight up and down measures the slope, which is 2 times (7 minus 4).
+X 9 is the loss at 7, and not the slope.
+T c 6.0
+T i 9
+
+20 s explain
+Q Nudging each parameter is simple. Why is it not used to train a model with a billion parameters?
+A It needs **two loss calculations for every parameter**, so one step would take **far too long**.
+P too long / too slow / slow / slower / time / billion / billions / two loss / two calculations / every parameter / each parameter / too many calculations / so many calculations / computing power / expensive
+W it gives the wrong sign / it needs labels / parameters cannot be changed
+E Backpropagation finds all the slopes in one pass.
+X The method is accurate enough: engineers use it to check their code.
+T c it would take too long because each parameter needs two calculations
+T i it gives the wrong sign
+
+@ The gradient
+
+21 c def
+Q What is a gradient, when a model has many parameters?
+A A **list of slopes**: one for **each parameter**.
+P slope / slopes / partial derivative / partial derivatives / derivative / derivatives / rate / vector / how the loss changes / direction / steepest
+W the lowest point / the number of parameters / the learning rate / the loss itself
+E Each one says how the loss changes when only that parameter changes.
+X It is not one single number.
+T c a vector of the slopes for every parameter
+T i the lowest point
+
+22 c misc
+Q Which way does the gradient point: towards a higher loss or a lower one? So which way should you step?
+A It points **uphill**, to a higher loss, so step the **opposite** way.
+P opposite / against / other way / away from / negative gradient / minus the gradient / down / downhill / reverse / other direction / lower
+W same way / along it / towards it / follow the gradient
+E That is why the gradient is taken away, and not added.
+X Following the gradient would make the model worse.
+T c it points uphill so you step the opposite way
+T i follow the gradient
+
+23 s def
+Q What is held still when you work out one partial derivative?
+A **All the other parameters**.
+P other parameters / other weights / others / everything else / the rest / every other / all other
+W the loss / the one being changed / the learning rate
+E It is the slope in one direction only.
+X The data is always fixed in training, so that is not what makes it partial.
+T c all the other parameters
+T i the loss
+
+24 s output
+Q What does this program display?
+```python
+xs, ys = [1, 2], [5, 7]
+w, b = 0, 0
+dw = sum(2 * (w * x + b - y) * x for x, y in zip(xs, ys)) / 2
+db = sum(2 * (w * x + b - y) for x, y in zip(xs, ys)) / 2
+print([dw, db])
+```
+A `[-19.0, -12.0]`
+P seq: -19 & -12 / seq: minus 19 & minus 12
+W seq: 19 & 12 with no signs / seq: -12 & -19
+E Both are negative because the line is too low, so w and b should both go up.
+X Negative gradients do not mean that the weights should fall.
+T c [-19.0, -12.0]
+T i [-12.0, -19.0]
+
+25 s scen
+Q After long training, all the gradients are almost 0, and the loss does not move. What has probably happened?
+A The model has reached a **low point**: a **minimum**.
+P minimum / low point / lowest / bottom / valley / converged / convergence / finished / best / flat / plateau / saddle
+W the learning rate is too large / the data has gone / it has exploded
+E It may be the best point, or only a flat place.
+X Large steps would make the loss jump about.
+T c it has reached a minimum
+T i it has exploded
+
+26 s exam self exam=4
+Q Explain why a classifier is trained with cross entropy, when people usually report its accuracy.
+A Accuracy only counts how many answers were right, so it does not change when a weight moves by a tiny amount, and it gives no slope to follow. Cross entropy uses the probability that was given to the right answer, so it changes smoothly, and every small step can be seen to help or to harm. It also punishes confident mistakes, which makes the probabilities more honest. Accuracy is still reported because it is easy for people to understand.
+P Accuracy only counts right and wrong
+P Accuracy gives no useful slope for training
+P Cross entropy uses the probability of the right answer, and changes smoothly
+P Confident mistakes are punished, or accuracy is easier for people to understand
+E Separate what is good for training from what is good for reporting.
+X It is wrong to say that accuracy cannot be measured.

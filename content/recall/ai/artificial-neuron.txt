@@ -1,0 +1,293 @@
+@ Brain and maths
+
+1 c compare
+Q Which part of an artificial neuron does the job of a synapse, which can be strong or weak?
+A A **weight**.
+P weight / weights
+W bias / input / activation / output
+E It decides how much one input matters.
+X The bias is like how easily the cell fires.
+T c a weight
+T i the bias
+
+2 c misc
+Q Put these steps of an artificial neuron in order: activation function, add the bias, multiply each input by its weight.
+A **Multiply** by the weights, **add the bias**, **activation function**.
+P seq: multiply & bias & activation / seq: weight & bias & activation / seq: weights & bias & activation / seq: third & second & first / seq: 3 & 2 & 1
+W seq: activation & multiply / seq: bias & multiply / seq: activation & bias
+E The products are added up together with the bias before the activation.
+X The activation function always comes last.
+T c multiply by the weights, add the bias, activation function
+T i activation, bias, multiply
+
+3 c explain
+Q Give one way in which a real brain cell differs from an artificial neuron.
+A A real one uses **timed pulses** and **chemistry**, and has **thousands of connections**.
+P pulse / pulses / chemical / chemicals / chemistry / electrical / electric / timing / timed / thousands of connections / alive / living / complicated / complex / biological / cell / cells / grows / grow / more connections
+W it uses numbers / a real one has weights / they are exactly the same
+E The artificial one is a simple piece of maths that was inspired by the brain.
+X It is not a copy of a brain cell.
+T c real neurons are far more complicated and use chemicals
+T i they are exactly the same
+
+@ Working it out
+
+4 c calc
+Q The inputs are 3 and 2, the weights are 0.5 and 1, and the bias is `-1`. What is the weighted sum?
+A **2.5**.
+P 2.5
+W 3.5 / 4.5 / 1.5 / 5.5
+E 1.5 plus 2 minus 1.
+X 3.5 is the total before the bias has been added.
+T c 2.5
+T i 3.5
+
+5 c output
+Q What does this program display?
+```python
+def neuron(inputs, weights, bias):
+    z = sum(x * w for x, w in zip(inputs, weights)) + bias
+    return 1 if z > 0 else 0
+print(neuron([1, 5], [2, -1], 2), neuron([4, 5], [2, -1], 2))
+```
+A **0 1**.
+P seq: 0 & 1
+W seq: 1 & 0 / seq: 1 & 1 / seq: 0 & 0
+E The first sum is 2 minus 5 plus 2, or minus 1, and the second is 8 minus 5 plus 2, or 5.
+X The negative weight lets the second input vote against.
+T c 0 1
+T i 1 0
+
+6 c scen
+Q In a neuron that predicts "Sam will enjoy this film", the weight for the length is negative. What does this say about Sam?
+A Sam **dislikes long films**: the longer it is, the **less likely** Sam is to enjoy it.
+P dislike / dislikes / doesn't like / does not like / don't like / do not like / not like / hates / hate / less likely / less / prefers short / prefer short / shorter / likes short / like short / bored / boring
+W likes long / loves long / enjoys long / length does not matter
+E More of that input pushes the answer towards "no".
+X A negative weight is still useful information.
+T c they don't like long films
+T i they enjoy long films
+
+7 c scen
+Q Two weights are `0.1` and `-4`. Which input matters more to the neuron?
+A The one with the weight `-4`: its **size** is larger.
+P -4 / minus 4 / negative 4 / second / size / 4
+W 0.1 / first / both the same / the positive one / 4 or / or 4
+E The sign gives the direction, and the size gives the strength.
+X Minus 4 is a smaller number, but it is a stronger weight.
+T c the second one, -4
+T i the first one, 0.1
+
+8 s calc
+Q The inputs are `[2, 0, 1]`, the weights are `[1, 9, -3]` and the bias is 0. What is the weighted sum?
+A `-1`
+P -1 / minus 1 / negative 1
+W 7 / 5 / 8
+E 2 plus 0 minus 3.
+X An input of 0 adds nothing, however large its weight is.
+T c -1
+T i 7
+
+@ Drawing a line
+
+9 c misc
+Q A neuron has two inputs. What shape is the border between its "yes" and its "no"?
+A A **straight line**.
+P straight / line
+W curve / circle / square / wavy
+E With three inputs, it is a flat plane.
+X One neuron can never draw a curve.
+T c a straight line
+T i a circle
+
+10 c compare
+Q What does changing the bias do to the border, and what does changing the weights do?
+A The **bias slides** it, and the **weights turn** it.
+P pair: bias ~ slide / slides / shift / shifts / move / moves / moved / up and down / position ; pair: weights / weight ~ turn / turns / angle / rotate / rotates / tilt / tilts / slope / direction / steepness
+W pair: bias ~ turns / rotates / angle ; pair: weights ~ slides
+E Together they can place the line anywhere.
+X The bias alone cannot change the angle.
+T c the bias slides it and the weights rotate it
+T i the bias rotates it and the weights slide it
+
+11 s explain
+Q What can a neuron with no bias never do?
+A Draw a line that **does not pass through the origin**, the point (0, 0).
+P doesn't go through the origin / not go through the origin / doesn't pass through the origin / not pass through / not through the origin / origin / 0, 0 / (0,0) / (0, 0) / through zero / slide / shift / move the line / move its line / output anything but 0 / anywhere else
+W learn at all / use two inputs / multiply
+E With all inputs at 0, its sum would always be 0.
+X It can still learn, but only from lines through that point.
+T c its line always has to go through (0, 0)
+T i learn at all
+
+@ Neurons as gates
+
+12 c scen
+Q A step neuron has the weights 1 and 1, and a bias of `-1.5`. When does it output 1, and so which logic gate is it?
+A Only when **both inputs are 1**, so it is an **AND gate**.
+P and gate / gate and / logical and / and operation / and logic / the and / both inputs / both are 1 / both
+W or gate / nand / xor / not gate
+E Only 1 plus 1 is more than 1.5.
+X With a bias of minus 0.5, it would be OR.
+T c when both inputs are 1, so it's AND
+T i a NAND gate
+
+13 c scen
+Q What bias turns the weights 1 and 1 into an OR gate: `-0.5` or `-1.5`? Why?
+A `-0.5`: **one input of 1 is enough** to get above 0.
+P -0.5 / minus 0.5 / negative 0.5 / one is enough / single 1 / one input / first
+W -1.5 / minus 1.5 / second
+E 1 minus 0.5 is above 0, and 0 minus 0.5 is not.
+X A bias further below 0 makes the neuron harder to fire.
+T c -0.5 because one input is enough
+T i -1.5
+
+14 s output
+Q What does this program display?
+```python
+def gate(a, b):
+    return 1 if -a - b + 1.5 > 0 else 0
+print([gate(a, b) for a in (0, 1) for b in (0, 1)])
+```
+A `[1, 1, 1, 0]`
+P seq: 1 & 1 & 1 & 0
+W seq: 0 & 0 & 0 & 1 / seq: 0 & 1 & 1 & 1 / seq: 1 & 0 & 0 & 0
+E This is NAND: it is 0 only when both inputs are 1.
+X NAND is the opposite of AND.
+T c [1, 1, 1, 0]
+T i [0, 0, 0, 1]
+
+15 s explain
+Q NAND neurons can be joined to build any logic circuit. What does this prove about networks of neurons?
+A They can **compute anything that a computer can**.
+P anything a computer / anything that a computer / any computer / anything a digital / same as a computer / compute anything / calculate anything / any logic / any circuit / any function / any calculation / everything a computer / as powerful as
+W they can think / they learn by themselves / they are faster than computers
+E It does not prove that they can learn the right weights.
+X Being able to compute something is not the same as learning it.
+T c that they can compute anything a computer can
+T i they can think
+
+@ Learning
+
+16 c scen
+Q In the perceptron rule, the prediction was right. What happens to the weights?
+A **Nothing**: they stay the same.
+P stay the same / stays the same / no change / not change / don't change / do not change / not changed / aren't changed / unchanged / remain the same / same / nothing happens / nothing changes
+W they increase / they decrease / they double / they become 0
+E The error is 0, so the change is 0.
+X The rule does not reward a right answer.
+T c they stay the same
+T i they increase
+
+17 c calc
+Q The target is 0, but the output was 1. What is the error in the perceptron rule?
+A `-1`
+P -1 / minus 1 / negative 1
+W 1 with no sign / 0 / 2
+E The error is the target minus the output.
+X The sign matters: it makes the weights smaller.
+T c -1
+T i 0
+
+18 s calc
+Q A weight is 0.4, the input is 1, the learning rate is 0.1 and the error is 1. What is the new weight?
+A **0.5**.
+P 0.5
+W 0.3 / 0.4 / 1.4 / 0.04
+E The change is 0.1 times 1 times 1.
+X The weight goes up because the neuron should have said 1.
+T c 0.5
+T i 0.3
+
+19 s explain
+Q In the perceptron rule, an input was 0. Why does its weight not change, even when the answer was wrong?
+A The change is **multiplied by the input**, and it **played no part** in the answer.
+P no change / times anything is 0 / anything is 0 / multiplied by / multiply by / times 0 / times zero / multiplied by zero / no part / no effect / didn't affect / did not affect / not affect / didn't contribute / did not contribute / no contribution / not to blame / wasn't used / was not used
+W the weight is broken / the bias is 0 / it changes later
+E Only the inputs that were on can be blamed.
+X The other weights and the bias do change.
+T c because the change is multiplied by the input which is 0
+T i the weight is broken
+
+20 c output
+Q What does this program display?
+```python
+w1 = w2 = b = 0
+mistakes = 0
+for (x1, x2), target in [((1, 1), 1), ((0, 0), 0), ((1, 0), 1)]:
+    output = 1 if w1 * x1 + w2 * x2 + b > 0 else 0
+    error = target - output
+    mistakes += error != 0
+    w1, w2, b = w1 + error * x1, w2 + error * x2, b + error
+print(mistakes, [w1, w2, b])
+```
+A **2 [1, 1, 0]**.
+P seq: 2 & 1 & 1 & 0
+W seq: 1 & 1 & 1 & 1 / seq: 3 & 1 & 1
+E The first example turns everything on, and the second takes 1 away from the bias only.
+X The second mistake does not touch the weights, because both of its inputs are 0.
+T c 2 [1, 1, 0]
+T i 1 [1, 1, 1]
+
+@ The limit
+
+21 c explain
+Q Plot the four cases of XOR on a graph. Why can no single neuron separate them?
+A The 1s are on **one diagonal** and the 0s on the other, so **no straight line** divides them.
+P can't separate them / cannot separate them / can't divide them / cannot divide them / no straight line / no line / straight line / one line / single line / diagonal / diagonals / not linearly / isn't linearly / linearly separable / opposite corners / line can't / line cannot
+W there are too many points / xor needs more data / the weights are too small
+E A neuron can draw only one straight line.
+X More training would not help.
+T c because one straight line can't separate them
+T i xor needs more data
+
+22 c scen
+Q A perceptron is trained on data that no straight line can divide. What does it do?
+A It **never settles**: the weights go on **changing for ever**.
+P never settles / never settle / not settle / doesn't settle / does not settle / never stops / not stop / doesn't stop / does not stop / forever / for ever / keeps changing / keep changing / keeps making mistakes / never finishes / never finish / never learns / doesn't learn / does not learn / not learn / never converges / not converge / doesn't converge / always makes mistakes / goes on
+W it draws a curve / it finds the answer slowly / it adds a layer
+E If a line does exist, the rule is certain to find one.
+X It cannot decide to draw a curve.
+T c it never settles and keeps changing its weights
+T i it draws a curve
+
+23 c scen
+Q How do three neurons together solve XOR?
+A **Two draw two lines**, and the **third combines** them.
+P two lines / combine / combines / combined / hidden layer / hidden / each draw / each draws / different lines / another layer / second layer
+W all three draw the same line / they take turns / they vote at random
+E The first two form a hidden layer.
+X Three neurons side by side, with nothing to combine them, would not be enough.
+T c two of them draw lines and the third combines them
+T i they take turns
+
+24 c misc
+Q What was missing until 1986, so that networks with hidden layers could not be used well?
+A A good way to **train the hidden neurons**: **backpropagation**.
+P train / training / backpropagation / back propagation / learn the weights / adjust the weights / find the weights / set the weights / learning
+W the idea of a neuron / electricity / the first computer / data only
+E People already knew that a hidden layer would solve XOR.
+X The idea of the network was not new.
+T c a way to train them
+T i the idea of a neuron
+
+25 s scen
+Q A neuron decides whether a plant needs water. Its inputs are dryness and rain today. What sign should each weight have?
+A **Positive** for dryness, and **negative** for rain.
+P seq: positive & negative / seq: plus & minus / pair: dryness / dry ~ positive / plus ; pair: rain ~ negative / minus
+W seq: negative & positive / both positive / both negative / seq: minus & plus
+E More dryness means "yes", and more rain means "no".
+X Rain is useful to the neuron, even though it votes against.
+T c positive for dryness and negative for rain
+T i both positive
+
+26 s exam self exam=5
+Q A neuron has the inputs 2 and 3, the weights 1 and `-0.5`, and a bias of `-1`. It uses a step function. Work out its output, and then show one update of the perceptron rule if the target is 1 and the learning rate is 0.1.
+A The sum is 2 times 1, plus 3 times minus 0.5, minus 1, which is `-0.5`. This is not above 0, so the output is 0. The error is 1 minus 0, which is 1. The first weight becomes 1 plus 0.1 times 1 times 2, which is 1.2. The second becomes `-0.5` plus 0.1 times 1 times 3, which is `-0.2`. The bias becomes `-1` plus 0.1, which is `-0.9`.
+P The weighted sum is minus 0.5
+P The output is 0
+P The error is 1
+P The weights become 1.2 and minus 0.2
+P The bias becomes minus 0.9
+E Check it: the new sum is 2.4 minus 0.6 minus 0.9, or 0.9, so the neuron is now right.
+X Forgetting to multiply by the input gives 1.1 and minus 0.4.

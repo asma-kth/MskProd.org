@@ -43,7 +43,7 @@ T i pear
 5 c scen
 Q Two classes are being compared, and k = 4 often gives 2 votes each. What simple change prevents this?
 A Use an **odd** number for k.
-P odd / 3 or / or 3 / 5 or / or 5 / k = 3 / k = 5 / five
+P odd / 3 or / or 3 / 5 or / or 5 / k = 3 / k = 5 / five / all: three
 W even / 6 or / a larger even / remove a class / 3 or / or 3
 E 3 or 5 neighbours cannot split evenly between two classes.
 X With three classes, a tie would still be possible.
@@ -60,7 +60,7 @@ near = sorted(data, key=lambda d: math.dist(d[0], new))[:3]
 print([label for point, label in near].count("nut"))
 ```
 A **2**.
-P 2
+P 2 / all: two
 W 3 / 1 / 0 / 2 or / or 2
 E The three closest are two nuts and the fruit at (3, 2).
 X So the prediction is "nut", by 2 votes to 1.

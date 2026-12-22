@@ -1,0 +1,285 @@
+@ The algorithm
+
+1 c explain
+Q You are on a mountain in thick fog, and you want to reach the valley. How is this like gradient descent?
+A You **feel the slope** under your feet, and **step downhill**, again and again.
+P slope / steepest / gradient / downhill / down the hill / step by step / small steps / small step / lower / feel / down
+W you jump to the bottom / you wait for the fog to clear / you look at a map
+E The model cannot see the whole landscape either.
+X Nobody tells it where the lowest point is.
+T c you feel which way is down and take small steps
+T i you look at a map
+
+2 c misc
+Q Put the steps in order: move the parameters, start with some values, calculate the loss and gradient.
+A **Start with some values**, **calculate** the loss and gradient, **move** the parameters; then repeat.
+P seq: start & calculate & move / seq: values & calculate & move / seq: start & gradient & move / seq: values & gradient & move / seq: second & third & first / seq: 2 & 3 & 1 / seq: start & calculate & update
+W seq: move & start / seq: calculate & start / seq: move & calculate
+E The last two are repeated until the loss stops falling.
+X It is not done only once.
+T c start with values, calculate the gradient, move the parameters
+T i move, start, calculate
+
+3 c calc
+Q A weight is 5, its gradient is 10 and the learning rate is 0.1. What is the new weight?
+A **4**.
+P 4 / four
+W 6 or / 5 or / -5 / 4.9 / 1 or / 4 or / or 4
+E The step is 0.1 times 10, which is 1, and it is taken away.
+X Adding the step would climb the hill.
+T c 4
+T i 6
+
+4 s calc
+Q A weight is 2, its gradient is `-3` and the learning rate is 0.5. What is the new weight?
+A **3.5**.
+P 3.5
+W 0.5 or / -1.5 / 5 / 2.5
+E Taking away minus 1.5 is the same as adding 1.5.
+X A negative gradient makes the weight grow.
+T c 3.5
+T i 0.5
+
+5 c output
+Q What does this program display?
+```python
+w = 8.0
+for step in range(3):
+    gradient = 2 * w
+    w = w - 0.25 * gradient
+print(w)
+```
+A **1.0**.
+P 1
+W 0 / 2 / 4 / 8
+E Each step halves w: 4, 2, 1.
+X The steps get smaller as the slope gets less steep.
+T c 1.0
+T i 2.0
+
+6 c explain
+Q Why do the steps become smaller near the bottom, even though the learning rate does not change?
+A The **slope is less steep** there, so the **gradient is smaller**.
+P slope / less steep / gradient is smaller / smaller gradient / gradients are smaller / smaller gradients / flatter / flattens / flat / gradient gets smaller / gradient decreases / gradient shrinks / not as steep / isn't as steep
+W the computer gets tired / the learning rate falls / there is less data
+E The step is the learning rate times the gradient.
+X Nobody has to slow it down by hand.
+T c because the slope gets flatter so the gradient is smaller
+T i the learning rate falls
+
+7 s explain
+Q Why must the weights of a neural network not all start at the same value?
+A Neurons that start **identical** would always **change in the same way**, and learn the **same thing**.
+P be the same / all the same / act the same / identical / same thing / same way / same gradient / same gradients / same update / same updates / copies / copy / no difference / not different / never differ / stay the same / learn the same / symmetry
+W zero cannot be multiplied / the loss would be 0 / random numbers are faster
+E Small random values make each neuron different from the start.
+X For a simple line, starting from zeros is fine.
+T c they would all learn the same thing
+T i random numbers are faster
+
+@ The learning rate
+
+8 c scen
+Q The loss goes 5, 40, 900, 30 000. What is probably wrong, and what should you do?
+A The **learning rate is too large**: make it **smaller**.
+P too large / too big / too high / smaller / lower / reduce / decrease
+W too small / too low / increase / larger learning rate / add more layers
+E Each step jumps over the valley and lands higher up on the other side.
+X More steps would only make it worse.
+T c the learning rate is too high so lower it
+T i the learning rate is too small
+
+9 c scen
+Q The loss goes 5.00, 4.99, 4.98, 4.97. What would you change?
+A Make the **learning rate larger**.
+P larger / bigger / higher / increase / raise / increased / raised / up
+W smaller / lower / decrease / reduce / stop training
+E It is moving the right way, but painfully slowly.
+X The model is not broken: its loss is falling.
+T c increase the learning rate
+T i decrease the learning rate
+
+10 c def
+Q What makes something a hyperparameter, and not a parameter?
+A It is **chosen by a person**, and not **learned** from the data.
+P chosen / choose / chooses / set by / decided / decide / picked / by a person / by people / by the engineer / by the programmer / by hand / not learned / isn't learned / not learnt / before training
+W it is larger / it changes at every step / it is a kind of weight
+E The learning rate and the number of layers are examples.
+X A weight is a parameter, because training finds it.
+T c it is chosen by a person before training
+T i it changes at every step
+
+11 c scen
+Q Name two hyperparameters of a neural network.
+A For example, the **learning rate** and the **number of layers**.
+P learning rate / layers / number of layers / neurons / number of neurons / batch size / batch / epochs / number of epochs / momentum / dropout / activation / temperature / optimiser
+P learning rate / layers / number of layers / neurons / number of neurons / batch size / batch / epochs / number of epochs / momentum / dropout / activation / temperature / optimiser
+W weights / biases / the data / labels
+E The batch size and the number of epochs are others.
+X Weights and biases are learned.
+T c learning rate and batch size
+T i weights and biases
+
+@ Batches and epochs
+
+12 c calc
+Q There are 12 000 examples, and the batch size is 60. How many steps are there in one epoch?
+A **200**.
+P 200
+W 60 / 12000 / 20 / 720000
+E Each step uses one batch, and an epoch uses every example once.
+X An epoch is not one step.
+T c 200
+T i 60
+
+13 c def
+Q What is an epoch?
+A **One pass** through the **whole training set**.
+P one pass / whole / all the data / all of the data / all the training / all the examples / every example / entire / full pass / once through / complete pass / goes through the data
+W one step / one batch / one example / one weight
+E Training usually takes many of them.
+X It may hold hundreds of steps.
+T c going through all the training data once
+T i one step
+
+14 c explain
+Q Why are small batches used, and not the whole dataset, for each step?
+A Each step is **much quicker**.
+P quick / quicker / fast / faster / speed / less time / saves time / slow / takes too long / too long / cheaper / less memory / fit in memory / memory / noise / jiggle / escape
+W it is more exact / it needs no labels / it uses every example at each step
+E Many rough steps beat a few exact ones.
+X The gradient from a batch is less exact, not more.
+T c because each step is faster
+T i it is more exact
+
+15 s explain
+Q The gradient from a small batch is noisy. How can the noise be useful?
+A It can shake the model **out of a shallow dip** or a flat place, and help it to **generalise**.
+P shake / shakes / jiggle / jiggles / out of / escape / escapes / dip / dips / local minimum / local minima / stuck / flat / plateau / saddle / generalise / generalises / overfit / overfitting / explore
+W it makes a sound / it hides the data / it raises the loss for ever
+E That is one reason why the method works so well.
+X Too much noise would stop the model from settling.
+T c it helps it escape from local minima
+T i it hides the data
+
+16 s misc
+Q In pure stochastic gradient descent, how many examples does each step use?
+A **1**.
+P 1 / all: one / single / just one / only one / one example / one random
+W 32 / all of them / half / 100
+E So each step is very fast, but very noisy.
+X Using a batch of 32 is the mini batch method.
+T c just one
+T i all of them
+
+@ Watching the training
+
+17 c scen
+Q The training loss is still falling, but the validation loss has begun to rise. What is happening?
+A The model is **overfitting**: it is **memorising** the training examples.
+P overfit / overfits / overfitted / overfitting / memorise / memorising / memorises / memorised / stops generalising / not generalising / isn't generalising
+W underfitting / it is learning well / the learning rate is too small / nothing is wrong
+E It is getting better only on what it has already seen.
+X A falling training loss is not always good news.
+T c it's overfitting
+T i it is learning well
+
+18 c scen
+Q The validation loss is 0.9, 0.6, 0.4, 0.5, 0.7 after epochs 1 to 5. Which epoch's parameters should be kept?
+A Epoch **3**.
+P 3 / third / 0.4 / three epochs
+W 5 or / 1 or / last / epoch 5 / epoch 4
+E Stopping there is called early stopping.
+X The last epoch is not always the best.
+T c epoch 3
+T i epoch 5
+
+19 s scen
+Q The loss does not fall at all, whatever the learning rate. Name something that could be wrong with the data or the code.
+A For example, the **labels do not match** their examples, or the update has a **bug**.
+P labels / label / match / mixed up / shuffled / bug / bugs / mistake in the code / error in the code / wrong sign / adding / added / not updated / aren't updated / isn't updated / wrong data / no pattern / all zeros / same value / same values
+W the computer is too new / the room is cold / there is too much data
+E It is worth looking at a few examples by eye.
+X More epochs will not repair a bug.
+T c the labels might be mixed up
+T i there is too much data
+
+@ Difficult landscapes
+
+20 c misc
+Q What do you call a dip in the landscape that is not the lowest one of all?
+A A **local minimum**.
+P local minimum / local minima / local
+W global / saddle / plateau / ravine
+E A ball can settle there and miss something better.
+X The lowest of all is the global minimum.
+T c a local minimum
+T i the global minimum
+
+21 s misc
+Q At one place, the landscape goes down to the north and south, but up to the east and west. What is this place called?
+A A **saddle point**.
+P saddle
+W local minimum / valley / peak / plateau / ravine
+E The slope is almost 0 there, so progress stalls.
+X It is not a minimum, because there is still a way down.
+T c a saddle point
+T i a local minimum
+
+22 c explain
+Q Two runs of the same program end with different weights. How can this happen?
+A They **started in different places**, and rolled into **different valleys**.
+P started / start / starting / starts / initial / random / different places / different valleys / different minimum / different minima / different local
+W the computer made a mistake / the data changed by itself / weights are secret
+E Both may work almost equally well.
+X This does not mean that either run is broken.
+T c they started from different random weights
+T i the computer made a mistake
+
+23 s explain
+Q In a long narrow valley, plain descent zigzags from wall to wall. How does momentum help?
+A The **zigzags cancel out**, while the movement **along the valley builds up**.
+P cancel / cancels / cancelled / builds up / build up / adds up / add up / speeds up / speed up / faster along / keeps going / keep going / same direction / smooths / smoother / smooth / remember / remembers / previous / past / rolling / heavy ball
+W it stops the ball / it makes the walls higher / it uses no gradient
+E It is like a heavy ball, which does not turn at every bump.
+X Too much momentum can carry the ball past the bottom.
+T c the zigzags cancel out and it speeds up along the valley
+T i it stops the ball
+
+24 s misc
+Q What does Adam give to every parameter, on top of momentum?
+A Its **own step size**, which **adjusts by itself**.
+P own step / own learning rate / separate step / separate learning rate / different step / different learning rate / individual step / individual learning rate / step size / adaptive / adapts / adjusts / adapted / its own / own rate
+W its own label / its own data / a name / a bias
+E Parameters with large gradients take smaller steps.
+X It is not the name of the person who invented it: it is short for adaptive moment estimation.
+T c its own learning rate
+T i its own label
+
+25 s output
+Q What does this program display?
+```python
+w, speed = 0.0, 0.0
+for gradient in (-10, -10, -10):
+    speed = 0.5 * speed - 0.1 * gradient
+    w += speed
+print(speed, w)
+```
+A **1.75 4.25**.
+P seq: 1.75 & 4.25
+W seq: 1 & 3 / seq: 1.5 & 2.5
+E The speeds are 1, 1.5 and 1.75: momentum builds up while the slope keeps its direction.
+X Without momentum, w would have reached only 3.
+T c 1.75 4.25
+T i 1 3
+
+26 s exam self exam=5
+Q Describe how gradient descent would train a model to predict the price of a used car, and explain how you would choose the learning rate and when to stop.
+A The model begins with some values for its weights. It predicts the prices for a batch of cars, and the mean squared error is worked out. The gradient shows how the loss changes with each weight, and every weight is moved a small step against its gradient. This is repeated for many batches and epochs. I would try learning rates such as 0.1, 0.01 and 0.001, and keep the one where the loss falls quickly without jumping about. I would stop when the loss on the validation cars has stopped falling, and keep the weights from its lowest point.
+P Predict, and measure the loss on the car prices
+P Each weight is moved a small step against its gradient
+P The process is repeated over batches and epochs
+P The learning rate is chosen by trying values and watching the loss
+P Training stops when the validation loss is at its lowest
+E Mention the cars, the prices and the loss together, so that it is not only a general description.
+X Stopping when the training loss is lowest would allow overfitting.
