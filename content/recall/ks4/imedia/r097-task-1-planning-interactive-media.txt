@@ -1,0 +1,286 @@
+@ What Task 1 asks you to do
+
+1 c misc
+Q What share of the qualification is R097 worth?
+A **35%**.
+P all: 35
+W 35 or / or 35 / 25 or / or 25
+E It is assessed by an OCR set assignment.
+X It is not a quarter.
+T c 35%
+T c 35 percent
+T i 25%
+
+2 c calc
+Q In OCR's sample assignment, how many marks does R097 have in total?
+A **70**.
+P all: 70
+W 70 or / or 70 / 50 or / or 50
+E Task 1 carries 20 of them.
+X R094 has 50 marks.
+T c 70
+T i 50
+
+3 c misc
+Q How many tasks does the R097 assignment have?
+A **3**.
+P all: 3 / three
+W 3 or / or 3 / 2 or / or 2 / three or / or three
+E Planning, creating, then testing and reviewing.
+X R094 has two tasks.
+T c three
+T i two
+
+4 c misc
+Q Task 1 of R097 covers which stage of the product?
+A **Planning**: Topic Area 1.
+P planning / plan / plans / topic area 1 / ta1
+W creating / testing / reviewing
+E Tasks 2 and 3 cover creating, then testing and reviewing.
+X Creating the product is Task 2.
+T c planning
+T c TA1
+T i creating
+
+5 c calc
+Q In OCR's sample assignment, how many of the 70 marks are for Task 1?
+A **20**.
+P all: 20
+W 20 or / or 20 / 70 or / or 70 / 50 or / or 50
+E The other tasks carry the rest.
+X Task 1 is not worth all 70.
+T c 20
+T i 70
+
+@ Step by step
+
+6 c misc need=2
+Q Give two parts of interpreting an interactive product brief.
+A The **client**, the **purpose**, the **audience**, the **content** that must be included, and the **constraints**, including the **device**.
+P client / clients
+P purpose / aim
+P audience / users / target audience
+P content
+P constraints / constraint / limits / device / budget / deadline
+E In your own words.
+X Your favourite colour is not part of the brief.
+T c the purpose and the audience
+T c the content and the device
+T p the audience
+T i my favourite colour
+
+7 c explain
+Q What should the choice of product type and structure be justified from?
+A The **purpose** and the **audience**.
+P purpose / audience / users / client / brief / how it is used / where it is used / how and where / where it will be used / setting / device
+W favourite / i like / looks cool
+E Justify both from how and where the product is used.
+X Taste is not a justification.
+T c the purpose and the audience
+T c how and where it will be used
+T i my favourite
+
+8 c misc need=2
+Q Give two checks a navigation diagram should pass.
+A No **dead ends**, no **orphans**, and nothing too **deep**.
+P dead ends / dead end / no dead ends
+P orphans / orphan / orphan screens / no orphans
+P depth / deep / too deep / shallow / steps
+E Every screen a box, every link an arrow.
+X Colours are not checked on a navigation diagram.
+T c dead ends and orphans
+T c orphans and depth
+T p dead ends
+T i colours
+
+9 c misc need=2
+Q Which two states must be wireframed besides the normal screens?
+A The **error** and **confirmation** states.
+P error / errors
+P confirmation / confirm / success / thank you
+E The error state is the one users see most and designers forget.
+X The home screen is a normal screen.
+T c the error and confirmation states
+T p the error state
+T i the home screen
+
+10 c misc need=2
+Q Give two parts of planning the interface.
+A **Consistent navigation**, **clear labels**, **feedback**, and **accessibility** from the start.
+P consistent / consistency / same place
+P labels / label / clear labels / clarity
+P feedback
+P accessibility / accessible / contrast / alt text / captions / keyboard
+E Plan them before building.
+X Bright colours are not an interface principle.
+T c consistent navigation and feedback
+T c clear labels and accessibility
+T p feedback
+T i bright colours
+
+11 c misc
+Q At what point does accessibility belong in an interactive product?
+A **From the start**, in the planning documents.
+P start / beginning / from the start / planning / plan / first / early / straight away
+W after the build / at the end / afterwards / later
+E Contrast, text size, alt text, captions and keyboard access are planned in.
+X Adding it after the build is harder and often missed.
+T c from the start
+T c in the planning
+T i after the build
+
+12 c misc
+Q Besides its source and format, give one more thing the asset table records for each asset.
+A Its **size** and **licence**, and **permissions** where people appear.
+P size / dimensions / duration / licence / license / permission / permissions / alt text / rights / copyright
+E Every image, sound, video and font has a row.
+X The client's phone number is not an asset detail.
+T c its licence
+T c its size
+T i the client's phone number
+
+13 c misc
+Q Which two further plans might your assignment ask for in Task 1?
+A A **test plan** with expected results, and a **work plan** with dependencies.
+P test plan / testing / tests / expected results
+P work plan / schedule / timeline / dependencies / gantt
+E Include them if your assignment asks for them here.
+X A poster is not a plan.
+T c a test plan and a work plan
+T p a test plan
+T i a poster
+
+@ The worked example
+
+14 c scen
+Q Castle Hill Community Garden wants a touchscreen guide in a visitor hut. Which structure did the worked example choose?
+A **Hub and spoke**.
+P hub / spoke / hub and spoke / star
+W hierarchical / linear / networked
+E Every section is one tap from Home.
+X A hierarchical site would bury the content.
+T c hub and spoke
+T i hierarchical
+
+15 c scen
+Q Why does hub and spoke suit the garden kiosk?
+A Visitors stand there **briefly** with **no instructions**, so every section is **one tap from Home**.
+P briefly / short time / minute or two / quick / quickly / no instructions / without instructions / one tap / home / easy / simple / can't get lost / cannot get lost / don't get lost
+E Every screen carries a Home button.
+X Having more screens is not a reason.
+T c visitors stay briefly with no instructions, so every section is one tap from home
+T c it is quick and simple to use
+T i it has more screens
+
+16 c scen
+Q The garden kiosk returns to its first screen after a minute of no use. Why?
+A So the **next visitor** starts at the **beginning**.
+P next visitor / next person / next user / new visitor / beginning / fresh / home screen / home
+E A kiosk is shared by one visitor after another.
+X It is not to save power.
+T c so the next visitor starts at the beginning
+T c so a new person starts fresh
+T i to save power
+
+17 c scen
+Q Why would a hierarchical site with sub menus suit the garden kiosk badly?
+A It would **bury the content** these visitors want most.
+P bury / buried / too deep / deep / hidden / hard to find / too many taps / too many steps / too many levels / lost / confusing
+E Short visits need shallow structures.
+X Colour is not the problem.
+T c it would bury the content they want
+T c too many taps to find things
+T i it is too colourful
+
+18 c misc
+Q The garden's hedgehog photograph was taken by the student. What licence does it need?
+A **None**: it is **own work**.
+P own work / my own / your own / their own / they took it / took it / no licence needed / no licence / not needed / doesn't need / does not need / none needed
+W creative commons / needs a licence
+E The asset table still records it, as own work.
+X A Creative Commons licence is for other people's work.
+T c none, it is own work
+T c no licence needed because they took it
+T i a Creative Commons licence
+
+19 c misc
+Q Why does the hedgehog photo's asset table row include alt text?
+A So it can be **described** to people who **cannot see it**, such as **screen reader** users.
+P described / describe / description / screen reader / screen readers / blind / visually impaired / can't see / cannot see / accessibility / accessible
+E Alt text is planned in, not added later.
+X Alt text does not make images load faster.
+T c so screen reader users get a description
+T c for accessibility
+T i to make it load faster
+
+@ What makes it strong
+
+20 c explain
+Q Why is "I chose hub and spoke" weak evidence?
+A It has no **justification** from how and where the product is used.
+P no justification / not justified / isn't justified / is not justified / justification / justify / no reason / no reasons / reason / reasons / doesn't say why / does not say why / doesn't explain / does not explain / no explanation / how and where
+E Justify the structure from the setting and the audience.
+X Length is not the problem.
+T c there is no justification
+T c it does not say why
+T i it is too short
+
+21 c misc
+Q What must a strong navigation diagram include besides the main screens?
+A The **error states** and the **timeout**.
+P error / errors / error states / timeout / time out / reset
+E Every screen and link, including the timeout.
+X Colours do not belong on a navigation diagram.
+T c the error states and the timeout
+T c the error states
+T i the colours
+
+22 c misc
+Q How many screens need an annotated wireframe?
+A **Every distinct** screen.
+P every distinct / every screen / every one / each screen / each one / each distinct / all screens / all the screens / all of them / all distinct / every different
+W only the home / just the home / only one / just one
+E Including the error and confirmation states.
+X One wireframe of the home screen is weak evidence.
+T c every distinct screen
+T c all of them
+T i only the home screen
+
+23 c explain
+Q Why must the brief be interpreted rather than copied out?
+A Interpreting it, including the **device**, the **setting** and the audience's **needs**, shows **understanding**.
+P understanding / understand / own words / device / setting / needs / implied / explain / shows nothing / no understanding
+E Copying the brief out shows nothing.
+X Being shorter is not the reason.
+T c it shows understanding of the device, setting and audience
+T c copying shows nothing
+T i it is shorter
+
+24 c explain
+Q What does the attract loop on a kiosk do?
+A It plays while **idle**, **inviting** the next visitor to start.
+P idle / not in use / unused / invite / inviting / invites / draw / draws / catch / catches / next visitor
+E It runs while nobody is using the kiosk.
+X It is not a power saving mode.
+T c plays while idle to invite the next visitor
+T c it draws people in
+T i it saves power
+
+25 c explain
+Q What must you acknowledge in your Task 1 work?
+A **Anything you used from elsewhere**.
+P elsewhere / other people / someone else / sources / source / anything you used / borrowed / copied / not your own / not my own / taken from
+E The work must be your own.
+X Using material quietly is malpractice.
+T c anything I used from elsewhere
+T c the sources I used
+T i nothing
+
+26 c exam self exam=3
+Q Justify a navigation structure for a touchscreen guide in a visitor hut.
+A **Hub and spoke**: visitors stay a minute or two with **no instructions**, so every section should be **one tap from Home**. A Home button on every screen and a **reset after a minute** mean nobody gets lost and the next visitor starts fresh.
+P Names a suitable structure, such as hub and spoke
+P Justifies it from how the product is used: short visits, no instructions
+P Adds a supporting feature: a Home button on every screen, or a reset after a minute
+E Name it, then give reasons from the setting and audience.
+X Naming the structure alone earns one mark at most.

@@ -1,0 +1,307 @@
+@ Testing
+
+1 c explain
+Q What should an interactive product be tested against?
+A The **plan** and the **brief**.
+P plan / test plan / brief / requirements / expected results / expected / specification / client
+W what you built / what i built
+E Not against what you happened to build.
+X Testing only what you built tests what already works.
+T c the plan
+T c the test plan and the brief
+T i what I built
+
+2 c term
+Q Which test type checks that every button, link and interactive element does what it should?
+A **Functionality** testing.
+P functionality / functional / function
+W usability / compatibility / performance
+E Each control is tried and its result recorded.
+X Usability testing watches a real user.
+T c functionality
+T i usability
+
+3 c term
+Q Testing a kiosk app on three tablets and two browsers is which type of testing?
+A **Compatibility** testing.
+P compatibility / compatible / cross browser / cross platform / cross device
+W functionality / usability / performance
+E It covers browsers, devices and screen sizes.
+X Functionality testing checks what each control does.
+T c compatibility
+T i usability
+
+4 c term
+Q Which test type measures how fast the product loads on a slow connection?
+A **Performance** testing.
+P performance / speed test
+W usability / compatibility / functionality
+E Large files are the usual cause of slow loading.
+X Usability testing watches a user complete a task.
+T c performance
+T i usability
+
+5 c term
+Q Which test type watches a real user complete a task without help?
+A **Usability** testing.
+P usability / user testing / user test / user acceptance / ux
+W functionality / compatibility / performance
+E The hesitations are the findings.
+X Functionality testing checks the controls work.
+T c usability
+T i functionality
+
+6 c misc need=2
+Q Give two things a content test checks.
+A **Spelling**, **accuracy**, and that everything the **brief** specified is **present**.
+P spelling / spelt / spelled / typos / typo / grammar
+P accuracy / accurate / correct facts / facts / factual
+P brief / present / included / missing / complete / everything required
+E Content is checked screen by screen.
+X Load time is a performance test.
+T c spelling and accuracy
+T c accuracy and that everything in the brief is present
+T p spelling
+T i the load time
+
+7 c misc need=2
+Q Give two accessibility tests for an interactive product.
+A Using it with the **keyboard only**, a **screen reader**, a **contrast** check, and **text resized to 200%**.
+P keyboard / keyboard only / tab
+P screen reader / screenreader / narrator / voiceover
+P contrast / contrast checker
+P 200% / 200 / zoom / zoomed / resize text / text size / enlarge
+E Test it rather than assume it.
+X Spelling is a content test.
+T c keyboard only and a screen reader
+T c contrast and zooming to 200%
+T p contrast
+T i spelling
+
+8 c misc
+Q What does a media test check?
+A Video and audio **play**, at a **sensible level**, on every screen.
+P play / plays / playing / level / levels / volume / loud / quiet / sound / audio / video
+E Try every clip on every screen.
+X Spelling is a content test.
+T c that video and audio play at a sensible level
+T c the volume is right
+T i spelling
+
+9 c explain
+Q When must the expected result of a test be written?
+A **Before the test is run**.
+P before / beforehand / in advance / first / at the start / when planning / during planning / in the plan
+W after the test / afterwards / after testing / after running
+E Otherwise there is nothing to compare against.
+X Writing it afterwards lets it match whatever happened.
+T c before the test is run
+T c in advance
+T i after the test
+
+10 c explain
+Q Why must the expected result be written before a test is run?
+A Otherwise there is **nothing to compare** against.
+P compare / comparison / nothing to compare / judge / check against / measure / biased / bias / can't change / cannot change / can't cheat / cannot cheat / can't fake / cannot fake / fit the result / match
+E The actual result is compared with it.
+X It is not about saving time.
+T c otherwise there is nothing to compare the actual result with
+T c so you can't change it to match
+T i it is quicker
+
+11 c explain need=2
+Q A test fails. What should the test log record?
+A The **failure**, the **fix**, and the **retest**.
+P failure / failed / fail / actual result / what happened / problem
+P fix / fixed / action taken / action / change / changed / solution
+P retest / retested / test again / tested again / rerun
+E Record the fix, then show it passes.
+X Deleting a failed test hides the evidence.
+T c the failure and the fix
+T c the action taken and the retest
+T p the failure
+T i nothing
+
+12 c explain
+Q Why is a test log with no failures not believable?
+A It suggests only the **working parts** were tested.
+P working parts / what works / only tested / only the parts / easy tests / not tested properly / wasn't tested properly / was not tested properly / didn't test properly / did not test properly / hiding / lying / fake / faked / made up / every product has / always bugs / always problems / always errors / always mistakes
+E Record failures and their fixes.
+X Failures are not a bad sign in a test log.
+T c it suggests only the working parts were tested
+T c every product has some bugs
+T i failures are bad
+
+13 c misc
+Q In usability testing, what should the user be given?
+A A **task**, not a tour.
+P task / tasks / job / goal / scenario / something to do / mission / find out / to find / to complete
+W tour
+E For example, find the Sunday opening time and book two tickets.
+X A guided tour shows nothing about where users struggle.
+T c a task
+T c something to find out and do
+T i a tour
+
+14 c explain
+Q During a usability test, what should the observer do?
+A **Stay quiet** and write down every **hesitation**, wrong tap and backtrack.
+P stay quiet / quiet / silent / don't help / do not help / not help / no help / watch / observe / write down / record / note / notes / hesitation / hesitations
+W help them / help the user / guide them / tell them
+E The hesitations are the findings.
+X Helping the user hides the problems.
+T c stay quiet and write down every hesitation
+T c watch and take notes
+T i help them
+
+15 c explain
+Q What are the findings of a usability test?
+A The **hesitations**: every wrong tap and backtrack.
+P hesitations / hesitation / hesitate / hesitates / wrong taps / wrong tap / mistakes / backtrack / backtracks / struggle / struggles / problems / confused / stuck / difficulties
+E Write them all down while staying quiet.
+X The colours are not findings.
+T c the hesitations
+T c where users struggle
+T i the colours
+
+16 c calc
+Q How many users will surface most usability problems?
+A About **five**.
+P all: 5 / five
+W 5 or / or 5 / five or / or five / 50 / fifty / 20 / twenty
+E Small, repeated tests find most problems.
+X Fifty users are not needed.
+T c five
+T c about 5
+T i 50
+
+17 c explain
+Q Why can you not usability test your own product?
+A You **know where everything is**, so you **cannot experience being lost** in it.
+P know where / knows where / where everything is / already know / familiar / made it / built it / designed it / biased / bias / can't experience / cannot experience / can't get lost / cannot get lost / won't get lost / will not get lost
+E Evaluations that consist of the maker using their own product score badly.
+X Time is not the reason.
+T c you know where everything is, so you cannot get lost
+T c you are biased because you made it
+T i it takes too long
+
+18 c explain
+Q Why are testers from the target audience better than friends?
+A They are **representative**, and **less likely to hold back** criticism.
+P representative / represent / real users / actual users / honest / honesty / hold back / criticism / criticise / criticize / truth / unbiased / not biased / biased / bias
+E Friends tend to be kind rather than useful.
+X Speed is not the reason.
+T c they are representative and more honest
+T c friends hold back criticism
+T i they are faster
+
+@ Reviewing and improving
+
+19 c misc need=2
+Q Give two things a review of an interactive product must contain.
+A A check **against the brief**, **feedback**, **strengths and weaknesses**, **improvements**, **further development**, and **reflection** on the process.
+P brief / requirements / requirement
+P feedback / stakeholder / user feedback / testers / quotes
+P strengths / weaknesses / strength / weakness
+P improvements / improvement / improve
+P further development / future / extend / new features / grow
+P reflection / reflect / process / differently
+E Every claim needs evidence.
+X The colour scheme alone is not a review.
+T c the brief and feedback
+T c strengths and weaknesses, and improvements
+T p feedback
+T i the colours
+
+20 c explain
+Q How should a review check the product against the brief?
+A **Requirement by requirement**, with **evidence** of where each is met.
+P requirement by requirement / each requirement / every requirement / one by one / point by point / evidence / proof / examples / screenshots
+E Evidence every claim.
+X A general comment is not a check.
+T c requirement by requirement with evidence
+T c point by point
+T i in general
+
+21 c explain
+Q Why include the criticism when quoting stakeholder feedback?
+A It makes the review **honest** and shows what to **improve**.
+P honest / honesty / balanced / fair / believable / credible / improve / improvements / weaknesses / what to fix / learn
+E Quote the feedback, including the criticism.
+X Leaving criticism out makes the review less believable.
+T c it makes the review honest and shows what to improve
+T c it is balanced
+T i it looks bad
+
+22 c explain need=2
+Q A strong improvement says two things besides what to change. What are they?
+A **How** it would be implemented and what **effect** it would have.
+P how it would / how to / how you would / how i would / implemented / implement / implementation / method / steps
+P effect / impact / benefit / result / difference / outcome / improves / better for
+E For example, a references panel collapsed by default so it does not compete with the text.
+X "I would add more content" says neither.
+T c how it would be implemented and what effect it would have
+T p how it would be implemented
+T i that it is good
+
+23 c def
+Q In a review, what does further development describe?
+A How the product could **grow beyond the brief**: new **features**, **content** or **platforms**.
+P beyond the brief / grow / extend / extended / new features / features / more content / new content / platforms / platform / future / next version
+W fixing bugs / fix the bugs
+E It looks past the current brief.
+X Fixing the bugs found in testing is improvement, not further development.
+T c how it could grow beyond the brief
+T c new features or platforms
+T i fixing the bugs
+
+24 c explain
+Q What should a reflection on the process include?
+A What you would **plan differently**, and **why**.
+P differently / different / next time / instead / improve / learned / learnt / lesson / lessons / would do / mistakes
+E Name the decision and its effect.
+X "It all went to plan" is not a reflection.
+T c what I would plan differently and why
+T c what I would do next time
+T i nothing went wrong
+
+25 c scen
+Q A student writes "The navigation worked well." How can it be made strong?
+A Add **evidence**: how many testers reached a screen, in how many taps, and what the **failures** show.
+P evidence / data / numbers / statistics / how many / testers / results / taps / figures / proof / specific / measured
+E The review is marked on evidence.
+X Restating the claim more strongly is still opinion.
+T c add evidence such as how many testers succeeded
+T c give numbers from the testing
+T i write it in capitals
+
+26 c misc
+Q "It is easy to use" is an opinion. What turns it into evidence?
+A **Test results**, such as "five of six testers completed the task without help".
+P results / test results / testers / users / numbers / data / figures / statistics / how many / completed / five of six / measured / observed / feedback
+E The review is marked on evidence.
+X Repeating the claim is still opinion.
+T c test results such as how many testers completed the task
+T c numbers from user testing
+T i saying it again
+
+27 c scen need=2
+Q A student styled screens before the navigation was finished and had to restyle three. What should the reflection say?
+A What **went wrong**, styling too early wasted time, and what they would do **next time**: leave styling until the structure is signed off.
+P wasted time / waste of time / wastes time / too early / redo / redoing / extra work / mistake
+P next time / would leave / leave styling / style last / styling last / at the end / after the structure / signed off / structure first / finish the navigation first / plan
+E Name the decision, its effect, and the change.
+X "It all went to plan" earns nothing.
+T c styling too early wasted time, so next time I would style last
+T p it wasted time
+T i nothing
+
+28 c exam self exam=4
+Q Evaluate how well a museum kiosk met its brief, using test evidence.
+A The brief asked for opening times to be easy to find. **Four of five testers** found them in two taps; the fifth looked for a search box, so the menu label is a **weakness**. I would add a search button to the header so every visitor can reach the times in one tap.
+P Judges the product against a requirement of the brief
+P Uses test evidence, such as numbers of testers or taps
+P Identifies a weakness honestly, with its cause
+P Suggests a specific improvement and its effect
+E Claim, evidence, weakness, improvement.
+X "It worked well" without evidence earns little.
