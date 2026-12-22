@@ -1,0 +1,352 @@
+@ Variables and constants
+
+1 f def need=2
+Q What is a variable?
+A A **named location in memory** that holds a value which **can change** while the program runs.
+P named / name / location / memory / store / stores / storage / holds / container / place
+P change / changes / changed / changing / vary / varies / update / updated / different values / altered / reassigned
+E score is a variable: it goes up as the game is played.
+X A variable is not fixed: a fixed named value is a constant.
+T c a named place in memory that stores a value that can change
+T p a name for a value
+T i a value that never changes
+
+2 f def
+Q What is a constant?
+A A named value that is **fixed**: it **cannot change** once it has been set.
+P fixed / cannot change / can't change / not change / never changes / doesn't change / does not change / stays the same / same value / unchanging / can't be changed / cannot be changed / not changed / not be changed
+E VAT_RATE = 0.20 is a constant: the rate does not change while the program runs.
+X A constant is not a variable that happens to stay the same: it is fixed by design.
+T c a value that cannot change while the program runs
+T c a fixed value
+T i a value that changes
+
+3 c explain
+Q Why is `VAT_RATE` better than typing 0.2 all through a program?
+A The value is set in **one place**, so changing it means **editing one line**, and the **name explains** what the number means.
+P one place / once / one line / single place / easy to change / easier to change / easy to update / easier to update / name explains / meaningful / clear / clearer / readable / easier to read / easier to understand / what the number means / by accident / accidentally
+E Hunting through a program for every 0.2 is slow and easy to get wrong.
+X A constant does not make the program run faster: it makes it easier to read and change.
+T c you only have to change it in one place
+T c the name makes it clear what the number means
+T i it makes the program run faster
+
+4 c explain
+Q Python has no true constants. What does writing a name in capitals, such as `PI`, do?
+A It **tells other programmers** not to change the value, although Python would **still allow** it.
+P tells / tell / warns / warn / signals / signal / reminds / remind / convention / other programmers / programmers / still allow / can still / still be changed / not enforce / doesn't enforce / not stop / doesn't stop / not prevent / doesn't prevent
+E OCR's reference language enforces constants with const, but Python only has the convention.
+X Capital letters do not lock the value in Python.
+T c it tells other programmers not to change it
+T c it is just a convention, Python still lets you change it
+T i it locks the value so it cannot change
+
+5 c term
+Q Which keyword declares a constant in the OCR reference language?
+A **const**, as in `const VAT_RATE = 0.20`.
+P const
+E Once declared with const, the value cannot be reassigned.
+X Writing the name in capitals is the Python convention, not the OCR keyword.
+T c const
+T c const VAT = 0.2
+T i var
+
+6 c explain
+Q Why should variables have meaningful names, such as `totalPrice` instead of `t`?
+A The code is **easier to read and understand**, so mistakes are easier to spot.
+P easier to read / easy to read / readable / understand / understandable / clear / clearer / know what it stores / what it holds / what the variable holds / what it stores / what it is for / tell what / what it means / maintain / debug / spot mistakes / easier to follow
+E Examiners credit meaningful names as good practice.
+X A meaningful name does not change how fast the program runs.
+T c it makes the code easier to read
+T c you can tell what the variable holds
+T i it runs faster
+
+7 c scen need=2
+Q A game starts every player with 3 lives, and they lose a life when they are hit. Should `lives` be a variable or a constant?
+A A **variable**, because its value **changes** while the program runs.
+P variable
+P change / changes / changing / changed / decrease / decreases / update / updated / not fixed / isn't fixed / not constant / loses / lose / goes down / drops
+E Only values that never change while the program runs should be constants.
+X Starting at 3 does not make it a constant: what matters is whether it changes.
+T c a variable, because its value changes
+T p variable
+T i a constant
+
+@ The three constructs
+
+8 f term
+Q What are the three programming constructs?
+A **Sequence**, **selection** and **iteration**.
+P sequence / sequencing
+P selection / select / branching / decision / decisions
+P iteration / iterate / loop / loops / looping / repetition / repeat
+E Every program, however large, is built from these three.
+X Variables and constants are data, not constructs.
+T c sequence, selection and iteration
+T p sequence and selection
+T i variables and constants
+
+9 f def
+Q What is sequence?
+A Instructions carried out **one after another, in order**.
+P one after another / in order / order / one by one / in turn / one at a time / line by line / top to bottom / written order / step by step / after each other
+E Sequence is the default: each line runs after the one before it.
+X Sequence has no choices or repeats: those are selection and iteration.
+T c instructions run one after another in order
+T c line by line from top to bottom
+T i repeating instructions
+
+10 f def
+Q What is selection?
+A **Choosing between different paths** through a program, based on a **condition**.
+P choose / chooses / choosing / choice / decide / decides / decision / different paths / branch / branches / path / paths / condition / conditions
+E In Python, selection is written with if, elif and else.
+X Selection does not repeat code: that is iteration.
+T c choosing which code to run based on a condition
+T c the program decides which path to take
+T i repeating code
+
+11 f def
+Q What is iteration?
+A **Repeating** a block of instructions.
+P repeat / repeats / repeating / repetition / repeated / a loop / loops / looping / again and again / over and over / more than once / multiple times
+E It can repeat a set number of times or until a condition is met.
+X Iteration is not choosing between paths: that is selection.
+T c repeating code
+T c a loop
+T i choosing between paths
+
+12 c compare
+Q When should a condition controlled loop be used instead of a count controlled loop?
+A When you **do not know in advance** how many times the loop must run.
+P don't know how many / do not know how many / not know how many / not know in advance / unknown / not known / not fixed / isn't fixed / until / condition changes / depends / variable number / can't predict / not set in advance / not certain how many / not sure how many
+E A password prompt repeats until the right password is typed, however many tries that takes.
+X If you know the number of repeats, a count controlled loop is clearer.
+T c when you don't know how many times it will repeat
+T c when it should repeat until something happens
+T i when you know exactly how many times
+
+13 c output
+Q How many times does `for i in range(2, 7):` run its loop body?
+A **5** times: i goes from 2 up to 6, and never reaches 7.
+P 5
+E range stops one before its second number.
+X The loop does not include 7, so it is not 6 times.
+T c 5
+T c five times
+T i 6
+
+14 f output
+Q What is the first value printed by `for i in range(5): print(i)`?
+A **0**: range counts from 0 unless told otherwise.
+P 0 / zero
+E range(5) gives 0, 1, 2, 3 and 4: five values that never reach 5.
+X It does not start at 1.
+T c 0
+T c zero
+T i 1
+
+15 c output
+Q An outer loop runs 3 times, and an inner loop inside it runs 4 times. How many times does the inner loop body run in total?
+A **12**, because 3 × 4 = 12.
+P 12
+E The inner loop runs completely for every single pass of the outer loop.
+X Adding gives 7, but the inner loop runs all over again on each outer pass.
+T c 12
+T c twelve
+T i 7
+
+16 s trace
+Q Why does this code print Pass for a mark of 80?
+```python
+if mark >= 50:
+    print("Pass")
+elif mark >= 70:
+    print("Distinction")
+```
+A 80 meets the **first condition**, so the **elif is never checked**: the most restrictive condition must come first.
+P first condition / first one / first if / checked first / meets the first / matches the first / true first / never reaches / never checked / not checked / skips / skipped / order / wrong order / 70 first / most restrictive / higher first / swap
+E Once one branch of an if runs, the rest are skipped.
+X 80 is greater than 70, so the problem is the order of the conditions, not the numbers.
+T c because the first condition is already true, so the elif is skipped
+T c the conditions are in the wrong order
+T i because 80 is less than 70
+
+17 c term
+Q What is a nested loop?
+A A **loop inside another loop**.
+P inside / within / in another / inside another / loop in a loop / one loop in another
+E The inner loop completes fully for each pass of the outer loop.
+X A nested loop is not a loop that never ends: that is an infinite loop.
+T c a loop inside another loop
+T c a loop within a loop
+T i a loop that never ends
+
+@ Operators
+
+18 f calc
+Q What does `23 MOD 5` evaluate to?
+A **3**, the remainder when 23 is divided by 5.
+P 3
+E 5 goes into 23 four times, making 20, and 3 is left over.
+X MOD gives the remainder, not the whole number answer.
+T c 3
+T c three
+T i 4
+T i 4.6
+
+19 f calc
+Q What does `23 DIV 4` evaluate to?
+A **5**, the whole number part of the answer (23 / 4 is 5.75).
+P 5
+E DIV drops the remainder and keeps the whole number.
+X DIV does not round: it always cuts off the fraction.
+T c 5
+T c five
+T i 5.75
+T i 3
+
+20 c explain need=2
+Q How can MOD be used to test whether a number is even?
+A `number MOD 2` is **0** when the number is even.
+P mod 2 / % 2 / divided by 2 / divide by 2 / divisible by 2
+P 0 / zero / no remainder / nothing left
+E An even number leaves no remainder when divided by 2.
+X DIV 2 gives the whole number part, which does not tell you whether the number is even.
+T c if number MOD 2 is 0, it is even
+T c the remainder when divided by 2 is zero
+T p use MOD 2
+T i number DIV 2
+
+21 c explain
+Q What does `==` do in a condition?
+A It **compares** two values to check whether they are **equal**.
+P compare / compares / comparing / comparison / equal / equality / same / test / tests / checks / check
+E One equals sign assigns a value; two compare.
+X Using = where == is needed is the most common beginner error.
+T c it checks whether two values are equal
+T c it compares two values
+T i it stores a value in a variable
+
+22 c term
+Q What does the comparison operator `!=` mean?
+A **Not equal to**.
+P not equal / isn't equal / not the same / doesn't equal / does not equal / unequal / different
+E while password != "opensesame" keeps asking until the password matches.
+X != is the opposite of ==, which means equal to.
+T c not equal to
+T c the two values are different
+T i equal to
+
+23 c output
+Q `age` is 15. Is `age >= 13 AND age <= 19` true or false?
+A **True**, because both conditions are true.
+P true
+E AND is true only when both conditions are true.
+X 15 is between 13 and 19, so neither condition fails.
+T c true
+T c True, both parts are true
+T i false
+
+24 c explain
+Q When is `A OR B` true?
+A When **at least one** of A and B is true.
+P at least one / either / any one / either one / at least 1
+E OR is false only when both are false.
+X OR does not need both to be true: that is AND.
+T c when at least one of them is true
+T c when either is true
+T i only when both are true
+
+25 c explain
+Q What does NOT do to a condition?
+A It **reverses** it: true becomes false, and false becomes true.
+P reverse / reverses / reversing / reversed / opposite / inverts / invert / flips / flip / swaps / negates / switch / true becomes false / false becomes true
+E if not logged_in: runs when logged_in is false.
+X NOT does not always make a condition true.
+T c it reverses it
+T c it gives the opposite
+T i it makes it true
+
+26 c calc
+Q What is `2 ** 4` in Python?
+A **16**, because 2 × 2 × 2 × 2 = 16.
+P 16
+E ** raises a number to a power.
+X It is not 2 × 4 = 8.
+T c 16
+T c sixteen
+T i 8
+
+27 c calc
+Q What is `7 / 2` in Python?
+A **3.5**: / always gives a decimal answer.
+P 3.5
+E For the whole number part, use // instead.
+X / does not throw away the fraction: // does.
+T c 3.5
+T i 3
+
+@ Writing code the exam can mark
+
+28 c explain
+Q Why must `input()` usually be wrapped in `int()` before doing arithmetic?
+A `input()` always returns a **string**, so it must be converted to a number.
+P string / strings / text / str / characters / not a number / isn't a number
+E int() converts the string "5" into the number 5.
+X Without int(), "5" + "3" joins the strings instead of adding.
+T c because input always gives a string
+T c the input is text, not a number
+T i because input is too slow
+
+29 c output
+Q What is the result of `"5" + "3"` in Python?
+A **53**: the strings are joined, not added.
+P 53 / joined / join / joins / concatenated / concatenation / concatenates / stuck together
+E + joins strings together, which is called concatenation.
+X It is not 8: the quotation marks make these strings, not numbers.
+T c 53
+T c it joins them to make 53
+T i 8
+
+30 c explain
+Q Why is indentation important in Python?
+A It **shows the structure**: which lines belong inside a loop, an if or a function.
+P structure / belongs / belong / inside / block / blocks / which lines / part of / within / grouping / groups / defines
+E In Python, indentation is not just neat: it decides what runs inside each construct.
+X Indentation is not only for looks: wrong indentation changes what the program does.
+T c it shows which lines are inside the loop or if
+T c it groups lines into blocks
+T i it makes the code look nice
+
+31 s exam exam=2 need=2
+Q Give two habits that help written code earn marks in the exam.
+A Any two: **meaningful names**, **consistent indentation**, **brief comments**, **converting input types**, **closing every structure** (such as endif), and **meeting every requirement** in the question.
+P meaningful / names / descriptive
+P indent / indentation / indenting / indented
+P comment / comments / commenting
+P convert / int / float / casting / cast / types
+P close / closing / endif / endwhile
+P validate / validation / requirements / read the question
+E A program missing something the question asked for cannot earn full marks.
+X Writing quickly without structure loses marks even when the logic is right.
+T c use meaningful variable names and indent consistently
+T p add comments
+T i write as fast as possible
+
+32 s output
+Q What is printed?
+```python
+x = 12
+if x > 5 and x < 10:
+    print("Valid")
+else:
+    print("Invalid")
+```
+A **Invalid**: 12 is greater than 5, but it is not less than 10, so the AND is false.
+P invalid
+E AND needs both conditions to be true.
+X The first condition being true is not enough for AND.
+T c Invalid
+T c it prints Invalid
+T i Valid

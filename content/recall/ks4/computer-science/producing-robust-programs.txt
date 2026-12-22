@@ -1,0 +1,363 @@
+@ Defensive design
+
+1 f def
+Q What is defensive design?
+A Designing a program so it **keeps working correctly** even when it is given **unexpected input** or is **misused**.
+P keeps working / keep working / continues to work / continue to work / still works / still work / doesn't crash / does not crash / not crash / won't crash / robust / unexpected / misuse / misused / bad input / wrong input / invalid input / bad data / wrong data / goes wrong / go wrong / anticipate / anticipating
+E It means asking what a user might do that you did not intend.
+X Defensive design is not about how the program looks.
+T c designing a program so it keeps working even with unexpected input
+T c making sure the program doesn't crash when users enter bad data
+T i making the program look nice
+
+2 c misc
+Q Give one way a user might misuse a program, on purpose or by accident.
+A Any one: typing **letters where a number is expected**, leaving a field **blank**, entering a date in the **future**, entering a **huge number**, pressing buttons **in the wrong order**, or typing **code** into a text field.
+P letters / text / wrong type / blank / empty / enter nothing / entering nothing / types nothing / typing nothing / future / huge / enormous / large / big / too high / too long / order / sql / script / code / wrong data / invalid / negative / symbols / special characters
+E Defensive design plans for each of these before they happen.
+X Using the program as intended is not misuse.
+T c typing letters when a number is expected
+T c leaving a box empty
+T i using the program correctly
+
+3 f def
+Q What is validation?
+A Checking that input is **sensible** and in the **expected format** before it is used.
+P sensible / reasonable / allowed / acceptable / valid / rules / format / expected / data type / range / meets / follows / suitable / makes sense
+E Range, type, presence, length, format and look up checks are all validation.
+X Validation cannot tell whether data is true, only whether it is sensible.
+T c checking that input is sensible before it is used
+T c checking data follows the rules
+T i checking it was typed in correctly
+
+4 c compare need=2
+Q How is verification different from validation?
+A Validation checks that data is **sensible**; verification checks that it was **entered correctly**.
+P pair: validation ~ sensible / reasonable / allowed / acceptable / rules / format / range / valid / makes sense
+P pair: verification ~ entered correctly / typed correctly / correctly / correct / accurate / accurately / matches / same / twice / intended / meant / mistakes / typo / typos / confirm / double check / double entry
+E Asking for a password twice is verification; checking it has 8 characters is validation.
+X They are not the same: data can be sensible and still be typed wrongly.
+T c validation checks the data is sensible, verification checks it was entered correctly
+T p verification checks it was typed in correctly
+T i they are the same
+
+5 c misc
+Q Give one way to verify a new password as it is entered.
+A Ask for it **twice** and check that both entries **match**.
+P twice / two times / again / retype / re enter / confirm / double entry / match / matches / same
+E If the two entries differ, one of them was mistyped.
+X Checking the length is validation, not verification.
+T c ask the user to type it twice
+T c make them confirm it
+T i check it is at least 8 characters long
+
+6 c explain
+Q A date of birth of 01/01/1900 passes validation. Why might it still be wrong?
+A Validation only checks that it is **sensible**, not that it is **correct**: the user may have **typed the wrong date**.
+P not correct / not right / wrong date / typed wrong / typed it wrong / typo / mistake / mistyped / not the real / not their real / not accurate / incorrect / not true / lying / lie / made up / accident / accidentally / sensible but / possible but / valid but / only checks
+E Verification, such as asking the user to confirm, catches this kind of mistake.
+X Passing validation does not prove that data is true.
+T c it is sensible but it might not be their real date
+T c they could have typed it wrong
+T i because 1900 is in the future
+
+7 f term
+Q Which validation check makes sure a value is between an upper and a lower limit?
+A A **range check**.
+P range
+E An age between 0 and 120 is a range check.
+X A length check counts characters; it does not test the size of a number.
+T c range check
+T c a range check
+T i length check
+
+8 f term
+Q Which validation check makes sure a field has not been left blank?
+A A **presence check**.
+P presence
+E A surname box that must not be empty uses a presence check.
+X A presence check does not test whether the data is sensible, only that it exists.
+T c presence check
+T c a presence check
+T i range check
+
+9 c term
+Q Which validation check makes sure an email address contains an at sign?
+A A **format check**.
+P format / pattern
+E A format check tests that data matches a required pattern.
+X A length check would not notice a missing at sign.
+T c format check
+T c it checks the pattern
+T i length check
+
+10 c term
+Q Which validation check makes sure an age is entered as a whole number?
+A A **type check**.
+P type / data type
+E Typing "twelve" instead of 12 fails a type check.
+X A range check tests limits, not whether the data is a number.
+T c type check
+T c a data type check
+T i range check
+
+11 c scen
+Q A program accepts a shoe size from 1 to 13. Which validation check suits it?
+A A **range check**.
+P range
+E The value must be between a lower and an upper limit.
+X A look up check is for a fixed list of options, not a span of numbers.
+T c range check
+T c a range check
+T i presence check
+
+12 c scen
+Q A form only accepts the sizes Small, Medium or Large. Which validation check suits it?
+A A **look up check**: the value must be one of a permitted list.
+P look up / lookup / list / permitted / allowed values
+E The program compares the input with each permitted value.
+X A range check does not fit, because the sizes are words, not numbers between limits.
+T c a look up check
+T c check it against a list
+T i range check
+
+13 c explain
+Q Why should a program ask for input again when it fails validation, rather than stopping?
+A So the program **keeps running** instead of **crashing**, and the user gets **another chance** to enter valid data.
+P crash / crashing / crashes / keeps running / keep running / keeps going / still works / continues / another chance / try again / tries again / second chance / re enter / doesn't stop / not stop / not end
+E A while loop keeps asking until the input is acceptable.
+X Stopping the program on a typing mistake is not defensive design.
+T c so the program doesn't crash and the user can try again
+T c it gives the user another chance
+T i to make the program shorter
+
+14 f def
+Q What is authentication?
+A Confirming that a user is **who they claim to be**.
+P who they say / who they claim / who they are / identity / identify / prove / proves / proving / confirm / confirms / genuine / real user
+E A username and password is the most common method.
+X Authentication checks the user, not the data they enter.
+T c checking that a user is who they say they are
+T c proving your identity
+T i checking data is sensible
+
+15 c misc
+Q Give one method of authentication.
+A Any one: a **username and password**, **two factor** authentication, **biometrics** such as a fingerprint, or **security questions**.
+P password / passwords / passcode / pin / two factor / 2fa / two step / code sent / biometric / biometrics / fingerprint / face / facial / iris / retina / voice / security question / security questions
+E Using two methods together is stronger than one.
+X A range check is validation, not authentication.
+T c a password
+T c fingerprint scanning
+T i a range check
+
+16 c explain
+Q How does two factor authentication make an account safer?
+A A **second check**, such as a **code sent to a separate device**, is needed, so a **stolen password alone** is not enough.
+P second / code / phone / device / another / extra / separate / password alone / not enough / both / two things / 2 things / steal / stolen
+E An attacker would need the password and the phone.
+X Two factor authentication does not make the password longer.
+T c a code is sent to your phone so a stolen password is not enough
+T c it needs a second check
+T i it makes the password longer
+
+17 c explain
+Q Why should passwords be stored hashed rather than in plain text?
+A If the database is **stolen**, the **passwords cannot be read**, because hashing cannot be reversed.
+P stolen / steal / hack / hacked / hacker / hackers / breach / leak / leaked / can't be read / cannot be read / not readable / unreadable / can't see / cannot see / can't be reversed / cannot be reversed / one way / not reversible / irreversible / not revealed / hidden / hides / safe / protected
+E At login, the typed password is hashed and compared with the stored hash.
+X Hashing does not help users recover a forgotten password.
+T c so if the database is stolen the passwords can't be read
+T c hashing is one way so the real passwords stay hidden
+T i so users can recover their password
+
+@ Maintainability
+
+18 f def
+Q What does maintainability mean for a program?
+A How **easily** it can be **understood and changed** later, often by **another programmer**.
+P easy / easily / easier / understand / understood / change / changed / update / updated / modify / modified / fix / fixed / read / readable / other programmers / another programmer / someone else
+E Programs are read far more often than they are written.
+X Maintainability is not about speed.
+T c how easy it is for another programmer to understand and change
+T c how easily the code can be updated later
+T i how fast it runs
+
+19 c misc need=2
+Q Give two features that make code more maintainable.
+A Any two: **meaningful names**, **comments**, **indentation**, **subroutines**, **constants** and **white space**.
+P meaningful / descriptive / sensible names / good names / identifiers / variable names
+P comment / comments / commenting / annotation / annotate
+P indent / indentation / indenting / indented
+P subroutine / subroutines / function / functions / procedure / procedures / modules / modular
+P constant / constants
+P white space / whitespace / spacing / blank lines
+E Each one helps another programmer find and change things safely.
+X Writing everything on one line saves space but makes code hard to follow.
+T c comments and indentation
+T p meaningful variable names
+T i writing everything on one line
+
+20 c explain
+Q What should a good comment explain?
+A **Why** the code does something, not what an obvious line already shows.
+P all: why ; reason / reasons / purpose / intention / intended / what it is for / tricky / complicated / non obvious / not obvious / hard to understand / difficult
+E A comment that repeats the line adds nothing.
+X Commenting every single line is not good practice.
+T c why the code does something
+T c the reason for a tricky part
+T i every single line
+
+21 c explain
+Q A program uses the variable names `x1`, `x2` and `x3`. Why does this make it harder to maintain?
+A The names **do not explain what each variable stores**, so another programmer has to work it out.
+P not explain / don't explain / doesn't explain / meaningless / not meaningful / not descriptive / no meaning / unclear / not clear / confusing / hard to understand / hard to read / don't know what / not know what / can't tell / cannot tell / what they store / what they hold / what each / mix up / mixed up
+E Names such as totalPrice explain themselves.
+X Short names do not make the program run faster in any way that matters.
+T c the names don't explain what each one stores
+T c it is hard to tell what they hold
+T i they are too long
+
+22 c explain
+Q How do subroutines make a program easier to maintain?
+A Each task sits in its **own named block**, so it can be **found, tested and changed in one place**.
+P one place / once / own / separate / separated / each task / smaller / find / found / locate / test / tested / testing / change / changed / fix / fixed / reuse / reused / organised / structure
+E A bug fixed in one subroutine is fixed everywhere it is called.
+X Subroutines do not make the program longer to maintain.
+T c each task is separate so it can be changed in one place
+T c you can fix a bug once
+T i they make the program longer
+
+@ Testing
+
+23 f def
+Q What is final testing?
+A Testing the **whole program** when development is **complete**, against the original **requirements**.
+P whole / complete / completed / finished / end / after / requirements / specification / everything / all parts / entire
+E It is sometimes called terminal testing.
+X Testing each part as it is written is iterative testing.
+T c testing the finished program against the requirements
+T c testing everything at the end
+T i testing each part as it is written
+
+24 c explain
+Q Why is iterative testing useful?
+A Problems are **found early**, when they are **cheaper and easier to fix**.
+P early / earlier / sooner / straight away / immediately / as you go / cheap / cheaper / easier to fix / easy to fix / quicker to fix / before moving on / build up / find mistakes / finds errors / find errors / spot errors
+E Each part is tested and corrected before the next is written.
+X Iterative testing happens during development, not only at the end.
+T c bugs are found early when they are easier to fix
+T c you find errors as you go
+T i it is only done at the end
+
+25 f def
+Q What is a syntax error?
+A An error that **breaks the rules** of the programming language, so the program **will not run**.
+P rules / grammar / spelling / misspelled / misspelt / typo / not run / won't run / doesn't run / will not run / can't run / cannot run / not translate / not compile / won't compile / invalid code
+E A missing colon or an unclosed bracket is a syntax error.
+X A program that runs but gives the wrong answer has a logic error.
+T c an error that breaks the rules of the language
+T c a mistake like a missing colon so the code won't run
+T i the program gives the wrong answer
+
+26 c def
+Q What is a logic error?
+A The program **runs**, but gives the **wrong result**.
+P wrong / incorrect / unexpected / not what was intended / not what you wanted / not the right / not correct / not expected
+W won't run / will not run / doesn't run / does not run / can't run / cannot run / crashes
+E Logic errors are dangerous because nothing warns you about them.
+X A logic error does not stop the program running.
+T c the program runs but gives the wrong result
+T c it gives an incorrect answer
+T i the code breaks the rules so it won't run
+
+27 c def
+Q What is a runtime error?
+A An error that makes the program **crash while it is running**.
+P crash / crashes / crashing / stops / stop / halts / freezes / fails while / while running / when running / as it runs / during
+E Dividing by zero and opening a missing file cause runtime errors.
+X The code is valid, so a runtime error is not a syntax error.
+T c the program crashes while running
+T c dividing by zero stops the program
+T i a spelling mistake in the code
+
+28 c misc
+Q A program divides a number by zero and stops. Which type of error is this?
+A A **runtime error**.
+P runtime / run time / execution
+E The program was running normally until the division.
+X It is not a syntax error: the code is written correctly.
+T c runtime error
+T c a run time error
+T i syntax error
+
+29 c misc
+Q A program uses `>` where `>=` was needed. Which type of error is this?
+A A **logic error**.
+P logic / logical
+E The program runs, but gives the wrong result at the boundary.
+X It is not a syntax error: both operators are valid code.
+T c logic error
+T c a logical error
+T i syntax error
+
+30 f def
+Q What is normal test data?
+A **Typical** values that **should be accepted**.
+P typical / usual / expected / ordinary / everyday / common / middle / accepted / accept / allowed / valid / within the range / inside the range
+E For ages 11 to 18, 14 is normal data.
+X Values at the edge of the range are boundary data.
+T c typical data that should be accepted
+T c ordinary values inside the range
+T i data at the edge of the range
+
+31 c misc
+Q A program accepts ages from 11 to 18. What type of test data is 18?
+A **Boundary** data: it is at the very edge of the allowed range.
+P boundary / edge / extreme / limit / borderline
+E Boundary tests catch mistakes such as > written instead of >=.
+X 18 is not normal data, because it sits right at the limit.
+T c boundary
+T c it is on the edge so boundary
+T i normal
+
+32 c misc
+Q A program asks for an age as a number, and a tester types "fourteen". What type of test data is this?
+A **Erroneous** data: it is the wrong type entirely.
+P erroneous / wrong type / wrong data type / incorrect type / not a number / isn't a number
+E The program should reject it with a message, not crash.
+X It is not boundary data: a word is not near the edge of a number range.
+T c erroneous
+T c it is the wrong type so erroneous
+T i normal
+
+33 s explain
+Q A check should be `age >= 11` but was written as `age > 11`. Which test value would show the mistake?
+A **11**: it should be accepted, but the faulty check rejects it.
+P all: 11 ; boundary / edge / exactly 11
+W or 12 / or 10 / 12 or / 10 or
+E Only the boundary value itself shows the difference between > and >=.
+X Values such as 14 pass both checks, so they cannot reveal it.
+T c 11
+T c the boundary value 11
+T i 14
+
+34 c explain
+Q Why must every test in a test plan have an expected result?
+A Without it there is **nothing to compare the actual result against**, so the test proves nothing.
+P compare / comparison / compared / check against / tell if / know if / know whether / tell whether / see if / passed / pass / fail / failed / works / worked / proves / prove / standard
+E The expected result is decided before the test is run.
+X An expected result is not filled in after the test.
+T c so you can compare it with the actual result
+T c to know if the test passed
+T i to make the table longer
+
+35 c misc
+Q In a test plan, the expected result was "Rejected with a message", but the actual result was "Program crashed". What does this show?
+A The test has **found a fault** that must be **fixed**.
+P fault / bug / error / problem / mistake / fix / fixed / failed / fail / not robust / not work / doesn't work / missing validation / no validation
+E Finding faults like this is the point of testing.
+X The test did not pass: the actual result differs from the expected result.
+T c the test found a bug
+T c it failed so the program needs fixing
+T i the test passed

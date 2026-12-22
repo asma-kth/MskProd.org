@@ -1,0 +1,358 @@
+@ String manipulation
+
+1 f output
+Q What does `len("Hello")` return?
+A **5**, the number of characters in the string.
+P 5
+E len counts every character, including any spaces.
+X It is not 4: len gives the number of characters, not the last index.
+T c 5
+T c five
+T i 4
+
+2 c output
+Q What does `"Computer"[0:3]` give in Python?
+A **"Com"**: the characters at indexes 0 to 2.
+P com
+E A slice stops just before its end index.
+X It is not "Comp": the character at index 3 is left out.
+T c Com
+T c "Com"
+T i Comp
+
+3 s output
+Q In the OCR reference language, what does `"Revision".substring(2, 3)` give?
+A **"vis"**: it starts at index 2 and takes **3 characters**.
+P vis
+E OCR substring takes a start and a length, not an end index.
+X It is not just "v": the 3 is a number of characters, not an end index.
+T c vis
+T c "vis"
+T i v
+
+4 f explain
+Q What does `.upper()` do to a string?
+A It changes every letter to **upper case** (capitals).
+P upper case / uppercase / capital / capitals / caps / big letters / block letters
+E .lower() does the opposite, changing every letter to lower case.
+X It does not change digits or spaces, only letters.
+T c it makes every letter a capital
+T c converts it to uppercase
+T i it makes it lowercase
+
+5 c output
+Q `first = "Sam"` and `last = "Jones"`. What does `first + " " + last` give?
+A **"Sam Jones"**: + joins the strings, with a space between them.
+P sam jones
+E Joining strings with + is called concatenation.
+X Without the " " in the middle, the result would be "SamJones".
+T c Sam Jones
+T c "Sam Jones"
+T i SamJones
+
+6 c explain
+Q What does a negative index such as `word[-1]` give in Python?
+A The **last character** of the string.
+P last / final / end
+E `word[-2]` gives the second to last character.
+X A negative index does not cause an error in Python: it counts from the end.
+T c the last character
+T c the final letter of the word
+T i an error
+
+7 c explain
+Q What does `word[::-1]` do in Python?
+A It **reverses** the string.
+P reverse / reverses / reversed / reversing / backwards / back to front / opposite order / flips / flipped
+E `"abc"[::-1]` gives "cba".
+X It does not delete anything: every character is kept.
+T c it reverses the word
+T c it writes the word backwards
+T i it deletes the word
+
+8 s explain
+Q How can a program check whether a word is a palindrome?
+A Compare the word with its **reverse**: if they are the same, it is a palindrome.
+P reverse / reversed / reverses / reversing / backwards / back to front / flipped / flip / both ways / either way / same forwards
+E Convert it to lower case and remove the spaces first, so "Never odd or even" also counts.
+X Checking only the first and last letters is not enough.
+T c compare it with the word reversed
+T c check it reads the same backwards
+T i check the first letter
+
+9 c explain
+Q What does `name[0]` give?
+A The **first character** of the string in name.
+P first character / first letter / first char / 1st character / 1st letter / beginning / start
+E Indexes start at 0, so index 0 is the first character.
+X It is not the second character: that is name[1].
+T c the first character
+T c the first letter of the name
+T i the last letter
+
+@ Arrays and lists
+
+10 f def need=2
+Q What is an array?
+A A data structure that stores **many values** of the **same type** under **one name**.
+P many values / several values / multiple values / lots of values / many items / several items / multiple items / lots of items / many pieces / collection / group / set of / series of / more than one / list
+P one name / single name / same name / one identifier / under a name
+P same type / same data type / one type / single type / same kind
+E Each value is reached by its index.
+X An array is not a single variable: it holds many values.
+T c a data structure that stores many values of the same type under one name
+T p a list
+T i a single variable
+
+11 f output
+Q What index does the first element of an array have?
+A **0**.
+P 0 / zero
+E The second element is at index 1, and so on.
+X Indexes do not start at 1.
+T c 0
+T c zero
+T i 1
+
+12 c explain
+Q When finding the largest value in an array, why should `highest` start as the first element rather than 0?
+A If every value is **negative**, none is greater than 0, so the program would wrongly report 0.
+P negative / negatives / minus / below 0 / below zero / less than 0 / less than zero / under 0 / under zero
+E The first element is always a real value from the array.
+X Starting at 0 only works when at least one value is positive.
+T c because all the values might be negative
+T c if every number is below zero it gives the wrong answer
+T i because 0 is too big
+
+13 c def
+Q What is a 2D array?
+A An **array of arrays**: a **grid** of values with **rows and columns**.
+P array of arrays / grid / table / rows and columns / rows / columns / matrix / list of lists / arrays in an array / arrays inside an array
+E A 2D array can store a game board or a seating plan.
+X It is not two separate arrays: the arrays sit inside one array.
+T c a grid with rows and columns
+T c an array of arrays
+T i an array with two items
+
+14 c misc
+Q `seats[3][8]` stores one seat in a cinema. What does the 8 refer to?
+A The **column**, because the row index comes first.
+P column / col / columns / across / along the row / seat in the row / position in the row / second index
+E seats[3] is a whole row; [8] then picks a seat in it.
+X Getting row and column the wrong way round is a classic exam error.
+T c the column
+T c the seat's column
+T i the row
+
+15 c output
+Q `names = ["Ali", "Bea", "Cal", "Dev"]`. What does `names[2]` return?
+A **"Cal"**: index 2 is the third item.
+P cal
+W ali / bea / dev
+E Indexes count from 0: Ali is 0 and Bea is 1.
+X It is not "Bea", which is the second item.
+T c Cal
+T c "Cal"
+T i Bea
+
+16 c explain
+Q What does `scores.append(60)` do?
+A It **adds 60 to the end** of the list.
+P end / add / adds / added / adding / last / new item / extra item / another item
+W start / beginning / front / first
+E The list gets one item longer.
+X append does not replace an item: it adds a new one.
+T c it adds 60 to the end of the list
+T c puts 60 at the end
+T i it puts 60 at the start
+
+@ File handling
+
+17 f term
+Q What does the mode "a" mean when a file is opened?
+A **Append**: new data is added to the **end**, and nothing already in the file is lost.
+P append / appends / appending / end / keeps / kept / without erasing / without deleting / without losing / without overwriting / not erase / not delete / not overwrite
+W erases / overwrites / deletes / wipes
+E It creates the file first if it does not exist.
+X Append is the safe mode when a file already holds data.
+T c append
+T c it adds to the end of the file
+T i it overwrites the file
+
+18 c explain
+Q Why can opening a file in "w" mode be dangerous?
+A It **erases everything** already in the file.
+P erase / erases / erased / erasing / delete / deletes / deleted / deleting / overwrite / overwrites / overwritten / wipe / wipes / wiped / clear / clears / cleared / remove / removes / lose / loses / lost / destroy / destroys / replace / replaces / replaced
+E Use "a" instead to add data without losing what is there.
+X Write mode does not add to the end: it starts the file again.
+T c it deletes everything already in the file
+T c the old data is overwritten
+T i it adds to the end
+
+19 c term
+Q Which file mode leaves the file exactly as it was?
+A **Read** mode ("r"): it only reads the file.
+P read / reading / r
+E Read mode fails if the file does not exist.
+X Append adds to the file and write erases it, so only read leaves it unchanged.
+T c read
+T c r
+T i append
+
+20 c explain
+Q Why should a program close a file when it has finished with it?
+A So the data is **properly written** to the file and the file is **released** for other programs.
+P saved / save / saves / written / write / writes / stored / store / released / release / releases / free / freed / frees / other programs / not corrupted / corrupt / corrupted / lost / lose
+E Closing a file flushes any data still waiting to be written.
+X Closing a file does not delete it.
+T c so the data is saved properly
+T c it frees the file for other programs
+T i to delete it
+
+21 c explain
+Q What is the `\n` at the end of each line written to a file for?
+A It is the **newline** character, so each record starts on a **new line**.
+P newline / new line / next line / line break / separate line / separate lines / own line / separate / separates / separating
+E Without it, the records run together, as in Aisha,42Ben,37.
+X \n is not a letter n stored in the file: it is one special character.
+T c it starts a new line
+T c it puts each record on its own line
+T i it ends the file
+
+22 s output
+Q A line read from a file is `"Aisha,42"`. What does `line.split(",")` give?
+A A **list** of two strings: **["Aisha", "42"]**.
+P list / separate / separated / parts / pieces / items / two strings / 2 strings / array
+E The name is item 0 and the score is item 1.
+X The score is still a string: it needs int() before arithmetic.
+T c a list with Aisha and 42 as separate items
+T c ["Aisha", "42"] as a list
+T i the number 42
+
+@ SQL
+
+23 f term
+Q In SQL, which keyword chooses the columns to show?
+A **SELECT**.
+P select
+E SELECT Name, Grade shows only those two columns.
+X FROM names the table, not the columns.
+T c SELECT
+T c select
+T i FROM
+
+24 f term
+Q In SQL, which keyword gives the condition that rows must meet?
+A **WHERE**.
+P all: where
+W select
+E WHERE Year = 11 keeps only the Year 11 rows.
+X SELECT picks columns; WHERE picks rows.
+T c WHERE
+T c where
+T i SELECT
+
+25 c explain
+Q What does `*` mean in `SELECT * FROM Pupils`?
+A **Every column** (all the fields).
+P every column / every field / all columns / all fields / all column / all field / everything / all data / all the data / all attributes / every attribute / whole record / whole row / all information / all the information / all details / all of it
+E If only names are wanted, write SELECT Name instead.
+X The * picks columns, not rows: WHERE picks rows.
+T c every column
+T c all the fields
+T i the first column
+
+26 s misc
+Q Put these SQL keywords into the order a query uses them: WHERE, SELECT, FROM.
+A **SELECT**, then **FROM**, then **WHERE**.
+P seq: select & from & where
+E SELECT the columns, FROM the table, WHERE the condition.
+X The order is fixed: a query with WHERE first will not run.
+T c SELECT, FROM, WHERE
+T c select from where
+T i WHERE, SELECT, FROM
+
+27 c misc
+Q Why does `Name = 'Aisha'` need quotation marks in an SQL query, but `Year = 11` does not?
+A **Text** values need quotation marks; **numbers** do not.
+P text / string / strings / letters / words / characters / not a number / isn't a number
+E Numbers are written as they are, such as Grade >= 8.
+X The quotation marks are not decoration: without them, Aisha is read as a column name.
+T c because Aisha is text and 11 is a number
+T c strings need quotes
+T i because 11 is smaller
+
+28 s exam self exam=2
+Q Write an SQL query to show the Name of every pupil in the Pupils table whose Grade is above 7.
+A `SELECT Name FROM Pupils WHERE Grade > 7`
+P Uses SELECT Name FROM Pupils
+P Uses WHERE Grade > 7
+E SELECT names the column, FROM the table and WHERE the condition.
+X SELECT * would show every column, not just the name.
+
+@ Subroutines and random numbers
+
+29 f def need=2
+Q What is a subroutine?
+A A **named block of code** that does a **specific task** and can be **called** from elsewhere in the program.
+P named / name / block / section / set of instructions / piece of code / chunk / part of a program / part of the program
+P task / job / specific / particular / one thing
+P called / call / calls / calling / reused / reuse / used again / run from / anywhere / elsewhere
+E Functions and procedures are both subroutines.
+X A subroutine is not a loop: it runs when it is called.
+T c a named block of code that does a specific task and can be called
+T p a block of code
+T i a loop
+
+30 c compare need=2
+Q What is the difference between a function and a procedure?
+A A function **returns a value**; a procedure **does not return** one.
+P pair: function / functions ~ returns / return / returning / gives back / give back / sends back / passes back / output
+P pair: procedure / procedures ~ doesn't return / does not return / not return / no value / nothing / returns nothing / just does / only does / just do / only do / carries out / carry out / performs / perform / no return
+E calculate_area returns the area, so it is a function; show_welcome only prints, so it is a procedure.
+X Both can take parameters: the difference is the return value.
+T c a function returns a value but a procedure does not
+T p a function returns a value
+T i they are the same
+
+31 c compare need=2
+Q How does a parameter differ from an argument?
+A A **parameter** is the variable in the **definition**; an **argument** is the actual **value passed in** when it is called.
+P pair: parameter / parameters ~ definition / defined / define / declared / declaration / header / variable / def / brackets in the definition
+P pair: argument / arguments ~ value passed / passed / pass / actual value / value given / given / called / call / when it is called / sent
+E In def area(w, h), w and h are parameters; in area(5, 3), 5 and 3 are arguments.
+X The two words are not interchangeable in the exam.
+T c a parameter is in the definition, an argument is the value passed in when it is called
+T p a parameter is in the definition
+T i they are the same thing
+
+32 c compare need=2
+Q What is the difference between a local variable and a global variable?
+A A **local** variable exists **only inside its subroutine**; a **global** variable can be used **anywhere** in the program.
+P pair: local ~ only inside / inside / within / one subroutine / its subroutine / the subroutine / that subroutine / function / procedure / only in
+P pair: global ~ anywhere / everywhere / whole program / entire program / all of the program / throughout / any part / every part / all parts
+E Local variables are preferred because other parts of the program cannot change them by accident.
+X A global variable is not faster or safer: it is just visible everywhere.
+T c a local variable only exists inside its subroutine but a global variable can be used anywhere
+T p a global variable can be used anywhere
+T i a local variable can be used anywhere
+
+33 c explain
+Q Give one benefit of using subroutines.
+A Any one: code is **written once and reused**, it is **easier to test** and **maintain**, it **avoids repetition** and it is **easier to read**.
+P reuse / reused / reusable / once / repetition / repeat / repeated / duplicate / duplication / test / testing / tested / maintain / maintenance / fix / debug / read / readable / readability / understand / decomposition / break down / smaller / organised / organise / structure / share / teams
+E A bug fixed in a subroutine is fixed everywhere it is called.
+X Subroutines do not make programs always run faster.
+T c the code can be reused
+T c it is easier to test each part
+T i it makes the program run faster
+
+34 c output
+Q What range of whole numbers can `random.randint(1, 10)` return?
+A Any whole number from **1 to 10**, including both 1 and 10.
+P all: 1 & 10 & including / inclusive / both / includes / included ; 1 to 10 / 1 up to 10 / 1 through 10 / up to and including 10 / 10 included / 10 is included / 10 inclusive / 10 as well
+E randint includes both end numbers, unlike range.
+X It can return 10: randint is not like range, which stops one before the end.
+T c any whole number from 1 to 10, including 1 and 10
+T c 1 to 10 inclusive
+T i 1 to 9

@@ -1,0 +1,305 @@
+@ The five data types
+
+1 f term
+Q Which data type holds a whole number?
+A **Integer**, such as 42, 0 or minus 7.
+P integer / int
+E An integer has no fractional part.
+X A real holds a decimal part; an integer does not.
+T c integer
+T c int
+T i real
+
+2 f term
+Q Which data type holds a number with a decimal part?
+A **Real**, also called float, such as 3.14.
+P real / float / floating point
+E Prices and measurements usually need a real.
+X An integer cannot hold a decimal part.
+T c real
+T c float
+T i integer
+
+3 f term
+Q Which data type holds only one of two values, True or False?
+A **Boolean**.
+P boolean / bool
+E Use it for anything with exactly two states, such as on or off.
+X A Boolean is not a string: "True" in quotation marks is a string.
+T c Boolean
+T c bool
+T i string
+
+4 c compare need=2
+Q What is the difference between the character and string data types?
+A A character holds **one single character**; a string holds a **sequence of characters**.
+P single / one character / 1 character / just one / only one / a letter / 1 letter / 1 symbol / 1 digit / one letter / one symbol / one digit
+P sequence / several / many / multiple / more than one / series / group / collection / lots of / any number / word / words
+E "A" is a character; "Hello" is a string.
+X A string can hold digits too: "CS123" is a string.
+T c a character is a single character but a string is a sequence of characters
+T p a string is several characters
+T i they are the same
+
+5 c scen
+Q Which data type suits a person's age in whole years?
+A **Integer**, because ages in whole years are whole numbers.
+P integer / int
+E You might add 1 to an age, which needs a number.
+X An age has no decimal part, so a real is not needed.
+T c integer
+T c int
+T i string
+
+6 c scen
+Q A shop stores the cost of each item in pounds and pence. Which data type suits it?
+A **Real** (float), because the cost has a decimal part.
+P real / float / floating point
+E 4.75 needs the .75 for the pence.
+X An integer would lose the pence unless the cost is stored as pence instead.
+T c real
+T c float
+T i Boolean
+
+7 c scen
+Q Which data type suits whether a user is logged in?
+A **Boolean**, because there are only two states: logged in or not.
+P boolean / bool
+E The value can be tested directly, as in if loggedIn.
+X A string such as "yes" works, but it wastes memory and can be misspelled.
+T c Boolean
+T c bool
+T i string
+
+8 c explain
+Q A phone number such as 07700 900123 is stored as an integer. What goes wrong?
+A The **leading zero is lost**, because 07700 as a number is just 7700.
+P leading zero / leading 0 / zero disappears / zero is lost / lose the zero / loses the zero / loses the 0 / lose the 0 / 0 is lost / 0 at the start / zero at the start / 0 at the front / zero at the front / first zero / first 0 / starting zero / starting 0 / initial zero / initial 0 / drops the zero / drop the 0 / removes the zero / removes the 0 / 0 disappears / 0 goes
+E A phone number is a label, not a quantity, so it should be a string.
+X Nobody does arithmetic on a phone number, so it gains nothing from being a number.
+T c the leading zero is lost
+T c it would drop the 0 at the start
+T i it is stored as text
+
+9 c explain
+Q Why must a postcode be stored as a string?
+A It contains **letters** as well as digits.
+P letters / letter / characters / alphabet / not just numbers / not only numbers / mix / mixed / text
+E A postcode such as SW1A 1AA could never be an integer.
+X Being made of characters, not size, is what makes it a string.
+T c because it contains letters
+T c it has letters and numbers
+T i because it is a number
+
+10 c explain
+Q Why do account numbers usually suit strings rather than integers?
+A They are **labels, not quantities**: you never do arithmetic on them.
+P labels / label / identifier / identifiers / not quantities / not a quantity / not amounts / never do arithmetic / no arithmetic / not do arithmetic / not calculate / no calculations / never calculate / not used in calculations / leading zero / leading zeros / not maths / never add
+E Storing them as strings also keeps any leading zeros.
+X A string is not faster: it is chosen because it fits what the data is.
+T c because you never do arithmetic on them
+T c they are labels, not amounts
+T i because strings are faster
+
+11 c explain
+Q Give one reason why choosing the correct data type matters.
+A It affects **memory**, the **operations** that work on the value, **validation** and **accuracy**.
+P memory / space / storage / operations / errors / error / validation / validate / reject / rejected / accuracy / accurate / rounding / precision / calculations / arithmetic / multiply / concatenate
+E For example, an integer uses less memory than a real, and the wrong type causes errors.
+X Choosing the type is not about how the code looks.
+T c an integer uses less memory than a real
+T c the wrong type causes errors
+T i it makes the code look tidy
+
+12 s explain
+Q Why is money sometimes stored as a whole number of pence?
+A Reals are stored as **approximations**, so whole pence avoid **rounding errors**.
+P approximation / approximations / approximate / approximately / rounding / round / accuracy / accurate / precise / precision / exact / exactly
+E 0.1 + 0.2 is not exactly 0.3 as a real, but 10 + 20 pence is exactly 30.
+X Pence are not used because they take less typing: they are exact.
+T c to avoid rounding errors
+T c because reals are only approximations
+T i because pence are smaller
+
+13 c output
+Q Which data type is the result of the comparison `5 > 3`?
+A **Boolean**: the comparison is True.
+P boolean / bool / true
+E Every comparison gives True or False.
+X The result is not an integer, even though 5 and 3 are.
+T c Boolean
+T c True
+T i integer
+
+@ Casting
+
+14 f def
+Q What does casting do to a value?
+A It **converts** the value from **one data type to another**.
+P convert / converts / converting / conversion / converted / change type / changes type / changes the data type / change its type / changes its type / turns into / turn into / different type / another type / one type to another / different data type
+E int("57") casts the string "57" to the integer 57.
+X Casting does not change the value's meaning, only its type.
+T c it converts it to a different data type
+T c changes its type
+T i it deletes it
+
+15 f output
+Q What data type does `float("3.5")` produce?
+A A **real** (float): the number 3.5.
+P real / float / floating point
+E float() turns a string of digits with a decimal point into a real.
+X The result is no longer a string: the quotation marks are gone.
+T c real
+T c float
+T i string
+
+16 c output
+Q What does `str(42)` produce?
+A The **string** "42".
+P string / str / text
+E str() is needed before joining a number to text with +.
+X The result is not the number 42 any more, so it cannot be used in arithmetic.
+T c the string "42"
+T c a string
+T i the integer 42
+
+17 c explain
+Q What data type does `input()` always return in Python?
+A A **string**, even when the user types a number.
+P string / str / text
+E That is why int() or float() is needed before arithmetic.
+X Typing digits does not make the input an integer.
+T c a string
+T c str
+T i an integer
+
+18 c explain
+Q `age = input("Age: ")` is followed by `if age > 18:`. Why does this cause an error?
+A age is a **string**, and a string cannot be compared with a number: cast it with `int()` first.
+P string / str / text / not a number / isn't a number / int / integer / cast / convert / casting
+E int(input("Age: ")) makes age a number straight away.
+X 18 is fine: the problem is the type of age.
+T c because age is a string, not a number
+T c it needs int() first
+T i because 18 is too small
+
+19 c explain
+Q Why does `print("Total: " + 10)` cause an error in Python?
+A You cannot join a **string** to an **integer** with +: cast the number with `str(10)` first.
+P str / string / cast / convert / join / concatenate / concatenation / integer / int / number / different types / mix types / mixed types
+E print("Total: " + str(10)) prints Total: 10.
+X The brackets are not the problem: the types are.
+T c you need str(10) to join it to the text
+T c you can't join a string and an integer
+T i the brackets are wrong
+
+20 c term
+Q What is concatenation?
+A **Joining** two strings together into one longer string.
+P join / joins / joining / joined / combine / combines / combining / adding strings / put together / putting together / attach / stick together / sticking together
+E "Hello " + "Sam" gives "Hello Sam".
+X Concatenation is not numeric addition: "5" + "3" gives "53".
+T c joining strings together
+T c putting two strings together to make one
+T i adding two numbers
+
+21 c output
+Q What does `bool(1)` produce?
+A **True**.
+P true
+E 1 is treated as True, and 0 as False.
+X The result is a Boolean, not the number 1.
+T c True
+T c true
+T i False
+
+22 c output
+Q What does `int(3.9)` produce in Python?
+A **3**: int() cuts off the decimal part instead of rounding.
+P 3
+E Use round() if you want the nearest whole number.
+X int() does not round up to 4.
+T c 3
+T c three
+T i 4
+
+23 c output
+Q What is `int("12") + 5`?
+A **17**: "12" becomes the number 12, then 5 is added.
+P 17
+E Casting first means + adds instead of joining.
+X It is not 125: that would only happen if both were strings.
+T c 17
+T c seventeen
+T i 125
+
+24 s scen need=2
+Q A program reads two prices with `input()` and adds them. Which cast should it use, and why?
+A **float()**, because prices have a **decimal part**, and input() gives a string.
+P float / real
+P decimal / decimals / pence / string / text / input gives
+E int() would fail on 4.75 or lose the pence.
+X Without a cast, + would join the two strings.
+T c float, because prices have decimals
+T p float
+T i int
+
+25 c explain
+Q Why does `int("hello")` cause a problem?
+A The text **is not a number**, so it **cannot be converted**, and the program stops with an error.
+P not a number / isn't a number / no digits / not numeric / letters / can't convert / cannot convert / can't be converted / cannot be converted / error / crash / crashes / invalid
+E Validation should check input is numeric before casting it.
+X It does not give 0: it causes an error.
+T c because hello is not a number, so it causes an error
+T c letters cannot be converted to an integer
+T i it gives 0
+
+26 c compare
+Q Which usually uses less memory: an integer or a real?
+A An **integer**.
+P integer / int
+E Across millions of records, the difference adds up.
+X A real is not smaller just because its values can be small.
+T c integer
+T c an integer
+T i real
+
+27 c explain
+Q How can declaring a value as an integer help with validation?
+A In many languages, **non numeric input is rejected** automatically.
+P reject / rejects / rejected / refuse / refused / not accepted / won't accept / not accept / can't enter letters / only numbers / only whole numbers / non numeric / error
+E The program cannot end up with letters where it expected a number.
+X It does not make input faster.
+T c non numeric input is rejected
+T c it won't accept letters
+T i it makes input faster
+
+28 c scen
+Q Which data type suits a single answer letter in a quiz, such as A, B, C or D?
+A **Character**, because it is one single character.
+P character / char / string
+E Python has no separate character type, so it uses a string of length 1.
+X Boolean only allows two values, but there are four letters here.
+T c character
+T c char
+T i Boolean
+
+29 s explain
+Q A year is often stored as an integer, even though nobody adds years together. Why?
+A Years are **compared and sorted as numbers**.
+P compare / compared / comparing / comparison / sort / sorted / sorting / order / ordered / greater / earlier / later / difference / subtract / age
+E Whether you will do arithmetic is a useful guide, not a fixed rule.
+X A year has no letters, but that alone does not decide its type.
+T c because years are compared and sorted as numbers
+T c so you can work out which year is later
+T i because years have letters
+
+30 c misc
+Q A student stores whether a door is open as the string "yes". Why is a Boolean better?
+A A door has **only two states**, and a Boolean **uses less memory** and **cannot be misspelled**.
+P true or false / true false / open or closed / open closed / 2 states / 2 values / 2 options / 2 possible / less memory / smaller / tested directly / misspell / misspelled / spelling / typos / typo / consistent / simpler
+E A string could hold "Yes", "yes" or "y", which all have to be checked.
+X A string is not more accurate than a Boolean here.
+T c because a door only has two states, true or false
+T c a Boolean uses less memory than a string
+T i strings are more accurate
