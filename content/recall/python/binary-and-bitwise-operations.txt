@@ -1,0 +1,291 @@
+@ Two's complement
+
+1 c misc
+Q In 8 bit two's complement, what is the place value of the leftmost bit?
+A `-128`
+P -128 / minus 128 / negative 128
+W +128 / plus 128 / 256
+E It is the only column with a negative value.
+X In unsigned binary it is worth 128.
+T c -128
+T i +128
+
+2 c calc
+Q What denary number is `11111110` in 8 bit two's complement?
+A `-2`
+P -2 / minus 2 / negative 2
+W 254 / -1 / 2 or
+E `-128 + 64 + 32 + 16 + 8 + 4 + 2`.
+X 254 would be right for unsigned binary.
+T c -2
+T i 254
+
+3 c calc
+Q Write minus 12 in 8 bit two's complement.
+A **11110100**.
+P 11110100 / 1111 0100
+W 10001100 / 11110011 / 00001100
+E 12 is 00001100. Invert it to get 11110011, and then add 1.
+X 10001100 uses a sign bit with the ordinary value, which is a different method.
+T c 11110100
+T i 11110011
+
+4 c output
+Q What does this program display?
+```python
+print(format(-3 & 0xFF, "08b"))
+```
+A **11111101**.
+P 11111101 / 1111 1101
+W 00000011 / 10000011
+E Masking with `0xFF` keeps 8 bits, which shows the two's complement pattern.
+X It is not the pattern for 3 with a 1 in front.
+T c 11111101
+T i 00000011
+
+5 c explain need=2
+Q What two steps change a positive binary number into its negative in two's complement?
+A **Invert** every bit, and then **add 1**.
+P invert / inverts / flip / flips / swap / swaps / opposite / reverse each bit / change every bit / not every bit / change 0 to 1 / 0s to 1s / 1s to 0s
+P add 1 / add one / adds 1 / adds one / plus 1 / plus one / + 1
+W subtract 1 / put a 1 at the front
+E The same two steps change it back again.
+X Stopping after the first step gives an answer that is 1 too small.
+T c flip all the bits then add 1
+T p flip all the bits
+T i put a 1 at the front
+
+6 c calc
+Q What is the range of 5 bit two's complement?
+A `-16` to **15**.
+P all: -16 & 15 / all: minus 16 & 15 / all: negative 16 & 15
+W 0 to 31 / 16 or
+E The columns are `-16`, 8, 4, 2 and 1.
+X There is one more negative number than positive.
+T c -16 to 15
+T i 0 to 31
+
+7 c explain
+Q In 8 bits, 90 + 60 gives a negative number. Why?
+A **Overflow**: 150 is **larger than 127**, the biggest value that fits.
+P overflow / overflows / overflowed / larger than 127 / bigger than 127 / more than 127 / greater than 127 / above 127 / over 127 / too big / too large / doesn't fit / does not fit / can't fit / cannot fit / not enough bits / out of range
+W 90 is negative / underflow / rounding
+E The result has a 1 in the sign bit.
+X The addition itself was done correctly.
+T c overflow because 150 is too big
+T i rounding
+
+8 c explain
+Q Why is two's complement better than using the first bit only as a plus or minus sign?
+A Subtraction can be done by **adding**, and there is only **one zero**.
+P aren't two zeros / isn't two zeros / not two zeros / one zero / only one zero / two zeros / two zeroes / +0 and -0 / no negative zero / by adding / with addition / as addition / same circuit / addition works / adding works / add normally / simpler arithmetic / easier arithmetic / easier to add / easier to calculate / easier calculations / adder
+W it uses fewer bits / it is shorter
+E The processor needs no separate circuit for subtraction.
+X Both methods use the same number of bits.
+T c because there is only one zero and you can subtract by adding
+T i it uses fewer bits
+
+9 c calc
+Q What is the hexadecimal for `11010111`?
+A **D7**.
+P d7
+W 7d / 215 / 137
+E 1101 is 13, which is D, and 0111 is 7.
+X 215 is the denary value.
+T c D7
+T i 7D
+
+@ Bitwise operations
+
+10 c calc
+Q What is `1101 AND 1011`?
+A **1001**.
+P 1001
+W 1111 / 0110
+E Only the first and last columns have two 1s.
+X 1111 would be the OR.
+T c 1001
+T i 1111
+
+11 c calc
+Q What is `1101 XOR 1011`?
+A **0110**.
+P 0110 / 110
+W 1001 / 1111
+E The bits differ in the two middle columns.
+X XOR gives 0 when both bits are 1.
+T c 0110
+T i 1111
+
+12 c output
+Q What does this program display?
+```python
+print(6 << 3)
+```
+A **48**.
+P 48
+W 18 / 24 / 63
+E Three left shifts multiply by 8.
+X It is not 6 times 3.
+T c 48
+T i 18
+
+13 c output
+Q What does this program display?
+```python
+print(45 >> 2)
+```
+A **11**.
+P 11
+W 22 / 11.25 / 43 / 90
+E 45 divided by 4, with the remainder dropped.
+X The answer is always a whole number.
+T c 11
+T i 22
+
+14 c scen
+Q You want to turn one bit of `flags` on and leave the rest alone. Which bitwise operation do you use with a mask?
+A **OR** with a mask that has a 1 in that position.
+P or with / bitwise or / an or / the or / use or / or operator / or operation / or mask / all: or / |
+W and with / an and / bitwise and / use and / xor / not with
+E OR with 1 gives 1, and OR with 0 changes nothing.
+X XOR would turn the bit off if it was already on.
+T c OR
+T c |
+T i XOR
+
+15 c scen
+Q Which bitwise operation tests whether one bit is 1, by hiding all the others?
+A **AND** with a mask that has a 1 only in that position.
+P and with / bitwise and / an and / the and / use and / and operator / and operation / and mask / all: and / &
+W or with / an or / bitwise or / use or / xor / not with
+E The result is zero if the bit was 0, and not zero if it was 1.
+X OR would leave all the other bits in the answer.
+T c AND
+T c &
+T i OR with a mask
+
+16 s output
+Q What does this program display?
+```python
+flags = 0b1011
+flags = flags & ~0b0010
+print(format(flags, "04b"))
+```
+A **1001**.
+P 1001
+W 1011 / 0010 / 1111
+E ANDing with the inverted mask clears bit 1.
+X The other bits are not changed.
+T c 1001
+T i 1011
+
+17 s output
+Q What does this program display?
+```python
+x = 0b0101
+x = x ^ 0b0110
+x = x ^ 0b0110
+print(format(x, "04b"))
+```
+A **0101**.
+P 0101 / 101
+W 0011 / 0110 / 0000
+E XOR with the same value twice brings back the original.
+X This is why XOR is used in simple encryption.
+T c 0101
+T i 0011
+
+18 s explain
+Q What does `n & 1` tell you about a whole number n?
+A Whether it is **odd**: the last bit is 1 for odd numbers.
+P odd / even / last bit / lowest bit / least significant / rightmost bit
+W negative / is it 1 / prime
+E 7 is 0111 and 8 is 1000.
+X It does not test whether n equals 1.
+T c if it is odd or even
+T i if it is prime
+
+@ Floating point
+
+19 c explain
+Q Why does `0.1 + 0.2` give a tiny error?
+A 0.1 **cannot be stored exactly** in binary: it is a **recurring** fraction.
+P exactly / exact / recurring / recurs / repeats / repeating / infinite / for ever / forever / never ends / cut off / rounded / approximate / approximation / not precise / isn't precise / not accurate / isn't accurate / can't be stored / cannot be stored / can't be represented / cannot be represented / can't store / cannot store
+W python has a bug / the computer is old
+E It is like trying to write a third as a decimal.
+X It is not a fault in Python: nearly every language does this.
+T c because 0.1 can't be stored exactly in binary
+T i python has a bug
+
+20 c scen
+Q How should a program compare two floating point numbers, `a` and `b`?
+A Check that they are **close enough**, for example with `math.isclose(a, b)`.
+P close / isclose / near / nearly / difference / small gap / tolerance / within / abs / round / rounded
+W a == b / with ==
+E Tiny errors make an exact test unreliable.
+X `a == b` can be False when the numbers look the same.
+T c check that the difference is very small
+T i a == b
+
+21 c compare need=2
+Q In a floating point number, what do the mantissa and the exponent each decide?
+A The **mantissa** decides the **precision**; the **exponent** decides the **range**.
+P pair: mantissa ~ precision / accuracy / digits / significant figures / how precise / how accurate / precise / accurate
+P pair: exponent ~ range / size / how big / how large / where the point / position of the point / how far the point / binary point / moves the point / magnitude
+E With a fixed number of bits, more of one means less of the other.
+X They are not two halves of one whole number.
+T c the mantissa gives the precision and the exponent gives the range
+T i the exponent gives the precision and the mantissa gives the range
+
+22 s calc
+Q A mantissa is `0.1100000` and the exponent is 3. What is the denary value?
+A **6**.
+P 6
+W 0.75 / 3 / 12 / 24
+E 0.11 in binary is 0.75, and 0.75 times 8 is 6.
+X The exponent moves the point; it is not added.
+T c 6
+T i 0.75
+
+23 s misc
+Q How can you see that a positive floating point number is normalised?
+A Its mantissa starts **01**.
+P 01 / 0.1 / 0 then 1 / 0 followed by 1 / 0 followed by a 1 / 0 and then a 1 / 0 then a 1 / first two bits are different / first two bits differ / zero then one
+W 00 / 10 / 11 / starts with 1
+E The first two bits are different, so no bits are wasted.
+X A negative one starts 10.
+T c it starts with 01
+T i it starts with 00
+
+24 s scen
+Q To normalise a number, its mantissa is shifted 3 places to the left. What happens to the exponent?
+A It goes **down by 3**.
+P down by 3 / down by three / subtract 3 / subtracts 3 / minus 3 / take away 3 / takes away 3 / decreases by 3 / decrease by 3 / decreased by 3 / reduced by 3 / reduces by 3 / 3 less / three less / goes down / decreases / smaller / - 3
+W goes up / increases / add 3 / stays the same / up by 3
+E The mantissa is 8 times larger, so the exponent must fall to keep the value the same.
+X Raising it would make the number 64 times too large.
+T c it decreases by 3
+T i it increases by 3
+
+@ Characters
+
+25 c explain
+Q Why was Unicode needed when ASCII already existed?
+A ASCII has only **128** codes, which is **not enough** for every language and symbol.
+P can't do other / can't do all / can't show / cannot show / doesn't have / does not have / doesn't cover / 128 / not enough / isn't enough / too few / more characters / other languages / all languages / every language / different languages / more languages / other alphabets / foreign / emoji / emojis / chinese / arabic / only english / only has english / more symbols / limited
+W ascii was too large / ascii is wrong / to save space
+E Unicode covers every writing system, and emoji.
+X Unicode can take more space, not less.
+T c ASCII does not have enough codes for other languages
+T i to save space
+
+26 s exam self exam=4
+Q Calculate 20 take away 37 in 8 bit two's complement. Show your working and check the answer in denary.
+A 20 is 00010100. 37 is 00100101. Invert it to get 11011010, and add 1 to get 11011011, which is minus 37. Adding 00010100 and 11011011 gives 11101111. In denary that is `-128 + 64 + 32 + 8 + 4 + 2 + 1`, which is minus 17.
+P 20 and 37 are written correctly in binary
+P 37 is inverted and 1 is added, giving 11011011
+P The two patterns are added, giving 11101111
+P The answer is checked as minus 17
+E Show the carries, because they can earn marks.
+X There is no carry out of the top bit here, and that is not an error.

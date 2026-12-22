@@ -1,0 +1,306 @@
+@ Finite state machines
+
+1 c misc need=4
+Q Name the four things that describe a finite state machine.
+A Its **states**, its **start state**, its **inputs** and its **transitions**.
+P states / set of states / list of states
+P start state / starting state / initial state / start
+P inputs / input / alphabet / symbols
+P transitions / transition / arrows / rules / next state
+W tape / stack
+E An acceptor also has accepting states.
+X It has no tape and no other memory.
+T c states, start state, inputs, transitions
+T p states and inputs
+T i tape
+
+2 c scen
+Q A turnstile is locked. A person pushes it, pays a coin, and pushes again. The first push does nothing, a coin unlocks it, and a push on an unlocked turnstile locks it. What is its state now?
+A **Locked**.
+P locked
+W unlocked
+E locked, then locked, then unlocked, then locked.
+X It is not left open: the last push locks it behind the person.
+T c locked
+T i unlocked
+
+3 c output
+Q What does this program display?
+```python
+table = {("A", "0"): "A", ("A", "1"): "B", ("B", "0"): "C", ("B", "1"): "B",
+         ("C", "0"): "A", ("C", "1"): "B"}
+state = "A"
+for bit in "1010":
+    state = table[(state, bit)]
+print(state)
+```
+A **C**.
+P c
+W b / state a
+E The states are A, B, C, B, C.
+X The machine does not go back to the start between inputs.
+T c C
+T i B
+
+4 c scen
+Q A drawing has no arrow for the input `x` from state S1, and the machine reads an `x` there. What happens to the string?
+A It is **rejected**.
+P reject / rejected / rejects / not accepted / isn't accepted / dead state / fails / invalid
+W accepted / ignored / skipped
+E Drawings leave out the dead state to stay readable.
+X The machine does not skip the symbol and carry on.
+T c it is rejected
+T i it is ignored
+
+5 c scen
+Q How many states does an acceptor need to tell whether the number of 0s read so far is odd or even?
+A **2**.
+P 2 / two states / one for odd / one for even / all: two
+W 1 or / 10 / as many as the 0s
+E One state stands for even and the other for odd.
+X It does not need a state for every 0 that it reads.
+T c 2
+T i 10
+
+6 c scen
+Q A traffic light cycles through red, red and amber, green, and amber. How many states does it have?
+A **4**.
+P 4 / four
+W 3 / 2
+E Red and amber together is a state of its own, because it leads to green.
+X Counting only the three colours is a common mistake.
+T c 4
+T i 3
+
+7 s output
+Q What does this program display?
+```python
+r = 0
+for bit in "1011":
+    r = (2 * r + int(bit)) % 3
+print(r)
+```
+A **2**.
+P 2
+W 0 / 1 or / 11 / 2 or / or 2
+E 1011 is 11 in denary, and 11 divided by 3 leaves 2.
+X r can only ever be 0, 1 or 2, so three states are enough.
+T c 2
+T i 11
+
+8 s misc
+Q On an arrow of a Mealy machine is the label `1 / 0`. What do the two parts mean?
+A It **reads 1** and **outputs 0**.
+P all: 1 & 0 & read & output / all: 1 & 0 & reads & outputs / all: input 1 & output 0 / seq: input & output / seq: reads & writes / seq: read & write / seq: reads & outputs / seq: read & output / seq: in & out
+W divided by / seq: output & input
+E An acceptor's arrows have only the input.
+X It has nothing to do with division.
+T c input 1, output 0
+T i 1 divided by 0
+
+9 s explain
+Q How is a finite state machine like a function that has no other variables than one called `state`?
+A Its **state** is its **only memory**: it cannot recall earlier inputs.
+P only memory / only thing it remembers / all it remembers / all it knows / only remembers / only knows / no other memory / nothing else / can't remember / cannot remember / doesn't remember / does not remember / forgets / no memory of
+W it remembers everything / it is fast
+E Two different histories that reach the same state are treated alike.
+X It does not keep a list of what it has read.
+T c the state is all it can remember
+T i it remembers everything
+
+@ Regular expressions
+
+10 c misc
+Q Which of these does the pattern `ca*t` match in full: `ct`, `cat`, `caat`?
+A **All three**.
+P all three / all of them / every one / all: ct & cat & caat / all match / each of them / all 3 / they all
+W only cat / two of them
+E `a*` means zero or more, so `ct` counts too.
+X The star does not mean "one or more"; that is `+`.
+T c all of them
+T i only cat
+
+11 c misc
+Q Which quantifier means "one or more"?
+A `+`
+P + / plus / plus sign
+W * / ? / star
+E `go+l` matches `gol` and `gool`, but not `gl`.
+X `*` allows none at all.
+T c +
+T i *
+
+12 c misc
+Q In the pattern `colou?r`, what does the question mark do to the u?
+A It makes it **optional**: zero or one u.
+P optional / may be missing / can be missing / might be missing / may or may not / might or might not / can be there or not / there or not / zero or one / 0 or 1 / once or not at all / not needed / doesn't need to be / does not need to be / doesn't have to be / does not have to be / isn't needed / with or without
+W one or more / any character / it repeats
+E The pattern matches both `color` and `colour`.
+X Zero or more would be `*`, which also matches `colouuur`.
+T c it's optional
+T c the u can be there or not
+T i one or more
+
+13 c output
+Q What does this program display?
+```python
+import re
+print(re.findall(r"\d+", "Room 12, floor 3"))
+```
+A `['12', '3']`
+P seq: 12 & 3
+W 1, 2, 3 / 123
+E `\d+` takes as many digits as it can at each place.
+X The digits 1 and 2 are kept together.
+T c ['12', '3']
+T i ['1', '2', '3']
+
+14 c compare
+Q What is the difference between `re.search` and `re.fullmatch`?
+A `search` finds a match **anywhere**; `fullmatch` needs the **whole string** to match.
+P all: search & anywhere / all: search & any part / all: search & any place / all: search & somewhere / all: fullmatch & whole / all: fullmatch & entire / all: fullmatch & all of / all: fullmatch & everything
+W seq: fullmatch & anywhere / search is slower
+E Use `fullmatch` to validate an input.
+X `re.match` is different again: it checks only from the start.
+T c search looks anywhere in the string but fullmatch needs the whole string
+T i search is slower
+
+15 c scen
+Q Which class name fits the pattern `\d{2}[A-Z]` in full: `9C`, `10b`, `11D` or `12EF`?
+A **11D**: two digits and then one capital letter.
+P 11d
+W 9c / 10b / 12ef
+E `{2}` means exactly two of the item before it.
+X `10b` fails because `[A-Z]` allows only capital letters.
+T c 11D
+T i 10b
+
+16 s output
+Q What does this program display?
+```python
+import re
+pattern = r"[A-Z]{2}\d{3}"
+print(bool(re.fullmatch(pattern, "AB1234")))
+```
+A **False**.
+P false
+W true
+E The pattern allows exactly three digits, and there are four.
+X `re.match` would have been truthy here, because the start matches.
+T c False
+T i True
+
+17 s output
+Q What does this program display?
+```python
+import re
+print(re.findall(r"b.t", "bat b.t boot"))
+```
+A `['bat', 'b.t']`
+P seq: bat & b.t
+W boot / only bat
+E The dot matches any one character, including a real dot.
+X `boot` has two characters between b and t.
+T c ['bat', 'b.t']
+T i ['b.t', 'boot']
+
+18 s explain
+Q Why are patterns written as raw strings, such as `r"\d+"`?
+A So that Python does not treat a **backslash** as the start of an **escape** before `re` sees it.
+P escape / escapes / escaped / escape sequence / escape character / backslash / backslashes / leaves the string alone / not change / doesn't change / does not change
+W it runs faster / r means regex / r stands for read
+E Without the r, `"\b"` would become a backspace character.
+X The r stands for raw, not for regular expression.
+T c so the backslashes aren't treated as escape characters
+T i r means regex
+
+19 s output
+Q What does this program display?
+```python
+import re
+print(re.findall(r"\(.+?\)", "(a)(b)"))
+```
+A `['(a)', '(b)']`
+P seq: a & b
+W only one item / (a)(b) as one
+E `.+?` takes as little as it can.
+X Without the `?` there would be one long match.
+T c ['(a)', '(b)']
+T i only one item
+
+20 s scen
+Q Which strings of the letters a and b does the regular expression `(ab)+` describe?
+A One or more copies of **ab**: `ab`, `abab`, `ababab` ...
+P repeated ab / ab repeated / repeats of ab / repeating ab / ab over and over / copies of ab / one or more ab / ab one or more / all: ab & abab / ab, abab / ab and abab / any number of ab / ab again and again
+W any a then any b / aabb / a followed by many bs
+E The brackets make the plus apply to both letters.
+X `ab+` would mean one a and then one or more b.
+T c ab, abab, ababab and so on
+T i aabb
+
+@ Regular languages and their limits
+
+21 c misc
+Q What are the languages called that a finite state machine can accept and a regular expression can describe?
+A **Regular** languages.
+P regular language / regular languages / all: regular / they are regular
+W natural / context free / high level / finite languages
+E The two descriptions are exactly as powerful as each other.
+X They are not all finite: `a*` describes infinitely many strings.
+T c regular languages
+T i natural languages
+
+22 s scen
+Q Can a finite state machine accept exactly the strings with some a's followed by the same number of b's? Give the reason.
+A **No**: it would have to **count without a limit**, and it has a **fixed number of states**.
+P can't count / cannot count / can't keep count / not able to count / count without / count / counting / fixed number / finite number of states / limited number of states / limited states / finite states / not enough states / can't remember how many / cannot remember how many / doesn't remember how many / no memory / limited memory / finite memory / needs a stack / need a stack / unlimited
+W yes / the letters are too long
+E A machine with a stack can do it: push for each a, and pop for each b.
+X Adding more states only raises the limit.
+T c no because it can't count how many a's there were
+T i yes
+
+23 s misc
+Q What extra memory lets a machine check any depth of nested brackets?
+A A **stack**.
+P stack
+W queue / heap / a second state / array / tape is needed
+E Push on an opening bracket, and pop on a closing one.
+X A tape would work too, but it is more than is needed.
+T c a stack
+T i a queue
+
+24 c scen
+Q Name one place in a real system where a finite state machine is used.
+A For example, a **vending machine**, a **lift**, a **network protocol**, a **lexer** or a **game enemy**.
+P vending / lift / lifts / elevator / protocol / protocols / tcp / lexer / regex engine / compiler / traffic light / traffic lights / game / games / turnstile / washing machine / door / doors / alarm / ticket machine / parking / barrier / character
+W a spreadsheet / word processor
+E Each has a small number of states and clear rules for moving between them.
+X A system that must remember unlimited data needs more than this.
+T c traffic lights
+T i a spreadsheet
+
+25 s trace
+Q This machine accepts a string if it finishes in state `Q2`. Is `abb` accepted, and where does it finish?
+```python
+table = {("Q0", "a"): "Q1", ("Q0", "b"): "Q0",
+         ("Q1", "a"): "Q1", ("Q1", "b"): "Q2",
+         ("Q2", "a"): "Q1", ("Q2", "b"): "Q0"}
+```
+A **No**: it finishes in `Q0`.
+P q0
+W q1 / yes / finishes in q2
+E Q0, then Q1, then Q2, then Q0.
+X Passing through Q2 is not enough: only the last state counts.
+T c no, it ends in Q0
+T i yes
+
+26 s exam self exam=4
+Q Design a finite state machine that accepts binary strings ending in 01. Name each state, and give the start state, the accepting state and every transition.
+A Three states are enough. S0 is the start: nothing useful has been seen. S1 means that the last bit was 0. S2 means that the last two bits were 01, and it is the accepting state. From S0, 0 goes to S1 and 1 stays in S0. From S1, 0 stays in S1 and 1 goes to S2. From S2, 0 goes to S1 and 1 goes to S0.
+P The states are named, with a start state and one accepting state
+P The transitions on 0 all lead to the state that means "last bit was 0"
+P A 1 after a 0 leads to the accepting state
+P Both transitions out of the accepting state are correct: 0 to S1 and 1 to S0
+E Test it with 01, 1101 and 010. Only the first two should be accepted.
+X Forgetting the arrows out of the accepting state is the most common mistake.

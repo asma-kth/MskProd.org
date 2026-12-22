@@ -1,0 +1,332 @@
+@ Keys and relationships
+
+1 c scen
+Q A flat file stores a customer's phone number with each of 9 orders. The number changes. What could go wrong?
+A Some copies might **not be changed**, so the data becomes **inconsistent**.
+P inconsistent / inconsistency / not be changed / not changed / not all changed / not all be changed / not updated / not be updated / not all updated / not all be updated / missed / miss some / some are missed / forget / forgotten / different numbers / different phone numbers / two numbers / don't match / do not match / not match / disagree / wrong number / old number / out of date / update anomaly / some copies / some of them / 9 times / nine times / every order / all 9
+W nothing at all / the orders are deleted
+E This is an update anomaly.
+X The orders themselves are not lost.
+T c some of the orders might still have the old number
+T i the orders are deleted
+
+2 c scen
+Q In a flat file of orders, a new product cannot be added until someone orders it. What is this problem called?
+A An **insertion anomaly**.
+P insertion / insert
+W deletion / update / delete
+E Facts about products have no table of their own.
+X A deletion anomaly loses a fact that you wanted to keep.
+T c insertion anomaly
+T i deletion anomaly
+
+3 c def
+Q What is a composite key?
+A A primary key made from **two or more attributes** together.
+P two or more / more than one / two attributes / two fields / two columns / several attributes / several fields / multiple attributes / multiple fields / multiple columns / combination / combined / combines / made of two / made up of two / joined together
+W a key in another table / a foreign key / only one field / a single field
+E OrderID and ProductID together can identify one line of an order.
+X Neither part is unique on its own.
+T c a primary key made of more than one field
+T i a key in another table
+
+4 c scen
+Q One author writes many books, and each book here has one author. In which table does the foreign key go?
+A In the **Book** table, on the **many** side.
+P book / books / many side / the many
+W author table / in author / the one side
+E Each book stores the AuthorID of its author.
+X An author row could not hold a list of books.
+T c the Book table
+T i author table
+
+5 c scen
+Q Students take many courses, and courses have many students. How is this stored in a relational database?
+A With a **link table** that holds a **foreign key** to each.
+P link table / linking table / junction table / joining table / join table / bridge table / third table / extra table / another table / new table / intermediate table / enrolment / enrollment / both keys / two foreign keys / foreign key to each / foreign keys from both / foreign keys to both
+W a list in each cell / two primary keys in student / in one table
+E Each row of the link table joins one student to one course.
+X A many to many relationship cannot be stored directly.
+T c with a link table containing both foreign keys
+T i a list in each cell
+
+6 c output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("PRAGMA foreign_keys = ON")
+db.execute("CREATE TABLE Team (ID INTEGER PRIMARY KEY)")
+db.execute("CREATE TABLE Player (Name TEXT, TeamID INTEGER REFERENCES Team(ID))")
+db.execute("INSERT INTO Team VALUES (1)")
+try:
+    db.execute("INSERT INTO Player VALUES ('Ann', 2)")
+    print("Added")
+except sqlite3.IntegrityError:
+    print("Refused")
+```
+A **Refused**.
+P refused
+W added
+E There is no team 2, so the foreign key would point to nothing.
+X This is referential integrity at work.
+T c Refused
+T i Added
+
+@ Normalisation
+
+7 c scen
+Q A cell in a table holds `Maths, Art, French`. Which normal form does this break?
+A **First** normal form: each cell must hold **one value**.
+P first / 1nf / 1st
+W second / third / 2nf / 3nf
+E Each subject needs a row of its own.
+X Second normal form is about parts of a key.
+T c first normal form
+T i third normal form
+
+8 c scen
+Q The key of a table is OrderID and ProductID together. ProductName depends only on ProductID. What kind of dependency is this?
+A A **partial** dependency.
+P partial / part of the key / only part
+W transitive / full / functional
+E It breaks second normal form.
+X A transitive dependency does not involve part of the key.
+T c partial dependency
+T i transitive dependency
+
+9 c scen
+Q In a Student table with the key StudentID, TutorRoom depends on TutorName. What kind of dependency is this?
+A A **transitive** dependency.
+P transitive / non key attribute / non-key attribute / not on the key / not the key
+W partial / full
+E It breaks third normal form, so tutors need a table of their own.
+X It is not partial, because the key has only one part.
+T c transitive dependency
+T i partial dependency
+
+10 c misc
+Q Complete the saying about third normal form: every attribute depends on the key, the whole key, and ...
+A ... **nothing but the key**.
+P nothing but / only the key / nothing except / nothing else
+W the foreign key / half the key / every other attribute
+E The three parts match first, second and third normal form.
+X Depending on another attribute breaks the rule.
+T c nothing but the key
+T i every other attribute
+
+11 c explain
+Q What is the main aim of normalisation?
+A To remove **repeated data**, and the **anomalies** it causes.
+P repeated / repetition / repeating / duplicate / duplicates / duplicated / duplication / redundant / redundancy / anomaly / anomalies / inconsistent / inconsistency / stored once
+W make the tables bigger / make queries shorter / encrypt
+E Each fact is then stored once.
+X Queries often become longer, because the tables must be joined.
+T c to get rid of duplicate data
+T i make queries shorter
+
+12 s scen
+Q A table is split into several tables to reach third normal form. What is one drawback?
+A Queries need **joins**, so they can be **slower** or more complex.
+P join / joins / joined / joining / slower / slow / more complex / more complicated / complex queries / complicated queries / longer queries / harder to write / harder to query / more tables
+W data is repeated / anomalies return
+E Some systems repeat a little data on purpose, for speed.
+X The data is no longer repeated.
+T c you have to join the tables so queries are slower
+T i data is repeated
+
+@ SQL
+
+13 c output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE Author (ID INTEGER, Name TEXT);
+CREATE TABLE Book (Title TEXT, AuthorID INTEGER);
+INSERT INTO Author VALUES (1, 'Khan'), (2, 'Lee');
+INSERT INTO Book VALUES ('Sea', 2), ('Sky', 1);
+""")
+row = db.execute("""SELECT Author.Name FROM Book
+    JOIN Author ON Book.AuthorID = Author.ID
+    WHERE Book.Title = 'Sea'""").fetchone()
+print(row[0])
+```
+A **Lee**.
+P lee
+W khan / sea / 2
+E Sea has AuthorID 2, which matches Lee.
+X The order of the rows in the tables does not matter.
+T c Lee
+T i Khan
+
+14 c scen
+Q Tables `Pet` and `Owner` share OwnerID. Write the part of the query that joins them, after `FROM Pet`.
+A `JOIN Owner ON Pet.OwnerID = Owner.OwnerID`
+P all: join owner & pet.ownerid = owner.ownerid / all: join owner & owner.ownerid = pet.ownerid / all: join & on & ownerid = / all: join & on & = owner.ownerid / all: join & on & = pet.ownerid
+W where pet = owner
+E `ON` says which columns must match.
+X Without `ON`, every pet would be paired with every owner.
+T c JOIN Owner ON Pet.OwnerID = Owner.OwnerID
+T i WHERE Pet = Owner
+
+15 c output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE Sale (Shop TEXT, Amount INTEGER);
+INSERT INTO Sale VALUES ('York', 10), ('Leeds', 30), ('York', 25);
+""")
+for row in db.execute("SELECT Shop, SUM(Amount) FROM Sale GROUP BY Shop ORDER BY Shop"):
+    print(row[0], row[1])
+```
+A **Leeds 30**, then **York 35**.
+P seq: leeds & 30 & york & 35
+W york 10 / york 25
+E The two York rows become one group, and their amounts are added.
+X There is one line for each shop, not for each sale.
+T c Leeds 30 York 35
+T i York 10 Leeds 30 York 25
+
+16 c compare need=2
+Q What is the difference between `WHERE` and `HAVING`?
+A `WHERE` filters **rows before** grouping; `HAVING` filters **groups after** it.
+P pair: where ~ rows / row / records / record / before / individual
+P pair: having ~ groups / group / after / aggregate / aggregates / totals / sum / count
+W seq: having & rows & where
+E `HAVING SUM(Amount) > 50` needs the totals to exist first.
+X They cannot simply be swapped.
+T c WHERE filters rows before grouping and HAVING filters groups after
+T i HAVING filters rows before grouping and WHERE filters groups after
+
+17 c scen
+Q Write the end of a query, `SELECT Shop FROM Sale GROUP BY Shop` ..., that keeps only shops with more than 5 sales.
+A `HAVING COUNT(*) > 5`
+P having count(*) > 5 / all: having & count & > 5 / all: having & count & >= 6
+W where count / where > 5
+E The count does not exist until the rows have been grouped.
+X `WHERE COUNT(*) > 5` is an error.
+T c HAVING COUNT(*) > 5
+T i WHERE COUNT(*) > 5
+
+18 c misc
+Q Which aggregate function gives the mean of a column?
+A `AVG`
+P avg / average
+W mean() / sum / count / max
+E `SELECT AVG(Mark) FROM Result` is an example.
+X SQL has no function called `MEAN`.
+T c AVG
+T i COUNT
+
+19 s output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE Mark (Name TEXT, Score INTEGER);
+INSERT INTO Mark VALUES ('Ann', 40), ('Bo', 80), ('Cy', 60), ('Di', 90);
+""")
+for row in db.execute("""SELECT Name FROM Mark
+    WHERE Score > (SELECT AVG(Score) FROM Mark) ORDER BY Name"""):
+    print(row[0])
+```
+A **Bo**, then **Di**.
+P seq: bo & di
+W ann / cy
+E The average is 67.5, and only two scores are above it.
+X The query in brackets is worked out first.
+T c Bo Di
+T i Cy
+
+@ Transactions
+
+20 c explain
+Q Buying a ticket takes money and reserves a seat. Why should both be in one transaction?
+A So that **both happen or neither does**.
+P both happen / both or neither / all or nothing / all or none / either both / neither happens / neither does / neither one / both work / both succeed / both are done / both must / undone / undo / rolled back / rollback / roll back / not one without / one without the other / half done / half finished / paid but / pay but / pay without / no seat / lose money / losing money
+W it is faster / it saves disk space
+E If the second step fails, the first is undone.
+X It is not mainly about speed.
+T c so you don't pay without getting a seat because it's all or nothing
+T i it is faster
+
+21 c misc need=4
+Q What do the four letters of ACID stand for?
+A **Atomicity**, **consistency**, **isolation** and **durability**.
+P atomicity / atomic
+P consistency / consistent
+P isolation / isolated
+P durability / durable
+W accuracy / integrity / data / access
+E They are the promises that a database makes about transactions.
+X The D is not for data.
+T c atomicity, consistency, isolation, durability
+T p atomicity and consistency
+T i accuracy, access
+
+22 c scen
+Q The power fails one second after a payment has been committed, and the payment is still there afterwards. Which ACID property is this?
+A **Durability**.
+P durability / durable
+W atomicity / consistency / isolation
+E A committed change survives a crash.
+X Atomicity is about all or nothing.
+T c durability
+T i atomicity
+
+23 s output
+Q What does this program display?
+```python
+import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE Pot (Coins INTEGER)")
+db.execute("INSERT INTO Pot VALUES (10)")
+db.commit()
+db.execute("UPDATE Pot SET Coins = 99")
+db.rollback()
+print(db.execute("SELECT Coins FROM Pot").fetchone()[0])
+```
+A **10**.
+P 10
+W 99 / 0 / 10 or / or 10
+E The rollback undoes everything since the last commit.
+X The update was never made permanent.
+T c 10
+T i 99
+
+24 s def
+Q What is deadlock between two transactions?
+A Each is **waiting for a lock** that the **other** one holds.
+P waiting for each other / wait for each other / waiting for the other / waits for the other / waiting for a lock / each waiting / both waiting / both are waiting / both wait / each is waiting / each waits / holds what the other / other one holds / neither can continue / neither can finish / neither can carry on
+W the database is deleted / a password lock / two locks on one door
+E The database ends it by undoing one of them.
+X It is not the same as one transaction waiting its turn.
+T c they are both waiting for each other
+T i the database is deleted
+
+25 s explain need=2
+Q Give one benefit and one cost of adding an index to a column.
+A **Searches** on it are **faster**, but **writes** are **slower** and it takes more **storage**.
+P faster / quicker / fast / quick / speeds up / speed up
+P slower / slow / slows / more storage / more space / storage / space / memory / extra work / updated as well / has to be updated / must be updated
+W removes duplicates / sorts the table for ever
+E Every insert must update the index as well.
+X Indexing every column would slow down every change.
+T c searching is faster but inserting is slower
+T p searching is faster
+T i removes duplicates
+
+26 s exam self exam=4
+Q The tables are Member(MemberID, Name, Town) and Visit(VisitID, MemberID, Cost). Write a query that shows the name and total cost of visits for each member from Leeds, highest total first.
+A For example: `SELECT Name, SUM(Cost) FROM Member JOIN Visit ON Member.MemberID = Visit.MemberID WHERE Town = 'Leeds' GROUP BY Member.MemberID, Name ORDER BY SUM(Cost) DESC`
+P Selects the name and `SUM(Cost)`
+P Joins the tables where the MemberID values match
+P Uses `WHERE Town = 'Leeds'`, before the grouping
+P Groups by member and orders by the total, `DESC`
+E Grouping by MemberID keeps two members with the same name apart.
+X `HAVING` is not needed, because the town is a fact about a row and not a total.

@@ -1,0 +1,289 @@
+@ Grammars
+
+1 c compare need=2
+Q What is the difference between syntax and semantics?
+A **Syntax** is the **rules for what may be written**; **semantics** is what it **means**.
+P pair: syntax ~ rules / rule / grammar / structure / written / allowed / form / correctly formed / layout / arranged / order
+P pair: semantics / semantic ~ meaning / means / mean / does / do
+W seq: syntax & meaning & semantics & rules
+E `1 / 0` has good syntax, but it still fails when it runs.
+X A program can have perfect syntax and do the wrong thing.
+T c syntax is the rules of how it is written and semantics is what it means
+T i semantics is the rules and syntax is the meaning
+
+2 c misc
+Q In BNF, what does the symbol `|` between two items tell you?
+A There is a **choice**: one **or** the other.
+P alternative / alternatives / alternatively / choice / either / choose / one or the other / this or that / means or / all: or / it is or / it's or
+W is defined as / repeat / one after the other / means and / followed by
+E `<bit> ::= 0 | 1` allows either digit.
+X "Is defined as" is written `::=`.
+T c or
+T c a choice between them
+T i one after the other
+
+3 c misc
+Q In `<greeting> ::= hello <name>`, which part is a non terminal on the right of the rule?
+A `<name>`, because another rule defines it.
+P name
+W hello / greeting
+E Angle brackets mark a non terminal.
+X `hello` is a terminal: it appears exactly as written.
+T c <name>
+T i hello
+
+4 c scen
+Q Which of `7`, `B7`, `7B` and `BB` fit this grammar for a code?
+```text
+<code>   ::= <letter> <digit>
+<letter> ::= A | B
+<digit>  ::= 7 | 8
+```
+A Only **B7**.
+P b7
+W 7b / bb / all of them / b7 or / or b7
+E A code is one letter and then one digit.
+X `7B` has the right symbols in the wrong order.
+T c B7
+T i 7B
+
+5 s explain
+Q What is wrong with the rule `<number> ::= <digit> <number>` on its own?
+A It **never ends**: there is no alternative **without** `<number>`.
+P never ends / never end / never stops / never stop / never finishes / never finish / for ever / forever / infinite / no base case / base case / no way to stop / doesn't stop / does not stop / doesn't end / does not end / can't stop / cannot stop / can't end / cannot end / no end / no alternative / no other option / endless
+W it has no digits / it is spelled wrongly
+E Adding `<digit> |` at the front gives it a way to stop.
+X Recursion itself is fine, and BNF depends on it.
+T c it never stops because there isn't a base case
+T i it has no digits
+
+6 s scen
+Q In `<word> ::= <letter> | <letter> <word>`, which alternative makes a word longer?
+A The **second**: `<letter> <word>`.
+P second / 2nd / last one / right hand / letter word / after the bar / recursive / refers to itself / other word
+W first / the letter alone / both of them
+E The first alternative ends the word.
+X `<word> ::= <letter>` alone would allow only one letter.
+T c the second one
+T i the first one
+
+7 s explain
+Q What can a BNF grammar describe that a regular expression cannot?
+A **Nesting** to any depth, such as **balanced brackets**.
+P nesting / nested / balanced / matching brackets / brackets within brackets / brackets inside brackets / brackets
+W numbers / words / repetition only / spaces
+E The rule refers to itself in the middle, between the two brackets.
+X Simple repetition can be written with either.
+T c nested brackets
+T i numbers
+
+8 s misc
+Q Rewriting `<number>` one step at a time until only terminals are left is called what?
+A A **derivation**.
+P derivation / deriving / derive / derived
+W translation / iteration / compilation / tokenising
+E It proves that a string belongs to the language.
+X It is done with the grammar's rules, not by running the program.
+T c derivation
+T i translation
+
+@ The stages of compilation
+
+9 c misc
+Q Put these stages in order: code generation, lexical analysis, syntax analysis.
+A **Lexical analysis**, **syntax analysis**, **code generation**.
+P seq: lexical & syntax & code / seq: lexical & syntax & generation / seq: lexical & syntax
+W seq: syntax & lexical / seq: code & lexical
+E Characters become tokens, tokens become a tree, and the tree becomes code.
+X A tree cannot be built before there are tokens.
+T c lexical analysis, syntax analysis, code generation
+T i syntax analysis, lexical analysis, code generation
+
+10 c scen
+Q How many tokens are in `total = total + 15`?
+A **5**.
+P 5 / five
+W 3 / 4 / 6 / 18
+E `total`, `=`, `total`, `+` and `15`.
+X Spaces are thrown away, and `15` is one token.
+T c 5
+T i 6
+
+11 c misc
+Q What does the lexer do with comments and spaces?
+A It **removes** them.
+P remove / removes / removed / discard / discards / discarded / throw away / throws away / throws them away / thrown away / delete / deletes / deleted / ignore / ignores / ignored / strips / strip / gets rid / get rid / skips / skip / not kept / doesn't keep / leaves out / leaves them out
+W turns them into tokens / runs them / checks them
+E The later stages do not need them.
+X It does not translate them into machine code.
+T c it removes them
+T i turns them into tokens
+
+12 c scen
+Q Which stage finds the mistake in `x = (3 + 4`?
+A **Syntax analysis**.
+P syntax / parser / parsing
+W lexical / lexer / code generation / optimisation
+E Each token is fine, but the closing bracket never comes.
+X The lexer does not check how the tokens fit together.
+T c syntax analysis
+T i lexical analysis
+
+13 c scen
+Q A program adds a number to a text value: `5 + "cat"`. In a compiler that checks types, which stage reports this?
+A **Semantic analysis**.
+P semantic / semantics
+W lexical / syntax / code generation / optimisation
+E The grammar allows an addition, but the types do not fit.
+X It is not a syntax error, because the structure is correct.
+T c semantic analysis
+T i syntax analysis
+
+14 c misc
+Q What does the syntax analysis stage build?
+A An **abstract syntax tree**.
+P tree / ast / parse tree
+W tokens / machine code / symbol table
+E The shape of the tree shows what is worked out first.
+X Tokens are its input, not its output.
+T c a syntax tree
+T i tokens
+
+15 c explain
+Q What must optimisation never change?
+A **What the program does**: its results.
+P what the program does / what it does / what the code does / the result / the results / output / outputs / meaning / behaviour / how it behaves / the answer / answers
+W the speed / the size / the number of instructions
+E It makes the code smaller or faster.
+X Changing the speed is the whole point of it.
+T c what the program does
+T i the speed
+
+16 s output
+Q What does this program display?
+```python
+import re
+print(re.findall(r"\d+|[a-z]+|[-+*/=()]", "x2 = 40+y"))
+```
+A `['x', '2', '=', '40', '+', 'y']`
+P seq: x & 2 & = & 40 & + & y
+W seq: x2 & 40
+E This simple pattern splits `x2`, because letters and digits are separate alternatives.
+X A real lexer uses a pattern for names that allows digits after the first letter.
+T c ['x', '2', '=', '40', '+', 'y']
+T i ['x2', '=', '40', '+', 'y']
+
+@ Trees and stack machines
+
+17 c scen
+Q In the tree for `8 - 2 * 3`, which operator is at the top, and what does that tell you?
+A The **minus**: it is worked out **last**.
+P all: minus & last / all: subtract & last / all: subtraction & last / all: - & last / all: minus & after / all: subtraction & after / all: - & after / all: subtraction & multiplication first / all: minus & times first / all: minus & multiply first / all: - & * first / all: minus & multiplication first / all: - & multiplication first / minus / subtraction / subtract
+W times is at the top / multiplication is at the top / the * is at the top
+E The multiplication sits lower, so it is done first.
+X The first operator in the text is not always the first one worked out.
+T c the minus, so it is done last
+T i multiplication is at the top
+
+18 c output
+Q What does this program display?
+```python
+stack = []
+for item in "5 2 3 * +".split():
+    if item.isdigit():
+        stack.append(int(item))
+    else:
+        b = stack.pop()
+        a = stack.pop()
+        stack.append(a * b if item == "*" else a + b)
+print(stack[0])
+```
+A **11**.
+P 11
+W 21 / 25 / 30
+E 2 times 3 is 6, and 5 + 6 is 11.
+X It does not add before it multiplies.
+T c 11
+T i 21
+
+19 s scen
+Q A stack machine runs `PUSH 9`, `PUSH 4`, `SUB`. What is left on the stack?
+A **5**.
+P 5
+W -5 / minus 5 / 13 / 9 and 4
+E The second value popped is the first number of the subtraction.
+X The order matters: it is 9 take away 4.
+T c 5
+T i -5
+
+20 s misc
+Q Which tree traversal gives the order that a stack machine needs?
+A **Post order**: left, right, then the operator.
+P post order / post-order / postorder / postfix / all: post / left, right, then / seq: left & right & operator / seq: left & right & root / seq: left & right & node
+W pre order / in order / preorder / inorder / breadth first
+E Both values are on the stack before the operator needs them.
+X In order would give the operator too early.
+T c post order
+T i in order
+
+21 s scen
+Q Constant folding is applied to `area = 2 * 3.5 * w`. What does the compiler store?
+A `area = 7.0 * w`
+P 7 * w / 7.0 * w / 7 times w / all: 7 & w / 7w
+W 2 * 3.5 / the value of w / 24.5
+E 2 times 3.5 is known while compiling, but w is not.
+X The compiler cannot work out the whole line, because w is known only at run time.
+T c area = 7.0 * w
+T i 24.5
+
+@ Translators
+
+22 c compare
+Q A program has a syntax error on its last line. What is the difference between what a compiler and a line by line interpreter do?
+A A **compiler** reports it and **runs nothing**; an **interpreter** runs the lines **before** it first.
+P pair: interpreter / interpreted ~ runs until / until / before / first / earlier / reaches / gets to / other lines / rest of / starts / runs / ; pair: compiler / compiled / compile ~ nothing / not run / doesn't run / won't run / before running / before it runs / none / at all / not start / doesn't start / won't start / straight away
+W the compiler ignores it / both ignore it
+E The compiler checks the whole program before any of it runs.
+X Python checks the syntax of a whole file first, so it behaves like the compiler here.
+T c the compiler won't run at all but the interpreter runs until it gets to the error
+T i both ignore it
+
+23 c scen
+Q A company wants to sell a program without showing its source code. Which translator should it use?
+A A **compiler**.
+P compiler / compile / compiled
+W interpreter / assembler
+E Users receive an executable file that is hard to turn back into source code.
+X An interpreter needs the source code on the user's computer.
+T c a compiler
+T i an interpreter
+
+24 c misc
+Q What kind of code does an assembler translate?
+A **Assembly language**, in which each **mnemonic** stands for one instruction.
+P assembly / mnemonics / mnemonic
+W python / high level / source code in any language
+E Each assembly instruction becomes one machine code instruction.
+X High level languages use a compiler or an interpreter.
+T c assembly language
+T i high level code
+
+25 s explain
+Q Why can the same Python bytecode idea run on Windows, a Mac and Linux?
+A Each has its own **virtual machine** that runs the **same bytecode**.
+P virtual machine / vm / interpreter on each / interpreter for each / own interpreter / not machine code / isn't machine code / not tied to / doesn't depend / does not depend / not specific / platform independent / machine independent / portable
+W they have the same processor / bytecode is machine code
+E Only the virtual machine has to be written for each kind of computer.
+X Bytecode is not machine code: a processor cannot run it directly.
+T c because the virtual machine on each computer runs the bytecode
+T i they have the same processor
+
+26 s exam self exam=4
+Q Describe what happens to the line `price = cost * 1.2` as it passes through lexical analysis, syntax analysis and code generation.
+A Lexical analysis splits the line into the tokens `price`, `=`, `cost`, `*` and `1.2`, throws away the spaces and records the names. Syntax analysis checks that the tokens follow the grammar for an assignment and builds a tree, with `=` at the top and the multiplication below it. Code generation walks the tree and produces instructions: load cost, load 1.2, multiply, and store in price.
+P Lexical analysis splits it into five tokens and removes spaces
+P Syntax analysis checks the tokens against the grammar
+P A tree is built, with the multiplication below the assignment
+P Code generation produces instructions that load, multiply and store
+E Naming the actual tokens is worth more than saying "it is split up".
+X The value of cost is not looked up at any of these stages.
