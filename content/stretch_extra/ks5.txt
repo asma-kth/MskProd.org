@@ -1,0 +1,92 @@
+# Two more pairs and two more secret words for every A Level lesson.
+# See ks3.txt for the format.
+
+[ks5/ocr/structure-and-function-of-the-processor]
+P MAR :: Holds the address about to be read or written
+P Harvard architecture :: Separate memories for instructions and data
+W REGISTER :: One very fast store inside the processor.
+W OPERAND :: The data, or its address, that an instruction works on.
+
+[ks5/ocr/types-of-processor]
+P SIMD :: One instruction applied to many data items at once
+P Coprocessor :: A second processor that handles one kind of work
+W MULTICORE :: A chip with several processing units on it.
+W PARALLEL :: Processing of this kind does several calculations at the same moment.
+
+[ks5/ocr/input-output-and-storage]
+P Virtual memory :: Secondary storage used when RAM is full
+P Optical storage :: A laser reads pits and lands
+W VOLATILE :: RAM is this: it loses its contents without power.
+W REFRESH :: DRAM needs this constantly to keep its data.
+
+[ks5/ocr/systems-software]
+P Round robin :: Each process gets an equal time slice in turn
+P Virtual machine :: Software that behaves like a complete computer
+W PAGING :: Splitting memory into fixed size blocks.
+W INTERRUPT :: A signal that asks for the processor's attention.
+
+[ks5/ocr/applications-generation]
+P Waterfall :: Each stage is finished before the next begins
+P Dynamic linking :: Library code is joined when the program runs
+W LEXER :: The part of a compiler that breaks source code into tokens.
+W PARSER :: The part of a compiler that checks the grammar.
+
+[ks5/ocr/programming-paradigms]
+P SUB :: Subtract a value from the accumulator
+P INP :: Put the user's input into the accumulator
+W OBJECT :: An instance of a class.
+W INHERIT :: Take the attributes and methods of a parent class.
+
+[ks5/ocr/compression-encryption-and-hashing]
+P Collision :: Two inputs that give the same hash
+P Asymmetric encryption :: One key encrypts and its partner decrypts
+W PUBLIC :: The key that you can share with anyone.
+W HASH :: A fixed length value calculated from any input.
+
+[ks5/ocr/databases]
+P Atomicity :: All of a transaction happens, or none of it
+P Normalisation :: Organising tables to remove redundancy
+W FOREIGN :: The kind of key that links to another table.
+W ATOMIC :: A field of this kind holds a single value that cannot be split.
+
+[ks5/ocr/networks-and-web-technologies]
+P Packet switching :: Data is split and each part finds its own route
+P PageRank :: Scores a page by the links that point to it
+W PROTOCOL :: A set of rules for communication.
+W ROUTER :: The device that reads IP addresses and forwards packets.
+
+[ks5/ocr/data-types-and-boolean-algebra]
+P Two's complement :: Stores negative numbers with a negative top bit
+P Normalised form :: Starts 01 or 10, for the best precision
+W PRECISION :: More bits in the mantissa improve this.
+W NEGATIVE :: Two's complement can store numbers of this kind.
+
+[ks5/ocr/data-structures]
+P Collision :: Two keys that hash to the same slot
+P Circular queue :: The rear wraps round to reuse empty slots
+W POINTER :: A stored address that leads to the next node.
+W STACK :: The structure that a computer uses for undo and for subroutine calls.
+
+[ks5/ocr/legal-moral-and-ethical-issues]
+P Proprietary :: Code kept secret and restricted by a licence
+P Computer Misuse Act 1990 :: Makes unauthorised access an offence
+W CONSENT :: Permission that a person gives before their data is used.
+W COPYRIGHT :: The automatic protection for code, music and writing.
+
+[ks5/ocr/elements-of-computational-thinking]
+P Generalisation :: Grouping by common characteristics
+P Concurrency :: Several tasks in progress at the same time
+W PARALLEL :: Tasks of this kind really do run at the same time.
+W THREAD :: One path of execution inside a program.
+
+[ks5/ocr/programming-techniques-and-methods]
+P Stack overflow :: Too many calls, so memory runs out
+P Pass by reference :: The subroutine changes the original variable
+W GLOBAL :: A variable that the whole program can use.
+W ITERATIVE :: A solution of this kind uses a loop instead of recursion.
+
+[ks5/ocr/algorithms-and-complexity]
+P Insertion sort :: Places each item into a sorted section
+P Depth first search :: Goes as far as it can, then backs up, using a stack
+W QUEUE :: The structure that a breadth first search uses.
+W CONSTANT :: The kind of time written as O(1).

@@ -379,7 +379,7 @@ def build_pwa():
                 "css/game.css", "js/game.js", "js/game-art.js",
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
                 "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/arena.js", "css/arena.css", "js/quiz.js", "css/quest.css",
-                "js/quest.js", "css/recall.css", "js/recall.js"):
+                "js/quest.js", "css/recall.css", "js/shortmark.js", "js/recall.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
             with open(f, "rb") as fh:

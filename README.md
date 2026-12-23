@@ -96,7 +96,8 @@ static/
   css/site.css        Design system
   js/app.js           Navigation, search, progress
   js/quiz.js          Quiz engine and exam answer auto marker
-  js/recall.js        Recall Lab: rounds, marking, spaced repetition, badges, the PDF
+  js/shortmark.js     marks one short answer, for Recall Lab and the stretch tasks
+  js/recall.js        Recall Lab: rounds, spaced repetition, badges, the PDF
   css/recall.css      Recall Lab styles
   js/certificate.js   The AI certificate: unlocking, the student's details, printing
   css/certificate.css The certificate page, and the print rules that put it on one A4 page
@@ -272,6 +273,29 @@ answers almost never pass, and every program, maze walk and flowchart reaches it
 and answer, opens any level as a preview that saves nothing, and can clear this browser's progress.
 Progress is stored in the browser under `mskprod:ct`, and the name on the certificate under
 `mskprod:ctcert`.
+
+## Levels in the stretch tasks
+
+Every stretch task in every lesson has five levels, picked on its first screen. Any level can be
+played at any time, and winning two diamonds on one leads on to the next. A higher level has harder
+or more questions, less help and less time, and City Run, Neon Roll, Turbo Street and Block Arena
+also move faster. Turning the clock off removes the countdowns at every level.
+
+Every game also asks typed short answers: one on levels 1 and 2, two on levels 3 and 4, three on
+level 5. Neon Roll never ends, so it asks one every few gates. In Block Arena the bosses ask them.
+A short answer has two tries, then shows the model answer.
+
+```
+content/stretch_levels.py      The short answers, extra pairs, words and questions, and the checks
+content/stretch_extra/*.txt    The ones written for the levels, in the format stretch_levels.py describes
+static/js/stretch.js           RULES holds what each level changes in each game, one value a level
+static/js/shortmark.js         Marks a short answer
+tools/check_levels_pages.mjs   Deals every level of every lesson, marks every short answer and plays
+                               each game at levels 1, 3 and 5 in Chromium
+```
+
+Most short answers come from the lesson's own quiz, key terms and Recall Lab bank, so a new lesson
+gets them without extra work. The build stops if a lesson has too few of any difficulty.
 
 ## Block Arena
 

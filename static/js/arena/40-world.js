@@ -342,20 +342,20 @@ World.prototype = {
     return true;
   },
   brain: function (b, dt) {
-    var p = this.p, dx = p.x - b.x, dz = p.z - b.z, dist = Math.hypot(dx, dz), hot = this.threat, to = Math.atan2(-dx, -dz), speed;
+    var p = this.p, dx = p.x - b.x, dz = p.z - b.z, dist = Math.hypot(dx, dz), hot = this.threat, fast = this.o.pace || 1, to = Math.atan2(-dx, -dz), speed;
     b.fresh = Math.max(0, b.fresh - dt); b.flash = Math.max(0, b.flash - dt * 5); b.dodge = Math.max(0, b.dodge - dt); b.rush = Math.max(0, b.rush - dt);
     b.cool -= dt; b.think -= dt;
     if (this.o.calm) b.dodge = 0;
     if (b.kind === "boss") {
       b.yaw = turnTo(b.yaw, to, dt * 1.6); b.walk += dt * 2;
       if (!b.shield && b.cool <= 0 && !this.o.peace && this.hold <= 0 && !p.out) {
-        b.cool = 1.5; b.throwT = this.t;
+        b.cool = 1.5 / fast; b.throwT = this.t;
         for (var q = -2; q <= 2; q++) this.fire(b, q * 0.16, 12, 14);
       }
       return;
     }
     if (b.kind === "answer") {
-      speed = 3.5 + hot * 0.35 + (b.rush > 0 ? 1.4 : 0);
+      speed = (3.5 + hot * 0.35 + (b.rush > 0 ? 1.4 : 0)) * fast;
       if (b.think <= 0 || !b.field) {
         // now and then stand still and look about; otherwise off to somewhere new
         b.rest = b.field && !b.rest && this.rnd() < 0.38 && b.rush <= 0 ? 0.8 + this.rnd() * 1.4 : 0;
@@ -365,7 +365,7 @@ World.prototype = {
       if (b.rest && b.rush <= 0) { b.vx *= 0.8; b.vz *= 0.8; b.yaw = turnTo(b.yaw, to, dt * 5); }
       else if (!this.steer(b, b.field, dt, speed)) b.think = 0;
     } else {
-      speed = 3.7 + hot * 0.4;
+      speed = (3.7 + hot * 0.4) * fast;
       var see = dist < 26 && this.sees(b.x, b.y + 1.5, b.z, p.x, p.y + 1.3, p.z);
       if (p.out) see = false;
       if (see && dist < 15) {
@@ -379,7 +379,7 @@ World.prototype = {
       } else this.steer(b, this.flow, dt, speed);
       if (see) b.yaw = turnTo(b.yaw, to, dt * 7);
       if (see && b.cool <= 0 && this.hold <= 0 && !this.o.peace && b.fresh <= 0) {
-        b.shots = b.shots > 0 ? b.shots - 1 : 1 + Math.floor(hot / 2); b.cool = b.shots > 0 ? 0.24 : clamp(2.3 - hot * 0.22, 0.9, 3) + this.rnd() * 0.8;
+        b.shots = b.shots > 0 ? b.shots - 1 : 1 + Math.floor(hot / 2); b.cool = b.shots > 0 ? 0.24 : (clamp(2.3 - hot * 0.22, 0.9, 3) + this.rnd() * 0.8) / fast;
         this.fire(b, 0, 12 + hot * 1.4, 7 + hot);
       }
     }

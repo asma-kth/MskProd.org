@@ -3,7 +3,7 @@
 //
 // The banks (content/recall) are read and proved by the build in Python
 // (mskbuild/recall.py). This runs the browser's own code, static/js/quiz.js
-// (the marker) and static/js/recall.js (Recall Lab), on every question:
+// (the marker), static/js/shortmark.js (short answers) and static/js/recall.js (Recall Lab), on every question:
 //   1. the model answer is marked correct;
 //   2. a blank answer, "I don't know" and the question copied back are not;
 //   3. the model answer with a wrong statement added (each W line) is not;

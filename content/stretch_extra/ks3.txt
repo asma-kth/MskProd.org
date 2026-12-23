@@ -1,0 +1,359 @@
+# Two more pairs and two more secret words for every Key Stage 3 lesson, for
+# the harder levels of Memory Match, Memory Flash and Code Word.
+#   [lesson key]   P card :: its partner   W WORD :: its clue
+
+[using-computers/1]
+P Storage :: Keeps files when the power is off
+P Processing :: Working on the data to get a result
+W KEYBOARD :: An input device with a button for every letter.
+W MONITOR :: An output device that shows what the computer is doing.
+
+[using-computers/2]
+P `.pdf` :: Document that looks the same on any device
+P `.jpg` :: Photo
+W HIERARCHY :: The tree of folders inside folders.
+W SAVE :: What you do often so that your work is not lost.
+
+[using-computers/3]
+P Reporting :: Telling someone about a thing that worries you
+P Trusted adult :: Someone to tell when something online worries you
+W SCREEN :: You should lock this when you walk away from the computer.
+W NETWORK :: Files saved here at school are usually backed up.
+S 1 Give one thing you should never use in a password. :: Your name. :: name / birthday / date of birth / pet / social media / 12345 / 123456 / address / phone number :: Anyone who knows you could guess it.
+S 2 Why should you log off when you leave a school computer? :: So nobody else can use your account and do things in your name. :: use your account / using your account / use my account / using my account / nobody else / someone else / somebody else / anyone else / other people / your name / looks like you / blame / blamed / pretend :: Anything done while you are logged in looks like you did it.
+S 2 Why is the school network a safer place for your work than a USB stick? :: Files on the network are usually backed up. :: backed up / backup / backups / back up / spare copy / copy / copies / lost / lose :: A USB stick is easy to lose and is not backed up.
+S 2 Why should you not use the same password for every account? :: If one is stolen, all of your accounts are open. :: all / every account / other accounts / others / everything / the rest / more than one :: A different password keeps the damage to one account.
+
+[programming-in-scratch/1]
+P `go to x: 0 y: 0` :: Sends the sprite to the middle of the stage
+P `wait 1 seconds` :: Pauses the script for a moment
+W SCRIPT :: A stack of blocks that a sprite follows.
+W BLOCK :: One coloured instruction in Scratch.
+S 1 What do we call a set of instructions carried out in order? :: A sequence. :: sequence / sequencing :: The steps run one after another.
+S 1 How many degrees are there in a quarter turn? :: 90 degrees. :: 90 / ninety :: A full turn is 360 degrees, and a quarter of that is 90.
+S 2 A sprite draws a square. How many times does it move forward? :: 4 times. :: 4 / four :: A square has four sides.
+S 2 What can happen if you swap two blocks in a script? :: The sprite does something different, because the steps run in order. :: different / differently / wrong / order / changes / change / somewhere else / not work / mess :: Order is part of the instruction.
+S 2 A sprite makes three right turns of 90 degrees. How many degrees has it turned? :: 270 degrees. :: 270 :: Add 90 three times.
+S 2 Why can a program that looks correct still do the wrong thing? :: A computer does exactly what you say, in exactly that order. :: exactly / order / literal / literally / what you say / what you tell / what it is told :: It never guesses what you meant.
+
+[programming-in-scratch/2]
+P `score > 10` :: Checks whether the score is more than 10
+P `ask ... and wait` :: Gets an answer typed by the user
+W SELECTION :: Choosing between paths in a program.
+W SCORE :: A variable that many games use to count points.
+
+[programming-in-scratch/3]
+P Debugging :: Finding and fixing mistakes in a program
+P `when space key pressed` :: Starts a script from the keyboard
+W BROADCAST :: A message that one sprite sends to the others.
+W REPEAT :: The block that runs the code inside it a set number of times.
+
+[introduction-to-python/1]
+P `name = "Sam"` :: Stores text in a variable
+P `print(5 + 3)` :: Shows 8 on the screen
+W VARIABLE :: A named box that stores a value.
+W QUOTES :: The marks that go around text in Python.
+
+[introduction-to-python/2]
+P `type(5)` :: Tells you which data type a value is
+P `int(input())` :: Asks for a whole number
+W DECIMAL :: A float can hold the part of a number after this point.
+W INPUT :: The function that waits for the user to type something.
+
+[introduction-to-python/3]
+P `and` :: both conditions must be true
+P `or` :: at least one condition must be true
+W INDENT :: Move a line in by four spaces to show it is inside the if.
+W ELSE :: The part that runs when the condition is false.
+
+[understanding-computers/1]
+P Core :: One complete processing unit in the CPU
+P Clock :: Keeps every part of the CPU in step
+W FETCH :: The first step of the cycle: get the next instruction from memory.
+W EXECUTE :: The last step of the cycle: carry out the instruction.
+
+[understanding-computers/2]
+P `00000111` :: 7
+P `01000000` :: 64
+W BINARY :: The number system with only two digits.
+W DIGIT :: One symbol in a number, such as 0 or 1.
+S 1 What is 00000011 in denary? :: 3. :: 3 / three :: 2 add 1 is 3.
+S 1 What is 00000110 in denary? :: 6. :: 6 / six :: 4 add 2 is 6.
+
+[understanding-computers/3]
+P Kilobyte :: 1000 bytes
+P 8 bits per pixel :: 256 colours
+W NIBBLE :: Half a byte.
+W PIXEL :: One tiny dot of colour in a picture.
+
+[vector-graphics/1]
+P Raster :: Another word for a bitmap
+P JPG :: A bitmap file type used for photos
+W PIXEL :: One coloured square in a bitmap image.
+W VECTOR :: An image stored as shapes and instructions.
+
+[vector-graphics/2]
+P Group :: Joins shapes so they move together
+P Align :: Lines shapes up neatly
+W UNION :: The tool that merges two shapes into one.
+W STROKE :: The outline of a shape.
+S 2 You want to cut a small circle out of a big circle. Which operation do you use? :: Difference. :: difference / subtract / subtraction :: The top shape is cut out of the one beneath.
+S 2 Why use the align tool instead of dragging shapes by eye? :: It is exact, so the design looks professional. :: exact / exactly / accurate / accurately / precise / precisely / professional / neat / neater / perfect / perfectly / centred / straight / lined up / line up :: A small mistake in position makes a design look untidy.
+
+[vector-graphics/3]
+P Distinctive :: Looks different from every other logo
+P Appropriate :: Suits the client and the audience
+W SKETCH :: A quick drawing of an idea on paper.
+W RESEARCH :: Looking at similar organisations before you start designing.
+
+[digital-literacy/1]
+P Security question :: Asks for things like your first pet
+P Deleting a post :: Does not remove copies other people have made
+W FOOTPRINT :: The trail of data you leave behind online.
+W PRIVACY :: The settings that control who can see what you share.
+
+[digital-literacy/2]
+P Fact checking :: Comparing a claim with other reliable sources
+P Fake competition :: Says you have won a prize you never entered for
+W PHISHING :: Fake messages that try to trick you into giving away details.
+W URGENT :: How a scam message sounds, to stop you thinking.
+
+[digital-literacy/3]
+P Trusted adult :: The first person to tell about online bullying
+P Block and report :: Stops someone contacting you and tells the site
+W PASSWORD :: A secret that should be long and different for each account.
+W EVIDENCE :: Screenshots you keep to show what a bully sent.
+
+[computational-thinking/1]
+P Map for a fire drill :: Shows the exits but not the colour of the walls
+P Model :: A simple version of something real
+W ALGORITHM :: A set of steps that solves a problem.
+W SIMILAR :: Pattern recognition looks for things that are the same or this.
+
+[computational-thinking/2]
+P Loop :: An arrow that goes back to an earlier step
+P MOD :: Gives the remainder after a division
+W ARROW :: It joins two shapes and shows which way to go.
+W PROCESS :: A rectangle holds one of these, such as a calculation.
+S 2 How many exits does a decision diamond have? :: Two, labelled Yes and No. :: 2 / two :: One exit is for yes and the other is for no.
+S 2 How is a loop shown in a flowchart? :: An arrow goes back up to an earlier step. :: back / earlier / previous / returns / return / going up / goes up / up to :: The steps between are then done again.
+S 2 Why must both branches of a decision be labelled? :: So the reader can tell which way is yes and which is no. :: which way / which is / which one / yes / no / confused / confusing / know where :: It is the most common mistake in flowchart questions.
+
+[computational-thinking/3]
+P Average :: The total divided by how many numbers there are
+P Expected result :: What should happen if the program works
+W BOUNDARY :: Test data right at the edge of what is allowed.
+W SYNTAX :: The exact spelling and punctuation rules of a language.
+S 3 A program passes every test with normal data. Why might it still have a mistake in it? :: The mistake might only show with boundary or erroneous data. :: boundary / boundaries / edge / edges / erroneous / invalid / wrong type / limit / limits / other data / other values / not been tested / not tested :: Many mistakes hide right at the edges.
+
+[python-loops-and-lists/1]
+P `list(range(2, 7, 2))` :: `[2, 4, 6]`
+P `list(range(1))` :: `[0]`
+W STEP :: The third number in range sets the size of this.
+W COUNTER :: A variable that goes up by one each time round.
+
+[python-loops-and-lists/2]
+P `[4, 7, 1] + [9]` :: `[4, 7, 1, 9]`
+P `7 in [4, 7, 1]` :: `True`
+W APPEND :: Add an item to the end of a list.
+W LIST :: One variable that stores many items in order.
+
+[python-loops-and-lists/3]
+P Validation :: Checking that data is sensible
+P Argument :: The value you pass in when you call a function
+W FUNCTION :: A named block of code that you can use again.
+W PRESENCE :: The check that something has been typed in at all.
+S 2 A function returns width times height. What does it return for 4 and 3? :: 12. :: 12 / twelve :: 4 times 3 is 12.
+S 2 Which check makes sure that something has been typed in? :: A presence check. :: presence check / presence :: It stops an empty answer.
+S 2 Give one reason to put code in a function. :: You write it once and use it many times. :: once / many times / reuse / reused / reusable / again / shorter / easier / one place / tested / less code / repeating / over and over :: Fixing a bug in one place fixes it everywhere.
+S 2 What are the 5 and the 3 called in `area(5, 3)`? :: Arguments. :: argument / arguments :: The function's parameters receive them. :: parameter / parameters
+
+[spreadsheets/1]
+P `MIN` :: Finds the smallest value
+P `IF` :: Shows one of two results
+W EQUALS :: The sign that every formula starts with.
+W RANGE :: A block of cells, such as B2:B10.
+
+[spreadsheets/2]
+P Nonsense when copied :: A sign that a reference should have been locked
+P `$` :: The sign that locks a column or a row
+W ABSOLUTE :: The kind of reference that never moves.
+W FORMULA :: It starts with an equals sign and does a calculation.
+T 2 A formula has `E5` in it and is copied down two rows. What does `E5` become? :: E7 :: The row number goes up by two.
+T 2 A formula has `C4` in it and is copied one column to the right. What does `C4` become? :: D4 :: The column letter moves on by one.
+T 2 A formula has `$B$2` in it and is copied down ten rows. What does `$B$2` become? :: $B$2 :: The dollar signs lock it.
+
+[spreadsheets/3]
+P Freeze panes :: Keeps the headings in view as you scroll
+P What if question :: Changing an input to see what happens
+W CHART :: A picture of data, such as bars or a line.
+W INPUTS :: The numbers you change when you explore a model.
+
+[networks-and-cyber-security/1]
+P Server :: A powerful computer that shares files with others
+P Wired connection :: Faster and more reliable, but you cannot move around
+W ROUTER :: The device that joins your home to the internet.
+W NETWORK :: Two or more computers connected together.
+
+[networks-and-cyber-security/2]
+P World Wide Web :: Web pages and sites joined by links
+P Internet :: The global network of networks
+W PACKET :: A small piece of data that travels on its own.
+W BROWSER :: The program that shows web pages.
+
+[networks-and-cyber-security/3]
+P Phishing :: A fake message that asks for your details
+P Brute force :: Trying every possible password
+W FIREWALL :: It blocks network traffic that breaks its rules.
+W WORM :: Malware that spreads across a network by itself.
+
+[web-development/1]
+P `<ul>` :: A bulleted list
+P `<br>` :: A line break with no closing tag
+W NESTED :: One element placed inside another.
+W HEADING :: A title on the page, from the biggest h1 to the smallest h6.
+S 2 Why does a line break have no closing tag? :: It is a void element, so it has no content. :: void / no content / nothing inside / nothing in it / empty / stands alone / no text :: Images are void elements too.
+S 2 Which attribute describes an image for a screen reader? :: alt. :: alt :: It also shows if the image fails to load.
+S 2 HTML gives a page its structure. What gives it its style? :: CSS. :: css / cascading style sheets / stylesheet :: Keeping them separate lets one file restyle a whole site.
+
+[web-development/2]
+P `width` :: Sets how far across the page an element goes
+P `border` :: Draws a line around the element
+W CLASS :: A name that many elements can share, written with a dot.
+W PADDING :: The space between the content and the border.
+S 1 Which language controls the appearance of a web page? :: CSS. :: css / cascading style sheets :: HTML gives the structure.
+S 2 Why is external CSS better than inline CSS? :: One file can style every page. :: every page / all pages / all the pages / whole site / whole website / many pages / one file / reused / reuse / separate / easier :: Change the file once and the whole site changes.
+
+[web-development/3]
+P Heading order :: Lets a screen reader jump around the page
+P Enlarged text :: Must fit without breaking the layout
+W CONTRAST :: How much the text stands out from its background.
+W READER :: A screen ... says the page out loud.
+
+[digital-literacy-and-the-law/1]
+P Data subject :: The person the data is about
+P Unauthorised access :: Using an account without permission
+W COPYRIGHT :: The law that protects songs, films and software.
+W HACKING :: Getting into a computer without permission.
+
+[digital-literacy-and-the-law/2]
+P Consent :: Agreeing to let your data be used
+P Data broker :: A company that sells data about people
+W COOKIE :: A small file that a website saves on your device.
+W ADVERT :: Companies pay to put this in front of you.
+
+[digital-literacy-and-the-law/3]
+P Mining :: Damages habitats and pollutes water
+P Smart systems :: Cut the energy used in buildings
+W ETHICS :: Asking what is right and wrong, not only what is legal.
+W DIVIDE :: The digital gap between people with and without access.
+S 2 Name one group of people the digital divide affects most. :: Elderly people. :: elderly / old / older / rural / countryside / low income / poor / poorer / disabled / disabilities / disability / no internet :: They may lack the internet, a device or the skills.
+S 2 Name one toxic material found in electronic waste. :: Lead. :: lead / mercury :: It can leak into soil and water.
+S 2 Give one way that technology can help the environment. :: Video calls replace flights. :: video / flights / flight / flying / travel / paper / documents / smart / energy / heating :: Good answers give this side too.
+
+[data-representation/1]
+P `00001000` :: 8
+P `01000001` :: 65
+W BINARY :: The base 2 number system.
+W DENARY :: The base 10 number system that we count in.
+
+[data-representation/2]
+P Terabyte :: 1000 gigabytes
+P Two bytes :: 16 bits
+W MEGABYTE :: One thousand kilobytes.
+W ADDITION :: Working out a total, column by column from the right.
+
+[data-representation/3]
+P Resolution :: The number of pixels in an image
+P Bit depth :: The bits used for each sound sample
+W PIXEL :: The smallest dot of colour in an image.
+W UNICODE :: The character set that includes emoji and every script.
+
+[python-programming/1]
+P Argument :: The value passed in when you call a subroutine
+P Main program :: The part that calls the subroutines
+W FUNCTION :: A subroutine that sends a value back.
+W LOCAL :: A variable that exists only inside its subroutine.
+S 2 Why is a local variable safer than a global one? :: Nothing else in the program can change it by accident. :: accident / accidentally / nothing else / cannot change / can't change / other parts / only inside / elsewhere / one place / somewhere else :: Local is almost always better.
+S 2 A subroutine shows a menu and returns nothing. Is it a function or a procedure? :: A procedure. :: procedure :: A function would send a value back. :: function
+S 2 What happens to a local variable when its subroutine ends? :: It disappears. :: disappears / disappear / destroyed / deleted / gone / removed / no longer / stops existing / lost / cleared / forgotten / does not exist / doesn't exist :: It exists only while the subroutine runs.
+S 2 What do we call the value you pass in when you call a subroutine? :: An argument. :: argument / arguments :: The parameter is the name that receives it. :: parameter
+
+[python-programming/2]
+P `[[1, 2], [3, 4]][0]` :: `[1, 2]`
+P `[5, 6] + [7]` :: `[5, 6, 7]`
+W INDEX :: The position of an item, counted from 0.
+W VALUE :: What a dictionary gives back when you look up a key.
+S 1 What do we call a list of lists? :: A 2D list. :: 2d / two dimensional / grid :: It is like a grid with rows and columns.
+S 1 What does a dictionary store? :: Pairs of keys and values. :: pairs / keys and values / key and value / key value :: You look up a key to get its value.
+
+[python-programming/3]
+P `.append("Ali")` :: Adds an item to the end of a list
+P `with open("f.txt") as f:` :: Closes the file for you at the end
+W STRIP :: Remove spaces and new lines from the ends of a string.
+W SPLIT :: Cut a string into a list at each comma.
+
+[app-development/1]
+P Requirement :: One thing the app must do
+P Navigation diagram :: Boxes and arrows that show how screens connect
+W ANALYSIS :: The first stage: find out what the user needs.
+W FEATURE :: One thing that an app can do.
+S 2 Name one thing a wireframe leaves out. :: Colours. :: colour / colours / color / colors / fonts / font / style / styling / images / pictures / detail :: It keeps the discussion on the layout.
+S 2 Which stage of the development cycle comes straight after design? :: Implementation. :: implementation / implementing / build / building / coding :: The plan is turned into a working app.
+S 2 What does a navigation diagram show? :: How the screens connect. :: connect / connected / connects / link / linked / links / lead / leads / flow / get from / move between :: It shows which buttons lead where.
+
+[app-development/2]
+P Confirmation :: Are you sure? before something is deleted
+P Undo :: Takes back your last action
+W BUTTON :: You tap this to make something happen.
+W SIMPLE :: What the controls should be in an app for young children.
+
+[app-development/3]
+P Normal data :: A sensible value that should be accepted
+P Erroneous data :: A value that should be rejected
+W USABILITY :: How easy it is for a real person to use the app.
+W EVALUATE :: Judge the finished app against its requirements.
+
+[artificial-intelligence/1]
+P Face unlock :: Opens a phone by recognising you
+P Pattern :: What the system finds in its examples
+W TRAINING :: Learning from many labelled examples.
+W LABEL :: The right answer attached to each example.
+S 2 Why is an AI system tested on images it has never seen? :: To check it has learned something general and has not just memorised. :: general / memorise / memorised / memorising / memorized / really learned / actually learned / works on new / new images / new ones :: A system that only memorised would fail on anything new.
+S 2 What does a machine learning system look for in its examples? :: Patterns. :: pattern / patterns :: Nobody writes the rules for it.
+S 2 Name one place where you already meet AI. :: A spam filter. :: spam / recommendation / recommendations / voice / face / translate / translation / sat nav / maps / siri / alexa / chatbot / chat / assistant / filter / speech / image generation / netflix / youtube / tiktok :: Streaming, phones and email all use it.
+S 2 What does the label on a training image tell the system? :: The correct answer for that image. :: correct answer / right answer / answer / what it is / what is in / what it shows / cat / category :: The system adjusts itself to get more labels right.
+
+[artificial-intelligence/2]
+P Discrimination :: Treating a group of people unfairly
+P Regulator :: Decides whether a product is safe to use
+W BIAS :: Unfairness in the results of a system.
+W GROUPS :: Training data should include all of these fairly.
+
+[artificial-intelligence/3]
+P Automated checkout :: A shop till with no cashier
+P Video call :: Can replace a flight to a meeting
+W PRIVACY :: Control over information about yourself.
+W ENERGY :: Data centres use enormous amounts of this.
+
+[3d-modelling-and-animation/1]
+P Loop cut :: Adds a new ring of edges around a model
+P Modifier :: Changes a whole model and can be undone later
+W VERTEX :: A single point in 3D space.
+W EXTRUDE :: Pull a face outwards to make new geometry.
+
+[3d-modelling-and-animation/2]
+P Spot light :: Shines a cone of light in one direction
+P Camera :: Decides what the viewer sees
+W TEXTURE :: An image wrapped around a surface.
+W MATERIAL :: It decides whether a surface looks like metal, glass or wood.
+S 2 Which kind of light has parallel rays from far away? :: A sun or directional light. :: sun / directional / sunlight :: The rays seem parallel because they come from far away.
+S 2 Why use a brick texture instead of modelling every brick? :: It adds detail without adding geometry. :: without adding geometry / without geometry / no extra geometry / less geometry / fewer / quicker / faster / less / simple / simpler / cheap / cheaply / cheaper / easier / time / efficient :: One flat face can look like a whole wall.
+S 2 How does a low camera angle make a subject look? :: Powerful. :: powerful / power / strong / big / bigger / important / tall / taller / large / larger / scary / dominant :: A high angle makes it look small. :: small / weak
+S 2 What does a fill light do? :: It softens the shadows. :: shadow / shadows :: It is dimmer than the key light and shines from the other side.
+
+[3d-modelling-and-animation/3]
+P Squash and stretch :: Changing shape to show weight and speed
+P Render farm :: Many computers sharing the work of drawing frames
+W KEYFRAME :: A frame the animator sets at an important moment.
+W EASING :: Starting slowly and slowing down before the stop.

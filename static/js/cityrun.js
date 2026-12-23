@@ -27,7 +27,7 @@
   var Z_CAT = 3.4;           // how far in front of the camera the cat skates
   var Z_NEAR = 0.6, Z_FAR = 118, Z_FADE = 80;
   var GRAV = 26, JUMP_V = 7.9;
-  var SPEEDS = [13.5, 14.5, 15.5, 16.5], CALM_SPEED = 11, DASH = 2.5;
+  var SPEEDS = [13.5, 14.5, 15.5, 16.5], CALM_SPEED = 11, DASH = 2.5, DASH_TOP = 46;
   var INTRO = 64;            // the stretch of track before the first question
   var GAP = 62;              // the track between one gate and the next question
   var FINISH = 52;           // from the last gate to the finish line
@@ -109,14 +109,16 @@
        Every gate's place on the track, worked out up front from how long
        its question takes to read. The track between gates is filled as the
        cat gets near it. */
+    var pace = cfg.pace || 1, tough = cfg.tough || 0;   // the level: how much faster, and how much more is in the way
+    function speedAt(k) { return (calm ? CALM_SPEED : SPEEDS[k]) * pace; }
     var gates = [];
     var s = INTRO;
     cfg.gates.forEach(function (g, i) {
       var k = Math.min(3, Math.floor(i / 5));
-      var speed = calm ? CALM_SPEED : SPEEDS[k];
+      var speed = speedAt(k);
       var read = cfg.timer ? Math.max(70, speed * g.read) : 58;
       gates.push({ i: i, lanes: g.lanes, readS: s, s: s + read, read: false, passed: false, res: null, burst: 0, k: k });
-      s += read + (calm ? GAP - 10 : GAP);
+      s += read + (calm ? GAP - 10 : GAP) * pace;
     });
     var finishS = gates.length ? gates[gates.length - 1].s + FINISH : s;
     // A district starts just after the gate that ends the one before it.
@@ -244,7 +246,7 @@
       while (pos < to - 4) {
         var free = [0, 1, 2].filter(function (l) { return busy[l] < pos - 1.5; });
         if (free.length < 2) { pos += 3; continue; }
-        var hard = !calm && k >= 1 && rnd() < 0.18 + k * 0.08;
+        var hard = !calm && (k >= 1 || tough > 0.1) && rnd() < 0.18 + k * 0.08 + tough;
         var roll = rnd();
         var lanes = shuffleArr(free.slice());
         var a = lanes[0], b = lanes[1];
@@ -275,7 +277,7 @@
           objs.push({ t: "drones", lane: a, s: pos, bots: [0, 1].map(function () { return { dx: (rnd() - 0.5) * 0.6, ds: (rnd() - 0.5) * 1.4, ph: rnd() * 6, fly: 0, vx: 0, vy: 0, vz: 0 }; }) });
           gemLine(a, pos + 2, 5);
         }
-        pos += (calm ? 17 : 13) + rnd() * 5 - k;
+        pos += ((calm ? 17 : 13) + rnd() * 5 - k) * pace;   // the same time between them at any speed
       }
     }
     function shuffleArr(a) {
@@ -288,7 +290,7 @@
     function gemArc(lane, pos) {
       for (var i = 0; i < 5; i++) {
         var u = (i - 2) / 2;
-        objs.push({ t: "gem", lane: lane, s: pos + u * 2.6, y: 0.5 + 0.75 * (1 - u * u) });
+        objs.push({ t: "gem", lane: lane, s: pos + u * 2.6 * pace, y: 0.5 + 0.75 * (1 - u * u) });
       }
     }
     /* A gate: a neon arch over each answer track, a scanner line just before
@@ -309,7 +311,7 @@
     /* ---------------------------------------------------------- update */
     function speedNow() {
       var k = Math.min(3, Math.floor(gi / 5));
-      return calm ? CALM_SPEED : SPEEDS[k];
+      return speedAt(k);
     }
     function update(dt) {
       T += dt;
@@ -318,7 +320,7 @@
       // how fast the cat should be going
       var target = 0;
       if (started && !held && !finished) {
-        target = speedNow() * (dash ? DASH : 1);
+        target = dash ? Math.max(speedNow(), Math.min(DASH * speedNow(), DASH_TOP)) : speedNow();
         waiting = false;
         if (g && !cfg.timer && !g.go && dist > g.readS) {
           var stopAt = g.s - WAIT_BACK;

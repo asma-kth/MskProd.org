@@ -16,6 +16,7 @@ It covers every topic in every course: 215 topics and 6911 questions. `RECALL_LA
 | `content/recall_page.py` | The page, the homepage card and the card on each topic page. `RECALL_FIRST` in `mskbuild/render.py` lists the courses where the card comes before the stretch tasks |
 | `mskbuild/recall.py` | Reads the banks, proves them and writes the data files |
 | `static/js/recall.js`, `static/css/recall.css` | The page's script and styles |
+| `static/js/shortmark.js` | Marks one short answer, shared with the stretch tasks |
 | `static/js/quiz.js`, `mskbuild/marker.py` | The marker shared by the whole site, in JavaScript and in Python |
 | `dist/assets/data/recall/<course>/<topic>.json` | Built data: a page loads only the topic it needs |
 

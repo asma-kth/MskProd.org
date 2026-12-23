@@ -21,7 +21,10 @@ questions (content/neon_roll.py). Key Stage 3 and A Level lessons add Turbo
 Street, a street race whose fifty questions are its own (content/car_race.py). Every
 lesson ends with Block Arena: a first person game in three blocky 3D
 maps, where the robot carrying the right answer is the one to blast and a typed
-answer breaks each boss's shield (content/block_arena.py). Results are
+answer breaks each boss's shield (content/block_arena.py). Every game has five
+levels, each harder and faster than the last, and stops now and then for a short
+answer to type (content/stretch_levels.py holds the short answers and the extra
+questions, words and cards the levels need). Results are
 rated out of three diamonds. The games themselves are static/js/stretch.js; this module writes
 the pages, a hub for each key stage, and the links from the lessons to them.
 
@@ -46,6 +49,7 @@ from content import neon_roll
 from content import car_race
 from content import block_arena
 from content import level_up
+from content import stretch_levels
 from mskbuild import levelup as lu
 
 HUB = "/ks3/stretch/"
@@ -606,6 +610,9 @@ def check():
     arena = block_arena.check(records(), _has_arena)
     if arena:
         raise SystemExit("Block Arena failed its checks:\n  " + "\n  ".join(arena))
+    levels = stretch_levels.check(records)
+    if levels:
+        raise SystemExit("The stretch levels failed their checks:\n  " + "\n  ".join(levels))
     return missing
 
 
@@ -739,6 +746,8 @@ def payload(r, nxt):
                       "p": block_arena.picks(st), "k": [[i, a] for i, a in block_arena.terms(r["key"], st)],
                       "y": [typed(item) for item in block_arena.typed(st)],
                       "l": block_arena.LEVELS, "w": block_arena.WAVES, "g": list(block_arena.GOALS)}
+    # the levels: short answers for every game, and more pairs, words and choices for the harder ones
+    d.update(stretch_levels.payload(r, records, _code))
     return d
 
 
@@ -821,6 +830,8 @@ def _sheet(r):
     if any(t == "odd" for t, _ in _tasks(r)):
         brain_q, brain_k = _sheet_brain(r)
         sort_q, sort_k = sort_q + brain_q, sort_k + brain_k
+    short_q, short_k = _sheet_shorts(r)
+    sort_q, sort_k = sort_q + short_q, sort_k + short_k
     if _has_race(r):
         race_q, race_k = _sheet_race(st)
         sort_q += race_q
@@ -850,6 +861,16 @@ def _sheet(r):
 </section>""" % (esc(r["title"]), "".join(qs), sq, lq, "".join(picks), esc(word), esc(meaning),
                  esc(st.pair_names[0]), esc(st.pair_names[1]), rows, sort_q,
                  "".join(keys), sk, lk, "".join(pick_keys), match_key, sort_k)
+
+
+def _sheet_shorts(r):
+    """The games' short answers on paper: four easy, four harder and four hard,
+    each with a line to write on, and the model answers for the key."""
+    qs = stretch_levels.on_paper(r, records)
+    q = "".join('<li class="st-sheet-q"><p>%s</p><p class="st-line"></p></li>' % x["q"] for x in qs)
+    key = "".join("<li><b>%s</b>%s</li>" % (x["m"], " " + x["x"] if x.get("x") else "") for x in qs)
+    return ('<h3>Short answers: they get harder</h3><ol class="st-sheet-list">%s</ol>' % q,
+            '<h3>Short answers</h3><ol class="st-sheet-list">%s</ol>' % key)
 
 
 def _sheet_race(st):
@@ -1013,25 +1034,26 @@ def _lobby(r):
         '<span class="st-round-txt"><b>%s</b><span>%s</span></span></li>'
         % (kind, _round_icon(kind), name, counts[kind]) for name, kind in ROUNDS)
     word, meaning = (_in_sentence(n) for n in st.pair_names)
-    n_sort = len(st.sort.items) if st.sort else 0
-    flash_levels = brain_games.flash_levels(len(brain_games.flash_pairs(r["key"], st)))
+
+    def each(minutes):
+        return "%d levels, about %d minutes each" % (stretch_levels.LEVELS, minutes)
     about = {
-        "quiz": ("Beat four computer players, then write short and long answers.", "About 20 minutes"),
-        "cat": ("Pick the right answer of two.", "%d questions, about 4 minutes" % len(st.picks)),
-        "match": ("Match each %s to its %s." % (word, meaning), "%d pairs, about 4 minutes" % len(st.pairs)),
-        "sort": ("Sort each statement into the right box.", "%d cards, about 4 minutes" % n_sort),
-        "word": ("Guess the secret words.", "%d words, about 4 minutes" % len(st.words)),
+        "quiz": ("Beat four computer players, then write short and long answers.", each(20)),
+        "cat": ("Pick the right answer of two.", each(4)),
+        "match": ("Match each %s to its %s." % (word, meaning), each(4)),
+        "sort": ("Sort each statement into the right box.", each(4)),
+        "word": ("Guess the secret words.", each(4)),
         "link": ("Find the %d groups of %d." % (len(st.groups), len(st.groups[0].tiles) if st.groups else 0),
-                 "%d groups, about 3 minutes" % len(st.groups)),
-        "bug": ("Find the statement with the mistake.", "%d rounds, about 4 minutes" % len(st.bugs)),
-        "odd": ("Spot the odd one out.", "%d rounds, about 3 minutes" % brain_games.ODD_ROUNDS),
+                 each(3)),
+        "bug": ("Find the statement with the mistake.", each(4)),
+        "odd": ("Spot the odd one out.", each(3)),
         "flash": ("Remember the cards, then find each one from its clue.",
-                  "%d levels, about 4 minutes" % len(flash_levels)),
-        "fib": ("Fact or fib? Decide fast.", "%d statements, about 3 minutes" % brain_games.FIB_DEAL),
-        "run": ("Skate through the gate with the right answer.", "%d questions, about 6 minutes" % city_run.QUESTIONS),
-        "roll": ("Roll through the gate with the right answer.", "Endless, about 5 minutes"),
-        "race": ("Drive under the right answer.", "%d questions" % car_race.PER_LESSON),
-        "arena": ("Blast the robot carrying the right answer.", "%d maps, about 6 minutes" % block_arena.LEVELS),
+                  each(4)),
+        "fib": ("Fact or fib? Decide fast.", each(3)),
+        "run": ("Skate through the gate with the right answer.", each(6)),
+        "roll": ("Roll through the gate with the right answer.", "%d levels, endless" % stretch_levels.LEVELS),
+        "race": ("Drive under the right answer.", "%d levels, %d questions" % (stretch_levels.LEVELS, car_race.PER_LESSON)),
+        "arena": ("Blast the robot carrying the right answer.", each(6)),
     }
     tasks = _tasks(r)
 
@@ -1209,7 +1231,7 @@ def _lesson_page(r, nxt, prev):
     return layout(title=title, description=r["desc"], path=r["url"], body=body, active=r["active"],
                   extra_head='<link rel="stylesheet" href="/assets/css/stretch.css">' +
                   ('<link rel="stylesheet" href="/assets/css/levelup.css">' if ch else ""),
-                  scripts=["/assets/js/quiz.js", "/assets/js/snap.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
+                  scripts=["/assets/js/quiz.js", "/assets/js/shortmark.js", "/assets/js/snap.js"] + (["/assets/js/cityrun.js"] if _has_run(r) else []) +
                   (["/assets/js/neonroll.js"] if _has_roll(r) else []) +
                   (["/assets/js/carrace.js"] if _has_race(r) else []) +
                   ["/assets/js/stretch.js"] +

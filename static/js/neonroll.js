@@ -133,7 +133,9 @@
     var ctx = canvas.getContext("2d");
     var calm = !!cfg.calm;
     var rnd = rng(cfg.seed || (Date.now() & 0x7fffffff));
-    var v0 = calm ? CALM_V0 : V0, vTop = calm ? CALM_VMAX : VMAX, lean = calm ? CALM_BANK : BANK;
+    // the level: a faster start, a higher top speed, sharper steering to match, and harder pieces of slope sooner
+    var pace = cfg.pace || 1, half = 1 + (pace - 1) * 0.5, tough = cfg.tough || 0;
+    var v0 = (calm ? CALM_V0 : V0) * pace, vTop = (calm ? CALM_VMAX : VMAX) * half, latMax = LAT_MAX * half, latAcc = LAT_ACC * half, lean = calm ? CALM_BANK : BANK;
     var W = 1, H = 1, dpr = 1, F = 300, hy = 100, mx = 0, pivY = 100, camUp = 2.6;
     // the view this frame: its focal length, where the horizon is, how high
     // the camera rides and which way it is turned
@@ -462,7 +464,7 @@
     // pattern, the level it starts at, and how often it comes
     var KINDS = [["blocks", 0, 3], ["bend", 0, 3], ["gaps", 0, 2], ["holes", 0, 2], ["rollers", 0, 2], ["steep", 0, 2],
                  ["kicker", 0, 2], ["tilt", 0, 2], ["twist", 0, 2], ["narrow", 0, 1], ["split", 1, 1], ["walls", 2, 2]];
-    function level() { return Math.min(calm ? 2 : 4, Math.floor(gen.i * ROW / 450)); }
+    function level() { return Math.min(calm ? 2 : 4, tough + Math.floor(gen.i * ROW / 450)); }
     /* A question gate: a clear run in, level and steady, the gate, and a clear run out. */
     function gate() {
       square();
@@ -632,11 +634,11 @@
       // across it: steering, a little weaker in the air, and a tilt pushing the ball to its low side
       var want = (right ? 1 : 0) - (left ? 1 : 0);
       if (nudgeT > 0) { nudgeT -= dt; want = nudgeD; }
-      var ax = want ? want * LAT_ACC * (ball.air ? 0.7 : 1) * (want * ball.vx < 0 ? 1.6 : 1) : 0;
+      var ax = want ? want * latAcc * (ball.air ? 0.7 : 1) * (want * ball.vx < 0 ? 1.6 : 1) : 0;
       if (!ball.air) ax += G_BANK * a.k / Math.sqrt(1 + a.k * a.k);
-      ball.vx = clamp((ball.vx + ax * dt) * Math.exp(-(ball.air ? DAMP_AIR : want ? DAMP_STEER : DAMP) * dt), -LAT_MAX, LAT_MAX);
+      ball.vx = clamp((ball.vx + ax * dt) * Math.exp(-(ball.air ? DAMP_AIR : want ? DAMP_STEER : DAMP) * dt), -latMax, latMax);
       ball.x += ball.vx * dt;
-      ball.tilt += (ball.vx / LAT_MAX * 0.5 - ball.tilt) * Math.min(1, dt * 8);
+      ball.tilt += (ball.vx / latMax * 0.5 - ball.tilt) * Math.min(1, dt * 8);
       if (ball.squash) ball.squash *= Math.max(0, 1 - dt * 9);
       // up and down. gv is how fast the ground under the ball is rising.
       a = at(ball.z);

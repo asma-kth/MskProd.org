@@ -309,6 +309,385 @@
     return a ? a.innerHTML : "";
   }
 
+  /* ------------------------------------------------------------ levels */
+  /* Every game has five levels, all of them open. Level 1 is the game at its
+     gentlest, with one short answer to type. Each level after it asks harder
+     questions, gives less help and less time, and asks more short answers.
+     The games read their questions from D, so a level is a copy of the page's
+     data (BASE) with more in it, which takes D's place while a game is open.
+     Times are in seconds, for an average question; a long one gets more. */
+  var LEVELS = 5, BASE = D, ASKED = "stretch-asked";
+  var ASKS = [1, 1, 2, 2, 3], ASK_FROM = [[1], [1, 2], [2], [2, 3], [3]];
+  var RULES = {
+    quiz: { time: [1, 0.85, 0.7, 0.6, 0.5], more: [0, 0, 2, 3, 4], skill: [0, 0.03, 0.06, 0.09, 0.12], pace: [1, 0.9, 0.8, 0.7, 0.6] },
+    cat: { n: [8, 10, 12, 14, 16], secs: [0, 20, 15, 12, 10] },
+    match: { more: [0, 2, 2, 2, 2], peeks: [1, 1, 0, 0, 0], swap: [0, 0, 0, 2, 1], secs: [0, 0, 0, 0, 150] },
+    sort: { secs: [0, 20, 14, 10, 7], swap: [0, 0, 0, 4, 3] },
+    word: { more: [0, 1, 1, 2, 2], tries: [5, 4, 4, 3, 3], secs: [0, 0, 90, 75, 60] },
+    link: { slips: [4, 3, 3, 2, 2], near: [1, 1, 0, 0, 0], secs: [0, 180, 150, 120, 90] },
+    bug: { cards: [3, 3, 4, 4, 5], secs: [40, 32, 28, 22, 18] },
+    odd: { n: [8, 8, 10, 10, 12], tiles: [4, 4, 4, 5, 5], hints: [99, 3, 1, 0, 0], secs: [25, 20, 16, 13, 10] },
+    flash: { cards: [null, [4, 5, 6], [4, 6, 7], [5, 6, 8], [6, 7, 8]], time: [1, 0.85, 0.7, 0.6, 0.5] },
+    fib: { n: [12, 12, 14, 16, 16], fibs: [6, 6, 7, 8, 8], secs: [15, 12, 9, 7, 6] },
+    // mix is the most of each kind a deal of twenty asks: c choices, p This or That, m Memory Flash, and Fact or Fib fills the rest
+    run: { pace: [1, 1.1, 1.22, 1.36, 1.5], time: [1, 0.9, 0.8, 0.7, 0.6], tough: [0, 0.06, 0.12, 0.18, 0.24], mix: [null, null, [8, 4, 5], [10, 3, 5], [11, 2, 6]] },
+    roll: { pace: [1, 1.1, 1.2, 1.32, 1.45], time: [1, 0.9, 0.8, 0.7, 0.6], tough: [0, 0, 1, 1, 2], every: [6, 5, 5, 4, 4], mix: [null, null, [8, 4, 5], [10, 3, 5], [11, 2, 6]] },
+    race: { pace: [1, 1.1, 1.2, 1.3, 1.42], time: [1, 0.92, 0.84, 0.76, 0.7], rivals: [[0.82, 0.64], [0.86, 0.7], [0.89, 0.76], [0.92, 0.82], [0.95, 0.88]] },
+    // threat is where the danger starts, and typed how many of the three bosses ask a harder short answer
+    arena: { pace: [1, 1.08, 1.16, 1.25, 1.35], time: [1, 0.9, 0.8, 0.7, 0.6], rivals: [0, 0, 1, 1, 2], threat: [1, 1, 1, 2, 2], boss: [1, 1.15, 1.3, 1.5, 1.75], typed: [0, 1, 2, 3, 3] }
+  };
+  /* This level's setting in the game that is open. */
+  function rule(key) { return RULES[G.task][key][G.lv - 1]; }
+  /* How long a clock runs: its seconds, and more for text past `free` letters. */
+  function limitFor(secs, text, free) { return Math.round(1000 * (secs + Math.max(0, text.length - free) / 18)); }
+  /* Devices set to less motion speed up by half as much. */
+  function paceNow() { var p = rule("pace"); return calm() ? 1 + (p - 1) / 2 : p; }
+
+  /* This level's share of the seconds to answer, but never less than it takes to read. */
+  function levelRead(secs, chars, lines) {
+    var share = G ? rule("time") : 1;
+    return share === 1 ? secs : Math.min(secs, Math.max(secs * share, 1.5 + chars / 20 + lines));
+  }
+
+  /* A game's record keeps its best points (b) and diamonds (s) over every
+     level, which the hub reads, and each level's own in l. A record from
+     before there were levels is one of level 1. */
+  function levelRec(r, n) {
+    var l = !r ? null : r.l ? r.l[n] : n === 1 ? r : null;
+    return l ? { b: l.b || 0, s: l.s || 0 } : null;
+  }
+  function levelsPassed(r) {
+    var n = 0;
+    for (var i = 1; i <= LEVELS; i++) { var l = levelRec(r, i); if (l && l.s >= 2) n += 1; }
+    return n;
+  }
+  /* The level a game opens on: the first one not passed yet. */
+  function levelFor(task) {
+    var r = (store.get(RECORDS, {}) || {})[recKey(BASE.key, task)];
+    for (var i = 1; i < LEVELS; i++) { var l = levelRec(r, i); if (!l || l.s < 2) return i; }
+    return LEVELS;
+  }
+  /* Saves a result, and says whether it beats this level's best. */
+  function saveResult(pts, stars, pct) {
+    var key = recKey(BASE.key, G.task), all = store.get(RECORDS, {}) || {}, old = all[key], was = levelRec(old, G.lv), l = {};
+    for (var i = 1; i <= LEVELS; i++) { var x = levelRec(old, i); if (x) l[i] = x; }
+    l[G.lv] = { b: Math.max(pts, was ? was.b : 0), s: Math.max(stars, was ? was.s : 0) };
+    all[key] = { b: Math.max(pts, old ? old.b : 0), s: Math.max(stars, old ? old.s : 0),
+                 p: Math.max(Math.round(pct * 100), old ? old.p || 0 : 0), d: Date.now(), n: (old ? old.n || 0 : 0) + 1, l: l };
+    store.set(RECORDS, all);
+    return !!was && pts > was.b;
+  }
+
+  /* The words that carry a question's meaning, to tell when two ask the same. */
+  var FILLER = {};
+  ("a an the of is are was does do did what which why how when where who in on to for it its this that these and or one give name state explain " +
+   "describe term means mean word type your you they their with by as be can has have from called").split(" ").forEach(function (w) { FILLER[w] = 1; });
+  function gist(html) {
+    var out = [];
+    (stripTags(html).toLowerCase().match(/[a-z0-9]+/g) || []).forEach(function (w) {
+      w = w.length > 3 ? w.replace(/s$/, "") : w;
+      if (!FILLER[w] && out.indexOf(w) < 0) out.push(w);
+    });
+    return out;
+  }
+  function alike(a, b) {
+    if (!a.length || !b.length) return false;
+    var same = a.filter(function (w) { return b.indexOf(w) > -1; }).length;
+    return same / (a.length + b.length - same) >= 0.6;
+  }
+  /* More questions with choices: the topic quiz's own, then Turbo Street's,
+     leaving out any that ask what `taken` asks already. */
+  function moreChoices(taken) {
+    var list = shuffle((BASE.xq || []).map(function (q) { return { q: q.q, r: q.o[0], w: q.o.slice(1), x: q.x }; }));
+    if (BASE.race) list = list.concat(shuffle(BASE.race.q.map(function (q) { return { q: q[0], r: q[1], w: q.slice(2), x: "" }; })));
+    var had = taken.map(gist);
+    return list.filter(function (q) {
+      var g = gist(q.q);
+      if (had.some(function (h) { return alike(g, h); })) return false;
+      had.push(g);
+      return true;
+    });
+  }
+  function allPairs() { return BASE.pairs.concat(BASE.xp || []); }
+
+  /* The page's data as this level plays it. */
+  function levelData(task, n) {
+    var d = {}, k = n - 1, R = RULES[task];
+    Object.keys(BASE).forEach(function (key) { d[key] = BASE[key]; });
+    function ask(q) { return q.q; }
+    if (task === "quiz") {
+      d.blitz = BASE.blitz.map(function (q) { var c = {}; Object.keys(q).forEach(function (key) { c[key] = q[key]; }); return c; });
+      moreChoices(BASE.blitz.map(ask)).slice(0, R.more[k]).forEach(function (q) { d.blitz.push({ k: "choice", q: q.q, o: [q.r].concat(q.w), x: q.x, t: 20 }); });
+      d.blitz.forEach(function (q) { q.t = Math.max(8, Math.round(q.t * R.time[k])); });
+      // from level 4 the written rounds give no sentence to start from
+      if (k >= 3) ["short", "long"].forEach(function (kind) {
+        d[kind] = BASE[kind].map(function (w) { var c = {}; Object.keys(w).forEach(function (key) { if (key !== "f") c[key] = w[key]; }); return c; });
+      });
+    } else if (task === "cat" && k) {
+      var picks = BASE.picks.slice(), cards = allPairs();
+      moreChoices(picks.map(ask)).forEach(function (q) { if (picks.length < R.n[k]) picks.push({ q: q.q, r: q.r, w: pick(q.w), x: q.x }); });
+      shuffle(cards).forEach(function (p) {
+        if (picks.length >= R.n[k] || !BASE.flash) return;
+        var other = pick(cards.filter(function (o) { return o !== p; }));
+        picks.push({ q: BASE.flash.q + " " + p.b, r: p.a, w: other.a, x: "" });
+      });
+      d.picks = shuffle(picks);
+    } else if (task === "match" && R.more[k]) d.pairs = allPairs();
+    else if (task === "word") d.words = BASE.words.concat((BASE.xw || []).slice(0, R.more[k]));
+    else if (task === "bug" && R.cards[k] > 3) {
+      var facts = BASE.fib.filter(function (f) { return f.t; });
+      d.bugs = BASE.bugs.map(function (q) {
+        // a true statement on the same point would give the mistake away
+        var near = [gist(q.b), gist(q.x)].concat(q.t.map(gist)), t = q.t.slice();
+        shuffle(facts).forEach(function (f) {
+          var g = gist(f.s);
+          if (t.length < R.cards[k] - 1 && !near.some(function (h) { return alike(g, h); })) { t.push(f.s); near.push(g); }
+        });
+        return { t: t, b: q.b, x: q.x };
+      });
+    } else if ((task === "run" || task === "roll") && R.mix[k]) {
+      var fits = moreChoices(BASE.run.c.concat(BASE.run.p).map(ask)).filter(function (q) {
+        return stripTags(q.q).length <= 150 && [q.r].concat(q.w).every(function (o) { return stripTags(o).length <= 90; });
+      }).slice(0, 12);
+      d.run = { n: BASE.run.n, d: BASE.run.d, p: BASE.run.p, mix: ["c", "p", "m"].map(function (kind, i) { return [kind, R.mix[k][i]]; }),
+                c: BASE.run.c.concat(fits.map(function (q) { return { q: q.q, o: [q.r].concat(q.w), x: q.x }; })) };
+    } else if (task === "flash" && k) {
+      var most = BASE.flash.l[BASE.flash.l.length - 1], all = allPairs();
+      d.flash = { q: BASE.flash.q, p: all, l: R.cards[k].map(function (c) { return Math.max(2, Math.min(all.length, c - (6 - most))); }) };
+    }
+    return d;
+  }
+
+  /* What a level is like, in one line, from the level itself. */
+  function levelLine() {
+    var t = G.task, k = G.lv - 1, R = RULES[t], timed = opts.timer, secs = timed && R.secs ? R.secs[k] : 0, out = [];
+    var each = secs ? "about " + secs + " seconds each" : "";
+    var less = timed && k ? ["", "a little less time", "less time", "a lot less time", "about half the time"][k] : "";
+    var fast = k && R.pace && t !== "quiz" ? Math.round((paceNow() - 1) * 100) + "% faster" : "";
+    if (t === "quiz") out = [plural(D.blitz.length, "quiz question"), less, k ? "sharper rivals" : ""];
+    else if (t === "cat") out = [plural(D.picks.length, "question"), each];
+    else if (t === "match") out = [plural(D.pairs.length, "pair"), R.peeks[k] ? "one peek" : "no peek", R.swap[k] ? "cards swap places" : "", secs ? mmss(secs * 1000) + " to finish" : ""];
+    else if (t === "sort") out = [plural(D.sort.i.length, "card"), each, R.swap[k] ? "the boxes move" : ""];
+    else if (t === "word") out = [plural(D.words.length, "word"), R.tries[k] + " tries each", each];
+    else if (t === "link") out = [plural(R.slips[k], "slip") + " allowed", R.near[k] ? "" : "no hints", secs ? mmss(secs * 1000) + " to finish" : ""];
+    else if (t === "bug") out = [R.cards[k] + " statements a round", each.replace("each", "a round")];
+    else if (t === "odd") out = [plural(R.n[k], "round"), R.tiles[k] + " tiles", each.replace("each", "a round"), R.hints[k] > 9 ? "" : R.hints[k] ? plural(R.hints[k], "hint") : "no hints"];
+    else if (t === "flash") out = ["up to " + D.flash.l[D.flash.l.length - 1] + " cards", less.replace("time", "time to look")];
+    else if (t === "fib") out = [plural(fibCount(), "statement"), each];
+    else if (t === "run" || t === "roll" || t === "race") out = [fast || "a gentle pace", less.replace("time", "time to answer"), t === "race" && k ? "sharper rivals" : ""];
+    else if (t === "arena") out = [k ? "robots " + fast : "a gentle match", k ? "tougher bosses" : "", less.replace("time", "time to answer"), "3 typed answers"];
+    if (t !== "arena") out.push(plural(ASKS[k], "short answer") + (t === "roll" ? " every few gates" : ""));
+    return out.filter(Boolean).join(", ");
+  }
+  /* The row of levels on a game's opening screen, above its start button. */
+  function levelRow() {
+    var go = ui.screen.querySelector(".st-go"), task = G.task;
+    if (!go || task === "arena") return null;
+    var r = (store.get(RECORDS, {}) || {})[recKey(BASE.key, task)], now = null;
+    var row = el("div", { class: "st-lvls", role: "group", "aria-label": "Level" });
+    for (var i = 1; i <= LEVELS; i++) (function (n) {
+      var l = levelRec(r, n), on = n === G.lv;
+      var b = el("button", { class: "st-lvl", type: "button", "aria-pressed": String(on), "data-lv": String(n),
+                             "aria-label": "Level " + n + ": " + (l ? l.s + " of 3 diamonds" : "not played yet") }, [
+        el("small", { text: "Level" }), el("b", { text: String(n) }),
+        el("span", { class: "st-gems", "aria-hidden": "true", html: [0, 1, 2].map(function (g) { return gemIcon(l && g < l.s); }).join("") })]);
+      b.addEventListener("click", function () {
+        if (!G || n === G.lv) return;
+        if (task === "race") raceKeep();
+        sfx("pop");
+        begin(task, n, true);
+      });
+      if (on) now = b;
+      row.appendChild(b);
+    })(i);
+    ui.screen.insertBefore(row, go);
+    ui.screen.insertBefore(el("p", { class: "st-lvl-line", html: "<b>Level " + G.lv + ":</b> " + escHtml(levelLine()) + "." }), go);
+    return now;
+  }
+
+  /* ----------------------------------------------------- short answers */
+  /* Typed answers between the rounds of a game, from sa: k "t" is a word or a
+     value, marked as the quiz marks its typed answers, and k "m" is a line of
+     explanation, marked for its points by shortmark.js as in Recall Lab. */
+  function askId(q) { var h = 5381, t = q.q + "|" + (q.c || ""); for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function askNote(q) {
+    var all = store.get(ASKED, {}) || {}, id = askId(q);
+    all[BASE.key] = askSeen().filter(function (x) { return x !== id; }).concat([id]).slice(-60);
+    store.set(ASKED, all);
+  }
+  function askSeen() { return ((store.get(ASKED, {}) || {})[BASE.key] || []).slice(); }
+  /* What the game itself puts on the screen, so no short answer repeats it. */
+  function onShow(task) {
+    var b = function (p) { return p.b; }, q = function (x) { return x.q; };
+    return task === "quiz" ? D.blitz.concat(D.short, D.long).map(q) : task === "cat" ? D.picks.map(q) : task === "match" ? D.pairs.map(b) :
+      task === "word" ? D.words.map(function (w) { return w.c; }) : task === "bug" ? D.bugs.map(b) : task === "flash" ? D.flash.p.map(b) :
+      task === "run" || task === "roll" ? D.run.c.concat(D.run.p).map(q) : [];
+  }
+  /* `n` short answers for a level: of its difficulty, not asked on this
+     device lately, and not about what the game asks anyway. */
+  function pickShorts(task, lv, n) {
+    var seen = askSeen(), show = onShow(task).map(gist), from = ASK_FROM[lv - 1], out = [];
+    var secret = task === "word" ? D.words.map(function (w) { return w.w; }) : [];
+    var pool = shuffle(BASE.sa || []).map(function (q) {
+      var g = gist(q.q), cost = seen.lastIndexOf(askId(q)) + 1;
+      if (show.some(function (h) { return alike(g, h); })) cost += 400;
+      if (secret.length && (q.a || []).some(function (a) { return typedRight(a, secret); })) cost += 9000;
+      return { q: q, g: g, cost: cost };
+    });
+    for (var i = 0; i < n; i++) {
+      var want = from.length > 1 ? (n > 1 ? from[i % from.length] : pick(from)) : from[0], best = null, least = Infinity;
+      pool.forEach(function (o) {
+        if (out.indexOf(o) > -1) return;
+        var c = o.cost + 1000 * Math.abs(o.q.d - want) + (out.some(function (p) { return alike(o.g, p.g); }) ? 5000 : 0);
+        if (c < least) { least = c; best = o; }
+      });
+      if (best) out.push(best);
+    }
+    return out.map(function (o) { return o.q; });
+  }
+  function askNeed(q) { return q.k === "t" ? 1 : q.nd || q.p.length; }
+  /* Marks one: the points got, out of askNeed, and what to say of a miss. */
+  function askMark(q, text) {
+    if (q.k === "t") return { got: typedRight(text, q.a) ? 1 : 0, why: "" };
+    if (q.qt === undefined) {
+      q.qt = stripTags(q.q + (q.c ? " " + q.c : ""));
+      var said = stripTags(q.m) + " " + q.qt;
+      q.dx = [];
+      (BASE.kt || []).forEach(function (t, i) { if (!window.MskMarker.hits(said, [t])[0]) q.dx.push(i); });
+    }
+    var m = window.MskShort.mark(q, text, BASE.kt || []), hit = m.h.filter(Boolean).length, need = askNeed(q);
+    var v = m.v === "check" ? m.auto : m.v;
+    return { got: v === "c" ? need : v === "p" ? Math.min(hit, need - 1) : 0, why: m.why || "", list: m.v === "check" };
+  }
+  function askHint(q, m) {
+    if (q.k === "t") {
+      if (G.lv > 2) return "Not quite. You have one more try.";
+      var a = q.a[0], n = a.replace(/\s/g, "").length;
+      return n < 2 ? "Not quite. It is one character long." :
+        "Not quite. It starts with " + a.charAt(0) + " and has " + n + (/^[A-Za-z\s]+$/.test(a) ? " letters." : " characters.");
+    }
+    return m.got ? "That is " + m.got + " of " + plural(askNeed(q), "point") + ". Add what is missing." :
+      m.why === "hedged" ? "Give one answer, not two." :
+      m.why === "wrong" ? "Part of that is not right. Change it and try again." : "Not yet. Say more, and use a key word.";
+  }
+  function askAnswer(q) { return (q.k === "t" ? "<b>Answer:</b> " + escHtml(q.a[0]) : "<b>Model answer:</b> " + q.m) + (q.x ? " " + q.x : ""); }
+  function askDue(done, total) { return G.asked < G.sa.length && done >= Math.ceil((G.asked + 1) * total / (G.sa.length + 1)); }
+  /* On to the next round, by way of a short answer when one is due: they are
+     spread evenly between a game's rounds. */
+  function onward(done, total, fn) {
+    if (askDue(done, total)) askShort(function () { onward(done, total, fn); }); else fn();
+  }
+  function onwardText(done, total, text) { return askDue(done, total) ? "Short answer" : text; }
+  /* Three diamonds need at least half of the short answers. */
+  function askCap(stars) {
+    G.capped = stars === 3 && G.asked > 0 && G.askScore < G.asked / 2;
+    return G.capped ? 2 : stars;
+  }
+  function askChips() {
+    if (G.task === "quiz") paintChips(true);
+    else if (ui.ptsN) { ui.ptsN.textContent = fmt(G.task === "roll" ? rollPoints() : G.pts + G.askPts); bump(ui.ptsChip); }
+  }
+
+  /* One short answer, on a sheet over the game. The game's clocks stop. */
+  function askShort(done) {
+    var q = G.sa[G.asked], no = G.asked + 1, game = G, need = askNeed(q), tries = G.lv > 3 ? 1 : 2, used = 0, listed = false;
+    var worth = 100 + 50 * G.lv, oldFb = ui.fb, typed = q.k === "t";
+    stopClock();
+    G.asked = no;
+    G.asking = true;
+    if (G.t0 && !G.tEnd) G.hold = performance.now();
+    askNote(q);
+
+    label(TASK_NAMES[G.task], "Short answer " + no + (G.task === "roll" ? "" : " of " + G.sa.length));
+    var h = el("h2", { class: "st-wq", id: "st-ask-q", html: q.q });
+    var note = el("p", { class: "st-nudge st-ask-note", id: "st-ask-note", role: "status" });
+    var inp = el(typed ? "input" : "textarea", { class: "st-answer st-ask-in", type: typed ? "text" : null, rows: typed ? null : "3", id: "st-ask-in",
+      maxlength: typed ? "80" : "400", autocomplete: "off", autocapitalize: "off", spellcheck: typed ? "false" : "true",
+      "aria-label": "Your answer", "aria-describedby": "st-ask-q st-ask-note" });
+    var check = el("button", { class: "st-go", type: "button", html: ico("i-check") + " Check" });
+    var skip = el("button", { class: "st-skip", type: "button", text: "Skip and see the answer" });
+    var tools = el("div", { class: "st-wtools" }, [check, skip]);
+    var slot = el("div", { class: "st-fbslot" });
+    var card = el("div", { class: "st-wcard st-ask-card", role: "group", "aria-labelledby": "st-ask-q" }, [
+      el("div", { class: "st-whead" }, [el("span", { class: "st-pill is-cmd", text: "Short answer" }),
+        need > 1 ? el("span", { class: "st-pill is-marks", text: plural(need, "point") }) : null,
+        el("span", { class: "st-pill", text: tries === 1 ? "1 try" : tries + " tries" })]),
+      h, q.c ? codeBox(q.c) : null, inp, note, tools, slot]);
+    var over = el("div", { class: "st-ask-over" }, [card]);
+    ui.fb = slot;
+    ui.body.inert = true;
+    stage.appendChild(over);
+
+    function tell(text) { note.textContent = text; }
+    // a key still held from the game must not type itself into the box
+    var fresh = {};
+    inp.addEventListener("keydown", function (e) {
+      if (e.repeat && !fresh[e.code]) { e.preventDefault(); return; }
+      fresh[e.code] = true;
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(false); }
+    });
+    check.addEventListener("click", function () { go(false); });
+    skip.addEventListener("click", function () { go(true); });
+    function go(skipped) {
+      if (G !== game || inp.readOnly) return;
+      var v = inp.value.trim();
+      if (!skipped && !v) { tell("Type an answer first."); inp.focus(); return; }
+      var m = skipped ? { got: 0 } : askMark(q, v);
+      if (m.list && !listed) { listed = true; tell("That is a list of words. Put it in a sentence."); inp.focus(); return; }
+      used += 1;
+      if (!skipped && m.got < need && used < tries) {
+        tell(askHint(q, m));
+        sfx("pop");
+        inp.classList.remove("is-shake"); void inp.offsetWidth; inp.classList.add("is-shake");
+        inp.focus();
+        if (typed) inp.select();
+        return;
+      }
+      end(m, skipped);
+    }
+    function end(m, skipped) {
+      var ok = m.got >= need, share = m.got / need, gain = Math.round(worth * share * (used > 1 ? 0.6 : 1) / 10) * 10;
+      inp.readOnly = true;
+      inp.classList.add(ok ? "is-right" : "is-wrong");
+      note.remove(); tools.remove();
+      G.askScore += share;
+      G.askPts += gain;
+      if (ok) G.askRight += 1; else G.askMissed.push(q);
+      askChips();
+      sfx(ok ? "good" : "bad");
+      var head = ok ? pick(RIGHT) : skipped ? "Skipped" : m.got ? m.got + " of " + plural(need, "point") : pick(WRONG);
+      var fb = roundPanel(ok, head, gain, "", askAnswer(q), "Carry on", function () {
+        over.remove();
+        ui.fb = oldFb;
+        ui.body.inert = false;
+        G.asking = false;
+        if (G.hold) { G.t0 += performance.now() - G.hold; G.hold = 0; }
+        done();
+      });
+      if (!ok && !skipped && !typed) {
+        // the marker looks for phrases, so the student has the last word
+        var same = el("button", { class: "st-ghost is-ink", type: "button", text: "My answer says the same" });
+        same.addEventListener("click", function () {
+          var more = Math.round(worth * (used > 1 ? 0.6 : 1) / 10) * 10 - gain;
+          same.remove();
+          G.askScore += 1 - share; G.askPts += more; G.askRight += 1;
+          G.askMissed.splice(G.askMissed.indexOf(q), 1);
+          fb.className = "st-catfb is-plain is-ok";
+          fb.querySelector(".st-catfb-badge").innerHTML = ico("i-check");
+          fb.querySelector(".st-catfb-head b").textContent = "Counted as right";
+          askChips();
+          say("Counted as right.");
+          fb.querySelector(".st-go").focus();
+        });
+        fb.querySelector(".st-fb-go").appendChild(same);
+      }
+      say((ok ? "Right! " : skipped ? "Skipped. " : head + ". ") + stripTags(askAnswer(q)));
+    }
+    sfx("board");
+    say("Short answer. " + stripTags(q.q) + (q.c ? " " + stripTags(q.c) : ""));
+    focusFirst(inp);
+  }
+
   /* ------------------------------------------------------------- lobby */
   function paintBest() {
     var all = store.get(RECORDS, {}) || {};
@@ -319,7 +698,7 @@
       if (!r) { best.hidden = true; return; }
       best.hidden = false;
       best.innerHTML = '<span class="st-gems" aria-hidden="true">' + [0, 1, 2].map(function (i) { return gemIcon(i < r.s); }).join("") + "</span>";
-      best.appendChild(document.createTextNode("Your best: " + plural(r.s, "diamond") + ", " + fmt(r.b) + " points"));
+      best.appendChild(document.createTextNode("Your best: " + plural(r.s, "diamond") + ", " + fmt(r.b) + " points, " + levelsPassed(r) + " of " + LEVELS + " levels passed"));
     });
   }
   paintBest();
@@ -427,7 +806,7 @@
       chips = [ui.groupsChip, ui.timeChip];
     } else if (BRAIN[task] || task === "run" || task === "roll" || task === "race" || task === "arena") {
       ui.progN = el("span", { text: "" });
-      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Level" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : task === "race" ? "Place" : "Round" }), ui.progN]);
+      ui.progChip = el("span", { class: "st-chip" }, [el("small", { text: task === "flash" ? "Round" : task === "fib" ? "Card" : task === "run" ? "Question" : task === "roll" ? "Right" : task === "race" ? "Place" : "Round" }), ui.progN]);
       ui.ptsN = el("span", { text: "0" });
       ui.ptsChip = el("span", { class: "st-chip st-chip-gem" }, [el("span", { class: "st-chip-gemico", html: GEM }), el("small", { text: "Points" }), ui.ptsN]);
       ui.multi = el("b", { class: "st-multi", hidden: true });
@@ -470,7 +849,7 @@
     stage.appendChild(ui.body);
     stage.appendChild(ui.live);
   }
-  function label(round, sub) { ui.l1.textContent = round; ui.l2.textContent = sub || ""; }
+  function label(round, sub) { ui.l1.textContent = round; ui.l2.textContent = "Level " + G.lv + (sub ? " · " + sub : ""); }
   function say(text) { ui.live.textContent = ""; setTimeout(function () { ui.live.textContent = text; }, 30); }
   function screen(cls) {
     stopClock();
@@ -483,7 +862,7 @@
   }
   function focusFirst(node) { if (node) setTimeout(function () { try { node.focus({ preventScroll: false }); } catch (e) { node.focus(); } }, 40); }
   function paintChips(bump) {
-    ui.score.textContent = fmt(G.blitzPts + G.writtenPts);
+    ui.score.textContent = fmt(G.blitzPts + G.writtenPts + G.askPts);
     if (bump) { ui.scoreChip.classList.remove("is-bump"); void ui.scoreChip.offsetWidth; ui.scoreChip.classList.add("is-bump"); }
     var showStreak = G.round === "blitz" && G.streak >= 2;
     ui.streak.hidden = !showStreak;
@@ -530,17 +909,23 @@
       task === "race" ? !!(D.race && window.MskCarRace) :
       task === "arena" ? !!(D.arena && D.run && D.fib && D.flash) : !!TASK_NAMES[task];
   }
-  function begin(task) {
+  function begin(task, lv, still) {
     task = has(task) ? task : "quiz";
+    lv = lv || levelFor(task);
+    D = levelData(task, lv);
     if (task === "quiz") {
+      var Q = RULES.quiz;
       G = { round: "blitz", qi: 0, streak: 0, bestStreak: 0, right: 0, blitzPts: 0, writtenPts: 0, times: [], marks: [],
-            rivals: RIVALS.map(function (r) { return { id: r.id, name: r.name, av: r.av, face: r.face, skill: r.skill, pace: r.pace, pts: 0, streak: 0 }; }),
+            rivals: RIVALS.map(function (r) { return { id: r.id, name: r.name, av: r.av, face: r.face, skill: r.skill + Q.skill[lv - 1], pace: r.pace * Q.pace[lv - 1], pts: 0, streak: 0 }; }),
             order: ["you", "ada", "alan", "grace", "tim"], written: { short: [], long: [] }, done: false };
     } else {
       G = { round: task, qi: 0, streak: 0, bestStreak: 0, right: 0, pts: 0, answers: [], done: false, locked: false,
             shown: 0, hints: 0, fast: 0, misses: 0, firsts: 0, caught: 0 };
     }
-    G.task = task;
+    G.task = task; G.lv = lv;
+    // Neon Roll has no end, so it takes enough of them for a long run
+    G.sa = task === "arena" ? [] : pickShorts(task, lv, task === "roll" ? 6 : ASKS[lv - 1]);
+    G.asked = 0; G.askRight = 0; G.askScore = 0; G.askPts = 0; G.askMissed = [];
     buildStage(task);
     stage.hidden = false;
     stage.setAttribute("data-round", task === "quiz" ? "blitz" : task);
@@ -559,6 +944,12 @@
     else if (task === "race") raceSplash();
     else if (task === "arena") arenaSplash();
     else matchSplash();
+    var now = levelRow();
+    if (!still || !now) return;
+    // another level picked: the same screen again, without its entrance
+    ui.screen.classList.add("is-still");
+    say("Level " + lv + ": " + levelLine() + ".");
+    focusFirst(now);
   }
   function leave(ask) {
     if (ask && G && !G.done && !window.confirm("Leave the game without saving its score?")) return;
@@ -571,6 +962,8 @@
     stage.innerHTML = "";
     lockScroll(false);
     G = null;
+    D = BASE;
+    stage.classList.remove("is-running");
     paintBest();
     focusFirst(starts[task]);
   }
@@ -597,6 +990,7 @@
       return;
     }
     var tag = (e.target.tagName || "").toLowerCase();
+    if (G.asking) return;
     if (tag === "input" || tag === "textarea" || tag === "select" || e.ctrlKey || e.metaKey || e.altKey) return;
     if (G.task === "word" && G.word && !G.locked && !G.done) {
       /* Code Word is typed straight onto its tiles. Enter sends the guess
@@ -665,6 +1059,7 @@
     say("Round " + R.n + ": " + R.name + ". " + sub);
   }
   function countdown(s, go) {
+    Array.prototype.forEach.call(s.querySelectorAll(".st-lvls, .st-lvl-line"), function (n) { n.remove(); });
     go.remove();
     if (calm()) { blitz(0); return; }
     var c = el("div", { class: "st-count", "aria-hidden": "true" });
@@ -1006,7 +1401,7 @@
     var cls = res.late ? "is-late" : res.ok ? "is-ok" : "is-bad";
     var rankMsg = rankLine(list) + (after < before ? ". Up " + plural(before - after, "place") + "!" : "");
     var pts = el("span", { class: "st-fb-pts", text: "+0" });
-    var next = el("button", { class: "st-go", type: "button", html: (last ? "See the podium" : board ? "See the scoreboard" : "Next question") + " " + ico("i-arrow-right") });
+    var next = el("button", { class: "st-go", type: "button", html: (last ? "See the podium" : board ? "See the scoreboard" : onwardText(G.qi + 1, D.blitz.length, "Next question")) + " " + ico("i-arrow-right") });
     var expl = (res.ok ? "" : '<span class="st-fb-ans"><b>Answer:</b> ' + ui.answer + "</span>") + q.x;
     var fb = el("div", { class: "st-fb " + cls, role: "status" }, [
       el("span", { class: "st-fb-badge", "aria-hidden": "true", html: ico(res.ok ? "i-check" : res.late ? "i-clock" : "i-cross") }),
@@ -1019,9 +1414,10 @@
     ui.fb.appendChild(fb);
     countUp(pts, 0, gain.base + gain.bonus, 700, "+");
     next.addEventListener("click", function () {
+      var on = function () { onward(G.qi + 1, D.blitz.length, function () { blitz(G.qi + 1); }); };
       if (last) podium();
-      else if (board) scoreboard(function () { blitz(G.qi + 1); });
-      else blitz(G.qi + 1);
+      else if (board) scoreboard(on);
+      else on();
     });
     setTimeout(function () {
       try { fb.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "nearest" }); } catch (e) { fb.scrollIntoView(false); }
@@ -1052,7 +1448,7 @@
     });
     prevOrder.forEach(function (id) { if (rows[id]) ol.appendChild(rows[id]); });
     s.appendChild(ol);
-    var go = el("button", { class: "st-go", type: "button", html: "Next question " + ico("i-arrow-right") });
+    var go = el("button", { class: "st-go", type: "button", html: onwardText(G.qi + 1, D.blitz.length, "Next question") + " " + ico("i-arrow-right") });
     go.addEventListener("click", next);
     s.appendChild(go);
     sfx("board");
@@ -1277,14 +1673,9 @@
     paintChips(false);
     var sh = sumRound("short"), lg = sumRound("long");
     var pct = 0.4 * (G.right / D.blitz.length) + 0.25 * (sh.max ? sh.got / sh.max : 0) + 0.35 * (lg.max ? lg.got / lg.max : 0);
-    var stars = pct >= 0.8 ? 3 : pct >= 0.55 ? 2 : 1;
-    var total = G.blitzPts + G.writtenPts;
-    var all = store.get(RECORDS, {}) || {};
-    var old = all[D.key];
-    var newBest = !!old && total > old.b;
-    all[D.key] = { b: Math.max(total, old ? old.b : 0), s: Math.max(stars, old ? old.s : 0),
-                   p: Math.max(Math.round(pct * 100), old ? old.p || 0 : 0), d: Date.now(), n: (old ? old.n || 0 : 0) + 1 };
-    store.set(RECORDS, all);
+    var stars = askCap(pct >= 0.8 ? 3 : pct >= 0.55 ? 2 : 1);
+    var total = G.blitzPts + G.writtenPts + G.askPts;
+    var newBest = saveResult(total, stars, pct);
 
     var medals = [];
     if (G.place === 1) medals.push(["crown", "#D97706", "Champion", "1st in the Quiz Blitz"]);
@@ -1304,11 +1695,11 @@
     s.appendChild(el("div", { class: "st-res-stars", role: "img", "aria-label": stars + " of 3 diamonds", html: bigGem(stars >= 1) + bigGem(stars >= 2) + bigGem(stars >= 3) }));
     var totalN = el("span", { text: "0", "data-snap-text": fmt(total) });
     s.appendChild(el("div", { class: "st-res-total" }, [totalN, el("small", { text: "points" })]));
-    if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New personal best!" }));
+    if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New level best!" }));
 
     var card = el("div", { class: "st-res-card" });
     var who = (opts.name || "").trim();
-    card.appendChild(el("p", { class: "st-res-name", text: (who ? who + " \u00b7 " : "") + D.where + " \u00b7 " +
+    card.appendChild(el("p", { class: "st-res-name", text: (who ? who + " \u00b7 " : "") + "Level " + G.lv + " \u00b7 " + D.where + " \u00b7 " +
       new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) }));
     var icons = lobby.querySelectorAll(".st-round-ico");
     [[0, "Quiz Blitz", G.right + " of " + D.blitz.length + " right, " + ordinal(G.place || 5) + " place", fmt(G.blitzPts)],
@@ -1319,6 +1710,7 @@
         el("span", {}, [el("b", { text: r[1] }), el("span", { text: r[2] })]),
         el("strong", { text: r[3] })]));
     });
+    askCard(card);
     s.appendChild(card);
     if (medals.length) {
       var row = el("div", { class: "st-medals" });
@@ -1328,12 +1720,12 @@
       });
       s.appendChild(row);
     }
-    s.appendChild(resultButtons("quiz"));
+    s.appendChild(resultButtons("quiz", stars));
 
     countUp(totalN, 0, total, 1600);
     if (stars >= 2) setTimeout(function () { confetti(ui.confetti, 4200); }, calm() ? 0 : 900);
     sfx("win");
-    say("Finished. " + stars + " of 3 diamonds and " + fmt(total) + " points." + (newBest ? " New personal best." : ""));
+    say("Finished. " + stars + " of 3 diamonds and " + fmt(total) + " points." + askSay() + (newBest ? " New level best." : ""));
     focusFirst(s.querySelector("h2"));
   }
 
@@ -1343,16 +1735,19 @@
     var mine = TASKS.filter(has), i = mine.indexOf(task);
     return i > -1 && i < mine.length - 1 ? mine[i + 1] : null;
   }
-  function resultButtons(task) {
-    var go = el("div", { class: "st-res-go", "data-snap-skip": true });
-    go.appendChild(el("button", { class: "st-go", type: "button", html: ico("i-repeat") + " Play again", onclick: function () { leave(false); begin(task); } }));
+  function resultButtons(task, stars) {
+    var go = el("div", { class: "st-res-go", "data-snap-skip": true }), lv = G.lv, up = lv < LEVELS;
+    // the next level leads once this one is passed
+    var again = el("button", { class: up && stars >= 2 ? "st-ghost" : "st-go", type: "button", html: ico("i-repeat") + " Play again", onclick: function () { leave(false); begin(task, lv); } });
+    var next = up ? el("button", { class: stars >= 2 ? "st-go st-next-lv" : "st-ghost st-next-lv", type: "button", html: ico("i-play") + " Level " + (lv + 1), onclick: function () { leave(false); begin(task, lv + 1); } }) : null;
+    (stars >= 2 ? [next, again] : [again, next]).forEach(function (b) { if (b) go.appendChild(b); });
     var nt = nextTask(task);
     if (nt) go.appendChild(el("button", { class: "st-ghost", type: "button", html: "Next task: " + TASK_NAMES[nt] + " " + ico("i-arrow-right"), onclick: function () { leave(false); begin(nt); } }));
     else if (D.next) go.appendChild(el("a", { class: "st-ghost", href: D.next.u, html: "Next lesson: " + escHtml(D.next.t) + " " + ico("i-arrow-right") }));
     go.appendChild(el("a", { class: "st-ghost", href: D.back, html: ico("i-book") + " Back to the lesson" }));
     // a picture of the result for a class notebook (static/js/snap.js)
     go.appendChild(el("button", { class: "st-ghost snap-btn", type: "button", "data-snap": true, "data-snap-target": ".st-results",
-      "data-snap-caption": TASK_NAMES[task] + ": " + D.lesson, html: ico("i-camera") + " Screenshot" }));
+      "data-snap-caption": TASK_NAMES[task] + ", level " + lv + ": " + D.lesson, html: ico("i-camera") + " Screenshot" }));
     go.appendChild(el("button", { class: "st-ghost", type: "button", html: ico("i-paper") + " Print my result", onclick: function () { printAs("result"); } }));
     go.appendChild(el("button", { class: "st-ghost", type: "button", html: ico("i-cross") + " Close", onclick: function () { leave(false); } }));
     return go;
@@ -1377,13 +1772,8 @@
     stage.setAttribute("data-round", "done");
     label("Results", TASK_NAMES[G.task]);
     ui.dots.innerHTML = "";
-    var key = recKey(D.key, G.task);
-    var all = store.get(RECORDS, {}) || {};
-    var old = all[key];
-    var newBest = !!old && o.pts > old.b;
-    all[key] = { b: Math.max(o.pts, old ? old.b : 0), s: Math.max(o.stars, old ? old.s : 0),
-                 p: Math.max(Math.round(o.pct * 100), old ? old.p || 0 : 0), d: Date.now(), n: (old ? old.n || 0 : 0) + 1 };
-    store.set(RECORDS, all);
+    o.pts += G.askPts;
+    var newBest = saveResult(o.pts, o.stars, o.pct);
 
     var s = screen("st-results");
     var cat = o.hero || pixel(o.mood);
@@ -1393,11 +1783,11 @@
     s.appendChild(el("div", { class: "st-res-stars", role: "img", "aria-label": o.stars + " of 3 diamonds", html: bigGem(o.stars >= 1) + bigGem(o.stars >= 2) + bigGem(o.stars >= 3) }));
     var totalN = el("span", { text: "0", "data-snap-text": fmt(o.pts) });
     s.appendChild(el("div", { class: "st-res-total" }, [totalN, el("small", { text: "points" })]));
-    if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New personal best!" }));
+    if (newBest) s.appendChild(el("span", { class: "st-res-best", text: "New level best!" }));
 
     var card = el("div", { class: "st-res-card" });
     var who = (opts.name || "").trim();
-    card.appendChild(el("p", { class: "st-res-name", text: (who ? who + " · " : "") + TASK_NAMES[G.task] + " · " + D.where +
+    card.appendChild(el("p", { class: "st-res-name", text: (who ? who + " · " : "") + TASK_NAMES[G.task] + ", level " + G.lv + " · " + D.where +
       " · " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) }));
     o.rows.forEach(function (r) {
       card.appendChild(el("div", { class: "st-res-row" }, [
@@ -1405,6 +1795,7 @@
         el("span", {}, [el("b", { text: r[1] }), el("span", { text: r[2] })]),
         el("strong", { text: r[3] })]));
     });
+    askCard(card);
     if (o.extra) card.appendChild(o.extra);
     s.appendChild(card);
     if (o.medals.length) {
@@ -1415,13 +1806,26 @@
       });
       s.appendChild(row);
     }
-    s.appendChild(resultButtons(G.task));
+    s.appendChild(resultButtons(G.task, o.stars));
     countUp(totalN, 0, o.pts, 1400);
     if (o.stars >= 2) setTimeout(function () { confetti(ui.confetti, 4200, true); }, calm() ? 0 : 900);
     sfx("win");
-    say("Finished. " + o.summary + " " + o.stars + " of 3 diamonds and " + fmt(o.pts) + " points." + (newBest ? " New personal best." : ""));
+    say("Finished. " + o.summary + " " + o.stars + " of 3 diamonds and " + fmt(o.pts) + " points." + askSay() + (newBest ? " New level best." : ""));
     focusFirst(s.querySelector("h2"));
   }
+  /* The short answers on a result: how many were right, and the rest to learn. */
+  function askCard(card) {
+    if (!G.asked) return;
+    card.appendChild(el("div", { class: "st-res-row" }, [
+      el("span", { class: "st-round-ico", "aria-hidden": "true", html: ico("i-pen") }),
+      el("span", {}, [el("b", { text: "Short answers" }), el("span", { text: G.askRight + " of " + G.asked + " right" })]),
+      el("strong", { text: "+" + fmt(G.askPts) })]));
+    if (G.capped) card.appendChild(el("p", { class: "st-res-note", text: "Get half of the short answers right to win the third diamond." }));
+    if (G.askMissed.length) card.appendChild(reviewList("Short answers to learn", G.askMissed.map(function (q) {
+      return q.q + ' <span class="st-res-ans">' + (q.k === "t" ? escHtml(q.a[0]) : q.m) + "</span>";
+    })));
+  }
+  function askSay() { return G.asked ? " " + G.askRight + " of " + plural(G.asked, "short answer") + " right." : ""; }
   function reviewList(head, items) {
     var box = el("div", { class: "st-res-review" }, [el("b", { text: head })]);
     var ul = el("ul", {});
@@ -1524,6 +1928,9 @@
     bubble.appendChild(h);
     if (q.c) bubble.appendChild(codeBox(q.c));
     s.appendChild(el("div", { class: "st-cat-scene" }, [ui.catBox, bubble]));
+    var secs = opts.timer ? rule("secs") : 0;
+    G.limit = secs ? limitFor(secs, stripTags(q.q + (q.c || "") + q.r + q.w), 90) : 0;
+    if (secs) s.appendChild(fuseBar(G.limit, "to answer"));
 
     var duo = el("div", { class: "st-duo" });
     ui.tiles = [];
@@ -1549,6 +1956,7 @@
       setMood(px, "think");
       duo.classList.add("is-ready");
       G.locked = false;
+      if (G.limit) T = fuseClock(G.limit, function () { catAnswer(null); });
     }, wait);
     say("Question " + (i + 1) + " of " + D.picks.length + ".");
     focusFirst(h);
@@ -1569,7 +1977,8 @@
   function catAnswer(btn) {
     if (!G || G.locked) return;
     G.locked = true;
-    var q = D.picks[G.qi], ok = btn._right, hadWear = catWear().length > 0;
+    var q = D.picks[G.qi], ok = !!btn && btn._right, hadWear = catWear().length > 0, ms = T ? T.elapsed() : 0;
+    stopClock();
     ui.tiles.forEach(function (t) {
       t.disabled = true;
       if (t._right) markTile(t, true);
@@ -1581,7 +1990,7 @@
     if (ok) {
       G.right += 1; G.streak += 1;
       G.bestStreak = Math.max(G.bestStreak, G.streak);
-      gain = 100 + 25 * Math.min(G.streak - 1, 5);
+      gain = 100 + 25 * Math.min(G.streak - 1, 5) + (G.limit ? Math.round(50 * Math.max(0, 1 - ms / G.limit)) : 0);
       G.pts += gain;
     } else G.streak = 0;
     wear(G.cat, catWear());
@@ -1596,12 +2005,12 @@
     var last = G.qi === D.picks.length - 1;
     var extra = ok && G.streak === 3 ? "Three in a row: shades on!" : ok && G.streak === 5 ? "Five in a row: party hat time!" :
       !ok && hadWear ? "The streak is over, so the shades come off." : "";
-    var next = el("button", { class: "st-go", type: "button", html: (last ? "See my result" : "Next question") + " " + ico("i-arrow-right") });
-    next.addEventListener("click", function () { if (last) catResults(); else catQ(G.qi + 1); });
+    var next = el("button", { class: "st-go", type: "button", html: onwardText(G.qi + 1, D.picks.length, last ? "See my result" : "Next question") + " " + ico("i-arrow-right") });
+    next.addEventListener("click", function () { onward(G.qi + 1, D.picks.length, function () { if (last) catResults(); else catQ(G.qi + 1); }); });
     var fb = el("div", { class: "st-catfb " + (ok ? "is-ok" : "is-bad"), role: "status" }, [
       el("div", { class: "st-catfb-head" }, [
         el("span", { class: "st-catfb-badge", "aria-hidden": "true", html: ico(ok ? "i-check" : "i-cross") }),
-        el("b", { text: ok ? pick(CAT_RIGHT) : pick(CAT_WRONG) }),
+        el("b", { text: ok ? pick(CAT_RIGHT) : btn ? pick(CAT_WRONG) : "Out of time!" }),
         ok ? el("span", { class: "st-catfb-pts", text: "+" + gain }) : null]),
       extra ? el("p", { class: "st-catfb-streak", html: FLAME + "<span>" + extra + "</span>" }) : null,
       el("p", { class: "st-catfb-x", html: (ok ? "" : '<span class="st-fb-ans"><b>Answer:</b> ' + q.r + "</span>") + q.x }),
@@ -1616,7 +2025,7 @@
 
   function catResults() {
     var n = D.picks.length, pct = G.right / n;
-    var stars = G.right === n ? 3 : pct >= 0.75 ? 2 : 1;
+    var stars = askCap(G.right === n || (n > 10 && G.right === n - 1) ? 3 : pct >= 0.75 ? 2 : 1);
     var medals = [];
     if (G.right === n) medals.push(["crown", "#D97706", "Cat's whiskers", "Every answer right"]);
     if (G.bestStreak >= 5) medals.push(["fish", "#EA580C", "Cool cat", "A streak of " + G.bestStreak]);
@@ -1624,7 +2033,7 @@
     D.picks.forEach(function (q, i) { if (!G.answers[i]) missed.push(q.q + ' <span class="st-res-ans">' + q.r + "</span>"); });
     taskResults({
       stars: stars, pts: G.pts, pct: pct,
-      title: stars === 3 ? "Top cat! Every answer right" : stars === 2 ? "Purrfectly good" : "A good start: play again to beat it",
+      title: stars === 3 ? (G.right === n ? "Top cat! Every answer right" : "Top cat! All but one right") : stars === 2 ? "Purrfectly good" : "A good start: play again to beat it",
       mood: stars === 3 ? "proud" : stars === 2 ? "cheer" : "happy", wear: stars === 3 ? ["crown"] : null,
       rows: [[freshIds(art("cat")), "Pixel's questions", G.right + " of " + n + " right", fmt(G.pts)],
              [FLAME, "Best streak", plural(G.bestStreak, "answer") + " in a row", ""]],
@@ -1641,7 +2050,7 @@
   /* A card label inside a sentence: "Tag" reads as tag, but CSS stays CSS. */
   function pn(side) { var t = D.pn[side]; return /^[A-Z0-9]+$/.test(t) ? t : t.toLowerCase(); }
   function mmss(ms) { var t = Math.floor(ms / 1000); return Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
-  function watch() { return G.t0 ? (G.tEnd || performance.now()) - G.t0 : 0; }
+  function watch() { return G.t0 ? (G.tEnd || G.hold || performance.now()) - G.t0 : 0; }
   function startWatch() {
     if (G.t0) return;
     G.t0 = performance.now();
@@ -1654,6 +2063,15 @@
     if (bump) { ui.pairsChip.classList.remove("is-bump"); void ui.pairsChip.offsetWidth; ui.pairsChip.classList.add("is-bump"); }
   }
 
+  /* The clock on a whole board, on the levels that have one: it starts with
+     the first move. */
+  function startLimit(onEnd) {
+    if (!rule("secs") || !opts.timer || G.limited) return;
+    G.limited = true;
+    T = fuseClock(rule("secs") * 1000, onEnd);
+  }
+  function limitBar(s, what) { if (rule("secs") && opts.timer) { var f = fuseBar(rule("secs") * 1000, what); f.style.setProperty("--p", "1"); ui.fuseSecs.textContent = rule("secs") + "s"; s.appendChild(f); } }
+
   function matchSplash() {
     label("Memory Match", plural(D.pairs.length, "pair"));
     ui.dots.innerHTML = "";
@@ -1661,7 +2079,7 @@
     s.appendChild(el("span", { class: "st-splash-tag", text: "Memory Match" }));
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("match") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Memory Match" }));
-    var sub = "Flip two cards at a time to match each " + pn(0) + " card to its " + pn(1) + " card, with one peek allowed.";
+    var sub = "Flip two cards at a time to match each " + pn(0) + " card to its " + pn(1) + " card.";
     s.appendChild(el("p", { text: sub }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Deal the cards" });
     go.addEventListener("click", matchDeal);
@@ -1684,14 +2102,14 @@
 
   function matchDeal() {
     if (!G) return;
-    G.found = 0; G.misses = 0; G.combo = 0; G.bestCombo = 0; G.pts = 0; G.open = []; G.peeks = 1; G.t0 = 0; G.tEnd = 0;
+    G.found = 0; G.misses = 0; G.combo = 0; G.bestCombo = 0; G.pts = 0; G.open = []; G.peeks = rule("peeks"); G.t0 = 0; G.tEnd = 0;
     label("Memory Match", "Find the " + D.pairs.length + " pairs");
     matchChips(false);
     var s = screen("st-match");
     var deck = [];
     D.pairs.forEach(function (p, k) { deck.push({ k: k, side: 0, html: p.a }); deck.push({ k: k, side: 1, html: p.b }); });
     deck = shuffle(deck);
-    var grid = el("div", { class: "st-cards", role: "group", "aria-label": "Cards" });
+    var grid = el("div", { class: "st-cards", "data-n": D.pairs.length * 2, role: "group", "aria-label": "Cards" });
     deck.forEach(function (c, i) {
       c.i = i; c.up = false; c.done = false; c.text = stripTags(c.html);
       c.el = el("button", { class: "st-card st-card-" + (c.side ? "b" : "a"), type: "button", style: "--i:" + i, "aria-label": cardLabel(c) }, [
@@ -1707,8 +2125,11 @@
     grid.addEventListener("keydown", function (e) { cardKeys(e, grid); });
     ui.peek = el("button", { class: "st-ghost st-peek", type: "button", html: ico("i-eye") + ' Peek <span class="st-peek-n">1 left</span>' });
     ui.peek.addEventListener("click", function () { peek(grid); });
+    ui.peek.hidden = !G.peeks;
     s.appendChild(el("div", { class: "st-match-bar" }, [
       el("p", { class: "st-match-hint", text: "Match each " + pn(0) + " card to its " + pn(1) + " card." }), ui.peek]));
+    limitBar(s, "to find every pair");
+    ui.cards = grid;
     s.appendChild(grid);
     fitSoon();
     sfx("board");
@@ -1802,9 +2223,10 @@
   }
 
   function flipCard(c) {
-    if (!G || G.done || c.done || c.up || G.peeking) return;
+    if (!G || G.done || G.over || c.done || c.up || G.peeking) return;
     if (G.busy) { clearTimeout(G.busy); G.busy = 0; turnBack(); }
     startWatch();
+    startLimit(matchLate);
     setUp(c, true);
     sfx("pop");
     G.open.push(c);
@@ -1834,11 +2256,49 @@
     say("Match! " + w.text + ": " + m.text + "." + (G.combo >= 2 ? " A combo of " + G.combo + "." : "") + " " +
         G.found + " of " + D.pairs.length + " pairs found.");
     if (G.found === D.pairs.length) {
-      G.tEnd = performance.now();
-      clearInterval(G.tick); G.tick = 0;
-      if (ui.timeN) ui.timeN.textContent = mmss(watch());
-      setTimeout(matchResults, calm() ? 400 : 1200);
+      matchStop();
+      after(calm() ? 400 : 1200, function () { onward(1, 1, matchResults); });
     }
+  }
+  function matchStop() {
+    G.over = true;
+    stopClock();
+    G.tEnd = performance.now();
+    clearInterval(G.tick); G.tick = 0;
+    if (ui.timeN) ui.timeN.textContent = mmss(watch());
+  }
+  /* The clock ran out: every card turns up, then the result. */
+  function matchLate() {
+    if (!G || G.done || G.over) return;
+    if (G.busy) { clearTimeout(G.busy); G.busy = 0; }
+    matchStop();
+    G.open = [];
+    G.cards.forEach(function (c) { if (!c.done) { c.el.classList.remove("is-miss"); setUp(c, true); } });
+    sfx("bad");
+    say("Out of time, with " + G.found + " of " + D.pairs.length + " pairs found.");
+    after(calm() ? 1200 : 2200, function () { onward(1, 1, matchResults); });
+  }
+  /* On the hardest levels two cards still face down swap places after a miss. */
+  function swapCards() {
+    var free = shuffle(G.cards.filter(function (c) { return !c.done && !c.up; })).slice(0, 2);
+    if (free.length < 2) return;
+    var a = free[0], b = free[1], at = document.activeElement, was = [a, b].map(function (c) { return c.el.getBoundingClientRect(); });
+    var mark = document.createComment("");
+    a.el.parentNode.replaceChild(mark, a.el);
+    b.el.parentNode.replaceChild(a.el, b.el);
+    mark.parentNode.replaceChild(b.el, mark);
+    var i = a.i; a.i = b.i; b.i = i;
+    G.cards.sort(function (x, y) { return x.i - y.i; });
+    [a, b].forEach(function (c, k) {
+      c.el.setAttribute("aria-label", cardLabel(c));
+      if (at === c.el) c.el.focus({ preventScroll: true });
+      if (calm() || !c.el.animate) return;
+      var now = c.el.getBoundingClientRect();
+      c.el.animate([{ transform: "translate(" + (was[k].left - now.left) + "px," + (was[k].top - now.top) + "px)", zIndex: 3 }, { transform: "none", zIndex: 3 }],
+        { duration: 620, easing: "cubic-bezier(.4, 0, .2, 1)" });
+    });
+    sfx("whoosh");
+    say("Cards " + (Math.min(a.i, b.i) + 1) + " and " + (Math.max(a.i, b.i) + 1) + " have swapped places.");
   }
   function cardsMiss(a, b) {
     G.misses += 1; G.combo = 0;
@@ -1848,7 +2308,12 @@
     sfx("bad");
     say("Not a pair: " + a.text + " and " + b.text + ". They turn back over.");
     var game = G;
-    G.busy = setTimeout(function () { if (G === game && !G.done) { G.busy = 0; turnBack(); } }, 1400);
+    G.busy = setTimeout(function () {
+      if (G !== game || G.done || G.over) return;
+      G.busy = 0;
+      turnBack();
+      if (rule("swap") && G.misses % rule("swap") === 0) swapCards();
+    }, 1400);
   }
   function peek(grid) {
     if (!G || G.done || G.peeks < 1 || G.peeking) return;
@@ -1867,26 +2332,27 @@
 
   function matchResults() {
     if (!G || G.done) return;
-    var secs = Math.floor(watch() / 1000);
-    var bonus = opts.timer ? Math.max(0, 600 - 5 * secs) : 0;
+    var secs = Math.floor(watch() / 1000), n = D.pairs.length, all = G.found === n;
+    var bonus = opts.timer && all ? Math.max(0, 100 * n - 5 * secs) : 0;
     var matchPts = G.pts;
     G.pts += bonus;
-    var stars = G.misses <= 4 ? 3 : G.misses <= 8 ? 2 : 1;
+    // six pairs allow four misses for three diamonds, and eight pairs six
+    var spare = Math.round(n * 0.7), stars = askCap(!all ? 1 : G.misses <= spare ? 3 : G.misses <= 2 * spare ? 2 : 1);
     var medals = [];
-    if (G.misses === 0) medals.push(["sweep", "#16A34A", "Photographic memory", "No misses at all"]);
+    if (all && G.misses === 0) medals.push(["sweep", "#16A34A", "Photographic memory", "No misses at all"]);
     if (G.bestCombo >= 3) medals.push(["fire", "#EA580C", "Combo master", plural(G.bestCombo, "pair") + " in a row"]);
-    if (opts.timer && secs <= 60) medals.push(["bolt", "#7C3AED", "Speed run", "Done in " + mmss(secs * 1000)]);
-    if (G.peeks === 1 && stars === 3) medals.push(["cards", "#0F766E", "No peeking", "Three diamonds without a peek"]);
-    var rows = [[art("match"), "Pairs found", D.pairs.length + " pairs, " + misses(G.misses), fmt(matchPts)]];
+    if (opts.timer && all && secs <= 10 * n) medals.push(["bolt", "#7C3AED", "Speed run", "Done in " + mmss(secs * 1000)]);
+    if (rule("peeks") && G.peeks === 1 && stars === 3) medals.push(["cards", "#0F766E", "No peeking", "Three diamonds without a peek"]);
+    var rows = [[art("match"), "Pairs found", (all ? n : G.found + " of " + n) + " pairs, " + misses(G.misses), fmt(matchPts)]];
     if (opts.timer) rows.push([ico("i-timer"), "Time", mmss(secs * 1000) + (bonus ? ", with a time bonus" : ""), "+" + fmt(bonus)]);
     rows.push([FLAME, "Best combo", plural(G.bestCombo, "pair") + " in a row", ""]);
     taskResults({
-      stars: stars, pts: G.pts, pct: Math.max(0, 1 - G.misses / 12),
-      title: stars === 3 ? "Memory master" : stars === 2 ? "Sharp memory" : "Every pair found: play again for fewer misses",
+      stars: stars, pts: G.pts, pct: G.found / n * Math.max(0, 1 - G.misses / (2 * n)),
+      title: stars === 3 ? "Memory master" : stars === 2 ? "Sharp memory" : all ? "Every pair found: play again for fewer misses" : "Out of time: play again to find every pair",
       mood: stars === 3 ? "proud" : stars === 2 ? "cheer" : "happy", wear: stars === 3 ? ["crown"] : null,
       rows: rows, medals: medals,
       extra: reviewList("The pairs", D.pairs.map(function (p) { return '<span class="st-res-a">' + p.a + "</span> " + p.b; })),
-      summary: "Every pair found, with " + misses(G.misses) + "."
+      summary: (all ? "Every pair" : G.found + " of " + n + " pairs") + " found, with " + misses(G.misses) + "."
     });
   }
 
@@ -1897,7 +2363,10 @@
   var BIN_SHAPES = [0, 2, 3, 1];
   var GRIP = '<svg viewBox="0 0 24 10" aria-hidden="true" focusable="false"><circle cx="6" cy="3" r="1.6"/><circle cx="12" cy="3" r="1.6"/><circle cx="18" cy="3" r="1.6"/><circle cx="6" cy="8" r="1.6"/><circle cx="12" cy="8" r="1.6"/><circle cx="18" cy="8" r="1.6"/></svg>';
   function binName(k) { return stripTags(D.sort.b[k]); }
-  function binsSpoken() { return D.sort.b.map(function (b, k) { return (k + 1) + ", " + stripTags(b); }).join("; "); }
+  function binsSpoken() { return binOrder().map(function (k, i) { return (i + 1) + ", " + binName(k); }).join("; "); }
+  /* Which box stands where, from left to right: they move on the hardest levels. */
+  function binOrder() { return G.order || D.sort.b.map(function (b, k) { return k; }); }
+  function binPlace(k) { return binOrder().indexOf(k) + 1; }
   function sortChips(bump) {
     ui.sortN.textContent = G.deck.filter(function (c) { return c.ok !== undefined; }).length + " / " + G.deck.length;
     ui.missN.textContent = String(G.misses);
@@ -1906,7 +2375,7 @@
   }
   function binLabel(k) {
     var n = G.inBin[k];
-    return binName(k) + ", box " + (k + 1) + (n ? ", " + plural(n, "card") + " so far" : "");
+    return binName(k) + ", box " + binPlace(k) + (n ? ", " + plural(n, "card") + " so far" : "");
   }
 
   function sortSplash() {
@@ -1937,15 +2406,16 @@
     if (!G) return;
     G.deck = shuffle(D.sort.i.map(function (c, k) { return { k: k, t: c.t, b: c.b, x: c.x, text: stripTags(c.t) }; }));
     G.si = 0; G.right = 0; G.misses = 0; G.combo = 0; G.bestCombo = 0; G.pts = 0; G.t0 = 0; G.tEnd = 0;
-    G.locked = false; G.drag = null; G.lastBin = 0;
+    G.locked = false; G.drag = null; G.lastBin = 0; G.order = D.sort.b.map(function (b, k) { return k; });
     G.inBin = D.sort.b.map(function () { return 0; });
     var s = screen("st-sort");
     ui.sortLeft = el("span", { class: "st-sort-left" });
     s.appendChild(el("div", { class: "st-sort-head" }, [el("p", { class: "st-sort-q", html: D.sort.p }), ui.sortLeft]));
+    limitBar(s, "to sort each card");
     ui.pile = el("div", { class: "st-sort-pile", "aria-hidden": "true" });
     ui.slot = el("div", { class: "st-sort-slot" });
     s.appendChild(el("div", { class: "st-sort-deck" }, [ui.pile, ui.slot]));
-    ui.hint = el("p", { class: "st-sort-hint", text: "Drag the card into a box, tap a box, or press 1 to " + D.sort.b.length + "." });
+    ui.hint = el("p", { class: "st-sort-hint", text: "Drag the card into a box, tap a box, or press 1 to " + D.sort.b.length + "." + (rule("swap") ? " The boxes move as you play." : "") });
     s.appendChild(ui.hint);
     ui.bins = D.sort.b.map(function (b, k) {
       var bin = el("button", { class: "st-bin st-bin-" + k, type: "button", "data-bin": k }, [
@@ -1990,6 +2460,7 @@
     ui.card = card;
     G.locked = false;
     sortChips(false);
+    if (rule("secs") && opts.timer) T = fuseClock(limitFor(rule("secs") + (G.si ? 0 : 3), c.text, 60), sortLate);
     say("Card " + (G.si + 1) + " of " + G.deck.length + ": " + c.text + ". Which box? " + binsSpoken() + ".");
   }
 
@@ -2080,9 +2551,36 @@
   }
 
   /* ----- sorting */
+  /* Out of time on a card: it counts as a miss. */
+  function sortLate() {
+    if (!G || G.done || G.locked || !ui.card) return;
+    if (G.drag) { overBin(-1); G.drag = null; ui.card.classList.remove("is-drag"); }
+    startWatch();
+    G.locked = true;
+    sortWrong(G.deck[G.si], -1);
+  }
+  /* The boxes change places, and their numbers with them. */
+  function moveBins() {
+    var was = ui.bins.map(function (b) { return b.getBoundingClientRect(); }), old = G.order.join(), at = document.activeElement;
+    do { G.order = shuffle(G.order); } while (G.order.join() === old);
+    G.order.forEach(function (k, i) {
+      ui.binRow.appendChild(ui.bins[k]);
+      ui.bins[k].querySelector(".st-bin-key").textContent = String(i + 1);
+    });
+    ui.tiles = G.order.map(function (k) { return ui.bins[k]; });
+    ui.bins.forEach(function (b, k) {
+      b.setAttribute("aria-label", binLabel(k));
+      if (calm() || !b.animate) return;
+      var now = b.getBoundingClientRect();
+      b.animate([{ transform: "translate(" + (was[k].left - now.left) + "px," + (was[k].top - now.top) + "px)" }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.4, 0, .2, 1)" });
+    });
+    if (at && ui.bins.indexOf(at) > -1) at.focus({ preventScroll: true });
+    sfx("whoosh");
+  }
   function sortDrop(k) {
     if (!G || G.done || G.locked || !ui.card || G.drag) return;
     startWatch();
+    stopClock();
     G.locked = true;
     var c = G.deck[G.si];
     if (c.b === k) sortRight(c, k); else sortWrong(c, k);
@@ -2109,23 +2607,23 @@
     var card = ui.card, last = G.si === G.deck.length - 1;
     springBack(card);
     card.classList.add("is-wrong");
-    ui.bins[k].classList.add("is-no");
+    if (k >= 0) ui.bins[k].classList.add("is-no");
     ui.bins[c.b].classList.add("is-answer");
-    var next = el("button", { class: "st-go st-sort-next", type: "button", html: (last ? "See my results " : "Next card ") + ico("i-arrow-right") });
+    var next = el("button", { class: "st-go st-sort-next", type: "button", html: onwardText(G.si + 1, G.deck.length, last ? "See my results" : "Next card") + " " + ico("i-arrow-right") });
     card.appendChild(el("div", { class: "st-sort-fb" }, [
-      el("p", { class: "st-sort-fb-h", html: '<span class="st-nw">' + ico("i-cross") + " Not " + D.sort.b[k] + ".</span> It goes in <b>" + D.sort.b[c.b] + "</b>." }),
+      el("p", { class: "st-sort-fb-h", html: '<span class="st-nw">' + ico("i-cross") + (k < 0 ? " Out of time." : " Not " + D.sort.b[k] + ".") + "</span> It goes in <b>" + D.sort.b[c.b] + "</b>." }),
       el("p", { class: "st-sort-fb-x", html: c.x }), next]));
     next.addEventListener("click", function () {
       if (!G || G.done || next.disabled) return;
       next.disabled = true;
-      ui.bins[k].classList.remove("is-no");
+      if (k >= 0) ui.bins[k].classList.remove("is-no");
       ui.bins[c.b].classList.remove("is-answer");
       card.classList.remove("is-wrong");
       flyTo(card, c.b, function () { landIn(c.b, false); sortNext(); });
     });
     sortChips(false);
     sfx("bad");
-    say("Not quite. It goes in " + binName(c.b) + ". " + stripTags(c.x));
+    say((k < 0 ? "Out of time." : "Not quite.") + " It goes in " + binName(c.b) + ". " + stripTags(c.x));
     focusFirst(next);
   }
   function sortNext() {
@@ -2138,10 +2636,15 @@
       ui.pile.innerHTML = "";
       ui.sortLeft.textContent = "All sorted";
       sortChips(false);
-      var game = G;
-      setTimeout(function () { if (G === game) sortResults(); }, calm() ? 300 : 800);
+      after(calm() ? 300 : 800, function () { onward(G.deck.length, G.deck.length, sortResults); });
       return;
     }
+    ui.slot.innerHTML = "";
+    ui.card = null;
+    onward(G.si, G.deck.length, sortDealt);
+  }
+  function sortDealt() {
+    if (rule("swap") && G.si % rule("swap") === 0) moveBins();
     sortCard();
     if (!stage.contains(document.activeElement) || document.activeElement === document.body) focusFirst(ui.bins[G.lastBin] || ui.bins[0]);
   }
@@ -2153,7 +2656,7 @@
     var sortPts = G.pts;
     G.pts += bonus;
     var pct = G.right / n;
-    var stars = G.right === n ? 3 : pct >= 0.75 ? 2 : 1;
+    var stars = askCap(G.right === n ? 3 : pct >= 0.75 ? 2 : 1);
     var medals = [];
     if (G.right === n) medals.push(["box", "#16A34A", "Perfect sort", "Every card in the right box"]);
     if (G.bestCombo >= 6) medals.push(["fire", "#EA580C", "Combo king", plural(G.bestCombo, "card") + " in a row"]);
@@ -2221,10 +2724,9 @@
   }
 
   /* ============================================================ CODE WORD */
-  /* A clue, a row of empty tiles and five guesses. After each guess every
+  /* A clue, a row of empty tiles and three to five guesses. After each guess every
      letter is marked: right place, in the word but somewhere else, or not in
      the word. Each mark is a shape as well as a colour. */
-  var WORD_TRIES = 5;
   var KEY_ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
   var MARK_CLS = ["is-no", "is-near", "is-yes"];
   var MARK_SAY = ["not in the word", "in the word but in the wrong place", "in the right place"];
@@ -2274,7 +2776,7 @@
   function wordChips(up) {
     ui.wordN.textContent = G.right + " / " + D.words.length;
     ui.wordChip.setAttribute("aria-label", G.right + " of " + D.words.length + " code words found");
-    ui.ptsN.textContent = fmt(G.pts);
+    ui.ptsN.textContent = fmt(G.pts + G.askPts);
     if (up) bump(ui.ptsChip);
   }
   function locksLabel() {
@@ -2291,7 +2793,7 @@
     s.appendChild(el("span", { class: "st-splash-tag", text: "Code Word" }));
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("word") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Code Word" }));
-    var sub = "Guess each of the " + plural(n, "code word") + " from its clue, with " + WORD_TRIES + " tries for each.";
+    var sub = "Guess each of the " + plural(n, "code word") + " from its clue, with " + rule("tries") + " tries for each" + (rule("secs") && opts.timer ? ", against the clock." : ".");
     s.appendChild(el("p", { text: sub }));
     var key = el("ul", { class: "st-word-key" });
     [[2, "G", "Right letter, right place"], [1, "A", "In the word, wrong place"], [0, "X", "Not in the word"]].forEach(function (k) {
@@ -2336,8 +2838,9 @@
         el("p", { class: "st-qmeta" }, [el("span", { text: "Clue " + (i + 1) + " of " + D.words.length }), el("span", { class: "st-kind", text: n + " letters" })]),
         h]),
       ui.locks]));
+    limitBar(s, "to find the word");
     var board = el("div", { class: "st-word-board", style: "--n:" + n });
-    for (var r = 0; r < WORD_TRIES; r++) {
+    for (var r = 0; r < rule("tries"); r++) {
       var row = el("div", { class: "st-word-row", role: "img", "aria-label": "Guess " + (r + 1) + ": not used yet" });
       for (var c = 0; c < n; c++) row.appendChild(wordTile("", undefined));
       board.appendChild(row);
@@ -2360,6 +2863,10 @@
     wordPaintRow(false);
     say("Word " + (i + 1) + " of " + D.words.length + ": " + n + " letters. Clue: " + stripTags(w.c) + " Type your guess, then press Enter.");
     focusFirst(h);
+    if (rule("secs") && opts.timer) T = fuseClock(rule("secs") * 1000, function () {
+      // a guess being marked as the clock runs out still counts
+      if (G.word === W) { if (G.locked) W.late = true; else { G.locked = true; wordEnd(false); } }
+    });
   }
 
   function wordPaintRow(pop) {
@@ -2428,20 +2935,21 @@
       var solved = marks.every(function (m) { return m === 2; });
       W.row += 1; W.cur = "";
       if (solved) wordEnd(true);
-      else if (W.row >= WORD_TRIES) wordEnd(false);
+      else if (W.row >= rule("tries") || W.late) wordEnd(false);
       else {
         G.locked = false;
         wordPaintRow(false);
         sfx("tick");
-        say("Guess " + W.row + ": " + spoken + ". " + guesses(WORD_TRIES - W.row) + " left.");
+        say("Guess " + W.row + ": " + spoken + ". " + guesses(rule("tries") - W.row) + " left.");
       }
     });
   }
   function wordEnd(solved) {
-    var W = G.word, i = G.qi, tries = W.row, last = i === D.words.length - 1;
+    var W = G.word, i = G.qi, tries = W.row, last = i === D.words.length - 1, late = !solved && tries < rule("tries");
+    stopClock();
     G.answers.push(solved);
     G.tries.push(tries);
-    var gain = solved ? 100 * (WORD_TRIES + 1 - tries) : 0;
+    var gain = solved ? 100 * (rule("tries") + 1 - tries) : 0;
     if (solved) { G.right += 1; G.pts += gain; if (tries === 1) G.firsts += 1; }
     paintDots(wordDots(), -1);
     wordChips(solved);
@@ -2454,23 +2962,23 @@
     if (solved) W.rows[tries - 1].classList.add("is-win");
     setMood(G.cat, solved ? (tries <= 2 ? "cheer" : "happy") : "oops");
     sfx(solved ? "good" : "bad");
-    var head = solved ? (tries === 1 ? "First guess!" : pick(["Unlocked!", "Cracked it!", "Code word found!"])) : "Locked out";
+    var head = solved ? (tries === 1 ? "First guess!" : pick(["Unlocked!", "Cracked it!", "Code word found!"])) : late ? "Out of time" : "Locked out";
     roundPanel(solved, head, gain, "",
       '<span class="st-fb-ans"><b>' + (solved ? "The code word:" : "The code word was:") + "</b> " + W.answer + "</span>" + D.words[i].c,
-      last ? "See my result" : "Next word",
-      function () { if (last) wordResults(); else wordRound(i + 1); });
-    say((solved ? head + " " + W.answer + ", in " + guesses(tries) + "." : "Out of guesses. The code word was " + W.answer + ".") + " " + stripTags(D.words[i].c));
+      onwardText(i + 1, D.words.length, last ? "See my result" : "Next word"),
+      function () { onward(i + 1, D.words.length, function () { if (last) wordResults(); else wordRound(i + 1); }); });
+    say((solved ? head + " " + W.answer + ", in " + guesses(tries) + "." : (late ? "Out of time." : "Out of guesses.") + " The code word was " + W.answer + ".") + " " + stripTags(D.words[i].c));
   }
   function wordResults() {
     var n = D.words.length, used = 0;
     G.tries.forEach(function (t) { used += t; });
-    var stars = G.right === n && used <= n + 4 ? 3 : G.right >= n - 1 ? 2 : 1;
+    var stars = askCap(G.right === n && used <= Math.ceil(n * 7 / 3) ? 3 : G.right >= n - 1 ? 2 : 1);
     var medals = [];
     if (G.right === n) medals.push(["sweep", "#16A34A", "Tin unlocked", "Every code word found"]);
     if (G.firsts === n) medals.push(["crown", "#D97706", "Word wizard", "Every word at the first guess"]);
     else if (G.firsts) medals.push(["bolt", "#7C3AED", "Mind reader", plural(G.firsts, "word") + " at the first guess"]);
     taskResults({
-      stars: stars, pts: G.pts, pct: G.pts / (n * 100 * WORD_TRIES),
+      stars: stars, pts: G.pts, pct: G.pts / (n * 100 * rule("tries")),
       title: stars === 3 ? "Word wizard: the tin is open" : stars === 2 ? "Sharp guessing" : "A good start: play again to open every lock",
       mood: stars === 3 ? "proud" : stars === 2 ? "cheer" : "happy", wear: stars === 3 ? ["crown"] : null,
       rows: [[art("word"), "Code words found", G.right + " of " + n, fmt(G.pts)],
@@ -2484,8 +2992,8 @@
   /* ============================================================== LINK UP */
   /* Twelve tiles hide three groups of four. Pick four tiles and submit them:
      either they are a group, which is banked with its name, or it is a slip.
-     Four slips end the round. The last group banks itself. */
-  var LINK_SLIPS = 4;
+     Too many slips end the round, and so does the clock on the levels that
+     have one. The last group banks itself. */
   function linkSize() { return D.link[0].t.length; }
   function linkPicked() { return G.pool.filter(function (t) { return t.on; }); }
   function slips(n) { return n === 0 ? "no slips" : n === 1 ? "1 slip" : n + " slips"; }
@@ -2495,9 +3003,9 @@
     if (up) bump(ui.groupsChip);
   }
   function linkLives(pop) {
-    var left = LINK_SLIPS - G.slips;
+    var left = rule("slips") - G.slips;
     ui.lives.innerHTML = "";
-    for (var i = 0; i < LINK_SLIPS; i++) {
+    for (var i = 0; i < rule("slips"); i++) {
       ui.lives.appendChild(el("i", { class: i < left ? "" : "is-gone" + (pop && i === left ? " is-pop" : ""), html: HEART }));
     }
     ui.lives.setAttribute("aria-label", left === 1 ? "1 slip left" : left + " slips left");
@@ -2523,7 +3031,8 @@
     s.appendChild(el("div", { class: "st-splash-ico", "aria-hidden": "true", html: art("link") }));
     s.appendChild(el("h2", { tabindex: "-1", text: "Link Up" }));
     var sub = n * size + " tiles hide " + n + " groups of " + size + ". Pick " + size + " tiles that belong together, then press Submit. " +
-      "You can slip up " + LINK_SLIPS + " times.";
+      "You can slip up " + rule("slips") + " times.";
+    if (rule("secs") && opts.timer) sub += " Beat the clock too.";
     s.appendChild(el("p", { text: sub }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Deal the tiles" });
     go.addEventListener("click", linkDeal);
@@ -2547,6 +3056,7 @@
     ui.lives = el("span", { class: "st-link-lives", role: "img" });
     var h = el("h2", { class: "st-link-q", tabindex: "-1", text: "Find " + D.link.length + " groups of " + size });
     s.appendChild(el("div", { class: "st-link-head" }, [h, el("span", { class: "st-link-slips" }, [el("small", { text: "Slips left" }), ui.lives])]));
+    limitBar(s, "to find every group");
     ui.bands = el("div", { class: "st-bands" });
     s.appendChild(ui.bands);
     ui.linkGrid = el("div", { class: "st-link-grid", role: "group", "aria-label": "Tiles" });
@@ -2602,6 +3112,7 @@
     var size = linkSize();
     if (!t.on && linkPicked().length >= size) { linkSay("You have " + size + " already, so press Submit or tap a tile to drop it.", true); return; }
     startWatch();
+    startLimit(linkLate);
     t.on = !t.on;
     t.el.classList.toggle("is-on", t.on);
     t.el.setAttribute("aria-pressed", String(t.on));
@@ -2626,9 +3137,9 @@
     G.slips += 1;
     linkLives(true);
     sfx("bad");
-    var left = LINK_SLIPS - G.slips;
+    var left = rule("slips") - G.slips;
     if (left <= 0) { linkSay("Out of slips: here are the groups.", true); linkOver(); return; }
-    linkSay((best === size - 1 ? "One away! " : "Not a group. ") + (left === 1 ? "1 slip left." : left + " slips left."), true);
+    linkSay((best === size - 1 && rule("near") ? "One away! " : "Not a group. ") + (left === 1 ? "1 slip left." : left + " slips left."), true);
   }
   function linkBand(g, order, cls) {
     var grp = D.link[g];
@@ -2665,12 +3176,23 @@
         linkEnd();
       } else {
         G.locked = false;
+        if (G.late) { linkLate(); return; }
         say("Group found: " + name + ": " + list + ". " + plural(left, "group") + " to go.");
         if (!stage.contains(document.activeElement) || document.activeElement === document.body) focusFirst(G.pool[0].el);
       }
     });
   }
+  function linkLate() {
+    if (!G || G.done || G.over) return;
+    G.late = true;
+    // a group being banked as the clock runs out is banked first
+    if (G.locked) return;
+    linkSay("Out of time: here are the groups.", true);
+    sfx("bad");
+    linkOver();
+  }
   function linkStop() {
+    stopClock();
     G.tEnd = performance.now();
     clearInterval(G.tick); G.tick = 0;
     if (ui.timeN) ui.timeN.textContent = mmss(watch());
@@ -2685,27 +3207,27 @@
     if (!G.tEnd) linkStop();
     ui.linkActions.hidden = true;
     ui.linkGrid.hidden = true;
-    linkSay(G.over ? "Out of slips: these are the groups." : "Every group found!", false);
-    after(calm() ? 500 : 1500, linkResults);
+    linkSay(!G.over ? "Every group found!" : (G.late ? "Out of time" : "Out of slips") + ": these are the groups.", false);
+    after(calm() ? 500 : 1500, function () { onward(1, 1, linkResults); });
   }
   function linkResults() {
     if (!G || G.done) return;
     var n = D.link.length, done = !G.over, secs = Math.floor(watch() / 1000);
     var found = done ? n : G.mine;
-    var keep = done ? 100 * (LINK_SLIPS - G.slips) : 0;
+    var keep = done ? 100 * (rule("slips") - G.slips) : 0;
     var bonus = done && opts.timer ? Math.max(0, 300 - 4 * secs) : 0;
     var base = G.pts;
     G.pts += keep + bonus;
-    var stars = done ? (G.slips <= 1 ? 3 : 2) : 1;
+    var stars = askCap(done ? (G.slips <= (G.lv > 3 ? 0 : 1) ? 3 : 2) : 1);
     var medals = [];
     if (done && G.slips === 0) medals.push(["sweep", "#16A34A", "No slips", "Every group at the first try"]);
     if (done && opts.timer && secs <= 45) medals.push(["bolt", "#7C3AED", "Quick links", "Done in " + mmss(secs * 1000)]);
     var rows = [[art("link"), "Groups found", found + " of " + n + ", with " + slips(G.slips), fmt(base)]];
-    if (done) rows.push([HEART, "Slips left", (LINK_SLIPS - G.slips) + " of " + LINK_SLIPS, "+" + fmt(keep)]);
+    if (done) rows.push([HEART, "Slips left", (rule("slips") - G.slips) + " of " + rule("slips"), "+" + fmt(keep)]);
     if (done && opts.timer) rows.push([ico("i-timer"), "Time", mmss(secs * 1000) + (bonus ? ", with a time bonus" : ""), "+" + fmt(bonus)]);
     taskResults({
-      stars: stars, pts: G.pts, pct: done ? 1 - G.slips / (2 * LINK_SLIPS) : 0.5 * G.mine / n,
-      title: stars === 3 ? "Link master" : stars === 2 ? "Well linked" : "Out of slips: play again to find every group",
+      stars: stars, pts: G.pts, pct: done ? 1 - G.slips / (2 * rule("slips")) : 0.5 * G.mine / n,
+      title: stars === 3 ? "Link master" : stars === 2 ? "Well linked" : (G.late ? "Out of time" : "Out of slips") + ": play again to find every group",
       mood: stars === 3 ? "proud" : stars === 2 ? "cheer" : "happy", wear: stars === 3 ? ["crown"] : null,
       rows: rows, medals: medals,
       extra: reviewList("The groups", D.link.map(function (g) { return '<span class="st-res-a">' + g.n + "</span> " + g.t.join(", "); })),
@@ -2714,11 +3236,10 @@
   }
 
   /* ============================================================= BUG HUNT */
-  /* Each round shows three statements: two are true and one has a mistake in
-     it, the bug. The student catches the bug by choosing that statement. With
+  /* Each round shows three statements, more on the harder levels: one has a
+     mistake in it, the bug, and the others are true. The student catches the bug by choosing that statement. With
      the timer on, a bug crawls toward the way out, and the round is lost if it
      gets there first. */
-  var BUG_MS = 40000;
   var BUG_RIGHT = ["Caught it!", "Bug squashed!", "Got it!", "Nice catch!"];
   var BUG_WRONG = ["Not that one", "That one is true", "The bug got away"];
   function bugDots() { return D.bugs.map(function (q, i) { return i < G.answers.length ? (G.answers[i] ? 1 : 0) : -1; }); }
@@ -2777,7 +3298,8 @@
   function bugRound(i) {
     if (!G) return;
     G.qi = i; G.locked = false;
-    var q = D.bugs[i];
+    var q = D.bugs[i], n = q.t.length + 1;
+    G.limit = limitFor(rule("secs"), stripTags(q.t.join(" ") + q.b), 210);
     label("Bug Hunt", "Round " + (i + 1) + " of " + D.bugs.length);
     paintDots(bugDots(), i);
     bugChips(false);
@@ -2789,7 +3311,7 @@
       el("div", { class: "st-bug-ask" }, [el("p", { class: "st-bug-round", text: "Round " + (i + 1) + " of " + D.bugs.length }), h])]));
     ui.bugSecs = el("span", { class: "st-bug-secs" });
     ui.bugTrack = el("div", { class: "st-bug-track" + (opts.timer ? "" : " is-off"), role: "timer",
-                              "aria-label": opts.timer ? (BUG_MS / 1000) + " seconds to catch the bug" : "No clock" }, [
+                              "aria-label": opts.timer ? Math.round(G.limit / 1000) + " seconds to catch the bug" : "No clock" }, [
       el("span", { class: "st-bug-lane", "aria-hidden": "true" }, [
         el("span", { class: "st-bug-crawler", html: art("bug") }), el("span", { class: "st-bug-exit" })]),
       ui.bugSecs]);
@@ -2814,9 +3336,9 @@
     fitSoon();
     ui.fb = el("div", { class: "st-fbslot" });
     s.appendChild(ui.fb);
-    say("Round " + (i + 1) + " of " + D.bugs.length + ": choose the statement with the bug, or press 1, 2 or 3.");
+    say("Round " + (i + 1) + " of " + D.bugs.length + ": choose the statement with the bug, or press 1 to " + n + ".");
     focusFirst(h);
-    T = bugClock(BUG_MS, function () { bugAnswer(null); });
+    T = bugClock(G.limit, function () { bugAnswer(null); });
   }
   function bugAnswer(btn) {
     if (!G || G.locked || G.done) return;
@@ -2843,7 +3365,7 @@
     if (ok) {
       G.right += 1; G.streak += 1;
       G.bestStreak = Math.max(G.bestStreak, G.streak);
-      gain = 100 + 25 * Math.min(G.streak - 1, 5) + (opts.timer ? Math.round(50 * Math.max(0, 1 - ms / BUG_MS)) : 0);
+      gain = 100 + 25 * Math.min(G.streak - 1, 5) + (opts.timer ? Math.round(50 * Math.max(0, 1 - ms / G.limit)) : 0);
       G.pts += gain;
     } else G.streak = 0;
     ui.bugTrack.classList.add(ok ? "is-caught" : "is-escaped");
@@ -2855,14 +3377,14 @@
     var head = ok ? pick(BUG_RIGHT) : late ? "Too slow: it got away!" : pick(BUG_WRONG);
     roundPanel(ok, head, gain, ok && G.streak >= 3 ? G.streak + " bugs in a row!" : "",
       (ok ? "" : '<span class="st-fb-ans"><b>The bug:</b> ' + q.b + "</span>") + "<b>The fix:</b> " + q.x,
-      last ? "See my result" : "Next round",
-      function () { if (last) bugResults(); else bugRound(G.qi + 1); });
+      onwardText(G.qi + 1, D.bugs.length, last ? "See my result" : "Next round"),
+      function () { onward(G.qi + 1, D.bugs.length, function () { if (last) bugResults(); else bugRound(G.qi + 1); }); });
     say((ok ? "Caught it! " : late ? "Time is up. The bug was: " + stripTags(q.b) + " " : "Not that one: it is true. The bug was: " + stripTags(q.b) + " ") +
         "The fix: " + stripTags(q.x));
   }
   function bugResults() {
     var n = D.bugs.length, pct = G.right / n;
-    var stars = G.right === n ? 3 : pct >= 0.75 ? 2 : 1;
+    var stars = askCap(G.right === n ? 3 : pct >= 0.75 ? 2 : 1);
     var medals = [];
     if (G.right === n) medals.push(["sweep", "#16A34A", "Bug free", "Every bug caught"]);
     if (G.bestStreak >= 4) medals.push(["fire", "#EA580C", "Hot streak", plural(G.bestStreak, "bug") + " in a row"]);
@@ -2903,11 +3425,11 @@
   /* The chips. Points count up when the diamonds land, not before. */
   function brainChips(landed) {
     if (landed) {
-      countUp(ui.ptsN, G.shown, G.pts, calm() ? 0 : 500);
+      countUp(ui.ptsN, G.shown + G.askPts, G.pts + G.askPts, calm() ? 0 : 500);
       G.shown = G.pts;
       bump(ui.ptsChip);
-    } else ui.ptsN.textContent = fmt(G.shown);
-    ui.ptsChip.setAttribute("aria-label", fmt(G.pts) + " points");
+    } else ui.ptsN.textContent = fmt(G.shown + G.askPts);
+    ui.ptsChip.setAttribute("aria-label", fmt(G.pts + G.askPts) + " points");
     var m = multi();
     ui.streak.hidden = G.streak < 2;
     ui.streakN.textContent = String(G.streak);
@@ -2981,7 +3503,10 @@
     s.appendChild(el("p", { text: sub }));
     s.appendChild(el("p", { class: "st-brain-prize", html: '<span class="st-brain-prize-g" aria-hidden="true">' + GEM + GEM + GEM + "</span>Win up to three diamonds" }));
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Start" });
-    go.addEventListener("click", function () { brainCount(s, go, onGo); });
+    go.addEventListener("click", function () {
+      Array.prototype.forEach.call(s.querySelectorAll(".st-lvls, .st-lvl-line"), function (n) { n.remove(); });
+      brainCount(s, go, onGo);
+    });
     s.appendChild(go);
     sfx("board");
     say(TASK_NAMES[task] + ", a brain game for " + BRAIN[task].toLowerCase() + ". " + sub);
@@ -3043,12 +3568,13 @@
   }
 
   /* ========================================================= ODD ONE OUT */
-  var ODD_N = 8, ODD_MS = 25000;
   var ODD_RIGHT = ["Spotted it!", "Sharp thinking!", "Odd one found!", "Big brain move!", "Nailed it!"];
   var ODD_WRONG = ["Not that one", "That one belongs", "So close"];
-  /* Eight rounds: the groups take turns to supply the three, and each odd one
-     out comes from the mixes the build allows, new ones first. */
+  /* The rounds: the groups take turns to supply the three tiles that belong
+     together, or all four, and each odd one out comes from the mixes the build
+     allows, new ones first. */
   function oddDeal() {
+    var ODD_N = rule("n"), like = rule("tiles") - 1;
     var usable = [];
     D.odd.forEach(function (ok, b) { if (ok.length) usable.push(b); });
     var order = [];
@@ -3062,7 +3588,7 @@
     order.forEach(function (b) {
       var n = D.link[b].t.length, pickd = null;
       for (var k = 0; k < 40 && !pickd; k++) {
-        var trio = shuffle(D.link[b].t.map(function (x, i) { return i; })).slice(0, 3);
+        var trio = shuffle(D.link[b].t.map(function (x, i) { return i; })).slice(0, like);
         var fresh = D.odd[b].filter(function (x) { return !used[x[0] + "," + x[1]]; });
         var x = pick(fresh.length ? fresh : D.odd[b]);
         var key = b + "|" + trio.slice().sort().join("") + "|" + x[0] + "," + x[1];
@@ -3077,8 +3603,9 @@
     });
     return out;
   }
+  var NUMS = ["", "one", "two", "three", "four", "five"];
   function oddSplash() {
-    brainSplash("odd", "Tap the odd one out of four tiles in each of " + ODD_N + " rounds" +
+    brainSplash("odd", "Tap the odd one out of " + NUMS[rule("tiles")] + " tiles in each of " + rule("n") + " rounds" +
       (opts.timer ? ", before the fuse burns out." : "."),
       function () { G.rounds = oddDeal(); oddRound(0); });
   }
@@ -3086,7 +3613,8 @@
   function oddRound(i) {
     if (!G) return;
     G.qi = i; G.locked = false; G.hinted = false;
-    var q = G.rounds[i], n = G.rounds.length;
+    var q = G.rounds[i], n = G.rounds.length, like = NUMS[q.tiles.length - 1];
+    G.limit = rule("secs") * 1000;
     label("Odd One Out", "Round " + (i + 1) + " of " + n);
     ui.progN.textContent = (i + 1) + " / " + n;
     ui.progChip.hidden = false;
@@ -3095,10 +3623,10 @@
     var s = screen("st-odd");
     var h = el("h2", { class: "st-brain-q", tabindex: "-1", text: "Which is the odd one out?" });
     s.appendChild(el("div", { class: "st-brain-ask" }, [el("p", { class: "st-brain-round", text: "Round " + (i + 1) + " of " + n }), h]));
-    s.appendChild(fuseBar(ODD_MS, "to spot the odd one out"));
+    s.appendChild(fuseBar(G.limit, "to spot the odd one out"));
     ui.link = el("p", { class: "st-odd-link", hidden: true });
     s.appendChild(ui.link);
-    var grid = el("div", { class: "st-odd-grid", role: "group", "aria-label": "Four tiles" });
+    var grid = el("div", { class: "st-odd-grid", role: "group", "data-n": String(q.tiles.length), "aria-label": "Tiles" });
     ui.tiles = [];
     q.tiles.forEach(function (o, k) {
       var b = el("button", { class: "st-odd-tile", type: "button", style: "--i:" + k, "aria-label": "Tile " + (k + 1) + ": " + stripTags(o.h) }, [
@@ -3114,27 +3642,30 @@
     });
     grid.addEventListener("keydown", function (e) { gridKeys(e, grid, ".st-odd-tile"); });
     s.appendChild(grid);
-    ui.hint = el("button", { class: "st-ghost st-hint", type: "button", html: BULB + " Show the link <small>half points</small>" });
-    ui.hint.addEventListener("click", oddHint);
-    s.appendChild(el("div", { class: "st-brain-tools" }, [ui.hint]));
+    ui.hint = null;
+    if (G.hints < rule("hints")) {
+      ui.hint = el("button", { class: "st-ghost st-hint", type: "button", html: BULB + " Show the link <small>half points</small>" });
+      ui.hint.addEventListener("click", oddHint);
+      s.appendChild(el("div", { class: "st-brain-tools" }, [ui.hint]));
+    }
     ui.fb = el("div", { class: "st-fbslot" });
     s.appendChild(ui.fb);
     fitSoon();
-    say("Round " + (i + 1) + " of " + n + ". Three tiles belong together and one does not: " +
+    say("Round " + (i + 1) + " of " + n + ". " + like.charAt(0).toUpperCase() + like.slice(1) + " tiles belong together and one does not: " +
         ui.tiles.map(function (t, k) { return (k + 1) + ", " + t._text; }).join("; ") + ". Choose the odd one out, or press its number.");
     focusFirst(h);
-    T = fuseClock(ODD_MS, function () { oddAnswer(null); });
+    T = fuseClock(G.limit, function () { oddAnswer(null); });
   }
   function oddHint() {
-    if (!G || G.locked || G.hinted || G.done) return;
+    if (!G || G.locked || G.hinted || G.done || !ui.hint) return;
     G.hinted = true; G.hints += 1;
     ui.hint.disabled = true;
     var q = G.rounds[G.qi];
     ui.link.hidden = false;
     ui.link.className = "st-odd-link is-hint";
-    ui.link.innerHTML = BULB + '<span>Three of them: <b>' + D.link[q.b].n + "</b></span>";
+    ui.link.innerHTML = BULB + '<span>' + (q.tiles.length > 4 ? "Four" : "Three") + ' of them: <b>' + D.link[q.b].n + "</b></span>";
     sfx("pop");
-    say("Hint: three of them are " + stripTags(D.link[q.b].n) + ".");
+    say("Hint: " + NUMS[q.tiles.length - 1] + " of them are " + stripTags(D.link[q.b].n) + ".");
   }
   function oddAnswer(btn) {
     if (!G || G.locked || G.done) return;
@@ -3156,15 +3687,15 @@
     if (ui.hint) ui.hint.disabled = true;
     ui.link.hidden = false;
     ui.link.className = "st-odd-link is-shown";
-    ui.link.innerHTML = LINKED + '<span>What links the three: <b>' + D.link[q.b].n + "</b></span>";
+    ui.link.innerHTML = LINKED + '<span>What links the ' + NUMS[q.tiles.length - 1] + ': <b>' + D.link[q.b].n + "</b></span>";
     G.answers.push(ok);
     var gain = 0;
     if (ok) {
       G.right += 1; G.streak += 1;
       G.bestStreak = Math.max(G.bestStreak, G.streak);
-      var quick = opts.timer && !G.hinted && ms <= ODD_MS / 3;
+      var quick = opts.timer && !G.hinted && ms <= G.limit / 3;
       if (quick) G.fast += 1;
-      gain = ((G.hinted ? 50 : 100) + (opts.timer && !G.hinted ? Math.round(50 * Math.max(0, 1 - ms / ODD_MS)) : 0)) * multi();
+      gain = ((G.hinted ? 50 : 100) + (opts.timer && !G.hinted ? Math.round(50 * Math.max(0, 1 - ms / G.limit)) : 0)) * multi();
       brainWin(oddEl, gain, G.hinted ? 3 : quick ? 8 : 6);
     } else {
       G.streak = 0;
@@ -3177,15 +3708,15 @@
     var odd = oddEl.querySelector(".st-odd-t").innerHTML, A = D.link[q.b].n, B = D.link[q.g].n;
     var head = ok ? pick(ODD_RIGHT) : late ? "Out of time!" : pick(ODD_WRONG);
     roundPanel(ok, head, gain, ok && G.streak >= 3 ? G.streak + " in a row! Points x" + multi() + "." : "",
-      '<span class="st-fb-ans"><b>What links the other three:</b> ' + A + "</span><b>" + odd + "</b> goes with a different group: " + B + endStop(B),
-      last ? "See my result" : "Next round",
-      function () { if (last) oddResults(); else oddRound(G.qi + 1); });
-    say((ok ? "Right! " : late ? "Time is up. " : "Not that one. ") + stripTags(odd) + " is the odd one out. The other three: " +
+      '<span class="st-fb-ans"><b>What links the other ' + NUMS[q.tiles.length - 1] + ':</b> ' + A + "</span><b>" + odd + "</b> goes with a different group: " + B + endStop(B),
+      onwardText(G.qi + 1, G.rounds.length, last ? "See my result" : "Next round"),
+      function () { onward(G.qi + 1, G.rounds.length, function () { if (last) oddResults(); else oddRound(G.qi + 1); }); });
+    say((ok ? "Right! " : late ? "Time is up. " : "Not that one. ") + stripTags(odd) + " is the odd one out. The other " + NUMS[q.tiles.length - 1] + ": " +
         stripTags(A) + ". " + stripTags(odd) + " goes with: " + stripTags(B) + ".");
   }
   function oddResults() {
     var n = G.rounds.length, pct = G.right / n;
-    var stars = G.right === n && G.hints <= 1 ? 3 : G.right >= n - 2 ? 2 : 1;
+    var stars = askCap(G.right === n && G.hints <= 1 ? 3 : G.right >= n * 0.75 ? 2 : 1);
     var medals = [];
     if (G.right === n && !G.hints) medals.push(["sweep", "#16A34A", "Logic legend", "Every odd one out, no hints"]);
     if (G.bestStreak >= 5) medals.push(["fire", "#EA580C", "Hot streak", plural(G.bestStreak, "round") + " in a row"]);
@@ -3208,9 +3739,8 @@
   }
 
   /* ======================================================== MEMORY FLASH */
-  var FLASH_LEVELS = D.flash ? D.flash.l : [3, 4, 6];
-  function flashStudy(n) { return 3000 + n * 1200; }
-  function flashTotal() { return FLASH_LEVELS.reduce(function (a, b) { return a + b; }, 0); }
+  function flashStudy(n) { return Math.round((3000 + n * 1200) * rule("time")); }
+  function flashTotal() { return D.flash.l.reduce(function (a, b) { return a + b; }, 0); }
   function flashSplash() {
     brainSplash("flash", "Study the " + pn(0) + " cards, then find each one from its clue once they turn over" +
       (opts.timer ? " when the fuse burns out." : "."),
@@ -3233,17 +3763,17 @@
   }
   function flashLevel(L) {
     if (!G) return;
-    G.level = L; G.locked = true; G.phase = "study";
-    var n = FLASH_LEVELS[L], ms = flashStudy(n);
+    G.stage = L; G.locked = true; G.phase = "study";
+    var n = D.flash.l[L], ms = flashStudy(n);
     var FP = D.flash.p, ks = shuffle(FP.map(function (p, k) { return k; })).slice(0, n);
-    label("Memory Flash", "Level " + (L + 1) + " of " + FLASH_LEVELS.length);
-    ui.progN.textContent = (L + 1) + " / " + FLASH_LEVELS.length;
+    label("Memory Flash", "Round " + (L + 1) + " of " + D.flash.l.length);
+    ui.progN.textContent = (L + 1) + " / " + D.flash.l.length;
     ui.progChip.hidden = false;
     flashDots(G.answers.length);
     brainChips(false);
     var s = screen("st-flash");
     s.appendChild(el("div", { class: "st-flash-banner", "aria-hidden": "true" }, [
-      el("span", { class: "st-flash-lv", text: "Level " + (L + 1) }), el("b", { text: n + " cards" })]));
+      el("span", { class: "st-flash-lv", text: "Round " + (L + 1) }), el("b", { text: n + " cards" })]));
     ui.ask = el("div", { class: "st-flash-ask" }, [
       el("h2", { class: "st-brain-q", tabindex: "-1", text: "Remember where each card is" }),
       el("p", { class: "st-flash-sub", text: opts.timer ? "They turn over when the fuse burns out." : "Press Hide the cards when you are ready." })]);
@@ -3271,7 +3801,7 @@
     s.appendChild(ui.fb);
     fitSoon();
     sfx("board");
-    say("Level " + (L + 1) + " of " + FLASH_LEVELS.length + ". Remember these " + n + " cards: " +
+    say("Round " + (L + 1) + " of " + D.flash.l.length + ". Remember these " + n + " cards: " +
         G.cards.map(function (c) { return (c.i + 1) + ", " + c.text; }).join("; ") + ".");
     focusFirst(ui.ask.querySelector("h2"));
     T = fuseClock(ms, flashHide);
@@ -3363,24 +3893,24 @@
     if (G.ai < G.ask.length) { flashAsk(); return; }
     G.locked = true; G.phase = "done";
     flashDots(-1);
-    var last = G.level === FLASH_LEVELS.length - 1;
+    var last = G.stage === D.flash.l.length - 1;
     var got = G.answers.slice(G.answers.length - G.ask.length).filter(Boolean).length;
     var bonus = got === G.ask.length ? 50 * G.ask.length : 0;
     sfx("level");
     if (bonus) brainWin(ui.ask, bonus, 8);
     ui.ask.className = "st-flash-ask is-clear";
     ui.ask.innerHTML = "";
-    ui.ask.appendChild(el("h2", { class: "st-brain-q", tabindex: "-1", text: "Level " + (G.level + 1) + " cleared!" }));
-    ui.ask.appendChild(el("p", { class: "st-flash-sub", text: got + " of " + G.ask.length + " found first time" + (bonus ? ": a perfect level, plus " + bonus + " points." : ".") }));
-    var next = el("button", { class: "st-go", type: "button", html: (last ? "See my result" : "Level " + (G.level + 2) + ": " + FLASH_LEVELS[G.level + 1] + " cards") + " " + ico("i-arrow-right") });
-    next.addEventListener("click", function () { if (!next.disabled) { next.disabled = true; if (last) flashResults(); else flashLevel(G.level + 1); } });
+    ui.ask.appendChild(el("h2", { class: "st-brain-q", tabindex: "-1", text: "Round " + (G.stage + 1) + " cleared!" }));
+    ui.ask.appendChild(el("p", { class: "st-flash-sub", text: got + " of " + G.ask.length + " found first time" + (bonus ? ": a perfect round, plus " + bonus + " points." : ".") }));
+    var next = el("button", { class: "st-go", type: "button", html: onwardText(G.stage + 1, D.flash.l.length, last ? "See my result" : "Round " + (G.stage + 2) + ": " + D.flash.l[G.stage + 1] + " cards") + " " + ico("i-arrow-right") });
+    next.addEventListener("click", function () { if (!next.disabled) { next.disabled = true; onward(G.stage + 1, D.flash.l.length, function () { if (last) flashResults(); else flashLevel(G.stage + 1); }); } });
     ui.ask.appendChild(next);
-    say("Level " + (G.level + 1) + " cleared. " + got + " of " + G.ask.length + " found first time.");
+    say("Round " + (G.stage + 1) + " cleared. " + got + " of " + G.ask.length + " found first time.");
     setTimeout(function () { next.focus({ preventScroll: false }); }, calm() ? 0 : 350);
   }
   function flashResults() {
     var n = flashTotal(), pct = G.firsts / n;
-    var stars = G.misses <= 1 ? 3 : G.misses <= 4 ? 2 : 1;
+    var stars = askCap(G.misses <= (n > 15 ? 2 : 1) ? 3 : G.misses <= Math.round(n * 0.3) ? 2 : 1);
     var medals = [];
     if (!G.misses) medals.push(["cards", "#0891B2", "Photographic memory", "Every card first time"]);
     if (G.bestStreak >= 6) medals.push(["fire", "#EA580C", "Hot streak", plural(G.bestStreak, "card") + " in a row"]);
@@ -3396,23 +3926,27 @@
   }
 
   /* ========================================================= FACT OR FIB */
-  var FIB_N = 12, FIB_MAX = 6, FIB_MS = 15000;
   var FIB_RIGHT = ["Fib spotted!", "Busted!", "Not fooled!", "Lie detector!"];
   function fibRuns(deck) {
     var most = 1, run = 1;
     for (var i = 1; i < deck.length; i++) { run = deck[i].t === deck[i - 1].t ? run + 1 : 1; most = Math.max(most, run); }
     return most;
   }
+  function fibSplit() {
+    var fibs = D.fib.filter(function (f) { return !f.t; }), facts = D.fib.filter(function (f) { return f.t; });
+    var a = Math.min(fibs.length, rule("fibs")), b = Math.min(facts.length, rule("n") - a);
+    return { fibs: fibs, facts: facts, a: a, b: b };
+  }
+  function fibCount() { var f = fibSplit(); return f.a + f.b; }
   function fibDeal() {
-    var fibs = shuffle(D.fib.filter(function (f) { return !f.t; })).slice(0, FIB_MAX);
-    var facts = shuffle(D.fib.filter(function (f) { return f.t; })).slice(0, FIB_N - fibs.length);
+    var f = fibSplit(), fibs = shuffle(f.fibs).slice(0, f.a), facts = shuffle(f.facts).slice(0, f.b);
     var deck = shuffle(fibs.concat(facts));
     for (var k = 0; k < 60 && fibRuns(deck) > 3; k++) deck = shuffle(deck);
     return deck;
   }
   function fibSplash() {
     brainSplash("fib", "Swipe right for fact and left for fib, or use the buttons or arrow keys, for each of " +
-      FIB_N + " statements" + (opts.timer ? " before its fuse burns out." : "."),
+      fibCount() + " statements" + (opts.timer ? " before its fuse burns out." : "."),
       function () { G.deck = fibDeal(); fibCard(0); });
   }
   function fibDots(now) { paintDots(G.deck.map(function (f, i) { return i < G.answers.length ? (G.answers[i] ? 1 : 0) : -1; }), now); }
@@ -3420,6 +3954,7 @@
     if (!G) return;
     G.qi = i; G.locked = false;
     var f = G.deck[i], n = G.deck.length;
+    G.limit = limitFor(rule("secs"), stripTags(f.s), 80);
     label("Fact or Fib", "Statement " + (i + 1) + " of " + n);
     ui.progN.textContent = (i + 1) + " / " + n;
     ui.progChip.hidden = false;
@@ -3427,7 +3962,7 @@
     brainChips(false);
     var s = screen("st-fib");
     s.appendChild(el("p", { class: "st-brain-round", text: "Statement " + (i + 1) + " of " + n }));
-    s.appendChild(fuseBar(FIB_MS, "to decide"));
+    s.appendChild(fuseBar(G.limit, "to decide"));
     var card = el("div", { class: "st-fib-card", tabindex: "-1", role: "group", "aria-label": "Statement " + (i + 1) + " of " + n }, [
       el("span", { class: "st-fib-stamp is-fact", "aria-hidden": "true", text: "Fact" }),
       el("span", { class: "st-fib-stamp is-fib", "aria-hidden": "true", text: "Fib" }),
@@ -3447,7 +3982,7 @@
     fitSoon();
     say("Statement " + (i + 1) + " of " + n + ": " + stripTags(f.s) + " Fact or fib?");
     focusFirst(card);
-    T = fuseClock(FIB_MS, function () { fibAnswer(null, false); });
+    T = fuseClock(G.limit, function () { fibAnswer(null, false); });
   }
   /* Drag the card: right for fact, left for fib. Short drags spring back. */
   function fibDrag(card) {
@@ -3491,9 +4026,9 @@
       G.right += 1; G.streak += 1;
       G.bestStreak = Math.max(G.bestStreak, G.streak);
       if (!truth) G.caught += 1;
-      var quick = opts.timer && ms <= FIB_MS / 3;
+      var quick = opts.timer && ms <= G.limit / 3;
       if (quick) G.fast += 1;
-      gain = (100 + (opts.timer ? Math.round(50 * Math.max(0, 1 - ms / FIB_MS)) : 0)) * multi();
+      gain = (100 + (opts.timer ? Math.round(50 * Math.max(0, 1 - ms / G.limit)) : 0)) * multi();
       brainWin(ui.card, gain, quick ? 7 : 5);
     } else {
       G.streak = 0;
@@ -3503,7 +4038,7 @@
     fibDots(-1);
     setTimeout(function () { sfx(ok ? "good" : "bad"); }, 120);
     var last = G.qi === G.deck.length - 1;
-    var go = function () { if (last) fibResults(); else fibCard(G.qi + 1); };
+    var go = function () { onward(G.qi + 1, G.deck.length, function () { if (last) fibResults(); else fibCard(G.qi + 1); }); };
     if (ok && truth) {
       say("Right, it is a fact. Plus " + gain + " points.");
       after(calm() ? 900 : 1150, function () {
@@ -3516,14 +4051,14 @@
     var html = truth ? "<b>It is true:</b> " + f.s :
       '<span class="st-fb-ans"><b>The fib:</b> ' + f.s + "</span>" + (f.x ? "<b>The truth:</b> " + f.x : "");
     roundPanel(ok, head, gain, ok && G.streak >= 3 ? G.streak + " in a row! Points x" + multi() + "." : "", html,
-      last ? "See my result" : "Next statement", go);
+      onwardText(G.qi + 1, G.deck.length, last ? "See my result" : "Next statement"), go);
     say((ok ? "Right, it is a fib. " : late ? "Time is up. " : "Not quite. ") + (truth ? "It is a fact: " + stripTags(f.s) :
         "It is a fib. " + (f.x ? "The truth: " + stripTags(f.x) : "")));
   }
   function fibResults() {
     var n = G.deck.length, pct = G.right / n;
     var fibs = G.deck.filter(function (f) { return !f.t; }).length;
-    var stars = G.right === n ? 3 : G.right >= n - 3 ? 2 : 1;
+    var stars = askCap(G.right === n || (n > 13 && G.right === n - 1) ? 3 : G.right >= n * 0.75 ? 2 : 1);
     var medals = [];
     if (G.caught === fibs) medals.push(["sweep", "#16A34A", "Lie detector", "Every fib caught"]);
     if (G.bestStreak >= 6) medals.push(["fire", "#EA580C", "Hot streak", plural(G.bestStreak, "answer") + " in a row"]);
@@ -3642,7 +4177,7 @@
   function runRead(q) {
     var chars = stripTags(q.q).length + (q.k === "f" ? 12 : q.o.reduce(function (n, o) { return n + stripTags(o).length; }, 0));
     var lines = q.code ? q.code.split("\n").length : 0;
-    return Math.max(8, Math.min(20, 5.5 + 0.055 * chars + 1.5 * lines));
+    return levelRead(Math.max(8, Math.min(20, 5.5 + 0.055 * chars + 1.5 * lines)), chars, lines);
   }
 
   function runSplash() {
@@ -3702,7 +4237,7 @@
     runSwipe(ui.runView);
     G.world = window.MskCityRun.world(ui.runCanvas, {
       gates: G.qs.map(function (q) { return { lanes: runLanes(q), read: runRead(q) }; }),
-      timer: opts.timer, calm: calm(),
+      timer: opts.timer, calm: calm(), pace: paceNow(), tough: rule("tough"),
       onRead: function (i) { if (G && G.world) runQuestion(i); },
       onGate: function (i, lane) { return runGate(i, lane); },
       onHit: function (kind) { return runHit(kind); },
@@ -3757,8 +4292,8 @@
 
   /* The chips: points straight away, since diamonds land all the time. */
   function runChips() {
-    ui.ptsN.textContent = fmt(G.pts);
-    ui.ptsChip.setAttribute("aria-label", fmt(G.pts) + " points");
+    ui.ptsN.textContent = fmt(G.pts + G.askPts);
+    ui.ptsChip.setAttribute("aria-label", fmt(G.pts + G.askPts) + " points");
     var m = multi();
     ui.streak.hidden = G.streak < 2;
     ui.streakN.textContent = String(G.streak);
@@ -3906,9 +4441,13 @@
       runToast(pick(RUN_RIGHT) + (G.streak >= 3 ? " " + G.streak + " in a row!" : ""), "is-ok");
       setTimeout(function () { sfx("good"); }, 100);
       say("Right! Plus " + gain + " points." + (G.streak >= 3 ? " " + G.streak + " in a row." : ""));
-      var game = G;
+      var game = G, due = askDue(i + 1, G.qs.length);
+      if (due) G.world.hold();
       // unless the next question has already reached the card
-      setTimeout(function () { if (G === game && !G.done && G.qi === i && !G.cur) runIdle(i + 1); }, calm() ? 600 : 1000);
+      setTimeout(function () {
+        if (G !== game || G.done) return;
+        if (due) runOn(i + 1); else if (G.qi === i && !G.cur) runIdle(i + 1);
+      }, calm() ? 600 : 1000);
     } else {
       G.streak = 0;
       runChips();
@@ -3918,6 +4457,14 @@
       runFeedback(q, lane, blocked, i);
     }
     return { ok: ok, right: q.right };
+  }
+  /* The cat stops for a short answer when one is due, then runs on. */
+  function runOn(next) {
+    onward(next, G.qs.length, function () {
+      G.world.resume();
+      runIdle(next);
+      focusFirst(ui.runView);
+    });
   }
   function runAnswerHtml(q) {
     if (q.k === "f") {
@@ -3930,7 +4477,7 @@
   function runFeedback(q, lane, blocked, i) {
     var head = blocked ? "Track closed!" : pick(RUN_WRONG);
     var html = (blocked ? "The middle track was closed, so pick a side next time. " : "") + runAnswerHtml(q);
-    var next = el("button", { class: "st-go", type: "button", html: (i === G.qs.length - 1 ? "Run to the finish" : "Keep running") + " " + ico("i-arrow-right") });
+    var next = el("button", { class: "st-go", type: "button", html: onwardText(i + 1, G.qs.length, i === G.qs.length - 1 ? "Run to the finish" : "Keep running") + " " + ico("i-arrow-right") });
     var panel = el("div", { class: "st-catfb is-plain is-bad st-run-panel", role: "status" }, [
       el("div", { class: "st-catfb-head" }, [el("span", { class: "st-catfb-badge", "aria-hidden": "true", html: ico("i-cross") }), el("b", { text: head })]),
       el("p", { class: "st-catfb-x", html: html }),
@@ -3939,9 +4486,7 @@
       if (next.disabled) return;
       next.disabled = true;
       if (panel.parentNode) panel.parentNode.removeChild(panel);
-      G.world.resume();
-      runIdle(i + 1);
-      focusFirst(ui.runView);
+      runOn(i + 1);
     });
     ui.runFb.appendChild(panel);
     say(head + ". " + stripTags(html));
@@ -4055,7 +4600,7 @@
 
   function runResults() {
     var n = G.qs.length, pct = G.right / n;
-    var stars = G.right >= n - 2 ? 3 : G.right >= n - 6 ? 2 : 1;
+    var stars = askCap(G.right >= n - 2 ? 3 : G.right >= n - 6 ? 2 : 1);
     var medals = [];
     if (G.right === n) medals.push(["sweep", "#16A34A", "Perfect run", "Every gate right"]);
     if (G.hits === 0) medals.push(["shield", "#0284C7", "Untouchable", "Not one bump"]);
@@ -4162,7 +4707,7 @@
   }
   function rollLetter(q, i) { return q.k === "f" ? q.opts[i].t : "ABC".charAt(i); }
   function rollPoints() {
-    return G.world ? Math.floor(G.world.distance()) + G.qPts + G.world.gems() * ROLL_GEM : G.pts;
+    return (G.world ? Math.floor(G.world.distance()) + G.qPts + G.world.gems() * ROLL_GEM : G.pts) + G.askPts;
   }
   function rollChips() {
     ui.progN.textContent = String(G.right);
@@ -4208,7 +4753,7 @@
 
   function rollStart() {
     if (!window.MskNeonRoll) return;
-    G.deck = []; G.seen = {}; G.right = 0; G.asked = 0; G.qPts = 0; G.pts = 0; G.fast = 0; G.saves = 0;
+    G.deck = []; G.seen = {}; G.right = 0; G.qn = 0; G.qPts = 0; G.pts = 0; G.fast = 0; G.saves = 0;
     G.cur = null; G.wrong = null; G.locked = false; G.lastCoin = 0;
     var s = screen("st-roll");
     stage.classList.add("is-running");
@@ -4224,7 +4769,7 @@
     s.appendChild(ui.rollAsk);
     rollTouch(ui.rollView);
     G.world = window.MskNeonRoll.world(ui.rollCanvas, {
-      calm: calm(),
+      calm: calm(), pace: paceNow(), tough: rule("tough"),
       onGate: function () { if (G && G.world && !G.done) rollAsk("gate"); },
       onCrash: function (kind) { if (G && G.world && !G.done) rollAsk(kind); },
       onGem: function () { rollGem(); },
@@ -4374,9 +4919,9 @@
   /* The ball waits at a gate, or after a crash, while a question is asked. */
   function rollAsk(why) {
     var q = rollNext(), save = why !== "gate";
-    G.cur = q; G.why = why; G.locked = false; G.asked += 1;
+    G.cur = q; G.why = why; G.locked = false; G.qn += 1;
     G.limit = runRead(q); G.left = G.limit; G.lastSecs = -1;
-    var n = G.asked;
+    var n = G.qn;
     label("Neon Roll", (save ? "Crash! " : "") + "Question " + n);
     var kind = q.k === "f" ? "Fact or fib?" : q.k === "m" ? stripTags(D.flash.q) : q.k === "p" ? "This or That" : "Pick one";
     var top = el("div", { class: "st-roll-cardtop" });
@@ -4444,11 +4989,16 @@
     setTimeout(function () {
       if (G !== game || G.done || !G.world) return;
       rollClose();
+      G.gates = (G.gates || 0) + (save ? 0 : 1);
+      // every few gates the ball waits a little longer, for a short answer
+      if (!save && G.gates % rule("every") === 0 && G.asked < G.sa.length) askShort(on); else on();
+    }, calm() ? 500 : 900);
+    function on() {
       if (save) G.world.revive(); else G.world.resume();
       rollToast(head, "is-ok");
       if (right === g[0] || right === g[1]) rollBanner(right === g[1] ? "Three diamonds!" : "Two diamonds!", plural(right, "right answer"));
       focusFirst(ui.rollView);
-    }, calm() ? 500 : 900);
+    }
   }
   function rollAnswerHtml(q) {
     if (q.k === "f") {
@@ -4526,7 +5076,7 @@
       var stop = el("button", { class: "st-ghost", type: "button", html: ico("i-check") + " End the run here" });
       stop.addEventListener("click", function () {
         if (!G || G.done) return;
-        if (G.cur && !G.locked) G.asked -= 1;
+        if (G.cur && !G.locked) G.qn -= 1;
         rollResults();
       });
       ui.rollView.parentNode.appendChild(el("div", { class: "st-roll-paused" }, [el("b", { text: "Paused" }),
@@ -4540,7 +5090,7 @@
     if (!G || G.done || !G.world) return;
     var w = G.world, dist = Math.floor(w.distance()), gems = w.gems(), crashes = w.crashes(), g = D.roll.g, n = G.right;
     G.pts = dist + G.qPts + gems * ROLL_GEM;
-    var stars = n >= g[1] ? 3 : n >= g[0] ? 2 : 1;
+    var stars = askCap(n >= g[1] ? 3 : n >= g[0] ? 2 : 1);
     var medals = [];
     if (n >= g[1] && !G.wrong) medals.push(["sweep", "#16A34A", "Perfect roll", plural(n, "answer") + ", every one right"]);
     if (crashes === 0 && dist >= 300) medals.push(["shield", "#0284C7", "Untouchable", "Not one crash"]);
@@ -4553,7 +5103,7 @@
       missed.push((q.k === "m" ? stripTags(D.flash.q) + " " : "") + q.q + ' <span class="st-res-ans">' +
         (q.k === "f" ? (q.truth ? "A fact." : "A fib." + (q.x ? " The truth: " + q.x : "")) : "Answer: " + q.o[0]) + "</span>");
     }
-    var asked = G.asked;
+    var asked = G.qn;
     w.destroy();
     G.world = null;
     ui.progChip.hidden = true;
@@ -4590,7 +5140,7 @@
   function raceSaved() { return store.get(RACE_STORE, {}) || {}; }
   function raceRead(q) {
     var chars = stripTags(q.q).length + q.opts.reduce(function (n, o) { return n + stripTags(o).length; }, 0);
-    return Math.max(6, Math.min(14, 4 + 0.055 * chars)) + (calm() ? 2 : 0);
+    return levelRead(Math.max(6, Math.min(14, 4 + 0.055 * chars)), chars, 0) + (calm() ? 2 : 0);
   }
   /* The questions for one race. A Sprint takes the ones this browser has not
      raced in this lesson first, so five Sprints ask all fifty; a Grand Prix
@@ -4617,14 +5167,21 @@
     var place = G.world ? G.world.place() : 3;
     ui.progN.textContent = ordinal(place);
     ui.progChip.setAttribute("aria-label", "Place: " + ordinal(place) + " of 3");
-    ui.ptsN.textContent = fmt(G.pts || 0);
-    ui.ptsChip.setAttribute("aria-label", fmt(G.pts || 0) + " points");
+    ui.ptsN.textContent = fmt((G.pts || 0) + G.askPts);
+    ui.ptsChip.setAttribute("aria-label", fmt((G.pts || 0) + G.askPts) + " points");
   }
   function raceGoals(n) {
     var g = D.race.g;
     return [Math.ceil(n * g[0] / 100), Math.ceil(n * g[1] / 100)];
   }
 
+  /* The car and the race picked so far, kept for the next time. */
+  function raceKeep() {
+    var all = raceSaved();
+    all.car = G.car;
+    all.mode = G.mode;
+    store.set(RACE_STORE, all);
+  }
   function raceSplash() {
     var R = window.MskCarRace;
     label("Turbo Street", "Street race");
@@ -4698,10 +5255,7 @@
     s.appendChild(prize);
     var go = el("button", { class: "st-go", type: "button", html: ico("i-play") + " Start the race" });
     go.addEventListener("click", function () {
-      var all = raceSaved();
-      all.car = G.car;
-      all.mode = G.mode;
-      store.set(RACE_STORE, all);
+      raceKeep();
       raceStart();
     });
     s.appendChild(go);
@@ -4734,7 +5288,7 @@
     // a Sprint is at sunset or at night by turns; a Grand Prix starts at sunset and ends at night
     var night = G.mode === "gp" ? 0 : (all.races % 2 ? 0 : 1);
     G.world = R.world(ui.raceCanvas, {
-      car: G.car, calm: calm(), rivals: [0.82, 0.64], night: night,
+      car: G.car, calm: calm(), rivals: rule("rivals"), pace: paceNow(), night: night,
       onGate: function (lane, g) { if (G && G.world && !G.done) raceGate(lane, g); },
       onFinish: function (res) { if (G && G.world && !G.done) raceFinish(res); },
       onPass: function (p, was) { if (G && G.world && !G.done) racePass(p, was); },
@@ -4924,7 +5478,15 @@
         G.world.night((G.lap - 1) / (G.laps - 1));
         raceBanner("Lap " + G.lap + " of " + G.laps, G.lap === G.laps ? "Last lap" : plural(G.deck.length - G.qi, "question") + " to go");
       }
-      setTimeout(function () { if (G === game && !G.done && G.world) raceAsk(); }, calm() ? 1500 : 1100);
+      var on = function () { if (G === game && !G.done && G.world) raceAsk(); }, soon = calm() ? 1500 : 1100;
+      if (!askDue(G.qi, G.deck.length)) { setTimeout(on, soon); return; }
+      // a pit stop: the whole race stands still for a short answer
+      G.world.pause(true);
+      onward(G.qi, G.deck.length, function () {
+        G.world.pause(false);
+        focusFirst(ui.raceView);
+        setTimeout(on, soon);
+      });
     }, ok ? 1000 : 2200);
   }
   function raceClose() {
@@ -4995,7 +5557,8 @@
     if (!G || G.done || !G.world) return;
     var R = window.MskCarRace, n = G.answers.length, right = G.right, finished = !!G.place;
     var place = finished ? G.place : G.world.place();
-    var g = raceGoals(n), stars = n && right >= g[1] ? 3 : n && right >= g[0] ? 2 : 1;
+    // a race ended before ten questions cannot win a level
+    var g = raceGoals(n), full = finished || n >= D.race.s, stars = askCap(full && right >= g[1] ? 3 : full && right >= g[0] ? 2 : 1);
     var pts = G.pts + (finished ? RACE_PLACE[place - 1] : 0);
     G.pts = pts;
     var medals = [];
@@ -5034,9 +5597,11 @@
   var ARENA_STORE = "st-arena";
   // how many of each kind of question a run's twelve waves ask, without and with Turbo Street's questions
   var ARENA_MIX = { c: 4, m: 3, f: 3, p: 2 }, ARENA_MIX_RACE = { c: 4, m: 2, f: 2, p: 2, r: 2 };
+  // and from level 3, when fewer questions have only two answers
+  var ARENA_MIX_HARD = { c: 6, m: 3, f: 2, p: 1 }, ARENA_MIX_RACE_HARD = { c: 5, m: 2, f: 1, p: 1, r: 3 };
   var ARENA_FILL = ["c", "m", "f", "r", "p"];
   // how hard each kind is: the easiest fill the first level and the hardest the last
-  var ARENA_HARD = { p: 1, f: 1, m: 2, r: 2, c: 3 }, ARENA_BOSS_HARD = { k: 1, w: 2, t: 3 };
+  var ARENA_HARD = { p: 1, f: 1, m: 2, r: 2, c: 3 }, ARENA_BOSS_HARD = { k: 1, w: 2, t: 3, s: 4 };
   var ARENA_ART = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="1.4"/>' +
     '<rect x="6" y="8" width="12" height="7" fill="#1E293B"/><path d="M8.5 10.2v2.6M15.5 10.2v2.6" stroke="#FDE047" stroke-width="2"/><path d="M6 3V.8L9 3l3-2.2L15 3l3-2.2V3Z" fill="#FDE047" stroke="#1E293B" stroke-width="1"/></svg>';
   var ARENA_SIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>' +
@@ -5085,8 +5650,10 @@
     var pool = { k: [], w: [], t: [] };
     B.k.forEach(function (t) { pool.k.push({ id: "k" + t[0], k: "k", pair: t[0], q: D.flash.p[t[0]].b, a: t[1], x: "" }); });
     B.y.forEach(function (y, i) { pool[y.k === "w" ? "w" : "t"].push({ id: "y" + i, k: y.k, q: y.q, a: y.a, x: y.x, code: y.c }); });
-    var bosses = [];
-    function clashes(b) { return bosses.some(function (o) { return typedRight(b.a[0], o.a) || typedRight(o.a[0], b.a); }); }
+    // on the harder levels some bosses ask a short answer instead, or all of them do
+    var lv = G && G.task === "arena" ? G.lv : 1, typed = Math.min(B.l, RULES.arena.typed[lv - 1]);
+    var bosses = !typed ? [] : pickShorts("arena", lv, typed).map(function (q) { return { id: "s" + askId(q), k: "s", q: q.q, a: q.a || [], x: q.x || "", code: q.c, sa: q }; });
+    function clashes(b) { return bosses.some(function (o) { return (o.a.length && typedRight(b.a[0], o.a)) || (o.a.length && typedRight(o.a[0], b.a)) || alike(gist(b.q), gist(o.q)); }); }
     function takeBoss(kind, any) {
       var list = freshFirst(pool[kind]);
       for (var i = 0; i < list.length; i++) {
@@ -5108,13 +5675,15 @@
     function bad(q) {
       var s = " " + plainAnswer(stripTags(q.q)).replace(/[^a-z0-9]+/g, " ") + " ";
       if (named.some(function (w) { return s.indexOf(" " + w + " ") > -1; })) return true;
-      return q.ans !== undefined && bosses.some(function (b) { return typedRight(stripTags(q.ans), b.a); });
+      if (typed && bosses.some(function (b) { return b.sa && alike(gist(b.q), gist(q.q)); })) return true;
+      return q.ans !== undefined && bosses.some(function (b) { return b.a.length && typedRight(stripTags(q.ans), b.a); });
     }
     var cands = { c: [], p: [], m: [], f: [], r: [] };
     B.c.forEach(function (t) {
       var q = D.run.c[t[0]];
       cands.c.push({ id: "c" + t[0], k: "c", q: q.q, code: q.c, x: q.x, ans: q.o[0], wrongs: t[1].slice(1).map(function (j) { return q.o[j]; }) });
     });
+    if (lv >= 3) (D.xq || []).forEach(function (q, i) { cands.c.push({ id: "x" + i, k: "c", q: q.q, x: q.x, ans: q.o[0], wrongs: q.o.slice(1) }); });
     B.p.forEach(function (i) {
       var q = D.run.p[i];
       cands.p.push({ id: "p" + i, k: "p", q: q.q, code: q.c, x: q.x, ans: q.o[0], wrongs: [q.o[1]] });
@@ -5127,7 +5696,7 @@
       shuffle(cands[kind]).forEach(function (q) { (bad(q) ? (old(q) ? d : c) : (old(q) ? b : a)).push(q); });
       cands[kind] = a.concat(b, c, d);
     });
-    var mix = D.race ? ARENA_MIX_RACE : ARENA_MIX, need = B.l * B.w, waves = [];
+    var mix = lv >= 3 ? (D.race ? ARENA_MIX_RACE_HARD : ARENA_MIX_HARD) : D.race ? ARENA_MIX_RACE : ARENA_MIX, need = B.l * B.w, waves = [];
     Object.keys(mix).forEach(function (kind) {
       cands[kind].splice(0, mix[kind]).forEach(function (q) { if (waves.length < need) waves.push(q); });
     });
@@ -5220,9 +5789,18 @@
   }
   function arenaPlay() {
     if (!window.MskArena.supported()) { arenaFail("Block Arena needs 3D graphics, which this browser does not have, so play another game or open it in a different browser."); return; }
-    var deal = arenaDeal(), waves = deal.waves.slice(), bosses = deal.bosses.slice(), saved = arenaSaved(), set = saved.set || {}, A = D.arena;
+    var waves = [], bosses = [], saved = arenaSaved(), set = saved.set || {}, A = D.arena, rec = (store.get(RECORDS, {}) || {})[recKey(BASE.key, "arena")];
+    /* A level: its questions dealt, and what the game needs to know of it. */
+    function tune() {
+      var deal = arenaDeal();
+      waves = deal.waves.slice(); bosses = deal.bosses.slice();
+      return { n: G.lv, line: levelLine(), pace: paceNow(), time: rule("time"), rivals: rule("rivals"), threat: rule("threat"), boss: rule("boss") };
+    }
     G.world = window.MskArena.play(arenaCover(true), {
       maps: A.m, rival: A.r, rounds: A.l, each: A.w, where: D.lesson, calm: calm(), timer: !!opts.timer, settings: set,
+      level: tune(),
+      levels: [1, 2, 3, 4, 5].map(function (n) { var l = levelRec(rec, n); return { n: n, said: l ? l.s + " of 3 diamonds" : "not played yet", gems: [0, 1, 2].map(function (g) { return gemIcon(!!l && g < l.s); }).join("") }; }),
+      setLevel: function (n) { G.lv = n; D = levelData("arena", n); return tune(); },
       prize: "<b>" + A.g[0] + "</b> right answers win two diamonds, <b>" + A.g[1] + "</b> win three",
       save: function (s) { var all = arenaSaved(); all.set = s; store.set(ARENA_STORE, all); },
       sound: function () { return !!opts.sound; },
@@ -5230,10 +5808,21 @@
       next: function () { if (!waves.length) waves = arenaDeal().waves; var q = arenaQuestion(waves.shift()); arenaSeen(q.id); return q; },
       nextTyped: function () {
         if (!bosses.length) bosses = arenaDeal().bosses;
-        var b = bosses.shift(); arenaSeen(b.id);
+        var b = bosses.shift();
+        if (b.sa) {
+          askNote(b.sa);
+          return { q: b.q, code: b.code, a: b.a, x: b.x, k: b.k, sa: b.sa, m: b.sa.m, ask: b.sa.k === "m" ? "Answer in a sentence" + (askNeed(b.sa) > 1 ? ", for " + askNeed(b.sa) + " points" : "") : "Type the answer" };
+        }
+        arenaSeen(b.id);
         return { q: b.q, code: b.code, a: b.a, x: b.x, k: b.k, ask: b.k === "k" ? "Type the " + D.pn[0].toLowerCase() : b.k === "w" ? "Type the word" : "Type the answer" };
       },
-      mark: typedRight, say: say,
+      /* true, or what to say of a miss */
+      mark: function (v, q) {
+        if (!q.m) return typedRight(v, q.a);
+        var m = askMark(q.sa, v);
+        return m.got >= askNeed(q.sa) || askHint(q.sa, m);
+      },
+      say: say,
       onLeave: function (ask) { leave(!!ask); },
       onFail: function () { arenaFail("The 3D graphics stopped, so play another game or reload the page."); },
       onEnd: arenaResults
@@ -5244,12 +5833,13 @@
     G.world = null;
     arenaCover(false);
     var A = D.arena, all = A.l * (A.w + 1), stars = res.right >= A.g[1] ? 3 : res.right >= A.g[0] ? 2 : 1, medals = [];
+    G.asked = 0;
     if (res.done) medals.push(["crown", "#CA8A04", "Arena champion", "All " + A.l + " bosses beaten"]);
     if (res.done && res.right === all) medals.push(["sweep", "#16A34A", "Perfect run", "All " + all + " answers right"]);
     if (res.best >= 5) medals.push(["fire", "#EA580C", "On fire", res.best + " right in a row"]);
     if (res.done && !res.outs) medals.push(["podium", "#7C3AED", "Untouchable", "Never tagged out"]);
     var missed = res.wrongs.map(function (q) {
-      return q.q + ' <span class="st-res-ans">Answer: ' + (q.a ? q.a[0].replace(/&/g, "&amp;").replace(/</g, "&lt;") : q.opts[q.right].t) + "</span>";
+      return q.q + ' <span class="st-res-ans">Answer: ' + (q.m ? q.m : q.a ? escHtml(q.a[0]) : q.opts[q.right].t) + "</span>";
     });
     taskResults({
       stars: stars, pts: res.pts, pct: res.right / all, mood: "cheer",
@@ -5279,6 +5869,27 @@
   hooks.oddDeal = function () { return oddDeal(); };
   hooks.fibDeal = function () { return fibDeal(); };
 
-  hooks.data = D;
+  hooks.data = BASE;
+  hooks.now = function () { return D; };
+  hooks.RULES = RULES;
+  hooks.levelTasks = function () { return TASKS.filter(has); };
+  hooks.record = function (task) { return (store.get(RECORDS, {}) || {})[recKey(BASE.key, task)]; };
+  /* For the browser tests: run something as if a game were open at a level,
+     and put a short answer of one kind over the screen that is up. */
+  hooks.play = function (task, n, fn) {
+    var was = [D, G];
+    D = levelData(task, n); G = { task: task, lv: n };
+    try { return fn(); } finally { D = was[0]; G = was[1]; }
+  };
+  hooks.askNow = function (kind) {
+    var q = pick((BASE.sa || []).filter(function (x) { return x.k === kind; }));
+    if (!G || !q) return false;
+    G.sa = [q]; G.asked = 0;
+    askShort(function () { G.asked = 0; });
+    return true;
+  };
+  hooks.level = function (task, n) { return levelData(task, n); };
+  hooks.askMark = function (q, text) { return askMark(q, text); };
+  hooks.pickShorts = function (task, lv) { var was = D; D = levelData(task, lv); var out = pickShorts(task, lv, ASKS[lv - 1]); D = was; return out; };
   hooks.state = function () { return G; };
 })();

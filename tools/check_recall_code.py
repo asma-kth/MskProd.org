@@ -47,7 +47,7 @@ const fs = require("fs"), vm = require("vm");
 const none = { addEventListener() {}, querySelectorAll() { return []; }, querySelector() { return null; }, getElementById() { return null; } };
 const ctx = vm.createContext({ console, Math, JSON, Date, setTimeout, document: none });
 ctx.window = ctx;
-for (const f of ["quiz.js", "recall.js"]) vm.runInContext(fs.readFileSync("static/js/" + f, "utf8"), ctx);
+for (const f of ["quiz.js", "shortmark.js", "recall.js"]) vm.runInContext(fs.readFileSync("static/js/" + f, "utf8"), ctx);
 const { rows, data } = JSON.parse(fs.readFileSync(0, "utf8")), bad = [];
 for (const [tid, n, answers] of rows) {
   const v = answers.map(a => ctx.MskRecall.mark(data[tid].qs[n], a, data[tid].terms).v);

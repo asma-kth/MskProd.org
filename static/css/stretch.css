@@ -528,6 +528,49 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 @keyframes st-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .st-crown { width: 40px; height: 28px; margin-bottom: -6px; animation: st-drop .5s ease 1.2s both; }
 
+/* ---------------------------------------------------------------- levels */
+/* The row of levels over a game's start button, and the line that says what
+   the one picked is like. */
+.st-lvls { display: grid; grid-template-columns: repeat(5, minmax(0, 76px)); justify-content: center; gap: .5rem; width: 100%; animation: st-rise .5s ease .4s both; }
+.st-lvl {
+  position: relative; display: grid; justify-items: center; gap: .05rem; min-height: 78px; padding: .4rem .2rem .5rem; border-radius: 18px; cursor: pointer;
+  color: #fff; background: rgba(0, 0, 0, .28); border: 2.5px solid rgba(255, 255, 255, .5); transition: transform .12s ease, background .12s ease;
+}
+.st-lvl small { font: 700 .74rem/1.2 var(--font-body); }
+.st-lvl b { font: 800 1.5rem/1.1 var(--font-display); }
+.st-lvl .st-gem { width: 1rem; height: .92rem; }
+.st-lvl[aria-pressed="false"] .st-gem:not(.is-on) { --g1: rgba(255, 255, 255, .3); --g2: rgba(255, 255, 255, .22); --g3: rgba(255, 255, 255, .16); --g4: rgba(255, 255, 255, .12); --g5: rgba(255, 255, 255, .5); }
+.st-lvl:hover { background: rgba(0, 0, 0, .42); }
+.st-lvl:active { transform: translateY(2px); }
+.st-lvl[aria-pressed="true"] { color: #1E1B4B; background: #fff; border-color: #fff; box-shadow: 0 0 0 4px rgba(253, 224, 71, .9); }
+.st-splash .st-lvl-line { max-width: 52ch; min-height: 3em; font-size: 1rem; line-height: 1.5; color: #fff; text-wrap: balance; }
+.st-lvl-line b { color: #FDE047; }
+/* another level picked: the same screen, without its entrance */
+.st-screen.is-still, .st-screen.is-still *:not(.st-gem-spark) { animation: none !important; }
+
+/* --------------------------------------------------------- short answers */
+/* A sheet over the game, under the top bar, while its clocks stand still. */
+.st-stage > .st-top { grid-area: 1 / 1; }
+.st-stage > .st-body { grid-area: 2 / 1; }
+.st-ask-over {
+  grid-area: 2 / 1; position: relative; z-index: 4; display: grid; overflow: hidden auto; overscroll-behavior: contain;
+  padding: clamp(.8rem, 3vw, 2rem) clamp(.7rem, 2.5vw, 1.4rem) 2rem; background: rgba(12, 8, 32, .78); animation: st-ask-in .25s ease both;
+}
+@keyframes st-ask-in { from { opacity: 0; } to { opacity: 1; } }
+.st-ask-card { width: min(100%, 720px); height: max-content; margin: auto; }
+.st-ask-card .st-whead { padding-right: 0; }
+.st-ask-card .st-pill.is-cmd { background: #0F766E; }
+.st-ask-in { font-size: 1.15rem; }
+input.st-ask-in { min-height: 56px; padding: .4rem 1rem; }
+textarea.st-ask-in { min-height: 5.4rem; }
+.st-ask-in.is-right { border-color: #16A34A; background: #F0FDF4; }
+.st-ask-in.is-wrong { border-color: #D97706; background: #FFFBEB; }
+.st-ask-in.is-shake { animation: st-card-shake .45s ease both; }
+.st-ask-note { min-height: 1.4em; }
+.st-ask-card .st-fbslot:empty { display: none; }
+.st-ask-card .st-catfb { box-shadow: none; padding: 0; border: 0; background: none; }
+.st-ask-card .st-fb-go { display: flex; flex-wrap: wrap; gap: .6rem; }
+
 /* -------------------------------------------------------- written rounds */
 .st-wcard {
   position: relative; display: grid; gap: .9rem; padding: clamp(1rem, 2.6vw, 1.7rem); border-radius: 22px; color: var(--ink); background: #fff;
@@ -732,6 +775,7 @@ html.st-locked, html.st-locked body { overflow: hidden; }
   background: none; color: inherit; font: inherit; perspective: 1000px;
   animation: st-deal .55s cubic-bezier(.2, 1.2, .4, 1) backwards; animation-delay: calc(var(--i, 0) * 45ms);
 }
+@media (min-width: 641px) { .st-cards[data-n="16"] .st-card { aspect-ratio: auto; height: clamp(104px, calc((100svh - 270px) / 4), 160px); } }
 @keyframes st-deal { from { opacity: 0; transform: translateY(-70px) rotate(-14deg) scale(.6); } }
 .st-card-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3, 1.3, .5, 1); }
 .st-card.is-up .st-card-in, .st-cards.is-peek .st-card-in { transform: rotateY(180deg); }
@@ -894,11 +938,15 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 .st-word-q code { font-family: var(--font-mono); font-size: .9em; padding: .05em .3em; border-radius: 6px; background: rgba(15, 32, 38, .08); }
 .st-locks { display: flex; flex-direction: column; gap: .3rem; }
 .st-lock { display: block; width: 38px; transition: opacity .3s ease; }
+/* four or five words: the locks stand in two columns, no taller than the clue */
+@media (min-width: 641px) { .st-locks:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, auto); } .st-locks:has(> :nth-child(4)) .st-lock { width: 32px; } }
 .st-lock svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .3)); }
 .st-lock.is-shut { opacity: .55; }
 .st-lock.is-shut.is-now { opacity: 1; }
 .st-lock.is-now svg { filter: drop-shadow(0 0 7px #FDE047) drop-shadow(0 4px 5px rgba(0, 0, 0, .3)); }
 .st-lock.is-pop { animation: st-stamp .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.st-word > .st-fuse { width: min(100%, 560px); }
+@media (min-width: 641px) and (max-height: 800px) { .st-word .st-kb { height: 44px; } }
 .st-word-board { --gap: clamp(4px, 1vw, 7px); display: grid; gap: var(--gap); width: min(100%, calc(var(--n) * 64px)); }
 .st-word-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--gap); }
 .st-wt {
@@ -1462,6 +1510,13 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 
 /* ----------------------------------------------------------- Odd One Out */
 .st-odd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 1.8vw, 1.1rem); perspective: 900px; }
+/* five tiles: three over two, or the last one across a phone */
+@media (min-width: 641px) {
+  .st-odd-grid[data-n="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .st-odd-grid[data-n="5"] > * { grid-column: span 2; }
+  .st-odd-grid[data-n="5"] > :nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 640px) { .st-odd-grid[data-n="5"] > :last-child { grid-column: 1 / -1; } }
 .st-odd-tile {
   position: relative; display: grid; place-items: center; min-height: clamp(104px, 18vh, 160px); padding: 1.6rem 1rem 1.2rem;
   border: 3px solid #fff; border-radius: 22px; cursor: pointer; text-align: center;
@@ -1544,7 +1599,7 @@ html.st-locked, html.st-locked body { overflow: hidden; }
 .st-flash-ask.is-clear .st-brain-q { font-size: clamp(1.7rem, 4.2vw, 2.5rem); }
 .st-flash-ask.is-clear .st-go { margin-top: .4rem; }
 .st-flash-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.5vw, .9rem); }
-.st-flash-grid[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st-flash-grid[data-n="4"], .st-flash-grid[data-n="7"], .st-flash-grid[data-n="8"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .st-fcard {
   position: relative; aspect-ratio: 4 / 3; min-height: 92px; padding: 0; border: 0; border-radius: 18px; cursor: pointer;
   background: none; color: inherit; font: inherit; perspective: 1000px;
@@ -1580,10 +1635,15 @@ html.st-locked, html.st-locked body { overflow: hidden; }
   animation: st-veil .65s ease-out both;
 }
 @keyframes st-veil { from { opacity: 1; } to { opacity: 0; } }
-@media (max-width: 640px) { .st-flash-grid[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 641px) { .st-fcard { aspect-ratio: auto; height: clamp(92px, calc((100svh - 466px) / 2), 215px); } }
+@media (max-width: 640px) {
+  .st-flash-grid[data-n="4"], .st-flash-grid[data-n="8"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-flash-grid[data-n="7"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 440px) {
   .st-flash-grid[data-n="6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .st-fcard { aspect-ratio: auto; min-height: 84px; }
+  .st-fcard { aspect-ratio: auto; min-height: 92px; }
+  .st-fcard-front { padding: 1.8rem .5rem .4rem; align-content: start; }
 }
 
 /* ----------------------------------------------------------- Fact or Fib */
@@ -1637,7 +1697,7 @@ html.st-locked, html.st-locked body { overflow: hidden; }
   .st-fib-btns { grid-template-columns: 1fr 1fr; }
   .st-fib-keys { display: none; }
   .st-odd-grid { gap: .55rem; }
-  .st-odd-tile { min-height: 96px; padding: 1.5rem .6rem 1rem; }
+  .st-odd-tile { min-height: 96px; padding: 2.45rem .6rem .9rem; }
 }
 
 /* ================================================================ CITY RUN

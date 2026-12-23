@@ -1,0 +1,490 @@
+# Two more pairs and two more secret words for every Key Stage 4 lesson.
+# See ks3.txt for the format.
+
+# ------------------------------------------------------------- OCR J277
+
+[ks4/ocr/architecture-of-the-cpu]
+P ALU :: Does arithmetic and makes logic decisions
+P Cache :: Small, fast memory in or near the CPU
+W DECODE :: The step where the control unit works out what the instruction means.
+W CONTROL :: The unit that coordinates the rest of the CPU.
+
+[ks4/ocr/cpu-performance]
+P Dual core :: Two processing units on one chip
+P Quad core :: Four processing units on one chip
+W CACHE :: The fast memory that saves trips to RAM.
+W CLOCK :: Its speed is measured in gigahertz.
+
+[ks4/ocr/embedded-systems]
+P Firmware :: Software stored in ROM that controls the device
+P Sensor :: Measures something, such as temperature
+W EMBEDDED :: Built into a larger device to do one job.
+W FIRMWARE :: The fixed software that an embedded system runs.
+
+[ks4/ocr/primary-storage]
+P BIOS :: The start up program held in ROM
+P Upgrading RAM :: Less swapping, so many programs run smoothly
+W VIRTUAL :: Memory of this kind is really space on the hard drive.
+W ACCESS :: RAM is random ... memory.
+
+[ks4/ocr/secondary-storage]
+P Reliability :: How long a device works before it fails
+P Platter :: A spinning disc inside a hard drive
+W MAGNETIC :: The type of storage used by hard disk drives.
+W PORTABLE :: Small and light enough to carry around.
+
+[ks4/ocr/units-of-data]
+P Petabyte :: 1000 terabytes
+P Gigabyte :: 1000 megabytes
+W BINARY :: Computers store data this way because switches are on or off.
+W GIGABYTE :: One thousand megabytes.
+
+[ks4/ocr/binary-and-hexadecimal]
+P `10` :: 16
+P `64` :: 100
+W BINARY :: The base 2 number system.
+W NIBBLE :: Four bits, which match one hex digit.
+
+[ks4/ocr/character-encoding]
+P `B` :: Code 66 in ASCII
+P `0` :: Code 48 in ASCII
+W UNICODE :: The character set with room for every language.
+W BINARY :: Every character is stored as a code in this form.
+
+[ks4/ocr/storing-images]
+P 1 bit :: Two colours only
+P 8 bits per pixel :: 256 colours
+W PIXEL :: One dot of colour in an image.
+W COLOUR :: More bits per pixel gives more of this to choose from.
+
+[ks4/ocr/storing-sound]
+P File size :: Grows with the sample rate and the bit depth
+P Duration :: The length of a recording, in seconds
+W SAMPLE :: One measurement of the sound wave.
+W HERTZ :: The unit for how many measurements are taken each second.
+
+[ks4/ocr/compression]
+P MP3 :: A lossy sound format
+P ZIP :: Lossless, so documents and code come back intact
+W LOSSLESS :: The kind of compression used for text and program code.
+W QUALITY :: What a photo loses when it is saved as a small JPEG.
+
+[ks4/ocr/networks-and-topologies]
+P WAP :: Lets devices join a network without cables
+P Peer to peer :: Every device is equal and shares its own files
+W SWITCH :: It sends data only to the device that needs it.
+W SERVER :: A computer that provides files or services to clients.
+
+[ks4/ocr/protocols-and-layers]
+P HTTPS :: Web pages sent with encryption
+P POP :: Downloads email and removes it from the server
+W STANDARD :: An agreed way of doing something, so devices can work together.
+W DYNAMIC :: The kind of IP address that can change.
+
+[ks4/ocr/network-security]
+P Ransomware :: Locks files and demands payment
+P SQL injection :: Database commands typed into an input box
+W MALWARE :: Any software written to do harm.
+W PASSWORD :: Brute force attacks try to guess this.
+
+[ks4/ocr/systems-software]
+P GUI :: Windows, icons, menus and a pointer
+P Compression software :: Makes files smaller to save space
+W MEMORY :: The operating system shares this between open programs.
+W FRAGMENT :: One separate part of a file that is split across a disk.
+
+[ks4/ocr/ethical-legal-cultural-environmental]
+P Digital divide :: The gap between people with and without access
+P Cultural issue :: How technology changes the way people live
+W LICENCE :: The document that says how software may be used.
+W HACKING :: Unauthorised access to a computer system.
+
+[ks4/ocr/computational-thinking]
+P Complete :: No step of the algorithm is missing
+P Pattern :: A similarity that lets one solution be used again
+W PROBLEM :: Decomposition breaks this into smaller parts.
+W SMALLER :: Decomposition splits a problem into parts that are this.
+
+[ks4/ocr/designing-algorithms]
+P Trace table :: A record of every variable at each step
+P Rounded rectangle :: Flowchart symbol for start or stop
+W VARIABLE :: A named place that stores a value which can change.
+W INFINITE :: A loop of this kind never stops.
+
+[ks4/ocr/searching-and-sorting]
+P Pass :: One complete run through the list
+P Sorted :: What a list must be before a binary search
+W INSERT :: Put an item into its correct place in the sorted part.
+W MIDDLE :: A binary search checks this item first.
+
+[ks4/ocr/programming-fundamentals]
+P `20 % 6 == 0` :: False
+P `9 // 2` :: 4
+W VARIABLE :: A named value that can change while the program runs.
+W SEQUENCE :: Instructions that run one after another, in order.
+
+[ks4/ocr/data-types-and-casting]
+P Concatenation :: Joining strings together
+P Identifier :: The name given to a variable
+W INTEGER :: The data type for a whole number.
+W STRING :: The data type for text, such as a phone number.
+
+[ks4/ocr/additional-programming-techniques]
+P `"code".find("d")` :: 2
+P `"co" + "ding"` :: coding
+W INDEX :: The position of an item, which starts from 0.
+W RECORD :: One row of a table, with all the data about one thing.
+
+[ks4/ocr/producing-robust-programs]
+P Format check :: The data matches a pattern, such as a postcode
+P Authentication :: Proving who a user is
+W NORMAL :: Test data that a program should accept without trouble.
+W COMMENT :: A note in the code that the computer ignores.
+
+[ks4/ocr/boolean-logic]
+P NOT 1 :: 0
+P Two inputs :: Four rows in the truth table
+W BOOLEAN :: Logic with only two values, true and false.
+W OUTPUT :: The last column of a truth table.
+
+[ks4/ocr/languages-and-ides]
+P High level language :: Close to English and works on many processors
+P Syntax highlighting :: Shows keywords in different colours
+W ASSEMBLY :: The low level language written with short codes such as LDA.
+W EDITOR :: The part of an IDE where you type your code.
+
+# ------------------------------------------------------------- AQA 8525
+
+[ks4/aqa/computational-thinking]
+P Algorithmic thinking :: Working out the steps that solve a problem
+P Step :: One instruction in an algorithm
+W DETAIL :: Abstraction leaves out any of this that does not matter.
+W TASKS :: Decomposition splits a big job into several of these.
+
+[ks4/aqa/representing-algorithms]
+P Trace table :: A record of each variable as the code runs
+P `USERINPUT` :: Data typed at the keyboard
+W VARIABLE :: A trace table has one column for each of these.
+W OUTPUT :: What the program shows to the user.
+
+[ks4/aqa/searching-algorithms]
+P Comparison :: Checking one item against the target
+P Unsorted list :: Only linear search can be used on it
+W SORTED :: What a list must be before you use a binary search.
+W TARGET :: The value you are looking for.
+
+[ks4/aqa/sorting-algorithms]
+P Comparison :: Checking which of two items is larger
+P Swapped flag :: Shows that a pass made no changes, so stop
+W MERGE :: Join two sorted lists into one sorted list.
+W ADJACENT :: Next to each other in the list.
+
+[ks4/aqa/programming-fundamentals]
+P `20 DIV 5` :: 4
+P `17 MOD 9` :: 8
+W VARIABLE :: A named place in memory that holds a value.
+W BOOLEAN :: The data type that is only true or false.
+
+[ks4/aqa/data-structures-and-file-handling]
+P `LEN('Data')` :: 4
+P `STRING_TO_INT('30')` :: 30
+W ARRAY :: Many values of the same type under one name.
+W INDEX :: The position of an item in an array.
+
+[ks4/aqa/subroutines-and-structured-programming]
+P Global variable :: Can be used anywhere in the program
+P Structured programming :: Building a program from small, separate parts
+W GLOBAL :: A variable that the whole program can use.
+W PROCEDURE :: A subroutine that returns nothing.
+
+[ks4/aqa/robust-and-secure-programming]
+P Length check :: No more than a set number of characters
+P Authentication :: Checks a username and password
+W SYNTAX :: An error of this kind breaks the language's rules.
+W BOUNDARY :: Test data at the very edge of the valid range.
+
+[ks4/aqa/classification-of-programming-languages]
+P Assembler :: Turns assembly language into machine code
+P Embedded system :: Often programmed in a low level language
+W COMPILER :: It translates the whole program before it runs.
+W BINARY :: The only form of code that a processor can execute.
+
+[ks4/aqa/number-bases-and-units]
+P Hex 1A :: 26
+P Binary 1100100 :: 100
+W NIBBLE :: Four bits.
+W DENARY :: Base 10.
+
+[ks4/aqa/binary-arithmetic-and-shifts]
+P Left shift by 3 :: Multiply by 8
+P Right shift by 2 :: Divide by 4, losing any remainder
+W OVERFLOW :: What happens when an answer needs more bits than there are.
+W SHIFT :: Move every bit to the left or to the right.
+
+[ks4/aqa/character-encoding]
+P `'1'` :: 49
+P `'B'` :: 66
+W LETTER :: A character such as A or b.
+W DIGIT :: A character such as 7.
+
+[ks4/aqa/representing-images]
+P 1 bit per pixel :: Two colours
+P 8 bits per pixel :: 256 colours
+W BITMAP :: An image stored as a grid of coloured dots.
+W METADATA :: Data about the image, such as its width.
+
+[ks4/aqa/representing-sound]
+P Stereo :: Two channels, so twice the data
+P Digital :: Stored as separate numbers
+W ANALOGUE :: The form of a real sound wave, which varies smoothly.
+W HERTZ :: The unit of sample rate.
+
+[ks4/aqa/data-compression]
+P Huffman tree :: Built by joining the two lowest frequencies
+P JPEG :: Smaller photos with some detail thrown away
+W FREQUENCY :: How often a character appears in the text.
+W LOSSY :: Compression that throws some data away for good.
+
+[ks4/aqa/hardware-software-and-the-operating-system]
+P Application software :: Does a task for the user, such as a browser
+P Encryption software :: Scrambles files so only key holders can read them
+W HARDWARE :: The parts of a computer you can touch.
+W MEMORY :: The operating system decides which program gets this space.
+
+[ks4/aqa/boolean-logic]
+P Three inputs :: Eight rows in the truth table
+P Logic gate :: Performs one Boolean operation on its inputs
+W GATE :: A circuit that performs one logic operation.
+W DIFFERENT :: XOR gives 1 when the two inputs are this.
+
+[ks4/aqa/systems-architecture]
+P Control unit :: Decodes instructions and sends signals
+P Cache :: Fast memory for data that is used often
+W FETCH :: The first stage of the cycle.
+W REGISTER :: A tiny, very fast store inside the CPU.
+
+[ks4/aqa/computer-networks]
+P PAN :: Very small area around one person
+P WPA2 :: Encrypts wireless traffic
+W TOPOLOGY :: The layout of a network.
+W SWITCH :: The box at the centre of a star network.
+
+[ks4/aqa/protocols-and-layers]
+P FTP :: Moves files between a client and a server
+P HTTP :: Requests web pages with no encryption
+W PACKET :: A small block of data with a header.
+W LAYER :: One level of the TCP/IP model.
+
+[ks4/aqa/cyber-security]
+P Trojan :: Malware that pretends to be useful software
+P Biometrics :: Checks a fingerprint or a face
+W MALWARE :: Any software written to do harm.
+W PHISHING :: Fake emails that try to steal your details.
+
+[ks4/aqa/relational-databases-and-sql]
+P `ORDER BY` :: Sorts the results of a query
+P `WHERE` :: Keeps only the records that match a condition
+W PRIMARY :: The kind of key that is different for every record.
+W SELECT :: The SQL command that reads data from a table.
+
+[ks4/aqa/ethical-legal-and-environmental-impacts]
+P Stakeholder :: A person or group affected by a decision
+P Electronic waste :: Discarded devices that can be toxic
+W PRIVACY :: The right to keep your personal information to yourself.
+W CONSENT :: Agreement you give before your data is used.
+
+# ------------------------------------------------------------- Edexcel 1CP2
+
+[ks4/edexcel/decomposition-and-abstraction]
+P Reusable :: Written once and used in many programs
+P Maintenance :: Fixing and updating a program after release
+W DETAIL :: Abstraction removes this when it is not needed.
+W PROBLEM :: Decomposition splits this into smaller parts.
+
+[ks4/edexcel/algorithms-flowcharts-and-pseudocode]
+P Process symbol :: A rectangle holding an instruction
+P Input or output symbol :: A parallelogram
+W DIAMOND :: The shape of a decision in a flowchart.
+W VARIABLE :: A trace table has a column for each one.
+
+[ks4/edexcel/searching-and-sorting-algorithms]
+P Pass :: One complete run through the list
+P Comparison :: Checking one value against another
+W SORTED :: What a list must be before a binary search.
+W BUBBLE :: The sort that swaps neighbours again and again.
+
+[ks4/edexcel/truth-tables-and-logic]
+P Three inputs :: Eight rows in the truth table
+P Two inputs :: Four rows in the truth table
+W OUTPUT :: The last column of a truth table.
+W BRACKETS :: The part of an expression inside these is worked out first.
+
+[ks4/edexcel/binary-and-hexadecimal]
+P Place value :: What a digit is worth in its column
+P Most significant bit :: The bit with the greatest place value
+W BINARY :: The base 2 number system.
+W UNSIGNED :: A number that cannot be negative.
+
+[ks4/edexcel/representing-text-images-and-sound]
+P Resolution :: The number of pixels in an image
+P Amplitude :: The height of a sound wave
+W PIXEL :: The smallest dot in an image.
+W ANALOGUE :: Real sound is like this: it varies smoothly.
+
+[ks4/edexcel/data-storage-and-compression]
+P Kibibyte :: 1024 bytes
+P Run length encoding :: Stores a value and how many times it repeats
+W NIBBLE :: Four bits.
+W LOSSLESS :: Compression that gets the original back exactly.
+
+[ks4/edexcel/hardware-and-the-processor]
+P ALU :: Does arithmetic and logic
+P Embedded system :: A computer built into a larger device
+W FETCH :: The first step of the cycle: copy the instruction from memory.
+W DECODE :: Work out what an instruction means.
+
+[ks4/edexcel/software-and-programming-languages]
+P Device driver :: Lets the operating system control one device
+P High level language :: Close to English and runs on many computers
+W COMPILER :: It translates the whole program and makes a file that runs.
+W DRIVER :: Software that lets the system talk to a printer.
+
+[ks4/edexcel/networks-and-network-security]
+P Router :: Joins networks and forwards packets
+P Star topology :: Every device connects to one central switch
+W PROTOCOL :: A set of rules for communication.
+W PHISHING :: Fake messages that try to steal your details.
+
+[ks4/edexcel/issues-and-impact-of-technology]
+P Autonomous vehicle :: Drives itself using sensors and software
+P Rare earth metals :: Mined materials found in devices
+W ENERGY :: Data centres use a great deal of this.
+W TOXIC :: Lead and mercury in old devices are this.
+
+[ks4/edexcel/legislation-and-privacy]
+P Proprietary software :: Code kept secret and restricted by licence
+P Licence :: Says how others may use a piece of work
+W LICENCE :: The document that says how you may use software.
+W PRIVACY :: The right to control information about yourself.
+
+[ks4/edexcel/programming-fundamentals-in-python]
+P Sequence :: Statements run in order
+P Iteration :: Repeating a block of code
+W INTEGER :: The data type for a whole number.
+W STRING :: The data type for text.
+
+[ks4/edexcel/lists-strings-and-files-in-python]
+P Write mode :: Opens a file and clears what was in it
+P upper :: Changes every letter to a capital
+W INDEX :: The position of an item, counted from 0.
+W SPLIT :: Cut a string into a list at each comma.
+
+[ks4/edexcel/developing-and-testing-programs]
+P Range check :: The value lies between two limits
+P Meaningful identifier :: A name that tells you what a variable holds
+W SYNTAX :: The error a missing colon causes.
+W VALIDATE :: Check that data is reasonable before you use it.
+
+# ------------------------------------------------------- Creative iMedia R093
+
+[ks4/imedia/the-media-industry]
+P Publishing :: Books, magazines and news
+P Persuade :: To change what people think or do
+W INFORM :: The purpose of a news website.
+W EDUCATE :: The purpose of a revision video.
+
+[ks4/imedia/job-roles-in-media]
+P Camera operator :: Frames the shots and records them
+P Scriptwriter :: Writes the dialogue and directions
+W DIRECTOR :: The person who makes the creative decisions on set.
+W ANIMATOR :: The person who makes drawings or models move.
+
+[ks4/imedia/client-requirements-and-the-brief]
+P Constraint :: A limit such as budget, time or law
+P Negotiated brief :: Agreed after discussion with the client
+W BUDGET :: The money that is available for the project.
+W DEADLINE :: The date when the work must be finished.
+
+[ks4/imedia/target-audience-and-segmentation]
+P Target audience :: The people a product is made for
+P Survey :: The same questions sent to many people
+W GENDER :: A way to segment an audience, along with age and income.
+W LIFESTYLE :: How people live and spend their time.
+
+[ks4/imedia/research-methods-and-sources]
+P Bias :: A slant that makes a source unfair
+P Sample size :: How many people took part
+W SURVEY :: A set of questions sent to many people.
+W INTERVIEW :: Asking one person questions and listening to long answers.
+
+[ks4/imedia/style-content-and-layout]
+P Contrast :: A strong difference that makes text readable
+P Tracking :: Space across a whole word or line
+W PALETTE :: The set of colours chosen for a product.
+W ALIGNMENT :: Lining up text and images along the same edge.
+
+[ks4/imedia/pre-production-documents]
+P Mind map :: Ideas branching out from a central theme
+P Script :: Dialogue and directions, scene by scene
+W DURATION :: How long each shot in a storyboard lasts.
+W SCRIPT :: The document that holds everything the actors say.
+
+[ks4/imedia/work-planning-and-workflow]
+P Pre production :: The planning stage, before anything is made
+P Post production :: Editing and effects after filming
+W RESOURCE :: Something a project needs, such as people or equipment.
+W DURATION :: How long a task takes.
+
+[ks4/imedia/legislation-and-permissions]
+P BBFC :: Age ratings for films
+P Creative Commons :: Free to use if you follow the licence terms
+W COPYRIGHT :: The protection a photo has as soon as it is taken.
+W LICENCE :: Permission to use an asset under set terms.
+
+[ks4/imedia/file-formats-and-properties]
+P Resolution :: Pixels in each inch of a print
+P Frame rate :: Images shown per second of video
+W RASTER :: The kind of image that is made of pixels.
+W LOSSY :: Compression that lowers quality to save space.
+
+[ks4/imedia/distribution-platforms]
+P Physical distribution :: Printed copies and discs that people hold
+P App store :: Where phone users find and install software
+W WEBSITE :: A set of linked pages that anyone can open in a browser.
+W REACH :: How many people a platform can get a product to.
+
+[ks4/imedia/visual-identity-and-digital-graphics]
+P Brand recognition :: People know the company at a glance
+P Mascot :: A character that represents the brand
+W MASCOT :: A character that stands for a brand.
+W AUDIENCE :: The people the identity is meant to attract.
+
+[ks4/imedia/planning-digital-graphics]
+P White space :: Empty areas that let the design breathe
+P Asset table :: Lists each image with its source and licence
+W VECTOR :: An image that can be made any size without losing quality.
+W PURPOSE :: What the graphic is meant to do.
+
+[ks4/imedia/creating-digital-graphics]
+P Bezier curve :: A smooth line shaped by handles
+P Cropping :: Cutting away the edges of an image
+W LAYER :: One sheet of a design that can be edited on its own.
+W UNION :: The operation that joins two shapes into one.
+
+[ks4/imedia/interactive-digital-media]
+P Linear structure :: Screens seen in one fixed order
+P Wireframe :: The layout of a screen with no colour or styling
+W WIREFRAME :: A plain sketch of where everything goes on a screen.
+W CLARITY :: Making it obvious what each button does.
+
+[ks4/imedia/creating-and-testing-interactive-media]
+P Absolute path :: Works only on the computer it was made on
+P Naming convention :: One agreed way to name every file
+W CAPTIONS :: Text on a video for people who cannot hear it.
+W TRIGGER :: The click or tap that starts an action.
+
+[ks4/imedia/reviewing-interactive-media]
+P Navigation testing :: Every link goes to the right screen
+P Accessibility testing :: Works with a keyboard and a screen reader
+W FEEDBACK :: Comments from users that help you improve a product.
+W BROWSER :: Compatibility testing tries the product in more than one of these.

@@ -1203,7 +1203,7 @@
 
   /* A race on the canvas. o: { car: the player's car, calm: less motion,
      rivals: [accuracy, accuracy], how often each of the two other cars gets
-     nitro at a gantry, night: 0 to 1,
+     nitro at a gantry, pace: how many times the usual speed, night: 0 to 1,
      onGate(lane, gate), onFinish(result), onPass(place), onBump(),
      onAutoPause(), sound(name) }. The page asks the questions: ask() puts a
      gantry on the road, the world says which lane the car went under, and
@@ -1212,6 +1212,7 @@
     o = o || {};
     var scene = new Scene(cv), calm = !!o.calm, r = rng((Date.now() & 0xffff) + 17);
     var accs = o.rivals || [0.8, 0.6];
+    var cruise = BASE * (o.pace || 1);   // this level's cruising speed
     function make(id, d, lane, me, acc) {
       var K = car(id);
       return { id: id, name: K.name, d: d, x: LANE_X[lane], lane: lane, v: 0, boostT: 0, boost: 0, spinT: 0, spin: 0,
@@ -1229,7 +1230,7 @@
     var camX = me.x, finished = [], bumpT = 0, lines = [];
 
     function speedOf(k) {
-      var base = BASE * (calm ? 0.82 : 1) * k.top;
+      var base = cruise * (calm ? 0.82 : 1) * k.top;
       var wob = k.me ? 1 : 1 + Math.sin(time * 0.7 + k.wob) * 0.015;
       // a car close behind another in the same lane is pulled along in its slipstream
       var draft = 1;
@@ -1299,7 +1300,7 @@
         k.boost += ((k.boostT > 0 ? 1 : 0) - k.boost) * Math.min(1, dt * 5);
         k.spin += ((k.spinT > 0 ? 1 : 0) - k.spin) * Math.min(1, dt * 7);
         var want = running ? speedOf(k) : 0;
-        var acc = want > k.v ? (k.v < BASE * 0.5 ? 0.9 : 1.6) : 3.2;
+        var acc = want > k.v ? (k.v < cruise * 0.5 ? 0.9 : 1.6) : 3.2;
         k.v += (want - k.v) * Math.min(1, dt * acc);
         k.brake = want < k.v * 0.92 || k.spin > 0.2;
         // A rival never sees the answers. It changes lane now and then, at
@@ -1453,7 +1454,7 @@
       // no clock: time itself slows to a stop short of the gantry, for every car,
       // until an answer is picked; then it speeds up again
       if (hold) {
-        scale = clamp((hold.stop - me.d) / (BASE * 1.1), 0, 1);
+        scale = clamp((hold.stop - me.d) / (cruise * 1.1), 0, 1);
         hold.waiting = scale < 0.04;
       } else scale = Math.min(1, scale + dt * 2.5);
       if (!paused) update(dt * scale, dt);
@@ -1494,7 +1495,7 @@
       /* A gantry for a question: right is the lane of the right answer, time
          how many seconds away it is, hold whether the car waits for an answer. */
       ask: function (q) {
-        var v = Math.max(me.v, BASE * (calm ? 0.82 : 1) * 0.9);
+        var v = Math.max(me.v, cruise * (calm ? 0.82 : 1) * 0.9);
         var g = { d: me.d + v * q.time, right: q.right, letters: ["A", "B", "C"], pick: undefined, result: undefined, finish: false };
         if (q.hold) {
           g.d = me.d + Math.max(v * Math.min(q.time, 4.5), SEG * 80);
@@ -1512,7 +1513,7 @@
         if (ok) boostCar(me); else spinCar(me);
       },
       finish: function (secs) {
-        var g = { d: me.d + Math.max(me.v, BASE) * (secs || 3), finish: true };
+        var g = { d: me.d + Math.max(me.v, cruise) * (secs || 3), finish: true };
         gates.push(g);
         return g;
       },
@@ -1525,7 +1526,7 @@
         return cars.map(function (k) { return { id: k.id, name: k.name, me: k.me, d: k.d, done: k.done }; });
       },
       gapTo: function (id) {
-        for (var i = 0; i < rivals.length; i++) if (rivals[i].id === id) return (rivals[i].d - me.d) / BASE;
+        for (var i = 0; i < rivals.length; i++) if (rivals[i].id === id) return (rivals[i].d - me.d) / cruise;
         return 0;
       },
       destroy: function () {

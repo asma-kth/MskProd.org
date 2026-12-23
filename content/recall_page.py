@@ -135,7 +135,7 @@ def build(register, add_search, index, total):
     write(path, layout(
         title=TITLE, description=LEAD, path=path, body=body,
         extra_head='<link rel="stylesheet" href="/assets/css/recall.css">',
-        scripts=["/assets/js/quiz.js", "/assets/js/snap.js", "/assets/js/recall.js"],
+        scripts=["/assets/js/quiz.js", "/assets/js/snap.js", "/assets/js/shortmark.js", "/assets/js/recall.js"],
         jsonld=[crumbs_ld(trail)]))
     register(path, 0.8, "weekly")
     add_search("Recall Lab", path,

@@ -81,6 +81,8 @@ function play(host, cfg) {
   if (typeof set.keys !== "boolean") set.keys = false;
   if (!(set.speed >= 1 && set.speed <= 10)) set.speed = 5;
   if (!BLASTERS[set.gun]) set.gun = "pulse";
+  // the level: pace of the robots, share of the time, extra rivals, least threat and the boss's strength
+  var LV = cfg.level || { n: 1, pace: 1, time: 1, rivals: 0, threat: 1, boss: 1 };
   var ROUNDS = cfg.rounds, PER_ROUND = cfg.each, KIND = { bug: "Bug", virus: "Virus", glitch: "Glitch" }[cfg.rival] || "Glitch";
   var snd = new Sound(function () { return cfg.sound(); });
   var G = { state: "lobby", round: 0, q: null, n: 0, pts: 0, right: 0, asked: 0, kos: 0, outs: 0, fast: 0, streak: 0, best: 0, bosses: 0, wrongs: [], threat: 1, top: 1, paused: false, dead: false, queue: [], clock: 0, typedOk: 0 };
@@ -152,7 +154,7 @@ function play(host, cfg) {
   function load(i) {
     var map = buildMap(ids[i]);
     R.setMap(map);
-    w = new World(map, { on: hear, help: set.help ? (touch ? 0.11 : 0.052) : 0, peace: set.peace, calm: calm });
+    w = new World(map, { on: hear, help: set.help ? (touch ? 0.11 : 0.052) : 0, peace: set.peace, calm: calm, pace: LV.pace });
     w.p.gun = set.gun;
     w.place();
     U.root.style.setProperty("--accent", map.def.accent);
@@ -193,16 +195,28 @@ function play(host, cfg) {
       b.addEventListener("click", function () { set.gun = g; w.p.gun = g; cfg.save(set); snd.play("swap"); Array.prototype.forEach.call(picks.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); }); });
       picks.appendChild(b);
     });
+    var line = el("p", "ba-lvline", [], { role: "status" }), lvls = el("div", "ba-lvls", [], { role: "group", "aria-label": "Level" });
+    function sayLevel() { line.innerHTML = "<b>Level " + LV.n + ":</b> " + esc(LV.line || "") + "."; }
+    (cfg.levels || []).forEach(function (l) {
+      var b = el("button", "ba-lvl", [el("small", "", ["Level"]), el("b", "", [String(l.n)]), el("span", "ba-lvgems", [], { html: l.gems, "aria-hidden": "true" })], { type: "button", "aria-pressed": String(l.n === LV.n), "aria-label": "Level " + l.n + ": " + l.said });
+      b.addEventListener("click", function () {
+        if (l.n === LV.n) return;
+        LV = cfg.setLevel(l.n); w.o.pace = LV.pace; setThreat(LV.threat); snd.play("swap"); sayLevel();
+        Array.prototype.forEach.call(lvls.children, function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      });
+      lvls.appendChild(b);
+    });
+    sayLevel();
     var keys = el("p", "ba-keys", [], { html: touch ? "<span><kbd>Left thumb</kbd> move</span><span><kbd>Right thumb</kbd> look</span><span><kbd>Buttons</kbd> fire, jump, slide</span>" :
       "<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span><span><kbd>Mouse</kbd> or <kbd>arrow keys</kbd> look</span><span><kbd>Click</kbd> or <kbd>F</kbd> fire</span><span><kbd>Space</kbd> jump</span><span><kbd>Shift</kbd> slide</span><span><kbd>P</kbd> pause</span>" });
     var go = el("button", "ba-go", ["Play"], { type: "button", onclick: function () { start(); } });
     var more = el("details", "ba-more", [el("summary", "", ["Options"]), options()]);
     panel("is-lobby", [
       el("p", "ba-tag", [cfg.where]), el("h2", "", ["Block Arena"], { tabindex: "-1" }), el("p", "ba-line", ["Blast the robot carrying the right answer."]),
-      picks, go, keys, more, el("p", "ba-prize", [], { html: cfg.prize }),
+      lvls, line, picks, go, keys, more, el("p", "ba-prize", [], { html: cfg.prize }),
       el("button", "ba-link", ["Leave"], { type: "button", onclick: function () { cfg.onLeave(false); } })], go);
     setGunPictures(picks);
-    cfg.say("Block Arena. Blast the robot carrying the right answer. " + (touch ? "" : "For play with three keys and no aiming, turn on Answer with 1, 2, 3 in Options."));
+    cfg.say("Block Arena, level " + LV.n + ". Blast the robot carrying the right answer. " + (touch ? "" : "For play with three keys and no aiming, turn on Answer with 1, 2, 3 in Options."));
   }
 
   function start() {
@@ -228,7 +242,7 @@ function play(host, cfg) {
       big.lastChild.textContent = String(n); snd.play("count"); n -= 1; setTimeout(tick, calm ? 700 : 620);
     })();
   }
-  function rivalsWanted() { return Math.min(6, 1 + G.round + Math.ceil(G.threat / 2)); }
+  function rivalsWanted() { return Math.min(LV.rivals > 1 ? 7 : 6, 1 + LV.rivals + G.round + Math.ceil(G.threat / 2)); }
   function addRivals() { var have = w.bots.filter(function (b) { return b.kind === "rival" && !b.gone; }).length; for (var i = have; i < rivalsWanted(); i++) w.add("rival", { rgb: RGB[cfg.rival] || MAROON, look: cfg.rival, near: 14, far: 30, apart: 5 }); }
   function readTime(q) { var n = plainText(q.q).length + q.opts.reduce(function (s, o) { return s + plainText(o.t).length; }, 0), l = q.code ? q.code.split("\n").length : 0; return clamp(1.6 + n * 0.042 + l * 1.1, 2.6, 10) * (calm ? 1.4 : 1); }
 
@@ -237,7 +251,7 @@ function play(host, cfg) {
     G.n += 1;
     if (G.n > PER_ROUND) { bossTime(); return; }
     var q = cfg.next(); G.q = q; G.state = "play"; G.missed = false; G.at = w.t; G.asked += 1;
-    var read = readTime(q); w.hold = Math.max(w.hold, read); G.limit = read + 22; G.left = G.limit;
+    var read = readTime(q) * (1 + LV.time) / 2; w.hold = Math.max(w.hold, read); G.limit = read + 22 * LV.time; G.left = G.limit;
     w.clear("answer", true); clearTags();
     q.opts.forEach(function (o, i) {
       var L = LETTERS.charAt(i), b = w.add("answer", { look: ids[G.round], letter: L, i: i, rgb: unit(COLOURS[L]), near: 9, far: 20, view: true, apart: 6 });
@@ -284,7 +298,7 @@ function play(host, cfg) {
   function feed(text, cls) { var li = el("li", cls || "", [text]); U.feed.insertBefore(li, U.feed.firstChild); while (U.feed.children.length > 4) U.feed.removeChild(U.feed.lastChild); setTimeout(function () { if (li.parentNode) li.parentNode.removeChild(li); }, 4200); }
   function toast(big, small, cls, ms) { U.toast.innerHTML = ""; var t = el("div", "ba-toast " + (cls || ""), [el("b", "", [big]), small ? el("span", "", [small]) : null]); U.toast.appendChild(t); clearTimeout(U.toastT); U.toastT = setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 1500); }
   function why(html, cls, ms) { U.why.className = "ba-why " + (cls || ""); U.why.innerHTML = html; U.why.hidden = false; clearTimeout(U.whyT); U.whyT = setTimeout(function () { U.why.hidden = true; }, ms || 5200); }
-  function setThreat(n) { G.threat = clamp(n, 1, 5); G.top = Math.max(G.top, G.threat); w.threat = G.threat; Array.prototype.forEach.call(U.threat.children, function (c, i) { c.className = i < G.threat ? "is-on" : ""; }); }
+  function setThreat(n) { G.threat = clamp(n, LV.threat, 5); G.top = Math.max(G.top, G.threat); w.threat = G.threat; Array.prototype.forEach.call(U.threat.children, function (c, i) { c.className = i < G.threat ? "is-on" : ""; }); }
   function answerOf(q) { return (q.fact !== undefined ? "<b>It is a " + (q.fact ? "fact" : "fib") + ".</b>" : "<b>" + LETTERS.charAt(q.right) + ": " + q.opts[q.right].t + "</b>" + (/[.!?]$/.test(plainText(q.opts[q.right].t)) ? "" : ".")) + (q.x ? " " + q.x : ""); }
 
   function answered(b) {
@@ -346,7 +360,7 @@ function play(host, cfg) {
   function bossTime() {
     var q = cfg.nextTyped(); G.q = q; G.state = "typing"; G.tries = 0; G.asked += 1; G.missed = false;
     w.clear("answer", true); w.clear("rival", true); clearTags(); w.hold = 1.5;
-    var at = w.bossSpot(); G.boss = w.add("boss", { at: at, rgb: unit("#7C3AED"), shield: true, hp: 450 + G.round * 110 });
+    var at = w.bossSpot(); G.boss = w.add("boss", { at: at, rgb: unit("#7C3AED"), shield: true, hp: Math.round((450 + G.round * 110) * LV.boss) });
     w.p.pitch = 0; G.faceBoss = 0.9; U.card.hidden = true; U.why.hidden = true; snd.play("boss");
     U.bossBar.hidden = false; paintBoss(G.boss); toast("Boss!", w.map.def.name, "is-boss", 1700); cfg.say("Boss!");
     later(1500, function () { askTyped(q); });
@@ -355,22 +369,26 @@ function play(host, cfg) {
   function askTyped(q) {
     if (G.dead) return;
     w.slow = 0; unlock();
-    var inp = el("input", "", [], { type: "text", id: "ba-in", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", maxlength: 60, "aria-describedby": "ba-hint" }), hint = el("p", "ba-hint", [], { id: "ba-hint", role: "status" }), go = el("button", "ba-go is-small", ["Fire"], { type: "submit" });
+    // a line to explain gets a bigger box, and its model answer is read, not copied out
+    var told = false, inp = el(q.m ? "textarea" : "input", "", [], { type: q.m ? null : "text", rows: q.m ? 3 : null, id: "ba-in", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: q.m ? "true" : "false", maxlength: q.m ? 400 : 60, "aria-describedby": "ba-hint" }), hint = el("p", "ba-hint", [], { id: "ba-hint", role: "status" }), go = el("button", "ba-go is-small", ["Fire"], { type: "submit" });
     var form = el("form", "ba-type", [el("label", "", [q.ask], { for: "ba-in" }), el("div", "", [inp, go]), hint]);
     // a key still held from running about must not type itself into the box
     var fresh = {}; held = {};
-    inp.addEventListener("keydown", function (e) { if (e.repeat && !fresh[e.code]) e.preventDefault(); else fresh[e.code] = true; });
+    inp.addEventListener("keydown", function (e) { if (e.repeat && !fresh[e.code]) { e.preventDefault(); return; } fresh[e.code] = true; if (q.m && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (form.requestSubmit) form.requestSubmit(); else go.click(); } });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (told) { shieldDown(q); return; }
       var v = inp.value.trim(); if (!v) { hint.textContent = "Type an answer first."; inp.focus(); return; }
-      if (cfg.mark(v, q.a)) { shieldDown(q); return; }
+      var got = cfg.mark(v, q); if (got === true) { shieldDown(q); return; }
       G.tries += 1;
       if (!G.missed) { G.missed = true; G.streak = 0; U.streak.hidden = true; G.wrongs.push(q); points(PTS.wrong); setThreat(G.threat + 1); snd.play("wrong"); } else snd.play("wrong");
-      if (G.tries >= 2) { hint.innerHTML = "The answer is <b>" + esc(q.a[0]) + "</b>. Type it to break the shield."; cfg.say("The answer is " + q.a[0] + ". Type it to break the shield."); }
+      if (q.m && G.tries >= 2) { told = true; inp.readOnly = true; hint.innerHTML = "<b>Model answer:</b> " + q.m; go.textContent = "Break the shield"; cfg.say("Model answer: " + plainText(q.m)); go.focus(); return; }
+      if (q.m) { hint.textContent = got || "Not yet. Say more, and use a key word."; cfg.say(hint.textContent); }
+      else if (G.tries >= 2) { hint.innerHTML = "The answer is <b>" + esc(q.a[0]) + "</b>. Type it to break the shield."; cfg.say("The answer is " + q.a[0] + ". Type it to break the shield."); }
       else { var a = q.a[0], n = a.replace(/\s/g, "").length; hint.textContent = n > 1 ? "Not quite. It starts with " + a.charAt(0) + " and has " + n + (/^[A-Za-z\s]+$/.test(a) ? " letters." : " characters.") : "Not quite. It is one character long."; cfg.say(hint.textContent); }
       inp.select(); form.classList.remove("is-shake"); void form.offsetWidth; form.classList.add("is-shake");
     });
-    panel("is-type", [el("p", "ba-kick", ["Question " + ((G.round + 1) * (PER_ROUND + 1)) + " of " + ROUNDS * (PER_ROUND + 1) + " · Break the shield"]), el("p", "ba-qt", [], { html: q.q }), q.code ? el("div", "ba-code", [], { html: "<pre><code>" + q.code + "</code></pre>" }) : null, form], inp);
+    panel("is-type" + (q.m ? " is-write" : ""), [el("p", "ba-kick", ["Question " + ((G.round + 1) * (PER_ROUND + 1)) + " of " + ROUNDS * (PER_ROUND + 1) + " · Break the shield"]), el("p", "ba-qt", [], { html: q.q }), q.code ? el("div", "ba-code", [], { html: "<pre><code>" + q.code + "</code></pre>" }) : null, form], inp);
     cfg.say("Break the boss's shield. " + plainText(q.q) + (q.code ? " " + plainText(q.code) : ""));
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -436,7 +454,7 @@ function play(host, cfg) {
       U.panel.inert = true; cfg.say("Paused.");
     } else {
       U.over.hidden = true; U.over.innerHTML = ""; U.panel.inert = false; last = 0;
-      var inp = U.panel.hidden ? null : U.panel.querySelector("input"); if (inp) inp.focus(); else { lock(); focusView(); }
+      var inp = U.panel.hidden ? null : U.panel.querySelector("#ba-in"); if (inp) inp.focus(); else { lock(); focusView(); }
       cfg.say("Playing.");
     }
   }
@@ -580,7 +598,7 @@ function play(host, cfg) {
   U.root.addEventListener("pointerdown", onDown); U.root.addEventListener("wheel", onWheel, { passive: false }); U.root.addEventListener("contextmenu", noMenu);
 
   load(0);
-  U.pics = portraits(); setGunPictures(U.root); setThreat(1); paintKeys();
+  U.pics = portraits(); setGunPictures(U.root); setThreat(LV.threat); paintKeys();
   lobby();
   raf = requestAnimationFrame(frameTick);
   return { destroy: destroy, key: function (e) { return key(e, true); }, busy: function () { return G.state !== "lobby"; }, debug: { card: function (q) { G.q = q; G.missed = false; showCard(q); }, tick: frameTick, RGB: RGB, rival: cfg.rival, G: G, world: function () { return w; }, U: U, R: R, set: set, start: start, pause: pause } };

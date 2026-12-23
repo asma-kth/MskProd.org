@@ -15,6 +15,7 @@ export function lab() {
   const ctx = vm.createContext({ console, setTimeout, clearTimeout, Math, JSON, Date, document: doc });
   ctx.window = ctx;
   vm.runInContext(fs.readFileSync(path.join(ROOT, "static/js/quiz.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "static/js/shortmark.js"), "utf8"), ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "static/js/recall.js"), "utf8"), ctx);
   return ctx.MskRecall;
 }

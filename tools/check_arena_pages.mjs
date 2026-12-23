@@ -8,7 +8,8 @@
 //      and nothing of the game is fetched before Play is pressed;
 //   2. every question of every lesson fits above the sight on a laptop and on
 //      a phone held either way;
-//   3. a whole match can be played with the keyboard alone, and the mouse, the
+//   3. a whole match can be played with the keyboard alone, at level 1 and at
+//      level 5 with its faster robots and written answers, and the mouse, the
 //      thumb controls, pausing, leaving and a browser with no 3D graphics all
 //      work as they should.
 //
@@ -16,7 +17,7 @@
 // Run from the repository root: node tools/check_arena_pages.mjs
 // With --axe=path/to/axe.min.js it also runs the axe accessibility rules on
 // the game's screens. With --shots=folder it saves a picture of each screen.
-// --only=lessons,fits or --only=keyboard,mouse,thumbs,flat runs some parts.
+// --only=lessons,fits or --only=keyboard,hard,mouse,thumbs,flat runs some parts.
 import fs from "fs";
 import http from "http";
 import path from "path";
@@ -184,6 +185,53 @@ async function keyboard() {
   await p.context().close();
 }
 
+// 3a2. level 5: faster robots, more rivals, and bosses that ask for a written answer
+async function hard(url, phone) {
+  const p = await open({ viewport: phone ? { width: 390, height: 780 } : { width: 1024, height: 700 }, hasTouch: phone, reducedMotion: "reduce" }, BLANK);
+  await p.addInitScript(() => { try { localStorage.setItem("mskprod:st-arena", JSON.stringify({ set: { keys: true, peace: true } })); } catch (e) { /* a page with no storage */ } });
+  await p.goto(BASE + url);
+  await p.click('[data-st-start="arena"]'); await p.waitForSelector(".ba-lvl");
+  ok(await p.evaluate(() => document.querySelectorAll(".ba-lvl").length === 5 && document.querySelector('.ba-lvl[aria-pressed="true"]').textContent.includes("1")), "the lobby offers five levels and starts at the first");
+  const easy = await p.evaluate((g) => eval(g).world().o.pace, G());
+  await p.click(".ba-lvl:nth-child(5)"); await axe(p, "level 5 lobby");
+  ok(await p.evaluate(([g, e]) => { const D = eval(g); return D.world().o.pace > e && D.G.threat === 2 && document.querySelector('.ba-lvl[aria-pressed="true"]').textContent.includes("5") && /^Level 5: robots \d+% faster/.test(document.querySelector(".ba-lvline").textContent); }, [G(), easy]), "level 5 speeds the robots up and starts at a higher threat");
+  await p.click(".ba-go");
+  let typed = 0, long = 0, asked = 0;
+  for (let turn = 0; turn < 60; turn++) {
+    const s = await until(p, ["play", "typing+in", "boss", "done"]);
+    if (s === "done" || s === "late") break;
+    if (s === "play") {
+      asked += 1;
+      const now = () => p.evaluate((g) => { const G = eval(g).G; return G.state + G.asked + G.missed; }, G()), was = await now(), t = Date.now(), r = await p.evaluate((g) => eval(g).G.q.right, G());
+      do { await p.keyboard.press(String(r + 1)); for (let i = 0; i < 6 && (await now()) === was; i++) await p.waitForTimeout(50); } while ((await now()) === was && Date.now() - t < 9000);
+    } else if (s === "typing+in") {
+      typed += 1; asked += 1;
+      const q = await p.evaluate((g) => { const q = eval(g).G.q, d = document.createElement("div"); d.innerHTML = q.m || ""; return { a: q.a && q.a[0], m: d.textContent, area: document.getElementById("ba-in").tagName }; }, G());
+      ok(q.area === (q.m ? "TEXTAREA" : "INPUT"), "a written answer gets a bigger box");
+      if (q.m) {
+        long += 1;
+        if (long === 1) {
+          await axe(p, "written boss"); await shot(p, phone ? "hard-phone-written" : "hard-written");
+          const box = await p.evaluate(() => { const r = document.querySelector(".ba-panel, .is-type").getBoundingClientRect(); return [r.left >= -1, r.right <= innerWidth + 1, r.top >= -1, r.bottom <= innerHeight + 1].every(Boolean); });
+          ok(box, "the written question fits the screen");
+          await p.keyboard.type("zzz"); await p.keyboard.press("Enter"); ok((await p.textContent(".ba-hint")).length > 8, "a wrong written answer gets a hint");
+          await p.keyboard.press("Enter"); await p.waitForTimeout(80); await shot(p, phone ? "hard-phone-model" : "hard-model");
+          ok(/^Model answer: /.test(await p.textContent(".ba-hint")), "a second miss shows the model answer");
+          await p.keyboard.press("Enter");
+        } else { await p.fill("#ba-in", q.m); await p.keyboard.press("Enter"); }
+      } else { await p.fill("#ba-in", q.a); await p.keyboard.press("Enter"); }
+      for (let i = 0; i < 100 && (await state(p)) === "typing+in"; i++) await p.waitForTimeout(50);
+    } else { await p.keyboard.press("1"); await p.waitForTimeout(90); }
+  }
+  ok(asked === 15 && typed === 3 && long >= 1, `level 5 asks fifteen questions, three typed and at least one written (${asked}, ${typed}, ${long})`);
+  await p.waitForSelector(".st-results", { timeout: 9000 }).catch(() => bad("feature", "a level 5 match ends with its results"));
+  const res = await p.evaluate(() => document.querySelector(".st-results").textContent);
+  ok(/level 5/i.test(res) && res.includes(`${long ? 14 : 15} of 15 questions`), `the level 5 results: ${res.slice(0, 160)}`);
+  ok(await p.evaluate(() => { const r = window.MskStretch.record("arena"); return r && r.l && r.l[5] && r.l[5].b > 0 && !r.l[1] && !document.querySelector(".st-next-lv"); }), "the score is kept under level 5");
+  await axe(p, "level 5 results");
+  await p.context().close();
+}
+
 // 3b. the mouse, pausing and leaving
 async function mouse() {
   const p = await open(), D = G();
@@ -267,7 +315,7 @@ const timed = (n, f) => {
   const t = Date.now();
   return f().catch((e) => bad(n, "the test stopped: " + String(e.message).split("\n")[0])).then((v) => { took[n] = Math.round((Date.now() - t) / 1000); return v; });
 };
-await Promise.all([timed("keyboard", keyboard), timed("lessons", () => Promise.all([lessons(list), lessons(list)])), timed("mouse", mouse).then(() => timed("thumbs", thumbs)).then(() => timed("flat", flat))]);
+await Promise.all([timed("keyboard", keyboard), timed("hard", () => hard("/ks5/stretch/ocr/data-types-and-boolean-algebra/", false)).then(() => timed("hard", () => hard("/ks3/stretch/networks-and-cyber-security/lesson-2/", true))), timed("lessons", () => Promise.all([lessons(list), lessons(list)])), timed("mouse", mouse).then(() => timed("thumbs", thumbs)).then(() => timed("flat", flat))]);
 const room = await timed("fits", fits);
 await browser.close(); server.close();
 if (process.argv.includes("--times")) console.log(JSON.stringify(took));
