@@ -18,10 +18,10 @@
  * a robot cat races through a neon cyber city and every lane is an answer;
  * static/js/cityrun.js draws the street. Next is Neon Roll: a ball rolls down
  * an endless neon slope, and every right answer keeps it rolling;
- * static/js/neonroll.js draws the slope. Key Stage 3 lessons add Turbo Street,
- * a street race where every lane is an answer (static/js/carrace.js). Key
- * Stage 3 and 4 lessons end with Block Arena: a first person game in blocky 3D
- * maps, in static/js/arena/, fetched when a student presses Play. Every result
+ * static/js/neonroll.js draws the slope. Key Stage 3 and A Level lessons add
+ * Turbo Street, a street race where every lane is an answer
+ * (static/js/carrace.js). Every lesson ends with Block Arena: a first person
+ * game in blocky 3D maps, in static/js/arena/, fetched when a student presses Play. Every result
  * is rated out of three diamonds. Best scores are kept on this device only.
  *
  * The hub page uses only the diamond painting near the top of this file.

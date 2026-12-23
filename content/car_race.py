@@ -7,22 +7,22 @@ right one for a burst of nitro, under a wrong one and the car slides and
 loses ground. A Sprint asks ten questions; a Grand Prix asks all fifty, in
 five laps of ten.
 
-Every Key Stage 3 lesson has fifty questions of its own, written for the race
-in content/ks3_stretch/, in a module beside each unit's stretch tasks whose
-name ends in _race. Each question is (question, right answer, wrong answer,
+Every Key Stage 3 lesson and every A Level topic has fifty questions of its
+own, written for the race in content/ks3_stretch/ and content/ks5_stretch/, in
+a module beside each unit's stretch tasks whose name ends in _race. Each question is (question, right answer, wrong answer,
 wrong answer). They are new: none repeats a question the lesson's other
 tasks already ask. Game text has no dashes, as in City Run, and an answer is
 short enough to read at speed.
 
-Key Stage 3 lessons have Turbo Street. A key stage joins by adding it to
-STAGES and writing its questions.
+Key Stage 3 and A Level lessons have Turbo Street. A key stage joins by adding
+it to STAGES and writing its questions.
 """
 import re
 
 from content import brain_games
 from content.brain_games import DASH
 
-STAGES = ("ks3",)
+STAGES = ("ks3", "ks5")
 PER_LESSON = 50          # questions every lesson has
 SPRINT = 10              # questions in a Sprint, and in each lap of a Grand Prix
 LAPS = PER_LESSON // SPRINT

@@ -1,5 +1,5 @@
 """Block Arena: a fast first person game in blocky 3D maps, for every Key
-Stage 3 lesson and every Key Stage 4 topic.
+Stage 3 lesson, every Key Stage 4 topic and every A Level topic.
 
 A run has three maps. In each one four questions are answered by blasting the
 robot that carries the right answer, and a boss ends the map: its shield only
@@ -19,8 +19,8 @@ already correct and on the lesson's topic:
 
   robots   City Run's questions (content/city_run.py): the quiz's pick one
            questions, This or That, Memory Flash's pairs and Fact or Fib's
-           statements, and at Key Stage 3 Turbo Street's too. Only answers
-           short enough to read in play are used.
+           statements, and at Key Stage 3 and A Level Turbo Street's too.
+           Only answers short enough to read in play are used.
   typed    the quiz's type in questions, with the answer as the quiz shows
            it added to what is accepted; Code Word's words from their clues;
            and, from Memory Flash's pairs of a term and its meaning, the
@@ -34,7 +34,7 @@ import re
 from content import brain_games
 from content import city_run
 
-STAGES = ("ks3", "ks4")
+STAGES = ("ks3", "ks4", "ks5")
 LEVELS = 3                             # maps in a run
 WAVES = 4                              # questions in a map, before its boss
 GOALS = (10, 13)                       # right answers of fifteen that win two and three diamonds
@@ -94,20 +94,28 @@ THEME = {
     },
     # every Creative iMedia topic is about making media
     "imedia": "media",
+    "ks5": {
+        "structure-and-function-of-the-processor": "hw", "types-of-processor": "hw", "input-output-and-storage": "hw",
+        "systems-software": "hw", "applications-generation": "code", "programming-paradigms": "code",
+        "compression-encryption-and-hashing": "safe", "databases": "data", "networks-and-web-technologies": "net",
+        "data-types-and-boolean-algebra": "data", "data-structures": "data", "legal-moral-and-ethical-issues": "safe",
+        "elements-of-computational-thinking": "code", "programming-techniques-and-methods": "code",
+        "algorithms-and-complexity": "code",
+    },
 }
 
 _PLAIN = brain_games._plain
 
 
 def available(stage, run):
-    """Whether a lesson has Block Arena: Key Stage 3 or 4, and it has City
-    Run, whose questions the robots carry."""
+    """Whether a lesson has Block Arena: its key stage has the game, and it has
+    City Run, whose questions the robots carry."""
     return stage in STAGES and run
 
 
 def theme(r):
     """The theme of a lesson's run, from its topic; None if it has none."""
-    table = THEME.get("ks3" if r["stage"] == "ks3" else r.get("ckey"))
+    table = THEME.get(r.get("ckey") if r["stage"] == "ks4" else r["stage"])
     if isinstance(table, str):
         return table
     return (table or {}).get(r["topic"].slug)
@@ -224,7 +232,7 @@ def problems(r):
 def check(records, has_arena):
     """records: the stretch pages; has_arena(r) says whether a page has Block
     Arena. Returns a list of problems, and proves that every lesson with
-    games at Key Stage 3 or 4 has it, and that no other lesson does."""
+    games in a key stage it is for has it, and that no other lesson does."""
     out = []
     for t in THEMES:
         if len(set(ROUTE[t])) != LEVELS or not set(ROUTE[t]) <= set(MAPS) or t not in RIVALS:
@@ -235,7 +243,7 @@ def check(records, has_arena):
         mine = r["stage"] in STAGES
         if has_arena(r):
             if not mine:
-                out.append("%s: Block Arena is only for Key Stages 3 and 4" % r["key"])
+                out.append("%s: Block Arena is only for %s" % (r["key"], ", ".join(s.upper() for s in STAGES)))
             out += problems(r)
         elif mine and r["stretch"].words:
             out.append("%s: a lesson with games has no Block Arena" % r["key"])

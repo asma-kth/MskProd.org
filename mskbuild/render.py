@@ -801,6 +801,12 @@ CODE_ART = ('<svg class="stretch-cta-art" viewBox="0 0 50 50" aria-hidden="true"
             'stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+# Courses whose lessons ask students to recall the topic before they play its
+# games: Recall Lab sits just before the stretch tasks. In every other course,
+# and in a lesson with no stretch tasks, it closes the page.
+RECALL_FIRST = {"ks4/computer-science", "ks4/imedia", "ks5"}
+
+
 def _topic_recall(href, n, tid) -> str:
     """The way from a topic into Recall Lab, with the topic already chosen."""
     from content.recall_page import topic_card
@@ -882,6 +888,10 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     if topic.exam:
         toc.append(("exam", topic.exam_title))
     stretch_all = getattr(topic, "stretch_all", None)
+    recall_card = _topic_recall(*topic.recall) if getattr(topic, "recall", None) else ""
+    recall_first = bool(recall_card and stretch_all and course.slug in RECALL_FIRST)
+    if recall_first:
+        toc.append(("recall-lab", "Recall Lab"))
     if stretch_all:
         toc.append(("stretch-tasks", "Stretch tasks"))
     # a Key Stage 4 lesson's Level Up mission closes the page
@@ -889,7 +899,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     if lu_card:
         toc.append(("level-up-mission", "Level Up Your Answer"))
 
-    if getattr(topic, "recall", None):
+    if recall_card and not recall_first:
         toc.append(("recall-lab", "Recall Lab"))
 
     toc_html = '<div class="toc"><h2 class="toc-title">On this page</h2><ol>%s</ol></div>' % "".join(
@@ -959,11 +969,12 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
              "\n".join(sec_html), fact,
              render_quiz(tid, topic.quiz),
              render_exam(tid, topic.exam, topic.exam_title)
+             + (recall_card if recall_first else "")
              + (_topic_stretch(stretch_all, getattr(topic, "stretch_games", 11)) if stretch_all else "")
              + lu_card
              + (_topic_quest(getattr(topic, "quest")) if getattr(topic, "quest", None) else "")
              + (_topic_practice(getattr(topic, "practice")) if getattr(topic, "practice", None) else "")
-             + (_topic_recall(*topic.recall) if getattr(topic, "recall", None) else ""),
+             + ("" if recall_first else recall_card),
              _unit_exams_note(topic),
              nav_html, toc_html,
              ('<div class="aside-block">%s%s</div>' % (worksheet_link, (

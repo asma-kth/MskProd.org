@@ -15,11 +15,11 @@ brain training: Odd One Out (logic), Memory Flash (memory) and Fact or Fib
 (speed); content/brain_games.py builds and checks them. Then comes City
 Run: a robot cat races through a neon cyber city and every lane is an answer,
 twenty questions from the lesson's own tasks; content/city_run.py builds and
-checks them. Every lesson ends with Neon Roll: a ball rolls down an endless
+checks them. Next is Neon Roll: a ball rolls down an endless
 neon slope, and only right answers keep it rolling; it asks City Run's
-questions (content/neon_roll.py). Key Stage 3 lessons add Turbo Street, a
-street race whose fifty questions are its own (content/car_race.py). Key Stage 3 and
-Key Stage 4 lessons end with Block Arena: a first person game in three blocky 3D
+questions (content/neon_roll.py). Key Stage 3 and A Level lessons add Turbo
+Street, a street race whose fifty questions are its own (content/car_race.py). Every
+lesson ends with Block Arena: a first person game in three blocky 3D
 maps, where the robot carrying the right answer is the one to blast and a typed
 answer breaks each boss's shield (content/block_arena.py). Results are
 rated out of three diamonds. The games themselves are static/js/stretch.js; this module writes
@@ -98,7 +98,7 @@ ROUNDS = [("Quiz Blitz", "blitz"), ("Quick Fire", "short"), ("Big Think", "long"
 # task at Key Stage 4. Code Word, Link Up and Bug Hunt follow: the fourth,
 # fifth and sixth at Key Stage 3, the fifth, sixth and seventh at Key Stage 4.
 # The three brain games come next, in a band of their own, then City Run,
-# Neon Roll, at Key Stage 3 Turbo Street, and Block Arena.
+# Neon Roll, at Key Stage 3 and A Level Turbo Street, and Block Arena.
 TASKS = [("quiz", "Quiz Challenge"), ("cat", "This or That"), ("match", "Memory Match"), ("sort", "Sort It"),
          ("word", "Code Word"), ("link", "Link Up"), ("bug", "Bug Hunt"),
          ("odd", "Odd One Out"), ("flash", "Memory Flash"), ("fib", "Fact or Fib"), ("run", "City Run"),
@@ -139,6 +139,12 @@ def _has_roll(r):
 
 def _has_arena(r):
     return any(t == "arena" for t, _ in _tasks(r))
+
+
+def _band_words(r):
+    """What a visitor might search for to find a lesson's race and arena."""
+    return ((" turbo street car race racing cars" if _has_race(r) else "")
+            + (" block arena shooter first person 3d robots blaster boss" if _has_arena(r) else ""))
 
 
 def _tasks_of(recs):
@@ -1430,8 +1436,11 @@ def _hub4(recs):
 
 
 def _hub5(recs):
-    summary = ("Twelve stretch tasks for every %s topic, from a quiz to City Run and Neon Roll."
-               % recs[0]["cname"] if all(r["stretch"].words for r in recs) else "")
+    n = len(set.intersection(*(set(t for t, _ in _tasks(r)) for r in recs)))
+    summary = ("%s stretch tasks for every %s topic, from a quiz to %s."
+               % (NUMBER.get(n, str(n)).capitalize(), recs[0]["cname"],
+                  _and([name for t, name in _tasks(recs[0]) if t in BANDS][-2:]))
+               if all(r["stretch"].words for r in recs) else "")
     return _topic_hub(recs, path=HUB5, h1=HUB5_TITLE, title="A Level Computer Science stretch tasks", summary=summary,
                       trail=[("Home", "/"), (ks5.COURSE.short, "/ks5/"), (HUB5_TITLE, None)])
 
@@ -1448,14 +1457,14 @@ def _publish(recs, register, add_search):
                        ("stretch task challenge quiz game this or that pixel cat memory match pairs code word "
                         "link up bug hunt word puzzle brain games odd one out memory flash fact or fib diamonds "
                         "city run cyber city neon runner robot cat inline skates neon roll rolling ball slope "
-                        "%sks3 %s %s %s" % ("block arena shooter first person 3d robots blaster boss " if _has_arena(r) else "", r["year"],
+                        "%sks3 %s %s %s" % (_band_words(r).lstrip() + " ", r["year"],
                                             r["topic"].title, r["title"])).lower())
         else:
             add_search("Stretch tasks: %s" % r["title"], r["url"], "%s %s" % (r["cname"], r["topic"].spec),
                        ("stretch task challenge quiz game this or that pixel cat memory match sort it code word link up "
                         "bug hunt brain games odd one out memory flash fact or fib diamonds city run cyber city neon "
                         "runner robot cat inline skates neon roll rolling ball slope %s%s %s %s %s"
-                        % ("block arena shooter first person 3d robots blaster boss " if _has_arena(r) else "",
+                        % (_band_words(r).lstrip() + " ",
                            "ks4 gcse" if r["stage"] == "ks4" else "ks5 a level", r["cname"], r["topic"].spec,
                            r["title"])).lower())
 
@@ -1523,7 +1532,9 @@ def build(register, add_search):
                    "stretch tasks challenge extension fast finishers quiz game kahoot this or that pixel cat "
                    "memory match sort it ks5 a level ocr h446 computer science revision games"
                    + (" code word link up bug hunt word puzzle connections brain games odd one out memory flash "
-                      "fact or fib diamonds city run cyber city neon runner robot cat inline skates" if games5 else ""))
+                      "fact or fib diamonds city run cyber city neon runner robot cat inline skates neon roll"
+                      if games5 else "")
+                   + "".join(sorted({_band_words(r) for r in ks5r}, key=len)[-1:]))
     n_q = sum(len(r["stretch"].blitz) + len(r["stretch"].short) + len(r["stretch"].long) for r in recs)
     n_p = sum(len(r["stretch"].picks) for r in recs)
     n_m = sum(len(r["stretch"].pairs) for r in recs)

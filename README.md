@@ -275,7 +275,7 @@ Progress is stored in the browser under `mskprod:ct`, and the name on the certif
 
 ## Block Arena
 
-A blocky first person game in the stretch tasks of every Key Stage 3 lesson and every Key Stage 4
+A blocky first person game in the stretch tasks of every Key Stage 3, Key Stage 4 and A Level
 lesson. The question is on the screen, robots carry the answers, and the student blasts the right
 one. A match has three maps, each with four questions and a boss whose shield breaks when the answer
 is typed. A wrong answer costs points and raises the threat. The maps and rivals follow the topic.
@@ -292,6 +292,19 @@ tools/check_arena_pages.mjs    Tests every lesson's matches and the controls in 
 
 It uses no library, no downloaded picture and nothing from another site: every texture and sound is
 made in the browser.
+
+## Turbo Street
+
+A street race in the stretch tasks of every Key Stage 3 and A Level lesson: every question is a
+gantry over three lanes, and the student drives under the right answer. A Sprint asks ten questions
+and a Grand Prix all fifty.
+
+```
+content/car_race.py            The rules every question must meet, and the checks
+content/ks3_stretch/*_race.py  Fifty questions for each Key Stage 3 lesson
+content/ks5_stretch/*_race.py  Fifty questions for each A Level topic
+static/js/carrace.js           The race itself
+```
 
 ## Level Up Your Answer
 
