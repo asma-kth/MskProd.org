@@ -311,6 +311,7 @@ The following may be stored locally:
 | Your Pixel Run progress: the level you reached, your stars, which challenges you have solved, and whether you chose quiz mode or calm mode | So the game can pick up where you stopped |
 | Your Computational Thinking Adventure progress: levels finished, stars, XP, badges, chests, your daily streak and your sound, voice and animation settings | So the adventure can pick up where you stopped |
 | The name you type on an adventure certificate | So it is still there next time you print it |
+| Your Typing Expert progress: stars, speeds, how you do on each key, the days you practised, your settings and the name on your certificate, but never the words you type | So lessons can pick up where you stopped and train the keys you miss |
 | Your Level Up Your Answer missions: your plans, answers and revisions, Pixel's feedback, the evidence you picked, your XP and badges, and what Pixel is wearing | So you can come back to a mission, see how your answer improved and download a report for your teacher |
 
 **This data never leaves your device.** It is not transmitted to any server, it is not accessible to the site owner, and there is no mechanism by which it could be. It is stored by your browser under this website's address and is readable only by this website on this device.
@@ -440,6 +441,15 @@ If you have a question about privacy on this site, email [mskprod8@gmail.com](ma
 + Sound is off until you switch it on, and instructions can be read aloud by your browser
 + Colour is never the only clue: colour patterns carry letters, and right and wrong answers are written in words
 
+### Typing Expert
+
++ Every screen works from the keyboard, and each main button shows the key that presses it
++ It can be learned with the left hand, the right hand or both, and speed goals can be made gentler
++ A simple picture can replace the 3D one, and does so by itself on a computer that finds 3D hard work
++ Movement follows your system setting and can be switched off, and sound is off until you switch it on
++ Each step can be read aloud, and the line to type comes in three sizes
++ Each finger has a name as well as a colour, and a slip is underlined as well as red
+
 ### Without JavaScript
 
 Every explanation, key term, quiz question and exam question is present in the HTML and fully readable with JavaScript disabled. JavaScript adds instant marking and the search dialog, but nothing that is needed to read and learn from the content.
@@ -452,6 +462,7 @@ Being honest about what is not perfect is more useful than claiming everything i
 + Diagrams and illustrations carry text descriptions, but a few detailed ones are easier to follow by looking than by listening to the description.
 + The exam answer marker requires typing. There is currently no alternative input method for students who would find that difficult, and voice input from the operating system is the only workaround.
 + The Pixel Run scene is a picture on a canvas with no description beyond the text announcements, and its coding challenges need typing unless quiz mode is chosen.
++ Typing Expert is built around watching the line you type. Listen and type reads sentences aloud instead, but the lessons are hard to follow without some sight, and its timed lessons and comet game are against the clock.
 + In the Computational Thinking Adventure, a few board pictures (the maze, the snake board and the car tracks) are easier to follow by looking than by listening, although every level can be completed with the keyboard.
 
 ## Standards

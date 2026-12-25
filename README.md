@@ -92,6 +92,7 @@ content/
   ks3_exams*.py       Key Stage 3 unit exams, two for every unit
   pages.py            About, privacy, accessibility, how to revise, glossary
   contact_page.py     Contact and report a problem (the form opens the reader's own email), and For teachers
+  touch_typing/       Typing Expert: the lessons, words, sentences, paragraphs and programs to type
 static/
   css/site.css        Design system
   js/app.js           Navigation, search, progress
@@ -109,6 +110,8 @@ static/
   js/ct/, css/ct/     The adventure: one engine per kind of game, the pseudocode interpreter,
                       flowcharts and the labs, bundled at build time into ct.js and ct.css
   js/ct-pages.js      The adventure's teacher mode and certificate
+  js/typing/          Typing Expert, bundled at build time into typing.js
+  css/typing.css      Typing Expert styles
   img/                Logo, favicon, mascot, icon sprite, share image
 ```
 
@@ -296,6 +299,35 @@ tools/check_levels_pages.mjs   Deals every level of every lesson, marks every sh
 
 Most short answers come from the lesson's own quiz, key terms and Recall Lab bank, so a new lesson
 gets them without extra work. The build stops if a lesson has too few of any difficulty.
+
+## Typing Expert
+
+`/typing-expert/` teaches touch typing on a 3D keyboard, with a pair of glass hands that show every
+reach. There are three levels: Beginner goes from sitting well and finding the bumps on F and J to the
+whole alphabet, two keys at a time; Intermediate adds common words, capitals, punctuation and numbers;
+Advanced is paragraphs about computing, Python, rhythm and speed. Each level ends in a test and a
+certificate. Around the lessons are a daily warm up, practice on the student's own tricky keys, speed
+tests, a dictation mode and a comet game.
+
+```
+content/touch_typing/course.py     The levels, lessons and steps, and what each one asks for
+content/touch_typing/words.py      Word lists: everyday, computing, double letters and names
+content/touch_typing/texts.py      Sentences, paragraphs (each linked to its topic) and programs
+content/touch_typing/__init__.py   The rules all of that must keep, checked by build.py
+content/touch_typing/page.py       The page and its home page card
+static/js/typing/00-core.js        Keyboards, fingers, lines to type, marking, metrics and the coach
+static/js/typing/05-storm.js       The rules of the comet game
+static/js/typing/30-gl.js to 75-flat.js   The WebGL 2 scene, and the simple view for where it cannot run
+static/js/typing/78-ui.js to 99-boot.js   The screens
+tools/check_typing.mjs             Checks every lesson on every keyboard, the marking and the game, without a browser
+tools/check_typing_pages.mjs       Plays it in Chromium, on a laptop, a tablet and a phone
+```
+
+Every lesson and test has its own address (`/typing-expert/#b3`, `/typing-expert/#speed/60/words`), so
+a teacher can set one. To add a lesson, add it to `course.py` and run `node tools/check_typing.mjs`.
+UK, UK Mac and US keyboards are built in, for two hands or one. Scores and settings stay in the browser
+(`mskprod:typing`); what a student types is never saved. It uses no library, and every shape, texture
+and sound is made in the browser.
 
 ## Block Arena
 

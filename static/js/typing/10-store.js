@@ -4,21 +4,31 @@
    scores and settings are kept: never a word of what was typed. */
 var STORE = window.MskStore || { get: function (k, d) { return d; }, set: function () { return false; }, del: function () { return false; } };
 var SETTINGS = { layout: "auto", found: "uk", hands: "both", pace: "standard", view: "3d", glass: "glass", sound: "off", voice: false, size: 1, calm: null, help: "auto", skin: "cloud", world: "auto" };
-var OPTIONS = { layout: ["auto", "uk", "mac", "us"], hands: ["both", "left", "right"], pace: ["gentle", "standard", "fast"], view: ["3d", "flat"], glass: ["glass", "solid", "off"], sound: ["off", "keys", "tune"], size: [0, 1, 2], help: ["auto", "always", "never"], world: ["auto", "isles", "city", "space"] };
+var OPTIONS = { layout: ["auto", "uk", "mac", "us"], hands: ["both", "left", "right"], pace: ["gentle", "standard", "fast"], view: ["3d", "flat"], glass: ["glass", "solid", "off"], sound: ["off", "keys", "tune"], size: [0, 1, 2], help: ["auto", "always", "never"], world: ["auto", "isles", "city", "space"], found: ["uk", "mac", "us"], place: ["beginner", "intermediate", "advanced"] };
 
 function tidyMe(d) {
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
   function num(x) { return typeof x === "number" && isFinite(x) && x > 0 ? x : 0; }
+  // only the entries that look the way they were written: a damaged one is dropped, not the whole record
+  function each(x, make) { var out = {}; x = obj(x); Object.keys(x).forEach(function (k) { var v = make(x[k], k); if (v !== null && v !== undefined) out[k] = v; }); return out; }
+  function nums(n) { return function (v) { return Array.isArray(v) && v.length === n && v.every(function (x) { return typeof x === "number" && isFinite(x) && x >= 0; }) ? v : null; }; }
+  function day(x) { return typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x); }
   d = obj(d);
+  var mem = obj(d.mem), game = obj(d.game);
   var set = {}, given = obj(d.set);
   Object.keys(SETTINGS).forEach(function (k) {
     var v = given[k], ok = v !== undefined && (OPTIONS[k] ? OPTIONS[k].indexOf(v) >= 0 : k === "calm" ? v === true || v === false || v === null : typeof v === typeof SETTINGS[k]);
     set[k] = ok ? v : SETTINGS[k];
   });
   return {
-    set: set, done: obj(d.done), best: obj(d.best), mem: obj(d.mem), days: obj(d.days), certs: obj(d.certs), game: obj(d.game),
-    seen: Array.isArray(d.seen) ? d.seen.slice(-24) : [], warm: Array.isArray(d.warm) ? d.warm.slice(-60) : [], name: typeof d.name === "string" ? d.name.slice(0, 60) : "",
-    secs: num(d.secs), keys: num(d.keys), last: typeof d.last === "string" ? d.last : "", met: num(d.met)
+    set: set, seen: Array.isArray(d.seen) ? d.seen.slice(-24) : [], warm: Array.isArray(d.warm) ? d.warm.filter(day).slice(-60) : [],
+    done: each(d.done, function (v) { v = obj(v); return num(v.n) ? { s: Math.min(3, Math.floor(num(v.s))), w: num(v.w), a: num(v.a), n: num(v.n) } : null; }),
+    best: each(d.best, function (v) { v = obj(v); return num(v.w) ? { w: v.w, a: num(v.a), d: day(v.d) ? v.d : "", t: nums(40)(v.t) || undefined } : null; }),
+    mem: { k: each(mem.k, nums(3)), p: each(mem.p, nums(2)), m: each(mem.m, function (v) { return num(v) || null; }) },
+    days: each(d.days, function (v, k) { return day(k) ? nums(5)(v) : null; }),
+    certs: each(d.certs, function (v) { v = obj(v); return num(v.w) && day(v.d) ? { w: v.w, a: num(v.a), d: v.d } : null; }),
+    game: num(game.score) ? { score: game.score, wave: num(game.wave) || 1 } : {}, place: OPTIONS.place.indexOf(d.place) >= 0 ? d.place : "",
+    name: typeof d.name === "string" ? d.name.slice(0, 60) : "", secs: num(d.secs), keys: num(d.keys), last: typeof d.last === "string" ? d.last : "", met: num(d.met)
   };
 }
 var ME = tidyMe(STORE.get("typing", null));

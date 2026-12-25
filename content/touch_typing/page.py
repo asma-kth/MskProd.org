@@ -23,9 +23,10 @@ def home_band():
     <div class="ty-band">
       <a class="ty-band-art" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/img/typing-expert.webp" width="1120" height="630" loading="lazy" decoding="async" alt=""></a>
       <div class="ty-band-text">
+        <span class="eyebrow">%s 3D typing course</span>
         <h2 id="ty-band-h">Typing Expert</h2>
         <p class="lead">Learn to type fast without looking down, on a 3D keyboard that shows every finger.</p>
-        <p class="ty-band-meta">%d lessons, from your first key to timed paragraphs.</p>
+        <p class="ty-band-meta">%d lessons and %d tests, from your first key to timed paragraphs.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="%s">%s Start typing</a>
           <a class="btn btn-secondary" href="%s#speed">%s Test my speed</a>
@@ -33,7 +34,7 @@ def home_band():
       </div>
     </div>
   </div>
-</section>""" % (PATH, n["lessons"], PATH, ico("i-play"), PATH, ico("i-timer"))
+</section>""" % (PATH, ico("i-keyboard"), n["lessons"], n["tests"], PATH, ico("i-play"), PATH, ico("i-timer"))
 
 
 def _list():

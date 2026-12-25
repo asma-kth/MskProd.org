@@ -45,6 +45,9 @@ jobs:
       - name: Play every map of Block Arena
         run: node tools/check_arena.mjs
 
+      - name: Check every lesson of Typing Expert
+        run: node tools/check_typing.mjs
+
       - name: Check every Level Up Your Answer challenge
         run: node tools/check_levelup.mjs
 

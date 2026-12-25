@@ -32,11 +32,14 @@ def keys(i, name, new, why):
     return {"id": i, "cap": " ".join(new.upper()), "name": name, "new": new, "why": why}
 
 
-def lesson(i, cap, name, why, steps, check=False):
-    """cap is what its keycap says on the level's map."""
+def lesson(i, cap, name, why, steps, check=False, one=""):
+    """cap is what its keycap says on the level's map. one replaces why for a
+    student who types with one hand, where why names a hand."""
     d = {"id": i, "cap": cap, "name": name, "why": why, "steps": steps}
     if check:
         d["check"] = True
+    if one:
+        d["one"] = one
     return d
 
 
@@ -136,11 +139,11 @@ INTERMEDIATE = {
         ]),
         ("Capitals and punctuation", [
             lesson("i4", "Aa", "Capital letters", "Shift with one hand, letter with the other.", [
-                typing("Right Shift for the left hand", {"g": "caps", "side": "left", "n": 12}),
-                typing("Left Shift for the right hand", {"g": "caps", "side": "right", "n": 12}),
+                typing("Right Shift for the left hand", {"g": "caps", "side": "left", "n": 12}, one="One capital at a time"),
+                typing("Left Shift for the right hand", {"g": "caps", "side": "right", "n": 12}, one="More capitals"),
                 typing("Names and places", {"g": "list", "of": "names", "n": 14}),
                 typing("Capital letters check", {"g": "list", "of": "names", "n": 18}, fix=True, acc=91, wpm=14, last=True),
-            ]),
+            ], one="Hold Shift, then tap the letter."),
             lesson("i5", ". ,", "Full stops and commas", "Your first real sentences.", [
                 typing("One sentence", {"g": "sentences", "of": "simple", "n": 1}),
                 typing("Two more", {"g": "sentences", "of": "simple", "n": 2}),
@@ -165,14 +168,15 @@ INTERMEDIATE = {
                 typing("Four and five", {"g": "reach", "keys": "45"}),
                 typing("Three, two and one", {"g": "reach", "keys": "321"}),
                 typing("Mix them up", {"g": "digits", "of": "12345", "n": 14}),
-                typing("Left numbers check", {"g": "digits", "of": "12345", "n": 20}, hide="letters", acc=88, last=True),
-            ]),
+                typing("Left numbers check", {"g": "digits", "of": "12345", "n": 20}, hide="letters", acc=88, last=True,
+                       one="Low numbers check"),
+            ], one="Long reaches up to the number row."),
             lesson("i9", "6 0", "Numbers 6 to 0", "Long reaches for the right hand.", [
                 typing("Seven and six", {"g": "reach", "keys": "76"}),
                 typing("Eight, nine and zero", {"g": "reach", "keys": "890"}),
                 typing("Mix them up", {"g": "digits", "of": "67890", "n": 14}),
                 typing("Number row check", {"g": "digits", "of": "1234567890", "n": 20}, hide="letters", acc=88, last=True),
-            ]),
+            ], one="The other half of the number row."),
             lesson("i10", "\u00a39", "Numbers in sentences", "Prices, times and dates.", [
                 typing("Two sentences", {"g": "sentences", "of": "numbers", "n": 2}),
                 typing("Numbers check", {"g": "sentences", "of": "numbers", "n": 3}, fix=True, acc=91, wpm=16, last=True),

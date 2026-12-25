@@ -295,17 +295,19 @@ function makeText(lib, m, layout, rnd, o) {
   o = o || {};
   var out, i, list, typeable = function (s) { return canType(layout, s); };
   if (m.g === "pair") {
-    var g = [];
+    var g = [], three = function (c) { return rude(lib, c + c + c) ? c + c : c + c + c; };
     m.keys.split("").forEach(function (c) {
       var w = wayTo(layout, c), h = w && layout.home[w.finger] && layout.byCode[layout.home[w.finger]].base;
-      g.push(h && h !== c && h !== " " ? [h + c + h, c + h + c, h + c + h] : [c + c + c, c + c, c + c + c]);
+      g.push(h && h !== c && h !== " " ? [h + c + h, c + h + c, h + c + h] : [three(c), c + c, three(c)]);
     });
     out = [];
     if (g.length === 1) out = g[0].concat(g[0]);
     else {
-      for (i = 0; i < 3; i++) { out.push(g[0][i]); out.push(g[1][i]); }
+      var turns = function (x, y) { return [g[x][0], g[y][0], g[x][1], g[y][1], g[x][2], g[y][2]]; };
+      out = turns(0, 1);
+      if (out.some(function (s, k) { return k && rude(lib, out[k - 1] + s); })) out = turns(1, 0);
       var a = m.keys[0], b = m.keys[1];
-      [a + b, b + a, a + a + b, b + b + a].forEach(function (s) { if (!rude(lib, s)) out.push(s); });
+      [a + b, b + a, b + b + a, a + a + b].forEach(function (s) { if (!rude(lib, out[out.length - 1] + s)) out.push(s); });
     }
     return { text: out.join(" ") };
   }

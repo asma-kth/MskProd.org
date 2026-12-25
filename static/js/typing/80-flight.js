@@ -131,7 +131,7 @@ App.prototype.fly = function (plan) {
       var o = big(seq, "now", function (v) {
         if (v.code !== w.code) return "Back home to " + keyName(app.layout, v.code) + ".";
         if (w.code === "Space") return "Either thumb. Whichever feels easier.";
-        return capital(FINGERS[w.finger]) + (reach ? ": " + reach : "") + (w.shift ? ". Hold the " + (w.shift === "ShiftLeft" ? "left" : "right") + " Shift with your other hand." : ".");
+        return capital(FINGERS[w.finger]) + (reach ? ": " + reach : "") + (w.shift ? ". Hold the " + (w.shift === "ShiftLeft" ? "left" : "right") + " Shift" + (app.layout.hands === "both" ? " with your other hand." : " too.") : ".");
       });
       var next = nowMs() + 600, frame = o.frame;
       o.frame = function (t, dt) { if (frame) frame(t, dt); if (state === "ready" && t > next && !scene.calm) { scene.hands.tap(w, 420); scene.soft[w.code] = scene.t + 0.42; next = t + 1500; } };

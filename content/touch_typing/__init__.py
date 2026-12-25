@@ -179,7 +179,7 @@ def check(links=None):
             say("%s: a dash" % lv["id"])
         for les in course.lessons(lv):
             ids.append(les["id"])
-            for t in (les["name"], les["why"]):
+            for t in (les["name"], les["why"], les.get("one", "")):
                 if DASH.search(t):
                     say("%s: a dash in %r" % (les["id"], t))
             if "new" in les:
@@ -198,7 +198,7 @@ def check(links=None):
             for s in steps:
                 if s["k"] not in KINDS:
                     say("%s: unknown step %s" % (les["id"], s["k"]))
-                if DASH.search(s["t"]):
+                if DASH.search(s["t"] + s.get("one", "")):
                     say("%s: a dash in %r" % (les["id"], s["t"]))
                 m = s.get("make")
                 if (s["k"] in ("type", "ladder")) != bool(m):
@@ -223,8 +223,8 @@ def check(links=None):
 
 
 def counts():
-    n = [len(course.lessons(lv)) for lv in course.LEVELS]
-    return {"lessons": sum(n), "by": n, "words": len(set(words.all_words()) | set(words.computing())),
+    n = [len(course.lessons(lv)) - 1 for lv in course.LEVELS]      # the last one of each level is its test
+    return {"lessons": sum(n), "tests": len(n), "by": n, "words": len(set(words.all_words()) | set(words.computing())),
             "sentences": len(texts.SIMPLE + texts.PUNCT + texts.NUMBERS + texts.FULL), "paragraphs": len(texts.PARAGRAPHS),
             "programs": len(texts.CODE_PROGRAMS)}
 

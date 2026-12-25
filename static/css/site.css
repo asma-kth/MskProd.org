@@ -1730,6 +1730,18 @@ h1, h2, h3, h4, h5 { overflow-wrap: break-word; }
 .examq-snap { margin-top: .6rem; }
 @media print { .snap-btn, .snap-msg, .examq-snap { display: none !important; } }
 
+/* --------------------------------------------------------- Typing Expert
+   The home page card. The course itself is styled in typing.css. */
+.ty-band { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--sp-5); align-items: center; }
+.ty-band-art { display: block; border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow-3); line-height: 0; }
+.ty-band-art img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.ty-band-art:hover img { transform: scale(1.03); }
+.ty-band-text h2 { margin: .3rem 0 .5rem; }
+.ty-band-text .lead { margin: 0 0 var(--sp-3); }
+.ty-band-meta { margin: 0 0 var(--sp-3); color: var(--ink-3); font-weight: 600; }
+@media (max-width: 800px) { .ty-band { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ty-band-art img { transition: none; } .ty-band-art:hover img { transform: none; } }
+
 /* ------------------------------------------------------------ Recall Lab
    The home page card, below the courses, and the link that closes each topic.
    The lab itself is styled in recall.css. */

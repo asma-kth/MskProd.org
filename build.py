@@ -116,6 +116,12 @@ def _recall_band():
     return recall_page.home_band(sum(t["n"] for c in RECALL[0] for t in c["topics"]))
 
 
+def _typing_band():
+    """The home page's way into Typing Expert."""
+    from content.touch_typing import page as typing_page
+    return typing_page.home_band()
+
+
 def _adventure_band():
     """The home page's way into the Computational Thinking Adventure."""
     return """<section class="section section-alt">
@@ -260,6 +266,8 @@ def build_home():
 
 %s
 
+%s
+
 <section class="section">
   <div class="wrap">
     <div class="grid grid-2" style="align-items:center;gap:var(--sp-6)">
@@ -279,6 +287,7 @@ def build_home():
         ico("i-play"), ico("i-paper"),
         "".join(cards),
         _recall_band(),
+        _typing_band(),
         _adventure_band(),
         _pixel_run_band(),
         _club_band(),
@@ -379,7 +388,8 @@ def build_pwa():
                 "css/game.css", "js/game.js", "js/game-art.js",
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
                 "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/arena.js", "css/arena.css", "js/quiz.js", "css/quest.css",
-                "js/quest.js", "css/recall.css", "js/shortmark.js", "js/recall.js"):
+                "js/quest.js", "css/recall.css", "js/shortmark.js", "js/recall.js",
+                "css/typing.css", "js/typing.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
             with open(f, "rb") as fh:
@@ -549,6 +559,9 @@ def copy_static():
     # Block Arena's parts ship as one script, asked for only when it is played.
     with open(os.path.join(dst, "js", "arena.js"), "w", encoding="utf-8") as fh:
         fh.write(ctbundle.arena(ROOT))
+    # Typing Expert is one script, linked only from its own page.
+    with open(os.path.join(dst, "js", "typing.js"), "w", encoding="utf-8") as fh:
+        fh.write(ctbundle.typing(ROOT))
     # The stretch tasks are hosted by the adventure's Pixel, so they share his
     # pose sheet rather than keeping a second copy of it.
     with open(os.path.join(src, "css", "ct", "10-pixel.css"), encoding="utf-8") as fh:
@@ -567,6 +580,7 @@ def copy_static():
     # The parts are in the bundles now, so they are not published one by one.
     shutil.rmtree(os.path.join(dst, "js", "ct"))
     shutil.rmtree(os.path.join(dst, "js", "arena"))
+    shutil.rmtree(os.path.join(dst, "js", "typing"))
     shutil.rmtree(os.path.join(dst, "css", "ct"))
 
     # The @font-face rules go at the head of the one stylesheet every page
@@ -718,6 +732,15 @@ def main():
 
     from content import recall_page
     recall_page.build(register, add_search, RECALL[0], sum(t["n"] for c in RECALL[0] for t in c["topics"]))
+
+    # Typing Expert goes last: each of its paragraphs links to the lesson it is
+    # about, and every one of those pages is known by now.
+    from content import touch_typing
+    from content.touch_typing import page as typing_page
+    _typing = touch_typing.check({p[0] for p in PAGES})
+    if _typing:
+        raise SystemExit("Typing Expert problems:\n  " + "\n  ".join(_typing))
+    typing_page.build(register, add_search)
 
     placements.check(PLACED)
     check_icons()

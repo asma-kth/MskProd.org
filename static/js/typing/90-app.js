@@ -96,7 +96,9 @@ App.prototype.linkButton = function (hash) {
 App.prototype.onButton = function (e) { return !!(e.target && e.target.closest && e.target !== this.keys && e.target.closest("button, a, input, select, textarea, summary, [role=dialog] [tabindex='0'], .ty-line-chart")); };
 /* The character a key makes, even where the browser will not say (accent keys wait for a second press). */
 App.prototype.charOf = function (e) {
-  if (e.key && e.key.length === 1) return e.key;
+  var joined = this.dead; this.dead = e.key === "Dead";
+  // the letter after an accent key arrives with the accent on it: the plain letter is what was typed
+  if (e.key && e.key.length === 1) return joined && !this.layout.byChar[e.key] ? e.key.normalize("NFD").charAt(0) : e.key;
   if (e.key === "Enter") return "\n";
   if (/^(Dead|Unidentified|Process|Compose)$/.test(e.key || "")) { var k = this.layout.byCode[e.code]; return k && k.base ? (e.shiftKey ? k.shift : k.base) : null; }
   return null;
@@ -151,7 +153,9 @@ App.prototype.askLayout = function () {
   if (ME.set.layout !== "auto" || !(navigator.keyboard && navigator.keyboard.getLayoutMap)) return;
   navigator.keyboard.getLayoutMap().then(function (m) {
     var hash = m.get("Backslash"), id = hash === "#" ? "uk" : hash === "\\" ? (IS_MAC ? (m.get("IntlBackslash") === "\u00a7" ? "mac" : "us") : "us") : null;
-    if (id && id !== ME.set.found) { ME.set.found = id; saveMe(); app.newLayout(); }
+    if (!id) return;
+    ME.met = 1; if (id !== ME.set.found) { ME.set.found = id; app.newLayout(); if (app.screen && app.screen.remade) app.screen.remade(app.scene); }
+    saveMe();
   }, function () {});
 };
 var ALL_LAYOUTS = {};
@@ -159,7 +163,7 @@ function fitsLayout(id, code, ch) { var L = ALL_LAYOUTS[id] || (ALL_LAYOUTS[id] 
 App.prototype.checkLayout = function (e, ch) {
   if (ME.set.layout !== "auto" || !e.code || !ch || ch === "\n" || e.altKey || e.key.length !== 1 || fitsLayout(this.layout.id, e.code, ch)) return;
   var id = (IS_MAC ? ["mac", "us", "uk"] : ["uk", "us", "mac"]).filter(function (x) { return fitsLayout(x, e.code, ch); })[0];
-  if (id && !/^Key/.test(e.code)) { ME.set.found = id; saveMe(); this.newLayout(); if (this.screen && this.screen.remade) this.screen.remade(this.scene); this.toast("Your keyboard is " + (id === "uk" ? "a UK" : id === "us" ? "a US" : "a UK Mac") + " one, so the picture has changed to match."); return; }
+  if (id && !/^Key/.test(e.code)) { ME.set.found = id; ME.met = 1; saveMe(); this.newLayout(); if (this.screen && this.screen.remade) this.screen.remade(this.scene); this.toast("Your keyboard is " + (id === "uk" ? "a UK" : id === "us" ? "a US" : "a UK Mac") + " one, so the picture has changed to match."); return; }
   if (!id && ++this.odd === 3) this.toast("This computer is not set to a QWERTY keyboard, so its keys will not match the picture.");
 };
 

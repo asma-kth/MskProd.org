@@ -43,7 +43,7 @@ App.prototype.home = function () {
 App.prototype.map = function (id) {
   var app = this, lv = this.level(id), up = lessonsOf(lv).filter(function (l) { return !starsOf(l.id); })[0], tell = el("p", { "class": "ty-why", role: "status" });
   this.address("#" + id);
-  function about(l) { return l.why; }
+  function about(l) { return app.whyOf(l); }
   function key(l, wide) {
     var s = starsOf(l.id), next = up && up.id === l.id;
     function on() { tell.textContent = l.name + ". " + about(l); app.scene.show(null); app.scene.light((l["new"] || "").split("").map(function (c) { var w = wayTo(app.layout, c); return w && w.code; })); }
@@ -64,17 +64,18 @@ App.prototype.door = function (id) {
   var app = this, f = this.find(id);
   if (!f) return this.home();
   this.show({ name: "door", world: f.level.world, shot: "learn", back: function () { app.map(f.level.id); }, node: this.doorway(["Lessons", function () { app.map(f.level.id); }], "", [
-    el("p", { "class": "ty-where", text: f.level.name }), el("h2", { text: f.lesson.name }), el("p", { text: f.lesson.why }),
+    el("p", { "class": "ty-where", text: f.level.name }), el("h2", { text: f.lesson.name }), el("p", { text: this.whyOf(f.lesson) }),
     el("div", { "class": "ty-row" }, [hot(keycap("Start", { cls: "is-go", hint: "Enter", act: function () { app.lesson(id); } }), "enter")])]) });
 };
 
 /* ---------------------------------------------------------------- lessons */
+/* Typing with one hand: lines that name a finger or a side have a plainer version. */
+App.prototype.whyOf = function (l) { return this.layout.hands === "both" ? l.why : l["new"] ? "Two new keys." : l.one || l.why; };
 App.prototype.stepsFor = function (l) {
-  if (l.id === "b1" && this.layout.hands !== "both") {
-    // one hand rests on four keys in the middle instead
-    var row = "fghj"; return [l.steps[0], l.steps[1], { k: "hold", t: "Your hand home", keys: row }, { k: "tap", t: l.steps[4].t, keys: row + " " }];
-  }
-  return stepsOf(this.lib, l, this.layout);
+  if (this.layout.hands === "both") return stepsOf(this.lib, l, this.layout);
+  // one hand rests on four keys in the middle instead
+  if (l.id === "b1") return [l.steps[0], l.steps[1], { k: "hold", t: "Your hand home", keys: "fghj" }, { k: "tap", t: l.steps[4].t, keys: "fghj " }];
+  return stepsOf(this.lib, l, this.layout).map(function (s) { return s.one ? Object.assign({}, s, { t: s.one }) : s; });
 };
 App.prototype.lesson = function (id) {
   var app = this, f = this.find(id), l = f && f.lesson;
@@ -106,7 +107,7 @@ App.prototype.advice = function (o) {
   var r = o.r, L = this.layout, bad = tricky(o.mem, 3, 2).filter(function (x) { return x.miss > 0.12; }), mixed = Object.keys(o.mem.m || {}).sort(function (a, b) { return o.mem.m[b] - o.mem.m[a]; })[0];
   if (!r.wpm && !o.hero) return r.acc >= 95 ? "Your fingers know where they live. From now on, keep your eyes up here." : "Look at the lit key up here, never down at your hands.";
   if (r.acc < o.need.acc) return "Slow down until nearly every key is right. Speed comes by itself after that.";
-  if (r.shiftAll >= 4 && r.shiftOk / r.shiftAll < 0.6) return "Hold Shift with the hand that is not typing the letter. You did that " + r.shiftOk + " times out of " + r.shiftAll + ".";
+  if (L.hands === "both" && r.shiftAll >= 4 && r.shiftOk / r.shiftAll < 0.6) return "Hold Shift with the hand that is not typing the letter. You did that " + r.shiftOk + " times out of " + r.shiftAll + ".";
   if (r.beat !== undefined && r.beat < 70) return r.beat + "% of your keys landed on the beat. Tap your foot and let your fingers follow.";
   if (mixed && o.mem.m[mixed] > 2 && mixed[0] !== " " && mixed[1] !== " " && mixed[1] !== "\n") {
     var a = wayTo(L, mixed[0]), b = wayTo(L, mixed[1]); if (a && b && a.code !== b.code) return "You typed " + charName(mixed[1]) + " for " + charName(mixed[0]) + " " + o.mem.m[mixed] + " times. " + capital(charName(mixed[0])) + " is " + (L.home[a.finger] === a.code || !reachText(L, a) ? "under your " + FINGERS[a.finger] : reachText(L, a)) + ".";
@@ -137,7 +138,7 @@ App.prototype.results = function (o) {
     r.beat !== undefined ? tile("On the beat", r.beat + "%") : null,
     r.rungs ? tile("Rungs climbed", r.rung + " of " + r.rungs) : null,
     r.fix && r.fixed + r.left ? tile("Slips fixed", r.fixed + " of " + (r.fixed + r.left)) : null,
-    r.shiftAll >= 3 ? tile("Shift hand", r.shiftOk + " of " + r.shiftAll, "with the other hand") : null]);
+    L.hands === "both" && r.shiftAll >= 3 ? tile("Shift hand", r.shiftOk + " of " + r.shiftAll, "with the other hand") : null]);
   if (o.tiles) { tiles.textContent = ""; o.tiles.forEach(function (t) { if (t) tiles.appendChild(t); }); }
   while (tiles.children.length > 6) tiles.removeChild(tiles.lastChild);
   var go = o.go, card = el("div", { "class": "ty-card ty-result", id: snap }, [

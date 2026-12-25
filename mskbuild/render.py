@@ -332,6 +332,7 @@ def footer(path: str = "") -> str:
           <li><a href="/ks3/stretch/">KS3 stretch tasks</a></li>
 %s          <li><a href="/computational-thinking/">Computational Thinking Adventure</a></li>
           <li><a href="/pixel-run/">Pixel Run, the Python game</a></li>
+          <li><a href="/typing-expert/">Typing Expert</a></li>
           <li><a href="/coding-club/">Coding Club projects</a></li>
           <li><a href="/progress/">Your progress</a></li>
           <li><a href="/how-to-revise/">How to revise properly</a></li>

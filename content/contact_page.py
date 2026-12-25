@@ -5,6 +5,7 @@ message, with the page and question it came from, and opens the reader's own
 email program addressed to the site's contact address.
 """
 from mskbuild import markup
+from content import touch_typing
 from content.coding_club import count as club_count
 from mskbuild.render import (layout, crumbs, crumbs_ld, ico, esc, write, SITE_NAME, SITE_URL,
                              CONTACT_EMAIL)
@@ -26,6 +27,7 @@ TEACHERS = """
 + [Printable worksheets](/worksheets/)
 + [Assignment links](/assign/)
 + [Interactive tools](/tools/)
++ [Typing Expert](/typing-expert/): {typing} touch typing lessons and timed tests, each with its own link to set
 + [The Python course](/python/) and [Pixel Run](/pixel-run/)
 + [Coding Club](/coding-club/): {club} step by step projects in Python, micro:bit, web, JavaScript games and App Inventor, ready to print
 + [Computational Thinking Adventure](/computational-thinking/) and its [teacher mode](/computational-thinking/teacher/)
@@ -107,7 +109,8 @@ def build(register, add_search):
       %s
     </article>
   </div>
-</div>""" % (crumbs(trail), markup.render(TEACHERS.replace("{email}", CONTACT_EMAIL).replace("{club}", str(club_count()))))
+</div>""" % (crumbs(trail), markup.render(TEACHERS.replace("{email}", CONTACT_EMAIL).replace("{club}", str(club_count()))
+             .replace("{typing}", str(touch_typing.counts()["lessons"]))))
     path = "/teachers/"
     write(path, layout(title="For Teachers: Free Computing Resources", description=lead, path=path, body=body,
                        jsonld=[crumbs_ld(trail)]))
