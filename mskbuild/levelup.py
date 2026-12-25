@@ -133,26 +133,26 @@ def card(ch, href, heading=False):
     """The way from a lesson's notes to its mission."""
     head = '<h2 id="level-up-mission">Level Up Your Answer</h2>' if heading else ""
     return ('%s<a class="lu-card" href="%s#level-up">%s<span class="lu-card-txt"><span class="lu-card-tag">Level Up '
-            'Your Answer</span><b>Mission: %s</b><span>%s %s</span></span><span class="lu-card-go">Take the '
-            'mission %s</span></a>' % (head, esc(href), PIXEL_HEAD, esc(ch.mission), esc(ch.command),
-                                       esc(_short(ch.question)), ico("i-arrow-right")))
+            'Your Answer</span><b>Mission: %s</b><span>%s</span></span><span class="lu-card-go">Take the '
+            'mission %s</span></a>' % (head, esc(href), PIXEL_HEAD, esc(ch.mission), esc(_short(ch.question)),
+                                       ico("i-arrow-right")))
 
 
 def _short(q, n=90):
-    """The question without its command word, cut to fit a card."""
-    words = q.split()
-    if words and words[0].rstrip(",") == words[0] and words[0][0].isupper():
-        words[0] = words[0].lower()
-    s = " ".join(words)
+    """The question, cut to fit a card."""
+    s = " ".join(q.split())
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + " ..."
 
 
 def sheet(ch):
     """The challenge on the printed sheet, and its answer key."""
     crit = "".join("<li>%s</li>" % esc(c.text) for c in ch.criteria)
-    q = ('<h3>Level Up Your Answer: %s</h3><div class="st-sheet-q st-sheet-lu"><p>%s</p><p><b>%s</b> %s</p>'
+    ask = esc(ch.question)
+    if ch.question.startswith(ch.command + " "):   # the command word in bold, once
+        ask = "<b>%s</b>%s" % (esc(ch.command), esc(ch.question[len(ch.command):]))
+    q = ('<h3>Level Up Your Answer: %s</h3><div class="st-sheet-q st-sheet-lu"><p>%s</p><p>%s</p>'
          '<p class="st-sheet-hint">Success criteria:</p><ol>%s</ol>%s</div>'
-         % (esc(ch.mission), esc(ch.scenario), esc(ch.command), esc(ch.question), crit, '<p class="st-line"></p>' * 10))
+         % (esc(ch.mission), esc(ch.scenario), ask, crit, '<p class="st-line"></p>' * 10))
     ideas = "".join("<li>%s</li>" % esc(i) for i in ch.ideas)
     alts = "".join("<li>%s</li>" % esc(a) for a in ch.alternatives)
     mis = "".join("<li>%s</li>" % esc(m.text) for m in ch.misconceptions)
