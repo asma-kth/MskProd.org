@@ -110,7 +110,7 @@
 .ty-key.is-next { --edge: #013F43; background: linear-gradient(160deg, #067b82, #017279 75%); color: #fff; } .ty-key.is-next .ty-key-n { color: #fff; }
 .ty-key.is-wide { flex: 0 1 27rem; }
 .ty-map > .ty-row { justify-content: center; }
-.ty-why { background: rgba(10, 24, 36, .8); color: #fff; border-radius: 12px; padding: .5rem 1rem; max-width: 40rem; }
+.ty-why { background: rgba(10, 24, 36, .8); color: #fff; border-radius: 12px; padding: .5rem 1rem; }
 
 /* --------------------------------------------------------------- stars */
 .ty-stars { display: inline-flex; gap: .1rem; }
@@ -276,7 +276,7 @@
 .ty-cert-name { font: 600 clamp(1.3rem, 3.6vw, 2rem)/1.3 var(--font-title); border-bottom: 2px solid var(--c); padding: 0 1.6rem .1rem; min-width: 60%; overflow-wrap: anywhere; } .ty-cert-n { font-size: 1.15rem; } .ty-cert-d { color: var(--ink-3); }
 
 /* -------------------------------------------------------------- notices */
-.ty-toast { position: absolute; z-index: 6; justify-self: center; bottom: 1.4rem; max-width: min(92%, 40rem); display: flex; align-items: center; gap: .8rem; background: #0F2026; color: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+.ty .ty-toast { position: absolute; z-index: 6; justify-self: center; bottom: 1.4rem; max-width: min(92%, 40rem); display: flex; align-items: center; gap: .8rem; background: #0F2026; color: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
 .ty-toast.is-up { opacity: 1; transform: none; } .ty-toast:empty { visibility: hidden; }
 .ty-wait { align-self: center; justify-self: center; background: rgba(255, 253, 247, .97); border-radius: 14px; padding: 1rem 1.4rem; font-weight: 500; }
 

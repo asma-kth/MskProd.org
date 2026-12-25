@@ -152,6 +152,8 @@ for (const wpm of [5, 12, 30, 60, 100, 150]) {
   const run = new T.Run(text.repeat(20), { layout: uk, fix: true, time: 30 }); let ms = 5000; while (ms < 5000 + 30000) { run.press(run.want(), ms); ms += 240; } run.stop(5000 + 30000);
   const r = run.result(99999); ok(r.wpm === 50 && r.timed && r.secs === 30 && !run.press("x", 40000).ok, `thirty seconds at 50 words a minute is marked as ${r.wpm}`);
   const half = new T.Run(text.repeat(20), { layout: uk, fix: true, time: 30 }); for (ms = 0; ms < 15000; ms += 240) half.press(half.want(), ms); half.stop(30000); ok(half.result(30000).wpm === 25, `stopping half way must halve the speed: ${half.result(30000).wpm}`);
+  // a slow computer may notice late that time is up: the keys in between do not count
+  const over = new T.Run(text.repeat(20), { layout: uk, fix: true, time: 15 }); for (ms = 7000; ms < 7000 + 18000; ms += 200) over.press(over.want(), ms); over.stop(7000 + 15000); ok(over.result(26000).wpm === 60 && over.right === 75 && over.late(22000) && !over.late(21999), `keys after time is up are counted: ${over.right} at ${over.result(26000).wpm}`);
   const early = new T.Run("cat dog", { layout: uk, fix: true, time: 30 }); [..."cat dog"].forEach((c, i) => early.press(c, i * 200)); ok(early.result(9000).wpm === 60, `finishing the text early uses the time taken: ${early.result(9000).wpm}`);
   const trail = run.trail(30); ok(trail.length === 40 && trail[39] === run.right && T.trailAt(trail, 0.5) > trail[39] * 0.47 && T.trailAt(trail, 0.5) < trail[39] * 0.53, "the ghost does not follow the run");
   // a pause is taken off the clock

@@ -330,7 +330,7 @@ App.prototype.fly = function (plan) {
       if (e.key === "Escape") { e.preventDefault(); return pause(); }
       if (e.key === "ArrowUp" && act && act.again && step.blind) { e.preventDefault(); return act.again(); }
       if (e.key === "Backspace") {
-        e.preventDefault(); if (state !== "go" || !run) return;
+        e.preventDefault(); if (state !== "go" || !run || run.late(t)) return;
         if (run.back(e.ctrlKey || e.altKey || e.metaKey)) { snd.key(); scene.hands.tap(wayTo(app.layout, " ") && { code: "Backspace", finger: app.layout.byCode.Backspace.finger }); paper.mark(run.i); lastKey = t; light(); }
         else if (!run.fix) tell("No need for Backspace. The line waits for the right key.");
         return;

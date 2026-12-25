@@ -9,7 +9,7 @@ function App(root, data) {
   var app = this;
   this.root = root; this.lib = library(data); this.rnd = rngOf((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
   this.ui = root.querySelector(".ty-ui"); this.keys = root.querySelector(".ty-keys"); this.talk = root.querySelector(".ty-toast"); this.tools = root.querySelector(".ty-tools");
-  this.held = {}; this.sticky = false; this.screen = null; this.view = 0; this.settled = false; this.odd = 0; this.toastTimer = 0;
+  this.held = {}; this.sticky = false; this.screen = null; this.view = 0; this.settled = false; this.odd = 0; this.toastTimer = 0; this.dare = "0.8";
   this.snd = new Sound(function () { return ME.set.sound; }, function () { return ME.set.voice; });
   if (ME.set.layout === "auto" && !ME.met) ME.set.found = IS_MAC ? "mac" : "uk";
   this.layout = layoutOf(this.layoutId(), ME.set.hands);

@@ -414,9 +414,11 @@ Run.prototype.skipAuto = function () { while (this.i < this.cells.length && this
 Run.prototype.want = function (k) { var c = this.cells[this.i + (k || 0)]; return c ? c.ch : null; };
 Run.prototype.done = function () { return this.i >= this.cells.length; };
 Run.prototype.wordStart = function () { var i = this.i; while (i > 0 && !this.cells[i - 1].auto && this.cells[i - 1].ch !== " " && this.cells[i - 1].ch !== "\n") i--; return i; };
+/* Is time up? A key that lands after it does not count, however late the page is to notice. */
+Run.prototype.late = function (t) { return !!this.time && this.t0 !== null && t - this.t0 >= this.time * 1000; };
 /* One character. t is in milliseconds. Says what happened, for the page to show. */
 Run.prototype.press = function (ch, t, how) {
-  if (this.done() || this.end !== null) return { over: true };
+  if (this.done() || this.end !== null || this.late(t)) return { over: true };
   if (ch === "\u2019" || ch === "\u2018") ch = "'";
   if (ch === "\u201c" || ch === "\u201d") ch = "\"";
   var cell = this.cells[this.i], at = this.i, want = cell.ch, first = this.t0 === null, ok = ch === want;

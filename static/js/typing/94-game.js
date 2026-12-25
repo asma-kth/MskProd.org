@@ -20,7 +20,7 @@ App.prototype.cometSpeed = function () {
   return best ? clamp(best, 6, 90) : base;
 };
 App.prototype.comets = function () {
-  var app = this, best = ME.game.score, dare = this.dare || (this.dare = "0.8");
+  var app = this, best = ME.game.score, dare = this.dare;
   this.address("#comets");
   this.show({ name: "comets", world: COMET_WORLD, shot: "game", back: function () { app.home(); }, node: this.doorway(["Home", function () { app.home(); }], "", [
     head("Comets", "Type the word on a comet to break it before it lands. Gold ones mend a shield."),

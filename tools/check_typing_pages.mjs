@@ -115,7 +115,7 @@ const SETUP = ({ fast, store, flat, voice }) => {
         if (o.until && o.until(h, n)) return out;
         const ch = this.asked(); if (ch === null) { if (++idle > 3000) { out.bad.push(`nothing is asked for in "${h}"`); break; } await sleep(40); continue; }
         idle = 0; n++; if (n % 7 === 0 || n < 40) { const u = this.unseen(); if (u) out.bad.push(`${u} in "${h}"`); }
-        const miss = o.wrong && n % o.wrong === 0; hits.push(performance.now()); this.press(miss ? (ch === "x" ? "z" : "x") : ch);
+        const miss = o.wrong && n % o.wrong === 0, on = at(".ty-c.is-next"), t = performance.now(); this.press(miss ? (ch === "x" ? "z" : "x") : ch); if (!on || at(".ty-c.is-next") !== on) hits.push(t);
         // held up by a busy computer, it catches up, as long as the wait was a short one
         next = Math.max(next + gap, performance.now() - 3000); const wait = next - performance.now(); if (wait > 0 || n % 30 === 0) await sleep(Math.max(0, wait));
       }
@@ -276,10 +276,10 @@ async function slips() {
   // a line where slips stay and are put right
   await p.evaluate(() => window.__typing.app.lesson("i5")); await at(p, "fly"); await p.evaluate(() => window.T.play({ wpm: 900, until: (h) => h === "Sentence check" })); await ready(p);
   const cells = () => p.evaluate(() => [...document.querySelectorAll("#ty .ty-c")].slice(0, 40).map((n) => (/is-(ok|bad|fixed|missed|next)/.exec(n.className) || [0, ""])[1]));
-  const line = await p.evaluate(() => [...document.querySelectorAll("#ty .ty-c")].slice(0, 40).map((n) => n.textContent).join("")), first = line.indexOf(" ");
-  await p.keyboard.press("Shift+" + line[0]); await p.keyboard.press("#"); let c = await cells(); ok(c[0] === "ok" && c[1] === "bad" && c[2] === "next", "a slip stays on the line, marked"); ok(/Backspace fixes it/.test(await help()), "and Backspace is explained"); await axe(p, "a slip on the line");
-  await p.keyboard.press("Backspace"); await p.keyboard.press(line[1]); c = await cells(); ok(c[1] === "fixed" || c[1] === "ok", "Backspace puts it right: " + c[1]);
-  for (const ch of line.slice(2, first)) await p.keyboard.press(ch); await p.keyboard.press("q"); await p.keyboard.press("q"); ok(await p.evaluate((i) => document.querySelectorAll("#ty .ty-c")[i].getAttribute("data-extra") === "qq", first), "letters past the end of a word pile up there");
+  const line = await p.evaluate(() => [...document.querySelectorAll("#ty .ty-c")].slice(0, 40).map((n) => n.textContent).join("")), from = line.search(/(^|(?<= ))[A-Za-z]{3}/), first = line.indexOf(" ", from);
+  for (const ch of line.slice(0, from + 1)) await p.keyboard.press(ch === " " ? "Space" : /[A-Z]/.test(ch) ? "Shift+" + ch : ch); await p.keyboard.press("#"); let c = (await cells()).slice(from); ok(c[0] === "ok" && c[1] === "bad" && c[2] === "next", "a slip stays on the line, marked"); ok(/Backspace fixes it/.test(await help()), "and Backspace is explained"); await axe(p, "a slip on the line");
+  await p.keyboard.press("Backspace"); await p.keyboard.press(line[from + 1]); c = (await cells()).slice(from); ok(c[1] === "fixed" || c[1] === "ok", "Backspace puts it right: " + c[1]);
+  for (const ch of line.slice(from + 2, first)) await p.keyboard.press(ch); await p.keyboard.press("q"); await p.keyboard.press("q"); ok(await p.evaluate((i) => document.querySelectorAll("#ty .ty-c")[i].getAttribute("data-extra") === "qq", first), "letters past the end of a word pile up there");
   await p.keyboard.press("Control+Backspace"); ok(await p.evaluate((i) => !document.querySelectorAll("#ty .ty-c")[i].getAttribute("data-extra"), first), "Ctrl and Backspace clears them"); await p.keyboard.press("Space");
   await p.keyboard.press("Tab"); ok(await p.evaluate(() => !document.activeElement.classList.contains("ty-keys")), "Tab is not trapped"); await p.evaluate(() => { document.querySelector(".ty-keys").focus(); });
   // the right Shift for a capital made by the left hand
@@ -333,6 +333,8 @@ async function game() {
   });
   ok(waves.wave > 5, `a robot at 46 words a minute clears five waves (at ${waves.wave})`); ok(waves.n < 12, `words in the sky: ${waves.n} times, such as ${waves.out.slice(0, 3)}`);
   await step(60); if (await at(p, "results")) { const r = await p.evaluate(() => window.T.results()); ok(r.title === "Your best yet" && r.unit === "points" && +r.tiles.Wave >= 6, `the game ends in its results: ${JSON.stringify(r)}`); await axe(p, "the game's results"); await shot(p, "game-results"); ok((await me(p)).game.score > 4210, "the best score is saved"); }
+  // straight into a game, without choosing how hard it is
+  await p.reload(); await p.waitForFunction(() => window.__typing); await p.evaluate(() => { const A = window.__typing.app; A.scene.measure = () => {}; A.storm(); A.scene.stop(); }); await step(2); ok(await p.evaluate(() => { const l = [...document.querySelectorAll("#ty .ty-comet")]; return l.length > 0 && l.every((n) => /translate\(\d+px, \d+px\)/.test(n.style.transform)); }), "every word is placed on its comet");
   // a beginner only meets the letters they know
   await p.evaluate(() => window.__typing.app.home()); const few = await p.evaluate(() => { const M = window.__typing.me(); M.done = { b2: { s: 1, w: 9, a: 90, n: 1 }, b3: { s: 1, w: 9, a: 90, n: 1 }, b4: { s: 1, w: 9, a: 90, n: 1 }, b5: { s: 1, w: 9, a: 90, n: 1 } }; M.place = ""; const k = window.__typing.app.cometWords(); return { letters: k.letters.join(""), all: [...new Set(k.words.join("") + k.big.join("").replace(/ /g, "") + k.gold.join(""))].sort().join("") }; });
   ok(few.letters === "fjdksla" && [...few.all].every((x) => few.letters.includes(x)), `a beginner's comets use ${few.all}`);
@@ -373,7 +375,7 @@ async function settings() {
 /* ------------------------------------------------------------- 6. touch */
 async function touch() {
   for (const [name, view, flat] of [["phone", { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, false], ["tablet", { viewport: { width: 820, height: 1180 }, hasTouch: true, isMobile: true }, true], ["laptop", {}, false]]) {
-    const p = await open({ ...view, flat, hash: "#b3" }); if (view.hasTouch) await p.tap("#ty .is-go"); else await p.click("#ty .is-go"); await at(p, "fly"); if (view.hasTouch) ok(/tap the keys on the picture/.test(await text(p, ".ty-toast")), `${name}: says that keys can be tapped`);
+    const p = await open({ ...view, flat, hash: "#b3" }); if (view.hasTouch) await p.tap("#ty .is-go"); else await p.click("#ty .is-go"); await at(p, "fly"); if (view.hasTouch) { ok(/tap the keys on the picture/.test(await text(p, ".ty-toast")), `${name}: says that keys can be tapped`); const t = await p.evaluate(() => { const r = document.querySelector("#ty .ty-toast").getBoundingClientRect(); return [r.left, window.innerWidth - r.right].map(Math.round); }); ok(t[0] >= 8 && Math.abs(t[0] - t[1]) < 2, `${name}: the notice has room on both sides: ${t}`); }
     const miss = await p.evaluate(() => { const S = window.__typing.app.scene; window.T.look(); S.stop(); return S.layout.keys.filter((k) => { const q = S.keyAt(k.code); return !q || S.pick(q.x, q.y) !== k.code; }).map((k) => k.code); }); ok(!miss.length, `${name}${flat ? ", simple view" : ""}: tapping these keys presses others: ${miss.slice(0, 8)}`);
     await ready(p); let sent = 0;
     for (let i = 0; i < 9; i++) { const q = await p.evaluate(() => { const A = window.__typing.app, S = A.scene, c = window.T.asked(); if (c === null) return null; const k = S.keyAt(A.layout.byChar[c].code), r = S.canvas.getBoundingClientRect(); return { x: r.left + k.x, y: r.top + k.y, c }; }); if (!q) { await p.waitForTimeout(400); continue; } if (view.hasTouch) await p.touchscreen.tap(q.x, q.y); else await p.mouse.click(q.x, q.y); await p.waitForTimeout(40); const now = await p.evaluate(() => window.__typing.app.screen.name); if (now === "fly") sent++; }
