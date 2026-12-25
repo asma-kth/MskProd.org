@@ -76,17 +76,19 @@ const same = (a, b, what) => ok(a === b, `${what}: ${JSON.stringify(a)}, not ${J
 
 /* ------------------------------------------------------------- opening pages */
 const browser = await chromium.launch();
-// from: where Python comes from: "public" (the usual address), "own" (this site's copy) or "none"
+// from: where Python comes from: "public" (the usual address), "own" (this site's copy, because the usual
+// address is refused), "silent" (this site's copy, because the usual address never answers) or "none"
 async function visit(url, { w = 1366, h = 768, touch = false, calm = true, js = true, from = "public", workers = "block", perms = [], on = browser, before } = {}) {
   const c = await on.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch, reducedMotion: calm ? "reduce" : "no-preference", javaScriptEnabled: js, serviceWorkers: workers, permissions: perms });
   const net = { from };
   const send = (r, name) => { const f = path.join(PYO, name); return fs.existsSync(f) ? r.fulfill({ path: f, contentType: TYPES[path.extname(f)] || "application/octet-stream", headers: { "access-control-allow-origin": "*" } }) : r.abort(); };
   await c.route((u) => !u.href.startsWith(BASE) && !/^(data|blob):/.test(u.href), (r) => {
     const m = /cdn\.jsdelivr\.net\/(?:pyodide\/v[\d.]+\/full|npm\/pyodide@[\d.]+)\/([\w.-]+)$/.exec(r.request().url());
+    if (m && net.from === "silent") return;
     return m && net.from === "public" ? send(r, m[1]) : r.abort();
   });
   const own = fs.existsSync(path.join(DIST, "assets/pyodide/pyodide.mjs"));   // built with PYODIDE_DIR, as deploy.yml does
-  await c.route(BASE + "/assets/pyodide/*", (r) => (net.from !== "own" ? r.fulfill({ status: 404, body: "" }) : own ? r.continue() : send(r, path.basename(new URL(r.request().url()).pathname))));
+  await c.route(BASE + "/assets/pyodide/*", (r) => (net.from !== "own" && net.from !== "silent" ? r.fulfill({ status: 404, body: "" }) : own ? r.continue() : send(r, path.basename(new URL(r.request().url()).pathname))));
   const p = await c.newPage();
   p.setDefaultTimeout(15000);
   p.on("pageerror", (e) => bad(`${url}: ${e.message.slice(0, 200)}`));
@@ -267,6 +269,7 @@ parts["a loop left alone"] = async () => { const p = await visit(PY[3].url); awa
 parts.engine = async () => {
   const code = 'print("hello")';
   const own = await visit(PY[0].url, { from: "own" }); await write(own, code); await run(own); same((await screen(own)).trim(), "hello", "Python from this site's own copy"); await done(own);
+  const quiet = await visit(PY[0].url, { from: "silent" }); await write(quiet, code); await run(quiet); same((await screen(quiet)).trim(), "hello", "Python when the usual address never answers"); await done(quiet);
   const none = await visit(PY[0].url, { from: "none" }); await write(none, code); await none.click("[data-do=run]"); await none.waitForSelector(".lab-err"); ok(/check the internet connection/.test(await text(none, ".lab-err")), "with no Python: " + (await text(none, ".lab-err"))); ok(/Run/.test(await text(none, "[data-do=run]")), "Run does not come back"); none.net.from = "public"; await run(none); same((await screen(none)).trim(), "hello", "after the connection comes back"); await done(none);
 };
 

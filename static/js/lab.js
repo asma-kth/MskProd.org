@@ -501,7 +501,7 @@
       button(false);
       checkB.removeAttribute("aria-busy");
       status("");
-      trouble({ line: 0, kind: "", said: "", tip: "Python could not load: check the internet connection, then press Run again." });
+      trouble({ line: 0, kind: "", said: "", tip: "Python could not load: check the internet connection, and that your browser is up to date, then press Run again." });
     }
     function fresh() { if (worker) worker.terminate(); worker = null; engine(); }
     function run() {

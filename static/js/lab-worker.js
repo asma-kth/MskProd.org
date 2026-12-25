@@ -33,18 +33,23 @@ def _lab_mark(text):
 let ready = null;
 
 async function from(base) {
-  const r = await fetch(base + "pyodide.mjs", { integrity: SUM, credentials: "omit" });
+  // some filters never answer at all: give up after 8 seconds and try the next place
+  const wait = new AbortController(), late = base.startsWith(self.location.origin) ? 0 : setTimeout(() => wait.abort(), 8000);
+  const r = await fetch(base + "pyodide.mjs", { integrity: SUM, credentials: "omit", signal: wait.signal });
   if (!r.ok) throw new Error("not there");
   const url = URL.createObjectURL(new Blob([await r.text()], { type: "text/javascript" }));
+  clearTimeout(late);
   const { loadPyodide } = await import(url);
   URL.revokeObjectURL(url);
   return loadPyodide({ indexURL: base });
 }
 
 async function boot() {
-  let py = null, why = null;
+  let py = null, why = null, silent = "";
   for (const base of PLACES) {
-    try { py = await from(base); break; } catch (e) { why = e; }
+    const host = new URL(base).host;
+    if (host === silent) continue;
+    try { py = await from(base); break; } catch (e) { why = e; if (e.name === "AbortError") silent = host; }
   }
   if (!py) throw why || new Error("could not load Python");
   py.runPython(RUNNER);
