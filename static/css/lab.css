@@ -76,6 +76,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-next.is-ready { background: var(--grad-brand); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(3, 150, 157, .3); }
 .lab-back:hover, .lab-next:not(.is-ready):hover { border-color: var(--teal); }
 .lab-dots { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.lab-dots li { margin: 0; }
 .lab-dots button {
   width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: .82rem !important; font-weight: 700 !important;
   background: var(--surface-sunk); color: var(--ink-2);
