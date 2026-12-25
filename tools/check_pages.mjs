@@ -9,7 +9,10 @@
 //   2. copying the question as the page shows it, with or without the context
 //      printed above it, earns nothing;
 //   3. a blank answer and "I don't know" answers earn nothing;
-//   4. the saved progress record uses the question's data-exam-id.
+//   4. the saved progress record uses the question's data-exam-id;
+//   5. on a phone, code in a model answer that scrolls sideways can be
+//      reached by keyboard once the answer is open.
+// Three windows share the pages, each with its own storage.
 // Needs a build in dist/ (python3 build.py) and Playwright with Chromium.
 // Run from the repository root: node tools/check_pages.mjs
 import fs from "fs";
@@ -67,15 +70,33 @@ const BASE = "http://127.0.0.1:" + server.address().port + "/";
 
 const IDKS = ["I don't know", "I do not know", "not sure", "no idea", "idk"];
 const browser = await chromium.launch();
-const page = await browser.newPage();
-// The pages load nothing from elsewhere that the marking needs.
-await page.route(url => !url.href.startsWith(BASE), route => route.abort());
-const errors = [];
-page.on("pageerror", e => errors.push(String(e)));
+const errors = [], problems = [];
+async function open(viewport) {
+  const page = await (await browser.newContext({ viewport })).newPage();
+  // The pages load nothing from elsewhere that the marking needs.
+  await page.route(url => !url.href.startsWith(BASE), route => route.abort());
+  page.on("pageerror", e => errors.push(String(e)));
+  return page;
+}
 
-const problems = [];
-let checked = 0, answers = 0;
-for (const [p, items] of byPage) {
+let checked = 0, answers = 0, wide = 0;
+const queue = [...byPage];
+const hasCode = p => fs.readFileSync(path.join(DIST, p, "index.html"), "utf8").split('class="model-answer"').slice(1)
+  .some(x => x.split("</div>\n")[0].includes("code-block"));
+
+async function phone(page, p) {
+  await page.goto(BASE + p, { waitUntil: "load" });
+  const r = await page.evaluate(async () => {
+    document.querySelectorAll(".examq-result").forEach(x => x.classList.add("show"));
+    await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(ok, 0))));
+    const boxes = [...document.querySelectorAll(".model-answer pre")].filter(x => x.scrollWidth > x.clientWidth + 1);
+    return { boxes: boxes.length, missed: boxes.filter(x => x.getAttribute("tabindex") !== "0").length };
+  });
+  wide += r.boxes;
+  if (r.missed) problems.push(p + ": " + r.missed + " model answer(s) scroll on a phone but cannot be reached by keyboard");
+}
+
+async function visit(page, p, items) {
   await page.goto(BASE + p, { waitUntil: "domcontentloaded" });
   const res = await page.evaluate(async ({ items, IDKS }) => {
     const tick = () => new Promise(r => setTimeout(r, 0));
@@ -129,6 +150,16 @@ for (const [p, items] of byPage) {
     if (bad.length) problems.push(r.id + ": " + bad.join("; "));
   }
 }
+
+await Promise.all([0, 1, 2].map(async () => {
+  const desk = await open({ width: 1280, height: 720 }), small = await open({ width: 375, height: 740 });
+  while (queue.length) {
+    const [p, items] = queue.shift();
+    await visit(desk, p, items);
+    if (hasCode(p)) await phone(small, p);
+  }
+}));
+if (!wide) problems.push("no model answer scrolls on a phone, so the keyboard check has nothing to test");
 await browser.close();
 server.close();
 
@@ -140,4 +171,5 @@ if (problems.length) {
 }
 console.log("Written questions in the pages: " + checked + " questions on " + byPage.size + " pages, " + answers +
             " answers marked. Every model answer, as written and as shown, earns full marks; copying the question, " +
-            "a blank answer and \"I don't know\" earn nothing; every mark is saved under the question's own id.");
+            "a blank answer and \"I don't know\" earn nothing; every mark is saved under the question's own id. " +
+            wide + " model answers scroll on a phone, and the keyboard reaches each one.");

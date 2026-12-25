@@ -370,14 +370,17 @@
   syncArts();
   window.addEventListener("resize", syncArts);
   window.addEventListener("load", syncArts);
-  var tools = document.querySelectorAll(".tool, .rl-app");
-  if (tools.length && "MutationObserver" in window) {
-    var syncQueued = false;
-    var toolWatch = new MutationObserver(function () {
-      if (syncQueued) return;
-      syncQueued = true;
-      requestAnimationFrame(function () { syncQueued = false; syncArts(); });
-    });
-    [].forEach.call(tools, function (t) { toolWatch.observe(t, { childList: true, subtree: true }); });
+  var syncQueued = false;
+  var syncSoon = function () {
+    if (syncQueued) return;
+    syncQueued = true;
+    requestAnimationFrame(function () { syncQueued = false; syncArts(); });
+  };
+  // a hint or a model answer has no width until it opens, so its code is looked at then
+  document.addEventListener("toggle", syncSoon, true);
+  if ("MutationObserver" in window) {
+    var watch = new MutationObserver(syncSoon);
+    [].forEach.call(document.querySelectorAll(".tool, .rl-app"), function (t) { watch.observe(t, { childList: true, subtree: true }); });
+    [].forEach.call(document.querySelectorAll(".examq-result"), function (r) { watch.observe(r, { attributes: true, attributeFilter: ["class"] }); });
   }
 })();
