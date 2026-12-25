@@ -26,7 +26,7 @@ LOOPS = Lab(
                 S("Change one number in your code so that the table goes up to 12.", code=False),
             ],
             checks=[
-                C("The 7 times table is right", "Times `i` by `number` inside the loop.", type=["7"], has=[7, 49, 70]),
+                C("The 7 times table is right", "Multiply `i` by `number` inside the loop.", type=["7"], has=[7, 49, 70]),
                 C("It goes up to 12 and stops there", "`range` stops before its last number, so to reach 12 it needs 13.",
                   tests=[{"type": ["7"], "has": [84], "hasnt": [91]}, {"type": ["9"], "has": [108], "hasnt": [117]}]),
                 C("One `for` loop prints every line", "Let the loop do the repeating, with one `print` inside it.", uses={"for": 1}, type=["7"], lines=12),

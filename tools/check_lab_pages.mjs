@@ -85,7 +85,8 @@ async function visit(url, { w = 1366, h = 768, touch = false, calm = true, js = 
     const m = /cdn\.jsdelivr\.net\/(?:pyodide\/v[\d.]+\/full|npm\/pyodide@[\d.]+)\/([\w.-]+)$/.exec(r.request().url());
     return m && net.from === "public" ? send(r, m[1]) : r.abort();
   });
-  await c.route(BASE + "/assets/pyodide/*", (r) => (net.from === "own" ? send(r, path.basename(new URL(r.request().url()).pathname)) : r.fulfill({ status: 404, body: "" })));
+  const own = fs.existsSync(path.join(DIST, "assets/pyodide/pyodide.mjs"));   // built with PYODIDE_DIR, as deploy.yml does
+  await c.route(BASE + "/assets/pyodide/*", (r) => (net.from !== "own" ? r.fulfill({ status: 404, body: "" }) : own ? r.continue() : send(r, path.basename(new URL(r.request().url()).pathname))));
   const p = await c.newPage();
   p.setDefaultTimeout(15000);
   p.on("pageerror", (e) => bad(`${url}: ${e.message.slice(0, 200)}`));
@@ -288,6 +289,7 @@ SIZES.forEach(([w, h, touch]) => {
         [...document.querySelectorAll(".lab-strip a")].forEach((a, i) => {
           a.click();
           T().querySelectorAll(".lab-hint").forEach((d) => { d.open = true; });
+          if (new Set([...T().querySelectorAll(".lab-dots button")].map((b) => Math.round(b.getBoundingClientRect().top))).size > 1) out.push(`task ${i + 1}: the dots for its steps take two rows`);
           T().querySelectorAll(".lab-dots button").forEach((_, k) => {
             T().querySelectorAll(".lab-dots button")[k].click();
             const at = `task ${i + 1} page ${k}`, room = document.querySelector(".lab-guide").getBoundingClientRect();

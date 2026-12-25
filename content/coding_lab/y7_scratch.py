@@ -490,7 +490,7 @@ pen up
             S("Give your logo some colour, then change the shape and the numbers to make it your own.", pics=[find("pen_changePenColorParamBy")]),
         ],
         checks=[
-            C("A loop draws a closed shape", "The number of repeats times the turn should make 360."),
+            C("A loop draws a closed shape", "Multiply the repeats by the turn: the answer should be 360."),
             C("A second loop makes the pattern", "Put the whole of the first loop inside another `repeat`, with a `turn` after it."),
             C("The pattern goes all the way round", "A turn of 30 degrees needs 12 repeats, because 12 times 30 is 360."),
             C("The page is wiped first, and the pen is lifted at the end", "`erase all` comes first and `pen up` comes last."),

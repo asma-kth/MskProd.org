@@ -11,7 +11,7 @@ OUTPUT = Lab(
             "Make the first screen a player sees when your game starts.",
             goal="steps",
             code='''
-                print«("»=== DRAGON QUEST ===«")»        #@1
+                print«("»=== DRAGON GOLD ===«")»         #@1
                 print("Find the gold before dark.")      #@3
                 print("Made by Sam")                     #@4
                 print("Lives:")                          #@5
@@ -29,7 +29,7 @@ OUTPUT = Lab(
                 C("It prints at least five lines", "Use one `print` for each line you want on the screen.", lines=5),
                 C("It prints a number without speech marks", "Put a number in the brackets on its own, like `print(3)`.",
                   code=r"print\(\s*\d+\s*\)"),
-                C("The title is my own", "Swap DRAGON QUEST for the name of your own game.", hasnt=["dragon quest"], lines=1),
+                C("The title is my own", "Swap DRAGON GOLD for the name of your own game.", hasnt=["dragon gold"], lines=1),
             ],
             answer='''
                 print("*** ROBOT RESCUE ***")
@@ -41,7 +41,7 @@ OUTPUT = Lab(
             wrong=[
                 ('print("*** ROBOT RESCUE ***")\nprint("Save the robots.")\nprint(3)', 1),
                 ('print("A")\nprint("B")\nprint("C")\nprint("D")\nprint("3")', 2),
-                ('print("=== DRAGON QUEST ===")\nprint("Go!")\nprint("By me")\nprint("Lives:")\nprint(3)', 3),
+                ('print("=== DRAGON GOLD ===")\nprint("Go!")\nprint("By me")\nprint("Lives:")\nprint(3)', 3),
             ]),
         PyTask(
             "Player card",
@@ -102,7 +102,7 @@ OUTPUT = Lab(
                 S("Run it: were you right?", run=[], on="example"),
                 S("Now change it: add a gem worth 50 points, and print the new score.", run=[]),
                 S("Add a trap that takes 25 points away.", run=[]),
-                S("Finish with a bonus that doubles the score: `*` means times.", run=[]),
+                S("Finish with a bonus that doubles the score: `*` means multiply.", run=[]),
             ],
             checks=[
                 C("The coin, the gem and the trap give 10, 60 and 35", "The gem adds 50 and the trap takes away 25, each with a `print` after it.",
@@ -142,13 +142,13 @@ OUTPUT = Lab(
                 S("You pay with a 10 pound note, so work out the change and print it.", run=[]),
             ],
             checks=[
-                C("The total is 5.25", "Times each price by how many you want, then add the two together.", has=[5.25]),
+                C("The total is 5.25", "Multiply each price by how many you want, then add the two together.", has=[5.25]),
                 C("The change is 4.75", "Take the total away from 10.", has=[4.75]),
                 C("The receipt follows when the order changes", "Use your variables in the sum, not the numbers.",
                   swap=[2, 4], has=[8.25, 1.75]),
             ],
             hints=[
-                H("Use `*` to times a price by an amount, like these cinema tickets.", '''
+                H("Use `*` to multiply a price by an amount, like these cinema tickets.", '''
                     ticket = 4.50
                     people = 2
                     cost = ticket * people
@@ -189,7 +189,7 @@ OUTPUT = Lab(
                 S("How many friends could you afford? Try other numbers, then put 12 back."),
             ],
             checks=[
-                C("Pizza costs 42 and drinks cost 15", "Times each price by the number of friends, and print both answers.", has=[42, 15]),
+                C("Pizza costs 42 and drinks cost 15", "Multiply each price by the number of friends, and print both answers.", has=[42, 15]),
                 C("The total is 87, with 13 left", "Add the pizza, the drinks and the hall, then take that away from 100.", has=[87, 13]),
                 C("Changing the number of friends changes everything", "Store 12 once, in a variable, and use that variable in every sum.",
                   swap=[12, 10], has=[77.5, 22.5]),
@@ -225,7 +225,7 @@ INPUT = Lab(
                 hobby = input("What do you like doing? ")      #@4
                 print("I like", hobby, "too!")
                 food = input("What is your favourite food? ")  #@5
-                print("Yum,", food, "is the best!")
+                print("Yum! Save some", food, "for me.")
             ''',
             demo=["Zara", "dancing", "noodles"],
             steps=[
@@ -303,7 +303,7 @@ INPUT = Lab(
                 S("Ask how much the person has already, and add that to the total.", run=["2.50", "8", "15"]),
             ],
             checks=[
-                C("2.50 a week for 8 weeks, with 15 already, gives 35", "Times the weekly money by the weeks, then add the money they had already.",
+                C("2.50 a week for 8 weeks, with 15 already, gives 35", "Multiply the weekly money by the weeks, then add the money they had already.",
                   type=[[["how many", "number of weeks"], "8"], [["already", "start", "now", "got"], "15"], [["save", "week", "much"], "2.50"]], has=[35]),
                 C("It works with other numbers", "Use the variables in the sum, with no numbers of your own.",
                   type=[[["how many", "number of weeks"], "4"], [["already", "start", "now", "got"], "5"], [["save", "week", "much"], "3"]], has=[17]),

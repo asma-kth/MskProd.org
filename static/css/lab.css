@@ -41,7 +41,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab[data-kind="scratch"] .lab-wrap { max-width: var(--wrap); }
 .lab[data-kind="scratch"] .lab-room { grid-template-columns: minmax(0, 1fr) 290px; }
 .lab-guide { min-width: 0; }
-.lab-task { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 1.1rem clamp(.9rem, 2vw, 1.4rem) 1.2rem; box-shadow: var(--shadow-1); }
+.lab-task { container: lab-task / inline-size; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 1.1rem clamp(.9rem, 2vw, 1.4rem) 1.2rem; box-shadow: var(--shadow-1); }
 .lab-task + .lab-task { margin-top: var(--sp-5); }
 .lab.is-on .lab-task + .lab-task { margin-top: 0; }
 .lab-task[hidden], .lab-page[hidden] { display: none; }
@@ -84,6 +84,13 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-dots .is-past { background: var(--aqua-soft); color: var(--deep); }
 .lab-dots [aria-current] { background: var(--teal-deep); color: #fff; }
 .lab-nav button:focus-visible, .lab-hint summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+/* in a narrow card the dots have a row of their own, and shrink to fit it */
+@container lab-task (max-width: 540px) {
+  .lab-nav { flex-wrap: wrap; }
+  .lab-dots { order: -1; flex: 1 0 100%; flex-wrap: nowrap; gap: min(.3rem, 1cqw); }
+  .lab-dots li { flex: 0 1 1.9rem; min-width: 1.5rem; }
+  .lab-dots button { width: 100%; height: auto; aspect-ratio: 1; }
+}
 
 /* ---------------------------------------------------------- the pictures
    The type shrinks to fit the longest line, so nothing is cut off. */
@@ -244,6 +251,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-ask input:focus { background: rgba(253, 230, 138, .2); }
 .lab-ask button { font: 600 .8rem/1 var(--font-plain); padding: .42rem .7rem; border-radius: var(--r-pill); border: 0; background: #FDE68A; color: #3A2F00; cursor: pointer; }
 .lab-files[hidden] { display: none; }
+@media (min-width: 1001px) { .lab-desk:has(.lab-files:not([hidden])) { grid-template-rows: minmax(210px, 1.1fr) minmax(130px, 1fr) auto; } }
 .lab-files { flex: none; max-height: 45%; overflow: auto; display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem; background: #06393B; border-top: 1px solid var(--edge); }
 .lab-file { flex: 1 1 180px; min-width: 0; background: #FFFDF7; border-radius: var(--r-s); overflow: hidden; }
 .lab-file b { display: block; padding: .25rem .7rem; font-size: .82rem; background: var(--surface-sunk); }

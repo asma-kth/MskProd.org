@@ -276,14 +276,14 @@ def build(register, add_search, topics, home):
         before, after = lab.LABS[i - 1] if i else None, lab.LABS[i + 1] if i + 1 < len(lab.LABS) else None
         name = "%s: %s" % (TOOL[x.tool], x.lesson)
         write(x.url, layout(
-            title="%s Coding Tasks, Year %d" % (x.lesson, x.year) if len(x.lesson) < 30 else "%s Tasks" % x.lesson, path=x.url, extra_head=head, active="/ks3/",
+            title="%s: Year %d %s Tasks" % (x.lesson, x.year, TOOL[x.tool]), path=x.url, extra_head=head, active="/ks3/",
             description="Five %s tasks on %s for Year %d: %s." % (TOOL[x.tool], x.lesson.lower(), x.year, ", ".join(t.title for t in x.tasks)),
             scripts=["/assets/js/snap.js", "/assets/js/lab.js"], body=lab_body(x, before, after, topics[x.topic], home),
             jsonld=[crumbs_ld([("Home", "/"), ("Coding Lab", PATH), (name, None)]), {
                 "@context": "https://schema.org", "@type": "LearningResource", "name": "Coding Lab: %s" % name, "learningResourceType": "Programming tasks",
                 "educationalLevel": "Key Stage 3, Year %d" % x.year, "teaches": x.lesson, "isAccessibleForFree": True, "inLanguage": "en-GB"}]))
         register(x.url, 0.8, "monthly")
-        add_search("Coding Lab: %s" % name, x.url, "Five Year %d tasks: %s" % (x.year, ", ".join(t.title for t in x.tasks)),
+        add_search("Coding Lab, %s" % name, x.url, "Five Year %d tasks: %s" % (x.year, ", ".join(t.title for t in x.tasks)),
                    "coding lab %s tasks practice programming editor year %d ks3" % (x.tool, x.year))
 
 
