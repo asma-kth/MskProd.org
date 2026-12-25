@@ -60,7 +60,7 @@ def page_body():
   <section class="wrap ty-below" aria-labelledby="ty-list-h">
     %s
     <h2 id="ty-list-h">Every lesson</h2>
-    <p>Each lesson has its own link to share, and scores never leave this device.</p>
+    <p>Each lesson has its own link to share, and your scores are never sent anywhere.</p>
     %s
   </section>
   <script type="application/json" id="ty-data">%s</script>

@@ -103,20 +103,23 @@ const SETUP = ({ fast, store, flat, voice }) => {
       const s = []; const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.trim()) s.push(w.currentNode.data.trim());
       c.querySelectorAll("[aria-label], [title]").forEach((n) => s.push(n.getAttribute("aria-label") || n.getAttribute("title"))); return s;
     },
-    /* Play the flight on show to its end. wpm is the robot's speed; every wrong-th press misses. */
+    /* Play the flight on show to its end. wpm is the robot's speed; every wrong-th press misses.
+       own is what the robot's own stopwatch says of each step: by its last key, and by the clock on show. */
     async play(o = {}) {
-      const gap = 12000 / (o.wpm || 60), out = { steps: [], bad: [], words: [] }; let n = 0, idle = 0, title = "", next = performance.now(), first = 0, keys = 0;
+      const gap = 12000 / (o.wpm || 60), out = { steps: [], bad: [], words: [], own: [] }; let n = 0, idle = 0, title = "", next = 0, hits = [], secs = 0;
+      const lap = () => { if (hits.length > 1) out.own.push(12000 * (hits.length - 1) / (hits[hits.length - 1] - hits[0])); if (secs && hits.length) out.own.push(hits.filter((t) => t <= hits[0] + secs * 1000).length * 12 / secs); hits = []; };
       for (;;) {
         if (this.screen() !== "fly") break;
         const go = at(".ty-paper .ty-cap.is-go"); if (go && o.again) return out; if (go) { out.again = true; await sleep(700); go.click(); await sleep(300); continue; }
-        const h = at(".ty-h").textContent; if (h !== title) { title = h; out.steps.push(h); out.words.push(...this.words()); first = 0; keys = 0; const g = at(".ty-gap").getBoundingClientRect(); out.gap = Math.min(out.gap || 9999, g.height); }
+        const h = at(".ty-h").textContent; if (h !== title) { lap(); title = h; out.steps.push(h); out.words.push(...this.words()); next = performance.now(); const t = at(".ty-hud .is-time"), c = t && !t.hidden && /(\d+):(\d\d)/.exec(t.textContent), g = at(".ty-gap").getBoundingClientRect(); secs = c ? c[1] * 60 + +c[2] : 0; out.gap = Math.min(out.gap || 9999, g.height); }
         if (o.until && o.until(h, n)) return out;
         const ch = this.asked(); if (ch === null) { if (++idle > 3000) { out.bad.push(`nothing is asked for in "${h}"`); break; } await sleep(40); continue; }
         idle = 0; n++; if (n % 7 === 0 || n < 40) { const u = this.unseen(); if (u) out.bad.push(`${u} in "${h}"`); }
-        const miss = o.wrong && n % o.wrong === 0; this.press(miss ? (ch === "x" ? "z" : "x") : ch); if (!first) first = performance.now(); keys++;
-        next = Math.max(next + gap, performance.now() - 200); const wait = next - performance.now(); if (wait > 0 || n % 30 === 0) await sleep(Math.max(0, wait));
+        const miss = o.wrong && n % o.wrong === 0; hits.push(performance.now()); this.press(miss ? (ch === "x" ? "z" : "x") : ch);
+        // held up by a busy computer, it catches up, as long as the wait was a short one
+        next = Math.max(next + gap, performance.now() - 3000); const wait = next - performance.now(); if (wait > 0 || n % 30 === 0) await sleep(Math.max(0, wait));
       }
-      out.keys = n; for (let i = 0; i < 100 && this.screen() === "fly"; i++) await sleep(50);
+      lap(); out.keys = n; for (let i = 0; i < 100 && this.screen() === "fly"; i++) await sleep(50);
       out.words.push(...this.words()); return out;
     },
     results() {
@@ -213,6 +216,9 @@ const BUSY = {
 };
 const FULL = Object.assign({}, BUSY, { done: Object.fromEntries(IDS.flat().map((id) => [id, { s: 3, w: 60, a: 98, n: 2 }])), certs: { beginner: { w: 40, a: 98, d: day(9) }, intermediate: { w: 52, a: 97, d: day(5) }, advanced: { w: 61, a: 97, d: day(1) } } });
 
+/* The speed on the results, beside the robot's own stopwatch. */
+const agrees = (r, e) => r.own.some((w) => Math.abs(w - e.hero) <= Math.max(1.5, w * 0.04));
+
 /* ----------------------------------------------------------- 1. lessons */
 let played = 0;
 async function lessons(ids, view, wpm) {
@@ -225,7 +231,7 @@ async function lessons(ids, view, wpm) {
     if (r.gap < 150) bad(`${id}, ${where}`, `the keyboard has only ${Math.round(r.gap)} pixels`);
     if (e.screen !== "results") { bad(id, `ends at ${e.screen}`); break; }
     if (e.stars !== 3) bad(id, `a robot at ${wpm} words a minute with no slips gets ${e.stars} stars: ${e.title}, ${e.hero} ${e.unit}`);
-    if (e.unit === "words a minute" ? Math.abs(+e.hero - wpm) > wpm * 0.14 && id !== "a9" : e.hero !== "100%") bad(id, `the results say ${e.hero} ${e.unit} for a robot at ${wpm}`);
+    if (e.unit === "words a minute" ? !agrees(r, e) && id !== "a9" : e.hero !== "100%") bad(id, `the results say ${e.hero} ${e.unit}, and the robot's own stopwatch ${r.own.map(Math.round)}`);
     if (!/advice/.test("advice") || e.advice.length < 15) bad(id, "no advice");
     const m = await me(p); if (!(m.done[id] && m.done[id].s === 3)) bad(id, "the stars are not saved");
     played++; if (i === 0) { await axe(p, "results of " + id); await shot(p, `results-${id}`); }
@@ -286,15 +292,15 @@ async function slips() {
 async function practice() {
   const p = await open({ fast: 20, voice: true }), run = (o) => p.evaluate((x) => window.T.play(x), o), res = () => p.evaluate(() => window.T.results());
   // the one minute check
-  await p.keyboard.press("Enter"); ok(await at(p, "place"), "a new student is offered the check"); await axe(p, "the check"); await p.keyboard.press("n"); await at(p, "fly"); read("the check", (await run({ wpm: 40 })).words); await at(p, "results"); let r = await res();
-  ok(r.title === "Start with Advanced" && Math.abs(+r.hero - 40) < 5, `forty words a minute starts at Advanced: ${r.title}, ${r.hero}`); ok((await me(p)).place === "advanced", "the level is remembered"); await p.reload(); await p.waitForFunction(() => window.__typing); ok(await p.evaluate(() => window.__typing.app.nextUp().id === "a1"), "after a reload too");
+  await p.keyboard.press("Enter"); ok(await at(p, "place"), "a new student is offered the check"); await axe(p, "the check"); await p.keyboard.press("n"); await at(p, "fly"); let o = await run({ wpm: 40 }); read("the check", o.words); await at(p, "results"); let r = await res();
+  ok(r.title === "Start with Advanced" && agrees(o, r), `forty words a minute starts at Advanced: ${r.title}, ${r.hero}`); ok((await me(p)).place === "advanced", "the level is remembered"); await p.reload(); await p.waitForFunction(() => window.__typing); ok(await p.evaluate(() => window.__typing.app.nextUp().id === "a1"), "after a reload too");
   // speed tests and the ghost
   await p.evaluate(() => window.__typing.app.open("#speed/30/sentences")); await at(p, "timed"); ok(await p.evaluate(() => document.getElementById("ty-c-secs-30").checked && document.getElementById("ty-c-what-sentences").checked), "a link to a speed test sets it up"); await axe(p, "speed test");
-  await ready(p, 60); await p.keyboard.press("Enter"); await at(p, "fly"); await run({ wpm: 50 }); await at(p, "results"); r = await res(); ok(Math.abs(+r.hero - 50) < 6 && r.title === "Expert" && /Race your ghost/.test(r.go), `a speed test at 50: ${r.title}, ${r.hero}, ${r.go}`); await axe(p, "speed test results");
+  await ready(p, 60); await p.keyboard.press("Enter"); await at(p, "fly"); o = await run({ wpm: 50 }); await at(p, "results"); r = await res(); ok(agrees(o, r) && r.title === "Expert" && /Race your ghost/.test(r.go), `a speed test at 50: ${r.title}, ${r.hero}, ${r.go}`); await axe(p, "speed test results");
   await ready(p, 120); await p.keyboard.press("Enter"); await at(p, "fly"); const ghost = p.evaluate(async () => { for (let i = 0; i < 400; i++) { const n = document.querySelector("#ty .ty-rival"); if (n && !n.hidden && /ahead/.test(n.textContent)) return n.textContent; await window.T.sleep(100); } return ""; });
   await run({ wpm: 70 }); await at(p, "results"); r = await res(); ok(/ahead of your ghost/.test(await ghost), "the ghost of the last run is raced"); ok(r.title === "A new best" && /^Up from /.test(r.note), `beating it is a new best: ${r.title}, ${r.note}`);
   await p.evaluate(() => window.__typing.app.race("30", "sentences")); await at(p, "fly"); await run({ wpm: 60, wrong: 3 }); await at(p, "results"); r = await res(); ok(/Too many slips/.test(r.title), "a careless speed does not count: " + r.title); const best = (await me(p)).best["30 sentences"]; ok(best && best.w > 60, "and the best is kept");
-  for (const [secs, what] of [["15", "words"], ["60", "KS3"], ["15", "GCSE"], ["15", "ALevel"], ["30", "python"]]) { await p.evaluate(([s, w]) => window.__typing.app.race(s, w), [secs, what]); await at(p, "fly"); const o = await run({ wpm: 60 }); await at(p, "results"); r = await res(); o.bad.slice(0, 1).forEach((b) => bad(`${secs} seconds of ${what}`, b)); read(what, o.words); ok(Math.abs(+r.hero - 60) < 8, `${secs} seconds of ${what} reads as ${r.hero}`); if (/KS3|GCSE|ALevel/.test(what)) ok(/You typed about/.test(await text(p, ".ty-read")), `${what}: a link to the lesson typed`); }
+  for (const [secs, what] of [["15", "words"], ["60", "KS3"], ["15", "GCSE"], ["15", "ALevel"], ["30", "python"]]) { await p.evaluate(([s, w]) => window.__typing.app.race(s, w), [secs, what]); await at(p, "fly"); o = await run({ wpm: 60 }); await at(p, "results"); r = await res(); o.bad.slice(0, 1).forEach((b) => bad(`${secs} seconds of ${what}`, b)); read(what, o.words); ok(agrees(o, r), `${secs} seconds of ${what} reads as ${r.hero}, and by the robot's own stopwatch as ${o.own.map(Math.round)}`); if (/KS3|GCSE|ALevel/.test(what)) ok(/You typed about/.test(await text(p, ".ty-read")), `${what}: a link to the lesson typed`); }
   // a student's own text, with the marks that word processors put in
   await p.evaluate(() => window.__typing.app.open("#speed")); await at(p, "timed"); await p.click('label[for="ty-c-what-own"]'); await p.click("#ty .ty-door .is-go"); ok(/at least a sentence/.test(await text(p, ".ty-note")), "an empty box is not raced"); await axe(p, "own text");
   await p.fill("#ty textarea", "\u201cPlants\u201d don\u2019t eat \u2014 they make sugar\u2026 \u4f60\u597d from   light.\n\nThat is photosynthesis."); await p.click("#ty .ty-door .is-go"); await at(p, "fly"); const own = await p.evaluate(() => document.querySelector("#ty .ty-line").textContent); ok(own === "\"Plants\" don't eat - they make sugar... from light. That is photosynthesis.", "own text is tidied: " + own); await run({ wpm: 60 }); await at(p, "results"); ok(!JSON.stringify(await me(p)).includes("hotosynth"), "own text is never saved");
@@ -335,7 +341,7 @@ async function game() {
 
 /* ---------------------------------------------------------- 5. settings */
 async function settings() {
-  const p = await open({ store: Object.assign({}, BUSY, { done: { b2: { s: 2, w: 9, a: 90, n: 1 } } }) }); await ready(p, 300); await p.keyboard.press("o"); await at(p, "settings"); await axe(p, "settings");
+  const p = await open({ acceptDownloads: true, store: Object.assign({}, BUSY, { done: { b2: { s: 2, w: 9, a: 90, n: 1 } } }) }); await ready(p, 300); await p.keyboard.press("o"); await at(p, "settings"); await axe(p, "settings");
   const pick = async (n, v) => { await p.click(`label[for="ty-c-${n}-${v}"]`); await p.waitForTimeout(40); }, A = (f) => p.evaluate(f);
   await pick("layout", "us"); ok(await A(() => window.__typing.app.layout.byChar["\""].code === "Quote"), "a US keyboard has speech marks beside Enter"); await pick("layout", "uk"); ok(await A(() => window.__typing.app.layout.byChar["\""].code === "Digit2"), "a UK one has them on 2");
   await pick("hands", "right"); ok(await A(() => window.__typing.app.layout.keys.every((k) => k.finger > 4)), "one hand takes every key"); await p.evaluate(() => window.__typing.app.map("intermediate")); ok(!/other|left hand|right hand/i.test((await A(() => [...document.querySelectorAll("#ty .ty-key")].map((n) => n.getAttribute("aria-label")).join(" "))).replace(/The other half/, "")), "and no lesson talks about the other hand");
@@ -352,9 +358,15 @@ async function settings() {
   await p.evaluate(() => window.__typing.app.choose("layout", "us")); const acc = await p.evaluate(() => { const A = window.__typing.app; return [A.charOf({ key: "Dead", code: "Quote", shiftKey: false }), A.charOf({ key: "\u00e9", code: "KeyE" }), A.charOf({ key: "\u00e9", code: "KeyE" })]; }); ok(acc[0] === "'" && acc[1] === "e" && acc[2] === "\u00e9", "an accent key gives its own mark, then the plain letter: " + acc);
   // progress, then clearing it
   await p.evaluate(() => { window.__typing.app.progress(); }); await at(p, "results"); read("progress", await p.evaluate(() => window.T.words())); await axe(p, "progress"); await p.click("text=See the numbers >> nth=0"); ok(await A(() => document.querySelector("#ty .ty-table[open] tbody tr") !== null), "a chart has a table"); await p.focus("#ty .ty-line-chart"); await p.keyboard.press("ArrowLeft"); ok(await A(() => /words a minute/.test(document.querySelector("#ty .ty-tip").textContent) && !document.querySelector("#ty .ty-tip").hidden), "and can be read with the arrow keys"); const dim = await A(() => window.T.faint()); ok(!dim.length, "the tip can be read: " + dim); await axe(p, "progress with a tip"); await shot(p, "progress");
+  // a copy to take to another computer
+  const before = await me(p), [file] = await Promise.all([p.waitForEvent("download"), p.click("text=Save a copy")]), copy = fs.readFileSync(await file.path(), "utf8"); ok(/^typing-expert-\d{4}-\d\d-\d\d\.json$/.test(file.suggestedFilename()) && /Load the file on your next computer/.test(await text(p, ".ty-toast")), "a copy is saved: " + file.suggestedFilename());
   await p.click("text=Clear my progress"); ok((await me(p)).keys === 24000, "clearing asks first"); await p.click("text=Press again"); await at(p, "home"); const gone = await me(p); ok(!gone.keys && !Object.keys(gone.done).length && !gone.name && gone.set.size === 2, "clearing takes the progress and keeps the settings");
+  await p.evaluate(() => window.__typing.app.progress()); await at(p, "message"); await axe(p, "no progress yet"); const pickFile = async (name, body) => { const [ask] = await Promise.all([p.waitForEvent("filechooser"), p.click("#ty .ty-door button:has-text(\"Load a copy\"), #ty .ty-result button:has-text(\"Press again\")")]); await ask.setFiles({ name, mimeType: "application/json", buffer: Buffer.from(body) }); };
+  await pickFile("shopping.json", "{\"eggs\":6}"); await p.waitForFunction(() => /not a Typing Expert copy/.test(document.querySelector("#ty .ty-toast").textContent)); ok(!(await me(p)).keys, "another file is turned away");
+  await Promise.all([p.waitForEvent("load"), pickFile("copy.json", copy)]); await p.waitForFunction(() => window.__typing); const back = await me(p); ok(back.keys === 24000 && JSON.stringify(back.done) === JSON.stringify(before.done) && back.name === "Sam" && await at(p, "results"), "the copy brings everything back");
+  await p.evaluate(() => { window.__typing.app.scene.measure = () => {}; }); await p.click("text=Load a copy"); ok(/Press again to replace/.test(await text(p, ".ty-result")), "loading over a record asks first");
   // a record damaged by something else does not stop the page
-  await p.evaluate(() => localStorage.setItem("mskprod:typing", "{\"done\":{\"b2\":null},\"days\":[1],\"set\":7,\"mem\":{\"k\":{\"a\":3}}}")); await p.reload(); await p.waitForFunction(() => window.__typing); ok(await screen(p) === "home", "a damaged record is put right");
+  await p.evaluate(() => localStorage.setItem("mskprod:typing", "{\"done\":{\"b2\":null},\"days\":[1],\"set\":7,\"mem\":{\"k\":{\"a\":3}}}")); await p.reload(); await p.waitForFunction(() => window.__typing); await p.evaluate(() => window.__typing.app.home()); ok(await at(p, "home"), "a damaged record is put right");
   await shut(p);
 }
 

@@ -334,6 +334,8 @@ The writing feedback in Level Up Your Answer works the same way: Pixel compares 
 
 The Screenshot buttons on results and marked answers make the picture inside your browser too. It goes onto your clipboard, or into your downloads, ready for you to paste or add to your class notebook; it is not sent anywhere.
 
+Save a copy, in Typing Expert, puts your progress in a file in your downloads so you can load it on another computer. That file is not sent anywhere either.
+
 ## Third party services
 
 The site's typefaces are served from mskprod.org itself. They used to come from Google Fonts, which meant your browser made a request to Google's servers for every page; that request no longer happens.

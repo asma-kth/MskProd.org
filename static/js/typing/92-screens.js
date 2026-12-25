@@ -189,10 +189,11 @@ App.prototype.warm = function () {
     full ? { k: "type", t: "Finish in style", fix: true, last: true, make: hard === "beginner" ? { g: "sentences", of: "simple", n: 2 } : hard === "intermediate" ? { g: "sentences", of: "full", n: 2 } : { g: "para", stage: "GCSE", n: 1 } }
       : { k: "type", t: "Finish in style", last: true, make: { g: "words", n: 14, known: known } }
   ], done: function (rep) {
-    app.rnd = old; if (ME.warm.indexOf(day) < 0) ME.warm.push(day); saveMe();
+    if (ME.warm.indexOf(day) < 0) ME.warm.push(day); saveMe();
     var n = nowStreak(), best = rep.log[1].r;
     app.results({ title: "Warmed up", r: best, need: { acc: 85, wpm: 0 }, mem: rep.mem, note: n > 1 ? n + " days in a row. See you tomorrow." : "Come back tomorrow to start a run of days.", go: ["Home", function () { app.home(); }], again: function () { app.warm(); }, world: app.screen.world });
   } });
+  this.rnd = old;      // the flight keeps the day's own numbers
 };
 /* Words chosen for the keys this student misses, with the change shown at the end. */
 App.prototype.tricky = function () {
@@ -277,9 +278,28 @@ App.prototype.place = function () {
   this.show({ name: "place", world: "isles", shot: "learn", back: function () { app.home(); }, node: this.doorway(["Home", function () { app.home(); }], "", [head("Do you look at the keys while you type?"),
     el("div", { "class": "ty-row" }, [hot(keycap("Yes, a lot", { hint: "Y", act: function () { go(true); } }), "y"), hot(keycap("Now and then", { hint: "S", act: function () { go(false); } }), "s"), hot(keycap("Hardly ever", { hint: "N", act: function () { go(false); } }), "n")])]) });
 };
-App.prototype.message = function (title, text, go) {
+App.prototype.message = function (title, text, go, more) {
   var app = this;
-  this.show({ name: "message", world: this.home_world(), shot: "learn", back: function () { app.home(); }, node: this.doorway(["Home", function () { app.home(); }], "", [head(title, text), el("div", { "class": "ty-row" }, [hot(keycap(go[0], { cls: "is-go", hint: "Enter", act: go[1] }), "enter")])]) });
+  this.show({ name: "message", world: this.home_world(), shot: "learn", back: function () { app.home(); }, node: this.doorway(["Home", function () { app.home(); }], "", [head(title, text), el("div", { "class": "ty-row" }, [hot(keycap(go[0], { cls: "is-go", hint: "Enter", act: go[1] }), "enter"), more || null])]) });
+};
+/* A copy to take to another computer, and the way to load one. Nothing is sent anywhere. */
+App.prototype.saveCopy = function () {
+  var a = el("a", { href: URL.createObjectURL(new Blob([copyMe()], { type: "application/json" })), download: "typing-expert-" + dayOf() + ".json", hidden: true });
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  this.toast("Saved. Load the file on your next computer to carry on there.");
+};
+App.prototype.loadKey = function () {
+  var app = this, sure = !ME.keys, file = el("input", { type: "file", accept: ".json,application/json", hidden: true, "aria-label": "Your saved copy" });
+  function no() { app.toast("That file is not a Typing Expert copy."); }
+  file.addEventListener("change", function () {
+    var f = file.files[0], r = new FileReader();
+    if (!f) return;
+    if (f.size > 1e6) return no();
+    r.onerror = no; r.onload = function () { if (!takeMe(r.result)) { file.value = ""; return no(); } app.progress(); if (STORE.get("typing", null)) location.reload(); };      // starting again puts every setting in place
+    r.readAsText(f);
+  });
+  var b = keycap("Load a copy", { cls: "is-small", act: function () { if (!sure) { sure = true; b.querySelector(".ty-cap-t").textContent = "Press again to replace what is here"; return; } file.click(); } });
+  return el("span", {}, [b, file]);
 };
 
 /* --------------------------------------------------------------- progress */
@@ -287,7 +307,7 @@ function dayName(d) { var x = new Date(d + "T12:00:00"); return x.getDate() + " 
 App.prototype.progress = function () {
   var app = this, best = bestWpm(), next = nextRank(best), days = Object.keys(ME.days).sort(), pts = days.filter(function (d) { return ME.days[d][0]; }).slice(-30), L = this.layout, fingers = byFinger(ME.mem, L).filter(function (f) { return f.n >= 5 && f.finger !== 4 && f.finger !== 5; }), pairs = slowPairs(ME.mem, 6), mode = false, sure = false, snap = "ty-progress";
   this.address("#progress");
-  if (!ME.keys) return this.message("Your progress starts here", "Finish one lesson and this page fills in.", ["Choose a level", function () { app.home(); }]);
+  if (!ME.keys) return this.message("Your progress starts here", "Finish one lesson and this page fills in.", ["Choose a level", function () { app.home(); }], this.loadKey());
   var most = fingers.reduce(function (m, f) { return Math.max(m, 100 - f.acc); }, 10);
   var flip = keycap("Show slow keys", { cls: "is-small", act: function () { mode = !mode; app.scene.heat(heatOf(ME.mem, L, mode)); flip.querySelector(".ty-cap-t").textContent = mode ? "Show slips" : "Show slow keys"; key.replaceChildren.apply(key, Array.prototype.slice.call(heatKey(mode).childNodes)); } }), key = heatKey(false);
   var certs = this.lib.levels.filter(function (lv) { return ME.certs[lv.id]; });
@@ -303,7 +323,7 @@ App.prototype.progress = function () {
         points: pts.map(function (d) { var v = ME.days[d]; return { x: dayName(d), y: v[0], note: Math.floor(v[1] / Math.max(1, v[2])) + "% accuracy", more: [Math.floor(v[1] / Math.max(1, v[2])) + "%"] }; }) }) : null,
       fingers.length > 2 ? barList({ title: "How often each finger slips", rows: fingers.map(function (f) { return { name: capital(f.name.replace(" finger", "")), colour: FINGER_COLOURS[f.finger], share: (100 - f.acc) / most, value: 100 - f.acc + "%", note: f.speed ? "About " + f.speed + " milliseconds a key" : "" }; }), heads: ["Finger", "Slips", "Milliseconds a key"], table: fingers.map(function (f) { return [capital(f.name), 100 - f.acc + "%", f.speed || ""]; }) }) : null,
       pairs.length > 2 ? el("div", { "class": "ty-slips" }, [el("p", { text: "Your slowest letter pairs" }), el("ul", {}, pairs.map(function (x) { return el("li", {}, [el("b", { text: x.pair }), el("span", { text: (x.ms / 1000).toFixed(2) + " s" })]); }))]) : null,
-      el("div", { "class": "ty-row", "data-snap-skip": true }, [wipe])])]),
+      el("div", { "class": "ty-row", "data-snap-skip": true }, [keycap("Save a copy", { cls: "is-small", act: function () { app.saveCopy(); } }), this.loadKey(), wipe])])]),
     el("div", { "class": "ty-row is-heat" }, [key, flip]), el("div", { "class": "ty-gap" })]);
   this.show({ name: "results", node: node, world: this.home_world(), shot: "heat", back: function () { app.home(); }, shown: function () { app.scene.heat(heatOf(ME.mem, L, false)); } });
 };

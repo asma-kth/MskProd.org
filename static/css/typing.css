@@ -2,8 +2,8 @@
 
    The 3D keyboard fills the stage and stays put; everything else sits on it as
    cream cards and keycap shaped buttons. The keyboard is the one loud thing. */
-.ty-page { --ty-head: 4.5rem; --ty-stage: max(33rem, calc(100vh - var(--ty-head))); --ty-line: #0092a3; }
-@supports (height: 100svh) { .ty-page { --ty-stage: max(33rem, calc(100svh - var(--ty-head))); } }
+.ty-page { --ty-head: 4.5rem; --ty-tall: 100vh; --ty-stage: max(33rem, calc(var(--ty-tall) - var(--ty-head))); --ty-line: #0092a3; }
+@supports (height: 100svh) { .ty-page { --ty-tall: 100svh; } }
 .ty {
   position: relative; display: grid; min-height: var(--ty-stage); background: #0c2f63; color: var(--ink);
   font-size: 1rem; line-height: 1.45; --type: 1.7rem; isolation: isolate; outline: none;
@@ -153,7 +153,7 @@
 .ty-c.is-bad { color: var(--bad); background: var(--bad-bg); text-decoration: underline 3px; text-underline-offset: .2em; }
 .ty-c.is-fixed { color: var(--ink); text-decoration: underline 3px dotted #A66A00; text-underline-offset: .2em; }
 .ty-c.is-missed { color: var(--bad); text-decoration: line-through 2px; }
-.ty-c.is-next { color: var(--ink); padding-bottom: 4px; background: linear-gradient(to top, var(--f, #0092a3) 4px, color-mix(in srgb, var(--f, #0092a3) 26%, #fff) 4px); }   /* inside the box: a shadow leaves specks behind as it moves */
+.ty-c.is-next { --tint: #DDF1F3; color: var(--ink); padding-bottom: 4px; background: linear-gradient(to top, var(--f, #0092a3) 4px, var(--tint) 4px); }   /* inside the box: a shadow leaves specks behind as it moves */
 .ty-c.is-enter { opacity: .55; } .ty-c.is-enter.is-next { opacity: 1; }
 .ty-c[data-extra]::before { content: attr(data-extra); color: var(--bad); background: var(--bad-bg); text-decoration: underline 3px; }
 .is-blind .ty-c:not(.is-ok):not(.is-bad):not(.is-fixed):not(.is-missed) { color: transparent; }
@@ -171,7 +171,8 @@
 .ty-chip { --f: #0092a3; display: grid; place-items: center; align-content: center; min-width: 5rem; height: 5rem; padding: 0 .6rem; border-radius: 16px; font: 600 2rem/1.05 var(--font-title); background: linear-gradient(#fff, #FBF6E9); box-shadow: 0 7px 0 var(--f), inset 0 0 0 2px var(--f); transition: transform .1s ease, box-shadow .1s ease, background .1s ease; position: relative; }
 .ty-chip small { font: 500 .78rem/1.2 var(--font-plain); color: var(--ink-3); }
 .ty-chip.has-bump::after { content: ""; position: absolute; bottom: .8rem; width: 1.2rem; height: 4px; border-radius: 4px; background: var(--ink-3); }
-.ty-chip.is-on { transform: translateY(6px); box-shadow: 0 1px 0 var(--f), inset 0 0 0 2px var(--f); background: color-mix(in srgb, var(--f) 24%, #fff); }
+.ty-chip.is-on { --tint: #DDF1F3; transform: translateY(6px); box-shadow: 0 1px 0 var(--f), inset 0 0 0 2px var(--f); background: var(--tint); }
+@supports (color: color-mix(in srgb, red 26%, #fff)) { .ty-c.is-next, .ty-chip.is-on { --tint: color-mix(in srgb, var(--f, #0092a3) 26%, #fff); } }   /* an older tablet keeps the plain tint */
 .ty-ticks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .3rem 1rem; }
 .ty-ticks li { display: flex; align-items: center; gap: .6rem; color: var(--ink-3); padding: .18rem .5rem; border-radius: 9px; }
 .ty-ticks li .icon { padding: .15rem; width: 1.5rem; height: 1.5rem; border-radius: 7px; background: var(--surface-sunk); color: transparent; }
@@ -290,7 +291,7 @@
   .ty-map { grid-template: "back tools" auto "tabs tabs" auto "start start" auto "rows rows" auto / 1fr 9.6rem; } .ty-game { grid-template: "top tools" auto "hud hud" auto / 1fr 9.6rem; } .ty-game > .ty-hud { grid-column: 1 / -1; justify-self: center; } .ty-help.is-game { top: 6.6rem; width: max-content; max-width: 100%; } .ty-call { top: 9.6rem; }
   .ty-award { grid-template: "paper" auto "card" auto "gap" minmax(12rem, 1fr) / minmax(0, 44rem); padding-top: 3.3rem; } .ty-award .ty-card { margin-top: 0; } }
 @media (max-width: 820px) {
-  .ty-page { --ty-stage: max(36rem, calc(100svh - var(--ty-head))); }
+  .ty-page { --ty-stage: max(36rem, calc(var(--ty-tall) - var(--ty-head))); }
   .ty { --type: 1.35rem; } .ty[data-size="0"] { --type: 1.15rem; } .ty[data-size="2"] { --type: 1.75rem; }
   .ty-title { padding: 3.9rem 1rem 0; justify-self: center; text-align: center; } .ty-home { grid-template: "gap" minmax(12.5rem, 1fr) "side" auto "more" auto / minmax(0, 1fr); padding: 7.4rem 0 0; }
   .ty-home .ty-gap { margin: 0 calc(-1 * clamp(.7rem, 2vw, 1.6rem)); } .ty-home-side { width: min(100%, 27.5rem); justify-self: center; } .ty-home .ty-row { justify-content: center; }

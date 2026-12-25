@@ -326,8 +326,9 @@ tools/check_typing_pages.mjs       Plays it in Chromium, on a laptop, a tablet a
 Every lesson and test has its own address (`/typing-expert/#b3`, `/typing-expert/#speed/60/words`), so
 a teacher can set one. To add a lesson, add it to `course.py` and run `node tools/check_typing.mjs`.
 UK, UK Mac and US keyboards are built in, for two hands or one. Scores and settings stay in the browser
-(`mskprod:typing`); what a student types is never saved. It uses no library, and every shape, texture
-and sound is made in the browser.
+(`mskprod:typing`), and My progress can save them to a file and load it on another computer; what a
+student types is never saved. It uses no library, and every shape, texture and sound is made in the
+browser.
 
 ## Block Arena
 

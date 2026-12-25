@@ -10,7 +10,7 @@ function tidyMe(d) {
   function obj(x) { return x && typeof x === "object" && !Array.isArray(x) ? x : {}; }
   function num(x) { return typeof x === "number" && isFinite(x) && x > 0 ? x : 0; }
   // only the entries that look the way they were written: a damaged one is dropped, not the whole record
-  function each(x, make) { var out = {}; x = obj(x); Object.keys(x).forEach(function (k) { var v = make(x[k], k); if (v !== null && v !== undefined) out[k] = v; }); return out; }
+  function each(x, make, name) { var out = {}; x = obj(x); Object.keys(x).forEach(function (k) { var v = name.test(k) ? make(x[k], k) : null; if (v !== null && v !== undefined) out[k] = v; }); return out; }
   function nums(n) { return function (v) { return Array.isArray(v) && v.length === n && v.every(function (x) { return typeof x === "number" && isFinite(x) && x >= 0; }) ? v : null; }; }
   function day(x) { return typeof x === "string" && /^\d{4}-\d\d-\d\d$/.test(x); }
   d = obj(d);
@@ -22,11 +22,11 @@ function tidyMe(d) {
   });
   return {
     set: set, seen: Array.isArray(d.seen) ? d.seen.slice(-24) : [], warm: Array.isArray(d.warm) ? d.warm.filter(day).slice(-60) : [],
-    done: each(d.done, function (v) { v = obj(v); return num(v.n) ? { s: Math.min(3, Math.floor(num(v.s))), w: num(v.w), a: num(v.a), n: num(v.n) } : null; }),
-    best: each(d.best, function (v) { v = obj(v); return num(v.w) ? { w: v.w, a: num(v.a), d: day(v.d) ? v.d : "", t: nums(40)(v.t) || undefined } : null; }),
-    mem: { k: each(mem.k, nums(3)), p: each(mem.p, nums(2)), m: each(mem.m, function (v) { return num(v) || null; }) },
-    days: each(d.days, function (v, k) { return day(k) ? nums(5)(v) : null; }),
-    certs: each(d.certs, function (v) { v = obj(v); return num(v.w) && day(v.d) ? { w: v.w, a: num(v.a), d: v.d } : null; }),
+    done: each(d.done, function (v) { v = obj(v); return num(v.n) ? { s: Math.min(3, Math.floor(num(v.s))), w: num(v.w), a: num(v.a), n: num(v.n) } : null; }, /^[a-z]\w{0,11}$/),
+    best: each(d.best, function (v) { v = obj(v); return num(v.w) ? { w: v.w, a: num(v.a), d: day(v.d) ? v.d : "", t: nums(40)(v.t) || undefined } : null; }, /^\d+ \w+$/),
+    mem: { k: each(mem.k, nums(3), /^[^]$/), p: each(mem.p, nums(2), /^[^]{2}$/), m: each(mem.m, function (v) { return num(v) || null; }, /^[^]{2}$/) },
+    days: each(d.days, nums(5), /^\d{4}-\d\d-\d\d$/),
+    certs: each(d.certs, function (v) { v = obj(v); return num(v.w) && day(v.d) ? { w: v.w, a: num(v.a), d: v.d } : null; }, /^[a-z]{3,20}$/),
     game: num(game.score) ? { score: game.score, wave: num(game.wave) || 1 } : {}, place: OPTIONS.place.indexOf(d.place) >= 0 ? d.place : "",
     name: typeof d.name === "string" ? d.name.slice(0, 60) : "", secs: num(d.secs), keys: num(d.keys), last: typeof d.last === "string" ? d.last : "", met: num(d.met)
   };
@@ -38,6 +38,16 @@ function saveMe() {
   STORE.set("typing", ME);
 }
 function forgetMe() { var keep = ME.set; ME = tidyMe({ set: keep }); STORE.set("typing", ME); }
+/* The same record as a small file, to carry on with at another computer. */
+function copyMe() { return JSON.stringify({ "typing expert": 1, day: dayOf(), me: ME }); }
+function takeMe(text) {
+  var d = null, here = ME;
+  try { d = JSON.parse(text); } catch (e) { return false; }
+  if (!d || d["typing expert"] !== 1 || !d.me || typeof d.me !== "object") return false;
+  ME = tidyMe(d.me); ME.met = here.met;
+  ["layout", "found", "view"].forEach(function (k) { ME.set[k] = here.set[k]; });      // this desk has its own keyboard, and its own speed
+  saveMe(); return true;
+}
 
 function starsOf(id) { return (ME.done[id] && ME.done[id].s) || 0; }
 function allStars() { return Object.keys(ME.done).reduce(function (n, k) { return n + (ME.done[k].s || 0); }, 0); }
