@@ -166,7 +166,7 @@ Getting good at Python early is mostly about habits rather than knowledge.
             MP("Includes a comment", ["#", "comment"]),
             MP("Uses print correctly with quotation marks", ["print(", "\"", "quotation"]),
             MP("Produces output on two separate lines", ["two print", "separate lines", "two statements"]),
-        ], "# Display some information about me\nprint(\"My name is Aisha\")\nprint(\"My favourite subject is Computing\")\n\nThe comment on the first line explains the purpose of the program and is ignored when it runs. Each print statement outputs its text and then moves to a new line, so using two separate print statements produces two lines of output.",
+        ], "```python\n# Display some information about me\nprint(\"My name is Aisha\")\nprint(\"My favourite subject is Computing\")\n```\n\nThe comment on the first line explains the purpose of the program and is ignored when it runs. Each print statement outputs its text and then moves to a new line, so using two separate print statements produces two lines of output.",
            command="Write"),
     ],
 )
@@ -338,7 +338,7 @@ round(3.7)       # 4, this rounds properly
             MP("Initialises the variable to 0", ["score = 0", "= 0", "zero"]),
             MP("Adds 25 to it", ["+= 25", "score + 25", "add"]),
             MP("Prints the result", ["print"]),
-        ], "score = 0\nscore += 25\nprint(\"Your score is\", score)\n\nThe variable is created and set to 0 first, which matters because a variable cannot be used before it exists. The += shortcut adds 25 to whatever the score currently is, and the print statement then displays the updated value.",
+        ], "```python\nscore = 0\nscore += 25\nprint(\"Your score is\", score)\n```\n\nThe variable is created and set to 0 first, which matters because a variable cannot be used before it exists. The += shortcut adds 25 to whatever the score currently is, and the print statement then displays the updated value.",
            command="Write"),
         EQ("A program uses `int(4.8)` and the programmer expects the result 5. Explain what actually happens and how to get the intended result.", 3, [
             MP("int() removes the decimal part rather than rounding", ["truncates", "cuts off", "removes", "does not round", "discards"]),
@@ -494,7 +494,7 @@ if not logged_in:
             MP("Uses the modulus operator to test divisibility by 2", ["% 2", "modulus", "remainder"]),
             MP("Prints Even when the remainder is 0", ["even", "== 0", "print"]),
             MP("Uses else to print Odd otherwise", ["else", "odd"]),
-        ], "number = int(input(\"Enter a number: \"))\n\nif number % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\n\nThe input is converted to an integer so arithmetic can be performed. The modulus operator gives the remainder after dividing by 2, and a remainder of exactly 0 means the number divides evenly and is therefore even. Any other remainder means it is odd, which the else branch handles.",
+        ], "```python\nnumber = int(input(\"Enter a number: \"))\n\nif number % 2 == 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")\n```\n\nThe input is converted to an integer so arithmetic can be performed. The modulus operator gives the remainder after dividing by 2, and a remainder of exactly 0 means the number divides evenly and is therefore even. Any other remainder means it is odd, which the else branch handles.",
            command="Write"),
         EQ("Explain the difference between the / operator and the // operator in Python.", 2, [
             MP("/ performs normal division and always gives a float", ["float", "decimal", "normal division", "3.5"]),
@@ -506,7 +506,7 @@ if not logged_in:
             MP("The count is converted with int because it is a whole number", ["int", "whole number", "integer"]),
             MP("The cost is converted with float because it has a decimal part", ["float", "decimal", "pence"]),
             MP("Division with a single slash is used, which correctly gives a float", ["/", "divide", "division"]),
-        ], "count = int(input(\"How many pencils? \"))\ncost = float(input(\"Total cost: \"))\nprint(f\"Each pencil costs {cost / count:.2f}\")\n\nThe input function always returns a string, so neither value can be used in arithmetic until it is converted. The number of pencils is converted with int because a count is always a whole number, while the total cost is converted with float because prices include pence and an int would discard them. Ordinary division with a single slash is correct here because the answer genuinely may have a decimal part, and it returns a float even when the division happens to be exact. Integer division would be wrong, because it would throw away the pence.",
+        ], "```python\ncount = int(input(\"How many pencils? \"))\ncost = float(input(\"Total cost: \"))\nprint(f\"Each pencil costs {cost / count:.2f}\")\n```\n\nThe input function always returns a string, so neither value can be used in arithmetic until it is converted. The number of pencils is converted with int because a count is always a whole number, while the total cost is converted with float because prices include pence and an int would discard them. Ordinary division with a single slash is correct here because the answer genuinely may have a decimal part, and it returns a float even when the division happens to be exact. Integer division would be wrong, because it would throw away the pence.",
            command="Explain"),
         EQ("Explain what the modulus operator does and give two situations where it is useful.", 4, [
             MP("Modulus returns the remainder after division", ["remainder", "left over", "modulus"]),
@@ -783,7 +783,7 @@ same variable is usually clearer written this way.
             MP("Uses elif for the 50 boundary", ["elif", ">= 50", "50"]),
             MP("Uses elif for the 40 boundary", ["elif", ">= 40", "40"]),
             MP("Uses else for everything below 40", ["else", "fail"]),
-        ], "mark = int(input(\"Enter the mark: \"))\n\nif mark >= 70:\n    print(\"Distinction\")\nelif mark >= 50:\n    print(\"Merit\")\nelif mark >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n\nThe conditions are ordered from most restrictive to least, which is essential. Python checks each condition in turn and runs the first one that is true, skipping the rest, so a mark of 85 is correctly caught by the first branch. If the 40 test came first, every mark of 40 or above would print Pass and the higher grades would never be reached.",
+        ], "```python\nmark = int(input(\"Enter the mark: \"))\n\nif mark >= 70:\n    print(\"Distinction\")\nelif mark >= 50:\n    print(\"Merit\")\nelif mark >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n```\n\nThe conditions are ordered from most restrictive to least, which is essential. Python checks each condition in turn and runs the first one that is true, skipping the rest, so a mark of 85 is correctly caught by the first branch. If the 40 test came first, every mark of 40 or above would print Pass and the higher grades would never be reached.",
            command="Write"),
         EQ("Explain the difference between using an elif chain and using several separate if statements.", 4, [
             MP("An elif chain is a single statement", ["one statement", "single", "same statement", "chain"]),
@@ -805,7 +805,7 @@ same variable is usually clearer written this way.
             MP("Reports the problem if it is not numeric", ["not a number", "invalid", "error message", "print"]),
             MP("Converts the valid input to an integer", ["int(", "convert", "cast"]),
             MP("Uses selection to print the correct voting message", [">= 18", "else"]),
-        ], "reply = input(\"Enter your age: \")\n\nif not reply.isdigit():\n    print(\"That is not a whole number.\")\nelse:\n    age = int(reply)\n    if age >= 18:\n        print(\"You may vote.\")\n    else:\n        print(\"Not yet.\")\n\nThe input is read as a string and checked with isdigit before any conversion is attempted, so int is only ever given something it can actually convert. Without that check, typing a word would raise a ValueError and stop the program. Validating first means the program explains the problem to the user instead of crashing, which is what any real program is expected to do.",
+        ], "```python\nreply = input(\"Enter your age: \")\n\nif not reply.isdigit():\n    print(\"That is not a whole number.\")\nelse:\n    age = int(reply)\n    if age >= 18:\n        print(\"You may vote.\")\n    else:\n        print(\"Not yet.\")\n```\n\nThe input is read as a string and checked with isdigit before any conversion is attempted, so int is only ever given something it can actually convert. Without that check, typing a word would raise a ValueError and stop the program. Validating first means the program explains the problem to the user instead of crashing, which is what any real program is expected to do.",
            command="Write"),
         EQ("Explain why combining two conditions with `and` is often preferable to nesting one if statement inside another.", 3, [
             MP("Nesting adds a level of indentation for each condition", ["indentation", "level", "deeper", "nested"]),
@@ -1054,7 +1054,7 @@ while True:
             MP("Reads and converts input inside the loop", ["int(input", "input"]),
             MP("Stops when -1 is entered without counting it", ["-1", "!= -1", "break", "stop"]),
             MP("Prints the count and total after the loop", ["print", "count", "total"]),
-        ], "total = 0\ncount = 0\nnumber = int(input(\"Enter a number, -1 to finish: \"))\n\nwhile number != -1:\n    total += number\n    count += 1\n    number = int(input(\"Enter a number, -1 to finish: \"))\n\nprint(\"You entered\", count, \"numbers\")\nprint(\"Their total is\", total)\n\nThe first number is read before the loop so the condition has something to test. The loop continues while the number is not -1, adding to the total and increasing the counter each time before reading the next value. Because the read happens at the end of the loop body, the -1 that ends the loop is never counted or added.",
+        ], "```python\ntotal = 0\ncount = 0\nnumber = int(input(\"Enter a number, -1 to finish: \"))\n\nwhile number != -1:\n    total += number\n    count += 1\n    number = int(input(\"Enter a number, -1 to finish: \"))\n\nprint(\"You entered\", count, \"numbers\")\nprint(\"Their total is\", total)\n```\n\nThe first number is read before the loop so the condition has something to test. The loop continues while the number is not -1, adding to the total and increasing the counter each time before reading the next value. Because the read happens at the end of the loop body, the -1 that ends the loop is never counted or added.",
            command="Write"),
         EQ("Explain what causes an infinite loop and how to prevent one.", 3, [
             MP("The condition never becomes false", ["never false", "always true", "never ends"]),
@@ -1073,7 +1073,7 @@ while True:
             MP("Loops through every item in the list", ["in numbers", "loop"]),
             MP("Compares each item with the current largest", [">", "greater", "compare"]),
             MP("Updates the largest when a bigger value is found and prints the result", ["largest =", "update", "print"]),
-        ], "numbers = [12, -5, 33, 8, -47, 21]\nlargest = numbers[0]\n\nfor n in numbers:\n    if n > largest:\n        largest = n\n\nprint(\"The largest number is\", largest)\n\nThe variable largest is initialised to the first element of the list rather than to 0, which matters because the list contains negative numbers and initialising to 0 would give a wrong answer if every value were negative. The loop then compares each value with the current largest and replaces it whenever a bigger one is found, so after the loop finishes largest holds the maximum.",
+        ], "```python\nnumbers = [12, -5, 33, 8, -47, 21]\nlargest = numbers[0]\n\nfor n in numbers:\n    if n > largest:\n        largest = n\n\nprint(\"The largest number is\", largest)\n```\n\nThe variable largest is initialised to the first element of the list rather than to 0, which matters because the list contains negative numbers and initialising to 0 would give a wrong answer if every value were negative. The loop then compares each value with the current largest and replaces it whenever a bigger one is found, so after the loop finishes largest holds the maximum.",
            command="Write"),
     ],
 )
@@ -1324,7 +1324,7 @@ should not count, so the comparison is fair.
             MP("Initialises a counter to zero", ["= 0", "count", "vowels = 0"]),
             MP("Loops through each character in the word", ["in word", "each letter"]),
             MP("Increases the counter when the character is a vowel and prints the total", ["aeiou", "in \"aeiou\"", "+= 1", "print"]),
-        ], "word = input(\"Enter a word: \").lower()\nvowels = 0\n\nfor letter in word:\n    if letter in \"aeiou\":\n        vowels += 1\n\nprint(f\"{word} contains {vowels} vowels\")\n\nConverting the input to lower case means capital letters are counted too. The loop walks through the string one character at a time, and the in operator checks whether the current character appears in the string of vowels, which is much shorter than writing five separate comparisons.",
+        ], "```python\nword = input(\"Enter a word: \").lower()\nvowels = 0\n\nfor letter in word:\n    if letter in \"aeiou\":\n        vowels += 1\n\nprint(f\"{word} contains {vowels} vowels\")\n```\n\nConverting the input to lower case means capital letters are counted too. The loop walks through the string one character at a time, and the in operator checks whether the current character appears in the string of vowels, which is much shorter than writing five separate comparisons.",
            command="Write"),
         EQ("Explain why `name.title()` on its own appears to have no effect, and state the correction.", 3, [
             MP("Strings are immutable so the original cannot be changed", ["immutable", "cannot be changed", "unchanged"]),
@@ -1338,7 +1338,7 @@ should not count, so the comparison is fair.
             MP("Loops through the resulting list", ["loop", "for name in", "for i, name in", "enumerate", "for each name", "for i in"]),
             MP("Removes surrounding spaces from each name", ["strip", "trim", "spaces"]),
             MP("Prints each name with a number", ["print", "enumerate", "number", "count"]),
-        ], "line = input(\"Enter names separated by commas: \")\nnames = line.split(\",\")\n\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name.strip()}\")\n\nThe split method breaks the line into a list at every comma. Because the user is likely to type a space after each comma, strip is used to remove any surrounding whitespace from each name before it is printed. Using enumerate with start set to 1 gives a counter beginning at 1 rather than 0, which is more natural for a numbered list shown to a user.",
+        ], "```python\nline = input(\"Enter names separated by commas: \")\nnames = line.split(\",\")\n\nfor i, name in enumerate(names, start=1):\n    print(f\"{i}. {name.strip()}\")\n```\n\nThe split method breaks the line into a list at every comma. Because the user is likely to type a space after each comma, strip is used to remove any surrounding whitespace from each name before it is printed. Using enumerate with start set to 1 gives a counter beginning at 1 rather than 0, which is more natural for a numbered list shown to a user.",
            command="Write"),
         EQ("Explain how a program can check whether a phrase is a palindrome, ignoring spaces and capital letters.", 4, [
             MP("Convert the phrase to a single case", ["lower", "upper", "same case", "case"]),
@@ -1534,7 +1534,7 @@ print(f"Range:  {max(marks) - min(marks)}")
             MP("Uses min to find the lowest", ["min"]),
             MP("Uses sum divided by len for the mean", ["sum", "len", "/"]),
             MP("Prints all three results", ["print"]),
-        ], "marks = [67, 82, 45, 91, 58]\n\nprint(f\"Highest: {max(marks)}\")\nprint(f\"Lowest:  {min(marks)}\")\nprint(f\"Mean:    {sum(marks) / len(marks):.1f}\")\n\nThe built in functions max, min, sum and len all take the list directly, so no loop is needed at all. The mean is the total divided by how many items there are, and len is used rather than typing 5 so that the program still works correctly if marks are added or removed later.",
+        ], "```python\nmarks = [67, 82, 45, 91, 58]\n\nprint(f\"Highest: {max(marks)}\")\nprint(f\"Lowest:  {min(marks)}\")\nprint(f\"Mean:    {sum(marks) / len(marks):.1f}\")\n```\n\nThe built in functions max, min, sum and len all take the list directly, so no loop is needed at all. The mean is the total divided by how many items there are, and len is used rather than typing 5 so that the program still works correctly if marks are added or removed later.",
            command="Write"),
         EQ("Explain the difference between `numbers.remove(3)` and `del numbers[3]`.", 3, [
             MP("remove searches for the value 3 and deletes the first match", ["value", "searches", "first match", "by value"]),
@@ -1826,7 +1826,7 @@ help(area_of_circle)
             MP("Applies the subtraction of 32 first", ["- 32", "minus 32"]),
             MP("Multiplies by 5 and divides by 9", ["* 5", "/ 9", "5/9"]),
             MP("Returns the result rather than printing it", ["return"]),
-        ], "def convert_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n\nprint(convert_to_celsius(212))    # 100.0\n\nThe brackets around the subtraction are essential, because without them Python would multiply by 5 before subtracting 32 and give the wrong answer. The function returns the value rather than printing it, so the result can be stored, rounded, or used in a further calculation by whatever called it.",
+        ], "```python\ndef convert_to_celsius(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n\nprint(convert_to_celsius(212))    # 100.0\n```\n\nThe brackets around the subtraction are essential, because without them Python would multiply by 5 before subtracting 32 and give the wrong answer. The function returns the value rather than printing it, so the result can be stored, rounded, or used in a further calculation by whatever called it.",
            command="Write"),
         EQ("Explain what is meant by the scope of a variable and why local variables are usually preferred.", 4, [
             MP("Scope is the region of the program where a variable can be accessed", ["region", "accessed", "visible", "part of the program"]),
@@ -1847,7 +1847,7 @@ help(area_of_circle)
             MP("Calculates the total and divides by the number of items", ["sum", "len", "/", "average"]),
             MP("Uses return", ["return"]),
             MP("Explains that returning allows the value to be reused elsewhere", ["reused", "stored", "further calculation", "used again", "flexible"]),
-        ], "def mean(numbers):\n    return sum(numbers) / len(numbers)\n\naverage = mean([4, 8, 15, 16, 23])\nprint(f\"The mean is {average:.2f}\")\n\nThe function should return the value rather than printing it because returning keeps the function general and reusable. The calling code can then decide what to do with the answer: display it, round it, compare it with another average, store it in a file or use it in a further calculation. A function that printed the mean directly would be locked to one use and could not be built on, and it would also be far harder to test automatically, because a test can compare a returned value against an expected one but cannot easily check what was printed.",
+        ], "```python\ndef mean(numbers):\n    return sum(numbers) / len(numbers)\n\naverage = mean([4, 8, 15, 16, 23])\nprint(f\"The mean is {average:.2f}\")\n```\n\nThe function should return the value rather than printing it because returning keeps the function general and reusable. The calling code can then decide what to do with the answer: display it, round it, compare it with another average, store it in a file or use it in a further calculation. A function that printed the mean directly would be locked to one use and could not be built on, and it would also be far harder to test automatically, because a test can compare a returned value against an expected one but cannot easily check what was printed.",
            command="Write"),
     ],
 )
@@ -2147,7 +2147,7 @@ This function cannot crash and cannot return an invalid value. That is what robu
             MP("Converts each line into a number", ["int(", "float(", "strip", "convert"]),
             MP("Calculates and prints the average", ["sum", "len", "average", "print"]),
             MP("Catches FileNotFoundError with a helpful message", ["filenotfounderror", "does not exist", "not found", "message"]),
-        ], "try:\n    with open(\"marks.txt\", \"r\") as file:\n        marks = [int(line.strip()) for line in file if line.strip()]\n    if len(marks) == 0:\n        print(\"The file is empty.\")\n    else:\n        print(f\"Average: {sum(marks) / len(marks):.1f}\")\nexcept FileNotFoundError:\n    print(\"marks.txt could not be found.\")\nexcept ValueError:\n    print(\"The file contains something that is not a number.\")\n\nUsing with open means the file closes automatically. Each line is stripped of its newline before being converted, and blank lines are skipped. The empty file case is checked separately, because dividing by zero would otherwise raise its own error. Two specific exceptions are caught rather than using a bare except, so genuine bugs in the code are not hidden.",
+        ], "```python\ntry:\n    with open(\"marks.txt\", \"r\") as file:\n        marks = [int(line.strip()) for line in file if line.strip()]\n    if len(marks) == 0:\n        print(\"The file is empty.\")\n    else:\n        print(f\"Average: {sum(marks) / len(marks):.1f}\")\nexcept FileNotFoundError:\n    print(\"marks.txt could not be found.\")\nexcept ValueError:\n    print(\"The file contains something that is not a number.\")\n```\n\nUsing with open means the file closes automatically. Each line is stripped of its newline before being converted, and blank lines are skipped. The empty file case is checked separately, because dividing by zero would otherwise raise its own error. Two specific exceptions are caught rather than using a bare except, so genuine bugs in the code are not hidden.",
            command="Write"),
         EQ("Explain the difference between opening a file in write mode and append mode.", 3, [
             MP("Write mode erases everything already in the file", ["pair: write ~ erases / deletes / overwrites / clears / removes / empties / wipes / is lost / data previously stored"]),
@@ -2443,7 +2443,7 @@ This gives clean syntax with full control. The validation runs every time, but t
             MP("Assigns the parameters to attributes using self", ["self.width", "self.height", "self."]),
             MP("Defines a method taking self", ["def area(self)", "def", "self"]),
             MP("Returns width multiplied by height", ["return", "* self.height", "width * height"]),
-        ], "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n\nr = Rectangle(5, 3)\nprint(r.area())     # 15\n\nThe constructor runs automatically when a Rectangle is created and stores the width and height as attributes of that particular object. The area method takes self as its first parameter so that it can access those attributes, and it returns the result rather than printing it, so the value can be used in further calculations.",
+        ], "```python\nclass Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n\nr = Rectangle(5, 3)\nprint(r.area())     # 15\n```\n\nThe constructor runs automatically when a Rectangle is created and stores the width and height as attributes of that particular object. The area method takes self as its first parameter so that it can access those attributes, and it returns the result rather than printing it, so the value can be used in further calculations.",
            command="Write"),
         EQ("Explain what is meant by encapsulation and why it is useful.", 4, [
             MP("Data and the methods that operate on it are bundled together in a class", ["bundled", "together", "combined", "in one place", "data and methods"]),
@@ -2769,7 +2769,7 @@ One loop updates everything, whatever it is. That is the pattern behind every ga
             MP("Defines a speak method with the same name", ["def speak", "speak(self)"]),
             MP("Returns or prints a dog specific sound", ["woof", "bark", "return"]),
             MP("Explains that the subclass version replaces the parent version for objects of that class", ["replaces", "instead of", "used in place", "subclass version", "overrides"]),
-        ], "class Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nOverriding means defining a method in a subclass that has the same name as one in its parent class. When that method is called on an object of the subclass, Python uses the subclass version rather than the inherited one, so a Dog object returns Woof while another Animal subclass returns something different. The parent's version is not removed and can still be reached using super().speak() if the subclass wants to extend the original behaviour rather than replace it entirely.",
+        ], "```pycode\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n```\n\nOverriding means defining a method in a subclass that has the same name as one in its parent class. When that method is called on an object of the subclass, Python uses the subclass version rather than the inherited one, so a Dog object returns Woof while another Animal subclass returns something different. The parent's version is not removed and can still be reached using super().speak() if the subclass wants to extend the original behaviour rather than replace it entirely.",
            command="Write"),
         EQ("Explain the difference between inheritance and composition, and state when each should be used.", 4, [
             MP("Inheritance expresses an is a relationship", ["is a relationship", "is a relationship", "is a kind of", "inherits", "subclass", "kind of"]),
@@ -3088,7 +3088,7 @@ This program validates every input, gives clear error messages, updates its summ
             MP("Defines a function that reads the entry", ["def", "get()", "function"]),
             MP("Updates the label using config or a StringVar", ["config", "stringvar", "set("]),
             MP("Attaches the function to the button with command and starts mainloop", ["command=", "mainloop"]),
-        ], "import tkinter as tk\n\ndef show_text():\n    result.config(text=\"You typed: \" + entry.get())\n\nwindow = tk.Tk()\nwindow.title(\"Echo\")\n\nentry = tk.Entry(window, width=30)\nentry.pack(pady=10)\n\ntk.Button(window, text=\"Show\", command=show_text).pack()\n\nresult = tk.Label(window, text=\"\")\nresult.pack(pady=10)\n\nwindow.mainloop()\n\nThe function is passed to command without brackets, so it is called when the button is clicked rather than immediately when the program starts. The function reads the current contents of the entry with get and updates the label using config. Every widget is packed, otherwise none of them would appear.",
+        ], "```pycode\nimport tkinter as tk\n\ndef show_text():\n    result.config(text=\"You typed: \" + entry.get())\n\nwindow = tk.Tk()\nwindow.title(\"Echo\")\n\nentry = tk.Entry(window, width=30)\nentry.pack(pady=10)\n\ntk.Button(window, text=\"Show\", command=show_text).pack()\n\nresult = tk.Label(window, text=\"\")\nresult.pack(pady=10)\n\nwindow.mainloop()\n```\n\nThe function is passed to command without brackets, so it is called when the button is clicked rather than immediately when the program starts. The function reads the current contents of the entry with get and updates the label using config. Every widget is packed, otherwise none of them would appear.",
            command="Write"),
         EQ("Explain why input taken from a tkinter Entry widget should be validated before it is used.", 3, [
             MP("Entry.get() always returns a string, whatever the user typed", ["string", "text", "always returns"]),
@@ -3521,7 +3521,7 @@ pygame.quit()
             MP("Creates an image and a rect for the sprite", ["self.image", "self.rect", "get_rect"]),
             MP("Defines update to increase the y coordinate", ["def update", "rect.y +=", "moves down"]),
             MP("Removes the sprite with kill() when it passes the bottom of the screen", ["kill()", "top > height", "off screen"]),
-        ], "class Coin(pygame.sprite.Sprite):\n    def __init__(self, x, y):\n        super().__init__()\n        self.image = pygame.Surface((20, 20), pygame.SRCALPHA)\n        pygame.draw.circle(self.image, (202, 171, 213), (10, 10), 10)\n        self.rect = self.image.get_rect(topleft=(x, y))\n        self.speed = 4\n\n    def update(self):\n        self.rect.y += self.speed\n        if self.rect.top > HEIGHT:\n            self.kill()\n\nThe class inherits from pygame.sprite.Sprite so it can be added to a group, and super().__init__() must be called or the sprite machinery will not be set up. Every sprite needs an image and a rect, because groups use those to draw and position it. The update method increases y each frame, since y increases downwards in pygame, and calls kill once the top of the coin has passed the bottom of the screen, which removes it from every group it belongs to so it is no longer updated or drawn.",
+        ], "```pycode\nclass Coin(pygame.sprite.Sprite):\n    def __init__(self, x, y):\n        super().__init__()\n        self.image = pygame.Surface((20, 20), pygame.SRCALPHA)\n        pygame.draw.circle(self.image, (202, 171, 213), (10, 10), 10)\n        self.rect = self.image.get_rect(topleft=(x, y))\n        self.speed = 4\n\n    def update(self):\n        self.rect.y += self.speed\n        if self.rect.top > HEIGHT:\n            self.kill()\n```\n\nThe class inherits from pygame.sprite.Sprite so it can be added to a group, and super().__init__() must be called or the sprite machinery will not be set up. Every sprite needs an image and a rect, because groups use those to draw and position it. The update method increases y each frame, since y increases downwards in pygame, and calls kill once the top of the coin has passed the bottom of the screen, which removes it from every group it belongs to so it is no longer updated or drawn.",
            command="Write"),
         EQ("Explain why clock.tick(60) is used in a pygame game loop and what would happen without it.", 3, [
             MP("It limits the loop to a maximum of 60 iterations per second", ["limits", "caps", "60 times", "frames per second", "maximum"]),

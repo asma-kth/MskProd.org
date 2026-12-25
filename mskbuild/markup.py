@@ -29,6 +29,7 @@ Inline syntax
 """
 import html
 import re
+import textwrap
 
 from .util import slugify
 
@@ -175,6 +176,10 @@ CALLOUTS = {
 }
 
 
+_LAID_OUT = re.compile(r"( {4,}|\t)\S")
+_LISTED = re.compile(r"(\d+\.|[-+|])\s")
+
+
 def render(src: str) -> str:
     lines = (src or "").strip("\n").split("\n")
     out, i, n = [], 0, len(lines)
@@ -204,6 +209,19 @@ def render(src: str) -> str:
                 body = "\n".join(l[cut:] if len(l) >= cut else l for l in buf)
             out.append(code_block(body.rstrip(), lang))
             continue
+
+        # Two or more indented lines after a gap are laid out by hand: a sum in columns, a tree of
+        # folders, working line by line. Their line breaks and spaces are kept, and a "+ " in a sum
+        # is not a list. A program goes in a fence, which names its language.
+        if _LAID_OUT.match(line) and (i == 0 or not lines[i - 1].strip()) and not _LISTED.match(stripped):
+            j = i
+            while j < n and (re.match(r"\s{2,}\S", lines[j]) or
+                             (not lines[j].strip() and j + 1 < n and _LAID_OUT.match(lines[j + 1]))):
+                j += 1
+            if j - i > 1:
+                out.append(code_block(textwrap.dedent("\n".join(lines[i:j])), "text"))
+                i = j
+                continue
 
         # heading
         # The standalone pages (about, privacy, accessibility, how to revise)

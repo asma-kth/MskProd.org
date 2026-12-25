@@ -221,11 +221,13 @@ A **sequence** is a set of instructions carried out **in order**, one after anot
 
 Computers are extremely literal. They do exactly what you say, in exactly the order you say it, which is why a program that seems obviously correct can still do something ridiculous.
 
-    when green flag clicked
-    say "Hello!" for 2 seconds
-    move 100 steps
-    turn 90 degrees
-    move 100 steps
+```scratch
+when green flag clicked
+say "Hello!" for 2 seconds
+move 100 steps
+turn 90 degrees
+move 100 steps
+```
 
 Swap two of those blocks and the sprite ends up somewhere completely different.
 
@@ -236,13 +238,15 @@ Swap two of those blocks and the sprite ends up somewhere completely different.
 
 **Selection** means the program **chooses** what to do based on a condition.
 
-    if <touching edge?> then
-        turn 180 degrees
+```scratch
+if <touching edge?> then
+    turn 180 degrees
 
-    if <score > 10> then
-        say "You win!"
-    else
-        say "Keep going"
+if <score > 10> then
+    say "You win!"
+else
+    say "Keep going"
+```
 
 The `if ... else` block gives two paths. Only one of them runs.
 
@@ -259,10 +263,12 @@ A condition is a question with a yes or no answer:
 
 A **variable** is a named box that stores a value which can change while the program runs.
 
-    set score to 0
-    change score by 1
-    set lives to 3
-    change lives by -1
+```scratch
+set score to 0
+change score by 1
+set lives to 3
+change lives by -1
+```
 
 Common uses: score, lives, timer, player name, level number.
 
@@ -280,9 +286,11 @@ Common uses: score, lives, timer, player name, level number.
 
 Drawing a square:
 
-    repeat 4
-        move 100 steps
-        turn 90 degrees
+```scratch
+repeat 4
+    move 100 steps
+    turn 90 degrees
+```
 
 Four sides, four identical steps. Writing it out four times would work, but the loop is shorter, clearer and easier to change into a pentagon.
 
@@ -299,11 +307,13 @@ An **event** starts a script when something happens.
 
 **Two sprites can respond to the same event.** Blocks in one script run in sequence, but separate scripts do not wait for each other. Predict what happens when the green flag is clicked:
 
-    Cat:  when green flag clicked
-          say "Hello!" for 2 seconds
+```scratch
+Cat:  when green flag clicked
+      say "Hello!" for 2 seconds
 
-    Dog:  when green flag clicked
-          move 100 steps
+Dog:  when green flag clicked
+      move 100 steps
+```
 
 Both scripts start at the same moment, so the dog moves while the cat is still speaking. It does not wait for the cat to finish.
 
@@ -430,7 +440,7 @@ The top level at Key Stage 3 is about **explaining choices**, not just making th
             MP("Uses an if else block", ["else", "if else"]),
             MP("Condition tests whether the score is 10 or more", ["score", "> 9", ">= 10", "= 10", "10"]),
             MP("Correct message in each branch", ["well done", "keep trying", "say"]),
-        ], "if <score > 9> then\n    say \"Well done\"\nelse\n    say \"Keep trying\"\n\nThe if else block gives two paths and only one of them runs. The condition checks whether the score has reached 10, and because Scratch has a greater than block rather than a greater than or equal to block, testing for greater than 9 is the usual way to include 10 itself.",
+        ], "```scratch\nif <score > 9> then\n    say \"Well done\"\nelse\n    say \"Keep trying\"\n```\n\nThe if else block gives two paths and only one of them runs. The condition checks whether the score has reached 10, and because Scratch has a greater than block rather than a greater than or equal to block, testing for greater than 9 is the usual way to include 10 itself.",
            command="Write"),
     ],
 )
@@ -679,7 +689,7 @@ Reaching the top level in Year 7 Python is about **explaining what your code doe
             MP("Uses an if statement with a correct condition", [">= 12", "> 11"]),
             MP("Prints a suitable message when old enough", ["print", "can watch", "old enough", "yes"]),
             MP("Uses else to print a message when not old enough", ["else", "too young", "not old enough"]),
-        ], "name = input(\"What is your name? \")\nage = int(input(\"How old are you? \"))\n\nif age >= 12:\n    print(name + \", you can watch a 12 rated film.\")\nelse:\n    print(name + \", you are too young for a 12 rated film.\")\n\nThe name is read as a string, which is correct because it is text. The age is converted to an integer so it can be compared with a number. The condition uses greater than or equal to, so someone who is exactly 12 is correctly allowed.",
+        ], "```python\nname = input(\"What is your name? \")\nage = int(input(\"How old are you? \"))\n\nif age >= 12:\n    print(name + \", you can watch a 12 rated film.\")\nelse:\n    print(name + \", you are too young for a 12 rated film.\")\n```\n\nThe name is read as a string, which is correct because it is text. The age is converted to an integer so it can be compared with a number. The condition uses greater than or equal to, so someone who is exactly 12 is correctly allowed.",
            command="Write"),
         EQ("State the purpose of the int() function and the str() function in Python.", 2, [
             MP("int() converts a value into a whole number", ["int", "whole number", "integer", "converts to a number"]),
@@ -1798,7 +1808,7 @@ The top level in Year 8 Python is about **choosing the right tool and explaining
             MP("Takes input and converts it to a number", ["int(input", "input", "convert"]),
             MP("Adds each number to the list", ["append", "add", "store"]),
             MP("Calculates and prints the total and average", ["sum", "total", "len", "average", "print", "/ 5"]),
-        ], "numbers = []\n\nfor i in range(5):\n    value = int(input(\"Enter a number: \"))\n    numbers.append(value)\n\ntotal = sum(numbers)\naverage = total / len(numbers)\n\nprint(\"Total:\", total)\nprint(\"Average:\", average)\n\nAn empty list is created first. The for loop runs five times, and each time it reads a number, converts it from the text returned by input into an integer, and appends it to the list. After the loop the built in sum function adds up the list and dividing by len gives the average.",
+        ], "```python\nnumbers = []\n\nfor i in range(5):\n    value = int(input(\"Enter a number: \"))\n    numbers.append(value)\n\ntotal = sum(numbers)\naverage = total / len(numbers)\n\nprint(\"Total:\", total)\nprint(\"Average:\", average)\n```\n\nAn empty list is created first. The for loop runs five times, and each time it reads a number, converts it from the text returned by input into an integer, and appends it to the list. After the loop the built in sum function adds up the list and dividing by len gives the average.",
            command="Write"),
         EQ("Explain what validation is and describe one validation check that could be used when asking for a percentage mark.", 3, [
             MP("Validation checks that input is sensible before it is used", ["checks", "sensible", "before", "suitable", "acceptable"]),
@@ -2037,7 +2047,7 @@ The top level here comes from **explaining why a spreadsheet is the right tool**
             MP("Uses a nested IF function", ["if(", "nested", "if within"]),
             MP("Tests the highest condition first", ["70", ">=70", "merit first"]),
             MP("Correct outcomes for all three cases", ["merit", "pass", "fail"]),
-        ], "=IF(B2>=70,\"Merit\",IF(B2>=50,\"Pass\",\"Fail\"))\n\nThe outer IF tests the most restrictive condition first, so a mark of 85 is correctly given Merit. Only if that condition is false does the spreadsheet evaluate the inner IF, which then checks for 50 or above and gives Pass, with Fail as the final alternative. Testing the conditions in the wrong order would mean a mark of 85 was caught by the 50 test and wrongly labelled Pass.",
+        ], "```formula\n=IF(B2>=70,\"Merit\",IF(B2>=50,\"Pass\",\"Fail\"))\n```\n\nThe outer IF tests the most restrictive condition first, so a mark of 85 is correctly given Merit. Only if that condition is false does the spreadsheet evaluate the inner IF, which then checks for 50 or above and gives Pass, with Fail as the final alternative. Testing the conditions in the wrong order would mean a mark of 85 was caught by the 50 test and wrongly labelled Pass.",
            command="Write"),
         EQ("A student has created a spreadsheet to model the cost of a school trip. Explain two features of a well designed spreadsheet model.", 4, [
             MP("Input values are kept in clearly labelled cells rather than inside formulas", ["input", "separate", "labelled", "own cells", "not in formulas"]),
@@ -2513,7 +2523,7 @@ The top level here is about **explaining why**, not just knowing which tag does 
             MP("Correct paragraph tags", ["<p>", "</p>", "paragraph"]),
             MP("Correct img tag with a src attribute", ["<img", "src="]),
             MP("Suitable alt text describing the image", ["alt=", "alt text", "describing"]),
-        ], "<h1>Welcome</h1>\n<p>This is a paragraph of text about the website.</p>\n<img src=\"dog.jpg\" alt=\"A golden retriever running across a field\">\n\nThe h1 tag marks the most important heading on the page. The paragraph tags open and close around the text. The img tag is self closing and needs a src attribute giving the file name, plus an alt attribute describing what the image shows so that people using a screen reader still receive the information.",
+        ], "```html\n<h1>Welcome</h1>\n<p>This is a paragraph of text about the website.</p>\n<img src=\"dog.jpg\" alt=\"A golden retriever running across a field\">\n```\n\nThe h1 tag marks the most important heading on the page. The paragraph tags open and close around the text. The img tag is self closing and needs a src attribute giving the file name, plus an alt attribute describing what the image shows so that people using a screen reader still receive the information.",
            command="Write"),
         EQ("Explain why it is better to use an external stylesheet than to write styles inline on each element.", 3, [
             MP("One stylesheet can be linked from every page of the site", ["every page", "all pages", "one file", "shared"]),
@@ -3267,7 +3277,7 @@ The top level in Year 9 Python is about **writing programs that survive contact 
             MP("Calculates the total of the list", ["sum", "total", "add"]),
             MP("Divides by the number of items", ["len", "divide", "/ len", "count"]),
             MP("Uses return to send the answer back", ["return"]),
-        ], "def average(numbers):\n    total = sum(numbers)\n    return total / len(numbers)\n\nThe function takes the list as a parameter called numbers. The built in sum function adds every value in the list, and dividing that total by len(numbers), which gives how many items there are, produces the mean. The return statement sends the answer back to the code that called the function, so it can be printed or stored.",
+        ], "```pycode\ndef average(numbers):\n    total = sum(numbers)\n    return total / len(numbers)\n```\n\nThe function takes the list as a parameter called numbers. The built in sum function adds every value in the list, and dividing that total by len(numbers), which gives how many items there are, produces the mean. The return statement sends the answer back to the code that called the function, so it can be printed or stored.",
            command="Write"),
         EQ("Explain the difference between opening a file in write mode and in append mode, and state when each should be used.", 3, [
             MP("Write mode erases the existing contents of the file", ["erase", "delete", "overwrite", "removes", "clears"]),
@@ -3287,7 +3297,7 @@ The top level in Year 9 Python is about **writing programs that survive contact 
             MP("Opens the file in append mode", ["append", "open"]),
             MP("Writes the name and score to the file", ["write", "file.write"]),
             MP("Closes the file, or uses with open", ["close", "with open"]),
-        ], "name = input(\"Enter the name: \")\nscore = input(\"Enter the score: \")\n\nwith open(\"scores.txt\", \"a\") as file:\n    file.write(name + \",\" + score + \"\\n\")\n\nprint(\"Score saved.\")\n\nThe file is opened in append mode, which is essential here because write mode would delete every score already stored. The name and score are written on one line separated by a comma so they can be split apart when the file is read back, and the newline character puts each record on its own line. Using with open means the file is closed automatically once the block finishes, even if an error occurs.",
+        ], "```python\nname = input(\"Enter the name: \")\nscore = input(\"Enter the score: \")\n\nwith open(\"scores.txt\", \"a\") as file:\n    file.write(name + \",\" + score + \"\\n\")\n\nprint(\"Score saved.\")\n```\n\nThe file is opened in append mode, which is essential here because write mode would delete every score already stored. The name and score are written on one line separated by a comma so they can be split apart when the file is read back, and the newline character puts each record on its own line. Using with open means the file is closed automatically once the block finishes, even if an error occurs.",
            command="Write"),
     ],
 )

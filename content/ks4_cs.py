@@ -4026,7 +4026,7 @@ Paper 2 is dominated by this topic, and the difference between grades is almost 
             MP("Maintains a running total", ["total", "sum", "total = total +", "running"]),
             MP("Divides the total by 5 to find the average", ["divide", "/ 5", "average", "mean"]),
             MP("Outputs the average", ["print", "output", "display", "show"]),
-        ], "array numbers[5]\ntotal = 0\nfor i = 0 to 4\n    numbers[i] = input(\"Enter a number\")\n    total = total + numbers[i]\nnext i\naverage = total / 5\nprint(\"The average is \" + average)\n\nThe array is declared with five elements, which have indexes 0 to 4. A count controlled loop runs five times, taking a number from the user on each pass, storing it at the current index and adding it to a running total. After the loop finishes, the total is divided by 5 to give the average, which is then output.",
+        ], "```pseudo\narray numbers[5]\ntotal = 0\nfor i = 0 to 4\n    numbers[i] = input(\"Enter a number\")\n    total = total + numbers[i]\nnext i\naverage = total / 5\nprint(\"The average is \" + average)\n```\n\nThe array is declared with five elements, which have indexes 0 to 4. A count controlled loop runs five times, taking a number from the user on each pass, storing it at the current index and adding it to a running total. After the loop finishes, the total is divided by 5 to give the average, which is then output.",
            command="Write"),
         EQ("Explain what is meant by making an algorithm more efficient, and give two ways an algorithm could be made more efficient.", 4, [
             MP("Efficiency means producing the same result using fewer steps or less memory", ["fewer steps", "less memory", "same result", "fewer operations", "resources"]),
@@ -4652,7 +4652,7 @@ Programming marks are won by **completeness**, not cleverness.
             MP("Stops the loop when 0 is entered", ["== 0", "!= 0", "zero", "stop", "break"]),
             MP("Adds each valid number to the total and increments the counter", ["total = total +", "total +=", "count = count + 1", "count +=", "increment"]),
             MP("Outputs both the count and the total after the loop", ["print", "output", "display", "count", "total"]),
-        ], "count = 0\ntotal = 0\nnumber = int(input(\"Enter a number, or 0 to finish: \"))\n\nwhile number != 0:\n    total = total + number\n    count = count + 1\n    number = int(input(\"Enter a number, or 0 to finish: \"))\n\nprint(\"You entered\", count, \"numbers\")\nprint(\"Their total is\", total)\n\nThe counter and total are initialised to zero before the loop. The first number is read before the loop so that the condition can be tested. The while loop continues for as long as the number entered is not 0, adding each value to the running total, increasing the counter and then reading the next number. When 0 is entered the loop ends without counting the 0 itself, and the count and total are output.",
+        ], "```python\ncount = 0\ntotal = 0\nnumber = int(input(\"Enter a number, or 0 to finish: \"))\n\nwhile number != 0:\n    total = total + number\n    count = count + 1\n    number = int(input(\"Enter a number, or 0 to finish: \"))\n\nprint(\"You entered\", count, \"numbers\")\nprint(\"Their total is\", total)\n```\n\nThe counter and total are initialised to zero before the loop. The first number is read before the loop so that the condition can be tested. The while loop continues for as long as the number entered is not 0, adding each value to the running total, increasing the counter and then reading the next number. When 0 is entered the loop ends without counting the 0 itself, and the count and total are output.",
            command="Write"),
         EQ("A program contains the following selection statement, which is intended to award grades. Explain why a mark of 85 would be given the wrong grade.\n\nif mark >= 40 then print(\"Pass\") elseif mark >= 70 then print(\"Distinction\") endif", 3, [
             MP("The conditions are tested in order from the top", ["order", "in turn", "first", "top", "sequence"]),
@@ -5024,9 +5024,11 @@ myFile.close()
         Section("SQL", """
 **SQL**, Structured Query Language, is used to search and manipulate data in a database. J277 requires `SELECT`, `FROM` and `WHERE`.
 
-    SELECT  which columns you want
-    FROM    which table
-    WHERE   which rows to include
+```sql
+SELECT  which columns you want
+FROM    which table
+WHERE   which rows to include
+```
 
 ### Examples
 
@@ -5207,7 +5209,7 @@ This topic covers a lot of ground, so target the marks that are most reliably av
             MP("Uses SELECT with the correct columns Name and Grade", ["select name", "name, grade", "select"]),
             MP("Uses FROM with the correct table name", ["from students"]),
             MP("Uses WHERE with the correct condition", ["where grade", ">= 7", "greater than or equal"]),
-        ], "SELECT Name, Grade FROM Students WHERE Grade >= 7\n\nThe SELECT clause names the two columns required rather than using an asterisk, FROM names the table being queried, and WHERE restricts the rows returned to those where the Grade column holds a value of 7 or above. No quotation marks are used around 7 because it is a number, not text.",
+        ], "```sql\nSELECT Name, Grade FROM Students WHERE Grade >= 7\n```\n\nThe SELECT clause names the two columns required rather than using an asterisk, FROM names the table being queried, and WHERE restricts the rows returned to those where the Grade column holds a value of 7 or above. No quotation marks are used around 7 because it is a number, not text.",
            command="Write"),
         EQ("Explain two benefits of using subroutines in a program.", 4, [
             MP("Code that is needed in several places is written only once", ["once", "repeat", "reuse", "duplication", "not repeated"]),
@@ -5228,7 +5230,7 @@ This topic covers a lot of ground, so target the marks that are most reliably av
             MP("Removes the newline character or otherwise cleans the line", ["strip", "trim", "replace", "clean", "rstrip"]),
             MP("Tests whether the first character is A", ["[0]", "starts with", "first character", "== \"a\"", "left(1)"]),
             MP("Outputs matching names and closes the file", ["print", "output", "close"]),
-        ], "file = open(\"names.txt\", \"r\")\n\nfor line in file:\n    name = line.strip()\n    if name[0].upper() == \"A\":\n        print(name)\n\nfile.close()\n\nThe file is opened in read mode and each line is processed in turn. The strip method removes the newline character from the end of each line so that the name is clean. The first character of the name is converted to uppercase and compared with A, so that names beginning with either a capital or a lowercase a are matched, and matching names are printed. The file is closed once every line has been processed.",
+        ], "```pycode\nfile = open(\"names.txt\", \"r\")\n\nfor line in file:\n    name = line.strip()\n    if name[0].upper() == \"A\":\n        print(name)\n\nfile.close()\n```\n\nThe file is opened in read mode and each line is processed in turn. The strip method removes the newline character from the end of each line so that the name is clean. The first character of the name is converted to uppercase and compared with A, so that names beginning with either a capital or a lowercase a are matched, and matching names are printed. The file is closed once every line has been processed.",
            command="Write"),
         EQ("Explain the difference between a local variable and a global variable, and state one reason why local variables are usually preferred.", 4, [
             MP("A local variable only exists inside the subroutine where it is declared", ["local", "inside", "only within", "subroutine", "cannot be accessed outside"]),
