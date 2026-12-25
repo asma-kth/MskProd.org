@@ -280,8 +280,11 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-reset-progress]");
     if (!b) return;
-    if (!window.confirm("Clear every saved score and note in this browser?")) return;
-    ["seen", "quiz", "exam", "papers", "theme", "mascot", "streak", "pixelrun", "levelup"].forEach(store.del);
+    if (!window.confirm("Clear everything this site has saved in this browser?")) return;
+    try {
+      // the site's own names for things: cc-studio is the Web Studio's
+      Object.keys(localStorage).forEach(function (k) { if (/^(mskprod|cc-studio):/.test(k)) localStorage.removeItem(k); });
+    } catch (e) { /* storage is blocked, so there is nothing to clear */ }
     window.location.reload();
   });
 

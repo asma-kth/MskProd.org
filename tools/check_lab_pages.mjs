@@ -340,7 +340,11 @@ parts.links = async () => {
     const over = await c.evaluate((a) => { let h = a; while (h && !(h.previousElementSibling && h.previousElementSibling.matches("h2"))) h = h.previousElementSibling || h.parentElement; const all = [...document.querySelectorAll("article h2")].filter((x) => x.compareDocumentPosition(a) & 4); return all.length ? all[all.length - 1].textContent.trim() : ""; }); same(over, lab.lesson, lab.slug + " card comes after"); same(await c.getAttribute("href"), lab.url, lab.slug + " card goes to");
     await p.goto(BASE + lab.url); same(await p.locator("#primaryNav a[aria-current=page]").getAttribute("href"), "/ks3/", lab.slug + " in the menu"); const back = await p.locator(".lab-way.is-mid").getAttribute("href"); await p.goto(BASE + back); ok(await p.evaluate(() => !!document.getElementById(decodeURIComponent(location.hash.slice(1)))), `${lab.slug}: ${back} goes nowhere`);
   }
-  await axe(p, "a lesson with its card"); await done(p);
+  await axe(p, "a lesson with its card");
+  // the privacy page's button leaves nothing behind
+  await p.evaluate(() => { for (const k of ["mskprod:lab", "mskprod:lab:python-loops", "mskprod:lab-size", "mskprod:typing", "mskprod:recall", "cc-studio:last"]) localStorage.setItem(k, "1"); localStorage.setItem("another", "1"); });
+  await p.goto(BASE + "/privacy/"); p.once("dialog", (d) => d.accept()); await Promise.all([p.waitForNavigation(), p.click("[data-reset-progress]")]);
+  same((await p.evaluate(() => Object.keys(localStorage).filter((k) => !/^mskprod:(streak|seen|mascot)$/.test(k)))).join(), "another", "what the clear button leaves"); await done(p);
 };
 
 /* ---------------------------------------------------------------------- go */
