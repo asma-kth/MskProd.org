@@ -99,7 +99,9 @@ def code(lines, name="main.py", ticks=False):
         text, gaps, _ = split_marks(raw)
         cols = max(cols, len(text))
         cls = "lab-line" + (" is-new" if new else "") + (" has-gap" if gaps else "")
-        rows.append('<div class="%s"><span class="lab-no">%d</span><code>%s</code></div>' % (cls, n, line_html(raw, new) or " "))
+        deep = len(text) - len(text.lstrip())
+        rows.append('<div class="%s"%s><span class="lab-no">%d</span><code>%s</code></div>'
+                    % (cls, ' style="--in:%d"' % deep if deep and text.strip() else "", n, line_html(raw, new) or " "))
         if raw.strip():
             said.append("Line %d: %s" % (n, _said(raw)))
     return ('<figure class="lab-pic lab-pic-code%s" role="img" aria-label="%s" style="--cols:%d">'

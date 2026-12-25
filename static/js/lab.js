@@ -657,7 +657,7 @@
       card.style.width = Math.min(1360, Math.max(620, cols * 9.7 + 110)) + "px";
       card.innerHTML = "<header><b>Task " + (now + 1) + ": " + esc(t.title) + "</b><span>" + esc(data.name) + "</span></header>" +
         '<div class="lab-pic lab-pic-code"><div class="lab-pic-bar"><i></i><i></i><i></i><span>main.py</span></div><div class="lab-lines">' +
-        lines.map(function (l, i) { return '<div class="lab-line"><span class="lab-no">' + (i + 1) + "</span><code>" + (colour(l) || " ") + "</code></div>"; }).join("") + "</div></div>" +
+        lines.map(function (l, i) { return '<div class="lab-line" style="--in:' + /^ */.exec(l)[0].length + '"><span class="lab-no">' + (i + 1) + "</span><code>" + (colour(l) || " ") + "</code></div>"; }).join("") + "</div></div>" +
         (shown.length ? '<div class="lab-pic lab-pic-screen"><div class="lab-pic-bar"><span>Screen</span></div><pre class="lab-shown">' + shown.map(function (s) {
           return s.kind === "in" ? '<b class="lab-typed">' + esc(s.text) + "</b>" : s.kind === "err" ? '<span class="lab-err">' + esc(s.text) + "</span>" : esc(s.text);
         }).join("").replace(/\s+$/, "") + "</pre></div>" : "");

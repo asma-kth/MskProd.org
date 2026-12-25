@@ -46,8 +46,10 @@ for x in lab.LABS:
     for t in x.tasks:
         row = {"title": t.title, "steps": len(t.steps), "checks": len(t.checks)}
         if x.tool == "python":
+            pictured = [k for k, s in enumerate(t.steps, 1) if s.code is not False]
+            row.update(pictured=model.plain("\\n".join(l for l, _ in t.step_code(pictured[-1]))))
             shown, res = model.run(t.model(), t.demo, t.files, t.seed, t.random, home)
-            row.update(code=t.model(), steps_make=t.final(), demo=t.demo, random="random" in t.model(), shown="".join(s for _, s in shown), wrong=t.wrong[0][0], fails=t.wrong[0][1])
+            row.update(code=t.model(), demo=t.demo, random="random" in t.model(), shown="".join(s for _, s in shown), wrong=t.wrong[0][0], fails=t.wrong[0][1])
         rows.append(row)
     out.append({"slug": x.slug, "topic": x.topic, "lesson": x.lesson, "tool": x.tool, "year": x.year, "url": x.url, "tasks": rows})
 shutil.rmtree(home)
@@ -120,11 +122,14 @@ async function write(p, code) {
   }
 }
 const finished = (p) => p.waitForFunction(() => /^(Finished|Stopped)$/.test(document.querySelector(".lab-state").textContent));
-async function run(p, answers = []) {
+const asked = (p) => p.waitForFunction(() => /^(Finished|Stopped)$/.test(document.querySelector(".lab-state").textContent) || (document.querySelector(".lab-ask input") && !document.querySelector(".lab-ask input").value)).then(() => p.locator(".lab-ask input").count());
+async function run(p, answers = [], more = []) {
   await p.click("[data-do=run]");
-  for (const a of answers) { await p.locator(".lab-ask input").fill(a); await p.keyboard.press("Enter"); await p.waitForFunction(() => !document.querySelector(".lab-ask") || !document.querySelector(".lab-ask input").value); }
+  for (const a of [...answers, ...more]) { if (!(await asked(p))) break; await p.locator(".lab-ask input").fill(a); await p.keyboard.press("Enter"); }
   await finished(p);
 }
+// what to go on typing when the computer has picked something at random
+const TRY = { "Guess the number": [...Array(20)].map((_, i) => String(i + 1)), Battleships: [...Array(25)].flatMap((_, i) => [String(Math.floor(i / 5)), String(i % 5)]) };
 const screen = (p) => p.evaluate(() => document.querySelector(".lab-screen").textContent);
 const marked = (p) => p.waitForFunction(() => { const b = document.querySelector("[data-do=check]"); return !b.hasAttribute("aria-busy") && document.querySelector(".lab-task:not([hidden]) .lab-said"); });
 async function check(p) { await p.evaluate(() => document.querySelectorAll(".lab-task:not([hidden]) .lab-said").forEach((n) => n.remove())); await p.click("[data-do=check]"); await marked(p); return p.evaluate(() => [...document.querySelectorAll(".lab-task:not([hidden]) .lab-checks > li")].map((li) => li.classList.contains("is-ok"))); }
@@ -143,13 +148,13 @@ PY.forEach((lab, at) => {
       same(await text(p, `${T} h2`), t.title, where + " title");
       same(await p.locator(`${T} .lab-dots button`).count(), i === 4 ? 3 : t.steps + 2, where + " pages");
       if (i === 0) {   // every line of the last picture is ticked once it is typed
-        await write(p, t.steps_make); await p.waitForTimeout(220);
+        await write(p, t.pictured); await p.waitForTimeout(220);
         const left = await p.evaluate(() => { const dots = () => document.querySelectorAll(".lab-task:not([hidden]) .lab-dots button"); for (let k = dots().length - 1; k >= 0; k--) { dots()[k].click(); const pic = document.querySelector(".lab-task:not([hidden]) .lab-page:not([hidden]) .has-ticks"); if (pic) return [...pic.querySelectorAll(".lab-line")].filter((l) => l.textContent.replace(/^\d+/, "").trim() && !l.classList.contains("is-typed")).map((l) => l.textContent); } return ["no picture"]; });
         same(left.length, 0, `${where}: lines without a tick ${JSON.stringify(left)}`); ok(await p.locator(`${T} .lab-next.is-ready`).count(), where + ": Next is not ready"); await p.click("[data-do=clear]");
       }
       await write(p, t.code);
       same((await p.inputValue(".lab-type")).replace(/ +$/gm, ""), t.code, where + " typed");
-      await run(p, t.demo);
+      await run(p, t.demo, TRY[t.title]);
       const got = await screen(p);
       if (!t.random) same(got.replace(/\n$/, ""), t.shown.replace(/\n$/, ""), where + " screen");
       else ok(!(await p.locator(".lab-err").count()), `${where}: stopped with ${got.slice(-200)}`);
@@ -211,7 +216,9 @@ parts["scratch screenshot"] = async () => {
   await p.click(".lab-end [data-do=snap]"); ok(/copied/i.test(await last()), "the picture of Scratch is not copied: " + (await last())); await p.waitForSelector(".lab-view img");
   const seen = await p.evaluate(async () => {
     const it = (await navigator.clipboard.read())[0], b = await createImageBitmap(await it.getType("image/png")), c = document.createElement("canvas"); c.width = b.width; c.height = b.height; const g = c.getContext("2d"); g.drawImage(b, 0, 0);
-    const d = g.getImageData(0, 0, c.width, c.height).data; let pink = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 235 && d[i + 1] < 40 && d[i + 2] > 235) pink++; return { w: b.width, h: b.height, pink: pink / (b.width * b.height) };
+    const d = g.getImageData(0, 0, c.width, c.height).data; let pink = 0; // video shifts colours a little
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 220 && d[i + 1] < 80 && d[i + 2] > 220) pink++;
+    return { w: b.width, h: b.height, pink: pink / (b.width * b.height) };
   });
   ok(seen.w > 900 && seen.pink > .4, "the copied card does not hold the other tab: " + JSON.stringify(seen)); ok(!(await p.locator(".lab-work").count()), "the card is left on the page"); await axe(p, "a Scratch lab with its picture");
   await full.close();
@@ -290,6 +297,7 @@ SIZES.forEach(([w, h, touch]) => {
               if (r.right > room.right + 1 || r.left < room.left - 1) if (!e.closest(".lab-lines, .lab-ring")) out.push(`${at}: ${e.className || e.tagName} sticks out`);
             }
             for (const e of T().querySelectorAll(".lab-page:not([hidden]) .lab-lines, .lab-hint .lab-lines, .lab-page:not([hidden]) .lab-shown")) if (e.scrollWidth > e.clientWidth + 1) out.push(`${at}: a picture of code is cut off by ${e.scrollWidth - e.clientWidth}`);
+            if (innerWidth > 1000) for (const e of T().querySelectorAll(".lab-page:not([hidden]) .lab-line code, .lab-hint .lab-line code")) if (e.offsetHeight > parseFloat(getComputedStyle(e).fontSize) * 2.6) out.push(`${at}: a line of code takes two lines: ${e.textContent.trim()}`);
             for (const e of T().querySelectorAll(".lab-nav button:not([hidden]), .lab-play, .lab-hint summary")) { const r = e.getBoundingClientRect(); if (r.width && (r.width < 24 || r.height < 24)) out.push(`${at}: ${e.className} is only ${Math.round(r.width)} by ${Math.round(r.height)}`); }
           });
         });
@@ -330,7 +338,7 @@ parts.links = async () => {
   for (const lab of LABS) {
     await p.goto(BASE + `/ks3/${lab.topic}/`); const c = p.locator(`.lab-cta[data-lab="${lab.slug}"]`); same(await c.count(), 1, lab.slug + " cards on its lesson");
     const over = await c.evaluate((a) => { let h = a; while (h && !(h.previousElementSibling && h.previousElementSibling.matches("h2"))) h = h.previousElementSibling || h.parentElement; const all = [...document.querySelectorAll("article h2")].filter((x) => x.compareDocumentPosition(a) & 4); return all.length ? all[all.length - 1].textContent.trim() : ""; }); same(over, lab.lesson, lab.slug + " card comes after"); same(await c.getAttribute("href"), lab.url, lab.slug + " card goes to");
-    await p.goto(BASE + lab.url); same(await p.locator(".site-nav a[aria-current], nav a.is-active, .site-header [aria-current]").count() > 0, true, lab.slug + " is not marked in the menu"); const back = await p.locator(".lab-way.is-mid").getAttribute("href"); await p.goto(BASE + back); ok(await p.evaluate(() => !!document.getElementById(decodeURIComponent(location.hash.slice(1)))), `${lab.slug}: ${back} goes nowhere`);
+    await p.goto(BASE + lab.url); same(await p.locator("#primaryNav a[aria-current=page]").getAttribute("href"), "/ks3/", lab.slug + " in the menu"); const back = await p.locator(".lab-way.is-mid").getAttribute("href"); await p.goto(BASE + back); ok(await p.evaluate(() => !!document.getElementById(decodeURIComponent(location.hash.slice(1)))), `${lab.slug}: ${back} goes nowhere`);
   }
   await axe(p, "a lesson with its card"); await done(p);
 };

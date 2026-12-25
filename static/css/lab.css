@@ -97,25 +97,32 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-pic-bar i:nth-child(2) { background: #F3CE87; }
 .lab-pic-bar i:nth-child(3) { background: #7BD69A; margin-right: .35rem; }
 .lab-lines, .lab-shown {
-  font-family: var(--font-mono); font-size: 13px; line-height: 1.75; font-variant-ligatures: none; overflow-x: auto;
-  font-size: clamp(9.5px, calc((100cqw - 66px) / (var(--cols, 40) * .602)), 16px);
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.75; font-variant-ligatures: none;
+  font-size: clamp(12.5px, calc((100cqw - 66px) / (var(--cols, 40) * .602)), 16px);
+}
+@container (min-width: 400px) {
+  .lab-lines, .lab-shown { font-size: clamp(11.4px, calc((100cqw - 66px) / (var(--cols, 40) * .602)), 16px); }
 }
 .lab-lines { padding: .55rem 0; }
 .lab-line { display: flex; position: relative; }
-.lab-line code { font: inherit; white-space: pre; background: none; border: 0; padding: 0 14px 0 0; color: inherit; }
+/* a line too long for a phone carries on underneath, further in than it began */
+.lab-line code {
+  font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; background: none; border: 0; color: inherit;
+  --more: calc((var(--in, 0) + 2) * 1ch); padding: 0 14px 0 var(--more); text-indent: calc(var(--more) * -1);
+}
 .lab-no { flex: none; width: 38px; padding-right: 11px; text-align: right; color: #7FA9A8; font-size: .86em; }
 .lab-line.is-new { background: rgba(253, 224, 71, .13); box-shadow: inset 4px 0 0 var(--hot); }
 .lab-line.is-new .lab-no { color: #FFF6C2; }
 .has-ticks .lab-line.is-typed .lab-no { color: transparent; }
 .has-ticks .lab-line.is-typed .lab-no::before {
-  content: ""; position: absolute; left: 11px; top: 50%; width: 15px; height: 8px; margin-top: -7px;
+  content: ""; position: absolute; left: 11px; top: 1.017em; width: 15px; height: 8px; margin-top: -7px;
   border: solid #7BE3A5; border-width: 0 0 3px 3px; transform: rotate(-45deg); transform-origin: center;
 }
 .lab-gap {
   display: inline-grid; place-items: center; min-width: 3.4ch; height: 1.42em; margin: 0 .1ch; vertical-align: middle; line-height: 1;
-  border-radius: 6px; background: var(--hot); color: #3A2F00; font-weight: 600;
+  border-radius: 6px; background: var(--hot); color: #3A2F00; font-weight: 600; text-indent: 0;
 }
-.lab-ring { position: relative; }
+.lab-ring { position: relative; white-space: pre; }
 .lab-ring::after { content: ""; position: absolute; inset: -.16em -.26em; border: 2.5px solid var(--ring); border-radius: .5em; pointer-events: none; }
 .lab-pic-screen { background: var(--screen); }
 .lab-pic-file { background: #FFFDF7; color: var(--ink); border-color: var(--border-strong); }
@@ -254,8 +261,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-work header span { font-size: 14px; color: var(--ink-muted); }
 .lab-work .lab-pic { container-type: normal; margin: 0; }
 .lab-work canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: 10px; }
-.lab-work .lab-lines, .lab-work .lab-shown { font-size: 16px; overflow: visible; }
-.lab-work .lab-line code { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.lab-work .lab-lines, .lab-work .lab-shown { font-size: 16px; }
 
 /* ------------------------------------------------------- ways onward */
 .lab-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .8rem; margin-top: var(--sp-5); }
@@ -280,6 +286,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-card .lab-card-done { margin-top: auto; padding: .3rem .8rem; width: fit-content; border-radius: var(--r-pill); background: var(--ok-bg); font-size: .86rem; font-weight: 700; }
 
 /* ------------------------------------------------------- smaller screens */
+@media (max-width: 1100px) { .lab-room { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 1000px) {
   .lab-room, .lab[data-kind="scratch"] .lab-room { grid-template-columns: minmax(0, 1fr); }
   .lab-side { display: contents; }
@@ -297,6 +304,11 @@ body:has(.lab-room) .mascot-dock { display: none; }
   .lab-nav { flex-wrap: wrap; }
   .lab-dots { order: -1; flex: 1 0 100%; }
   .lab-acts .btn { flex: 1 1 auto; }
+}
+@media (max-width: 430px) {
+  .lab-ed .lab-name { display: none; }
+  .lab-bar-tools { flex: 1; }
+  .lab-run { margin-left: auto; }
 }
 
 /* ---------------------------------------------------------------- print */

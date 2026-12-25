@@ -266,7 +266,7 @@ def build(register, add_search, topics, home):
     n = count()
     head = '<link rel="stylesheet" href="/assets/css/lab.css">'
     ld = [crumbs_ld([("Home", "/"), ("Coding Lab", None)])]
-    write(PATH, layout(title="Coding Lab: Scratch and Python Tasks for KS3", path=PATH, extra_head=head, scripts=["/assets/js/lab.js"], jsonld=ld, active="ks3",
+    write(PATH, layout(title="Coding Lab: Scratch and Python Tasks for KS3", path=PATH, extra_head=head, scripts=["/assets/js/lab.js"], jsonld=ld, active="/ks3/",
                        description="%d Scratch and Python programming tasks for Years 7, 8 and 9, with step by step pictures and a Python editor built in." % n,
                        body=hub_body()))
     register(PATH, 0.9, "monthly")
@@ -276,7 +276,7 @@ def build(register, add_search, topics, home):
         before, after = lab.LABS[i - 1] if i else None, lab.LABS[i + 1] if i + 1 < len(lab.LABS) else None
         name = "%s: %s" % (TOOL[x.tool], x.lesson)
         write(x.url, layout(
-            title="%s Coding Tasks, Year %d" % (x.lesson, x.year) if len(x.lesson) < 30 else "%s Tasks" % x.lesson, path=x.url, extra_head=head, active="ks3",
+            title="%s Coding Tasks, Year %d" % (x.lesson, x.year) if len(x.lesson) < 30 else "%s Tasks" % x.lesson, path=x.url, extra_head=head, active="/ks3/",
             description="Five %s tasks on %s for Year %d: %s." % (TOOL[x.tool], x.lesson.lower(), x.year, ", ".join(t.title for t in x.tasks)),
             scripts=["/assets/js/snap.js", "/assets/js/lab.js"], body=lab_body(x, before, after, topics[x.topic], home),
             jsonld=[crumbs_ld([("Home", "/"), ("Coding Lab", PATH), (name, None)]), {
