@@ -232,7 +232,7 @@ App.prototype.fly = function (plan) {
     for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k < i ? "is-done" : k === i ? "is-now" : "";
     body.textContent = ""; help.textContent = ""; app.pauseBox(node, veil); card.className = "ty-paper is-" + step.k; progress(0);
     scene.heat(null); scene.show(null); scene.light([]); scene.setGate(null); scene.ghost(null); scene.hands.sag = 0; scene.hide(step.hide || ""); scene.setShot(app.shot(shotOf())); scene.known(knownCodes());
-    wWpm.hidden = wAcc.hidden = !(step.k === "type" || step.k === "ladder") || !!step.quiet; wTime.hidden = !step.time; nWpm.textContent = "0"; nAcc.textContent = "100%"; nTime.textContent = step.time ? clock(step.time) : ""; rival.hidden = true;
+    wWpm.hidden = wAcc.hidden = !(step.k === "type" || step.k === "ladder") || !!step.quiet; wTime.hidden = !step.time; nWpm.textContent = "0"; nAcc.textContent = "100%"; nTime.textContent = step.time ? clock(step.time) : ""; rival.hidden = !(plan.ghost && step.time); rival.textContent = "Racing your ghost"; rival.className = "ty-rival is-up";
     app.focusKeys(); act = KINDS[step.k](); snd.restart();
     if (ME.set.voice && step.k !== "type") snd.say(step.t);
   }
@@ -298,7 +298,7 @@ App.prototype.fly = function (plan) {
     var all = run.right + run.wrong;
     nWpm.textContent = String(run.t0 === null ? 0 : Math.round(run.live(t))); nAcc.textContent = (all ? Math.floor(100 * run.right / all) : 100) + "%";
     if (run.time) { var over = Math.ceil(run.time - secs); nTime.textContent = clock(over); wTime.className = "is-time" + (over <= 5 && run.t0 !== null ? " is-last" : ""); }
-    if (plan.ghost && run.time) { var d = Math.round(run.right - trailAt(plan.ghost, secs / run.time)); rival.hidden = run.t0 === null; rival.textContent = d === 0 ? "Level with your ghost" : Math.abs(d) + (d > 0 ? " ahead of your ghost" : " behind your ghost"); rival.className = "ty-rival" + (d >= 0 ? " is-up" : ""); scene.ghost(run.t0 === null ? 0 : -d); }
+    if (plan.ghost && run.time) { var d = Math.round(run.right - trailAt(plan.ghost, secs / run.time)); if (run.t0 !== null) rival.textContent = d === 0 ? "Level with your ghost" : Math.abs(d) + (d > 0 ? " ahead of your ghost" : " behind your ghost"); rival.className = "ty-rival" + (d >= 0 ? " is-up" : ""); scene.ghost(run.t0 === null ? 0 : -d); }
   }
   /* A ring at every quarter; the last one is the finish. */
   function rings(secs) {
@@ -317,6 +317,7 @@ App.prototype.fly = function (plan) {
   /* --------------------------------------------------------------- keys */
   app.show({
     name: "fly", node: node, world: plan.world, keepFocus: true, frame: frame, pause: pause,
+    sized: function () { if (paper) { paper.lh = 0; paper.scroll(); } },
     leave: function () { clearTimeout(timer); snd.hush(); act = null; state = "gone"; scene.aim(null, null); scene.light([]); scene.setGate(null); scene.ghost(null); scene.known(null); scene.hide(""); scene.hands.sag = 0; scene.allUp(); },
     onKey: function (e, ch, code) {
       var t = stamp(e);

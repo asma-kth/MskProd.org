@@ -141,7 +141,7 @@ var SHOTS = {
   fly: { yaw: 0, pitch: 0.52, dist: 17, at: [0, 0.3, 0.4], fov: 0.76, low: -0.8, wide: 0.8, foot: 0.12 },
   top: { yaw: 0, pitch: 1.5, dist: 19, at: [0, 0, 0.9], fov: 0.55, low: -0.7, wide: 0.86, foot: 0.12 },
   side: { yaw: 1.05, pitch: 0.34, dist: 16.5, at: [0.8, 0.4, 1.0], fov: 0.66, low: -0.62, wide: 0.7, foot: 0.24 },
-  heat: { yaw: 0, pitch: 1.1, dist: 17, at: [0, 0, 0], fov: 0.6, low: -0.94, wide: 0.8, foot: 0.04 },
+  heat: { yaw: 0, pitch: 1.1, dist: 17, at: [0, 0, 0], fov: 0.6, low: -0.94, wide: 0.95, foot: 0.04 },
   game: { yaw: 0, pitch: 0.34, dist: 20, at: [0, 1.4, 0], fov: 0.9, low: -0.95, wide: 0.97, free: true },
   map: { yaw: 0, pitch: 0.3, dist: 22, at: [0, 1.5, 0], fov: 0.8, low: -1.22, wide: 0.97, free: true }
 };

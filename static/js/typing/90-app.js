@@ -70,7 +70,7 @@ App.prototype.fit = function () {
 App.prototype.lookAt = function () { var r = this.root.getBoundingClientRect(); if (r.top < -20 || r.top > 160) this.root.scrollIntoView({ block: "start", behavior: this.isCalm() ? "auto" : "smooth" }); };
 /* The card over a paused flight or game. With no list, it is put away. */
 App.prototype.pauseBox = function (node, veil, note, list, link) {
-  var t = el("h3", { tabindex: "-1", text: "Paused" });
+  var t = el("h2", { tabindex: "-1", text: "Paused" });
   Array.prototype.forEach.call(node.children, function (c) { if (c !== veil) c.inert = !!list; });
   veil.hidden = !list; veil.textContent = "";
   if (!list) return;
@@ -127,7 +127,7 @@ App.prototype.listen = function () {
   this.keys.addEventListener("input", function () { app.keys.value = ""; });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { app.scene.stop(); if (app.screen && app.screen.pause) app.screen.pause(); } else if (app.onView !== false) app.scene.start(); });
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { app.onView = es[es.length - 1].isIntersecting; if (app.onView && !document.hidden) app.scene.start(); else app.scene.stop(); }, { threshold: 0.02 }).observe(root);
-  function resized() { app.scene.resize(); app.fit(); }
+  function resized() { app.scene.resize(); app.fit(); if (app.screen && app.screen.sized) app.screen.sized(); }
   if (window.ResizeObserver) { this.sizes = new ResizeObserver(resized); this.sizes.observe(root); } else window.addEventListener("resize", resized);
   window.addEventListener("hashchange", function () { app.open(location.hash); });
   root.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); app.open(a.getAttribute("href"), true); } });

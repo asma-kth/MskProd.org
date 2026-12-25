@@ -62,28 +62,36 @@ function tableOf(caption, heads, rows) {
 /* Round numbers for the side of a chart. */
 function niceTop(v) { var steps = [20, 30, 40, 50, 60, 80, 100, 120, 160, 200, 240, 300]; for (var i = 0; i < steps.length; i++) if (v <= steps[i] * 0.96) return steps[i]; return Math.ceil(v / 100) * 100; }
 /* One line over time. points: [{ x: a label, y: a number, note: what else to say }].
-   goal draws the target. Point, touch or use the arrow keys to read any point. */
+   goal draws the target. Point, touch or use the arrow keys to read any point.
+   It is drawn again whenever its width changes, so its words stay one size. */
 function lineChart(o) {
-  var P = o.points, W = 560, H = 190, L = 34, R = 46, T = 14, B = 26, top = niceTop(Math.max.apply(null, P.map(function (p) { return p.y; }).concat([o.goal || 0, 10]))), n = P.length;
+  var P = o.points, W = 450, H = 184, L = 34, R = 46, T = 14, B = 26, top = niceTop(Math.max.apply(null, P.map(function (p) { return p.y; }).concat([o.goal || 0, 10]))), n = P.length, at = -1, hair, dot;
+  var g = svg("svg", { "class": "ty-line-chart", role: "img", "aria-label": o.alt, tabindex: "0" });
   function X(i) { return n < 2 ? L + (W - L - R) / 2 : L + i / (n - 1) * (W - L - R); }
   function Y(v) { return T + (1 - v / top) * (H - T - B); }
-  var g = svg("svg", { viewBox: "0 0 " + W + " " + H, "class": "ty-line-chart", role: "img", "aria-label": o.alt, tabindex: "0" }), i;
-  [0, top / 2, top].forEach(function (v) { g.appendChild(svg("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), "class": "ty-grid" })); g.appendChild(svg("text", { x: L - 7, y: Y(v) + 4, "class": "ty-axis", "text-anchor": "end" }, [String(v)])); });
-  var ends = n > 1 ? [0, n - 1] : [0]; if (n > 6) ends.splice(1, 0, Math.floor((n - 1) / 2));
-  ends.forEach(function (k) { g.appendChild(svg("text", { x: X(k), y: H - 7, "class": "ty-axis", "text-anchor": n < 2 ? "middle" : k === 0 ? "start" : k === n - 1 ? "end" : "middle" }, [P[k].x])); });
-  var d = P.map(function (p, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(p.y).toFixed(1); }).join("");
-  if (n > 1) { g.appendChild(svg("path", { d: d + "L" + X(n - 1) + " " + Y(0) + "L" + X(0) + " " + Y(0) + "Z", "class": "ty-wash" })); g.appendChild(svg("path", { d: d, "class": "ty-stroke" })); }
-  if (o.goal) { g.appendChild(svg("line", { x1: L, x2: W - R, y1: Y(o.goal), y2: Y(o.goal), "class": "ty-goal" })); g.appendChild(svg("text", { x: L + 6, y: Y(o.goal) - 5, "class": "ty-axis is-strong" }, [o.goalName + " " + o.goal])); }
-  var last = P[n - 1]; g.appendChild(svg("circle", { cx: X(n - 1), cy: Y(last.y), r: 4.5, "class": "ty-dot" })); g.appendChild(svg("text", { x: X(n - 1) + 9, y: Y(last.y) + 5, "class": "ty-end" }, [String(last.y)]));
-  var hair = svg("line", { y1: T, y2: H - B, "class": "ty-hair", visibility: "hidden" }), dot = svg("circle", { r: 5, "class": "ty-dot", visibility: "hidden" }); g.appendChild(hair); g.appendChild(dot);
-  var tip = el("div", { "class": "ty-tip", hidden: true, role: "status" }, [el("b"), el("span")]), box = el("div", { "class": "ty-plot" }, [g, tip]), at = -1;
+  function add(tag, of, inside) { var x = svg(tag, of, inside); g.appendChild(x); return x; }
+  function draw(wide) {
+    W = wide; g.textContent = ""; g.setAttribute("viewBox", "0 0 " + W + " " + H);
+    [0, top / 2, top].forEach(function (v) { add("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), "class": "ty-grid" }); add("text", { x: L - 7, y: Y(v) + 4, "class": "ty-axis", "text-anchor": "end" }, [String(v)]); });
+    var ends = n > 1 ? [0, n - 1] : [0], last = P[n - 1], d = P.map(function (p, k) { return (k ? "L" : "M") + X(k).toFixed(1) + " " + Y(p.y).toFixed(1); }).join("");
+    if (n > 6) ends.splice(1, 0, Math.floor((n - 1) / 2));
+    ends.forEach(function (k) { add("text", { x: X(k), y: H - 7, "class": "ty-axis", "text-anchor": n < 2 ? "middle" : k === 0 ? "start" : k === n - 1 ? "end" : "middle" }, [P[k].x]); });
+    if (n > 1) { add("path", { d: d + "L" + X(n - 1) + " " + Y(0) + "L" + X(0) + " " + Y(0) + "Z", "class": "ty-wash" }); add("path", { d: d, "class": "ty-stroke" }); }
+    if (o.goal) { add("line", { x1: L, x2: W - R, y1: Y(o.goal), y2: Y(o.goal), "class": "ty-goal" }); add("text", { x: L + 6, y: Y(o.goal) - 5, "class": "ty-axis is-strong" }, [o.goalName + " " + o.goal]); }
+    add("circle", { cx: X(n - 1), cy: Y(last.y), r: 4.5, "class": "ty-dot" }); add("text", { x: X(n - 1) + 9, y: Y(last.y) + 5, "class": "ty-end" }, [String(last.y)]);
+    hair = add("line", { y1: T, y2: H - B, "class": "ty-hair", visibility: "hidden" }); dot = add("circle", { r: 5, "class": "ty-dot", visibility: "hidden" });
+    if (!tip.hidden) show(at);
+  }
+  var tip = el("div", { "class": "ty-tip", hidden: true, role: "status" }, [el("b"), el("span")]), box = el("div", { "class": "ty-plot" }, [g, tip]);
   function show(k) {
-    at = clamp(k, 0, n - 1); var p = P[at], x = X(at), y = Y(p.y);
+    at = clamp(k, 0, n - 1); var p = P[at], x = X(at), y = Y(p.y), room = box.clientWidth || W, half;
     hair.setAttribute("x1", x); hair.setAttribute("x2", x); dot.setAttribute("cx", x); dot.setAttribute("cy", y); hair.setAttribute("visibility", "visible"); dot.setAttribute("visibility", "visible");
-    tip.hidden = false; tip.firstChild.textContent = p.y + " " + o.unit; tip.lastChild.textContent = p.x + (p.note ? ", " + p.note : "");
-    tip.style.left = clamp(x / W * 100, 14, 84) + "%"; tip.style.top = Math.max(0, y / H * 100 - 6) + "%";
+    tip.hidden = false; tip.firstChild.textContent = p.y + " " + o.unit; tip.lastChild.textContent = p.x + (p.note ? ", " + p.note : ""); half = tip.offsetWidth / 2 + 2;
+    tip.style.left = clamp(x / W * room, half, Math.max(half, room - half)) + "px"; tip.style.top = Math.max(0, y / H * 100 - 6) + "%";
   }
   function hide() { tip.hidden = true; hair.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); }
+  draw(W);
+  if (window.ResizeObserver) new ResizeObserver(function (es) { var w = Math.round(es[es.length - 1].contentRect.width); if (w > 160 && Math.abs(w - W) > 4) draw(w); }).observe(box);
   g.addEventListener("pointermove", function (e) { var r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W; show(Math.round((x - L) / (W - L - R) * (n - 1))); });
   g.addEventListener("pointerleave", hide); g.addEventListener("blur", hide); g.addEventListener("focus", function () { show(n - 1); });
   g.addEventListener("keydown", function (e) { var k = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 0, End: n - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); e.stopPropagation(); show(k); });
@@ -136,5 +144,7 @@ Paper.prototype.scroll = function () {
   if (!n || !this.box.isConnected) return;
   var lh = this.lh || (this.lh = parseFloat(window.getComputedStyle(this.roll).lineHeight) || 40), row = Math.floor((n.offsetTop + n.offsetHeight / 2) / lh), rows = Math.max(1, Math.round(this.box.clientHeight / lh)), all = Math.round(this.roll.offsetHeight / lh);
   var to = clamp(row - (rows > 4 ? Math.floor(rows / 2) : 1), 0, Math.max(0, all - rows));
-  if (to !== this.top) { this.top = to; this.roll.style.transform = "translateY(" + -to * lh + "px)"; }
+  // a line of code never wraps, so on a phone it slides along, half a screen at a time
+  var room = this.box.clientWidth, over = this.run.code ? n.offsetLeft + this.cells[0].offsetWidth * 5 - room : 0, side = over > 0 ? Math.ceil(over * 2 / room) * Math.round(room / 2) : 0;
+  if (to !== this.top || side !== this.side) { this.top = to; this.side = side; this.roll.style.transform = "translate(" + -side + "px," + -to * lh + "px)"; }
 };

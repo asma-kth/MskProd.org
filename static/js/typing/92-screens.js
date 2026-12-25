@@ -288,7 +288,7 @@ App.prototype.progress = function () {
   var app = this, best = bestWpm(), next = nextRank(best), days = Object.keys(ME.days).sort(), pts = days.filter(function (d) { return ME.days[d][0]; }).slice(-30), L = this.layout, fingers = byFinger(ME.mem, L).filter(function (f) { return f.n >= 5 && f.finger !== 4 && f.finger !== 5; }), pairs = slowPairs(ME.mem, 6), mode = false, sure = false, snap = "ty-progress";
   this.address("#progress");
   if (!ME.keys) return this.message("Your progress starts here", "Finish one lesson and this page fills in.", ["Choose a level", function () { app.home(); }]);
-  var least = fingers.reduce(function (m, f) { return Math.min(m, f.acc); }, 100), base = Math.max(0, Math.floor((least - 5) / 10) * 10);
+  var most = fingers.reduce(function (m, f) { return Math.max(m, 100 - f.acc); }, 10);
   var flip = keycap("Show slow keys", { cls: "is-small", act: function () { mode = !mode; app.scene.heat(heatOf(ME.mem, L, mode)); flip.querySelector(".ty-cap-t").textContent = mode ? "Show slips" : "Show slow keys"; key.replaceChildren.apply(key, Array.prototype.slice.call(heatKey(mode).childNodes)); } }), key = heatKey(false);
   var certs = this.lib.levels.filter(function (lv) { return ME.certs[lv.id]; });
   var wipe = keycap("Clear my progress", { cls: "is-small is-plain", act: function () { if (!sure) { sure = true; wipe.querySelector(".ty-cap-t").textContent = "Press again to clear everything"; return; } forgetMe(); app.home(); app.toast("Your progress has been cleared."); } });
@@ -301,8 +301,7 @@ App.prototype.progress = function () {
     el("div", { "class": "ty-result-more" }, [
       pts.length ? lineChart({ title: "Best speed each day", alt: "Best speed on each of the last " + plural(pts.length, "day") + ", now " + ME.days[pts[pts.length - 1]][0] + " words a minute", unit: "words a minute", goal: next && next[0] < best * 2.2 ? next[0] : 0, goalName: next && next[1], heads: ["Day", "Best words a minute", "Accuracy"],
         points: pts.map(function (d) { var v = ME.days[d]; return { x: dayName(d), y: v[0], note: Math.floor(v[1] / Math.max(1, v[2])) + "% accuracy", more: [Math.floor(v[1] / Math.max(1, v[2])) + "%"] }; }) }) : null,
-      fingers.length > 2 ? barList({ title: "Accuracy of each finger", rows: fingers.map(function (f) { return { name: capital(f.name.replace(" finger", "")), colour: FINGER_COLOURS[f.finger], share: (f.acc - base) / (100 - base), value: f.acc + "%", note: f.speed ? "About " + f.speed + " milliseconds a key" : "" }; }), heads: ["Finger", "Accuracy", "Milliseconds a key"], table: fingers.map(function (f) { return [capital(f.name), f.acc + "%", f.speed || ""]; }) }) : null,
-      base ? el("p", { "class": "ty-small", text: "The bars start at " + base + "%." }) : null,
+      fingers.length > 2 ? barList({ title: "How often each finger slips", rows: fingers.map(function (f) { return { name: capital(f.name.replace(" finger", "")), colour: FINGER_COLOURS[f.finger], share: (100 - f.acc) / most, value: 100 - f.acc + "%", note: f.speed ? "About " + f.speed + " milliseconds a key" : "" }; }), heads: ["Finger", "Slips", "Milliseconds a key"], table: fingers.map(function (f) { return [capital(f.name), 100 - f.acc + "%", f.speed || ""]; }) }) : null,
       pairs.length > 2 ? el("div", { "class": "ty-slips" }, [el("p", { text: "Your slowest letter pairs" }), el("ul", {}, pairs.map(function (x) { return el("li", {}, [el("b", { text: x.pair }), el("span", { text: (x.ms / 1000).toFixed(2) + " s" })]); }))]) : null,
       el("div", { "class": "ty-row", "data-snap-skip": true }, [wipe])])]),
     el("div", { "class": "ty-row is-heat" }, [key, flip]), el("div", { "class": "ty-gap" })]);
@@ -344,10 +343,12 @@ App.prototype.certificate = function (id) {
     el("p", { "class": "ty-cert-top", text: "MskProd Computing" }), el("h2", { text: "Typing Expert" }), el("p", { text: "This certificate is awarded to" }), who,
     el("p", { text: "for passing the " + lv.name + " test at" }), el("p", { "class": "ty-cert-n" }, [el("b", { text: c.w + " words a minute" }), " and ", el("b", { text: c.a + "% accuracy" })]), el("p", { "class": "ty-cert-d", text: new Date(c.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) })]);
   name = el("input", { type: "text", id: "ty-name", maxlength: "40", autocomplete: "off", spellcheck: "false", on: { input: function () { ME.name = name.value.trim(); put(); saveMe(); } } }); name.value = ME.name; put();
-  var at = this.lib.levels.indexOf(lv), on = this.lib.levels[at + 1];
+  var at = this.lib.levels.indexOf(lv), on = this.lib.levels[at + 1], snap = window.MskSnap ? window.MskSnap.button("ty-cap") : null;
+  // the button is beside the certificate, not on it, so it says what to picture
+  if (snap) { snap.setAttribute("data-snap-own", ""); snap.addEventListener("click", function () { window.MskSnap.run(snap, paper, { caption: lv.name + " certificate" }); }); }
   this.show({ name: "cert", world: lv.world, shot: "hero", back: function () { app.map(id); }, node: el("section", { "class": "ty-award" }, [paper, el("div", { "class": "ty-card" }, [
     el("div", { "class": "ty-field" }, [el("label", { "for": "ty-name", text: "Name to print" }), name, el("small", { text: "It stays on this device." })]),
-    el("div", { "class": "ty-row" }, [on ? hot(keycap("On to " + on.name, { cls: "is-go", hint: "Enter", act: function () { app.map(on.id); } }), "enter") : null, keycap("Print", { icon: "i-print", act: function () { window.print(); } }), window.MskSnap ? window.MskSnap.button("ty-cap", "#ty-cert", "") : null, hot(keycap("All lessons", { hint: "L", act: function () { app.map(id); } }), "l")])]), el("div", { "class": "ty-gap" })]),
+    el("div", { "class": "ty-row" }, [on ? hot(keycap("On to " + on.name, { cls: "is-go", hint: "Enter", act: function () { app.map(on.id); } }), "enter") : null, keycap("Print", { icon: "i-print", act: function () { window.print(); } }), snap, hot(keycap("All lessons", { hint: "L", act: function () { app.map(id); } }), "l")])]), el("div", { "class": "ty-gap" })]),
     shown: function () { app.scene.show("well done ", 0.3); } });
 };
 

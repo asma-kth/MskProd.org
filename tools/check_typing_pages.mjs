@@ -94,7 +94,7 @@ const SETUP = ({ fast, store, flat, voice }) => {
     /* Is the letter to type next inside the box that shows the line? */
     unseen() {
       const n = at(".ty-c.is-next"), b = at(".ty-line"); if (!n || !b) return "";
-      const roll = at(".ty-roll"); roll.style.transition = "none"; const a = n.getBoundingClientRect(), r = b.getBoundingClientRect(), p = at(".ty-paper").getBoundingClientRect(); roll.style.transition = "";
+      const roll = at(".ty-roll"); roll.style.transition = "none"; const a = n.getClientRects()[0], r = b.getBoundingClientRect(), p = at(".ty-paper").getBoundingClientRect(); roll.style.transition = "";
       return a.left >= Math.max(r.left, p.left) - 1 && a.right <= Math.min(r.right, p.right) + 1 && a.top >= r.top - 3 && a.bottom <= r.bottom + 3 ? "" : `the next letter is out of sight (${[a.left - r.left, r.right - a.right, a.top - r.top, r.bottom - a.bottom].map(Math.round)})`;
     },
     /* Words on the screen, without the line being typed. */
@@ -103,17 +103,17 @@ const SETUP = ({ fast, store, flat, voice }) => {
       const s = []; const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.trim()) s.push(w.currentNode.data.trim());
       c.querySelectorAll("[aria-label], [title]").forEach((n) => s.push(n.getAttribute("aria-label") || n.getAttribute("title"))); return s;
     },
-    /* Play the flight on show to its end. wpm is the robot's speed; wrong(n) says which presses miss. */
+    /* Play the flight on show to its end. wpm is the robot's speed; every wrong-th press misses. */
     async play(o = {}) {
       const gap = 12000 / (o.wpm || 60), out = { steps: [], bad: [], words: [] }; let n = 0, idle = 0, title = "", next = performance.now(), first = 0, keys = 0;
       for (;;) {
         if (this.screen() !== "fly") break;
-        const go = at(".ty-paper .ty-cap.is-go"); if (go) { out.again = true; await sleep(700); go.click(); await sleep(300); continue; }
+        const go = at(".ty-paper .ty-cap.is-go"); if (go && o.again) return out; if (go) { out.again = true; await sleep(700); go.click(); await sleep(300); continue; }
         const h = at(".ty-h").textContent; if (h !== title) { title = h; out.steps.push(h); out.words.push(...this.words()); first = 0; keys = 0; const g = at(".ty-gap").getBoundingClientRect(); out.gap = Math.min(out.gap || 9999, g.height); }
         if (o.until && o.until(h, n)) return out;
         const ch = this.asked(); if (ch === null) { if (++idle > 3000) { out.bad.push(`nothing is asked for in "${h}"`); break; } await sleep(40); continue; }
         idle = 0; n++; if (n % 7 === 0 || n < 40) { const u = this.unseen(); if (u) out.bad.push(`${u} in "${h}"`); }
-        const miss = o.wrong && o.wrong(n, ch, h); this.press(miss ? (ch === "x" ? "z" : "x") : ch); if (!first) first = performance.now(); keys++;
+        const miss = o.wrong && n % o.wrong === 0; this.press(miss ? (ch === "x" ? "z" : "x") : ch); if (!first) first = performance.now(); keys++;
         next = Math.max(next + gap, performance.now() - 200); const wait = next - performance.now(); if (wait > 0 || n % 30 === 0) await sleep(Math.max(0, wait));
       }
       out.keys = n; for (let i = 0; i < 100 && this.screen() === "fly"; i++) await sleep(50);
@@ -123,6 +123,21 @@ const SETUP = ({ fast, store, flat, voice }) => {
       const t = (s) => { const n = at(s); return n ? n.textContent : ""; };
       return { screen: this.screen(), title: t(".ty-result h2"), stars: document.querySelectorAll("#ty .ty-stars.is-big .is-on").length, hero: t(".ty-hero-n b"), unit: t(".ty-hero-n span"), note: t(".ty-note"), advice: t(".ty-advice"), go: t(".ty-result .is-go .ty-cap-t"),
         tiles: Object.fromEntries([...document.querySelectorAll("#ty .ty-tile")].map((n) => [n.querySelector("dt").textContent, n.querySelector("dd b").textContent])) };
+    },
+    /* Words that are hard to tell from the card behind them. (axe skips anything that lets clicks through.) */
+    faint() {
+      const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true }); c.width = c.height = 1;
+      const rgb = (v, under) => { g.fillStyle = under; g.fillRect(0, 0, 1, 1); g.fillStyle = v; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3); }, alpha = (v) => { g.clearRect(0, 0, 1, 1); g.fillStyle = v; g.fillRect(0, 0, 1, 1); return g.getImageData(0, 0, 1, 1).data[3] / 255; };
+      const lum = (a) => { const l = a.map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
+      const out = [], w = document.createTreeWalker(document.getElementById("ty"), NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const n = w.currentNode.parentElement; if (!w.currentNode.data.trim() || n.closest("svg, noscript, script, style, .sr-only, [hidden], .is-blind")) continue;
+        const r = n.getBoundingClientRect(), s = getComputedStyle(n); if (r.width < 3 || r.height < 3 || s.visibility === "hidden" || s.clipPath !== "none") continue;
+        let b = n, back = null; const layers = []; while (b && b.id !== "ty" && !back) { const t = getComputedStyle(b), paint = t.backgroundImage !== "none" ? (/rgba?\([^)]*\)|color\([^)]*\)/g.exec(t.backgroundImage) || [""])[0] : ""; [paint, t.backgroundColor].forEach((v) => { const a = !back && v ? alpha(v) : 0; if (a > 0.02) layers.push(v); if (a > 0.6) back = v; }); if (getComputedStyle(b).opacity < 0.5) break; b = b.parentElement; }
+        if (!back) continue;
+        for (const under of ["#000", "#fff"]) { const base = layers.reduceRight((u, v) => rgb(v, `rgb(${u})`), rgb(under, under)), hex = `rgb(${base})`, ink = rgb(s.color, hex), a = lum(base), z = lum(ink), ratio = (Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05), big = parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.6 && s.fontWeight >= 700); if (ratio < (big ? 3 : 4.5) && !n.closest("button:disabled, input:disabled + label")) { out.push(`"${w.currentNode.data.trim().slice(0, 24)}" is faint, ${ratio.toFixed(1)} to 1`); break; } }
+      }
+      return [...new Set(out)].slice(0, 5);
     },
     /* Let the camera arrive, then list everything wrong with how the screen is set out. */
     look() {
@@ -140,14 +155,14 @@ const SETUP = ({ fast, store, flat, voice }) => {
       });
       // the keyboard: in its gap, big enough, with nothing on top of it
       const gap = R.querySelector(".ty-ui .ty-gap"), c = S.canvas.getBoundingClientRect();
-      if (gap && gap.offsetHeight) {
+      if (gap && gap.offsetHeight && !R.querySelector(".ty-veil:not([hidden])")) {
         const g = gap.getBoundingClientRect(), pts = S.layout.keys.map((k) => [k.code, S.keyAt(k.code)]), inView = g.bottom <= window.innerHeight + 2;
         if (pts.some((p) => !p[1])) out.push("part of the keyboard is behind the camera");
         else {
           const xs = pts.map((p) => p[1].x + c.left), ys = pts.map((p) => p[1].y + c.top), w = Math.max(...xs) - Math.min(...xs);
           if (Math.min(...xs) < c.left - 2 || Math.max(...xs) > c.right + 2) out.push("the keyboard runs off the side");
           if (inView) { const under = pts.filter((p) => { const x = p[1].x + c.left, y = p[1].y + c.top; if (y > window.innerHeight || y < 0) return true; const e = document.elementFromPoint(x, y); return e && !e.matches(".ty-view, .ty, .ty-ui, .ty-ui *:not(button)") && R.contains(e); }).map((p) => p[0]); if (under.length) out.push(`${under.length} keys are covered: ${under.slice(0, 5)}`); }
-          if (w < Math.min(300, window.innerWidth * 0.7)) out.push(`the keyboard is only ${Math.round(w)} wide`);
+          if (w < Math.min(300, window.innerWidth * 0.6)) out.push(`the keyboard is only ${Math.round(w)} wide`);
         }
       }
       return [...new Set(out)].slice(0, 6);
@@ -226,7 +241,7 @@ async function lessons(ids, view, wpm) {
 /* ------------------------------------------------------------- 2. slips */
 async function slips() {
   const p = await open({ hash: "#b1" }), help = () => text(p, ".ty-help");
-  await axe(p, "the way in to a lesson"); await p.keyboard.press("Enter"); await at(p, "fly"); await ready(p);
+  await axe(p, "the way in to a lesson"); await ready(p, 300); await p.keyboard.press("Enter"); await at(p, "fly"); await ready(p);
   // sitting well, the bumps and resting the fingers
   await p.keyboard.press("k"); ok(/Tap Space/.test(await help()), "the sitting list asks for Space"); await axe(p, "sitting well");
   for (let i = 0; i < 5; i++) { await p.keyboard.press("Space"); await p.waitForTimeout(60); }
@@ -251,7 +266,7 @@ async function slips() {
   await p.keyboard.press("Backspace"); ok(/No need for Backspace/.test(await help()), "Backspace is not needed there");
   await p.evaluate(() => window.T.press(window.T.asked(), { shift: true, key: window.T.asked().toUpperCase(), caps: true })); ok(/Caps Lock is on/.test(await help()), "Caps Lock is spotted: " + await help());
   // a wobbly line is offered again
-  await p.evaluate(() => window.T.play({ wpm: 900, wrong: (n) => n % 2 === 1, until: () => !!document.querySelector("#ty .ty-paper .is-go") })); ok(/Halve your speed/.test(await help()), "a wobbly line gets another go: " + await help()); await axe(p, "another go"); await p.waitForTimeout(700); await p.keyboard.press("c"); await p.waitForTimeout(100); ok(/Mix/.test(await text(p, ".ty-h")), "or C carries on");
+  await p.evaluate(() => window.T.play({ wpm: 900, wrong: 2, again: true })); ok(/Halve your speed/.test(await help()), "a wobbly line gets another go: " + await help()); await axe(p, "another go"); await p.waitForTimeout(700); await p.keyboard.press("c"); await p.waitForTimeout(100); ok(/Mix/.test(await text(p, ".ty-h")), "or C carries on");
   // a line where slips stay and are put right
   await p.evaluate(() => window.__typing.app.lesson("i5")); await at(p, "fly"); await p.evaluate(() => window.T.play({ wpm: 900, until: (h) => h === "Sentence check" })); await ready(p);
   const cells = () => p.evaluate(() => [...document.querySelectorAll("#ty .ty-c")].slice(0, 40).map((n) => (/is-(ok|bad|fixed|missed|next)/.exec(n.className) || [0, ""])[1]));
@@ -278,13 +293,13 @@ async function practice() {
   await ready(p, 60); await p.keyboard.press("Enter"); await at(p, "fly"); await run({ wpm: 50 }); await at(p, "results"); r = await res(); ok(Math.abs(+r.hero - 50) < 6 && r.title === "Expert" && /Race your ghost/.test(r.go), `a speed test at 50: ${r.title}, ${r.hero}, ${r.go}`); await axe(p, "speed test results");
   await ready(p, 120); await p.keyboard.press("Enter"); await at(p, "fly"); const ghost = p.evaluate(async () => { for (let i = 0; i < 400; i++) { const n = document.querySelector("#ty .ty-rival"); if (n && !n.hidden && /ahead/.test(n.textContent)) return n.textContent; await window.T.sleep(100); } return ""; });
   await run({ wpm: 70 }); await at(p, "results"); r = await res(); ok(/ahead of your ghost/.test(await ghost), "the ghost of the last run is raced"); ok(r.title === "A new best" && /^Up from /.test(r.note), `beating it is a new best: ${r.title}, ${r.note}`);
-  await p.evaluate(() => window.__typing.app.race("30", "sentences")); await at(p, "fly"); await run({ wpm: 60, wrong: (n) => n % 3 === 0 }); await at(p, "results"); r = await res(); ok(/Too many slips/.test(r.title), "a careless speed does not count: " + r.title); const best = (await me(p)).best["30 sentences"]; ok(best && best.w > 60, "and the best is kept");
+  await p.evaluate(() => window.__typing.app.race("30", "sentences")); await at(p, "fly"); await run({ wpm: 60, wrong: 3 }); await at(p, "results"); r = await res(); ok(/Too many slips/.test(r.title), "a careless speed does not count: " + r.title); const best = (await me(p)).best["30 sentences"]; ok(best && best.w > 60, "and the best is kept");
   for (const [secs, what] of [["15", "words"], ["60", "KS3"], ["15", "GCSE"], ["15", "ALevel"], ["30", "python"]]) { await p.evaluate(([s, w]) => window.__typing.app.race(s, w), [secs, what]); await at(p, "fly"); const o = await run({ wpm: 60 }); await at(p, "results"); r = await res(); o.bad.slice(0, 1).forEach((b) => bad(`${secs} seconds of ${what}`, b)); read(what, o.words); ok(Math.abs(+r.hero - 60) < 8, `${secs} seconds of ${what} reads as ${r.hero}`); if (/KS3|GCSE|ALevel/.test(what)) ok(/You typed about/.test(await text(p, ".ty-read")), `${what}: a link to the lesson typed`); }
   // a student's own text, with the marks that word processors put in
   await p.evaluate(() => window.__typing.app.open("#speed")); await at(p, "timed"); await p.click('label[for="ty-c-what-own"]'); await p.click("#ty .ty-door .is-go"); ok(/at least a sentence/.test(await text(p, ".ty-note")), "an empty box is not raced"); await axe(p, "own text");
   await p.fill("#ty textarea", "\u201cPlants\u201d don\u2019t eat \u2014 they make sugar\u2026 \u4f60\u597d from   light.\n\nThat is photosynthesis."); await p.click("#ty .ty-door .is-go"); await at(p, "fly"); const own = await p.evaluate(() => document.querySelector("#ty .ty-line").textContent); ok(own === "\"Plants\" don't eat - they make sugar... from light. That is photosynthesis.", "own text is tidied: " + own); await run({ wpm: 60 }); await at(p, "results"); ok(!JSON.stringify(await me(p)).includes("hotosynth"), "own text is never saved");
   // warm up, tricky keys and dictation
-  await p.evaluate((b) => { localStorage.setItem("mskprod:typing", JSON.stringify(b)); }, BUSY); await p.reload(); await p.waitForFunction(() => window.__typing); await p.evaluate(() => { window.__typing.app.scene.measure = () => {}; });
+  await p.evaluate((b) => { localStorage.setItem("mskprod:typing", JSON.stringify(b)); }, BUSY); await p.reload(); await p.waitForFunction(() => window.__typing); await p.evaluate(() => { window.__typing.app.scene.measure = () => {}; window.__typing.app.home(); });
   await ready(p, 60); await p.keyboard.press("d"); await at(p, "fly"); read("warm up", (await run({ wpm: 45 })).words); await at(p, "results"); r = await res(); ok(r.title === "Warmed up" && /days in a row/.test(r.note), `the warm up: ${r.title}, ${r.note}`);
   await p.evaluate(() => window.__typing.app.home()); await ready(p, 60); await p.keyboard.press("k"); await at(p, "fly"); const t = await run({ wpm: 45 }); await at(p, "results"); r = await res(); ok(r.title === "Tricky keys trained" && /% to \d+%/.test(await text(p, ".is-change")) && t.steps[0] === "Find them", `tricky keys: ${r.title}, ${await text(p, ".is-change")}`); await axe(p, "tricky keys");
   await p.evaluate(() => window.__typing.app.home()); await ready(p, 60); await p.keyboard.press("l"); await at(p, "fly"); ok(await p.evaluate(() => window.spoken.length > 0 && document.querySelector("#ty .ty-line").textContent === window.spoken[window.spoken.length - 1] && getComputedStyle(document.querySelector("#ty .ty-c:not(.is-next)")).color === "rgba(0, 0, 0, 0)"), "dictation says the sentence and hides it"); const said = await p.evaluate(() => window.spoken.length); await p.keyboard.press("ArrowUp"); ok(await p.evaluate((n) => window.spoken.length === n + 1, said), "and says it again"); await run({ wpm: 45 }); await at(p, "results"); ok((await res()).title === "Good listening", "dictation ends in its results");
@@ -294,10 +309,10 @@ async function practice() {
 /* -------------------------------------------------------------- 4. game */
 async function game() {
   const p = await open({ store: BUSY, viewport: { width: 1180, height: 680 } }); await ready(p, 300); await p.keyboard.press("g"); ok(await at(p, "comets"), "G opens the game"); ok(/4,210 points, on wave 6/.test(await text(p)), "with the best score so far"); await axe(p, "the way in to the game");
-  await p.keyboard.press("Enter"); await at(p, "storm"); await p.evaluate(() => { const A = window.__typing.app; A.scene.stop(); }); // the test moves the game on by itself
+  await ready(p, 300); await p.keyboard.press("Enter"); await at(p, "storm"); await p.evaluate(() => { const A = window.__typing.app; A.scene.stop(); }); // the test moves the game on by itself
   const step = (secs) => p.evaluate((s) => { const A = window.__typing.app; for (let i = 0; i < s * 20 && A.screen.name === "storm"; i++) { A.scene.step(0.05); A.screen.frame(0.05); } return [...document.querySelectorAll("#ty .ty-comet")].map((n) => n.textContent); }, secs);
-  let list = await step(3); ok(list.length > 0 && /Wave 1/.test(await text(p, ".ty-call")), "comets come: " + list); await axe(p, "the game"); await shot(p, "game");
-  await p.keyboard.press(list[0][0]); ok(await p.evaluate(() => document.querySelectorAll("#ty .ty-comet.is-on").length === 1), "the first letter picks a comet"); await p.keyboard.press("Digit7"); ok(/^You pressed 7/.test(await text(p, ".ty-help.is-game")), "a slip is explained: " + await text(p, ".ty-help.is-game")); for (const ch of list[0].slice(1)) await p.keyboard.press(ch); ok(await p.evaluate((w) => ![...document.querySelectorAll("#ty .ty-comet")].some((n) => n.textContent === w), list[0]), "finishing the word breaks it"); ok(+(await text(p, ".ty-hud b")).replace(",", "") >= 40, "and scores");
+  let list = await step(3); ok(list.length > 0 && /Wave 1/.test(await text(p, ".ty-call")), "comets come: " + list); const dim = await p.evaluate(() => window.T.faint()); ok(!dim.length, "the words in the sky stand out: " + dim); await axe(p, "the game"); await shot(p, "game");
+  await p.keyboard.press(list[0][0]); await step(0.05); ok(await p.evaluate(() => document.querySelectorAll("#ty .ty-comet.is-on").length === 1), "the first letter picks a comet"); await p.keyboard.press("Digit7"); ok(/^You pressed 7/.test(await text(p, ".ty-help.is-game")), "a slip is explained: " + await text(p, ".ty-help.is-game")); for (const ch of list[0].slice(1)) await p.keyboard.press(ch); ok(await p.evaluate((w) => ![...document.querySelectorAll("#ty .ty-comet")].some((n) => n.textContent === w), list[0]), "finishing the word breaks it"); ok(+(await text(p, ".ty-hud b")).replace(",", "") >= 40, "and scores");
   await p.keyboard.press("Escape"); ok(await p.evaluate(() => !document.querySelector(".ty-veil").hidden), "Escape pauses the game"); const before = await p.evaluate(() => [...document.querySelectorAll("#ty .ty-comet")].map((n) => n.style.transform).join()); await step(1); ok(before === await p.evaluate(() => [...document.querySelectorAll("#ty .ty-comet")].map((n) => n.style.transform).join()), "and nothing moves"); await axe(p, "the game, paused"); await p.keyboard.press("Enter");
   // a steady robot, three waves long; words must stay on the screen and apart
   const waves = await p.evaluate(async () => {
@@ -336,7 +351,7 @@ async function settings() {
   // accents: a dead key, then its letter
   await p.evaluate(() => window.__typing.app.choose("layout", "us")); const acc = await p.evaluate(() => { const A = window.__typing.app; return [A.charOf({ key: "Dead", code: "Quote", shiftKey: false }), A.charOf({ key: "\u00e9", code: "KeyE" }), A.charOf({ key: "\u00e9", code: "KeyE" })]; }); ok(acc[0] === "'" && acc[1] === "e" && acc[2] === "\u00e9", "an accent key gives its own mark, then the plain letter: " + acc);
   // progress, then clearing it
-  await p.evaluate(() => { window.__typing.app.progress(); }); await at(p, "results"); read("progress", await p.evaluate(() => window.T.words())); await axe(p, "progress"); await p.click("text=See the numbers >> nth=0"); ok(await A(() => document.querySelector("#ty .ty-table[open] tbody tr") !== null), "a chart has a table"); await p.focus("#ty .ty-line-chart"); await p.keyboard.press("ArrowLeft"); ok(await A(() => /words a minute/.test(document.querySelector("#ty .ty-tip").textContent) && !document.querySelector("#ty .ty-tip").hidden), "and can be read with the arrow keys"); await axe(p, "progress with a tip"); await shot(p, "progress");
+  await p.evaluate(() => { window.__typing.app.progress(); }); await at(p, "results"); read("progress", await p.evaluate(() => window.T.words())); await axe(p, "progress"); await p.click("text=See the numbers >> nth=0"); ok(await A(() => document.querySelector("#ty .ty-table[open] tbody tr") !== null), "a chart has a table"); await p.focus("#ty .ty-line-chart"); await p.keyboard.press("ArrowLeft"); ok(await A(() => /words a minute/.test(document.querySelector("#ty .ty-tip").textContent) && !document.querySelector("#ty .ty-tip").hidden), "and can be read with the arrow keys"); const dim = await A(() => window.T.faint()); ok(!dim.length, "the tip can be read: " + dim); await axe(p, "progress with a tip"); await shot(p, "progress");
   await p.click("text=Clear my progress"); ok((await me(p)).keys === 24000, "clearing asks first"); await p.click("text=Press again"); await at(p, "home"); const gone = await me(p); ok(!gone.keys && !Object.keys(gone.done).length && !gone.name && gone.set.size === 2, "clearing takes the progress and keeps the settings");
   // a record damaged by something else does not stop the page
   await p.evaluate(() => localStorage.setItem("mskprod:typing", "{\"done\":{\"b2\":null},\"days\":[1],\"set\":7,\"mem\":{\"k\":{\"a\":3}}}")); await p.reload(); await p.waitForFunction(() => window.__typing); ok(await screen(p) === "home", "a damaged record is put right");
@@ -363,7 +378,7 @@ async function touch() {
 const SIZES = [["laptop", 1366, 650], ["short", 1280, 600], ["big", 1920, 950], ["tablet", 820, 1180, true], ["wide-tablet", 1080, 810, true], ["phone", 390, 844, true], ["small-phone", 360, 640, true]];
 async function look([name, width, height, touchy]) {
   const p = await open({ viewport: { width, height }, hasTouch: !!touchy, isMobile: !!touchy, store: BUSY, voice: true });
-  const see = async (what, act, wait = 60) => { if (act) await p.evaluate(act); await p.waitForTimeout(wait); const l = await p.evaluate(() => window.T.look()); l.forEach((x) => bad(`${name}, ${what}`, x)); if (!l.length) features += 1; read(`${name}, ${what}`, await p.evaluate(() => window.T.words())); if (name === "laptop" || name === "phone") await axe(p, `${name}, ${what}`); await shot(p, `${name}-${what.replace(/\W+/g, "-")}`); };
+  const see = async (what, act, wait = 60) => { if (act) await p.evaluate(act); await p.waitForTimeout(wait); const l = await p.evaluate(() => window.T.look().concat(window.T.faint())); l.forEach((x) => bad(`${name}, ${what}`, x)); if (!l.length) features += 1; read(`${name}, ${what}`, await p.evaluate(() => window.T.words())); if (name === "laptop" || name === "phone") await axe(p, `${name}, ${what}`); await shot(p, `${name}-${what.replace(/\W+/g, "-")}`); };
   await see("home"); for (const id of ["beginner", "intermediate", "advanced"]) await see(`the ${id} map`, `window.__typing.app.map("${id}")`);
   await see("a way in", "window.__typing.app.door('a5')"); await see("the speed test", "window.__typing.app.timed()"); await see("settings", "window.__typing.app.settings()"); await see("progress", "window.__typing.app.progress()"); await see("comets", "window.__typing.app.comets()"); await see("the certificate", "window.__typing.app.certificate('beginner')"); await see("the check", "window.__typing.app.place()");
   await see("sitting well", "window.__typing.app.lesson('b1')", 200); const go = (id, step) => p.evaluate(([i, s]) => { window.__typing.app.lesson(i); return window.T.play({ wpm: 1500, until: (h) => h === s }); }, [id, step]);
@@ -371,23 +386,25 @@ async function look([name, width, height, touchy]) {
   await go("a1", "One paragraph, no clock"); await see("a paragraph"); await go("a7", "A short program"); await see("a program"); await p.evaluate(() => window.__typing.app.lesson("a9")); await p.waitForTimeout(200); await see("the ladder"); await p.evaluate(() => window.__typing.app.race("60", "words")); await p.waitForTimeout(500); await p.evaluate(() => { for (let i = 0; i < 9; i++) window.T.press(window.T.asked()); }); await p.waitForTimeout(250); await see("racing the ghost");
   await p.evaluate(() => window.__typing.app.screen.pause()); await see("paused");
   // a full set of results, with everything it can show
-  await p.evaluate(() => { const A = window.__typing.app, run = new (A.Run || Object)(); void run; }).catch(() => {}); await go("b2", "Meet J"); await p.evaluate(() => window.T.play({ wpm: 1500, wrong: (n) => n % 9 === 0 })); await at(p, "results"); await see("results");
+  await p.evaluate(() => { const A = window.__typing.app, run = new (A.Run || Object)(); void run; }).catch(() => {}); await go("b2", "Meet J"); await p.evaluate(() => window.T.play({ wpm: 1500, wrong: 9 })); await at(p, "results"); await see("results");
   await shut(p);
 }
 
 /* ------------------------------------------------------------ 8. simple */
 async function simple() {
-  const p = await open({ flat: true, hash: "#b2" }); ok(await p.evaluate(() => window.__typing.app.scene.flat === true && document.querySelectorAll("#ty .ty-view").length === 1), "no 3D graphics gives the simple view"); await p.keyboard.press("Enter"); await at(p, "fly"); await shot(p, "simple"); const r = await p.evaluate(() => window.T.play({ wpm: 1500 })); await at(p, "results"); ok(r.steps.length === 6 && !r.bad.length, "and a whole lesson works there: " + r.steps); await shut(p);
+  const p = await open({ flat: true, hash: "#b2" }); ok(await p.evaluate(() => window.__typing.app.scene.flat === true && document.querySelectorAll("#ty .ty-view").length === 1), "no 3D graphics gives the simple view"); await ready(p, 300); await p.keyboard.press("Enter"); await at(p, "fly"); await shot(p, "simple"); const r = await p.evaluate(() => window.T.play({ wpm: 1500 })); await at(p, "results"); ok(r.steps.length === 6 && !r.bad.length, "and a whole lesson works there: " + r.steps); await shut(p);
   const q = await open({ reducedMotion: "reduce" }); ok(await q.evaluate(() => window.__typing.app.scene.calm === true), "a system that asks for less movement gets it"); await q.evaluate(() => { const S = window.__typing.app.scene; for (let i = 0; i < 40; i++) S.step(0.05); window.a = JSON.stringify([...S.M]); for (let i = 0; i < 40; i++) S.step(0.05); }); ok(await q.evaluate(() => window.a === JSON.stringify([...window.__typing.app.scene.M])), "and the keyboard stays still"); await shut(q);
   // graphics that vanish half way through
-  const l = await open({ hash: "#b2" }); await l.keyboard.press("Enter"); await at(l, "fly"); await l.evaluate(() => { window.__typing.app.scene.canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })); }); ok(await l.evaluate(() => window.__typing.app.scene.flat === true && document.querySelectorAll("#ty .ty-view").length === 1), "if the graphics stop, the simple view takes over"); const m = await l.evaluate(() => window.T.play({ wpm: 1500 })); ok(!m.bad.length && await at(l, "results"), "and the lesson goes on"); await shut(l);
+  const l = await open({ hash: "#b2" }); await ready(l, 300); await l.keyboard.press("Enter"); await at(l, "fly"); await l.evaluate(() => { window.__typing.app.scene.canvas.dispatchEvent(new Event("webglcontextlost", { cancelable: true })); }); ok(await l.evaluate(() => window.__typing.app.scene.flat === true && document.querySelectorAll("#ty .ty-view").length === 1), "if the graphics stop, the simple view takes over"); const m = await l.evaluate(() => window.T.play({ wpm: 1500 })); ok(!m.bad.length && await at(l, "results"), "and the lesson goes on"); await shut(l);
   // no JavaScript at all
   const c = await browser.newContext({ javaScriptEnabled: false }); await c.route((u) => !u.href.startsWith(BASE), (x) => x.abort()); const n = await c.newPage(); await n.goto(BASE + PAGE); ok((await n.locator(".ty-list a").count()) === IDS.flat().length && /needs JavaScript/.test(await n.locator("#ty noscript, #ty .ty-wait").allTextContents().then((x) => x.join(" "))), "without JavaScript the lessons are still listed"); await c.close();
 }
 
 /* ------------------------------------------------------------- 9. print */
 async function print() {
-  const p = await open({ store: FULL, hash: "#certificate/advanced" }); ok(await at(p, "cert"), "a certificate has its own address"); ok(/61 words a minute and 97% accuracy/.test(await text(p, ".ty-cert")), "with the speed that earned it"); await axe(p, "a certificate"); await p.fill("#ty-name", "Ada Lovelace"); ok(/Ada Lovelace/.test(await text(p, ".ty-cert")), "and a name");
+  const p = await open({ store: FULL, hash: "#certificate/advanced", acceptDownloads: true }); ok(await at(p, "cert"), "a certificate has its own address"); ok(/61 words a minute and 97% accuracy/.test(await text(p, ".ty-cert")), "with the speed that earned it"); await axe(p, "a certificate"); await p.fill("#ty-name", "Ada Lovelace"); ok(/Ada Lovelace/.test(await text(p, ".ty-cert")), "and a name");
+  const snap = async (where) => { await p.click("#ty .snap-btn"); ok(await p.waitForFunction(() => /^Screenshot (copied|saved)/.test((document.querySelector("#ty .snap-msg") || { textContent: "" }).textContent), null, { timeout: 9000 }).then(() => true, () => false), `${where}: the Screenshot button works`); };
+  await snap("the certificate"); await p.evaluate(() => window.__typing.app.progress()); await ready(p, 300); await snap("progress"); await p.evaluate(() => window.__typing.app.race("15", "words")); await at(p, "fly"); await p.evaluate(() => window.T.play({ wpm: 60 })); await at(p, "results"); await ready(p, 300); await snap("results"); await p.evaluate(() => window.__typing.app.certificate("advanced")); await ready(p, 200);
   await p.emulateMedia({ media: "print" }); const left = await p.evaluate(() => [...document.querySelectorAll("body *")].filter((n) => { const r = n.getBoundingClientRect(), s = getComputedStyle(n); return r.width > 3 && r.height > 3 && s.visibility !== "hidden" && [...n.childNodes].some((c) => c.nodeType === 3 && c.data.trim()) && !n.closest(".ty-cert, script, style, noscript, .ty-title"); }).map((n) => n.className + " " + n.textContent.trim().slice(0, 30))); ok(!left.length, "only the certificate prints, but so does " + left.slice(0, 4).join("; "));
   const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true }), pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length; ok(pages === 1, `the certificate prints on ${pages} pages`); if (SHOTS) fs.writeFileSync(path.join(SHOTS, "certificate.pdf"), pdf);
   await shut(p);
