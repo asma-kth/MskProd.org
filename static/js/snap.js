@@ -436,5 +436,5 @@
     run(btn, target, { caption: caption });
   });
 
-  window.MskSnap = { render: render, take: take, button: button, run: run, messages: MESSAGES };
+  window.MskSnap = { render: render, take: take, button: button, run: run, say: say, messages: MESSAGES };
 })();

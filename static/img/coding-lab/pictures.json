@@ -1,0 +1,522 @@
+{
+"0d8dcc8f2e1e0de5": {
+"file": "backdrop-castle-2.webp",
+"w": 1504,
+"h": 648
+},
+"0a22b3173b46232b": {
+"file": "backdrop-colorful-city.webp",
+"w": 1504,
+"h": 648
+},
+"8c33e9f1a811031f": {
+"file": "backdrop-jurassic.webp",
+"w": 1504,
+"h": 648
+},
+"115669a0e161b2eb": {
+"file": "backdrop-school.webp",
+"w": 1504,
+"h": 648
+},
+"8212b74fdbd0c5e1": {
+"file": "backdrop-spotlight.webp",
+"w": 1504,
+"h": 648
+},
+"3efad5e71d76a151": {
+"file": "backdrop-underwater-1.webp",
+"w": 1504,
+"h": 648
+},
+"c897163594e223dc": {
+"file": "extension-pen.webp",
+"w": 1504,
+"h": 734
+},
+"d608b3752d625e03": {
+"file": "iteration-and-events-1-goal.webp",
+"w": 964,
+"h": 724
+},
+"92dda25dd81b0354": {
+"file": "iteration-and-events-1-step2a.webp",
+"w": 1080,
+"h": 538
+},
+"0941eb48bbad2557": {
+"file": "iteration-and-events-1-step3a.webp",
+"w": 1080,
+"h": 476
+},
+"186b77af53976e41": {
+"file": "iteration-and-events-1-step4a.webp",
+"w": 1080,
+"h": 724
+},
+"3fed0a72c2a7024e": {
+"file": "iteration-and-events-1-step5a.webp",
+"w": 1090,
+"h": 724
+},
+"bb21809fc618dea9": {
+"file": "iteration-and-events-1-step6a.webp",
+"w": 660,
+"h": 472
+},
+"f615ee0b02547187": {
+"file": "iteration-and-events-1-step7a.webp",
+"w": 1008,
+"h": 528
+},
+"3594ecd251122df2": {
+"file": "iteration-and-events-1-step8a.webp",
+"w": 1280,
+"h": 800
+},
+"71b8ba58b56d607a": {
+"file": "iteration-and-events-1-step9a.webp",
+"w": 964,
+"h": 724
+},
+"f1607bdfd85f8a07": {
+"file": "iteration-and-events-2-goal.webp",
+"w": 964,
+"h": 724
+},
+"faf1e2383d1f5f89": {
+"file": "iteration-and-events-2-step1a.webp",
+"w": 1280,
+"h": 560
+},
+"7edd439fdf938e56": {
+"file": "iteration-and-events-2-step3a.webp",
+"w": 1080,
+"h": 1026
+},
+"2f938aa2f509e3db": {
+"file": "iteration-and-events-2-step4a.webp",
+"w": 660,
+"h": 648
+},
+"27a5f86bd4314a35": {
+"file": "iteration-and-events-2-step5a.webp",
+"w": 964,
+"h": 724
+},
+"969fad6e931b6533": {
+"file": "iteration-and-events-2-step6a.webp",
+"w": 964,
+"h": 724
+},
+"6fbedde4b32af04e": {
+"file": "iteration-and-events-2-step7a.webp",
+"w": 660,
+"h": 898
+},
+"d415de5523454585": {
+"file": "iteration-and-events-2-step8a.webp",
+"w": 630,
+"h": 970
+},
+"ca42d39b2e1afd4e": {
+"file": "iteration-and-events-3-goal.webp",
+"w": 964,
+"h": 724
+},
+"0b3b7199e148d2d4": {
+"file": "iteration-and-events-3-step1a.webp",
+"w": 1008,
+"h": 1340
+},
+"2efec31c7321615f": {
+"file": "iteration-and-events-3-step2a.webp",
+"w": 660,
+"h": 310
+},
+"1182cce2c6c022dc": {
+"file": "iteration-and-events-3-step3a.webp",
+"w": 692,
+"h": 548
+},
+"5bbfc8c3add286f9": {
+"file": "iteration-and-events-3-step5a.webp",
+"w": 630,
+"h": 600
+},
+"1d177451c7422f88": {
+"file": "iteration-and-events-3-step5b.webp",
+"w": 630,
+"h": 600
+},
+"4d2050b73090e205": {
+"file": "iteration-and-events-3-step6a.webp",
+"w": 630,
+"h": 600
+},
+"37124926ff3cec9b": {
+"file": "iteration-and-events-4-goal.webp",
+"w": 964,
+"h": 724
+},
+"080f38072d67df34": {
+"file": "iteration-and-events-4-hint1.webp",
+"w": 662,
+"h": 156
+},
+"864faa74362cf5ea": {
+"file": "iteration-and-events-4-hint2.webp",
+"w": 660,
+"h": 254
+},
+"535b23fabeb8ab88": {
+"file": "iteration-and-events-4-step1a.webp",
+"w": 1008,
+"h": 1340
+},
+"33062b2a82e56d3f": {
+"file": "iteration-and-events-4-step2a.webp",
+"w": 630,
+"h": 600
+},
+"c059d34da7439858": {
+"file": "iteration-and-events-4-step3a.webp",
+"w": 630,
+"h": 688
+},
+"8f94ba8f7a81088c": {
+"file": "iteration-and-events-4-step6a.webp",
+"w": 630,
+"h": 600
+},
+"c7929f0102a6ee80": {
+"file": "iteration-and-events-5-goal.webp",
+"w": 964,
+"h": 724
+},
+"57f029780a9fb257": {
+"file": "iteration-and-events-5-hint1.webp",
+"w": 660,
+"h": 276
+},
+"41ca9b6805f582a9": {
+"file": "selection-and-variables-1-goal.webp",
+"w": 964,
+"h": 724
+},
+"bc665d89dba60af4": {
+"file": "selection-and-variables-1-step1a.webp",
+"w": 1008,
+"h": 528
+},
+"8fccc155402c3427": {
+"file": "selection-and-variables-1-step2a.webp",
+"w": 1080,
+"h": 782
+},
+"d372afe1d495a44c": {
+"file": "selection-and-variables-1-step2b.webp",
+"w": 784,
+"h": 654
+},
+"ad3c406de95b989b": {
+"file": "selection-and-variables-1-step3a.webp",
+"w": 1080,
+"h": 782
+},
+"251272b1d83bb162": {
+"file": "selection-and-variables-1-step4a.webp",
+"w": 1080,
+"h": 476
+},
+"5a8122451007d809": {
+"file": "selection-and-variables-1-step5a.webp",
+"w": 1080,
+"h": 782
+},
+"522e1c2f35b97151": {
+"file": "selection-and-variables-1-step5b.webp",
+"w": 964,
+"h": 724
+},
+"dba157849f5fcbaf": {
+"file": "selection-and-variables-1-step6a.webp",
+"w": 1080,
+"h": 738
+},
+"96f6433d4332d7f5": {
+"file": "selection-and-variables-1-step7a.webp",
+"w": 1080,
+"h": 702
+},
+"c2d161bc64f5f48c": {
+"file": "selection-and-variables-1-step8a.webp",
+"w": 1130,
+"h": 782
+},
+"8124ca62f1f61122": {
+"file": "selection-and-variables-1-step9a.webp",
+"w": 1166,
+"h": 674
+},
+"2cc3c99cdb12232c": {
+"file": "selection-and-variables-1-step9b.webp",
+"w": 964,
+"h": 724
+},
+"cdb3cd18156362b3": {
+"file": "selection-and-variables-2-goal.webp",
+"w": 964,
+"h": 724
+},
+"04f206ad922040ae": {
+"file": "selection-and-variables-2-step2a.webp",
+"w": 1184,
+"h": 594
+},
+"f79b70bdc0e41aff": {
+"file": "selection-and-variables-2-step3a.webp",
+"w": 660,
+"h": 470
+},
+"a53a68bbcd4cd684": {
+"file": "selection-and-variables-2-step4a.webp",
+"w": 660,
+"h": 536
+},
+"73bdce2a08486f4a": {
+"file": "selection-and-variables-2-step5a.webp",
+"w": 964,
+"h": 724
+},
+"d02a2d9dc1365cc1": {
+"file": "selection-and-variables-2-step5b.webp",
+"w": 964,
+"h": 724
+},
+"840d1d2bbdd6cb39": {
+"file": "selection-and-variables-3-goal.webp",
+"w": 964,
+"h": 724
+},
+"5161ec519434a206": {
+"file": "selection-and-variables-3-step2a.webp",
+"w": 660,
+"h": 536
+},
+"6202b0905d0d7012": {
+"file": "selection-and-variables-3-step4a.webp",
+"w": 630,
+"h": 782
+},
+"d4fc051386708dec": {
+"file": "selection-and-variables-3-step5a.webp",
+"w": 630,
+"h": 688
+},
+"4cf652478b42e6f0": {
+"file": "selection-and-variables-3-step6a.webp",
+"w": 964,
+"h": 724
+},
+"7f7b1d5c7f387674": {
+"file": "selection-and-variables-4-goal.webp",
+"w": 964,
+"h": 724
+},
+"12d88cad38b4dbef": {
+"file": "selection-and-variables-4-hint1.webp",
+"w": 660,
+"h": 450
+},
+"9a22888a46d876af": {
+"file": "selection-and-variables-4-step1a.webp",
+"w": 1008,
+"h": 1340
+},
+"eb68a63bb03be75d": {
+"file": "selection-and-variables-4-step3a.webp",
+"w": 630,
+"h": 600
+},
+"fb78ff453a929edb": {
+"file": "selection-and-variables-5-goal.webp",
+"w": 964,
+"h": 724
+},
+"7cc5f88ed430de9d": {
+"file": "selection-and-variables-5-hint2.webp",
+"w": 660,
+"h": 158
+},
+"2326b8cbbeb1fb51": {
+"file": "selection-and-variables-5-hint3.webp",
+"w": 660,
+"h": 276
+},
+"80828dfef8540557": {
+"file": "sequence-1-goal.webp",
+"w": 964,
+"h": 724
+},
+"3a93d1a61737a875": {
+"file": "sequence-1-step1a.webp",
+"w": 2560,
+"h": 1440
+},
+"c0a4c4f30cddfb9e": {
+"file": "sequence-1-step2a.webp",
+"w": 1008,
+"h": 528
+},
+"738ec3d1ef5a0a17": {
+"file": "sequence-1-step3a.webp",
+"w": 1080,
+"h": 476
+},
+"c41a2e6de8dbeceb": {
+"file": "sequence-1-step4a.webp",
+"w": 1114,
+"h": 476
+},
+"b5e3398ec850c924": {
+"file": "sequence-1-step5a.webp",
+"w": 660,
+"h": 244
+},
+"4919bc7e8c507df4": {
+"file": "sequence-1-step6a.webp",
+"w": 1306,
+"h": 476
+},
+"942654b5a9de303b": {
+"file": "sequence-1-step7a.webp",
+"w": 1008,
+"h": 816
+},
+"8feedc19bd861fb8": {
+"file": "sequence-2-goal.webp",
+"w": 964,
+"h": 724
+},
+"5fdb409ab3887cb1": {
+"file": "sequence-2-step2a.webp",
+"w": 1008,
+"h": 528
+},
+"13f18433a245b6fc": {
+"file": "sequence-2-step3a.webp",
+"w": 1008,
+"h": 1340
+},
+"863e4401d509fc74": {
+"file": "sequence-2-step4a.webp",
+"w": 1080,
+"h": 582
+},
+"e24b4f566ac5c0b7": {
+"file": "sequence-2-step5a.webp",
+"w": 660,
+"h": 308
+},
+"8720b1ea1abc2eda": {
+"file": "sequence-2-step6a.webp",
+"w": 1008,
+"h": 1340
+},
+"bd0407d76980d39c": {
+"file": "sequence-2-step6b.webp",
+"w": 1222,
+"h": 724
+},
+"672828c3a4301a08": {
+"file": "sequence-2-step7a.webp",
+"w": 660,
+"h": 438
+},
+"d80e9d8daaf29de0": {
+"file": "sequence-3-goal.webp",
+"w": 964,
+"h": 724
+},
+"27f5e8e63572aaa3": {
+"file": "sequence-3-step2a.webp",
+"w": 660,
+"h": 698
+},
+"bf0bfcb4f789ad48": {
+"file": "sequence-3-step3a.webp",
+"w": 630,
+"h": 600
+},
+"2658a273901ebb98": {
+"file": "sequence-3-step4a.webp",
+"w": 630,
+"h": 600
+},
+"81f854c13d0391b3": {
+"file": "sequence-3-step5a.webp",
+"w": 630,
+"h": 600
+},
+"c7bf25da1f8b5712": {
+"file": "sequence-4-goal.webp",
+"w": 964,
+"h": 724
+},
+"b9d424009c9f70d9": {
+"file": "sequence-4-hint1.webp",
+"w": 660,
+"h": 222
+},
+"1aa7a0e6ac6080dd": {
+"file": "sequence-4-step2a.webp",
+"w": 1008,
+"h": 1340
+},
+"6df923bdfc8654f1": {
+"file": "sequence-4-step4a.webp",
+"w": 630,
+"h": 600
+},
+"e5e4563fbda1d22b": {
+"file": "sequence-5-goal.webp",
+"w": 964,
+"h": 724
+},
+"f1fb2cbb2af8fe68": {
+"file": "sequence-5-hint2.webp",
+"w": 660,
+"h": 222
+},
+"5e007e65666621df": {
+"file": "sprite-arrow1.webp",
+"w": 1504,
+"h": 648
+},
+"5abf77fb6659d655": {
+"file": "sprite-devin.webp",
+"w": 1504,
+"h": 648
+},
+"b206ada8321ab3ca": {
+"file": "sprite-dinosaur1.webp",
+"w": 1504,
+"h": 648
+},
+"427b36151d1cc8e5": {
+"file": "sprite-fish.webp",
+"w": 1504,
+"h": 648
+},
+"3305f48596e1235b": {
+"file": "sprite-frank.webp",
+"w": 1504,
+"h": 648
+},
+"e7711b860bc34cdc": {
+"file": "sprite-muffin.webp",
+"w": 1504,
+"h": 648
+}
+}

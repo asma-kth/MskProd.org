@@ -3,8 +3,11 @@
    The page already holds every step, picture and list. This script shows them
    one at a time, and on a Python lab it runs the editor: the student types a
    program, runs it in the browser (static/js/lab-worker.js), and has it
-   marked against the task's list. Work and progress stay on this device,
-   under mskprod:lab (what is done) and mskprod:lab:<lab> (the work itself).
+   marked against the task's list. On a Scratch lab the work is done on the
+   Scratch website, so the student ticks the list, and the Screenshot button
+   asks the browser for a picture of the Scratch tab. Work and progress stay on
+   this device, under mskprod:lab (what is done) and mskprod:lab:<lab> (the
+   work itself).
 
    Nothing can be pasted into the editor or copied out of it, because the
    point of the lab is to do the typing. */
@@ -42,9 +45,9 @@
     var all = store.get("lab", null) || {};
     return (all[data.slug] || [0, 0, 0, 0, 0]).slice();
   }
-  function setDone(i) {
+  function setDone(i, no) {
     var all = store.get("lab", null) || {}, mine = done();
-    mine[i] = 1;
+    mine[i] = no ? 0 : 1;
     all[data.slug] = mine;
     store.set("lab", all);
     paintStrip();
@@ -58,10 +61,12 @@
       n.innerHTML = mine[i] ? icon("i-check") : String(i + 1);
       var w = $(".sr-only", a);
       if (mine[i] && !w) a.appendChild(el("span", "sr-only", "done"));
+      if (!mine[i] && w) w.remove();
     });
   }
   function showPage(k, quiet) {
     var all = pages();
+    films.forEach(function (f) { f(false); });
     page = Math.max(0, Math.min(k, all.length - 1));
     all.forEach(function (p, i) { p.hidden = i !== page; });
     saved.page[now] = page;
@@ -82,7 +87,11 @@
     $("span", next).textContent = page === 0 ? "Start" : "Next";
     if (!quiet) save();
     compare();
+    [all[page], all[page + 1]].forEach(fetchPics);
   }
+  // pictures wait until they are wanted, and the next step's are fetched early
+  function fetchPics(p) { if (p) $$("img[loading=lazy]", p).forEach(function (im) { im.loading = "eager"; }); }
+  window.addEventListener("beforeprint", function () { tasks.forEach(fetchPics); });
   back.onclick = function () { showPage(page - 1); if (page === 0) next.focus(); };
   next.onclick = function () {
     var start = page === 0, room = $(".lab-room");
@@ -121,13 +130,28 @@
   window.addEventListener("popstate", function () { var i = fromHash(); if (i >= 0 && i !== now) openTask(i); });
   window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0 && i !== now) openTask(i); });
 
+  /* The finished project: a still picture, and a button that plays it. */
+  var films = $$(".lab-film").map(function (f) {
+    var im = $("img", f), b = $(".lab-play", f), still = im.getAttribute("src"), on = false;
+    function play(yes) {
+      if (yes === on) return;
+      on = yes;
+      im.src = on ? f.getAttribute("data-film") : still;
+      b.innerHTML = on ? icon("i-cross") + " <span>Stop</span>" : icon("i-play") + " <span>Play</span>";
+    }
+    b.hidden = false;
+    b.onclick = function () { play(!on); };
+    return play;
+  });
+
   /* The list a task is done against, and what happens when it is all ticked. */
   function marks() { return $$(".lab-page.is-check .lab-checks > li", tasks[now]); }
   function finish(first) {
     var spot = $(".lab-page.is-check", tasks[now]), box = $(".lab-won", spot);
     if (!box) {
       box = el("div", "lab-won");
-      box.innerHTML = "<p><b>Well done, that is Task " + (now + 1) + " finished.</b> Take a screenshot for your class notebook.</p>" +
+      box.innerHTML = "<p><b>Well done, that is Task " + (now + 1) + " finished.</b> " +
+        (data.kind === "scratch" ? "Now save it, then take a screenshot for your class notebook." : "Take a screenshot for your class notebook.") + "</p>" +
         '<div class="btn-row"></div>';
       var row = $(".btn-row", box), shot = el("button", "btn btn-primary snap-btn");
       shot.type = "button";
@@ -219,7 +243,7 @@
     return text ? deep + ":" + text : "";
   }
   function compare() {
-    if (!desk || !desk.text) return;
+    if (!desk || !desk.text) { next.classList.add("is-ready"); return; }
     var pic = $(".lab-page:not([hidden]) .has-ticks", tasks[now]);
     if (!pic) { next.classList.toggle("is-ready", page === 0 || desk.ran); return; }
     var have = Object.create(null), all = true;
@@ -657,10 +681,114 @@
     window.addEventListener("pagehide", function () { save(); });
   }
 
+  /* ------------------------------------------------------- the Scratch side
+     The work is in another tab. The student ticks the list, and the browser
+     is asked for one picture of the tab they choose, which stays here. */
+  function Scratch(box) {
+    var self = this, view = $(".lab-view", box), snapB = $("[data-do=snap]", box);
+    $(".lab-end", box).hidden = false;
+    function judge(fresh) {
+      var all = marks().every(function (li) { return $("input", li).checked; });
+      if (all) {
+        if (fresh) setDone(now);
+        finish(fresh);
+      } else {
+        if (fresh && done()[now]) setDone(now, true);
+        unfinish();
+      }
+    }
+    function paint(li) { li.classList.toggle("is-ok", $("input", li).checked); }
+    root.addEventListener("change", function (e) {
+      var li = e.target.type === "checkbox" && e.target.closest(".lab-checks > li");
+      if (!li) return;
+      paint(li);
+      saved.ticks[now] = marks().map(function (x) { return $("input", x).checked ? 1 : 0; });
+      save();
+      judge(true);
+    });
+
+    function keys() {
+      var ua = navigator.userAgent;
+      return /CrOS/.test(ua) ? "press Ctrl, Shift and Show windows together, then drag over your work." :
+        /iPad|iPhone/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "press the top button and a volume button together." :
+        /Android/.test(ua) ? "press the power and volume down buttons together." :
+        /Macintosh/.test(ua) ? "press Command, Shift and 4 together, then drag over your work." :
+        /Windows/.test(ua) ? "press Windows, Shift and S together, then drag over your work." : "press Print Screen.";
+    }
+    function ask() {
+      var want = { audio: false, video: { displaySurface: "browser" }, selfBrowserSurface: "exclude", surfaceSwitching: "exclude" };
+      if (window.CaptureController && CaptureController.prototype.setFocusBehavior) {
+        // stay on this page: the picture is wanted here
+        want.controller = new CaptureController();
+        try { want.controller.setFocusBehavior("no-focus-change"); } catch (e) { /* the other tab may come to the front */ }
+      }
+      return navigator.mediaDevices.getDisplayMedia(want);
+    }
+    function frame(stream) {
+      var v = document.createElement("video"), end = function () { stream.getTracks().forEach(function (t) { t.stop(); }); v.srcObject = null; };
+      v.muted = true;
+      v.playsInline = true;
+      v.srcObject = stream;
+      return v.play().then(function () {
+        // the first moments can be blank while the other tab wakes up
+        return new Promise(function (ok) { setTimeout(ok, 450); });
+      }).then(function () {
+        var w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 1600 / w), c = document.createElement("canvas");
+        if (!w) throw new Error("no picture");
+        c.width = Math.round(w * k);
+        c.height = Math.round(h * k);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        end();
+        return c;
+      }).catch(function (e) { end(); throw e; });
+    }
+    this.snap = function (btn) {
+      if (btn.getAttribute("aria-busy") === "true") return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { window.MskSnap.say(btn, "Open your Scratch tab and " + keys()); return; }
+      btn.setAttribute("aria-busy", "true");
+      ask().then(frame).then(function (pic) {
+        var card = el("div", "lab-work"), list = $(".lab-page.is-check .lab-checks", tasks[now]).cloneNode(true);
+        card.style.width = "1060px";
+        card.innerHTML = "<header><b>Task " + (now + 1) + ": " + esc(data.tasks[now].title) + "</b><span>" + esc(data.name) + "</span></header>";
+        card.appendChild(pic);
+        $$("details, input", list).forEach(function (n) { n.remove(); });
+        card.appendChild(list);
+        root.appendChild(card);
+        btn.removeAttribute("aria-busy");
+        return window.MskSnap.run(btn, card, { caption: "Coding Lab", name: "coding-lab-" + data.slug + "-task-" + (now + 1) + ".png" }).then(function () {
+          card.remove();
+          view.textContent = "";
+          view.appendChild(el("p", "", "Is this your Scratch project? If not, press Screenshot again."));
+          var im = el("img");
+          im.alt = "The picture that was taken";
+          im.src = pic.toDataURL("image/jpeg", .8);
+          view.appendChild(im);
+          view.hidden = false;
+        });
+      }).catch(function () {
+        btn.removeAttribute("aria-busy");
+        window.MskSnap.say(btn, "No picture was taken. Press Screenshot again and choose the Scratch tab, or open that tab and " + keys());
+      });
+    };
+    snapB.onclick = function () { self.snap(snapB); };
+
+    this.leave = function () {
+      view.hidden = true;
+      view.textContent = "";
+      $$(".snap-msg").forEach(function (m) { m.remove(); });
+    };
+    this.open = function (i) {
+      var was = saved.ticks[i] || [];
+      marks().forEach(function (li, j) { $("input", li).checked = !!was[j]; paint(li); });
+      judge(false);
+    };
+  }
+
   /* ------------------------------------------------------------------- go */
-  var desk = null, deskEl = $(".lab-desk");
+  var desk = null, deskEl = $(".lab-desk"), sideEl = $(".lab-side");
   root.classList.add("is-on");
-  if (deskEl && data.kind === "python") desk = new Python(deskEl);
+  if (deskEl) desk = new Python(deskEl);
+  else if (sideEl) desk = new Scratch(sideEl);
   var first = fromHash();
   if (first < 0) { var d = done(); first = saved.at !== undefined ? saved.at : Math.max(0, d.indexOf(0)); }
   openTask(first);

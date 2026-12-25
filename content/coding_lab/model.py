@@ -36,13 +36,14 @@ class S(object):
     on    "example" to run the example instead of the program so far
     files True pictures the files the program made
     given the files this run finds, when they are not the task's own
+    pics  the pictures of a Scratch step (see scratch.py)
     fails True where the run is meant to stop with an error"""
 
     def __init__(self, text, run=None, code=None, pics=None, on=None, files=False, given=None, fails=False):
         self.text = text
         self.runs = None if run is None else run if run and isinstance(run[0], list) else [run]
         self.code = code
-        self.pics = pics or []
+        self.pics = pics        # Scratch: None pictures what is new, a list says exactly what
         self.on = on
         self.files = files
         self.given = given

@@ -17,6 +17,17 @@
   };
   window.MskStore = store;
 
+  /* Coding Lab: how many of a lab's five tasks are done, on the card after its
+     lesson and on the Coding Lab page. */
+  (function () {
+    var done = store.get("lab", null) || {};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lab]"), function (a) {
+      var mine = done[a.getAttribute("data-lab")] || [], out = a.querySelector(".lab-card-done");
+      var n = mine.filter(Boolean).length;
+      if (out && n) out.textContent = n === 5 ? "All 5 tasks done" : n + " of 5 done";
+    });
+  })();
+
   /* Recall Lab: how many questions are due for review, on the home page card
      and each topic's Recall Lab link. Read from this browser's own save only. */
   (function () {

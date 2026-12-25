@@ -38,7 +38,8 @@ body:has(.lab-room) .mascot-dock { display: none; }
 
 /* ------------------------------------------------------------ the guide */
 .lab-room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 1.3rem; align-items: start; }
-.lab-room:not(:has(> .lab-desk)) { grid-template-columns: minmax(0, 860px); }
+.lab[data-kind="scratch"] .lab-wrap { max-width: var(--wrap); }
+.lab[data-kind="scratch"] .lab-room { grid-template-columns: minmax(0, 1fr) 290px; }
 .lab-guide { min-width: 0; }
 .lab-task { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); padding: 1.1rem clamp(.9rem, 2vw, 1.4rem) 1.2rem; box-shadow: var(--shadow-1); }
 .lab-task + .lab-task { margin-top: var(--sp-5); }
@@ -125,6 +126,18 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .6rem; align-items: start; }
 .lab-screens .lab-pic + .lab-pic { margin-top: 0; }
 
+/* real pictures of Scratch, at the size its blocks have on screen */
+.lab-shot { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-strong); background: #F9F9F9; -webkit-user-select: none; user-select: none; }
+.lab-shot + .lab-shot, .lab-shot + .lab-cap { margin-top: .8rem; }
+.lab-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .3rem .9rem; align-items: start; }
+.lab-film { position: relative; width: fit-content; max-width: 100%; }
+.lab-film img { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-strong); background: #fff; }
+.lab-play { position: absolute; left: .8rem; bottom: .8rem; display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.25rem; border: 2px solid #fff; border-radius: var(--r-pill); background: var(--teal-deep); color: #fff; font: 700 1rem/1.2 var(--font-plain); cursor: pointer; box-shadow: var(--shadow-2); }
+.lab-play[hidden] { display: none; }
+.lab-play .icon { width: 1.05em; height: 1.05em; }
+.lab-play:hover { background: var(--deep); }
+.lab-play:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
 /* ------------------------------------------------ hints and the list */
 .lab-hints { margin-top: 1.1rem; display: grid; gap: .5rem; }
 .lab-hint { border: 1px solid var(--border); border-radius: var(--r-s); background: var(--surface-2); }
@@ -142,12 +155,37 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-tip, .lab-why { margin: .3rem 0 0; padding: .5rem .75rem; border-radius: var(--r-s); font-size: .95rem; }
 .lab-tip { background: var(--warn-bg); color: var(--ink); }
 .lab-why { background: var(--surface-2); color: var(--ink-2); }
+.is-hand > li { display: block; }
+.is-hand label { position: relative; display: flex; gap: .7rem; align-items: flex-start; cursor: pointer; }
+.is-hand input { position: absolute; inset: 0 auto auto 0; width: 1.55rem; height: 1.55rem; margin: 0; opacity: 0; cursor: pointer; }
+.is-hand input:focus-visible + .lab-tick { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.is-hand label:hover .lab-tick { border-color: var(--teal); }
+.is-hand .is-ok .lab-tick { background: var(--ok); border-color: var(--ok); }
+.is-hand .is-ok .lab-tick::after { content: ""; position: absolute; left: .38rem; top: .42rem; width: .62rem; height: .32rem; border: solid #fff; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.lab-not { margin: .15rem 0 0 2.25rem; font-size: .93rem; }
+.lab-not summary { width: fit-content; cursor: pointer; color: var(--teal-deep); font-weight: 600; border-radius: 6px; }
+.lab-not summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.is-ok .lab-not:not([open]) { visibility: hidden; }
 .lab-won { position: relative; margin-top: 1.1rem; padding: .9rem 1rem; border-radius: var(--r-m); background: var(--ok-bg); }
 .lab-won p { margin: 0 0 .7rem; }
 .lab-won .btn { padding: .6rem 1.2rem; }
 .lab-party { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .lab-party i { position: absolute; top: 20%; width: 9px; height: 14px; border-radius: 2px; background: var(--c); opacity: 0; animation: lab-party 1.7s cubic-bezier(.2, .6, .4, 1) var(--d) forwards; }
 @keyframes lab-party { 0% { opacity: 1; transform: translate(0, 0); } 35% { transform: translate(calc(var(--x) * .6), -110px) rotate(calc(var(--r) * .4)); } 100% { opacity: 0; transform: translate(var(--x), 90px) rotate(var(--r)); } }
+
+/* ---------------------------------------------- beside a Scratch task */
+.lab-side { position: sticky; top: 5.2rem; display: grid; gap: .9rem; min-width: 0; }
+.lab-open, .lab-end { padding: 1.1rem 1.2rem; border-radius: var(--r-l); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-1); }
+.lab-open { border-top: 6px solid var(--lilac-deep); }
+.lab-open .btn { width: 100%; justify-content: center; font-size: 1.05rem; }
+.lab-open p { margin: .7rem 0 0; font-size: .94rem; line-height: 1.5; color: var(--ink-3); }
+.lab-end[hidden], .lab-view[hidden] { display: none; }
+.lab-end h3 { margin: 0 0 .35rem; font-size: 1.02rem; }
+.lab-end p { margin: 0 0 .6rem; font-size: .94rem; line-height: 1.5; }
+.lab-end .snap-msg { display: block; margin: .6rem 0 0; }
+.lab-view { margin-top: .8rem; }
+.lab-view img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-strong); }
+.lab-credit { margin: var(--sp-4) 0 0; font-size: .82rem; color: var(--ink-muted); }
 
 /* ------------------------------------------------------------- the desk */
 .lab-desk { --code: 16px; position: sticky; top: 5.2rem; min-width: 0; display: grid; grid-template-rows: minmax(210px, 1.6fr) minmax(130px, 1fr) auto; gap: .6rem; height: calc(100vh - 6rem); min-height: 520px; max-height: 900px; }
@@ -215,6 +253,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-work header b { font: 700 20px/1.3 var(--font-title); }
 .lab-work header span { font-size: 14px; color: var(--ink-muted); }
 .lab-work .lab-pic { container-type: normal; margin: 0; }
+.lab-work canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border-strong); border-radius: 10px; }
 .lab-work .lab-lines, .lab-work .lab-shown { font-size: 16px; overflow: visible; }
 .lab-work .lab-line code { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
 
@@ -238,11 +277,15 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-card.is-scratch .lab-card-tool { color: var(--purple-deep); }
 .lab-card > b { font-family: var(--font-display); font-size: 1.16rem; line-height: 1.3; }
 .lab-card ol { margin: .55rem 0 .8rem; padding-left: 1.25rem; color: var(--ink-3); font-size: .94rem; line-height: 1.6; }
-.lab-card .lab-card-done { margin-top: auto; }
+.lab-card .lab-card-done { margin-top: auto; padding: .3rem .8rem; width: fit-content; border-radius: var(--r-pill); background: var(--ok-bg); font-size: .86rem; font-weight: 700; }
 
 /* ------------------------------------------------------- smaller screens */
 @media (max-width: 1000px) {
-  .lab-room { grid-template-columns: minmax(0, 1fr); }
+  .lab-room, .lab[data-kind="scratch"] .lab-room { grid-template-columns: minmax(0, 1fr); }
+  .lab-side { display: contents; }
+  .lab-open { order: -1; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+  .lab-open .btn { width: auto; }
+  .lab-open p { margin: 0; flex: 1 1 240px; }
   .lab-desk { position: static; height: auto; max-height: none; min-height: 0; grid-template-rows: auto auto auto; }
   .lab-code { min-height: 260px; max-height: 56vh; }
   .lab-screen { min-height: 130px; max-height: 46vh; }
@@ -258,11 +301,12 @@ body:has(.lab-room) .mascot-dock { display: none; }
 
 /* ---------------------------------------------------------------- print */
 @media print {
-  .lab-strip, .lab-nav, .lab-desk, .lab-ways, .lab-won, .lab-noscript { display: none !important; }
+  .lab-strip, .lab-nav, .lab-desk, .lab-side, .lab-play, .lab-ways, .lab-won, .lab-noscript { display: none !important; }
   .lab-room { display: block; }
   .lab-task { border: 0; box-shadow: none; padding: 0; }
   .lab-page[hidden] { display: block !important; }
-  .lab-page, .lab-pic { break-inside: avoid; }
+  .lab-page, .lab-pic, .lab-shot { break-inside: avoid; }
+  .lab-shot { max-height: 11cm; width: auto; }
   .lab.is-on .lab-page + .lab-page { margin-top: 1.1rem; }
   .lab-pic, .lab-pic-bar { background: #fff !important; color: #000; border-color: #999; }
   .lab-pic [class^="tok-"], .lab-no, .lab-typed { color: #000 !important; }

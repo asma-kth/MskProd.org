@@ -2,7 +2,8 @@
 //
 //   node tools/lab_shots/shoot.mjs plan.json out/ --gui=DIST --assets=DIR [--only=text] [--jobs=4]
 //
-// plan.json comes from tools/lab_shots/make.py, which is the command to run.
+// plan.json comes from tools/lab_shots/make.py, which is the command to run. Each
+// job is one picture: the project to open, the kind of picture, and what to ring.
 // The editor is the official one, from the npm package @scratch/scratch-gui.
 import { createRequire } from "module"; import fs from "fs"; import http from "http"; import path from "path";
 const require = createRequire(import.meta.url), { chromium } = require("playwright");
@@ -84,6 +85,8 @@ const inPage = () => {
     return box(pathOf(b).getBoundingClientRect());
   };
   L.allBox = () => { const bs = L.ws().getTopBlocks(false).map((b) => box(b.getSvgRoot().getBoundingClientRect())); return bs.length ? { x: Math.min(...bs.map((b) => b.x)), y: Math.min(...bs.map((b) => b.y)), r: Math.max(...bs.map((b) => b.r)), b: Math.max(...bs.map((b) => b.b)) } : null; };
+  // blocks that sit one under the other share a ring
+  L.join = (bs) => bs.sort((a, b) => a.y - b.y).reduce((o, b) => { const a = o[o.length - 1]; if (a && Math.abs(b.y - a.b) < 8 && Math.abs(b.x - a.x) < 3) { a.r = Math.max(a.r, b.r); a.b = b.b; a.w = a.r - a.x; a.h = a.b - a.y; } else o.push({ ...b }); return o; }, []);
   // ------------------------------------------------- rings, numbers, arrows
   const NS = "http://www.w3.org/2000/svg", RED = "#D1002C";
   const svg = () => { let s = document.getElementById("marks"); if (!s) { s = document.createElementNS(NS, "svg"); s.id = "marks"; document.body.append(s); } return s; };
@@ -104,63 +107,106 @@ const b64 = {}; const asset = (n) => b64[n] || (b64[n] = { name: n, data: fs.rea
 const save = async (p, file, clip, scale) => { const f = path.join(OUT, file + ".png"); fs.mkdirSync(path.dirname(f), { recursive: true }); clip = { x: Math.max(0, Math.floor(clip.x)), y: Math.max(0, Math.floor(clip.y)), width: Math.ceil(clip.width), height: Math.ceil(clip.height) }; await p.screenshot({ path: f, clip }); };
 
 const kinds = {
-  // the palette on the left and the script on the right, with what is new ringed
-  async code(p, j) {
+  // the palette on the left and the script on the right: 1 the colour, 2 the block, 3 where it goes
+  async new(p, j) {
     const clip = await p.evaluate(async (j) => {
-      const L = lab; L.clear(); await L.scale(j.scale || 0.675);
-      if (j.drawer) await L.drawer(j.drawer, j.palette, j.room);
-      let n = 1; const all = L.allBox(); let right = 640, bottom = 330;
-      if (j.drawer && j.mark !== false) { const c = L.categoryBox(j.drawer); bottom = Math.max(bottom, c.b + 14); const cb = { ...c, x: c.x + 5, y: c.y + 3, w: c.w - 10, h: c.h - 5 }; L.ring(cb, 0, 8); L.badge(c.x + 13, c.y + 7, n++); }
-      let from = null; if (j.palette && j.mark !== false) { const b = j.palette.startsWith("button:") ? L.buttonBox(j.palette.slice(7)) : L.paletteBox(j.palette, j.paletteName); L.ring(b, 3); from = b; bottom = Math.max(bottom, b.b + 22); }
-      (j.gaps || []).forEach((g) => L.hide(L.blockBox(g.id, g.slot), !g.slot));
-      const rings = (j.rings || []).map((r) => L.blockBox(r.id, r.slot)); rings.forEach((b) => L.ring(b, 3));
-      if (from && rings.length) { const t = rings[0]; L.arrow(from.r + 6, from.y + from.h / 2, t.x - 7, Math.min(t.y + t.h / 2, t.y + 17)); }
-      if (from) L.badge(from.x + 1, from.y - 1, n++); rings.forEach((b) => L.badge(b.r + 2, b.y - 1, n++));
-      if (all) { right = Math.max(right, all.r + 34); bottom = Math.max(bottom, all.b + 24); }
+      const L = lab; L.clear(); await L.scale(0.675); await L.drawer(j.drawer, j.ops[0][0]);
+      const all = L.allBox(), c = L.categoryBox(j.drawer), bs = j.ops.map(([op, name]) => op.startsWith("button:") ? L.buttonBox(op.slice(7)) : L.paletteBox(op, name)), b = bs[0]; let right = 540, bottom = Math.max(330, c.b + 14, ...bs.map((x) => x.b + 22));
+      L.ring({ ...c, x: c.x + 5, y: c.y + 3, w: c.w - 10, h: c.h - 5 }, 0, 8); L.badge(c.x + 13, c.y + 7, 1); bs.forEach((x) => L.ring(x, 3));
+      j.gaps.forEach((g) => L.hide(L.blockBox(g.id, g.slot), !g.slot)); const rings = L.join(j.rings.map((r) => L.blockBox(r.id, r.slot))); rings.forEach((r) => L.ring(r, 3));
+      if (rings.length) { const t = rings[0]; L.arrow(b.r + 6, b.y + b.h / 2, t.x - 7, Math.min(t.y + t.h / 2, t.y + 17)); }
+      j.also.forEach((r) => L.ring(L.blockBox(r.id, r.slot), 3)); bs.forEach((x) => L.badge(x.x + 1, x.y - 1, 2)); rings.forEach((r) => L.badge(r.r + 2, r.y - 1, 3)); if (all) { right = Math.max(right, all.r + 34); bottom = Math.max(bottom, all.b + 24); }
       const area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect(); await L.rafs(2);
       return { x: 0, y: area.top, width: Math.min(right, area.right), height: Math.min(bottom, area.bottom) - area.top };
     }, j); await save(p, j.file, clip);
   },
-  // only the scripts, for an example or a hint
-  async blocks(p, j) {
+  // only the palette, for a block the student places alone
+  async find(p, j) {
     const clip = await p.evaluate(async (j) => {
-      const L = lab; L.clear(); await L.scale(j.scale || 0.675, 40, 40); (j.gaps || []).forEach((g) => L.hide(L.blockBox(g.id, g.slot), !g.slot));
-      (j.rings || []).forEach((r) => L.ring(L.blockBox(r.id, r.slot), 3)); const a = L.allBox(), area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect(); await L.rafs(2);
-      const x = Math.max(a.x - 22, L.ws().getFlyout().getClientRect ? document.querySelector(".blocklyFlyout").getBoundingClientRect().right + 8 : 0); return { x, y: a.y - 20, width: Math.max(j.width || 330, a.r - x + 22), height: Math.min(area.bottom, a.b + 20) - (a.y - 20) };
+      const L = lab; L.clear(); await L.drawer(j.drawer, j.op, 190); const c = L.categoryBox(j.drawer), b = L.paletteBox(j.op, j.name), f = document.querySelector(".blocklyFlyout").getBoundingClientRect(), area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect();
+      L.ring({ ...c, x: c.x + 5, y: c.y + 3, w: c.w - 10, h: c.h - 5 }, 0, 8); L.badge(c.x + 13, c.y + 7, 1); L.ring(b, 3); L.badge(b.x + 1, b.y - 1, 2); await L.rafs(2);
+      return { x: 0, y: area.top, width: f.right + 2, height: Math.max(300, c.b - area.top + 14, b.b - area.top + 40) };
+    }, j); await save(p, j.file, clip);
+  },
+  // only the script, with the parts to work out hidden
+  async see(p, j) {
+    const clip = await p.evaluate(async (j) => {
+      const L = lab; L.clear(); const area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect(); await L.scale(0.675, 40, 40);
+      let a = L.allBox(); if (a.b > area.bottom - 20) { await L.scale(0.675 * (area.height - 70) / (a.b - a.y), 40, 40); a = L.allBox(); }
+      j.gaps.forEach((g) => L.hide(L.blockBox(g.id, g.slot), !g.slot)); j.rings.forEach((r) => L.ring(L.blockBox(r.id, r.slot), 3)); await L.rafs(2);
+      const x = Math.max(a.x - 22, document.querySelector(".blocklyFlyout").getBoundingClientRect().right + 6); return { x, y: a.y - 20, width: Math.max(330, a.r - x + 22), height: Math.min(area.bottom, a.b + 20) - (a.y - 20) };
     }, j); await save(p, j.file, clip);
   },
 };
 
 // ------------------------------------------------------- the rest of Scratch
 const UI = {
-  flag: "[class*=green-flag_green-flag]", stop: "[class*=stop-all_stop-all]", "sprite-button": "[class*=sprite-selector_add-button]", "backdrop-button": "[class*=stage-selector_add-button]",
-  "extension-button": "[class*=gui_extension-button-container]", stage: "[class*=stage-wrapper_stage-canvas-wrapper]", sprites: "[class*=sprite-selector_items-wrapper]", drawers: ".blocklyToolbox", palette: ".blocklyFlyout",
+  flag: "[class*=green-flag_green-flag]", sprite: "[class*=sprite-selector_add-button]", backdrop: "[class*=stage-selector_add-button]", extension: "[class*=extension-button_extension-button-container]",
+  stage: "[class*=stage-wrapper_stage-canvas-wrapper]", sprites: "[class*=sprite-selector_items-wrapper]", drawers: ".blocklyToolbox", palette: ".blocklyFlyout", bin: "[class*=sprite-selector-item_is-selected] [class*=delete-button_delete-button]",
 };
 const rect = (p, sel) => p.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, sel);
+// the x and y boxes, or the Size box, of the sprite under the stage
+const boxes = (p, name) => p.evaluate((n) => { const row = document.querySelectorAll("[class*=sprite-info_row]")[n === "place" ? 0 : 1], g = [...row.querySelectorAll("[class*=sprite-info_group]")].slice(1, n === "place" ? 3 : 2).map((e) => e.getBoundingClientRect()); const x = Math.min(...g.map((r) => r.left)), y = Math.min(...g.map((r) => r.top)), r = Math.max(...g.map((r) => r.right)), b = Math.max(...g.map((r) => r.bottom)); return { x, y, r, b, w: r - x, h: b - y }; }, name);
 const ringAt = (p, b, n, pad = 5, rad = 10, where = "tl") => p.evaluate(([b, n, pad, rad, w]) => { lab.ring(b, pad, rad); if (n) lab.badge(w === "tr" ? b.r + 2 : b.x - 1, b.y - 1, n); }, [b, n, pad, rad, where]);
+const CROPS = { whole: [0, 0, 1280, 720], stage: [776, 50, 504, 408], right: [776, 50, 504, 670], sprites: [776, 456, 504, 264], left: [0, 440, 640, 280], top: [0, 44, 640, 400] };
+const crop = (n) => { const [x, y, width, height] = CROPS[n]; return { x, y, width, height }; };
+const wide = (p) => p.setViewportSize({ width: 1280, height: 720 }), tall = (p) => p.setViewportSize({ width: 1280, height: 900 });
 
-kinds.ui = async (p, j) => {
-  await p.setViewportSize({ width: 1280, height: 720 }); await p.evaluate(async (d) => { lab.clear(); await lab.scale(0.675); if (d) await lab.drawer(d); }, j.drawer || "Motion");
-  const names = [].concat(j.show); let n = 1;
-  for (const name of names) {
-    if (name === "script") { const a = await p.evaluate(() => { const b = lab.allBox() || { x: 340, y: 120, r: 620, b: 300 }; return { ...b, w: b.r - b.x, h: b.b - b.y }; }); await ringAt(p, a, names.length > 1 ? n++ : 0, 8); continue; }
-    const b = await rect(p, UI[name]); if (!b) throw new Error("no part " + name); await ringAt(p, b, names.length > 1 ? n++ : 0, j.pad == null ? 5 : j.pad);
-  }
-  const c = { whole: { x: 0, y: 0, width: 1280, height: 720 }, stage: { x: 783, y: 50, width: 497, height: 408 }, right: { x: 783, y: 50, width: 497, height: 670 }, sprites: { x: 783, y: 456, width: 497, height: 264 }, left: { x: 0, y: 440, width: 640, height: 280 } }[j.crop || "whole"];
-  await save(p, j.file, c); await p.setViewportSize({ width: 1280, height: 900 });
+// the five parts of the editor, numbered
+kinds.tour = async (p, j) => {
+  await wide(p); await p.evaluate(async () => { lab.clear(); await lab.scale(0.675); await lab.drawer("Motion"); });
+  const inset = (b, d = 4) => ({ x: b.x + d, y: b.y + d, w: b.w - 2 * d, h: b.h - 2 * d, r: b.r - d, b: b.b - d }), at = async (b, n) => { await p.evaluate(([b, n]) => { lab.ring(b, 0, 10); lab.badge(b.x + 13, b.y + 13, n); }, [b, n]); };
+  const d = await rect(p, UI.drawers), f = await rect(p, UI.palette); d.b = f.b = 712; d.h = 712 - d.y; f.h = 712 - f.y; const s = { x: f.r + 4, y: f.y, w: 772 - f.r - 8, h: f.h, r: 768, b: 712 };
+  let n = 1; for (const b of [d, f, s, await rect(p, UI.stage), await rect(p, UI.sprites)]) await at(inset(b), n++);
+  await save(p, j.file, crop("whole")); await tall(p);
+};
+
+// one or two buttons or boxes, ringed; the project may be running
+kinds.part = async (p, j) => {
+  const shoot = async () => {
+    let n = 1; for (const name of j.names) { const b = name === "place" || name === "size" ? await boxes(p, name) : await rect(p, UI[name]); if (!b) throw new Error("no part " + name); if (name !== "sprites") await ringAt(p, b, j.names.length > 1 ? n++ : 0, name === "extension" ? -5 : name === "bin" ? 3 : 5, 10, name === "bin" ? "tr" : "tl"); }
+    await save(p, j.file, crop(j.crop || { flag: "stage", extension: "left" }[j.names[0]] || "sprites"));
+  };
+  if (j.names[0] === "costumes") return costumes(p, j);
+  if (j.seconds) { const last = Math.round(j.seconds * 10); return play(p, j, async (i) => { if (i === last) await shoot(); }); }
+  await wide(p); await p.evaluate(async () => { lab.clear(); await lab.scale(0.675); await lab.drawer("Motion"); }); await shoot(); await tall(p);
+};
+
+// the Costumes tab, with another costume chosen
+const costumes = async (p, j) => {
+  await wide(p); await p.evaluate(() => lab.clear()); const tab = p.locator("[role=tab]", { hasText: "Costumes" }).first(); await tab.click(); await p.waitForTimeout(900);
+  const t = await tab.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }), c = await rect(p, "[class*=selector_list-item][class*=is-selected], [class*=selector] [class*=sprite-selector-item_is-selected]");
+  await ringAt(p, t, 1, -3, 8, "tr"); if (!c) throw new Error("no costume is chosen"); await ringAt(p, c, 2, 3, 8, "tr"); await save(p, j.file, crop("top"));
+  await p.locator("[role=tab]", { hasText: "Code" }).first().click(); await p.waitForTimeout(400); await tall(p);
+};
+
+// the menu of a right click on a sprite's picture
+kinds.menu = async (p, j) => {
+  await wide(p); await p.evaluate(() => lab.clear()); await p.locator("[class*=sprite-selector-item_is-selected]").first().click({ button: "right" }); await p.waitForSelector("[role=menuitem]"); await p.waitForTimeout(250);
+  const m = await p.locator("[role=menuitem]", { hasText: j.text }).first().evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; });
+  await ringAt(p, m, 0, 0, 6); await save(p, j.file, crop("sprites")); await p.evaluate(() => lab.clear()); await p.keyboard.press("Escape"); await p.waitForTimeout(200); await tall(p);
+};
+
+// the circle of directions
+kinds.dial = async (p, j) => {
+  const id = await p.evaluate(async () => { lab.clear(); await lab.scale(0.9, 60, 40); const b = lab.ws().getAllBlocks(true).find((x) => x.type === "motion_pointindirection"), n = b.getInput("DIRECTION").connection.targetBlock(); [...n.getFields()][0].showEditor(); return b.id; }); await p.waitForTimeout(500);
+  const clip = await p.evaluate((id) => { const d = document.querySelector(".blocklyDropDownDiv").getBoundingClientRect(), b = lab.blockBox(id), t = lab.ws().getBlockById(id).getRootBlock(), h = lab.blockBox(t.id); const x = Math.min(h.x, d.left) - 14, y = h.y - 14; return { x, y, width: Math.max(b.r, d.right, x + 330) - x + 16, height: d.bottom - y + 16 }; }, id);
+  await save(p, j.file, clip); await p.evaluate(() => { const B = document.querySelector(".blocklyDropDownDiv"); if (B) B.style.display = "none"; }); await p.keyboard.press("Escape"); await p.waitForTimeout(150);
 };
 
 // the library of sprites, backdrops, sounds or extensions, with one of them ringed
-kinds.library = async (p, j) => {
+kinds.pick = async (p, j) => {
   await p.setViewportSize({ width: 1280, height: 720 }); await p.evaluate((w) => { lab.clear(); state.store.dispatch(GUI["open" + w + "Library"]()); }, { sprite: "Sprite", backdrop: "Backdrop", costume: "Costume", sound: "Sound", extension: "Extension" }[j.library]);
   await p.waitForSelector("[class*=library-item_library-item]", { timeout: 15000 });
   const box = p.locator("[class*=filter_filter-input]").first(); if (j.library !== "extension") { await box.click(); await box.pressSequentially(j.search); }
   await p.waitForTimeout(700); await p.mouse.move(1270, 700);
-  const card = await p.evaluate((name) => { const e = [...document.querySelectorAll("[class*=library-item_library-item]")].filter((x) => { const t = x.querySelector("[class*=library-item_library-item-name], [class*=library-item_featured-text], span"); return t && t.textContent.trim() === name; })[0]; if (!e) return null; e.scrollIntoView({ block: "nearest" }); const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, j.pick);
-  if (!card) throw new Error("no " + j.pick + " in the library");
+  // cards whose drawings are not in the asset folder are left out
+  await p.evaluate(() => { for (const im of document.querySelectorAll("[class*=library-item_library-item] img")) if (im.complete && !im.naturalWidth) im.closest("[class*=library-item_library-item]").style.display = "none"; }); await p.waitForTimeout(80);
+  const card = await p.evaluate((name) => { const e = [...document.querySelectorAll("[class*=library-item_library-item]")].filter((x) => { const t = x.querySelector("[class*=library-item_library-item-name], [class*=library-item_featured-text], span"); return t && t.textContent.trim() === name; })[0]; if (!e) return null; e.scrollIntoView({ block: "nearest" }); const r = (e.closest("[class*=library-item_featured-item]") || e).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, j.name);
+  if (!card) throw new Error("no " + j.name + " in the library");
   let n = 0; if (j.library !== "extension") { const f = await rect(p, "[class*=filter_filter]"); await ringAt(p, f, ++n, 4, 20, "tr"); }
   await ringAt(p, card, n ? ++n : 0, 3, 10, "tr"); await p.waitForTimeout(150);
-  await save(p, j.file, { x: 0, y: 0, width: Math.max(620, Math.min(1280, card.r + 40)), height: Math.min(720, card.b + 26) });
+  await save(p, j.file, { x: 0, y: 0, width: Math.max(752, Math.min(1280, card.r + 40)), height: Math.min(720, card.b + 26) });
   await p.evaluate((w) => { lab.clear(); state.store.dispatch(GUI["close" + w + "Library"]()); }, { sprite: "Sprite", backdrop: "Backdrop", costume: "Costume", sound: "Sound", extension: "Extension" }[j.library]);
   await p.waitForTimeout(200); await p.setViewportSize({ width: 1280, height: 900 });
 };
@@ -177,27 +223,38 @@ kinds.dialog = async (p, j) => {
 // ---------------------------------------------------- the stage, while it runs
 // Scratch's clock is held and moved on by hand, so a picture taken 2.5 seconds
 // in is always the same picture.
-const hold = (p) => p.evaluate(() => {
-  const rt = vm.runtime; clearInterval(rt._steppingInterval); rt._steppingInterval = null; lab.real = lab.real || Date.now.bind(Date); let now = 1.7e12; Date.now = () => (now += 0.02);
-  lab.step = (n) => { for (let i = 0; i < n; i++) { rt._step(); now += 1000 / 30; } }; lab.t0 = rt.currentStepTime; rt.currentStepTime = 1000 / 30; let seed = 7; lab.rand = lab.rand || Math.random; Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const hold = (p, luck) => p.evaluate((luck) => {
+  const rt = vm.runtime; clearInterval(rt._steppingInterval); rt._steppingInterval = null; lab.real = lab.real || Date.now.bind(Date); let now = 1.7e12, late = [], tid = 1e9; Date.now = () => (now += 0.02);
+  // speech bubbles are timed with setTimeout, so the longer waits are held too
+  lab.wait = lab.wait || window.setTimeout; lab.stop = lab.stop || window.clearTimeout;
+  window.setTimeout = (f, ms = 0, ...a) => { if (ms < 150) return lab.wait.call(window, f, ms, ...a); late.push({ id: ++tid, at: now + ms, f, a }); return tid; };
+  window.clearTimeout = (id) => { if (id > 1e9) late = late.filter((t) => t.id !== id); else lab.stop.call(window, id); };
+  lab.step = async (n) => { for (let i = 0; i < n; i++) { const from = now; rt._step(); now = from + 1000 / 30; const due = late.filter((t) => t.at <= now); late = late.filter((t) => t.at > now); due.forEach((t) => t.f(...t.a)); for (let m = 0; m < 6; m++) await null; } };
+  lab.flush = () => { late.forEach((t) => t.f(...t.a)); late = []; };
+  // "random" can be told what to give, so that a film shows what it should
+  const next = (d) => (luck.length ? luck.shift() : d()), pr = rt._primitives; lab.rnd = lab.rnd || pr.operator_random; lab.goto = lab.goto || pr.motion_goto;
+  pr.operator_random = (a, u) => (luck.length ? Math.round(Number(a.FROM) + luck.shift() * (Number(a.TO) - Number(a.FROM))) : lab.rnd(a, u));
+  pr.motion_goto = (a, u) => { if (a.TO === "_random_" && luck.length > 1) { u.target.setXY(Math.round(480 * (next() - 0.5)), Math.round(360 * (next() - 0.5))); } else return lab.goto(a, u); };
+  lab.t0 = rt.currentStepTime; rt.currentStepTime = 1000 / 30; let seed = 7; lab.rand = lab.rand || Math.random; Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const snd = rt._primitives.sound_playuntildone; lab.snd = lab.snd || snd; rt._primitives.sound_playuntildone = (a, u) => { const s = u.stackFrame; if (s.end == null) { const list = u.target.sprite.sounds, k = list.find((x) => x.name === a.SOUND_MENU) || list[0]; s.end = now + (k && k.rate ? (1000 * k.sampleCount) / k.rate : 500); } if (now < s.end) u.yield(); };
-});
-const release = (p) => p.evaluate(() => { const rt = vm.runtime; vm.stopAll(); Date.now = lab.real; Math.random = lab.rand; rt._primitives.sound_playuntildone = lab.snd; rt.currentStepTime = lab.t0; vm.start(); });
+}, luck || []);
+const release = (p) => p.evaluate(() => { const rt = vm.runtime; vm.stopAll(); window.setTimeout = lab.wait; window.clearTimeout = lab.stop; lab.flush(); rt._primitives.operator_random = lab.rnd; rt._primitives.motion_goto = lab.goto; Date.now = lab.real; Math.random = lab.rand; rt._primitives.sound_playuntildone = lab.snd; rt.currentStepTime = lab.t0; vm.start(); });
 const HAND = '<path d="M0 0 L0 21 L5.2 16.4 L8.6 24 L12.4 22.3 L9 14.8 L16 14.4 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>';
 async function play(p, j, each) {
   // events: [seconds, "flag"], [s, "click", sprite], [s, "key", key, seconds held], [s, "answer", text], [s, "mouse", x, y]
-  await p.setViewportSize({ width: 1280, height: 720 }); await p.evaluate(() => lab.clear()); await hold(p); const st = await rect(p, UI.stage), FPS = 10, evs = (j.events || [[0, "flag"]]).map((e) => [...e]);
+  await p.setViewportSize({ width: 1280, height: 720 }); await p.evaluate(() => lab.clear()); await hold(p, j.luck); const st = await rect(p, UI.stage), FPS = 10, evs = (j.events || [[0, "flag"]]).map((e) => [...e]);
   const hands = []; const keysUp = []; let answer = null; const frames = Math.round(j.seconds * FPS);
   for (let i = 0; i <= frames; i++) {
     const t = i / FPS;
     for (const e of evs.filter((e) => !e.done && e[0] <= t + 1e-6)) {
       e.done = true;
       if (e[1] === "flag") await p.evaluate(() => vm.greenFlag());
-      if (e[1] === "click") { const at = await p.evaluate((n) => { const g = vm.runtime.targets.find((x) => x.isOriginal && x.getName() === n); vm.runtime.startHats("event_whenthisspriteclicked", null, g); return [g.x, g.y]; }, e[2]); hands.push({ x: at[0], y: at[1], till: t + 0.45 }); }
-      if (e[1] === "key") { await p.evaluate((k) => vm.postIOData("keyboard", { key: k, isDown: true }), e[2]); keysUp.push([t + (e[3] || 0.1), e[2]]); }
+      if (e[1] === "click") { const at = await p.evaluate((n) => { const g = vm.runtime.targets.find((x) => x.isOriginal && x.getName() === n); vm.runtime.startHats("event_whenthisspriteclicked", null, g); const b = vm.runtime.renderer.getBounds(g.drawableID); return [(b.left + b.right) / 2, (b.top + b.bottom) / 2]; }, e[2]); hands.push({ x: at[0], y: at[1], till: t + 0.45 }); }
+      if (e[1] === "key") { await p.evaluate((k) => vm.postIOData("keyboard", { key: k, isDown: true }), e[2]); keysUp.push([t + (e[3] || 0.1), e[2], i]); }
       if (e[1] === "answer") answer = { text: e[2], from: t };
       if (e[1] === "mouse") { await p.evaluate(([x, y]) => vm.postIOData("mouse", { x: x + 240, y: 180 - y, canvasWidth: 480, canvasHeight: 360 }), [e[2], e[3]]); }
     }
+    for (const k of keysUp.filter((k) => !k.done && k[0] > t + 1e-6 && k[2] !== i)) await p.evaluate((x) => vm.postIOData("keyboard", { key: x, isDown: true }), k[1]);   // a held key repeats
     for (const k of keysUp.filter((k) => !k.done && k[0] <= t + 1e-6)) { k.done = true; await p.evaluate((x) => vm.postIOData("keyboard", { key: x, isDown: false }), k[1]); }
     if (answer) {
       const box = p.locator("[class*=question_question-input] input"); const n = Math.min(answer.text.length, Math.round((t - answer.from) * 9)); await box.fill(answer.text.slice(0, n));
@@ -218,7 +275,7 @@ async function play(p, j, each) {
 }
 const inner = (s) => ({ x: s.x, y: s.y, width: s.w, height: s.h });
 kinds.stage = async (p, j) => { const last = Math.round(j.seconds * 10); await play(p, j, async (i, t, s) => { if (i === last) await save(p, j.file, inner(s)); }); };
-kinds.anim = async (p, j) => { let n = 0; await play(p, j, async (i, t, s) => { await save(p, `${j.file}.frames/${String(n++).padStart(3, "0")}`, inner(s)); }); };
+kinds.film = async (p, j) => { let n = 0; await play(p, j, async (i, t, s) => { await save(p, `${j.file}.frames/${String(n++).padStart(3, "0")}`, inner(s)); }); };
 
 async function open(browser) {
   const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: SCALE });
