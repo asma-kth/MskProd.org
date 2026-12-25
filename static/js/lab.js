@@ -87,11 +87,18 @@
     $("span", next).textContent = page === 0 ? "Start" : "Next";
     if (!quiet) save();
     compare();
-    [all[page], all[page + 1]].forEach(fetchPics);
+    fetchPics(page ? tasks[now] : all[1]);
   }
-  // pictures wait until they are wanted, and the next step's are fetched early
-  function fetchPics(p) { if (p) $$("img[loading=lazy]", p).forEach(function (im) { im.loading = "eager"; }); }
-  window.addEventListener("beforeprint", function () { tasks.forEach(fetchPics); });
+  // pictures wait until they are wanted: the first step's while the goal is read, the rest once the task is started
+  function fetchPics(p) { $$("img[loading=lazy]", p).forEach(function (im) { im.loading = "eager"; }); }
+  // on paper the hints are open
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    fetchPics(tasks[now]);
+    opened = $$(".lab-hint:not([open])", tasks[now]);
+    opened.forEach(function (h) { h.open = true; });
+  });
+  window.addEventListener("afterprint", function () { opened.forEach(function (h) { h.open = false; }); opened = []; });
   back.onclick = function () { showPage(page - 1); if (page === 0) next.focus(); };
   next.onclick = function () {
     var start = page === 0, room = $(".lab-room");
@@ -127,8 +134,13 @@
     var m = /^#task-([1-5])$/.exec(location.hash);
     return m ? +m[1] - 1 : -1;
   }
-  window.addEventListener("popstate", function () { var i = fromHash(); if (i >= 0 && i !== now) openTask(i); });
-  window.addEventListener("hashchange", function () { var i = fromHash(); if (i >= 0 && i !== now) openTask(i); });
+  function moved() {
+    // an address with no task in it is where the page began
+    var i = location.hash ? fromHash() : first;
+    if (i >= 0 && i !== now) openTask(i);
+  }
+  window.addEventListener("popstate", moved);
+  window.addEventListener("hashchange", moved);
 
   /* The finished project: a still picture, and a button that plays it. */
   var films = $$(".lab-film").map(function (f) {

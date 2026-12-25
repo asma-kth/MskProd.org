@@ -286,7 +286,7 @@ set [tickets] to [0] @4
             S("Make a variable called `tickets`. Set it to 0 when the flag is clicked, and add 1 for each ticket sold.", pics=[find("data_changevariableby")]),
             S("Children under 3 get in free: put a second `if then else` inside the child part.", pics=[find("control_if_else")]),
             S("Test it with the ages 2, 3, 15 and 16. Is every price right?",
-              pics=[stage(2.6, [0, "flag"], [0.2, "click", "Dinosaur1"], [0.5, "answer", "2"], alt="For the age 2, the dinosaur says You get in free!", cap="With the age 2")]),
+              pics=[stage(2.6, [0, "flag"], [0.2, "click", "Dinosaur1"], [0.5, "answer", "2"], alt="For age 2, the dinosaur says You get in free!", cap="With age 2")]),
         ],
         checks=[
             C("Children under 3 get in free", "Inside the child part, ask if the `answer` is less than `3`."),

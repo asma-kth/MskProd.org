@@ -312,6 +312,7 @@ The following may be stored locally:
 | Your Computational Thinking Adventure progress: levels finished, stars, XP, badges, chests, your daily streak and your sound, voice and animation settings | So the adventure can pick up where you stopped |
 | The name you type on an adventure certificate | So it is still there next time you print it |
 | Your Typing Expert progress: stars, speeds, how you do on each key, the days you practised, your settings and the name on your certificate, but never the words you type | So lessons can pick up where you stopped and train the keys you miss |
+| Your Coding Lab work: the programs and files you make, the step you are on and the tasks you have finished | So you can carry on where you stopped |
 | Your Level Up Your Answer missions: your plans, answers and revisions, Pixel's feedback, the evidence you picked, your XP and badges, and what Pixel is wearing | So you can come back to a mission, see how your answer improved and download a report for your teacher |
 
 **This data never leaves your device.** It is not transmitted to any server, it is not accessible to the site owner, and there is no mechanism by which it could be. It is stored by your browser under this website's address and is readable only by this website on this device.
@@ -334,17 +335,19 @@ The writing feedback in Level Up Your Answer works the same way: Pixel compares 
 
 The Screenshot buttons on results and marked answers make the picture inside your browser too. It goes onto your clipboard, or into your downloads, ready for you to paste or add to your class notebook; it is not sent anywhere.
 
+In a Scratch task of the Coding Lab, the Screenshot button asks your browser for one picture of the tab you choose. Your browser asks you first, the sharing stops as soon as the picture is taken, and the picture stays on your device.
+
 Save a copy, in Typing Expert, puts your progress in a file in your downloads so you can load it on another computer. That file is not sent anywhere either.
 
 ## Third party services
 
 The site's typefaces are served from mskprod.org itself. They used to come from Google Fonts, which meant your browser made a request to Google's servers for every page; that request no longer happens.
 
-The runnable Python examples download the Python engine from a public code network (jsDelivr) the first time you press Run on a page. That request is only made if you press Run. The Pixel Run game makes the same request when you press Start, because it marks your code in your own browser. If you choose quiz mode it makes no request at all. In both cases the code you write stays on your device.
+The runnable Python examples download the Python engine from a public code network (jsDelivr) the first time you press Run on a page. That request is only made if you press Run. The Pixel Run game makes the same request when you press Start, because it marks your code in your own browser. If you choose quiz mode it makes no request at all. The Coding Lab makes it when you click in its editor, so that Python is ready when you press Run. In every case the code you write stays on your device.
 
 Besides these and the advertising described above, the site makes no other third party requests.
 
-Links to external websites, such as the exam board pages in the exam papers section, are clearly marked and open in a new tab. Once you follow such a link, that website's own privacy policy applies and this one does not.
+Links to external websites, such as the exam board pages in the exam papers section and the Scratch website in the Coding Lab, are clearly marked and open in a new tab. Once you follow such a link, that website's own privacy policy applies and this one does not.
 
 ## Hosting
 
@@ -452,6 +455,13 @@ If you have a question about privacy on this site, email [mskprod8@gmail.com](ma
 + Each step can be read aloud, and the line to type comes in three sizes
 + Each finger has a name as well as a colour, and a slip is underlined as well as red
 
+### The Coding Lab
+
++ Every step is written in words, every picture of Scratch has a description, and code is shown as text rather than as an image
++ The editor works from the keyboard: Tab moves a line in, and Esc followed by Tab leaves it, so focus is never trapped
++ The program and the screen come in five sizes, and a mistake is explained in words with its line number
++ Pictures move only when you press Play, and nothing is against the clock
+
 ### Without JavaScript
 
 Every explanation, key term, quiz question and exam question is present in the HTML and fully readable with JavaScript disabled. JavaScript adds instant marking and the search dialog, but nothing that is needed to read and learn from the content.
@@ -464,6 +474,7 @@ Being honest about what is not perfect is more useful than claiming everything i
 + Diagrams and illustrations carry text descriptions, but a few detailed ones are easier to follow by looking than by listening to the description.
 + The exam answer marker requires typing. There is currently no alternative input method for students who would find that difficult, and voice input from the operating system is the only workaround.
 + The Pixel Run scene is a picture on a canvas with no description beyond the text announcements, and its coding challenges need typing unless quiz mode is chosen.
++ The Coding Lab does not allow pasting, because its purpose is to practise typing programs, and its Scratch tasks depend on how well the Scratch website works with your browser and your assistive technology.
 + Typing Expert is built around watching the line you type. Listen and type reads sentences aloud instead, but the lessons are hard to follow without some sight, and its timed lessons and comet game are against the clock.
 + In the Computational Thinking Adventure, a few board pictures (the maze, the snake board and the car tracks) are easier to follow by looking than by listening, although every level can be completed with the keyboard.
 

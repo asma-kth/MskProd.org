@@ -7,6 +7,7 @@ email program addressed to the site's contact address.
 from mskbuild import markup
 from content import touch_typing
 from content.coding_club import count as club_count
+from content.coding_lab import page as lab_page
 from mskbuild.render import (layout, crumbs, crumbs_ld, ico, esc, write, SITE_NAME, SITE_URL,
                              CONTACT_EMAIL)
 
@@ -27,6 +28,7 @@ TEACHERS = """
 + [Printable worksheets](/worksheets/)
 + [Assignment links](/assign/)
 + [Interactive tools](/tools/)
++ [Coding Lab](/coding-lab/): {lab} Scratch and Python tasks for Years 7 to 9, each with its own link to set
 + [Typing Expert](/typing-expert/): {typing} touch typing lessons and timed tests, each with its own link to set
 + [The Python course](/python/) and [Pixel Run](/pixel-run/)
 + [Coding Club](/coding-club/): {club} step by step projects in Python, micro:bit, web, JavaScript games and App Inventor, ready to print
@@ -110,7 +112,7 @@ def build(register, add_search):
     </article>
   </div>
 </div>""" % (crumbs(trail), markup.render(TEACHERS.replace("{email}", CONTACT_EMAIL).replace("{club}", str(club_count()))
-             .replace("{typing}", str(touch_typing.counts()["lessons"]))))
+             .replace("{typing}", str(touch_typing.counts()["lessons"])).replace("{lab}", str(lab_page.count()))))
     path = "/teachers/"
     write(path, layout(title="For Teachers: Free Computing Resources", description=lead, path=path, body=body,
                        jsonld=[crumbs_ld(trail)]))

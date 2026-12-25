@@ -54,6 +54,22 @@ jobs:
       - name: Check every Recall Lab question and the spaced repetition
         run: node tools/check_recall.mjs
 
+      # The Coding Lab's Python comes from jsDelivr. This puts a copy on the site as
+      # well, for schools whose network blocks that. If npm is down, the site is
+      # published without it. The version is the one in static/js/lab-worker.js.
+      - name: Fetch a spare copy of Python for the Coding Lab
+        continue-on-error: true
+        run: |
+          cd "$RUNNER_TEMP"
+          npm pack pyodide@314.0.6
+          echo "04a0d327222a1710b8044c4ba9e452ddfe71bd76488ceb7c0b7cc62cdfc273bb45c52c2f29585591c8504360062ceb51e18ad53881716d5f29a320ce3a65b0c5  pyodide-314.0.6.tgz" | sha512sum --check
+          tar -xzf pyodide-314.0.6.tgz
+          echo "PYODIDE_DIR=$RUNNER_TEMP/package" >> "$GITHUB_ENV"
+
+      - name: Prove every Coding Lab task in the Python that browsers run
+        if: env.PYODIDE_DIR != ''
+        run: python3 tools/check_lab.py --pyodide
+
       - name: Build the site
         run: python3 build.py
 

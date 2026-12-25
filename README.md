@@ -93,6 +93,7 @@ content/
   pages.py            About, privacy, accessibility, how to revise, glossary
   contact_page.py     Contact and report a problem (the form opens the reader's own email), and For teachers
   touch_typing/       Typing Expert: the lessons, words, sentences, paragraphs and programs to type
+  coding_lab/         Coding Lab: the Scratch and Python tasks for Years 7 to 9, and what marks them
 static/
   css/site.css        Design system
   js/app.js           Navigation, search, progress
@@ -112,6 +113,10 @@ static/
   js/ct-pages.js      The adventure's teacher mode and certificate
   js/typing/          Typing Expert, bundled at build time into typing.js
   css/typing.css      Typing Expert styles
+  js/lab.js           Coding Lab: one step at a time, the Python editor, the ticks and the screenshots
+  js/lab-worker.js    Coding Lab: runs and marks Python, away from the page
+  css/lab.css         Coding Lab styles
+  img/coding-lab/     Coding Lab: pictures of Scratch, made by tools/lab_shots
   img/                Logo, favicon, mascot, icon sprite, share image
 ```
 
@@ -329,6 +334,32 @@ UK, UK Mac and US keyboards are built in, for two hands or one. Scores and setti
 (`mskprod:typing`), and My progress can save them to a file and load it on another computer; what a
 student types is never saved. It uses no library, and every shape, texture and sound is made in the
 browser.
+
+## Coding Lab
+
+`/coding-lab/` has five programming tasks after every Scratch and Python lesson in Years 7, 8 and 9. In
+each set the help gets lighter: step by step, fill the gaps, change it, build it, then a challenge.
+Python is typed, run and marked in the page, where nothing can be pasted. Scratch is made on the Scratch
+website, and the student ticks the list. Both end with a Screenshot button.
+
+```
+content/coding_lab/y7_scratch.py   The Scratch tasks
+content/coding_lab/y7_python.py    The Python tasks (y8_python.py and y9_python.py too)
+content/coding_lab/model.py        How a task is written, and how the build proves it
+content/coding_lab/runner.py       Runs, explains and marks Python: used by the build and by the browser
+content/coding_lab/scratch.py      Scenes and pictures of Scratch; blocks.py turns text into real blocks
+content/coding_lab/page.py         The pages, and the card after each lesson
+tools/lab_shots/make.py            Takes the Scratch pictures in the real Scratch editor
+tools/check_lab.py                 Proves every task, in this Python and in the browser's
+tools/check_lab_pages.mjs          Works through the labs in Chromium, on a laptop, a tablet and a phone
+```
+
+The build stops if a task's own answer does not pass its checks, if a wrong answer it lists does pass,
+or if a picture is missing. After changing a Scratch task, take its pictures again: `make.py` explains
+what it needs, and takes only the ones that changed. Work stays in the browser (`mskprod:lab`).
+
+Python comes from jsDelivr. `deploy.yml` also puts a copy on the site, which is used when a school's
+network blocks jsDelivr; to do the same here, set `PYODIDE_DIR` to the unpacked npm package.
 
 ## Block Arena
 

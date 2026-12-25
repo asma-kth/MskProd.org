@@ -6,13 +6,14 @@
    it runs a program, explains its mistakes and marks it.
 
    Pyodide comes from a public code network, and from this site's own copy if
-   a school's network blocks that. The browser checks pyodide.mjs against SUM.
-   To change the version: put the new one in V, and the SHA-384 of the npm
+   a school's network blocks that (spare_python in build.py puts it there). The
+   browser checks pyodide.mjs against SUM. To change the version: put the new
+   one in V and in .github/workflows/deploy.yml, and the SHA-384 of the npm
    package's pyodide.mjs in SUM. */
 const V = "314.0.6";
 const SUM = "sha384-8lqprsrmxmdc2BjV8nme9+4ousJcQna9/vCRAQVXawwVVDndT1H++Ick606YGbVJ";
 const PLACES = ["https://cdn.jsdelivr.net/pyodide/v" + V + "/full/", "https://cdn.jsdelivr.net/npm/pyodide@" + V + "/",
-  new URL("/assets/py/", self.location.href).href];
+  new URL("/assets/pyodide/", self.location.href).href];
 const RUNNER = "__RUNNER__";
 const BRIDGE = `
 import json as _json

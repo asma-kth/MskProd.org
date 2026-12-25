@@ -4,6 +4,7 @@
 Everything is plain HTML with the content rendered server side, so the site is
 fully crawlable and works without JavaScript. Run with: python3 build.py
 """
+import base64
 import hashlib
 import json
 import os
@@ -121,6 +122,12 @@ def _typing_band():
     """The home page's way into Typing Expert."""
     from content.touch_typing import page as typing_page
     return typing_page.home_band()
+
+
+def _lab_band():
+    """The home page's way into the Coding Lab."""
+    from content.coding_lab import page as lab_page
+    return lab_page.home_band()
 
 
 def _adventure_band():
@@ -269,6 +276,8 @@ def build_home():
 
 %s
 
+%s
+
 <section class="section">
   <div class="wrap">
     <div class="grid grid-2" style="align-items:center;gap:var(--sp-6)">
@@ -288,6 +297,7 @@ def build_home():
         ico("i-play"), ico("i-paper"),
         "".join(cards),
         _recall_band(),
+        _lab_band(),
         _typing_band(),
         _adventure_band(),
         _pixel_run_band(),
@@ -390,7 +400,7 @@ def build_pwa():
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
                 "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/arena.js", "css/arena.css", "js/quiz.js", "css/quest.css",
                 "js/quest.js", "css/recall.css", "js/shortmark.js", "js/recall.js",
-                "css/typing.css", "js/typing.js"):
+                "css/typing.css", "js/typing.js", "css/lab.css", "js/lab.js", "js/lab-worker.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
             with open(f, "rb") as fh:
@@ -534,6 +544,25 @@ def build_manifest():
     with open(os.path.join(out, "levelup.json"), "w", encoding="utf-8") as fh:
         json.dump(stretch_page.LEVELUP_INDEX, fh, separators=(",", ":"), ensure_ascii=False)
 
+
+
+def spare_python():
+    """The Coding Lab's Python, on this site too, for schools whose network
+    blocks the public copy. PYODIDE_DIR is the unpacked pyodide package from
+    npm; without it the site is built without the spare, and still works."""
+    src = os.environ.get("PYODIDE_DIR")
+    if not src:
+        return
+    with open(os.path.join(ROOT, "static", "js", "lab-worker.js"), encoding="utf-8") as fh:
+        want = re.search(r'const SUM = "sha384-([^"]+)"', fh.read()).group(1)
+    with open(os.path.join(src, "pyodide.mjs"), "rb") as fh:
+        have = base64.b64encode(hashlib.sha384(fh.read()).digest()).decode()
+    if have != want:
+        raise SystemExit("PYODIDE_DIR is not the version of Python that lab-worker.js asks for")
+    dst = os.path.join(DIST, "assets", "pyodide")
+    os.makedirs(dst)
+    for name in ("pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"):
+        shutil.copy(os.path.join(src, name), dst)
 
 
 def copy_static():
@@ -783,6 +812,7 @@ def main():
 
     build_home()
     copy_static()
+    spare_python()
     # the pictures and sounds students upload to App Inventor, drawn by code
     from content.coding_club import aimedia
     aimedia.write(os.path.join(DIST, "assets"))

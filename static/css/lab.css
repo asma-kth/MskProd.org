@@ -301,7 +301,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 
 /* ---------------------------------------------------------------- print */
 @media print {
-  .lab-strip, .lab-nav, .lab-desk, .lab-side, .lab-play, .lab-ways, .lab-won, .lab-noscript { display: none !important; }
+  .lab-strip, .lab-nav, .lab-desk, .lab-side, .lab-play, .lab-ways, .lab-won, .lab-noscript, .lab-not { display: none !important; }
   .lab-room { display: block; }
   .lab-task { border: 0; box-shadow: none; padding: 0; }
   .lab-page[hidden] { display: block !important; }

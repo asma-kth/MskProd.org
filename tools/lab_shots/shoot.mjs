@@ -201,7 +201,7 @@ kinds.pick = async (p, j) => {
   const box = p.locator("[class*=filter_filter-input]").first(); if (j.library !== "extension") { await box.click(); await box.pressSequentially(j.search); }
   await p.waitForTimeout(700); await p.mouse.move(1270, 700);
   // cards whose drawings are not in the asset folder are left out
-  await p.evaluate(() => { for (const im of document.querySelectorAll("[class*=library-item_library-item] img")) if (im.complete && !im.naturalWidth) im.closest("[class*=library-item_library-item]").style.display = "none"; }); await p.waitForTimeout(80);
+  await p.evaluate(() => { for (const c of document.querySelectorAll("[class*=library-item_library-item]")) if (/library-item_library-item(?!-)/.test(c.className) && ![...c.querySelectorAll("img")].some((im) => im.naturalWidth)) c.style.display = "none"; }); await p.waitForTimeout(80);
   const card = await p.evaluate((name) => { const e = [...document.querySelectorAll("[class*=library-item_library-item]")].filter((x) => { const t = x.querySelector("[class*=library-item_library-item-name], [class*=library-item_featured-text], span"); return t && t.textContent.trim() === name; })[0]; if (!e) return null; e.scrollIntoView({ block: "nearest" }); const r = (e.closest("[class*=library-item_featured-item]") || e).getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, j.name);
   if (!card) throw new Error("no " + j.name + " in the library");
   let n = 0; if (j.library !== "extension") { const f = await rect(p, "[class*=filter_filter]"); await ringAt(p, f, ++n, 4, 20, "tr"); }

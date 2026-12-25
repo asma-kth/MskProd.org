@@ -72,7 +72,7 @@ def _shot(k, alt, cap=None, lazy=True):
     p = scratch.index()[k]
     return '%s<img class="lab-shot" src="%s%s" width="%d" height="%d" alt="%s"%s>' % (
         '<p class="lab-cap">%s</p>' % markup.inline(cap) if cap else "", scratch.WEB, p["file"], round(p["w"] / 2), round(p["h"] / 2), esc(alt),
-        ' loading="lazy" decoding="async"' if lazy else "")
+        ' loading="lazy"' if lazy else "")
 
 
 def _scratch_step(task, k):
@@ -238,11 +238,32 @@ def hub_body():
 </div></div>""" % (crumbs([("Home", "/"), ("Coding Lab", None)]), LEAD, "".join(years))
 
 
+def home_band():
+    """The home page's way into the Coding Lab."""
+    return """<section class="section" aria-labelledby="lab-band-h">
+  <div class="wrap">
+    <div class="ty-band is-flip">
+      <div class="ty-band-text">
+        <span class="eyebrow">%s Years 7, 8 and 9</span>
+        <h2 id="lab-band-h">Coding Lab</h2>
+        <p class="lead">%d Scratch and Python tasks, from step by step to a challenge.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="%s">%s Start coding</a></div>
+      </div>
+      <a class="ty-band-art" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/img/coding-lab.webp" width="1120" height="630" loading="lazy" decoding="async" alt=""></a>
+    </div>
+  </div>
+</section>""" % (ico("i-code"), count(), PATH, ico("i-play"), PATH)
+
+
 # ----------------------------------------------------------------- build
+
+def count():
+    return sum(len(x.tasks) for x in lab.LABS)
+
 
 def build(register, add_search, topics, home):
     topics = {t.slug: t for t in topics}
-    n = sum(len(x.tasks) for x in lab.LABS)
+    n = count()
     head = '<link rel="stylesheet" href="/assets/css/lab.css">'
     ld = [crumbs_ld([("Home", "/"), ("Coding Lab", None)])]
     write(PATH, layout(title="Coding Lab: Scratch and Python Tasks for KS3", path=PATH, extra_head=head, scripts=["/assets/js/lab.js"], jsonld=ld, active="ks3",

@@ -3982,5 +3982,6 @@ COURSE = Course(
              [Y9_DIGLIT, Y9_DATAREP, Y9_PYTHON, Y9_APP, Y9_AI, Y9_3D], icon="i-brain", term="Year 9"),
     ],
 )
-# The course page's button for learning to type.
+# The course page's buttons for the Coding Lab and for learning to type.
+COURSE.quest_cta = ("Coding Lab", "/coding-lab/", "i-code")
 COURSE.practice_cta = ("Learn to type", "/typing-expert/", "i-keyboard")
