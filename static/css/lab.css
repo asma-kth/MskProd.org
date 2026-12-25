@@ -130,7 +130,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
   border-radius: 6px; background: var(--hot); color: #3A2F00; font-weight: 600; text-indent: 0;
 }
 .lab-ring { position: relative; white-space: pre; }
-.lab-ring::after { content: ""; position: absolute; inset: -.16em -.26em; border: 2.5px solid var(--ring); border-radius: .5em; pointer-events: none; }
+.lab-ring::after { content: ""; position: absolute; inset: -.16em -.1em; border: 2px solid var(--ring); border-radius: .38em; pointer-events: none; }   /* clear of the letters on each side */
 .lab-pic-screen { background: var(--screen); }
 .lab-pic-file { background: #FFFDF7; color: var(--ink); border-color: var(--border-strong); }
 .lab-pic-file .lab-pic-bar { background: var(--surface-sunk); color: var(--ink-2); }
