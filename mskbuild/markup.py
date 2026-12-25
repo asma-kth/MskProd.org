@@ -14,6 +14,9 @@ Block syntax
                                        labelled as needing your own computer, with no Run button
     ```pseudo  ... ```              -> OCR reference language / pseudocode
     ```text    ... ```              -> plain preformatted block
+    ```scratch ... ```              -> Scratch blocks written out as text (also sql, html, formula)
+    two or more lines set in by     -> a preformatted block: a sum in columns, a tree of folders;
+    four spaces, after a gap           a program goes in a fence, so that its language is named
     !key Title :: body              -> key idea callout
     !grade Title :: body            -> grade 9 / A star callout
     !warn Title :: body             -> common mistake callout
