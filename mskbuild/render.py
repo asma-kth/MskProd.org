@@ -851,10 +851,12 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     stretch = getattr(topic, "stretch", None) or {}
     # a Key Stage 3 lesson's Level Up mission card, after its stretch link
     lu_cards = getattr(topic, "levelup_cards", None) or {}
+    # a Scratch or Python lesson's five Coding Lab tasks come straight after it
+    lab_cards = getattr(topic, "lab_cards", None) or {}
     for s in topic.sections:
         sid = s.id or slugify(s.title)
         toc.append((sid, s.title))
-        sec_html.append('<h2 id="%s">%s</h2>\n%s%s%s' % (sid, esc(s.title), markup.render(s.body),
+        sec_html.append('<h2 id="%s">%s</h2>\n%s%s%s%s' % (sid, esc(s.title), markup.render(s.body), lab_cards.get(s.title, ""),
                                                         _stretch_cta(*stretch[s.title]) if s.title in stretch else "",
                                                         lu_cards.get(s.title, "")))
 

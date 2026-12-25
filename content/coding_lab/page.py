@@ -1,0 +1,232 @@
+"""Coding Lab: the hub at /coding-lab/, one page for each lesson, and the
+cards that lead to them.
+
+Every step, picture, hint and list on a page is plain HTML made here, so a lab
+can be read, printed and linked to without any script. static/js/lab.js then
+shows one step at a time beside the editor, runs and marks the work, and keeps
+it on the student's own device.
+"""
+import json
+
+from content import coding_lab as lab
+from mskbuild import markup
+from mskbuild.markup import slugify
+from mskbuild.render import crumbs, crumbs_ld, esc, ico, layout, write
+
+from . import model, pictures
+
+PATH = "/coding-lab/"
+LEAD = "Five programming tasks after every Scratch and Python lesson, from step by step to a challenge."
+SCRATCH = "https://scratch.mit.edu/projects/editor/"
+TOOL = {"python": "Python", "scratch": "Scratch"}
+
+
+# ------------------------------------------------------------------ steps
+
+def _run_pictures(task, step, code, home):
+    """What the screen shows when this step's program is run."""
+    out, files = [], task.files if step.given is None else step.given
+    for typed in step.runs or []:
+        shown, res = model.run(code, typed, files, task.seed, task.random, home)
+        out.append(pictures.screen(shown, res.get("error")))
+        files_after = res.get("files") or {}
+    pics = '<div class="lab-screens">%s</div>' % "".join(out) if out else ""
+    if step.files:
+        pics += "".join(pictures.file(n, t) for n, t in (files_after if step.runs else files).items())
+    return pics
+
+
+def _python_step(task, level, k, home):
+    step = task.steps[k - 1]
+    lines = task.step_code(k)
+    want = step.code if step.code is not None else (level < 2 or None)
+    pics = ""
+    if want == "example":
+        pics += pictures.code([(x, False) for x in task.example.strip("\n").split("\n")], ticks=True)
+    elif isinstance(want, str):
+        pics += '<p class="lab-cap">The same idea in another program</p>' + \
+            pictures.code([(x, False) for x in model.clean(want).strip("\n").split("\n")], name="example.py")
+    elif want and any(new for _, new in lines):
+        pics += pictures.code(lines, ticks=True)
+    ran = _run_pictures(task, step, task.example if step.on == "example" else model.plain("\n".join(x for x, _ in lines)), home)
+    if ran:
+        n = len(step.runs or [])
+        pics += '<p class="lab-cap">%s</p>%s' % ("You should see" if n == 1 else "You should see, each time" if n else "The file", ran)
+    return '<p class="lab-say">%s</p>%s' % (markup.inline(step.text), pics)
+
+
+def _goal(task, home):
+    shown, res = model.run(task.final() if task.goal == "steps" else task.model(), task.demo, task.files, task.seed, task.random, home)
+    pics = pictures.screen(shown, res.get("error"))
+    if task.files or "open(" in task.model():
+        pics += "".join(pictures.file(n, t) for n, t in (res.get("files") or {}).items())
+    return pics
+
+
+def _hints(task, level):
+    if not task.hints:
+        return ""
+    rows = []
+    for i, h in enumerate(task.hints, 1):
+        pic = pictures.code([(x, False) for x in h.code.strip("\n").split("\n")], name="example.py") if h.code else ""
+        rows.append('<details class="lab-hint"><summary>%s Hint %d</summary><p>%s</p>%s</details>' % (ico("i-bulb"), i, markup.inline(h.text), pic))
+    return '<div class="lab-hints">%s</div>' % "".join(rows)
+
+
+def _checks(task):
+    return '<ul class="lab-checks">%s</ul>' % "".join(
+        '<li><span class="lab-tick" aria-hidden="true"></span><div><span>%s</span><p class="lab-tip" hidden>%s</p></div></li>'
+        % (markup.inline(c.say), markup.inline(c.tip)) for c in task.checks)
+
+
+def _task(the_lab, i, task, home):
+    level = model.LEVELS[i]
+    pages = ['<li class="lab-page is-goal"><h3>What you are making</h3>%s</li>' % _goal(task, home)]
+    if i == 4:
+        items = "".join("<li>%s</li>" % markup.inline(s.text) for s in task.steps)
+        pages.append('<li class="lab-page"><h3>What it must do</h3><ol class="lab-brief">%s</ol></li>' % items)
+    else:
+        for k in range(1, len(task.steps) + 1):
+            pages.append('<li class="lab-page"><h3>Step %d</h3>%s</li>' % (k, _python_step(task, i, k, home)))
+    pages.append('<li class="lab-page is-check"><h3>Done when</h3>%s</li>' % _checks(task))
+    return """<section class="lab-task" id="task-%d" aria-labelledby="t%d-h">
+<header class="lab-task-head"><p class="lab-level">Task %d <span>%s</span></p><h2 id="t%d-h">%s</h2><p>%s</p></header>
+<ol class="lab-pages">%s</ol>%s</section>""" % (
+        i + 1, i + 1, i + 1, level, i + 1, esc(task.title), markup.inline(task.mission), "".join(pages), _hints(task, i))
+
+
+# ------------------------------------------------------------------- desk
+
+def _desk():
+    """The editor, empty until lab.js fills it."""
+    keys = "".join('<button type="button" data-key="%s"%s>%s</button>' % (esc(k), ' aria-label="%s"' % n if n else "", esc(t)) for k, t, n in (
+        ("    ", "Tab", ""), (":", ":", "colon"), ('"', '"', "speech mark"), ("(", "(", "open bracket"), (")", ")", "close bracket"),
+        ("=", "=", "equals"), ("+", "+", "plus"), ("-", "-", "minus"), ("*", "*", "times"), ("/", "/", "divide"), ("<", "<", "less than"),
+        (">", ">", "more than"), ("[", "[", "open square bracket"), ("]", "]", "close square bracket"), ("{", "{", "open curly bracket"),
+        ("}", "}", "close curly bracket"), (",", ",", "comma"), ("_", "_", "underscore"), ("#", "#", "hash")))
+    return """<section class="lab-desk" aria-label="Python editor" hidden>
+<div class="lab-ed">
+  <div class="lab-bar"><span class="lab-name">main.py</span>
+    <span class="lab-bar-tools"><button type="button" class="lab-small" data-do="smaller" aria-label="Smaller text">A</button><button type="button" class="lab-small is-big" data-do="bigger" aria-label="Bigger text">A</button><button type="button" class="lab-small" data-do="clear">Start again</button></span>
+    <button type="button" class="lab-run" data-do="run">%s <span>Run</span></button></div>
+  <div class="lab-keys" role="group" aria-label="Symbols">%s</div>
+  <div class="lab-code"><pre class="lab-nums" aria-hidden="true">1</pre><div class="lab-paper"><pre class="lab-ink" aria-hidden="true"></pre><textarea class="lab-type" aria-label="Your Python program" aria-describedby="lab-help" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" data-gramm="false" placeholder="Type your program here"></textarea></div></div>
+  <p class="lab-toast" role="status"></p>
+</div>
+<div class="lab-out"><div class="lab-bar"><span class="lab-name">Screen</span><span class="lab-state" role="status"></span></div>
+  <div class="lab-screen" tabindex="0" role="log" aria-label="Screen"></div>
+  <div class="lab-files" hidden></div></div>
+<div class="lab-acts"><button type="button" class="btn btn-primary" data-do="check">%s Check my work</button><button type="button" class="btn btn-secondary snap-btn" data-snap data-snap-own data-do="snap">%s Screenshot</button></div>
+<p class="sr-only" id="lab-help">Tab moves a line in. To leave the editor, press Escape and then Tab.</p>
+</section>""" % (ico("i-play"), keys, ico("i-check"), ico("i-camera"))
+
+
+# -------------------------------------------------------------- one lab
+
+def _strip(the_lab):
+    return '<nav class="lab-strip" aria-label="The five tasks"><ol>%s</ol></nav>' % "".join(
+        '<li><a href="#task-%d"><span class="lab-n" aria-hidden="true">%d</span><span class="lab-lv">%s</span><b>%s</b></a></li>'
+        % (i, i, model.LEVELS[i - 1], esc(t.title)) for i, t in enumerate(the_lab.tasks, 1))
+
+
+def _data(the_lab, following):
+    tasks = []
+    for t in the_lab.tasks:
+        tasks.append({"title": t.title, "checks": [c.data() for c in t.checks], "files": t.files})
+    return json.dumps({"slug": the_lab.slug, "kind": the_lab.tool, "name": "Year %d %s: %s" % (the_lab.year, TOOL[the_lab.tool], the_lab.lesson),
+                       "tasks": tasks, "next": following and {"url": following.url, "name": following.lesson}},
+                      separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+
+
+def lab_body(the_lab, before, after, topic, home):
+    trail = [("Home", "/"), ("Coding Lab", PATH), ("%s: %s" % (TOOL[the_lab.tool], the_lab.lesson), None)]
+    tasks = "\n".join(_task(the_lab, i, t, home) for i, t in enumerate(the_lab.tasks))
+    ways = []
+    if before:
+        ways.append('<a class="lab-way" href="%s">%s<span>Lab before<b>%s</b></span></a>' % (before.url, ico("i-arrow-left"), esc(before.lesson)))
+    ways.append('<a class="lab-way is-mid" href="/ks3/%s/#%s">%s<span>Back to the lesson<b>%s</b></span></a>' % (
+        topic.slug, next(s.id or slugify(s.title) for s in topic.sections if s.title == the_lab.lesson), ico("i-book"), esc(topic.title)))
+    if after:
+        ways.append('<a class="lab-way is-next" href="%s"><span>Next lab<b>%s</b></span>%s</a>' % (after.url, esc(after.lesson), ico("i-arrow-right")))
+    return """<div class="lab" data-kind="%s" data-worker="/assets/js/lab-worker.js">
+<div class="lab-wrap">
+%s
+<header class="lab-head"><h1>%s</h1><p class="lab-tag">Year %d %s</p><p class="lab-lead">%s</p></header>
+%s
+<div class="lab-room">
+<div class="lab-guide">%s</div>
+%s
+</div>
+<noscript><p class="lab-noscript">The editor needs JavaScript, so switch it on to type and run your programs here.</p></noscript>
+<nav class="lab-ways" aria-label="More labs">%s</nav>
+</div>
+<script type="application/json" id="lab-data">%s</script>
+</div>""" % (the_lab.tool, crumbs(trail), esc(the_lab.lesson), the_lab.year, TOOL[the_lab.tool], markup.inline(the_lab.lead), _strip(the_lab), tasks,
+             _desk() if the_lab.tool == "python" else "", "".join(ways), _data(the_lab, after))
+
+
+# ------------------------------------------------------------------- hub
+
+def hub_body():
+    years = []
+    for year in (7, 8, 9):
+        cards = []
+        for x in lab.LABS:
+            if x.year != year:
+                continue
+            tasks = "".join("<li>%s</li>" % esc(t.title) for t in x.tasks)
+            cards.append('<li><a class="lab-card is-%s" href="%s" data-lab="%s"><span class="lab-card-tool">%s</span><b>%s</b>'
+                         '<ol>%s</ol><span class="lab-card-done"></span></a></li>'
+                         % (x.tool, x.url, x.slug, TOOL[x.tool], esc(x.lesson), tasks))
+        years.append('<section class="lab-year" aria-labelledby="y%d"><h2 id="y%d">Year %d</h2><ul>%s</ul></section>' % (year, year, year, "".join(cards)))
+    return """<div class="lab lab-hub"><div class="lab-wrap">
+%s
+<header class="lab-head"><h1>Coding Lab</h1><p class="lab-lead">%s</p></header>
+%s
+</div></div>""" % (crumbs([("Home", "/"), ("Coding Lab", None)]), LEAD, "".join(years))
+
+
+# ----------------------------------------------------------------- build
+
+def build(register, add_search, topics, home):
+    topics = {t.slug: t for t in topics}
+    n = sum(len(x.tasks) for x in lab.LABS)
+    head = '<link rel="stylesheet" href="/assets/css/lab.css">'
+    ld = [crumbs_ld([("Home", "/"), ("Coding Lab", None)])]
+    write(PATH, layout(title="Coding Lab: Scratch and Python Tasks for KS3", path=PATH, extra_head=head, scripts=["/assets/js/lab.js"], jsonld=ld, active="ks3",
+                       description="%d Scratch and Python programming tasks for Years 7, 8 and 9, with step by step pictures and a Python editor built in." % n,
+                       body=hub_body()))
+    register(PATH, 0.9, "monthly")
+    add_search("Coding Lab", PATH, "%d Scratch and Python programming tasks for Years 7 to 9" % n,
+               "coding lab programming tasks practice python scratch editor online ide ks3 year 7 year 8 year 9 projects challenges")
+    for i, x in enumerate(lab.LABS):
+        before, after = lab.LABS[i - 1] if i else None, lab.LABS[i + 1] if i + 1 < len(lab.LABS) else None
+        name = "%s: %s" % (TOOL[x.tool], x.lesson)
+        write(x.url, layout(
+            title="%s Coding Tasks, Year %d" % (x.lesson, x.year) if len(x.lesson) < 30 else "%s Tasks" % x.lesson, path=x.url, extra_head=head, active="ks3",
+            description="Five %s tasks on %s for Year %d: %s." % (TOOL[x.tool], x.lesson.lower(), x.year, ", ".join(t.title for t in x.tasks)),
+            scripts=["/assets/js/snap.js", "/assets/js/lab.js"], body=lab_body(x, before, after, topics[x.topic], home),
+            jsonld=[crumbs_ld([("Home", "/"), ("Coding Lab", PATH), (name, None)]), {
+                "@context": "https://schema.org", "@type": "LearningResource", "name": "Coding Lab: %s" % name, "learningResourceType": "Programming tasks",
+                "educationalLevel": "Key Stage 3, Year %d" % x.year, "teaches": x.lesson, "isAccessibleForFree": True, "inLanguage": "en-GB"}]))
+        register(x.url, 0.8, "monthly")
+        add_search("Coding Lab: %s" % name, x.url, "Five Year %d tasks: %s" % (x.year, ", ".join(t.title for t in x.tasks)),
+                   "coding lab %s tasks practice programming editor year %d ks3" % (x.tool, x.year))
+
+
+# ---------------------------------------------- cards that lead to a lab
+
+def card(the_lab):
+    """After a lesson on its topic page: the way into its five tasks."""
+    return ('<a class="lab-cta" href="%s" data-lab="%s"><span class="lab-cta-art" aria-hidden="true">%s</span>'
+            '<span class="lab-cta-txt"><b>Coding Lab</b><span>Five %s tasks: %s to %s</span><span class="lab-card-done"></span></span>'
+            '<span class="lab-cta-go">Code it %s</span></a>') % (
+        the_lab.url, the_lab.slug, ico("i-code"), TOOL[the_lab.tool], esc(the_lab.tasks[0].title), esc(the_lab.tasks[-1].title), ico("i-arrow-right"))
+
+
+def attach_cards(topics):
+    """Give each Key Stage 3 topic the card for each of its lessons."""
+    for t in topics:
+        mine = {x.lesson: card(x) for x in lab.LABS if x.topic == t.slug}
+        if mine:
+            t.lab_cards = mine

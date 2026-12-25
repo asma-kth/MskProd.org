@@ -217,6 +217,7 @@ LISTS = Lab(
         PyTask(
             "Camping bag",
             "Pack a bag for a camping trip and check what is inside.",
+            goal="steps",
             code='''
                 bag = «[»"torch", "map"«]»                #@1
                 print("First item:", bag[0])              #@2
@@ -257,6 +258,7 @@ LISTS = Lab(
         PyTask(
             "High scores",
             "Find the best, the worst and the average score in a list.",
+            goal="steps",
             code='''
                 scores = [45, 90, 30, 75, 60]                   #@1
                 print("Games played:", {{len}}(scores))         #@2
@@ -461,6 +463,7 @@ FUNCTIONS = Lab(
         PyTask(
             "Game menu",
             "Put a game's menu in a function and show it whenever you need it.",
+            goal="steps",
             code='''
                 def show_menu()«:»                        #@1
                     print("1. Play")

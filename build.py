@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -325,7 +326,7 @@ def _cat_offline():
 # before asking the network, so under a plain name a returning visitor's first
 # page after a release would run the last release's code. Under a new address
 # even a worker left over from the last release has to fetch the new file.
-ASSET_REF = re.compile(r'((?:src|href)=")(/assets/(?:js|css)/[^"?#]+\.(?:js|css))(")')
+ASSET_REF = re.compile(r'((?:src|href|data-worker)=")(/assets/(?:js|css)/[^"?#]+\.(?:js|css))(")')
 ASSET_LIT = re.compile(r'"(/assets/(?:js|css)/[^"?#]+\.(?:js|css))"')
 
 
@@ -562,6 +563,16 @@ def copy_static():
     # Typing Expert is one script, linked only from its own page.
     with open(os.path.join(dst, "js", "typing.js"), "w", encoding="utf-8") as fh:
         fh.write(ctbundle.typing(ROOT))
+    # The Coding Lab's worker carries the Python that runs and marks a program.
+    with open(os.path.join(ROOT, "content", "coding_lab", "runner.py"), encoding="utf-8") as fh:
+        runner = json.dumps(fh.read())
+    worker_js = os.path.join(dst, "js", "lab-worker.js")
+    with open(worker_js, encoding="utf-8") as fh:
+        rest = fh.read()
+    if rest.count('"__RUNNER__"') != 1:
+        raise SystemExit("lab-worker.js has no place for the runner")
+    with open(worker_js, "w", encoding="utf-8") as fh:
+        fh.write(rest.replace('"__RUNNER__"', runner))
     # The stretch tasks are hosted by the adventure's Pixel, so they share his
     # pose sheet rather than keeping a second copy of it.
     with open(os.path.join(src, "css", "ct", "10-pixel.css"), encoding="utf-8") as fh:
@@ -682,6 +693,16 @@ def main():
     stretch_page.attach_links()
     from content import quest_page
     quest_page.attach_links()
+    # Coding Lab: every task is run and proved, and every Key Stage 3 Scratch
+    # and Python lesson links to its five.
+    from content import coding_lab, ks3
+    from content.coding_lab import page as lab_page
+    _ks3 = [t for u in ks3.COURSE.units for t in u.topics]
+    lab_home = tempfile.mkdtemp()
+    _lab = coding_lab.check({t.slug: [s.title for s in t.sections] for t in _ks3}, lab_home)
+    if _lab:
+        raise SystemExit("Coding Lab problems:\n  " + "\n  ".join(_lab))
+    lab_page.attach_cards(_ks3)
     # Python course topics link to the practice exercises on the same topic.
     from content import python_practice
     python_practice.attach_links()
@@ -715,6 +736,9 @@ def main():
 
     stretch_page.build(register, add_search)
     quest_page.build(register, add_search)
+
+    lab_page.build(register, add_search, _ks3, lab_home)
+    shutil.rmtree(lab_home)
 
     from content import worksheets
     worksheets.build(register, add_search, COURSES)

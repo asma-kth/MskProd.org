@@ -106,12 +106,13 @@ class PyTask(object):
     own (otherwise code is the answer); right are other programs that must pass
     too; wrong are (program, number of the check it must fail, counting from 1).
     example is the program a "Change it" task starts from, and demo what to type
-    for the picture of the finished program (the answer, when there is one)."""
+    for the picture of the finished program: the answer, when there is one, or
+    with goal="steps" the program just as the steps leave it."""
 
     tool = "python"
 
     def __init__(self, title, mission, code, steps, checks, demo=(), hints=(), example=None, answer=None, right=(), wrong=(),
-                 files=None, seed=3, random=None):
+                 files=None, seed=3, random=None, goal="answer"):
         self.title = title
         self.mission = mission
         self.code = clean(code)
@@ -125,6 +126,7 @@ class PyTask(object):
         self.files = files or {}
         self.seed = seed
         self.random = random
+        self.goal = goal
         self.answer = clean(answer) if answer else None
 
     def final(self):

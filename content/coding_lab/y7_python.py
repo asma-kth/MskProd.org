@@ -9,8 +9,9 @@ OUTPUT = Lab(
         PyTask(
             "Game welcome screen",
             "Make the first screen a player sees when your game starts.",
+            goal="steps",
             code='''
-                print«(»«"»=== DRAGON QUEST ===«"»«)»    #@1
+                print«("»=== DRAGON QUEST ===«")»        #@1
                 print("Find the gold before dark.")      #@3
                 print("Made by Sam")                     #@4
                 print("Lives:")                          #@5

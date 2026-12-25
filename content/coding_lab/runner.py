@@ -506,12 +506,14 @@ def explain(e, src, g=None):
         name = m.group(1) if m else "that"
         near = _close(name, ["random", "time", "math", "datetime"])
         tip = "Did you mean `import %s`?" % near if near else "This editor does not have `%s`." % name
+    elif isinstance(e, MemoryError):
+        tip = "Something on this line grew until the memory was full: check the loop round it."
     elif isinstance(e, RecursionError):
         tip = "A function keeps calling itself: call it from the main program instead."
     elif isinstance(e, EOFError):
         tip = "The program asked a question that nobody answered."
     if not tip:
-        tip = "Read this line slowly and compare it with the picture."
+        tip = "Read this line slowly, and check each word and symbol."
     return {"kind": kind, "line": line, "said": said, "tip": tip}
 
 
