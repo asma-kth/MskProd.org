@@ -2,6 +2,8 @@
 from .model import C, H, Lab, PyTask, S
 
 # -------------------------------------------------------------------- Loops
+_ROUNDS = ["how many round", "number of round", "rounds of"]      # "How many rounds of star jumps?" asks for the rounds
+
 LOOPS = Lab(
     "python-loops", "python-loops-and-lists", "Loops", 8, "python",
     lead="Repeat code with `for` when you know how many times, and `while` when you do not.",
@@ -267,22 +269,43 @@ LOOPS = Lab(
             ],
             checks=[
                 C("It asks again until the rounds are from 1 to 5", "Use `while rounds < 1 or rounds > 5:`, and ask again inside the loop.",
-                  type=["0", "9", "2", [["jump", "star"], "3"]], ends=True, has=[["round 2", "round: 2"]], hasnt=["round 3", "round: 3"]),
+                  type=[[_ROUNDS, "0"], [_ROUNDS, "9"], [_ROUNDS, "2"], [["jump", "star"], "3"]], ends=True, has=[["round 2", "round: 2"]], hasnt=["round 3", "round: 3"]),
                 C("Every round counts every jump", "The loop for the jumps is indented inside the loop for the rounds.",
-                  type=["2", [["jump", "star"], "3"]], uses={"nested loop": 1},
+                  type=[[_ROUNDS, "2"], [["jump", "star"], "3"]], uses={"nested loop": 1},
                   order=[["round 1", "round: 1"], ["jump 1", "jump: 1"], ["jump 2", "jump: 2"], ["jump 3", "jump: 3"], ["round 2", "round: 2"], ["jump 1", "jump: 1"], ["jump 2", "jump: 2"], ["jump 3", "jump: 3"]]),
                 C("A rest counts down 3, 2, 1 between rounds, but not after the last one", "Put the countdown inside `if number < rounds:`, so that the last round skips it.",
-                  tests=[{"type": ["2", [["jump", "star"], "1"]], "order": [["round 1", "round: 1"], ["rest 3", "rest: 3"], ["rest 2", "rest: 2"], ["rest 1", "rest: 1"], ["round 2", "round: 2"]]},
-                         {"type": ["1", [["jump", "star"], "1"]], "hasnt": ["rest 3", "rest: 3", "rest 1", "rest: 1"]}]),
+                  tests=[{"type": [[_ROUNDS, "2"], [["jump", "star"], "1"]], "order": [["round 1", "round: 1"], ["rest 3", "rest: 3"], ["rest 2", "rest: 2"], ["rest 1", "rest: 1"], ["round 2", "round: 2"]]},
+                         {"type": [[_ROUNDS, "1"], [["jump", "star"], "1"]], "hasnt": ["rest 3", "rest: 3", "rest 1", "rest: 1"]}]),
                 C("The total is right", "Add 1 to `total` inside the inner loop, once for every jump.",
-                  tests=[{"type": ["3", [["jump", "star"], "5"]], "has": [15]}, {"type": ["2", [["jump", "star"], "10"]], "has": [20]}]),
+                  tests=[{"type": [[_ROUNDS, "3"], [["jump", "star"], "5"]], "has": [15]}, {"type": [[_ROUNDS, "2"], [["jump", "star"], "10"]], "has": [20]}]),
             ],
             hints=[
                 H("Count the spaces: 4 for what happens in every round, and 8 for what happens in every jump."),
                 H("`range(3, 0, -1)` starts at 3 and goes down by 1 each time, stopping before 0."),
             ],
             right=['r = int(input("Rounds? "))\nwhile not 1 <= r <= 5:\n    r = int(input("Rounds? "))\nj = int(input("Star jumps? "))\nfor a in range(r):\n    print("Round", a + 1)\n    for b in range(j):\n'
-                   '        print("Jump " + str(b + 1))\n    if a + 1 != r:\n        for c in [3, 2, 1]:\n            print("Rest", c)\nprint(r * j)'],
+                   '        print("Jump " + str(b + 1))\n    if a + 1 != r:\n        for c in [3, 2, 1]:\n            print("Rest", c)\nprint(r * j)',
+                   '''
+                    import time
+                    print("WORKOUT TIME")
+                    rounds = int(input("How many rounds of star jumps do you want to do? "))
+                    while rounds > 5 or rounds < 1:
+                        print("That is not allowed")
+                        rounds = int(input("Try again: "))
+                    star = int(input("How many star jumps in each round? "))
+                    total = 0
+                    for r in range(rounds):
+                        print(f"Round {r + 1}")
+                        for s in range(star):
+                            print(f"Jump {s + 1}")
+                            total += 1
+                            time.sleep(1)
+                        if r != rounds - 1:
+                            for t in range(3):
+                                print(f"Rest {3 - t}")
+                                time.sleep(1)
+                    print(f"You did {total} star jumps!")
+                   '''],
             wrong=[
                 ('r = int(input("Rounds? "))\nj = int(input("Star jumps? "))\nfor a in range(1, r + 1):\n    print("Round", a)\n    for b in range(1, j + 1):\n        print("Jump", b)', 1),
                 ('r = int(input("Rounds? "))\nwhile r < 1 or r > 5:\n    r = int(input("Rounds? "))\nj = int(input("Star jumps? "))\nfor a in range(1, r + 1):\n    print("Round", a)\nfor b in range(1, j + 1):\n    print("Jump", b)', 2),

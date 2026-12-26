@@ -189,7 +189,7 @@ def run(src, typed=(), files=None, seed=3, forced=None, home=None):
     """What a program shows, as [(kind, text)], and how it ended."""
     left = list(typed)
 
-    def pick(_):
+    def pick(*_):
         return left.pop(0) if left else None
     r = runner.Run(src, pick=pick, files=files, seed=seed, forced=forced, max_steps=200000, home=home)
     res = r.go()

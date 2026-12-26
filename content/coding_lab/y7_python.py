@@ -639,8 +639,8 @@ INPUT = Lab(
                   type=[[["name", "who"], "Zed"], [["want", "take", "withdraw"], "178"], [["account", "balance", "have", "bank"], "300.5"]], has=[8]),
                 C("The rest of 178 is one 10, one 5 and three coins", "After the 20s, work with the money that is left, not with the whole amount.",
                   tests=[{"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "178"], [["account", "balance", "have", "bank"], "300.5"]], "has": [1, 3], "hasnt": [17, 35]},
-                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "94"], [["account", "balance", "have", "bank"], "300.5"]], "has": [4, 1, 0], "hasnt": [9, 18]},
-                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "65"], [["account", "balance", "have", "bank"], "300.5"]], "has": [3, 0, 1], "hasnt": [6, 13]}]),
+                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "94"], [["account", "balance", "have", "bank"], "300.5"]], "has": [4, 1], "hasnt": [2, 9, 18]},
+                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "65"], [["account", "balance", "have", "bank"], "300.5"]], "has": [3, 1], "hasnt": [6, 13]}]),
                 C("195 pounds is 11 notes in all", "Add the three kinds of note together, and leave the coins out.",
                   tests=[{"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "195"], [["account", "balance", "have", "bank"], "300.5"]], "has": [11]},
                          {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "239"], [["account", "balance", "have", "bank"], "300.5"]], "has": [13]}]),
@@ -659,7 +659,32 @@ INPUT = Lab(
                 H("The balance can have pence in it, so it needs `float`. The amount is whole pounds, so it needs `int`."),
             ],
             right=['who = input("Name: ")\nbank = float(input("Balance: "))\nm = int(input("Pounds to take out: "))\na = m // 20\nb = (m % 20) // 10\nc = (m % 10) // 5\nd = m % 5\n'
-                   'print("Hello", who)\nprint(a, b, c, d)\nprint(a + b + c)\nprint(bank - m)'],
+                   'print("Hello", who)\nprint(a, b, c, d)\nprint(a + b + c)\nprint(bank - m)',
+                   '''
+                    print("Welcome to the bank")
+                    print("What is your name?")
+                    name = input()
+                    print("How much is in your account?")
+                    balance = float(input())
+                    print("How much would you like?")
+                    amount = int(input())
+                    twenty = amount // 20
+                    rest = amount - twenty * 20
+                    ten = rest // 10
+                    rest = rest - ten * 10
+                    five = rest // 5
+                    rest = rest - five * 5
+                    if twenty > 0:
+                        print(twenty, "x £20")
+                    if ten > 0:
+                        print(ten, "x £10")
+                    if five > 0:
+                        print(five, "x £5")
+                    if rest > 0:
+                        print(rest, "x £1")
+                    print("Number of notes:", twenty + ten + five)
+                    print(f"{name}, you now have £{balance - amount:.2f}")
+                   '''],
             wrong=[
                 ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nprint(a / 20)\nprint(n, b - a)', 1),
                 ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nprint(a // 20, a // 10, a // 5, a % 5)\nprint(n, b - a)', 2),
@@ -669,6 +694,11 @@ INPUT = Lab(
     ])
 
 # --------------------------------------------------------- Making decisions
+def _says(thing, state):
+    """The ways to word it that all count: Heating on, Heating: on, Heating is on."""
+    return [thing + x + state for x in (" ", ": ", " is ", " are ", " = ")]
+
+
 DECIDE = Lab(
     "python-making-decisions", "introduction-to-python", "Making decisions", 7, "python",
     lead="Use `if`, `elif` and `else` to make programs that choose.",
@@ -952,7 +982,8 @@ DECIDE = Lab(
                          {"type": [[["topping", "extra"], "1"], [["deliver", "home"], "no"], "medium"], "has": [10.5]}]),
                 C("Delivery adds 2 pounds, but only when they say yes", "Use `if home == \"yes\":` and add 2 inside it.",
                   tests=[{"type": [[["topping", "extra"], "0"], [["deliver", "home"], "yes"], "small"], "has": [9]},
-                         {"type": [[["topping", "extra"], "0"], [["deliver", "home"], "no"], "small"], "has": [7], "hasnt": [9]}]),
+                         {"type": [[["topping", "extra"], "0"], [["deliver", "home"], "no"], "small"], "has": [7]},
+                         {"type": [[["topping", "extra"], "0"], [["deliver", "home"], "no"], "small"], "hasnt": [9], "last": True}]),
                 C("15 pounds or more gets 3 pounds off, and 14.5 does not", "Test `price >= 15` after the toppings and the delivery have been added.",
                   tests=[{"type": [[["topping", "extra"], "4"], [["deliver", "home"], "no"], "medium"], "has": [12]},
                          {"type": [[["topping", "extra"], "2"], [["deliver", "home"], "yes"], "large"], "has": [14]},
@@ -963,7 +994,34 @@ DECIDE = Lab(
                 H("Each new question needs an `if` of its own that starts at the edge, not inside the one before."),
             ],
             right=['s = input("Size? ")\np = 12\nif s == "small":\n    p = 7\nif s == "medium":\n    p = 9\nt = int(input("Toppings? "))\nd = input("Delivery? ")\np = p + 1.5 * t\n'
-                   'if d == "yes":\n    p += 2\nif p >= 15:\n    p -= 3\nprint(p)'],
+                   'if d == "yes":\n    p += 2\nif p >= 15:\n    p -= 3\nprint(p)',
+                   '''
+                    print("PIZZA SHOP")
+                    print("Small 7, Medium 9, Large 12")
+                    print("Extra toppings are 1.50 each. Delivery is 2 pounds.")
+                    print("What size do you want?")
+                    size = input()
+                    if size == "small":
+                        price = 7
+                    elif size == "medium":
+                        price = 9
+                    elif size == "large":
+                        price = 12
+                    print("That is", price)
+                    print("How many toppings do you want?")
+                    t = int(input())
+                    price = price + 1.5 * t
+                    print("That is", price)
+                    print("Do you want it delivered?")
+                    d = input()
+                    if d == "yes":
+                        price = price + 2
+                        print("That is", price)
+                    if price >= 15:
+                        print("You get 3 pounds off")
+                        price = price - 3
+                    print("Total:", price)
+                   '''],
             wrong=[
                 ('s = input("Size? ")\nif s == "small":\n    p = 7\nelse:\n    p = 9\nt = int(input("Toppings? "))\nd = input("Delivery? ")\nprint(p + 1.5 * t)', 1),
                 ('s = input("Size? ")\nif s == "small":\n    p = 7\nelif s == "medium":\n    p = 9\nelse:\n    p = 12\nt = int(input("Toppings? "))\np = p + 1.5\nd = input("Delivery? ")\nprint(p)', 2),
@@ -1004,17 +1062,17 @@ DECIDE = Lab(
             checks=[
                 C("With somebody at home, the heating is on at 17 degrees and off at 18", "Use `temp < 18`, joined with `and` to a test for somebody being at home.",
                   tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], t], [["hour", "time", "clock"], "12"], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": [w]}
-                         for t, w in (("17", "heating on"), ("18", "heating off"), ("6", "heating on"))]),
+                         for t, w in (("17", _says("heating", "on")), ("18", _says("heating", "off")), ("6", _says("heating", "on")))]),
                 C("In an empty house, the heating is on at 4 degrees and off at 5", "Test for under 5 first, by itself, before you ask whether anyone is at home.",
                   tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], t], [["hour", "time", "clock"], "12"], [["home", "anyone", "anybody", "somebody", "house"], "no"]], "has": [w]}
-                         for t, w in (("4", "heating on"), ("5", "heating off"), ("12", "heating off"))]),
+                         for t, w in (("4", _says("heating", "on")), ("5", _says("heating", "off")), ("12", _says("heating", "off")))]),
                 C("The lights are on at 18, 23 and 6, and off at 7 and 17", "It is dark when `hour >= 18 or hour < 7`: put brackets round both parts.",
                   tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], h], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": [w]}
-                         for h, w in (("18", "lights on"), ("23", "lights on"), ("6", "lights on"), ("7", "lights off"), ("17", "lights off"))]),
+                         for h, w in [(h, _says("lights", "on")) for h in ("18", "23", "6")] + [(h, _says("lights", "off")) for h in ("7", "17")]]),
                 C("An empty house has its lights off and its alarm on, day and night", "The lights need somebody at home as well as the dark. The alarm needs an empty house.",
                   tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], h], [["home", "anyone", "anybody", "somebody", "house"], "no"]],
-                          "has": ["lights off", "alarm on"]} for h in ("22", "3", "12")]
-                  + [{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], "22"], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": ["alarm off"]}]),
+                          "has": [_says("lights", "off"), _says("alarm", "on")]} for h in ("22", "3", "12")]
+                  + [{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], "22"], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": [_says("alarm", "off")]}]),
             ],
             hints=[
                 H("`and` needs both parts to be true.", '''
@@ -1034,7 +1092,53 @@ DECIDE = Lab(
                 H("For the heating, test under 5 with `if`, then under 18 with `elif`, and finish with `else`."),
             ],
             right=['t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 5 or (t < 18 and p == "yes"):\n    print("Heating on")\nelse:\n    print("Heating off")\n'
-                   'if p == "yes":\n    print("Alarm off")\n    if h < 7:\n        print("Lights on")\n    elif h >= 18:\n        print("Lights on")\n    else:\n        print("Lights off")\nelse:\n    print("Alarm on")\n    print("Lights off")'],
+                   'if p == "yes":\n    print("Alarm off")\n    if h < 7:\n        print("Lights on")\n    elif h >= 18:\n        print("Lights on")\n    else:\n        print("Lights off")\nelse:\n    print("Alarm on")\n    print("Lights off")',
+                   '''
+                    print("What is the temperature?")
+                    temperature = float(input())
+                    print("What time is it (hour)?")
+                    time = int(input())
+                    print("Is anybody home?")
+                    someone = input()
+                    if someone == "yes":
+                        print("Alarm: off")
+                        if temperature < 18:
+                            print("Heating: on")
+                        else:
+                            print("Heating: off")
+                        if time < 7 or time > 17:
+                            print("Lights: on")
+                        else:
+                            print("Lights: off")
+                    else:
+                        print("Alarm: on")
+                        print("Lights: off")
+                        if temperature < 5:
+                            print("Heating: on")
+                        else:
+                            print("Heating: off")
+                   ''',
+                   '''
+                    temp = int(input("How many degrees is it in the house? "))
+                    hour = int(input("What is the hour? "))
+                    home = input("Is anyone in the house? ")
+                    heating = "off"
+                    lights = "off"
+                    alarm = "off"
+                    if temp < 5:
+                        heating = "on"
+                    if temp < 18 and home == "yes":
+                        heating = "on"
+                    if home == "yes" and hour >= 18:
+                        lights = "on"
+                    if home == "yes" and hour < 7:
+                        lights = "on"
+                    if home != "yes":
+                        alarm = "on"
+                    print("The heating is", heating)
+                    print("The lights are", lights)
+                    print("The alarm is", alarm)
+                   '''],
             wrong=[
                 ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t <= 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")', 1),
                 ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")', 2),

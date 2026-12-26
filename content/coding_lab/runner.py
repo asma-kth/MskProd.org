@@ -138,12 +138,12 @@ class Run(object):
         if self.stopped:
             raise self.stopped
         text = str(prompt)
+        before = "".join(self.out[max(self.since, len(self.out) - 6):]).rstrip("\n").split("\n")[-1]
         if text:
             self.write(text, "out")
-        before = "".join(self.out[-6:]).rstrip("\n").split("\n")[-1]
-        self.asked.append(text or before)
+        self.asked.append(text if re.search(r"\w", text) else before)      # print the question, then input(), is a question too
         if self.pick:
-            v = self.pick(self.asked[-1])
+            v = self.pick(self.asked[-1], before)
         elif self.tick < len(self.answers):
             v = self.answers[self.tick]
         else:
@@ -723,27 +723,34 @@ class _Pick(object):
 
     def __init__(self, answers):
         self.left = [(tuple(a[0]), a[1]) if isinstance(a, (list, tuple)) else ((), a) for a in answers]
+        self.last = ()
         self.used = []
         self.short = False
 
-    def __call__(self, question):
-        q = _squash(question)
-        spot = None
+    def _about(self, text):
+        q = _squash(text)
         for i, (words, v) in enumerate(self.left):
             if any(re.search(r"\b" + re.escape(w), q) for w in words):
-                spot = i
-                break
+                return i
+        return None
+
+    def __call__(self, question, before=""):
+        spot = self._about(question)
+        if spot is None and self.left and self.last and self.left[0][0] == self.last:
+            spot = 0                                # "Try again:" is the last question once more
         if spot is None:
             for i, (words, v) in enumerate(self.left):
                 if not words:
                     spot = i
                     break
+        if spot is None:
+            spot = self._about(before)              # the question may be on the line above "Answer:"
         if spot is None and self.left:
             spot = 0
         if spot is None:
             self.short = True
             return None
-        v = self.left.pop(spot)[1]
+        self.last, v = self.left.pop(spot)
         self.used.append(v)
         return v
 
