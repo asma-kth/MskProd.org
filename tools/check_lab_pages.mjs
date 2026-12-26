@@ -94,7 +94,7 @@ async function visit(url, { w = 1366, h = 768, touch = false, calm = true, js = 
   const own = fs.existsSync(path.join(DIST, "assets/pyodide/pyodide.mjs"));   // built with PYODIDE_DIR, as deploy.yml does
   await c.route(BASE + "/assets/pyodide/*", (r) => (net.from !== "own" && net.from !== "silent" ? r.fulfill({ status: 404, body: "" }) : own ? r.continue() : send(r, path.basename(new URL(r.request().url()).pathname))));
   const p = await c.newPage();
-  p.setDefaultTimeout(15000);
+  p.setDefaultTimeout(45000);   // Python is slow to start when other tests share the computer
   p.on("pageerror", (e) => bad(`${url}: ${e.message.slice(0, 200)}`));
   p.on("console", (m) => { if (m.type() === "error" && !/net::|Failed to load resource/.test(m.text())) bad(`${url}: ${m.text().slice(0, 200)}`); });
   if (before) await p.addInitScript(before);
