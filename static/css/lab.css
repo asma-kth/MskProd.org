@@ -166,6 +166,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-hint summary .icon { width: 1.05rem; height: 1.05rem; color: var(--warn); }
 .lab-hint p { margin: 0; padding: 0 .9rem .7rem; }
 .lab-hint .lab-pic { margin: 0 .8rem .8rem; }
+.lab-hint .lab-shot { margin: 0 .8rem .8rem; max-width: calc(100% - 1.6rem); }
 .lab-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
 .lab-checks > li { display: flex; gap: .7rem; align-items: flex-start; line-height: 1.5; }
 .lab-checks > li > div { min-width: 0; }

@@ -91,7 +91,9 @@ const inPage = () => {
   const NS = "http://www.w3.org/2000/svg", RED = "#D1002C";
   const svg = () => { let s = document.getElementById("marks"); if (!s) { s = document.createElementNS(NS, "svg"); s.id = "marks"; document.body.append(s); } return s; };
   const add = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; svg().append(e); return e; };
-  L.clear = () => { const s = document.getElementById("marks"); if (s) s.remove(); };
+  L.clear = () => { const s = document.getElementById("marks"); if (s) s.remove(); L.ghost(true); };
+  // the faint sprite in the corner of the workspace, which a wide block would run under
+  L.ghost = (on) => { const g = document.querySelector("[class*=gui_watermark]"); if (g) g.style.visibility = on ? "" : "hidden"; };
   L.ring = (b, pad = 5, rad = 9) => { const at = { x: b.x - pad, y: b.y - pad, width: b.w + pad * 2, height: b.h + pad * 2, rx: rad, fill: "none" }; add("rect", { ...at, stroke: "#fff", "stroke-width": 7 }); add("rect", { ...at, stroke: RED, "stroke-width": 3.5 }); };
   L.badge = (x, y, n) => { add("circle", { cx: x, cy: y, r: 13, fill: "#fff" }); add("circle", { cx: x, cy: y, r: 11, fill: RED }); add("text", { x, y: y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 14.5, "font-weight": 800, "font-family": "Arial, Helvetica, sans-serif" }, n); };
   L.arrow = (x1, y1, x2, y2) => {
@@ -131,7 +133,7 @@ const kinds = {
   // only the script, with the parts to work out hidden
   async see(p, j) {
     const clip = await p.evaluate(async (j) => {
-      const L = lab; L.clear(); const area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect(); await L.scale(0.675, 40, 40);
+      const L = lab; L.clear(); L.ghost(false); const area = document.querySelector("[class*=blocks_blocks]").getBoundingClientRect(); await L.scale(0.675, 40, 40);
       let a = L.allBox(); if (a.b > area.bottom - 20) { await L.scale(0.675 * (area.height - 70) / (a.b - a.y), 40, 40); a = L.allBox(); }
       j.gaps.forEach((g) => L.hide(L.blockBox(g.id, g.slot), !g.slot)); j.rings.forEach((r) => L.ring(L.blockBox(r.id, r.slot), 3)); await L.rafs(2);
       const x = Math.max(a.x - 22, document.querySelector(".blocklyFlyout").getBoundingClientRect().right + 6); return { x, y: a.y - 20, width: Math.max(330, a.r - x + 22), height: Math.min(area.bottom, a.b + 20) - (a.y - 20) };
