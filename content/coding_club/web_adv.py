@@ -1841,7 +1841,7 @@ ADV2 = Project(
     13, "filter-studio", "Filter Studio",
     "Make a photo filter app: a sunset painted in code, filters that change every pixel, sliders, live previews "
     "on every button, before and after, frames, and your own photos.",
-    "2 to 3 hours",
+    "3 to 4 hours",
     ["Paint a scene in code with gradients and shapes",
      "Read and change every pixel of a picture with `getImageData`",
      "Keep filters in a table of functions, and build buttons from it",
@@ -1964,11 +1964,12 @@ ADV2 = Project(
     """
 ## Timing
 
-Three sessions of about an hour:
+Four sessions of about an hour:
 
-1. Session 1, steps 1 to 4: the layout, the painting, pixels and the table of filters. Step 3 is the key idea: draw a few pixels on the board as a table of numbers.
-2. Session 2, steps 5 to 8: more filters, the sliders, filters that use position, and the previews.
-3. Session 3, steps 9 to 12: photos, before and after, saving and frames. Students can photograph something in school, with permission, and filter it.
+1. Session 1, steps 1 to 3: the layout, the painting and pixels. Step 3 is the key idea: draw a few pixels on the board as a table of numbers.
+2. Session 2, steps 4 to 6: the table of filters, more filters and the sliders.
+3. Session 3, steps 7 and 8: filters that use position, and the previews.
+4. Session 4, steps 9 to 12: photos, before and after, saving and frames. Students can photograph something in school, with permission, and filter it.
 
 ## Mistakes to look out for
 
@@ -1997,7 +1998,7 @@ ADV3 = Project(
     14, "speed-typer", "Speed Typer",
     "Build a typing speed test: every letter its own span, live words a minute and accuracy, a countdown ring, "
     "a keyboard that lights up the next key, and a chart of your speed.",
-    "2 to 3 hours",
+    "3 to 4 hours",
     ["Split text into letters, and colour each one as it is typed",
      "Listen to the keyboard, and tell letters from other keys",
      "Time things with `Date.now` and `setInterval`",
@@ -2106,11 +2107,12 @@ ADV3 = Project(
     """
 ## Timing
 
-Three sessions of about an hour:
+Four sessions of about an hour:
 
 1. Session 1, steps 1 to 5: the layout, letters as spans, typing, the blinking line and Backspace.
-2. Session 2, steps 6 to 9: the clock, the maths of words a minute, the results and the chart. Work through the words a minute sum with real numbers on the board.
-3. Session 3, steps 10 to 12: mistakes, levels and the keyboard. Then hold a class typing competition, and challenge students to beat their first score by the end of term.
+2. Session 2, steps 6 to 8: the clock, the maths of words a minute, and the results. Work through the words a minute sum with real numbers on the board.
+3. Session 3, steps 9 and 10: the chart, and the keys to practise.
+4. Session 4, steps 11 and 12: levels and the keyboard. Then hold a class typing competition, and challenge students to beat their first score by the end of term.
 
 ## Mistakes to look out for
 

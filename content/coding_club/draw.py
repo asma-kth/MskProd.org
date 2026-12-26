@@ -458,11 +458,11 @@ def studio(files, tab="index.html", hi=None, mark=(), rows=13, preview=None, pro
     pv = preview or ""
     return ('<div class="ws-win"><div class="ws-head"><span class="ws-name">Web Studio</span><span class="ws-proj"%s>%s</span>'
             '<span class="ws-btns"><span class="ws-btn"%s>Run</span><span class="ws-btn"%s>Download</span>'
-            '<span class="ws-btn"%s>Copy a link</span><span class="ws-btn"%s>Start again</span></span></div>'
+            '<span class="ws-btn"%s>Open</span><span class="ws-btn"%s>Start again</span></span></div>'
             '<div class="ws-body"><div class="ws-left"><div class="ws-tabs">'
             '%s</div><div class="ws-code"%s>%s</div></div><div class="ws-right"%s><div class="ws-addr">Preview</div>'
             '<div class="ws-page">%s</div></div></div></div>'
-            % (ring("project", hi), esc(project), ring("run", hi), ring("download", hi), ring("share", hi),
+            % (ring("project", hi), esc(project), ring("run", hi), ring("download", hi), ring("open", hi),
                ring("reset", hi), tabs, ring("code", hi), lines, ring("preview", hi), pv))
 
 

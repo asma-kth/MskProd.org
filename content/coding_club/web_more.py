@@ -283,7 +283,7 @@ DAY7 = Project(
 
 1. 10 minutes: steps 1 and 2. Ask what colour they think 255, 255, 0 makes before anyone tries it: yellow surprises most people, who expect mixing paints.
 2. 20 minutes: steps 3 to 5. Hexadecimal is on the GCSE specifications, so step 5 is worth a few minutes at the board: 255 is 15 sixteens and 15 ones, FF.
-3. 20 minutes: steps 6 to 8, and the tests.
+3. 25 minutes: steps 6 to 8, and the tests.
 
 ## Mistakes to look out for
 
@@ -469,7 +469,7 @@ document.getElementById("clear").addEventListener("click", function () {
 DAY8 = Project(
     8, "story-maker", "Silly Story Maker",
     "Fill in a name, an animal, a place, a food and a number, and the page writes a silly story with them.",
-    "45 to 60 minutes",
+    "50 to 60 minutes",
     ["Read what is typed into a box with `.value`",
      "Build text from variables with template literals",
      "Check the input before using it: validation",
@@ -552,9 +552,9 @@ DAY8 = Project(
 ## Timing
 
 1. 10 minutes: steps 1 and 2. Have students read each other's first sentences aloud.
-2. 15 minutes: step 3. Show where the backtick key is: on UK keyboards it is to the left of 1, under Esc.
-3. 15 minutes: steps 4 and 5. These are the presence and range checks from the GCSE specifications, so name them.
-4. 15 minutes: steps 6 to 8, and the tests.
+2. 10 minutes: step 3. Show where the backtick key is: on UK keyboards it is to the left of 1, under Esc.
+3. 10 minutes: steps 4 and 5. These are the presence and range checks from the GCSE specifications, so name them.
+4. 30 minutes: steps 6 to 8, and the tests.
 
 ## Mistakes to look out for
 
@@ -831,9 +831,9 @@ DAY9 = Project(
     """
 ## Timing
 
-1. 10 minutes: steps 1 and 2. Objects are the big idea of the day: compare one to a record in a database, with its fields.
+1. 15 minutes: steps 1 and 2. Objects are the big idea of the day: compare one to a record in a database, with its fields.
 2. 20 minutes: steps 3 to 5.
-3. 20 minutes: steps 6 to 8, then swap shops and test each other's budgets.
+3. 25 minutes: steps 6 to 8, then swap shops and test each other's budgets.
 
 ## Mistakes to look out for
 
@@ -1087,9 +1087,9 @@ DAY10 = Project(
 ## Timing
 
 1. 10 minutes: steps 1 and 2. Ask students to guess the number of milliseconds in a day before working it out.
-2. 20 minutes: step 3. Work through one example on the board: 100,000 seconds is 1 day, 3 hours, 46 minutes and 40 seconds.
+2. 15 minutes: step 3. Work through one example on the board: 100,000 seconds is 1 day, 3 hours, 46 minutes and 40 seconds.
 3. 10 minutes: steps 4 and 5.
-4. 15 minutes: steps 6 and 7. Each student counts down to something that matters to them.
+4. 25 minutes: steps 6 and 7. Each student counts down to something that matters to them.
 
 ## Mistakes to look out for
 
@@ -1404,8 +1404,8 @@ document.getElementById("notYet").addEventListener("click", function () {
 ## Timing
 
 1. 10 minutes: steps 1 and 2. Hold up a real card and turn it: the back face is there all along, facing away.
-2. 15 minutes: steps 3 and 4. `%` for wrapping round is worth working through on the board: 7 + 1 is 8, and 8 % 8 is 0.
-3. 15 minutes: steps 5 and 6.
+2. 25 minutes: steps 3 and 4. `%` for wrapping round is worth working through on the board: 7 + 1 is 8, and 8 % 8 is 0.
+3. 10 minutes: steps 5 and 6.
 4. 15 minutes: steps 7 and 8, then students test each other with their decks.
 
 ## Mistakes to look out for

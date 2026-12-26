@@ -3,7 +3,7 @@ session each, two with the turtle and three with tkinter."""
 from . import Step, Challenge, Project, Window, change
 
 
-RUN_HERE = "A computer with Thonny or IDLE, or this page's **Run it here** button"
+WRITE_HERE = "A computer with Thonny or IDLE, or this page's **Write it here** button"
 
 # ------------------------------------------------------ day 7: chart maker
 
@@ -75,7 +75,7 @@ DAY7 = Project(
      "Draw shapes and text anywhere with `goto()` and `write()`",
      "Scale numbers so a chart always fits the window",
      "Use `max()`, `sum()` and `index()` to find out about a list"],
-    [RUN_HERE, "Day 3's project, for functions with parameters"],
+    [WRITE_HERE, "Day 3's project, for functions with parameters"],
     [
         Step("Start with the axes",
              "Save a new file as `chart.py`. Every chart needs axes: a line up the side and a line along the "
@@ -276,7 +276,7 @@ DAY8 = Project(
      "Stop recursion with a **base case**",
      "Change the pen as the branches get smaller",
      "Draw a big picture in a flash with `tracer(0)` and `update()`"],
-    [RUN_HERE, "Day 3's project, for functions with parameters"],
+    [WRITE_HERE, "Day 3's project, for functions with parameters"],
     [
         Step("Start with a trunk",
              "Save a new file as `forest.py`. `left(90)` turns the turtle to face up the window. Lift the pen, "
@@ -570,7 +570,7 @@ DAY9 = Project(
      "Keep every square in a list of lists, to find it again later",
      "Work out which square was clicked with `//`",
      "Switch a setting on and off with `True` and `False`"],
-    [RUN_HERE, "Day 5's project, for windows and buttons"],
+    [WRITE_HERE, "Day 5's project, for windows and buttons"],
     [
         Step("An empty canvas",
              "Save a new file as `pixels.py`. A **Canvas** is a space to draw on, here 320 pixels square. "
@@ -645,7 +645,7 @@ DAY9 = Project(
                "In Thonny, make holding the mouse button down and moving paint a line of squares.",
                hint="`canvas.bind(\"<B1-Motion>\", click)` calls `click` as the mouse moves with the button held "
                     "down. A drag can go past the canvas's edges, so make `click` stop at once with `return` when "
-                    "the square would be off the grid. **Run it here** only takes clicks, so try this one in "
+                    "the square would be off the grid. This page only takes clicks, so try this one in "
                     "Thonny.",
                answer=change(PX8, ("    if row < CELLS:\n", "    if col < 0 or col >= CELLS or row < 0:\n        return\n"
                                                            "    if row < CELLS:\n"),
@@ -676,9 +676,9 @@ DAY9 = Project(
     """
 ## Timing
 
-1. 10 minutes: steps 1 to 3. Draw the canvas's coordinates on the board: y goes down on a canvas, the opposite of the turtle.
-2. 15 minutes: steps 4 and 5. Act out `//` with numbers: which column is a click 75 pixels across? And 119? And 120?
-3. 20 minutes: steps 6 to 8.
+1. 15 minutes: steps 1 to 3. Draw the canvas's coordinates on the board: y goes down on a canvas, the opposite of the turtle.
+2. 10 minutes: steps 4 and 5. Act out `//` with numbers: which column is a click 75 pixels across? And 119? And 120?
+3. 25 minutes: steps 6 to 8.
 4. 10 minutes: the tests, then a pixel art gallery: everyone walks round and looks.
 
 ## Mistakes to look out for
@@ -687,7 +687,7 @@ DAY9 = Project(
 2. `event.x / SIZE` with one slash: *TypeError: list indices must be integers or slices, not float*.
 3. No `global colour` in `click`: *UnboundLocalError* at the first click.
 4. `for row in pixels` in `clear` and `fill` is fine, but students who also use `row` as a number in `click` get confused: that is why the tools say `line`.
-5. **Run it here** paints on click only. Dragging works in Thonny once students try the first stretch challenge.
+5. On this page, only clicks paint. Dragging works in Thonny, for the first stretch challenge.
 
 ## Going further
 
@@ -819,7 +819,7 @@ DAY10 = Project(
      "Look at every character in a string with a `for` loop",
      "Use `True` and `False` to remember what you have found",
      "Build up a message, one tip at a time"],
-    [RUN_HERE, "Day 5's project, for windows, labels and buttons"],
+    [WRITE_HERE, "Day 5's project, for windows, labels and buttons"],
     [
         Step("A box to type in",
              "Save a new file as `password.py`. An **Entry** is a box to type one line in. "
@@ -927,9 +927,9 @@ DAY10 = Project(
     """
 ## Timing
 
-1. 10 minutes: steps 1 and 2. Make the safety point at once: only made up passwords, ever.
-2. 20 minutes: steps 3 to 5. Step 4 is the big idea: a loop over a string, and flags that start `False`.
-3. 15 minutes: steps 6 to 8.
+1. 15 minutes: steps 1 and 2. Make the safety point at once: only made up passwords, ever.
+2. 15 minutes: steps 3 to 5. Step 4 is the big idea: a loop over a string, and flags that start `False`.
+3. 20 minutes: steps 6 to 8.
 4. 10 minutes: step 9 and the tests. Students challenge each other to make up a password that scores 6 but is easy to remember, such as three random words with a number and a symbol.
 
 ## Mistakes to look out for
@@ -1089,7 +1089,7 @@ DAY11 = Project(
      "Catch a mistake with `try` and `except`, so the program never crashes",
      "Count down with a timer, using `after()`",
      "Switch buttons and boxes off and on as a game starts and ends"],
-    [RUN_HERE, "Day 5's project, for windows, buttons and `after()`"],
+    [WRITE_HERE, "Day 5's project, for windows, buttons and `after()`"],
     [
         Step("A question and a box",
              "Save a new file as `racer.py`. A big label shows the question, and an Entry box takes the answer. "
@@ -1184,7 +1184,7 @@ DAY11 = Project(
 
 1. 10 minutes: steps 1 and 2.
 2. 15 minutes: steps 3 to 5. Let students crash the program on purpose in step 5 before they add `try`: the error message is the point.
-3. 20 minutes: steps 6 to 8. Draw the timer on the board: `tick` runs, then waits a second, then runs again.
+3. 25 minutes: steps 6 to 8. Draw the timer on the board: `tick` runs, then waits a second, then runs again.
 4. 10 minutes: step 9, then a class race: everyone plays three games and calls out their best.
 
 ## Mistakes to look out for

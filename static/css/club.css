@@ -140,14 +140,39 @@
   font-size: .78rem; cursor: pointer; text-align: left;
 }
 .cc-code.is-folded .cc-unfold:hover { background: rgba(255,255,255,.12); color: #fff; }
-.cc-code textarea.cc-editor {
-  display: block; width: 100%; min-height: 12rem; border: 0; padding: .7rem 1rem; resize: vertical;
-  background: #062826; color: #E6F6F5; font-family: var(--font-mono); font-size: .86rem; line-height: 1.6; tab-size: 4;
+
+/* code is for reading and typing, not for copying (club.js says so when someone tries) */
+.cc-code pre, .th-code, .mb-code, .ws-code, .cc-page code, .cc-shot:not(.cc-live) .cc-pic { -webkit-user-select: none; user-select: none; }
+.cc-toast {
+  position: fixed; left: 50%; bottom: 1.2rem; z-index: 90; margin: 0; padding: .7rem 1.1rem; width: max-content;
+  max-width: min(34rem, calc(100vw - 2rem)); transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+  background: #1B2B2A; color: #fff; border: 2px solid #F5B83D; border-radius: var(--r-m); box-shadow: var(--shadow-3);
+  font-weight: 600; line-height: 1.4; text-align: center; transition: opacity .15s, transform .15s;
 }
-.cc-code textarea.cc-editor:focus { outline: 3px solid #F5B83D; outline-offset: -3px; }
+.cc-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .cc-toast { transition: none; } }
+
+/* the student's own program: line numbers beside a text box, which scroll together */
+.cc-mine { border: 2px solid #F5B83D; }
+.cc-edrow { display: flex; background: #062826; }
+.cc-nums {
+  position: relative; flex: none; width: 2.9rem; overflow: hidden; color: #8FB3B0; text-align: right;
+  -webkit-user-select: none; user-select: none;
+}
+.cc-nums > div { position: absolute; inset: 0; overflow: hidden; white-space: pre; padding: .7rem .4rem 4rem 0; }
+.cc-edrow .cc-nums, .cc-editor { font-family: var(--font-mono); font-size: .86rem; line-height: 1.6; }
+.cc-editor {
+  display: block; flex: 1; min-width: 0; height: 19rem; min-height: 8rem; border: 0; border-radius: 0; margin: 0;
+  padding: .7rem 1rem .7rem .5rem; resize: vertical; background: transparent; color: #E6F6F5; tab-size: 4;
+  white-space: pre; overflow-wrap: normal; overflow: auto;
+}
+.cc-editor::placeholder { color: #9CC8C6; opacity: 1; }
+/* smaller text than this makes an iPad or a phone zoom in on the box */
+@media (pointer: coarse) { .cc-page .cc-nums, .cc-page .cc-editor, .cc-page .cs-code { font-size: 16px; } }
+.cc-editor:focus { outline: 3px solid #F5B83D; outline-offset: -3px; }
 
 /* the program, run on the page */
-.cc-out { margin: 0 0 var(--sp-3); max-width: 860px; }
+.cc-out { margin: 0 0 var(--sp-3); max-width: 860px; scroll-margin: 5.5rem 0 1rem; }
 .cc-out-bar { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .45rem; font-size: .85rem; }
 .cc-out-bar .cc-btn { background: var(--surface-2); color: var(--ink-2); border-color: var(--border-strong); }
 .cc-out-bar .cc-btn:hover { background: #fff; color: var(--ink); }
@@ -515,7 +540,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .aiv-button.is-oval { border-radius: 50%; }
 .aiv-button.has-height { display: flex; align-items: center; justify-content: center; }
 .aiv-textbox { margin: calc(3 * var(--u)); padding: calc(6 * var(--u)) calc(4 * var(--u)); border-bottom: calc(2 * var(--u)) solid #3f51b5; color: #222; }
-.aiv-hint { color: #707070; }
+.aiv-hint { color: #6a6a6a; }
 .aiv-canvas { position: relative; margin: 0; overflow: hidden; border: calc(1 * var(--u)) solid #ddd; }
 .aiv-canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .aiv-ball { position: absolute; border-radius: 50%; }
@@ -640,7 +665,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .cc-test label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
 .cc-test input { width: 1.2rem; height: 1.2rem; margin-top: .15rem; accent-color: var(--cc); flex: none; }
 .cc-test input:checked + span { text-decoration: line-through; color: var(--ink-muted); }
-.cc-challenges ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.cc-challenges ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
 .cc-chal { background: var(--cc-soft); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); max-width: none; }
 .cc-chal h3 { margin: 0 0 .4rem; font-size: var(--step-0); display: flex; gap: .5rem; align-items: center; }
 .cc-star { color: #D98A00; letter-spacing: .05em; }
@@ -652,6 +677,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .cc-hint summary .icon, .cc-final summary .icon, .cc-teacher summary .icon { width: 1.1rem; height: 1.1rem; color: var(--cc); }
 .cc-hint > div { margin-top: .5rem; }
 .cc-final details > summary { margin-bottom: .6rem; }
+.cc-get { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 .9rem; }
 .cc-teacher {
   margin-top: var(--sp-5); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-l);
   padding: var(--sp-3) var(--sp-5);
@@ -748,8 +774,11 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 .cs-tabs button[aria-selected="true"] { background: #1f1410; color: #fff; box-shadow: inset 0 3px 0 #f08a4b; }
 .cs-tabs button:focus-visible { outline: 3px solid #f5b83d; outline-offset: -3px; }
 .cs-panel { flex: 1; display: flex; }
+.cs-panel .cc-nums { color: #A8968A; }
+.cs-panel .cc-nums > div { padding: .9rem .4rem 4rem 0; }
+.cs-panel .cc-nums { font-family: var(--font-mono); font-size: .9rem; line-height: 1.6; }
 .cs-code {
-  flex: 1; width: 100%; min-height: 60vh; border: 0; resize: none; padding: .9rem 1rem; background: #1f1410; color: #f6ece4;
+  flex: 1; min-width: 0; min-height: 60vh; border: 0; resize: none; padding: .9rem 1rem .9rem .5rem; background: #1f1410; color: #f6ece4;
   font-family: var(--font-mono); font-size: .9rem; line-height: 1.6; tab-size: 2;
   white-space: pre; overflow-wrap: normal; overflow: auto;
 }
@@ -761,7 +790,7 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
 
 /* ----------------------------------------------------------- printing */
 @media print {
-  .cc-hero-btns, .cc-acts, .cc-daynav, .cc-out, .cc-unfold, .cc-print, .crumbs { display: none !important; }
+  .cc-hero-btns, .cc-acts, .cc-daynav, .cc-out, .cc-mine, .cc-get, .cc-toast, .cc-unfold, .cc-print, .crumbs { display: none !important; }
   .cc-hero, .cc-step, .cc-know section, .cc-words, .cc-test, .cc-challenges, .cc-final, .cc-teacher, .cc-track, .cc-card {
     box-shadow: none !important; background: #fff !important;
   }
@@ -784,5 +813,15 @@ input.tk-entry:focus { outline: calc(1 * var(--u)) solid #0078d7; border-color: 
   .cc-hero { grid-template-columns: 1fr; }
 }
 
-/* long block names wrap instead of leaving their box on a phone */
+/* A page saved as a PDF holds its code as a picture, so it cannot be copied from there either. Only for the browsers
+   this was tried in, Chrome and Edge, where the print is as sharp as text. */
+@supports (-webkit-app-region: none) {
+  @media print { .cc-code pre, .th-code, .mb-code, .ws-code { filter: opacity(.999); } }
+}
+
+/* without JavaScript the pages can be read, and the buttons that need it are not there */
+@media (scripting: none) { .cc-acts button, .cc-get, .cc-print, .cc-unfold { display: none !important; } }
+
+/* long block names and lists wrap instead of leaving their box on a phone or a tablet */
 .cc-chal p { overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .cc-page :not(pre) > code { white-space: normal; overflow-wrap: anywhere; } }

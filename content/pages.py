@@ -313,6 +313,7 @@ The following may be stored locally:
 | The name you type on an adventure certificate | So it is still there next time you print it |
 | Your Typing Expert progress: stars, speeds, how you do on each key, the days you practised, your settings and the name on your certificate, but never the words you type | So lessons can pick up where you stopped and train the keys you miss |
 | Your Coding Lab work: the programs and files you make, the step you are on and the tasks you have finished | So you can carry on where you stopped |
+| Your Coding Club programs: what you type on a Python project's page and in the Web Studio | So you can carry on where you stopped |
 | Your Level Up Your Answer missions: your plans, answers and revisions, Pixel's feedback, the evidence you picked, your XP and badges, and what Pixel is wearing | So you can come back to a mission, see how your answer improved and download a report for your teacher |
 
 **This data never leaves your device.** It is not transmitted to any server, it is not accessible to the site owner, and there is no mechanism by which it could be. It is stored by your browser under this website's address and is readable only by this website on this device.
@@ -474,7 +475,8 @@ Being honest about what is not perfect is more useful than claiming everything i
 + Diagrams and illustrations carry text descriptions, but a few detailed ones are easier to follow by looking than by listening to the description.
 + The exam answer marker requires typing. There is currently no alternative input method for students who would find that difficult, and voice input from the operating system is the only workaround.
 + The Pixel Run scene is a picture on a canvas with no description beyond the text announcements, and its coding challenges need typing unless quiz mode is chosen.
-+ The Coding Lab does not allow pasting, because its purpose is to practise typing programs, and its Scratch tasks depend on how well the Scratch website works with your browser and your assistive technology.
++ The Coding Lab and the Coding Club do not allow pasting, because their purpose is to practise typing programs. Code in the Coding Club cannot be selected either, so a tool that reads aloud what you select will skip it, although a screen reader will not.
++ The Coding Lab's Scratch tasks depend on how well the Scratch website works with your browser and your assistive technology.
 + Typing Expert is built around watching the line you type. Listen and type reads sentences aloud instead, but the lessons are hard to follow without some sight, and its timed lessons and comet game are against the clock.
 + In the Computational Thinking Adventure, a few board pictures (the maze, the snake board and the car tracks) are easier to follow by looking than by listening, although every level can be completed with the keyboard.
 

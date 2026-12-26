@@ -567,7 +567,7 @@ Three sessions of about an hour:
 2. Session 2, steps 5 to 7: food, growing and crashing. The idea that the tail only moves when the snake does not eat is the heart of the game: draw the list before and after a move.
 3. Session 3, steps 8 to 11: speed, sound, glowing food and the best score. Then play, and try the challenges.
 
-Every step shows the whole program so far, so a student who misses a session can copy the last step they finished and carry on.
+Every step shows the whole program so far, so a student who misses a session can type the lines they missed, or carry on with a partner's program.
 
 ## Mistakes to look out for
 
@@ -707,7 +707,7 @@ Two sessions of about an hour:
 1. Session 1, steps 1 to 5: the block, bouncing, the tower and the rule for which lights stay. Draw a 5 by 5 grid on the board and play a few drops on paper: which lights stay?
 2. Session 2, steps 6 to 10: the tower moving down, speed, falling lights, sound and the best score. Finish with a competition for the highest tower.
 
-Every step shows the whole program so far, so a student who misses a session can copy the last step they finished and carry on.
+Every step shows the whole program so far, so a student who misses a session can type the lines they missed, or carry on with a partner's program.
 
 ## Mistakes to look out for
 
@@ -862,7 +862,7 @@ Two sessions of about an hour:
 1. Session 1, steps 1 to 5: the radio, the pictures, locking in and deciding the winner. Before step 1, give every pair its own group number and write them on the board.
 2. Session 2, steps 6 to 10: the round, the match, shaking, sound and the waiting light. Finish with a class tournament.
 
-Every step shows the whole program so far, so a student who misses a session can copy the last step they finished and carry on.
+Every step shows the whole program so far, so a student who misses a session can type the lines they missed, or carry on with a partner's program.
 
 ## Micro:bits and pairs
 

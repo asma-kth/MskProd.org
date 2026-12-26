@@ -86,7 +86,7 @@ SETUP = [
     Step("Keep your game",
          "**Download** saves your game as one .html file. Double click it on any computer and it plays in the "
          "browser, even without the internet, so you can take it home on a memory stick or email it to a friend. "
-         "**Copy a link** makes a link with the whole game inside it.",
+         "**Open** brings it back into the Studio to carry on.",
          pic=Studio("Download saves the whole game as one file.", "The Web Studio with Download ringed",
                     files={"index.html": page("Balloon Pop", CANVAS)}, hi="download", preview=STUDIO_PREVIEW,
                     project_name="Day 1: Balloon Pop")),
@@ -394,7 +394,7 @@ DAY1 = Project(
 
 1. 10 minutes: steps 1 and 2. Draw the canvas's coordinates on the board: x across, y **down**, which surprises everyone.
 2. 20 minutes: steps 3 and 4. The game loop is the big idea of the whole track: clear, move, draw, repeat.
-3. 20 minutes: steps 5 to 7, then high score battles.
+3. 25 minutes: steps 5 to 7, then high score battles.
 
 ## Mistakes to look out for
 
@@ -661,7 +661,7 @@ assert MD7.count("best") >= 4 and "const gap" in MD7
 DAY2 = Project(
     2, "meteor-dodge", "Meteor Dodge",
     "Steer a spaceship with the arrow keys and dodge a storm of meteors that gets faster the longer you last.",
-    "45 to 60 minutes",
+    "50 to 60 minutes",
     ["Read the keyboard with key events", "Move a player and keep it on the screen",
      "Spot a collision between two things", "Make a game harder as it goes on"],
     ["A computer with a web browser and a keyboard", "The [Web Studio](/coding-club/web-studio/), or Notepad",
@@ -730,7 +730,7 @@ DAY2 = Project(
 
 1. 10 minutes: steps 1 and 2.
 2. 15 minutes: step 3. Talk through why the game remembers held keys instead of moving once per key press: try it the other way and the ship stutters.
-3. 25 minutes: steps 4 to 7.
+3. 35 minutes: steps 4 to 7.
 
 ## Mistakes to look out for
 
@@ -975,7 +975,7 @@ write("Click or press Space to start", canvas.width / 2, 200, 18);""")
 DAY3 = Project(
     3, "paddle-rally", "Paddle Rally",
     "Keep a bouncing ball in play with a paddle, hitting it near the ends to send it off at an angle.",
-    "45 to 60 minutes",
+    "50 to 60 minutes",
     ["Move a ball with a speed across and a speed down", "Bounce off walls by changing direction",
      "Control a paddle with the mouse and the keyboard", "Change the angle of a bounce with a little maths"],
     ["A computer with a web browser and a mouse", "The [Web Studio](/coding-club/web-studio/), or Notepad",
@@ -1037,7 +1037,7 @@ DAY3 = Project(
 
 1. 10 minutes: steps 1 and 2. Act out dx and dy with a student walking across the room.
 2. 20 minutes: steps 3 and 4.
-3. 20 minutes: steps 5 and 6, then a class rally record.
+3. 30 minutes: steps 5 and 6, then a class rally record.
 
 ## Mistakes to look out for
 
@@ -1292,7 +1292,7 @@ deal();"""
 DAY4 = Project(
     4, "pair-up", "Pair Up",
     "A memory game: turn over two cards at a time and find all eight matching pairs in as few moves as you can.",
-    "45 to 60 minutes",
+    "50 to 60 minutes",
     ["Build a page from JavaScript with `createElement`", "Shuffle an array fairly",
      "Remember the state of a game in variables", "Wait before acting with `setTimeout`"],
     ["A computer with a web browser", "The [Web Studio](/coding-club/web-studio/), or Notepad",
@@ -1355,7 +1355,7 @@ DAY4 = Project(
 
 1. 10 minutes: steps 1 and 2.
 2. 15 minutes: step 3. Act out the shuffle with real cards: it is a lovely algorithm to see.
-3. 25 minutes: steps 4 to 6.
+3. 35 minutes: steps 4 to 6.
 
 ## Mistakes to look out for
 
@@ -1719,7 +1719,7 @@ DAY5 = Project(
 
 1. 15 minutes: steps 1 and 2. Nested loops are the big idea: trace them on the board for a tiny 3 by 3 grid.
 2. 20 minutes: steps 3 to 5.
-3. 15 minutes: steps 6 and 7, then students design and swap mazes.
+3. 20 minutes: steps 6 and 7, then students design and swap mazes.
 
 ## Mistakes to look out for
 
@@ -2046,7 +2046,7 @@ assert "facing" in GJ7 and GJ7.count("player.facing") >= 4
 DAY6 = Project(
     6, "gem-jumper", "Gem Jumper",
     "Make a platform game: run, jump between ledges, mind the water, and collect all five gems against the clock.",
-    "50 to 60 minutes",
+    "60 to 75 minutes",
     ["Make things fall with gravity", "Jump, and land on platforms",
      "Check whether two rectangles overlap", "Put a whole game together: a goal, a hazard, a timer and a restart"],
     ["A computer with a web browser and a keyboard", "The [Web Studio](/coding-club/web-studio/), or Notepad",
@@ -2115,8 +2115,8 @@ DAY6 = Project(
 ## Timing
 
 1. 10 minutes: step 1.
-2. 20 minutes: steps 2 and 3. Gravity and jumping are the big ideas: sketch the jump's curve on the board, frame by frame.
-3. 20 minutes: steps 4 to 7, then speedrun the level.
+2. 25 minutes: steps 2 and 3. Gravity and jumping are the big ideas: sketch the jump's curve on the board, frame by frame.
+3. 40 minutes: steps 4 to 7, then speedrun the level.
 
 ## Mistakes to look out for
 
@@ -2152,7 +2152,7 @@ TRACK = Track(
 ## Before the first session
 
 1. Open the [Web Studio](/coding-club/web-studio/) on a club computer and play one of the finished games, to check the school's filter allows the site. Everything runs in the browser, so nothing needs installing, and it works on Chromebooks too.
-2. Work is saved in each browser, on that computer. If students change computers between sessions, they should use **Download** or **Copy a link** at the end of each session. Every day also starts from its own starter, so nobody is ever stuck.
+2. Work is saved in each browser, on that computer. If students change computers between sessions, they should press **Download** at the end of each session and **Open** at the start of the next. Every day also starts from its own starter, so nobody is ever stuck.
 3. Keyboard games need a keyboard, and the game must be clicked before it hears the keys. Remind students of this every session!
 4. The Web track's first days (HTML and CSS) help but are not needed: each game explains what it uses.
 
@@ -2164,11 +2164,11 @@ JavaScript runs in every web browser, so these games need no Python, no installe
 
 Day 1 is drawing, the game loop and the mouse. Day 2 adds the keyboard and collisions, day 3 velocity and bouncing, day 4 state and a page built from code, day 5 grids and level design, and day 6 gravity and platforms.
 
-Days 7 to 11 are five more games of one session each, and each adds one new idea. Echo Pads makes sounds with the Web Audio API and plans a sequence with timers, and Deep Sea Catch controls its fishing line with a state machine. Glow Worm moves in steps and keeps its body in a queue, Four in a Row keeps its board in a list of lists and checks every direction for a win, and Sky Bounce scrolls an endless sky. Together the eleven fill a term of weekly sessions.
+Days 7 to 11 are five more games, and each adds one new idea. Echo Pads makes sounds with the Web Audio API and plans a sequence with timers, and Deep Sea Catch controls its fishing line with a state machine. Glow Worm moves in steps and keeps its body in a queue, Four in a Row keeps its board in a list of lists and checks every direction for a win, and Sky Bounce scrolls an endless sky. Together the eleven fill a term of weekly sessions.
 
 ## The advanced games
 
-Turret Town, Sling Smash and Fruit Frenzy are bigger games, each about three sessions long, for students who have finished the eleven or for a second term. They can be done in any order. Turret Town brings in angles and aiming with `Math.atan2` and drawing at an angle; Sling Smash brings in dragging, launch speeds, bouncing and toppling towers; Fruit Frenzy brings in swipes, the distance from a point to a line, and cutting shapes in half. Sling Smash and Fruit Frenzy work well on touch screens and tablets as well as with a mouse.
+Turret Town, Sling Smash and Fruit Frenzy are bigger games, each three or four sessions long, for students who have finished the eleven or for a second term. They can be done in any order. Turret Town brings in angles and aiming with `Math.atan2` and drawing at an angle; Sling Smash brings in dragging, launch speeds, bouncing and toppling towers; Fruit Frenzy brings in swipes, the distance from a point to a line, and cutting shapes in half. Sling Smash and Fruit Frenzy work well on touch screens and tablets as well as with a mouse.
 """,
     [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + games_more.MORE + games_adv.ADVANCED,
     ["Any computer with a web browser, including a Chromebook", "A mouse and a keyboard",

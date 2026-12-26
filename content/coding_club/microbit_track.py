@@ -21,7 +21,7 @@ SETUP = [
          "needs no account. It opens with a short program already written, which shows a heart and then scrolls "
          "the word Hello.\n\n"
          "Your code goes in the middle. Down the left are **Reference**, **Ideas** and **API**, which are full of "
-         "examples to copy, and on the right is a simulated micro:bit.",
+         "examples, and on the right is a simulated micro:bit.",
          pic=Microbit("The editor: tabs on the left, your code in the middle, the simulator on the right.",
                       "The micro:bit Python Editor with its starter program", code=STARTER, at=400, mark=False)),
     Step("Try the simulator",

@@ -1,13 +1,17 @@
 /* The Web Studio: three files (index.html, style.css, script.js), a live
-   preview, and work saved in this browser. A project page's "Open in Web
-   Studio" button arrives with the step's files in the address, after #load=. */
+   preview, and work saved in this browser. The editor is the Coding Club's
+   (club.js): nothing can be pasted in from outside. Download saves the work as
+   one .html file, and Open brings it back, on this computer or another. A
+   project page's links open the student's own work, with the project and the
+   file named after #project=. Links that students saved before there was an
+   Open button carry their files after #load=, and still work. */
 (function () {
   "use strict";
 
   var root = document.querySelector("[data-studio]");
   if (!root) return;
   var FILES = ["index.html", "style.css", "script.js"];
-  var LANGS = { "index.html": "index.html", "style.css": "style.css", "script.js": "script.js" };
+  var LANGS = { "index.html": "html", "style.css": "css", "script.js": "js" };
   var starters = JSON.parse(document.getElementById("cs-starters").textContent);
   var pick = root.querySelector("[data-cs-project]");
   var area = root.querySelector("[data-cs-code]");
@@ -16,8 +20,9 @@
   var auto = root.querySelector("[data-cs-auto]");
   var tabs = Array.prototype.slice.call(root.querySelectorAll("[data-cs-tab]"));
   var panel = root.querySelector("#cs-panel");
+  var club = window.MskClub, code = club.editor(area, again);
 
-  var project = "blank", files = {}, tab = "index.html", saveTimer = 0, runTimer = 0, escaped = false;
+  var project = "blank", files = {}, tab = "index.html", saveTimer = 0, runTimer = 0;
 
   function store(key, value) {
     try {
@@ -50,18 +55,14 @@
     store("cc-studio:last", project);
   }
 
-  /* The page, with its stylesheet and script put inside it, as the site's
-     build does for the pictures on the project pages. */
-  function page(f) {
-    var html = f["index.html"] || "";
-    var css = f["style.css"] || "", js = (f["script.js"] || "").replace(/<\/script/gi, "<\\/script");
-    html = html.replace(/<link[^>]*href="style\.css"[^>]*>/i, function () { return "<style>\n" + css + "\n</style>"; });
-    html = html.replace(/<script src="script\.js"><\/script>/i, function () { return "<script>\n" + js + "\n</script>"; });
-    return html;
+  function run() {
+    frame.srcdoc = club.page(files);
   }
 
-  function run() {
-    frame.srcdoc = page(files);
+  function again() {
+    files[tab] = area.value;
+    run();
+    say("Updated.");
   }
 
   function show(name) {
@@ -74,7 +75,9 @@
       if (on) panel.setAttribute("aria-labelledby", t.id);
     });
     area.value = files[name];
-    area.setAttribute("aria-label", "Code for " + LANGS[name]);
+    area.setAttribute("data-lang", LANGS[name]);
+    area.setAttribute("aria-label", "Code for " + name);
+    code.number();
   }
 
   function load(key, f, message) {
@@ -95,6 +98,14 @@
     else load(key, starterFiles(key), "A fresh start: your work saves itself as you type.");
   }
 
+  // someone else's files, or the student's own from another computer: never over saved work without asking
+  function take(key, incoming, done, question) {
+    var mine = saved(key), start = starterFiles(key);
+    function same(a, b) { return FILES.every(function (n) { return a[n] === b[n]; }); }
+    if (mine && !same(mine, incoming) && !same(mine, start) && !window.confirm(question)) load(key, mine, "Kept your saved work.");
+    else load(key, incoming, done);
+  }
+
   function fromBase64Url(text) {
     var b64 = text.replace(/-/g, "+").replace(/_/g, "/");
     while (b64.length % 4) b64 += "=";
@@ -103,27 +114,27 @@
     return new TextDecoder().decode(bytes);
   }
 
-  function toBase64Url(text) {
-    var bytes = new TextEncoder().encode(text), bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  // a project page's link: the student's own work, on the file the step is about
+  function fromProject() {
+    var m = /^#project=([\w-]+)&file=(index\.html|style\.css|script\.js)$/.exec(location.hash);
+    if (!m || !starters[m[1]]) return false;
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* keep the hash */ }
+    if (files[tab] !== undefined) { files[tab] = area.value; save(); }
+    if (project !== m[1] || files[tab] === undefined) open(m[1]);
+    show(m[2]);
+    return true;
   }
 
   function fromLink() {
+    if (fromProject()) return true;
     var m = /#load=([A-Za-z0-9_-]+)/.exec(location.hash);
     if (!m) return false;
     var data;
     try { data = JSON.parse(fromBase64Url(m[1])); } catch (e) { say("That link could not be read."); return false; }
     try { history.replaceState(null, "", location.pathname); } catch (e) { /* keep the hash */ }
     var key = data && typeof data.p === "string" && starters[data.p] ? data.p : "blank";
-    var incoming = blankFiles(data && data.f);
-    var mine = saved(key);
-    var same = mine && FILES.every(function (n) { return mine[n] === incoming[n]; });
-    if (mine && !same && !window.confirm("Replace your saved work on this project with the code from the link?")) {
-      load(key, mine, "Kept your saved work.");
-      return true;
-    }
-    load(key, incoming, "Loaded " + (typeof data.t === "string" ? data.t : "the code from the link") + ".");
+    take(key, blankFiles(data && data.f), "Loaded " + (data && typeof data.t === "string" ? data.t : "the code from the link") + ".",
+         "Replace your saved work on this project with the code from the link?");
     return true;
   }
 
@@ -137,19 +148,6 @@
     }
   });
 
-  /* Tab indents, as in any code editor. Esc then Tab leaves the box. */
-  area.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { escaped = true; say("Press Tab to move out of the code box."); return; }
-    if (e.key === "Tab" && !e.shiftKey && !escaped) {
-      e.preventDefault();
-      var s = area.selectionStart, end = area.selectionEnd;
-      area.value = area.value.slice(0, s) + "  " + area.value.slice(end);
-      area.selectionStart = area.selectionEnd = s + 2;
-      area.dispatchEvent(new Event("input"));
-      return;
-    }
-    escaped = false;
-  });
   area.addEventListener("focus", function () {
     say("Tab adds spaces in the code, and Esc then Tab moves on.");
   });
@@ -170,11 +168,7 @@
     open(pick.value);
   });
 
-  root.querySelector("[data-cs-run]").addEventListener("click", function () {
-    files[tab] = area.value;
-    run();
-    say("Updated.");
-  });
+  root.querySelector("[data-cs-run]").addEventListener("click", again);
 
   root.querySelector("[data-cs-reset]").addEventListener("click", function () {
     if (!window.confirm("Start this project again and lose your changes?")) return;
@@ -183,23 +177,19 @@
 
   root.querySelector("[data-cs-download]").addEventListener("click", function () {
     files[tab] = area.value;
-    var blob = new Blob([page(files)], { type: "text/html" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = (project === "blank" ? "my-page" : project) + ".html";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    say("Downloaded " + a.download + ". Open it in any browser.");
+    var name = (project === "blank" ? "my-page" : project) + ".html";
+    club.download(name, club.page(files));
+    say("Downloaded " + name + ". Open it in any browser.");
   });
 
-  root.querySelector("[data-cs-share]").addEventListener("click", function () {
-    files[tab] = area.value;
-    var title = (starters[project] || starters.blank).title;
-    var link = location.origin + location.pathname + "#load=" + toBase64Url(JSON.stringify({ p: project, t: title, f: files }));
-    function done(ok) { say(ok ? "Link copied: open it on any computer to carry on." : "Copy this link: " + link); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
-    else done(false);
+  root.querySelector("[data-cs-open]").addEventListener("click", function () {
+    club.upload(".html", function (text, from) {
+      files[tab] = area.value;
+      save();
+      // the file is named after its project, perhaps with a number the browser added
+      var key = from.replace(/(-finished)?( ?\(\d+\))?\.html$/i, "");
+      take(starters[key] ? key : project, club.unpage(text), "Opened " + from + ".", "Replace your saved work on this project with " + from + "?");
+    });
   });
 
   if (!fromLink()) {
@@ -207,4 +197,13 @@
     open(last && starters[last] ? last : "blank");
   }
   window.addEventListener("hashchange", fromLink);
+  // the Studio open in two tabs: the hidden one keeps up with the one being typed in
+  window.addEventListener("storage", function (e) {
+    var mine = document.hidden && e.key === "cc-studio:" + project && saved(project), on = tab;
+    if (!mine) return;
+    files = mine;
+    area.value = files[on];
+    show(on);
+    run();
+  });
 })();

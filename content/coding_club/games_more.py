@@ -268,7 +268,7 @@ EP_H = 446
 DAY7 = Project(
     7, "echo-pads", "Echo Pads",
     "Watch the pads light up and sing, then copy them in order as each round adds one more.",
-    "45 to 60 minutes",
+    "50 to 60 minutes",
     ["Make sounds in the browser with the Web Audio API", "Plan things to happen later with `setTimeout`",
      "Keep a growing sequence in an array", "Take turns with a variable that holds the game's state"],
     [BROWSER, STUDIO, "Day 4, for buttons and `setTimeout`", "Headphones, if you have them"],
@@ -365,12 +365,12 @@ document.addEventListener("keydown", function (event) {
 ## Timing
 
 1. 10 minutes: steps 1 and 2. Point out that the game is made of buttons, like Day 4: not every game needs a canvas.
-2. 20 minutes: steps 3 and 4. Sound and timers are the big ideas. Act out step 4's timetable: one student sets several alarms at once, at 1, 2 and 3 minutes, rather than setting one and waiting for it.
-3. 20 minutes: steps 5 to 7, then a class competition for the longest sequence.
+2. 25 minutes: steps 3 and 4. Sound and timers are the big ideas. Act out step 4's timetable: one student sets several alarms at once, at 1, 2 and 3 minutes, rather than setting one and waiting for it.
+3. 25 minutes: steps 5 to 7, then a class competition for the longest sequence.
 
 ## Mistakes to look out for
 
-1. No sound at all: the sound maker only starts after a click on the page, and many school computers are muted. Check the volume, and check `beep` was copied exactly.
+1. No sound at all: the sound maker only starts after a click on the page, and many school computers are muted. Check the volume, and check `beep` was typed exactly.
 2. Every flash in the sequence happens at once: each timer needs a longer wait, `700 * (n + 1)`, not just `700`.
 3. `var i` instead of `let i` in the loop that adds the click listeners: every pad then gets the same `i`, 4, which is not a pad at all. Clicking any pad gives a *TypeError*, or from step 5 always counts as wrong. `let` gives each pad its own `i`.
 4. Pressing Start in the middle of a game in step 5 starts a second game on top of the first. Step 6 fixes this by turning the button off.
@@ -781,7 +781,7 @@ DAY8 = Project(
     8, "deep-sea-catch", "Deep Sea Catch",
     "Sail a little boat, drop your line and reel in the fish that swim by, but mind the jellyfish: as many points "
     "as you can in a minute.",
-    "50 to 60 minutes",
+    "90 to 110 minutes",
     ["Fill shapes with a gradient", "Control a hook with a state machine: ready, down and up",
      "Flip a drawing round with `translate` and `scale`", "Count down the time left in a game"],
     [KEYBOARD, STUDIO, "Day 2, for the arrow keys"],
@@ -881,9 +881,10 @@ DAY8 = Project(
     """
 ## Timing
 
-1. 10 minutes: steps 1 and 2.
-2. 15 minutes: step 3, the big idea. Draw the state machine on the board: three circles labelled ready, down and up, with arrows between them labelled Space, sea bed and boat.
-3. 25 minutes: steps 4 to 7, then a high score table.
+Two sessions of about 50 minutes:
+
+1. Session 1, steps 1 to 4. Step 3 is the big idea. Draw the state machine on the board: three circles labelled ready, down and up, with arrows between them labelled Space, sea bed and boat.
+2. Session 2, steps 5 to 7, then a high score table.
 
 ## Mistakes to look out for
 
@@ -1194,7 +1195,7 @@ DAY9 = Project(
     9, "glow-worm", "Glow Worm",
     "Steer a glowing worm round a garden at night, eating berries to grow longer and longer, without crashing "
     "into a wall or your own tail.",
-    "45 to 60 minutes",
+    "60 to 75 minutes",
     ["Move a game in steps, every few frames", "Use a list as a queue: add at the front, take from the end",
      "Check whether a square is free before using it", "Make things glow with canvas shadows"],
     [KEYBOARD, STUDIO, "Day 5, for grids and loops inside loops"],
@@ -1291,7 +1292,7 @@ DAY9 = Project(
 
 1. 10 minutes: step 1.
 2. 20 minutes: steps 2 and 3. The queue is the big idea. Line up four students as a worm, then move it: a new head joins at the front and the last student goes back to their seat. Nobody else moves at all!
-3. 20 minutes: steps 4 to 7, then a best score challenge.
+3. 45 minutes: steps 4 to 7, then a best score challenge.
 
 ## Mistakes to look out for
 
@@ -1561,7 +1562,7 @@ DAY10 = Project(
     10, "four-in-a-row", "Four in a Row",
     "A board game for two: take turns to drop counters into the columns, and be the first to get four in a row "
     "across, down or on a slant.",
-    "50 to 60 minutes",
+    "60 to 75 minutes",
     ["Keep a board in a list of lists", "Find the lowest empty hole in a column",
      "Check for four in a row in every direction", "Take turns between two players"],
     [BROWSER, STUDIO, "A friend to play against", "Day 5, for grids and loops inside loops"],
@@ -1644,8 +1645,8 @@ DAY10 = Project(
 ## Timing
 
 1. 10 minutes: steps 1 and 2. Draw the grid on the board as a table with its rows and columns numbered from 0, and ask what `grid[5][3]` and `grid[0][6]` are.
-2. 15 minutes: steps 3 and 4.
-3. 25 minutes: steps 5 to 7. Before step 5, ask how students would check for a win by hand, and draw the four directions as arrows from one counter.
+2. 25 minutes: steps 3 and 4.
+3. 35 minutes: steps 5 to 7. Before step 5, ask how students would check for a win by hand, and draw the four directions as arrows from one counter.
 
 ## Mistakes to look out for
 
@@ -1968,7 +1969,7 @@ SB_H = 618
 DAY11 = Project(
     11, "sky-bounce", "Sky Bounce",
     "Bounce from cloud to cloud and climb as high as you can in an endless sky, without falling!",
-    "50 to 60 minutes",
+    "60 to 75 minutes",
     ["Scroll the world as the player climbs", "Wrap round from one side of the screen to the other",
      "Make a level that never ends, while the game is played", "Reuse gravity and landing from Gem Jumper"],
     [KEYBOARD, STUDIO, "Day 6, for gravity and landing on platforms"],
@@ -2066,9 +2067,9 @@ DAY11 = Project(
     """
 ## Timing
 
-1. 10 minutes: steps 1 and 2. Students who made Gem Jumper will recognise the landing check: ask them what is different this time (it bounces instead of stopping).
-2. 20 minutes: steps 3 and 4. Scrolling is the big idea. Hold a pencil still and slide a sheet of paper down behind it: the pencil seems to climb.
-3. 20 minutes: steps 5 to 7, then a height competition.
+1. 15 minutes: steps 1 and 2. Students who made Gem Jumper will recognise the landing check: ask them what is different this time (it bounces instead of stopping).
+2. 25 minutes: steps 3 and 4. Scrolling is the big idea. Hold a pencil still and slide a sheet of paper down behind it: the pencil seems to climb.
+3. 35 minutes: steps 5 to 7, then a height competition.
 
 ## Mistakes to look out for
 

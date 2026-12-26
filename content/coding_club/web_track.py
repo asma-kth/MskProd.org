@@ -45,8 +45,8 @@ SETUP = [
                     files=HELLO, hi="preview", preview=HELLO_PAGE, project_name="A blank page")),
     Step("Keep a copy",
          "**Download** saves your page as one .html file that opens in any browser, so you can keep it, email it "
-         "or put it on a memory stick. **Copy a link** makes a link with your whole page inside it: open the link on "
-         "another computer to carry on there.",
+         "or put it on a memory stick. **Open** brings the file back into the Studio, so you can carry on with it on "
+         "another computer.",
          pic=Studio("Download saves your page as a file you can keep.", "The Web Studio with Download ringed",
                     files=HELLO, hi="download", preview=HELLO_PAGE, project_name="A blank page")),
     Step("No Studio? Use Notepad",
@@ -231,7 +231,7 @@ DAY1 = Project(
     [Challenge("More emoji",
                "Put an emoji next to each of your favourite things.",
                hint="Some codes: `&#127829;` pizza, `&#129446;` otter, `&#9917;` football, `&#127918;` games. "
-                    "Or copy and paste an emoji straight into the code."),
+                    "Or press the **Windows** key with the **full stop** to choose an emoji from a list."),
      Challenge("A table",
                "Add a timetable of your week as a table.",
                hint="A table is `<table>`, each row is a `<tr>`, and each cell is a `<td>`. Use `<th>` for the "
@@ -832,7 +832,7 @@ DAY4 = Project(
 1. `getElementByID` or `getelementbyid`: JavaScript is case sensitive, so nothing works. Open the browser's console (F12) to see the error.
 2. The `id` in the HTML and the one in the JavaScript do not match: `getElementById` gives `null`, and the next line fails.
 3. A missing bracket or brace at the end: `});` closes the function, then the call to `addEventListener`.
-4. Curly quotes pasted from a document instead of straight quotes.
+4. Curly quotes from a word processor instead of straight quotes.
 
 ## Going further
 
@@ -1355,8 +1355,8 @@ DAY6 = Project(
 ## Timing
 
 1. 10 minutes: step 1, and how a bar is a box inside a box.
-2. 25 minutes: steps 2 to 4.
-3. 15 minutes: steps 5 and 6, then leave the pets running and see whose survives longest.
+2. 20 minutes: steps 2 to 4.
+3. 25 minutes: steps 5 and 6, then leave the pets running and see whose survives longest.
 
 ## Mistakes to look out for
 
@@ -1384,7 +1384,7 @@ TRACK = Track(
 ## Before the first session
 
 1. Open the [Web Studio](/coding-club/web-studio/) on a club computer to check it works through the school's filter. It runs entirely in the browser.
-2. Work is saved in each browser, on that computer. If students change computers between sessions, they should use **Download** or **Copy a link** at the end of each session, or start each day from its own starter, which is how the projects are written.
+2. Work is saved in each browser, on that computer. If students change computers between sessions, they should press **Download** at the end of each session and **Open** at the start of the next, or start each day from its own starter, which is how the projects are written.
 3. Without the Studio, any text editor and browser will do: see the last setup step.
 
 ## How the projects build up
@@ -1395,7 +1395,7 @@ Days 7 to 11 are five more projects of one session each, and each adds one new i
 
 ## The advanced projects
 
-Beat Lab, Filter Studio and Speed Typer are bigger apps, each about three sessions long, for students who have finished the eleven or for a second term, in any order. Beat Lab builds a page from code and makes sound with the Web Audio API, so headphones help. Filter Studio works with the pixels of a picture and with files. Speed Typer works with the keyboard, timing and a chart, and needs a real keyboard.
+Beat Lab, Filter Studio and Speed Typer are bigger apps, each three or four sessions long, for students who have finished the eleven or for a second term, in any order. Beat Lab builds a page from code and makes sound with the Web Audio API, so headphones help. Filter Studio works with the pixels of a picture and with files. Speed Typer works with the keyboard, timing and a chart, and needs a real keyboard.
 """,
     [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6] + web_more.MORE + web_adv.ADVANCED,
     ["Any computer with a web browser", "The Web Studio on this site, or Notepad", "No account needed"],

@@ -94,6 +94,7 @@ content/
   contact_page.py     Contact and report a problem (the form opens the reader's own email), and For teachers
   touch_typing/       Typing Expert: the lessons, words, sentences, paragraphs and programs to type
   coding_lab/         Coding Lab: the Scratch and Python tasks for Years 7 to 9, and what marks them
+  coding_club/        Coding Club: 70 step by step projects in five tracks, and the Web Studio
 static/
   css/site.css        Design system
   js/app.js           Navigation, search, progress
@@ -117,6 +118,10 @@ static/
   js/lab-worker.js    Coding Lab: runs and marks Python, away from the page
   css/lab.css         Coding Lab styles
   img/coding-lab/     Coding Lab: pictures of Scratch, made by tools/lab_shots
+  js/club.js          Coding Club: no copying, the editor, downloads, and Python on the page
+  js/studio.js        Coding Club: the Web Studio
+  css/club.css        Coding Club styles
+  py/                 Coding Club: the turtle and tkinter that the build and the pages use
   img/                Logo, favicon, mascot, icon sprite, share image
 ```
 
@@ -362,6 +367,29 @@ what it needs, and takes only the ones that changed. Work stays in the browser (
 
 Python comes from jsDelivr. `deploy.yml` also puts a copy on the site, which is used when a school's
 network blocks jsDelivr; to do the same here, set `PYODIDE_DIR` to the unpacked npm package.
+
+## Coding Club
+
+`/coding-club/` has 70 projects in five tracks: Python, micro:bit, web pages, games and phone apps. Every
+program on its pages is run while the site is built, and pictured as a student will see it.
+
+The code cannot be copied. A student types it, in the editor under each Python step (Write it here) or in
+the Web Studio, or downloads the finished program with the one button at the end of its project. The
+editors refuse anything pasted or dropped in, and only move a student's own lines. Work stays in the
+browser (`mskprod:club:` and `cc-studio:`), and Download and Open take it to another computer. Someone who
+knows a browser's developer tools can still find the code: the pages have to hold it to show it.
+
+```
+content/coding_club/python_track.py  The first six Python projects (python_more.py and python_adv.py have the rest)
+content/coding_club/page.py          The pages, the Web Studio, and the end of a project
+content/coding_club/runner.py        Runs every program while the site is built
+content/coding_club/draw.py          Draws Thonny, windows, the micro:bit editor and the Web Studio
+tools/check_club_pages.mjs           Tries to copy the code on every page, types the programs with real keys, and
+                                     opens every download, in Chromium
+```
+
+A project's `minutes` and the plan in its teacher notes allow for the typing, at about 70 characters a
+minute, so change both if a program grows.
 
 ## Block Arena
 

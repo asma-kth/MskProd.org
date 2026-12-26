@@ -29,9 +29,9 @@ SETUP = [
                     "button ringed and Hello, Coding Club! in the Shell", code='print("Hello, Coding Club!")',
                     file="hello.py", shell=[">>> %Run hello.py", "Hello, Coding Club!"], hi="run"),
          tip="Thonny saves your file every time you press Run, so you never lose your work."),
-    Step("No Thonny? Run it on this page",
-         "Every turtle and tkinter program on these pages has a **Run it here** button, which runs it in your "
-         "browser: handy at home, or to check what a step should do.\n\n"
+    Step("No Thonny? Write it on this page",
+         "**Write it here**, above every turtle and tkinter program, opens an editor for your own program, which runs "
+         "in your browser and saves as you type. **Run it here** shows what the step should do.\n\n"
          "IDLE, which comes with Python, works too. Open it from the Start menu, click **File** then **New File**, "
          "type your program, save it, and press **F5** to run it."),
 ]
@@ -173,7 +173,7 @@ DAY1 = Project(
      "Repeat code with a `for` loop instead of typing it again",
      "Change the pen's colour and thickness, and fill shapes in",
      "Move the turtle to any spot with `goto()`"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button", "About 45 minutes"],
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button", "About 45 minutes"],
     [
         Step("Start a new file",
              "Open Thonny. Click **New**, then **Save**, and call the file `shapes.py`.",
@@ -405,7 +405,7 @@ DAY2 = Project(
      "Store colours in a list and pick them in turn",
      "Change the speed, the background and the title of the window",
      "Write words in the turtle's window"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "Day 1's project helps, but you can start here"],
     [
         Step("Start a new file",
@@ -651,7 +651,7 @@ DAY3 = Project(
     "50 to 60 minutes",
     ["Make your own commands with `def`", "Give a function **parameters**, so it can draw different things",
      "Use functions inside other functions", "Plan a picture with x and y coordinates"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "Day 1's project, for `goto` and filling shapes"],
     [
         Step("Start a new file with a sky",
@@ -842,7 +842,7 @@ DAY4 = Project(
     "50 to 60 minutes",
     ["Make several turtles and keep them in a list", "Use random numbers so every race is different",
      "Repeat with a `while` loop until something happens", "Make a decision with `if` and `else`"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button"],
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button"],
     [
         Step("Start a new file",
              "Click **New** and save the file as `race.py`. `import random` gives you Python's random numbers, "
@@ -1047,7 +1047,7 @@ DAY5 = Project(
     "45 to 60 minutes",
     ["Open a window with tkinter", "Show text with a **Label** and add a **Button**",
      "Run a function when a button is clicked", "Change what a label says while the program runs"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "Day 3's project, for functions"],
     [
         Step("An empty window",
@@ -1321,7 +1321,7 @@ DAY6 = Project(
     "50 to 60 minutes",
     ["Keep a whole quiz in a list of lists", "Use one function to show any question",
      "Check an answer and keep score", "Switch buttons off and show a pop up message"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "Day 5's project, for labels, buttons and `command`"],
     [
         Step("A window with a question",
@@ -1420,7 +1420,7 @@ TRACK = Track(
 
 1. Check that Thonny is installed on the club's computers. It is free from [thonny.org](https://thonny.org) and comes with its own Python, so nothing else is needed. If installing is not possible, IDLE, which comes with every Python for Windows, works for every project.
 2. Make sure students can save to a folder they can find again, such as a Coding Club folder on the school drive.
-3. Every turtle and tkinter program on these pages has a **Run it here** button that runs it in the browser, so students can also work at home without installing anything.
+3. With **Write it here**, students can type and run every turtle and tkinter program in the browser, so they can also work at home without installing anything.
 
 ## How the projects build up
 

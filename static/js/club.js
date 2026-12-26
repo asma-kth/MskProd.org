@@ -1,9 +1,10 @@
-/* Coding Club pages: copying code, folding long programs, opening a web
-   project's step in the Web Studio, and running turtle and tkinter programs
-   on the page. Python itself is Pyodide, loaded by pyrun.js only when a Run
-   button is pressed. The turtle and tkinter are the same files the site's
-   build uses to draw the pictures (assets/py), so a program runs here as it
-   is pictured. */
+/* Coding Club pages: code to read and type but not to copy, long programs
+   that fold, the finished program to download, an editor for the student's
+   own program (the Web Studio uses it too), and running turtle and tkinter
+   programs on the page. Python itself is Pyodide, loaded by pyrun.js only
+   when a Run button is pressed. The turtle and tkinter are the same files the
+   site's build uses to draw the pictures (assets/py), so a program runs here
+   as it is pictured. */
 (function () {
   "use strict";
 
@@ -14,62 +15,291 @@
     return n;
   }
 
+  function button(cls, text) {
+    var b = el("button", cls, text);
+    b.type = "button";
+    return b;
+  }
+
   /* ------------------------------------------------------------ code */
 
+  /* The program in a block of code, or the one typed in an editor. */
   function codeText(block) {
     var editor = block.querySelector("textarea.cc-editor");
-    if (editor && !editor.hidden) return editor.value;
-    var lines = [];
-    block.querySelectorAll(".cc-l").forEach(function (l) {
-      var text = l.lastElementChild;
-      lines.push(text ? text.textContent : "");
+    if (editor) return editor.value;
+    return Array.prototype.map.call(block.querySelectorAll(".cc-l"), function (l) {
+      return l.lastElementChild ? l.lastElementChild.textContent : "";
+    }).join("\n").replace(/\u00a0/g, " ").replace(/ +$/gm, "");
+  }
+
+  /* A web page as one file, with its stylesheet and script put inside it, as
+     the site's build does for the pictures on the project pages. */
+  function page(files) {
+    var html = files["index.html"] || "", css = files["style.css"] || "";
+    var js = (files["script.js"] || "").replace(/<\/script/gi, "<\\/script");
+    html = html.replace(/<link[^>]*href="style\.css"[^>]*>/i, function () { return "<style>\n" + css + "\n</style>"; });
+    return html.replace(/<script src="script\.js"><\/script>/i, function () { return "<script>\n" + js + "\n</script>"; });
+  }
+
+  /* And back again: the three files in a page this site saved. */
+  function unpage(html) {
+    var files = { "style.css": "", "script.js": "" };
+    files["index.html"] = html.replace(/<style>\n([\s\S]*?)\n<\/style>/, function (all, css) {
+      files["style.css"] = css;
+      return '<link rel="stylesheet" href="style.css">';
+    }).replace(/<script>\n([\s\S]*?)\n<\/script>/, function (all, js) {
+      files["script.js"] = js.replace(/<\\\/script/gi, "</script");
+      return '<script src="script.js"></script>';
     });
-    return lines.join("\n").replace(/ /g, " ").replace(/ +$/gm, "");
+    return files;
   }
 
-  function original(block) {
-    if (block._original === undefined) {
-      var lines = [];
-      block.querySelectorAll(".cc-l").forEach(function (l) {
-        var text = l.lastElementChild;
-        lines.push(text ? text.textContent : "");
-      });
-      block._original = lines.join("\n").replace(/ +$/gm, "");
-    }
-    return block._original;
+  function download(name, text) {
+    var a = el("a");
+    a.href = URL.createObjectURL(new Blob([text.replace(/\n*$/, "\n")], { type: /html$/.test(name) ? "text/html" : "text/x-python" }));
+    a.download = name;
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
 
-  function copy(text, button) {
-    function done(ok) {
-      var label = button.lastChild;
-      var was = label.textContent;
-      label.textContent = ok ? " Copied" : " Press Ctrl+C";
-      setTimeout(function () { label.textContent = was; }, 1600);
+  /* Choose a file the student downloaded before, to carry on with it. */
+  function upload(kind, done) {
+    var box = el("input");
+    box.type = "file";
+    box.accept = kind;
+    box.addEventListener("change", function () {
+      var file = box.files[0];
+      if (!file) return;
+      if (file.size > 2e6 || file.name.toLowerCase().slice(-kind.length) !== kind) { toast("Choose a " + kind + " file."); return; }
+      file.text().then(function (text) { done(text.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n").replace(/\n+$/, ""), file.name); });
+    });
+    box.click();
+  }
+
+  /* ------------------------------------------------------- no copying
+     Students write the code themselves, or download the finished program at
+     the end. So code on a page cannot be selected (see club.css), a selection
+     that reaches over it cannot be copied, and trying says what to do. */
+
+  var CODE = ".cc-code pre, .th-code, .mb-code, .ws-code";
+  var said = el("p", "cc-toast"), saidTimer = 0, last = null, from = null;
+  said.setAttribute("role", "status");
+  document.body.appendChild(said);
+
+  function toast(text) {
+    said.textContent = text;
+    said.classList.add("is-on");
+    clearTimeout(saidTimer);
+    saidTimer = setTimeout(function () { said.classList.remove("is-on"); }, 4200);
+  }
+
+  function noCopy() {
+    toast("No copying in the Coding Club: type it yourself"
+      + (document.querySelector(".cc-download") ? ", or download it at the end." : "."));
+  }
+
+  function inCode(node) {
+    return !!(node && node.closest && node.closest(CODE) && !node.closest("button"));
+  }
+
+  document.addEventListener("copy", function (e) {
+    if (e.defaultPrevented) return;
+    var s = window.getSelection(), over = false;
+    for (var i = 0; s && i < s.rangeCount && !over; i++) {
+      var range = s.getRangeAt(i);
+      over = !range.collapsed && Array.prototype.some.call(document.querySelectorAll(CODE), function (n) { return range.intersectsNode(n); });
     }
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
-    } else {
-      fallback();
+    if (over) e.preventDefault();
+    if (over || ((!s || s.isCollapsed) && inCode(last))) noCopy();
+  });
+  document.addEventListener("pointerdown", function (e) {
+    last = e.target;
+    from = e.pointerType === "mouse" && e.button === 0 && inCode(last) ? [e.clientX, e.clientY] : null;
+  });
+  document.addEventListener("pointermove", function (e) {
+    // trying to select the code by dragging over it
+    if (from && e.buttons === 1 && Math.abs(e.clientX - from[0]) + Math.abs(e.clientY - from[1]) > 30) { from = null; noCopy(); }
+  });
+  ["dblclick", "contextmenu"].forEach(function (t) {
+    document.addEventListener(t, function (e) { if (inCode(e.target)) noCopy(); });
+  });
+
+  /* ------------------------------------------------------- an editor
+     For the student's own code: numbered lines, a new line that starts where
+     the last one did, and Tab to move lines in. Students can move and repeat
+     their own lines, but nothing can be pasted in from anywhere else, and only
+     a note goes on the clipboard, not the code. */
+
+  var NOTE = "No copying in the Coding Club: type it yourself.", held = "", LONG = 48;
+  var CURLY = /[\u2018-\u201e\u2013\u2014\u2026\u00a0]/;
+  var VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+
+  // some keyboards type curly speech marks and long dashes, which code cannot use
+  function plain(text) {
+    return text.replace(/[\u2018-\u201b]/g, "'").replace(/[\u201c-\u201e]/g, '"').replace(/\u2013/g, "-").replace(/\u2014/g, "--")
+      .replace(/\u2026/g, "...").replace(/\u00a0/g, " ");
+  }
+
+  // does the line after this one go further in?
+  function opens(line, lang) {
+    line = line.trim();
+    if (lang === "python") return /[:[({](\s*#[^"']*)?$/.test(line);
+    if (lang === "html") {
+      var tag = /<([a-z][\w-]*)[^<>]*>$/i.exec(line);
+      return !!tag && !VOID.test(tag[1]) && !/\/>$/.test(line);
     }
-    function fallback() {
-      var t = el("textarea");
-      t.value = text;
-      t.setAttribute("readonly", "");
-      t.style.position = "fixed";
-      t.style.opacity = "0";
-      document.body.appendChild(t);
-      t.select();
+    return /[{(\[](\s*\/\/[^"'`]*)?$/.test(line);
+  }
+
+  function editor(area, run) {
+    var own = false, leaving = false, count = 0, was = "";
+    var gutter = el("div", "cc-nums"), nums = el("div");
+    gutter.setAttribute("aria-hidden", "true");
+    gutter.appendChild(nums);
+    area.parentNode.insertBefore(gutter, area);
+
+    function lang() { return area.getAttribute("data-lang"); }
+    function step() { return lang() === "python" ? 4 : 2; }
+    function start(at) { return area.value.lastIndexOf("\n", at - 1) + 1; }
+    function indent(line) { return /^ */.exec(line)[0].length; }
+
+    function edit(command, text) {
+      // through the browser's own editing, so that Undo still works
       var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      document.body.removeChild(t);
-      done(ok);
+      own = true;
+      area.focus();
+      try { ok = document.execCommand(command, false, text); } catch (e) { ok = false; }
+      if (!ok) {
+        area.setRangeText(text || "", area.selectionStart, area.selectionEnd, "end");
+        area.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      own = false;
     }
+    function put(text) { edit("insertText", text); }
+
+    // how far in Enter put the line that ends at this place
+    function given(at) {
+      var lines = area.value.slice(0, start(at)).split("\n").filter(function (l) { return l.trim(); });
+      var above = lines[lines.length - 1] || "";
+      return indent(above) + (opens(above, lang()) ? step() : 0);
+    }
+
+    // Tab and Shift with Tab: move the chosen lines in or out
+    function shift(way) {
+      var a = area.selectionStart, b = area.selectionEnd, t = area.value, first = start(a), size = step();
+      if (way > 0 && t.slice(a, b).indexOf("\n") < 0) { put("    ".slice(0, size - (a - first) % size)); return; }
+      var end = t.indexOf("\n", b > a && t[b - 1] === "\n" ? b - 1 : b), moved = 0, total = 0;
+      if (end < 0) end = t.length;
+      var fresh = t.slice(first, end).split("\n").map(function (l, i) {
+        var d = way > 0 ? (l.trim() ? size : 0) : -Math.min(size, indent(l));
+        if (!i) moved = d;
+        total += d;
+        return d > 0 ? "    ".slice(0, d) + l : l.slice(-d);
+      }).join("\n");
+      if (!total) return;
+      area.setSelectionRange(first, end);
+      put(fresh);
+      area.setSelectionRange(Math.max(first, a + moved), Math.max(first, b + total));
+    }
+
+    area.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { leaving = true; toast("Press Tab to leave the editor."); return; }
+      if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        if (leaving) { leaving = false; return; }
+        e.preventDefault();
+        shift(e.shiftKey ? -1 : 1);
+      } else if (e.key !== "Shift") leaving = false;
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
+      if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) { e.preventDefault(); toast("Your work saves by itself."); }
+    });
+    area.addEventListener("blur", function () { leaving = false; });
+
+    area.addEventListener("beforeinput", function (e) {
+      if (own) return;
+      var kind = e.inputType || "", data = e.data || "", a = area.selectionStart, b = area.selectionEnd;
+      var before = area.value.slice(start(a), a), size = step();
+      if (/^insertFrom(Paste|Drop|Yank)/.test(kind) || (/^insert(Text|ReplacementText)$/.test(kind) && (data.length > LONG || data.indexOf("\n") >= 0))) {
+        e.preventDefault();
+        toast(NOTE);
+      } else if ((kind === "insertLineBreak" || kind === "insertParagraph") && !e.isComposing) {
+        e.preventDefault();
+        put("\n" + before.slice(0, indent(before)) + (opens(before, lang()) ? "    ".slice(0, size) : ""));
+      } else if (kind === "insertText" && CURLY.test(data)) {
+        e.preventDefault();
+        put(plain(data));
+      } else if (kind === "insertText" && a === b && indent(before) >= size && indent(before) === given(a)
+                 && (/^ +$/.test(before) && /^[})\]]$/.test(data) || lang() === "html" && data === "/" && /^ +<$/.test(before))) {
+        // a closing bracket or tag goes back to where its block began
+        e.preventDefault();
+        area.setSelectionRange(a - before.length + indent(before) - size, a);
+        put(before.trim() + data);
+      } else if (kind === "deleteContentBackward" && a === b && before.length > 1 && /^ +$/.test(before)) {
+        e.preventDefault();
+        area.setSelectionRange(a - (before.length % size || size), a);
+        edit("delete");
+      }
+    });
+
+    ["copy", "cut"].forEach(function (t) {
+      area.addEventListener(t, function (e) {
+        e.preventDefault();
+        if (area.selectionStart === area.selectionEnd) return;
+        held = area.value.slice(area.selectionStart, area.selectionEnd);
+        if (e.clipboardData) e.clipboardData.setData("text/plain", NOTE);
+        if (t === "cut") edit("delete");
+      });
+    });
+    area.addEventListener("paste", function (e) {
+      var text = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
+      e.preventDefault();
+      if (held && text === NOTE) put(held); else toast("Nothing can be pasted in here: type it yourself.");
+    });
+    ["drop", "dragstart"].forEach(function (t) {
+      area.addEventListener(t, function (e) { e.preventDefault(); if (t === "drop") toast("Nothing can be dropped in here: type it yourself."); });
+    });
+    area.addEventListener("dragover", function (e) { e.preventDefault(); });
+
+    function number() {
+      var n = area.value.split("\n").length, text = "";
+      if (n !== count) {
+        count = n;
+        for (var i = 1; i <= n; i++) text += i + "\n";
+        nums.textContent = text;
+      }
+      nums.scrollTop = area.scrollTop;
+      was = area.value;
+    }
+    // some phone keyboards put a clipping in, or change what was typed, in ways that cannot be stopped: put it right after
+    area.addEventListener("input", function (e) {
+      var now = area.value, a = 0, b = 0, most = Math.min(now.length, was.length), fresh;
+      if (!own && !/^(history|delete)/.test(e.inputType || "")) {
+        while (a < most && now[a] === was[a]) a++;
+        while (b < most - a && now[now.length - 1 - b] === was[was.length - 1 - b]) b++;
+        fresh = now.slice(a, now.length - b);
+        if (fresh.length > LONG) {
+          area.value = was;
+          area.setSelectionRange(a, a);
+          toast(NOTE);
+        } else if (CURLY.test(fresh) && !e.isComposing) area.setRangeText(plain(fresh), a, now.length - b, "end");
+      }
+      number();
+    });
+    area.addEventListener("scroll", number);
+    number();
+    return { number: number };
   }
+
+  window.MskClub = { editor: editor, page: page, unpage: unpage, download: download, upload: upload, toast: toast };
+
+  /* -------------------------------------------- the buttons on a page */
 
   document.querySelectorAll(".cc-code.can-fold").forEach(function (b) { b.classList.add("is-folded"); });
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("button, a") : null;
+    var t = e.target.closest ? e.target.closest("button") : null;
     if (!t) return;
     var block = t.closest(".cc-code");
     if (t.classList.contains("cc-unfold") && block) {
@@ -78,81 +308,117 @@
       if (first) first.scrollIntoView({ block: "nearest" });
       // a longer line may now show: the site looks again at what scrolls sideways
       window.dispatchEvent(new Event("resize"));
-      return;
-    }
-    if (t.classList.contains("cc-copy") && block) {
-      copy(codeText(block), t);
-      return;
-    }
-    if (t.classList.contains("cc-edit") && block) {
-      toggleEdit(block, t);
-      return;
-    }
-    if (t.classList.contains("cc-run") && block) {
-      run(block, t);
-      return;
-    }
-    if (t.classList.contains("cc-tostudio")) {
-      openStudio(t.getAttribute("data-step"));
-      return;
-    }
-    if (t.classList.contains("cc-print")) {
+    } else if (t.classList.contains("cc-write") && block) {
+      write(block, t);
+    } else if (t.classList.contains("cc-run") && block) {
+      if (block === mine && !codeText(block).trim()) { block.querySelector("textarea").focus(); toast("Type your program first."); } else run(block, t);
+    } else if (t.classList.contains("cc-download")) {
+      finished(t);
+    } else if (t.classList.contains("cc-print")) {
       window.print();
     }
   });
 
-  function toggleEdit(block, button) {
-    var pre = block.querySelector("pre");
-    var area = block.querySelector("textarea.cc-editor");
-    if (!area) {
-      area = el("textarea", "cc-editor");
-      area.spellcheck = false;
-      area.setAttribute("autocapitalize", "off");
-      area.setAttribute("aria-label", "Edit the program");
-      area.hidden = true;
-      block.appendChild(area);
-      area.addEventListener("keydown", function (e) {
-        if (e.key === "Tab" && !e.shiftKey && !area._escaped) {
-          e.preventDefault();
-          var s = area.selectionStart;
-          area.value = area.value.slice(0, s) + "    " + area.value.slice(area.selectionEnd);
-          area.selectionStart = area.selectionEnd = s + 4;
-        }
-        area._escaped = e.key === "Escape";
+  /* The finished program, exactly as the page shows it: one .py file, or one
+     .html file that opens by itself. */
+  function finished(b) {
+    var files = {}, name = b.getAttribute("data-file"), only = "";
+    b.closest(".cc-final").querySelectorAll(".cc-code").forEach(function (block) {
+      only = block.querySelector(".cc-file").textContent;
+      files[only] = codeText(block);
+    });
+    download(name, /\.html$/.test(name) ? page(files) : files[only]);
+    toast(name + " is in your downloads.");
+  }
+
+  /* ------------------------------------------------ write it here
+     One editor for the whole project. It opens under the step the student is
+     on, and keeps what they type in this browser. */
+
+  var mine = null, opener = null;
+
+  function write(block, b) {
+    var at = b.getBoundingClientRect().top, kind = block.querySelector(".cc-run").getAttribute("data-run");
+    if (!mine) mine = desk(kind, block.querySelector(".cc-file").textContent);
+    var out = block.nextElementSibling;
+    out = out && out.classList.contains("cc-out") ? out : block;
+    var area = mine.querySelector("textarea"), down = area.scrollTop;
+    if (mine.previousElementSibling !== out) {
+      tidy();
+      out.parentNode.insertBefore(mine, out.nextSibling);
+    }
+    if (opener) opener.setAttribute("aria-expanded", "false");
+    opener = b;
+    b.setAttribute("aria-expanded", "true");
+    mine.hidden = false;
+    // the editor may have left a step above: keep this one where it was, with the example in view
+    window.scrollBy({ top: b.getBoundingClientRect().top - at, behavior: "instant" });
+    area.focus({ preventScroll: true });
+    area.scrollTop = down;
+    mine.number();
+    mine.scrollIntoView({ block: "nearest" });
+  }
+
+  function tidy() {
+    var out = mine.nextElementSibling;
+    if (!out || !out.classList.contains("cc-out")) return;
+    if (active && active.out === out && active.stop) active.stop(true);
+    out.remove();
+  }
+
+  function desk(kind, name) {
+    var key = "mskprod:club:" + location.pathname.split("/").filter(Boolean).pop();
+    var box = el("section", "cc-code cc-mine"), bar = el("div", "cc-code-bar"), acts = el("span", "cc-acts"), row = el("div", "cc-edrow");
+    var area = el("textarea", "cc-editor"), help = el("p", "sr-only", "Tab moves a line in. Press Escape, then Tab, to leave the editor.");
+    var go = button("cc-btn cc-run", "Run my program"), save = button("cc-btn", "Download"), open = button("cc-btn", "Open"), shut = button("cc-btn", "Close");
+    box.setAttribute("aria-label", "Your program");
+    go.setAttribute("data-run", kind);
+    help.id = "cc-help";
+    area.setAttribute("aria-label", "Your program");
+    area.setAttribute("aria-describedby", "cc-help");
+    area.setAttribute("data-lang", "python");
+    area.setAttribute("autocapitalize", "off");
+    area.setAttribute("autocomplete", "off");
+    area.setAttribute("autocorrect", "off");
+    area.spellcheck = false;
+    area.placeholder = "Type your program here";
+    [go, save, open, shut].forEach(function (x) { acts.appendChild(x); });
+    [el("span", "cc-file", name), el("span", "cc-lang", "Your program"), acts].forEach(function (x) { bar.appendChild(x); });
+    row.appendChild(area);
+    [bar, row, help].forEach(function (x) { box.appendChild(x); });
+    function fetchSaved() {
+      try { area.value = JSON.parse(localStorage.getItem(key)) || ""; } catch (e) { /* nothing saved */ }
+    }
+    fetchSaved();
+    box.number = editor(area, function () { go.click(); }).number;
+    function keep() {
+      try { localStorage.setItem(key, JSON.stringify(area.value)); } catch (e) { /* storage is full or off */ }
+    }
+    area.addEventListener("input", keep);
+    // the same project open in two tabs: the hidden one keeps up with the one being typed in
+    window.addEventListener("storage", function (e) {
+      if (e.key === key && document.hidden) { fetchSaved(); box.number(); }
+    });
+    save.addEventListener("click", function () {
+      if (!area.value.trim()) { area.focus(); toast("Type your program first."); return; }
+      download(name, area.value);
+      toast(name + " is in your downloads.");
+    });
+    open.addEventListener("click", function () {
+      upload(".py", function (text, from) {
+        if (area.value.trim() && area.value !== text && !window.confirm("Replace the program here with " + from + "?")) return;
+        area.value = text;
+        keep();
+        box.number();
+        toast(from + " is open.");
       });
-    }
-    if (area.hidden) {
-      area.value = original(block);
-      area.rows = Math.min(30, area.value.split("\n").length + 1);
-      area.hidden = false;
-      pre.hidden = true;
-      button.textContent = "Undo my changes";
-      area.focus();
-    } else {
-      area.hidden = true;
-      pre.hidden = false;
-      button.textContent = "Edit";
-    }
-  }
-
-  /* ------------------------------------------------ Web Studio links */
-
-  function toBase64Url(text) {
-    var bytes = new TextEncoder().encode(text), bin = "";
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-
-  function openStudio(step) {
-    var data = document.getElementById("cc-steps");
-    if (!data) return;
-    var all = JSON.parse(data.textContent);
-    var files = all.steps[step];
-    if (!files) return;
-    var payload = { p: all.project, t: all.title + ", step " + step, f: files };
-    var url = "/coding-club/web-studio/#load=" + toBase64Url(JSON.stringify(payload));
-    var w = window.open(url, "_blank");
-    if (!w) location.href = url;
+    });
+    shut.addEventListener("click", function () {
+      tidy();
+      box.hidden = true;
+      if (opener) { opener.setAttribute("aria-expanded", "false"); opener.focus(); }
+    });
+    return box;
   }
 
   /* ------------------------------------------------------- running */
@@ -261,8 +527,8 @@
     return out;
   }
 
-  function run(block, button) {
-    var kind = button.getAttribute("data-run");
+  function run(block, b) {
+    var kind = b.getAttribute("data-run");
     var src = codeText(block);
     var out = outputFor(block);
     var bar = el("div", "cc-out-bar");
@@ -270,8 +536,9 @@
     note.setAttribute("role", "status");
     bar.appendChild(note);
     out.appendChild(bar);
-    button.disabled = true;
+    b.disabled = true;
     if (active && active.stop) active.stop(true);
+    out.scrollIntoView({ block: "nearest" });
     boot(function (m) { note.textContent = m; }).then(function (p) {
       note.textContent = "";
       var printed = "", failed = null;
@@ -286,15 +553,16 @@
       } catch (e) {
         failed = cleanTrace(e.message || e);
       }
-      button.disabled = false;
-      var me = { stop: null };
+      b.disabled = false;
+      var me = { stop: null, out: out };
       active = me;
       if (kind === "turtle") showTurtle(p, out, bar, note, me, failed);
       else showTk(p, out, bar, note, me, failed);
       shell(out, printed);
       if (failed) error(out, failed);
+      out.scrollIntoView({ block: "nearest" });
     }).catch(function () {
-      button.disabled = false;
+      b.disabled = false;
       note.textContent = "Python could not be loaded here, so this program cannot run on the page. It will run "
         + "in Thonny or IDLE.";
     });
@@ -628,7 +896,7 @@
         ? document.activeElement.getAttribute("data-tk") : null;
       if (!html) {
         pic.innerHTML = "";
-        note.textContent = "The window was closed, so press Run it here to start it again.";
+        note.textContent = "The window was closed. Run the program again to open it.";
         return;
       }
       var m = /--w:(\d+)/.exec(html);
@@ -654,8 +922,7 @@
     me.stop = function (replaced) {
       me.stopped = true;
       timers.forEach(clearTimeout);
-      if (replaced) note.textContent = "Stopped, because another program was started. Press Run it here to start "
-        + "this one again.";
+      if (replaced) note.textContent = "Stopped, because another program was started.";
     };
 
     // A game listens for keys, or for clicks on its canvas: the window takes the keyboard once it is clicked,

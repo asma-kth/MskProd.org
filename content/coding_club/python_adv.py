@@ -356,7 +356,7 @@ ADV1 = Project(
      "Keep each alien in a dictionary, and all of them in a list",
      "Detect collisions between boxes",
      "Add particle explosions, lives, waves and a restart"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "A keyboard: you play with the arrow keys and Space",
      "Days 5 and 6, for windows, functions and `global`"],
     [
@@ -515,7 +515,7 @@ Three sessions of about an hour:
 2. Session 2, steps 5 to 8: the fleet, collisions, the score and explosions. Draw two overlapping boxes on the board to explain `overlap`.
 3. Session 3, steps 9 to 12: bombs, lives, game over, waves and the moving sky. Then let students play each other's games and try the challenges.
 
-Every step shows the whole program so far, so a student who misses a session can copy the last step they finished and carry on.
+Every step shows the whole program so far, so a student who misses a session can type the lines they missed, or carry on with a partner's program.
 
 ## Mistakes to look out for
 
@@ -1244,7 +1244,7 @@ ADV2 = Project(
      "Run a game in states: ready, playing and over",
      "Save a best score in a file, with `try` and `except`",
      "Turn a shape with sine and cosine"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "A keyboard: Space boosts the rocket",
      "Galaxy Guard, Advanced 1, helps: it explains the game loop, tags and collisions"],
     [
@@ -1388,8 +1388,8 @@ ADV2 = Project(
 Three sessions of about an hour:
 
 1. Session 1, steps 1 to 4: the sky, the rocket, gravity and the boost. Steps 1 and 2 hold the session's new ideas, colours as numbers and shapes as lists of points, so slow down there.
-2. Session 2, steps 5 to 8: columns, crashes, the score and the game's three states. Draw the three states as boxes on the board with arrows between them, labelled with what moves the game from one to the next.
-3. Session 3, steps 9 to 12: the saved best score, smoke, tilting and the moving sky.
+2. Session 2, steps 5 to 7: columns, crashes and the score.
+3. Session 3, steps 8 to 12: the game's three states, the saved best score, smoke, tilting and the moving sky. Draw the three states as boxes on the board with arrows between them, labelled with what moves the game from one to the next.
 
 ## Mistakes to look out for
 
@@ -1401,7 +1401,7 @@ Three sessions of about an hour:
 
 ## Going further
 
-Rocket Hop is built from the same parts as Galaxy Guard, which is the point: once students know the game loop, tags, lists of dictionaries and `overlap`, they can build almost any 2D game. Step 11 is real trigonometry, which students meet properly in Year 10 or 11; turning a rocket with it gives the maths a reason. On the page, **Run it here** keeps the best score only until the page is closed, because the browser has no folder to save it in.
+Rocket Hop is built from the same parts as Galaxy Guard, which is the point: once students know the game loop, tags, lists of dictionaries and `overlap`, they can build almost any 2D game. Step 11 is real trigonometry, which students meet properly in Year 10 or 11; turning a rocket with it gives the maths a reason. On this page, the best score is only kept until the page is closed, because the browser has no folder to save it in.
 """,
     words=[("velocity", "Speed in a direction: here `vy`, the speed down the screen."),
            ("gravity", "A pull that adds a little to the speed downwards every frame."),
@@ -1463,7 +1463,7 @@ ADV3 = Project(
      "Make crystals fall and refill, a column at a time",
      "Run chain reactions one stage at a time with `after()`",
      "Make a puzzle fair: no lines at the start, and only swaps that match"],
-    ["A computer with Thonny or IDLE, or this page's **Run it here** button",
+    ["A computer with Thonny or IDLE, or this page's **Write it here** button",
      "A mouse or trackpad: you play by clicking",
      "Day 6, Quiz Master, for lists of lists"],
     [

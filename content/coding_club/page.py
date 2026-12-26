@@ -172,7 +172,8 @@ def default_pic(step, project):
 
 def code_block(code, prev_lines_new, lang, file, buttons, label=None, note=True):
     """A program with its lines numbered and the new ones marked. A long
-    program folds away runs of lines the student already has."""
+    program folds away runs of lines the student already has. There is no
+    copy button: students type the code themselves (see club.js)."""
     lines = code.split("\n")
     marks = set(prev_lines_new)
     fold = set()
@@ -214,21 +215,30 @@ def code_block(code, prev_lines_new, lang, file, buttons, label=None, note=True)
     if note and marks and len(marks) < len(lines):
         said = '<p class="cc-new-note">%s New: line%s %s.</p>' % (
             ico("i-sparkle"), "" if len(marks) == 1 else "s", ranges(marks))
-    bar = ('<div class="cc-code-bar"><span class="cc-file">%s</span><span class="cc-lang">%s</span><span class="cc-acts">'
-           '<button class="cc-btn cc-copy" type="button">%s Copy</button>%s</span></div>'
-           % (esc(file or ""), esc(label or LANG_NAME.get(lang, lang)), ico("i-copy"), buttons))
+    bar = ('<div class="cc-code-bar"><span class="cc-file">%s</span><span class="cc-lang">%s</span>%s</div>'
+           % (esc(file or ""), esc(label or LANG_NAME.get(lang, lang)),
+              '<span class="cc-acts">%s</span>' % buttons if buttons else ""))
     return '%s<div class="cc-code%s" data-lang="%s">%s<pre><code>%s</code></pre></div>' % (
         said, " can-fold" if fold else "", lang, bar, "".join(rows))
 
 
-def run_buttons(kind):
+def run_buttons(kind, own=True):
+    """Run the program as it is, and write your own (one editor a page)."""
     if kind in ("turtle", "tk"):
-        return ('<button class="cc-btn cc-run" type="button" data-run="%s">%s Run it here</button>'
-                '<button class="cc-btn cc-edit" type="button">Edit</button>' % (kind, ico("i-play")))
+        return ('<button class="cc-btn cc-run" type="button" data-run="%s">%s Run it here</button>%s'
+                % (kind, ico("i-play"), '<button class="cc-btn cc-write" type="button" aria-expanded="false">%s Write it '
+                                        'here</button>' % ico("i-pen") if own else ""))
     if kind == "microbit":
         return ('<a class="cc-btn cc-ext" href="https://python.microbit.org/v/3" target="_blank" rel="noopener">%s '
                 'micro:bit editor</a>' % ico("i-external"))
     return ""
+
+
+def studio_link(project, name):
+    """To the student's own work in the Web Studio, on the file to type in.
+    The named tab is used again each time, not a new one for every step."""
+    return ('<a class="cc-btn cc-tostudio" href="%s#project=%s&amp;file=%s" target="webstudio">%s Write it in the Web '
+            'Studio</a>' % (STUDIO, project.slug, name, ico("i-pen")))
 
 
 # ---------------------------------------------------------------- pages
@@ -247,10 +257,8 @@ def step_html(step, project):
     parts.append('<div class="cc-say">%s</div>' % md(step.text))
     if step.files is not None:
         for name in step.changed:
-            lang = web.LANG[name]
-            btn = ('<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio</button>'
-                   % (step.number, ico("i-external")))
-            parts.append(code_block(step.files[name], step.new_lines_in.get(name, ()), lang, name, btn))
+            parts.append(code_block(step.files[name], step.new_lines_in.get(name, ()), web.LANG[name], name,
+                                    studio_link(project, name)))
     elif step.code is not None and not step.same:
         kind = kind_of(step.code)
         lang = "microbit" if kind == "microbit" else "python"
@@ -310,6 +318,32 @@ def thumb(project):
     return result_pic(project, thumb=True)
 
 
+def finished_html(project):
+    """The end of a project: the finished program to download, and to read.
+    The file is made on the page from the code shown here (see club.js)."""
+    if project.final_code:
+        kind = kind_of(project.final_code)
+        name = "main.py" if kind == "microbit" else project.file
+        whole = "program"
+        file = (project.slug if kind == "microbit" else name[:-3]) + "-finished.py"
+        how = ("In the micro:bit editor, press **Open…** and choose it." if kind == "microbit" else
+               "Open it in Thonny or IDLE and run it.")
+        code = code_block(project.final_code, (), "microbit" if kind == "microbit" else "python", name,
+                          run_buttons(kind, own=False), note=False)
+    elif project.final_files:
+        whole = "game" if project.track.games else "page"
+        file = project.slug + "-finished.html"
+        how = "Double click it to %s it in a browser." % ("play" if project.track.games else "open")
+        code = "".join(code_block(project.final_files[n], (), web.LANG[n], n, "", note=False)
+                       for n in web.FILES if project.final_files.get(n))
+    else:
+        return ""   # an app is pictures of blocks, with no file to give
+    return ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished %s</h2><p class="cc-get">'
+            '<button class="btn btn-primary cc-download" type="button" data-file="%s">%s Download the finished %s</button> '
+            '<span>%s</span></p><details><summary>%s Show the whole %s</summary>%s</details></section>'
+            % (whole, file, ico("i-download"), whole, inline(how), ico("i-code"), whole, code))
+
+
 def total_time(minutes):
     """ "45 to 60 minutes" as PT60M and "3 to 4 hours" as PT4H."""
     most = int(re.findall(r"\d+", minutes)[-1])
@@ -339,10 +373,11 @@ def project_page(project, prev, nxt):
             kind = kind_of(c.answer)
             lang = "microbit" if kind == "microbit" else "python"
             body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
-                     % (ico("i-key"), code_block(c.answer, (), lang, "main.py" if kind == "microbit" else project.file,
-                                                 run_buttons(kind), note=False)))
+                     % (ico("i-key"), code_block(c.answer, new_lines(project.final_code, c.answer), lang,
+                                                 "main.py" if kind == "microbit" else project.file, run_buttons(kind))))
         if c.files:
-            blocks = "".join(code_block(v, (), web.LANG[k], k, "", note=False) for k, v in c.files.items())
+            blocks = "".join(code_block(v, new_lines(project.final_files.get(k), v), web.LANG[k], k,
+                                        studio_link(project, k)) for k, v in c.files.items())
             body += ('<details class="cc-hint"><summary>%s Show one answer</summary><div>%s</div></details>'
                      % (ico("i-key"), blocks))
         if c.pic is not None:
@@ -351,21 +386,7 @@ def project_page(project, prev, nxt):
                      % (ico("i-key"), render_pic(c.pic, project.steps[-1], project)))
         chal.append('<li class="cc-chal"><h3><span class="cc-star" aria-hidden="true">%s</span>%s</h3>%s</li>'
                     % ("★" * (i + 1 if i < 3 else 3), inline(c.title), body))
-    final = ""
-    if project.final_code:
-        kind = kind_of(project.final_code)
-        lang = "microbit" if kind == "microbit" else "python"
-        final = code_block(project.final_code, (), lang, "main.py" if kind == "microbit" else project.file,
-                           run_buttons(kind), note=False)
-    elif project.final_files:
-        final = "".join(code_block(project.final_files[n], (), web.LANG[n], n,
-                                   '<button class="cc-btn cc-tostudio" type="button" data-step="%d">%s Open in Web Studio'
-                                   '</button>' % (len(project.steps), ico("i-external")), note=False)
-                        for n in web.FILES if project.final_files.get(n))
-    whole = "program" if project.final_code else ("game" if track.games else "page")
-    finished = ('<section class="cc-final" aria-labelledby="final"><h2 id="final">The finished code</h2><details>'
-                '<summary>%s Show the whole %s</summary>%s</details></section>' % (ico("i-code"), whole, final)
-                if final else "")
+    finished = finished_html(project)
     nav = '<nav class="cc-daynav" aria-label="Other projects">%s%s</nav>' % (
         '<a class="is-prev" href="%s%s/%s/"><small>%s</small><span>%s</span></a>'
         % (BASE, track.slug, prev.slug, prev.label, esc(prev.title)) if prev else
@@ -373,11 +394,6 @@ def project_page(project, prev, nxt):
         '<a class="is-next" href="%s%s/%s/"><small>%s</small><span>%s</span></a>'
         % (BASE, track.slug, nxt.slug, nxt.label, esc(nxt.title)) if nxt else
         '<a class="is-next" href="%s"><small>All done?</small><span>Try another track</span></a>' % BASE)
-    payload = ""
-    if any(s.files for s in project.steps):
-        data = {str(s.number): {k: v for k, v in s.files.items() if v} for s in project.steps if s.files}
-        payload = '<script type="application/json" id="cc-steps">%s</script>' % json.dumps(
-            {"project": project.slug, "title": project.title, "steps": data}).replace("</", "<\\/")
     body = """<div class="wrap cc-page cc-%(track)s" data-pyv="%(pyv)s">
   %(crumbs)s
   <article class="cc-project">
@@ -403,13 +419,13 @@ def project_page(project, prev, nxt):
     <details class="cc-teacher"><summary>%(teach)s Notes for the teacher</summary><div class="cc-teacher-body">%(teacher)s</div></details>
     %(nav)s
   </article>
-</div>%(payload)s""" % {
+</div>""" % {
         "track": track.slug, "crumbs": crumbs(trail), "trackname": esc(track.name), "title": esc(project.title),
         "blurb": inline(project.blurb), "chips": chips(project), "go": ico("i-play"), "printer": ico("i-print"),
         "result": result_pic(project), "target": ico("i-target"), "learn": learn,
         "box": ico("i-tools"), "need": need, "words": words, "steps": steps, "check": ico("i-check"), "tests": tests,
         "trophy": ico("i-trophy"), "chal": "".join(chal), "finished": finished, "teach": ico("i-user"),
-        "teacher": md(project.teacher), "nav": nav, "payload": payload, "pyv": PYV}
+        "teacher": md(project.teacher), "nav": nav, "pyv": PYV}
     title = "%s: %s %s" % (track.short, project.label, project.title)
     ld = [crumbs_ld(trail), {
         "@context": "https://schema.org", "@type": "HowTo", "name": "%s (Coding Club, %s)" % (project.title, track.short),
@@ -501,13 +517,14 @@ def _setup_step(step, n, track):
 HUB_TEACHER = """
 ## Running the club
 
-Each track has eleven projects of 45 to 60 minutes, one a session, then three advanced projects of two or three sessions each.
+Each track has eleven projects, most of them one session of about an hour, then three advanced projects of two to four sessions each.
 
 1. Show the finished project at the top of its page and read the "You will learn" list together.
 2. Students work through the numbered steps at their own pace, in pairs if you like.
 3. When a screen does not match the step's picture, the tip or "Watch out" box usually says why.
 4. Finish with the "Test it" list, then the stretch challenges for early finishers.
 5. The teacher notes at the bottom of each project list common mistakes and timings.
+6. The code cannot be copied: students type it themselves, or download the finished program at the end of its page.
 
 ## Printing
 
@@ -600,7 +617,7 @@ def studio_page(all_tracks):
         <button class="cc-btn" type="button" data-cs-run>%(play)s Run</button>
         <label class="cs-auto"><input type="checkbox" data-cs-auto checked> Run as I type</label>
         <button class="cc-btn" type="button" data-cs-download>%(down)s Download</button>
-        <button class="cc-btn" type="button" data-cs-share>%(link)s Copy a link</button>
+        <button class="cc-btn" type="button" data-cs-open>%(paper)s Open</button>
         <button class="cc-btn" type="button" data-cs-reset>Start again</button>
       </span>
     </div>
@@ -612,7 +629,7 @@ def studio_page(all_tracks):
           <button type="button" role="tab" id="cs-tab-js" aria-controls="cs-panel" aria-selected="false" data-cs-tab="script.js" tabindex="-1">script.js</button>
         </div>
         <div class="cs-panel" id="cs-panel" role="tabpanel" aria-labelledby="cs-tab-html">
-          <textarea class="cs-code" data-cs-code spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code for index.html"></textarea>
+          <textarea class="cs-code" data-cs-code data-lang="html" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code for index.html"></textarea>
         </div>
       </div>
       <div class="cs-view"><div class="cs-viewbar">Preview</div><iframe class="cs-frame" data-cs-frame title="Preview of your page" sandbox="allow-scripts allow-modals"></iframe></div>
@@ -622,7 +639,7 @@ def studio_page(all_tracks):
   </div>
   <script type="application/json" id="cs-starters">%(starters)s</script>
 </div>""" % {"crumbs": crumbs(trail), "options": options, "play": ico("i-play"), "down": ico("i-download"),
-             "link": ico("i-link"), "starters": json.dumps(starters).replace("</", "<\\/")}
+             "paper": ico("i-paper"), "starters": json.dumps(starters).replace("</", "<\\/")}
     write(path, layout(title="Web Studio: Write HTML, CSS and JavaScript", path=path, body=body, active=BASE,
                        description="Write HTML, CSS and JavaScript in three files and see your page or game change "
                                    "as you type. Free, with nothing to install, for the Coding Club web and games "
@@ -644,11 +661,11 @@ def build(register, add_search):
     for t in all_tracks:
         register(track_page(t), 0.7, "monthly")
         add_search("Coding Club: " + t.name, BASE + t.slug + "/",
-                   "%s projects, one a session, then %s advanced projects"
+                   "%s projects, then %s advanced projects"
                    % (NUMBER[len([p for p in t.projects if not p.advanced])],
                       NUMBER[len([p for p in t.projects if p.advanced])].lower())
                    if any(p.advanced for p in t.projects)
-                   else "%s projects, one a session" % NUMBER[len(t.projects)],
+                   else "%s projects" % NUMBER[len(t.projects)],
                    "coding club " + t.name.lower() + " " + t.slug + " advanced")
         for i, p in enumerate(t.projects):
             prev = t.projects[i - 1] if i else None

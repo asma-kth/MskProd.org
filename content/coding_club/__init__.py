@@ -1,6 +1,6 @@
-"""The Coding Club: five tracks of eleven projects, one a session (six to
-start with, then five more), then three advanced projects each, bigger
-builds over two or three sessions.
+"""The Coding Club: five tracks of eleven projects (six to start with, then
+five more), most of them one session long, then three advanced projects each,
+bigger builds over two to four sessions.
 
 A project is a list of steps, each with what to do, the code as it stands
 after the step (the page highlights the lines that are new), and a picture
@@ -99,8 +99,7 @@ class Project(object):
 
     @property
     def more(self):
-        """Days 7 to 11: five more projects of one session each, after the
-        first six."""
+        """Days 7 to 11: five more projects, after the first six."""
         return FIRST < self.day <= DAYS
 
     @property

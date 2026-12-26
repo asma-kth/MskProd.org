@@ -688,7 +688,7 @@ ADV1 = Project(
     12, "turret-town", "Turret Town",
     "Defend your power core from waves of marching robots: build and upgrade turrets that aim and fire by "
     "themselves, with a winding path, coins, sparks and a game over.",
-    "2 to 3 hours",
+    "3 to 4 hours",
     ["Build a map from tiles, and a path from a list of turns",
      "Move things straight towards a target with `Math.hypot`",
      "Aim with `Math.atan2`, and draw at an angle with `rotate`",
@@ -831,13 +831,14 @@ ADV1 = Project(
     """
 ## Timing
 
-Three sessions of about an hour:
+Four sessions of about an hour:
 
-1. Session 1, steps 1 to 5: the map, the core, and robots that walk the path. Step 3's moving towards a target is the big idea: draw the right angled triangle of `dx`, `dy` and the distance on the board.
-2. Session 2, steps 6 to 9: building, aiming, firing and waves. Before step 7, show what the angle from a turret to a robot means with a protractor: `atan2` is the computer's protractor.
-3. Session 3, steps 10 to 13: the build preview, effects, winning and losing, and upgrades. Then let students balance their games, changing costs, health and speeds, and test them on a partner.
+1. Session 1, steps 1 to 4: the map, the core, and robots that walk the path. Step 3's moving towards a target is the big idea: draw the right angled triangle of `dx`, `dy` and the distance on the board.
+2. Session 2, steps 5 to 7: kinds of robot, building and aiming. Before step 7, show what the angle from a turret to a robot means with a protractor: `atan2` is the computer's protractor.
+3. Session 3, steps 8 to 10: firing, waves and the build preview.
+4. Session 4, steps 11 to 13: effects, winning and losing, and upgrades. Then let students balance their games, changing costs, health and speeds, and test them on a partner.
 
-Each step's game can be opened in the Web Studio from its page, so a student who misses a session can pick up from the last step they finished.
+Every step shows all the code so far, so a student who misses a session can type the lines they missed, or carry on with a partner's game.
 
 ## Mistakes to look out for
 
@@ -2067,7 +2068,7 @@ ADV2 = Project(
     13, "sling-smash", "Sling Smash",
     "Drag back a slingshot and launch a ball at towers of crates and stone to pop every slime: gravity, a "
     "predicted flight path, bounces, toppling towers and three levels.",
-    "2 to 3 hours",
+    "3 to 4 hours",
     ["Drag with pointer events, and limit a pull with `Math.hypot`",
      "Launch with a speed, and fly in a curve under gravity",
      "Bounce, losing some speed every time",
@@ -2189,11 +2190,12 @@ ADV2 = Project(
     """
 ## Timing
 
-Three sessions of about an hour:
+Four sessions of about an hour:
 
-1. Session 1, steps 1 to 5: the scene, the slingshot, dragging, launching and bouncing. For step 3, draw a circle of radius 90 round the slingshot on the board: the ball can go anywhere inside it.
-2. Session 2, steps 6 to 9: the flight path, blocks, smashing and toppling. Step 6 is a lovely idea to discuss: the program predicts the future by running its own physics ahead, without moving anything.
-3. Session 3, steps 10 to 12: slimes, levels and the finishing touches. Then students design levels for each other.
+1. Session 1, steps 1 to 4: the scene, the slingshot, dragging and launching. For step 3, draw a circle of radius 90 round the slingshot on the board: the ball can go anywhere inside it.
+2. Session 2, steps 5 to 8: bouncing, the flight path, blocks and smashing. Step 6 is a lovely idea to discuss: the program predicts the future by running its own physics ahead, without moving anything.
+3. Session 3, steps 9 and 10: toppling and slimes.
+4. Session 4, steps 11 and 12: levels and the finishing touches. Then students design levels for each other.
 
 ## Mistakes to look out for
 
@@ -2239,7 +2241,7 @@ ADV3 = Project(
     14, "fruit-frenzy", "Fruit Frenzy",
     "Slice flying fruit with a swipe, and never touch a bomb: a glowing trail, the maths of where a line meets a "
     "circle, fruit cut in two, juice, combos and lives.",
-    "2 to 3 hours",
+    "3 to 4 hours",
     ["Follow a swipe with pointer events, and draw a fading trail",
      "Throw things up, and let gravity bring them down",
      "Work out how near a point is to a line, to find what a swipe cuts",
@@ -2353,11 +2355,12 @@ ADV3 = Project(
     """
 ## Timing
 
-Three sessions of about an hour:
+Four sessions of about an hour:
 
-1. Session 1, steps 1 to 4: the sky, throwing, the fruit and the trail.
-2. Session 2, steps 5 to 8: slicing, halves, juice and bombs. Step 5's distance from a point to a line is the hardest maths in the project. Draw a line, a dot, and the shortest path from the dot to the line, which always meets the line at a right angle.
-3. Session 3, steps 9 to 12: lives, combos, the start melon and speeding up. Then hold a class tournament.
+1. Session 1, steps 1 to 3: the sky, throwing and the fruit.
+2. Session 2, steps 4 to 6: the trail, slicing and halves. Step 5's distance from a point to a line is the hardest maths in the project. Draw a line, a dot, and the shortest path from the dot to the line, which always meets the line at a right angle.
+3. Session 3, steps 7 and 8: juice and bombs.
+4. Session 4, steps 9 to 12: lives, combos, the start melon and speeding up. Then hold a class tournament.
 
 ## Mistakes to look out for
 
