@@ -16,9 +16,11 @@ from mskbuild.render import crumbs, crumbs_ld, esc, ico, layout, write
 from . import model, pictures, scratch
 
 PATH = "/coding-lab/"
-LEAD = "Five programming tasks after every Scratch and Python lesson, from step by step to a challenge."
+MANY = "Zero One Two Three Four Five Six Seven Eight Nine".split()[len(model.LEVELS)]
+LEAD = "%s programming tasks after every Scratch and Python lesson, from step by step to an expert challenge." % MANY
 SCRATCH = "https://scratch.mit.edu/projects/editor/"
 TOOL = {"python": "Python", "scratch": "Scratch"}
+ABOUT = {"python": "Type and run them in the page.", "scratch": "Every step has a picture."}
 CREDIT = ('<p class="lab-credit">Scratch is a project of the Scratch Foundation, in collaboration with the Lifelong Kindergarten Group at the MIT Media Lab. '
           'It is available for free at <a href="https://scratch.mit.edu" rel="noopener">https://scratch.mit.edu</a>. Pictures of Scratch are used under '
           '<a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">Creative Commons BY SA</a>.</p>')
@@ -92,7 +94,7 @@ def _film(task):
         scratch.WEB, p["file"], scratch.WEB, p["file"].replace(".webp", "-still.webp"), esc(alt), ico("i-play"))
 
 
-def _hints(task, level):
+def _hints(task, home):
     if not task.hints:
         return ""
     rows = []
@@ -102,6 +104,8 @@ def _hints(task, level):
             pic = _shot(scratch.key(r), alt)
         else:
             pic = pictures.code([(x, False) for x in h.code.strip("\n").split("\n")], name="example.py") if h.code else ""
+            if h.run is not None:
+                pic += pictures.screen(model.run(h.code, h.run, None, task.seed, None, home)[0])
         rows.append('<details class="lab-hint"><summary>%s Hint %d</summary><p>%s</p>%s</details>' % (ico("i-bulb"), i, markup.inline(h.text), pic))
     return '<div class="lab-hints">%s</div>' % "".join(rows)
 
@@ -121,7 +125,7 @@ def _task(the_lab, i, task, home):
     level = model.LEVELS[i]
     hand = task.tool == "scratch"
     pages = ['<li class="lab-page is-goal"><h3>What you are making</h3>%s</li>' % (_film(task) if hand else _goal(task, home))]
-    if i == 4:
+    if i in model.BRIEF:
         items = "".join("<li>%s</li>" % markup.inline(s.text) for s in task.steps)
         pages.append('<li class="lab-page"><h3>What it must do</h3><ol class="lab-brief">%s</ol></li>' % items)
     else:
@@ -131,7 +135,7 @@ def _task(the_lab, i, task, home):
     return """<section class="lab-task" id="task-%d" aria-labelledby="t%d-h">
 <header class="lab-task-head"><p class="lab-level">Task %d <span>%s</span></p><h2 id="t%d-h">%s</h2><p>%s</p></header>
 <ol class="lab-pages">%s</ol>%s</section>""" % (
-        i + 1, i + 1, i + 1, level, i + 1, esc(task.title), markup.inline(task.mission), "".join(pages), _hints(task, i))
+        i + 1, i + 1, i + 1, level, i + 1, esc(task.title), markup.inline(task.mission), "".join(pages), _hints(task, home))
 
 
 # ------------------------------------------------------------------- desk
@@ -176,9 +180,9 @@ def _side():
 # -------------------------------------------------------------- one lab
 
 def _strip(the_lab):
-    return '<nav class="lab-strip" aria-label="The five tasks"><ol>%s</ol></nav>' % "".join(
+    return '<nav class="lab-strip" aria-label="The %s tasks"><ol>%s</ol></nav>' % (MANY.lower(), "".join(
         '<li><a href="#task-%d"><span class="lab-n" aria-hidden="true">%d</span><span class="lab-lv">%s</span><b>%s</b></a></li>'
-        % (i, i, model.LEVELS[i - 1], esc(t.title)) for i, t in enumerate(the_lab.tasks, 1))
+        % (i, i, model.LEVELS[i - 1], esc(t.title)) for i, t in enumerate(the_lab.tasks, 1)))
 
 
 def _data(the_lab, following):
@@ -227,9 +231,9 @@ def hub_body():
             if x.year != year:
                 continue
             tasks = "".join("<li>%s</li>" % esc(t.title) for t in x.tasks)
-            cards.append('<li><a class="lab-card is-%s" href="%s" data-lab="%s"><span class="lab-card-tool">%s</span><b>%s</b>'
+            cards.append('<li><a class="lab-card is-%s" href="%s" data-lab="%s" data-tasks="%d"><span class="lab-card-tool">%s</span><b>%s</b>'
                          '<ol>%s</ol><span class="lab-card-done"></span></a></li>'
-                         % (x.tool, x.url, x.slug, TOOL[x.tool], esc(x.lesson), tasks))
+                         % (x.tool, x.url, x.slug, len(x.tasks), TOOL[x.tool], esc(x.lesson), tasks))
         years.append('<section class="lab-year" aria-labelledby="y%d"><h2 id="y%d">Year %d</h2><ul>%s</ul></section>' % (year, year, year, "".join(cards)))
     return """<div class="lab lab-hub"><div class="lab-wrap">
 %s
@@ -246,7 +250,7 @@ def home_band():
       <div class="ty-band-text">
         <span class="eyebrow">%s Years 7, 8 and 9</span>
         <h2 id="lab-band-h">Coding Lab</h2>
-        <p class="lead">%d Scratch and Python tasks, from step by step to a challenge.</p>
+        <p class="lead">%d Scratch and Python tasks, from step by step to an expert challenge.</p>
         <div class="btn-row"><a class="btn btn-primary" href="%s">%s Start coding</a></div>
       </div>
       <a class="ty-band-art" href="%s" tabindex="-1" aria-hidden="true"><img src="/assets/img/coding-lab.webp" width="1120" height="630" loading="lazy" decoding="async" alt=""></a>
@@ -277,24 +281,25 @@ def build(register, add_search, topics, home):
         name = "%s: %s" % (TOOL[x.tool], x.lesson)
         write(x.url, layout(
             title="%s: Year %d %s Tasks" % (x.lesson, x.year, TOOL[x.tool]), path=x.url, extra_head=head, active="/ks3/",
-            description="Five %s tasks on %s for Year %d: %s." % (TOOL[x.tool], x.lesson.lower(), x.year, ", ".join(t.title for t in x.tasks)),
+            description="%s %s tasks on %s for Year %d, from %s to %s. %s" % (
+                MANY, TOOL[x.tool], x.lesson.lower(), x.year, x.tasks[0].title, x.tasks[-1].title, ABOUT[x.tool]),
             scripts=["/assets/js/snap.js", "/assets/js/lab.js"], body=lab_body(x, before, after, topics[x.topic], home),
             jsonld=[crumbs_ld([("Home", "/"), ("Coding Lab", PATH), (name, None)]), {
                 "@context": "https://schema.org", "@type": "LearningResource", "name": "Coding Lab: %s" % name, "learningResourceType": "Programming tasks",
                 "educationalLevel": "Key Stage 3, Year %d" % x.year, "teaches": x.lesson, "isAccessibleForFree": True, "inLanguage": "en-GB"}]))
         register(x.url, 0.8, "monthly")
-        add_search("Coding Lab, %s" % name, x.url, "Five Year %d tasks: %s" % (x.year, ", ".join(t.title for t in x.tasks)),
+        add_search("Coding Lab, %s" % name, x.url, "%s Year %d tasks: %s" % (MANY, x.year, ", ".join(t.title for t in x.tasks)),
                    "coding lab %s tasks practice programming editor year %d ks3" % (x.tool, x.year))
 
 
 # ---------------------------------------------- cards that lead to a lab
 
 def card(the_lab):
-    """After a lesson on its topic page: the way into its five tasks."""
-    return ('<a class="lab-cta" href="%s" data-lab="%s"><span class="lab-cta-art" aria-hidden="true">%s</span>'
-            '<span class="lab-cta-txt"><b>Coding Lab</b><span>Five %s tasks: %s to %s</span><span class="lab-card-done"></span></span>'
+    """After a lesson on its topic page: the way into its tasks."""
+    return ('<a class="lab-cta" href="%s" data-lab="%s" data-tasks="%d"><span class="lab-cta-art" aria-hidden="true">%s</span>'
+            '<span class="lab-cta-txt"><b>Coding Lab</b><span>%s %s tasks: %s to %s</span><span class="lab-card-done"></span></span>'
             '<span class="lab-cta-go">Code it %s</span></a>') % (
-        the_lab.url, the_lab.slug, ico("i-code"), TOOL[the_lab.tool], esc(the_lab.tasks[0].title), esc(the_lab.tasks[-1].title), ico("i-arrow-right"))
+        the_lab.url, the_lab.slug, len(the_lab.tasks), ico("i-code"), MANY, TOOL[the_lab.tool], esc(the_lab.tasks[0].title), esc(the_lab.tasks[-1].title), ico("i-arrow-right"))
 
 
 def attach_cards(topics):

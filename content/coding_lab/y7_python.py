@@ -1,4 +1,4 @@
-"""Coding Lab, Year 7 Python: fifteen tasks, five for each lesson."""
+"""Coding Lab, Year 7 Python: 21 tasks, seven for each lesson."""
 from .model import C, H, Lab, PyTask, S
 
 # ------------------------------------------------------ Output and variables
@@ -209,6 +209,140 @@ OUTPUT = Lab(
                 ('friends = 12\nprint(friends * 3.5)\nprint(friends * 1.25)\nprint(friends * 3.5 + friends * 1.25)', 2),
                 ('friends = 12\nprint(12 * 3.5)\nprint(12 * 1.25)\nprint(12 * 3.5 + 12 * 1.25 + 30)\nprint(100 - 87)', 3),
             ]),
+        PyTask(
+            "Mission to Mars",
+            "Plan a trip to Mars, and print the report that the crew will read.",
+            code='''
+                ship = "Red Falcon"                           #@1
+                crew = 5
+                days = 210
+                print("*** MISSION TO MARS ***")              #@2
+                print("Ship:", ship)
+                print("Crew:", crew)
+                print("Days to get there:", days)
+                hours = days * 24                             #@3
+                print("Hours to get there:", hours)
+                meals = crew * days * 3                       #@4
+                print("Meals to pack:", meals)
+                water = crew * days * 4                       #@5
+                print("Litres of water:", water)
+                fuel = 100                                    #@6
+                print("Fuel at the start:", fuel)
+                fuel = fuel - 60                              #@7
+                print("Fuel after lift off:", fuel)
+                fuel = fuel - 25
+                print("Fuel after landing:", fuel)
+                print("3... 2... 1... LIFT OFF!")             #@8
+            ''',
+            steps=[
+                S("Store three facts: a name for your ship, a crew of 5, and a journey of 210 days."),
+                S("Print a heading, then one line for each fact.", run=[]),
+                S("There are 24 hours in a day: work out how many hours the journey takes, and print it.", run=[],
+                  code='''
+                    weeks = 6
+                    lessons = weeks * 5
+                    print("Lessons:", lessons)
+                  '''),
+                S("Everyone on board eats 3 meals a day: work out how many meals to pack, and print it.", run=[],
+                  code='''
+                    classes = 4
+                    pupils = 30
+                    books = classes * pupils * 2
+                    print("Books:", books)
+                  '''),
+                S("Everyone also needs 4 litres of water a day: work it out in the same way.", run=[]),
+                S("The ship sets off with 100 percent of its fuel: store it in `fuel`, and print it.", run=[]),
+                S("Lift off uses 60 and landing uses 25: take each one away from `fuel`, and print what is left each time.", run=[],
+                  code='''
+                    battery = 100
+                    battery = battery - 30
+                    print("Battery after the film:", battery)
+                  '''),
+                S("Make it yours: finish with a countdown and a message from the crew."),
+            ],
+            checks=[
+                C("The report prints the ship, the crew and the days", "Put each variable after a comma: `print(\"Crew:\", crew)`.",
+                  uses={"printed variable": 3}, has=[5, 210]),
+                C("The journey takes 5040 hours", "Multiply `days` by 24.", has=[5040]),
+                C("You pack 3150 meals and 4200 litres of water", "Multiply the crew by the days, then by 3 for the meals and by 4 for the water.",
+                  has=[3150, 4200]),
+                C("The fuel goes from 100 to 40, then to 15", "Print `fuel`, take 60 away and print it again, then do the same with 25.",
+                  order=["100", "40", "15"], uses={"variable maths": 5}),
+                C("With a crew of 7, the meals and the water change by themselves", "Use the variable `crew` in your sums, not the number 5.",
+                  swap=[5, 7], has=[4410, 5880]),
+            ],
+            hints=[
+                H("Every sum has the same three parts: a name, an equals sign, and the maths. Then `print` shows the name."),
+                H("If you see `NameError`, check that the variable is spelled the same way everywhere."),
+            ],
+            right=['crew = 5\ndays = 210\nship = "Nova"\nprint(ship, crew, days)\nh = days * 24\nprint(h)\nprint(crew * 3 * days)\nprint(4 * crew * days)\n'
+                   'fuel = 100\nprint(fuel)\nfuel -= 60\nprint(fuel)\nfuel -= 25\nprint(fuel)'],
+            wrong=[
+                ('crew = 5\ndays = 210\nprint("Ship, crew and days")\nprint(days * 24)', 1),
+                ('ship = "Nova"\ncrew = 5\ndays = 210\nprint(ship, crew, days)\nhours = days * 12\nprint(hours)', 2),
+                ('ship = "Nova"\ncrew = 5\ndays = 210\nprint(ship, crew, days)\nprint(days * 24)\nmeals = days * 3\nwater = days * 4\nprint(meals, water)', 3),
+                ('ship = "Nova"\ncrew = 5\ndays = 210\nprint(ship, crew, days)\nprint(days * 24, crew * days * 3, crew * days * 4)\n'
+                 'fuel = 100\nprint(fuel)\na = fuel - 60\nprint(a)\nb = fuel - 25\nprint(b)', 4),
+                ('ship = "Nova"\ncrew = 5\ndays = 210\nprint(ship, crew, days)\nprint(days * 24)\nprint(5 * days * 3)\nprint(5 * days * 4)\n'
+                 'fuel = 100\nprint(fuel)\nfuel = fuel - 60\nprint(fuel)\nfuel = fuel - 25\nprint(fuel)', 5),
+            ]),
+        PyTask(
+            "Film marathon",
+            "Plan an afternoon of films with your friends, down to the last minute and the last penny.",
+            code='''
+                film1 = 95
+                film2 = 142
+                film3 = 108
+                rest = 20
+                friends = 6
+                snacks = 4.25
+                money = 30
+                minutes = film1 + film2 + film3 + rest * 2
+                hours = minutes // 60
+                left = minutes % 60
+                cost = friends * snacks
+                print("FILM MARATHON")
+                print("Minutes in all:", minutes)
+                print("That is", hours, "hours and", left, "minutes")
+                print("It ends at", 13 + hours, ":", left)
+                print("Snacks cost:", cost)
+                print("Money left:", money - cost)
+            ''',
+            steps=[
+                S("The three films last 95, 142 and 108 minutes, with a 20 minute break after the first and after the second."),
+                S("Print how long it all takes in minutes, then print it again in hours and minutes."),
+                S("It starts at 13:00, so print the hour and the minute when it ends."),
+                S("Six friends each have snacks for 4.25: print what that costs, and what is left from 30 pounds."),
+                S("When one film gets longer, every answer must change by itself."),
+            ],
+            checks=[
+                C("It takes 385 minutes in all", "Add the three films and both breaks: that is two lots of 20.", has=[385]),
+                C("That is 6 hours and 25 minutes", "Use `//` for the full hours and `%` for the minutes left over: open the first hint.", has=[6, 25]),
+                C("It ends at 19:25", "Add the full hours to 13, and print the minutes after it.", has=[19, 25]),
+                C("The snacks cost 25.5, with 4.5 left", "Multiply 4.25 by the number of friends, then take that away from 30.", has=[25.5, 4.5]),
+                C("With a film of 148 minutes in place of 108, everything still works", "Store each film in a variable of its own, and use those names in the sums.",
+                  swap=[108, 148], has=[425, 7, 5, 20]),
+            ],
+            hints=[
+                H("`//` counts the full groups, and `%` gives what is left over.", '''
+                    eggs = 20
+                    boxes = eggs // 6
+                    spare = eggs % 6
+                    print("Full boxes:", boxes)
+                    print("Eggs left over:", spare)
+                ''', run=[]),
+                H("There are 60 minutes in an hour, so 60 takes the place of the 6 eggs in a box."),
+                H("Work out all the minutes first, in one variable. Everything about time comes from that one number."),
+            ],
+            right=['a = 95\nb = 142\nc = 108\nt = a + 20 + b + 20 + c\nprint(t)\nprint(t // 60, "h", t % 60, "min")\nprint(str(13 + t // 60) + ":" + str(t % 60))\n'
+                   'x = 6 * 4.25\nprint(x)\nprint(30 - x)'],
+            wrong=[
+                ('a = 95\nb = 142\nc = 108\nt = a + b + c + 20\nprint(t)', 1),
+                ('a = 95\nb = 142\nc = 108\nt = a + b + c + 40\nprint(t)\nprint(t / 60)', 2),
+                ('a = 95\nb = 142\nc = 108\nt = a + b + c + 40\nprint(t)\nh = t // 60\nm = t % 60\nprint(h, m)\nprint(12 + h, m)', 3),
+                ('a = 95\nb = 142\nc = 108\nt = a + b + c + 40\nprint(t)\nh = t // 60\nm = t % 60\nprint(h, m)\nprint(13 + h, m)\nprint(6 * 4.25)\nprint(6 * 4.25 - 30)', 4),
+                ('film1 = 95\nfilm2 = 142\nfilm3 = 108\nprint(385)\nprint(6, 25)\nprint(19, 25)\nprint(6 * 4.25)\nprint(30 - 6 * 4.25)', 5),
+            ]),
     ])
 
 # ------------------------------------------------------ Input and data types
@@ -409,6 +543,128 @@ INPUT = Lab(
                  'total = s * t + c\nprint(p, total, total / 30)', 2),
                 ('p = input("Where? ")\ns = int(input("Students? "))\nt = float(input("Ticket? "))\nc = float(input("Coach? "))\n'
                  'total = s * t + c\nprint(total, total / s)', 3),
+            ]),
+        PyTask(
+            "Bake sale",
+            "Plan a cookie sale: what to buy, what to charge, and how much you will make.",
+            code='''
+                baker = input("Who is baking? ")                          #@1
+                batches = int(input("How many batches of cookies? "))     #@2
+                cookies = batches * 12                                    #@3
+                print(baker, "will bake", cookies, "cookies.")
+                print("Flour:", batches * 240, "g")                       #@4
+                print("Butter:", batches * 120, "g")
+                print("Sugar:", batches * 100, "g")
+                price = float(input("Price of one cookie? "))             #@5
+                money = cookies * price                                   #@6
+                print("Money from the sale:", money)
+                cost = batches * 2.25                                     #@7
+                print("Spent on ingredients:", cost)
+                print("Profit:", money - cost)                            #@8
+            ''',
+            demo=["Zara", "3", "0.50"],
+            steps=[
+                S("Ask who is baking, and keep the answer in a variable.", run=["Zara"]),
+                S("Ask how many batches they will bake, and turn the answer into a whole number.", run=["Zara", "3"],
+                  code='''
+                    pages = int(input("How many pages? "))
+                    print("Two books have", pages * 2, "pages.")
+                  '''),
+                S("One batch makes 12 cookies: print the baker's name, and how many cookies there will be.", run=["Zara", "3"]),
+                S("One batch needs 240 g of flour, 120 g of butter and 100 g of sugar: print how much of each to buy.", run=["Zara", "3"]),
+                S("Ask what one cookie will cost: a price has a decimal point, so use `float`.", run=["Zara", "3", "0.50"],
+                  code='''
+                    metres = float(input("How tall are you in metres? "))
+                    print("In centimetres:", metres * 100)
+                  '''),
+                S("Work out the money you get if every cookie is sold, and print it.", run=["Zara", "3", "0.50"]),
+                S("The ingredients for each batch cost 2.25: print how much you will spend.", run=["Zara", "3", "0.50"]),
+                S("Profit is the money you keep: take what you spend away from what you get, and print it.", run=["Zara", "3", "0.50"]),
+            ],
+            checks=[
+                C("3 batches make 36 cookies, and 5 make 60", "Turn the answer into a number with `int`, then multiply it by 12.",
+                  tests=[{"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "3"], [["price", "cost", "charge", "sell", "much", "one"], "0.5"]], "has": ["zed", 36]},
+                         {"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "5"], [["price", "cost", "charge", "sell", "much", "one"], "0.5"]], "has": [60]}]),
+                C("3 batches need 720 g of flour, 360 g of butter and 300 g of sugar", "Multiply each amount by the number of batches, not by the number of cookies.",
+                  type=[[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "3"], [["price", "cost", "charge", "sell", "much", "one"], "0.5"]], has=[720, 360, 300]),
+                C("36 cookies at 0.50 bring in 18", "Use `float` for the price, then multiply it by the number of cookies.",
+                  tests=[{"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "3"], [["price", "cost", "charge", "sell", "much", "one"], "0.50"]], "has": [18]},
+                         {"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "5"], [["price", "cost", "charge", "sell", "much", "one"], "0.75"]], "has": [45]}]),
+                C("The profit is 11.25 for 3 batches at 0.50", "Spend 2.25 for each batch, then take that away from the money you get.",
+                  tests=[{"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "3"], [["price", "cost", "charge", "sell", "much", "one"], "0.50"]], "has": [6.75, 11.25]},
+                         {"type": [[["who", "name", "baker", "chef"], "Zed"], [["batch", "how many"], "5"], [["price", "cost", "charge", "sell", "much", "one"], "0.75"]], "has": [33.75]}]),
+            ],
+            hints=[
+                H("`int` is for whole numbers, like batches. `float` is for numbers with a decimal point, like prices."),
+                H("Give each answer a clear name, such as `money` and `cost`, so the last sum reads like a sentence."),
+            ],
+            right=['n = input("Name? ")\nb = int(input("How many batches? "))\nc = b * 12\nprint(n + " makes " + str(c))\nf = b * 240\nprint(f, b * 120, b * 100)\n'
+                   'p = float(input("Cost of a cookie? "))\nprint(c * p)\ns = b * 2.25\nprint(s)\nprint(c * p - s)'],
+            wrong=[
+                ('n = input("Name? ")\nb = input("How many batches? ")\nprint(n, "makes", b * 12)', 1),
+                ('n = input("Name? ")\nb = int(input("How many batches? "))\nc = b * 12\nprint(n, c)\nprint(c * 240, c * 120, c * 100)\np = float(input("Price? "))\nprint(c * p)', 2),
+                ('n = input("Name? ")\nb = int(input("How many batches? "))\nc = b * 12\nprint(n, c)\nprint(b * 240, b * 120, b * 100)\np = float(input("Price? "))\nprint(b * p)', 3),
+                ('n = input("Name? ")\nb = int(input("How many batches? "))\nc = b * 12\nprint(n, c)\nprint(b * 240, b * 120, b * 100)\np = float(input("Price? "))\nprint(c * p)\nprint(c * p - 2.25)', 4),
+            ]),
+        PyTask(
+            "Cash machine",
+            "Program a cash machine that pays any amount with as few notes as possible.",
+            code='''
+                name = input("What is your name? ")
+                balance = float(input("How much is in your account? "))
+                amount = int(input("How much do you want? "))
+                twenties = amount // 20
+                left = amount % 20
+                tens = left // 10
+                left = left % 10
+                fives = left // 5
+                coins = left % 5
+                print("Here is your money,", name)
+                print("20 pound notes:", twenties)
+                print("10 pound notes:", tens)
+                print("5 pound notes:", fives)
+                print("1 pound coins:", coins)
+                print("Notes in all:", twenties + tens + fives)
+                print("New balance:", balance - amount)
+            ''',
+            demo=["Omar", "150.75", "98"],
+            steps=[
+                S("Ask for the customer's name, how much is in their account, and how many pounds they want."),
+                S("Pay with as many 20 pound notes as you can, then 10 pound notes, then 5 pound notes, then 1 pound coins."),
+                S("Print how many there are of each, then how many notes there are in all."),
+                S("Use the customer's name in a message, and print their new balance."),
+            ],
+            checks=[
+                C("178 pounds starts with eight 20 pound notes", "`amount // 20` counts how many full 20s there are.",
+                  type=[[["name", "who"], "Zed"], [["want", "take", "withdraw"], "178"], [["account", "balance", "have", "bank"], "300.5"]], has=[8]),
+                C("The rest of 178 is one 10, one 5 and three coins", "After the 20s, work with the money that is left, not with the whole amount.",
+                  tests=[{"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "178"], [["account", "balance", "have", "bank"], "300.5"]], "has": [1, 3], "hasnt": [17, 35]},
+                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "94"], [["account", "balance", "have", "bank"], "300.5"]], "has": [4, 1, 0], "hasnt": [9, 18]},
+                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "65"], [["account", "balance", "have", "bank"], "300.5"]], "has": [3, 0, 1], "hasnt": [6, 13]}]),
+                C("195 pounds is 11 notes in all", "Add the three kinds of note together, and leave the coins out.",
+                  tests=[{"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "195"], [["account", "balance", "have", "bank"], "300.5"]], "has": [11]},
+                         {"type": [[["name", "who"], "Zed"], [["want", "take", "withdraw"], "239"], [["account", "balance", "have", "bank"], "300.5"]], "has": [13]}]),
+                C("The customer sees their name and their new balance", "Use `float` for the balance, because it has pence in it, and take the amount away.",
+                  type=[[["name", "who"], "Zed"], [["want", "take", "withdraw"], "178"], [["account", "balance", "have", "bank"], "200.5"]], has=["zed", 22.5]),
+            ],
+            hints=[
+                H("`//` counts the full groups, and `%` gives what is left over.", '''
+                    beads = 47
+                    bags = beads // 20
+                    left = beads % 20
+                    print("Bags of 20:", bags)
+                    print("Beads left:", left)
+                ''', run=[]),
+                H("Do the same thing again with what is left: first with 10, and then with 5."),
+                H("The balance can have pence in it, so it needs `float`. The amount is whole pounds, so it needs `int`."),
+            ],
+            right=['who = input("Name: ")\nbank = float(input("Balance: "))\nm = int(input("Pounds to take out: "))\na = m // 20\nb = (m % 20) // 10\nc = (m % 10) // 5\nd = m % 5\n'
+                   'print("Hello", who)\nprint(a, b, c, d)\nprint(a + b + c)\nprint(bank - m)'],
+            wrong=[
+                ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nprint(a / 20)\nprint(n, b - a)', 1),
+                ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nprint(a // 20, a // 10, a // 5, a % 5)\nprint(n, b - a)', 2),
+                ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nt = a // 20\nr = a % 20\nu = r // 10\nr = r % 10\nf = r // 5\nc = r % 5\nprint(t, u, f, c)\nprint(t + u + f + c + 1)\nprint(n, b - a)', 3),
+                ('n = input("Name? ")\nb = float(input("Balance? "))\na = int(input("How much do you want? "))\nt = a // 20\nr = a % 20\nu = r // 10\nr = r % 10\nf = r // 5\nc = r % 5\nprint(t, u, f, c)\nprint(t + u + f)\nprint(n, b)', 4),
             ]),
     ])
 
@@ -636,6 +892,154 @@ DECIDE = Lab(
                 ('d = input("left or right? ")\nif d == "up":\n    e = input("?")\n    if e == "a":\n        print("x")\n    else:\n        print("y")\nelse:\n    print("You are lost")', 1),
                 ('d = input("left or right? ")\nif d == "left":\n    print("You win")\nelse:\n    print("You lose")', 2),
                 ('d = input("left or right? ")\nif d == "left":\n    e = input("Up? ")\n    if e == "up":\n        print("Win")\nelse:\n    print("Lose")', 3),
+            ]),
+        PyTask(
+            "Pizza shop",
+            "Take an order for a pizza, and work out the price one choice at a time.",
+            code='''
+                size = input("small, medium or large? ")                #@1
+                if size == "small":                                     #@2
+                    price = 7
+                elif size == "medium":
+                    price = 9
+                else:
+                    price = 12
+                print("Your pizza is", price)                           #@3
+                toppings = int(input("How many extra toppings? "))      #@4
+                price = price + toppings * 1.5
+                print("With toppings:", price)
+                home = input("Delivered to your home, yes or no? ")     #@5
+                if home == "yes":
+                    price = price + 2
+                    print("With delivery:", price)
+                if price >= 15:                                         #@6
+                    price = price - 3
+                    print("Big order: 3 pounds off!")
+                print("Total to pay:", price)                           #@7
+            ''',
+            demo=["large", "2", "yes"],
+            steps=[
+                S("Ask which size they would like: small, medium or large."),
+                S("Set `price` to 7 for a small pizza, 9 for a medium one, and 12 for a large one.",
+                  code='''
+                    day = input("Fri, Sat or Sun? ")
+                    if day == "Fri":
+                        opens = 9
+                    elif day == "Sat":
+                        opens = 10
+                    else:
+                        opens = 11
+                    print("We open at", opens)
+                  '''),
+                S("Print the price, then run it three times to test every size.", run=[["small"], ["medium"], ["large"]]),
+                S("Ask how many extra toppings they want, add 1.50 to the price for each one, and print it.", run=["small", "2"],
+                  code='''
+                    price = 40
+                    games = int(input("How many extra games? "))
+                    price = price + games * 25
+                    print("Price now:", price)
+                  '''),
+                S("Ask if they want it delivered, yes or no: if they do, add 2 pounds and print the price again.", run=[["small", "2", "yes"], ["small", "2", "no"]]),
+                S("If the price has reached 15 pounds or more, take 3 pounds off and tell them.", run=["large", "2", "yes"]),
+                S("Print the total to pay.", run=["large", "2", "yes"]),
+                S("Test the edge: 14.5 gets nothing off, but exactly 15 does.", run=[["small", "5", "no"], ["medium", "4", "no"]], code=False),
+            ],
+            checks=[
+                C("A small pizza is 7, a medium 9 and a large 12", "Use `if`, `elif` and `else`, with one price in each.",
+                  tests=[{"type": [[["topping", "extra"], "0"], [["deliver", "home"], "no"], s], "has": [p]} for s, p in (("small", 7), ("medium", 9), ("large", 12))]),
+                C("Each topping adds 1.50", "Multiply the number of toppings by 1.5, and add that to `price`.",
+                  tests=[{"type": [[["topping", "extra"], "2"], [["deliver", "home"], "no"], "small"], "has": [10]},
+                         {"type": [[["topping", "extra"], "1"], [["deliver", "home"], "no"], "medium"], "has": [10.5]}]),
+                C("Delivery adds 2 pounds, but only when they say yes", "Use `if home == \"yes\":` and add 2 inside it.",
+                  tests=[{"type": [[["topping", "extra"], "0"], [["deliver", "home"], "yes"], "small"], "has": [9]},
+                         {"type": [[["topping", "extra"], "0"], [["deliver", "home"], "no"], "small"], "has": [7], "hasnt": [9]}]),
+                C("15 pounds or more gets 3 pounds off, and 14.5 does not", "Test `price >= 15` after the toppings and the delivery have been added.",
+                  tests=[{"type": [[["topping", "extra"], "4"], [["deliver", "home"], "no"], "medium"], "has": [12]},
+                         {"type": [[["topping", "extra"], "2"], [["deliver", "home"], "yes"], "large"], "has": [14]},
+                         {"type": [[["topping", "extra"], "5"], [["deliver", "home"], "no"], "small"], "has": [14.5], "hasnt": [11.5]}]),
+            ],
+            hints=[
+                H("The order matters: set the price first, add things to it, then test for the money off."),
+                H("Each new question needs an `if` of its own that starts at the edge, not inside the one before."),
+            ],
+            right=['s = input("Size? ")\np = 12\nif s == "small":\n    p = 7\nif s == "medium":\n    p = 9\nt = int(input("Toppings? "))\nd = input("Delivery? ")\np = p + 1.5 * t\n'
+                   'if d == "yes":\n    p += 2\nif p >= 15:\n    p -= 3\nprint(p)'],
+            wrong=[
+                ('s = input("Size? ")\nif s == "small":\n    p = 7\nelse:\n    p = 9\nt = int(input("Toppings? "))\nd = input("Delivery? ")\nprint(p + 1.5 * t)', 1),
+                ('s = input("Size? ")\nif s == "small":\n    p = 7\nelif s == "medium":\n    p = 9\nelse:\n    p = 12\nt = int(input("Toppings? "))\np = p + 1.5\nd = input("Delivery? ")\nprint(p)', 2),
+                ('s = input("Size? ")\nif s == "small":\n    p = 7\nelif s == "medium":\n    p = 9\nelse:\n    p = 12\nt = int(input("Toppings? "))\np = p + 1.5 * t\nd = input("Delivery? ")\np = p + 2\nprint(p)', 3),
+                ('s = input("Size? ")\nif s == "small":\n    p = 7\nelif s == "medium":\n    p = 9\nelse:\n    p = 12\nt = int(input("Toppings? "))\np = p + 1.5 * t\nd = input("Delivery? ")\nif d == "yes":\n    p = p + 2\nif p > 15:\n    p = p - 3\nprint(p)', 4),
+            ]),
+        PyTask(
+            "Smart home",
+            "Write the brain of a smart home: it decides about the heating, the lights and the alarm.",
+            code='''
+                temp = int(input("What is the temperature? "))
+                hour = int(input("What hour is it, 0 to 23? "))
+                home = input("Is anyone at home, yes or no? ")
+                if temp < 5:
+                    print("Heating on")
+                elif temp < 18 and home == "yes":
+                    print("Heating on")
+                else:
+                    print("Heating off")
+                if home == "yes" and (hour >= 18 or hour < 7):
+                    print("Lights on")
+                else:
+                    print("Lights off")
+                if home == "no":
+                    print("Alarm on")
+                else:
+                    print("Alarm off")
+            ''',
+            demo=["12", "20", "yes"],
+            steps=[
+                S("Ask for the temperature, the hour from 0 to 23, and whether anyone is at home, yes or no."),
+                S("The heating is on when it is under 18 degrees and somebody is at home."),
+                S("Under 5 degrees the heating is on even when the house is empty, so that the pipes do not freeze."),
+                S("The lights are on when somebody is at home and it is dark: from hour 18 onwards, or before hour 7."),
+                S("The alarm is on when nobody is at home."),
+                S("Print `Heating on` or `Heating off`, then the same for `Lights` and `Alarm`."),
+            ],
+            checks=[
+                C("With somebody at home, the heating is on at 17 degrees and off at 18", "Use `temp < 18`, joined with `and` to a test for somebody being at home.",
+                  tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], t], [["hour", "time", "clock"], "12"], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": [w]}
+                         for t, w in (("17", "heating on"), ("18", "heating off"), ("6", "heating on"))]),
+                C("In an empty house, the heating is on at 4 degrees and off at 5", "Test for under 5 first, by itself, before you ask whether anyone is at home.",
+                  tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], t], [["hour", "time", "clock"], "12"], [["home", "anyone", "anybody", "somebody", "house"], "no"]], "has": [w]}
+                         for t, w in (("4", "heating on"), ("5", "heating off"), ("12", "heating off"))]),
+                C("The lights are on at 18, 23 and 6, and off at 7 and 17", "It is dark when `hour >= 18 or hour < 7`: put brackets round both parts.",
+                  tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], h], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": [w]}
+                         for h, w in (("18", "lights on"), ("23", "lights on"), ("6", "lights on"), ("7", "lights off"), ("17", "lights off"))]),
+                C("An empty house has its lights off and its alarm on, day and night", "The lights need somebody at home as well as the dark. The alarm needs an empty house.",
+                  tests=[{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], h], [["home", "anyone", "anybody", "somebody", "house"], "no"]],
+                          "has": ["lights off", "alarm on"]} for h in ("22", "3", "12")]
+                  + [{"type": [[["temp", "degree", "cold", "warm", "hot"], "20"], [["hour", "time", "clock"], "22"], [["home", "anyone", "anybody", "somebody", "house"], "yes"]], "has": ["alarm off"]}]),
+            ],
+            hints=[
+                H("`and` needs both parts to be true.", '''
+                    age = 13
+                    height = 150
+                    if age >= 12 and height >= 140:
+                        print("You can ride")
+                    else:
+                        print("Not today")
+                ''', run=[]),
+                H("`or` needs only one part to be true.", '''
+                    day = "Sat"
+                    if day == "Sat" or day == "Sun":
+                        print("No school today")
+                ''', run=[]),
+                H("Give the heating, the lights and the alarm an `if` each, so that one never hides another."),
+                H("For the heating, test under 5 with `if`, then under 18 with `elif`, and finish with `else`."),
+            ],
+            right=['t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 5 or (t < 18 and p == "yes"):\n    print("Heating on")\nelse:\n    print("Heating off")\n'
+                   'if p == "yes":\n    print("Alarm off")\n    if h < 7:\n        print("Lights on")\n    elif h >= 18:\n        print("Lights on")\n    else:\n        print("Lights off")\nelse:\n    print("Alarm on")\n    print("Lights off")'],
+            wrong=[
+                ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t <= 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")', 1),
+                ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")', 2),
+                ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 5 or t < 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")\nif p == "yes" and h >= 18:\n    print("Lights on")\nelse:\n    print("Lights off")', 3),
+                ('t = int(input("Temperature: "))\nh = int(input("Hour: "))\np = input("Anyone home? ")\nif t < 5 or t < 18 and p == "yes":\n    print("Heating on")\nelse:\n    print("Heating off")\nif p == "yes" and h >= 18 or h < 7:\n    print("Lights on")\nelse:\n    print("Lights off")\nif p == "no":\n    print("Alarm on")\nelse:\n    print("Alarm off")', 4),
             ]),
     ])
 

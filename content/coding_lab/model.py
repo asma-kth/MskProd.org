@@ -1,13 +1,17 @@
 """What a Coding Lab is made of, and the rules every task must keep.
 
 A lab belongs to one lesson (one section of a Key Stage 3 topic page) and has
-five tasks, each with less help than the one before it:
+seven tasks. The first five each give less help than the one before, and the
+last two are longer:
 
-    1 Step by step   every line or block is pictured
-    2 Fill the gaps  the picture hides the parts to work out
-    3 Change it      a finished example, then changes to make to it
-    4 Build it       the steps in words, with a picture of each result
-    5 Challenge      what it must do, with hints to open if stuck
+    1 Step by step      every line or block is pictured
+    2 Fill the gaps     the picture hides the parts to work out
+    3 Change it         a finished example, then changes to make to it
+    4 Build it          the steps in words, with a picture of each result
+    5 Challenge         what it must do, with hints to open if stuck
+    6 Big project       a longer program, built like Task 4 in more steps, with
+                        each new idea pictured in another program
+    7 Expert challenge  the hardest: what it must do, with hints, like Task 5
 
 Python tasks are written as one program whose lines are marked with the step
 that adds them (#@2), or the steps they are there for (#@2-5, for a line a later
@@ -19,7 +23,8 @@ import re
 
 from . import blocks, runner
 
-LEVELS = ["Step by step", "Fill the gaps", "Change it", "Build it", "Challenge"]
+LEVELS = ["Step by step", "Fill the gaps", "Change it", "Build it", "Challenge", "Big project", "Expert challenge"]
+BRIEF = (4, 6)          # the levels, counted from 0, that say what to make and leave how to the student
 MARK = re.compile(r"\s*#@(\d+)(?:-(\d+))?\s*$")
 GAP = re.compile(r"\{\{(.*?)\}\}")
 RING = re.compile(r"«(.*?)»")
@@ -66,7 +71,8 @@ class C(object):
 
 
 class H(object):
-    """A hint: a sentence, and perhaps a few lines that show the pattern."""
+    """A hint: a sentence, and perhaps a few lines that show the pattern. run is
+    what to type into those lines, to picture what they print as well."""
 
     def __init__(self, text, code=None, run=None):
         self.text = text
@@ -160,7 +166,7 @@ class ScTask(object):
 
 
 class Lab(object):
-    """Five tasks for one lesson. topic and lesson are the slug and the section
+    """Seven tasks for one lesson. topic and lesson are the slug and the section
     title of the Key Stage 3 page the lab follows."""
 
     def __init__(self, slug, topic, lesson, year, tool, tasks, lead):
@@ -225,9 +231,9 @@ def check_words(where, task):
 def check_python(where, task, home):
     out = check_words(where, task)
     data = [c.data() for c in task.checks]
-    if not 3 <= len(task.steps) <= 7:
+    if not 3 <= len(task.steps) <= 9:
         out.append("%s: %d steps" % (where, len(task.steps)))
-    if not 2 <= len(task.checks) <= 5:
+    if not 2 <= len(task.checks) <= 6:
         out.append("%s: %d checks" % (where, len(task.checks)))
     if not task.wrong:
         out.append("%s: no wrong program to prove the checks with" % where)
@@ -271,6 +277,11 @@ def check_python(where, task, home):
                 compile(plain(h.code), "hint", "exec")
             except SyntaxError as e:
                 out.append("%s: a hint does not compile: %s" % (where, e))
+                continue
+            if h.run is not None:
+                screen, res = run(plain(h.code), h.run, None, task.seed, None, home)
+                if res["end"] != "done":
+                    out.append("%s: a hint's program ends with %r" % (where, res))
     return out
 
 

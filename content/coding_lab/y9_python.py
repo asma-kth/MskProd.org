@@ -1,4 +1,4 @@
-"""Coding Lab, Year 9 Python: fifteen tasks, five for each lesson."""
+"""Coding Lab, Year 9 Python: 21 tasks, seven for each lesson."""
 from .model import C, H, Lab, PyTask, S
 
 # --------------------------------------------------- Structuring a program
@@ -311,6 +311,216 @@ STRUCTURE = Lab(
                 ('import random\ndef roll():\n    return random.randint(1, 6)\ndef round_winner(a, b):\n    if a > b:\n        return 1\n    if b > a:\n        return 2\n    return 0\ndef show(a, b):\n    print(a, "to", b)\na = 0\nb = 0\nwhile a < 5 and b < 5:\n    w = round_winner(roll(), roll())\n    if w == 1:\n        a = a + 1\n    if w == 2:\n        b = b + 1\n    show(a, b)\nif a > b:\n    print("Player 1 wins")\nelse:\n    print("Player 2 wins")', 3),
                 ('import random\ndef roll():\n    return random.randint(1, 6)\ndef round_winner(a, b):\n    if a > b:\n        return 1\n    if b > a:\n        return 2\n    return 0\na = 0\nb = 0\nwhile a < 3 and b < 3:\n    w = round_winner(roll(), roll())\n    if w == 1:\n        a = a + 1\n    if w == 2:\n        b = b + 1\n    print(a, "to", b)\nif a > b:\n    print("Player 1 wins")\nelse:\n    print("Player 2 wins")', 4),
             ]),
+        PyTask(
+            "Vending machine",
+            "Program a machine that takes real coins, sells a snack and pays back the change.",
+            code='''
+                def show_items():                                       #@1
+                    print("1 Water     80p")
+                    print("2 Crisps    95p")
+                    print("3 Flapjack 120p")
+
+                def price_of(item):                                     #@2
+                    if item == 1:
+                        return 80
+                    if item == 2:
+                        return 95
+                    return 120
+
+                def get_item():                                         #@3
+                    while True:
+                        answer = input("Choose 1, 2 or 3: ")
+                        if answer in ["1", "2", "3"]:
+                            return int(answer)
+                        print("That item is not here.")
+
+                def get_coin():                                         #@4
+                    while True:
+                        answer = input("Coin: ")
+                        if answer in ["5", "10", "20", "50", "100", "200"]:
+                            return int(answer)
+                        print("Coin returned.")
+
+                def take_money(price):                                  #@5
+                    paid = 0
+                    while paid < price:
+                        print("Still to pay:", price - paid)
+                        paid = paid + get_coin()
+                    return paid - price
+
+                def give_change(amount):                                #@7
+                    for coin in [100, 50, 20, 10, 5]:
+                        while amount >= coin:
+                            print("Coin back:", coin)
+                            amount = amount - coin
+
+                show_items()                                            #@1
+                print(price_of(2))                                      #@2-2
+                print("You chose", get_item())                          #@3-3
+                print("You put in", get_coin())                         #@4-4
+                print("Change:", take_money(95))                        #@5-5
+                item = get_item()                                       #@6
+                change = take_money(price_of(item))
+                print("Here is your snack. Change:", change)
+                give_change(change)                                     #@8
+            ''',
+            demo=["2", "50", "3", "100"],
+            steps=[
+                S("Write `show_items()`, which prints three snacks and their prices in pence. Under it, call it.", run=[]),
+                S("Write `price_of(item)`, which returns 80, 95 or 120 for item 1, 2 or 3. Test it with item 2.", run=[],
+                  code='''
+                    def seats_in(room):
+                        if room == 1:
+                            return 30
+                        return 60
+
+                    print(seats_in(1))
+                  '''),
+                S("Write `get_item()`, which keeps asking until it gets 1, 2 or 3, then returns it as an `int`. Test it.", run=["9", "two", "2"],
+                  code='''
+                    def get_day():
+                        while True:
+                            answer = input("Day, 1 to 3: ")
+                            if answer in ["1", "2", "3"]:
+                                return int(answer)
+                            print("Not a day.")
+                  '''),
+                S("Write `get_coin()` in the same way: it takes only 5, 10, 20, 50, 100 and 200 pence.", run=["3", "50"]),
+                S("Write `take_money(price)`: while there is still money to pay, take another coin, then return the change. Test it with 95.", run=["50", "20", "50"]),
+                S("Take the tests out, and join it all up: get an item, take the money for it, and say what the change is.", run=["2", "50", "3", "50"]),
+                S("Write `give_change(amount)`: go through the coins from big to small, and use each one while it still fits.",
+                  code='''
+                    def bag_up(apples):
+                        for size in [12, 6, 1]:
+                            while apples >= size:
+                                print("Bag of", size)
+                                apples = apples - size
+
+                    bag_up(20)
+                  '''),
+                S("Call `give_change` at the end of the main program.", run=["2", "50", "3", "100"]),
+            ],
+            checks=[
+                C("`price_of` returns 80, 95 and 120", "Use an `if` for each item, and `return` the price as a number.",
+                  type=["1", "100"], gives=[["price_of(1)", 80], ["price_of(2)", 95], ["price_of(3)", 120]]),
+                C("Items and coins that are not real are refused", "Test the answer with `in` and a list of what is allowed, before you use `int`.",
+                  type=["7", "two", "2", "3", "", "fifty", "100"], ends=True, has=[5]),
+                C("It asks for coins until there is enough, then works out the change", "Keep a total of what has been paid, and loop while it is less than the price.",
+                  tests=[{"type": ["2", "50", "20", "50"], "ends": True, "has": [25]}, {"type": ["1", "50", "20", "10"], "ends": True}]),
+                C("The change comes back in as few coins as possible", "Start with the biggest coin, and use it while the amount is at least that much.",
+                  tests=[{"type": ["1", "200"], "last": True, "order": ["100", "20"], "hasnt": [50, 10]},
+                         {"type": ["2", "50", "200"], "last": True, "order": ["155", "100", "50", "5"], "hasnt": [20, 10]}]),
+                C("Six functions share the work", "Showing, pricing, asking twice, paying and giving change have a function each.",
+                  uses={"def": 6, "return": 4, "own call": 6}),
+            ],
+            hints=[
+                H("Work in pence, so that every number is whole. One pound is 100."),
+                H("`take_money` calls `get_coin` inside its loop, so one function does part of another one's job."),
+            ],
+            right=['def show():\n    print("Water, crisps, flapjack")\ndef price_of(i):\n    return [80, 95, 120][i - 1]\ndef ask(q, ok):\n    a = input(q)\n    while a not in ok:\n        a = input(q)\n    return int(a)\ndef item():\n    return ask("Item? ", ["1", "2", "3"])\n'
+                   'def pay(p):\n    t = 0\n    while t < p:\n        t += ask("Coin? ", ["5", "10", "20", "50", "100", "200"])\n    return t - p\ndef back(a):\n    print("Change", a)\n    for c in [200, 100, 50, 20, 10, 5]:\n        for n in range(a // c):\n            print(c)\n        a = a % c\n'
+                   'show()\nback(pay(price_of(item())))'],
+            wrong=[
+                ('def price_of(i):\n    print([80, 95, 120][i - 1])\ni = int(input("Item? "))\nprice_of(i)\nc = input("Coin? ")', 1),
+                ('def price_of(i):\n    return [80, 95, 120][i - 1]\ni = int(input("Item? "))\nt = 0\nwhile t < price_of(i):\n    t = t + int(input("Coin? "))\nprint("Change", t - price_of(i))', 2),
+                ('def price_of(i):\n    return [80, 95, 120][i - 1]\ni = int(input("Item? "))\nt = int(input("Coin? "))\nprint("Change", t - price_of(i))', 3),
+                ('def price_of(i):\n    return [80, 95, 120][i - 1]\ni = int(input("Item? "))\nt = 0\nwhile t < price_of(i):\n    t = t + int(input("Coin? "))\nc = t - price_of(i)\nprint("Change", c)\nfor x in [5, 10, 20, 50, 100]:\n    while c >= x:\n        print(x)\n        c = c - x', 4),
+                ('def price_of(i):\n    return [80, 95, 120][i - 1]\ni = input("Item? ")\nwhile i not in ["1", "2", "3"]:\n    i = input("Item? ")\ni = int(i)\nt = 0\nwhile t < price_of(i):\n    c = input("Coin? ")\n    if c in ["5", "10", "20", "50", "100", "200"]:\n        t = t + int(c)\n'
+                 'c = t - price_of(i)\nprint("Change", c)\nfor x in [100, 50, 20, 10, 5]:\n    while c >= x:\n        print(x)\n        c = c - x', 5),
+            ]),
+        PyTask(
+            "Secret code machine",
+            "Build a machine that hides a message by sliding every letter along the alphabet, and gets it back again.",
+            code='''
+                ALPHABET = "abcdefghijklmnopqrstuvwxyz"
+
+                def shift(letter, key):
+                    if letter not in ALPHABET:
+                        return letter
+                    place = (ALPHABET.index(letter) + key) % 26
+                    return ALPHABET[place]
+
+                def encrypt(message, key):
+                    secret = ""
+                    for letter in message.lower():
+                        secret = secret + shift(letter, key)
+                    return secret
+
+                def decrypt(secret, key):
+                    return encrypt(secret, 26 - key)
+
+                def crack(secret):
+                    for key in range(1, 26):
+                        print(key, decrypt(secret, key))
+
+                def get_key():
+                    while True:
+                        answer = input("Key, 1 to 25: ")
+                        if answer.isdigit() and 1 <= int(answer) <= 25:
+                            return int(answer)
+                        print("Type a whole number from 1 to 25.")
+
+                job = input("encrypt, decrypt or crack? ")
+                message = input("Message: ")
+                if job == "encrypt":
+                    print("Result:", encrypt(message, get_key()))
+                elif job == "decrypt":
+                    print("Result:", decrypt(message, get_key()))
+                else:
+                    crack(message)
+            ''',
+            demo=["encrypt", "meet me at 5", "30", "3"],
+            steps=[
+                S("Write `shift(letter, key)`: it returns the letter that many places along the alphabet, and goes round from `z` to `a`."),
+                S("Anything that is not a letter, such as a space or a number, comes back unchanged."),
+                S("Write `encrypt(message, key)`, which shifts every letter and returns the whole message, and `decrypt(secret, key)`, which undoes it."),
+                S("The key must be a whole number from 1 to 25: keep asking until it is."),
+                S("Ask which job to do: `encrypt` or `decrypt` asks for a message and a key, then prints the result."),
+                S("The last job is `crack`, for when the key is lost: print all 25 keys, each with the message it gives."),
+            ],
+            checks=[
+                C("`shift` moves a letter along, and round from `z` to `a`", "Find its place with `index`, add the key, then use `% 26` to go round.",
+                  type=["encrypt", [["key", "number", "shift"], "3"], "hi"], gives=[["shift('a', 3)", "d"], ["shift('m', 1)", "n"], ["shift('z', 1)", "a"], ["shift('y', 5)", "d"]]),
+                C("`encrypt('hello', 3)` gives `khoor`, and spaces and numbers stay", "Build the answer one letter at a time, starting from an empty string.",
+                  type=["encrypt", [["key", "number", "shift"], "3"], "hi"], gives=[["encrypt('hello', 3)", "khoor"], ["encrypt('see you at 9', 1)", "tff zpv bu 9"]]),
+                C("`decrypt` gives back what was hidden, with any key", "Shift the other way: going on by `26 - key` is the same as going back by `key`.",
+                  type=["encrypt", [["key", "number", "shift"], "3"], "hi"], gives=[["decrypt('khoor', 3)", "hello"], ["decrypt(encrypt('meet at noon', 19), 19)", "meet at noon"]]),
+                C("A key that makes no sense is refused", "Test `isdigit()` first, then check that the number is from 1 to 25.",
+                  type=["encrypt", [["key", "number", "shift"], "0"], [["key", "number", "shift"], "26"], [["key", "number", "shift"], "x"], [["key", "number", "shift"], "2"], "cab"], ends=True, has=["ecd"]),
+                C("`crack` shows all 25 answers, and the real message is one of them", "Loop with `for key in range(1, 26):`, and print the key with `decrypt(secret, key)`.",
+                  type=["crack", "khoor zruog"], ends=True, has=["hello world"], order=["1", "jgnnq", "2", "3", "hello world", "24", "25"], lines=25),
+            ],
+            hints=[
+                H("A string has positions, just like a list.", '''
+                    DAYS = "MTWTF"
+                    print(DAYS.index("W"))
+                    print(DAYS[2])
+                    print((4 + 3) % 5)
+                ''', run=[]),
+                H("Build up an answer one piece at a time, and return it after the loop.", '''
+                    def spaced(word):
+                        answer = ""
+                        for letter in word:
+                            answer = answer + letter + " "
+                        return answer
+
+                    print(spaced("code"))
+                ''', run=[]),
+                H("Turn the message into small letters first with `message.lower()`, so that one alphabet is enough."),
+                H("`decrypt` can be one line long, because `encrypt` already does nearly all of the work."),
+            ],
+            right=['def shift(c, k):\n    if c.isalpha():\n        return chr((ord(c) - 97 + k) % 26 + 97)\n    return c\ndef encrypt(m, k):\n    return "".join(shift(c, k) for c in m.lower())\ndef decrypt(m, k):\n    return encrypt(m, -k)\njob = input("encrypt, decrypt or crack? ")\nm = input("Message? ")\n'
+                   'if job == "crack":\n    for k in range(1, 26):\n        print("Key", k, decrypt(m, k))\nelse:\n    k = input("Key? ")\n    while not k.isdigit() or int(k) < 1 or int(k) > 25:\n        k = input("Key? ")\n    print(encrypt(m, int(k)) if job == "encrypt" else decrypt(m, int(k)))'],
+            wrong=[
+                ('A = "abcdefghijklmnopqrstuvwxyz"\ndef shift(c, k):\n    return A[A.index(c) + k]\njob = input("Job? ")\nm = input("Message? ")\nk = int(input("Key? "))\nprint(m)', 1),
+                ('A = "abcdefghijklmnopqrstuvwxyz"\ndef shift(c, k):\n    return A[(A.index(c) + k) % 26]\ndef encrypt(m, k):\n    s = ""\n    for c in m:\n        s = s + shift(c, k)\n    return s\njob = input("Job? ")\nm = input("Message? ")\nk = int(input("Key? "))\nprint(encrypt(m, k))', 2),
+                ('A = "abcdefghijklmnopqrstuvwxyz"\ndef shift(c, k):\n    if c not in A:\n        return c\n    return A[(A.index(c) + k) % 26]\ndef encrypt(m, k):\n    s = ""\n    for c in m:\n        s = s + shift(c, k)\n    return s\ndef decrypt(m, k):\n    return encrypt(m, k)\n'
+                 'job = input("Job? ")\nm = input("Message? ")\nk = int(input("Key? "))\nprint(encrypt(m, k))', 3),
+                ('A = "abcdefghijklmnopqrstuvwxyz"\ndef shift(c, k):\n    if c not in A:\n        return c\n    return A[(A.index(c) + k) % 26]\ndef encrypt(m, k):\n    s = ""\n    for c in m:\n        s = s + shift(c, k)\n    return s\ndef decrypt(m, k):\n    return encrypt(m, -k)\n'
+                 'job = input("Job? ")\nm = input("Message? ")\nk = int(input("Key? "))\nprint(encrypt(m, k))', 4),
+                ('A = "abcdefghijklmnopqrstuvwxyz"\ndef shift(c, k):\n    if c not in A:\n        return c\n    return A[(A.index(c) + k) % 26]\ndef encrypt(m, k):\n    s = ""\n    for c in m:\n        s = s + shift(c, k)\n    return s\ndef decrypt(m, k):\n    return encrypt(m, -k)\n'
+                 'job = input("Job? ")\nm = input("Message? ")\nif job == "crack":\n    for k in range(25):\n        print(k, decrypt(m, k))\nelse:\n    k = int(input("Key? "))\n    print(encrypt(m, k))', 5),
+            ]),
     ])
 
 # --------------------------------------------- 2D lists and dictionaries
@@ -622,6 +832,235 @@ GRIDS = Lab(
                 ('import random\nsea = []\nfor i in range(5):\n    sea.append(["~"] * 5)\na = random.randint(0, 4)\nb = random.randint(0, 4)\nn = 0\nr = c = 9\nwhile r != a or c != b:\n    for l in sea:\n        for s in l:\n            print(s, end=" ")\n        print()\n    r = int(input("Row? "))\n    c = int(input("Col? "))\n    n = n + 1\n    sea[r][c] = "o"\nprint("Hit!", n)', 4),
                 ('import random\nsea = []\nfor i in range(5):\n    sea.append(["~"] * 5)\na = random.randint(0, 4)\nb = random.randint(0, 4)\nn = 0\nr = c = 9\nwhile r != a or c != b:\n    for l in sea:\n        for s in l:\n            print(s, end=" ")\n        print()\n    r = int(input("Row? "))\n    c = int(input("Col? "))\n    sea[r][c] = "o"\nprint("Hit!", n)', 5),
             ]),
+        PyTask(
+            "Music charts",
+            "Keep the plays of every song for every day, and find out which one is number one.",
+            code='''
+                plays = {                                               #@1
+                    "Neon Rain": [120, 150, 180],
+                    "Paper Boats": [200, 170, 140],
+                    "Glass River": [90, 160, 260],
+                }
+
+                def total(song):                                        #@2
+                    return sum(plays[song])
+
+                def trend(song):                                        #@3
+                    days = plays[song]
+                    if days[-1] > days[0]:
+                        return "up"
+                    if days[-1] < days[0]:
+                        return "down"
+                    return "same"
+
+                def show_chart():                                       #@4
+                    for song in plays:
+                        print(song, total(song), trend(song))
+
+                def number_one():                                       #@5
+                    best = ""
+                    most = -1
+                    for song in plays:
+                        if total(song) > most:
+                            most = total(song)
+                            best = song
+                    return best
+
+                def add_day(song, amount):                              #@6
+                    if song in plays:
+                        plays[song].append(amount)
+                    else:
+                        plays[song] = [amount]
+
+                print(total("Neon Rain"))                               #@2-2
+                print(trend("Neon Rain"), trend("Paper Boats"))         #@3-3
+                show_chart()                                            #@4
+                print("Number one:", number_one())                      #@5
+                add_day("Neon Rain", 300)                               #@6-6
+                print(plays["Neon Rain"])
+                song = input("Which song was played? ")                 #@7
+                amount = int(input("How many plays today? "))
+                add_day(song, amount)
+                show_chart()
+                print("Number one:", number_one())
+            ''',
+            demo=["Neon Rain", "400"],
+            steps=[
+                S("Make a dictionary called `plays` with three songs of your own: each value is a list of plays for three days.",
+                  code='''
+                    steps = {
+                        "Ali": [5000, 7200],
+                        "Bea": [8100, 6400],
+                    }
+                    print(steps["Bea"])
+                    print(steps["Bea"][0])
+                  '''),
+                S("Write `total(song)`, which returns all the plays of one song added up. Test it.", run=[]),
+                S("Write `trend(song)`: compare the last day, at position `-1`, with the first, and return `up`, `down` or `same`.", run=[]),
+                S("Write `show_chart()`, which prints every song with its total and its trend. Take the tests out, and call it.", run=[]),
+                S("Write `number_one()`, which returns the song with the highest total.", run=[],
+                  code='''
+                    heights = {"Ali": 150, "Bea": 162}
+                    tallest = ""
+                    most = 0
+                    for name in heights:
+                        if heights[name] > most:
+                            most = heights[name]
+                            tallest = name
+                    print(tallest)
+                  '''),
+                S("Write `add_day(song, amount)`: it adds to the list of a song you have, or starts a new list for a new song. Test it.", run=[]),
+                S("Take the test out. Ask for a song and its plays today, add them, then show the chart and the number one again.", run=["Neon Rain", "400"]),
+                S("Test it with a song that is not in the chart yet.", run=["Night Bus", "999"], code=False),
+            ],
+            checks=[
+                C("`plays` holds three songs, each with a list of three days", "Put square brackets round the numbers for each song, inside the curly brackets.",
+                  type=[[["many", "amount", "number"], "5"], [["song", "which", "name", "title"], "Zest"]],
+                  gives=[["sum(type(plays[s]) == list and len(plays[s]) >= 3 for s in plays) >= 3", True, "I looked in `plays` for three songs with a list of three numbers each."]]),
+                C("`total` adds up the plays of one song", "Use `return sum(plays[song])`.",
+                  type=[[["many", "amount", "number"], "5"], [["song", "which", "name", "title"], "Zest"]],
+                  gives=[["(plays.update({'Test': [1, 2, 30]}), total('Test'))[1]", 33, "I made a song with 1, 2 and 30 plays, and `total` did not return 33."]]),
+                C("`trend` returns `up`, `down` or `same`", "Compare `plays[song][-1]` with `plays[song][0]`.",
+                  type=[[["many", "amount", "number"], "5"], [["song", "which", "name", "title"], "Zest"]],
+                  gives=[["(plays.update({'Test': [1, 9, 3]}), trend('Test'))[1]", "up", "I made a song with 1, 9 and 3 plays, and `trend` did not return `up`."],
+                         ["(plays.update({'Test': [3, 1, 2]}), trend('Test'))[1]", "down", "I made a song with 3, 1 and 2 plays, and `trend` did not return `down`."],
+                         ["(plays.update({'Test': [4]}), trend('Test'))[1]", "same", "I made a song with one day of plays, and `trend` did not return `same`."]]),
+                C("`number_one` returns the song with the highest total", "Keep the best total so far, and change it when a song beats it.",
+                  type=[[["many", "amount", "number"], "5"], [["song", "which", "name", "title"], "Zest"]],
+                  gives=[["(plays.update({'Test': [7, 999999, 7]}), number_one())[1]", "Test", "I made a song with far more plays than the rest, and `number_one` did not find it."],
+                         ["(plays.update({'Test': [0]}), number_one())[1] == max(plays, key=lambda s: sum(plays[s]))", True, "I gave my song 0 plays, and `number_one` did not return your best one."]]),
+                C("`add_day` adds to a song, or starts a new one", "Test `if song in plays:`, then use `append`. In the `else`, make a new list.",
+                  type=[[["many", "amount", "number"], "5"], [["song", "which", "name", "title"], "Zest"]],
+                  gives=[["(plays.update({'Test': [1]}), add_day('Test', 7), plays['Test'])[2] == [1, 7]", True, "I added 7 plays to a song that had 1, and the list was not `[1, 7]`."],
+                         ["(add_day('Brand New', 4), plays['Brand New'])[1] == [4]", True, "I added 4 plays to a new song, and its list was not `[4]`."]]),
+                C("The chart comes back with today's plays in it", "After `add_day`, call `show_chart()` again and print `number_one()`.",
+                  type=[[["many", "amount", "number"], "999999"], [["song", "which", "name", "title"], "Zest"]], last=True, has=["zest", 999999], shows=["list(plays)[0]", "total(list(plays)[0])"]),
+            ],
+            hints=[
+                H("`plays[song]` is a whole list, so everything that works on a list works on it: `sum`, `append` and `[-1]`."),
+                H("Each function does one small job, and `show_chart` calls two of the others."),
+            ],
+            right=['plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\ndef total(s):\n    t = 0\n    for n in plays[s]:\n        t = t + n\n    return t\ndef trend(s):\n    a = plays[s][0]\n    b = plays[s][-1]\n    if a == b:\n        return "same"\n    return "up" if b > a else "down"\n'
+                   'def show_chart():\n    for s, d in plays.items():\n        print(s, d, sum(d), trend(s))\ndef number_one():\n    return max(plays, key=total)\ndef add_day(s, n):\n    plays.setdefault(s, []).append(n)\ns = input("Song? ")\nadd_day(s, int(input("How many? ")))\nshow_chart()\nprint(number_one())'],
+            wrong=[
+                ('plays = {"A": 1, "B": 9, "C": 4}\ns = input("Song? ")\nn = int(input("How many? "))\nplays[s] = n\nprint(plays)', 1),
+                ('plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\ndef total(s):\n    return len(plays[s])\ns = input("Song? ")\nn = int(input("How many? "))', 2),
+                ('plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\ndef trend(s):\n    if plays[s][-1] > plays[s][0]:\n        return "up"\n    return "down"\ns = input("Song? ")\nn = int(input("How many? "))', 3),
+                ('plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\ndef number_one():\n    best = ""\n    most = 0\n    for s in plays:\n        if plays[s][-1] > most:\n            most = plays[s][-1]\n            best = s\n    return best\ns = input("Song? ")\nn = int(input("How many? "))', 4),
+                ('plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\ndef add_day(s, n):\n    plays[s] = [n]\ns = input("Song? ")\nn = int(input("How many? "))\nadd_day(s, n)', 5),
+                ('plays = {"A": [1, 2, 3], "B": [9, 9, 9], "C": [4, 4, 4]}\nprint(plays)\ndef add_day(s, n):\n    if s in plays:\n        plays[s].append(n)\n    else:\n        plays[s] = [n]\ns = input("Song? ")\nn = int(input("How many? "))\nadd_day(s, n)\nprint("Added")', 6),
+            ]),
+        PyTask(
+            "Noughts and crosses",
+            "Program the whole game for two players: the board, the rules, the winner and the draw.",
+            code='''
+                board = [[".", ".", "."],
+                         [".", ".", "."],
+                         [".", ".", "."]]
+
+                def show_board():
+                    for row in board:
+                        print(row[0], row[1], row[2])
+
+                def get_place(question):
+                    while True:
+                        answer = input(question)
+                        if answer in ["1", "2", "3"]:
+                            return int(answer) - 1
+                        print("Type 1, 2 or 3.")
+
+                def has_won(player):
+                    lines = []
+                    for i in range(3):
+                        lines.append(board[i])
+                        lines.append([board[0][i], board[1][i], board[2][i]])
+                    lines.append([board[0][0], board[1][1], board[2][2]])
+                    lines.append([board[0][2], board[1][1], board[2][0]])
+                    return [player, player, player] in lines
+
+                player = "X"
+                moves = 0
+                won = False
+                while not won and moves < 9:
+                    show_board()
+                    print("Your turn,", player)
+                    row = get_place("Row: ")
+                    column = get_place("Column: ")
+                    if board[row][column] == ".":
+                        board[row][column] = player
+                        moves = moves + 1
+                        won = has_won(player)
+                        if not won:
+                            if player == "X":
+                                player = "O"
+                            else:
+                                player = "X"
+                    else:
+                        print("That square is taken.")
+                show_board()
+                if won:
+                    print(player, "wins!")
+                else:
+                    print("Draw!")
+            ''',
+            demo=["1", "1", "2", "1", "1", "2", "1", "1", "2", "2", "1", "3"],
+            steps=[
+                S("Keep the board in a 2D list with 3 rows of 3, with a `.` in every empty square, and print it before each turn."),
+                S("X goes first. Ask for a row, then for a column: each one must be 1, 2 or 3, so refuse anything else."),
+                S("A square that is taken is refused, and the same player goes again."),
+                S("Three in a line wins: across, down, or along either diagonal."),
+                S("Stop as soon as there is a winner, and print `X wins` or `O wins`."),
+                S("After nine moves with no winner, print `Draw`."),
+                S("Use at least three functions: one shows the board, one gets a number, and one tests for a win."),
+            ],
+            checks=[
+                C("Three across wins, for X and for O", "Test all three rows: `board[0]`, `board[1]` and `board[2]`.",
+                  tests=[{"type": [x for r, c in ((1, 1), (2, 1), (1, 2), (2, 2), (1, 3)) for x in ([["row"], str(r)], [["col"], str(c)])], "ends": True, "has": ["x wins"], "hasnt": ["o wins"]},
+                         {"type": [x for r, c in ((1, 1), (3, 1), (1, 2), (3, 2), (2, 1), (3, 3)) for x in ([["row"], str(r)], [["col"], str(c)])], "ends": True, "has": ["o wins"], "hasnt": ["x wins"]}]),
+                C("Three down and both diagonals win too", "A column is `board[0][i]`, `board[1][i]` and `board[2][i]`. The diagonals both go through `board[1][1]`.",
+                  tests=[{"type": [x for r, c in m for x in ([["row"], str(r)], [["col"], str(c)])], "ends": True, "has": [w]} for m, w in (
+                      (((1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (3, 2)), "o wins"), (((1, 1), (1, 2), (2, 2), (1, 3), (3, 3)), "x wins"), (((1, 3), (1, 1), (2, 2), (1, 2), (3, 1)), "x wins"))]),
+                C("A taken square is refused, and the same player goes again", "Swap the players only after a move that worked.",
+                  type=[x for r, c in ((1, 1), (1, 1), (2, 1), (1, 2), (2, 2), (1, 3)) for x in ([["row"], str(r)], [["col"], str(c)])], ends=True, has=["x wins"]),
+                C("Rows and columns outside 1 to 3 are refused", "Test the answer against `[\"1\", \"2\", \"3\"]` before you use `int`, then take 1 away.",
+                  type=[[["row"], "0"], [["row"], "4"], [["row"], "x"], [["row"], "1"], [["col"], ""], [["col"], "1"]]
+                  + [x for r, c in ((2, 1), (1, 2), (2, 2), (1, 3)) for x in ([["row"], str(r)], [["col"], str(c)])], ends=True, has=["x wins"]),
+                C("Nine moves with no line is a draw", "Count the moves, and stop at nine.",
+                  type=[x for r, c in ((1, 1), (1, 2), (1, 3), (2, 2), (2, 1), (2, 3), (3, 2), (3, 1), (3, 3)) for x in ([["row"], str(r)], [["col"], str(c)])],
+                  ends=True, has=["draw"], hasnt=["x wins", "o wins"]),
+                C("A 2D list holds the board, and at least three functions share the work", "Give showing the board, asking for a number and testing for a win a function each.",
+                  uses={"def": 3, "own call": 4, "square brackets": 2}),
+            ],
+            hints=[
+                H("A row is one of the lists, but you pick out a column or a diagonal yourself.", '''
+                    grid = [["a", "b"],
+                            ["c", "d"]]
+                    print("Row:", grid[0])
+                    print("Column:", [grid[0][1], grid[1][1]])
+                    print("Diagonal:", [grid[0][0], grid[1][1]])
+                ''', run=[]),
+                H("There are eight lines to test. Put them all in one list, then use `in` to look for three the same.", '''
+                    lines = [["X", "O", "X"], ["O", "O", "O"]]
+                    print(["X", "X", "X"] in lines)
+                    print(["O", "O", "O"] in lines)
+                ''', run=[]),
+                H("Players type 1 to 3, but positions go from 0 to 2, so take 1 away before you use the number."),
+                H("Build it in this order: show the board, take one good move, swap players, then look for a winner."),
+            ],
+            right=['b = [["." for c in range(3)] for r in range(3)]\ndef show():\n    for r in b:\n        print(" ".join(r))\ndef ask(q):\n    a = input(q)\n    while a not in ("1", "2", "3"):\n        a = input(q)\n    return int(a) - 1\n'
+                   'def win(p):\n    for i in range(3):\n        if b[i][0] == b[i][1] == b[i][2] == p or b[0][i] == b[1][i] == b[2][i] == p:\n            return True\n    return b[1][1] == p and (b[0][0] == b[2][2] == p or b[0][2] == b[2][0] == p)\n'
+                   'turn = 0\nwhile turn < 9:\n    p = "XO"[turn % 2]\n    show()\n    r = ask("Row? ")\n    c = ask("Column? ")\n    if b[r][c] != ".":\n        print("Taken")\n        continue\n    b[r][c] = p\n    turn += 1\n    if win(p):\n        break\nshow()\nprint("Player " + p + " wins" if win(p) else "It is a draw")'],
+            wrong=[
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\np = "X"\nfor t in range(9):\n    for r in b:\n        print(r)\n    r = int(input("Row? ")) - 1\n    c = int(input("Col? ")) - 1\n    b[r][c] = p\n    if p == "X":\n        p = "O"\n    else:\n        p = "X"\nprint("Draw")', 1),
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\np = "X"\nw = ""\nt = 0\nwhile w == "" and t < 9:\n    r = int(input("Row? ")) - 1\n    c = int(input("Col? ")) - 1\n    b[r][c] = p\n    t = t + 1\n    for r in b:\n        if r == [p, p, p]:\n            w = p\n    if p == "X":\n        p = "O"\n    else:\n        p = "X"\n'
+                 'if w == "":\n    print("Draw")\nelse:\n    print(w, "wins")', 2),
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\np = "X"\nw = ""\nt = 0\nwhile w == "" and t < 9:\n    r = int(input("Row? ")) - 1\n    c = int(input("Col? ")) - 1\n    if b[r][c] == ".":\n        b[r][c] = p\n        t = t + 1\n    for r in b:\n        if r == [p, p, p]:\n            w = p\n    if p == "X":\n        p = "O"\n    else:\n        p = "X"\n'
+                 'if w == "":\n    print("Draw")\nelse:\n    print(w, "wins")', 3),
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\np = "X"\nw = ""\nt = 0\nwhile w == "" and t < 9:\n    r = int(input("Row? ")) - 1\n    c = int(input("Col? ")) - 1\n    if b[r][c] == ".":\n        b[r][c] = p\n        t = t + 1\n        for r in b:\n            if r == [p, p, p]:\n                w = p\n        if p == "X":\n            p = "O"\n        else:\n            p = "X"\n'
+                 'if w == "":\n    print("Draw")\nelse:\n    print(w, "wins")', 4),
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\np = "X"\nw = ""\nwhile w == "":\n    r = int(input("Row? ")) - 1\n    c = int(input("Col? ")) - 1\n    if b[r][c] == ".":\n        b[r][c] = p\n        for r in b:\n            if r == [p, p, p]:\n                w = p\n        if p == "X":\n            p = "O"\n        else:\n            p = "X"\nprint(w, "wins")', 5),
+                ('b = [["."] * 3, ["."] * 3, ["."] * 3]\ndef show():\n    print(b)\nshow()\nr = int(input("Row? ")) - 1\nc = int(input("Col? ")) - 1\nb[r][c] = "X"\nshow()', 6),
+            ]),
     ])
 
 # ---------------------------------------- Files and building a real program
@@ -932,6 +1371,224 @@ FILES = Lab(
                 ('n = input("Name? ")\np = input("Score? ")\nwhile not p.isdigit():\n    p = input("Score? ")\nwith open("s.txt", "w") as f:\n    f.write(n + "," + p + "\\n")\ns = []\nwith open("s.txt", "r") as f:\n    for l in f:\n        a, b = l.strip().split(",")\n        s.append([int(b), a])\ns.sort()\ns.reverse()\nfor x in s[:3]:\n    print(x[1], x[0])', 2),
                 ('n = input("Name? ")\np = input("Score? ")\nwhile not p.isdigit():\n    p = input("Score? ")\nwith open("s.txt", "a") as f:\n    f.write(n + "," + p + "\\n")\ns = []\nwith open("s.txt", "r") as f:\n    for l in f:\n        a, b = l.strip().split(",")\n        s.append([b, a])\ns.sort()\ns.reverse()\nfor x in s[:3]:\n    print(x[1], x[0])', 3),
                 ('n = input("Name? ")\np = int(input("Score? "))\nwith open("s.txt", "a") as f:\n    f.write(n + "," + str(p) + "\\n")\ns = []\nwith open("s.txt", "r") as f:\n    for l in f:\n        a, b = l.strip().split(",")\n        s.append([int(b), a])\ns.sort()\ns.reverse()\nfor x in s[:3]:\n    print(x[1], x[0])', 4),
+            ]),
+        PyTask(
+            "Spending tracker",
+            "Save everything you spend in a file, and see where the money goes.",
+            code='''
+                def load():                                                 #@3
+                    spending = []
+                    try:                                                    #@4
+                        with open("spending.txt", "r") as file:             #@3
+                            for line in file:
+                                kind, amount = line.strip().split(",")
+                                spending.append([kind, float(amount)])
+                    except FileNotFoundError:                               #@4
+                        print("Nothing saved yet.")
+                    return spending                                         #@3
+
+                def save(kind, amount):                                     #@1
+                    with open("spending.txt", "a") as file:
+                        file.write(kind + "," + str(amount) + "\\n")
+
+                def by_kind(spending):                                      #@6
+                    kinds = {}
+                    for kind, amount in spending:
+                        if kind in kinds:
+                            kinds[kind] = kinds[kind] + amount
+                        else:
+                            kinds[kind] = amount
+                    return kinds
+
+                spending = load()                                           #@3
+                kind = input("What was it for? ")                           #@2
+                amount = float(input("How much was it? "))
+                save(kind, amount)
+                spending.append([kind, amount])                             #@5
+                total = 0
+                for item in spending:
+                    total = total + item[1]
+                print("Total:", total)
+                kinds = by_kind(spending)                                   #@7
+                for kind in kinds:
+                    print(kind, kinds[kind])
+                if total > 20:                                              #@8
+                    print("Over budget! You planned to spend 20.")
+            ''',
+            demo=["fun", "9.5"], files={"spending.txt": "food,3.5\ntravel,2.0\nfood,6.25\n"},
+            steps=[
+                S("Write `save(kind, amount)`, which adds one line to `spending.txt`, such as `food,3.5`.",
+                  code='''
+                    def save_pet(name, age):
+                        with open("pets.txt", "a") as file:
+                            file.write(name + "," + str(age) + "\\n")
+
+                    save_pet("Rex", 4)
+                  '''),
+                S("In the main program, ask what the money was for and how much it was, then save it.", run=["food", "3.5"], given={}, files=True),
+                S("Write `load()`, which returns every line as a small list, such as `[\"food\", 3.5]`. Call it before the questions.",
+                  code='''
+                    pets = []
+                    with open("pets.txt", "r") as file:
+                        for line in file:
+                            name, age = line.strip().split(",")
+                            pets.append([name, int(age)])
+                    print(pets)
+                  '''),
+                S("The first time there is no file, so put the reading inside `try:`, and catch `FileNotFoundError`.", run=["food", "3.5"], given={}),
+                S("Add the new spending to the list as well, then add up every amount and print the total.", run=["fun", "9.5"]),
+                S("Write `by_kind(spending)`, which returns a dictionary with one total for each kind of spending.",
+                  code='''
+                    goals = [["Ali", 2], ["Bea", 1], ["Ali", 3]]
+                    totals = {}
+                    for name, number in goals:
+                        if name in totals:
+                            totals[name] = totals[name] + number
+                        else:
+                            totals[name] = number
+                    print(totals)
+                  '''),
+                S("Print the total for each kind.", run=["fun", "9.5"]),
+                S("You plan to spend 20 pounds: when the total goes over that, print `Over budget`.", run=["fun", "9.5"], files=True),
+            ],
+            checks=[
+                C("It saves what you type, even when there is no file yet", "Open the file with `\"a\"`, and write the kind, a comma, the amount and `\"\\n\"`.",
+                  type=[[["how much", "cost", "amount", "price"], "3.5"], "food"], filelines=["spending.txt", [r"^food, ?3\.50?$"]]),
+                C("Earlier spending is still there, and the total counts it", "Load the whole file into a list first, then add the new spending to that list.",
+                  before=[[[["how much", "cost", "amount", "price"], "3.5"], "food"], [[["how much", "cost", "amount", "price"], "2.25"], "travel"]],
+                  type=[[["how much", "cost", "amount", "price"], "4"], "food"], has=[9.75], filelines=["spending.txt", [r"^food, ?3\.50?$", r"^travel, ?2\.25$", r"^food, ?4(\.0+)?$"]]),
+                C("`by_kind` returns one total for each kind", "If the kind is already in the dictionary, add to it. If not, start it with this amount.",
+                  type=[[["how much", "cost", "amount", "price"], "1"], "food"],
+                  gives=[["by_kind([['food', 2.5], ['fun', 5], ['food', 3]]) == {'food': 5.5, 'fun': 5}", True, "I gave `by_kind` food 2.5, fun 5 and food 3, and it did not return food 5.5 and fun 5."]]),
+                C("The report shows the total for each kind", "Loop through the dictionary, and print each kind with `kinds[kind]`.",
+                  files={"spending.txt": "food,3.5\ntravel,2\nfood,4.25\n"}, type=[[["how much", "cost", "amount", "price"], "1"], "travel"], has=["food", 7.75, "travel", 3, 10.75]),
+                C("Over 20 pounds it says `Over budget`, but not at exactly 20", "Test `total > 20` after everything has been added up.",
+                  tests=[{"files": {"spending.txt": "fun,18\n"}, "type": [[["how much", "cost", "amount", "price"], "2.5"], "food"], "has": ["over budget"]},
+                         {"files": {"spending.txt": "fun,18\n"}, "type": [[["how much", "cost", "amount", "price"], "2"], "food"], "hasnt": ["over budget"]}]),
+            ],
+            hints=[
+                H("Look at the file under the screen after each run: every line should hold one kind, one comma and one amount."),
+                H("Everything read from a file is text, so turn the amount into a number with `float` before you add it up."),
+            ],
+            right=['def save(k, a):\n    with open("spending.txt", "a") as f:\n        f.write(f"{k},{a}\\n")\ndef load():\n    try:\n        with open("spending.txt") as f:\n            return [[l.split(",")[0], float(l.split(",")[1])] for l in f]\n    except FileNotFoundError:\n        return []\n'
+                   'def by_kind(s):\n    d = {}\n    for k, a in s:\n        d[k] = d.get(k, 0) + a\n    return d\nk = input("What on? ")\na = float(input("Cost? "))\nsave(k, a)\ns = load()\nt = sum(a for k, a in s)\nprint(t)\nd = by_kind(s)\nfor k in d:\n    print(k, d[k])\nif t > 20:\n    print("Over budget")'],
+            wrong=[
+                ('k = input("What on? ")\na = float(input("Cost? "))\nprint(k, a)', 1),
+                ('k = input("What on? ")\na = float(input("Cost? "))\nwith open("spending.txt", "w") as f:\n    f.write(k + "," + str(a) + "\\n")\nprint(a)', 2),
+                ('def by_kind(s):\n    d = {}\n    for k, a in s:\n        d[k] = a\n    return d\nk = input("What on? ")\na = float(input("Cost? "))\nwith open("spending.txt", "a") as f:\n    f.write(k + "," + str(a) + "\\n")', 3),
+                ('k = input("What on? ")\na = float(input("Cost? "))\nwith open("spending.txt", "a") as f:\n    f.write(k + "," + str(a) + "\\n")\nt = 0\nwith open("spending.txt", "r") as f:\n    for l in f:\n        k, a = l.strip().split(",")\n        t = t + float(a)\n        print(k, a)\nprint(t)', 4),
+                ('k = input("What on? ")\na = float(input("Cost? "))\nwith open("spending.txt", "a") as f:\n    f.write(k + "," + str(a) + "\\n")\nt = 0\nwith open("spending.txt", "r") as f:\n    for l in f:\n        k, a = l.strip().split(",")\n        t = t + float(a)\nprint(t)\nif t >= 20:\n    print("Over budget")', 5),
+            ]),
+        PyTask(
+            "Revision cards",
+            "Build a revision app that saves your questions in a file, tests you, and remembers your best score.",
+            code='''
+                def load_cards():
+                    cards = []
+                    try:
+                        with open("cards.txt", "r") as file:
+                            for line in file:
+                                question, answer = line.strip().split(",")
+                                cards.append([question, answer])
+                    except FileNotFoundError:
+                        print("There are no cards yet.")
+                    return cards
+
+                def add_card():
+                    question = input("Question: ")
+                    answer = input("Answer: ")
+                    with open("cards.txt", "a") as file:
+                        file.write(question + "," + answer + "\\n")
+
+                def load_best():
+                    try:
+                        with open("best.txt", "r") as file:
+                            return int(file.read())
+                    except FileNotFoundError:
+                        return 0
+
+                def save_best(score):
+                    with open("best.txt", "w") as file:
+                        file.write(str(score))
+
+                def quiz():
+                    score = 0
+                    for question, answer in load_cards():
+                        reply = input(question + "? ")
+                        if reply.lower() == answer.lower():
+                            print("Correct")
+                            score = score + 1
+                        else:
+                            print("The answer is", answer)
+                    print("Your score:", score)
+                    if score > load_best():
+                        print("New best!")
+                        save_best(score)
+
+                choice = ""
+                while choice != "3":
+                    print("1 Add a card, 2 Quiz me, 3 Stop")
+                    choice = input("Choose: ")
+                    if choice == "1":
+                        add_card()
+                    elif choice == "2":
+                        quiz()
+            ''',
+            demo=["1", "Capital of Peru", "Lima", "2", "paris", "24", "Lima", "3"], files={"cards.txt": "Capital of France,Paris\n5 times 5,25\n"},
+            steps=[
+                S("Show a menu again and again: 1 adds a card, 2 starts the quiz, and 3 stops."),
+                S("A card is a question and its answer: save each card on a line of its own in `cards.txt`, such as `Capital of France,Paris`."),
+                S("The quiz reads the file, asks every question, and does not mind about capital letters in the answer."),
+                S("After each question, print `Correct`, or show the right answer. At the end, print the score."),
+                S("Keep the best score in `best.txt`: when somebody beats it, print `New best` and save the new one."),
+                S("Nothing may crash the very first time, when there are no files."),
+            ],
+            checks=[
+                C("A new card gets a line of its own in `cards.txt`", "Open the file with `\"a\"`, and write the question, a comma, the answer and `\"\\n\"`.",
+                  type=["1", [["question"], "Capital of France"], [["answer"], "Paris"], "1", [["question"], "5 times 5"], [["answer"], "25"], "3"], ends=True,
+                  filelines=["cards.txt", [r"^Capital of France, ?Paris$", r"^5 times 5, ?25$"]]),
+                C("The quiz asks every card, and capital letters do not matter", "Compare `reply.lower()` with `answer.lower()`.",
+                  files={"cards.txt": "Capital of France,Paris\n5 times 5,25\nOpposite of hot,cold\n"},
+                  type=["2", [["france"], "PARIS"], [["times"], "25"], [["opposite"], "Cold"], "3"], ends=True, times=["correct", 3], has=[3]),
+                C("A wrong answer is shown the right one, and scores nothing", "Use `else:` to print the answer from the card, and add to the score only when it is correct.",
+                  files={"cards.txt": "Capital of France,Paris\n5 times 5,25\nOpposite of hot,cold\n"},
+                  type=["2", [["france"], "Rome"], [["times"], "24"], [["opposite"], "cold"], "3"], ends=True, has=["paris", 25, 1]),
+                C("The best score is saved, and only a better one replaces it", "Read `best.txt` before you compare, and write to it with `\"w\"` only when the score is higher.",
+                  tests=[{"files": {"cards.txt": "Capital of France,Paris\n5 times 5,25\n"}, "type": ["2", [["france"], "paris"], [["times"], "9"], "3"], "has": ["new best"], "file": ["best.txt", [1]]},
+                         {"files": {"cards.txt": "Capital of France,Paris\n5 times 5,25\n", "best.txt": "1"}, "type": ["2", [["france"], "paris"], [["times"], "25"], "3"], "has": ["new best"], "file": ["best.txt", [2]]},
+                         {"files": {"cards.txt": "Capital of France,Paris\n5 times 5,25\n", "best.txt": "2"}, "type": ["2", [["france"], "paris"], [["times"], "9"], "3"], "hasnt": ["new best"], "file": ["best.txt", [2]]}]),
+                C("The quiz does not crash when there are no files", "Read each file inside `try:`, and catch `FileNotFoundError`.",
+                  type=["2", "3"], ends=True),
+            ],
+            hints=[
+                H("A function can read one number from a file, or give you a starting value when there is no file.", '''
+                    def load_level():
+                        try:
+                            with open("level.txt", "r") as file:
+                                return int(file.read())
+                        except FileNotFoundError:
+                            return 1
+
+                    print("You are on level", load_level())
+                ''', run=[]),
+                H("A loop can take a question and an answer out of a list of pairs.", '''
+                    pairs = [["cat", "kitten"], ["dog", "puppy"]]
+                    for animal, baby in pairs:
+                        print("A young", animal, "is a", baby)
+                ''', run=[]),
+                H("Write one job at a time: add a card first, check the file under the screen, then write the quiz."),
+                H("Give each job a function: load the cards, add a card, load the best score, save it, and run the quiz."),
+            ],
+            right=['def read(name):\n    try:\n        with open(name) as f:\n            return f.read()\n    except FileNotFoundError:\n        return ""\nwhile True:\n    c = input("add 1, quiz 2, stop 3: ")\n    if c == "3":\n        break\n    if c == "1":\n        q = input("Question? ")\n        a = input("Answer? ")\n'
+                   '        with open("cards.txt", "a") as f:\n            f.write(q + "," + a + "\\n")\n    if c == "2":\n        s = 0\n        for line in read("cards.txt").split("\\n"):\n            if line:\n                q, a = line.split(",")\n                if input(q + " ").lower() == a.lower():\n                    print("Correct!")\n                    s += 1\n'
+                   '                else:\n                    print("No, it is", a)\n        print("Score", s)\n        if s > int(read("best.txt") or 0):\n            print("New best", s)\n            with open("best.txt", "w") as f:\n                f.write(str(s))'],
+            wrong=[
+                ('c = ""\nwhile c != "3":\n    c = input("? ")\n    if c == "1":\n        q = input("Question? ")\n        a = input("Answer? ")\n        with open("cards.txt", "w") as f:\n            f.write(q + "," + a + "\\n")', 1),
+                ('c = ""\nwhile c != "3":\n    c = input("? ")\n    if c == "2":\n        s = 0\n        with open("cards.txt", "r") as f:\n            for l in f:\n                q, a = l.strip().split(",")\n                if input(q) == a:\n                    print("Correct")\n                    s = s + 1\n        print(s)', 2),
+                ('c = ""\nwhile c != "3":\n    c = input("? ")\n    if c == "2":\n        s = 0\n        with open("cards.txt", "r") as f:\n            for l in f:\n                q, a = l.strip().split(",")\n                if input(q).lower() == a.lower():\n                    print("Correct")\n                    s = s + 1\n                else:\n                    print("Wrong")\n        print(s)', 3),
+                ('c = ""\nwhile c != "3":\n    c = input("? ")\n    if c == "2":\n        s = 0\n        with open("cards.txt", "r") as f:\n            for l in f:\n                q, a = l.strip().split(",")\n                if input(q).lower() == a.lower():\n                    print("Correct")\n                    s = s + 1\n                else:\n                    print("It is", a)\n        print(s)\n'
+                 '        print("New best")\n        with open("best.txt", "w") as f:\n            f.write(str(s))', 4),
+                ('c = ""\nwhile c != "3":\n    c = input("? ")\n    if c == "2":\n        with open("cards.txt", "r") as f:\n            print(f.read())', 5),
             ]),
     ])
 

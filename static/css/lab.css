@@ -14,11 +14,11 @@
 /* the corner helper would sit on the screen */
 body:has(.lab-room) .mascot-dock { display: none; }
 
-/* ------------------------------------------------------- the five tasks */
-.lab-strip ol { list-style: none; margin: 0 -.3rem .7rem; padding: .3rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+/* ------------------------------------------------------ the seven tasks */
+.lab-strip ol { list-style: none; margin: 0 -.3rem .7rem; padding: .3rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .5rem; }
 .lab-strip a {
-  position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: .65rem; align-items: center; height: 100%;
-  padding: .6rem .8rem; border-radius: var(--r-m); text-decoration: none; color: var(--ink); background: var(--surface);
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .55rem; align-content: center; align-items: center; height: 100%;
+  padding: .5rem .6rem; border-radius: var(--r-m); text-decoration: none; color: var(--ink); background: var(--surface);
   border: 1.5px solid var(--border); transition: border-color .15s ease, transform .15s ease;
 }
 .lab-strip a:hover { border-color: var(--teal); transform: translateY(-1px); }
@@ -29,7 +29,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 }
 .lab-n .icon { width: 1.1rem; height: 1.1rem; }
 .lab-lv { font-size: .78rem; font-weight: 600; color: var(--ink-muted); line-height: 1.25; }
-.lab-strip b { font-size: .93rem; line-height: 1.25; }
+.lab-strip b { font-size: .9rem; line-height: 1.22; }
 .lab-strip a[aria-current] { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
 .lab-strip a[aria-current] b { color: #fff; }
 .lab-strip a[aria-current] .lab-lv { color: #D7F1F2; }
@@ -295,6 +295,12 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-card .lab-card-done { margin-top: auto; padding: .3rem .8rem; width: fit-content; border-radius: var(--r-pill); background: var(--ok-bg); font-size: .86rem; font-weight: 700; }
 
 /* ------------------------------------------------------- smaller screens */
+@media (min-width: 761px) and (max-width: 1220px) {   /* seven across: the number goes above its words */
+  .lab-strip a { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; padding: .5rem .3rem; }
+  .lab-n { grid-row: auto; width: 1.8rem; height: 1.8rem; margin-bottom: .25rem; }
+  .lab-lv { font-size: .74rem; }
+  .lab-strip b { font-size: .86rem; }
+}
 @media (max-width: 1100px) { .lab-room { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (max-width: 1000px) {
   .lab-room, .lab[data-kind="scratch"] .lab-room { grid-template-columns: minmax(0, 1fr); }
@@ -308,6 +314,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
   .lab-files { max-height: none; }
 }
 @media (max-width: 760px) {
+  .lab-strip a { padding: .6rem .8rem; }
   .lab-strip ol { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -.9rem; padding-inline: .9rem; scrollbar-width: none; }
   .lab-strip li { flex: 0 0 min(76%, 250px); scroll-snap-align: start; }
   .lab-nav { flex-wrap: wrap; }

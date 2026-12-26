@@ -852,7 +852,7 @@ def topic_page(course: Course, unit: Unit, topic: Topic,
     stretch = getattr(topic, "stretch", None) or {}
     # a Key Stage 3 lesson's Level Up mission card, after its stretch link
     lu_cards = getattr(topic, "levelup_cards", None) or {}
-    # a Scratch or Python lesson's five Coding Lab tasks come straight after it
+    # a Scratch or Python lesson's Coding Lab tasks come straight after it
     lab_cards = getattr(topic, "lab_cards", None) or {}
     for s in topic.sections:
         sid = s.id or slugify(s.title)

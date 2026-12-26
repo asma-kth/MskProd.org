@@ -840,7 +840,7 @@ def _passes(src, tree, test, home):
         n = len(r["run"].asked)
         return False, ("It asked for another answer after I typed %s." % _quote(r["typed"])) if r["typed"] \
             else "It asked a question that this task does not need." if n else None
-    text = r["run"].text()
+    text = r["run"].reply() if test.get("last") else r["run"].text()     # last: only what follows the final answer
     if test.get("reply"):
         last = r["run"].reply()
         for w in test["reply"]:

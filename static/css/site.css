@@ -873,7 +873,7 @@ pre code { background: none; border: 0; padding: 0; color: inherit; white-space:
 @media print { .stretch-cta { display: none; } }
 
 /* --------------------------------------------------- Coding Lab card
-   After a Scratch or Python lesson: the way into its five programming tasks. */
+   After a Scratch or Python lesson: the way into its programming tasks. */
 .lab-cta {
   display: flex; align-items: center; gap: 1rem; margin: var(--sp-4) 0 var(--sp-3); padding: .9rem 1.1rem;
   border-radius: var(--r-l); text-decoration: none; color: #fff;

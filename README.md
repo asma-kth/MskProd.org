@@ -337,8 +337,9 @@ browser.
 
 ## Coding Lab
 
-`/coding-lab/` has five programming tasks after every Scratch and Python lesson in Years 7, 8 and 9. In
-each set the help gets lighter: step by step, fill the gaps, change it, build it, then a challenge.
+`/coding-lab/` has seven programming tasks after every Scratch and Python lesson in Years 7, 8 and 9. In
+each set the help gets lighter: step by step, fill the gaps, change it, build it, then a challenge. Task 6
+is a big project in small steps, and Task 7 is the hardest: only what the program must do, and hints.
 Python is typed, run and marked in the page, where nothing can be pasted. Scratch is made on the Scratch
 website, and the student ticks the list. Both end with a Screenshot button.
 

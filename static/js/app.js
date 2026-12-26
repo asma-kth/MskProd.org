@@ -17,14 +17,14 @@
   };
   window.MskStore = store;
 
-  /* Coding Lab: how many of a lab's five tasks are done, on the card after its
+  /* Coding Lab: how many of a lab's tasks are done, on the card after its
      lesson and on the Coding Lab page. */
   (function () {
     var done = store.get("lab", null) || {};
     Array.prototype.forEach.call(document.querySelectorAll("[data-lab]"), function (a) {
       var mine = done[a.getAttribute("data-lab")] || [], out = a.querySelector(".lab-card-done");
-      var n = mine.filter(Boolean).length;
-      if (out && n) out.textContent = n === 5 ? "All 5 tasks done" : n + " of 5 done";
+      var n = mine.filter(Boolean).length, of = +a.getAttribute("data-tasks");
+      if (out && n) out.textContent = n === of ? "All " + of + " tasks done" : n + " of " + of + " done";
     });
   })();
 

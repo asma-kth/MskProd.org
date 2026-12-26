@@ -1,4 +1,4 @@
-"""Coding Lab, Year 7: fifteen Scratch tasks, five after each lesson of
+"""Coding Lab, Year 7: 21 Scratch tasks, seven after each lesson of
 Programming Essentials in Scratch. See scratch.py for how a scene is written."""
 from .model import C, H, Lab, S, ScTask
 from .scratch import Scene, Sprite, cat, dial, film, find, make_variable, menu, name_it, new, part, pick, see, stage, tour

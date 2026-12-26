@@ -1,9 +1,9 @@
 // Tests the Coding Lab in the built pages, in Chromium.
 //
 // tools/check_lab.py proves the tasks. This proves the pages, by using them:
-//   python    types an answer to all 45 Python tasks with real keys, the way a
+//   python    types an answer to all 63 Python tasks with real keys, the way a
 //             student would, runs it, answers its questions and has it checked;
-//   scratch   opens every step of the 15 Scratch tasks, plays every film, ticks
+//   scratch   opens every step of the 21 Scratch tasks, plays every film, ticks
 //             every list, and takes the screenshot, allowed, refused and missing;
 //   editor    pasting and copying, Stop, mistakes, files, Start again, sizes,
 //             symbol keys, saved work and the screenshot of a program;
@@ -43,8 +43,9 @@ from content.coding_lab import model
 home, out = tempfile.mkdtemp(), []
 for x in lab.LABS:
     rows = []
-    for t in x.tasks:
-        row = {"title": t.title, "steps": len(t.steps), "checks": len(t.checks)}
+    for i, t in enumerate(x.tasks):
+        # pages: what it is, its steps (or one page that says what to make) and the list
+        row = {"title": t.title, "steps": len(t.steps), "checks": len(t.checks), "pages": 3 if i in model.BRIEF else len(t.steps) + 2}
         if x.tool == "python":
             pictured = [k for k, s in enumerate(t.steps, 1) if s.code is not False]
             row.update(pictured=model.plain("\\n".join(l for l, _ in t.step_code(pictured[-1]))))
@@ -145,11 +146,11 @@ const PY = LABS.filter((x) => x.tool === "python"), SC = LABS.filter((x) => x.to
 PY.forEach((lab, at) => {
   parts["python" + (at + 1)] = async () => {
     const p = await visit(lab.url);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < lab.tasks.length; i++) {
       const t = lab.tasks[i], where = `${lab.slug} task ${i + 1}`;
       if (i) await p.locator(`${T} .lab-won a`).click();   // Next task, from the one before
       same(await text(p, `${T} h2`), t.title, where + " title");
-      same(await p.locator(`${T} .lab-dots button`).count(), i === 4 ? 3 : t.steps + 2, where + " pages");
+      same(await p.locator(`${T} .lab-dots button`).count(), t.pages, where + " pages");
       if (i === 0) {   // every line of the last picture is ticked once it is typed
         await write(p, t.pictured); await p.waitForTimeout(220);
         const left = await p.evaluate(() => { const dots = () => document.querySelectorAll(".lab-task:not([hidden]) .lab-dots button"); for (let k = dots().length - 1; k >= 0; k--) { dots()[k].click(); const pic = document.querySelector(".lab-task:not([hidden]) .lab-page:not([hidden]) .has-ticks"); if (pic) return [...pic.querySelectorAll(".lab-line")].filter((l) => l.textContent.replace(/^\d+/, "").trim() && !l.classList.contains("is-typed")).map((l) => l.textContent); } return ["no picture"]; });
@@ -165,13 +166,13 @@ PY.forEach((lab, at) => {
       ok(r.length === t.checks && r.every(Boolean), `${where}: a right answer is marked ${JSON.stringify(r)}: ${await p.evaluate(() => (document.querySelector(".lab-why") || {}).textContent)}`);
       ok(await p.locator(`${T} .lab-won`).isVisible(), where + ": no Well done");
     }
-    same(JSON.stringify((await saved(p, "lab"))[lab.slug]), "[1,1,1,1,1]", lab.slug + " tasks saved as done");
-    same(await p.locator(".lab-strip .is-done").count(), 5, lab.slug + " tasks shown as done");
+    same(JSON.stringify((await saved(p, "lab"))[lab.slug]), JSON.stringify(lab.tasks.map(() => 1)), lab.slug + " tasks saved as done");
+    same(await p.locator(".lab-strip .is-done").count(), lab.tasks.length, lab.slug + " tasks shown as done");
     const next = PY[at + 1]; same(await p.locator(`${T} .lab-won a`).count(), next ? 1 : 0, lab.slug + " way to the next lab");
     if (next) same(await p.locator(`${T} .lab-won a`).getAttribute("href"), next.url, lab.slug + " next lab");
     // a wrong answer is told what to try, and is no longer finished
-    const t = lab.tasks[4]; await p.click("[data-do=clear]"); await write(p, t.wrong); const r = await check(p);
-    ok(!r[t.fails - 1], `${lab.slug} task 5: a wrong answer passes check ${t.fails}`); ok(!(await p.locator(`${T} .lab-won`).isVisible()), lab.slug + ": a wrong answer is praised");
+    const t = lab.tasks[lab.tasks.length - 1]; await p.click("[data-do=clear]"); await write(p, t.wrong); const r = await check(p);
+    ok(!r[t.fails - 1], `${lab.slug}, last task: a wrong answer passes check ${t.fails}`); ok(!(await p.locator(`${T} .lab-won`).isVisible()), lab.slug + ": a wrong answer is praised");
     ok(await p.locator(`${T} .lab-why, ${T} .lab-tip:not([hidden]), .lab-err`).count(), lab.slug + ": a wrong answer gets no advice");
     await done(p);
   };
@@ -181,7 +182,7 @@ SC.forEach((lab) => {
   parts["scratch " + lab.lesson] = async () => {
     const p = await visit(lab.url), link = p.locator(".lab-open a");
     same(await link.getAttribute("href"), "https://scratch.mit.edu/projects/editor/", lab.slug + " Open Scratch"); same(await link.getAttribute("target"), "_blank", lab.slug + " opens a new tab"); ok(/noopener/.test(await link.getAttribute("rel")), lab.slug + ": noopener");
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < lab.tasks.length; i++) {
       const t = lab.tasks[i], where = `${lab.slug} task ${i + 1}`;
       if (i) await p.locator(".lab-strip a").nth(i).click();
       const play = p.locator(`${T} .lab-play`), pic = p.locator(`${T} .lab-film img`), still = await pic.getAttribute("src");
@@ -189,7 +190,7 @@ SC.forEach((lab) => {
       await play.click(); ok(/Stop/.test(await play.textContent()) && (await pic.getAttribute("src")) !== still, where + ": Play does not play"); await loaded(`${T} .lab-film img`);
       await play.click(); same(await pic.getAttribute("src"), still, where + " Stop");
       await play.click(); await p.locator(`${T} .lab-next`).click(); same(await pic.getAttribute("src"), still, where + " film left playing");
-      for (let k = 1; k <= (i === 4 ? 1 : t.steps); k++) {
+      for (let k = 1; k <= t.pages - 2; k++) {
         same(await p.locator(`${T} .lab-page:not([hidden])`).count(), 1, `${where} page ${k}: pages showing`);
         await loaded(`${T} .lab-page:not([hidden]) img`).catch(() => bad(`${where} page ${k}: a picture is missing`));
         const alt = await p.evaluate(() => [...document.querySelectorAll(".lab-task:not([hidden]) .lab-page:not([hidden]) img")].filter((x) => (x.alt || "").length < 12).length); same(alt, 0, `${where} page ${k}: pictures without a description`);
@@ -205,7 +206,7 @@ SC.forEach((lab) => {
       await rows.nth(0).locator("label").click();
       for (const h of await p.locator(`${T} .lab-hint summary`).all()) { await h.click(); } await loaded(`${T} .lab-hint img`).catch(() => bad(where + ": a hint's picture is missing"));
     }
-    await p.reload(); same(await p.locator(".lab-strip .is-done").count(), 5, lab.slug + " done after opening it again"); same(await p.locator(`${T} .lab-checks input:checked`).count(), lab.tasks[4].checks, lab.slug + " ticks after opening it again");
+    await p.reload(); same(await p.locator(".lab-strip .is-done").count(), lab.tasks.length, lab.slug + " done after opening it again"); same(await p.locator(`${T} .lab-checks input:checked`).count(), lab.tasks[lab.tasks.length - 1].checks, lab.slug + " ticks after opening it again");
     await done(p);
   };
 });
@@ -319,7 +320,7 @@ SIZES.forEach(([w, h, touch]) => {
 
 parts.reading = async () => {
   for (const lab of [LABS[0], LABS[5]]) {
-    const n = await visit(lab.url, { js: false }), pages = lab.tasks.reduce((s, t, i) => s + (i === 4 ? 3 : t.steps + 2), 0);
+    const n = await visit(lab.url, { js: false }), pages = lab.tasks.reduce((s, t) => s + t.pages, 0);
     same(await n.locator(".lab-page:visible").count(), pages, lab.slug + ": steps to read without JavaScript"); same(await n.locator(".lab-desk:visible, .lab-end:visible, .lab-play:visible").count(), 0, lab.slug + ": buttons that need JavaScript"); if (lab.tool === "python") ok(await n.locator(".lab-noscript").isVisible(), "nothing says that the editor needs JavaScript"); await done(n);
     const q = await visit(lab.url); await q.locator(".lab-strip a").nth(3).click(); await q.evaluate(() => dispatchEvent(new Event("beforeprint"))); await q.emulateMedia({ media: "print" });
     same(await q.locator(".lab-page:visible").count(), lab.tasks[3].steps + 2, lab.slug + ": steps on paper"); same(await q.locator(".lab-desk:visible, .lab-strip:visible, .lab-nav:visible, .lab-side:visible, .lab-ways:visible").count(), 0, lab.slug + ": buttons on paper"); same(await q.locator(`${T} .lab-hint[open]`).count(), await q.locator(`${T} .lab-hint`).count(), lab.slug + ": hints open on paper"); await q.emulateMedia({ media: "screen" }); await q.evaluate(() => dispatchEvent(new Event("afterprint"))); same(await q.locator(`${T} .lab-hint[open]`).count(), 0, lab.slug + ": hints left open"); await done(q);
@@ -339,7 +340,7 @@ parts.links = async () => {
   const p = await visit("/"); same(await p.locator("a.btn[href='/coding-lab/']").count(), 1, "the home page's way in"); same(await p.locator("footer a[href='/coding-lab/']").count(), 1, "the footer's"); ok(await p.locator("img[src*='coding-lab.webp']").evaluate((i) => { i.loading = "eager"; return i.decode().then(() => true); }), "the home page's picture"); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the home page scrolls sideways");
   for (const u of ["/ks3/", "/teachers/"]) { await p.goto(BASE + u); ok(await p.locator("main a[href='/coding-lab/'], .hero a[href='/coding-lab/']").count(), u + " has no way in"); }
   await p.goto(BASE + "/coding-lab/"); same(await p.locator(".lab-card").count(), LABS.length, "labs on the hub");
-  await p.evaluate((s) => localStorage.setItem("mskprod:lab", JSON.stringify({ [s[0]]: [1, 0, 1, 0, 0], [s[1]]: [1, 1, 1, 1, 1] })), [LABS[0].slug, LABS[3].slug]); await p.reload(); same(await text(p, `[data-lab="${LABS[0].slug}"] .lab-card-done`), "2 of 5 done", "the hub's count"); same(await text(p, `[data-lab="${LABS[3].slug}"] .lab-card-done`), "All 5 tasks done", "the hub's count");
+  await p.evaluate((s) => localStorage.setItem("mskprod:lab", JSON.stringify({ [s[0]]: [1, 0, 1, 0, 0], [s[1]]: [1, 1, 1, 1, 1, 1, 1] })), [LABS[0].slug, LABS[3].slug]); await p.reload(); same(await text(p, `[data-lab="${LABS[0].slug}"] .lab-card-done`), "2 of 7 done", "the hub's count"); same(await text(p, `[data-lab="${LABS[3].slug}"] .lab-card-done`), "All 7 tasks done", "the hub's count");
   for (const lab of LABS) {
     await p.goto(BASE + `/ks3/${lab.topic}/`); const c = p.locator(`.lab-cta[data-lab="${lab.slug}"]`); same(await c.count(), 1, lab.slug + " cards on its lesson");
     const over = await c.evaluate((a) => { let h = a; while (h && !(h.previousElementSibling && h.previousElementSibling.matches("h2"))) h = h.previousElementSibling || h.parentElement; const all = [...document.querySelectorAll("article h2")].filter((x) => x.compareDocumentPosition(a) & 4); return all.length ? all[all.length - 1].textContent.trim() : ""; }); same(over, lab.lesson, lab.slug + " card comes after"); same(await c.getAttribute("href"), lab.url, lab.slug + " card goes to");

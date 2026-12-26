@@ -42,8 +42,9 @@
 
   function pages() { return $$(".lab-page", tasks[now]); }
   function done() {
-    var all = store.get("lab", null) || {};
-    return (all[data.slug] || [0, 0, 0, 0, 0]).slice();
+    // work saved before a lab had this many tasks is shorter: the new ones are not done yet
+    var mine = (store.get("lab", null) || {})[data.slug] || [];
+    return tasks.map(function (t, i) { return mine[i] ? 1 : 0; });
   }
   function setDone(i, no) {
     var all = store.get("lab", null) || {}, mine = done();
@@ -131,8 +132,8 @@
     });
   });
   function fromHash() {
-    var m = /^#task-([1-5])$/.exec(location.hash);
-    return m ? +m[1] - 1 : -1;
+    var m = /^#task-([1-9])$/.exec(location.hash);
+    return m && m[1] <= tasks.length ? +m[1] - 1 : -1;
   }
   function moved() {
     // an address with no task in it is where the page began
@@ -172,7 +173,7 @@
       shot.innerHTML = icon("i-camera") + " Screenshot";
       shot.onclick = function () { desk.snap(shot); };
       row.appendChild(shot);
-      if (now < 4) {
+      if (now < tasks.length - 1) {
         var on = el("a", "btn btn-secondary", "Next task");
         on.href = "#task-" + (now + 2);
         on.innerHTML = "Next task " + icon("i-arrow-right");
