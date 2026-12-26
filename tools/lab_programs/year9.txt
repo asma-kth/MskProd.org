@@ -1,0 +1,1130 @@
+# ---- Delivery cost
+def delivery(weight):
+    if weight <= 2:
+        cost = 3.50
+    elif weight <= 10:
+        cost = 6.00
+    else:
+        cost = 12.00
+    return cost
+
+def express(weight):
+    cost = delivery(weight) + 5
+    return cost
+
+w = float(input("How heavy is your parcel? "))
+normal = delivery(w)
+fast = express(w)
+print(f"Normal delivery: £{normal:.2f}")
+print(f"Express delivery: £{fast:.2f}")
+
+# ---- Delivery cost
+def delivery(weight):
+    if weight > 10:
+        return 12.00
+    if weight > 2:
+        return 6.00
+    return 3.50
+
+def express(weight):
+    return 5 + delivery(weight)
+
+weight = float(input("Weight: "))
+print("Express: " + str(express(weight)))
+print("Standard: " + str(delivery(weight)))
+
+# ---- League table
+def points(wins, draws):
+    total = wins * 3 + draws * 1
+    return total
+
+def ask(question):
+    answer = int(input(question))
+    return answer
+
+def goal_difference(scored, let_in):
+    return scored - let_in
+
+w = ask("Wins: ")
+d = ask("Draws: ")
+s = ask("Goals for: ")
+a = ask("Goals against: ")
+print("Points:", points(w, d))
+print("GD:", goal_difference(s, a))
+
+# ---- League table
+def points(wins, draws):
+    return 3 * wins + draws
+
+def ask(question):
+    return int(input(question))
+
+def goal_difference(scored, let_in):
+    difference = scored - let_in
+    return difference
+
+wins = ask("How many games did you win? ")
+draws = ask("How many games did you draw? ")
+print("You have", points(wins, draws), "points")
+goals = ask("How many goals did you score? ")
+conceded = ask("How many goals did they score against you? ")
+print("Your goal difference is", goal_difference(goals, conceded))
+
+# ---- Boss battle
+def hit(health, damage):
+    health = health - damage
+    if health < 0:
+        return 0
+    else:
+        return health
+
+def heal(health, amount):
+    health = health + amount
+    if health > 100:
+        return 100
+    else:
+        return health
+
+def is_alive(health):
+    if health > 0:
+        return True
+    else:
+        return False
+
+health = 100
+health = hit(health, 30)
+print("Health:", health)
+health = heal(health, 20)
+print("Potion! Health:", health)
+health = hit(health, 90)
+print("Health:", health)
+if is_alive(health):
+    print("Still alive")
+else:
+    print("Game over")
+
+# ---- Boss battle
+def hit(health, damage):
+    return max(0, health - damage)
+
+def heal(health, amount):
+    return min(100, health + amount)
+
+def is_alive(health):
+    return health > 0
+
+health = 100
+health = hit(health, 30)
+print("Health:", health)
+health = heal(health, 10)
+print("Health:", health)
+health = hit(health, 90)
+print("Health:", health)
+print("Alive?", is_alive(health))
+
+# ---- Cinema booking
+def get_number(question, low, high):
+    number = input(question)
+    while not number.isdigit() or int(number) < low or int(number) > high:
+        print("Not allowed!")
+        number = input(question)
+    return int(number)
+
+def ticket_price(age):
+    if age >= 16:
+        return 10
+    else:
+        return 6
+
+number_of_people = get_number("How many tickets? ", 1, 8)
+total = 0
+for i in range(number_of_people):
+    total += ticket_price(get_number(f"Age of person {i + 1}: ", 0, 120))
+print(f"That is £{total} please")
+
+# ---- Cinema booking
+def get_number(question, low, high):
+    good = False
+    while not good:
+        try:
+            n = int(input(question))
+            if n >= low and n <= high:
+                good = True
+            else:
+                print("Out of range")
+        except:
+            print("Numbers only")
+    return n
+
+def ticket_price(age):
+    price = 10
+    if age < 16:
+        price = 6
+    return price
+
+people = get_number("How many of you are coming? ", 1, 8)
+cost = 0
+count = 0
+while count < people:
+    age = get_number("How old is this person? ", 0, 120)
+    cost = cost + ticket_price(age)
+    count = count + 1
+print("The total is", cost, "pounds")
+
+# ---- Cinema booking
+def get_number(question, low, high):
+    while True:
+        answer = input(question)
+        if answer.isdigit() and low <= int(answer) <= high:
+            return int(answer)
+        print("Type a number from", low, "to", high)
+
+def ticket_price(age):
+    if age < 16:
+        return 6
+    return 10
+
+name = input("What name is the booking under? ")
+people = get_number("How many people? ", 1, 8)
+total = 0
+for person in range(people):
+    age = get_number("Age: ", 0, 120)
+    total = total + ticket_price(age)
+print(name, "your total to pay is", total)
+
+# ---- Dice battle
+import random
+
+def roll():
+    number = random.randint(1, 6)
+    return number
+
+def round_winner(one, two):
+    if one == two:
+        return 0
+    elif one > two:
+        return 1
+    else:
+        return 2
+
+def print_score(a, b):
+    print(f"Player 1: {a}  Player 2: {b}")
+
+p1 = 0
+p2 = 0
+while p1 != 3 and p2 != 3:
+    dice1 = roll()
+    dice2 = roll()
+    win = round_winner(dice1, dice2)
+    if win == 1:
+        p1 += 1
+    if win == 2:
+        p2 += 1
+    print_score(p1, p2)
+if p1 > p2:
+    print("Player 1 wins!")
+else:
+    print("Player 2 wins!")
+
+# ---- Dice battle
+from random import randint
+
+def roll():
+    return randint(1, 6)
+
+def round_winner(one, two):
+    if one > two:
+        return 1
+    if one < two:
+        return 2
+    return 0
+
+def score_board():
+    print(scores[1], "-", scores[2])
+
+scores = [0, 0, 0]
+while max(scores[1], scores[2]) < 3:
+    a, b = roll(), roll()
+    print("Player 1 rolls", a, "and player 2 rolls", b)
+    scores[round_winner(a, b)] += 1
+    score_board()
+print("Player", scores.index(3, 1), "wins!")
+
+# ---- Vending machine
+prices = {1: 80, 2: 95, 3: 120}
+names = {1: "Crisps", 2: "Chocolate", 3: "Drink"}
+def show_items():
+    for n in names:
+        print(n, names[n], prices[n], "p")
+def price_of(item):
+    return prices[item]
+def get_item():
+    choice = 0
+    while choice not in prices:
+        try:
+            choice = int(input("Which item? "))
+        except ValueError:
+            print("Please type a number")
+    return choice
+def get_coin():
+    while True:
+        try:
+            coin = int(input("Put in a coin: "))
+        except ValueError:
+            print("That is not a coin")
+            continue
+        if coin in (5, 10, 20, 50, 100, 200):
+            return coin
+        print("We do not take that coin")
+def take_money(price):
+    left = price
+    while left > 0:
+        print("You still need", left)
+        left -= get_coin()
+    return -left
+def give_change(amount):
+    coins = [200, 100, 50, 20, 10, 5]
+    for c in coins:
+        number = amount // c
+        if number > 0:
+            print(number, "x", c)
+        amount = amount % c
+show_items()
+item = get_item()
+price = price_of(item)
+change = take_money(price)
+print("Your change is", change)
+give_change(change)
+
+# ---- Vending machine
+def show_items():
+    print("1. Water 80p")
+    print("2. Apple 95p")
+    print("3. Sandwich 120p")
+def price_of(item):
+    if item == 1:
+        price = 80
+    elif item == 2:
+        price = 95
+    elif item == 3:
+        price = 120
+    return price
+def get_item():
+    item = input("Item number: ")
+    while item != "1" and item != "2" and item != "3":
+        print("Try again")
+        item = input("Item number: ")
+    return int(item)
+def get_coin():
+    coin = input("Insert coin: ")
+    while coin not in ["5", "10", "20", "50", "100", "200"]:
+        coin = input("Not a real coin, insert coin: ")
+    return int(coin)
+def take_money(price):
+    total = 0
+    while total < price:
+        total = total + get_coin()
+        print("Paid so far", total)
+    return total - price
+def give_change(amount):
+    change = []
+    for coin in [200, 100, 50, 20, 10, 5]:
+        while amount >= coin:
+            change.append(coin)
+            amount -= coin
+    print("Coins:", change)
+show_items()
+i = get_item()
+c = take_money(price_of(i))
+print("Change", c)
+give_change(c)
+
+# ---- Secret code machine
+def shift(letter, key):
+    if letter.isalpha():
+        n = ord(letter) - 97
+        n = (n + key) % 26
+        return chr(n + 97)
+    else:
+        return letter
+def encrypt(message, key):
+    result = ""
+    for l in message:
+        result += shift(l, key)
+    return result
+def decrypt(secret, key):
+    result = ""
+    for l in secret:
+        result += shift(l, -key)
+    return result
+def get_key():
+    while True:
+        try:
+            k = int(input("Key: "))
+            if k > 0 and k < 26:
+                return k
+        except ValueError:
+            print("Not a number")
+        print("Must be 1 to 25")
+task = input("What do you want to do: encrypt, decrypt or crack? ")
+if task == "encrypt":
+    k = get_key()
+    m = input("What is your message? ")
+    print(encrypt(m, k))
+if task == "decrypt":
+    k = get_key()
+    m = input("What is your secret message? ")
+    print(decrypt(m, k))
+if task == "crack":
+    m = input("What is the secret? ")
+    for k in range(1, 26):
+        print(f"Key {k}: {decrypt(m, k)}")
+
+# ---- Secret code machine
+letters = "abcdefghijklmnopqrstuvwxyz"
+def shift(letter, key):
+    if letter in letters:
+        place = letters.index(letter) + key
+        if place > 25:
+            place = place - 26
+        return letters[place]
+    return letter
+def encrypt(message, key):
+    new = ""
+    for character in message:
+        new = new + shift(character, key)
+    return new
+def decrypt(secret, key):
+    return encrypt(secret, 26 - key)
+job = input("Job: ")
+if job == "crack":
+    text = input("Text: ")
+    key = 1
+    while key <= 25:
+        print(key, "=", decrypt(text, key))
+        key = key + 1
+else:
+    key = input("Key: ")
+    while not key.isdigit() or int(key) < 1 or int(key) > 25:
+        key = input("Try again: ")
+    text = input("Text: ")
+    if job == "encrypt":
+        print(encrypt(text, int(key)))
+    else:
+        print(decrypt(text, int(key)))
+
+# ---- Cinema seats
+seats = [["O", "O", "O", "O"],
+         ["O", "O", "O", "O"],
+         ["O", "O", "O", "O"],
+         ["O", "O", "O", "O"]]
+print(seats[1][1])
+seats[0][0] = "X"
+seats[1][2] = "X"
+seats[3][3] = "X"
+for row in seats:
+    for seat in row:
+        print(seat, end=" ")
+    print()
+
+# ---- Cinema seats
+seats = [["O", "O", "O"], ["O", "X", "O"], ["O", "O", "X"], ["O", "O", "O"]]
+print("The middle seat is", seats[1][1])
+seats[0][2] = 'X'
+seats[2][0] = 'X'
+seats[3][1] = 'X'
+for r in range(len(seats)):
+    for c in range(len(seats[r])):
+        print(seats[r][c], end=" ")
+    print("")
+
+# ---- Cafe menu
+prices = {"tea": 1.20, "cake": 2.50, "juice": 1.80}
+print("Cake is", prices["cake"])
+prices["toast"] = 2.00
+for item, price in prices.items():
+    print(f"{item}: £{price:.2f}")
+order = input("Order: ")
+if order in prices:
+    print(f"That is £{prices[order]:.2f} please")
+else:
+    print("Not on the menu")
+
+# ---- Cafe menu
+prices = {"tea": 1.20, "cake": 2.50, "juice": 1.80, "coffee": 2}
+prices["toast"] = 1.75
+print("Juice:", prices["juice"])
+for item in prices:
+    print(item, prices[item])
+choice = input("What do you want? ")
+if choice not in prices:
+    print("We do not have", choice)
+else:
+    print("You owe", prices[choice])
+
+# ---- Treasure island
+island = [["~", "~", "~", "~"],
+          ["~", "~", "~", "~"],
+          ["~", "~", "~", "~"]]
+for i in range(3):
+    print("Dig", i + 1)
+    r = int(input("Row (0 to 2): "))
+    c = int(input("Column (0 to 3): "))
+    island[r][c] = "X"
+    for line in island:
+        for spot in line:
+            print(spot, end=" ")
+        print()
+    if r == 2 and c == 1:
+        print("Treasure!")
+    else:
+        print("Just sand.")
+
+# ---- Treasure island
+island = [["~", "~", "~", "~"],
+          ["~", "~", "~", "~"],
+          ["~", "~", "~", "~"]]
+
+def show():
+    for line in island:
+        print(" ".join(line))
+
+print("Find the treasure!")
+for dig in range(1, 4):
+    row = int(input("Which row? "))
+    column = int(input("Which column? "))
+    island[row][column] = "X"
+    if row == 2:
+        if column == 1:
+            print("Treasure!")
+        else:
+            print("Just sand.")
+    else:
+        print("Just sand.")
+    show()
+
+# ---- Game backpack
+bag = {"apple": 3, "rope": 1, "coin": 20}
+
+def show_bag():
+    print("Your bag:")
+    for item, number in bag.items():
+        print(f"{item}: {number}")
+
+def pick_up(item):
+    if item in bag:
+        bag[item] += 1
+    else:
+        bag[item] = 1
+    print("You picked up", item)
+
+def use(item):
+    if item not in bag or bag[item] == 0:
+        print("You have none left")
+    else:
+        bag[item] -= 1
+
+show_bag()
+thing = input("What do you pick up? ")
+pick_up(thing)
+show_bag()
+thing = input("What do you want to use? ")
+use(thing)
+show_bag()
+
+# ---- Game backpack
+bag = {"arrow": 5, "bread": 2, "map": 1}
+
+def show_bag():
+    for item in bag:
+        print(bag[item], item)
+
+def pick_up(item):
+    if item not in bag:
+        bag[item] = 0
+    bag[item] = bag[item] + 1
+
+def use(item):
+    if bag.get(item, 0) >= 1:
+        bag[item] = bag[item] - 1
+        print("Used", item)
+    else:
+        print("No", item, "left")
+
+show_bag()
+pick_up(input("Pick up what? "))
+show_bag()
+use(input("Use what? "))
+show_bag()
+
+# ---- Battleships
+import random
+sea = [["~"] * 5 for i in range(5)]
+r = random.randint(0, 4)
+c = random.randint(0, 4)
+shots = 0
+while True:
+    for line in sea:
+        print(" ".join(line))
+    a = input("Row (0 to 4): ")
+    while a not in ["0", "1", "2", "3", "4"]:
+        a = input("Row (0 to 4): ")
+    b = input("Column (0 to 4): ")
+    while b not in ["0", "1", "2", "3", "4"]:
+        b = input("Column (0 to 4): ")
+    a = int(a)
+    b = int(b)
+    shots += 1
+    if a == r and b == c:
+        print("Hit! You took", shots, "shots")
+        break
+    print("Miss")
+    sea[a][b] = "o"
+
+# ---- Battleships
+from random import randint
+
+sea = [["~", "~", "~", "~", "~"],
+       ["~", "~", "~", "~", "~"],
+       ["~", "~", "~", "~", "~"],
+       ["~", "~", "~", "~", "~"],
+       ["~", "~", "~", "~", "~"]]
+
+def show():
+    for row in sea:
+        for square in row:
+            print(square, end=" ")
+        print()
+
+def ask(name):
+    while True:
+        try:
+            n = int(input(name + "? "))
+            if n >= 0 and n <= 4:
+                return n
+            print("0 to 4 only")
+        except ValueError:
+            print("Numbers only")
+
+ship_row = randint(0, 4)
+ship_column = randint(0, 4)
+shots = 0
+row = -1
+column = -1
+while row != ship_row or column != ship_column:
+    show()
+    row = ask("row")
+    column = ask("column")
+    shots = shots + 1
+    if row != ship_row or column != ship_column:
+        sea[row][column] = "o"
+        print("You missed")
+print("Hit!")
+print("Shots:", shots)
+
+# ---- Music charts
+plays = {}
+plays["Blue"] = [10, 20, 30]
+plays["Red"] = [50, 40, 30]
+plays["Green"] = [5, 5, 5]
+def total(song):
+    t = 0
+    for p in plays[song]:
+        t += p
+    return t
+def trend(song):
+    first = plays[song][0]
+    last = plays[song][len(plays[song]) - 1]
+    if last > first:
+        return "up"
+    elif last == first:
+        return "same"
+    else:
+        return "down"
+def show_chart():
+    print("THE CHART")
+    for name, days in plays.items():
+        print(f"{name}: {total(name)} plays, going {trend(name)}")
+def number_one():
+    names = list(plays)
+    best = names[0]
+    for n in names:
+        if total(n) > total(best):
+            best = n
+    return best
+def add_day(song, amount):
+    if song not in plays:
+        plays[song] = []
+    plays[song].append(amount)
+show_chart()
+print("Number one is", number_one())
+print("What song did you play?")
+s = input()
+print("How many plays today?")
+a = int(input())
+add_day(s, a)
+show_chart()
+print("Number one is", number_one())
+
+# ---- Noughts and crosses
+board = [[".", ".", "."], [".", ".", "."], [".", ".", "."]]
+def show():
+    for r in board:
+        print(" ".join(r))
+def get_move():
+    row = input("Which row? ")
+    col = input("Which column? ")
+    while row not in ["1", "2", "3"] or col not in ["1", "2", "3"]:
+        print("It has to be 1, 2 or 3")
+        row = input("Which row? ")
+        col = input("Which column? ")
+    return int(row) - 1, int(col) - 1
+def winner(p):
+    for i in range(3):
+        if board[i] == [p, p, p]:
+            return True
+        if board[0][i] == p and board[1][i] == p and board[2][i] == p:
+            return True
+    if board[0][0] == p and board[1][1] == p and board[2][2] == p:
+        return True
+    if board[0][2] == p and board[1][1] == p and board[2][0] == p:
+        return True
+    return False
+turn = "X"
+count = 0
+show()
+while True:
+    print("It is the turn of", turn)
+    r, c = get_move()
+    if board[r][c] != ".":
+        print("Somebody is there already")
+        continue
+    board[r][c] = turn
+    count += 1
+    show()
+    if winner(turn):
+        print(turn, "wins")
+        break
+    if count == 9:
+        print("Draw")
+        break
+    turn = "O" if turn == "X" else "X"
+
+# ---- Noughts and crosses
+board = []
+for i in range(3):
+    board.append([".", ".", "."])
+def show_board():
+    print()
+    for row in range(3):
+        for col in range(3):
+            print(board[row][col], end=" ")
+        print()
+def get_number(word):
+    n = 0
+    while n < 1 or n > 3:
+        try:
+            n = int(input(word + " (1 to 3): "))
+        except:
+            print("That is not a number")
+    return n - 1
+def three(a, b, c, player):
+    return a == player and b == player and c == player
+def check_win(player):
+    for i in range(3):
+        if three(board[i][0], board[i][1], board[i][2], player):
+            return True
+        if three(board[0][i], board[1][i], board[2][i], player):
+            return True
+    if three(board[0][0], board[1][1], board[2][2], player):
+        return True
+    return three(board[0][2], board[1][1], board[2][0], player)
+players = ["X", "O"]
+move = 0
+won = False
+while move < 9 and won == False:
+    show_board()
+    player = players[move % 2]
+    print("Player", player)
+    r = get_number("Row")
+    c = get_number("Column")
+    if board[r][c] == ".":
+        board[r][c] = player
+        move += 1
+        won = check_win(player)
+    else:
+        print("Taken! Go again")
+show_board()
+if won:
+    print("Player", player, "wins!")
+else:
+    print("It is a draw!")
+
+# ---- Secret diary
+day = input("Day: ")
+entry = input("What happened? ")
+file = open("diary.txt", "a")
+file.write(day + " " + entry + "\n")
+file.close()
+print("MY DIARY")
+file = open("diary.txt", "r")
+print(file.read())
+file.close()
+
+# ---- Secret diary
+entry = input("Write your diary entry: ")
+day = input("What is the day today? ")
+with open("diary.txt", "a") as f:
+    f.write(f"{day}: {entry}\n")
+print("--- Diary ---")
+with open("diary.txt", "r") as f:
+    for line in f:
+        print(line, end="")
+
+# ---- High score file
+def load_best():
+    with open("best.txt", "r") as f:
+        best = int(f.readline())
+    return best
+
+def save_best(score):
+    with open("best.txt", "w") as f:
+        f.write(f"{score}")
+
+high = load_best()
+print(f"The high score is {high}")
+mine = int(input("What did you score? "))
+if mine > high:
+    save_best(mine)
+    print("New high score!")
+else:
+    print("Keep trying")
+
+# ---- High score file
+def load_best():
+    file = open("best.txt", "r")
+    number = int(file.read())
+    file.close()
+    return number
+
+def save_best(score):
+    file = open("best.txt", "w")
+    file.write(str(score))
+    file.close()
+
+best = load_best()
+print("Score to beat:", best)
+score = int(input("Score: "))
+if score > best:
+    print("New high score!")
+    save_best(score)
+else:
+    print("Not this time.")
+
+# ---- Sports day results
+count = 0
+best_name = ""
+best_time = 999
+with open("results.txt", "r") as file:
+    for line in file:
+        name, time = line.strip().split(",")
+        time = float(time)
+        print(name, "took", time, "seconds")
+        count += 1
+        if time < best_time:
+            best_time = time
+            best_name = name
+print("There were", count, "runners")
+print("The winner is", best_name, "with", best_time, "seconds")
+with open("winner.txt", "w") as file:
+    file.write(best_name + " " + str(best_time))
+
+# ---- Sports day results
+names = []
+times = []
+with open("results.txt", "r") as file:
+    for line in file:
+        name, time = line.strip().split(",")
+        print(name, "took", time, "seconds")
+        names.append(name)
+        times.append(float(time))
+print("Runners:", len(names))
+fastest = min(times)
+winner = names[times.index(fastest)]
+print(f"{winner} won in {fastest} seconds")
+file = open("winner.txt", "w")
+file.write(f"{winner}\n{fastest}\n")
+file.close()
+
+# ---- To do list
+import os
+
+def load_jobs():
+    if not os.path.exists("jobs.txt"):
+        return []
+    with open("jobs.txt", "r") as f:
+        return [line.strip() for line in f]
+
+def save_jobs(jobs):
+    with open("jobs.txt", "w") as f:
+        for job in jobs:
+            f.write(f"{job}\n")
+
+jobs = load_jobs()
+print("TO DO")
+for i in range(len(jobs)):
+    print(i + 1, jobs[i])
+new = input("What do you need to do? ")
+jobs.append(new)
+finished = input("What have you finished? ")
+if finished in jobs:
+    jobs.remove(finished)
+    print("Well done!")
+save_jobs(jobs)
+
+# ---- To do list
+def load_jobs():
+    try:
+        file = open("jobs.txt", "r")
+        jobs = file.read().splitlines()
+        file.close()
+        return jobs
+    except FileNotFoundError:
+        return []
+
+def save_jobs(jobs):
+    file = open("jobs.txt", "w")
+    file.write("\n".join(jobs))
+    file.close()
+
+jobs = load_jobs()
+for job in jobs:
+    print(job)
+jobs.append(input("Add a job: "))
+done = input("Remove a job: ")
+if done in jobs:
+    jobs.remove(done)
+save_jobs(jobs)
+print(jobs)
+
+# ---- Arcade leaderboard
+name = input("Enter your name: ")
+score = input("Enter your score: ")
+while not score.isdigit():
+    print("Whole numbers only")
+    score = input("Enter your score: ")
+with open("scores.txt", "a") as file:
+    file.write(name + "," + score + "\n")
+scores = []
+with open("scores.txt", "r") as file:
+    for line in file:
+        n, s = line.strip().split(",")
+        scores.append((int(s), n))
+scores.sort(reverse=True)
+print("LEADERBOARD")
+for s, n in scores[:3]:
+    print(n, s)
+
+# ---- Arcade leaderboard
+def get_score():
+    while True:
+        try:
+            return int(input("How many points did you get? "))
+        except ValueError:
+            print("Please type a number")
+
+player = input("Who is playing? ")
+points = get_score()
+file = open("leaderboard.txt", "a")
+file.write(str(points) + " " + player + "\n")
+file.close()
+file = open("leaderboard.txt", "r")
+lines = file.readlines()
+file.close()
+table = []
+for line in lines:
+    parts = line.split()
+    table.append([int(parts[0]), parts[1]])
+table.sort()
+table.reverse()
+place = 1
+print("TOP 3")
+for row in table:
+    if place <= 3:
+        print(place, row[1], row[0])
+    place = place + 1
+
+# ---- Spending tracker
+def save(kind, amount):
+    f = open("spending.txt", "a")
+    f.write(f"{kind},{amount}\n")
+    f.close()
+def load():
+    data = []
+    try:
+        f = open("spending.txt")
+        for line in f.readlines():
+            parts = line.strip().split(",")
+            data.append([parts[0], float(parts[1])])
+        f.close()
+    except FileNotFoundError:
+        pass
+    return data
+def by_kind(spending):
+    result = {}
+    for row in spending:
+        result[row[0]] = result.get(row[0], 0) + row[1]
+    return result
+spending = load()
+k = input("What did you spend money on? ")
+a = float(input("How much did you spend? £"))
+save(k, a)
+spending = load()
+total = sum(row[1] for row in spending)
+print(f"You have spent £{total:.2f}")
+report = by_kind(spending)
+for k in report:
+    print(f"{k}: £{report[k]:.2f}")
+if total > 20:
+    print("OVER BUDGET")
+else:
+    print("You have", 20 - total, "left")
+
+# ---- Spending tracker
+def save(kind, amount):
+    with open("spending.txt", "a") as file:
+        file.write(kind + ", " + amount + "\n")
+def load():
+    try:
+        with open("spending.txt", "r") as file:
+            lines = file.read().splitlines()
+    except FileNotFoundError:
+        lines = []
+    return [[l.split(",")[0], float(l.split(",")[1])] for l in lines]
+def by_kind(spending):
+    totals = {}
+    for kind, amount in spending:
+        if kind not in totals:
+            totals[kind] = 0
+        totals[kind] += amount
+    return totals
+old = load()
+print("What was it for?")
+kind = input()
+print("How much was it?")
+amount = input()
+save(kind, amount)
+old.append([kind, float(amount)])
+total = 0
+for thing in old:
+    total += thing[1]
+print("Total:", total)
+for kind, amount in by_kind(old).items():
+    print(kind, amount)
+if total > 20:
+    print("Over budget by", total - 20)
+
+# ---- Revision cards
+import random
+def load():
+    cards = []
+    try:
+        f = open("cards.txt", "r")
+        for line in f:
+            cards.append(line.strip().split(","))
+        f.close()
+    except FileNotFoundError:
+        print("No cards yet, add some first")
+    return cards
+def best():
+    try:
+        with open("best.txt") as f:
+            return int(f.read())
+    except FileNotFoundError:
+        return 0
+while True:
+    choice = input("1 Add a question  2 Quiz  3 Stop: ")
+    if choice == "1":
+        q = input("Type the question: ")
+        a = input("Type the answer: ")
+        with open("cards.txt", "a") as f:
+            f.write(f"{q},{a}\n")
+        print("Saved")
+    elif choice == "2":
+        cards = load()
+        random.shuffle(cards)
+        score = 0
+        for card in cards:
+            print(card[0])
+            guess = input("Your answer: ")
+            if guess.lower().strip() == card[1].lower():
+                print("Correct!")
+                score += 1
+            else:
+                print("Wrong, it was", card[1])
+        print("You got", score)
+        if score > best():
+            print("New best score!")
+            with open("best.txt", "w") as f:
+                f.write(str(score))
+    elif choice == "3":
+        print("Bye")
+        break
+    else:
+        print("Type 1, 2 or 3")
+
+# ---- Revision cards
+def show_menu():
+    print("MENU")
+    print("1 - Add card")
+    print("2 - Start quiz")
+    print("3 - Exit")
+def add():
+    print("What is the question?")
+    question = input()
+    print("What is the answer?")
+    answer = input()
+    file = open("cards.txt", "a")
+    file.write(question + "," + answer + "\n")
+    file.close()
+def quiz():
+    try:
+        file = open("cards.txt", "r")
+    except FileNotFoundError:
+        print("You have no cards")
+        return
+    lines = file.readlines()
+    file.close()
+    score = 0
+    number = 1
+    for line in lines:
+        question, answer = line.strip().split(",")
+        print("Question", number, ":", question)
+        reply = input("> ")
+        if reply.upper() == answer.upper():
+            print("Correct")
+            score = score + 1
+        else:
+            print("No, the answer was", answer)
+        number = number + 1
+    print("Score:", score, "out of", len(lines))
+    try:
+        file = open("best.txt", "r")
+        best = int(file.read())
+        file.close()
+    except FileNotFoundError:
+        best = 0
+    if score > best:
+        print("New best!")
+        file = open("best.txt", "w")
+        file.write(str(score))
+        file.close()
+show_menu()
+option = input()
+while option != "3":
+    if option == "1":
+        add()
+    if option == "2":
+        quiz()
+    show_menu()
+    option = input()

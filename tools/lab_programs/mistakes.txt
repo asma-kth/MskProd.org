@@ -1,0 +1,47 @@
+# Small mistakes in a task's own answer that the marking must catch.
+# task | the check that must fail | the code => what the mistake makes it
+Times table helper | 1 | range(1, 13) => range(2, 13)
+Savings goal | 1 | weeks = 0 => weeks = 1
+Savings goal | 1 | print("You can buy it after", weeks, "weeks") => pass
+Guess the number | 1 | randint(1, 20) => randint(1, 21)
+Guess the number | 1 | randint(1, 20) => randint(2, 20)
+Guess the number | 1 | guess = 0 => guess = 1
+Guess the number | 3 | guess < secret => guess <= secret
+Guess the number | 3 | guess > secret => guess >= secret
+Workout coach | 1 | rounds > 5 => rounds >= 5
+Workout coach | 1 | rounds > 5 => rounds > 6
+Workout coach | 3 | range(3, 0, -1) => range(4, 0, -1)
+Snakes and ladders | 1 | randint(1, 6) => randint(1, 7)
+Snakes and ladders | 1 | randint(1, 6) => randint(0, 6)
+Snakes and ladders | 4 | place + dice <= 30 => place + dice <= 31
+Camping bag | 1 | print("Things packed:", len(bag)) => pass
+High scores | 1 | print("Best score:", max(scores)) => pass
+High scores | 1 | print("Worst score:", min(scores)) => pass
+Party playlist | 1 | number = number + 1 => pass
+Party playlist | 1 | number = number + 1 => number = number + 2
+Quiz master | 1 | print(questions[i]) => pass
+Corner shop | 3 | choice <= len(items) => choice < len(items)
+Corner shop | 4 | print("We do not sell that.") => pass
+Rock, paper, scissors | 4 | return move => pass
+Rock, paper, scissors | 4 | print("The computer chose", computer) => pass
+Travel app | 3 | while choice != "3":\n    show_menu() => while choice != "3":
+Password checker | 2 | len(password) < 8 => len(password) <= 8
+Password checker | 2 | len(password) < 8 => len(password) < 7
+Cinema booking | 1 | get_number("Age: ", 0, 120) => get_number("Age: ", 1, 120)
+Cinema booking | 1 | get_number("Age: ", 0, 120) => get_number("Age: ", 0, 121)
+Dice battle | 1 | randint(1, 6) => randint(2, 6)
+Dice battle | 1 | randint(1, 6) => randint(0, 6)
+Vending machine | 4 | [100, 50, 20, 10, 5] => [100, 50, 20, 5]
+Secret code machine | 3 | print("Result:", decrypt(message, get_key())) => pass
+Secret code machine | 4 | 1 <= int(answer) <= 25 => 1 < int(answer) <= 25
+Secret code machine | 4 | 1 <= int(answer) <= 25 => 1 <= int(answer) < 25
+Cafe menu | 4 | print("Sorry, we do not sell that.") => pass
+Game backpack | 1 | pick_up(input("Pick up: ")) => pass
+Game backpack | 3 | use(input("Use: ")) => pass
+Game backpack | 3 | bag[item] > 0 => bag[item] > 1
+Battleships | 1 | ship_row = random.randint(0, 4) => ship_row = random.randint(0, 5)
+Battleships | 1 | ship_col = random.randint(0, 4) => ship_col = random.randint(1, 4)
+Music charts | 6 | add_day(song, amount)\nshow_chart()\nprint("Number one:", number_one()) => add_day(song, amount)\nshow_chart()
+Noughts and crosses | 6 | print(row[0], row[1], row[2]) => pass
+Noughts and crosses | 6 | show_board()\n    print("Your turn,", player) => print("Your turn,", player)
+Revision cards | 2 | print("Your score:", score) => pass

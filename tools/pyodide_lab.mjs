@@ -9,9 +9,10 @@ const [, , pyodidePath, root] = process.argv;
 const { loadPyodide } = await import(pathToFileURL(pyodidePath).href);
 const py = await loadPyodide();
 const files = ["content/__init__.py", "tools/check_lab.py",
-  ...readdirSync(join(root, "content/coding_lab")).filter((f) => f.endsWith(".py")).map((f) => "content/coding_lab/" + f)];
+  ...readdirSync(join(root, "content/coding_lab")).filter((f) => f.endsWith(".py")).map((f) => "content/coding_lab/" + f),
+  ...readdirSync(join(root, "tools/lab_programs")).map((f) => "tools/lab_programs/" + f)];
 py.FS.mkdirTree("/site/content/coding_lab");
-py.FS.mkdirTree("/site/tools");
+py.FS.mkdirTree("/site/tools/lab_programs");
 for (const f of files) py.FS.writeFile("/site/" + f, readFileSync(join(root, f)));
 process.stdout.write(py.runPython(`
 import json, sys

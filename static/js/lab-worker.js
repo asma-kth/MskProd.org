@@ -22,7 +22,7 @@ def _lab_go(text, emit):
     m = _json.loads(text)
     if m["id"] not in _clock:
         _clock.clear()
-    r = Run(m["src"], answers=m["answers"], seed=m["seed"], clock=_clock.setdefault(m["id"], []), skip=m["skip"],
+    r = Run(m["src"], answers=m["answers"], seed=m["seed"], clock=_clock.setdefault(m["id"], {}), skip=m["skip"],
             files=m["files"], emit=emit, fast=False, home="/lab/run")
     return _json.dumps(r.go())
 def _lab_mark(text):

@@ -68,7 +68,7 @@ class Run(object):
         self.src = src
         self.answers = list(answers)
         self.seed = seed
-        self.clock = clock if clock is not None else []
+        self.clock = clock if clock is not None else {}      # every time the program read, for when it is run again
         self.skip = skip
         self.files = dict(files or {})
         self.emit = emit
@@ -85,6 +85,7 @@ class Run(object):
         self.screen = []            # everything on the screen, as (kind, text)
         self.asked = []             # each question's wording
         self.since = 0              # how much was printed before the last answer
+        self.calls = {}             # how many times each of the program's own functions was used
         self.steps = 0
         self.stopped = None
         self.tick = 0
@@ -109,7 +110,7 @@ class Run(object):
         if self.total > self.skip:
             fresh = s[max(0, len(s) - (self.total - self.skip)):]
             self.buf.append((kind, fresh))
-            now = time.perf_counter()
+            now = _real["perf_counter"]()       # the program's own time may be one it has seen before
             self.quiet_since = now
             if now - self.last_flush > 0.05:
                 self.flush()
@@ -121,7 +122,7 @@ class Run(object):
             for kind, text in _merge(self.buf):
                 self.emit(kind, text)
         self.buf = []
-        self.last_flush = time.perf_counter()
+        self.last_flush = _real["perf_counter"]()
 
     def halt(self, why):
         line, f = None, sys._getframe()
@@ -138,12 +139,15 @@ class Run(object):
         if self.stopped:
             raise self.stopped
         text = str(prompt)
-        before = "".join(self.out[max(self.since, len(self.out) - 6):]).rstrip("\n").split("\n")[-1]
+        above = [x for x in "".join(self.out[max(self.since, len(self.out) - 24):]).split("\n") if re.search(r"\w", x)][-3:]
         if text:
             self.write(text, "out")
-        self.asked.append(text if re.search(r"\w", text) else before)      # print the question, then input(), is a question too
+        if not re.search(r"\w", text) and above:
+            self.asked.append(above.pop())      # print the question, then input(), is a question too
+        else:
+            self.asked.append(text)
         if self.pick:
-            v = self.pick(self.asked[-1], before)
+            v = self.pick(self.asked[-1], above[::-1])
         elif self.tick < len(self.answers):
             v = self.answers[self.tick]
         else:
@@ -155,7 +159,7 @@ class Run(object):
         self.tick += 1
         self.write(v + "\n", "in")
         self.since = len(self.out)
-        self.quiet_since = time.perf_counter()
+        self.quiet_since = _real["perf_counter"]()
         return v
 
     def sleep(self, secs=0):
@@ -166,7 +170,7 @@ class Run(object):
             return
         self.flush()
         _real["sleep"](min(secs, 60))
-        self.quiet_since = time.perf_counter()
+        self.quiet_since = _real["perf_counter"]()
 
     def timer(self, name):
         real = _real[name]
@@ -176,17 +180,16 @@ class Run(object):
             i = spot[0]
             spot[0] += 1
             key = (name, i)
-            for k, v in self.clock:
-                if k == key:
-                    return v
-            v = real()
-            self.clock.append((key, v))
-            return v
+            if key not in self.clock:
+                self.clock[key] = real()
+            return self.clock[key]
         return read
 
     def trace(self, frame, event, arg):
         if frame.f_code.co_filename != NAME:
             return None
+        name = frame.f_code.co_name
+        self.calls[name] = self.calls.get(name, 0) + 1
         return self.trace_line
 
     def trace_line(self, frame, event, arg):
@@ -198,7 +201,7 @@ class Run(object):
                 if self.steps > self.max_steps:
                     self.stopped = Halt("loop", frame.f_lineno)
                     raise self.stopped
-            elif self.steps % 2000 == 0 and time.perf_counter() - self.quiet_since > LOOP_SECS:
+            elif self.steps % 2000 == 0 and _real["perf_counter"]() - self.quiet_since > LOOP_SECS:
                 self.stopped = Halt("loop", frame.f_lineno)
                 raise self.stopped
         return self.trace_line
@@ -313,28 +316,32 @@ def _read_all(home):
 
 
 def _force(values):
-    """Random numbers a test chooses: each call takes the next value."""
+    """Random numbers a test chooses: each call takes the next value. A value to
+    choose by name comes with its usual place in the list, as ["paper", 1], for
+    programs that pick a number instead."""
     spot = [0]
 
     def take():
         v = values[spot[0] % len(values)]
         spot[0] += 1
-        return v
+        return v if isinstance(v, (list, tuple)) else (v, None)
 
     def randint(a, b):
-        return min(max(int(take()), a), b)
+        v, place = take()
+        return min(max(int(v) if place is None else a + place, a), b)
 
     def randrange(a, b=None, step=1):
         r = range(a) if b is None else range(a, b, step)
-        v = int(take())
+        v, place = take()
+        v = int(v) if place is None else r[place % len(r)]
         return v if v in r else r[v % len(r)]
 
     def choice(seq):
-        v = take()
-        return v if v in seq else seq[int(v) % len(seq) if isinstance(v, (int, float)) else 0]
+        v, place = take()
+        return v if v in seq else seq[(int(v) if isinstance(v, (int, float)) else place or 0) % len(seq)]
 
     random.randint, random.randrange, random.choice = randint, randrange, choice
-    random.random = lambda: (float(take()) % 100) / 100
+    random.random = lambda: (lambda v, place: (float(v) % 100) / 100 if place is None else (place + .5) / 3)(*take())
     random.shuffle = lambda x: None
 
 
@@ -615,6 +622,8 @@ def uses(tree, src, what):
     walk = list(ast.walk(tree))
     if what == "variable":
         return len(_assigned(tree))
+    if what == "printed number":
+        return sum(_number(a) for c in _calls(tree, "print") for a in c.args)
     if what == "printed variable":
         mine, seen = _assigned(tree), set()
         for c in _calls(tree, "print"):
@@ -682,6 +691,15 @@ def uses(tree, src, what):
     raise ValueError("no such thing to look for: %s" % what)
 
 
+def _number(x):
+    """Is this a number typed as it is, or a sum of them?"""
+    if isinstance(x, ast.BinOp):
+        return _number(x.left) and _number(x.right)
+    if isinstance(x, ast.UnaryOp):
+        return _number(x.operand)
+    return isinstance(x, ast.Constant) and type(x.value) in (int, float)
+
+
 def _text(x):
     """Is this + joining text, rather than doing maths?"""
     if isinstance(x, ast.AugAssign):
@@ -719,23 +737,30 @@ def found(text, want):
 
 class _Pick(object):
     """Answers a program's questions. Each answer can carry the words that show
-    which question it belongs to, so the order of the questions does not matter."""
+    which question it belongs to, so the order of the questions does not matter.
+    A question about the student's name that the task did not ask for is
+    answered too, unless one of the answers could be meant for it."""
+    NAME = re.compile(r"\b(name|called|who are you)\b(?! (?:a|an|the|one|of)\b)")
 
     def __init__(self, answers):
         self.left = [(tuple(a[0]), a[1]) if isinstance(a, (list, tuple)) else ((), a) for a in answers]
         self.last = ()
         self.used = []
         self.short = False
+        self.names = 3 if self.left and all(words or re.match(r"[\d.]+$", v) for words, v in self.left) else 0
 
     def _about(self, text):
         q = _squash(text)
         for i, (words, v) in enumerate(self.left):
-            if any(re.search(r"\b" + re.escape(w), q) for w in words):
+            if any(re.search(r"(?<!\w)" + re.escape(_squash(w)), q) for w in words):
                 return i
         return None
 
-    def __call__(self, question, before=""):
+    def __call__(self, question, above=()):
         spot = self._about(question)
+        if spot is None and self.names and self.NAME.search(_squash(question)):
+            self.names -= 1
+            return "Sam"
         if spot is None and self.left and self.last and self.left[0][0] == self.last:
             spot = 0                                # "Try again:" is the last question once more
         if spot is None:
@@ -743,8 +768,9 @@ class _Pick(object):
                 if not words:
                     spot = i
                     break
-        if spot is None:
-            spot = self._about(before)              # the question may be on the line above "Answer:"
+        for line in above:                          # the question may be a line or two above "Answer:"
+            if spot is None:
+                spot = self._about(line)
         if spot is None and self.left:
             spot = 0
         if spot is None:
@@ -790,7 +816,7 @@ def _passes(src, tree, test, home):
     if test.get("code"):
         if not re.search(test["code"], src):
             return False, None
-    if not any(k in test for k in ("has", "hasnt", "lines", "asks", "order", "gives", "file", "differs", "ends", "times", "groups",
+    if not any(k in test for k in ("has", "hasnt", "lines", "asks", "order", "gives", "file", "differs", "ends", "times", "groups", "calls",
                                    "echo", "shows", "reply", "filelines", "filehasnt")):
         return True, None
     if test.get("typefrom"):
@@ -802,7 +828,9 @@ def _passes(src, tree, test, home):
         mine = first["run"].g.get(name)
         if not isinstance(mine, list) or not mine:
             return False, "I looked for a list called `%s`." % name
-        test = dict(test, type=[str(x) for x in mine])
+        asked = first["run"].g.get("questions")
+        test = dict(test, type=[[[str(q)], str(x)] for q, x in zip(asked, mine)]
+                    if isinstance(asked, list) and len(asked) == len(mine) else [str(x) for x in mine])
     if test.get("swap"):
         # change one stored number and see whether everything else follows
         a, b = test["swap"]
@@ -854,7 +882,12 @@ def _passes(src, tree, test, home):
             if not found(last, w):
                 return False, typed
     if test.get("asks") and len(r["typed"]) < test["asks"]:
-        return False, None
+        return False, "It asked %d question%s, and I was waiting for %d." % (len(r["typed"]), "" if len(r["typed"]) == 1 else "s", test["asks"])
+    for name, n in (test.get("calls") or {}).items():
+        mine = {k: v for k, v in r["run"].calls.items() if name in k.lower()}       # menu counts show_menu and print_menu
+        used, name = sum(mine.values()), max(mine, key=mine.get) if mine else name
+        if used < n:
+            return False, "When I ran it, `%s` was used %s." % (name, {0: "no times", 1: "once"}.get(used, "%d times" % used))
     if test.get("ends") and r["unused"]:
         return False, typed
     if test.get("echo"):
@@ -867,7 +900,7 @@ def _passes(src, tree, test, home):
         except BaseException:
             return False, "I could not work out `%s` from your variables." % expr
         if not found(text, want):
-            return False, "I looked for `%s` on the screen." % (want,)
+            return False, "I looked for `%s` on the screen." % (want[0] if isinstance(want, tuple) else want,)
     for w in test.get("has") or []:
         if not found(text, w):
             return False, typed
@@ -878,8 +911,10 @@ def _passes(src, tree, test, home):
         return False, typed
     if test.get("times"):
         w, n = test["times"]
-        if _squash(text).count(_squash(str(w))) < n:
-            return False, typed
+        seen = _squash(text).count(_squash(str(w)))
+        if seen < n:
+            return False, (typed + " " if typed else "") + "I looked for `%s` %d times on the screen, and saw it %s." % (
+                w, n, {0: "no times", 1: "once"}.get(seen, "%d times" % seen))
     if test.get("order"):
         spot, low = 0, _squash(text)
         for w in test["order"]:

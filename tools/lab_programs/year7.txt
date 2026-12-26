@@ -1,0 +1,735 @@
+# ---- Game welcome screen
+print("=================")
+print("   SPACE RACER")
+print("=================")
+print("Beat the other ships to Mars.")
+print("Created by Sam")
+print("You have", 3)
+print(3)
+
+# ---- Game welcome screen
+print('OCEAN QUEST')
+print('Find the lost treasure')
+print('Made by Ola')
+print('Lives:')
+print( 5 )
+print("Press any key")
+
+# ---- Game welcome screen
+print("NINJA JUMP")
+print("Jump over every wall")
+print("By Leo")
+print("Levels:", 10)
+print("Good luck!")
+
+# ---- Player card
+name = 'Kai'
+level = 3
+health = 80
+print('*** PLAYER CARD ***')
+print('Name: ' + name)
+print('Level: ' + str(level))
+print('Health: ' + str(health))
+
+# ---- Player card
+name = "Mia"
+level = 12
+health = 55
+print("PLAYER CARD")
+print(f"Name: {name}")
+print(f"Level: {level}")
+print(f"Health: {health}%")
+
+# ---- Player card
+player_name = "Mia"
+player_level = 12
+player_health = 55
+print("PLAYER CARD")
+print("Name", player_name)
+print("Level", player_level)
+print("Health", player_health)
+
+# ---- Live scoreboard
+score = 0
+print("Start:", score)
+score += 10
+print("Coin found:", score)
+score += 50
+print("Gem found:", score)
+score -= 25
+print("Ouch, a trap:", score)
+score *= 2
+print("Bonus:", score)
+
+# ---- Live scoreboard
+points = 0
+print("Start: " + str(points))
+points = points + 10
+print("Coin: " + str(points))
+points = points + 50
+print("Gem: " + str(points))
+points = points - 25
+print("Trap: " + str(points))
+points = 2 * points
+print("Double: " + str(points))
+
+# ---- Live scoreboard
+score = 0
+print("Start:", score)
+score = score + 10
+print("Coin found:", score)
+score = score + 50
+print("Gem found:", score)
+score = score - 25
+print("Trap:", score)
+score = score + score
+print("Double:", score)
+
+# ---- Tuck shop receipt
+drink_price = 1.50
+snack_price = 0.75
+drinks = 2
+snacks = 3
+total = (drink_price * drinks) + (snack_price * snacks)
+print("--- RECEIPT ---")
+print(drinks, "drinks")
+print(snacks, "snacks")
+print("Total: £" + str(total))
+change = 10 - total
+print("Change: £" + str(change))
+
+# ---- Tuck shop receipt
+drink = 1.5
+snack = .75
+how_many_drinks = 2
+how_many_snacks = 3
+drink_cost = drink * how_many_drinks
+snack_cost = snack * how_many_snacks
+total = drink_cost + snack_cost
+paid = 10
+print("TUCK SHOP")
+print("Drinks x", how_many_drinks, drink_cost)
+print("Snacks x", how_many_snacks, snack_cost)
+print(f"Total £{total:.2f}")
+print(f"Change £{paid - total:.2f}")
+
+# ---- Tuck shop receipt
+d = 1.50
+s = 0.75
+nd = 2
+ns = 3
+total = d*nd + s*ns
+print("RECEIPT")
+print("You bought", nd, "drinks and", ns, "snacks")
+print("Total", total)
+print("Change from £10:", 10-total)
+
+# ---- Party planner
+friends = 12
+pizza_cost = friends * 3.50
+drinks_cost = friends * 1.25
+hall = 30
+budget = 100
+total = pizza_cost + drinks_cost + hall
+left = budget - total
+print("Pizza costs £" + str(pizza_cost))
+print("Drinks cost £" + str(drinks_cost))
+print("Total £" + str(total))
+print("Money left £" + str(left))
+
+# ---- Party planner
+number_of_friends = 12
+pizza_price = 3.5
+drink_price = 1.25
+hall_price = 30
+print("PARTY")
+pizza = pizza_price * number_of_friends
+drink = drink_price * number_of_friends
+print("Pizza =", pizza)
+print("Drinks =", drink)
+total = hall_price + pizza + drink
+print("Total =", total)
+print("Left =", 100 - total)
+
+# ---- Party planner
+people=12
+pizza=3.50*people
+drinks=1.25*people
+hall=30
+total=pizza+drinks+hall
+print("The pizza costs",pizza)
+print("The drinks cost",drinks)
+print("The total is",total)
+if total > 100:
+    print("Too much!")
+else:
+    print("You have",100-total,"left")
+
+# ---- Mission to Mars
+print("Welcome to the mission!")
+ship_name = "Star Hopper"
+crew = 5
+journey_days = 210
+print("=" * 20)
+print("MISSION TO MARS")
+print(f"The ship is called {ship_name}")
+print(f"There are {crew} people on board")
+print(f"The journey takes {journey_days} days")
+print(f"That is {journey_days * 24} hours")
+print(f"We need {crew * 3 * journey_days} meals")
+print(f"We need {crew * 4 * journey_days} litres of water")
+fuel = 100
+print(f"Fuel: {fuel}%")
+fuel -= 60
+print(f"Fuel: {fuel}%")
+fuel -= 25
+print(f"Fuel: {fuel}%")
+print("5... 4... 3... 2... 1...")
+
+# ---- Mission to Mars
+name = "Comet"
+crew=5
+days=210
+hours=days*24
+meals=days*3*crew
+water=days*4*crew
+print("MARS")
+print("Name: "+name)
+print("Crew: "+str(crew))
+print("Days: "+str(days))
+print("Hours: "+str(hours))
+print("Meals: "+str(meals))
+print("Water: "+str(water)+" litres")
+fuel=100
+print("Fuel "+str(fuel))
+fuel=fuel-60
+print("Fuel "+str(fuel))
+fuel=fuel-25
+print("Fuel "+str(fuel))
+print("Bye Earth")
+
+# ---- Film marathon
+a = 95
+b = 142
+c = 108
+gap = 20
+total = a + gap + b + gap + c
+print("Total minutes:", total)
+h = total // 60
+m = total % 60
+print(f"{h}h {m}m")
+print(f"We finish at {13 + h}:{m}")
+friends = 6
+snack = 4.25
+spent = friends * snack
+print(f"Snacks: £{spent:.2f}")
+print(f"Left: £{30 - spent:.2f}")
+
+# ---- Film marathon
+film_one = 95
+film_two = 142
+film_three = 108
+all_minutes = film_one + film_two + film_three + 40
+print(all_minutes)
+print(all_minutes // 60, "hours", all_minutes % 60, "minutes")
+end = 13 * 60 + all_minutes
+print("End:", end // 60, end % 60)
+print("Food", 6 * 4.25)
+print("Change", 30 - 6 * 4.25)
+
+# ---- Chatbot
+print("Hi I am a robot")
+name = input("Who are you? ")
+print("Nice to meet you " + name)
+age = input("How old are you? ")
+print("Wow " + age + " is a great age")
+pet = input("Do you have a pet? ")
+print("You said " + pet)
+
+# ---- Chatbot
+name = input("What is your name?")
+print(f"Hello {name}!")
+age = int(input("How old are you?"))
+print("You are", age, "years old")
+food = input("What do you like to eat?")
+print(f"I love {food} too!")
+team = input("Which team do you support?")
+print(f"{team} are the best!")
+
+# ---- Chatbot
+name = input("Name: ")
+colour = input("Favourite colour: ")
+game = input("Favourite game: ")
+print("Hello", name, "I like", colour, "too and I play", game, "every day")
+
+# ---- Time machine
+name = input("Name? ")
+age = int(input("Age? "))
+print("Hi " + name)
+print("In 10 years you will be " + str(age + 10))
+
+# ---- Time machine
+name = input("What are you called? ")
+print("Welcome", name)
+age = input("How old are you? ")
+age = int(age)
+new_age = age + 10
+print(f"In ten years you will be {new_age} years old")
+
+# ---- Time machine
+age = int(input("How old are you? "))
+name = input("What is your name? ")
+future = 10 + age
+print("Hello", name)
+print("You will be", future)
+
+# ---- Pocket money saver
+weekly = float(input("How much do you save a week? "))
+weeks = int(input("How many weeks will you save for? "))
+already = float(input("How much money do you have? "))
+total = weekly * weeks
+total = total + already
+print(f"After {weeks} weeks you will have £{total:.2f}")
+
+# ---- Pocket money saver
+start = float(input("How much do you have already? "))
+weekly = float(input("How much do you save each week? "))
+weeks = int(input("How many weeks are you saving for? "))
+total = start + weekly * weeks
+print("After", weeks, "weeks you will have", total)
+
+# ---- Pocket money saver
+weekly = float(input("How much do you save a week? "))
+weeks = int(input("How long are you saving for? "))
+savings = float(input("What have you got so far? "))
+print("After", weeks, "weeks you will have", weekly * weeks + savings)
+
+# ---- Pocket money saver
+weekly = float(input("How much do you save a week? "))
+weeks = float(input("Weeks: "))
+have = float(input("Savings now: "))
+print("After", weeks, "weeks you will have", have + (weeks * weekly))
+
+# ---- Pocket money saver
+name = input("Name: ")
+weekly = float(input("How much do you save a week? "))
+weeks = int(input("How many weeks? "))
+start = float(input("How much have you got already? "))
+print(name, "after", weeks, "weeks you will have", start + weekly * weeks)
+
+# ---- Split the bill
+bill = float(input("Bill: "))
+tip = float(input("Tip: "))
+people = int(input("People: "))
+total = bill + tip
+share = total / people
+print("The total is £" + str(total))
+print("You each pay £" + str(share))
+
+# ---- Split the bill
+meal = float(input("What did the meal cost? "))
+tip = float(input("What tip do you want to leave? "))
+friends = int(input("How many of you are there? "))
+print(f"Total: £{meal + tip:.2f}")
+print(f"Each: £{(meal + tip) / friends:.2f}")
+
+# ---- Split the bill
+bill = float(input("Enter the bill: £"))
+tip = float(input("Enter the tip: £"))
+number = int(input("Enter the number of friends: "))
+total = tip + bill
+print("Total", total)
+print("Each", round(total / number, 2))
+
+# ---- Split the bill
+name = input("Hello, what is your name? ")
+bill = float(input("How much is the bill? "))
+tip = float(input("How much is the tip? "))
+friends = int(input("How many friends? "))
+print("Total to pay:", bill + tip)
+print(name, "you each pay", (bill + tip) / friends)
+
+# ---- School trip
+destination = input("What is the destination? ")
+pupils = int(input("Number of pupils? "))
+ticket = float(input("Ticket price? "))
+coach = float(input("Coach price? "))
+total = coach + pupils * ticket
+print("The trip to " + destination + " costs £" + str(total))
+print("Each pupil pays £" + str(total / pupils))
+
+# ---- School trip
+trip = input("Where is the trip to? ")
+n = int(input("How many students are going? "))
+t = float(input("How much is one ticket? "))
+c = float(input("How much is the coach? "))
+tickets = n * t
+total = tickets + c
+each = total / n
+print(f"Trip to {trip}")
+print(f"The total is £{total:.2f}")
+print(f"Each student pays £{each:.2f}")
+
+# ---- School trip
+coach = float(input("Cost of the coach? "))
+ticket = float(input("Cost of a ticket? "))
+students = int(input("How many are coming? "))
+place = input("Where to? ")
+total = ticket * students + coach
+print("Place:", place, "Total:", total, "Each:", total / students)
+
+# ---- Bake sale
+print("What is your name?")
+name = input()
+print("How many batches will you make?")
+batches = int(input())
+cookies = batches * 12
+print(name + " will make " + str(cookies) + " cookies")
+print("You need " + str(batches * 240) + "g of flour")
+print("You need " + str(batches * 120) + "g of butter")
+print("You need " + str(batches * 100) + "g of sugar")
+print("How much is one cookie?")
+price = float(input())
+income = cookies * price
+print("You will get £" + str(income))
+cost = batches * 2.25
+print("You will spend £" + str(cost))
+print("Your profit is £" + str(income - cost))
+
+# ---- Bake sale
+baker = input("Enter the baker's name: ")
+batch = int(input("How many batches will the baker bake? "))
+print(f"{baker}: {batch * 12} cookies")
+print(f"Flour {batch * 240} g, butter {batch * 120} g, sugar {batch * 100} g")
+charge = float(input("Price: £"))
+money = batch * 12 * charge
+print(f"Money: £{money:.2f}")
+print(f"Costs: £{batch * 2.25:.2f}")
+print(f"Profit: £{money - batch * 2.25:.2f}")
+
+# ---- Cash machine
+print("Welcome to the bank")
+print("What is your name?")
+name = input()
+print("How much is in your account?")
+balance = float(input())
+print("How much would you like?")
+amount = int(input())
+twenty = amount // 20
+rest = amount - twenty * 20
+ten = rest // 10
+rest = rest - ten * 10
+five = rest // 5
+rest = rest - five * 5
+if twenty > 0:
+    print(twenty, "x £20")
+if ten > 0:
+    print(ten, "x £10")
+if five > 0:
+    print(five, "x £5")
+if rest > 0:
+    print(rest, "x £1")
+print("Number of notes:", twenty + ten + five)
+print(f"{name}, you now have £{balance - amount:.2f}")
+
+# ---- Cash machine
+customer = input("Name please: ")
+money = float(input(f"Hello {customer}, how much money do you have in your account? "))
+out = int(input("How much money do you want to take out of your account? "))
+n20 = out // 20
+n10 = out % 20 // 10
+n5 = out % 10 // 5
+n1 = out % 5
+print("20s:", n20, "10s:", n10, "5s:", n5, "1s:", n1)
+print("Notes:", n20 + n10 + n5)
+print("Thank you", customer, "your new balance is", round(money - out, 2))
+
+# ---- Roller coaster gate
+height = int(input("Height: "))
+if height > 119:
+    print("You can ride")
+else:
+    print("Come back next year")
+
+# ---- Roller coaster gate
+h = int(input("How tall are you? "))
+if h < 120:
+    print("No")
+else:
+    print("Yes")
+
+# ---- Roller coaster gate
+height = int(input("How tall are you in cm? "))
+if height >= 120:
+    print("You are", height, "cm so you can ride")
+else:
+    print("You are", height, "cm so you can not ride")
+
+# ---- Roller coaster gate
+height = int(input("How tall are you in cm? "))
+if height >= 120:
+    print("Get on!")
+else:
+    print("Sorry, too small.")
+print("Have a nice day")
+
+# ---- Roller coaster gate
+name = input("Who are you? ")
+height = int(input("How tall are you in cm? "))
+if height >= 120:
+    print("Climb aboard,", name)
+else:
+    print("Sorry", name)
+
+# ---- Unlock the phone
+pin = "2580"
+guess = input("PIN? ")
+if pin == guess:
+    print("Phone unlocked!")
+    print("Welcome Kai")
+else:
+    print("Wrong!")
+    print("Go away")
+
+# ---- Unlock the phone
+pin = 2580
+guess = int(input("Enter your PIN: "))
+if guess == pin:
+    print("Unlocked")
+    print("Hello")
+else:
+    print("Wrong PIN")
+    print("Try again later")
+
+# ---- Unlock the phone
+code = "2580"
+attempt = input("Enter the code: ")
+if attempt != code:
+    print("Wrong PIN")
+    print("Phone is still locked")
+else:
+    print("UNLOCKED")
+    print("Hi Zara, you have 3 messages")
+
+# ---- What shall I wear?
+temp = int(input("What is the temperature? "))
+raining = input("Is it raining? yes or no ")
+if temp < 10:
+    print("Wear a coat")
+elif temp >= 10 and temp < 20:
+    print("Wear a jumper")
+else:
+    print("Wear a light top")
+if raining == "yes":
+    print("Take an umbrella")
+else:
+    print("Have fun")
+
+# ---- What shall I wear?
+temp = int(input("What is the temperature? "))
+if temp < 10:
+    print("Wear a coat")
+elif temp <= 19:
+    print("You should wear a jumper")
+else:
+    print("Wear a light top")
+rain = input("Raining? ")
+if rain.lower() == "yes":
+    print("Bring an umbrella!")
+
+# ---- What shall I wear?
+temp = int(input("What is the temperature? "))
+if temp < 10:
+    print("Wear a coat")
+elif temp < 20:
+    print("Wear a jumper")
+else:
+    print("Wear a light top")
+rain = input("Is it raining? ")
+if rain == "yes":
+    print("Take an umbrella")
+else:
+    print("You do not need one")
+
+# ---- Medal maker
+print("Gold is 90, silver is 70 and bronze is 50")
+score = int(input("Score: "))
+if score >= 90:
+    print("GOLD!")
+elif score >= 70:
+    print("SILVER!")
+elif score >= 50:
+    print("BRONZE!")
+else:
+    print("No medal this time")
+
+# ---- Medal maker
+points = int(input("How many points did you get? "))
+if points > 89:
+    medal = "gold"
+elif points > 69:
+    medal = "silver"
+elif points > 49:
+    medal = "bronze"
+else:
+    medal = "no"
+print("You get", medal, "medal")
+
+# ---- Medal maker
+points = int(input("Points? "))
+if points < 50:
+    print("Keep training!")
+elif points < 70:
+    print("Bronze")
+elif points < 90:
+    print("Silver")
+else:
+    print("Gold")
+
+# ---- Medal maker
+name = input("What is your name? ")
+points = int(input("How many points? "))
+if points >= 90:
+    print(name, "gets a gold medal")
+elif points >= 70:
+    print(name, "gets a silver medal")
+elif points >= 50:
+    print(name, "gets a bronze medal")
+else:
+    print("Keep training", name)
+
+# ---- Escape the castle
+print("You are in a castle")
+way = input("left or right? ")
+if way == "right":
+    print("You see a door")
+    key = input("Open the door? yes or no ")
+    if key == "yes":
+        print("You are outside. You escaped!")
+    else:
+        print("You are still stuck. You did not escape.")
+else:
+    print("You fall down a hole. You did not escape.")
+
+# ---- Escape the castle
+print("It is dark and cold.")
+direction = input("Which way? left/right: ")
+if direction.lower() == "left":
+    print("A ghost!")
+    answer = input("run or hide? ")
+    if answer == "run":
+        print("You escaped")
+    else:
+        print("The ghost got you. Game over")
+elif direction.lower() == "right":
+    print("You found the exit. You escaped")
+else:
+    print("You stand still for ever. Game over")
+
+# ---- Escape the castle
+print("Castle")
+a = input("left or right?")
+if a == "left":
+    b = input("jump or swim?")
+    if b == "jump":
+        print("escaped")
+    else:
+        print("not escaped")
+else:
+    c = input("fight or run?")
+    if c == "fight":
+        print("you lose, not escaped")
+    else:
+        print("escaped")
+
+# ---- Pizza shop
+print("PIZZA SHOP")
+print("Small 7, Medium 9, Large 12")
+print("Extra toppings are 1.50 each. Delivery is 2 pounds.")
+print("What size do you want?")
+size = input()
+if size == "small":
+    price = 7
+elif size == "medium":
+    price = 9
+elif size == "large":
+    price = 12
+print("That is", price)
+print("How many toppings do you want?")
+t = int(input())
+price = price + 1.5 * t
+print("That is", price)
+print("Do you want it delivered?")
+d = input()
+if d == "yes":
+    price = price + 2
+    print("That is", price)
+if price >= 15:
+    print("You get 3 pounds off")
+    price = price - 3
+print("Total:", price)
+
+# ---- Pizza shop
+size = input("What size pizza would you like, small, medium or large? ").lower()
+price = 12
+if size == "small":
+    price = 7
+if size == "medium":
+    price = 9
+print(f"£{price:.2f}")
+extra = int(input("How many extra toppings would you like on your pizza? "))
+price += extra * 1.50
+print(f"£{price:.2f}")
+if input("Would you like delivery (yes or no)? ").lower() == "yes":
+    price += 2
+    print(f"£{price:.2f}")
+if price > 14.99:
+    price -= 3
+    print("Discount!")
+print(f"You pay £{price:.2f}")
+
+# ---- Smart home
+print("What is the temperature?")
+temperature = float(input())
+print("What time is it (hour)?")
+time = int(input())
+print("Is anybody home?")
+someone = input()
+if someone == "yes":
+    print("Alarm: off")
+    if temperature < 18:
+        print("Heating: on")
+    else:
+        print("Heating: off")
+    if time < 7 or time > 17:
+        print("Lights: on")
+    else:
+        print("Lights: off")
+else:
+    print("Alarm: on")
+    print("Lights: off")
+    if temperature < 5:
+        print("Heating: on")
+    else:
+        print("Heating: off")
+
+# ---- Smart home
+temp = int(input("How many degrees is it in the house? "))
+hour = int(input("What is the hour? "))
+home = input("Is anyone in the house? ")
+heating = "off"
+lights = "off"
+alarm = "off"
+if temp < 5:
+    heating = "on"
+if temp < 18 and home == "yes":
+    heating = "on"
+if home == "yes" and hour >= 18:
+    lights = "on"
+if home == "yes" and hour < 7:
+    lights = "on"
+if home != "yes":
+    alarm = "on"
+print("The heating is", heating)
+print("The lights are", lights)
+print("The alarm is", alarm)

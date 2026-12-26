@@ -28,7 +28,7 @@ OUTPUT = Lab(
             checks=[
                 C("It prints at least five lines", "Use one `print` for each line you want on the screen.", lines=5),
                 C("It prints a number without speech marks", "Put a number in the brackets on its own, like `print(3)`.",
-                  code=r"print\(\s*\d+\s*\)"),
+                  uses={"printed number": 1}),
                 C("The title is my own", "Swap DRAGON GOLD for the name of your own game.", hasnt=["dragon gold"], lines=1),
             ],
             answer='''
@@ -346,6 +346,8 @@ OUTPUT = Lab(
     ])
 
 # ------------------------------------------------------ Input and data types
+_AGE = [["how old", "how many", "how much", "age", "number", "year"], "12"]      # a question of their own may want a number
+
 INPUT = Lab(
     "python-input-and-data-types", "introduction-to-python", "Input and data types", 7, "python",
     lead="Ask questions, and turn the answers into numbers you can use.",
@@ -371,9 +373,9 @@ INPUT = Lab(
             ],
             checks=[
                 C("It asks at least three questions", "Each question needs an `input` of its own.",
-                  type=["Zed", "chess", "grapes", "purple", "Rex", "Kyle", "tennis", "Mars"], asks=3),
+                  type=[_AGE, "Zed", "chess", "grapes", "purple", "Rex", "Kyle", "tennis", "Mars"], asks=3),
                 C("Every answer is used in a reply", "Put the variable after a comma in `print`, with no speech marks.",
-                  type=["Zed", "chess", "grapes", "purple", "Rex", "Kyle", "tennis", "Mars"], echo=True),
+                  type=[_AGE, "Zed", "chess", "grapes", "purple", "Rex", "Kyle", "tennis", "Mars"], echo=True),
             ],
             right=['a = input("Name? ")\nprint("Hi " + a)\nb = input("Pet? ")\nprint("Aw", b)\nc = input("Team? ")\nprint("Go", c)\nd = input("Age? ")\nprint(d)'],
             wrong=[
@@ -754,7 +756,7 @@ DECIDE = Lab(
             checks=[
                 C("`2580` unlocks it", "Compare `guess` with `pin`, and print `Unlocked` when they match.", type=["2580"], has=["unlocked"]),
                 C("Any other PIN stays locked", "The word `Unlocked` belongs only inside the `if`.",
-                  tests=[{"type": ["1234"], "hasnt": ["unlocked"], "lines": 1}, {"type": [""], "hasnt": ["unlocked"], "lines": 1}]),
+                  tests=[{"type": ["1234"], "hasnt": ["unlocked"], "lines": 1}, {"type": ["25"], "hasnt": ["unlocked"], "lines": 1}]),
                 C("Each part has two lines", "Indent both lines, so they belong to the `if` or to the `else`.",
                   tests=[{"type": ["2580"], "lines": 2, "uses": {"else": 1}}, {"type": ["1234"], "lines": 2, "uses": {"print()": 4}}]),
             ],
@@ -845,11 +847,11 @@ DECIDE = Lab(
             ],
             checks=[
                 C("90 is gold and 89 is silver", "Use `>=` so that 90 itself counts, and test for gold first.", tests=[
-                    {"type": ["90"], "has": ["gold"], "hasnt": ["silver", "bronze"]}, {"type": ["89"], "has": ["silver"], "hasnt": ["gold", "bronze"]}]),
+                    {"type": ["90"], "last": True, "has": ["gold"], "hasnt": ["silver", "bronze"]}, {"type": ["89"], "last": True, "has": ["silver"], "hasnt": ["gold", "bronze"]}]),
                 C("70 is silver, 69 and 50 are bronze", "Silver starts at 70 and bronze starts at 50.", tests=[
-                    {"type": ["70"], "has": ["silver"]}, {"type": ["69"], "has": ["bronze"], "hasnt": ["silver"]}, {"type": ["50"], "has": ["bronze"]}]),
+                    {"type": ["70"], "last": True, "has": ["silver"]}, {"type": ["69"], "last": True, "has": ["bronze"], "hasnt": ["silver"]}, {"type": ["50"], "last": True, "has": ["bronze"]}]),
                 C("49 gets no medal, only a message", "Finish with `else:` and one more `print`.",
-                  type=["49"], hasnt=["gold", "silver", "bronze"], lines=1),
+                  type=["49"], last=True, hasnt=["gold", "silver", "bronze"], lines=1),
                 C("It uses `elif` twice", "One `if`, two `elif` and one `else` cover all four results.", uses={"elif": 2, "else": 1}),
             ],
             hints=[

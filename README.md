@@ -352,6 +352,7 @@ content/coding_lab/scratch.py      Scenes and pictures of Scratch; blocks.py tur
 content/coding_lab/page.py         The pages, and the card after each lesson
 tools/lab_shots/make.py            Takes the Scratch pictures in the real Scratch editor
 tools/check_lab.py                 Proves every task, in this Python and in the browser's
+tools/lab_programs                 Correct programs in students' own styles, which must pass, and mistakes that must not
 tools/check_lab_pages.mjs          Works through the labs in Chromium, on a laptop, a tablet and a phone
 ```
 

@@ -1,0 +1,920 @@
+# ---- Times table helper
+num = int(input("Which times table? "))
+for i in range(1, 13):
+    answer = i * num
+    print(str(i) + " x " + str(num) + " = " + str(answer))
+print("Great work!")
+
+# ---- Times table helper
+table = int(input("Number: "))
+for x in range(12):
+    print(f"{x + 1} x {table} = {(x + 1) * table}")
+print("Finished")
+
+# ---- Times table helper
+number = int(input("Which times table? "))
+for i in range(1, 13, 1):
+    print(number, "times", i, "is", number * i)
+print("Done")
+
+# ---- Times table helper
+name = input("What are you called? ")
+number = int(input("Which times table? "))
+for i in range(1, 13):
+    print(i, "x", number, "=", i * number)
+print("Well done", name)
+
+# ---- Step counter
+total = 0
+for i in range(7):
+    steps = int(input("Steps for day " + str(i + 1) + ": "))
+    total += steps
+print("Total steps:", total)
+average = total / 7
+print("Average:", round(average))
+
+# ---- Step counter
+total = 0
+for day in range(1, 8):
+    print("Day", day)
+    total = total + int(input("How many steps? "))
+print(f"You walked {total} steps")
+print(f"That is {total / 7:.1f} a day")
+
+# ---- Step counter
+total_steps = 0
+days = 7
+for day in range(1, days + 1):
+    steps = int(input(f"Day {day}: "))
+    total_steps = total_steps + steps
+print("Average per day", total_steps // days, "and the total is", total_steps)
+
+# ---- Vault door
+pin = ""
+tries = 0
+while pin != "2580":
+    pin = input("Enter the PIN: ")
+    tries += 1
+    if pin == "2580":
+        print("The door opens.")
+    else:
+        print("Wrong PIN, try again.")
+print("It took you", tries, "tries")
+
+# ---- Vault door
+tries = 1
+pin = input("Enter the PIN: ")
+while pin != "2580":
+    print("Wrong PIN, try again.")
+    pin = input("Enter the PIN: ")
+    tries = tries + 1
+print("The door opens.")
+print("Number of tries: " + str(tries))
+
+# ---- Vault door
+tries = 0
+while True:
+    pin = input("Enter the PIN: ")
+    tries = tries + 1
+    if pin == "2580":
+        break
+    print("Wrong PIN, try again.")
+print("The door opens.")
+print(f"Tries: {tries}")
+
+# ---- Vault door
+tries = 0
+pin = ""
+while pin != "2580":
+    print("Try number", tries + 1)
+    pin = input("Enter the PIN: ")
+    tries = tries + 1
+    if pin != "2580":
+        print("Wrong PIN, try again.")
+print("The door opens.")
+print("You took", tries, "tries.")
+
+# ---- Savings goal
+cost = float(input("How much does it cost? "))
+save = float(input("How much will you save a week? "))
+money = 0
+weeks = 0
+while money < cost:
+    money += save
+    weeks += 1
+    print(f"Week {weeks}: £{money}")
+print(f"It took {weeks} weeks")
+
+# ---- Savings goal
+item = input("What do you want to buy? ")
+cost = int(input("What is the price? "))
+weekly = int(input("How much do you save each week? "))
+saved = 0
+weeks = 0
+while saved < cost:
+    weeks = weeks + 1
+    saved = saved + weekly
+    print("After week", weeks, "you have", saved)
+print("You can buy the", item, "in", weeks, "weeks")
+
+# ---- Savings goal
+target = int(input("How much do you need? "))
+weekly = int(input("Weekly savings: "))
+total = 0
+week = 0
+while total < target:
+    total = total + weekly
+    week = week + 1
+    print(week, total)
+print("Weeks:", week)
+
+# ---- Savings goal
+name = input("Your name: ")
+thing = input("What are you saving for? ")
+goal = int(input("How much is it? "))
+weekly = int(input("How much do you save a week? "))
+saved = 0
+weeks = 0
+while saved < goal:
+    saved = saved + weekly
+    weeks = weeks + 1
+    print("Week", weeks, "you have", saved)
+print("You can buy it after", weeks, "weeks")
+
+# ---- Savings goal
+weekly = int(input("How much do you save a week? "))
+goal = int(input("How much does it cost? "))
+saved = 0
+weeks = 0
+while saved < goal:
+    saved = saved + weekly
+    weeks = weeks + 1
+    print("Week", weeks, "you have", saved)
+print("You can buy it after", weeks, "weeks")
+
+# ---- Savings goal
+goal = int(input("Amount: "))
+weekly = int(input("Savings: "))
+saved = 0
+weeks = 0
+while saved < goal:
+    saved = saved + weekly
+    weeks = weeks + 1
+    print("Week", weeks, "you have", saved)
+print("You can buy it after", weeks, "weeks")
+
+# ---- Guess the number
+from random import randint
+secret = randint(1, 20)
+guesses = 0
+while True:
+    guess = int(input("Guess: "))
+    guesses += 1
+    if guess == secret:
+        print("You got it in", guesses)
+        break
+    elif guess < secret:
+        print("Too low!")
+    else:
+        print("Too high!")
+
+# ---- Guess the number
+import random
+number = random.randint(1, 20)
+guess = int(input("What is your guess? "))
+tries = 1
+while guess != number:
+    if guess > number:
+        print("Too high, try again")
+    if guess < number:
+        print("Too low, try again")
+    guess = int(input("What is your guess? "))
+    tries = tries + 1
+print("Well done! It took you " + str(tries) + " guesses.")
+
+# ---- Guess the number
+import random
+secret = random.randrange(1, 21)
+count = 0
+guess = 0
+while guess != secret:
+    guess = int(input("Pick a number from 1 to 20: "))
+    count = count + 1
+    if guess == secret:
+        print("Correct")
+    elif guess > secret:
+        print("Too high")
+    else:
+        print("Too low")
+print("Guesses:", count)
+
+# ---- Workout coach
+import time
+print("WORKOUT TIME")
+rounds = int(input("How many rounds of star jumps do you want to do? "))
+while rounds > 5 or rounds < 1:
+    print("That is not allowed")
+    rounds = int(input("Try again: "))
+star = int(input("How many star jumps in each round? "))
+total = 0
+for r in range(rounds):
+    print(f"Round {r + 1}")
+    for s in range(star):
+        print(f"Jump {s + 1}")
+        total += 1
+        time.sleep(1)
+    if r != rounds - 1:
+        for t in range(3):
+            print(f"Rest {3 - t}")
+            time.sleep(1)
+print(f"You did {total} star jumps!")
+
+# ---- Workout coach
+while True:
+    n = int(input("Rounds (1 to 5): "))
+    if n >= 1 and n <= 5:
+        break
+    print("Only 1 to 5")
+print("How many star jumps?")
+j = int(input())
+i = 1
+count = 0
+while i <= n:
+    print("ROUND", i)
+    k = 1
+    while k <= j:
+        print("Jump", k)
+        count = count + 1
+        k = k + 1
+    if i < n:
+        print("Rest 3")
+        print("Rest 2")
+        print("Rest 1")
+    i = i + 1
+print("Total", count)
+
+# ---- Snakes and ladders
+from random import randint
+jumps = {4: 14, 9: 20, 17: 6, 28: 12}
+square = 0
+goes = 0
+while True:
+    input("Roll! ")
+    roll = randint(1, 6)
+    goes += 1
+    if square + roll > 30:
+        print(f"You rolled {roll}. Too far!")
+    else:
+        square += roll
+        if square in jumps:
+            square = jumps[square]
+        print(f"You rolled {roll} and you are on {square}")
+    if square == 30:
+        break
+print(f"Well done, you took {goes} rolls")
+
+# ---- Snakes and ladders
+import random
+name = input("What is your name? ")
+position = 0
+count = 0
+print("Welcome", name)
+while position != 30:
+    print("Press enter to roll the dice")
+    input()
+    number = random.choice([1, 2, 3, 4, 5, 6])
+    print("Rolled:", number)
+    count = count + 1
+    new = position + number
+    if new > 30:
+        new = position
+    if new == 4:
+        print("Ladder")
+        new = 14
+    if new == 9:
+        print("Ladder")
+        new = 20
+    if new == 17:
+        print("Snake")
+        new = 6
+    if new == 28:
+        print("Snake")
+        new = 12
+    position = new
+    print("Square:", position)
+print("You won in", count, "goes")
+
+# ---- Camping bag
+bag = ["tent", "torch"]
+print("The first thing is", bag[0])
+bag.append("rope")
+bag.append("map")
+bag.append("hat")
+print("I have packed", len(bag), "things")
+for thing in bag:
+    print(thing)
+
+# ---- Camping bag
+bag = ["passport", "camera", "sandals"]
+bag.append("book")
+bag.append("hat")
+bag.append("ball")
+print(bag[0])
+print(len(bag))
+for i in range(len(bag)):
+    print(i + 1, bag[i])
+
+# ---- Camping bag
+bag = ["tent", "torch"]
+print("First: " + bag[0])
+bag.append("water")
+bag.append("food")
+bag.append("matches")
+bag.append("sleeping bag")
+print("Items: " + str(len(bag)))
+for x in bag:
+    print("- " + x)
+
+# ---- High scores
+scores = [10, 50, 30, 20, 40, 60]
+print("Number of scores: " + str(len(scores)))
+print("Highest: " + str(max(scores)))
+print("Lowest: " + str(min(scores)))
+average = sum(scores) / len(scores)
+print("Average: " + str(average))
+print(sorted(scores))
+
+# ---- High scores
+scores = [12, 55, 31, 20, 41, 67]
+games = len(scores)
+total = sum(scores)
+print(f"Games: {games}")
+print(f"Best: {max(scores)}")
+print(f"Worst: {min(scores)}")
+print(f"Average: {total / games:.1f}")
+scores.sort()
+print(f"In order: {scores}")
+
+# ---- High scores
+scores = [12, 55, 31, 20, 41, 67]
+print("Games played:", len(scores))
+print("Best score:", max(scores))
+print("Worst score:", min(scores))
+average = sum(scores) / len(scores)
+print("Average:", round(average, 2))
+print("In order:", sorted(scores, reverse=True))
+
+# ---- Party playlist
+songs = ["Sunrise", "Big City", "Rain"]
+songs.append(input("What song do you want to add? "))
+skip = input("What song do you want to skip? ")
+if skip in songs:
+    songs.remove(skip)
+    print("Skipped", skip)
+else:
+    print("That song is not in the list")
+number = 1
+for song in songs:
+    print(number, song)
+    number += 1
+print(f"There are {len(songs)} songs left")
+
+# ---- Party playlist
+songs = ["Sunrise", "Big City", "Rain"]
+new_song = input("New song: ")
+songs.append(new_song)
+remove_song = input("Song to remove: ")
+if remove_song in songs:
+    songs.remove(remove_song)
+number = 1
+for song in songs:
+    print(number, song)
+    number = number + 1
+left = len(songs)
+print("Songs left:", left)
+
+# ---- Weather station
+temps = []
+for i in range(5):
+    temps.append(int(input("What is the temperature? ")))
+print(temps)
+print("Hottest day:", max(temps))
+print("Coldest day:", min(temps))
+print("Average:", sum(temps) / 5)
+count = 0
+for t in temps:
+    if t > 20:
+        count += 1
+print(count, "days were above 20")
+
+# ---- Weather station
+temperatures = []
+for day in range(1, 6):
+    t = float(input("Day " + str(day) + ": "))
+    temperatures.append(t)
+print("Temperatures:", temperatures)
+average = sum(temperatures) / len(temperatures)
+print(f"Max {max(temperatures)} Min {min(temperatures)} Average {average}")
+hot = 0
+for t in temperatures:
+    if t >= 21:
+        hot = hot + 1
+print("Hot days:", hot)
+
+# ---- Weather station
+temps = []
+while len(temps) < 5:
+    temps.append(int(input("Temperature: ")))
+print("All:", temps)
+print("Hottest:", max(temps))
+print("Coldest:", min(temps))
+print("Average:", round(sum(temps) / len(temps), 1))
+warm = 0
+for i in range(len(temps)):
+    if temps[i] > 20:
+        warm = warm + 1
+print("There were", warm, "warm days")
+
+# ---- Quiz master
+questions = ["What is 2 + 2?", "What colour is the sky?", "How many days in a week?"]
+answers = ["4", "blue", "7"]
+points = 0
+for i in range(3):
+    answer = input(questions[i] + " ")
+    if answer == answers[i]:
+        print("Correct")
+        points = points + 1
+    else:
+        print("Wrong")
+print("You got", points, "out of", len(questions))
+
+# ---- Quiz master
+questions = ["What is 2 + 2?", "What colour is the sky?", "How many days in a week?", "Capital of Spain?"]
+answers = ["4", "blue", "7", "madrid"]
+score = 0
+number = 0
+for question in questions:
+    print("Question", number + 1)
+    reply = input(question)
+    if reply.lower() == answers[number]:
+        score += 1
+        print("Right!")
+    else:
+        print("Wrong! It was", answers[number])
+    number += 1
+print(f"Score: {score}/{len(questions)}")
+
+# ---- Quiz master
+questions = ["Capital of Italy?", "5 x 5?", "Opposite of hot?"]
+answers = ["Rome", "25", "cold"]
+score = 0
+i = 0
+while i < len(questions):
+    reply = input(questions[i])
+    if reply == answers[i]:
+        print("Correct!")
+        score = score + 1
+    else:
+        print("Sorry, no")
+    i = i + 1
+print("Final score", score, "out of", len(questions))
+
+# ---- Quiz master
+print("Welcome to my quiz")
+name = input("What is your name? ")
+questions = ["Capital of France?", "Legs on a spider?", "What is 7 x 8?"]
+answers = ["paris", "8", "56"]
+score = 0
+for i in range(len(questions)):
+    print(questions[i])
+    reply = input("Your answer: ")
+    if reply.lower() == answers[i]:
+        print("Correct!")
+        score = score + 1
+    else:
+        print("The answer was", answers[i])
+print("Well done", name, "you scored", score, "out of", len(questions))
+
+# ---- Quiz master
+import random
+questions = ["Capital of France?", "Legs on a spider?", "What is 7 x 8?"]
+answers = ["paris", "8", "56"]
+order = [0, 1, 2]
+random.shuffle(order)
+score = 0
+for i in order:
+    reply = input(questions[i] + " ")
+    if reply == answers[i]:
+        print("Correct!")
+        score = score + 1
+print("Score", score, "out of", len(questions))
+
+# ---- Corner shop
+items = ["pen", "ruler", "rubber", "pencil", "bag"]
+prices = [1, 0.8, 0.45, 0.3, 12.99]
+print("WELCOME TO MY SHOP")
+number = 1
+for item in items:
+    print(f"{number}. {item} £{prices[number - 1]:.2f}")
+    number += 1
+basket = []
+total = 0
+while True:
+    choice = int(input("What would you like? "))
+    if choice == 0:
+        break
+    if choice > len(items) or choice < 0:
+        print("Sorry, we do not have that")
+    else:
+        basket.append(items[choice - 1])
+        total += prices[choice - 1]
+print("--- RECEIPT ---")
+for thing in basket:
+    print(thing)
+print(len(basket), "items")
+print(f"Total £{total:.2f}")
+
+# ---- Corner shop
+items = ["tea", "coffee", "juice", "water"]
+prices = [1.2, 2.35, 1.8, 0.9]
+basket = []
+total = 0
+for i in range(0, 4):
+    print(str(i + 1) + " " + items[i] + " " + str(prices[i]))
+item = int(input("Number: "))
+while item != 0:
+    try:
+        basket.append(items[item - 1])
+        total = total + prices[item - 1]
+    except IndexError:
+        print("Not on the menu")
+    item = int(input("Number: "))
+print("RECEIPT")
+print(basket)
+print("You bought", len(basket))
+print("Pay", round(total, 2))
+
+# ---- Secret word
+import random
+words = ["banana", "cherry", "mango", "apple"]
+word = random.choice(words)
+lives = 6
+guessed = ""
+while lives > 0:
+    display = ""
+    for letter in word:
+        if letter in guessed:
+            display = display + letter + " "
+        else:
+            display = display + "_ "
+    print(display)
+    if "_" not in display:
+        print("You win!", word)
+        break
+    guess = input("Guess a letter: ").lower()
+    if guess in guessed:
+        print("Already tried")
+        continue
+    guessed = guessed + guess
+    if guess not in word:
+        lives = lives - 1
+        print("Wrong,", lives, "left")
+else:
+    print("You lose! It was", word)
+
+# ---- Secret word
+import random
+wordlist = ["banana", "school", "python", "rabbit", "window"]
+answer = random.choice(wordlist)
+blanks = ["_"] * len(answer)
+used = []
+lives = 6
+print(*blanks)
+while "_" in blanks and lives != 0:
+    letter = input("Letter? ")
+    if letter in used:
+        print("You already said", letter)
+    else:
+        used.append(letter)
+        if letter in answer:
+            for x in range(len(answer)):
+                if answer[x] == letter:
+                    blanks[x] = letter
+        else:
+            lives -= 1
+    print(*blanks)
+    print("Lives", lives)
+if "_" in blanks:
+    print("YOU LOSE, the word was", answer)
+else:
+    print("YOU WIN, the word was", answer)
+
+# ---- Game menu
+def show_menu():
+    print("MENU")
+    print("1) Start game")
+    print("2) Options")
+    print("3) Quit")
+    print("4) Help")
+
+choice = ""
+while choice != "3":
+    show_menu()
+    choice = input("Pick one: ")
+    print("You picked", choice)
+print("Bye!")
+
+# ---- Game menu
+def show_menu():
+    print("1 - New game")
+    print("2 - Load game")
+    print("3 - Exit")
+    print("4 - Credits")
+
+show_menu()
+choice = int(input("Choose: "))
+while choice != 3:
+    show_menu()
+    choice = int(input("Choose: "))
+print("See you soon")
+
+# ---- Game menu
+def show_menu():
+    print("1. Play")
+    print("2. Scores")
+    print("3. Quit")
+    print("4. Settings")
+
+name = input("What is your name? ")
+choice = ""
+while choice != "3":
+    show_menu()
+    choice = input("Choose: ")
+print("Goodbye", name)
+
+# ---- Paint calculator
+def area(width, height):
+    result = width * height
+    return result
+
+wall = area(4, 2.5)
+door = area(1, 2)
+window = area(1.5, 1)
+print("You need to paint", wall - door - window, "square metres")
+
+# ---- Paint calculator
+def area(w, h):
+    return w * h
+
+print("Paint:", area(4, 2.5) - area(1, 2) - area(1.5, 1))
+
+# ---- Paint calculator
+def area(width, height):
+    return width * height
+
+wall = area(4, 2.5)
+door = area(1, 2)
+paint = wall - door
+print("Without the door:", paint)
+window = area(1.5, 1)
+paint = paint - window
+print("Without the window:", paint)
+
+# ---- Ticket office
+def ticket_price(age):
+    if age < 12:
+        return 5
+    elif age >= 65:
+        return 6
+    else:
+        return 9
+
+total = 0
+for i in range(4):
+    age = int(input("How old is the person? "))
+    price = ticket_price(age)
+    print("That ticket is", price)
+    total += price
+print("The total is", total)
+
+# ---- Ticket office
+def ticket_price(age):
+    if age > 64:
+        return 6
+    if age < 12:
+        return 5
+    return 9
+
+total = 0
+count = 1
+while count <= 4:
+    total = total + ticket_price(int(input(f"Age of person {count}: ")))
+    count = count + 1
+print(f"Total: £{total}")
+
+# ---- Club sign up
+def get_name():
+    while True:
+        name = input("Choose a username: ")
+        if len(name) >= 3:
+            return name
+        print("Too short!")
+
+def get_age():
+    while True:
+        age = input("How old are you? ")
+        if age.isdigit():
+            age = int(age)
+            if age >= 11 and age <= 16:
+                return age
+        print("You must be 11 to 16.")
+
+username = get_name()
+user_age = get_age()
+print(f"Welcome {username}, you are {user_age}!")
+
+# ---- Club sign up
+def get_name():
+    name = ""
+    while len(name) < 3:
+        name = input("Name: ")
+    return name
+
+def get_age():
+    age = 0
+    while age < 11 or age > 16:
+        try:
+            age = int(input("Age: "))
+        except ValueError:
+            print("That is not a number")
+    return age
+
+print("Welcome", get_name(), get_age())
+
+# ---- Rock, paper, scissors
+import random
+
+def get_move():
+    while True:
+        move = input("Your move: ").lower()
+        if move == "rock" or move == "paper" or move == "scissors":
+            return move
+        print("Try again")
+
+def winner(you, computer):
+    if you == computer:
+        return "draw"
+    elif (you == "rock" and computer == "scissors") or (you == "paper" and computer == "rock") or (you == "scissors" and computer == "paper"):
+        return "win"
+    else:
+        return "lose"
+
+player = get_move()
+cpu = random.choice(["rock", "paper", "scissors"])
+print("Computer:", cpu)
+print("You", winner(player, cpu))
+
+# ---- Rock, paper, scissors
+from random import choice
+
+def get_move():
+    m = ""
+    while m not in ["rock", "paper", "scissors"]:
+        m = input("rock, paper or scissors? ")
+    return m
+
+def winner(you, computer):
+    beats = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+    if you == computer:
+        return "draw"
+    if beats[you] == computer:
+        return "win"
+    return "lose"
+
+you = get_move()
+computer = choice(["rock", "paper", "scissors"])
+print("I chose", computer)
+result = winner(you, computer)
+if result == "win":
+    print("You win!")
+elif result == "lose":
+    print("You lose!")
+else:
+    print("It is a draw!")
+
+# ---- Travel app
+def show_menu():
+    print("1. Miles to km\n2. Celsius to Fahrenheit\n3. Quit")
+
+def to_km(miles):
+    km = miles * 1.6
+    return round(km, 1)
+
+def to_fahrenheit(celsius):
+    f = celsius * 1.8 + 32
+    return f
+
+def get_choice():
+    while True:
+        try:
+            c = int(input("Enter your choice: "))
+            if c in [1, 2, 3]:
+                return c
+        except ValueError:
+            pass
+        print("Please enter 1, 2 or 3")
+
+def get_number(question):
+    while True:
+        try:
+            return int(input(question))
+        except ValueError:
+            print("That is not a whole number")
+
+show_menu()
+option = get_choice()
+while option != 3:
+    if option == 1:
+        n = get_number("How many miles? ")
+        print("That is", to_km(n), "km")
+    else:
+        n = get_number("What is the temperature? ")
+        print("That is", to_fahrenheit(n), "degrees Fahrenheit")
+    show_menu()
+    option = get_choice()
+print("Goodbye")
+
+# ---- Password checker
+common = ["password", "123456", "qwerty", "Password1", "letmein"]
+
+def has_number(password):
+    found = False
+    for c in password:
+        if c in "0123456789":
+            found = True
+    return found
+
+def has_capital(password):
+    return password != password.lower()
+
+def check(password):
+    problems = []
+    if len(password) < 8:
+        problems.append("Too short")
+    if has_number(password) == False:
+        problems.append("No number")
+    if has_capital(password) == False:
+        problems.append("No capital")
+    if password in common:
+        problems.append("Too common")
+    for p in problems:
+        print(p)
+    return len(problems)
+
+while True:
+    new = input("Choose a password: ")
+    if check(new) == 0:
+        print("Password saved")
+        break
+
+# ---- Password checker
+common = ["Password1", "Welcome1", "Arsenal1"]
+def has_number(password):
+    count = 0
+    for letter in password:
+        if letter.isnumeric():
+            count = count + 1
+    if count > 0:
+        return True
+    else:
+        return False
+def has_capital(password):
+    for i in range(len(password)):
+        if "A" <= password[i] <= "Z":
+            return True
+    return False
+def check(password):
+    wrong = 0
+    if len(password) >= 8:
+        wrong = wrong
+    else:
+        wrong = wrong + 1
+        print("* Too short")
+    if not has_number(password):
+        wrong += 1
+        print("* No number")
+    if not has_capital(password):
+        wrong += 1
+        print("* No capital")
+    for c in common:
+        if c == password:
+            wrong += 1
+            print("* Too common")
+    return wrong
+password = input("Type a new password: ")
+result = check(password)
+while result != 0:
+    print("There are", result, "problems")
+    password = input("Type a new password: ")
+    result = check(password)
+print("Password saved!")
