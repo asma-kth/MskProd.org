@@ -37,6 +37,7 @@ class Library(object):
         at = os.path.join(gui, "src", "lib", "libraries")
         self.sprites = {s["name"]: s for s in json.load(open(os.path.join(at, "sprites.json"), encoding="utf-8"))}
         self.backdrops = {b["name"]: b for b in json.load(open(os.path.join(at, "backdrops.json"), encoding="utf-8"))}
+        self.sounds = {s["name"]: s for s in json.load(open(os.path.join(at, "sounds.json"), encoding="utf-8"))}
 
     @staticmethod
     def _file(c):
@@ -58,14 +59,13 @@ class Library(object):
     def project(self, scene):
         """A scene as (project.json, the reading order of its blocks, the asset files it needs)."""
         back = [{"assetId": BLANK.split(".")[0], "name": "backdrop1", "md5ext": BLANK, "dataFormat": "svg", "rotationCenterX": 240, "rotationCenterY": 180}]
-        costume = 0
-        if scene["backdrop"]:
-            back.append(self.costume(self.backdrops[scene["backdrop"]]))
-            costume = 1
+        back += [self.costume(self.backdrops[b]) for b in scene.get("backdrops") or [scene["backdrop"]] if b]
+        costume = len(back) - 1                 # the backdrop added last is on the stage
         sprites = []
         for s in scene["sprites"]:
             lib = self.sprites[s["lib"]]
-            sprites.append({"name": s["name"], "costumes": [self.costume(c) for c in lib["costumes"]], "sounds": [self.sound(x) for x in lib["sounds"]],
+            sprites.append({"name": s["name"], "costumes": [self.costume(c) for c in lib["costumes"]],
+                            "sounds": [self.sound(x) for x in lib["sounds"] + [self.sounds[n] for n in s.get("sounds", [])]],
                             "x": s["x"], "y": s["y"], "size": s["size"], "direction": s.get("direction", 90), "style": s.get("style", "all around"),
                             "costume": s.get("costume", 0), "visible": s.get("visible", True), "code": s["code"]})
         project, order = blocks.project({"costumes": back, "costume": costume, "code": ""}, sprites, scene["variables"])

@@ -20,13 +20,14 @@ FOLDER = os.path.join(ROOT, "static", "img", "coding-lab")
 INDEX = os.path.join(FOLDER, "pictures.json")
 WEB = "/assets/img/coding-lab/"
 END = 10 ** 6
-LOOK = ("x", "y", "size", "direction", "style", "costume", "visible")
+LOOK = ("x", "y", "size", "direction", "style", "costume", "visible", "sounds")
 
 
 class Sprite(object):
     """A sprite from the Scratch library. since is the step it is added in and
     gone the step it is deleted in; later is {step: what changes, such as its
-    place}; name is what it is called in the project, when that differs."""
+    place}; name is what it is called in the project, when that differs; sounds
+    are those added to it from the library."""
 
     def __init__(self, lib, code="", since=0, gone=None, name=None, later=None, **look):
         self.lib = lib
@@ -55,12 +56,14 @@ def cat(code="", **more):
 
 class Scene(object):
     """sprites in the order they are listed; the backdrop arrives in step
-    since; variables is {name: the step it is made in}."""
+    since, and more is {another backdrop: the step it is added in}; variables is
+    {name: the step it is made in}."""
 
-    def __init__(self, sprites, backdrop=None, since=1, variables=None):
+    def __init__(self, sprites, backdrop=None, since=1, variables=None, more=None):
         self.sprites = sprites
         self.backdrop = backdrop
         self.since = since
+        self.more = more or {}
         self.variables = variables or {}
 
     def names(self, k):
@@ -76,9 +79,12 @@ class Scene(object):
         raise ValueError("no sprite called %s" % name)
 
     def at(self, k, code=True):
-        """The project as it stands after step k."""
-        return {"backdrop": self.backdrop if self.since <= k else None, "variables": self.names(k),
-                "sprites": [dict(s.at(k), lib=s.lib, name=s.name, code=blocks.at_step(s.code, k)[0] if code else "") for s in self.here(k)]}
+        """The project as it stands after step k. The backdrop added last is the
+        one on the stage, as it is in Scratch."""
+        drops = ([self.backdrop] if self.backdrop and self.since <= k else []) + [b for b, n in self.more.items() if n <= k]
+        out = {"backdrop": drops[-1] if drops else None, "variables": self.names(k),
+               "sprites": [dict(s.at(k), lib=s.lib, name=s.name, code=blocks.at_step(s.code, k)[0] if code else "") for s in self.here(k)]}
+        return dict(out, backdrops=drops) if len(drops) > 1 else out
 
 
 # --------------------------------------------------------------- pictures
@@ -123,6 +129,7 @@ PARTS = {
     "size": ("the Size box, under the stage", "sprites"),
     "extension": ("the Add Extension button, bottom left", "left"),
     "costumes": ("the Costumes tab, at the top", "top"),
+    "sounds": ("the Sounds tab, at the top, and the Choose a Sound button, bottom left", "side"),
     "sprites": ("the stage, and your sprites under it", "right"),
 }
 
@@ -146,9 +153,10 @@ def find(op):
     return Pic("find", op=op)
 
 
-def see(on=None, alt=None):
-    """The script so far, with the parts to work out hidden."""
-    return Pic("see", alt, on=on)
+def see(on=None, alt=None, code=None):
+    """The script so far, with the parts to work out hidden; or, for a long
+    script, only the piece of it given in code."""
+    return Pic("see", alt, on=on, piece=code)
 
 
 def stage(seconds, *events, **how):
@@ -259,6 +267,10 @@ def recipe(task, k, pic):
         r.update(how)
         return r, pic.alt
     s = _where(task, k, how.get("on"))
+    if how.get("piece"):
+        text = how["piece"].strip("\n")
+        next(x for x in r["scene"]["sprites"] if x["name"] == s.name)["code"] = text
+        return dict(r, sprite=s.name, rings=[]), pic.alt or "Part of the script: %s." % blocks.words(text)
     text, lines = blocks.at_step(s.code, k)
     got = fresh(text, lines, sc.names(k)) if lines else []
     r["sprite"] = s.name

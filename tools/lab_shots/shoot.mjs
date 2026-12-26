@@ -148,7 +148,7 @@ const rect = (p, sel) => p.evaluate((q) => { const e = document.querySelector(q)
 // the x and y boxes, or the Size box, of the sprite under the stage
 const boxes = (p, name) => p.evaluate((n) => { const row = document.querySelectorAll("[class*=sprite-info_row]")[n === "place" ? 0 : 1], g = [...row.querySelectorAll("[class*=sprite-info_group]")].slice(1, n === "place" ? 3 : 2).map((e) => e.getBoundingClientRect()); const x = Math.min(...g.map((r) => r.left)), y = Math.min(...g.map((r) => r.top)), r = Math.max(...g.map((r) => r.right)), b = Math.max(...g.map((r) => r.bottom)); return { x, y, r, b, w: r - x, h: b - y }; }, name);
 const ringAt = (p, b, n, pad = 5, rad = 10, where = "tl") => p.evaluate(([b, n, pad, rad, w]) => { lab.ring(b, pad, rad); if (n) lab.badge(w === "tr" ? b.r + 2 : b.x - 1, b.y - 1, n); }, [b, n, pad, rad, where]);
-const CROPS = { whole: [0, 0, 1280, 720], stage: [776, 50, 504, 408], right: [776, 50, 504, 670], sprites: [776, 456, 504, 264], left: [0, 440, 640, 280], top: [0, 44, 640, 400] };
+const CROPS = { whole: [0, 0, 1280, 720], stage: [776, 50, 504, 408], right: [776, 50, 504, 670], sprites: [776, 456, 504, 264], left: [0, 440, 640, 280], top: [0, 39, 640, 405], side: [0, 39, 640, 681] };
 const crop = (n) => { const [x, y, width, height] = CROPS[n]; return { x, y, width, height }; };
 const wide = (p) => p.setViewportSize({ width: 1280, height: 720 }), tall = (p) => p.setViewportSize({ width: 1280, height: 900 });
 
@@ -167,7 +167,7 @@ kinds.part = async (p, j) => {
     let n = 1; for (const name of j.names) { const b = name === "place" || name === "size" ? await boxes(p, name) : await rect(p, UI[name]); if (!b) throw new Error("no part " + name); if (name !== "sprites") await ringAt(p, b, j.names.length > 1 ? n++ : 0, name === "extension" ? -5 : name === "bin" ? 3 : 5, 10, name === "bin" ? "tr" : "tl"); }
     await save(p, j.file, crop(j.crop || { flag: "stage", extension: "left" }[j.names[0]] || "sprites"));
   };
-  if (j.names[0] === "costumes") return costumes(p, j);
+  if (j.names[0] === "costumes") return costumes(p, j); if (j.names[0] === "sounds") return sounds(p, j);
   if (j.seconds) { const last = Math.round(j.seconds * 10); return play(p, j, async (i) => { if (i === last) await shoot(); }); }
   await wide(p); await p.evaluate(async () => { lab.clear(); await lab.scale(0.675); await lab.drawer("Motion"); }); await shoot(); await tall(p);
 };
@@ -176,8 +176,16 @@ kinds.part = async (p, j) => {
 const costumes = async (p, j) => {
   await wide(p); await p.evaluate(() => lab.clear()); const tab = p.locator("[role=tab]", { hasText: "Costumes" }).first(); await tab.click(); await p.waitForTimeout(900);
   const t = await tab.evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }), c = await rect(p, "[class*=selector_list-item][class*=is-selected], [class*=selector] [class*=sprite-selector-item_is-selected]");
-  await ringAt(p, t, 1, -3, 8, "tr"); if (!c) throw new Error("no costume is chosen"); await ringAt(p, c, 2, 3, 8, "tr"); await save(p, j.file, crop("top"));
+  await ringAt(p, t, 1, -3, 8, "tr"); if (!c) throw new Error("no costume is chosen"); await ringAt(p, c, 2, 3, 8, "tr"); await save(p, j.file, crop(j.crop || "top"));
   await p.locator("[role=tab]", { hasText: "Code" }).first().click(); await p.waitForTimeout(400); await tall(p);
+};
+
+// the Sounds tab, with the button that opens the library of sounds
+const sounds = async (p, j) => {
+  await wide(p); await p.evaluate(() => lab.clear()); const tab = p.locator("[role=tab]", { hasText: "Sounds" }).first(); await tab.click(); await p.waitForTimeout(900);
+  const at = (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }, add = p.locator("[class*=selector_new-buttons] [class*=action-menu_main-button]").first();
+  await ringAt(p, await tab.evaluate(at), 1, -3, 8, "tr"); await ringAt(p, await add.evaluate(at), 2, 3, 26, "tr"); await save(p, j.file, crop("side"));
+  await p.evaluate(() => lab.clear()); await p.locator("[role=tab]", { hasText: "Code" }).first().click(); await p.waitForTimeout(400); await tall(p);
 };
 
 // the menu of a right click on a sprite's picture
@@ -196,7 +204,9 @@ kinds.dial = async (p, j) => {
 
 // the library of sprites, backdrops, sounds or extensions, with one of them ringed
 kinds.pick = async (p, j) => {
-  await p.setViewportSize({ width: 1280, height: 720 }); await p.evaluate((w) => { lab.clear(); state.store.dispatch(GUI["open" + w + "Library"]()); }, { sprite: "Sprite", backdrop: "Backdrop", costume: "Costume", sound: "Sound", extension: "Extension" }[j.library]);
+  const tab = async (name) => { await p.locator("[role=tab]", { hasText: name }).first().click(); await p.waitForTimeout(500); };
+  await p.setViewportSize({ width: 1280, height: 720 }); if (j.library === "sound") await tab("Sounds");      // that library belongs to its tab
+  await p.evaluate((w) => { lab.clear(); state.store.dispatch(GUI["open" + w + "Library"]()); }, { sprite: "Sprite", backdrop: "Backdrop", costume: "Costume", sound: "Sound", extension: "Extension" }[j.library]);
   await p.waitForSelector("[class*=library-item_library-item]", { timeout: 15000 });
   const box = p.locator("[class*=filter_filter-input]").first(); if (j.library !== "extension") { await box.click(); await box.pressSequentially(j.search); }
   await p.waitForTimeout(700); await p.mouse.move(1270, 700);
@@ -208,7 +218,7 @@ kinds.pick = async (p, j) => {
   await ringAt(p, card, n ? ++n : 0, 3, 10, "tr"); await p.waitForTimeout(150);
   await save(p, j.file, { x: 0, y: 0, width: Math.max(752, Math.min(1280, card.r + 40)), height: Math.min(720, card.b + 26) });
   await p.evaluate((w) => { lab.clear(); state.store.dispatch(GUI["close" + w + "Library"]()); }, { sprite: "Sprite", backdrop: "Backdrop", costume: "Costume", sound: "Sound", extension: "Extension" }[j.library]);
-  await p.waitForTimeout(200); await p.setViewportSize({ width: 1280, height: 900 });
+  await p.waitForTimeout(200); if (j.library === "sound") await tab("Code"); await p.setViewportSize({ width: 1280, height: 900 });
 };
 
 // the window that asks for a new variable's or message's name
@@ -233,7 +243,8 @@ const hold = (p, luck) => p.evaluate((luck) => {
   lab.flush = () => { late.forEach((t) => t.f(...t.a)); late = []; };
   // "random" can be told what to give, so that a film shows what it should
   const next = (d) => (luck.length ? luck.shift() : d()), pr = rt._primitives; lab.rnd = lab.rnd || pr.operator_random; lab.goto = lab.goto || pr.motion_goto;
-  pr.operator_random = (a, u) => (luck.length ? Math.round(Number(a.FROM) + luck.shift() * (Number(a.TO) - Number(a.FROM))) : lab.rnd(a, u));
+  // a wait or a glide reads its numbers again at every step, and only the first reading counts
+  let last = null; pr.operator_random = (a, u) => { if (u.stackFrame.timer && last !== null) return last; return (last = luck.length ? Math.round(Number(a.FROM) + luck.shift() * (Number(a.TO) - Number(a.FROM))) : lab.rnd(a, u)); };
   pr.motion_goto = (a, u) => { if (a.TO === "_random_" && luck.length > 1) { u.target.setXY(Math.round(480 * (next() - 0.5)), Math.round(360 * (next() - 0.5))); } else return lab.goto(a, u); };
   lab.t0 = rt.currentStepTime; rt.currentStepTime = 1000 / 30; let seed = 7; lab.rand = lab.rand || Math.random; Math.random = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const snd = rt._primitives.sound_playuntildone; lab.snd = lab.snd || snd; rt._primitives.sound_playuntildone = (a, u) => { const s = u.stackFrame; if (s.end == null) { const list = u.target.sprite.sounds, k = list.find((x) => x.name === a.SOUND_MENU) || list[0]; s.end = now + (k && k.rate ? (1000 * k.sampleCount) / k.rate : 500); } if (now < s.end) u.yield(); };

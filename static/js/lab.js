@@ -79,7 +79,7 @@
       b.setAttribute("aria-label", $("h3", p).textContent);
       if (i === page) b.setAttribute("aria-current", "step");
       b.classList.toggle("is-past", i < page);
-      b.onclick = function () { showPage(i); };
+      b.onclick = function () { showPage(i); $("[aria-current]", dots).focus({ preventScroll: true }); fromTop(); };
       li.appendChild(b);
       dots.appendChild(li);
     });
@@ -89,6 +89,12 @@
     if (!quiet) save();
     compare();
     fetchPics(page ? tasks[now] : all[1]);
+  }
+  // a step is read from its top, however far down the one before it was left: beside the editor
+  // on a wide screen, and by itself on a narrow one
+  function fromTop() {
+    var wide = innerWidth > 1000, at = wide ? $(".lab-room") : $("h3", pages()[page]);
+    if (at.getBoundingClientRect().top < 80 || (!wide && nav.getBoundingClientRect().bottom > innerHeight)) at.scrollIntoView({ block: "start", behavior: "instant" });
   }
   // pictures wait until they are wanted: the first step's while the goal is read, the rest once the task is started
   function fetchPics(p) { $$("img[loading=lazy]", p).forEach(function (im) { im.loading = "eager"; }); }
@@ -100,11 +106,12 @@
     opened.forEach(function (h) { h.open = true; });
   });
   window.addEventListener("afterprint", function () { opened.forEach(function (h) { h.open = false; }); opened = []; });
-  back.onclick = function () { showPage(page - 1); if (page === 0) next.focus(); };
+  back.onclick = function () { showPage(page - 1); if (page === 0) next.focus({ preventScroll: true }); fromTop(); };
   next.onclick = function () {
     var start = page === 0, room = $(".lab-room");
     showPage(page + 1);
-    if (next.hidden) back.focus();
+    if (next.hidden) back.focus({ preventScroll: true });
+    fromTop();
     // Start brings the guide and the editor to the top of the screen, side by side
     if (start && innerWidth > 1000 && room.getBoundingClientRect().top > 100) room.scrollIntoView({ block: "start", behavior: calm.matches ? "auto" : "smooth" });
   };
@@ -803,6 +810,11 @@
   if (deskEl) desk = new Python(deskEl);
   else if (sideEl) desk = new Scratch(sideEl);
   var first = fromHash();
-  if (first < 0) { var d = done(); first = saved.at !== undefined ? saved.at : Math.max(0, d.indexOf(0)); }
+  if (first < 0) {
+    // where the work was left or, when that task is done, the next one to do
+    var ended = done(), left = saved.at || 0, todo = ended.indexOf(0, left);
+    if (todo < 0) todo = ended.indexOf(0);
+    first = ended[left] && todo >= 0 ? todo : left;
+  }
   openTask(first);
 })();

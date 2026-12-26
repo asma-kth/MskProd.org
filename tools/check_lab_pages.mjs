@@ -9,6 +9,9 @@
 //             symbol keys, saved work and the screenshot of a program;
 //   engine    Python from the site's own copy, no Python at all, and a page
 //             opened again with and without a connection;
+//   walk      Next from the first page of every task to its last, on a laptop and
+//             on a phone: each step starts at its top, and on a laptop Next and
+//             Run stay in sight;
 //   look      every step of every task at seven sizes: nothing is cut off, and
 //             nothing makes the page scroll sideways;
 //   reading   without JavaScript, on paper, and with the keyboard alone;
@@ -133,7 +136,8 @@ async function run(p, answers = [], more = []) {
   await finished(p);
 }
 // what to go on typing when the computer has picked something at random
-const TRY = { "Guess the number": [...Array(20)].map((_, i) => String(i + 1)), Battleships: [...Array(25)].flatMap((_, i) => [String(Math.floor(i / 5)), String(i % 5)]) };
+const TRY = { "Guess the number": [...Array(20)].map((_, i) => String(i + 1)), Battleships: [...Array(25)].flatMap((_, i) => [String(Math.floor(i / 5)), String(i % 5)]),
+              "Snakes and ladders": Array(300).fill(""), "Secret word": [..."abcdefghijklmnopqrstuvwxyz"] };
 const screen = (p) => p.evaluate(() => document.querySelector(".lab-screen").textContent);
 const marked = (p) => p.waitForFunction(() => { const b = document.querySelector("[data-do=check]"); return !b.hasAttribute("aria-busy") && document.querySelector(".lab-task:not([hidden]) .lab-said"); });
 async function check(p) { await p.evaluate(() => document.querySelectorAll(".lab-task:not([hidden]) .lab-said").forEach((n) => n.remove())); await p.click("[data-do=check]"); await marked(p); return p.evaluate(() => [...document.querySelectorAll(".lab-task:not([hidden]) .lab-checks > li")].map((li) => li.classList.contains("is-ok"))); }
@@ -279,6 +283,34 @@ parts["opened again"] = async () => {
   await p.context().setOffline(true); await p.reload(); same(await text(p, "h1"), PY[0].lesson, "a lab opened with no connection"); same(await p.inputValue(".lab-type"), 'print("again")', "its program"); ok(await p.locator(`${T} .lab-next`).isVisible(), "its steps"); await done(p);
 };
 
+// from page to page as a reader goes: down to the bottom of each one, then on
+[[1366, 768], [390, 844, true]].forEach(([w, h, touch]) => {
+  parts[`walk ${w}x${h}`] = async () => {
+    const wait = [...LABS]; await Promise.all([0, 1, 2].map(async () => { for (let lab; (lab = wait.shift());) {
+      const p = await visit(lab.url, { w, h, touch }); await p.evaluate(() => document.fonts.ready);
+      const found = await p.evaluate(async (wide) => {
+        const out = [], T = () => document.querySelector(".lab-task:not([hidden])"), rest = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+        document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); await Promise.all([...document.images].map((i) => i.decode().catch(() => 0)));
+        const low = document.querySelector(".site-header, body > header").getBoundingClientRect().bottom;
+        const look = (at) => {
+          const top = T().querySelector(".lab-page:not([hidden]) h3").getBoundingClientRect().top, n = T().querySelector(".lab-nav").getBoundingClientRect();
+          if (top < low - 1 || (n.bottom > innerHeight + 1 && top > low + 40)) out.push(`${at} starts ${Math.round(top)} from the top of the window`);
+          if (wide && (n.bottom > innerHeight + 1 || n.top < low)) out.push(`${at}: the way on is out of sight, at ${Math.round(n.top)}`);
+          const r = wide && document.querySelector(".lab-desk [data-do=run]"); if (r && r.getBoundingClientRect().top < low) out.push(`${at}: Run is out of sight, at ${Math.round(r.getBoundingClientRect().top)}`);
+        };
+        for (const [i, a] of [...document.querySelectorAll(".lab-strip a")].entries()) {
+          a.click(); const last = T().querySelectorAll(".lab-dots button").length - 1;
+          for (let k = 1; k <= last; k++) { T().querySelector(".lab-nav").previousElementSibling.scrollIntoView({ block: "end", behavior: "instant" }); await rest(); T().querySelector(".lab-next").click(); await rest(); look(`task ${i + 1} page ${k}`); }
+          for (const k of [last - 1, 1]) { T().querySelectorAll(".lab-dots button")[k].click(); await rest(); look(`task ${i + 1}, back to page ${k},`); if (document.activeElement !== T().querySelectorAll(".lab-dots button")[k]) out.push(`task ${i + 1}: a dot loses the keyboard's place`); }
+        }
+        return out;
+      }, w > 1000);
+      found.slice(0, 6).forEach((f) => bad(`${lab.slug} at ${w}x${h}: ${f}`)); if (!found.length) good += 1;
+      await done(p);
+    } }));
+  };
+});
+
 // every step of every task, at seven sizes
 const SIZES = [[1366, 768], [1280, 640], [1920, 1080], [1024, 768], [820, 1180, true], [390, 844, true], [360, 740, true]];
 SIZES.forEach(([w, h, touch]) => {
@@ -341,6 +373,9 @@ parts.links = async () => {
   for (const u of ["/ks3/", "/teachers/"]) { await p.goto(BASE + u); ok(await p.locator("main a[href='/coding-lab/'], .hero a[href='/coding-lab/']").count(), u + " has no way in"); }
   await p.goto(BASE + "/coding-lab/"); same(await p.locator(".lab-card").count(), LABS.length, "labs on the hub");
   await p.evaluate((s) => localStorage.setItem("mskprod:lab", JSON.stringify({ [s[0]]: [1, 0, 1, 0, 0], [s[1]]: [1, 1, 1, 1, 1, 1, 1] })), [LABS[0].slug, LABS[3].slug]); await p.reload(); same(await text(p, `[data-lab="${LABS[0].slug}"] .lab-card-done`), "2 of 7 done", "the hub's count"); same(await text(p, `[data-lab="${LABS[3].slug}"] .lab-card-done`), "All 7 tasks done", "the hub's count");
+  // work done when a lab had five tasks still counts, and the lab opens at the first of the new ones
+  await p.evaluate((s) => { localStorage.setItem("mskprod:lab", JSON.stringify({ [s]: [1, 1, 1, 1, 1] })); localStorage.setItem("mskprod:lab:" + s, JSON.stringify({ at: 4, code: { 4: "print(5)" }, page: { 4: 2 } })); }, LABS[4].slug); await p.reload(); same(await text(p, `[data-lab="${LABS[4].slug}"] .lab-card-done`), "5 of 7 done", "the hub's count of older work");
+  await p.goto(BASE + LABS[4].url); same(await p.locator(".lab-strip .is-done").count(), 5, "older work shown as done"); same(await text(p, `${T} h2`), LABS[4].tasks[5].title, "the task to do after five"); await p.locator(".lab-strip a").nth(4).click(); same(await p.inputValue(".lab-type"), "print(5)", "a program from when there were five tasks"); await p.evaluate(() => localStorage.clear()); await p.goto(BASE + "/coding-lab/");
   for (const lab of LABS) {
     await p.goto(BASE + `/ks3/${lab.topic}/`); const c = p.locator(`.lab-cta[data-lab="${lab.slug}"]`); same(await c.count(), 1, lab.slug + " cards on its lesson");
     const over = await c.evaluate((a) => { let h = a; while (h && !(h.previousElementSibling && h.previousElementSibling.matches("h2"))) h = h.previousElementSibling || h.parentElement; const all = [...document.querySelectorAll("article h2")].filter((x) => x.compareDocumentPosition(a) & 4); return all.length ? all[all.length - 1].textContent.trim() : ""; }); same(over, lab.lesson, lab.slug + " card comes after"); same(await c.getAttribute("href"), lab.url, lab.slug + " card goes to");

@@ -193,6 +193,157 @@ wait (2) seconds
 say [Who is there?] for (2) seconds
 '''),
         ]),
+
+    ScTask(
+        "Moon mission", "Fly an astronaut to the Moon in a film with three scenes.",
+        Scene([cat(gone=1),
+               Sprite("Kiran", since=1, x=60, y=40, later={3: {"size": 60, "x": -120, "y": -75}, 5: {"sounds": ["Space Ripple"]}}, code='''
+when flag clicked @3
+switch costume to (Kiran-a) @9
+switch backdrop to (Space City 2) @3
+go to x: (-120) y: (-75) @3
+set size to (60) % @3
+say [3] for (1) seconds @4
+say [2] for (1) seconds
+say [1] for (1) seconds
+say [Lift off!] for (1) seconds
+start sound (Space Ripple) @5
+glide (2) secs to x: (-120) y: (250) @5
+switch backdrop to (Stars) @6
+set size to (25) %
+go to x: (-210) y: (-130)
+glide (3) secs to x: (210) y: (130)
+switch backdrop to (Moon) @7
+set size to (60) %
+go to x: (-120) y: (160)
+glide (2) secs to x: (-120) y: (-60)
+say [I am on the Moon!] for (2) seconds
+wait (2.5) seconds @8
+switch costume to (Kiran-d) @9
+say [No, but I found a star!] for (2) seconds @9
+'''),
+               Sprite("Gobo", since=8, x=130, y=-85, size=90, code='''
+when flag clicked @8
+hide @8
+
+when backdrop switches to [Moon] @8
+show @8
+wait (4.3) seconds
+say [Hello! Did you bring any cheese?] for (2) seconds
+''')], "Space City 2", since=1, more={"Stars": 2, "Moon": 2}, variables=MINE),
+        steps=[
+            S("Press **Open Scratch**, delete the cat, then choose the **Space City 2** backdrop and the **Kiran** sprite.", pics=[pick("backdrop", "Space City 2"), pick("sprite", "Kiran")]),
+            S("The film has three scenes, so add two more backdrops: **Stars**, then **Moon**.", pics=[pick("backdrop", "Stars"), pick("backdrop", "Moon")]),
+            S("Set up the first scene under a flag block: switch to **Space City 2**, go to a starting place, and set the size to 60.",
+              pics=[find("looks_switchbackdropto"), stage(0.3, alt="An astronaut stands in a purple city in space.")]),
+            S("Count down: say **3**, **2** and **1** for 1 second each, then **Lift off!**", pics=[stage(1.5, alt="The astronaut says 2.")]),
+            S("In the **Sounds** tab, add **Space Ripple**. Back in **Code**, start it, then glide straight up and off the top of the stage.",
+              pics=[part("sounds", before=True), pick("sound", "Space Ripple"), find("sound_play")]),
+            S("Scene two: switch to **Stars**, shrink to 25, start in one corner and glide slowly to the other.", pics=[stage(7.6, alt="The astronaut is tiny and flies across a sky full of stars.")]),
+            S("Scene three: switch to **Moon**, grow back to 60, glide down from the top, then say something.", pics=[stage(11.8, alt="The astronaut stands on the Moon and says I am on the Moon!")]),
+            S("Add **Gobo**, who lives there: hide when the flag is clicked, then show when the backdrop switches to **Moon**. Speak after Kiran.",
+              pics=[pick("sprite", "Gobo"), find("event_whenbackdropswitchesto"), stage(14.2, alt="A yellow creature on the Moon says Hello! Did you bring any cheese?")]),
+            S("End with a new costume for Kiran. Now play the film twice: what is wrong the second time? Fix it at the top of the script.",
+              pics=[stage(16.4, alt="The astronaut holds a yellow star and says No, but I found a star!")]),
+        ],
+        checks=[
+            C("The film starts in the same way every time", "Set the costume, the backdrop, the place and the size straight after the flag."),
+            C("Three scenes follow each other", "Use `switch backdrop to` three times, with something happening in between."),
+            C("The sound plays while Kiran flies", "Use `start sound`, which does not wait. `play sound until done` makes everything else wait."),
+            C("Gobo is only seen on the Moon", "Put `hide` under the flag, and `show` under `when backdrop switches to Moon`."),
+            C("Only one of them talks at a time", "Count the seconds: Gobo waits while Kiran lands and speaks, then Kiran waits for Gobo."),
+        ],
+        goal=film(17.4, 14.2, alt="An astronaut counts down in a space city, flies up, crosses a sky full of stars and lands on the Moon, where a yellow creature asks for cheese."),
+        hints=[
+            H("Drag Kiran to where you want to be first: the `go to` and `glide` blocks in **Motion** then hold that place."),
+            H("This starts a script when the scene changes.", code='''
+when backdrop switches to [Moon]
+show
+wait (4) seconds
+'''),
+        ]),
+
+    ScTask(
+        "Short film", "Write, direct and program a film with two scenes and three characters.",
+        Scene([cat(gone=1),
+               Sprite("Devin", since=1, x=-90, y=-75, size=70, code='''
+when flag clicked @90
+switch backdrop to (Woods)
+switch costume to (Devin-a)
+go to x: (-230) y: (-75)
+glide (1.5) secs to x: (-100) y: (-75)
+say [Is this really a short cut?] for (2) seconds
+wait (2.4) seconds
+say [Shall we knock?] for (1.5) seconds
+switch backdrop to (Witch House)
+
+when backdrop switches to [Witch House] @90
+go to x: (-190) y: (-75)
+wait (2.2) seconds
+switch costume to (Devin-b)
+say [Argh! A ghost!] for (1.5) seconds
+'''),
+               Sprite("Abby", since=1, x=0, y=-75, size=70, code='''
+when flag clicked @90
+go to x: (-150) y: (-75)
+glide (1.5) secs to x: (0) y: (-75)
+wait (2.2) seconds
+say [Yes! Look, there is a house.] for (2) seconds
+
+when backdrop switches to [Witch House] @90
+go to x: (-110) y: (-75)
+wait (6.2) seconds
+say [Do you like pizza?] for (1.5) seconds
+'''),
+               Sprite("Ghost", since=1, x=110, y=-30, size=80, code='''
+when flag clicked @90
+hide
+
+when backdrop switches to [Witch House] @90
+wait (0.5) seconds
+switch costume to (Ghost-c)
+show
+start sound (Space Ripple)
+say [BOO!] for (1.5) seconds
+wait (1.9) seconds
+switch costume to (Ghost-a)
+say [Wait! I only want a friend.] for (2) seconds
+wait (1.9) seconds
+glide (1) secs to x: (0) y: (-40)
+say [I love pizza!] for (2) seconds
+''')], "Woods", since=1, more={"Witch House": 1}),
+        steps=[
+            S("The film has two scenes, each with its own backdrop, and three characters."),
+            S("Every character has scripts of its own, and there are at least eight lines to say."),
+            S("Nobody talks at the same time: every line starts when the one before it ends."),
+            S("One character stays hidden until the second scene."),
+            S("Use a move, a new costume and a sound, each at the right moment of the story."),
+            S("The film plays in exactly the same way every time the flag is clicked."),
+        ],
+        checks=[
+            C("There are two scenes and three characters", "The story moves on with `switch backdrop to`, about half way through."),
+            C("There are at least eight lines, and nobody talks over anybody else", "Write down the second each line starts and ends, then check your `wait` blocks against the list."),
+            C("One character appears only in the second scene", "Use `hide` under the flag, and `show` when the scene changes."),
+            C("Something moves, something changes costume and something makes a sound", "Look in **Motion**, **Looks** and **Sound**."),
+            C("It plays the same way twice", "At the start, put back every place, costume and backdrop that the film changes."),
+        ],
+        goal=film(18.4, 8.6, alt="Devin and Abby walk through dark woods to a house. Inside, a ghost says Boo! Devin is scared, but the ghost only wants a friend, and it loves pizza."),
+        hints=[
+            H("Plan it on paper first, in a table: who speaks, what they say, and from which second to which second."),
+            H("Every character can start counting from zero again when the scene changes.", code='''
+when backdrop switches to [Witch House]
+wait (2) seconds
+say [Who is there?] for (1.5) seconds
+'''),
+            H("A hidden character needs two scripts.", code='''
+when flag clicked
+hide
+
+when backdrop switches to [Witch House]
+show
+'''),
+            H("Make the first scene work before you start the second. Click a script to test it on its own."),
+        ]),
 ], "Put blocks in the right order, so that a character does what you planned.")
 
 
@@ -402,6 +553,191 @@ change [energy] by (-2)
 if <(energy) > [10]> then
   set [energy] to [10]
 end
+'''),
+        ]),
+
+    ScTask(
+        "Penalty shoot out", "Take five shots at a goalkeeper who dives a different way every time.",
+        Scene([cat(gone=1),
+               Sprite("Frank", since=1, x=0, y=20, size=55, code='''
+when I receive [message1] @6
+glide (0.4) secs to x: ((pick random (-1) to (1)) * (150)) y: (20)
+wait (1.5) seconds
+glide (0.4) secs to x: (0) y: (20)
+'''),
+               Sprite("Ball", since=1, x=0, y=-140, size=80, code='''
+when flag clicked @3
+set [goals] to [0] @3
+set [shots] to [0]
+go to x: (0) y: (-140)
+
+when this sprite clicked @4
+ask [1 left, 2 middle or 3 right?] and wait @4
+broadcast (message1) @6
+if <(answer) = [??1]> then @5
+  glide (0.5) secs to x: (??-150) y: (30)
+else
+  if <(answer) = [??3]> then
+    glide (0.5) secs to x: (??150) y: (30)
+  else
+    glide (0.5) secs to x: (0) y: (30)
+  end
+end
+if <touching (Frank)> then @7
+  say [Saved!] for (1) seconds
+else
+  change [goals] by (1)
+  say [GOAL!] for (1) seconds
+end
+change [shots] by (1) @8
+go to x: (0) y: (-140)
+if <(shots) = [5]> then @9
+  if <(goals) > [2]> then
+    say [You win the cup!] for (2) seconds
+  else
+    say [Good try!] for (2) seconds
+  end
+  set [goals] to [0]
+  set [shots] to [0]
+end
+''')], "Wall 1", since=1, variables=dict(MINE, goals=2, shots=2)),
+        steps=[
+            S("Choose the **Wall 1** backdrop, then **Frank** and the **Ball**. Make Frank about half size, and put the ball at the bottom.",
+              pics=[part("sprites", crop="right", alt="A green goalkeeper stands in front of a brick wall, with a yellow ball at the bottom of the stage.")]),
+            S("Make two variables: `goals` and `shots`.", pics=[make_variable()]),
+            S("When the flag is clicked, set both to 0 and put the ball on its spot.", pics=[]),
+            S("When the ball is clicked, ask where to shoot: **1 left, 2 middle or 3 right?**", pics=[stage(1, [0, "flag"], [0.3, "click", "Ball"], alt="The ball has been clicked and asks 1 left, 2 middle or 3 right?")]),
+            S("Now shoot: glide left for one answer, right for another, and up the middle for anything else. Fill the gaps.", pics=[see(on="Ball")]),
+            S("Before the ball moves, it sends a message. Frank starts when the message arrives, and dives to a random place: `-150`, `0` or `150`.",
+              pics=[find("event_broadcast"), see(on="Frank")]),
+            S("If the ball is touching Frank it is saved, or else it is a goal and the score goes up by 1.", pics=[find("sensing_touchingobject")]),
+            S("Count the shot, then put the ball back on its spot.", pics=[]),
+            S("After five shots, say one thing for 3 goals or more and another for fewer. Then set both back to 0 for a new game.",
+              pics=[see(on="Ball", code='''
+if <(shots) = [5]> then
+  if <(goals) > [??2]> then
+    say [??You win the cup!] for (2) seconds
+  else
+    say [??Good try!] for (2) seconds
+  end
+end
+''')]),
+        ],
+        checks=[
+            C("The ball goes left, right or up the middle, as the player chooses", "Use one `if then else` inside the `else` of another."),
+            C("Frank dives a different way every time", "`pick random -1 to 1` times 150 gives left, middle or right."),
+            C("The program knows a save from a goal", "Look at `touching Frank` after the ball has landed. Only a goal adds 1 to `goals`."),
+            C("Every shot counts, and the ball goes back to its spot", "Change `shots` by `1` in both cases, so put it under the `if`, not inside it."),
+            C("The ending depends on the number of goals", "When `shots` is 5, test whether `goals` is more than 2."),
+        ],
+        goal=film(16, 1.9, [0, "flag"], *[x for i, n in enumerate("13213") for x in ([0.3 + 2.7 * i, "click", "Ball"], [0.5 + 2.7 * i, "answer", n])], luck=[1, 1, 0, 0, 0.5],
+                  alt="The player types 1, 2 or 3 and a yellow ball flies to the left, the middle or the right. A green goalkeeper dives at random: two shots are saved, three are goals, and the ball says You win the cup!"),
+        hints=[
+            H("`broadcast` sends a message to every sprite, and `when I receive` starts a script when it arrives. You can keep the name `message1`."),
+            H("If Frank never moves, check that both blocks use the same message."),
+        ]),
+
+    ScTask(
+        "Escape room", "Trap the player in a locked room with three puzzles, a secret code and only three lives.",
+        Scene([cat(gone=1),
+               Sprite("Laptop", since=1, x=-150, y=-90, size=80, code='''
+when this sprite clicked @90
+if <(clues) = [0]> then
+  ask [What is 7 times 8?] and wait
+  if <(answer) = [56]> then
+    change [clues] by (1)
+    say (join [The first number is ] (letter (1) of (code))) for (2) seconds
+  else
+    change [lives] by (-1)
+    say [Wrong!] for (1) seconds
+  end
+end
+'''),
+               Sprite("Button2", since=1, x=10, y=70, size=80, code='''
+when this sprite clicked @90
+if <(clues) = [1]> then
+  ask [Which key do you hold for a capital letter?] and wait
+  if <(answer) = [shift]> then
+    change [clues] by (1)
+    say (join [The second number is ] (letter (2) of (code))) for (2) seconds
+  else
+    change [lives] by (-1)
+    say [Wrong!] for (1) seconds
+  end
+end
+'''),
+               Sprite("Lightning", since=1, x=165, y=60, size=60, code='''
+when this sprite clicked @90
+if <(clues) = [2]> then
+  ask [How many sides has a hexagon?] and wait
+  if <(answer) = [6]> then
+    change [clues] by (1)
+    say (join [The last number is ] (letter (3) of (code))) for (2) seconds
+  else
+    change [lives] by (-1)
+    say [Wrong!] for (1) seconds
+  end
+end
+'''),
+               Sprite("Pico", since=1, x=130, y=-90, code='''
+when flag clicked @90
+switch backdrop to (Neon Tunnel)
+hide variable [code]
+set [code] to (pick random (100) to (999))
+set [clues] to [0]
+set [lives] to [3]
+say [You are locked in. What is my code?] for (2) seconds
+wait until <(lives) = [0]>
+say [No lives left. You lose!] for (2) seconds
+stop [all]
+
+when this sprite clicked @90
+if <(clues) < [3]> then
+  say [Find all three clues first.] for (2) seconds
+else
+  ask [What is the code?] and wait
+  if <(answer) = (code)> then
+    switch backdrop to (Party)
+    say [You are free!] for (2) seconds
+  else
+    change [lives] by (-1)
+    say [Wrong code!] for (1) seconds
+  end
+end
+''')], "Neon Tunnel", since=1, variables=dict(MINE, code=1, clues=1, lives=1), more={"Party": 1}),
+        steps=[
+            S("When the flag is clicked, the computer picks a secret code from 100 to 999. The player starts with 3 lives and no clues."),
+            S("Three objects in the room each ask a question of your own. A right answer gives away one number of the code, and a wrong one costs a life."),
+            S("The objects only work in order, and each one only gives its clue once."),
+            S("A guard asks for the code, but only when all three clues have been found."),
+            S("The right code opens the room: a new backdrop shows that the player is out."),
+            S("With no lives left, the game is over."),
+        ],
+        checks=[
+            C("The code is new every time, and the player never sees it", "Use `pick random 100 to 999`, and `hide variable` for the code."),
+            C("A right answer gives one number of the code, and a wrong one costs a life", "`letter 1 of code` is the first number. Use `join` to put it in a sentence."),
+            C("The objects work in order, and only once each", "Before an object asks anything, test how many clues have been found."),
+            C("The guard waits for three clues, then tests the code", "You need one `if then else` inside another."),
+            C("The game can be won and lost", "Play it twice: once with every answer right, and once with every answer wrong."),
+        ],
+        goal=film(17.6, 5.2, [0, "flag"], [2.2, "click", "Laptop"], [2.5, "answer", "56"], [5.5, "click", "Button2"], [5.8, "answer", "shift"], [9.2, "click", "Lightning"], [9.5, "answer", "6"],
+                  [12.5, "click", "Pico"], [12.8, "answer", "472"], luck=[0.4138],
+                  alt="In a neon room, a laptop, a button and a flash of lightning each ask a question and give one number of the code. The guard asks for the code, the right one is typed, and the room turns into a party."),
+        hints=[
+            H("This picks one letter or number out of a longer one, and joins it to a sentence.", code='''
+say (join [It starts with ] (letter (1) of (code))) for (2) seconds
+'''),
+            H("This object works only when it is its turn.", code='''
+when this sprite clicked
+if <(clues) = [1]> then
+  ask [What is 9 times 6?] and wait
+end
+'''),
+            H("Build one object that works, then duplicate it. Change its question, its turn and its number of the code."),
+            H("One script can wait for the end of the game.", code='''
+wait until <(lives) = [0]>
+say [Game over!] for (2) seconds
+stop [all]
 '''),
         ]),
 ], "Keep a score, ask questions, and let your program choose what happens.")
@@ -649,6 +985,180 @@ end
 '''),
             H("In `broadcast`, open the menu and choose **New message** to give it a name."),
             H("To make it harder, let the rocks fall faster, or make a second rock."),
+        ]),
+
+    ScTask(
+        "Dino run", "Jump over a rolling hedgehog that gets faster every time.",
+        Scene([cat(gone=1),
+               Sprite("Hedgehog", since=1, x=190, y=-95, size=40, later={4: {"costume": 4}}, code='''
+when flag clicked @5
+set [score] to [0] @6
+set [speed] to [-8] @7
+forever @5
+  go to x: (220) y: (-95) @5
+  wait (pick random (0) to (2)) seconds @9
+  repeat until <(x position) < [??-220]> @5
+    change x by (-8) @5 | change x by (speed) @7
+    turn left (15) degrees @5
+    if <touching (Dinosaur1)> then @8
+      broadcast (message1) @8
+      stop [this script] @8
+    end
+  end
+  change [score] by (1) @6
+  change [speed] by (-1) @7
+end
+'''),
+               Sprite("Dinosaur1", since=1, x=-130, y=-60, size=50, code='''
+when [space] key pressed @2
+repeat (??15) @2
+  change y by (??10)
+end
+repeat (??15)
+  change y by (??-10)
+end
+
+when flag clicked @3
+go to x: (-130) y: (-60) @3
+forever
+  switch costume to (Dinosaur1-a)
+  wait (0.2) seconds
+  switch costume to (Dinosaur1-d)
+  wait (0.2) seconds
+end
+
+when I receive [message1] @8
+say [Game over!] for (2) seconds
+stop [all]
+''')], "Desert", since=1, variables=dict(MINE, score=6, speed=7)),
+        steps=[
+            S("Choose the **Desert** backdrop, then **Dinosaur1** and **Hedgehog**. Make both about half size, with the dinosaur on the left and the hedgehog on the right.",
+              pics=[part("sprites", crop="right", alt="A small green dinosaur stands at the left of a desert, and a hedgehog at the right.")]),
+            S("Jump: when the space key is pressed, one loop goes up and the next comes down. How big is each step, and how many are there? Fill the gaps.",
+              pics=[see(on="Dinosaur1"), stage(0.6, [0, "key", " ", 0.8], alt="The space key is pressed and the dinosaur is high in the air.", on="Dinosaur1")]),
+            S("When the flag is clicked, put the dinosaur back on the ground, then walk forever: swap between two costumes, with a short wait after each.", pics=[find("looks_switchcostumeto")]),
+            S("Open **Costumes** and pick the curled up hedgehog, ready to roll.", pics=[part("costumes", on="Hedgehog", crop="side")]),
+            S("Roll: start on the right, then repeat a small step left and a small turn until the left side is reached. Do all of that forever.", pics=[see(on="Hedgehog")]),
+            S("Make a variable called `score`. It starts at 0, and goes up by 1 each time the hedgehog gets across.", pics=[]),
+            S("Make a variable called `speed` for the size of the hedgehog's step. It starts at `-8`, and changes by `-1` after every crossing.", pics=[find("data_setvariableto")]),
+            S("If the hedgehog touches the dinosaur, send a message and stop this script. When it arrives, the dinosaur says **Game over!** and stops everything.",
+              pics=[find("event_broadcast"), stage(1.7, [0, "flag"], alt="The hedgehog has rolled into the dinosaur, which says Game over!", on="Hedgehog")]),
+            S("Wait a random time before each roll, so that nobody can guess when to jump. Then play!", pics=[find("operator_random")]),
+        ],
+        checks=[
+            C("The space key makes a smooth jump that ends on the ground", "Use two loops. The number of steps and the size of each step must match, up and down."),
+            C("The hedgehog rolls across again and again", "Put a `repeat until` inside a `forever`, and go back to the right at the top of the `forever`."),
+            C("Every crossing adds a point and makes the next one faster", "Change `score` and `speed` after the `repeat until`, but still inside the `forever`."),
+            C("A crash ends the game", "Test `touching Dinosaur1` inside the inner loop, so that it is checked at every step."),
+        ],
+        goal=film(9.2, 1.4, [0, "flag"], [1, "key", " ", 0.2], [2.7, "key", " ", 0.2], [5.3, "key", " ", 0.2], luck=[0, 0, 0.5, 0],
+                  alt="A dinosaur walks through a desert and jumps over a hedgehog that rolls past again and again. The score goes up and the hedgehog gets faster, until it hits the dinosaur, which says Game over!"),
+        hints=[
+            H("A step of `-10` goes down or left, and a step of `10` goes up or right."),
+            H("If the jump is too short to clear the hedgehog, make both loops longer."),
+        ]),
+
+    ScTask(
+        "Spell caster", "Defend a city from waves of bats, with a new spell for every press of a key.",
+        Scene([cat(gone=1),
+               Sprite("Witch", since=1, x=-130, y=0, size=45, code='''
+when flag clicked @90
+set [score] to [0]
+set [lives] to [3]
+go to x: (-130) y: (0)
+wait until <<(lives) = [0]> or <(score) = [10]>>
+if <(score) = [10]> then
+  say [The city is safe!] for (2) seconds
+else
+  say [The bats have won!] for (2) seconds
+end
+stop [all]
+
+when [up arrow] key pressed @90
+change y by (15)
+
+when [down arrow] key pressed @90
+change y by (-15)
+'''),
+               Sprite("Lightning", since=1, x=-70, y=0, size=30, direction=0, code='''
+when flag clicked @90
+hide
+
+when [space] key pressed @90
+create clone of (myself)
+
+when I start as a clone @90
+go to (Witch)
+show
+repeat until <touching (edge)>
+  change x by (15)
+end
+delete this clone
+'''),
+               Sprite("Bat", since=1, x=120, y=30, size=40, code='''
+when flag clicked @90
+hide
+hide variable [speed]
+set [speed] to [-4]
+forever
+  wait (1.5) seconds
+  create clone of (myself)
+end
+
+when I start as a clone @90
+go to x: (220) y: (pick random (-120) to (120))
+show
+repeat until <(x position) < [-200]>
+  change x by (speed)
+  if <touching (Lightning)> then
+    change [score] by (1)
+    change [speed] by (-0.5)
+    delete this clone
+  end
+end
+change [lives] by (-1)
+delete this clone
+''')], "Night City With Street", since=1, variables=dict(MINE, score=1, lives=1, speed=1)),
+        steps=[
+            S("The up and down arrow keys move a witch at the left of the stage."),
+            S("Every press of the space key casts a new spell. It flies across the stage, then disappears."),
+            S("Bats keep flying in from the right, each one at a random height."),
+            S("A spell that hits a bat scores a point and the bat disappears. After every hit, all the bats fly a little faster."),
+            S("A bat that gets past the witch costs one of 3 lives."),
+            S("The game ends with a message: won at 10 points, or lost with no lives left."),
+        ],
+        checks=[
+            C("The arrow keys move the witch, and the space key casts a spell", "Each key needs a script of its own: the first two on the witch, the last one on the spell."),
+            C("Many spells and many bats can fly at once", "Use `create clone of myself`, and say what each copy does under `when I start as a clone`."),
+            C("A hit scores a point, and the bat disappears", "Test `touching Lightning` inside the bat's loop. Change the score first, then delete the clone."),
+            C("The bats get faster, and a bat that gets past costs a life", "Keep the size of the bat's step in a variable. What comes after its loop happens only to a bat that was never hit."),
+            C("The game can be won and lost", "The witch can wait until one of two things is true: join them with `or`."),
+        ],
+        goal=film(12.6, 5.6, [0, "flag"], [2, "key", " ", 0.1], [3, "key", "ArrowUp", 0.5], [3.9, "key", " ", 0.1], [4.6, "key", "ArrowDown", 0.9], [5.6, "key", " ", 0.1], [7.4, "key", "ArrowUp", 0.4], [7.9, "key", " ", 0.1],
+                  [9.2, "key", "ArrowDown", 0.3], [9.8, "key", " ", 0.1], luck=[0.5, 0.8, 0.25, 0.95, 0.5, 0.4, 0.7, 0.3],
+                  alt="A witch flies up and down beside a city at night and casts flashes of lightning at bats that fly in from the right. Every hit scores a point, and a bat that gets past takes a life."),
+        hints=[
+            H("A clone is a copy of a sprite that is made while the program runs, and it follows a script of its own. This makes snow fall.", code='''
+when flag clicked
+hide
+forever
+  create clone of (myself)
+  wait (0.5) seconds
+end
+
+when I start as a clone
+go to x: (pick random (-200) to (200)) y: (170)
+show
+repeat until <(y position) < [-160]>
+  change y by (-4)
+end
+delete this clone
+'''),
+            H("A spell starts where the witch is: use `go to`, and choose **Witch** from its menu."),
+            H("This waits for one of two things to happen.", code='''
+wait until <<(lives) = [0]> or <(score) = [10]>>
+'''),
+            H("Build it in this order: the witch, one spell, many spells, one bat, many bats, then the score and the lives."),
         ]),
 ], "Repeat blocks with loops, and start scripts with keys, clicks and messages.")
 

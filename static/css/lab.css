@@ -66,7 +66,7 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-nav { display: flex; align-items: center; gap: .6rem; margin-top: 1.1rem; }
 .lab-nav button { font: inherit; cursor: pointer; }
 .lab-back, .lab-next {
-  display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.1rem; border-radius: var(--r-pill); font-weight: 700 !important; font-size: .95rem !important;
+  flex: none; display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1.1rem; border-radius: var(--r-pill); font-weight: 700 !important; font-size: .95rem !important;
   background: var(--surface); color: var(--ink); border: 1.5px solid var(--border-strong);
 }
 .lab-back .icon, .lab-next .icon { width: 1em; height: 1em; }
@@ -75,22 +75,27 @@ body:has(.lab-room) .mascot-dock { display: none; }
 .lab-next[hidden] { display: inline-flex; visibility: hidden; }
 .lab-next.is-ready { background: var(--grad-brand); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(3, 150, 157, .3); }
 .lab-back:hover, .lab-next:not(.is-ready):hover { border-color: var(--teal); }
-.lab-dots { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
-.lab-dots li { margin: 0; }
+.lab-dots { list-style: none; margin: 0 auto; padding: 0; min-width: 0; display: flex; justify-content: center; gap: .3rem; }   /* one row: the dots shrink to fit it */
+.lab-dots li { flex: 0 1 1.9rem; min-width: 1.5rem; margin: 0; }
 .lab-dots button {
-  width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: .82rem !important; font-weight: 700 !important;
+  width: 100%; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 0; display: grid; place-items: center; font-size: .82rem !important; font-weight: 700 !important;
   background: var(--surface-sunk); color: var(--ink-2);
 }
 .lab-dots .icon { width: 1rem; height: 1rem; }
 .lab-dots .is-past { background: var(--aqua-soft); color: var(--deep); }
 .lab-dots [aria-current] { background: var(--teal-deep); color: #fff; }
 .lab-nav button:focus-visible, .lab-hint summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-/* in a narrow card the dots have a row of their own, and shrink to fit it */
+/* beside the editor, the row stays in sight while a step longer than the window is read */
+@media (min-width: 1001px) and (min-height: 600px) {
+  .lab-task { --rim: clamp(.9rem, 2vw, 1.4rem); }
+  .lab-nav { position: sticky; bottom: 0; z-index: 2; margin: 1.1rem calc(var(--rim) * -1) -.7rem; padding: .3rem var(--rim) .7rem; background: var(--surface); }
+  .lab-nav::before { content: ""; position: absolute; inset: auto 0 100%; height: 1.1rem; background: linear-gradient(to top, var(--surface), transparent); pointer-events: none; }
+  .lab-page :is(a, button, input, summary) { scroll-margin-bottom: 5rem; }   /* so the row never covers what the keyboard has reached */
+}
+/* in a narrow card they have a row of their own */
 @container lab-task (max-width: 540px) {
   .lab-nav { flex-wrap: wrap; }
-  .lab-dots { order: -1; flex: 1 0 100%; flex-wrap: nowrap; gap: min(.3rem, 1cqw); }
-  .lab-dots li { flex: 0 1 1.9rem; min-width: 1.5rem; }
-  .lab-dots button { width: 100%; height: auto; aspect-ratio: 1; }
+  .lab-dots { order: -1; flex: 1 0 100%; gap: min(.3rem, 1cqw); }
 }
 
 /* ---------------------------------------------------------- the pictures
