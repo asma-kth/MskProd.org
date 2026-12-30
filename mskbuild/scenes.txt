@@ -1,0 +1,565 @@
+# The 3D figures on the OCR GCSE Computer Science pages.
+#
+#   @ topic-slug  lesson number
+#   = section title > heading the figure goes under (optional) | figure name | figure title | all (may be turned right round) or cat (credit the cat photo)
+#   step | step title | one sentence
+#   ! model | JSON list of controls          (makes the figure interactive)
+#
+# The picture described for each step is in scenes_alt.json.
+
+@ architecture-of-the-cpu 01
+= What the CPU is for | cpu-real | Inside a real computer | all
+hw-board | The motherboard | The CPU, RAM and storage all connect to this board.
+hw-chip | The CPU | Under the metal lid is a thin piece of silicon.
+hw-die | The silicon chip | A simplified map: every part has its own area.
+= Components of the CPU > Cache | cpu-parts | What each part does
+lid | Four parts | ALU, control unit, cache and registers.
+alu | ALU | Does the arithmetic and the logic: 5 + 3 = 8.
+cu | Control unit | Decodes instructions and sends signals to the other parts.
+cache | Cache | Very fast memory, close to the CPU, so there is less waiting for RAM.
+= Components of the CPU > Registers | cpu-registers | The registers
+registers | Four registers | Each one holds a single value: PC, MAR, MDR and ACC.
+mar | MAR | Holds the address that is needed next.
+mdr | MDR | Holds the instruction or data that has just arrived.
+neumann | One shared memory | Instructions and data are stored together in RAM.
+= The fetch decode execute cycle > Execute | fde-cycle | One instruction, step by step
+fetch1 | Fetch 1 | The address in the PC is copied to the MAR.
+pcinc | Fetch 2 | The PC goes up by one.
+fetch2 | Fetch 3 | The address travels along the address bus to RAM.
+fetch3 | Fetch 4 | The instruction comes back along the data bus to the MDR.
+decode | Decode | The control unit works out what the instruction means.
+execute | Execute | The ALU adds 5 to the 3 in the accumulator, and stores 8.
+speed | Then again | The cycle repeats billions of times a second.
+
+@ cpu-performance 02
+= The three factors > 1. Clock speed | clock-speed | Clock speed
+clock | One tick | A 3.2 GHz clock ticks 3,200,000,000 times a second.
+faster | Turn it up | More ticks a second means more instructions a second.
+heat | The limit | A faster clock makes more heat.
+= The three factors > 2. Number of cores | cpu-cores | Cores
+cores | Four cores | Four cores can work on four jobs at once.
+share | The limit | If the software cannot split the job, the extra cores do nothing.
+= The three factors > 2. Number of cores | speed-lab | Try it: clock and cores
+speed | Press the buttons | Change the clock, the cores and the software.
+! cpu | [{"type":"range","key":"ghz","label":"Clock speed","values":[1,2,3,4,5],"names":["1 GHz","2 GHz","3 GHz","4 GHz","5 GHz"],"start":2},{"type":"choice","key":"cores","label":"Cores","values":[1,2,4,8],"names":["1","2","4","8"],"start":4},{"type":"choice","key":"split","label":"Can the software split the work?","values":[true,false],"names":["Yes","No"],"start":true}]
+= The three factors > 3. Cache size | cache-size | Cache size
+cache | Close and fast | Fetching from cache is a short trip. Fetching from RAM is a long one.
+toobig | The limit | A bigger cache takes longer to search and costs more.
+= The three factors > 1. Clock speed | cpu-cooler | A real CPU cooler | all
+hw-cooler | Getting rid of heat | Copper pipes carry the heat to metal fins, and a fan blows it away.
+= Comparing two processors | cpu-choice | Which one for video editing?
+compare | Two processors | A has the faster clock. B has more cores and more cache.
+pick | It depends on the job | Video editing can be split across cores, so choose B.
+
+@ embedded-systems 03
+= What an embedded system is > Everyday examples | embedded-inside | A computer inside a washing machine
+xray | Hidden computers | Each of these machines has a small computer inside.
+define | One dedicated job | The computer only runs the wash.
+inside | The whole computer | One small board controls the machine.
+input | Input | A button and sensors send signals to the board.
+process | Process | The chip decides what to do.
+output | Output | The board controls the valve, the heater and the motor.
+rom | Firmware | The program is stored in ROM or flash memory.
+= Embedded versus general purpose | embedded-sort | Embedded or general purpose?
+sort | Sort them | A microwave and a traffic light have one job. A phone and a laptop have many.
+strip | The benefits | Only the parts it needs, so it is smaller, cheaper and uses less power.
+catch | The trade off | It cannot do a different job.
+street | All around you | One modern car can have more than fifty of them.
+
+@ primary-storage 04
+= Why primary memory exists | memory-reach | What the CPU can reach
+why | Within reach | The CPU can use RAM directly, but not secondary storage.
+open | Opening a program | It is copied from storage into RAM.
+= Why primary memory exists > The memory hierarchy | memory-levels | The memory hierarchy | all
+hw-levels | Four levels | Going up: faster, smaller and more expensive for each byte.
+= RAM | ram-inside | What is in RAM
+ram | In use now | The operating system, the open programs and their data.
+power | Volatile | When the power goes, everything in RAM is lost.
+= RAM | ram-real | A real stick of RAM | all
+hw-ram | RAM module | The black chips hold the data. The gold contacts join it to the motherboard.
+= ROM > The boot process | rom-boot | Starting up
+rom | ROM | Keeps its contents with no power, and holds the boot program.
+boot | The boot process | ROM starts, the hardware is checked, and the operating system is copied into RAM.
+which | RAM or ROM? | RAM is volatile and can be written to. ROM is not volatile and is read only.
+= ROM | rom-real | A real ROM chip | all
+hw-rom | ROM chip | One small chip on the board holds the start up instructions.
+= Virtual memory > The fix | virtual-memory | When RAM is full
+full | RAM is full | There is no room for one more program.
+virtual | Virtual memory | Something not used recently moves to secondary storage.
+swap | Why it is slow | Data keeps moving back and forth to slow storage.
+fix | The fix | Add more RAM, so there is less swapping.
+
+@ secondary-storage 05
+= Why secondary storage is needed | storage-why | Pull the plug
+why | Non volatile | The photo in RAM is lost. The photo on the SSD is still there.
+= The three types > Magnetic | hdd-real | A real hard disk | all
+hw-hdd | Hard disk drive | The platter spins while the arm moves the head to the data.
+= The three types > Magnetic | hdd-how | How a hard disk stores bits
+head | Magnetic | Tiny magnets on the platter store 1s and 0s.
+jet | A tiny gap | The head floats just above the platter without touching it.
+= The three types > Solid state | ssd-real | A real SSD | all
+hw-ssd | Solid state drive | Flash memory chips store the data. Nothing moves.
+= The three types > Solid state | ssd-drop | The drop test
+drop | Durability | An SSD has no moving parts, so it survives a knock better.
+= The three types > Optical | disc-real | An optical disc | all
+hw-disc | Optical disc | A laser reads the disc from underneath.
+= The three types > Optical | disc-how | Pits and lands
+pits | Reading the bits | The laser light reflects differently at pits and lands.
+forty | Capacity | One 1 TB hard disk holds as much as forty 25 GB Blu ray discs.
+= Choosing the right device | storage-choose | Choosing a device
+six | Six characteristics | Capacity, speed, portability, durability, reliability and cost.
+pick | A photographer outdoors | An SSD, because it has no moving parts, so it survives being knocked.
+
+@ units-of-data 06
+= Why binary | one-bit | One bit
+bit | A bit | A switch is on or off, so one bit is 1 or 0.
+= The units | units-grow | From one byte to a petabyte
+byte | Nibble and byte | 4 bits make a nibble. 8 bits make a byte.
+kb | Kilobyte | 1000 bytes, about a short paragraph of text.
+mb | Megabyte | 1000 kilobytes, about one photo.
+gb | Gigabyte | 1000 megabytes.
+tb | Terabyte | 1000 gigabytes.
+pb | Petabyte | 1000 terabytes.
+= The units > Converting between units | units-stairs | Converting
+stairs | Up and down | Bigger unit: divide. Smaller unit: multiply. Only bits to bytes uses 8.
+= Calculating file sizes > Text | size-text | Text
+txt | Text file size | Bits per character × number of characters.
+= Calculating file sizes > Images | size-image | Images
+img | Image file size | Colour depth × width × height, all in bits.
+= Calculating file sizes > Sound | size-sound | Sound
+snd | Sound file size | Sample rate × duration in seconds × bit depth.
+= Calculating file sizes > A worked full mark answer | size-units | Bits to megabytes
+work | Change the units | ÷ 8 for bytes, ÷ 1000 for KB, ÷ 1000 for MB.
+
+@ binary-and-hexadecimal 07
+= Binary to denary | place-values | Place values
+place | Doubling | Each place value is double the one on its right.
+b2d | Add the 1s | 128 + 32 + 16 + 2 = 178
+= Binary to denary > Denary to binary | denary-to-binary | 200 in binary
+d2b | Biggest first | 200 = 128 + 64 + 8, so it is 1100 1000.
+= Binary to denary > Denary to binary | bit-switches | Try it: flip the bits
+bits | Eight switches | Press a switch to change its bit.
+! bits | [{"type":"switches","key":"bits","label":"Bits","keys":["b128","b64","b32","b16","b8","b4","b2","b1"],"names":["128","64","32","16","8","4","2","1"],"start":[false,true,false,false,true,true,false,true]}]
+= Hexadecimal | hex-digits | Sixteen digits
+hex | 0 to F | After 9 come A to F, so A is 10 and F is 15.
+= Hexadecimal > Binary to hex | binary-to-hex | Binary to hex
+nib | Split into nibbles | 1101 is 13, so D. 0110 is 6. The answer is D6.
+= Hexadecimal > Hex to denary | hex-to-denary | Hex to denary
+stack | 3A | 3 lots of 16 and 10 more: 58.
+= Hexadecimal > Why hexadecimal is used | why-hex | Why people use hex
+why | Shorter to read | 24 bits become six hex digits, such as a colour code.
+= Binary addition > Worked example | add-binary | Adding binary
+rules | Four rules | 1 + 1 is 0 carry 1. 1 + 1 + 1 is 1 carry 1.
+add | 53 + 27 | Work from right to left and carry.
+= Binary addition > Overflow | overflow | Overflow
+over | 255 + 1 | The answer needs nine bits, so the ninth is lost.
+= Binary shifts > Left shift multiplies | shift-left | Left shift
+left | Multiply by 2 | Each place to the left doubles the number: 6, 12, 24.
+= Binary shifts > Loss of data | shift-right | Right shift
+right | Divide by 2 | Each place to the right halves it. Bits that fall off are lost: 13, 6, 3.
+
+@ character-encoding 08
+= Character sets | char-sets | Why the list must match
+key | A letter is a number | A is stored as 65, in binary.
+list | A character set | An agreed list of characters and their codes.
+wrong | Two different lists | The message arrives as nonsense.
+same | The same list | The message is correct.
+= ASCII | ascii-bits | ASCII
+ascii | 7 bits | Each extra bit doubles the number of codes, up to 128.
+= ASCII > Useful ASCII values | ascii-order | Working out a code
+order | Codes go in order | A is 65, so E is 69.
+kase | Capitals and small letters | A is 65 and a is 97, so they are 32 apart.
+seven | Digits as text | "2" + "4" is "24", but 2 + 4 is 6.
+= ASCII > Useful ASCII values | code-lab | Try it: type a character
+code | Its code | Type any character to see its number and its bits.
+! char | [{"type":"text","key":"ch","label":"Your character","start":"A","max":2}]
+= Unicode | unicode-why | Unicode
+full | ASCII is full | 128 codes are not enough for every language.
+tower | Unicode | The first 128 codes match ASCII, then it keeps going.
+planet | Every language | There is room for over a million characters.
+= Unicode > The trade off | unicode-bytes | The cost
+bytes | More bytes | In UTF-8, some characters need 2, 3 or 4 bytes.
+
+@ storing-images 09
+= Bitmap images | bitmap | A picture made of pixels | cat
+grid | Bitmap | A grid of small squares called pixels.
+one | One pixel | One colour, stored as one binary number.
+= Bitmap images > Resolution | resolution | Resolution | cat
+low | 8 by 8 | With few pixels you can see the squares.
+res | More pixels | Higher resolution gives more detail and a bigger file.
+= Bitmap images > Colour depth | colour-depth | Colour depth | cat
+bit1 | 1 bit | Only two colours.
+bits | More bits | 2 bits give 4 colours, 4 bits give 16, and 24 bits give over 16 million.
+rgb | 24 bit colour | 8 bits each for red, green and blue.
+= Bitmap images > Colour depth | pixel-lab | Try it: change the picture | cat
+pix | Resolution and colour depth | Watch the picture and the file size.
+! image | [{"type":"choice","key":"res","label":"Resolution","values":[8,16,32],"names":["8 × 8","16 × 16","32 × 32"],"start":32},{"type":"choice","key":"depth","label":"Colour depth","values":[1,2,4,24],"names":["1 bit","2 bits","4 bits","24 bits"],"start":24}]
+= Metadata > Why metadata is essential | metadata | Metadata | cat
+meta | Data about the data | Width, height, colour depth, date and more.
+lost | Without it | The computer does not know the width, so the rows go wrong.
+found | With it | The picture is displayed correctly.
+= Calculating image file size > Worked example | image-size | Working it out | cat
+size | Three numbers | Width × height × colour depth.
+calc | 100 × 100 × 24 | 240,000 bits = 30,000 bytes = 30 KB
+= Calculating image file size > Effect of changing settings | image-double | Double both sides | cat
+dbl | Four times the size | Twice as wide and twice as high is four times the pixels.
+
+@ storing-sound 10
+= Analogue to digital > Sampling | sampling | Sampling a sound wave
+wave | Analogue | The real wave is smooth, with endless values.
+sample | Sample it | Measure the height at regular intervals.
+bin | Store it | Each measurement becomes a binary number.
+gap | Not perfect | The steps never match the wave exactly.
+= Sample rate and bit depth > Sample rate | sample-rate | Sample rate
+rate | More often | More samples a second follow the wave more closely.
+cd | Two examples | A phone call uses about 8000 Hz. A CD uses 44,100 Hz.
+= Sample rate and bit depth > Bit depth | bit-depth | Bit depth
+depth | More exact | More bits give more heights to choose from.
+which | Do not mix them up | Sample rate is how often. Bit depth is how exact.
+= Sample rate and bit depth > Bit depth | wave-lab | Try it: sample the wave
+wavelab | Rate and depth | Watch how close the columns get to the wave.
+! sound | [{"type":"range","key":"rate","label":"Samples in this wave","values":[4,8,16,32,64],"names":["4","8","16","32","64"],"start":8},{"type":"range","key":"bits","label":"Bit depth","values":[1,2,3,4,5,6],"names":["1 bit","2 bits","3 bits","4 bits","5 bits","6 bits"],"start":2}]
+= Calculating sound file size > Worked example | sound-size | Working it out
+size | Three numbers | Sample rate × bit depth × seconds.
+calc | A 10 second sound | 8000 × 16 × 10 = 1,280,000 bits = 160 KB
+trap | Two traps | Change minutes to seconds, and double it for stereo.
+
+@ compression 11
+= Why compress | why-compress | Two reasons
+space | Less space | More files fit on the device.
+send | Faster to send | There is less data to transmit.
+= Lossy compression | lossy | Lossy | cat
+leave | Leave things out | Some of the data is removed.
+lossy | Less detail | The data that goes is hard to notice, until you remove too much.
+undo | No going back | The original cannot be recovered.
+= Lossless compression > A simple illustration | lossless | Lossless
+fold | Pack it better | Everything is still there, in less space.
+row | Look for repeats | Twenty letters in a row.
+rle | Count them | 8A 4B 8C says the same thing in fewer characters.
+unpack | Get it all back | Decompress it and it is exactly the same.
+= Lossless compression > A simple illustration | rle-lab | Try it: make some runs
+rlelab | Run length encoding | Press a pixel to change its colour. Can you make the code longer than the row?
+! rle | [{"type":"pixels","key":"c","label":"Pixels","names":["A","B","C"],"start":[0,0,0,0,0,1,1,2,2,2,2,2]}]
+= Choosing between them > Choosing correctly | choose-compression | Which one?
+where | Common files | JPEG, MP3 and MP4 are lossy. ZIP, PNG and FLAC are lossless.
+eaten | Text needs lossless | Lose one word and the meaning changes.
+stream | Streaming uses lossy | Small files matter more than tiny details.
+
+@ networks-and-topologies 12
+= LAN and WAN > WAN, local area network becomes wide area network | lan-wan | LAN and WAN
+lan | LAN | One site, and the organisation owns the hardware.
+wan | WAN | A large area, joined by lines that belong to other companies.
+= Network hardware | network-devices | What each device does
+switch | Switch | Reads the MAC address and sends data only to the right device.
+router | Router | Joins different networks together.
+join | WAP and NIC | A WAP lets devices join without wires. A NIC connects a device to the network.
+= Network hardware | network-real | Real network hardware | all
+hw-switch | Switch | Each computer has its own cable to the switch.
+hw-router | Router | A home router usually has a switch and a WAP built in.
+hw-rack | Servers | In large buildings, servers are stacked in a rack.
+= Client server and peer to peer > Client server | client-server | Client server
+server | Requests and replies | Clients ask, and the server sends the files.
+down | The weak point | If the server fails, nobody can reach the files.
+= Client server and peer to peer > Peer to peer | peer-to-peer | Peer to peer
+peer | Everyone is equal | If one computer is off, the others carry on without its files.
+= Star and mesh topologies > Star topology | star | Star
+star | One central switch | Every device has its own cable.
+cut | One cable fails | Only that device goes offline.
+boom | The switch fails | Every device goes offline.
+= Star and mesh topologies > Mesh topology | mesh | Mesh
+mesh | Many routes | If one link fails, data goes another way.
+= Star and mesh topologies > Mesh topology | cable-lab | Try it: break the network
+cables | Star or mesh | Press a cable to cut it, or press the switch to break it.
+! cables | [{"type":"choice","key":"net","label":"Topology","values":["star","mesh"],"names":["Star","Mesh"],"start":"star"},{"type":"cables","key":"cut","label":"Cables"}]
+= Factors affecting network performance | performance | Bandwidth and latency
+lanes | Bandwidth | More lanes let more data through each second.
+lag | Latency | The delay before the data arrives.
+
+@ protocols-and-layers 13
+= Wired and wireless | wired-wireless | Wired or wireless
+wires | Compare them | A wall weakens a wireless signal, but not a cable.
+= Wired and wireless | cables-real | Real cables | all
+hw-copper | Copper cable | Carries electrical signals. The clear plug fits a network port.
+hw-fibre | Fibre optic cable | Glass fibres carry light. This is a strong undersea cable, cut open.
+= IP addresses and MAC addresses | ip-mac | Taking a laptop to school
+move | Two addresses | The IP address changes with the network. The MAC address usually stays the same.
+= Standards and protocols | protocol-rules | What a protocol is
+rules | A set of rules | Both computers follow the same rules, so they understand each other.
+web | HTTP and HTTPS | HTTPS encrypts the data, so nobody on the way can read it.
+= Standards and protocols > TCP/IP working together | tcp-ip | Sending a photo | cat
+split | TCP | Splits the data into numbered packets.
+route | IP | Addresses each packet and routes it across the network.
+miss | TCP again | Asks for missing packets and puts them in order.
+= Standards and protocols | email-protocols | Email
+smtp | SMTP | Sends email.
+pop | POP | Downloads email, and normally deletes it from the server.
+imap | IMAP | Keeps email on the server, so every device matches.
+= Layers | layers | Layers
+layers | Four layers | Each layer has one job and adds its own part to the message.
+swap | Change one layer | Swap cable for WiFi and the other layers stay the same.
+
+@ network-security 14
+= Forms of attack > Malware | malware | Malware
+trojan | Trojan | Looks useful, but hides something harmful.
+virus | Virus and worm | A virus needs a file to be opened. A worm spreads by itself.
+ransom | Ransomware and spyware | Ransomware locks your files. Spyware watches what you do.
+= Forms of attack > Social engineering | phishing | Phishing
+phish | Spot the signs | Panic, no name and a strange link.
+= Forms of attack > Brute force attack | brute-force | Brute force
+brute | Every combination | A program tries each password in turn.
+= Forms of attack > Denial of service attack | denial | Denial of service
+flood | Too many requests | Real users cannot get through.
+= Forms of attack > SQL injection | sql-injection | SQL injection
+sql | Code in a text box | Validate the input to stop it.
+= Preventing attacks > Passwords | password-lab | Try it: time to crack a password
+vault | Length and characters | Which makes the biggest difference?
+! password | [{"type":"range","key":"len","label":"Length","values":[4,5,6,7,8,9,10,11,12,13,14],"names":["4","5","6","7","8","9","10","11","12","13","14"],"start":6},{"type":"choice","key":"set","label":"Characters","values":["lower","both","digits","all"],"names":["a to z","and A to Z","and 0 to 9","and symbols"],"start":"lower"}]
+= Preventing attacks > User access levels | defences | Three defences
+test | Penetration testing | Attack your own system, with permission, to find the weak spots.
+guard | Firewall and anti malware | A firewall checks traffic. Anti malware checks files.
+levels | User access levels | People only reach what they need.
+= Preventing attacks > Encryption | encryption | Encryption
+sniff | Interception | Data can still be intercepted, but without the key it is meaningless.
+
+@ systems-software 15
+= What system software is | software-layers | Three layers
+stack | Hardware, OS, applications | System software runs the computer. Applications do your jobs.
+= The operating system > 1. User interface | os-interface | User interface
+ui | GUI and command line | Click pictures, or type commands.
+= The operating system > 2. Memory management and multitasking | os-memory | Memory and multitasking
+rooms | Memory management | Each program gets its own space in RAM.
+plates | Multitasking | Each program gets a tiny turn, very quickly.
+= The operating system > 3. Peripheral management and drivers | os-driver | Device drivers
+driver | A translator | The driver turns OS instructions into commands the printer understands.
+= The operating system > 5. File management | os-users-files | Users and files
+users | User management | Accounts, and what each person may open.
+files | File management | Save, move, rename and delete.
+= Utility software | utilities | Utility software
+utils | Housekeeping | Encryption, compression, defragmentation and backup.
+= Utility software > Defragmentation | defrag | Defragmentation
+defrag | Hard disks only | Parts of each file go back together, so the arm moves less.
+= Utility software > Backup | backup | Backup
+backup | Full and incremental | Full copies everything. Incremental copies only what has changed.
+
+@ ethical-legal-cultural-environmental 16
+= The four categories > Ethical | impact-people | Ethical and privacy
+four | Four categories | Ethical, legal, cultural and environmental.
+ethical | Ethical | Is it right? A machine saves time, but people may lose jobs.
+privacy | Privacy | Who collects your data, and who can see it?
+= The four categories > Cultural | impact-cultural | Cultural
+cultural | The digital divide | Some people do not have the same access to technology.
+= The four categories > Environmental | impact-environment | Environmental
+env | The life of a phone | Mining, making, using, then waste.
+green | The good side | Video calls can mean less travel.
+= Legislation > Copyright, Designs and Patents Act 1988 | three-laws | Three laws
+dpa | Data Protection Act 2018 | Protects personal data.
+cma | Computer Misuse Act 1990 | Makes unauthorised access, such as hacking, a crime.
+cdpa | Copyright, Designs and Patents Act 1988 | Protects the work people create from being copied.
+= Legislation > Software licences | licences | Software licences
+licence | Open source and proprietary | Open source: you can see and change the code. Proprietary: you cannot.
+
+@ computational-thinking 17
+= Abstraction | abstraction | Abstraction
+town | The real place | There are far too many details.
+map | The useful part | A transport map keeps only lines and stations.
+= Abstraction > Example: a satnav | abstraction-satnav | Keep it or leave it out?
+keep | A satnav app | Which of these does it need?
+sorted | The answer | Keep the road signs. Leave out the cloud and the colour of the house.
+= Decomposition > Example: writing a quiz game | decomposition | Decomposition
+split | Break it up | One big problem becomes five smaller ones.
+why | Why it helps | Smaller parts can be shared, tested and used again.
+= Algorithmic thinking > Example: making a hot drink as an algorithm | algorithmic | Steps in order
+tea | An algorithm | The right steps in the right order.
+mess | Wrong order | The same steps, but the tea is cold.
+literal | Be exact | A computer does exactly what you say.
+= Algorithmic thinking > How the three work together | three-skills | All three together
+three | Three skills | Decomposition, abstraction and algorithmic thinking.
+mark | One problem | Break it up, ignore what does not matter, then put the steps in order.
+
+@ designing-algorithms 18
+= Flowcharts | flowchart-shapes | Flowchart shapes
+shapes | Five shapes | A diamond is a decision, with yes and no branches.
+= Flowcharts > Reading a flowchart | flowchart-ride | Follow the path
+ride | Age 14 | 14 is less than 16, so follow yes.
+ride2 | Age 16 | 16 is not less than 16, so follow no.
+= Pseudocode and the OCR reference language | three-ways | Three ways to write it
+ways | The same algorithm | A flowchart, pseudocode or a program.
+code | Reference language | OCR uses this style in the exam.
+= Trace tables > Worked example | trace-tables | Filling in a trace table
+trace | One line at a time | Write each new value when it changes.
+trace2 | Finish it | The total is 6 when the loop ends.
+= Finding and correcting errors > The checklist | common-errors | Three common errors
+eleven | Off by one | 0 to 10 runs eleven times, not ten.
+gt | More than | Exactly 120 is not more than 120.
+gte | More than or equal to | Now 120 is allowed.
+wheel | Infinite loop | Nothing changes, so the loop never stops.
+
+@ searching-and-sorting 19
+= Linear search | linear-search | Linear search
+linear | One by one | Check each item in order, from the start.
+worst | Worst case | The item is last, or not there, so you check them all.
+= Binary search | binary-search | Binary search
+mid1 | Start in the middle | We want 23. The middle is 16, which is too small.
+mid2 | Lose half each time | Check the new middle until you find it.
+million | Very fast | A million items need at most 20 looks.
+catch | The list must be sorted | If it is not, you throw away the wrong half.
+= Binary search > Characteristics | search-lab | Try it: find the number
+find | Linear or binary | Which one needs fewer looks?
+! search | [{"type":"choice","key":"how","label":"Search","values":["linear","binary"],"names":["Linear","Binary"],"start":"binary"},{"type":"range","key":"goal","label":"Number to find","values":[3,8,12,17,21,26,30,35,41,46,52,58,63,70,77],"names":["3","8","12","17","21","26","30","35","41","46","52","58","63","70","77"],"start":46},{"type":"press","key":"looks","label":"Look","start":0}]
+= Bubble sort > Worked pass | bubble-sort | Bubble sort
+bubble | Pass 1 | Compare neighbours and swap. The biggest ends up last.
+bubble2 | When it stops | A pass with no swaps means the list is sorted.
+= Merge sort > The two phases | merge-sort | Merge sort
+split | Split | Keep halving until each list has one item.
+merge | Merge | Compare the front items and take the smaller one.
+race | Speed and memory | Merge sort is faster on a big list, but uses more memory.
+= Insertion sort > Worked example | insertion-sort | Insertion sort
+cards | Like a hand of cards | Take the next one and slot it into place.
+
+@ programming-fundamentals 20
+= Variables and constants | variables | Variables and constants
+vars | Variable | Its value can change while the program runs.
+const | Constant | Its value stays the same while the program runs.
+equals | = and == | One equals sign stores. Two equals signs compare.
+= The three constructs > Sequence | sequence | Sequence
+seq | In order | One line after another.
+= The three constructs > Selection | selection | Selection
+ask | A decision | The condition is True or False.
+yes | One path | Only one branch runs.
+order | A common mistake | 80 passes the first test, so the others are never checked.
+order2 | Fixed | Check the biggest number first.
+= The three constructs > Iteration | iteration | Iteration
+for | For loop | You know how many times to repeat.
+while | While loop | Repeats while a condition is true.
+= Operators > Arithmetic | div-mod | DIV and MOD
+div | 7 biscuits, 2 plates | 7 DIV 2 is 3 on each plate. 7 MOD 2 is 1 left over.
+= Operators > Boolean | and-or-not | AND, OR and NOT
+or | OR | At least one must be true.
+and | AND and NOT | AND needs both. NOT swaps true and false.
+
+@ data-types-and-casting 21
+= The five data types | five-types | The five data types
+whole | Integer | A whole number, positive or negative.
+decimal | Real | A number with a decimal part.
+bool | Boolean | True or False.
+string | Character and string | One character, or many in a row.
+= The five data types > Choosing correctly | choose-type | Choosing a type
+phone1 | A phone number | Is it an integer or a string?
+phone2 | String | As an integer, the 0 at the front would be lost.
+sort | Sort these | Age, price, logged in and postcode.
+= Casting > Why casting is needed | casting | Casting to a number
+input | Input is a string | Everything typed in arrives as text.
+join | Joined, not added | "5" + "3" is "53".
+cast | int() | Now 5 + 3 is 8.
+chop | It chops | int(3.7) is 3. It does not round.
+fail | It can fail | int("hello") stops the program with an error.
+= Casting > Casting the other way | casting-str | Casting to a string
+str | str() | Turns a number into text, so it can join other text.
+
+@ additional-programming-techniques 22
+= String manipulation | strings | Characters have positions
+letters | Start at 0 | pineapple has 9 characters, numbered 0 to 8.
+cut | Left and right | Take characters from either end.
+sub | Substring | Start at position 4.
+app | Take three | Three characters from position 4 make app.
+= Arrays and lists | arrays | Arrays
+array | One name | One name, with many numbered values.
+pick | One item | fruits[2] is the third item: mango.
+= Arrays and lists > Two dimensional arrays | arrays-2d | Two dimensional arrays
+grid | Row, then column | Row 1, column 2 finds one bottle.
+= File handling > The three modes | files | Reading and writing files
+save | Save it | A file keeps data after the program ends.
+wipe | Mode w | Wipes the old contents first.
+append | Mode a | Adds to the end.
+= SQL > Examples | sql | An SQL query
+rows | WHERE | Chooses which rows to keep.
+cols | SELECT | Chooses which columns to show.
+= Subroutines and random numbers > Subroutines | subroutines | Functions
+blend | A function | Parameters go in and a value comes back.
+again | Use it again | Write it once and call it many times. A procedure returns nothing.
+= Subroutines and random numbers > Local and global variables | scope | Local and global
+local | Where it exists | A local variable only exists inside its subroutine.
+= Subroutines and random numbers > Random numbers | random | Random numbers
+mystery | Roll the dice | random(1, 6) gives a whole number from 1 to 6.
+
+@ producing-robust-programs 23
+= Defensive design > Anticipating misuse | misuse | People type anything
+misuse | Expect it | A robust program does not crash on strange input.
+= Defensive design > Input validation | validation | Six checks
+range | Range check | Is it between the limits?
+presence | Presence check | Is there anything there?
+type | Type check | Is it the right type of data?
+length | Length check | Is it the right number of characters?
+format | Format check | Does it match the pattern?
+lookup | Look up check | Is it on the list?
+coat | Valid is not always correct | It passed the check, but it is not true.
+= Defensive design > Authentication | authentication | Authentication
+thief | Prove who you are | A stolen password is not enough.
+unlock | Two factors | A password and a code on your own phone.
+= Defensive design > Maintainability | maintain | Code that is easy to change
+mess | Poor names | What does each one do?
+tidy | Clear names | Now you can see.
+neat | Three more habits | Comments, indentation and subroutines.
+= Testing > The two kinds of testing | two-tests | Iterative and final testing
+build | Iterative | Test each part as you build it.
+final | Final | Test the whole program at the end.
+= Testing > The three kinds of error | three-errors | Three kinds of error
+syntax | Syntax error | Breaks the rules of the language, so it will not run.
+logic | Logic error | It runs, but does the wrong thing.
+stuck | Runtime error | It crashes while it is running.
+= Testing > Test data | boundary-bug | Why boundary data matters
+edge | Find the bug | Someone exactly 120 should be allowed in.
+fixed | Fix it | Change > to >= and the test passes.
+= Testing > Test data | test-lab | Try it: choose the test data
+gate | Ages 11 to 18 | Which kind of test data is each one?
+! range | [{"type":"choice","key":"v","label":"Test data","values":[14,11,18,10,19,25,"fourteen"],"names":["14","11","18","10","19","25","fourteen"],"start":14}]
+
+@ boolean-logic 24
+= The three gates | on-off | 1 and 0
+bits | On and off | 1 is on, or true. 0 is off, or false.
+= The three gates > NOT | gate-not | NOT
+not | NOT | The output is the opposite of the input.
+nose | Remember the shape | A triangle with a small circle.
+= The three gates > AND | gate-and | AND
+and | AND | The output is 1 only when both inputs are 1.
+dee | Remember the shape | Flat back and round front, like a D.
+= The three gates > OR | gate-or | OR
+or | OR | The output is 1 when at least one input is 1.
+orbit | Remember the shape | Curved back and a pointed front, like a rocket.
+= The three gates > OR | gate-lab | Try it: switch the gates
+gates | One gate | Press the switches and watch the lamp.
+! gates | [{"type":"choice","key":"gate","label":"Gate","values":["AND","OR","NOT"],"names":["AND","OR","NOT"],"start":"AND"},{"type":"switches","key":"in","label":"Inputs","keys":["A","B"],"names":["A","B"],"start":[true,false]}]
+= Truth tables for combined circuits > Method | truth-table | Filling in a truth table
+rows | Count the rows | 3 inputs need 8 rows, counting up in binary.
+table | One column at a time | Do the middle columns first, then Q.
+= Reading and writing logic diagrams | alarm | The biscuit alarm
+wire | The circuit | Q = (A AND B) OR (NOT C)
+day | Daytime | The lid is open but it is not night, so there is no alarm.
+night | Night | A and B are both 1, so the alarm sounds.
+gone | The tin has gone | C is 0, NOT makes it 1, so the alarm sounds.
+= Applying logic to real situations > Example 2 | fan | The fan rule
+fan | Look for the small words | Fan = (hot OR humid) AND on
+
+@ languages-and-ides 25
+= High and low level languages > When each is used | language-levels | High and low level
+high | High level | Close to English, and easy to read.
+low | Low level | Assembly language and machine code control the hardware directly.
+when | When to use each | High for apps and games. Low for controlling hardware.
+= Translators | why-translate | Why translate?
+gap | The CPU only understands machine code | Other languages must be translated first.
+= Translators > Interpreter | interpreter | Interpreter
+frog | One line at a time | Translate a line, run it, then do the next.
+stuck | An error | It stops at the first error it finds.
+= Translators > Compiler | compiler | Compiler
+beaver | All at once | Translates the whole program into an executable file.
+list | Errors | They are all listed at the end.
+= Translators > Interpreter | translator-race | Which one runs faster?
+race | Ready | The compiled program has already been translated.
+vroom | Go | Compiled programs run faster.
+= Integrated development environments > 1. Editor | ide-editor | The editor
+spot | Plain text | Can you spot the mistake?
+editor | An IDE editor | Colours, line numbers and suggestions make it easier.
+= Integrated development environments > 2. Error diagnostics | ide-errors | Error diagnostics
+diag | Where and what | It shows the line and explains the problem.
+= Integrated development environments > 3. Run time environment | ide-run | Run time environment
+run | Run it here | Test the program without leaving the IDE.

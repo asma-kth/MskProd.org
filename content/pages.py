@@ -521,6 +521,9 @@ def build_attributions(write, register):
         items.append('<li><b>%s</b><span>%s%s</span></li>'
                      % (esc(p.caption.split(".")[0]),
                         esc(" \u00b7 ".join(bits)) or "credit pending", src))
+    from mskbuild.scenes import CAT_SOURCE
+    items.append('<li><b>Pixel Best, the cat in the 3D figures</b><span>thatredhead4 \u00b7 CC BY 2.0 '
+                 '&middot; <a href="%s" rel="nofollow noopener">source</a></span></li>' % CAT_SOURCE)
     extra = ('<ul class="attribution-list">%s</ul>' % "".join(items))
     path, html = _page(
         "/attributions/", "Image attributions",

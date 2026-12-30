@@ -643,6 +643,31 @@ no words in it, hidden when printing, and cropped to its middle with faded edges
 `motif_for()` picks one of the motifs from the topic's slug, with a default for each course, so a
 new topic gets a sensible banner without anyone choosing one.
 
+## 3D figures
+
+The 25 OCR GCSE Computer Science lessons use 3D figures in place of flat drawings: 163 figures with 333 steps,
+11 of them interactive. Everything about them is written in `mskbuild/scenes.txt`: the lesson, the place on the
+page, the title, one sentence for each step and the controls. `mskbuild/scenes_alt.json` holds the picture descriptions.
+
+* `static/img/scenes/` has a still picture of every step, so a page works with no 3D and when it is printed.
+* `static/js/scene.js` is the small player (steps, turning, playing, controls). It fetches the 3D only when a figure
+  comes into view, and a page has one 3D canvas that moves to the figure being read.
+* `static/js/scenes/` is built by `tools/scenes/build.mjs` from the lesson studio, which is kept in its own private
+  repository, and from `tools/scenes/extra/`, which has the scenes made for these pages. The licences of the
+  libraries inside it are in its `README.txt`.
+
+After changing a scene:
+
+    node tools/scenes/build.mjs STUDIO ESBUILD
+    node tools/scenes/stills.mjs --only=07
+
+To check them (the second one needs a built `dist/` and Playwright):
+
+    node tools/check_scenes.mjs
+    node tools/check_scene_pages.mjs --axe=axe.min.js
+
+`--only=flash` measures that no step flashes more than three times in a second. It is slow, so split it with `--part=1/12`.
+
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which checks every Python example

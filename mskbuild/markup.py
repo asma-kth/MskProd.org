@@ -277,6 +277,16 @@ def render(src: str) -> str:
             i += 1
             continue
 
+        # 3D figure: !scene <name>
+        m = re.match(r"^!scene\s+([a-z0-9-]+)\s*$", stripped)
+        if m:
+            from . import scenes as _SC
+            if m.group(1) not in _SC.FIGURES:
+                raise KeyError("unknown 3D figure %r" % m.group(1))
+            out.append(_SC.render(m.group(1)))
+            i += 1
+            continue
+
         # interactive tool: !tool <name>
         m = re.match(r"^!tool\s+([a-z0-9-]+)\s*(?:::\s*(.*))?$", stripped)
         if m:

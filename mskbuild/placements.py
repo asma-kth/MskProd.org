@@ -11,46 +11,22 @@ the markup directives appended to the end of that section.
 
 PLACEMENTS = {
     # -------------------------------------------------- GCSE Computer Science
-    ("ks4/computer-science", "architecture-of-the-cpu"): {
-        "Components of the CPU": ["!diagram cpu-components"],
-        "The fetch decode execute cycle": ["!diagram fetch-decode-execute"],
-    },
-    ("ks4/computer-science", "primary-storage"): {
-        "Why primary memory exists": ["!diagram memory-hierarchy", "!illus memory-hierarchy"],
-    },
     ("ks4/computer-science", "units-of-data"): {
         "Calculating file sizes": ["!tool file-size"],
     },
     ("ks4/computer-science", "binary-and-hexadecimal"): {
-        "Binary to denary": ["!diagram binary-place-values", "!illus binary-place-value",
-                             "!tool base-converter"],
-        "Binary addition": ["!diagram binary-addition"],
+        "Binary to denary": ["!tool base-converter"],
     },
     ("ks4/computer-science", "storing-images"): {
-        "Bitmap images": ["!diagram image-representation", "!illus image-layers"],
         "Calculating image file size": ["!tool file-size"],
     },
     ("ks4/computer-science", "storing-sound"): {
-        "Analogue to digital": ["!diagram sound-sampling", "!illus sound-sampling"],
         "Calculating sound file size": ["!tool file-size"],
     },
-    ("ks4/computer-science", "networks-and-topologies"): {
-        "Client server and peer to peer": ["!diagram client-server-p2p", "!illus client-server"],
-        "Star and mesh topologies": ["!diagram network-topologies", "!illus network-topologies"],
-    },
-    ("ks4/computer-science", "protocols-and-layers"): {
-        "Standards and protocols": ["!diagram packet-switching", "!illus packet-journey"],
-        "Layers": ["!diagram tcp-ip-stack", "!illus tcp-ip-stack"],
-    },
     ("ks4/computer-science", "boolean-logic"): {
-        "The three gates": ["!diagram logic-gates"],
-        "Truth tables for combined circuits": ["!diagram logic-circuit",
-                                               "!tool logic-simulator"],
+        "Truth tables for combined circuits": ["!tool logic-simulator"],
     },
     ("ks4/computer-science", "searching-and-sorting"): {
-        "Binary search": ["!diagram binary-search"],
-        "Bubble sort": ["!diagram bubble-sort"],
-        "Merge sort": ["!diagram merge-sort"],
         "Choosing an algorithm": ["!tool sort-visualiser"],
     },
     ("ks4/computer-science", "designing-algorithms"): {
@@ -190,15 +166,6 @@ PLACEMENTS = {
     # Every course that teaches these now has a worked picture rather than three
     # abstract nouns. Section titles below are the real ones; apply() raises at
     # build time if any of them stops existing.
-    ("ks4/computer-science", "computational-thinking"): {
-        "Algorithmic thinking": ["!diagram computational-thinking"],
-    },
-    ("ks4/computer-science", "character-encoding"): {
-        "ASCII": ["!diagram character-encoding"],
-    },
-    ("ks4/computer-science", "ethical-legal-cultural-environmental"): {
-        "Legislation": ["!diagram uk-computing-law"],
-    },
     ("ks4/aqa-computer-science", "computational-thinking"): {
         "Abstraction": ["!diagram computational-thinking"],
     },
@@ -475,20 +442,11 @@ ILLUSTRATIONS = {
     ("ks4/aqa-computer-science", "data-structures-and-file-handling"): {
         "Arrays and records": ["!illus array-2d"],
     },
-    ("ks4/computer-science", "networks-and-topologies"): {
-        "LAN and WAN": ["!illus lan-wan"],
-    },
-    ("ks4/computer-science", "embedded-systems"): {
-        "Embedded versus general purpose": ["!illus embedded-systems"],
-    },
     ("ks3", "3d-modelling-and-animation"): {
         "How 3D models are built": ["!illus mesh"],
     },
     ("ks3", "vector-graphics"): {
         "Working with vector shapes": ["!illus graphics-layers"],
-    },
-    ("ks4/computer-science", "compression"): {
-        "Why compress": ["!illus compression"],
     },
     ("ks4/aqa-computer-science", "data-compression"): {
         "Why compress at all": ["!illus compression"],
@@ -496,18 +454,6 @@ ILLUSTRATIONS = {
     ("ks5", "compression-encryption-and-hashing"): {
         "Compression": ["!illus compression"],
         "Encryption and hashing": ["!illus encryption"],
-    },
-    ("ks4/computer-science", "network-security"): {
-        "Preventing attacks": ["!illus encryption"],
-    },
-    ("ks4/computer-science", "units-of-data"): {
-        "The units": ["!illus units-of-data"],
-    },
-    ("ks4/computer-science", "cpu-performance"): {
-        "The three factors": ["!illus cpu-performance"],
-    },
-    ("ks4/computer-science", "boolean-logic"): {
-        "Truth tables for combined circuits": ["!illus logic-circuit"],
     },
     ("ks4/aqa-computer-science", "boolean-logic"): {
         "Reading and drawing circuit diagrams": ["!illus logic-circuit"],
@@ -528,17 +474,11 @@ ILLUSTRATIONS = {
     ("ks5", "databases"): {
         "Structure and normalisation": ["!illus database-tables"],
     },
-    ("ks4/computer-science", "systems-software"): {
-        "What system software is": ["!illus abstraction-layers"],
-    },
     ("ks4/aqa-computer-science", "hardware-software-and-the-operating-system"): {
         "System software and the operating system": ["!illus abstraction-layers"],
     },
     ("ks4/edexcel-computer-science", "software-and-programming-languages"): {
         "System and application software": ["!illus abstraction-layers"],
-    },
-    ("ks4/computer-science", "primary-storage"): {
-        "Virtual memory": ["!illus virtual-memory"],
     },
     ("ks5", "systems-software"): {
         "Memory management and scheduling": ["!illus virtual-memory"],
@@ -547,9 +487,6 @@ ILLUSTRATIONS = {
     # Only on topics whose subject is easier to see than to read: layers,
     # stacks, hardware, movement through a network. Everything else keeps its
     # flat stepped diagram.
-    ("ks4/computer-science", "architecture-of-the-cpu"): {
-        "Components of the CPU": ["!illus cpu-board"],
-    },
     ("ks4/aqa-computer-science", "systems-architecture"): {
         "The von Neumann architecture": ["!illus cpu-board"],
         "CPU performance and embedded systems": ["!illus cpu-performance"],
@@ -575,9 +512,6 @@ ILLUSTRATIONS = {
     },
     ("ks4/edexcel-computer-science", "binary-and-hexadecimal"): {
         "Converting between denary and binary": ["!illus binary-place-value"],
-    },
-    ("ks4/computer-science", "secondary-storage"): {
-        "The three types": ["!illus secondary-storage"],
     },
     ("ks4/aqa-computer-science", "representing-images"): {
         "Bitmap images": ["!illus image-layers"],
@@ -627,31 +561,6 @@ PHOTO_PLACEMENTS = {
     },
     ("ks3", "understanding-computers"): {
         "Inside the computer": ["!photo motherboard", "!photo cpu-chip"],
-    },
-    ("ks4/computer-science", "architecture-of-the-cpu"): {
-        "What the CPU is for": ["!photo cpu-chip"],
-    },
-    ("ks4/computer-science", "cpu-performance"): {
-        "The three factors": ["!photo heatsink-fan"],
-    },
-    ("ks4/computer-science", "primary-storage"): {
-        "RAM": ["!photo ram-stick"],
-        "ROM": ["!photo rom-chip"],
-    },
-    ("ks4/computer-science", "secondary-storage"): {
-        "The three types": ["!photo hdd-open", "!photo ssd-open"],
-        "Choosing the right device": ["!photo usb-and-disc"],
-    },
-    ("ks4/computer-science", "embedded-systems"): {
-        "What an embedded system is": ["!photo embedded-board"],
-    },
-    ("ks4/computer-science", "networks-and-topologies"): {
-        "Network hardware": ["!photo network-switch", "!photo home-router"],
-        "Client server and peer to peer": ["!photo server-rack"],
-    },
-    ("ks4/computer-science", "protocols-and-layers"): {
-        "Wired and wireless": ["!photo ethernet-cable", "!photo fibre-optic"],
-        "IP addresses and MAC addresses": ["!photo nic-card"],
     },
     ("ks4/aqa-computer-science", "systems-architecture"): {
         "The von Neumann architecture": ["!photo cpu-chip"],

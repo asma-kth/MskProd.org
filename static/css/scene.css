@@ -1,0 +1,112 @@
+/* 3D figures on lesson pages (mskbuild/scenes.py, static/js/scene.js).
+   Without the script each figure is one still picture with its steps written underneath. */
+.scene {
+  position: relative; margin: var(--sp-5) auto; max-width: 820px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-l); box-shadow: var(--shadow-1);
+}
+.scene .scene-title {
+  margin: 0; padding: .7rem 1rem; text-align: left;
+  font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; line-height: 1.35; color: var(--ink);
+}
+.scene-stage { position: relative; aspect-ratio: 4 / 3; background: #12363D; overflow: hidden; }
+.scene-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.is-drawn .scene-canvas { opacity: 1; }
+.scene-veil { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.is-drawn .scene-stage { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.is-drawn .scene-stage:active { cursor: grabbing; }
+.scene-stage:focus-visible { outline: 3px solid #FFC857; outline-offset: -5px; }
+
+.scene-note {
+  position: absolute; left: .6rem; bottom: .6rem; margin: 0; padding: .3rem .7rem; border-radius: 999px;
+  background: #0E2B34; color: #fff; font-size: .82rem; font-weight: 600;
+}
+.scene-note:empty { display: none; }
+.scene-tools { position: absolute; right: .4rem; top: .3rem; display: none; gap: .1rem; }
+.is-live .scene-tools { display: flex; }
+.is-flat .scene-tools { display: none; }
+.is-live .scene-title { display: flex; align-items: center; min-height: 3.35rem; padding-block: .3rem; padding-right: 12rem; }
+.is-flat .scene-title { padding-right: 1rem; }
+.scene-tool {
+  width: 44px; height: 44px; padding: 0; display: grid; place-items: center; cursor: pointer;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-2);
+}
+.scene-tool:hover { background: var(--surface-sunk); color: var(--ink); }
+.scene-ico { display: grid; }
+.scene-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the steps: all of them in a list without the script, one at a time with it */
+.scene .scene-steps { margin: 0; padding: .8rem 1rem .2rem 2.4rem; font-size: 1.02rem; line-height: 1.5; color: var(--ink-2); }
+.scene .scene-steps > li { margin: 0 0 .5rem; }
+.scene .scene-steps b { color: var(--ink); }
+.is-live .scene-steps { list-style: none; padding-left: 1rem; min-height: 4.2em; }
+.is-one .scene-steps { min-height: 0; }
+.is-live .scene-steps b { display: block; font-family: var(--font-title); }
+
+.scene-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .4rem 1rem 1rem; }
+.scene-btn, .scene-chip {
+  min-height: 44px; padding: .4rem 1rem; cursor: pointer; font: inherit; font-weight: 650; font-size: .95rem;
+  color: var(--ink); background: var(--surface-2); border: 1.5px solid var(--border-strong); border-radius: 999px;
+}
+.scene-btn:hover, .scene-chip:hover { border-color: var(--teal-deep); }
+.scene-btn:disabled { color: var(--ink-muted); background: transparent; border-color: var(--border); cursor: default; }
+.scene-next, .scene-chip[aria-pressed="true"] { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+.scene-next:disabled { background: transparent; }
+.scene-btn:focus-visible, .scene-chip:focus-visible, .scene-tool:focus-visible, .scene-ctl input:focus-visible {
+  outline: 3px solid var(--focus-ring); outline-offset: 2px;
+}
+.scene-count { min-width: 4.2em; text-align: center; font-size: .92rem; font-weight: 600; color: var(--ink-3); }
+.scene-bar > .scene-next + .scene-btn { margin-left: auto; }
+
+/* controls of the interactive figures */
+.scene-ctl { display: grid; gap: .8rem; padding: .3rem 1rem .4rem; }
+.scene-lab, .scene-ctl label { font-weight: 650; font-size: .92rem; color: var(--ink); }
+.scene-choice { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.scene-choice .scene-lab { flex: 1 0 100%; }
+.scene-chip { min-width: 44px; padding-inline: .8rem; }
+.scene-chip[hidden] { display: none; }
+.scene-pixels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.scene-pixels .scene-lab { grid-column: 1 / -1; }
+.scene-pixels .scene-chip { min-width: 0; padding-inline: 0; border-radius: 10px; }
+.scene-pixels .scene-chip[data-v="0"] { background: #02727A; border-color: #02727A; color: #fff; }
+.scene-pixels .scene-chip[data-v="1"] { background: #F2836B; border-color: #C4503E; color: #3A1208; }
+.scene-pixels .scene-chip[data-v="2"] { background: #FFC857; border-color: #B9761B; color: #3A2A08; }
+.scene-range { display: grid; grid-template-columns: 1fr auto; gap: .1rem .8rem; align-items: center; }
+.scene-range label { grid-column: 1 / -1; }
+.scene-range input { width: 100%; height: 44px; margin: 0; accent-color: var(--teal-deep); cursor: pointer; }
+.scene-range output { min-width: 4.4em; font-weight: 700; color: var(--ink); text-align: right; }
+.scene-text { display: flex; align-items: center; gap: .8rem; }
+.scene-text input {
+  width: 4.2rem; height: 48px; text-align: center; font: inherit; font-size: 1.35rem; font-weight: 700;
+  color: var(--ink); background: #fff; border: 2px solid var(--border-strong); border-radius: 12px;
+}
+.scene-read {
+  margin: .4rem 1rem .6rem; padding: .7rem .9rem; border-radius: 12px; background: var(--accent-quiet);
+  color: var(--ink); font-size: 1rem; line-height: 1.5; min-height: 4.6em;
+}
+.scene-read span { display: block; overflow-wrap: anywhere; }
+.scene-read span:first-child { font-weight: 700; }
+.scene .scene-credit { margin: 0; padding: 0 1rem .8rem; font-size: .8rem; color: var(--ink-3); }
+
+@media (max-width: 480px) {
+  .scene-zoom { display: none; }
+  .is-live .scene-title { padding-right: 9.4rem; }
+  .is-flat .scene-title { padding-right: 1rem; }
+  .scene-count { min-width: 0; }
+  .scene-pixels { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .is-live:not(.is-one) .scene-steps { min-height: 5.6em; }
+  .scene-bar { gap: .4rem; }
+  .scene-btn { padding-inline: .8rem; }
+}
+@media (max-width: 350px) { .scene-pixels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* full screen: the picture takes the room, the words and buttons stay */
+.scene:fullscreen { max-width: none; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; overflow: auto; display: flex; flex-direction: column; }
+.scene:fullscreen .scene-stage { flex: 1 1 60vh; min-height: 45vh; aspect-ratio: auto; }
+.scene:fullscreen .scene-steps { flex: none; min-height: 0; }
+
+@media (forced-colors: active) { .scene-chip[aria-pressed="true"] { outline: 3px solid Highlight; } }
+@media print {
+  .scene { break-inside: avoid; box-shadow: none; }
+  .scene-canvas, .scene-tools, .scene-bar, .scene-ctl, .scene-note, .scene-veil { display: none !important; }
+  .scene-steps > li[hidden] { display: list-item !important; }
+}

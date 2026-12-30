@@ -54,6 +54,9 @@ jobs:
       - name: Check every Recall Lab question and the spaced repetition
         run: node tools/check_recall.mjs
 
+      - name: Check the 3D figures
+        run: node tools/check_scenes.mjs
+
       # The Coding Lab's Python comes from jsDelivr. This puts a copy on the site as
       # well, for schools whose network blocks that. If npm is down, the site is
       # published without it. The version is the one in static/js/lab-worker.js.

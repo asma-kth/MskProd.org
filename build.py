@@ -21,6 +21,7 @@ from mskbuild.render import (SITE_URL, SITE_NAME, DIST, ROOT, layout, crumbs,
                              crumbs_ld, ico, esc, write, logo_svg)
 from mskbuild import markup
 from mskbuild import placements
+from mskbuild import scenes
 
 TWA_PACKAGE = "org.mskprod.computing"
 
@@ -43,6 +44,7 @@ def add_search(title, url, subtitle, keywords=""):
 # ---------------------------------------------------------------- courses
 
 def build_course(course):
+    scenes.place(course)
     PLACED.update(placements.apply(course))
     path, html = render.course_page(course)
     write(path, html)
@@ -336,7 +338,7 @@ def _cat_offline():
 # before asking the network, so under a plain name a returning visitor's first
 # page after a release would run the last release's code. Under a new address
 # even a worker left over from the last release has to fetch the new file.
-ASSET_REF = re.compile(r'((?:src|href|data-worker)=")(/assets/(?:js|css)/[^"?#]+\.(?:js|css))(")')
+ASSET_REF = re.compile(r'((?:src|href|data-worker|data-live)=")(/assets/(?:js|css)/[^"?#]+\.(?:js|css))(")')
 ASSET_LIT = re.compile(r'"(/assets/(?:js|css)/[^"?#]+\.(?:js|css))"')
 
 
@@ -400,7 +402,7 @@ def build_pwa():
                 "css/certificate.css", "js/certificate.js", "css/ct.css", "js/ct.js", "css/ct-pages.css", "js/ct-pages.js",
                 "css/stretch.css", "js/stretch.js", "js/cityrun.js", "js/neonroll.js", "js/arena.js", "css/arena.css", "js/quiz.js", "css/quest.css",
                 "js/quest.js", "css/recall.css", "js/shortmark.js", "js/recall.js",
-                "css/typing.css", "js/typing.js", "css/lab.css", "js/lab.js", "js/lab-worker.js"):
+                "css/typing.css", "js/typing.js", "css/scene.css", "js/scene.js", "css/lab.css", "js/lab.js", "js/lab-worker.js"):
         f = os.path.join(DIST, "assets", rel)
         if os.path.exists(f):
             with open(f, "rb") as fh:
@@ -796,6 +798,7 @@ def main():
     typing_page.build(register, add_search)
 
     placements.check(PLACED)
+    scenes.check()
     check_icons()
 
     from mskbuild import photos as _photos

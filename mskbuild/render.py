@@ -146,6 +146,12 @@ def layout(*, title: str, description: str, path: str, body: str,
         extra_head += '<link rel="stylesheet" href="/assets/css/tools.css">'
         scripts.append("/assets/js/tools.js")
 
+    # The 3D figures: a small player on pages that have one. The 3D itself is
+    # fetched by the player when a figure comes into view.
+    if 'class="scene"' in body:
+        extra_head += '<link rel="stylesheet" href="/assets/css/scene.css">'
+        scripts.append("/assets/js/scene.js")
+
     # Stepped diagrams ship their stages inline and are usable without this
     # script, so it is only pulled in by pages that actually contain one.
     if 'diagram-steps' in body:

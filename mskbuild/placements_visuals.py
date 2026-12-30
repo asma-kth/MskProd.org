@@ -12,7 +12,6 @@ placements.apply() still raises if a topic or a section named here does not
 exist, so a typo fails the build instead of dropping a picture.
 """
 
-OCR = "ks4/computer-science"
 AQA = "ks4/aqa-computer-science"
 EDX = "ks4/edexcel-computer-science"
 KS3 = "ks3"
@@ -44,20 +43,6 @@ def merge(into):
 
 
 # ================================================================ programming
-# ---- OCR GCSE
-put(OCR, "programming-fundamentals", "Variables and constants", "variables-boxes")
-put(OCR, "programming-fundamentals", "The three constructs", "three-constructs")
-put(OCR, "programming-fundamentals", "Operators", "operators")
-put(OCR, "data-types-and-casting", "The five data types", "data-types")
-put(OCR, "additional-programming-techniques", "String manipulation", "strings-tiles")
-put(OCR, "additional-programming-techniques", "Arrays and lists", "lists-lockers")
-put(OCR, "additional-programming-techniques", "File handling", "files-flow")
-put(OCR, "additional-programming-techniques", "Subroutines and random numbers", "function-machine")
-put(OCR, "producing-robust-programs", "Defensive design", "validation-checks", "authentication")
-put(OCR, "producing-robust-programs", "Testing", "error-types", "test-data")
-put(OCR, "languages-and-ides", "High and low level languages", "language-levels")
-put(OCR, "languages-and-ides", "Translators", "translators")
-put(OCR, "languages-and-ides", "Integrated development environments", "ide-tour")
 
 # ---- AQA GCSE
 put(AQA, "programming-fundamentals", "Data types", "data-types")
@@ -125,15 +110,6 @@ put(PY, "pseudocode-to-python", "Data types, casting and operators", "data-types
 
 
 # ============================================ algorithms and computational thinking
-# ---- OCR GCSE
-put(OCR, "computational-thinking", "Abstraction", "abstraction-map")
-put(OCR, "computational-thinking", "Decomposition", "decomposition-tree")
-put(OCR, "computational-thinking", "Algorithmic thinking", "ct-four")
-put(OCR, "designing-algorithms", "Flowcharts", "flowchart-symbols")
-put(OCR, "searching-and-sorting", "Linear search", "search-compare")
-put(OCR, "searching-and-sorting", "Bubble sort", "bubble-sort-cards")
-put(OCR, "searching-and-sorting", "Merge sort", "merge-sort-cards")
-put(OCR, "searching-and-sorting", "Insertion sort", "insertion-sort-cards")
 
 # ---- AQA GCSE
 put(AQA, "computational-thinking", "Algorithms and programs", "ct-four")
@@ -169,12 +145,6 @@ put(PY, "searching-and-sorting", "Merge sort", "merge-sort-cards")
 
 
 # ================================================== data representation
-# ---- OCR GCSE
-put(OCR, "binary-and-hexadecimal", "Hexadecimal", "hex-nibbles")
-put(OCR, "binary-and-hexadecimal", "Binary addition", "binary-overflow")
-put(OCR, "binary-and-hexadecimal", "Binary shifts", "binary-shifts")
-put(OCR, "character-encoding", "ASCII", "char-codes")
-put(OCR, "storing-images", "Metadata", "image-metadata")
 
 # ---- AQA GCSE
 put(AQA, "number-bases-and-units", "Converting between the bases", "hex-nibbles")
@@ -201,9 +171,6 @@ put(PY, "binary-and-bitwise-operations", "Floating point and characters", "char-
 
 
 # ================================================== how the computer system works
-# ---- OCR GCSE
-put(OCR, "systems-software", "The operating system", "os-jobs")
-put(OCR, "systems-software", "Utility software", "utilities")
 
 # ---- AQA GCSE
 put(AQA, "hardware-software-and-the-operating-system", "Hardware and software", "hardware-software")
@@ -226,14 +193,6 @@ put(ALEVEL, "input-output-and-storage", "Devices and how they work", "input-devi
 
 
 # ================================================== networks, security, law and impact
-# ---- OCR GCSE
-put(OCR, "networks-and-topologies", "Factors affecting network performance", "network-factors")
-put(OCR, "protocols-and-layers", "IP addresses and MAC addresses", "ip-mac")
-put(OCR, "protocols-and-layers", "Standards and protocols", "email-protocols")
-put(OCR, "network-security", "Forms of attack", "cyber-threats", "phishing-email")
-put(OCR, "network-security", "Preventing attacks", "cyber-defences", "password-strength")
-put(OCR, "ethical-legal-cultural-environmental", "The four categories", "tech-impact")
-put(OCR, "ethical-legal-cultural-environmental", "Legislation", "licences")
 
 # ---- AQA GCSE
 put(AQA, "protocols-and-layers", "What a protocol is", "email-protocols")
@@ -332,14 +291,12 @@ put(DATA, "legal-and-ethical-issues", "Bias, fairness and transparency", "ai-bia
 
 # ================================================== the thinnest topics
 # ---- tracing
-put(OCR, "designing-algorithms", "Trace tables", "trace-table-walk")
 put(AQA, "representing-algorithms", "Trace tables", "trace-table-walk")
 put(EDX, "algorithms-flowcharts-and-pseudocode", "Trace tables", "trace-table-walk")
 put(KS3, "computational-thinking", "Pseudocode and testing", "trace-table-walk")
 put(PY, "tracing-and-debugging", "Trace tables", "trace-table-walk")
 
 # ---- casting
-put(OCR, "data-types-and-casting", "Casting", "casting")
 put(AQA, "programming-fundamentals", "Data types", "casting")
 put(EDX, "programming-fundamentals-in-python", "Variables, constants and data types", "casting")
 put(KS3, "introduction-to-python", "Input and data types", "casting")
@@ -347,14 +304,12 @@ put(PY, "variables-and-data-types", "Data types", "casting")
 put(PY, "input-and-operators", "Input", "casting")
 
 # ---- compression
-put(OCR, "compression", "Choosing between them", "lossy-lossless")
 put(AQA, "data-compression", "Why compress at all", "lossy-lossless")
 put(EDX, "data-storage-and-compression", "Compression", "lossy-lossless")
 put(ALEVEL, "compression-encryption-and-hashing", "Compression", "lossy-lossless")
 put(KS3, "understanding-computers", "Units and how everything is stored", "lossy-lossless")
 
 # ---- the environment
-put(OCR, "ethical-legal-cultural-environmental", "The four categories", "tech-lifecycle")
 put(AQA, "ethical-legal-and-environmental-impacts", "Ethical and environmental issues", "tech-lifecycle")
 put(EDX, "issues-and-impact-of-technology", "Environmental impact", "tech-lifecycle")
 put(KS3, "artificial-intelligence", "The wider impact of computing", "tech-lifecycle")
@@ -379,22 +334,18 @@ put(PY, "lists", "Lists", "list-methods")
 put(PY, "selection", "Patterns that keep selection readable", "selection-flatten")
 put(KS3, "python-loops-and-lists", "Loops", "while-loops")
 put(KS3, "python-loops-and-lists", "Lists", "list-methods")
-put(OCR, "additional-programming-techniques", "String manipulation", "string-methods")
 put(EDX, "lists-strings-and-files-in-python", "Strings", "string-methods")
 put(AQA, "data-structures-and-file-handling", "String handling", "string-methods")
 
 
 # ================================================== the last gaps
 # ---- file sizes
-put(OCR, "units-of-data", "Calculating file sizes", "file-size-formulas")
-put(OCR, "storing-images", "Calculating image file size", "file-size-formulas")
 put(AQA, "number-bases-and-units", "Units of information", "file-size-formulas")
 put(AQA, "representing-sound", "Calculating sound file size", "file-size-formulas")
 put(EDX, "data-storage-and-compression", "Units of storage", "file-size-formulas")
 put(KS3, "understanding-computers", "Units and how everything is stored", "file-size-formulas")
 
 # ---- algorithms
-put(OCR, "designing-algorithms", "Flowcharts", "flowchart-to-code")
 put(AQA, "representing-algorithms", "Flowcharts", "flowchart-to-code")
 put(EDX, "algorithms-flowcharts-and-pseudocode", "Flowcharts", "flowchart-to-code")
 put(KS3, "computational-thinking", "Flowcharts", "flowchart-to-code")
@@ -410,7 +361,6 @@ put(ALEVEL, "algorithms-and-complexity", "Graph and tree algorithms", "a-star-he
 put(PY, "testing-and-tdd", "Unit tests with unittest", "unittest-run")
 put(PY, "tkinter-gui-programming", "Widgets and layout", "tk-grid")
 put(AQA, "relational-databases-and-sql", "SQL: retrieving data", "sql-anatomy")
-put(OCR, "additional-programming-techniques", "SQL", "sql-anatomy")
 
 # ---- Python: A Level structures, algorithms, theory of computation, machines and systems
 put(PY, "heaps-tries-and-disjoint-sets", "The binary heap", "heap-array")
