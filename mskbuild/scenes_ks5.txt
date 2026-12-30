@@ -1,0 +1,528 @@
+# The 3D figures on the OCR A Level Computer Science pages.
+#
+#   @ topic-slug
+#   = section title > heading the figure goes under | figure name | figure title | lesson | free (may be turned further) or photo credits
+#   step | step title | one sentence | what the finished picture shows
+#   ! model | JSON list of controls          (makes the figure interactive)
+
+@ structure-and-function-of-the-processor
+= Components and registers > The core components | cpu-inside | Inside the processor | a01 | free
+hook | On the motherboard | The processor sits in a socket, and a metal plate carries its heat away. | A processor under its metal plate, clamped into a socket on a dark motherboard.
+lid | The die | Under the plate is one piece of silicon holding billions of transistors. | The plate has gone and shows a silicon die divided into coloured blocks.
+floor | One core, simplified | Every part has its own area, and the registers are the smallest and fastest store. | Labels point to the control unit, ALU, cache, registers and clock on the die.
+= Components and registers > The registers you must know | cpu-registers | Six registers | a01
+bench | One value each | Each register holds a single value and has one fixed job. | Six dark tiles: PC 74, MAR 0, CIR STA 9, MDR 0, ACC 5, and a status register with four flags at 0.
+flip | Down to the bits | A register is a row of flip flops, and each flip flop stores one bit. | Sixteen small tiles in a row show the number 74 in binary.
+pcmar | PC and MAR | The address in the PC is copied to the MAR, then the PC goes up by one. | The MAR holds 74 and the PC now holds 75.
+mdrcir | MDR and CIR | The instruction arrives in the MDR and is copied to the CIR. | The MDR and the CIR both hold ADD 12.
+flags | ACC and status register | The answer in the ACC is 0, so the zero flag switches on. | The accumulator holds 0 and the Z flag shows 1, while N, C and V show 0.
+= Components and registers > Buses | three-buses | The three buses | a01
+buses | Three sets of wires | Addresses go one way. Data and control signals go both ways. | Blue, pink and white wires leave the processor, labelled address bus, data bus and control bus.
+width | Address bus | Every extra line doubles the number of locations it can reach. | Seven address lines lead to a block of cells, with the sum 2 to the power 7 = 128.
+data | Data bus | A wider data bus moves more bits in each transfer. | A 64 bit bus moves a value in 1 transfer. A 32 bit bus needs 2 transfers.
+control | Control bus | It carries the clock and signals such as read, write and interrupt request. | A timing diagram of clock, memory read, memory write, bus request, bus grant, interrupt and reset.
+= The fetch decode execute cycle in full > Fetch | fetch-stage | Fetch, step by step | a02
+machine | Before the fetch | The PC holds 1, so the instruction at address 1 is next. | Registers joined to RAM by copper tracks. PC holds 1, ACC holds 7, and RAM row 1 holds ADD 11.
+f1 | Address ready | The PC is copied to the MAR, then the PC goes up by one. | The MAR holds 1 and the PC holds 2.
+f2 | Memory read | The address and a read signal go out, and ADD 11 comes back to the MDR. | The MAR holds 1, and the MDR now holds ADD 11 from RAM row 1.
+f3 | Into the CIR | The instruction is copied from the MDR to the CIR. | The CIR and the MDR both hold ADD 11.
+= The fetch decode execute cycle in full > Execute | execute-stage | Decode and execute ADD 11 | a02
+dec | Decode | The control unit splits it into an opcode, ADD, and an operand, address 11. | Four bits labelled opcode ADD, then twelve bits labelled operand address 11.
+ex1 | Get the number | The operand goes to the MAR, and the 5 stored there comes back to the MDR. | The MAR holds 11 and the MDR holds 5.
+ex2 | Add | The ALU adds 7 and 5, and the accumulator now holds 12. | The ALU shows 7 + 5 and the ACC holds 12.
+sta | Then a store | STA 12 sends the 12 in the accumulator out to memory. | The MDR holds 12, and RAM address 12 now holds 12.
+bra | Then a branch | BRA 0 copies its operand to the PC, so address 0 is fetched next. | The CIR holds BRA 0 and the PC holds 0.
+= The fetch decode execute cycle in full > Interrupts | interrupt | An interrupt, start to finish | a02
+key | A key is pressed | The keyboard sends an interrupt, which asks for the attention of the processor. | A close view of a keyboard with a bright yellow signal leaving it.
+check | Checked at the end | At the end of the cycle, an interrupt with a higher priority is dealt with first. | An eight bit interrupt register with bit 5, the keyboard, set to 1.
+push | Save, then serve | The registers go onto a stack, and the PC gets the address of the service routine. | The saved registers of the main program sit in a stack, and PC becomes 80 for the keyboard routine.
+nest | Last in, first out | The saved values come back off, and the main program carries on. | The saved registers of the main program, PC 2 and ACC 12, are lifted back off the stack.
+= Performance and architectures > Factors affecting performance | performance-factors | Clock, cores and cache | a03
+clock | Clock speed | More cycles a second make more heat, which stops clocks going much past 6 GHz. | 6.0 GHz today, above a chip that glows red with heat.
+cores | Cores | Every core runs its own fetch, decode, execute cycle. | A processor die with eight cores outlined in white.
+amdahl | The limit on cores | A quarter of this program must run in order, so 4 cores are only 2.3 times faster. | Bars for 1, 2 and 4 cores: 1, 1.6 and 2.3 times faster, with cores waiting during the part in order.
+cache | Cache | L1 cache takes about 4 cycles to reach. RAM takes about 250. | Core, L1, L2, L3 and RAM in a line, each bigger and slower: 4, 14, 50 and 250 cycles.
+= Performance and architectures > Pipelining | pipelining | Pipelining | a03
+seq | One at a time | Three instructions take nine cycles. | A grid where each instruction finishes fetch, decode and execute before the next one starts.
+pipe | Overlapped | While one is executed, the next is decoded and a third is fetched: five cycles. | The same three instructions overlap and finish in cycle 5.
+flush | Pipeline flush | The first instruction branches, so the two behind it are thrown away. | Two instructions are faded out, and the branch target starts in cycle 4.
+= Performance and architectures > Von Neumann against Harvard | architectures | Von Neumann and Harvard | a03
+vn | Von Neumann | One memory and one data bus, so only one thing can be fetched at a time. | A CPU joined by one address bus and one data bus to a single memory of instructions and data.
+harvard | Harvard | Separate memories and buses, so both can be fetched at once. | A CPU with its own buses to an instruction memory and to a data memory.
+modern | Real processors | The L1 cache is split, as in Harvard. L2 holds instructions and data together. | A core with separate L1 instruction and data caches, and one shared L2 cache.
+
+@ types-of-processor
+= RISC and CISC > CISC, Complex Instruction Set Computer | instruction-sets | Two kinds of instruction set | a04
+hook | Phone and desktop | Phones use ARM, a RISC design. Most desktops use x86, a CISC design. | A small ARM chip labelled phone, RISC, beside a large x86 chip labelled desktop PC, CISC.
+iset | How many | A small RISC set has 40 instructions. x86 has about 1,000. | 40 small blue tiles beside a wall of about 1,000 pink tiles.
+len | How long | RISC instructions are all the same length. CISC lengths vary. | Six RISC instructions of 4 bytes each, above CISC instructions of 1 to 7 bytes.
+regs | Registers | More registers mean fewer trips to memory. | 31 blue ARM registers beside 16 pink x86 registers.
+= RISC and CISC > RISC, Reduced Instruction Set Computer | risc-against-cisc | The same job on each | a04
+job | c = a × b | RISC needs four simple instructions. CISC does it in one. | RISC code of LOAD, LOAD, MULT and STORE, beside CISC code with the single line MULT a, b, c.
+cyc | Count the cycles | In this model RISC takes 4 cycles in total and CISC takes 6. | Four RISC instructions of one cycle each, above one CISC instruction that lasts six cycles.
+where | Where the work goes | RISC puts the complexity in the compiler. CISC puts it in the hardware. | A large compiler and small hardware for RISC, and a small compiler and large hardware for CISC.
+pipe | Pipelining | Equal, short instructions overlap neatly. Long ones hold up the queue. | RISC instructions overlap evenly, while a CISC instruction waits for the long one ahead of it.
+power | Power | Simpler hardware uses less power, which suits a battery. | A phone chip marked a few watts, beside a desktop chip marked 100+ watts that needs a cooler.
+= GPUs and parallel systems > Graphics Processing Units | gpu-inside | Inside a GPU | a05
+hook | A graphics card | Built to draw millions of pixels many times a second. | A long graphics card with three fans.
+open | Under the fans | The GPU has its own memory right beside it. | The bare circuit board, with labels on the GPU and on its own memory.
+cores | Many simple cores | A CPU has a few powerful cores. A GPU has thousands of simple ones. | 8 large blue squares for the CPU beside thousands of tiny pink squares for the GPU.
+simd | SIMD | One instruction works on many pieces of data at the same time. | Two copies of a sunset made of pixels: one drawn one at a time, one drawn all at once.
+branch | Poor at branching | With IF and ELSE, some cores sit idle while the others work. | Eight cores in a row, with idle cores on both the IF line and the ELSE line.
+= GPUs and parallel systems > Multicore and parallel systems | parallel-limits | The limits of parallel work | a05
+matrix | Easy to share | Every row is a separate sum, so each core can take one. | A 4 by 4 matrix times a column of four numbers gives 13, 15, 17 and 28, one from each core.
+multi | Multicore | Each core can run a different program. | Four cores running a browser, a game, music and a virus scan.
+amdahl | Amdahl's law | With 5% that must run in order, 1,024 cores are only about 20 times faster. | A graph of speed against cores, with curves for 95%, 90% and 50% parallel work levelling off.
+depend | Data dependency | This job needs the answer from Job 2, so it has to wait. | Jobs 1, 2 and 4 start at once on their cores, and the job on core 3 starts later.
+talk | Overhead | More cores means more messages between them. | Eight cores in a ring, with lines joining every pair.
+
+@ input-output-and-storage
+= Devices and how they work > Input devices | optical-mouse | Inside an optical mouse | a06 | free
+hook | No moving ball | An optical mouse works by watching the desk. | A grey computer mouse on a desk.
+xray | Light and camera | An LED lights the surface and a small sensor photographs it. | A see through mouse with labels on the LED and the image sensor.
+compare | Compare | The same pattern has moved, so the mouse has moved. | Two grainy pictures, with the pattern in the second one 4 squares right and 3 squares up.
+= Devices and how they work > Input devices | input-devices | From the real world to numbers | a06
+barcode | Barcode scanner | White reflects the laser and black absorbs it. | A red laser line crosses a barcode, with a signal above it that goes high for white and low for black.
+adc | Microphone | An analogue to digital converter samples the voltage and stores each height as a number. | A pink wave over ten columns, each with a four bit number under it.
+touch | Touch sensor | A finger changes the electricity where one row and one column cross. | The layers of a touch screen, with row 2 and column 7 lit under a yellow ring.
+= Devices and how they work > Output devices | output-devices | Screens and printers | a06
+panel | LCD and OLED | The LCD backlight stays on behind every pixel. An OLED pixel can switch right off. | A black pixel on each screen: dark grey on the LCD, and fully off on the OLED.
+laser | Laser printer | The laser draws in static charge, toner sticks to it, and heat fuses it to the paper. | A blue drum with a laser above it, a toner roller, a sheet of paper and an orange heated roller.
+= Storage > Magnetic | hard-disk | Inside a hard disk | a07 | free
+hook | Spinning platters | An actuator arm swings the head across a disk that spins at high speed. | An open hard disk with a shiny platter and an arm across it.
+magnetic | Bits as magnetism | The head magnetises each tiny region one way for 1 and the other way for 0. | Eight arrows under a read write head stand for 1 0 1 1 0 0 1 0.
+seek | Two waits | First the arm moves to the track, then the data has to spin round to it. | Labels for seek time at the arm and rotational delay at the platter.
+= Storage > Flash, solid state | flash-storage | Flash storage | a07
+flash | A flash cell | Charge trapped in the floating gate stays there with no power. | A cut through cell: a pink control gate above yellow dots of charge, trapped by an oxide layer.
+wear | Wear levelling | Each block wears out, so writes are spread across the whole drive. | One drive with six dead blocks in a corner, and another where every block is worn evenly.
+= Storage > Optical | optical-disc | Reading a disc | a07
+optical | Pits and lands | A change between pit and land reads as 1. No change reads as 0. | A red laser spot on a shiny surface with raised pits, and the square signal it gives.
+= Storage > RAM and ROM | ram-and-rom | RAM and ROM | a07
+ram | DRAM and SRAM | DRAM leaks and must be refreshed. SRAM holds steady. | A graph where the SRAM line is flat and the DRAM line falls and is topped up again and again.
+power | Power off | RAM loses everything. ROM still holds the bootstrap. | Three empty RAM slots beside ROM, which still holds the bootstrap and the device firmware.
+= Storage > Virtual storage | virtual-memory | Virtual memory | a07
+virtual | Swapped out | RAM is full, so page 2 moves to the page file and page 5 takes its place. | RAM holds pages 1, 5, 3 and 4. Page 2 is in the page file on the SSD.
+
+@ systems-software
+= Memory management and scheduling > Memory management | paging | Paging and segmentation | a08
+paging | The page table | It records which frame of RAM holds each page. | Pages 0 to 3 lead through a page table to frames 4, 1, 5 and 2 in RAM.
+address | From logical to physical | The page number is swapped for a frame number. The offset stays the same. | Page 2 becomes frame 5, and the offset 1100 is copied straight down.
+segment | Two kinds of waste | Paging wastes space inside the last page. Segmentation leaves gaps between segments. | Equal pages with a part empty last page, above segments of different sizes with gaps between them.
+= Memory management and scheduling > Scheduling | scheduling | Five ways to share a processor | a08
+fcfs | First come first served | Jobs run in the order they arrive, so short jobs can wait a long time. | A runs for 5, B for 3 and C for 2. They wait 0, 5 and 8: an average of 4.3.
+sjf | Shortest job first | The shortest job goes first, and the average wait falls. | C runs first, then B, then A. They wait 0, 2 and 5: an average of 2.3.
+rr | Round robin | Every job gets the same time slice in turn, so nobody is left out. | A, B and C take turns in slices of 2, with an average wait of 5.0.
+srt | Shortest remaining time | C arrives needing only 1, so it interrupts B. | A is interrupted by B, and B is interrupted by C. Then B finishes, and A finishes last.
+mlfq | Multi level feedback queues | Short jobs stay at high priority, and long ones move down. | Three queues: music and typing are high, backup is medium and export is low.
+= Types of operating system and other functions > Types | os-types | Five types of operating system | a09
+tasking | Multi tasking | One core switches between programs so fast that they seem to run together. | Coloured blocks for browser, music, code and export take turns on one core.
+users | Multi user | Several people use one system at once, and it shares out the resources. | Three laptops in front of one group of servers.
+distrib | Distributed | Many computers share one job and look like a single system. | Three server racks labelled part 1, part 2 and part 3.
+embedded | Embedded | One dedicated job, with its software held in ROM. | A round thermostat showing 19.5 degrees, heating.
+realtime | Real time | The answer must arrive before the deadline. | Two timelines and a yellow deadline at 8 milliseconds: one brakes in time, one brakes too late.
+= Types of operating system and other functions > Other operating system functions | drivers-utilities | Drivers and utilities | a09
+drivers | Device drivers | The program says print, and a driver gives each printer its own instructions. | One print command goes through the operating system to three drivers and three printers.
+utils | Utilities | Housekeeping programs, such as a defragmenter that puts split files back together. | A list of antivirus, backup, compression and defragmenter, beside a disk with its files in blocks.
+= Types of operating system and other functions > The BIOS and the boot process | booting | Starting up | a09
+hook | Power on | RAM is empty, so the processor starts with firmware held in ROM. | A motherboard with its processor, memory slots and chips.
+boot | Four steps | Run the firmware, test the hardware, find the boot device, load the kernel into RAM. | A motherboard with four labels: 1 firmware in ROM runs, 2 self test, 3 find the boot device, 4 load the kernel into RAM.
+= Types of operating system and other functions > Virtual machines | virtual-machines | Two kinds of virtual machine | a09
+bytecode | Intermediate code | Compile once to bytecode, then a virtual machine runs it on each platform. | Source code becomes bytecode, which three virtual machines run on Windows, macOS and Linux.
+stack | System virtual machines | A hypervisor shares one computer between several operating systems. | Hardware, then a hypervisor, then Windows and two copies of Linux, each running its own program.
+
+@ applications-generation
+= Translators and the stages of compilation > The three translators | translators | Compiler, interpreter, assembler | a10
+compiler | Compiler | It translates the whole program once, and the file it makes runs again and again. | Source code, compile, program.exe, then run, run, run.
+interp | Interpreter | It translates and runs one line at a time, and stops at the first error. | The interpreter runs lines 1 and 2, then stops with an error at line 3.
+timeline | Three runs | The interpreter starts sooner. The compiled program finishes three runs sooner. | Two timelines: compile once and run three times, or translate and run three times.
+assemble | Assembler | One line of assembly language becomes about one machine instruction. | LDA 5, ADD 6, STA 7 and HLT, each joined to one line of machine code.
+= Translators and the stages of compilation > The stages of compilation | compile-stages | Compiling one line | a10
+lexical | Lexical analysis | The line is split into tokens, and names go into the symbol table. | The tokens total, =, price, +, 2, * and 3, with total and price in the symbol table.
+tree | Syntax analysis | The tokens are checked and built into an abstract syntax tree. | A tree for total = price + 2 * 3, where the multiplication is done first.
+reject | Errors | Code that breaks the grammar, or mixes up its types, is rejected. | Three bad lines, labelled value missing, never declared and wrong type.
+codegen | Code generation | The tree is turned into machine instructions. | Five instructions: LOAD, LOAD, MUL, ADD and STORE.
+optimise | Optimisation | 2 * 3 is always 6, so five instructions become three. | The five instructions beside a shorter version with only LOAD, ADD and STORE.
+= Translators and the stages of compilation > Linkers, loaders and libraries | linking-loading | Linking and loading | a10
+linking | Static or dynamic | Static linking copies the library into every program. Dynamic linking shares one. | Programs A, B and C each with a library copy, beside three programs that share one library.
+loader | Loader | It copies the program from storage into RAM and fills in the addresses. | An SSD holding program.exe is joined by a loader to a stick of RAM.
+= Development methodologies > Waterfall | waterfall | Waterfall | a11
+waterfall | One stage at a time | Each stage is finished before the next one begins. | Five steps going down: analysis, design, implementation, testing and evaluation.
+late | A late change | A problem found in testing can send you all the way back. | A pink line curves from testing back up to analysis.
+= Development methodologies > Agile | agile | Agile | a11
+agile | Working software every cycle | The customer sees a working version at the end of each cycle, and can change direction. | Four phones showing the same clinic app, with more features after every cycle.
+= Development methodologies > Extreme programming, a form of agile | pair-programming | Extreme programming | a11
+xp | Two people, one computer | One writes and one reviews, and the test is written before the code. | One monitor and keyboard shared by two people, with a test that says 1 passed.
+= Development methodologies > Spiral | spiral | Spiral | a11
+spiral | Risk on every turn | Every turn of the spiral includes risk analysis. | A blue spiral through objectives, risk analysis, build and test, and plan the next turn.
+= Development methodologies > Rapid application development | rapid-prototypes | Rapid application development | a11
+rad | Prototypes | Users react to each prototype, and the next one is better. | Prototype 1, prototype 2 and the final app, with comments from users above them.
+
+@ programming-paradigms
+= Paradigms > Procedural | procedural | Procedural | a12
+procedural | Shared data | Any procedure can change the global balance, so nothing stops a silly value. | Code where one procedure sets a shared balance to minus 500, labelled nothing stops this.
+= Paradigms > Object oriented | object-oriented | Object oriented | a12
+class | Class | A template: attributes are what it knows, and methods are what it can do. | An Account class with labels on its attributes, its constructor and a method.
+objects | Objects | Three objects from one class, each with its own values. | Three bank cards for Aisha, Ben and Chloe, with balances of 240, 15 and 1020.
+encapsulation | Encapsulation | The balance is private, so it can only change through a method that checks first. | A direct change to the balance is blocked, while withdraw(20) goes through to give 220.
+inheritance | Inheritance | Both subclasses get everything in Account, then add or override. | A class diagram: SavingsAccount and StudentAccount inherit from Account.
+polymorphism | Polymorphism | The same call, withdraw(50), does something different for each class. | One call leads to three classes, with three different rules.
+= Paradigms > Declarative and functional | declarative | How against what | a12
+declarative | The same question twice | Procedural code says how to find the answer. SQL says what you want. | A loop of five lines beside an SQL query of three lines that finds the same owners.
+= Little Man Computer and addressing modes > The LMC instruction set | lmc-machine | The Little Man Computer | a13
+parts | The parts | 100 mailboxes for memory, a program counter and an accumulator. | A wall of numbered mailboxes, a counter and a calculator, each with a label.
+format | One instruction | In 506, the 5 means load and the 06 is the address. | Three blocks reading 5, 0 and 6, labelled opcode and operand.
+= Little Man Computer and addressing modes > Reading two numbers and outputting the larger | lmc-larger | Does it branch? | a13
+brp | Three pairs of inputs | BRP jumps when second minus first is zero or positive. | The program beside a table: 4 and 9 jumps, 9 and 4 carries on, 6 and 6 jumps.
+= Little Man Computer and addressing modes > Counting down from a number | lmc-loop | Tracing the loop from 3 | a13
+loop1 | The first pass | It outputs 3, stores 2 and branches back to the top. | The program beside a trace table of the ACC, count and output for one pass.
+loop2 | Until zero | It outputs 3, 2, 1, then BRZ jumps to done when the count is 0. | The program beside a table of four passes, with stop on the fourth.
+= Little Man Computer and addressing modes > Addressing modes | addressing-modes | Four addressing modes | a13
+immediate | Immediate | The operand is the value: 5 goes straight to the accumulator. | LDA #5 sends 5 to the ACC without using memory.
+direct | Direct | The operand is the address of the value: address 5 holds 8. | LDA 5 reads address 5, and the ACC gets 8.
+indirect | Indirect | Address 5 holds 8, so the value is found at address 8. | LDA (5) reads address 5, follows it to address 8, and the ACC gets 42.
+indexed | Indexed | 5 plus the 2 in the index register gives address 7. | LDA 5,X with X = 2 reads address 7, and the ACC gets 30.
+
+@ compression-encryption-and-hashing
+= Compression > Lossy and lossless | lossy-lossless | One photo, three files | a14 | castle
+three | Three sizes | PNG is lossless. JPEG is lossy, and much smaller. | The same castle photo as a 2.1 MB bitmap, a 305 KB PNG and a 14 KB JPEG.
+zoom | Zoom in | The detail thrown away by the JPEG can never come back. | The flag on the castle is clear in one picture and has vanished in the other.
+lossless | When every byte matters | One lost character turns 18 into 13, so code must be lossless. | The original line, if age >= 18, beside a damaged copy that says 13.
+= Compression > Run length encoding | run-length | Run length encoding | a14
+rle1 | Long runs | Each run becomes a count and a value: 16 bytes become 6. | AAAAABBBCCCCCCCC above 5A 3B 8C.
+rle2 | No runs | Every single value now needs a count as well, so the file doubles. | 8 numbers with no two the same in a row, above 16 bytes of counts and numbers.
+= Compression > Dictionary encoding | dictionary-encoding | Dictionary encoding | a14
+dict1 | Build a dictionary | Every different word gets a number. | A sentence of 17 words beside a dictionary of 9 words.
+dict2 | Swap the words | Each word is replaced by its number, and nothing is lost. | The sentence written as 17 numbers beside the dictionary.
+cost | Count the dictionary too | 77 bytes become 41 + 17 = 58, which is 25% smaller. | A bar for the text, 77 bytes, above a dictionary of 41 bytes and numbers of 17 bytes.
+= Encryption and hashing > Symmetric encryption | symmetric | Symmetric encryption | a15
+sym | One shared key | The key that locks the message also unlocks it, so it must be shared safely. | A message goes through two padlocks opened by the same blue key.
+= Encryption and hashing > Asymmetric encryption, public key | asymmetric | Asymmetric encryption | a15
+asym | A pair of keys | Anyone can lock with the public key. Only the private key unlocks. | A message locked with Sam's blue public key and unlocked with Sam's pink private key.
+many | Fewer keys | Ten people need 45 shared keys, or just 10 key pairs. | Ten phones in a ring with a line between every pair.
+= Encryption and hashing > How they are used together | https-keys | HTTPS uses both | a15
+https | First one, then the other | Asymmetric encryption shares a session key. Symmetric encryption does the rest. | A phone and a server joined by two yellow lines, labelled symmetric does all the rest.
+= Encryption and hashing > Digital signatures and certificates | digital-signature | A digital signature | a15
+sign | Sign | The hash of the message is encrypted with the private key. | Message, hash 2cf24d, private key, signature.
+verify | Verify | The public key gives back the hash, to compare with a new hash of the message. | Both routes give 2cf24d, labelled they match.
+cert | Certificate | A certificate authority confirms who the public key belongs to. | A screen with a digital certificate for bank.example and a valid signature.
+= Encryption and hashing > Hashing | hash-avalanche | The avalanche effect | a15
+hash | One letter changed | A tiny change gives a completely different hash. | The hashes of hello and Hello, with nothing in common.
+= Encryption and hashing > Uses | password-salt | Storing passwords | a15
+same | Without a salt | The same password gives the same hash, so one crack opens both. | Aisha and Ben have identical stored hashes.
+salt | With a salt | A random value for each user makes every stored hash different. | Every user has a salt, and no two stored hashes match.
+
+@ databases
+= Structure and normalisation > Key terms | database-keys | Primary, foreign and secondary keys | a16
+keys | Three keys | ArtistID is the primary key of one table and a foreign key in the other. | Two tables with labels on the primary key, the secondary key and the foreign key.
+= Structure and normalisation > Relationships | relationships | Joining tables | a16
+one | One to many | One artist has many tracks, so the foreign key goes in Track. | Track and Artist joined by a line, with many at the Track end and one at the Artist end.
+many | Many to many | A linking table holds both keys, and together they form a composite key. | PlaylistTrack sits between Playlist and Track.
+= Structure and normalisation > Normalisation | normalisation | From 1NF to 3NF | a16
+nf1 | 1NF | One value in every cell, and a key that makes every row unique. | A table with several tracks in one cell, beside a table with one track in each row.
+nf2 | Not yet 2NF | Some fields only need half of the composite key. | One wide table with labels: only needs PlaylistID, and only needs TrackID.
+split | 2NF | Split into three tables, every field depends on the whole key. | Playlist, PlaylistTrack and Track as separate tables.
+nf3 | 3NF | The artist depends on ArtistID, so it gets a table of its own. | Playlist, PlaylistTrack, Track and Artist as separate tables.
+= Structure and normalisation > Why normalise | anomalies | What goes wrong in one big table | a16
+flat | Redundancy | The same artist is stored three times. | One table of playlists, tracks and artists, with Sol Arden highlighted three times.
+upd | Update anomaly | Change one copy, and the others are now wrong. | One artist name has been changed, and two old copies are left.
+ins | Insertion anomaly | A new song cannot be added until it is in a playlist. | A new row with two empty cells where the playlist should be.
+del | Deletion anomaly | Take a song off its last playlist, and the song itself is lost. | The row for Low Tide has gone.
+integrity | Referential integrity | After normalising, a foreign key must match a real record. | A new track for artist A9 is rejected, because there is no artist A9.
+= SQL, indexing and transactions > Querying | sql-queries | Four queries | a17
+select | SELECT, FROM, WHERE | Choose the fields, the table, then the rows. | SELECT title, plays FROM Track WHERE plays > 1000, with three matching rows lit.
+like | LIKE and OR | 'K%' matches a K followed by anything. | A query with LIKE 'K%' OR plays > 4000 picks out Kite and Ember.
+join | JOIN | Rows are matched where both ArtistIDs are equal. | Track and Artist are joined to give a table of titles and names.
+nested | A query inside a query | The inner query runs first, and gives its answer to the outer one. | The inner query finds A1, and the outer query lights every track by A1.
+= SQL, indexing and transactions > Modifying | sql-modify | INSERT, DELETE and DROP | a17
+modify | Rows or the whole table | DELETE removes rows that match. DROP TABLE removes everything. | INSERT INTO, DELETE FROM and DROP TABLE, with a label: the whole table has gone.
+= SQL, indexing and transactions > Indexing | database-index | An index | a17
+index | Straight to the row | The index is sorted, so Static is found without scanning the whole table. | An index in alphabetical order points Static to row 4 of the Track table.
+= SQL, indexing and transactions > Transactions and ACID | transactions | ACID | a17
+atomic | Atomicity | A bank transfer failed halfway, so everything is rolled back. | Aisha has £120 and Ben has £30, as if it never happened.
+acid | The four rules | Each one stops something different from going wrong. | A table of atomicity, consistency, isolation and durability, and what each one stops.
+spare | Durability | Every write goes to two drives, so one can fail. | One of two hard disks fails, and the other still holds the same data.
+= SQL, indexing and transactions > Concurrency control | record-locking | Two buyers, one seat | a17
+lost | No lock | Both read that 1 seat is left, so it is sold twice. | A table of times: both buyers read 1, both buy, and seats left becomes minus 1.
+lock | Record lock | Buyer 2 has to wait, then reads 0. | A table of times: buyer 1 locks, buys and unlocks, and buyer 2 finds it sold out.
+deadlock | Deadlock | Each transaction waits for a record that the other one holds. | Two transactions and two padlocks, with yellow arrows in a loop.
+
+@ networks-and-web-technologies
+= Networks and protocols > The TCP/IP stack | tcp-ip-stack | Down the stack and up again | a18
+stack | Encapsulation | Every layer adds its own header on the way down. | Four layers, with ports, IP addresses, MAC addresses and a check added around the data.
+unwrap | At the receiver | The headers come off in the opposite order. | Four layers with only the data left, and a note that the link layer changes from cable to WiFi.
+tcp | TCP | Nobody confirmed packet 2, so it is sent again. | Packets 3, 2 and 1 arrive at a phone, with packet 2 marked sent again.
+udp | UDP | Packet 2 is lost, and the call carries on without it. | Packets 4, 3 and 1 arrive during a video call, with a gap where 2 should be.
+= Networks and protocols > Packet switching and circuit switching | packet-circuit | Packets or a circuit | a18
+packet | A packet | A header of addresses, then the data, then a checksum. | Blocks in a row: to, from, packet 3 of 8, data and checksum.
+route | Packet switching | A router fails, so the next packet takes another route. | A network of five routers with R4 failed and a new route through R3 and R5.
+circuit | Circuit switching | One path is reserved for the whole call, even when nobody speaks. | One yellow path through the network, labelled reserved.
+= Networks and protocols > DNS | dns-lookup | A DNS lookup | a18
+dns | Three questions | Root, then .org, then the server for the site itself. | A laptop asks three servers in turn and gets the address 203.0.113.25.
+= Networks and protocols > Network security and hardware | network-security | Hardware and protection | a18
+kit | Switch and router | A switch uses MAC addresses. A router uses IP addresses. | A switch full of cables joined to a router with two aerials.
+firewall | Firewall | Stateful inspection stops a packet that is not part of any connection. | A reply passes through the wall, and a packet that nobody asked for is stopped.
+proxy | Proxy server | The website sees the address of the proxy, not yours. | A laptop, a proxy and a server, with a different address on each side of the proxy.
+models | Two models | Lose the server and everyone stops. Lose one peer and the rest carry on. | Six clients round one server, beside six peers all joined to each other.
+= Web technologies > HTML, CSS and JavaScript | web-languages | One page, three languages | a19
+html | HTML | Structure and content. | HTML for a quick quiz beside the plain page it makes.
+css | CSS | Presentation. | CSS rules beside the same page with colour, a border and a larger font.
+js | JavaScript | Behaviour, running in the browser. | A check() function beside the page, which now says Correct!
+= Web technologies > Client side and server side processing | client-and-server | Never trust the browser | a19
+request | The page arrives | The server sends it, and the browser runs it. | A server sends HTML, CSS and JS to a laptop showing a price of £899.
+hook | Changed by the user | Anyone can edit their own copy of a page. | The page on the laptop now says £1, and a label says my copy says £1.
+trust | Checked again | The check in the browser was skipped, so the check on the server matters. | A price of £1 skips the JavaScript check and is rejected by the server check.
+= Web technologies > Search engine indexing | search-indexing | Crawl, then index | a19
+crawl | Crawl | The crawler follows links, and robots.txt asks it to keep out of some pages. | A crawler moves between linked pages, and the admin page is marked robots.txt.
+index | Index | The search looks in the index, not at the web itself. | The word packet leads to pages 2, 7 and 9 in an index.
+= Web technologies > PageRank | pagerank | PageRank | a19
+votes | Whose vote? | One link from an important page can beat five from small ones. | Page X, with one link from a big news site, ranks higher than page Y with five small links.
+formula | The sum | The rank of B is shared between all the links on B. | PR(A) = (1 minus d) + d × (PR(B) / C(B) + …), with d = 0.85.
+worked | Repeated | Start every page at 1 and repeat until the ranks settle. | Three linked pages and a table: A settles at 1.16, B at 0.64 and C at 1.19.
+
+@ data-types-and-boolean-algebra
+= Number representation > Two's complement | twos-complement | Two's complement | a20
+signs | A negative place value | In two's complement the first bit is worth minus 128. | Minus 5 as 1000 0101 in sign and magnitude, and as 1111 1011 in two's complement.
+negate | Make it negative | Flip every bit, then add 1. | 45 is 0010 1101, flipped to 1101 0010, plus 1 makes 1101 0011, which is minus 45.
+subtract | Subtract by adding | 60 take away 45 is 60 plus minus 45. The extra carry is ignored. | 0011 1100 plus 1101 0011 gives 0000 1111, which is 15.
+wheel | Overflow | 100 + 50 goes past 127 and comes round to minus 106. | A dial from minus 128 to 127, with the needle just past the join.
+= Number representation > Floating point | floating-point | Floating point | a20
+float | Mantissa and exponent | An exponent of 3 moves the binary point three places: 6.5. | Mantissa 0.1101000 with exponent 0011, and the sum 4 + 2 + ½ = 6.5.
+normalise | Normalisation | The first two bits must differ, so that no bits are wasted. | 6.5 stored with two wasted zeros, above 6.5 stored starting 01.
+fpadd | Adding | Make the exponents match, then add the mantissas. | 6.5 plus 1 gives 7.5, with all three exponents equal to 0011.
+trade | The trade off | More mantissa bits give precision. More exponent bits give range. | With 8 + 4 bits the biggest number is 127. With 6 + 6 bits it is about 2 billion.
+= Number representation > Bitwise operations | bitwise-masks | Masks and shifts | a20
+mask | A mask | AND with 0000 1111 lets only the last four bits through. | A plate covers the first four bits of x, and the result is 0000 0110.
+ops | Five operations | AND keeps, OR sets, XOR flips, and a shift doubles or halves. | A table of AND, OR, XOR, shift left and shift right on 0011 0110.
+= Number representation > Character sets | utf-eight | How UTF-8 stores characters | a20
+chars | One to four bytes | English letters take one byte. Other characters take more. | A takes 1 byte, é takes 2 and a Japanese character takes 3.
+= Boolean algebra > The operations | logic-symbols | Symbols and circuits | a21
+symbols | Two ways to write them | Exam papers may use ∧ ∨ ¬. This page writes A.B, A+B and A' for the same operations. | AND, OR, NOT and XOR gates with their symbols underneath.
+define | From words to gates | Sound a warning if the gear is not down and the plane is low or slow. | A circuit: NOT gear, AND, low OR slow, leading to a lit warning lamp.
+= Boolean algebra > The laws you must know | de-morgan | De Morgan's laws | a21
+demorgan | Break the bar | Break the bar and change the sign. | NOT (A AND B) becomes NOT A OR NOT B, and NOT (A OR B) becomes NOT A AND NOT B.
+double | Two bars cancel | Use De Morgan first, then remove the double negation. | NOT (NOT A AND B) becomes A OR NOT B in two lines.
+= Boolean algebra > Simplifying an expression | simplify-circuit | Seven gates or one | a21
+hook | The same outputs | These two circuits always give the same answer. | A circuit of 7 gates above a circuit of 1 gate.
+simplify | Line by line | Write the law you used beside every line. | A table takes a long expression down to A OR B, with a law on each line.
+= Boolean algebra > Karnaugh maps | karnaugh-map | Karnaugh maps | a21
+kmap | The map | Headings go 00, 01, 11, 10, so neighbours differ in one variable. | A 4 by 4 map with 1s down the first column and in the first three cells of row 11.
+groups | Group the 1s | Each group becomes one term, using only what stays the same. | A blue group of four and a pink group of two, with the two terms they give.
+rules | Round the edges | The four corners are neighbours, so they make one group. | A 1 in each corner of the map gives NOT B AND NOT D.
+= Boolean algebra > Why simplify | adders | Adders and a flip flop | a21
+half | Half adder | XOR gives the sum and AND gives the carry. | A and B are both 1: the sum lamp is off and the carry lamp is on.
+full | Full adder | It also adds the carry from the column before. | Two XOR gates, two AND gates and an OR gate add A, B and carry in.
+dtype | D type flip flop | Q copies D only at the moment the clock goes from 0 to 1. | A timing diagram of clock, D and Q.
+
+@ data-structures
+= Linear structures > Arrays, records, lists and tuples | arrays-records | Arrays, records, lists and tuples | a22 | ship
+array | One sum finds it | Base address plus index times size: 400 + 3 × 4 = 412. | Five values at addresses 400 to 416, with index 3 at address 412.
+photo3d | Three dimensions | A photo is an array of layers, rows and columns. | A photo split into a red, a green and a blue layer, with the same pixel marked on each.
+kinds | Record, list, tuple | A record has named fields, a list can grow, and a tuple cannot change. | A record with name, score and passed, a list with an extra item, and a tuple with a padlock.
+= Linear structures > Stacks | stack-uses | A stack at work | a22
+undo | Last in, first out | Undo pops the last thing you did. | A stack holding typed a title and made it bold, beside the Ctrl and Z keys.
+code | Push and pop | top is the index of the last item added. | The push and pop code beside a stack with A, B and an arrow marked top.
+calls | The call stack | Each call pushes its return address and local variables. | playRound() sits on top of main program in a stack.
+= Linear structures > Queues | queue-types | Linear and circular queues | a22
+queue | Linear queue | The space behind the front pointer cannot be used again. | Slots 0 to 2 are empty, front is 3 and rear is 7, with nowhere left to go.
+circular | Circular queue | MOD brings the rear pointer back round to slot 0. | A ring of eight slots and the sum (7 + 1) MOD 8 = 0.
+= Linear structures > Linked lists | linked-list | A linked list | a22
+hook | Why bother? | Adding one item moved six in the array, and none in the linked list. | An array where 6 items had to move, above a linked list where nothing moved.
+linked | Follow the pointers | Each node points to the next one, wherever it is in memory. | Start leads to Amir, Beth, Dev and Ella, then null.
+insert | Add Cara | Point Cara at Dev first, then point Beth at Cara. | Two new links, labelled first and then.
+table | As a table | The same list, stored as an index, the data and a next pointer. | A table where Beth points to 4, Cara points to 3 and start is 2.
+= Trees, graphs and hash tables > Graphs | graph-storage | Storing a graph | a23
+graph | Vertices and edges | The numbers are weights, and one edge is directed. | Five vertices joined by weighted edges, with a one way edge from C to E.
+store | Matrix or list | The matrix has a cell for every pair. The list holds only real edges. | An adjacency matrix beside an adjacency list of the same graph.
+sparse | A sparse graph | With few edges, nearly all of the matrix is wasted. | A huge grid with only a few yellow cells.
+= Trees, graphs and hash tables > Trees | search-tree | A binary search tree | a23
+tree | The rule | Smaller values go left and larger values go right. | 50 at the root, 30 and 70 below it, then 20, 60 and 90.
+add | Add 37 | Smaller than 50 and larger than 30, so it goes here. | 37 joins the tree to the right of 30.
+worst | Added in order | Sorted values make a line, and searching becomes O(n). | 10, 20, 30, 40 and 50 in one long line.
+delete | Delete the root | The next value up, 60, takes the place of 50. | The same tree with 60 at the root.
+= Trees, graphs and hash tables > Traversals | in-order | In order traversal | a23
+inorder | Left, node, right | The values come out in ascending order. | A yellow line round the tree, and the output 20 30 37 50 60 70 90.
+= Trees, graphs and hash tables > Hash tables | hash-table | A hash table | a23
+hash | From key to index | Add up the character codes, then MOD by the size of the table. | Ada gives 65 + 100 + 97 = 262, and 262 MOD 8 = 6, so it goes in slot 6.
+collide | A collision | Chaining adds a list to the slot. Linear probing tries the next one. | Zed is chained to Bob in slot 3, or placed in slot 4 by linear probing.
+load | Rehash | A larger table lowers the load factor, so there are fewer collisions. | Six keys spread over a table of 16 slots.
+
+@ legal-moral-and-ethical-issues
+= Legislation > Data Protection Act 2018 | personal-data | Personal data | a24
+record | What a gym may keep | Only what it needs, accurate, secure and for no longer than necessary. | A table of what a gym holds and the rule for each line, beside a padlock.
+rights | Your rights | You can see it, correct it, erase it, move it or object to its use. | A phone with five buttons, labelled access, rectification, erasure, portability and objection.
+breach | The TalkTalk breach | The company was fined £400,000 in 2016, under the 1998 Act, for poor security. | A laptop attacking a server that lost 156,959 rows. Each side has broken a different Act.
+= Legislation > Computer Misuse Act 1990 | computer-misuse | The three offences | a24
+one | Unauthorised access | Reading a friend's inbox is enough. | A laptop showing Maya's inbox.
+two | With intent | Access in order to commit a further crime, such as fraud. | A laptop with customer card numbers, and three bank cards labelled to buy things with.
+three | Impairing a computer | Denial of service attacks and spreading malware. | Racks of servers with every light out.
+= Legislation > Copyright, Designs and Patents Act 1988 | copyright-patents | Copyright, patents and licences | a24 | castle
+copy | Copyright | It covers code, music, photos and writing from the moment they are made. | A laptop, a record, a photo and a page, each marked with the copyright sign.
+idea | The expression, not the idea | Your own code for the same job is fine. A copy needs permission. | Three pieces of code: yours, mine and copied.
+patent | Patent | It protects an invention, and must be applied for. | A patent application for a mouse, stamped applied, examined and granted.
+licence | Two kinds of licence | Proprietary lets you run it. Open source lets you read, change and share it. | A closed app.exe where only run is lit, beside an open app.py with all four lit.
+= Legislation > Regulation of Investigatory Powers Act 2000 | interception | Intercepting messages | a24
+ripa | Only with authorisation | Messages can be intercepted, but only under specified conditions. | Messages between two phones pass a router, and a copy reaches the police through a warrant.
+= Legislation > Wireless Telegraphy Act 2006 and Freedom of Information Act 2000 | which-act | Which Act? | a24
+answers | Five situations | Cover the right side and name the Act yourself. | A table of five situations and the Act that covers each one.
+= Ethics and writing the extended answer > Frameworks that make an argument rigorous | ethical-frameworks | Three ways to judge it | a25
+line | Legal, but is it right? | The law sets the minimum. Ethics asks whether it should be done. | A screen that monitors home workers, labelled legal, if staff are told, but is it right?
+lens | Three lenses | Look at the outcome, at the rights, and at the character of the person. | Three lenses: consequentialism, deontology and virtue ethics.
+= Ethics and writing the extended answer > The recurring themes | ethical-themes | Themes in real systems | a25
+jobs | Automation | Jobs go and jobs come, but not for the same people. | A checkout badge on one side, and engineer and developer badges on the other.
+proxy | Hidden bias | A postcode can stand in for income or ethnicity. | A car insurance form where the postcode reveals two things that were never asked.
+points | Surveillance | A few location points show where you live, work and go for treatment. | A city at night with marks at home, at work and at a hospital every Tuesday.
+filter | Censorship | A filter that stops scams can block health advice by mistake. | A web filter blocks a scam and also a health page, labelled blocked by mistake.
+design | Culture | Colours, layouts and character sets mean different things in different places. | Three phones: colours in the UK and China, a right to left layout, and a name that is refused.
+= Ethics and writing the extended answer > Structuring the extended response | extended-response | Building a top band answer | a25
+bands | Two answers | Eight short points, or three that are developed. | Two pages of handwriting, stamped 1 to 3 marks and 7 to 9 marks.
+plan | Four jobs | Make the point, say how, say who, then give the other side. | Four highlighter pens labelled point, how, who and other side.
+para | One paragraph | Every sentence does one of the four jobs. | A paragraph with each sentence highlighted in the colour of its job.
+decide | The conclusion | Give your decision and the reason for it. | The last sentence is highlighted and labelled your decision and the reason.
+
+@ elements-of-computational-thinking
+= Abstractly, ahead and procedurally > 2.1.1 Thinking abstractly | seven-bridges | Seven bridges | a26
+hook | A real city | Can you cross all seven bridges once each? | A white model of a city with a river and seven pink bridges.
+graph | Keep only what matters | Land becomes four nodes, bridges become seven edges, and every node is odd: impossible. | A graph over the map, with 3, 5, 3 and 3 edges at the nodes.
+need | One model, many uses | The same graph can show who knows whom. | The same graph with the names Ana, Ben, Cal and Dee.
+gap | Model and reality | Distance was left out, so the model cannot answer every question. | The graph floats above the city, with the question how far is it?
+general | Generalisation | One layout serves every size of screen. | The same weather page on a monitor, a laptop and a phone.
+= Abstractly, ahead and procedurally > 2.1.2 Thinking ahead | plan-ahead | Planning a route finder | a26
+ahead | Inputs and outputs | Decide both before you design anything. | Start, destination and leaving time go into a phone. A route and an arrival time come out.
+pre | Preconditions | The list was not sorted, so the binary search missed 17. | An unsorted list, the answer returns minus 1, and a label on 17: it was here.
+cache | Caching | A saved route comes back almost instantly. | A route held in a cache between a phone and a server.
+stale | Out of date | A road has closed, and the saved route does not know. | The cached route, labelled out of date, and it takes up storage.
+reuse | Reusable components | One function is used for driving, cycling and walking. | Code that calls shortestPath three times.
+= Abstractly, ahead and procedurally > 2.1.3 Thinking procedurally | break-it-down | Plan a journey | a26
+tree | Decompose | One problem becomes three, then six small ones. | A structure diagram with plan a journey at the top.
+order | Find the order | The shortest path needs both of its inputs first. | Start and end, and load the map, lead to shortest path, then to two outputs.
+= Logically and concurrently > 2.1.4 Thinking logically | alarm-logic | When should the alarm sound? | a27
+hook | 14 August 2003 | A power cut reached 50 million people, and an alarm that failed made it worse. | A dark city skyline, with the words 50 million people lose power.
+decide | Two conditions | Too much load, or a line that is too hot. | Power lines, a load dial, a heat dial and a red alarm lamp.
+truth | OR, not AND | With AND, a line can overheat and nobody is told. | A truth table where load AND heat stays quiet for an overheating line.
+edge | The boundary | Exactly 100 must count, so use >= and not >. | A dial at exactly 100, beside code that now includes it.
+nodata | The case nobody expected | The screen had frozen, so no alarms did not mean no problems. | A control screen with 0 alarms, last updated at 14:14, beside a clock that says 15:42.
+= Logically and concurrently > 2.1.5 Thinking concurrently | working-together | Working at the same time | a27
+split | Independent parts | Four readings at once take 3 seconds in place of 9. | Four read tasks run side by side, then one add task that needs all four.
+real | Genuine or apparent | Four cores work at once. One core takes turns so fast that it looks the same. | Four full bars for four cores, above one bar of alternating colours for one core.
+race | Race condition | Both read 5 and both write 6, so one alarm is lost. | A counter showing 06 between process A and process B, labelled should be 7.
+lock | Lock | Process B has to wait until process A has finished. | A padlock on the alarm log, held by process A.
+dead | Deadlock | Each process holds what the other one needs. | Two processes and two padlocks, with arrows in a loop.
+
+@ programming-techniques-and-methods
+= Programming techniques > Recursion | recursion | Factorial, call by call | a28
+code | Two cases | The general case calls itself with a smaller n. The base case stops. | A factorial function with labels on the base case and the general case.
+frames | Calls | Every call adds a stack frame and waits for an answer. | Four stack frames, factorial(4) at the bottom and factorial(1) on top, with labels on the parameter and return address.
+unwind | Returns | The answers come back down: 1, 2, 6 and then 24. | One frame is left, and it works out 4 × 6 = 24.
+overflow | Stack overflow | Testing n == 1 misses 0, so the calls never stop. | A full rack of stack frames that began with factorial(0), labelled no room left.
+loop | With a loop | One frame does the whole job, whatever n is. | A loop version of factorial with a single stack frame holding total 24.
+= Programming techniques > Parameter passing | parameter-passing | By value and by reference | a28
+value | By value | x is a copy, so score does not change. | score is still 10, and the copy x is 20.
+ref | By reference | x holds the address of score, so score itself changes. | score is now 20, and x holds address 40.
+= Programming techniques > Scope and lifetime | variable-scope | Local and global | a28
+local | Local | It is gone as soon as the subroutine ends. | An empty box where the local variable was, beside a global total that is still there.
+global | Global | Any of these could have changed it, which makes the fault hard to find. | Four subroutines all point at one total, labelled which one did it?
+= Programming techniques > IDE features | ide-debugging | Finding a fault | a28
+ide | Stop, step, watch | Stop at a breakpoint, step line by line and watch the variables. | An editor with labels on a breakpoint, step, watch and the call stack.
+= Computational methods > Problem recognition | problem-recognition | Can it be solved in time? | a29
+hook | 20 stops | There are 60 thousand million million possible routes. | A town map with a tangle of routes between 20 stops.
+recog | Four questions | It passes three. At a million routes a second, checking them all takes 1,900 years. | A checklist: defined exactly, data available, rules you can state, and a cross for fast enough.
+= Computational methods > Divide and conquer | divide-and-conquer | Find the fake coin | a29
+coins | Three against three | Each weighing leaves a third of the coins, so 9 coins take 2 weighings. | A set of gold scales tips towards the fake coin.
+= Computational methods > Abstraction by generalisation | generalise | The same problem again | a29
+same | Holes, not houses | Drilling a circuit board needs the same shortest route. | A drill follows a green route between the holes of a circuit board.
+= Computational methods > Backtracking | backtracking | Eight queens | a29
+queens | Dead end | Nowhere is safe in the next column, so go back and move the last queen. | A chessboard with three white queens and one yellow queen, labelled back again.
+lapse | Solved | It tried 876 squares, not all 4 thousand million arrangements. | Eight green queens on a chessboard, and none can take another.
+= Computational methods > Data mining | data-mining | A pattern in the receipts | a29
+mine | Before a hurricane | One snack sold 7 times as fast, and nobody had thought to ask. | Two groups of receipts, a normal week and a hurricane on the way, labelled 7 times as many.
+= Computational methods > Heuristics | heuristics | Good enough, straight away | a29
+heur | A simple rule | Always go to the nearest stop next: 74 km. | A pink route round a town map, 74 km.
+best | The best possible | 64 km, so the quick answer was 16% longer. | A green route round the same map, 64 km.
+= Computational methods > Performance modelling | performance-model | Test the model, not the server | a29
+model | Where it breaks | Replies stay quick until the server is nearly full, then slow down sharply. | A graph that rises slowly, then shoots up near 100 requests a second.
+= Computational methods > Pipelining | bottling-line | A bottling line | a29
+pipe | Three stages | Each bottle takes 6 seconds, but one is finished every 2. | Bottles under machines labelled fill, cap and label.
+= Computational methods > Visualisation | cholera-map | The cholera map of 1854 | a29 | snow
+snow | See the pattern | 359 of the 578 deaths were closest to one water pump. | A street map with black marks crowded round one pump.
+
+@ algorithms-and-complexity
+= Big O and searching > Big O notation | big-o | Growth | a30
+grow | Double the input | One loop takes twice as many steps. A loop inside a loop takes four times. | n = 16: a row of 16 pink steps beside a square of 256 green steps.
+drop | Drop the rest | Constants and smaller terms stop mattering, so this is O(n²). | A triangle of steps, with (n² + n) / 2 crossed down to O(n²).
+curves | The curves | The shape decides what happens when n is large. | A graph of six curves, from constant and logarithmic up to polynomial and exponential.
+million | A million items | At a billion steps a second, O(log n) takes 20 ns and O(n²) takes 17 minutes. | A departure board of times for each Big O, with never beside O(2ⁿ).
+read | Read it from code | One loop, then a nested pair: n + n², and the larger term wins. | Code with one loop of n steps and a nested loop of n × n steps, giving O(n²).
+= Big O and searching > Linear search | linear-search | Linear search | a30
+linear | Best and worst | The first box is O(1). The last box, or no match at all, is O(n). | A row of eight parcels with a scanner at the last one, 5028.
+= Big O and searching > Binary search | binary-search | Binary search | a30 | earth
+binary | Halve it | Open the middle, then throw away the half it cannot be in. | A card index drawer with one card left standing: Lovelace.
+trace | A trace | low, high and mid close in on 52 in four looks. | A trace table above a list of 15 numbers, with 52 found at index 10.
+code | Three common slips | Keep the =, use DIV, and always move past mid. | Binary search code with three labels.
+double | It scales | 8 billion names need only 33 looks. | The Earth at night beside a list: 10 looks, 20 looks, 33 looks.
+sorted | Is it worth sorting? | For a million items, sorting first pays off after about 20 searches. | Two lines on a graph that cross at 20 searches.
+= Sorting algorithms > Bubble sort, O(n^2^) | bubble-sort | Bubble sort | a31
+bubble | Pass 1 | Five comparisons later, the largest value is in place. | Six test tubes with 8 at the end, after pass 1.
+passes | No swaps, so stop | A pass with no swaps means the list is in order. | The tubes in order 1, 2, 3, 5, 6, 8 after pass 5 and 15 comparisons.
+= Sorting algorithms > Insertion sort, O(n^2^) | insertion-sort | Insertion sort | a31
+cards | Slide it into place | The cards on the left are always in order. | Six playing cards in order: 3, 4, 5, 7, 9, 10.
+code | The code | Shift the larger ones along, then drop it in the gap. | Insertion sort code with three labels.
+nearly | Nearly sorted | Seven cards need only seven comparisons, so this is close to O(n). | Seven playing cards in order, with the words 7 comparisons.
+= Sorting algorithms > Merge sort, O(n log n) | merge-sort | Merge sort | a31
+tree | Split, then merge | Split until each part has one item, then merge them in order. | Eight numbers split into single tiles, then merged back in order.
+step | The cost | Merging needs a second list of the same size: O(n) space. | Two empty lists above a full sorted list of eight.
+levels | Why n log n | 8 halves 3 times, and each of the 3 rounds looks at all 8. | Three rounds of merging, each labelled all 8.
+= Sorting algorithms > Quicksort, O(n log n) average | quicksort | Quicksort | a31
+quick | Partition | Smaller to the left of the pivot, larger to the right, then again on each side. | Six green blocks in order: 1, 3, 4, 6, 8, 9.
+worst | A bad pivot | Already in order, with the first item as pivot: only one item is placed each round. | Eight blocks in order, 8 rounds and O(n²).
+= Sorting algorithms > Choosing | sort-race | Which sort? | a31
+race | 64 random values | Fewer comparisons means less work. | Four finished sorts: bubble 2006 comparisons, insertion 1090, merge 303 and quick 360.
+stable | Stable or not | A stable sort keeps equal items in the order they came in. | Two sorted tables of marks: one keeps Ana before Cat, and one does not.
+table | Time and space | Merge sort never slows down, but it needs O(n) extra space. | A table of best, average and worst times and the extra space for four sorts.
+= Graph and tree algorithms > Traversals | maze-search | Two ways through a maze | a32
+dfs | Depth first | It follows one path as far as it can, then goes back. Here it took 41 steps. | A maze with a long pink path from in to out.
+bfs | Breadth first | It spreads out evenly, so it finds the shortest way: 19 steps. | The same maze with most of it searched and a short yellow path out.
+= Graph and tree algorithms > Traversals | tree-traversals | Tree traversals | a32
+post | Post order | Left, right, node: a parent comes after its children. | A tree of eight letters and the output D G H E B F C A.
+level | Breadth first | A queue takes the tree one level at a time. | The same tree and the output A B C D E F G H.
+code | In order | Where you put the print line decides the order. | A traverse procedure with print in the middle and the output D B G E H A C F.
+= Graph and tree algorithms > Dijkstra's shortest path | dijkstra | Dijkstra, line by line | a32
+setup | Set up | The start is 0 and everything else is infinity. | A graph of six nodes beside a table with A at 0 and the others at infinity.
+visit | Closest first | Visit C, and B gets better: 4 becomes 3. | The table with A and C done, and B changed to 3 from C.
+more | Until all are done | Each node ends with its shortest distance and the node before it. | The finished table: B 3, C 2, D 8, E 10 and F 13.
+back | Work backwards | From F, follow the last column back to A. | The path A C B D E F is lit, 13 in total.
+neg | Negative weights | The hill costs 1 in total, but a finished node is never looked at again. | A road round a hill marked 2, and a road over the top marked 5 take away 4 = 1.
+= Graph and tree algorithms > A star | a-star | Birmingham to London | a32 | roads
+wave | Dijkstra | It spreads in every direction and visits 83 towns. | A map of England covered in pink towns round Birmingham.
+guess | f = g + h | Add the distance so far to a straight line guess of what is left. | Two choices from Birmingham: Coventry gives 106 and Wolverhampton gives 126.
+astar | A star | The same route, after visiting only 21 towns. | The same map with a few green towns between Birmingham and London.
+adm | An admissible guess | Guess too high and it may miss the shortest route. | Three guesses: always 0 and straight line both find 131 miles, too big finds 135 miles.
+
+@ nea-programming-project
+= Analysis and design > Analysis, 10 marks | nea-analysis | Analysis of an example project | a33
+marks | 70 marks | Development is worth the most, so leave time for it. | Four swimming lanes: analysis 10, design 15, development 25 and evaluation 20.
+teams | Hard enough? | Checking every relay team by hand would be impossible, so it suits a computer. | A scoreboard and the sum 40 × 39 × 38 × 37 = 2,193,360 teams.
+dana | A real stakeholder | One interview gives needs you would never have guessed. | Interview notes with the swimming coach: 40 swimmers, wet hands, no signal.
+research | Research | For each product: what is good, what is missing and what you will use. | A table comparing a phone stopwatch, a spreadsheet and race software.
+reqs | Requirements | Every one has a because. | The app on a poolside tablet, labelled works offline and waterproof case, each with a reason.
+= Analysis and design > Design, 15 marks | nea-design | Design of the same project | a33
+split | Decompose | Break it down until every box is easy to write. | A structure diagram of the app: times, swimmers and relay, with three jobs under each.
+greedy | Test the idea | Taking the fastest at each stroke fails, because Maya cannot swim twice. | A table of times with two of Maya's highlighted.
+pseudo | Pseudocode | Give enough detail for somebody else to write it. | A recursive procedure called pick, with labels for its three main steps.
+valid | Validation | 6.1 seconds for 100 metres cannot be right. | The app rejects 6.1 and says 100 m takes 44 to 180 seconds.
+plan | Test plan | Normal, boundary and erroneous data, with the result you expect. | A table of 61.1, 44, 43.9 and the word fast, each marked accept it or reject it.
+= Development, testing and evaluation > Development, 25 marks | nea-development | One development cycle | a34
+proto | Versions | Text first, then a screen with no working buttons, then one the coach can use. | Three tablets labelled version 1, version 2 and version 3.
+hook | A test fails | Test 18 picked Maya twice. | A scoreboard with Maya in two strokes and the words test 18: failed.
+fail | Fix it and show it | What went wrong, why, what you changed, and the same test again. | A list of four headings beside a scoreboard that says test 18: passed.
+shots | Evidence | The date, what you typed and what came out. | A page of evidence with three labels.
+why | Comments | Say why the code is there, not what it does. | Python code with one comment marked that's what it does and one marked that's why.
+= Development, testing and evaluation > Testing, marked in two places | nea-testing | Kinds of test | a34
+levels | Four levels | From one function up to the whole job. | A pyramid: unit, integration, system and acceptance.
+robust | Try to break it | Do the things a real user might do by accident. | A checklist: press save twice, type letters, turn it off while saving, two Mayas.
+watch | Watch a real user | Undo was too close to save, so it moved. | The app with undo in the corner and the words 0 wrong taps in 10.
+= Development, testing and evaluation > Evaluation, 20 marks | nea-evaluation | An honest evaluation | a34
+table | Every criterion | Fully, partly or not met, and the test that proves it. | A table of four criteria: two fully met, one partly met and one not met.
+honest | Proof, not praise | Say what did not work, and give the evidence. | Two evaluations: one asks did anybody check, and one says here's the proof.
+maint | Maintenance | One named constant makes the next change easy. | A swimming pool with the line POOL_LENGTH = 50 above it.
+= Development, testing and evaluation > The five most costly mistakes | nea-reasons | Where marks are lost | a33
+because | No reasons | A page that never says because cannot reach the top band. | Three pages: two with reasons highlighted in green, and one with none.

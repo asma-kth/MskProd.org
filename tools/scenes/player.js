@@ -5,9 +5,9 @@ import { MODELS, mesh } from './models.js';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const figs = [];
-let stage = null, opening = null, dead = false, active = null, raf = 0;
+let stage = null, busy = false, dead = false, active = null, raf = 0, waiting = 0;
 let quality = 0, slow = false, gaps = [], lastFrame = 0;
-const RATIOS = [2, 1.25, 1, 0.75];
+const RATIOS = [2, 1.25, 1, 0.75], MOST = 2.2e6; // drawn pixels for each pixel of the page, and the most pixels to draw at once
 
 const el = (tag, cls, attrs = {}, ...kids) => {
   const e = document.createElement(tag); if (cls) e.className = cls;
@@ -81,7 +81,7 @@ function setup(fig) {
 }
 
 const live = F => active === F && stage;
-const limit = F => (F.fig.dataset.turn === 'all' ? 1e9 : 50);
+const limit = F => (F.fig.dataset.turn === 'all' ? 1e9 : +F.fig.dataset.turn || 50);
 function aim(F, az, e) { const m = limit(F); F.view.az = Math.max(-m, Math.min(m, az)); F.view.el = Math.max(-25, Math.min(40, e)); }
 function turn(F, a, e) {
   const g = F.goal || F.view, m = limit(F);
@@ -121,28 +121,36 @@ function label(F) { F.play.textContent = F.playing ? 'Pause' : (F.done ? 'Replay
 
 // ------------------------------------------------------------------ the one canvas
 function size(F) {
-  const r = F.box.getBoundingClientRect(), p = Math.min(window.devicePixelRatio || 1, RATIOS[quality]);
-  return [Math.max(160, Math.round(r.width * p)), Math.max(120, Math.round(r.height * p))];
+  const r = F.box.getBoundingClientRect(), p = Math.min(window.devicePixelRatio || 1, RATIOS[quality], Math.sqrt(MOST / Math.max(1, r.width * r.height)));
+  return [Math.max(160, Math.round(r.width * p)), Math.max(90, Math.round(r.height * p)), r.width];
 }
-async function activate(F) {
+function activate(F) {
+  clearTimeout(waiting);
   if (dead || active === F) return;
   if (active) { active.fig.classList.remove('is-drawn'); active.playing = false; label(active); }
   active = F;
-  if (!stage) {
-    if (!opening) {
-      const slowNote = setTimeout(() => { if (active) active.note.textContent = 'Loading 3D'; }, 500);
-      opening = (async () => {
-        const [w, h] = size(F), m = await import(F.fig.dataset.live);
-        const s = await m.open(F.no, { w, h });
-        s.canvas.className = 'scene-canvas'; s.canvas.setAttribute('aria-hidden', 'true');
-        s.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); giveUp(); });
-        return s;
-      })().catch(e => { if (window.console) console.warn('3D is not available here:', e.message); giveUp(); return null; });
-      opening.finally(() => { clearTimeout(slowNote); figs.forEach(f => { f.note.textContent = ''; }); });
-    }
-    const s = await opening; if (!s) return;
-    stage = s; if (active !== F) return;
+  if (stage && stage.no === F.no) attach(F); else work();
+}
+// One lesson is open at a time. A figure from another lesson closes it and opens its own; the still pictures show meanwhile
+async function work() {
+  if (busy) return; busy = true;
+  while (active && !dead && !(stage && stage.no === active.no)) {
+    const note = setTimeout(() => { if (active) active.note.textContent = 'Loading 3D'; }, 500);
+    try { if (stage) shut(); stage = await load(active); }
+    catch (e) { if (window.console) console.warn('3D is not available here:', e.message); giveUp(); }
+    clearTimeout(note); figs.forEach(f => { f.note.textContent = ''; });
   }
+  busy = false; if (active && !dead) attach(active);
+}
+async function load(F) {
+  const [w, h, css] = size(F), m = await import(F.fig.dataset.live), s = await m.open(F.no, { w, h, css });
+  if (s.ready) await s.ready(F.steps[F.at].beat);
+  s.no = F.no; s.canvas.className = 'scene-canvas'; s.canvas.setAttribute('aria-hidden', 'true');
+  (s.gl || s.canvas).addEventListener('webglcontextlost', e => { e.preventDefault(); if (stage === s) giveUp(); });
+  return s;
+}
+function shut() { const s = stage; stage = null; s.canvas.remove(); s.close(); }
+function attach(F) {
   F.box.insertBefore(stage.canvas, F.veil);
   Object.assign(stage.state, F.state);
   fit(F); begin(F);
@@ -151,7 +159,9 @@ function giveUp() {
   dead = true; if (stage) { stage.canvas.remove(); stage = null; }
   figs.forEach(f => { f.fig.classList.remove('is-drawn'); f.fig.classList.add('is-flat'); f.note.textContent = ''; label(f); });
 }
-function fit(F) { if (live(F)) { stage.resize(...size(F)); F.awake = performance.now() + 50; loop(); } }
+function fit(F) { if (live(F)) { stage.resize(...size(F)); if (stage.lighter) stage.lighter(quality > 1); F.awake = performance.now() + 50; loop(); } }
+// a slow device gets fewer pixels and, where the stage can, a simpler finish
+function lower(F) { const w = size(F)[0]; do quality++; while (quality < RATIOS.length - 1 && size(F)[0] === w && !(stage.lighter && quality === 2)); fit(F); }
 
 function loop() { if (!raf && active && stage && !document.hidden) { lastFrame = 0; raf = requestAnimationFrame(tick); } }
 function tick(now) {
@@ -165,8 +175,8 @@ function tick(now) {
   const out = stage.draw(s.beat, F.t, still);
   F.veil.style.backgroundColor = out.colour; F.veil.style.opacity = Math.min(1, out.burst * 1.1).toFixed(3);
   F.fig.classList.add('is-drawn');
-  // a slow device gets fewer pixels, then no idle movement
-  if (gap && F.playing) { gaps.push(gap); if (gaps.length >= 14) { const m = gaps.sort((a, b) => a - b)[7]; gaps = []; if (m > .055) { if (quality < RATIOS.length - 1) { quality++; stage.resize(...size(F)); } else slow = m > .12; } } }
+  // too slow for this device: draw less, and at the end stop the idle movement
+  if (gap && F.playing) { gaps.push(gap); if (gaps.length >= 14) { const m = gaps.sort((a, b) => a - b)[7]; gaps = []; if (m > .055) { if (quality < RATIOS.length - 1) lower(F); else slow = m > .12; } } }
   const rest = F.spec ? 40 : slow ? .2 : stage.L * 2;
   if (F.playing && F.t > dur + rest && now > F.awake) { F.playing = false; F.done = true; F.forced = false; label(F); }
   if (F.playing || F.goal || now < F.awake) raf = requestAnimationFrame(tick);
@@ -246,7 +256,10 @@ if (all.length) {
     if (active && !ratio.get(active.box) && !document.fullscreenElement) { active.playing = false; active.fig.classList.remove('is-drawn'); label(active); active = null; }
     if (saver || dead) return;
     const best = all.map(F => [ratio.get(F.box) || 0, F]).sort((a, b) => b[0] - a[0])[0];
-    if (best[0] >= .6 && best[1] !== active && !(active && (ratio.get(active.box) || 0) >= .5)) activate(best[1]);
+    if (best[0] < .6 || best[1] === active || active && (ratio.get(active.box) || 0) >= .5) return;
+    // opening another lesson takes a moment, so it waits until the page has stopped at this figure
+    const F = best[1]; clearTimeout(waiting);
+    if (busy || stage && stage.no !== F.no) waiting = setTimeout(() => { if ((ratio.get(F.box) || 0) >= .6) activate(F); }, 400); else activate(F);
   }, { threshold: [0, .25, .5, .6, .8, 1] });
   all.forEach(F => { io.observe(F.box); label(F); if (saver) F.play.textContent = 'Play'; });
   new ResizeObserver(() => { if (active) fit(active); }).observe(all[0].box);

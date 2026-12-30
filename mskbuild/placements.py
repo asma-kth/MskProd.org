@@ -118,31 +118,15 @@ PLACEMENTS = {
     },
 
     # ------------------------------------------------------------- A Level
-    ("ks5", "structure-and-function-of-the-processor"): {
-        "Components and registers": ["!diagram cpu-components"],
-        "The fetch decode execute cycle in full": ["!diagram fetch-decode-execute"],
-        "Performance and architectures": ["!diagram von-neumann-harvard"],
-    },
-    ("ks5", "input-output-and-storage"): {
-        "Storage": ["!diagram memory-hierarchy"],
-    },
     ("ks5", "programming-paradigms"): {
         "Little Man Computer and addressing modes": ["!tool lmc"],
     },
     ("ks5", "data-types-and-boolean-algebra"): {
-        "Number representation": ["!diagram binary-place-values", "!tool base-converter"],
-        "Boolean algebra": ["!diagram karnaugh-map", "!tool logic-simulator"],
-    },
-    ("ks5", "data-structures"): {
-        "Linear structures": ["!diagram linked-list-vs-array", "!diagram stack-queue"],
-        "Trees, graphs and hash tables": ["!diagram binary-tree"],
+        "Number representation": ["!tool base-converter"],
+        "Boolean algebra": ["!tool logic-simulator"],
     },
     ("ks5", "algorithms-and-complexity"): {
-        "Big O and searching": ["!diagram binary-search"],
-        "Sorting algorithms": ["!diagram merge-sort", "!tool sort-visualiser"],
-    },
-    ("ks5", "networks-and-web-technologies"): {
-        "Networks and protocols": ["!diagram tcp-ip-stack"],
+        "Sorting algorithms": ["!tool sort-visualiser"],
     },
     ("ks5", "programming-techniques-and-methods"): {
         "Programming techniques": ["!tool trace-table"],
@@ -187,12 +171,6 @@ PLACEMENTS = {
     },
     ("ks3", "digital-literacy-and-the-law"): {
         "The four laws": ["!diagram uk-computing-law"],
-    },
-    ("ks5", "elements-of-computational-thinking"): {
-        "Abstractly, ahead and procedurally": ["!diagram computational-thinking"],
-    },
-    ("ks5", "legal-moral-and-ethical-issues"): {
-        "Legislation": ["!diagram uk-computing-law"],
     },
     # ------------------------------------------- Key Stage 3 unit diagrams
     # Every KS3 topic now carries a figure. The three programming topics get the
@@ -433,9 +411,6 @@ def apply(course):
 # illustration already has a line above for its diagrams: written inline,
 # fifteen of them quietly replaced the diagram placements they were meant to join.
 ILLUSTRATIONS = {
-    ("ks5", "types-of-processor"): {
-        "GPUs and parallel systems": ["!illus parallel-cores"],
-    },
     ("ks3", "networks-and-cyber-security"): {
         "The internet and the web": ["!illus web-request"],
     },
@@ -451,37 +426,20 @@ ILLUSTRATIONS = {
     ("ks4/aqa-computer-science", "data-compression"): {
         "Why compress at all": ["!illus compression"],
     },
-    ("ks5", "compression-encryption-and-hashing"): {
-        "Compression": ["!illus compression"],
-        "Encryption and hashing": ["!illus encryption"],
-    },
     ("ks4/aqa-computer-science", "boolean-logic"): {
         "Reading and drawing circuit diagrams": ["!illus logic-circuit"],
     },
     ("ks4/edexcel-computer-science", "truth-tables-and-logic"): {
         "Logic in real systems and real programs": ["!illus logic-circuit"],
     },
-    ("ks5", "data-types-and-boolean-algebra"): {
-        "Boolean algebra": ["!illus logic-circuit"],
-    },
-    ("ks5", "data-structures"): {
-        "Linear structures": ["!illus stack-queue"],
-        "Trees, graphs and hash tables": ["!illus binary-tree"],
-    },
     ("ks4/aqa-computer-science", "relational-databases-and-sql"): {
         "Relational database structure": ["!illus database-tables"],
-    },
-    ("ks5", "databases"): {
-        "Structure and normalisation": ["!illus database-tables"],
     },
     ("ks4/aqa-computer-science", "hardware-software-and-the-operating-system"): {
         "System software and the operating system": ["!illus abstraction-layers"],
     },
     ("ks4/edexcel-computer-science", "software-and-programming-languages"): {
         "System and application software": ["!illus abstraction-layers"],
-    },
-    ("ks5", "systems-software"): {
-        "Memory management and scheduling": ["!illus virtual-memory"],
     },
     # ------------------------------------------------------- illustrations
     # Only on topics whose subject is easier to see than to read: layers,
@@ -494,9 +452,6 @@ ILLUSTRATIONS = {
     ("ks4/edexcel-computer-science", "hardware-and-the-processor"): {
         "Inside the CPU": ["!illus cpu-board"],
         "What makes a processor faster": ["!illus cpu-performance"],
-    },
-    ("ks5", "structure-and-function-of-the-processor"): {
-        "Components and registers": ["!illus cpu-board"],
     },
     ("ks4/aqa-computer-science", "computer-networks"): {
         "Star and bus topologies": ["!illus network-topologies"],
@@ -530,13 +485,6 @@ ILLUSTRATIONS = {
         "Secondary storage": ["!illus secondary-storage"],
         "Compression": ["!illus compression"],
         "Units of storage": ["!illus units-of-data"],
-    },
-    ("ks5", "networks-and-web-technologies"): {
-        "Networks and protocols": ["!illus tcp-ip-stack"],
-        "Web technologies": ["!illus web-request"],
-    },
-    ("ks5", "input-output-and-storage"): {
-        "Storage": ["!illus secondary-storage"],
     },
 }
 
@@ -578,16 +526,6 @@ PHOTO_PLACEMENTS = {
     },
     ("ks4/edexcel-computer-science", "data-storage-and-compression"): {
         "Secondary storage": ["!photo hdd-open", "!photo ssd-open"],
-    },
-    ("ks5", "structure-and-function-of-the-processor"): {
-        "Components and registers": ["!photo cpu-chip"],
-    },
-    ("ks5", "types-of-processor"): {
-        "GPUs and parallel systems": ["!photo gpu-card"],
-    },
-    ("ks5", "input-output-and-storage"): {
-        "Devices and how they work": ["!photo peripherals"],
-        "Storage": ["!photo hdd-open", "!photo ssd-open"],
     },
 }
 

@@ -16,7 +16,6 @@ AQA = "ks4/aqa-computer-science"
 EDX = "ks4/edexcel-computer-science"
 KS3 = "ks3"
 IMEDIA = "ks4/imedia"
-ALEVEL = "ks5"
 DATA = "data-analytics"
 PY = "python"
 
@@ -80,9 +79,6 @@ put(KS3, "python-programming", "Structuring a program", "scope-rooms")
 put(KS3, "python-programming", "Lists, 2D lists and dictionaries", "dictionary-drawers")
 put(KS3, "python-programming", "Files and building a real program", "files-flow")
 
-# ---- A Level
-put(ALEVEL, "applications-generation", "Translators and the stages of compilation", "translators")
-
 # ---- the Python course
 put(PY, "first-steps", "Your first program", "hello-world")
 put(PY, "first-steps", "Reading error messages", "error-types")
@@ -132,12 +128,6 @@ put(EDX, "searching-and-sorting-algorithms", "Merge sort", "merge-sort-cards")
 put(KS3, "computational-thinking", "The four techniques", "ct-four")
 put(KS3, "computational-thinking", "Flowcharts", "flowchart-symbols")
 
-# ---- A Level
-put(ALEVEL, "elements-of-computational-thinking", "Abstractly, ahead and procedurally", "abstraction-map", "decomposition-tree")
-put(ALEVEL, "algorithms-and-complexity", "Big O and searching", "big-o-growth", "search-compare")
-put(ALEVEL, "algorithms-and-complexity", "Sorting algorithms", "merge-sort-cards")
-put(ALEVEL, "algorithms-and-complexity", "Graph and tree algorithms", "shortest-path", "graph-traversal")
-
 # ---- the Python course
 put(PY, "searching-and-sorting", "Linear and binary search", "search-compare")
 put(PY, "searching-and-sorting", "Bubble sort and insertion sort", "bubble-sort-cards", "insertion-sort-cards")
@@ -184,13 +174,6 @@ put(EDX, "software-and-programming-languages", "Utility software", "utilities")
 # ---- Key Stage 3
 put(KS3, "using-computers", "Hardware and software", "hardware-software")
 
-# ---- A Level
-put(ALEVEL, "structure-and-function-of-the-processor", "Performance and architectures", "pipelining")
-put(ALEVEL, "types-of-processor", "RISC and CISC", "risc-cisc")
-put(ALEVEL, "systems-software", "Memory management and scheduling", "scheduling")
-put(ALEVEL, "systems-software", "Types of operating system and other functions", "os-jobs")
-put(ALEVEL, "input-output-and-storage", "Devices and how they work", "input-devices-how", "output-devices-how")
-
 
 # ================================================== networks, security, law and impact
 
@@ -217,9 +200,6 @@ put(KS3, "networks-and-cyber-security", "The internet and the web", "email-proto
 put(KS3, "networks-and-cyber-security", "Cyber security", "cyber-threats", "cyber-defences")
 put(KS3, "digital-literacy-and-the-law", "Ethics and the impact of technology", "tech-impact")
 
-# ---- A Level
-put(ALEVEL, "legal-moral-and-ethical-issues", "Legislation", "licences")
-
 
 # ================================================== Key Stage 3
 put(KS3, "using-computers", "Files and folders", "files-folders")
@@ -237,20 +217,6 @@ put(KS3, "artificial-intelligence", "Bias, error and responsibility", "ai-bias")
 put(KS3, "3d-modelling-and-animation", "Materials, lighting and cameras", "lights-camera")
 put(KS3, "3d-modelling-and-animation", "Animation and rendering", "keyframes")
 
-
-# ================================================== A Level
-put(ALEVEL, "applications-generation", "Translators and the stages of compilation", "compilation-stages")
-put(ALEVEL, "applications-generation", "Development methodologies", "methodologies")
-put(ALEVEL, "programming-paradigms", "Paradigms", "paradigms")
-put(ALEVEL, "programming-paradigms", "Little Man Computer and addressing modes", "lmc-machine", "addressing-modes")
-put(ALEVEL, "compression-encryption-and-hashing", "Encryption and hashing", "hashing")
-put(ALEVEL, "data-structures", "Trees, graphs and hash tables", "hash-table")
-put(ALEVEL, "networks-and-web-technologies", "Web technologies", "web-tech-split")
-put(ALEVEL, "data-types-and-boolean-algebra", "Number representation", "twos-complement", "floating-point")
-put(ALEVEL, "elements-of-computational-thinking", "Logically and concurrently", "concurrency")
-put(ALEVEL, "databases", "SQL, indexing and transactions", "sql-anatomy", "acid")
-put(ALEVEL, "nea-programming-project", "Analysis and design", "nea-lifecycle")
-put(ALEVEL, "nea-programming-project", "Development, testing and evaluation", "test-levels")
 
 # ================================================== the Python course, object oriented and advanced
 put(PY, "classes-and-objects", "The idea", "class-object")
@@ -306,7 +272,6 @@ put(PY, "input-and-operators", "Input", "casting")
 # ---- compression
 put(AQA, "data-compression", "Why compress at all", "lossy-lossless")
 put(EDX, "data-storage-and-compression", "Compression", "lossy-lossless")
-put(ALEVEL, "compression-encryption-and-hashing", "Compression", "lossy-lossless")
 put(KS3, "understanding-computers", "Units and how everything is stored", "lossy-lossless")
 
 # ---- the environment
@@ -314,18 +279,13 @@ put(AQA, "ethical-legal-and-environmental-impacts", "Ethical and environmental i
 put(EDX, "issues-and-impact-of-technology", "Environmental impact", "tech-lifecycle")
 put(KS3, "artificial-intelligence", "The wider impact of computing", "tech-lifecycle")
 
-# ---- sorting in depth, A Level
+# ---- sorting in depth
 put(PY, "sorting-algorithms", "Quick sort", "quick-sort-cards")
 put(PY, "sorting-algorithms", "Stability, and the sort you will actually use", "sort-stability")
-put(ALEVEL, "algorithms-and-complexity", "Sorting algorithms", "quick-sort-cards", "sort-stability")
 put(PY, "stacks-and-queues", "Stacks", "stack-queue")
 put(PY, "dijkstra-and-a-star", "Dijkstra's shortest path algorithm", "shortest-path")
 put(PY, "trees-and-graphs", "Breadth first and depth first traversal", "graph-traversal")
 put(PY, "big-o-and-complexity", "Counting steps, not seconds", "big-o-growth")
-
-# ---- computational methods
-put(ALEVEL, "programming-techniques-and-methods", "Computational methods", "computational-methods")
-put(ALEVEL, "programming-techniques-and-methods", "Programming techniques", "hanoi")
 
 # ---- Python: loops, strings, lists, selection
 put(PY, "loops", "while loops", "while-loops")
@@ -351,11 +311,8 @@ put(EDX, "algorithms-flowcharts-and-pseudocode", "Flowcharts", "flowchart-to-cod
 put(KS3, "computational-thinking", "Flowcharts", "flowchart-to-code")
 put(PY, "pseudocode-to-python", "Translating whole algorithms", "flowchart-to-code")
 put(PY, "stacks-and-queues", "Expressions: infix, postfix and the shunting yard", "postfix-stack")
-put(ALEVEL, "data-structures", "Linear structures", "postfix-stack")
 put(PY, "sorting-algorithms", "Counting the work", "sort-compare")
-put(ALEVEL, "algorithms-and-complexity", "Sorting algorithms", "sort-compare")
 put(PY, "dijkstra-and-a-star", "A* search", "a-star-heuristic")
-put(ALEVEL, "algorithms-and-complexity", "Graph and tree algorithms", "a-star-heuristic")
 
 # ---- testing and applications in Python, and SQL at GCSE
 put(PY, "testing-and-tdd", "Unit tests with unittest", "unittest-run")

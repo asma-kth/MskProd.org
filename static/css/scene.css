@@ -11,6 +11,7 @@
 .scene-stage { position: relative; aspect-ratio: 4 / 3; background: #12363D; overflow: hidden; }
 .scene-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
 .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.scene-canvas > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .is-drawn .scene-canvas { opacity: 1; }
 .scene-veil { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .is-drawn .scene-stage { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
@@ -88,6 +89,34 @@
 .scene-read span:first-child { font-weight: 700; }
 .scene .scene-credit { margin: 0; padding: 0 1rem .8rem; font-size: .8rem; color: var(--ink-3); }
 
+/* A Level figures: a dark card in the school palette. Each family of lessons has its own accent */
+.scene.pro {
+  --fill: #0759A2; --edge: #5196E8; --card: #0B0D14; --panel: #151A26; --line: #6B768C;
+  max-width: 900px; background: var(--card); border-color: #1E2330; color: #C9CED8;
+}
+.scene.pro[data-pal="signal"] { --fill: #1F6BED; --edge: #518DFF; }
+.scene.pro[data-pal="code"] { --fill: #116B09; --edge: #4CC83F; }
+.scene.pro .scene-title { color: #F5F6F8; }
+.scene.pro .scene-stage { aspect-ratio: 16 / 9; background: #050608; }
+.scene.pro .scene-stage:focus-visible { outline-color: #F4FF1E; }
+.scene.pro .scene-note { background: var(--fill); }
+.scene.pro .scene-tool { color: #C9CED8; }
+.scene.pro .scene-tool:hover { background: var(--panel); color: #fff; }
+.scene.pro .scene-steps { color: #C9CED8; }
+.scene.pro .scene-steps b { color: #F5F6F8; }
+.scene.pro .scene-btn, .scene.pro .scene-chip { color: #F5F6F8; background: transparent; border-color: var(--line); }
+.scene.pro .scene-btn:hover, .scene.pro .scene-chip:hover { border-color: #F5F6F8; }
+.scene.pro .scene-next, .scene.pro .scene-chip[aria-pressed="true"] { background: var(--fill); border-color: var(--edge); }
+.scene.pro .scene-btn:disabled { color: #8D96A6; background: transparent; border-color: #2B3242; }
+.scene.pro .scene-count { color: #B4BAC6; }
+.scene.pro .scene-lab, .scene.pro .scene-ctl label, .scene.pro .scene-range output { color: #F5F6F8; }
+.scene.pro .scene-range input { accent-color: var(--edge); }
+.scene.pro .scene-text input { color: #F5F6F8; background: var(--panel); border-color: var(--line); }
+.scene.pro .scene-read { background: var(--panel); border-left: 3px solid var(--edge); color: #F5F6F8; }
+.scene.pro .scene-credit { color: #B4BAC6; }
+.scene.pro .scene-credit a { color: #8FC0FF; }
+.scene.pro :is(.scene-btn, .scene-chip, .scene-tool, .scene-ctl input):focus-visible { outline-color: #F4FF1E; }
+
 @media (max-width: 480px) {
   .scene-zoom { display: none; }
   .is-live .scene-title { padding-right: 9.4rem; }
@@ -107,6 +136,8 @@
 @media (forced-colors: active) { .scene-chip[aria-pressed="true"] { outline: 3px solid Highlight; } }
 @media print {
   .scene { break-inside: avoid; box-shadow: none; }
+  .scene.pro { background: #fff; border-color: #888; color: #222; }
+  .scene.pro .scene-title, .scene.pro .scene-steps, .scene.pro .scene-steps b, .scene.pro .scene-credit { color: #111; }
   .scene-canvas, .scene-tools, .scene-bar, .scene-ctl, .scene-note, .scene-veil { display: none !important; }
   .scene-steps > li[hidden] { display: list-item !important; }
 }

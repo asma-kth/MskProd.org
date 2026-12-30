@@ -148,7 +148,7 @@ def layout(*, title: str, description: str, path: str, body: str,
 
     # The 3D figures: a small player on pages that have one. The 3D itself is
     # fetched by the player when a figure comes into view.
-    if 'class="scene"' in body:
+    if 'class="scene"' in body or 'class="scene pro"' in body:
         extra_head += '<link rel="stylesheet" href="/assets/css/scene.css">'
         scripts.append("/assets/js/scene.js")
 

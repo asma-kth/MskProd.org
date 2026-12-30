@@ -1,5 +1,6 @@
 // Draws the still picture of every step of every 3D figure.
-//   node tools/scenes/stills.mjs [--only=01,02] [--beats=a,b] [--out=DIR] [--missing]
+//   node tools/scenes/stills.mjs [--only=01,a02] [--beats=a,b] [--out=DIR] [--missing]
+// The A Level lessons are the ones whose number starts with a: they use their own stage and a wider picture.
 // Needs Playwright. Run it after build.mjs, and again whenever a scene changes.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -13,7 +14,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const opt = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
-const out = resolve(opt.out || join(root, 'static/img/scenes')), W = 960, H = 720;
+const out = resolve(opt.out || join(root, 'static/img/scenes')), shape = no => no[0] === 'a' ? ['alevel', 960, 540, 720] : ['live', 960, 720];
 const figs = Object.values(JSON.parse(execFileSync('python3', ['-m', 'mskbuild.scenes'], { cwd: root, maxBuffer: 1 << 26 })));
 
 function start(f) { // the state an interactive figure opens with
@@ -30,7 +31,7 @@ for (const f of figs) for (const s of f.steps) {
   if ('missing' in opt && existsSync(join(out, f.no, s.beat + '.webp'))) continue;
   if (!jobs.has(f.no)) jobs.set(f.no, new Map()); jobs.get(f.no).set(s.beat, start(f));
 }
-const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf' };
+const types = { '.js': 'text/javascript', '.html': 'text/html', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.jpg': 'image/jpeg' };
 const srv = createServer(async (q, r) => {
   const p = decodeURIComponent(q.url.split('?')[0]);
   if (p === '/') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html><meta charset=utf-8><style>@font-face{font-family:Poppins;font-weight:700;src:url(/assets/fonts/Poppins-700.ttf)}</style>'); }
@@ -43,15 +44,15 @@ await Promise.all([1, 2, 3].map(async () => {
   while (queue.length) {
     const [no, beats] = queue.shift(), pg = await b.newPage({ viewport: { width: 400, height: 300 } });
     pg.on('pageerror', e => { bad++; console.log(no, 'error', e.message); });
-    pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GL Driver|GPU stall/.test(m.text())) console.log(no, m.text().slice(0, 200)); });
+    pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning' && !/GL Driver|GPU stall|PCF/.test(m.text())) console.log(no, m.text().slice(0, 200)); });
     await pg.goto(`http://127.0.0.1:${srv.address().port}/`);
-    await pg.evaluate(async ([no, w, h]) => { const m = await import('/assets/js/scenes/live.js'); window.S = await m.open(no, { w, h }); }, [no, W, H]);
+    await pg.evaluate(async ([no, [live, w, h, css]]) => { const m = await import(`/assets/js/scenes/${live}.js`); window.S = await m.open(no, { w, h, css }); }, [no, shape(no)]);
     mkdirSync(join(out, no), { recursive: true });
     for (const [beat, state] of beats) {
       const d = await pg.evaluate(([beat, state]) => {
         if (!S.has(beat)) return null;
         for (const k in S.state) delete S.state[k]; Object.assign(S.state, state);
-        const t = S.dur(beat); S.draw(beat, t, true); S.draw(beat, t, true); return S.canvas.toDataURL('image/webp', .84);
+        const t = S.dur(beat); S.draw(beat, t, true); S.draw(beat, t, true); return S.picture ? S.picture('image/webp', .84) : S.canvas.toDataURL('image/webp', .84);
       }, [beat, state]);
       if (!d) { bad++; console.log(no, 'has no step', beat); continue; }
       const f = Buffer.from(d.split(',')[1], 'base64'); writeFileSync(join(out, no, beat + '.webp'), f); n++; bytes += f.length;
