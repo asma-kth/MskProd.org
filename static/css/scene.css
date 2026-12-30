@@ -94,7 +94,7 @@
 .scene-read span:first-child { font-weight: 700; }
 .scene .scene-credit { margin: 0; padding: 0 1rem .8rem; font-size: .8rem; color: var(--ink-3); }
 
-/* A Level figures: a dark card in the school palette. Each family of lessons has its own accent */
+/* A Level figures: a dark card with strong colours. Each family of lessons has its own accent */
 .scene.pro {
   --fill: #0759A2; --edge: #5196E8; --card: #0B0D14; --panel: #151A26; --line: #6B768C;
   max-width: 900px; background: var(--card); border-color: #1E2330; color: #C9CED8;
