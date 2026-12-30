@@ -6,7 +6,8 @@ import { MODELS, mesh } from './models.js';
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const figs = [];
 let stage = null, busy = false, dead = false, active = null, raf = 0, waiting = 0;
-let quality = 0, slow = false, gaps = [], lastFrame = 0;
+let quality = 0, slow = false, gaps = [], lastFrame = 0, sharp = false, settle = 0;
+const paces = []; // the usual time between two pictures at each level of detail
 const RATIOS = [2, 1.25, 1, 0.75], MOST = 2.2e6; // drawn pixels for each pixel of the page, and the most pixels to draw at once
 
 const el = (tag, cls, attrs = {}, ...kids) => {
@@ -121,8 +122,9 @@ function toggle(F) {
 function label(F) { F.play.textContent = F.playing ? 'Pause' : (F.done ? 'Replay' : 'Play'); F.play.hidden = dead; }
 
 // ------------------------------------------------------------------ the one canvas
+const lowest = F => (F.spec ? 2 : RATIOS.length - 1); // the words in a picture with controls have to stay readable
 function size(F) {
-  const r = F.box.getBoundingClientRect(), p = Math.min(window.devicePixelRatio || 1, RATIOS[quality], Math.sqrt(MOST / Math.max(1, r.width * r.height)));
+  const r = F.box.getBoundingClientRect(), p = Math.min(window.devicePixelRatio || 1, RATIOS[Math.min(quality, lowest(F))], Math.sqrt(MOST / Math.max(1, r.width * r.height)));
   return [Math.max(160, Math.round(r.width * p)), Math.max(90, Math.round(r.height * p)), r.width];
 }
 function activate(F) {
@@ -160,15 +162,22 @@ function giveUp() {
   dead = true; if (stage) { stage.canvas.remove(); stage = null; }
   figs.forEach(f => { f.fig.classList.remove('is-drawn'); f.fig.classList.add('is-flat'); f.note.textContent = ''; label(f); });
 }
-function fit(F) { if (live(F)) { stage.resize(...size(F)); if (stage.lighter) stage.lighter(quality > 1); F.awake = performance.now() + 50; loop(); } }
+function dress(F) { sharp = false; stage.resize(...size(F)); if (stage.lighter) stage.lighter(quality > 1); }
+function fit(F) { if (live(F)) { dress(F); F.awake = performance.now() + 50; loop(); } }
 // a slow device gets fewer pixels and, where the stage can, a simpler finish
-function lower(F) { const w = size(F)[0]; do quality++; while (quality < RATIOS.length - 1 && size(F)[0] === w && !(stage.lighter && quality === 2)); fit(F); }
+function lower(F) { const w = size(F)[0]; do quality++; while (quality < lowest(F) && size(F)[0] === w && !(stage.lighter && quality === 2)); fit(F); }
+
+// at rest there is time for one picture with every pixel, unless a single one takes more than half a second
+function sharpen() {
+  const F = active, best = paces.findIndex(m => m < .5), now = quality; if (!F || !stage || raf || document.hidden || best < 0 || best >= now) return;
+  quality = best; dress(F); quality = now; sharp = true; stage.draw(F.steps[F.at].beat, F.t, calm.matches && !F.forced);
+}
 
 function loop() { if (!raf && active && stage && !document.hidden) { lastFrame = 0; raf = requestAnimationFrame(tick); } }
 function tick(now) {
   raf = 0; const F = active; if (!F || !stage || document.hidden) return;
   const s = F.steps[F.at], dur = stage.dur(s.beat), still = calm.matches && !F.forced;
-  const gap = lastFrame ? (now - lastFrame) / 1000 : 0; lastFrame = now;
+  const gap = lastFrame ? (now - lastFrame) / 1000 : 0; lastFrame = now; if (sharp) dress(F);
   if (F.t === null) { F.t = still ? dur : stage.start(s.beat); gaps = []; }
   else if (F.playing) F.t += Math.min(gap, .1);
   if (F.goal) { const q = 1 - Math.exp(-10 * Math.min(gap || .016, .1)); aim(F, F.view.az + (F.goal.az - F.view.az) * q, F.view.el + (F.goal.el - F.view.el) * q); if (Math.abs(F.goal.az - F.view.az) < .1 && Math.abs(F.goal.el - F.view.el) < .1) F.goal = null; }
@@ -177,10 +186,11 @@ function tick(now) {
   F.veil.style.backgroundColor = out.colour; F.veil.style.opacity = Math.min(1, out.burst * 1.1).toFixed(3);
   F.fig.classList.add('is-drawn');
   // too slow for this device: draw less, and at the end stop the idle movement
-  if (gap && F.playing) { gaps.push(gap); if (gaps.length >= 14) { const m = gaps.sort((a, b) => a - b)[7]; gaps = []; if (m > .055) { if (quality < RATIOS.length - 1) lower(F); else slow = m > .12; } } }
-  const rest = F.spec ? 40 : slow ? .2 : stage.L * 2;
+  if (gap && F.playing) { gaps.push(gap); if (gaps.length >= 14) { const m = gaps.sort((a, b) => a - b)[7]; gaps = []; paces[quality] = m; if (m > .055) { if (quality < lowest(F)) lower(F); else slow = m > .12; } } }
+  const rest = F.spec ? 40 : slow ? .2 : quality > 1 ? 2 : stage.L * 2;
   if (F.playing && F.t > dur + rest && now > F.awake) { F.playing = false; F.done = true; F.forced = false; label(F); }
-  if (F.playing || F.goal || now < F.awake) raf = requestAnimationFrame(tick);
+  if (F.playing || F.goal || now < F.awake) raf ||= requestAnimationFrame(tick); // changing the detail may have asked for the next picture already
+  else { clearTimeout(settle); settle = setTimeout(sharpen, 160); }
 }
 
 // ------------------------------------------------------------------ controls of interactive scenes

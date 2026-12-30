@@ -3,7 +3,7 @@
 // STUDIO is a checkout of the lesson studio (with its packages installed); the scenes live there.
 // ESBUILD is the path of the esbuild program. Writes static/js/scene.js and static/js/scenes/.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, unlinkSync, mkdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, readdirSync, unlinkSync, mkdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -17,7 +17,9 @@ for (const f of readdirSync(out)) if (f.endsWith('.js')) unlinkSync(join(out, f)
 const env = { ...process.env, NODE_PATH: join(studio, 'node_modules') };
 const run = (...a) => execFileSync(esbuild, a, { env, stdio: ['ignore', 'inherit', 'inherit'], cwd: here });
 // the font loader asks another website for opentype.js; ours comes from the studio's own packages
-const tmp = mkdtempSync(join(tmpdir(), 'scenes-')), ttf = join(tmp, 'TTFLoader.js');
+// The folder always has the same name, because the names of the built files depend on it: a scene that has not changed
+// keeps its name, and browsers keep the copy they already have.
+const tmp = join(tmpdir(), 'mskprod-scenes'), ttf = join(tmp, 'TTFLoader.js'); mkdirSync(tmp, { recursive: true });
 writeFileSync(ttf, readFileSync(join(studio, 'node_modules/three/examples/jsm/loaders/TTFLoader.js'), 'utf8').replace(/'https:[^']*opentype[^']*'/, JSON.stringify(join(studio, 'node_modules/opentype.js/dist/opentype.module.js'))));
 // The studio makes films, where a second spent getting ready does not matter. On a page it does, so a copy is changed first:
 // slow loops are swapped for quick ones, drawings are made at the size a page needs, and an A Level lesson stops for breath

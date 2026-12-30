@@ -1,8 +1,9 @@
 // The 3D figures in a real browser. Run it on a built dist/.
-//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks4|ks5] [--only=pages,controls,calm,flat,steps,flash] [--part=1/2]
+//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks4|ks5] [--only=pages,controls,slow,calm,flat,steps,flash] [--part=1/2]
 //   pages     every lesson page at three widths: pictures, words, no overflow, axe
 //   steps     every step of every figure can be drawn, and every lesson's 3D opens
 //   controls  every interactive figure: buttons, sliders, taps, keyboard, turning, pausing
+//   slow      a slow device draws less while things move, and shows every pixel at rest
 //   calm      reduced motion     flat   no 3D at all
 //   flash     no step gets brighter and darker more than three times in a second, nor does a change made with the controls
 import { createServer } from 'node:http';
@@ -16,7 +17,7 @@ import { MODELS } from './scenes/models.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
-const dist = resolve(opt.dist || join(root, 'dist')), only = (opt.only || 'pages,steps,controls,calm,flat').split(',');
+const dist = resolve(opt.dist || join(root, 'dist')), only = (opt.only || 'pages,steps,controls,slow,calm,flat').split(',');
 const [part, parts] = (opt.part || '1/1').split('/').map(Number), mine = l => l.filter((_, i) => i % parts === part - 1);
 const figs = Object.values(JSON.parse(execFileSync('python3', ['-m', 'mskbuild.scenes'], { cwd: root, maxBuffer: 1 << 26 }))).filter(f => !opt.course || f.course.startsWith(opt.course));
 const topics = [...new Set(figs.map(f => f.topic))], by = t => figs.filter(f => f.topic === t), has = c => !opt.course || opt.course === c;
@@ -152,6 +153,20 @@ if (only.includes('controls')) {
   await p.context().close();
 }
 
+if (only.includes('slow')) { // a slow device draws with less detail, never draws a picture twice, and at rest shows every pixel
+  await Promise.all([['ks4', 'searching-and-sorting', 'bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-try-sort-race']].filter(q => has(q[0])).map(async ([, t, name]) => {
+    const at = 'slow ' + name, p = await page({ viewport: { width: 420, height: 800 }, deviceScaleFactor: 2 }, () => at); await open(p, t); await centre(p, name); ok(await drawn(p, name), at + ': is drawn');
+    // every picture takes at least 70 ms, whatever computer runs the test
+    await p.evaluate(() => { const S = MskScenes.stage, draw = S.draw, q = window.Q = { all: 0, now: 0, most: 0, size: new Set() }; S.draw = (...a) => { const t = performance.now(), out = draw(...a); while (performance.now() - t < 70); q.all++; q.now++; q.size.add((S.gl || S.canvas).width); return out; }; const f = () => { q.most = Math.max(q.most, q.now); q.now = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    const see = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage; return { css: F.box.getBoundingClientRect().width, now: (S.gl || S.canvas).width, least: Math.min(...Q.size), most: Q.most, all: Q.all }; }), controls = name.includes('try');
+    await p.waitForFunction(c => (c ? Q.all > 60 : MskScenes.active.done && !MskScenes.active.playing), controls, { timeout: 60000 }).catch(() => ok(false, at + ': comes to rest'));
+    if (!controls) await p.waitForFunction(() => (MskScenes.stage.gl || MskScenes.stage.canvas).width >= MskScenes.active.box.getBoundingClientRect().width * 2 - 2, null, { timeout: 15000 }).catch(() => {});
+    const r = await see(), say = at + ' ' + JSON.stringify(r);
+    ok(r.most === 1, 'one picture at a time: ' + say); ok(Math.abs(r.least - r.css * (controls ? 1 : .75)) < 2, 'less detail while it moves: ' + say); if (!controls) ok(Math.abs(r.now - r.css * 2) < 3, 'every pixel at rest: ' + say);
+    if (!controls) { await p.locator(`#scene-${name} button`, { hasText: 'Replay' }).click(); await p.waitForTimeout(600); ok((await see()).now < r.css, 'less detail again when it plays: ' + at); }
+    await p.context().close();
+  }));
+}
 if (only.includes('calm') && has('ks5')) { // with reduced motion a change goes straight to the finished picture
   let at = 'calm a level'; const p = await page({ reducedMotion: 'reduce' }, () => at); await open(p, 'algorithms-and-complexity'); await centre(p, 'a-try-sort-race'); ok(await drawn(p, 'a-try-sort-race'), 'reduced motion draws an A Level figure');
   const same = () => p.evaluate(async () => { const F = MskScenes.active, S = MskScenes.stage, see = () => { const c = document.createElement('canvas'); c.width = 80; c.height = 45; const g = c.getContext('2d'); S.draw(F.steps[0].beat, F.t, true); [...S.canvas.children].forEach(q => g.drawImage(q, 0, 0, 80, 45)); return [...g.getImageData(0, 0, 80, 45).data]; }, a = see(), t = F.t; await new Promise(r => setTimeout(r, 900)); const b = see(); return { still: a.every((v, i) => Math.abs(v - b[i]) < 6) && F.t === t && !F.playing, a }; });
