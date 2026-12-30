@@ -276,9 +276,8 @@ input, textarea, [contenteditable] { font-feature-settings: "calt" 0, "rclt" 0 !
   .nav-toggle { display: inline-grid; }
   .nav {
     position: fixed; inset: 4.4rem 0 auto; flex-direction: column; align-items: stretch;
-    background: rgba(255,255,255,.9);
-    -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-    border-bottom: 1px solid var(--glass-edge);
+    background: var(--surface); /* solid: blur does not work inside the header, which has its own */
+    border-bottom: 1px solid var(--border);
     padding: var(--sp-3) var(--sp-4) var(--sp-5); gap: .2rem; box-shadow: var(--shadow-2);
     max-height: calc(100dvh - 4.4rem); overflow-y: auto;
   }
