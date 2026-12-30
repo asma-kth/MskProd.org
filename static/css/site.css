@@ -245,8 +245,9 @@ kbd {
 @media (min-width: 1101px) { .nav a { padding: .5rem .55rem; gap: .3rem; font-size: .9rem; white-space: nowrap; } }
 /* Twelve items fit with their icons only in a header a little wider than the
    page's content, so narrower screens show the words alone. */
-@media (min-width: 1101px) and (max-width: 1379px) { .nav a .icon { display: none; } }
-@media (min-width: 1380px) { .site-header .wrap { width: min(100% - 2.4rem, 1330px); } }
+@media (min-width: 1101px) and (max-width: 1399px) { .nav a .icon { display: none; } }
+@media (min-width: 1101px) and (max-width: 1160px) { .nav a { padding-inline: .42rem; } }
+@media (min-width: 1400px) { .site-header .wrap { width: min(100% - 2.4rem, 1360px); } }
 .nav a[aria-current="page"], .nav a.is-active {
   background: var(--grad-brand); color: #fff; font-weight: 600;
 }
