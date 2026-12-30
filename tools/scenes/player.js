@@ -198,7 +198,7 @@ function controls(F, bar) {
       F.set[c.key] = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', String(F.state[c.key] === c.values[i])));
       g.append(el('span', 'scene-lab', { 'aria-hidden': 'true' }, c.label), ...bs); wrap.append(g);
     } else if (c.type === 'switches') {
-      const g = el('div', 'scene-choice scene-switches' + (c.cols ? ' scene-cols' : ''), { role: 'group', 'aria-label': c.label }); if (c.cols) g.style.setProperty('--cols', c.cols);
+      const g = el('div', 'scene-choice scene-switches' + (c.cols ? ' scene-cols' : ''), { role: 'group', 'aria-label': c.label }); if (c.cols) { g.style.setProperty('--cols', c.cols); g.dataset.cols = c.cols; }
       const bs = c.keys.map((k, i) => { F.state[k] = c.start[i]; return button('scene-chip', c.names[i], null, () => set(F, k, !F.state[k])); });
       c.keys.forEach((k, i) => { F.set[k] = () => bs[i].setAttribute('aria-pressed', String(!!F.state[k])); });
       delete F.state[c.key]; g.append(el('span', 'scene-lab', { 'aria-hidden': 'true' }, c.label), ...bs); wrap.append(g);
@@ -231,6 +231,8 @@ function controls(F, bar) {
       F.set[c.key] = () => {}; F.press = b; wrap.append(b);
     }
   }
+  // a control that only matters for one setting of another one stays hidden until then
+  F.spec.controls.forEach((c, i) => { if (!c.when) return; const e = wrap.children[i], was = F.set[c.key]; F.set[c.key] = () => { was(); e.hidden = F.state[c.when[0]] !== c.when[1]; }; });
   F.first = { ...F.state };
   F.read = el('p', 'scene-read', { role: 'status' });
   const reset = button('scene-btn', 'Reset', null, () => { F.state = { ...F.first }; F.view = { az: 0, el: 0, zoom: 1 }; push(F); });

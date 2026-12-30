@@ -261,7 +261,7 @@ export const ALEVEL = {
   } },
   sql: { read(st) {
     const q = query(st), rows = s(q.rows.length, 'row');
-    return { text: [`${rows} of ${STUDENTS.length}: ${list(q.rows.map(i => STUDENTS[i][0]))}.`, { all: 'There is no WHERE, so every row comes back.', year: 'Only students in Year 11.', and: 'AND: both conditions must be true.', or: 'OR: one true condition is enough.' }[st.where]] };
+    return { text: [`${rows} of ${STUDENTS.length}, with ${q.fields.length === 3 ? 'every field' : list(q.fields.map(i => FIELDS[i]))}: ${list(q.rows.map(i => STUDENTS[i][0]))}.`, { all: 'There is no WHERE, so every row comes back.', year: 'Only students in Year 11.', and: 'AND: both conditions must be true.', or: 'OR: one true condition is enough.' }[st.where]] };
   } },
   rank: { read(st) {
     const r = ranks(st), on = linked(st), o = [...PAGES].sort((a, b) => r[b] - r[a]), top = o[0], from = on.filter(l => l[1] === top).map(l => l[0]);

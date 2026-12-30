@@ -65,7 +65,7 @@
 .scene-choice { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .scene-choice .scene-lab { flex: 1 0 100%; }
 .scene-chip { min-width: 44px; padding-inline: .8rem; }
-.scene-chip[hidden] { display: none; }
+.scene-chip[hidden], .scene-ctl > [hidden] { display: none; }
 .scene-cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); max-width: 26rem; }
 .scene-cols .scene-lab { grid-column: 1 / -1; }
 .scene-cols .scene-chip { min-width: 0; padding-inline: 0; }
@@ -104,14 +104,14 @@
 .scene.pro .scene-title { color: #F5F6F8; }
 .scene.pro .scene-stage { aspect-ratio: 16 / 9; background: #050608; }
 .scene.pro .scene-stage:focus-visible { outline-color: #F4FF1E; }
-.scene.pro .scene-note { background: var(--fill); }
+.scene.pro .scene-note { background: var(--fill); color: #fff; }
 .scene.pro .scene-tool { color: #C9CED8; }
 .scene.pro .scene-tool:hover { background: var(--panel); color: #fff; }
 .scene.pro .scene-steps { color: #C9CED8; }
 .scene.pro .scene-steps b { color: #F5F6F8; }
 .scene.pro .scene-btn, .scene.pro .scene-chip { color: #F5F6F8; background: transparent; border-color: var(--line); }
 .scene.pro .scene-btn:hover, .scene.pro .scene-chip:hover { border-color: #F5F6F8; }
-.scene.pro .scene-next, .scene.pro .scene-chip[aria-pressed="true"] { background: var(--fill); border-color: var(--edge); }
+.scene.pro .scene-next, .scene.pro .scene-chip[aria-pressed="true"] { background: var(--fill); border-color: var(--edge); color: #fff; }
 .scene.pro .scene-btn:disabled { color: #8D96A6; background: transparent; border-color: #2B3242; }
 .scene.pro .scene-count { color: #B4BAC6; }
 .scene.pro .scene-lab, .scene.pro .scene-ctl label, .scene.pro .scene-range output { color: #F5F6F8; }
@@ -132,7 +132,7 @@
   .scene-bar { gap: .4rem; }
   .scene-btn { padding-inline: .8rem; }
 }
-@media (max-width: 350px) { .scene-pixels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 350px) { .scene-pixels { grid-template-columns: repeat(4, minmax(0, 1fr)); } .scene-cols[data-cols="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* the picture of an interactive figure stays in view while its controls scroll past underneath */
 @supports (overflow: clip) {
   @media screen and (min-height: 560px) {

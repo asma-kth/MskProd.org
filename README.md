@@ -645,28 +645,38 @@ new topic gets a sensible banner without anyone choosing one.
 
 ## 3D figures
 
-The 25 OCR GCSE Computer Science lessons use 3D figures in place of flat drawings: 163 figures with 333 steps,
-11 of them interactive. Everything about them is written in `mskbuild/scenes.txt`: the lesson, the place on the
-page, the title, one sentence for each step and the controls. `mskbuild/scenes_alt.json` holds the picture descriptions.
+The 25 OCR GCSE and 16 OCR A Level Computer Science lessons use 3D figures in place of flat drawings: 311 figures
+with 713 steps, 30 of them interactive. Everything about them is written in one list for each course: the lesson, the
+place on the page, the title, one sentence for each step and the controls.
 
+* `mskbuild/scenes.txt` is the GCSE list, and `mskbuild/scenes_alt.json` holds its picture descriptions.
+* `mskbuild/scenes_ks5.txt` is the A Level list, with the picture descriptions in it.
+* `mskbuild/scenes.py` reads both lists and puts the figures on the pages.
 * `static/img/scenes/` has a still picture of every step, so a page works with no 3D and when it is printed.
 * `static/js/scene.js` is the small player (steps, turning, playing, controls). It fetches the 3D only when a figure
   comes into view, and a page has one 3D canvas that moves to the figure being read.
 * `static/js/scenes/` is built by `tools/scenes/build.mjs` from the lesson studio, which is kept in its own private
-  repository, and from `tools/scenes/extra/`, which has the scenes made for these pages. The licences of the
-  libraries inside it are in its `README.txt`.
+  repository, and from the scenes made for these pages. `live.js` is the GCSE stage, with its extra scenes in
+  `tools/scenes/extra/`. `alevel.js` is the A Level stage, with its extra scenes in `tools/scenes/alevel/`.
+  The licences of the libraries, fonts, data and photos inside it are in its `README.txt`.
+* `tools/scenes/models.js` and `tools/scenes/alevel/models.js` hold the sums behind the interactive figures, kept
+  apart from the drawing so that they can be tested.
+
+The A Level figures use the school palette on a dark card. Each family of lessons has its own blue, pink or green, and
+yellow marks the one thing to look at. The colours are set in `static/css/scene.css` (`.scene.pro`) and in the studio.
 
 After changing a scene:
 
     node tools/scenes/build.mjs STUDIO ESBUILD
-    node tools/scenes/stills.mjs --only=07
+    node tools/scenes/stills.mjs --only=07,a15
 
 To check them (the second one needs a built `dist/` and Playwright):
 
     node tools/check_scenes.mjs
     node tools/check_scene_pages.mjs --axe=axe.min.js
 
-`--only=flash` measures that no step flashes more than three times in a second. It is slow, so split it with `--part=1/12`.
+`--course=ks4` or `--course=ks5` checks one course. `--only=flash` measures that no step flashes more than three times
+in a second. It is slow, so split it with `--part=1/12`.
 
 ## Deployment
 

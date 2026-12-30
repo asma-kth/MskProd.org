@@ -77,7 +77,7 @@ matrix | Easy to share | Every row is a separate sum, so each core can take one.
 multi | Multicore | Each core can run a different program. | Four cores running a browser, a game, music and a virus scan.
 amdahl | Amdahl's law | With 5% that must run in order, 1,024 cores are only about 20 times faster. | A graph of speed against cores, with curves for 95%, 90% and 50% parallel work levelling off.
 depend | Data dependency | This job needs the answer from Job 2, so it has to wait. | Jobs 1, 2 and 4 start at once on their cores, and the job on core 3 starts later.
-talk | Overhead | More cores means more messages between them. | Eight cores in a ring, with lines joining every pair.
+talk | Overhead | More cores mean more messages between them. | Eight cores in a ring, with lines joining every pair.
 = GPUs and parallel systems > Multicore and parallel systems | try-amdahl | Try it: Amdahl's law | a05
 try-amdahl | Your turn | Add cores, then change how much of the job can be shared out. | A long bar for 1 core above a much shorter bar for 8 cores, with a processor below divided into 8 cores.
 ! amdahl | [{"type":"range","key":"cores","label":"Cores","values":[1,2,4,8,16,32,64,128,256,512,1024],"names":["1","2","4","8","16","32","64","128","256","512","1,024"],"start":8},{"type":"choice","key":"share","label":"How much can be shared out","values":[50,75,90,95,99],"names":["50%","75%","90%","95%","99%"],"start":90}]
@@ -146,7 +146,7 @@ stack | System virtual machines | A hypervisor shares one computer between sever
 = Translators and the stages of compilation > The three translators | translators | Compiler, interpreter, assembler | a10
 compiler | Compiler | It translates the whole program once, and the file it makes runs again and again. | Source code, compile, program.exe, then run, run, run.
 interp | Interpreter | It translates and runs one line at a time, and stops at the first error. | The interpreter runs lines 1 and 2, then stops with an error at line 3.
-timeline | Three runs | The interpreter starts sooner. The compiled program finishes three runs sooner. | Two timelines: compile once and run three times, or translate and run three times.
+timeline | Three runs | The interpreter starts sooner. Over three runs, the compiled program finishes first. | Two timelines: compile once and run three times, or translate and run three times.
 assemble | Assembler | One line of assembly language becomes about one machine instruction. | LDA 5, ADD 6, STA 7 and HLT, each joined to one line of machine code.
 = Translators and the stages of compilation > The stages of compilation | compile-stages | Compiling one line | a10
 lexical | Lexical analysis | The line is split into tokens, and names go into the symbol table. | The tokens total, =, price, +, 2, * and 3, with total and price in the symbol table.
@@ -198,13 +198,13 @@ indirect | Indirect | Address 5 holds 8, so the value is found at address 8. | L
 indexed | Indexed | 5 plus the 2 in the index register gives address 7. | LDA 5,X with X = 2 reads address 7, and the ACC gets 30.
 = Little Man Computer and addressing modes > Addressing modes | try-addressing | Try it: find the value | a13
 try-address | Your turn | Change the mode and follow the path to the value. | The instruction ADD (60) leads to address 60, which holds 64. Address 64 holds 62, which goes to the accumulator.
-! address | [{"type":"choice","key":"mode","label":"Addressing mode","values":["immediate","direct","indirect","indexed"],"names":["Immediate","Direct","Indirect","Indexed"],"start":"indirect"},{"type":"range","key":"op","label":"Operand","values":[60,61,62,63],"names":["60","61","62","63"],"start":60},{"type":"range","key":"x","label":"Index register X","values":[0,1,2],"names":["0","1","2"],"start":1}]
+! address | [{"type":"choice","key":"mode","label":"Addressing mode","values":["immediate","direct","indirect","indexed"],"names":["Immediate","Direct","Indirect","Indexed"],"start":"indirect"},{"type":"range","key":"op","label":"Operand","values":[60,61,62,63],"names":["60","61","62","63"],"start":60},{"type":"range","key":"x","label":"Index register X","values":[0,1,2],"names":["0","1","2"],"start":1,"when":["mode","indexed"]}]
 
 @ compression-encryption-and-hashing
 = Compression > Lossy and lossless | lossy-lossless | One photo, three files | a14 | castle
 three | Three sizes | PNG is lossless. JPEG is lossy, and much smaller. | The same castle photo as a 2.1 MB bitmap, a 305 KB PNG and a 14 KB JPEG.
 zoom | Zoom in | The detail thrown away by the JPEG can never come back. | The flag on the castle is clear in one picture and has vanished in the other.
-lossless | When every byte matters | One lost character turns 18 into 13, so code must be lossless. | The original line, if age >= 18, beside a damaged copy that says 13.
+lossless | When every byte matters | One changed character turns 18 into 13, so code must be lossless. | The original line, if age >= 18, beside a damaged copy that says 13.
 = Compression > Run length encoding | run-length | Run length encoding | a14
 rle1 | Long runs | Each run becomes a count and a value: 16 bytes become 6. | AAAAABBBCCCCCCCC above 5A 3B 8C.
 rle2 | No runs | Every single value now needs a count as well, so the file doubles. | 8 numbers with no two the same in a row, above 16 bytes of counts and numbers.
@@ -264,7 +264,7 @@ index | Straight to the row | The index is sorted, so Static is found without sc
 = SQL, indexing and transactions > Transactions and ACID | transactions | ACID | a17
 atomic | Atomicity | A bank transfer failed halfway, so everything is rolled back. | Aisha has £120 and Ben has £30, as if it never happened.
 acid | The four rules | Each one stops something different from going wrong. | A table of atomicity, consistency, isolation and durability, and what each one stops.
-spare | Durability | Every write goes to two drives, so one can fail. | One of two hard disks fails, and the other still holds the same data.
+spare | Durability | A finished change is never lost. Every write goes to two drives, so one can fail. | One of two hard disks fails, and the other still holds the same data.
 = SQL, indexing and transactions > Concurrency control | record-locking | Two buyers, one seat | a17
 lost | No lock | Both read that 1 seat is left, so it is sold twice. | A table of times: both buyers read 1, both buy, and seats left becomes minus 1.
 lock | Record lock | Buyer 2 has to wait, then reads 0. | A table of times: buyer 1 locks, buys and unlocks, and buyer 2 finds it sold out.
@@ -308,7 +308,7 @@ try-rank | Your turn | Turn links on and off, and watch the ranks change. | Four
 
 @ data-types-and-boolean-algebra
 = Number representation > Two's complement | twos-complement | Two's complement | a20
-signs | A negative place value | In two's complement the first bit is worth minus 128. | Minus 5 as 1000 0101 in sign and magnitude, and as 1111 1011 in two's complement.
+signs | A negative place value | In 8 bit two's complement, the first bit is worth minus 128. | Minus 5 as 1000 0101 in sign and magnitude, and as 1111 1011 in two's complement.
 negate | Make it negative | Flip every bit, then add 1. | 45 is 0010 1101, flipped to 1101 0010, plus 1 makes 1101 0011, which is minus 45.
 subtract | Subtract by adding | 60 take away 45 is 60 plus minus 45. The extra carry is ignored. | 0011 1100 plus 1101 0011 gives 0000 1111, which is 15.
 wheel | Overflow | 100 + 50 goes past 127 and comes round to minus 106. | A dial from minus 128 to 127, with the needle just past the join.
@@ -510,7 +510,7 @@ binary | Halve it | Open the middle, then throw away the half it cannot be in. |
 trace | A trace | low, high and mid close in on 52 in four looks. | A trace table above a list of 15 numbers, with 52 found at index 10.
 code | Three common slips | Keep the =, use DIV, and always move past mid. | Binary search code with three labels.
 double | It scales | 8 billion names need only 33 looks. | The Earth at night beside a list: 10 looks, 20 looks, 33 looks.
-sorted | Is it worth sorting? | For a million items, sorting first pays off after about 20 searches. | Two lines on a graph that cross at 20 searches.
+sorted | Is it worth sorting? | When each search checks all million items, sorting first pays off after about 20 searches. | Two lines on a graph that cross at 20 searches.
 = Sorting algorithms > Bubble sort, O(n^2^) | bubble-sort | Bubble sort | a31
 bubble | Pass 1 | Five comparisons later, the largest value is in place. | Six test tubes with 8 at the end, after pass 1.
 passes | No swaps, so stop | A pass with no swaps means the list is in order. | The tubes in order 1, 2, 3, 5, 6, 8 after pass 5 and 15 comparisons.
@@ -526,9 +526,9 @@ levels | Why n log n | 8 halves 3 times, and each of the 3 rounds looks at all 8
 quick | Partition | Smaller to the left of the pivot, larger to the right, then again on each side. | Six green blocks in order: 1, 3, 4, 6, 8, 9.
 worst | A bad pivot | Already in order, with the first item as pivot: only one item is placed each round. | Eight blocks in order, 8 rounds and O(n²).
 = Sorting algorithms > Choosing | sort-race | Which sort? | a31
-race | 64 random values | Fewer comparisons means less work. | Four finished sorts: bubble 2006 comparisons, insertion 1090, merge 303 and quick 360.
+race | 64 random values | Fewer comparisons mean less work. | Four finished sorts: bubble 2006 comparisons, insertion 1090, merge 303 and quick 360.
 stable | Stable or not | A stable sort keeps equal items in the order they came in. | Two sorted tables of marks: one keeps Ana before Cat, and one does not.
-table | Time and space | Merge sort never slows down, but it needs O(n) extra space. | A table of best, average and worst times and the extra space for four sorts.
+table | Time and space | Merge sort is always O(n log n), but it needs O(n) extra space. | A table of best, average and worst times and the extra space for four sorts.
 = Sorting algorithms > Choosing | try-sort-race | Try it: change the list | a31
 try-race | Your turn | Choose a list, then see which sort finishes first. They all compare at the same speed. | Four sorts on the same 32 items. Quicksort used 123 comparisons, merge sort 124, insertion sort 272 and bubble sort 496.
 ! race | [{"type":"choice","key":"kind","label":"List","values":["random","nearly","reversed"],"names":["Random","Nearly sorted","Reversed"],"start":"random"},{"type":"choice","key":"pivot","label":"Quicksort pivot","values":["middle","first"],"names":["Middle item","First item"],"start":"middle"}]

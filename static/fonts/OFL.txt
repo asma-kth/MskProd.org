@@ -1,4 +1,4 @@
-Poppins, Inter and JetBrains Mono are distributed under the SIL Open Font
+Poppins, Inter, JetBrains Mono, Hanken Grotesk and Kalam are distributed under the SIL Open Font
 License, Version 1.1, which permits them to be used, studied, modified and
 redistributed freely so long as they are not sold by themselves.
 
@@ -8,9 +8,17 @@ Inter          Copyright 2016 The Inter Project Authors
                https://github.com/rsms/inter
 JetBrains Mono Copyright 2020 The JetBrains Mono Project Authors
                https://github.com/JetBrains/JetBrainsMono
+Hanken Grotesk Copyright 2021 The Hanken Grotesk Project Authors
+               https://github.com/marcologous/hanken-grotesk
+Kalam          Copyright (c) 2014, Indian Type Foundry
 
 The full licence text is at https://scripts.sil.org/OFL
 
 The files named inter-focus and poppins-focus are changed copies of Inter and
 Poppins, made for this site by tools/make_focus_font.py. They are under the
 same licence.
+
+The files whose names start with scene- are used by the 3D figures. They are
+copies of Hanken Grotesk, JetBrains Mono and Kalam with only the characters
+that the figures need, under the same licence. The two scene-supn files hold
+one raised letter n, drawn for the figures.

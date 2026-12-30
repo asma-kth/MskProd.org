@@ -1,10 +1,10 @@
 // The 3D figures in a real browser. Run it on a built dist/.
-//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--only=pages,controls,calm,flat,steps,flash] [--part=1/2]
+//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks4|ks5] [--only=pages,controls,calm,flat,steps,flash] [--part=1/2]
 //   pages     every lesson page at three widths: pictures, words, no overflow, axe
 //   steps     every step of every figure can be drawn, and every lesson's 3D opens
 //   controls  every interactive figure: buttons, sliders, taps, keyboard, turning, pausing
 //   calm      reduced motion     flat   no 3D at all
-//   flash     no step gets brighter and darker more than three times in a second
+//   flash     no step gets brighter and darker more than three times in a second, nor does a change made with the controls
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
@@ -12,14 +12,15 @@ import { execFileSync } from 'node:child_process';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { MODELS } from './scenes/models.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const opt = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
 const dist = resolve(opt.dist || join(root, 'dist')), only = (opt.only || 'pages,steps,controls,calm,flat').split(',');
 const [part, parts] = (opt.part || '1/1').split('/').map(Number), mine = l => l.filter((_, i) => i % parts === part - 1);
-const figs = Object.values(JSON.parse(execFileSync('python3', ['-m', 'mskbuild.scenes'], { cwd: root, maxBuffer: 1 << 26 })));
-const topics = [...new Set(figs.map(f => f.topic))], by = t => figs.filter(f => f.topic === t);
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json', '.png': 'image/png' };
+const figs = Object.values(JSON.parse(execFileSync('python3', ['-m', 'mskbuild.scenes'], { cwd: root, maxBuffer: 1 << 26 }))).filter(f => !opt.course || f.course.startsWith(opt.course));
+const topics = [...new Set(figs.map(f => f.topic))], by = t => figs.filter(f => f.topic === t), has = c => !opt.course || opt.course === c;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const srv = createServer(async (q, r) => { let p = join(dist, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; try { const b = await readFile(p); r.setHeader('content-type', TYPES[extname(p)] || 'application/octet-stream'); r.end(b); } catch { r.statusCode = 404; r.end(); } }).listen(0, '127.0.0.1');
 await new Promise(ok => srv.on('listening', ok));
 const BASE = 'http://127.0.0.1:' + srv.address().port;
@@ -33,7 +34,7 @@ async function page(o = {}, where) {
   p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(BASE)) ok(false, `${where()}: ${r.status()} ${r.url()}`); });
   return p;
 }
-const open = (p, t) => p.goto(`${BASE}/ks4/computer-science/${t}/`, { waitUntil: 'domcontentloaded' });
+const open = (p, t) => p.goto(`${BASE}/${by(t)[0].course}/${t}/`, { waitUntil: 'domcontentloaded' });
 const centre = (p, name) => p.evaluate(n => document.querySelector(`#scene-${n} .scene-stage`).scrollIntoView({ block: 'center', behavior: 'instant' }), name);
 const drawn = (p, name) => p.waitForFunction(n => { const F = MskScenes.active; return MskScenes.ready && F && F.fig.id === 'scene-' + n && F.fig.classList.contains('is-drawn'); }, name, { timeout: 40000 }).then(() => true, () => false);
 
@@ -62,36 +63,48 @@ if (only.includes('steps') || only.includes('flash')) {
   for (const no of nos) {
     at = no; const p = await page({}, () => at); await open(p, figs.find(f => f.no === no).topic);
     const res = await p.evaluate(async ([no, beats, flash]) => {
-      const m = await import(document.querySelector('.scene').dataset.live), w = flash ? 96 : 240, s = await m.open(no, { w, h: w * .75 }), out = [];
+      const m = await import(document.querySelector('.scene').dataset.live), w = flash ? 96 : 240, s = await m.open(no, { w, h: w * (no[0] === 'a' ? .5625 : .75) }), sheets = s.gl ? [...s.canvas.children] : [s.canvas], out = []; if (s.ready) await s.ready(beats[0][0]);
       const c = document.createElement('canvas'); c.width = 24; c.height = 18; const g = c.getContext('2d', { willReadFrequently: true });
-      const see = (id, t, snap) => { const q = s.draw(id, t, snap); g.drawImage(s.canvas, 0, 0, 24, 18); const d = g.getImageData(0, 0, 24, 18).data, a = []; const v = q.burst || 0; for (let i = 0; i < d.length; i += 4) a.push((.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255 * (1 - v) + v); return a; };
-      for (const [id, st] of beats) {
+      const see = (id, t, snap) => { const q = s.draw(id, t, snap); sheets.forEach(c => g.drawImage(c, 0, 0, 24, 18)); const d = g.getImageData(0, 0, 24, 18).data, a = []; const v = q.burst || 0; for (let i = 0; i < d.length; i += 4) a.push((.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255 * (1 - v) + v); return a; };
+      for (const [id, [st, ...more]] of beats) {
         if (!s.has(id)) { out.push([id, 'does not exist']); continue; }
         for (const k in s.state) delete s.state[k]; Object.assign(s.state, st);
         const start = s.start(id), dur = s.dur(id); if (!(dur > 0 && dur < 14 && start < dur)) out.push([id, 'lasts ' + dur]);
         if (!flash) { const a = see(id, dur, true), hi = Math.max(...a), lo = Math.min(...a); if (hi - lo < .08) out.push([id, 'looks empty']); continue; }
         // changes of a tenth in brightness, up and then down, over a quarter of the picture, in any one second
         const fps = 12, turns = Array.from({ length: 24 * 18 }, () => ({ dir: 0, ref: null, at: [] }));
-        for (let t = start; t < dur + 1; t += 1 / fps) see(id, t, false).forEach((v, i) => { const q = turns[i]; if (q.ref === null) q.ref = v; else if (Math.abs(v - q.ref) >= .1 && Math.sign(v - q.ref) !== q.dir) { q.dir = Math.sign(v - q.ref); q.at.push(t); q.ref = v; } else if (Math.sign(v - q.ref) === q.dir) q.ref = v; });
-        for (let t = start; t < dur + 1; t += .25) { const busy = turns.filter(q => q.at.filter(x => x >= t && x < t + 1).length > 6).length; if (busy > 108) { out.push([id, 'flashes at ' + t.toFixed(1)]); break; } }
+        const times = []; for (let t = start; t < dur + 1; t += 1 / fps) times.push([t]); more.forEach(q => { for (let i = 0; i < fps * 3; i++) times.push([times[times.length - 1][0] + 1 / fps, i ? null : q]); });
+        for (const [t, change] of times) { if (change) Object.assign(s.state, change); see(id, t, false).forEach((v, i) => { const q = turns[i]; if (q.ref === null) q.ref = v; else if (Math.abs(v - q.ref) >= .1 && Math.sign(v - q.ref) !== q.dir) { q.dir = Math.sign(v - q.ref); q.at.push(t); q.ref = v; } else if (Math.sign(v - q.ref) === q.dir) q.ref = v; }); }
+        for (let t = start; t < times[times.length - 1][0]; t += .25) { const busy = turns.filter(q => q.at.filter(x => x >= t && x < t + 1).length > 6).length; if (busy > 108) { out.push([id, 'flashes at ' + t.toFixed(1)]); break; } }
       }
       s.close(); return out;
-    }, [no, [...new Map(figs.filter(f => f.no === no).flatMap(f => f.steps.map(s => [s.beat, first(f)])))], flash]);
+    }, [no, [...new Map(figs.filter(f => f.no === no).flatMap(f => f.steps.map(s => [s.beat, flash ? changes(f) : [tidy(f)]])))], flash]);
     const count = new Set(figs.filter(f => f.no === no).flatMap(f => f.steps.map(s => s.beat))).size; n += count; for (const [id, what] of res) ok(false, `${no} ${id} ${what}`);
     await p.context().close();
   }
 }
-function first(f) { const s = {}; for (const c of f.controls || []) { if (c.type === 'switches') c.keys.forEach((k, i) => { s[k] = c.start[i]; }); else if (c.type === 'pixels') c.start.forEach((v, i) => { s[c.key + i] = v; }); else if (c.start !== undefined) s[c.key] = c.start; } return s; }
+function tidy(f) { const s = first(f), m = f.model && MODELS[f.model]; if (m && m.tidy) m.tidy(s); return s; } // the state a figure opens with
+function changes(f) { // the state a figure opens with, then what each of its controls makes of it
+  const all = [tidy(f)], m = f.model && MODELS[f.model], now = q => { const s = JSON.parse(JSON.stringify(all[all.length - 1])); q(s); if (m.tidy) m.tidy(s); all.push(s); };
+  for (const c of f.controls || []) {
+    if (c.type === 'range') now(s => { s[c.key] = c.values[c.values.length - 1]; }); else if (c.type === 'choice') c.values.filter(v => v !== c.start).slice(0, 2).forEach(v => now(s => { s[c.key] = v; }));
+    else if (c.type === 'switches') [c.keys[0], c.keys[c.keys.length - 1]].forEach(k => now(s => { s[k] = !s[k]; })); else if (c.type === 'keys') [...c.values.slice(-2), c.values[0]].forEach(v => now(s => { s[c.key] = v; }));
+    else if (c.type === 'text') now(s => { s[c.key] = 'g'; }); else if (c.type === 'pixels') now(s => { s[c.key + 4]++; }); else if (c.type === 'cables') now(s => { s.cut0 = true; }); else if (c.type === 'press') now(s => { s[c.key]++; });
+  }
+  return all;
+}
+function first(f) { const s = {}; for (const c of f.controls || []) { if (c.type === 'keys') continue;  if (c.type === 'switches') c.keys.forEach((k, i) => { s[k] = c.start[i]; }); else if (c.type === 'pixels') c.start.forEach((v, i) => { s[c.key + i] = v; }); else if (c.start !== undefined) s[c.key] = c.start; } return s; }
 
 if (only.includes('controls')) {
   let at = ''; const p = await page({ viewport: { width: 700, height: 800 } }, () => at);
   const state = () => p.evaluate(() => { const F = MskScenes.active; return { s: { ...F.state }, read: F.read ? F.read.innerText : '', az: F.goal ? F.goal.az : F.view.az, at: F.at, playing: F.playing, t: F.t }; });
-  const look = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage, b = F.steps[F.at].beat; S.draw(b, S.dur(b) + .5, true); S.draw(b, S.dur(b) + .5, true); const c = document.createElement('canvas'); c.width = 160; c.height = 120; const g = c.getContext('2d'); g.drawImage(S.canvas, 0, 0, 160, 120); return [...g.getImageData(0, 0, 160, 120).data]; });
+  const look = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage, b = F.steps[F.at].beat; S.draw(b, S.dur(b) + .5, true); S.draw(b, S.dur(b) + .5, true); const c = document.createElement('canvas'); c.width = 160; c.height = 120; const g = c.getContext('2d'); (S.gl ? [...S.canvas.children] : [S.canvas]).forEach(q => g.drawImage(q, 0, 0, 160, 120)); return [...g.getImageData(0, 0, 160, 120).data]; });
   const differs = (a, b) => a.some((v, i) => Math.abs(v - b[i]) > 24);
   for (const f of mine(figs.filter(f => f.model))) {
     at = f.name; await open(p, f.topic); await centre(p, f.name); if (!ok(await drawn(p, f.name), f.name + ' is drawn')) continue;
-    const box = p.locator('#scene-' + f.name);
+    const box = p.locator('#scene-' + f.name); let told = false;
     for (const c of f.controls) {
+      if (c.when) { const e = box.locator('.scene-ctl > *').nth(f.controls.indexOf(c)); const other = f.controls.find(x => x.key === c.when[0]), by = v => box.locator(`[aria-label="${other.label}"] button`).nth(other.values.indexOf(v)); await by(other.values.find(v => v !== c.when[1])).click(); ok(!await e.isVisible(), `${f.name}: ${c.label} is hidden when it does nothing`); await by(c.when[1]).click(); ok(await e.isVisible(), `${f.name}: ${c.label} appears when it is needed`); }
       const was = await state(), before = await look();
       if (c.type === 'range') { await box.locator('input[type=range]').nth(f.controls.filter(x => x.type === 'range').indexOf(c)).focus(); await p.keyboard.press('ArrowRight'); if ((await state()).s[c.key] === was.s[c.key]) await p.keyboard.press('ArrowLeft'); await p.keyboard.press('PageUp'); }
       else if (c.type === 'choice') await box.locator(`[aria-label="${c.label}"] button[aria-pressed=false]`)[c.key === 'cores' ? 'last' : 'first']().click();
@@ -99,22 +112,33 @@ if (only.includes('controls')) {
       else if (c.type === 'pixels') { await box.locator('.scene-pixels button').nth(4).click(); await box.locator('.scene-pixels button').nth(6).click(); }
       else if (c.type === 'cables') await box.locator(`[aria-label="${c.label}"] button:visible`).first().click();
       else if (c.type === 'text') { await box.locator('input[type=text]').fill('g'); }
+      else if (c.type === 'keys') await box.locator(`[aria-label="${c.label}"] button`).last().click();
       else await box.locator('.scene-ctl .scene-next').click();
-      const now = await state(); ok(JSON.stringify(now.s) !== JSON.stringify(was.s), `${f.name}: ${c.label} changes something`); ok(now.read !== was.read, `${f.name}: ${c.label} changes the words: ${now.read}`); ok(differs(before, await look()), `${f.name}: ${c.label} changes the picture`);
+      const now = await state(); ok(JSON.stringify(now.s) !== JSON.stringify(was.s), `${f.name}: ${c.label} changes something`); const says = [].concat(MODELS[f.model].read(now.s).text).join(' '), flat = now.read.replace(/\s+/g, ' ').trim(); ok(flat === says.replace(/\s+/g, ' ').trim(), `${f.name}: ${c.label}: the page says "${flat}", not "${says}"`); told ||= now.read !== was.read; ok(differs(before, await look()), `${f.name}: ${c.label} changes the picture`);
     }
+    ok(told, f.name + ': the words follow the controls');
     // tapping the picture does the same job as the buttons
-    if (['bits', 'rle', 'cables', 'gates'].includes(f.model)) {
+    if (['bits', 'rle', 'cables', 'gates', 'paging', 'compile', 'float', 'kmap'].includes(f.model)) {
       await centre(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await look();
       const spot = await p.evaluate(() => { const F = MskScenes.active; for (let y = .05; y < 1; y += .03) for (let x = .05; x < 1; x += .03) if (MskScenes.stage.pick(F.steps[F.at].beat, x, y)) return [x, y]; });
       if (!ok(spot, f.name + ' has something to tap')) continue;
       await p.mouse.click(r.x + r.width * spot[0], r.y + r.height * spot[1]);
       ok(JSON.stringify((await state()).s) !== JSON.stringify(was.s), f.name + ': tapping the picture works');
     }
-    await box.locator('button', { hasText: 'Reset' }).click(); const back = await state(); const start = first(f); ok(Object.keys(start).every(k => back.s[k] === start[k]), f.name + ' resets');
+    await box.locator('button', { hasText: 'Reset' }).click(); const back = await state(); const start = tidy(f); ok(Object.keys(start).every(k => JSON.stringify(back.s[k]) === JSON.stringify(start[k])), `${f.name} resets: ${JSON.stringify(back.s)}`);
     await box.locator('.scene-stage').focus(); await p.keyboard.press('ArrowRight'); ok((await state()).az !== 0, f.name + ' turns with the arrow keys');
+    if (f.course === 'ks5') { const last = box.locator('.scene-bar button').last(); await last.focus(); await p.waitForTimeout(60); const [s, q] = [await box.locator('.scene-stage').boundingBox(), await last.boundingBox()]; ok(s.y > 40 && s.y < 100 && q.y >= s.y + s.height - 1 && q.y + q.height <= 801, `${f.name}: the picture stays in view above the last button: ${JSON.stringify([s, q])}`); }
     if (await p.evaluate(() => { const F = MskScenes.active; F.t = 0; F.fig.scrollIntoView({ block: 'center', behavior: 'instant' }); return F.playing; })) { await p.evaluate(() => MskScenes.active.play.click()); ok(!(await state()).playing, f.name + ' pauses'); }
   }
-  if (part === 1) {
+  if (part === 1 && has('ks5')) {
+    at = 'a level steps'; const t = 'structure-and-function-of-the-processor', mine = by(t).filter(f => !f.model), a = mine.find(f => f.steps.length > 2), z = mine.find(f => f.no !== a.no); await open(p, t); await centre(p, a.name); await drawn(p, a.name); const box = p.locator('#scene-' + a.name);
+    for (let i = 1; i < a.steps.length; i++) await box.locator('button', { hasText: 'Next' }).click(); ok(await box.locator('button', { hasText: 'Next' }).isDisabled() && (await state()).at === a.steps.length - 1, 'Next goes to the end'); ok((await box.locator('li:visible').innerText()).replace(/\s+/g, ' ').includes(a.steps[a.steps.length - 1].text), 'words of the last step');
+    const r = await box.locator('.scene-stage').boundingBox(); await p.mouse.move(r.x + 200, r.y + 100); await p.mouse.down(); await p.mouse.move(r.x + 420, r.y + 100, { steps: 4 }); await p.mouse.up(); const v = (await state()).az; ok(v < -10 && v >= -a.turn, 'dragging turns it, and not too far: ' + v);
+    await centre(p, z.name); ok(await drawn(p, z.name), `a figure from another lesson (${a.no}, then ${z.no}) opens`); ok(await p.evaluate(() => document.querySelectorAll('.scene-canvas').length) === 1, 'one 3D picture on the page');
+    await p.evaluate(() => { const F = MskScenes.active; F.t = 1e3; }); await p.waitForTimeout(1200); ok(!(await state()).playing, 'it stops by itself');
+    await p.evaluate(() => MskScenes.stage.gl.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))); ok(await p.evaluate(() => document.querySelectorAll('.is-flat').length > 0 && !document.querySelector('.scene canvas')), 'losing 3D goes back to the pictures');
+  }
+  if (part === 1 && has('ks4')) {
     at = 'cpu-parts'; await open(p, 'architecture-of-the-cpu'); await centre(p, 'cpu-parts'); await drawn(p, 'cpu-parts'); const box = p.locator('#scene-cpu-parts');
     await box.locator('button', { hasText: 'Next' }).click(); let s = await state(); ok(s.at === 1, 'Next'); ok(await box.locator('li:visible').innerText() !== '', 'words of the step');
     await box.locator('button', { hasText: 'Next' }).click(); await box.locator('button', { hasText: 'Next' }).click(); ok(await box.locator('button', { hasText: 'Next' }).isDisabled(), 'Next stops at the end'); ok(await p.evaluate(() => document.activeElement.textContent) === 'Back', 'focus is not lost');
@@ -128,12 +152,23 @@ if (only.includes('controls')) {
   await p.context().close();
 }
 
-if (only.includes('calm')) {
+if (only.includes('calm') && has('ks5')) { // with reduced motion a change goes straight to the finished picture
+  let at = 'calm a level'; const p = await page({ reducedMotion: 'reduce' }, () => at); await open(p, 'algorithms-and-complexity'); await centre(p, 'a-try-sort-race'); ok(await drawn(p, 'a-try-sort-race'), 'reduced motion draws an A Level figure');
+  const same = () => p.evaluate(async () => { const F = MskScenes.active, S = MskScenes.stage, see = () => { const c = document.createElement('canvas'); c.width = 80; c.height = 45; const g = c.getContext('2d'); S.draw(F.steps[0].beat, F.t, true); [...S.canvas.children].forEach(q => g.drawImage(q, 0, 0, 80, 45)); return [...g.getImageData(0, 0, 80, 45).data]; }, a = see(), t = F.t; await new Promise(r => setTimeout(r, 900)); const b = see(); return { still: a.every((v, i) => Math.abs(v - b[i]) < 6) && F.t === t && !F.playing, a }; });
+  const one = await same(); ok(one.still, 'nothing moves by itself'); await p.locator('#scene-a-try-sort-race button', { hasText: 'Reversed' }).click(); await p.waitForTimeout(500); const two = await same(); ok(two.still && two.a.some((v, i) => Math.abs(v - one.a[i]) > 40), 'a change goes straight to its result'); await p.context().close();
+}
+if (only.includes('flat') && has('ks5')) {
+  let at = 'flat a level'; const p = await page({}, () => at); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+  await open(p, 'databases'); await centre(p, 'a-try-query'); await p.waitForFunction(() => MskScenes.dead, null, { timeout: 30000 }).catch(() => {}); ok(await p.evaluate(() => MskScenes.dead && !!document.querySelector('#scene-a-try-query.is-flat')), 'no 3D: A Level pictures instead');
+  const box = p.locator('#scene-a-try-query'); await box.locator('button', { hasText: 'Grade ASC' }).click(); ok(/Chloe, Aisha and Ella/.test(await box.locator('.scene-read').innerText()), 'the controls still answer: ' + await box.locator('.scene-read').innerText()); await p.context().close();
+  const f = figs.find(f => f.course === 'ks5' && f.steps.length > 3), c = await b.newContext({ javaScriptEnabled: false }), q = await c.newPage(); await q.goto(`${BASE}/ks5/${f.topic}/`); ok(await q.locator(`#scene-${f.name} li:visible`).count() === f.steps.length, 'without scripts every A Level step is listed'); await c.close();
+}
+if (only.includes('calm') && has('ks4')) {
   let at = 'calm'; const p = await page({ reducedMotion: 'reduce' }, () => at); await open(p, 'searching-and-sorting'); await centre(p, 'bubble-sort'); ok(await drawn(p, 'bubble-sort'), 'reduced motion draws the end of a step');
   const s = await p.evaluate(async () => { const F = MskScenes.active, a = F.t; await new Promise(r => setTimeout(r, 900)); return { a, b: F.t, d: MskScenes.stage.dur(F.steps[0].beat), p: F.playing }; }); ok(s.a === s.b && s.a === s.d && !s.p, 'nothing moves by itself: ' + JSON.stringify(s));
   await p.locator('#scene-bubble-sort button', { hasText: 'Play' }).click(); await p.waitForTimeout(700); ok(await p.evaluate(() => MskScenes.active.playing), 'Play still plays it'); await p.context().close();
 }
-if (only.includes('flat')) {
+if (only.includes('flat') && has('ks4')) {
   let at = 'flat'; const p = await page({}, () => at); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
   await open(p, 'boolean-logic'); await centre(p, 'gate-lab'); await p.waitForFunction(() => MskScenes.dead, null, { timeout: 20000 }).catch(() => {}); ok(await p.evaluate(() => MskScenes.dead && !!document.querySelector('#scene-gate-lab.is-flat')), 'no 3D: pictures instead');
   const box = p.locator('#scene-gate-lab'); await box.locator('button', { hasText: 'OR' }).first().click(); ok(/1 OR 0 = 1/.test(await box.locator('.scene-read').innerText()), 'the controls still answer');
@@ -141,5 +176,5 @@ if (only.includes('flat')) {
   const c = await b.newContext({ javaScriptEnabled: false }), q = await c.newPage(); await q.goto(`${BASE}/ks4/computer-science/boolean-logic/`); ok(await q.locator('#scene-alarm li:visible').count() === 4, 'without scripts every step is listed'); await c.close();
 }
 await b.close(); srv.close();
-console.log(bad ? `${bad} of ${n} checks failed` : `3D figures in the browser (${only}, part ${part}/${parts}): ${n} checks passed`);
+console.log(bad ? `${bad} of ${n} checks failed` : `3D figures in the browser (${opt.course || 'both courses'}, ${only}, part ${part}/${parts}): ${n} checks passed`);
 process.exit(bad ? 1 : 0);

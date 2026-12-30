@@ -61,7 +61,7 @@ export default function check(ok, read) {
   // ---- every query, against a real database
   const asked = []; for (const pick of ['all', 'two', 'one']) for (const where in A.WHERE) for (const order in A.ORDER) asked.push({ pick, where, order });
   const got = JSON.parse(execFileSync('python3', ['-c', 'import json,sqlite3,sys\nq=json.load(sys.stdin)\nd=sqlite3.connect(":memory:")\nd.execute("create table Students(Name text, Year int, Grade int)")\nd.executemany("insert into Students values(?,?,?)",q["rows"])\nprint(json.dumps([d.execute(s).fetchall() for s in q["sql"]]))'], { input: JSON.stringify({ rows: A.STUDENTS, sql: asked.map(q => A.query(q).sql.join(' ')) }) }));
-  asked.forEach((st, i) => { const q = A.query(st), mine = q.rows.map(r => q.fields.map(f => A.STUDENTS[r][f])); ok(JSON.stringify(mine) === JSON.stringify(got[i]), q.sql.join(' ') + ' gives ' + JSON.stringify(mine)); ok(read('sql', st).t.startsWith(`${got[i].length} rows of 6: ${got[i].map(r => r[0]).join(', ').replace(/, (\w+)$/, ' and $1')}.`), 'rows in words'); });
+  asked.forEach((st, i) => { const q = A.query(st), mine = q.rows.map(r => q.fields.map(f => A.STUDENTS[r][f])); ok(JSON.stringify(mine) === JSON.stringify(got[i]), q.sql.join(' ') + ' gives ' + JSON.stringify(mine)); ok(read('sql', st).t.startsWith(`${got[i].length} rows of 6, with ${{ all: 'every field', two: 'Name and Grade', one: 'Name' }[st.pick]}: ${got[i].map(r => r[0]).join(', ').replace(/, (\w+)$/, ' and $1')}.`), 'rows in words'); });
   ok(new Set(A.STUDENTS.map(r => r[2])).size === 6, 'no two students share a grade, so the order is never a matter of chance');
   // ---- PageRank: the ranks have to satisfy the formula
   for (let v = 0; v < 64; v++) {
