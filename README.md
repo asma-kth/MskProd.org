@@ -662,7 +662,7 @@ place on the page, the title, one sentence for each step and the controls.
 * `tools/scenes/models.js` and `tools/scenes/alevel/models.js` hold the sums behind the interactive figures, kept
   apart from the drawing so that they can be tested.
 
-The A Level figures use the school palette on a dark card. Each family of lessons has its own blue, pink or green, and
+The A Level figures use a palette of twelve strong colours on a dark card. Each family of lessons has its own blue, pink or green, and
 yellow marks the one thing to look at. The colours are set in `static/css/scene.css` (`.scene.pro`) and in the studio.
 
 After changing a scene:
