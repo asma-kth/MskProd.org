@@ -99,14 +99,19 @@ function first(f) { const s = {}; for (const c of f.controls || []) { if (c.type
 if (only.includes('controls')) {
   let at = ''; const p = await page({ viewport: { width: 700, height: 800 } }, () => at);
   const state = () => p.evaluate(() => { const F = MskScenes.active; return { s: { ...F.state }, read: F.read ? F.read.innerText : '', az: F.goal ? F.goal.az : F.view.az, at: F.at, playing: F.playing, t: F.t }; });
-  const look = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage, b = F.steps[F.at].beat; S.draw(b, S.dur(b) + .5, true); S.draw(b, S.dur(b) + .5, true); const c = document.createElement('canvas'); c.width = 160; c.height = 120; const g = c.getContext('2d'); (S.gl ? [...S.canvas.children] : [S.canvas]).forEach(q => g.drawImage(q, 0, 0, 160, 120)); return [...g.getImageData(0, 0, 160, 120).data]; });
-  const differs = (a, b) => a.some((v, i) => Math.abs(v - b[i]) > 24);
+  // the same moment drawn with two sets of settings: a difference can only come from the settings
+  const differ = (a, b) => p.evaluate(([a, b]) => {
+    const F = MskScenes.active, S = MskScenes.stage, id = F.steps[F.at].beat, r = F.box.getBoundingClientRect(), keep = { ...S.state }, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = 480; c.height = 300;
+    S.resize(Math.round(r.width), Math.round(r.height), r.width); if (S.lighter) S.lighter(true);
+    const see = q => { Object.assign(S.state, q); S.draw(id, S.dur(id) + .5, true); S.draw(id, S.dur(id) + .5, true); g.clearRect(0, 0, 480, 300); (S.gl ? [...S.canvas.children] : [S.canvas]).forEach(e => g.drawImage(e, 0, 0, 480, 300)); return g.getImageData(0, 0, 480, 300).data; }, x = see(a), y = see(b);
+    Object.assign(S.state, keep); return x.some((v, i) => Math.abs(v - y[i]) > 24);
+  }, [a, b]);
   for (const f of mine(figs.filter(f => f.model))) {
     at = f.name; await open(p, f.topic); await centre(p, f.name); if (!ok(await drawn(p, f.name), f.name + ' is drawn')) continue;
-    const box = p.locator('#scene-' + f.name); let told = false;
+    const box = p.locator('#scene-' + f.name), one = (await state()).s; let told = false; ok(!await differ(one, one), f.name + ' looks the same twice');
     for (const c of f.controls) {
       if (c.when) { const e = box.locator('.scene-ctl > *').nth(f.controls.indexOf(c)); const other = f.controls.find(x => x.key === c.when[0]), by = v => box.locator(`[aria-label="${other.label}"] button`).nth(other.values.indexOf(v)); await by(other.values.find(v => v !== c.when[1])).click(); ok(!await e.isVisible(), `${f.name}: ${c.label} is hidden when it does nothing`); await by(c.when[1]).click(); ok(await e.isVisible(), `${f.name}: ${c.label} appears when it is needed`); }
-      const was = await state(), before = await look();
+      const was = await state();
       if (c.type === 'range') { await box.locator('input[type=range]').nth(f.controls.filter(x => x.type === 'range').indexOf(c)).focus(); await p.keyboard.press('ArrowRight'); if ((await state()).s[c.key] === was.s[c.key]) await p.keyboard.press('ArrowLeft'); await p.keyboard.press('PageUp'); }
       else if (c.type === 'choice') await box.locator(`[aria-label="${c.label}"] button[aria-pressed=false]`)[c.key === 'cores' ? 'last' : 'first']().click();
       else if (c.type === 'switches') { await box.locator(`[aria-label="${c.label}"] button`).first().focus(); await p.keyboard.press('Space'); await box.locator(`[aria-label="${c.label}"] button`).nth(1).click(); }
@@ -115,12 +120,12 @@ if (only.includes('controls')) {
       else if (c.type === 'text') { await box.locator('input[type=text]').fill('g'); }
       else if (c.type === 'keys') await box.locator(`[aria-label="${c.label}"] button`).last().click();
       else await box.locator('.scene-ctl .scene-next').click();
-      const now = await state(); ok(JSON.stringify(now.s) !== JSON.stringify(was.s), `${f.name}: ${c.label} changes something`); const says = [].concat(MODELS[f.model].read(now.s).text).join(' '), flat = now.read.replace(/\s+/g, ' ').trim(); ok(flat === says.replace(/\s+/g, ' ').trim(), `${f.name}: ${c.label}: the page says "${flat}", not "${says}"`); told ||= now.read !== was.read; ok(differs(before, await look()), `${f.name}: ${c.label} changes the picture`);
+      const now = await state(); ok(JSON.stringify(now.s) !== JSON.stringify(was.s), `${f.name}: ${c.label} changes something`); const says = [].concat(MODELS[f.model].read(now.s).text).join(' '), flat = now.read.replace(/\s+/g, ' ').trim(); ok(flat === says.replace(/\s+/g, ' ').trim(), `${f.name}: ${c.label}: the page says "${flat}", not "${says}"`); told ||= now.read !== was.read; ok(await differ(was.s, now.s), `${f.name}: ${c.label} changes the picture`);
     }
     ok(told, f.name + ': the words follow the controls');
     // tapping the picture does the same job as the buttons
     if (['bits', 'rle', 'cables', 'gates', 'paging', 'compile', 'float', 'kmap'].includes(f.model)) {
-      await centre(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await look();
+      await centre(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await differ(was.s, was.s);
       const spot = await p.evaluate(() => { const F = MskScenes.active; for (let y = .05; y < 1; y += .03) for (let x = .05; x < 1; x += .03) if (MskScenes.stage.pick(F.steps[F.at].beat, x, y)) return [x, y]; });
       if (!ok(spot, f.name + ' has something to tap')) continue;
       await p.mouse.click(r.x + r.width * spot[0], r.y + r.height * spot[1]);
@@ -157,12 +162,12 @@ if (only.includes('slow')) { // a slow device draws with less detail, never draw
   await Promise.all([['ks4', 'searching-and-sorting', 'bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-try-sort-race']].filter(q => has(q[0])).map(async ([, t, name]) => {
     const at = 'slow ' + name, p = await page({ viewport: { width: 420, height: 800 }, deviceScaleFactor: 2 }, () => at); await open(p, t); await centre(p, name); ok(await drawn(p, name), at + ': is drawn');
     // every picture takes at least 70 ms, whatever computer runs the test
-    await p.evaluate(() => { const S = MskScenes.stage, draw = S.draw, q = window.Q = { all: 0, now: 0, most: 0, size: new Set() }; S.draw = (...a) => { const t = performance.now(), out = draw(...a); while (performance.now() - t < 70); q.all++; q.now++; q.size.add((S.gl || S.canvas).width); return out; }; const f = () => { q.most = Math.max(q.most, q.now); q.now = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
-    const see = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage; return { css: F.box.getBoundingClientRect().width, now: (S.gl || S.canvas).width, least: Math.min(...Q.size), most: Q.most, all: Q.all }; }), controls = name.includes('try');
+    await p.evaluate(() => { const S = MskScenes.stage, draw = S.draw, q = window.Q = { all: 0, now: 0, most: 0, size: new Set(), full: [] }; let last = 0; S.draw = (...a) => { const t = performance.now(), w = (S.gl || S.canvas).width, out = draw(...a); while (performance.now() - t < 70); q.all++; q.now++; if (last && w === Math.max(...q.size)) q.full.push(t - last); last = t; q.size.add(w); return out; }; const f = () => { q.most = Math.max(q.most, q.now); q.now = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    const see = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage; return { css: F.box.getBoundingClientRect().width, now: (S.gl || S.canvas).width, least: Math.min(...Q.size), most: Q.most, all: Q.all, cost: Math.round(Q.full.slice(0, 14).sort((a, b) => a - b)[7] || 0) }; }), controls = name.includes('try');
     await p.waitForFunction(c => (c ? Q.all > 60 : MskScenes.active.done && !MskScenes.active.playing), controls, { timeout: 60000 }).catch(() => ok(false, at + ': comes to rest'));
     if (!controls) await p.waitForFunction(() => (MskScenes.stage.gl || MskScenes.stage.canvas).width >= MskScenes.active.box.getBoundingClientRect().width * 2 - 2, null, { timeout: 15000 }).catch(() => {});
     const r = await see(), say = at + ' ' + JSON.stringify(r);
-    ok(r.most === 1, 'one picture at a time: ' + say); ok(Math.abs(r.least - r.css * (controls ? 1 : .75)) < 2, 'less detail while it moves: ' + say); if (!controls) ok(Math.abs(r.now - r.css * 2) < 3, 'every pixel at rest: ' + say);
+    ok(r.most === 1, 'one picture at a time: ' + say); ok(Math.abs(r.least - r.css * (controls ? 1 : .75)) < 2, 'less detail while it moves: ' + say); if (!controls) ok(r.cost > 900 ? r.now > r.least : Math.abs(r.now - r.css * 2) < 3, 'every pixel at rest: ' + say);
     if (!controls) { await p.locator(`#scene-${name} button`, { hasText: 'Replay' }).click(); await p.waitForTimeout(600); ok((await see()).now < r.css, 'less detail again when it plays: ' + at); }
     await p.context().close();
   }));

@@ -655,6 +655,7 @@ place on the page, the title, one sentence for each step and the controls.
 * `static/img/scenes/` has a still picture of every step, so a page works with no 3D and when it is printed.
 * `static/js/scene.js` is the small player (steps, turning, playing, controls). It fetches the 3D only when a figure
   comes into view, and a page has one 3D canvas that moves to the figure being read.
+  A slow device gets less detail while things move and the full picture once they stop.
 * `static/js/scenes/` is built by `tools/scenes/build.mjs` from the lesson studio, which is kept in its own private
   repository, and from the scenes made for these pages. `live.js` is the GCSE stage, with its extra scenes in
   `tools/scenes/extra/`. `alevel.js` is the A Level stage, with its extra scenes in `tools/scenes/alevel/`.

@@ -167,9 +167,9 @@ function fit(F) { if (live(F)) { dress(F); F.awake = performance.now() + 50; loo
 // a slow device gets fewer pixels and, where the stage can, a simpler finish
 function lower(F) { const w = size(F)[0]; do quality++; while (quality < lowest(F) && size(F)[0] === w && !(stage.lighter && quality === 2)); fit(F); }
 
-// at rest there is time for one picture with every pixel, unless a single one takes more than half a second
+// at rest there is time for one picture with every pixel, unless a single one takes more than a second
 function sharpen() {
-  const F = active, best = paces.findIndex(m => m < .5), now = quality; if (!F || !stage || raf || document.hidden || best < 0 || best >= now) return;
+  const F = active, best = paces.findIndex(m => m < 1), now = quality; if (!F || !stage || raf || document.hidden || best < 0 || best >= now) return;
   quality = best; dress(F); quality = now; sharp = true; stage.draw(F.steps[F.at].beat, F.t, calm.matches && !F.forced);
 }
 

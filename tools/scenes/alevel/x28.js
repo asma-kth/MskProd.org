@@ -14,7 +14,7 @@ export default scenes(add => add('try-factorial', { kind: 'gloss', view: { x: [-
     frame.forEach((g, i) => {
       const v = q.frames[i], here = i < up && i < k, r = k - 1 - i, home = i < k && q.ok && back >= r; if (!here) g.put(0, Y(i) + 5, 0); else g.go(0, Y(i), 0, { d: .3 }); g.show(here);
       const stop = q.ok && i === k - 1, now = !q.ok ? up === FRAMES && T > FRAMES : (up === i + 1 && back < 0) || (home && back < r + 1);
-      g.s.paint([v, home, stop, st.base, now].join(), (c, w, hh) => { const z = 1.02; type(c, `factorial(${v})`, .45, hh / 2 + .04, z, { mono: true, w: 700, col: now ? (q.ok ? Q.hi : Q.no) : '#F5F6F8' }); type(c, home ? `returns ${n(got[i])}` : stop ? 'base case' : `${v} * factorial(${v - 1})`, w - .3, hh / 2 + .04, z * .94, { mono: true, w: 700, al: 'right', col: home ? Q.b : '#AEB6C3' }); });
+      g.s.paint([v, home, stop, st.base, now].join(), (c, w, hh) => { const z = 1.02; type(c, `factorial(${v})`, .45, hh / 2 + .04, z, { mono: true, w: 700, col: now ? (q.ok ? Q.hi : Q.no) : '#F5F6F8' }); type(c, home ? `${stop ? `n ${st.base} 1: ` : ''}returns ${n(got[i])}` : stop ? 'base case' : `${v} * factorial(${v - 1})`, w - .3, hh / 2 + .04, z * .94, { mono: true, w: 700, al: 'right', col: home ? Q.b : '#AEB6C3' }); });
       const o = g.on.to(now || home ? 1 : .2); edge[i].emissive.set(!q.ok && T > FRAMES ? Q.no : home ? Q.b : Q.a); edge[i].emissiveIntensity = .4 + 1.8 * o;
     });
     const over = !q.ok && T > FRAMES; top.material.emissiveIntensity = over ? 1.6 : .25;

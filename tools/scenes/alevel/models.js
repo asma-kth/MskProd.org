@@ -301,7 +301,7 @@ export const ALEVEL = {
   } },
   factorial: { read(st) {
     const q = calls(st), k = q.frames.length;
-    if (q.ok) return { text: [`factorial(${st.num}) = ${n(q.value)}`, k === 1 ? 'The base case answers at once: 1 stack frame.' : `${k} stack frames, then the answers come back down.`] };
+    if (q.ok) return { text: [`factorial(${st.num}) = ${n(q.value)}`, st.base === '==' ? `${k} stack frame${k === 1 ? '' : 's'}. It works here, so now try 0.` : k === 1 ? 'The base case answers at once: 1 stack frame.' : `${k} stack frames, then the answers come back down.`] };
     return { text: ['Stack overflow', st.base === '==' ? 'n is already below 1, so it never equals 1 and the calls never stop.' : 'There is no base case, so the calls never stop.'] };
   } },
   growth: { read(st) {
