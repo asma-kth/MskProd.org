@@ -1,6 +1,7 @@
 // The rules behind the interactive scenes, kept apart from the drawing so they can be tested.
 // read(state) gives the words under the picture. tidy(state) keeps the state sensible.
-const n = x => x.toLocaleString('en-GB'), s = (k, one, many) => n(k) + ' ' + (k === 1 ? one : many || one + 's');
+import { n, s } from './words.js';
+import { ALEVEL } from './alevel/models.js';
 
 export const cores = st => (st.split ? st.cores : 1);
 export const byte = st => [128, 64, 32, 16, 8, 4, 2, 1].reduce((t, v) => t + (st['b' + v] ? v : 0), 0);
@@ -65,6 +66,7 @@ export function judge(v) {
 export const logic = { AND: (a, b) => a && b, OR: (a, b) => a || b, NOT: a => !a };
 
 export const MODELS = {
+  ...ALEVEL,
   cpu: { read(st) {
     const c = cores(st), hz = c * st.ghz;
     return { text: [`${s(c, 'core')} working × ${st.ghz} GHz = ${n(hz)} billion cycles a second in total.`,

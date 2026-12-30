@@ -46,6 +46,9 @@ cache | Cache | L1 cache takes about 4 cycles to reach. RAM takes about 250. | C
 seq | One at a time | Three instructions take nine cycles. | A grid where each instruction finishes fetch, decode and execute before the next one starts.
 pipe | Overlapped | While one is executed, the next is decoded and a third is fetched: five cycles. | The same three instructions overlap and finish in cycle 5.
 flush | Pipeline flush | The first instruction branches, so the two behind it are thrown away. | Two instructions are faded out, and the branch target starts in cycle 4.
+= Performance and architectures > Pipelining | try-pipelining | Try it: a pipeline with three stages | a03
+try-pipe | Your turn | Switch the pipeline on and off, then make instruction 2 branch. | Rows of fetch, decode and execute tiles on a grid of clock cycles. Each row starts one cycle after the row above.
+! pipe | [{"type":"range","key":"count","label":"Instructions","values":[3,4,5],"names":["3","4","5"],"start":4},{"type":"switches","key":"opt","label":"Switch on","keys":["pipe","jump"],"names":["Pipeline","Instruction 2 branches"],"start":[true,false]}]
 = Performance and architectures > Von Neumann against Harvard | architectures | Von Neumann and Harvard | a03
 vn | Von Neumann | One memory and one data bus, so only one thing can be fetched at a time. | A CPU joined by one address bus and one data bus to a single memory of instructions and data.
 harvard | Harvard | Separate memories and buses, so both can be fetched at once. | A CPU with its own buses to an instruction memory and to a data memory.
@@ -75,6 +78,9 @@ multi | Multicore | Each core can run a different program. | Four cores running 
 amdahl | Amdahl's law | With 5% that must run in order, 1,024 cores are only about 20 times faster. | A graph of speed against cores, with curves for 95%, 90% and 50% parallel work levelling off.
 depend | Data dependency | This job needs the answer from Job 2, so it has to wait. | Jobs 1, 2 and 4 start at once on their cores, and the job on core 3 starts later.
 talk | Overhead | More cores means more messages between them. | Eight cores in a ring, with lines joining every pair.
+= GPUs and parallel systems > Multicore and parallel systems | try-amdahl | Try it: Amdahl's law | a05
+try-amdahl | Your turn | Add cores, then change how much of the job can be shared out. | A long bar for 1 core above a much shorter bar for 8 cores, with a processor below divided into 8 cores.
+! amdahl | [{"type":"range","key":"cores","label":"Cores","values":[1,2,4,8,16,32,64,128,256,512,1024],"names":["1","2","4","8","16","32","64","128","256","512","1,024"],"start":8},{"type":"choice","key":"share","label":"How much can be shared out","values":[50,75,90,95,99],"names":["50%","75%","90%","95%","99%"],"start":90}]
 
 @ input-output-and-storage
 = Devices and how they work > Input devices | optical-mouse | Inside an optical mouse | a06 | free
@@ -102,6 +108,9 @@ ram | DRAM and SRAM | DRAM leaks and must be refreshed. SRAM holds steady. | A g
 power | Power off | RAM loses everything. ROM still holds the bootstrap. | Three empty RAM slots beside ROM, which still holds the bootstrap and the device firmware.
 = Storage > Virtual storage | virtual-memory | Virtual memory | a07
 virtual | Swapped out | RAM is full, so page 2 moves to the page file and page 5 takes its place. | RAM holds pages 1, 5, 3 and 4. Page 2 is in the page file on the SSD.
+= Storage > Virtual storage | try-paging | Try it: three pages of RAM | a07
+try-paging | Your turn | Open pages and see which one makes room. Then open 1, 2, 3, 4 again and again. | Pages 1, 2 and 3 are in RAM. Pages 4, 5 and 6 wait in the page file, and page 1 is marked as next to leave.
+! paging | [{"type":"keys","key":"open","label":"Open a page","values":[1,2,3,4,5,6],"names":["1","2","3","4","5","6"]}]
 
 @ systems-software
 = Memory management and scheduling > Memory management | paging | Paging and segmentation | a08
@@ -114,6 +123,9 @@ sjf | Shortest job first | The shortest job goes first, and the average wait fal
 rr | Round robin | Every job gets the same time slice in turn, so nobody is left out. | A, B and C take turns in slices of 2, with an average wait of 5.0.
 srt | Shortest remaining time | C arrives needing only 1, so it interrupts B. | A is interrupted by B, and B is interrupted by C. Then B finishes, and A finishes last.
 mlfq | Multi level feedback queues | Short jobs stay at high priority, and long ones move down. | Three queues: music and typing are high, backup is medium and export is low.
+= Memory management and scheduling > Scheduling | try-scheduling | Try it: four jobs, one processor | a08
+try-sched | Your turn | Change the rule and see which job has to wait. | A chart of 12 units of time. Jobs A, B, C and D each have a row that shows when they wait and when they run.
+! sched | [{"type":"choice","key":"how","label":"Scheduling rule","values":["fcfs","sjf","srt","rr1","rr2"],"names":["First come, first served","Shortest job first","Shortest remaining time","Round robin, slice 1","Round robin, slice 2"],"start":"fcfs"},{"type":"choice","key":"start","label":"Jobs arrive","values":["spread","together"],"names":["One by one","All at once"],"start":"spread"}]
 = Types of operating system and other functions > Types | os-types | Five types of operating system | a09
 tasking | Multi tasking | One core switches between programs so fast that they seem to run together. | Coloured blocks for browser, music, code and export take turns on one core.
 users | Multi user | Several people use one system at once, and it shares out the resources. | Three laptops in front of one group of servers.
@@ -142,6 +154,9 @@ tree | Syntax analysis | The tokens are checked and built into an abstract synta
 reject | Errors | Code that breaks the grammar, or mixes up its types, is rejected. | Three bad lines, labelled value missing, never declared and wrong type.
 codegen | Code generation | The tree is turned into machine instructions. | Five instructions: LOAD, LOAD, MUL, ADD and STORE.
 optimise | Optimisation | 2 * 3 is always 6, so five instructions become three. | The five instructions beside a shorter version with only LOAD, ADD and STORE.
+= Translators and the stages of compilation > The stages of compilation | try-compiler | Try it: where does it stop? | a10
+try-compile | Your turn | Choose a line of code, then follow it through the stages. | The line total = price + 2 * 3 above four stages. Its 7 tokens are drawn as a syntax tree.
+! compile | [{"type":"choice","key":"line","label":"Line of code","values":["good","symbol","gap","name","type"],"names":["Correct","Strange symbol","Missing value","Undeclared name","Wrong type"],"start":"good"},{"type":"choice","key":"stage","label":"Stage","values":[1,2,3,4],"names":["Lexical analysis","Syntax analysis","Code generation","Optimisation"],"start":2}]
 = Translators and the stages of compilation > Linkers, loaders and libraries | linking-loading | Linking and loading | a10
 linking | Static or dynamic | Static linking copies the library into every program. Dynamic linking shares one. | Programs A, B and C each with a library copy, beside three programs that share one library.
 loader | Loader | It copies the program from storage into RAM and fills in the addresses. | An SSD holding program.exe is joined by a loader to a stick of RAM.
@@ -181,6 +196,9 @@ immediate | Immediate | The operand is the value: 5 goes straight to the accumul
 direct | Direct | The operand is the address of the value: address 5 holds 8. | LDA 5 reads address 5, and the ACC gets 8.
 indirect | Indirect | Address 5 holds 8, so the value is found at address 8. | LDA (5) reads address 5, follows it to address 8, and the ACC gets 42.
 indexed | Indexed | 5 plus the 2 in the index register gives address 7. | LDA 5,X with X = 2 reads address 7, and the ACC gets 30.
+= Little Man Computer and addressing modes > Addressing modes | try-addressing | Try it: find the value | a13
+try-address | Your turn | Change the mode and follow the path to the value. | The instruction ADD (60) leads to address 60, which holds 64. Address 64 holds 62, which goes to the accumulator.
+! address | [{"type":"choice","key":"mode","label":"Addressing mode","values":["immediate","direct","indirect","indexed"],"names":["Immediate","Direct","Indirect","Indexed"],"start":"indirect"},{"type":"range","key":"op","label":"Operand","values":[60,61,62,63],"names":["60","61","62","63"],"start":60},{"type":"range","key":"x","label":"Index register X","values":[0,1,2],"names":["0","1","2"],"start":1}]
 
 @ compression-encryption-and-hashing
 = Compression > Lossy and lossless | lossy-lossless | One photo, three files | a14 | castle
@@ -207,6 +225,9 @@ verify | Verify | The public key gives back the hash, to compare with a new hash
 cert | Certificate | A certificate authority confirms who the public key belongs to. | A screen with a digital certificate for bank.example and a valid signature.
 = Encryption and hashing > Hashing | hash-avalanche | The avalanche effect | a15
 hash | One letter changed | A tiny change gives a completely different hash. | The hashes of hello and Hello, with nothing in common.
+= Encryption and hashing > Hashing | try-hashing | Try it: change one letter | a15
+try-hash | Your turn | Type a message, then change one letter. This is real SHA-256. | A message above 256 tiles, one for each bit of its hash, with the same hash written in hex beside them.
+! hash | [{"type":"text","key":"text","label":"Message","max":24,"start":"Pay Sam £10"}]
 = Encryption and hashing > Uses | password-salt | Storing passwords | a15
 same | Without a salt | The same password gives the same hash, so one crack opens both. | Aisha and Ben have identical stored hashes.
 salt | With a salt | A random value for each user makes every stored hash different. | Every user has a salt, and no two stored hashes match.
@@ -233,6 +254,9 @@ select | SELECT, FROM, WHERE | Choose the fields, the table, then the rows. | SE
 like | LIKE and OR | 'K%' matches a K followed by anything. | A query with LIKE 'K%' OR plays > 4000 picks out Kite and Ember.
 join | JOIN | Rows are matched where both ArtistIDs are equal. | Track and Artist are joined to give a table of titles and names.
 nested | A query inside a query | The inner query runs first, and gives its answer to the outer one. | The inner query finds A1, and the outer query lights every track by A1.
+= SQL, indexing and transactions > Querying | try-query | Try it: build a query | a17
+try-sql | Your turn | Change each part of the query and see which rows come back. | A query beside its results. Three of the six students are in Year 11, listed from the highest grade.
+! sql | [{"type":"choice","key":"pick","label":"SELECT","values":["all","two","one"],"names":["All fields","Name, Grade","Name"],"start":"two"},{"type":"choice","key":"where","label":"WHERE","values":["all","year","and","or"],"names":["No condition","Year = 11","Year = 11 AND Grade >= 7","Year = 11 OR Grade >= 7"],"start":"year"},{"type":"choice","key":"order","label":"ORDER BY","values":["none","down","up"],"names":["No order","Grade DESC","Grade ASC"],"start":"down"}]
 = SQL, indexing and transactions > Modifying | sql-modify | INSERT, DELETE and DROP | a17
 modify | Rows or the whole table | DELETE removes rows that match. DROP TABLE removes everything. | INSERT INTO, DELETE FROM and DROP TABLE, with a label: the whole table has gone.
 = SQL, indexing and transactions > Indexing | database-index | An index | a17
@@ -278,6 +302,9 @@ index | Index | The search looks in the index, not at the web itself. | The word
 votes | Whose vote? | One link from an important page can beat five from small ones. | Page X, with one link from a big news site, ranks higher than page Y with five small links.
 formula | The sum | The rank of B is shared between all the links on B. | PR(A) = (1 minus d) + d × (PR(B) / C(B) + …), with d = 0.85.
 worked | Repeated | Start every page at 1 and repeat until the ranks settle. | Three linked pages and a table: A settles at 1.16, B at 0.64 and C at 1.19.
+= Web technologies > PageRank | try-pagerank | Try it: turn links on and off | a19
+try-rank | Your turn | Turn links on and off, and watch the ranks change. | Four pages as pillars. C is the tallest and A is next, with arrows for the links between them.
+! rank | [{"type":"switches","key":"links","label":"Links","keys":["AB","AC","BC","CA","DA","DC"],"names":["A to B","A to C","B to C","C to A","D to A","D to C"],"start":[true,true,true,true,false,true]}]
 
 @ data-types-and-boolean-algebra
 = Number representation > Two's complement | twos-complement | Two's complement | a20
@@ -290,6 +317,9 @@ float | Mantissa and exponent | An exponent of 3 moves the binary point three pl
 normalise | Normalisation | The first two bits must differ, so that no bits are wasted. | 6.5 stored with two wasted zeros, above 6.5 stored starting 01.
 fpadd | Adding | Make the exponents match, then add the mantissas. | 6.5 plus 1 gives 7.5, with all three exponents equal to 0011.
 trade | The trade off | More mantissa bits give precision. More exponent bits give range. | With 8 + 4 bits the biggest number is 127. With 6 + 6 bits it is about 2 billion.
+= Number representation > Floating point | try-floating-point | Try it: move the point | a20
+try-float | Your turn | Tap the bits. The exponent says how far the binary point moves. | A mantissa of 0.11010 and an exponent of 0011. The point moves 3 places, giving 0110.10, which is 6.5.
+! float | [{"type":"switches","key":"man","label":"Mantissa","cols":6,"keys":["m0","m1","m2","m3","m4","m5"],"names":["−1","1/2","1/4","1/8","1/16","1/32"],"start":[false,true,true,false,true,false]},{"type":"switches","key":"exp","label":"Exponent","cols":4,"keys":["e0","e1","e2","e3"],"names":["−8","4","2","1"],"start":[false,false,true,true]}]
 = Number representation > Bitwise operations | bitwise-masks | Masks and shifts | a20
 mask | A mask | AND with 0000 1111 lets only the last four bits through. | A plate covers the first four bits of x, and the result is 0000 0110.
 ops | Five operations | AND keeps, OR sets, XOR flips, and a shift doubles or halves. | A table of AND, OR, XOR, shift left and shift right on 0011 0110.
@@ -308,6 +338,9 @@ simplify | Line by line | Write the law you used beside every line. | A table ta
 kmap | The map | Headings go 00, 01, 11, 10, so neighbours differ in one variable. | A 4 by 4 map with 1s down the first column and in the first three cells of row 11.
 groups | Group the 1s | Each group becomes one term, using only what stays the same. | A blue group of four and a pink group of two, with the two terms they give.
 rules | Round the edges | The four corners are neighbours, so they make one group. | A 1 in each corner of the map gives NOT B AND NOT D.
+= Boolean algebra > Karnaugh maps | try-karnaugh | Try it: fill in the map | a21
+try-kmap | Your turn | Tap a cell to put a 1 in it. The groups and the simplest form update as you go. | A four by four Karnaugh map. The four corners make one group and the row for 11 makes another.
+! kmap | [{"type":"switches","key":"cells","label":"Cells, named by A, B, C and D","cols":4,"keys":["k0","k1","k3","k2","k4","k5","k7","k6","k12","k13","k15","k14","k8","k9","k11","k10"],"names":["0000","0001","0011","0010","0100","0101","0111","0110","1100","1101","1111","1110","1000","1001","1011","1010"],"start":[true,false,false,true,false,false,false,false,true,true,true,true,true,false,false,true]}]
 = Boolean algebra > Why simplify | adders | Adders and a flip flop | a21
 half | Half adder | XOR gives the sum and AND gives the carry. | A and B are both 1: the sum lamp is off and the carry lamp is on.
 full | Full adder | It also adds the carry from the column before. | Two XOR gates, two AND gates and an OR gate add A, B and carry in.
@@ -325,6 +358,9 @@ calls | The call stack | Each call pushes its return address and local variables
 = Linear structures > Queues | queue-types | Linear and circular queues | a22
 queue | Linear queue | The space behind the front pointer cannot be used again. | Slots 0 to 2 are empty, front is 3 and rear is 7, with nowhere left to go.
 circular | Circular queue | MOD brings the rear pointer back round to slot 0. | A ring of eight slots and the sum (7 + 1) MOD 8 = 0.
+= Linear structures > Queues | try-circular-queue | Try it: a circular queue | a22
+try-queue | Your turn | Enqueue until the rear wraps round, then fill it and empty it. | A ring of six slots. A, B and C are in slots 2, 3 and 4. The front arm points at 2 and the rear arm at 4.
+! queue | [{"type":"keys","key":"act","label":"Change the queue","values":["in","out"],"names":["Enqueue","Dequeue"]}]
 = Linear structures > Linked lists | linked-list | A linked list | a22
 hook | Why bother? | Adding one item moved six in the array, and none in the linked list. | An array where 6 items had to move, above a linked list where nothing moved.
 linked | Follow the pointers | Each node points to the next one, wherever it is in memory. | Start leads to Amir, Beth, Dev and Ella, then null.
@@ -345,6 +381,9 @@ inorder | Left, node, right | The values come out in ascending order. | A yellow
 hash | From key to index | Add up the character codes, then MOD by the size of the table. | Ada gives 65 + 100 + 97 = 262, and 262 MOD 8 = 6, so it goes in slot 6.
 collide | A collision | Chaining adds a list to the slot. Linear probing tries the next one. | Zed is chained to Bob in slot 3, or placed in slot 4 by linear probing.
 load | Rehash | A larger table lowers the load factor, so there are fewer collisions. | Six keys spread over a table of 16 slots.
+= Trees, graphs and hash tables > Hash tables | try-hash-table | Try it: add your own keys | a23
+try-hashtable | Your turn | Add keys until some collide, then switch the way collisions are handled. | A table with 10 slots. 47 belongs in slot 7, which is taken, so it sits in slot 9.
+! hashtable | [{"type":"keys","key":"add","label":"Add a key","values":[24,67,38,47,90,14,57,81],"names":["24","67","38","47","90","14","57","81"]},{"type":"choice","key":"how","label":"After a collision","values":["probe","chain"],"names":["Linear probing","Chaining"],"start":"probe"}]
 
 @ legal-moral-and-ethical-issues
 = Legislation > Data Protection Act 2018 | personal-data | Personal data | a24
@@ -373,6 +412,9 @@ proxy | Hidden bias | A postcode can stand in for income or ethnicity. | A car i
 points | Surveillance | A few location points show where you live, work and go for treatment. | A city at night with marks at home, at work and at a hospital every Tuesday.
 filter | Censorship | A filter that stops scams can block health advice by mistake. | A web filter blocks a scam and also a health page, labelled blocked by mistake.
 design | Culture | Colours, layouts and character sets mean different things in different places. | Three phones: colours in the UK and China, a right to left layout, and a name that is refused.
+= Ethics and writing the extended answer > The recurring themes | try-moderation | Try it: where would you draw the line? | a25
+try-limit | Your turn | Move the limit, then decide which mistake matters more. The numbers are made up. | Blocks for harmless and abusive posts, sorted by score. A sheet of light at 50 divides them, and the mistakes on each side are bright.
+! limit | [{"type":"range","key":"limit","label":"Take a post down at","values":[10,20,30,40,50,60,70,80,90],"names":["10","20","30","40","50","60","70","80","90"],"start":50}]
 = Ethics and writing the extended answer > Structuring the extended response | extended-response | Building a top band answer | a25
 bands | Two answers | Eight short points, or three that are developed. | Two pages of handwriting, stamped 1 to 3 marks and 7 to 9 marks.
 plan | Four jobs | Make the point, say how, say who, then give the other side. | Four highlighter pens labelled point, how, who and other side.
@@ -401,6 +443,9 @@ decide | Two conditions | Too much load, or a line that is too hot. | Power line
 truth | OR, not AND | With AND, a line can overheat and nobody is told. | A truth table where load AND heat stays quiet for an overheating line.
 edge | The boundary | Exactly 100 must count, so use >= and not >. | A dial at exactly 100, beside code that now includes it.
 nodata | The case nobody expected | The screen had frozen, so no alarms did not mean no problems. | A control screen with 0 alarms, last updated at 14:14, beside a clock that says 15:42.
+= Logically and concurrently > 2.1.4 Thinking logically | try-alarm | Try it: does the alarm sound? | a27
+try-alarm | Your turn | Try AND, then try exactly 100 with >. When does the alarm stay quiet by mistake? | A load dial at 90%, a heat dial at 85 degrees and a lit alarm lamp, above the condition that joins them with OR.
+! alarm | [{"type":"range","key":"load","label":"Load, %","values":[60,80,90,100,110,120],"names":["60","80","90","100","110","120"],"start":90},{"type":"range","key":"heat","label":"Heat, °C","values":[40,50,60,70,75,85,95],"names":["40","50","60","70","75","85","95"],"start":85},{"type":"choice","key":"join","label":"Join the conditions with","values":["OR","AND"],"names":["OR","AND"],"start":"OR"},{"type":"choice","key":"sign","label":"Compare with","values":[">=",">"],"names":[">=",">"],"start":">="}]
 = Logically and concurrently > 2.1.5 Thinking concurrently | working-together | Working at the same time | a27
 split | Independent parts | Four readings at once take 3 seconds in place of 9. | Four read tasks run side by side, then one add task that needs all four.
 real | Genuine or apparent | Four cores work at once. One core takes turns so fast that it looks the same. | Four full bars for four cores, above one bar of alternating colours for one core.
@@ -415,6 +460,9 @@ frames | Calls | Every call adds a stack frame and waits for an answer. | Four s
 unwind | Returns | The answers come back down: 1, 2, 6 and then 24. | One frame is left, and it works out 4 × 6 = 24.
 overflow | Stack overflow | Testing n == 1 misses 0, so the calls never stop. | A full rack of stack frames that began with factorial(0), labelled no room left.
 loop | With a loop | One frame does the whole job, whatever n is. | A loop version of factorial with a single stack frame holding total 24.
+= Programming techniques > Recursion | try-recursion | Try it: break the base case | a28
+try-factorial | Your turn | Change the number, then change the base case. This stack has room for 8 frames. | Five stack frames, from factorial(5) up to factorial(1), with the value that each one returns.
+! factorial | [{"type":"range","key":"num","label":"factorial of","values":[0,1,2,3,4,5,6,7,8],"names":["0","1","2","3","4","5","6","7","8"],"start":5},{"type":"choice","key":"base","label":"Base case","values":["<=","==","none"],"names":["if n <= 1","if n == 1","No base case"],"start":"<="}]
 = Programming techniques > Parameter passing | parameter-passing | By value and by reference | a28
 value | By value | x is a copy, so score does not change. | score is still 10, and the copy x is 20.
 ref | By reference | x holds the address of score, so score itself changes. | score is now 20, and x holds address 40.
@@ -452,6 +500,9 @@ drop | Drop the rest | Constants and smaller terms stop mattering, so this is O(
 curves | The curves | The shape decides what happens when n is large. | A graph of six curves, from constant and logarithmic up to polynomial and exponential.
 million | A million items | At a billion steps a second, O(log n) takes 20 ns and O(n²) takes 17 minutes. | A departure board of times for each Big O, with never beside O(2ⁿ).
 read | Read it from code | One loop, then a nested pair: n + n², and the larger term wins. | Code with one loop of n steps and a nested loop of n × n steps, giving O(n²).
+= Big O and searching > Big O notation | try-growth | Try it: make n bigger | a30
+try-growth | Your turn | Make n bigger. This computer does a billion steps every second. | Six columns of time for n = 50. O(1) takes 1 ns, O(n squared) takes 2.5 µs and O(2 to the n) takes 13 days.
+! growth | [{"type":"range","key":"size","label":"n","values":[10,20,30,40,50,100,1000,10000,100000,1000000],"names":["10","20","30","40","50","100","1,000","10,000","100,000","1,000,000"],"start":50}]
 = Big O and searching > Linear search | linear-search | Linear search | a30
 linear | Best and worst | The first box is O(1). The last box, or no match at all, is O(n). | A row of eight parcels with a scanner at the last one, 5028.
 = Big O and searching > Binary search | binary-search | Binary search | a30 | earth
@@ -478,6 +529,9 @@ worst | A bad pivot | Already in order, with the first item as pivot: only one i
 race | 64 random values | Fewer comparisons means less work. | Four finished sorts: bubble 2006 comparisons, insertion 1090, merge 303 and quick 360.
 stable | Stable or not | A stable sort keeps equal items in the order they came in. | Two sorted tables of marks: one keeps Ana before Cat, and one does not.
 table | Time and space | Merge sort never slows down, but it needs O(n) extra space. | A table of best, average and worst times and the extra space for four sorts.
+= Sorting algorithms > Choosing | try-sort-race | Try it: change the list | a31
+try-race | Your turn | Choose a list, then see which sort finishes first. They all compare at the same speed. | Four sorts on the same 32 items. Quicksort used 123 comparisons, merge sort 124, insertion sort 272 and bubble sort 496.
+! race | [{"type":"choice","key":"kind","label":"List","values":["random","nearly","reversed"],"names":["Random","Nearly sorted","Reversed"],"start":"random"},{"type":"choice","key":"pivot","label":"Quicksort pivot","values":["middle","first"],"names":["Middle item","First item"],"start":"middle"}]
 = Graph and tree algorithms > Traversals | maze-search | Two ways through a maze | a32
 dfs | Depth first | It follows one path as far as it can, then goes back. Here it took 41 steps. | A maze with a long pink path from in to out.
 bfs | Breadth first | It spreads out evenly, so it finds the shortest way: 19 steps. | The same maze with most of it searched and a short yellow path out.
@@ -520,6 +574,9 @@ why | Comments | Say why the code is there, not what it does. | Python code with
 levels | Four levels | From one function up to the whole job. | A pyramid: unit, integration, system and acceptance.
 robust | Try to break it | Do the things a real user might do by accident. | A checklist: press save twice, type letters, turn it off while saving, two Mayas.
 watch | Watch a real user | Undo was too close to save, so it moved. | The app with undo in the corner and the words 0 wrong taps in 10.
+= Development, testing and evaluation > Testing, marked in two places | try-testing | Try it: find the faulty rule | a34
+try-trial | Your turn | Pick a swim time and a rule. Which tests show that a rule is faulty? | The time 44 is tested against a rule that uses > 44. It should be accepted, but it is rejected, so the test fails.
+! trial | [{"type":"choice","key":"v","label":"Test data","values":[61.1,44,180,43.9,180.1,"fast"],"names":["61.1","44","180","43.9","180.1","\"fast\""],"start":44},{"type":"choice","key":"rule","label":"Rule","values":["right","edge","other"],"names":["Rule 1","Rule 2","Rule 3"],"start":"edge"}]
 = Development, testing and evaluation > Evaluation, 20 marks | nea-evaluation | An honest evaluation | a34
 table | Every criterion | Fully, partly or not met, and the test that proves it. | A table of four criteria: two fully met, one partly met and one not met.
 honest | Proof, not praise | Say what did not work, and give the evidence. | Two evaluations: one asks did anybody check, and one says here's the proof.

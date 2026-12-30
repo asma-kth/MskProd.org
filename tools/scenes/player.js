@@ -77,6 +77,7 @@ function setup(fig) {
     const k = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key];
     if (k && live(F)) { e.preventDefault(); turn(F, k[0], k[1]); }
   });
+  if (F.spec) new ResizeObserver(() => fig.style.setProperty('--tall', F.box.offsetHeight + 'px')).observe(F.box); // keyboard focus scrolls clear of the picture, which stays in view
   show(F); figs.push(F); return F;
 }
 
@@ -197,10 +198,13 @@ function controls(F, bar) {
       F.set[c.key] = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', String(F.state[c.key] === c.values[i])));
       g.append(el('span', 'scene-lab', { 'aria-hidden': 'true' }, c.label), ...bs); wrap.append(g);
     } else if (c.type === 'switches') {
-      const g = el('div', 'scene-choice scene-switches', { role: 'group', 'aria-label': c.label });
+      const g = el('div', 'scene-choice scene-switches' + (c.cols ? ' scene-cols' : ''), { role: 'group', 'aria-label': c.label }); if (c.cols) g.style.setProperty('--cols', c.cols);
       const bs = c.keys.map((k, i) => { F.state[k] = c.start[i]; return button('scene-chip', c.names[i], null, () => set(F, k, !F.state[k])); });
       c.keys.forEach((k, i) => { F.set[k] = () => bs[i].setAttribute('aria-pressed', String(!!F.state[k])); });
       delete F.state[c.key]; g.append(el('span', 'scene-lab', { 'aria-hidden': 'true' }, c.label), ...bs); wrap.append(g);
+    } else if (c.type === 'keys') { // buttons that each do something once. The model carries it out and clears the key
+      const g = el('div', 'scene-choice', { role: 'group', 'aria-label': c.label }); F.state[c.key] = 0; F.set[c.key] = () => {};
+      g.append(el('span', 'scene-lab', { 'aria-hidden': 'true' }, c.label), ...c.values.map((v, i) => button('scene-chip', c.names[i], null, () => set(F, c.key, v)))); wrap.append(g);
     } else if (c.type === 'pixels') { // each press moves on to the next colour
       const g = el('div', 'scene-choice scene-pixels', { role: 'group', 'aria-label': c.label });
       const bs = c.start.map((v, i) => { const k = c.key + i; F.state[k] = v; F.set[k] = () => { const q = F.state[k]; bs[i].textContent = c.names[q]; bs[i].dataset.v = q; bs[i].setAttribute('aria-label', 'Pixel ' + (i + 1) + ', ' + c.names[q]); }; return button('scene-chip', '', null, () => set(F, k, 'next')); });
@@ -218,10 +222,10 @@ function controls(F, bar) {
     } else if (c.type === 'text') {
       const id = F.fig.id + '-' + c.key, inp = el('input', '', { type: 'text', id, maxlength: c.max || 1, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       F.set[c.key] = () => { if (document.activeElement !== inp) inp.value = F.state[c.key]; };
-      inp.addEventListener('focus', () => inp.select());
+      if (!(c.max > 4)) inp.addEventListener('focus', () => inp.select()); // a single character is replaced, a message is edited
       inp.addEventListener('input', () => { if (inp.value) set(F, c.key, inp.value); });
       inp.addEventListener('blur', () => { inp.value = F.state[c.key]; });
-      wrap.append(el('div', 'scene-text', {}, el('label', '', { for: id }, c.label), inp));
+      wrap.append(el('div', 'scene-text' + (c.max > 4 ? ' is-long' : ''), {}, el('label', '', { for: id }, c.label), inp));
     } else if (c.type === 'press') {
       const b = button('scene-btn scene-next', c.label, null, () => set(F, c.key, F.state[c.key] + 1));
       F.set[c.key] = () => {}; F.press = b; wrap.append(b);

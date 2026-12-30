@@ -36,4 +36,25 @@ export const LESSONS = {
   a34: () => import('studio/lessons/a34.js'),
   a35: () => import('studio/lessons/a35.js'),
 };
-export const EXTRA = {};
+// scenes that only the website has: the ones a student can change
+export const EXTRA = {
+  a03: () => import('./x03.js'),
+  a05: () => import('./x05.js'),
+  a07: () => import('./x07.js'),
+  a08: () => import('./x08.js'),
+  a10: () => import('./x10.js'),
+  a13: () => import('./x13.js'),
+  a15: () => import('./x15.js'),
+  a17: () => import('./x17.js'),
+  a19: () => import('./x19.js'),
+  a20: () => import('./x20.js'),
+  a21: () => import('./x21.js'),
+  a22: () => import('./x22.js'),
+  a23: () => import('./x23.js'),
+  a25: () => import('./x25.js'),
+  a27: () => import('./x27.js'),
+  a28: () => import('./x28.js'),
+  a30: () => import('./x30.js'),
+  a31: () => import('./x31.js'),
+  a34: () => import('./x34.js'),
+};
