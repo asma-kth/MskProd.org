@@ -1,8 +1,11 @@
 // The rules behind the interactive scenes, kept apart from the drawing so they can be tested.
 // read(state) gives the words under the picture. tidy(state) keeps the state sensible.
 import { n, s } from './words.js';
+import { SETS, GUESSES, ways, longTime } from './sums.js';
 import { ALEVEL } from './alevel/models.js';
+import { KS3 } from './ks3/models.js';
 
+export { SETS, GUESSES, ways, longTime };
 export const cores = st => (st.split ? st.cores : 1);
 export const byte = st => [128, 64, 32, 16, 8, 4, 2, 1].reduce((t, v) => t + (st['b' + v] ? v : 0), 0);
 export const bin8 = v => v.toString(2).padStart(8, '0');
@@ -27,20 +30,6 @@ export function online(st) { // which of the five computers can still reach anot
   return DEVICES.map(i => best.size > 1 && best.has(i));
 }
 export const broken = (st, i, j) => !!st['cut' + mesh.findIndex(q => q[0] === i && q[1] === j)] && st.net === 'mesh';
-
-export const SETS = { lower: 26, both: 52, digits: 62, all: 94 };
-export const GUESSES = 1e10; // a second, on a fast cracking computer
-export const ways = st => Math.pow(SETS[st.set], st.len);
-export function longTime(sec) {
-  if (sec < 1) return 'less than a second';
-  const u = [['second', 1], ['minute', 60], ['hour', 3600], ['day', 86400], ['year', 31557600]];
-  let k = 0; while (k < 4 && sec >= u[k + 1][1]) k++;
-  let v = sec / u[k][1];
-  if (k < 4) return s(Math.round(v), u[k][0]);
-  const big = [[1e12, ' trillion'], [1e9, ' billion'], [1e6, ' million'], [1e3, ' thousand']].find(b => v >= b[0]);
-  if (v >= 1e15) return 'more than a thousand trillion years';
-  return big ? n(Math.round(v / big[0])) + big[1] + ' years' : s(Math.round(v), 'year');
-}
 
 export const LIST = [3, 8, 12, 17, 21, 26, 30, 35, 41, 46, 52, 58, 63, 70, 77];
 export function look(st) { // where the search has got to after st.looks looks
@@ -67,6 +56,7 @@ export const logic = { AND: (a, b) => a && b, OR: (a, b) => a || b, NOT: a => !a
 
 export const MODELS = {
   ...ALEVEL,
+  ...KS3,
   cpu: { read(st) {
     const c = cores(st), hz = c * st.ghz;
     return { text: [`${s(c, 'core')} working × ${st.ghz} GHz = ${n(hz)} billion cycles a second in total.`,

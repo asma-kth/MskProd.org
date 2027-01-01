@@ -10,5 +10,5 @@ export default function (k, X) {
   // the columns are drawn by an earlier hook, so the glide is written to the scene's own values one frame ahead
   X.beat('wavelab', 'wave', .6, { t: [0, 4.2, 0], az: -12, el: 13, d: 26 }, B => { B.set(st3.st, { lv: 3, bits: 2 }, 0); });
   k.idle((c, T, beat) => { if (beat.id !== 'wavelab') return; st3.st.lv = now.a; st3.st.bits = now.b; });
-  X.live('wavelab', (st, dt) => { now.a = a.to(Math.log2(st.rate), dt); now.b = b.to(st.bits, dt); if (k.snap) { now.a = Math.log2(st.rate); now.b = st.bits; } });
+  X.live('wavelab', (st, dt) => { now.a = a.to(Math.log2(st.rate), dt); const bits = st.bits || 4; now.b = b.to(bits, dt); if (k.snap) { now.a = Math.log2(st.rate); now.b = bits; } });
 }

@@ -1,0 +1,421 @@
+# The 3D figures on the Key Stage 3 pages.
+#
+#   @ topic-slug  lesson number
+#   = section title > heading the figure goes under (optional) | figure name | figure title | all (may be turned right round)
+#   step | step title | one sentence | what the picture shows, for people who cannot see it
+#   ! model | JSON list of controls          (makes the figure interactive)
+
+@ using-computers k01
+= Hardware and software | hardware-software | Hardware and software
+kit | Hardware | The parts of a computer you can touch. | A monitor, keyboard, mouse, microphone, speaker, printer and computer case on a desk, each with its name.
+soft | Software | The instructions that tell the hardware what to do. | A web browser, a word processor and a game float out of the monitor on the same desk.
+= Hardware and software > Two kinds of software | two-kinds | Two kinds of software
+sys | System software | The operating system runs the computer itself. | A purple block marked operating system, with Windows, macOS, Linux, Android and iOS, sits on a block marked hardware.
+app | Application software | Each application lets you do a task. | A browser, a word processor, a game and a photo editor stand on top of the operating system.
+= Hardware and software > Input, process, output, storage | camera | A camera does all four
+cin | Input | Light goes in through the lens. | Pixel the cat waves at a camera and dots of light travel from Pixel into the lens.
+cpro | Process | The chip turns the light into an image. | The camera body is see through, and coloured squares flow from the lens into a chip.
+cout | Output | The screen shows the picture. | The back of the camera, with a photo of Pixel on the screen.
+csto | Storage | The memory card keeps the picture for later. | A blue memory card slides into the side of the camera.
+= Hardware and software > Input, process, output, storage | sort-devices | Try it: what job does it do?
+sortjob | Choose a job | Does it bring data in, work on it, send it out or keep it? | A keyboard in front of four blocks marked input, process, output and storage.
+! sortjob | [{"type":"choice","key":"dev","label":"Device","values":["keyboard","microphone","CPU","monitor","speaker","printer","SSD","touch screen"],"names":["Keyboard","Microphone","CPU","Monitor","Speaker","Printer","SSD","Touch screen"],"start":"keyboard"},{"type":"choice","key":"job","label":"Job","values":["Input","Process","Output","Storage"],"names":["Input","Process","Output","Storage"],"start":""}]
+= Files and folders > File names | file-names | Names and extensions
+name | Say what it is | Only one of these names tells you what is inside. | Three files called doc1, doc2 and doc1 new have question marks. A file called year7 homework networks has a green tick.
+ext | The file extension | The letters after the dot tell the computer which program opens the file. | Arrows join .docx to a word processor, .png to an image viewer, .mp3 to a sound player and .py to Python.
+= Files and folders > Folder structure | folder-tree | Folders inside folders
+tree | A hierarchy | Group by subject, then by year, then by topic. | Documents holds Computing and English. Computing holds Year 7, which holds Networks and Python.
+path | The path | It shows the way to the file. | A file hops from Documents to Computing to Year 7 and into the Networks folder.
+= Files and folders > Saving | saving | Save before the power goes
+typed | Not saved | New work is only in RAM. | An arrow goes from a laptop to a stick of RAM with the homework floating above it. The storage is empty.
+saved | Saved | Now there is a copy in storage. | An arrow goes from the RAM to a solid state drive, and a copy of the homework floats above each.
+cut | The power goes | RAM is wiped. The copy in storage is still there. | The laptop is dark and the homework above the RAM has gone. The copy above the drive has a green tick.
+= Staying safe and being organised > Passwords | passwords | Weak and strong passwords
+weak | Easy to guess | A name and a birthday are the first things people try. | An open padlock under the password aisha2014, next to a list of first guesses: name and birthday, pet and birthday, team and 123.
+three | Three random words | Long, and easy to remember as a picture. | A copper kettle, a badger and a lantern stand in a row under the password copper badger lantern.
+
+@ programming-in-scratch k02
+= Sequence | sequence | One block at a time
+sqone | In order | The script runs from the top to the bottom. | A Scratch script beside Pixel the cat. Pixel says Hello, moves right, turns and moves down to a flag marked end.
+sqtwo | Two blocks swapped | The same blocks in a different order lead to a different place. | The turn block and the last move block have changed places. Pixel moves right twice and ends at a second flag.
+= Sequence | reach-star | Try it: reach the star
+path | Build the script | Put move and turn in the right order. | Four Scratch blocks beside a grid with Pixel at the start and a gold star two squares right and one square down.
+! path | [{"type":"choice","key":"b1","label":"Block 1","values":["move","turn"],"names":["Move 100","Turn 90"],"start":"move"},{"type":"choice","key":"b2","label":"Block 2","values":["move","turn"],"names":["Move 100","Turn 90"],"start":"turn"},{"type":"choice","key":"b3","label":"Block 3","values":["move","turn"],"names":["Move 100","Turn 90"],"start":"move"},{"type":"choice","key":"b4","label":"Block 4","values":["move","turn"],"names":["Move 100","Turn 90"],"start":"move"}]
+= Selection and variables > Selection | one-path | Try it: only one path runs
+fork | Change the score | The condition decides which path Pixel takes. | An if else script beside a road that splits in two. The true path leads to a cup and the false path to an arrow.
+! fork | [{"type":"range","key":"score","label":"Score","values":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"names":["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"],"start":12}]
+= Selection and variables > Variables | variable | A variable is a named box
+vset | Set it | Set puts a value in the box. | The block set score to 0 runs and a 0 drops into a glass box named score.
+vchange | Change it | Change adds to the value that is already there. | Pixel collects three stars and the number in the box goes from 0 to 3.
+vbug | Forget to set it | Without the set block, the old score is still in the box. | The set block is missing and the box starts with 7 from the last game.
+= Iteration and events > Iteration | loops | Three kinds of loop
+rcount | Repeat 10 | The blocks inside run exactly 10 times. | Pixel hops along ten numbered stones, one for each time round the loop.
+rforever | Forever | The blocks inside run until the program is stopped. | Pixel runs round and round a ring.
+runtil | Repeat until | The blocks inside run until the condition is true. | Pixel walks until it touches a brick wall, then stops.
+= Iteration and events > Iteration | draw-shape | Try it: draw a shape
+shape | Repeat and turn | Choose how many times to repeat and how far to turn. | Pixel has drawn a pink square beside the script repeat 4, move 100 steps, turn 90 degrees.
+! shape | [{"type":"choice","key":"sides","label":"Repeat","values":[3,4,5,6,8],"names":["3","4","5","6","8"],"start":4},{"type":"choice","key":"turn","label":"Turn","values":[120,90,72,60,45],"names":["120","90","72","60","45"],"start":90}]
+= Iteration and events > Events | events | Try it: which script runs?
+event | Make something happen | Each event starts only the scripts that are waiting for it. | Four Scratch scripts above Pixel the cat and a brown dog. Each script starts with a different event block.
+! event | [{"type":"keys","key":"act","label":"Event","values":["flag","space","click","message"],"names":["Green flag","Space key","Click Pixel","Send bark"]}]
+= Iteration and events > Events | two-scripts | Two scripts at the same time
+together | Same event | Both scripts start together, so the dog does not wait. | Pixel says Hello while the dog is already moving. Both scripts start with the green flag.
+message | Broadcast | Now the dog waits for a message from Pixel. | Pixel says Hello, then a letter flies to the dog and the dog starts to move.
+
+@ introduction-to-python k03
+= Output and variables > Printing | print | What print does
+pone | Print | Python shows what is inside the brackets, without the quotation marks. | The words Hello, world! travel from a line of Python into a white output window while Pixel the cat points.
+ptwo | Number or text | Quotation marks turn a number into text. | A blue block 42 is a number and 42 + 1 gives 43. A green block with 42 in quotation marks is text and adding 1 gives a TypeError.
+= Output and variables > Variables | boxes | A variable is a named box
+boxes | Three boxes | The equals sign puts the value on the right into the box on the left. | Three glass boxes named name, age and height hold Aisha, 12 and 1.52.
+= Output and variables > Variables | score-plus-ten | How score = score + 10 works
+szero | Line 1 | 0 goes into the box. | A 0 drops into a glass box named score.
+sright | Line 2, right side first | Python reads the box and works out 0 + 10. | A copy of the 0 leaves the box and the sum 0 + 10 = 10 is worked out beside it.
+sback | Line 2, then the left side | The answer replaces the old value. | The 10 goes into the box and the 0 has gone.
+= Input and data types > Getting input | input | Input always gives you text
+inone | Type 7 | Python stores the text "7", not the number 7. | The text 7 in quotation marks goes from a keyboard into a box named age.
+intwo | Add 1 | You cannot add a number to text. | The text 7 plus 1 has a red cross and the words TypeError.
+inint | Convert it first | int turns the text into a number, so now the sum works. | The text 7 goes into a machine marked int and comes out as the number 7. Then 7 + 1 = 8.
+= Input and data types > The main data types | data-types | Try it: which data type?
+type | Choose a type | Look for a decimal point and for quotation marks. | The value 7 waits in front of four blocks marked int, float, str and bool.
+! type | [{"type":"choice","key":"val","label":"Value","values":["7","\"7\"","3.14","\"hello\"","True","\"True\"","0","3.0"],"names":["7","\"7\"","3.14","\"hello\"","True","\"True\"","0","3.0"],"start":"7"},{"type":"choice","key":"ty","label":"Type","values":["int","float","str","bool"],"names":["int","float","str","bool"],"start":""}]
+= Input and data types > Joining text and numbers | joining | Text joins to text
+jbad | Text and a number | They do not fit together. | A green jigsaw piece with the words You scored and a plain blue block 15 have a red cross between them.
+jgood | Use str | str turns 15 into the text "15", so the pieces fit. | The 15 is now a green jigsaw piece in quotation marks and it fits the first piece.
+= Making decisions > if statements | colon-and-spaces | Two small things that matter
+colon | The colon | It goes at the end of the if line and the else line. | Glowing colons at the end of if age >= 13 and else in a Python program.
+indent | The four spaces | They show which lines belong to the if. | Four orange blocks fill the spaces at the start of the two print lines.
+= Making decisions > More than two options | first-true | Try it: the first true condition wins
+grade | Change the mark | Python checks from the top and stops at the first one that is true. | Pixel walks past signs for 70, 50 and 30 to the message that Python prints.
+! grade | [{"type":"range","key":"mark","label":"Mark","values":[0,15,29,30,40,49,50,60,69,70,85,95,100],"names":["0","15","29","30","40","49","50","60","69","70","85","95","100"],"start":60},{"type":"choice","key":"order","label":"First condition","values":["right","wrong"],"names":["70 or more","30 or more"],"start":"right"}]
+= Making decisions > Common beginner errors | errors | Try it: find the mistake
+error | Choose an error | Work out the repair before you press Fix it. | A Python program with a red box where the colon is missing and the message SyntaxError below it.
+! error | [{"type":"choice","key":"err","label":"Error","values":["syntax","indent","name","type","value"],"names":["Syntax","Indentation","Name","Type","Value"],"start":"syntax"},{"type":"switches","key":"fixes","label":"Repair","keys":["fix"],"names":["Fix it"],"start":[false]}]
+
+@ understanding-computers k04
+= Inside the computer | inside | Try it: look inside a computer
+pc | Choose a part | Each part has one main job. | A desktop computer with its side taken off. The CPU has been lifted out and stands beside it.
+! kpc | [{"type":"choice","key":"part","label":"Part","values":["cpu","ram","ssd","mb","psu","gpu"],"names":["CPU","RAM","SSD","Motherboard","Power supply","Graphics card"],"start":"cpu"}]
+= Inside the computer > The CPU | cycle | What the CPU does
+fetch | Fetch | It gets the next instruction from memory. | The instruction 5 + 3 moves from a stick of RAM to the CPU.
+decode | Decode | It works out what the instruction means. | Above the CPU the instruction splits into 5, add and 3.
+execute | Execute | It does the work, then fetches the next instruction. | The parts join to make 8 and an arrow goes back to the memory.
+= Inside the computer > The CPU | speed | Try it: clock speed and cores
+speed | Change the speed and the cores | Watch how often the presses stamp and how many of them are working. | Four presses stand for four cores, under a sign that shows the clock speed.
+! kspeed | [{"type":"range","key":"ghz","label":"Clock speed","values":[1,2,3,4,5],"names":["1 GHz","2 GHz","3 GHz","4 GHz","5 GHz"],"start":3},{"type":"choice","key":"cores","label":"Cores","values":[1,2,4,8],"names":["1","2","4","8"],"start":4},{"type":"choice","key":"split","label":"Can the program use every core?","values":[true,false],"names":["Yes","No"],"start":true}]
+= Inside the computer > The CPU | ram-storage | RAM and storage
+ron | Power on | RAM holds what you are using now and storage holds your files. | A stick of RAM holds a game score and some typing. An SSD holds photo.jpg and essay.docx.
+roff | Power off | RAM is emptied but the files in storage are still there. | The switch is off. The RAM is empty and the two files are still on the SSD.
+= Binary | on-off | Why computers use 1 and 0
+son | On | Electricity flows, so this is a 1. | A switch is on, the wire glows, a bulb is lit and the sign says 1.
+soff | Off | No electricity flows, so this is a 0. | The switch and the bulb are off and the sign says 0.
+= Binary > Place values | doubling | Each column is worth twice as much
+double | Start at 1 and keep doubling | That gives 1, 2, 4, 8, 16, 32, 64 and 128. | Eight piles of cubes from right to left: 1, 2, 4, 8, 16, 32, 64 and 128.
+= Binary > Binary to denary | to-denary | Turn 10110100 into denary
+vals | Write the place values | Put one above each bit, starting with 1 on the right. | Eight bits 1 0 1 1 0 1 0 0 with 128, 64, 32, 16, 8, 4, 2 and 1 above them.
+adds | Add where there is a 1 | Ignore every column that has a 0. | 128 + 32 + 16 + 4 = 180 stands below the bits.
+= Binary > Denary to binary | to-binary | Turn 45 into binary
+na | 128 and 64 | They are too big, so write 0. | 128 and 64 have red crosses and 45 is left.
+nb | 32 | It fits, so write 1 and take 32 away. | The 32 column shows 1 and 13 is left.
+nc | Carry on to the end | 8, 4 and 1 fit too, so 45 is 00101101. | The bits read 0 0 1 0 1 1 0 1 and 0 is left.
+= Binary > Denary to binary | make-a-number | Try it: make the number
+kbits | Choose a number | Switch on the bits that add up to it. | Eight bits with their place values. The sign says make 45 and you have 40.
+! kbits | [{"type":"choice","key":"goal","label":"Number","values":[45,19,100,180,255],"names":["45","19","100","180","255"],"start":45},{"type":"switches","key":"bits","label":"Bits","keys":["b128","b64","b32","b16","b8","b4","b2","b1"],"names":["128","64","32","16","8","4","2","1"],"start":[false,false,true,false,true,false,false,false]}]
+= Units and how everything is stored | units | From a bit to a terabyte
+ubit | Bit, nibble, byte | A nibble is 4 bits and a byte is 8 bits. | Eight bits in a row with brackets marked bit, nibble and byte.
+ustep | Up in thousands | Each unit is 1000 times the one before. | Five steps marked byte, KB, MB, GB and TB with times 1000 between them.
+= Units and how everything is stored > Text | letter | How a letter is stored
+ta | Every character has a number | In ASCII, capital A is 65. | A key marked A with an arrow to the number 65.
+tb | The number is stored in binary | 64 + 1 = 65. | The bits 0 1 0 0 0 0 0 1 appear below the number 65.
+= Units and how everything is stored > Images | pixels | Try it: pixels and colours | cat
+pix | Change the pixels and the bits | More of either means a better picture and a bigger file. | A photograph of a cat built from 32 by 32 coloured blocks.
+! kimage | [{"type":"choice","key":"res","label":"Pixels","values":[8,16,32],"names":["8 × 8","16 × 16","32 × 32"],"start":32},{"type":"choice","key":"depth","label":"Bits for each pixel","values":[1,2,4,24],"names":["1 bit","2 bits","4 bits","24 bits"],"start":24}]
+= Units and how everything is stored > Sound | sampling | Try it: sample a sound
+wavelab | Change the number of samples | Each column is one measurement of the height of the wave. | A sound wave with eight columns below it that roughly follow its shape.
+! ksound | [{"type":"range","key":"rate","label":"Samples","values":[4,8,16,32,64],"names":["4","8","16","32","64"],"start":8}]
+
+@ vector-graphics k05
+= Bitmap against vector > Vector | zoom | Try it: zoom in on a bitmap and a vector
+kz | Zoom in | Look at the edges. | The same cat face twice, four times bigger. The bitmap shows square pixels and the vector has smooth edges.
+! kzoom | [{"type":"range","key":"zoom","label":"Zoom","values":[1,2,4,8],"names":["1 times","2 times","4 times","8 times"],"start":4}]
+= Bitmap against vector > Vector | stored | What each file stores
+stb | Bitmap | The file stores a colour for every single pixel. | An orange circle made of 144 square tiles beside a file with a letter for the colour of each one.
+stv | Vector | The file stores instructions for drawing the shape. | A smooth orange circle beside a file that says draw a circle, centre 6, 6, radius 5, fill orange.
+= Working with vector shapes > The tools | nodes | Nodes, paths and handles
+nd1 | A path joins nodes | A node is a point on the path. | Four blue nodes joined by straight lines make a rectangle.
+nd2 | Move a node | The shape changes. | A mouse pointer drags the top right node outwards and the rectangle stretches.
+nd3 | Drag a handle | The straight line turns into a curve. | Orange handles pull the top line up into a curve.
+nd4 | Fill and stroke | Fill is the colour inside and stroke is the outline. | The shape is yellow inside with a thick dark outline.
+= Working with vector shapes > Layers and order | layers | Shapes sit in layers
+la1 | The last one is on top | Each new shape goes in front of the others. | Three layers pulled apart: a blue square drawn first, a yellow circle and a star drawn last.
+la2 | Lower the star | Now it is behind the circle, so you cannot see it from the front. | The three layers pulled apart. The star is now between the blue square and the yellow circle.
+la3 | Group | Grouped shapes move and change size together. | A pink frame surrounds the square, the circle and the star, which have all grown together.
+= Working with vector shapes > Operations that combine shapes | combine | Try it: combine two circles
+combine | Choose an operation | Two overlapping circles make four different shapes. | A yellow crescent moon is left after one circle is cut out of another.
+! kcombine | [{"type":"choice","key":"op","label":"Operation","values":["union","difference","intersection","exclusion"],"names":["Union","Difference","Intersection","Exclusion"],"start":"difference"}]
+= Working with vector shapes > Alignment | align | Line things up
+al1 | Placed by eye | It looks untidy. | Four square icons at different heights with different gaps.
+al2 | Align | Every icon sits on the same line. | The four icons are level, between two pink lines.
+al3 | Distribute | The gaps between them are equal. | The four icons are level and evenly spaced, with arrows that mark equal gaps.
+= Designing a good logo > What makes a logo work | small-logo | Try it: test a logo
+klogo | Change the size and the colour | A good logo passes both tests. | A simple cat logo and a detailed round logo, both shown at 32 pixels wide. Only the simple one is clear.
+! klogo | [{"type":"range","key":"size","label":"Size","values":[256,64,32,16],"names":["256 pixels","64 pixels","32 pixels","16 pixels"],"start":32},{"type":"switches","key":"ink","label":"Colour","keys":["one"],"names":["One colour"],"start":[false]}]
+= Designing a good logo > The design process | process | From brief to finished logo
+pa | Plan first | Find out what the client wants, look around and collect ideas. | Three boards: a client brief for a pet shop, research into other logos and a mood board of colours and shapes.
+pb | Then draw and test | Sketch on paper, build the best idea as a vector and get feedback. | Three boards: six rough sketches, a clean vector cat logo and a review of it small and in one colour.
+
+@ digital-literacy k06
+= Your digital footprint > Two kinds | two-footprints | Two kinds of digital footprint
+fa | Active footprint | This is everything you choose to post. | Pixel the cat puts up signs marked a photo, a comment and a video.
+fp | Passive footprint | This is collected while you use a website or an app. | Pixel walks along and leaves footprints marked what you search, pages you visit, how long you stay, where you are and your device.
+= Your digital footprint > Why it matters | copies | Why deleting is not enough
+cp1 | You post a photo | It starts on your phone. | One phone shows a post with a photo of Pixel.
+cp2 | Other people copy it | Anyone who sees it can take a screenshot. | Arrows lead from the phone to four other phones that show the same photo.
+cp3 | You delete it | The copies are still there. | The first phone says deleted and the other four phones still show the photo.
+= Your digital footprint > Reducing it | safe-to-share | Try it: is it safe to share?
+share | Choose a post | Would you be happy for a teacher, a parent and a stranger to see it? | A card that says me in my school uniform waits in front of two blocks marked fine to share and keep private.
+! kshare | [{"type":"choice","key":"post","label":"Post","values":["school","dog","quiz","book","place","joke","holiday"],"names":["Uniform","Dog","First pet","Book","At the park","Joke","Holiday"],"start":"school"},{"type":"choice","key":"do","label":"Your answer","values":["fine","private"],"names":["Fine to share","Keep private"],"start":""}]
+= Scams, phishing and misinformation > Phishing | phishing | Try it: find the six warning signs
+mail | Look closely at the email | Choose a part to see what is wrong with it. | An email that threatens to close an account in 24 hours. The line with the threat has a red box round it.
+! kphish | [{"type":"choice","key":"sign","label":"Part of the email","values":["rush","hello","words","pass","link","file"],"names":["First line","Greeting","Wording","Request","Link","Attachment"],"start":"rush"}]
+= Scams, phishing and misinformation > Misinformation | check-a-claim | Try it: check a claim
+claim | Ask the five questions | Do it before you share anything. | A phone shows a post that says a shark was seen in a city river. Two of five questions have been asked and both failed.
+! kclaim | [{"type":"choice","key":"claim","label":"Post","values":["shark","library"],"names":["Shark","Library"],"start":"shark"},{"type":"switches","key":"ask","label":"Questions","keys":["who","else","when","proof","feel"],"names":["Who?","Anywhere else?","When?","Evidence?","Feeling?"],"start":[true,true,false,false,false]}]
+= Protecting yourself > Account security | password-lab | Try it: how strong is a password?
+vault | Change the length and the characters | Longer is the best way to make it stronger. | A steel vault beside a row of dials, one for each character, and a tube that shows the time needed to guess the password.
+! kpass | [{"type":"range","key":"len","label":"Length","values":[4,5,6,7,8,9,10,11,12,13,14],"names":["4","5","6","7","8","9","10","11","12","13","14"],"start":8},{"type":"choice","key":"set","label":"Characters","values":["lower","both","digits","all"],"names":["a to z","and A to Z","and 0 to 9","and symbols"],"start":"lower"}]
+= Protecting yourself > Account security | two-factor | Two factor authentication
+tf1 | You | You type your password and a code from your phone. | Pixel stands by a door marked my account with a password, a code from a phone and a green tick.
+tf2 | A thief with your password | There is no code, so the door stays shut. | A masked person holds a stolen password and a red cross is on the door.
+= Protecting yourself > Cyberbullying | cyberbullying | What to do about cyberbullying
+cb1 | Tell an adult | You do not have to deal with it alone. | Pixel stands with an adult who says thank you for telling me. A phone shows nasty messages.
+cb2 | Do not reply | A reply is what the bully wants. | There is a red cross on the reply box of the phone.
+cb3 | Keep the nasty words | A screenshot of an abusive message helps the school to act. | A screenshot of the messages is marked saved.
+cb4 | Block and report | Use the buttons in the app. | The phone says blocked and reported and the nasty messages have gone.
+
+@ computational-thinking k07
+= The four techniques > 1. Decomposition | school-trip | Decomposition: one big job, six small ones
+dt1 | One big problem | Plan the whole school trip is too big to do in one go. | Pixel the cat looks up at one huge block that says plan the school trip.
+dt2 | Six small problems | Each one is small enough to do. | The block has split into six: choose a place, book transport, permission slips, arrange staff, plan the timetable and take payments.
+= The four techniques > 2. Abstraction | fire-drill-map | Try it: make a map for a fire drill
+kmap | Take away what does not matter | Keep only what people need to get out. | A 3D map of a school with six rooms, a corridor and two exits. The colours, plug sockets and noticeboards are still on it.
+! kfire | [{"type":"switches","key":"show","label":"Show on the map","keys":["rooms","corridor","exits","colours","sockets","boards"],"names":["Rooms","Corridor","Exits","Floor colours","Plug sockets","Noticeboards"],"start":[true,true,true,true,true,true]}]
+= The four techniques > 3. Pattern recognition | six-rectangles | Pattern recognition: six rectangles
+pr1 | Look at all six | Each one has a width and a height. | Six rectangles of different sizes, marked 3 by 2, 5 by 1, 2 by 3, 4 by 3, 6 by 2 and 1 by 4.
+pr2 | The same rule works for all of them | Write one method, not six. | The rule area equals width times height is shown, and the areas are 6, 5, 6, 12, 12 and 4.
+= The four techniques > 4. Algorithmic thinking | toast-steps | Try it: put the steps in order
+korder | Swap the cards | The steps must be in the right order. | A toaster with four cards in the wrong order: push the lever down, put the bread in, spread the butter, wait for the toast.
+! korder | [{"type":"keys","key":"swap","label":"Swap","values":[1,2,3],"names":["1 and 2","2 and 3","3 and 4"]}]
+= Flowcharts | flowchart-symbols | The flowchart symbols
+symbols | One shape for each job | Arrows join the shapes together. | A rounded shape for start or stop, a slanted one for data in or out, a rectangle for an action and a diamond for a yes or no question.
+= Flowcharts > Example: is a number even? | even-number | Try it: is the number even?
+keven | Choose a number | Watch which way it goes at the diamond. | A flowchart that asks if number MOD 2 equals 0. The number 7 has followed the No arrow and the output is Odd.
+! keven | [{"type":"choice","key":"num","label":"Number","values":[7,12,25,30,101],"names":["7","12","25","30","101"],"start":7}]
+= Pseudocode and testing > Why plan first | one-plan | One plan works in any language
+plan1 | Plan it once | Pseudocode is for people to read. | A plan in pseudocode that adds the numbers 1 to 3 to a total.
+plan2 | Then build it in any language | The logic stays the same. | The same plan as Scratch blocks and as a Python program.
+= Pseudocode and testing > Trace tables | trace-table | A trace table, one row for each loop
+tr1 | First time round | The total is 0 + 1. | The code with a table beside it. Row one says i is 1 and total is 1.
+tr2 | Second time round | The old total was 1, so it is now 1 + 2. | Row two says i is 2 and total is 3.
+tr3 | Third time round | The loop ends with a total of 6. | Row three says i is 3 and total is 6.
+= Pseudocode and testing > Testing | test-data | Try it: which kind of test data?
+kdata | Choose a value for an age from 0 to 120 | Then say which kind of test data it is. | The value 25 waits in front of three blocks marked normal, boundary and erroneous. A sign says age must be 0 to 120.
+! kdata | [{"type":"choice","key":"val","label":"Value","values":["25","0","\"hello\"","120","200","64"],"names":["25","0","\"hello\"","120","200","64"],"start":"25"},{"type":"choice","key":"kind","label":"Your answer","values":["normal","boundary","erroneous"],"names":["Normal","Boundary","Erroneous"],"start":""}]
+
+@ python-loops-and-lists k08
+= Loops > for loops | range | Try it: which numbers does range give?
+krange | Choose a range | The last number is never used. | Pixel the cat hops along stones numbered 0 to 10. For range(5) the stones 0 to 4 are lit and there is a stop sign on 5.
+! krange | [{"type":"choice","key":"r","label":"Range","values":["range(5)","range(1, 6)","range(0, 10, 2)","range(3)"],"names":["range(5)","range(1, 6)","range(0, 10, 2)","range(3)"],"start":"range(5)"}]
+= Loops > while loops | while-password | A while loop asks again and again
+pw1 | Check the condition | The password is empty, so the condition is true and the loop starts. | Python code for a password loop. An empty password is not equal to letmein, so the answer is True and the door is shut.
+pw2 | Wrong password | The condition is still true, so the loop asks again. | The password cat123 is not equal to letmein, so the answer is True.
+pw3 | Right password | The condition is now false, so the loop ends. | The password is letmein, so the answer is False, the door opens and it says Welcome.
+= Loops > while loops | infinite-loop | Try it: stop the infinite loop
+kforever | Add the missing line | Something inside the loop must change the value being tested. | Pixel runs round and round a track because count is always 1. Hello has been printed 6 times so far.
+! kforever | [{"type":"choice","key":"fix","label":"Line 4","values":[false,true],"names":["missing","count = count + 1"],"start":false}]
+= Loops > Choosing which loop | for-or-while | Try it: for or while?
+kwhich | Choose a job | Then choose the loop that fits it. | A card that says print Hello exactly 10 times waits in front of two blocks marked for loop and while loop.
+! kwhich | [{"type":"choice","key":"job","label":"Job","values":["ten","valid","each","quit"],"names":["10 times","Until valid","Every name","Until quit"],"start":"ten"},{"type":"choice","key":"loop","label":"Your answer","values":["for","while"],"names":["for","while"],"start":""}]
+= Lists | list-lockers | Try it: what is at each index?
+klist | Choose an index | Each item in the list has its own number, and the first is 0. | Five lockers numbered 0 to 4. Locker 2 is open and holds the number 3.
+! klist | [{"type":"choice","key":"i","label":"Index","values":[0,1,2,3,4,5],"names":["0","1","2","3","4","5"],"start":2}]
+= Lists > Changing a list | changing-a-list | Four ways to change a list
+ch1 | Add to the end | The new item gets the next index, which is 5. | The list is 12, 45, 3, 78, 20 and a new block, 99, lands at the end.
+ch2 | Change one item | Index 1 is the second item. | The block 45 has been replaced by 50.
+ch3 | Remove a value | The 3 has gone and the items after it move along. | The list is now 12, 50, 78, 20, 99.
+ch4 | Remove by index | Index 0 has gone, so 50 is now first. | The list is now 50, 78, 20, 99.
+= Lists > Looping through a list | each-item | Looping through a list
+ea1 | The first time round | The variable score holds a copy of the first item. | A copy of 12 has dropped into the box marked score and 12 has been printed.
+ea2 | Then every item in turn | The loop ends when there are no items left. | The box holds 20, and the output is 12, 45, 3, 78 and 20.
+= Lists > Useful built in functions | built-in-functions | Try it: functions for lists
+kfunc | Choose a function | See what it finds in the list. | Five bars show the scores 12, 45, 3, 78 and 20. The bars are stacked into one tower of 158.
+! kfunc | [{"type":"choice","key":"fn","label":"Function","values":["sum","max","min","len","sorted","average"],"names":["sum","max","min","len","sorted","average"],"start":"sum"}]
+= Functions and validation > Functions | area-function | Try it: give a function two arguments
+karea | Change the arguments | They go into the parameters width and height. | The function area_of_rectangle gets width 5 and height 3, and returns 15. A rectangle of 15 squares is beside it.
+! karea | [{"type":"range","key":"w","label":"width","values":[1,2,3,4,5,6,7,8,9,10],"names":["1","2","3","4","5","6","7","8","9","10"],"start":5},{"type":"range","key":"h","label":"height","values":[1,2,3,4,5],"names":["1","2","3","4","5"],"start":3}]
+= Functions and validation > Why functions help | fix-it-once | Why functions help
+fo1 | Without a function | The same mistake is in four places. | Four copies of the code area equals width plus height, each with a red cross.
+fo2 | With a function | Fix it in one place, and every use of it is right. | One function that returns width times height, and four uses of it that give 15, 20, 16 and 6.
+= Functions and validation > Validation | validation-gates | Try it: will this age get through?
+kvalid | Type something | It has to pass every check. | The number 200 has stopped at the range check with a red cross. The program asks for a whole number between 0 and 120.
+! kvalid | [{"type":"choice","key":"val","label":"Input","values":["200","nothing","hello","13","120"],"names":["200","(nothing)","hello","13","120"],"start":"200"}]
+
+@ spreadsheets k09
+= Formulas and functions | equals-sign | Try it: what will the cell show?
+kcell | Type something into cell B1 | Look for the equals sign. | A spreadsheet with 7 in cell A1. The formula =A1 was typed into B1, so B1 shows 7 and an arrow joins the two cells.
+! kcell | [{"type":"choice","key":"t","label":"Type","values":["42","A1","=A1","=A1*2"],"names":["42","A1","=A1","=A1*2"],"start":"=A1"}]
+= Formulas and functions > Cell references | cell-reference | Try it: change the price
+kref | Change the price in B2 | Only the formula with a cell reference keeps up. | The price of trainers is 60 pounds. The typed formula still shows 9 pounds with a red cross, and the cell reference shows 12 pounds with a green tick.
+! kref | [{"type":"range","key":"p","label":"Price in B2","values":[45,50,60,80,100],"names":["£45","£50","£60","£80","£100"],"start":60}]
+= Formulas and functions > Common functions | spreadsheet-functions | Try it: functions on a range
+ksum | Choose a function | It works on the cells from B2 to B6. | Five marks, 45, 72, 50, 38 and 95, have a blue box round them. The formula SUM of B2 to B6 gives 300.
+! ksum | [{"type":"choice","key":"f","label":"Function","values":["SUM","AVERAGE","MAX","MIN","COUNT","COUNTIF"],"names":["SUM","AVERAGE","MAX","MIN","COUNT","COUNTIF"],"start":"SUM"}]
+= Formulas and functions > The IF function | if-function | Try it: which result will IF choose?
+kif | Change the mark | IF asks a question, then chooses a result. | A ball marked 65 has gone through the test B2 is 50 or more and landed in the box marked Pass.
+! kif | [{"type":"choice","key":"how","label":"Formula","values":["one","two"],"names":["One IF","IF inside IF"],"start":"one"},{"type":"range","key":"m","label":"Mark in B2","values":[30,49,50,65,69,70,90],"names":["30","49","50","65","69","70","90"],"start":65}]
+= Absolute and relative references > Relative references | copy-down | A relative reference moves when you copy it
+re1 | The formula in D2 | It uses the two cells to its left, B2 and C2. | Cell D2 holds the formula B2 times C2, with arrows from those two cells.
+re2 | Copy it down one row | It now uses B3 and C3. | The formula in D3 is B3 times C3, with arrows from row 3.
+re3 | Copy it down again | Each row works out its own total. | The formula in D4 is B4 times C4, with arrows from row 4.
+= Absolute and relative references > Absolute references | dollar-signs | Try it: lock a cell with dollar signs
+kdollar | Choose the reference for the tax rate | Watch what happens when the formula is copied down. | The tax rate 0.2 is in cell E1. Without dollar signs the copies look at E2 and E3, which are empty, so the tax is 0 pounds.
+! kdollar | [{"type":"choice","key":"ref","label":"Tax rate","values":["E1","$E$1"],"names":["E1","$E$1"],"start":"E1"}]
+= Absolute and relative references > Mixed references | mixed-references | Try it: a times table from one formula
+kmixed | Choose a cell | Every cell was copied from the same formula. | A times table from 1 to 4. Cell C3 uses A3 and C1, so it shows 2 times 2, which is 4.
+! kmixed | [{"type":"choice","key":"c","label":"Cell","values":["B2","C3","D4","E2","B5"],"names":["B2","C3","D4","E2","B5"],"start":"C3"}]
+= Modelling, charts and good design > What a model is | what-if | Try it: what if?
+kmodel | Plan a school trip | Change an input and everything that depends on it changes too. | A model of a school trip with 30 pupils who pay 14 pounds each. Money in and money out are both 420 pounds.
+! kmodel | [{"type":"range","key":"n","label":"Pupils","values":[10,20,30,40],"names":["10","20","30","40"],"start":30},{"type":"range","key":"p","label":"Price each","values":[10,12,14,16,18],"names":["£10","£12","£14","£16","£18"],"start":14}]
+= Modelling, charts and good design > Choosing a chart | choose-a-chart | Try it: which chart fits?
+kchart | Choose what you want to show | Each chart does a different job. | A bar chart of pets in a class. Dog 12, cat 9, fish 4 and rabbit 3.
+! kchart | [{"type":"choice","key":"c","label":"Show","values":["bar","line","pie","scatter"],"names":["Separate categories","Change over time","Parts of a whole","Are two things related?"],"start":"bar"}]
+= Modelling, charts and good design > Choosing a chart | too-many-slices | How many slices are too many?
+pi1 | Three slices | The sizes are easy to compare. | A pie chart with three slices. Walk 50%, bus 30% and car 20%.
+pi2 | Ten slices | Which is bigger, D or G? | A pie chart with ten slices, A to J, that are nearly the same size.
+pi3 | The same data as bars | G is bigger, and now you can see it. | A bar chart of the same data. D is 12 and G is 13.
+= Modelling, charts and good design > Designing a good spreadsheet | tidy-spreadsheet | From messy to tidy
+gd1 | Messy | If the tax rate changes, every formula must be changed. | A spreadsheet with no headings and the number 0.2 typed inside three formulas.
+gd2 | Inputs at the top | Change one cell and every formula changes. | The tax rate now has its own labelled cell, B1, and the formulas refer to it.
+gd3 | Clear to read | Headings, number formats and a highlight for the largest tax. | The same spreadsheet with headings, prices shown in pounds and the largest tax highlighted.
+
+@ networks-and-cyber-security k10
+= Networks > LAN and WAN | lan-and-wan | LAN and WAN
+ln1 | LAN | A local area network covers a small area, such as one school. | Three computers in front of a school are joined to one switch.
+ln2 | WAN | A wide area network joins places that are far apart. | The school is now linked to an office, a home and a hospital that are far away.
+= Networks > Why network computers | share-a-printer | Why join computers together?
+sp1 | Without a network | Every computer needs its own printer. | Four computers, each with its own printer. A sign says 4 printers to buy.
+sp2 | With a network | They all share one printer, which saves money. | The same four computers are joined to a switch and share one printer.
+= Networks > The hardware | network-hardware | Try it: what does each device do?
+khard | Choose a device | Follow the data to see its job. | A small network with a router, a switch, a NIC, a wireless access point and a server. Data moves through the router to the internet.
+! khard | [{"type":"choice","key":"d","label":"Device","values":["router","switch","nic","wap","server"],"names":["Router","Switch","NIC","WAP","Server"],"start":"router"}]
+= Networks > The hardware | star-network | Try it: break a star network
+kstar | Add computers, then break something | In a star network every computer has its own cable to the switch. | Eight computers in a circle, each with its own cable to a switch in the middle.
+! kstar | [{"type":"range","key":"n","label":"Computers","values":[3,4,5,6,7,8],"names":["3","4","5","6","7","8"],"start":8},{"type":"choice","key":"cut","label":"Break","values":["none","cable","switch"],"names":["Nothing","Cable 2","The switch"],"start":"none"}]
+= Networks > Wired and wireless | wired-or-wireless | Try it: wired or wireless?
+kwifi | Move the computer and add a wall | Watch the signal bars. | A router sends out radio waves to a computer 20 metres away. The signal is medium, with two bars out of four.
+! kwifi | [{"type":"choice","key":"link","label":"Connection","values":["air","wired"],"names":["Wireless","Cable"],"start":"air"},{"type":"range","key":"far","label":"Distance","values":[0,1,2,3],"names":["2 m","10 m","20 m","40 m"],"start":2},{"type":"switches","key":"w","label":"In the way","keys":["wall"],"names":["A wall"],"start":[false]}]
+= The internet and the web > What happens when you type an address | web-address | From a web address to a web page
+ad1 | Ask DNS | Computers use numbers, so yours asks a DNS server for the IP address. | The question www.example.com goes from your computer through your router to the DNS server.
+ad2 | Get the IP address | DNS replies with the number for that website. | The answer 93.184.216.34 comes back to your computer.
+ad3 | Ask for the page | Your request goes to that address, from router to router. | The request send me the page travels through the routers to the web server.
+ad4 | The page comes back in packets | They take different routes, so they can arrive out of order. | Four numbered packets arrive in the order 2, 1, 4, 3.
+ad5 | Put them in order | Your browser can now show the page. | The packets are in the order 1, 2, 3, 4 and the web page is on the screen.
+= The internet and the web > Packets | inside-a-packet | Try it: what is inside a packet?
+kpacket | Choose a part | Every packet carries these four things. | A parcel with a label. It shows the address it is going to, the address it came from, packet number 2 of 4 and part of a photo.
+! kpacket | [{"type":"choice","key":"part","label":"Part","values":["to","from","number","data"],"names":["To","From","Number","Data"],"start":"to"}]
+= The internet and the web > Packets | lost-packet | One packet is lost
+lp1 | Packet 3 is lost | The other three arrive. | Three tiles of a photo have arrived. Tile 3 was lost on the way.
+lp2 | Send it again | Only packet 3 is sent again, not the whole photo. | Tile 3 has been sent again and the photo is complete.
+= The internet and the web > IP addresses and protocols | http-or-https | Try it: HTTP or HTTPS?
+khttps | Choose a protocol | See what a spy can read. | The message meet at 4 pm travels to a website. A spy who intercepts it can read it.
+! khttps | [{"type":"choice","key":"p","label":"Protocol","values":["http","https"],"names":["HTTP","HTTPS"],"start":"http"}]
+= The internet and the web > IP addresses and protocols | email-protocols | Two protocols for one email
+em1 | SMTP | It sends your email to the mail server. | An envelope goes from your computer to the mail server.
+em2 | IMAP | It retrieves the email from the mail server. | The envelope goes from the mail server to the inbox of your friend.
+= Cyber security > Threats | which-threat | Try it: which threat is it?
+kthreat | Read the story | Then name the threat. | A board tells a story about a free game that secretly lets someone into your computer. A question mark hides the answer.
+! kthreat | [{"type":"choice","key":"story","label":"Story","values":["1","2","3","4","5","6"],"names":["1","2","3","4","5","6"],"start":"1"},{"type":"choice","key":"a","label":"Your answer","values":["worm","trojan","ransomware","spyware","brute","dos"],"names":["Worm","Trojan","Ransomware","Spyware","Brute force","DoS attack"],"start":""}]
+= Cyber security > Defences | best-defence | Try it: choose the best defence
+kdefend | Match the defence to the attack | Each defence stops a different kind of attack. | A program is trying millions of passwords. A strong password has stopped it before it reaches the computer.
+! kdefend | [{"type":"choice","key":"att","label":"Attack","values":["guess","stolen","listen","locked","hole","pupil"],"names":["Guessing","Stolen password","Listening in","Locked files","Old program","Staff files"],"start":"guess"},{"type":"choice","key":"def","label":"Defence","values":["strong","two","crypt","backup","update","access"],"names":["Strong password","Two factor","Encryption","Backups","Updates","Access levels"],"start":"strong"}]
+= Cyber security > People and software can both be weak points | weak-points | Two kinds of weak point
+wp1 | A person | Training helps people to spot a fake page. | A fake login page is on the screen. After training, Pixel the cat sees that it is fake.
+wp2 | Software | An update closes the hole that malware uses. | A bug tried to get in through a hole in version 1 of an app. Version 2 has no hole.
+
+@ web-development k11
+= HTML: structure | html-builds-a-page | HTML builds the page
+ht1 | A heading | h1 makes the main heading. | One line of HTML with an h1 tag. Below it the page shows the heading Welcome.
+ht2 | A paragraph | p makes a paragraph of text. | A second line of HTML with a p tag. The page now has a sentence under the heading.
+ht3 | An image | img shows a picture from a file. | A third line of HTML with an img tag. The page now shows a ginger cat asleep on a keyboard.
+ht4 | A link | a makes words that open another page. | A fourth line of HTML with an a tag. The page now has a blue underlined link.
+= HTML: structure > Key elements | html-tags | Try it: what does each tag make?
+ktag | Choose a tag | Compare the HTML with the page. | The HTML for three headings, and below it the page with a large, a medium and a small heading.
+! ktag | [{"type":"choice","key":"tag","label":"Tag","values":["h1","p","a","img","ul","ol","table"],"names":["h1","p","a","img","ul","ol","table"],"start":"h1"}]
+= HTML: structure > Rules | nesting-tags | Try it: right or wrong?
+knest | Judge each line of HTML | Then see which tags belong together. | The line p, strong, Hello, close strong, close p. Two coloured lines join the pairs and do not cross.
+! knest | [{"type":"choice","key":"post","label":"Line","values":[1,2,3,4,5,6],"names":["1","2","3","4","5","6"],"start":3},{"type":"choice","key":"do","label":"Your answer","values":["right","wrong"],"names":["Right","Wrong"],"start":""}]
+= CSS: style | css-on-and-off | Try it: switch the CSS on and off
+kcss | Add one rule at a time | Watch what each rule changes. | Two CSS rules are on. The heading Welcome is teal and one paragraph has a yellow background.
+! kcss | [{"type":"switches","key":"r","label":"CSS rules","keys":["bg","col","mid","hi"],"names":["Background","Heading colour","Centre","Highlight"],"start":[false,true,false,true],"cols":2}]
+= CSS: style > Selectors | css-selectors | Try it: what does each selector choose?
+kselect | Choose a selector | The elements it selects move forward. | Five elements in a stack. The selector for the class highlight has picked out a paragraph and a heading.
+! kselect | [{"type":"choice","key":"s","label":"Selector","values":["p",".highlight","#header"],"names":["p",".highlight","#header"],"start":".highlight"}]
+= CSS: style > Common properties | margin-and-padding | Try it: margin and padding
+kbox | Change the space inside and outside | Both are space, but in different places. | The word Hello in a box with orange padding round it. A margin separates the box from the boxes on each side.
+! kbox | [{"type":"range","key":"p","label":"Padding","values":[0,10,20,30],"names":["0px","10px","20px","30px"],"start":20},{"type":"range","key":"m","label":"Margin","values":[0,10,20,30],"names":["0px","10px","20px","30px"],"start":20}]
+= CSS: style > Where CSS goes | one-style-sheet | One style sheet for the whole site
+cw1 | CSS inside each page | To change the heading colour, you must edit all three pages. | Three web pages, each with its own style tag. A sign says 3 places to change.
+cw2 | One external file | Every page links to the same CSS file. | One file called style.css is linked to all three pages.
+cw3 | Change it once | Every page on the site changes. | The colour in style.css is now red and all three headings are red.
+= Building a site people can use > Accessibility | alt-text | Try it: a picture you cannot see
+kalt | Change the alt text, then hide the picture | Good alt text does the job of the picture. | The picture on a web page has not loaded. Its alt text, a ginger cat asleep on a keyboard, is in its place.
+! kalt | [{"type":"choice","key":"see","label":"Show","values":["picture","broken","reader"],"names":["The picture","Picture missing","Screen reader"],"start":"broken"},{"type":"choice","key":"alt","label":"Alt text","values":["none","short","good"],"names":["None","“image”","A full description"],"start":"good"}]
+= Building a site people can use > Accessibility | colour-contrast | Try it: can everyone read it?
+kcontrast | Choose the colours | Words need to stand out from the background. | A sign with pale grey words on white. The scale shows a contrast that is too low to read easily.
+! kcontrast | [{"type":"choice","key":"t","label":"Words","values":["black","grey","pale","yellow","white"],"names":["Black","Grey","Pale grey","Yellow","White"],"start":"pale"},{"type":"choice","key":"b","label":"Background","values":["white","yellow","navy"],"names":["White","Yellow","Navy"],"start":"white"}]
+= Building a site people can use > Navigation | count-the-clicks | Try it: count the clicks
+kclicks | Visit a page on two different sites | Both sites have the same seven pages. | A site map with Home at the top. The path to Coding goes through Clubs, which takes 2 clicks.
+! kclicks | [{"type":"choice","key":"site","label":"Site","values":["tree","line"],"names":["Clear menu","One long chain"],"start":"tree"},{"type":"choice","key":"page","label":"Go to","values":["News","Sport","Clubs","Trips","Football","Coding"],"names":["News","Sport","Clubs","Trips","Football","Coding"],"start":"Coding"}]
+= Building a site people can use > Testing | test-on-a-phone | Test it on a phone too
+mb1 | On a computer | The page looks fine. | A web page about a cat show fills a computer screen neatly.
+mb2 | On a phone | The same page is cut off, so the button cannot be seen. | The same page on a phone. The right side, with the button, is missing.
+mb3 | Fix it and test again | The page now changes its layout to fit. | On the phone, the picture, the words and the button are now one below the other.
+
+@ digital-literacy-and-the-law k12
+= The four laws > Data Protection Act 2018 | personal-data | Try it: may the club do this?
+kprotect | A sports club holds your phone number | Choose what it wants to do with it. | A sports club wants to sell a phone number to a phone company. A shield marked the law stops it. The rule is used only for the stated purpose.
+! kprotect | [{"type":"choice","key":"act","label":"The club wants to","values":["why","match","sell","extra","old","fix","open"],"names":["Explain why","Send match updates","Sell numbers","Ask extra questions","Keep old numbers","Correct a number","Put it online"],"start":"sell"}]
+= The four laws > Computer Misuse Act 1990 | three-offences | Three offences
+cm1 | Access without permission | Guessing a friend’s password is already an offence. | Step 1 of three. Someone in a mask is logged in to an account that belongs to Sam.
+cm2 | Access to commit another crime | Getting in to steal money is a second offence. | Step 2 of three. The same person is sending 500 pounds from the bank account that belongs to Sam.
+cm3 | Changing things without permission | This includes deleting files and spreading a virus. | Step 3 of three. Files that belong to Sam are being deleted.
+= The four laws > Copyright, Designs and Patents Act 1988 | copyright | Try it: can I use it?
+kcopy | You are making a page for the school website | Choose what you want to put on it. | A photo from a search engine cannot go on the school website because there is no permission.
+! kcopy | [{"type":"choice","key":"pic","label":"Use","values":["search","cc","nocc","own","quote"],"names":["A photo I found","Creative Commons, with credit","Creative Commons, no credit","My own photo","A short quote in a review"],"start":"search"}]
+= The four laws > Freedom of Information Act 2000 | ask-the-council | Asking a public body
+fi1 | Ask | Anyone can ask a public body for information. | A parent sends a letter to the council. It asks what school buses cost last year.
+fi2 | Answer | The council must normally tell them. | The council sends back an answer with an example figure.
+= The four laws > Freedom of Information Act 2000 | which-law | Try it: which law is it?
+klaw | Read the story | Then choose the law. | Four law books on a shelf. Above them is a story about someone who guesses a password and logs in.
+! klaw | [{"type":"choice","key":"story","label":"Story","values":[1,2,3,4,5,6,7,8],"names":["1","2","3","4","5","6","7","8"],"start":1},{"type":"choice","key":"a","label":"Your answer","values":["dpa","cma","cdpa","foi"],"names":["Data Protection","Computer Misuse","Copyright","Freedom of Information"],"start":""}]
+= How your data is used > What is collected | data-profile | Try it: build a profile
+ktrack | Use the phone for an evening | Each thing you do adds a line to your profile. | A phone beside a profile. The profile shows a search for football boots, a video about goals and a visit to Hill Park.
+! ktrack | [{"type":"switches","key":"d","label":"What you do","keys":["search","watch","walk","chat","shop"],"names":["Search","Watch a video","Go to the park","Chat","Look in a shop"],"start":[true,true,true,false,false],"cols":2}]
+= How your data is used > Why it is collected | targeted-adverts | Why companies want your data
+wa1 | Without data | Everyone sees the same advert, and most people ignore it. | Three people who like football, cats and baking all see the same advert for a car.
+wa2 | With data | Each advert matches the person, so companies pay more for it. | The same three people now see adverts for boots, cat toys and cake tins.
+= How your data is used > Cookies | cookies | Try it: accept or reject?
+kcookie | Answer the cookie banner | Then see who can follow you. | Three websites each hold a tracking cookie. An advert company knows about all three visits.
+! kcookie | [{"type":"choice","key":"pick","label":"Cookies","values":["all","need"],"names":["Accept all","Only necessary"],"start":"all"}]
+= How your data is used > The trade | the-trade | A free app is not really free
+tr1 | You pay no money | The app costs 0 pounds. | A pair of scales. A phone is on the left and a coin marked 0 is on the right. The scales do not balance.
+tr2 | You pay in another way | You pay with your data and your attention. | Two blocks marked data and attention are now on the right and the scales balance.
+= Ethics and the impact of technology > Ethical questions have no legal answer | two-sides | Try it: argue both sides
+kethics | Choose a question and a side | Then find out what someone else could say. | A seesaw with a reason for yes on one side and a reason for no on the other. The question is about street cameras that recognise faces.
+! kethics | [{"type":"choice","key":"ask","label":"Question","values":["face","job","work","robot"],"names":["Cameras","Interviews","Messages","Jobs"],"start":"face"},{"type":"choice","key":"say","label":"You say","values":["yes","no"],"names":["Yes","No"],"start":""}]
+= Ethics and the impact of technology > The digital divide | digital-divide | Try it: who is left behind?
+kdivide | Take away one thing | Can this person still book a doctor? | A bridge with a missing plank marked internet. Someone cannot cross to book a doctor online.
+! kdivide | [{"type":"choice","key":"who","label":"Missing","values":["none","net","device","skill"],"names":["Nothing","Internet","A device","Skills"],"start":"net"},{"type":"switches","key":"o","label":"Another way","keys":["phone"],"names":["A telephone line"],"start":[false]}]
+= Ethics and the impact of technology > Environmental impact | keep-your-phone | Try it: how long do you keep a phone?
+kwaste | Choose how long to keep each phone | Count how many you use in 12 years. | Six phones in a row above a line of 12 years. Each phone is kept for 2 years.
+! kwaste | [{"type":"range","key":"y","label":"Keep each phone for","values":[2,3,4,6],"names":["2 years","3 years","4 years","6 years"],"start":2}]

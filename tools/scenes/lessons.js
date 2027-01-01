@@ -25,6 +25,7 @@ export const LESSONS = {
   '23': () => import('studio/lessons/23.js'),
   '24': () => import('studio/lessons/24.js'),
   '25': () => import('studio/lessons/25.js'),
+  ...Object.fromEntries([...Array(17)].map((_, i) => ['k' + String(i + 1).padStart(2, '0'), async () => ({ default() {} })])), // Key Stage 3: every scene is one of the extra ones
 };
 export const EXTRA = {
   '01': () => import('./extra/x01.js'),
@@ -42,4 +43,21 @@ export const EXTRA = {
   '19': () => import('./extra/x19.js'),
   '23': () => import('./extra/x23.js'),
   '24': () => import('./extra/x24.js'),
+  k01: () => import('./ks3/k01.js'), // using computers
+  k02: () => import('./ks3/k02.js'), // programming in Scratch
+  k03: () => import('./ks3/k03.js'), // introduction to Python
+  k04: () => import('./ks3/k04.js'), // understanding computers
+  k05: () => import('./ks3/k05.js'), // vector graphics
+  k06: () => import('./ks3/k06.js'), // digital literacy
+  k07: () => import('./ks3/k07.js'), // computational thinking
+  k08: () => import('./ks3/k08.js'), // Python loops and lists
+  k09: () => import('./ks3/k09.js'), // spreadsheets
+  k10: () => import('./ks3/k10.js'), // networks and cyber security
+  k11: () => import('./ks3/k11.js'), // web development
+  k12: () => import('./ks3/k12.js'), // digital literacy and the law
+  k13: () => import('./ks3/k13.js'), // data representation
+  k14: () => import('./ks3/k14.js'), // Python programming
+  k15: () => import('./ks3/k15.js'), // app development
+  k16: () => import('./ks3/k16.js'), // artificial intelligence
+  k17: () => import('./ks3/k17.js'), // 3D modelling and animation
 };

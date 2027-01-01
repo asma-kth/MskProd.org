@@ -32,6 +32,8 @@ change('tex.js', [/^export function N\(.*$/m, `import { N, noise, fit, drop } fr
   [/(^export function dieTex\(.*\n  )/m, '$1S = fit(w, h, S, 4e6); ']);
 change('obj.js', [/^import /m, `import { fit, drop } from ${fast};\nimport `], [/(export function plate\(.*?\) \{ )/, '$1px = fit(tw, th, px, 1.9e6); '], ['map: X.T(c, true, null, 3), transparent: true, color: new THREE.Color(em, em, em) }), p = ', 'map: drop([X.T(c, true, null, 3)])[0], transparent: true, color: new THREE.Color(em, em, em) }), p = ']);
 // one graphics context serves every lesson on a page, the room is drawn once, and calls that newer versions of three.js warn about go
+// a part that becomes see through after it has been drawn needs its shader built again
+change('kit.js', ['x.transparent = x.userData.tr || v < .996;', 'if (x.transparent !== !!(x.userData.tr || v < .996)) { x.transparent = !x.transparent; x.needsUpdate = true; }']);
 change('kit.js', ['{ w = 1920, h = 1080, L = 4, shift = .13 } = {}) {', '{ w = 1920, h = 1080, L = 4, shift = .13, gl } = {}) {'], ['this.renderer = new THREE.WebGLRenderer(', 'this.renderer = gl || new THREE.WebGLRenderer('], ['THREE.PCFSoftShadowMap', 'THREE.PCFShadowMap'],
   ['const s = this.scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(r); this.pmrem = pm.fromScene(new RoomEnvironment(), .04).texture;', 'const s = this.scene = new THREE.Scene(); if (gl === undefined) this.pmrem = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;']);
 change('store.js', [/iridescenceThicknessRange: \[([^,]*), ([^\]]*)\]/g, 'iridescenceThicknessMinimum: $1, iridescenceThicknessMaximum: $2']);

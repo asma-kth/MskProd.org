@@ -30,6 +30,8 @@ export async function open(no, { w, h }) {
   const state = {}, view = { az: 0, el: 0, zoom: 1 };
   let hits = [];
   if (extra) hits = extras(k, extra.default, state);
+  // the real hardware models decode the colours of every picture in the shader. Key Stage 3 pictures are already decoded, so they opt out
+  if (no[0] === 'k') k.scene.traverse(o => { for (const m of [o.material].flat()) if (m && m.map && m.map.colorSpace === THREE.SRGBColorSpace) m.defines = { ...m.defines, LINEARMAP: '' }; });
   k.on((T, c, b) => {
     const s = k.shot;
     if (!b.world) s.d *= 1.1; // the lessons were framed for a wider picture

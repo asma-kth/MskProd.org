@@ -1,8 +1,8 @@
-"""The 3D figures on the OCR GCSE and OCR A Level Computer Science pages.
+"""The 3D figures on the Key Stage 3, OCR GCSE and OCR A Level pages.
 
 One list for each course says where every figure goes, its steps and the controls
-of the interactive ones: scenes.txt for GCSE and scenes_ks5.txt for A Level. This
-module reads them, puts `!scene <name>` into the topic text and turns that marker
+of the interactive ones: scenes_ks3.txt for Key Stage 3, scenes.txt for GCSE and
+scenes_ks5.txt for A Level. This module reads them, puts `!scene <name>` into the topic text and turns that marker
 into HTML. The page works without JavaScript: each figure is a still picture with
 all of its steps written underneath. static/js/scene.js then makes it move. The 3D
 itself is built by tools/scenes/build.mjs and the stills by tools/scenes/stills.mjs.
@@ -16,8 +16,9 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(os.path.dirname(HERE), "static")
 
-# The A Level names start with "a-", so that both courses can have a "bubble-sort".
+# The names start with "k-" at Key Stage 3 and "a-" at A Level, so that every course can have a "bubble-sort".
 COURSES = {
+    "ks3": dict(list="scenes_ks3.txt", alts=None, live="live", size=(960, 720), prefix="k-", pro=False),
     "ks4/computer-science": dict(list="scenes.txt", alts="scenes_alt.json", live="live", size=(960, 720), prefix="", pro=False),
     "ks5": dict(list="scenes_ks5.txt", alts=None, live="alevel", size=(1280, 720), prefix="a-", pro=True),
 }
