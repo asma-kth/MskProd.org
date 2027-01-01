@@ -1,6 +1,6 @@
 """Where the concept illustrations go, topic by topic and board by board.
 
-OCR, AQA, Edexcel, Key Stage 3 and the Python course teach the same variable,
+AQA, Edexcel and the Python course teach the same variable,
 the same loop and the same translator, so one drawing is placed on every topic
 that teaches it. Each call below adds one or more illustrations to the end of a
 named section.
@@ -14,14 +14,12 @@ exist, so a typo fails the build instead of dropping a picture.
 
 AQA = "ks4/aqa-computer-science"
 EDX = "ks4/edexcel-computer-science"
-KS3 = "ks3"
 IMEDIA = "ks4/imedia"
 DATA = "data-analytics"
 PY = "python"
 
 PLAN = {}
 _SEEN = set()
-
 
 def put(course, topic, section, *names):
     """Add illustrations to the end of a section."""
@@ -32,14 +30,12 @@ def put(course, topic, section, *names):
         _SEEN.add(key)
         PLAN.setdefault((course, topic), {}).setdefault(section, []).append("!illus " + name)
 
-
 def merge(into):
     """Fold the plan into the main placement table without replacing anything."""
     for key, sections in PLAN.items():
         target = into.setdefault(key, {})
         for title, items in sections.items():
             target.setdefault(title, []).extend(items)
-
 
 # ================================================================ programming
 
@@ -68,17 +64,6 @@ put(EDX, "developing-and-testing-programs", "Subprograms", "function-machine")
 put(EDX, "developing-and-testing-programs", "Validation, authentication and testing", "validation-checks", "authentication", "test-data")
 put(EDX, "software-and-programming-languages", "Programming languages and translators", "language-levels", "translators")
 
-# ---- Key Stage 3
-put(KS3, "introduction-to-python", "Output and variables", "hello-world", "variables-boxes")
-put(KS3, "introduction-to-python", "Input and data types", "input-types")
-put(KS3, "introduction-to-python", "Making decisions", "selection-fork")
-put(KS3, "python-loops-and-lists", "Loops", "loops-track")
-put(KS3, "python-loops-and-lists", "Lists", "lists-lockers")
-put(KS3, "python-loops-and-lists", "Functions and validation", "function-machine", "validation-checks")
-put(KS3, "python-programming", "Structuring a program", "scope-rooms")
-put(KS3, "python-programming", "Lists, 2D lists and dictionaries", "dictionary-drawers")
-put(KS3, "python-programming", "Files and building a real program", "files-flow")
-
 # ---- the Python course
 put(PY, "first-steps", "Your first program", "hello-world")
 put(PY, "first-steps", "Reading error messages", "error-types")
@@ -104,7 +89,6 @@ put(PY, "arrays-records-and-files", "One dimensional arrays", "lists-lockers")
 put(PY, "arrays-records-and-files", "Text files", "files-flow")
 put(PY, "pseudocode-to-python", "Data types, casting and operators", "data-types", "operators")
 
-
 # ============================================ algorithms and computational thinking
 
 # ---- AQA GCSE
@@ -124,15 +108,10 @@ put(EDX, "searching-and-sorting-algorithms", "Linear search and binary search", 
 put(EDX, "searching-and-sorting-algorithms", "Bubble sort", "bubble-sort-cards")
 put(EDX, "searching-and-sorting-algorithms", "Merge sort", "merge-sort-cards")
 
-# ---- Key Stage 3
-put(KS3, "computational-thinking", "The four techniques", "ct-four")
-put(KS3, "computational-thinking", "Flowcharts", "flowchart-symbols")
-
 # ---- the Python course
 put(PY, "searching-and-sorting", "Linear and binary search", "search-compare")
 put(PY, "searching-and-sorting", "Bubble sort and insertion sort", "bubble-sort-cards", "insertion-sort-cards")
 put(PY, "searching-and-sorting", "Merge sort", "merge-sort-cards")
-
 
 # ================================================== data representation
 
@@ -150,15 +129,9 @@ put(EDX, "binary-and-hexadecimal", "Hexadecimal", "hex-nibbles")
 put(EDX, "representing-text-images-and-sound", "Representing text", "char-codes")
 put(EDX, "representing-text-images-and-sound", "Representing images", "image-metadata")
 
-# ---- Key Stage 3
-put(KS3, "data-representation", "Binary and hexadecimal", "hex-nibbles")
-put(KS3, "data-representation", "Binary addition and units", "binary-overflow")
-put(KS3, "data-representation", "Representing text, images and sound", "char-codes", "image-metadata")
-
 # ---- the Python course
 put(PY, "binary-and-bitwise-operations", "Bitwise operations", "binary-shifts")
 put(PY, "binary-and-bitwise-operations", "Floating point and characters", "char-codes")
-
 
 # ================================================== how the computer system works
 
@@ -170,10 +143,6 @@ put(AQA, "hardware-software-and-the-operating-system", "Utility software", "util
 # ---- Edexcel GCSE
 put(EDX, "software-and-programming-languages", "System and application software", "os-jobs")
 put(EDX, "software-and-programming-languages", "Utility software", "utilities")
-
-# ---- Key Stage 3
-put(KS3, "using-computers", "Hardware and software", "hardware-software")
-
 
 # ================================================== networks, security, law and impact
 
@@ -191,32 +160,6 @@ put(EDX, "networks-and-network-security", "Threats and protection", "cyber-threa
 put(EDX, "legislation-and-privacy", "Software licensing", "licences")
 put(EDX, "legislation-and-privacy", "Privacy in practice", "data-trail")
 put(EDX, "issues-and-impact-of-technology", "Ethical, cultural and privacy issues", "tech-impact")
-
-# ---- Key Stage 3
-put(KS3, "digital-literacy", "Your digital footprint", "data-trail")
-put(KS3, "digital-literacy", "Scams, phishing and misinformation", "phishing-email")
-put(KS3, "digital-literacy", "Protecting yourself", "password-strength")
-put(KS3, "networks-and-cyber-security", "The internet and the web", "email-protocols")
-put(KS3, "networks-and-cyber-security", "Cyber security", "cyber-threats", "cyber-defences")
-put(KS3, "digital-literacy-and-the-law", "Ethics and the impact of technology", "tech-impact")
-
-
-# ================================================== Key Stage 3
-put(KS3, "using-computers", "Files and folders", "files-folders")
-put(KS3, "using-computers", "Staying safe and being organised", "password-strength")
-put(KS3, "programming-in-scratch", "Sequence", "scratch-blocks")
-put(KS3, "vector-graphics", "Working with vector shapes", "vector-nodes")
-put(KS3, "vector-graphics", "Designing a good logo", "logo-design")
-put(KS3, "digital-literacy", "Protecting yourself", "two-factor", "report-it")
-put(KS3, "spreadsheets", "Formulas and functions", "spreadsheet-anatomy")
-put(KS3, "spreadsheets", "Modelling, charts and good design", "chart-choice")
-put(KS3, "web-development", "HTML: structure", "html-css-anatomy")
-put(KS3, "app-development", "User interface design", "app-ui-design")
-put(KS3, "app-development", "Testing and evaluation", "test-data")
-put(KS3, "artificial-intelligence", "Bias, error and responsibility", "ai-bias")
-put(KS3, "3d-modelling-and-animation", "Materials, lighting and cameras", "lights-camera")
-put(KS3, "3d-modelling-and-animation", "Animation and rendering", "keyframes")
-
 
 # ================================================== the Python course, object oriented and advanced
 put(PY, "classes-and-objects", "The idea", "class-object")
@@ -238,7 +181,6 @@ put(PY, "tkinter-gui-programming", "Widgets and layout", "tk-widgets")
 put(PY, "pygame-game-programming", "The game loop", "game-loop")
 put(PY, "pygame-game-programming", "Rects, collisions and sprites", "collision-rects")
 
-
 # ================================================== Creative iMedia and OCR Data Analytics
 put(IMEDIA, "the-media-industry", "Types of product", "media-products")
 put(IMEDIA, "target-audience-and-segmentation", "Describing an audience", "persona-card")
@@ -254,30 +196,25 @@ put(DATA, "roles-skills-and-attributes", "The roles", "data-roles")
 put(DATA, "the-scope-of-big-data", "The impacts of big data", "big-data-impacts")
 put(DATA, "legal-and-ethical-issues", "Bias, fairness and transparency", "ai-bias")
 
-
 # ================================================== the thinnest topics
 # ---- tracing
 put(AQA, "representing-algorithms", "Trace tables", "trace-table-walk")
 put(EDX, "algorithms-flowcharts-and-pseudocode", "Trace tables", "trace-table-walk")
-put(KS3, "computational-thinking", "Pseudocode and testing", "trace-table-walk")
 put(PY, "tracing-and-debugging", "Trace tables", "trace-table-walk")
 
 # ---- casting
 put(AQA, "programming-fundamentals", "Data types", "casting")
 put(EDX, "programming-fundamentals-in-python", "Variables, constants and data types", "casting")
-put(KS3, "introduction-to-python", "Input and data types", "casting")
 put(PY, "variables-and-data-types", "Data types", "casting")
 put(PY, "input-and-operators", "Input", "casting")
 
 # ---- compression
 put(AQA, "data-compression", "Why compress at all", "lossy-lossless")
 put(EDX, "data-storage-and-compression", "Compression", "lossy-lossless")
-put(KS3, "understanding-computers", "Units and how everything is stored", "lossy-lossless")
 
 # ---- the environment
 put(AQA, "ethical-legal-and-environmental-impacts", "Ethical and environmental issues", "tech-lifecycle")
 put(EDX, "issues-and-impact-of-technology", "Environmental impact", "tech-lifecycle")
-put(KS3, "artificial-intelligence", "The wider impact of computing", "tech-lifecycle")
 
 # ---- sorting in depth
 put(PY, "sorting-algorithms", "Quick sort", "quick-sort-cards")
@@ -292,23 +229,18 @@ put(PY, "loops", "while loops", "while-loops")
 put(PY, "string-manipulation", "String methods", "string-methods")
 put(PY, "lists", "Lists", "list-methods")
 put(PY, "selection", "Patterns that keep selection readable", "selection-flatten")
-put(KS3, "python-loops-and-lists", "Loops", "while-loops")
-put(KS3, "python-loops-and-lists", "Lists", "list-methods")
 put(EDX, "lists-strings-and-files-in-python", "Strings", "string-methods")
 put(AQA, "data-structures-and-file-handling", "String handling", "string-methods")
-
 
 # ================================================== the last gaps
 # ---- file sizes
 put(AQA, "number-bases-and-units", "Units of information", "file-size-formulas")
 put(AQA, "representing-sound", "Calculating sound file size", "file-size-formulas")
 put(EDX, "data-storage-and-compression", "Units of storage", "file-size-formulas")
-put(KS3, "understanding-computers", "Units and how everything is stored", "file-size-formulas")
 
 # ---- algorithms
 put(AQA, "representing-algorithms", "Flowcharts", "flowchart-to-code")
 put(EDX, "algorithms-flowcharts-and-pseudocode", "Flowcharts", "flowchart-to-code")
-put(KS3, "computational-thinking", "Flowcharts", "flowchart-to-code")
 put(PY, "pseudocode-to-python", "Translating whole algorithms", "flowchart-to-code")
 put(PY, "stacks-and-queues", "Expressions: infix, postfix and the shunting yard", "postfix-stack")
 put(PY, "sorting-algorithms", "Counting the work", "sort-compare")

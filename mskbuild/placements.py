@@ -134,17 +134,12 @@ PLACEMENTS = {
 
     # ----------------------------------------------------------- Key Stage 3
     ("ks3", "understanding-computers"): {
-        "Binary": ["!diagram binary-place-values", "!tool base-converter"],
+        "Binary": ["!tool base-converter"],
         "Units and how everything is stored": ["!tool file-size"],
     },
     ("ks3", "data-representation"): {
         "Binary and hexadecimal": ["!tool base-converter"],
-        "Binary addition and units": ["!diagram binary-addition", "!tool file-size"],
-        "Representing text, images and sound": ["!diagram image-representation",
-                                                "!illus image-layers"],
-    },
-    ("ks3", "networks-and-cyber-security"): {
-        "Networks": ["!diagram network-topologies", "!illus network-topologies"],
+        "Binary addition and units": ["!tool file-size"],
     },
     # ------------------------------- computational thinking, law, character sets
     # Every course that teaches these now has a worked picture rather than three
@@ -166,50 +161,7 @@ PLACEMENTS = {
         "The Acts": ["!diagram uk-computing-law"],
     },
     ("ks3", "computational-thinking"): {
-        "The four techniques": ["!diagram computational-thinking"],
         "Pseudocode and testing": ["!tool trace-table"],
-    },
-    ("ks3", "digital-literacy-and-the-law"): {
-        "The four laws": ["!diagram uk-computing-law"],
-    },
-    # ------------------------------------------- Key Stage 3 unit diagrams
-    # Every KS3 topic now carries a figure. The three programming topics get the
-    # idea drawn before the syntax, which is the order Year 7 to 9 need it in.
-    ("ks3", "using-computers"): {
-        "Hardware and software": ["!diagram ks3-input-process-output"],
-    },
-    ("ks3", "programming-in-scratch"): {
-        "Iteration and events": ["!diagram ks3-scratch-constructs"],
-    },
-    ("ks3", "introduction-to-python"): {
-        "Input and data types": ["!diagram ks3-python-variables"],
-    },
-    ("ks3", "vector-graphics"): {
-        "Bitmap against vector": ["!diagram ks3-bitmap-vector"],
-    },
-    ("ks3", "digital-literacy"): {
-        "Your digital footprint": ["!diagram ks3-digital-footprint"],
-    },
-    ("ks3", "python-loops-and-lists"): {
-        "Loops": ["!diagram ks3-python-loop-trace"],
-    },
-    ("ks3", "spreadsheets"): {
-        "Absolute and relative references": ["!diagram ks3-cell-references"],
-    },
-    ("ks3", "web-development"): {
-        "CSS: style": ["!diagram ks3-html-css-render"],
-    },
-    ("ks3", "python-programming"): {
-        "Lists, 2D lists and dictionaries": ["!diagram ks3-list-vs-dict"],
-    },
-    ("ks3", "app-development"): {
-        "Designing before building": ["!diagram ks3-design-cycle"],
-    },
-    ("ks3", "artificial-intelligence"): {
-        "What AI actually is": ["!diagram ks3-how-ai-learns"],
-    },
-    ("ks3", "3d-modelling-and-animation"): {
-        "How 3D models are built": ["!diagram ks3-3d-pipeline"],
     },
 
     # ------------------------------------------------- OCR Data Analytics
@@ -411,17 +363,8 @@ def apply(course):
 # illustration already has a line above for its diagrams: written inline,
 # fifteen of them quietly replaced the diagram placements they were meant to join.
 ILLUSTRATIONS = {
-    ("ks3", "networks-and-cyber-security"): {
-        "The internet and the web": ["!illus web-request"],
-    },
     ("ks4/aqa-computer-science", "data-structures-and-file-handling"): {
         "Arrays and records": ["!illus array-2d"],
-    },
-    ("ks3", "3d-modelling-and-animation"): {
-        "How 3D models are built": ["!illus mesh"],
-    },
-    ("ks3", "vector-graphics"): {
-        "Working with vector shapes": ["!illus graphics-layers"],
     },
     ("ks4/aqa-computer-science", "data-compression"): {
         "Why compress at all": ["!illus compression"],
@@ -504,12 +447,6 @@ for _key, _mapping in ILLUSTRATIONS.items():
 # image file is not in the repository yet render as nothing, so this table can
 # be written before the photographs are sourced.
 PHOTO_PLACEMENTS = {
-    ("ks3", "using-computers"): {
-        "Hardware and software": ["!photo peripherals"],
-    },
-    ("ks3", "understanding-computers"): {
-        "Inside the computer": ["!photo motherboard", "!photo cpu-chip"],
-    },
     ("ks4/aqa-computer-science", "systems-architecture"): {
         "The von Neumann architecture": ["!photo cpu-chip"],
     },

@@ -1,8 +1,8 @@
 // The 3D figures in a real browser. Run it on a built dist/.
-//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks4|ks5] [--only=pages,controls,slow,calm,flat,steps,flash] [--part=1/2]
+//   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks3|ks4|ks5] [--only=pages,controls,slow,calm,flat,steps,flash] [--part=1/2]
 //   pages     every lesson page at three widths: pictures, words, no overflow, axe
 //   steps     every step of every figure can be drawn, and every lesson's 3D opens
-//   controls  every interactive figure: buttons, sliders, taps, keyboard, turning, pausing
+//   controls  every interactive figure: buttons, sliders, taps, keyboard, turning, pausing (--figs=a,b for only those)
 //   slow      a slow device draws less while things move, and shows every pixel at rest
 //   calm      reduced motion     flat   no 3D at all
 //   flash     no step gets brighter and darker more than three times in a second, nor does a change made with the controls
@@ -96,6 +96,9 @@ function changes(f) { // the state a figure opens with, then what each of its co
 }
 function first(f) { const s = {}; for (const c of f.controls || []) { if (c.type === 'keys') continue;  if (c.type === 'switches') c.keys.forEach((k, i) => { s[k] = c.start[i]; }); else if (c.type === 'pixels') c.start.forEach((v, i) => { s[c.key + i] = v; }); else if (c.start !== undefined) s[c.key] = c.start; } return s; }
 
+// figures with parts that can be pressed in the picture
+const TAPS = ['bits', 'rle', 'cables', 'gates', 'paging', 'compile', 'float', 'kmap',
+  'sortjob', 'type', 'kshare', 'kdata', 'kwhich', 'kreq', 'path', 'event', 'kbits', 'kpc', 'kphish', 'kclaim', 'klist', 'khard', 'kpacket', 'klaw', 'kethics', 'khex', 'krule', 'kboard', 'kblame', 'klights'];
 if (only.includes('controls')) {
   let at = ''; const p = await page({ viewport: { width: 700, height: 800 } }, () => at);
   const state = () => p.evaluate(() => { const F = MskScenes.active; return { s: { ...F.state }, read: F.read ? F.read.innerText : '', az: F.goal ? F.goal.az : F.view.az, at: F.at, playing: F.playing, t: F.t }; });
@@ -106,27 +109,27 @@ if (only.includes('controls')) {
     const see = q => { Object.assign(S.state, q); S.draw(id, S.dur(id) + .5, true); S.draw(id, S.dur(id) + .5, true); g.clearRect(0, 0, 480, 300); (S.gl ? [...S.canvas.children] : [S.canvas]).forEach(e => g.drawImage(e, 0, 0, 480, 300)); return g.getImageData(0, 0, 480, 300).data; }, x = see(a), y = see(b);
     Object.assign(S.state, keep); return x.some((v, i) => Math.abs(v - y[i]) > 24);
   }, [a, b]);
-  for (const f of mine(figs.filter(f => f.model))) {
+  for (const f of mine(figs.filter(f => f.model && (!opt.figs || opt.figs.split(',').includes(f.name))))) {
     at = f.name; await open(p, f.topic); await centre(p, f.name); if (!ok(await drawn(p, f.name), f.name + ' is drawn')) continue;
     const box = p.locator('#scene-' + f.name), one = (await state()).s; let told = false; ok(!await differ(one, one), f.name + ' looks the same twice');
     for (const c of f.controls) {
       if (c.when) { const e = box.locator('.scene-ctl > *').nth(f.controls.indexOf(c)); const other = f.controls.find(x => x.key === c.when[0]), by = v => box.locator(`[aria-label="${other.label}"] button`).nth(other.values.indexOf(v)); await by(other.values.find(v => v !== c.when[1])).click(); ok(!await e.isVisible(), `${f.name}: ${c.label} is hidden when it does nothing`); await by(c.when[1]).click(); ok(await e.isVisible(), `${f.name}: ${c.label} appears when it is needed`); }
       const was = await state();
-      if (c.type === 'range') { await box.locator('input[type=range]').nth(f.controls.filter(x => x.type === 'range').indexOf(c)).focus(); await p.keyboard.press('ArrowRight'); if ((await state()).s[c.key] === was.s[c.key]) await p.keyboard.press('ArrowLeft'); await p.keyboard.press('PageUp'); }
+      if (c.type === 'range') { await box.locator('input[type=range]').nth(f.controls.filter(x => x.type === 'range').indexOf(c)).focus(); await p.keyboard.press('ArrowRight'); const top = (await state()).s[c.key] === was.s[c.key]; if (top) await p.keyboard.press('ArrowLeft'); await p.keyboard.press(top ? 'PageDown' : 'PageUp'); }
       else if (c.type === 'choice') await box.locator(`[aria-label="${c.label}"] button[aria-pressed=false]`)[c.key === 'cores' ? 'last' : 'first']().click();
-      else if (c.type === 'switches') { await box.locator(`[aria-label="${c.label}"] button`).first().focus(); await p.keyboard.press('Space'); await box.locator(`[aria-label="${c.label}"] button`).nth(1).click(); }
+      else if (c.type === 'switches') { await box.locator(`[aria-label="${c.label}"] button`).first().focus(); await p.keyboard.press('Space'); for (const i of c.keys.length > 2 ? [1, c.keys.length - 1] : c.keys.length > 1 ? [1] : []) await box.locator(`[aria-label="${c.label}"] button`).nth(i).click(); }
       else if (c.type === 'pixels') { await box.locator('.scene-pixels button').nth(4).click(); await box.locator('.scene-pixels button').nth(6).click(); }
       else if (c.type === 'cables') await box.locator(`[aria-label="${c.label}"] button:visible`).first().click();
       else if (c.type === 'text') { await box.locator('input[type=text]').fill('g'); }
-      else if (c.type === 'keys') await box.locator(`[aria-label="${c.label}"] button`).last().click();
+      else if (c.type === 'keys') for (const q of ['last', 'first']) await box.locator(`[aria-label="${c.label}"] button`)[q]().click();
       else await box.locator('.scene-ctl .scene-next').click();
       const now = await state(); ok(JSON.stringify(now.s) !== JSON.stringify(was.s), `${f.name}: ${c.label} changes something`); const says = [].concat(MODELS[f.model].read(now.s).text).join(' '), flat = now.read.replace(/\s+/g, ' ').trim(); ok(flat === says.replace(/\s+/g, ' ').trim(), `${f.name}: ${c.label}: the page says "${flat}", not "${says}"`); told ||= now.read !== was.read; ok(await differ(was.s, now.s), `${f.name}: ${c.label} changes the picture`);
     }
     ok(told, f.name + ': the words follow the controls');
     // tapping the picture does the same job as the buttons
-    if (['bits', 'rle', 'cables', 'gates', 'paging', 'compile', 'float', 'kmap'].includes(f.model)) {
+    if (TAPS.includes(f.model)) {
       await centre(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await differ(was.s, was.s);
-      const spot = await p.evaluate(() => { const F = MskScenes.active; for (let y = .05; y < 1; y += .03) for (let x = .05; x < 1; x += .03) if (MskScenes.stage.pick(F.steps[F.at].beat, x, y)) return [x, y]; });
+      const spot = await p.evaluate(() => { const F = MskScenes.active; for (let y = .05; y < 1; y += .03) for (let x = .05; x < 1; x += .03) { const act = MskScenes.stage.pick(F.steps[F.at].beat, x, y); if (act && (act.length < 2 || F.state[act[0]] !== act[1])) return [x, y]; } });
       if (!ok(spot, f.name + ' has something to tap')) continue;
       await p.mouse.click(r.x + r.width * spot[0], r.y + r.height * spot[1]);
       ok(JSON.stringify((await state()).s) !== JSON.stringify(was.s), f.name + ': tapping the picture works');
@@ -136,7 +139,7 @@ if (only.includes('controls')) {
     if (f.course === 'ks5') { const last = box.locator('.scene-bar button').last(); await last.focus(); const seen = await p.waitForFunction(n => { const s = document.querySelector(`#scene-${n} .scene-stage`).getBoundingClientRect(), q = document.activeElement.getBoundingClientRect(); return s.top > 40 && s.top < 100 && q.top >= s.bottom - 1 && q.bottom <= innerHeight + 1; }, f.name, { timeout: 5000 }).then(() => true, () => false); ok(seen, `${f.name}: the picture stays in view above the last button`); }
     if (await p.evaluate(() => { const F = MskScenes.active; F.t = 0; F.fig.scrollIntoView({ block: 'center', behavior: 'instant' }); return F.playing; })) { await p.evaluate(() => MskScenes.active.play.click()); ok(!(await state()).playing, f.name + ' pauses'); }
   }
-  if (part === 1 && has('ks5')) {
+  if (part === 1 && !opt.figs && has('ks5')) {
     at = 'a level steps'; const t = 'structure-and-function-of-the-processor', mine = by(t).filter(f => !f.model), a = mine.find(f => f.steps.length > 2), z = mine.find(f => f.no !== a.no); await open(p, t); await centre(p, a.name); await drawn(p, a.name); const box = p.locator('#scene-' + a.name);
     for (let i = 1; i < a.steps.length; i++) await box.locator('button', { hasText: 'Next' }).click(); ok(await box.locator('button', { hasText: 'Next' }).isDisabled() && (await state()).at === a.steps.length - 1, 'Next goes to the end'); ok((await box.locator('li:visible').innerText()).replace(/\s+/g, ' ').includes(a.steps[a.steps.length - 1].text), 'words of the last step');
     const r = await box.locator('.scene-stage').boundingBox(); await p.mouse.move(r.x + 200, r.y + 100); await p.mouse.down(); await p.mouse.move(r.x + 420, r.y + 100, { steps: 4 }); await p.mouse.up(); const v = (await state()).az; ok(v < -10 && v >= -a.turn, 'dragging turns it, and not too far: ' + v);
@@ -144,14 +147,14 @@ if (only.includes('controls')) {
     await p.evaluate(() => { const F = MskScenes.active; F.t = 1e3; }); await p.waitForTimeout(1200); ok(!(await state()).playing, 'it stops by itself');
     await p.evaluate(() => MskScenes.stage.gl.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))); ok(await p.evaluate(() => document.querySelectorAll('.is-flat').length > 0 && !document.querySelector('.scene canvas')), 'losing 3D goes back to the pictures');
   }
-  if (part === 1 && has('ks4')) {
-    at = 'cpu-parts'; await open(p, 'architecture-of-the-cpu'); await centre(p, 'cpu-parts'); await drawn(p, 'cpu-parts'); const box = p.locator('#scene-cpu-parts');
+  if (part === 1 && !opt.figs) for (const [, topic, one, two] of [['ks3', 'using-computers', 'k-camera', 'k-saving'], ['ks4', 'architecture-of-the-cpu', 'cpu-parts', 'cpu-registers']].filter(q => has(q[0]))) {
+    at = one; await open(p, topic); await centre(p, one); await drawn(p, one); const box = p.locator('#scene-' + one);
     await box.locator('button', { hasText: 'Next' }).click(); let s = await state(); ok(s.at === 1, 'Next'); ok(await box.locator('li:visible').innerText() !== '', 'words of the step');
     await box.locator('button', { hasText: 'Next' }).click(); await box.locator('button', { hasText: 'Next' }).click(); ok(await box.locator('button', { hasText: 'Next' }).isDisabled(), 'Next stops at the end'); ok(await p.evaluate(() => document.activeElement.textContent) === 'Back', 'focus is not lost');
     await box.locator('button', { hasText: 'Back' }).click(); ok((await state()).at === 2, 'Back');
     const r = await box.locator('.scene-stage').boundingBox(); await p.mouse.move(r.x + 200, r.y + 200); await p.mouse.down(); await p.mouse.move(r.x + 320, r.y + 200, { steps: 4 }); await p.mouse.up(); s = await state(); ok(s.az < -20 && s.az >= -50, 'dragging turns it, and not too far: ' + s.az);
     const y = await p.evaluate(() => scrollY); await p.mouse.wheel(0, 300); ok(await p.waitForFunction(y => scrollY > y, y, { timeout: 10000 }).then(() => true, () => false), 'the wheel scrolls the page');
-    await centre(p, 'cpu-registers'); ok(await drawn(p, 'cpu-registers'), 'the picture moves to the figure in view'); ok(await p.evaluate(() => document.querySelectorAll('.scene canvas').length) === 1, 'one canvas on the page');
+    await centre(p, two); ok(await drawn(p, two), 'the picture moves to the figure in view'); ok(await p.evaluate(() => document.querySelectorAll('.scene canvas').length) === 1, 'one canvas on the page');
     await p.evaluate(() => { const F = MskScenes.active; F.t = 1e3; }); await p.waitForTimeout(1200); ok(!(await state()).playing, 'it stops by itself'); const t0 = (await state()).t; await p.waitForTimeout(500); ok((await state()).t === t0, 'and stays still');
     await p.evaluate(() => MskScenes.stage.canvas.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))); ok(await p.evaluate(() => document.querySelectorAll('.is-flat').length > 0 && !document.querySelector('.scene canvas')), 'losing 3D goes back to the pictures');
   }
@@ -159,11 +162,11 @@ if (only.includes('controls')) {
 }
 
 if (only.includes('slow')) { // a slow device draws with less detail, never draws a picture twice, and at rest shows every pixel
-  await Promise.all([['ks4', 'searching-and-sorting', 'bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-try-sort-race']].filter(q => has(q[0])).map(async ([, t, name]) => {
+  await Promise.all([['ks3', 'networks-and-cyber-security', 'k-web-address'], ['ks3', '3d-modelling-and-animation', 'k-more-polygons'], ['ks4', 'searching-and-sorting', 'bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-bubble-sort'], ['ks5', 'algorithms-and-complexity', 'a-try-sort-race']].filter(q => has(q[0])).map(async ([, t, name]) => {
     const at = 'slow ' + name, p = await page({ viewport: { width: 420, height: 800 }, deviceScaleFactor: 2 }, () => at); await open(p, t); await centre(p, name); ok(await drawn(p, name), at + ': is drawn');
     // every picture takes at least 70 ms, whatever computer runs the test
     await p.evaluate(() => { const S = MskScenes.stage, draw = S.draw, q = window.Q = { all: 0, now: 0, most: 0, size: new Set(), full: [] }; let last = 0; S.draw = (...a) => { const t = performance.now(), w = (S.gl || S.canvas).width, out = draw(...a); while (performance.now() - t < 70); q.all++; q.now++; if (last && w === Math.max(...q.size)) q.full.push(t - last); last = t; q.size.add(w); return out; }; const f = () => { q.most = Math.max(q.most, q.now); q.now = 0; requestAnimationFrame(f); }; requestAnimationFrame(f); });
-    const see = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage; return { css: F.box.getBoundingClientRect().width, now: (S.gl || S.canvas).width, least: Math.min(...Q.size), most: Q.most, all: Q.all, cost: Math.round(Q.full.slice(0, 14).sort((a, b) => a - b)[7] || 0) }; }), controls = name.includes('try');
+    const see = () => p.evaluate(() => { const F = MskScenes.active, S = MskScenes.stage; return { css: F.box.getBoundingClientRect().width, now: (S.gl || S.canvas).width, least: Math.min(...Q.size), most: Q.most, all: Q.all, cost: Math.round(Q.full.slice(0, 14).sort((a, b) => a - b)[7] || 0) }; }), controls = !!figs.find(f => f.name === name).model;
     await p.waitForFunction(c => (c ? Q.all > 60 : MskScenes.active.done && !MskScenes.active.playing), controls, { timeout: 60000 }).catch(() => ok(false, at + ': comes to rest'));
     if (!controls) await p.waitForFunction(() => (MskScenes.stage.gl || MskScenes.stage.canvas).width >= MskScenes.active.box.getBoundingClientRect().width * 2 - 2, null, { timeout: 15000 }).catch(() => {});
     const r = await see(), say = at + ' ' + JSON.stringify(r);
@@ -183,18 +186,23 @@ if (only.includes('flat') && has('ks5')) {
   const box = p.locator('#scene-a-try-query'); await box.locator('button', { hasText: 'Grade ASC' }).click(); ok(/Chloe, Aisha and Ella/.test(await box.locator('.scene-read').innerText()), 'the controls still answer: ' + await box.locator('.scene-read').innerText()); await p.context().close();
   const f = figs.find(f => f.course === 'ks5' && f.steps.length > 3), c = await b.newContext({ javaScriptEnabled: false }), q = await c.newPage(); await q.goto(`${BASE}/ks5/${f.topic}/`); ok(await q.locator(`#scene-${f.name} li:visible`).count() === f.steps.length, 'without scripts every A Level step is listed'); await c.close();
 }
-if (only.includes('calm') && has('ks4')) {
-  let at = 'calm'; const p = await page({ reducedMotion: 'reduce' }, () => at); await open(p, 'searching-and-sorting'); await centre(p, 'bubble-sort'); ok(await drawn(p, 'bubble-sort'), 'reduced motion draws the end of a step');
-  const s = await p.evaluate(async () => { const F = MskScenes.active, a = F.t; await new Promise(r => setTimeout(r, 900)); return { a, b: F.t, d: MskScenes.stage.dur(F.steps[0].beat), p: F.playing }; }); ok(s.a === s.b && s.a === s.d && !s.p, 'nothing moves by itself: ' + JSON.stringify(s));
-  await p.locator('#scene-bubble-sort button', { hasText: 'Play' }).click(); await p.waitForTimeout(700); ok(await p.evaluate(() => MskScenes.active.playing), 'Play still plays it'); await p.context().close();
+if (only.includes('calm')) for (const [, topic, name] of [['ks3', 'introduction-to-python', 'k-score-plus-ten'], ['ks4', 'searching-and-sorting', 'bubble-sort']].filter(q => has(q[0]))) {
+  let at = 'calm ' + name; const p = await page({ reducedMotion: 'reduce' }, () => at); await open(p, topic); await centre(p, name); ok(await drawn(p, name), `${name}: reduced motion draws the end of a step`);
+  const s = await p.evaluate(async () => { const F = MskScenes.active, a = F.t; await new Promise(r => setTimeout(r, 900)); return { a, b: F.t, d: MskScenes.stage.dur(F.steps[0].beat), p: F.playing }; }); ok(s.a === s.b && s.a === s.d && !s.p, `${name}: nothing moves by itself: ${JSON.stringify(s)}`);
+  await p.locator(`#scene-${name} button`, { hasText: 'Play' }).click(); await p.waitForTimeout(700); ok(await p.evaluate(() => MskScenes.active.playing), name + ': Play still plays it'); await p.context().close();
 }
-if (only.includes('flat') && has('ks4')) {
-  let at = 'flat'; const p = await page({}, () => at); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
-  await open(p, 'boolean-logic'); await centre(p, 'gate-lab'); await p.waitForFunction(() => MskScenes.dead, null, { timeout: 20000 }).catch(() => {}); ok(await p.evaluate(() => MskScenes.dead && !!document.querySelector('#scene-gate-lab.is-flat')), 'no 3D: pictures instead');
-  const box = p.locator('#scene-gate-lab'); await box.locator('button', { hasText: 'OR' }).first().click(); ok(/1 OR 0 = 1/.test(await box.locator('.scene-read').innerText()), 'the controls still answer');
-  await p.locator('#scene-gate-and button', { hasText: 'Next' }).click(); ok(/dee\.webp/.test(await p.locator('#scene-gate-and img').getAttribute('src')), 'the steps still change'); await p.context().close();
-  const c = await b.newContext({ javaScriptEnabled: false }), q = await c.newPage(); await q.goto(`${BASE}/ks4/computer-science/boolean-logic/`); ok(await q.locator('#scene-alarm li:visible').count() === 4, 'without scripts every step is listed'); await c.close();
+if (only.includes('calm') && has('ks3')) { // the same for a change made with the controls
+  let at = 'calm k-if-function'; const p = await page({ reducedMotion: 'reduce' }, () => at), name = 'k-if-function'; await open(p, 'spreadsheets'); await centre(p, name); ok(await drawn(p, name), 'reduced motion draws a figure with controls');
+  const same = () => p.evaluate(async () => { const F = MskScenes.active, S = MskScenes.stage, see = () => { const c = document.createElement('canvas'); c.width = 80; c.height = 60; const g = c.getContext('2d'); S.draw(F.steps[0].beat, F.t, true); g.drawImage(S.canvas, 0, 0, 80, 60); return [...g.getImageData(0, 0, 80, 60).data]; }, a = see(), t = F.t; await new Promise(r => setTimeout(r, 900)); const b = see(); return { still: a.every((v, i) => Math.abs(v - b[i]) < 6) && F.t === t && !F.playing, a }; });
+  const one = await same(); ok(one.still, 'nothing moves by itself'); await p.locator(`#scene-${name} button`, { hasText: 'IF inside IF' }).click(); await p.waitForTimeout(500); const two = await same(); ok(two.still && two.a.some((v, i) => Math.abs(v - one.a[i]) > 40), 'a change goes straight to its result'); await p.context().close();
+}
+if (only.includes('flat')) for (const [course, topic, name, press, says, steps, pic] of [['ks3', 'introduction-to-python', 'k-data-types', 'str', /Not a string|Not str/, 'k-input', /inint\.webp/], ['ks4/computer-science', 'boolean-logic', 'gate-lab', 'OR', /1 OR 0 = 1/, 'gate-and', /dee\.webp/]].filter(q => has(q[0].slice(0, 3)))) {
+  let at = 'flat ' + name; const p = await page({}, () => at); await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return /webgl/.test(k) ? null : g.call(this, k, ...a); }; });
+  await open(p, topic); await centre(p, name); await p.waitForFunction(() => MskScenes.dead, null, { timeout: 20000 }).catch(() => {}); ok(await p.evaluate(n => MskScenes.dead && !!document.querySelector(`#scene-${n}.is-flat`), name), 'no 3D: pictures instead');
+  const box = p.locator('#scene-' + name); await box.locator('button', { hasText: press }).first().click(); const words = await box.locator('.scene-read').innerText(); ok(says.test(words), 'the controls still answer: ' + words);
+  const last = by(topic).find(f => f.name === steps); for (let i = 1; i < last.steps.length; i++) await p.locator(`#scene-${steps} button`, { hasText: 'Next' }).click(); ok(pic.test(await p.locator(`#scene-${steps} img`).getAttribute('src')), 'the steps still change: ' + await p.locator(`#scene-${steps} img`).getAttribute('src')); await p.context().close();
+  const all = by(topic).filter(f => f.steps.length > 1), c = await b.newContext({ javaScriptEnabled: false }), q = await c.newPage(); await q.goto(`${BASE}/${course}/${topic}/`); for (const f of all) ok(await q.locator(`#scene-${f.name} li:visible`).count() === f.steps.length, f.name + ': without scripts every step is listed'); await c.close();
 }
 await b.close(); srv.close();
-console.log(bad ? `${bad} of ${n} checks failed` : `3D figures in the browser (${opt.course || 'both courses'}, ${only}, part ${part}/${parts}): ${n} checks passed`);
+console.log(bad ? `${bad} of ${n} checks failed` : `3D figures in the browser (${opt.course || 'every course'}, ${only}, part ${part}/${parts}): ${n} checks passed`);
 process.exit(bad ? 1 : 0);

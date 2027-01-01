@@ -9,7 +9,9 @@
   font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; line-height: 1.35; color: var(--ink);
 }
 .scene-stage { position: relative; aspect-ratio: 4 / 3; background: #12363D; overflow: hidden; }
-.scene-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+.scene-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; border: 0; border-radius: 0; box-shadow: none; color: #fff; }
+.scene[data-scene^="k"] .scene-stage { background: #CDE5E8; }
+.scene[data-scene^="k"] .scene-stage > img { color: var(--ink); }
 .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .scene-canvas > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .is-drawn .scene-canvas { opacity: 1; }

@@ -204,7 +204,7 @@ kmap | Take away what does not matter | Keep only what people need to get out. |
 pr1 | Look at all six | Each one has a width and a height. | Six rectangles of different sizes, marked 3 by 2, 5 by 1, 2 by 3, 4 by 3, 6 by 2 and 1 by 4.
 pr2 | The same rule works for all of them | Write one method, not six. | The rule area equals width times height is shown, and the areas are 6, 5, 6, 12, 12 and 4.
 = The four techniques > 4. Algorithmic thinking | toast-steps | Try it: put the steps in order
-korder | Swap the cards | The steps must be in the right order. | A toaster with four cards in the wrong order: push the lever down, put the bread in, spread the butter, wait for the toast.
+korder | Swap the cards | The steps must be in the right order. | A toaster and a slice of bread stand behind four cards in the wrong order: push the lever down, put the bread in, spread the butter, wait for the toast.
 ! korder | [{"type":"keys","key":"swap","label":"Swap","values":[1,2,3],"names":["1 and 2","2 and 3","3 and 4"]}]
 = Flowcharts | flowchart-symbols | The flowchart symbols
 symbols | One shape for each job | Arrows join the shapes together. | A rounded shape for start or stop, a slanted one for data in or out, a rectangle for an action and a diamond for a yes or no question.
@@ -368,7 +368,7 @@ cw1 | CSS inside each page | To change the heading colour, you must edit all thr
 cw2 | One external file | Every page links to the same CSS file. | One file called style.css is linked to all three pages.
 cw3 | Change it once | Every page on the site changes. | The colour in style.css is now red and all three headings are red.
 = Building a site people can use > Accessibility | alt-text | Try it: a picture you cannot see
-kalt | Change the alt text, then hide the picture | Good alt text does the job of the picture. | The picture on a web page has not loaded. Its alt text, a ginger cat asleep on a keyboard, is in its place.
+kalt | Change the alt text, then hide the picture | Good alt text does the job of the picture. | A line of HTML holds the alt text, a ginger cat asleep on a keyboard. The picture on the page has not loaded, so those words are in its place.
 ! kalt | [{"type":"choice","key":"see","label":"Show","values":["picture","broken","reader"],"names":["The picture","Picture missing","Screen reader"],"start":"broken"},{"type":"choice","key":"alt","label":"Alt text","values":["none","short","good"],"names":["None","“image”","A full description"],"start":"good"}]
 = Building a site people can use > Accessibility | colour-contrast | Try it: can everyone read it?
 kcontrast | Choose the colours | Words need to stand out from the background. | A sign with pale grey words on white. The scale shows a contrast that is too low to read easily.

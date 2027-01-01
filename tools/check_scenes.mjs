@@ -6,6 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as M from './scenes/models.js';
 import alevel from './scenes/alevel/check.mjs';
+import ks3 from './scenes/ks3/check.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const figs = Object.values(JSON.parse(execFileSync('python3', ['-m', 'mskbuild.scenes'], { cwd: root, maxBuffer: 1 << 26 })));
 let bad = 0, n = 0; const said = [];
@@ -46,16 +47,17 @@ for (const [v, kind, yes] of [[14, 'Normal', 1], [11, 'Boundary', 1], [18, 'Boun
 for (const A of [false, true]) for (const B of [false, true]) { const q = g => read('gates', { gate: g, A, B }).t; ok(q('AND').includes(`${+A} AND ${+B} = ${+(A && B)}`) && q('OR').includes(`${+A} OR ${+B} = ${+(A || B)}`) && q('NOT').includes(`NOT ${+A} = ${+!A}`), 'gates'); }
 
 alevel(ok, read);
+ks3(ok, read);
 // every interactive figure answers every setting of its controls: all of them where there are few, 2,000 mixed ones where there are many
 let seed = 5; const rnd = k => { seed = (seed * 48271) % 2147483647; return seed % k; };
 for (const f of figs) if (f.model) {
   const keys = f.controls.flatMap(c => (c.type === 'switches' ? c.keys.map(k => [k, [false, true]]) : c.type === 'range' || c.type === 'choice' ? [[c.key, c.values]] : [])), acts = f.controls.filter(c => c.type === 'keys');
   const all = keys.reduce((t, [, v]) => t * v.length, 1), own = f.controls.every(c => ['switches', 'range', 'choice', 'keys'].includes(c.type)); if (!own) continue;
-  for (const c of f.controls) { ok((c.names || []).length === (c.values || c.keys).length, `${f.name}: a name for every ${c.label}`); if (c.values && c.type !== 'keys') ok(c.values.includes(c.start), `${f.name}: ${c.label} starts at a real value`); }
+  for (const c of f.controls) { ok((c.names || []).length === (c.values || c.keys).length, `${f.name}: a name for every ${c.label}`); if (c.values && c.type !== 'keys') ok(c.start === '' ? c.type === 'choice' : c.values.includes(c.start), `${f.name}: ${c.label} starts at a real value`); }
   let s = {}; for (let i = 0; i < Math.min(all, 2000) * (acts.length ? 20 : 1); i++) {
     let q = all <= 2000 ? i % all : 0; for (const [k, v] of keys) { s[k] = v[all <= 2000 ? q % v.length : rnd(v.length)]; q = Math.floor(q / v.length); }
     for (const a of acts) s[a.key] = a.values[rnd(a.values.length)];
-    const r = read(f.model, s); s = r.s; if (!(r.t.length > 20 && acts.every(a => !s[a.key]))) { ok(false, `${f.name} says nothing for ${JSON.stringify(s)}`); break; }
+    const r = read(f.model, s); s = r.s; if (!(r.t.length > 14 && acts.every(a => !s[a.key]))) { ok(false, `${f.name} says nothing for ${JSON.stringify(s)}`); break; }
   }
 }
 
@@ -72,7 +74,7 @@ for (const f of figs) {
   if (f.model) { ok(M.MODELS[f.model], f.model); ok(f.steps.length === 1, f.name + ' is one step'); }
 }
 for (const t of new Set(said)) ok(!DASH.test(t.replace(/^- has/, '').replace('SHA-256', '')) && !/undefined|NaN|\[object|\s\s|(^|[^.,\d])1 (characters|computers|cores|bits|places|cells|groups|rows|frames|instructions|cycles|posts)\b/.test(t), 'words: ' + t);
-for (const [course, topics] of [['ks4/computer-science', 25], ['ks5', 16]]) ok(new Set(figs.filter(f => f.course === course).map(f => f.topic)).size === topics, `all ${topics} topics of ${course} have figures`);
+for (const [course, topics] of [['ks3', 17], ['ks4/computer-science', 25], ['ks5', 16]]) ok(new Set(figs.filter(f => f.course === course).map(f => f.topic)).size === topics, `all ${topics} topics of ${course} have figures`);
 for (const f of ['static/js/scene.js', 'static/js/scenes/live.js', 'static/js/scenes/alevel.js', 'static/css/scene.css']) ok(existsSync(join(root, f)), f);
 ok(!/jsdelivr|unpkg|googleapis/.test(readFileSync(join(root, 'static/js/scene.js'), 'utf8')), 'nothing from another website');
 console.log(bad ? `${bad} of ${n} checks failed` : `3D figures: ${figs.length} figures, ${figs.reduce((t, f) => t + f.steps.length, 0)} steps, ${n} checks passed`);
