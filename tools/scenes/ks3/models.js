@@ -32,10 +32,10 @@ export const GATES = { right: [[70, 'Excellent'], [50, 'Good'], [30, 'Keep worki
 export function grade(mark, order) { const f = o => { const i = GATES[o].findIndex(([v]) => mark >= v); return { i: i < 0 ? 3 : i, word: i < 0 ? 'See your teacher' : GATES[o][i][1] }; }; const r = f(order); return { ...r, right: r.word === f('right').word }; }
 // broken programs, what Python says and the repair. bad and good: [line, first character, one after the last]
 export const ERRORS = {
-  syntax: { code: ['age = 14', 'if age >= 13', '    print("Welcome")'], bad: [1, 12, 13], msg: 'SyntaxError', why: 'The colon at the end of the if line is missing.', fixed: ['age = 14', 'if age >= 13:', '    print("Welcome")'], good: [1, 12, 13], out: 'Welcome' },
-  indent: { code: ['age = 14', 'if age >= 13:', 'print("Welcome")'], bad: [2, 0, 5], msg: 'IndentationError', why: 'The line under the if needs four spaces.', fixed: ['age = 14', 'if age >= 13:', '    print("Welcome")'], good: [2, 0, 4], out: 'Welcome' },
-  name: { code: ['score = 15', 'print(scroe)'], bad: [1, 6, 11], msg: "NameError: name 'scroe' is not defined", why: 'The name is spelt wrongly, so there is no such box.', fixed: ['score = 15', 'print(score)'], good: [1, 6, 11], out: '15' },
-  type: { code: ['score = 15', 'print("You scored " + score)'], bad: [1, 22, 27], msg: 'TypeError: can only concatenate str', why: 'Text and a number cannot be joined with +.', fixed: ['score = 15', 'print("You scored " + str(score))'], good: [1, 22, 32], out: 'You scored 15' },
+  syntax: { code: ['age = 14', 'if age >= 13', '    print("Welcome")'], bad: [1, 12, 13], msg: 'SyntaxError', why: 'The colon at the end of the if line was missing.', fixed: ['age = 14', 'if age >= 13:', '    print("Welcome")'], good: [1, 12, 13], out: 'Welcome' },
+  indent: { code: ['age = 14', 'if age >= 13:', 'print("Welcome")'], bad: [2, 0, 5], msg: 'IndentationError', why: 'The line under the if needed four spaces.', fixed: ['age = 14', 'if age >= 13:', '    print("Welcome")'], good: [2, 0, 4], out: 'Welcome' },
+  name: { code: ['score = 15', 'print(scroe)'], bad: [1, 6, 11], msg: "NameError: name 'scroe' is not defined", why: 'The name was spelt wrongly, so there was no such box.', fixed: ['score = 15', 'print(score)'], good: [1, 6, 11], out: '15' },
+  type: { code: ['score = 15', 'print("You scored " + score)'], bad: [1, 22, 27], msg: 'TypeError: can only concatenate str', why: 'str turns the number into text, so + can join them.', fixed: ['score = 15', 'print("You scored " + str(score))'], good: [1, 22, 32], out: 'You scored 15' },
   value: { code: ['age = int("twelve")', 'print(age + 1)'], bad: [0, 10, 18], msg: 'ValueError: invalid literal for int()', why: 'int needs digits, not a word.', fixed: ['age = int("12")', 'print(age + 1)'], good: [0, 10, 14], out: '13' },
 };
 
@@ -453,9 +453,9 @@ export const KS3 = {
     if (!asked.length) return { text: ['Nothing is checked yet.', 'Press a question.'] };
     return { text: [asked.length === 5 ? 'You have asked all 5 questions.' : `You have asked ${asked.length} of 5 questions.`, asked.length < 5 ? 'Keep checking before you decide.' : bad ? 'It fails every check, so do not share it.' : 'It passes every check, so you can trust it.'] };
   } },
-  kzoom: { read: ({ zoom }) => ({ text: zoom === 1 ? ['At normal size they look the same.', 'Zoom in to see the difference.'] : [`${zoom} times bigger: the bitmap shows its square pixels.`, 'The vector is drawn again from its instructions, so it stays sharp.'] }) },
+  kzoom: { read: ({ zoom }) => ({ text: zoom === 1 ? ['At normal size they look almost the same.', 'Zoom in to see the difference.'] : [`${zoom} times bigger: the bitmap shows its square pixels.`, 'The vector is drawn again from its instructions, so it stays sharp.'] }) },
   kcombine: { read: ({ op }) => ({ text: { union: ['Union merges the two circles into one shape.', 'Nothing is lost.'], difference: ['Difference cuts the top circle out of the one beneath.', 'That leaves a crescent moon.'], intersection: ['Intersection keeps only the part where they overlap.', 'The rest has gone.'], exclusion: ['Exclusion keeps everything except the overlap.', 'The middle is a hole.'] }[op] }) },
-  klogo: { read: ({ size, one }) => ({ text: [size > 100 ? `At ${size} pixels wide there is room for detail.` : size > 20 ? `At ${size} pixels wide the small words have turned to mush.` : 'This is the size of the picture on a browser tab.', one ? 'In one colour the simple logo still works. The detailed one is a blob.' : size > 100 ? 'Now make them smaller.' : 'The simple logo is still easy to recognise.'] }) },
+  klogo: { read: ({ size, one }) => ({ text: [size > 100 ? `At ${size} pixels wide there is room for detail.` : size > 20 ? `At ${size} pixels wide the small words are hard to read.` : 'This is the size of the picture on a browser tab.', one ? 'In one colour the simple logo still works. The detailed one is a blob.' : size > 100 ? 'Now make them smaller.' : 'The simple logo is still easy to recognise.'] }) },
   kpc: { read: ({ part }) => ({ text: [PARTS[part][1], PARTS[part][2]] }) },
   kspeed: { read(st) {
     return { text: [`The clock ticks ${n(st.ghz)} billion times every second.`, st.cores === 1 ? 'One core works on one thing at a time.' : st.split ? `${st.cores} cores work on ${st.cores} things at once.` : `The program uses 1 core, so the other ${st.cores - 1 === 1 ? 'one waits' : st.cores - 1 + ' wait'}.`] };
@@ -464,7 +464,7 @@ export const KS3 = {
     const v = bitsOf(st), on = PLACES.filter(p => st['b' + p]), gap = st.goal - v;
     return { text: [on.length ? `${on.join(' + ')}${on.length > 1 ? ' = ' + v : ''}` : 'Every switch is off, so the number is 0.', gap === 0 ? `Yes. ${v.toString(2).padStart(8, '0')} is ${v}.` : gap > 0 ? `You need ${gap} more.` : `That is ${-gap} too many.`] };
   } },
-  kimage: { read: ({ res, depth }) => ({ text: [`${res} × ${res} = ${n(res * res)} pixels. Each one can be ${depth === 24 ? 'over 16 million' : 2 ** depth} colours.`, `The file stores ${n(res * res * depth)} bits.`] }) },
+  kimage: { read: ({ res, depth }) => ({ text: [`${res} × ${res} = ${n(res * res)} pixels, with ${depth === 24 ? 'over 16 million' : 2 ** depth} colours to choose from.`, `The file stores ${n(res * res * depth)} bits.`] }) },
   ksound: { read: ({ rate }) => ({ text: [`The wave is measured ${rate} times.`, rate < 12 ? 'The steps do not follow the wave closely.' : rate < 40 ? 'The steps follow the wave better, and the file is bigger.' : 'The steps are close to the real wave, and the file is the biggest.'] }) },
   type: { tidy: fresh('val', 'ty'), read(st) {
     if (!st.ty) return { text: [`What type is ${st.val} ?`, 'Choose one.'] };

@@ -144,17 +144,19 @@ export function dog(k, s = 1) {
 }
 
 // ------------------------------------------------------------------ sorting: which block does it belong on?
-// pads: [[name, colour]]. items: { name: { make, up } }. judge(item, pad) says whether it fits
-export function sorter(k, X, id, world, g, { pads, items, key, job, judge, gap = 4.1, w = 3.8, th = .66, d = 22, home = 3.2, lift = 3.5, name = true, face = false, turn = -.35, el = 22 }) {
-  const at = n => [(pads.findIndex(p => p[0] === n) - (pads.length - 1) / 2) * gap, 1, -1.6];
-  pads.forEach(([n, col, t]) => { const p = plinth(t || n, col, { w, h: 1, d: 3.8, th }); p.position.set(at(n)[0], 0, -1.6); g.add(p); X.hit(id, p, job, n); });
-  const mid = grp(put(box(4.4, .5, 3, mat('#FFFDF6', { rough: .5 }), .2), 0, .25, 0)); mid.position.set(0, 0, home); g.add(mid);
-  const dv = Object.entries(items).map(([n, { make }]) => { const o = make(); g.add(o); if (face) k.face(o); return { n, o }; }), gx = X.glide(0, 8), gz = X.glide(home, 8), gy = X.glide(.5, 8), ok = yes(1.5), bad = no(1.3), says = X.screen(6, .95); g.add(ok, bad); k.face(ok, bad); if (name) { g.add(says); k.face(says); }
-  X.beat(id, world, .6, { t: [0, 1.7, .4], az: 0, el, d });
-  X.live(id, (st, dt) => {
-    const on = st[job] !== '' && st[job] !== undefined, to = on ? at(st[job]) : [0, .5, home], x = gx.to(to[0], dt), z = gz.to(to[2], dt), far = Math.hypot(to[0] - x, to[2] - z), y = gy.to(to[1], dt) + Math.sin(Math.min(1, far / 5) * Math.PI) * .9, fits = on && judge(st[key], st[job]), up = items[st[key]].up ?? lift;
-    dv.forEach(({ n, o }) => { o.visible = String(n) === String(st[key]); o.position.set(x, y + (items[n].y || 0), z); if (!face) o.rotation.y = turn; });
-    ok.visible = fits && far < .6; bad.visible = on && !fits && far < .6; ok.position.set(x + 1.4, y + up, z); bad.position.set(x + 1.4, y + up, z); says.position.set(0, .75, home + 2.5); if (name) says.words(items[st[key]].name || st[key], K.ink, '#FFFDF6');
+// Tall blocks with a name on the front. The thing to sort waits in the air, then lands on the block that was chosen.
+// pads: [[name, colour, words]]. items: { name: { make, words } }. judge(item, pad) says whether it fits. ask is the question at the top
+export function sorter(k, X, id, world, g, { pads, items, key, job, judge, ask = '', th = .86, face = false, turn = -.35, tall = 2.5 }) {
+  const n = pads.length, [w, gap] = { 2: [6.5, 6.9], 3: [4.55, 4.8], 4: [3.45, 3.66] }[n], H = 2.3, top = H + .13, home = [0, 5, 1.2], at = q => [(pads.findIndex(p => p[0] === q) - (n - 1) / 2) * gap, top, -.3];
+  pads.forEach(([q, col, t]) => { const p = grp(plinth(t || q, col, { w, h: H, d: 3.4, th }), put(box(w - .5, .16, 2.8, mat('#FFFDF6', { rough: .6 }), .06), 0, H + .04, 0)); p.position.set(at(q)[0], 0, -.3); g.add(p); X.hit(id, p, job, q); });
+  // every item is made to fit its block, whatever size it was built
+  const B = new THREE.Box3(), V = new THREE.Vector3(), dv = Object.entries(items).map(([q, { make }]) => { const o = make(), r = grp(o); o.rotation.y = face ? 0 : turn; r.updateMatrixWorld(true); B.setFromObject(r); B.getSize(V); const f = Math.min((w - .25) / V.x, tall / V.y, 1.7), big = Math.min(7.2 / V.x, 2.7 / V.y, 2.4); o.position.x -= (B.min.x + B.max.x) / 2; o.position.y -= B.min.y; g.add(r); if (face) k.face(r); return { q, r, f, big, h: V.y }; });
+  const gx = X.glide(0, 8), gy = X.glide(home[1], 8), gz = X.glide(home[2], 8), gs = X.glide(0, 8), ok = yes(1.5), bad = no(1.3), says = ask ? put(card(ask, { h: .78, col: K.navy }), 0, 8.9, -.5) : X.screen(7, 1.15); g.add(ok, bad, says); k.face(ok, bad); if (!ask) { says.position.set(0, 8.9, -.5); k.face(says); }
+  X.beat(id, world, .6, { t: [0, 4.35, 0], az: 0, el: 8, d: 20.6 });
+  X.live(id, (st, dt, T) => {
+    const on = st[job] !== '' && st[job] !== undefined, to = on ? at(st[job]) : home, x = gx.to(to[0], dt), z = gz.to(to[2], dt), far = Math.hypot(to[0] - x, to[2] - z), y = gy.to(to[1], dt) + (on ? Math.sin(Math.min(1, far / 5) * Math.PI) * 1.2 : k.snap ? 0 : Math.sin(T * 1.8) * .09), s = gs.to(on ? 1 : 0, dt), fits = on && !!judge(st[key], st[job]), here = on && far < .5;
+    for (const { q, r, f, big, h } of dv) { r.visible = String(q) === String(st[key]); if (!r.visible) continue; const c = big + (f - big) * s, up = h * c; r.position.set(x, y, z); r.scale.setScalar(c); ok.position.set(x, y + up + .8, z + .4); bad.position.set(x, y + up + .75, z + .4); }
+    ok.visible = here && fits; bad.visible = here && !fits; if (!ask) says.words(items[st[key]].words || st[key], '#FFFFFF', K.navy);
   });
 }
 

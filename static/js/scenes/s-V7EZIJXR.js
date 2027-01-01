@@ -1,0 +1,1 @@
+var r=t=>Promise.all(t.map(async([e,n,s,a])=>{let o=new FontFace(e,`url(/assets/fonts/${s}.woff2)`,{weight:String(n),...a?{unicodeRange:a}:{}});try{document.fonts.add(await o.load())}catch{}})),f=[500,600,700].map(t=>["Hanken Grotesk",t,"scene-hanken-"+t]);export{r as a,f as b};

@@ -5,6 +5,7 @@ import { LESSONS, EXTRA } from './lessons.js';
 import { CROPS, usual } from './crops.js';
 import { setDetail } from './fast.js';
 import { forget } from 'studio/tex.js';
+import { faces } from '../faces.js';
 
 globalThis.RSQ = 1; // one drawn pixel for every pixel asked for
 // soft light from the room on everything that is not shiny. The engine left this to a kind of light that three.js no longer has
@@ -21,10 +22,7 @@ const FONTS = [
 let ready = null, gl = null, last = null;
 const rooms = {};
 async function studio() {
-  await Promise.all(FONTS.map(async ([name, weight, file, unicodeRange]) => {
-    const f = new FontFace(name, `url(/assets/fonts/${file}.woff2)`, { weight: String(weight), ...(unicodeRange ? { unicodeRange } : {}) });
-    try { document.fonts.add(await f.load()); } catch (e) { /* the browser's own font is used */ }
-  }));
+  await faces(FONTS);
   await loadStudio();
 }
 

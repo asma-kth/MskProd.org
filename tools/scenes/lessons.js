@@ -1,4 +1,10 @@
 // Which scenes each lesson page can load. Every line becomes its own small file.
+import { faces, PRINT } from './faces.js';
+
+// a lesson with real hardware models waits for the letters that are printed on them
+let print = null;
+const real = load => () => Promise.all([load(), print || (print = faces(PRINT))]).then(([m]) => m);
+
 export const LESSONS = {
   '01': () => import('studio/lessons/01.js'),
   '02': () => import('studio/lessons/02.js'),
@@ -28,25 +34,25 @@ export const LESSONS = {
   ...Object.fromEntries([...Array(17)].map((_, i) => ['k' + String(i + 1).padStart(2, '0'), async () => ({ default() {} })])), // Key Stage 3: every scene is one of the extra ones
 };
 export const EXTRA = {
-  '01': () => import('./extra/x01.js'),
-  '02': () => import('./extra/x02.js'),
-  '04': () => import('./extra/x04.js'),
-  '05': () => import('./extra/x05.js'),
+  '01': real(() => import('./extra/x01.js')),
+  '02': real(() => import('./extra/x02.js')),
+  '04': real(() => import('./extra/x04.js')),
+  '05': real(() => import('./extra/x05.js')),
   '07': () => import('./extra/x07.js'),
   '08': () => import('./extra/x08.js'),
   '09': () => import('./extra/x09.js'),
   '10': () => import('./extra/x10.js'),
   '11': () => import('./extra/x11.js'),
-  '12': () => import('./extra/x12.js'),
+  '12': real(() => import('./extra/x12.js')),
   '13': () => import('./extra/x13.js'),
   '14': () => import('./extra/x14.js'),
   '19': () => import('./extra/x19.js'),
   '23': () => import('./extra/x23.js'),
   '24': () => import('./extra/x24.js'),
-  k01: () => import('./ks3/k01.js'), // using computers
+  k01: real(() => import('./ks3/k01.js')), // using computers
   k02: () => import('./ks3/k02.js'), // programming in Scratch
-  k03: () => import('./ks3/k03.js'), // introduction to Python
-  k04: () => import('./ks3/k04.js'), // understanding computers
+  k03: real(() => import('./ks3/k03.js')), // introduction to Python
+  k04: real(() => import('./ks3/k04.js')), // understanding computers
   k05: () => import('./ks3/k05.js'), // vector graphics
   k06: () => import('./ks3/k06.js'), // digital literacy
   k07: () => import('./ks3/k07.js'), // computational thinking

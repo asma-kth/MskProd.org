@@ -26,7 +26,7 @@ export default function (k, X) {
     clock.words(st.ghz + ' GHz', '#FFE3A6', '#0E2B34');
     units.forEach((u, i) => {
       const there = i < st.cores, busy = i < cores(st), v = u.on.to(busy ? 1 : 0, dt), p = (ph + i * .13) % 1, down = Math.max(0, Math.sin(p * TAU)) ** 2 * v;
-      const z = st.cores > 4 ? pos(i)[1] : 0, x = pos(i)[0] + (st.cores < 4 ? (4 - st.cores) * 1.7 : 0); for (const o of [u.base, u.head, u.rod, u.cube]) { o.position.x = x; o.position.z = z; } u.l.position.x = x; u.l.position.z = z + 1.9;
+      const z = st.cores > 4 ? pos(i)[1] : 0, x = pos(i)[0] + (st.cores < 4 ? (4 - st.cores) * 1.7 : 0); for (const o of [u.base, u.head, u.rod, u.cube]) { o.position.x = x; o.position.z = z; } u.l.position.set(x, st.cores > 4 && i < 4 ? 5 : 1.1, st.cores > 4 && i < 4 ? z : z + 1.9);
       for (const o of [u.base, u.head, u.rod, u.l]) o.visible = there; u.cube.visible = there && busy;
       u.head.position.y = 2.6 - down * .55; u.rod.position.y = u.head.position.y + 1; u.cube.scale.y = 1 - down * .45; u.cube.position.y = 1.1 + .36 * u.cube.scale.y; u.base.material.emissiveIntensity = .5 * v;
     });
