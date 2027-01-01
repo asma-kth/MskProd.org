@@ -282,10 +282,38 @@ export const EASE = { big: 'The button is still too small for some people to tap
 export const AGES = { 16: 'normal', 13: 'boundary', 19: 'boundary', 12: 'erroneous', 20: 'erroneous', ten: 'erroneous' };
 export const teen = (v, bug) => (bug ? +v > 13 : +v >= 13) && +v <= 19;
 
+// a tiny machine that really learns. Every fruit has two measurements: how tall it is for its width and how green it is. The fruit is made up
+const dice = s => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+export const FRUIT = (() => { const r = dice(2980), g = (m, s) => m + s * (r() + r() + r() - 1.5) / .5, cut = v => +Math.max(.02, Math.min(1, v)).toFixed(2), make = (k, n) => [...Array(n)].map(() => (k === 'apple' ? [k, +g(.98, .07).toFixed(2), cut(g(.38, .17))] : [k, +g(1.2, .09).toFixed(2), cut(g(.62, .15))])); return { apples: make('apple', 18), pears: make('pear', 10), testA: make('apple', 10), testP: make('pear', 10) }; })();
+// it gives a new fruit the same name as most of the three training fruits that are most like it
+export const named = (train, [, a, b]) => train.map(t => [Math.hypot((t[1] - a) / .22, (t[2] - b) / .24), t[0]]).sort((p, q) => p[0] - q[0]).slice(0, 3).filter(q => q[1] === 'pear').length > 1 ? 'pear' : 'apple';
+export const trained = n => { const T = [...FRUIT.apples.slice(0, 20 - n), ...FRUIT.pears.slice(0, n)]; return { T, apples: FRUIT.testA.map(f => named(T, f) === 'apple'), pears: FRUIT.testP.map(f => named(T, f) === 'pear') }; };
+// a machine that writes by choosing the word it has seen most often after the last one. Everything it has read is true
+export const READ = ['Paris is the capital of France', 'Rome is the capital of Italy', 'Canberra is the capital of Australia', 'Sydney is the largest city of Australia'];
+export const after = w => { const c = {}; for (const t of READ) { const q = t.split(' '); q.forEach((x, i) => { if (x === w && q[i + 1]) c[q[i + 1]] = (c[q[i + 1]] || 0) + 1; }); } return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+export const write = (first, n) => { const o = [first]; for (let i = 0; i < n; i++) { const a = after(o[o.length - 1]); if (!a.length) break; o.push(a[0][0]); } return o; };
+export const MEET = {
+  next: ['what many people watched before', 'suggest what you may like next'], voice: ['recordings of many people talking', 'turn your speech into words'], face: ['pictures of many faces', 'tell your face from other faces'],
+  spam: ['emails that people marked as spam', 'spot new spam'], nav: ['how fast traffic moved on each road', 'predict the quickest way'], lang: ['texts that people had already translated', 'translate new sentences'],
+};
+export const BLAME = {
+  owner: ['The owner chose to use the car.', 'But the owner could not see how it makes decisions.'], maker: ['The maker sold the car and said it was safe.', 'But the maker did not choose where it was used.'],
+  coder: ['The programmer wrote the code.', 'But the car learned how to drive from data.'], data: ['The data company sold the training data.', 'But it did not build or test the car.'], rules: ['The regulator allowed the car on the road.', 'But the regulator may not have known about the fault.'],
+};
+export const FOUR = ['who', 'cost', 'chose', 'ok'];
+
 // a new question clears the last answer
 const fresh = (key, ...clear) => st => { if (st.last !== st[key]) { if (st.last !== undefined) for (const c of clear) st[c] = ''; st.last = st[key]; } };
 
 export const KS3 = {
+  kmeet: { read: ({ use }) => ({ text: [`It learned from ${MEET[use][0]}.`, `Now it can ${MEET[use][1]}.`] }) },
+  kbias: { read({ pears }) { const r = trained(pears), n = q => r[q].filter(Boolean).length; return { text: [`It names ${n('apples')} of 10 apples and ${n('pears')} of 10 pears correctly.`, pears < 6 ? 'It has seen few pears, so it is bad at pears.' : pears < 10 ? 'With more pears to learn from, it makes fewer mistakes.' : 'With equal training data it is good at both.'] }; } },
+  kblame: { read: ({ who }) => ({ text: BLAME[who] }) },
+  knext: { read({ first, n }) {
+    const o = write(first, n); if (n > 4) return { text: [`“${o.join(' ')}.”`, first === 'Canberra' ? 'It is true, but the machine only counted words.' : 'It sounds sure, but it is false.'] };
+    const a = after(o[o.length - 1]), t = c => (c === 1 ? 'once' : c === 2 ? 'twice' : `${c} times`); return { text: [`After “${o[o.length - 1]}” it has seen ${a.map(([w, c]) => `“${w}” ${t(c)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`, a.length > 1 ? `It chooses “${a[0][0]}”, the one it has seen most.` : `So it chooses “${a[0][0]}”.`] };
+  } },
+  kfour: { read(st) { const n = FOUR.filter(q => st[q]).length; return { text: [`${n} of 4 questions answered.`, n < 4 ? 'The argument does not stand up yet.' : 'Now it is an argument and not just an opinion.'] }; } },
   kreq: { tidy: fresh('req', 'do'), read(st) {
     const [, ok, why] = REQS[st.req]; if (!st.do) return { text: ['Could you test this requirement?', 'Choose one.'] };
     return { text: [(st.do === 'test') === ok ? (ok ? 'Yes, it can be tested.' : 'Yes, it is too vague to test.') : 'Look again.', (st.do === 'test') === ok ? why : 'Think about how you would check it.'] };

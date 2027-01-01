@@ -532,3 +532,48 @@ tp3 | A very long title | The words spill out of the box, so that is another bug
 = Testing and evaluation > Evaluating | did-it-work | Did it do the job?
 ev1 | Check each requirement | Be honest about what is met, partly met or not met. | A board with four requirements. Two are met, one is partly met and one is not met.
 ev2 | Watch someone new | Count how many times they stop to think. | A person looks at a phone. Three question marks float above and a counter says 3 stops.
+
+@ artificial-intelligence k16
+= What AI actually is > Machine learning | rules-or-examples | Rules or examples?
+ru1 | A normal program | A programmer writes every rule. | A rule says that pointed ears mean a cat. A picture of a cat with pointed ears gets the answer cat.
+ru2 | A rule can miss things | This cat has folded ears, so the rule gets it wrong. | A second cat has folded ears. The rule answers not cat and there is a red cross.
+ru3 | Machine learning | The machine sees many examples and finds the patterns itself. | Many labelled pictures fly into a purple machine. Its screen says finding patterns.
+= What AI actually is > Machine learning | train-the-machine | How the machine learns
+tr1 | Collect training data | Every picture has a label. | Six pictures above a machine. Each has a label that says cat or not cat.
+tr2 | Adjust | It changes its settings until it gets more labels right. | The dials on the machine have turned. Its screen says 6 of 6 right.
+tr3 | Test | It is tested on pictures it has never seen. | Six new pictures. Five have a tick and one has a cross.
+tr4 | Use it | Now it can label a new picture. | A new picture of a cat goes in. The screen says cat.
+tr5 | It does not understand | This owl has pointed ears, so the machine says cat. | An owl with pointed ears goes in. The screen says cat, and there is a red cross.
+= What AI actually is > Where you already meet it | ai-you-use | Try it: AI you already use
+kmeet | Choose one | See what it learned from and what it can do. | A board of film pictures leads to a machine, and then to a phone that suggests films.
+! kmeet | [{"type":"choice","key":"use","label":"AI","values":["next","voice","face","spam","nav","lang"],"names":["Films for you","Voice assistant","Face unlock","Spam filter","Sat nav","Translation"],"start":"next"}]
+= Bias, error and responsibility > Why AI systems become biased | change-the-data | Try it: change the training data
+kbias | Choose how many pears it learns from | Then see how well it names new fruit. The fruit is made up. | Training fruit on two shelves, 18 apples and 2 pears. Below, 10 of 10 apples are right but only 3 of 10 pears.
+! kbias | [{"type":"range","key":"pears","label":"Pears in the training data","values":[2,4,6,8,10],"names":["2 of 20","4 of 20","6 of 20","8 of 20","10 of 20"],"start":2}]
+= Bias, error and responsibility > Correlation is not understanding | the-ruler | The ruler in the photo
+rl1 | The training photos | Doctors put a ruler in the photo when they were worried. | Six photos of skin. The three marked serious have a ruler in them and the three marked harmless do not.
+rl2 | What it learned | It learned to look for the ruler. | A magnifying glass is over the ruler. The machine says that a ruler means serious.
+rl3 | A photo with no ruler | A serious mark is missed. | A new photo has a serious mark but no ruler. The machine says harmless, and there is a red cross.
+= Bias, error and responsibility > Who is responsible | who-is-to-blame | Try it: who is responsible?
+kblame | A car that drives itself has crashed. Choose someone | Then decide how far you agree. | A car has hit a lamp post. Five stands show the owner, the maker, the programmer, the data company and the regulator.
+! kblame | [{"type":"choice","key":"who","label":"Who?","values":["owner","maker","coder","data","rules"],"names":["Owner","Maker","Programmer","Data company","Regulator"],"start":"owner"}]
+= Bias, error and responsibility > Who is responsible | likely-not-true | Try it: likely is not the same as true
+knext | Add one word at a time | The machine picks the word it has seen most often. | The machine has read four true sentences. After the word the it has seen capital three times and largest once.
+! knext | [{"type":"choice","key":"first","label":"First word","values":["Sydney","Paris","Canberra"],"names":["Sydney","Paris","Canberra"],"start":"Sydney"},{"type":"range","key":"n","label":"Words added","values":[0,1,2,3,4,5],"names":["0","1","2","3","4","5"],"start":2}]
+= The wider impact of computing > Employment | jobs-change | Jobs go and jobs come
+em1 | Some jobs go | Self checkouts replace most of the tills. | A shop had three people at tills. Two tills are now machines and two people have left.
+em2 | New jobs come | People are needed to build and repair the machines. | A second town has an engineer and a programmer at work.
+em3 | But for different people | The new jobs need other skills and are in other places. | A river separates the people who lost their jobs from the new jobs.
+= The wider impact of computing > Privacy | dots-on-a-map | Dots on a map
+pr1 | One dot | One place tells you almost nothing. | A map of a town with one red dot beside the shop.
+pr2 | A month of dots | Now there are patterns. | Many red dots in three groups, at a house, a school and a sports hall.
+pr3 | What they show | A stranger knows where this person sleeps, learns and trains. | Labels on the three groups say sleeps here, learns here and trains here.
+= The wider impact of computing > Environment | life-of-a-device | The life of a device
+li1 | Mining | Digging up rare metals damages habitats. | A mountain and a wagon full of ore.
+li2 | Making | The factory uses energy, water and chemicals. | A phone comes out of a factory with a tall chimney.
+li3 | Using | Data centres run all day and need cooling. | The phone moves to a rack of servers.
+li4 | Throwing away | Old devices contain toxic materials. | The phone is in a bin with other old phones.
+li5 | Recycling | The metals can go back into new devices. | A green arrow leads from the recycling box back to the factory.
+= The wider impact of computing > How to think about it | four-questions | Try it: build an argument that stands up
+kfour | Answer the four questions | Each answer adds a leg to the table. | A table with two legs leans over. Two of the four questions about face cameras at a school have answers.
+! kfour | [{"type":"switches","key":"legs","label":"Questions","keys":["who","cost","chose","ok"],"names":["Who benefits?","Who bears the cost?","Who decided?","What would make it OK?"],"start":[true,true,false,false],"cols":2}]
