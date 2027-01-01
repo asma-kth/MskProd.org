@@ -260,10 +260,42 @@ export const MODES = {
   r: { now: ['Aisha,82', 'Ben,64'], say: ['Read mode only looks at the file.', 'The file does not change.'] },
 };
 
+// requirements: can you test it, and why
+export const REQS = {
+  good: [['Make it good'], false, 'Two people could disagree about what good means.'],
+  taps: [['The user can add', 'a task in two taps'], true, 'You can count the taps.'],
+  list: [['Completed tasks move', 'to a separate list'], true, 'You can complete a task and look at the list.'],
+  nice: [['It looks nice'], false, 'Nice to one person is not nice to another.'],
+  easy: [['It is easy to use'], false, 'It does not say how you would check.'],
+  keep: [['Tasks are still there', 'when the app reopens'], true, 'You can close the app, open it and look.'],
+};
+// five design principles: what happens in a poor design and in a better one
+export const UI = {
+  same: [['The back button is in a different place on each screen.', 'You have to look for it every time.'], ['The back button is always in the same place.', 'You find it without thinking.']],
+  feed: [['You tap Save and nothing seems to happen.', 'You cannot tell if it worked.'], ['You tap Save and the app says Saved.', 'Now you know that it worked.']],
+  clear: [['The button says OK.', 'It does not say what will happen.'], ['The button says Save changes.', 'You know what it does before you tap it.']],
+  undo: [['You tap the bin and the task is gone at once.', 'There is no way back from a mistake.'], ['The app asks before it deletes anything.', 'You can stop a mistake in time.']],
+  simple: [['There are 12 buttons on one screen.', 'Every extra button is another decision.'], ['There is one main button.', 'It is easy to see what to do next.']],
+};
+export const EASE = { big: 'The button is still too small for some people to tap.', bold: 'The pale words are still hard to see.', text: 'The words are still too small for some people.', label: 'A screen reader still cannot say what the button does.', turn: 'The app still does not turn with the phone.' };
+// test data for an age from 13 to 19, and an app whose code has a mistake at the edge
+export const AGES = { 16: 'normal', 13: 'boundary', 19: 'boundary', 12: 'erroneous', 20: 'erroneous', ten: 'erroneous' };
+export const teen = (v, bug) => (bug ? +v > 13 : +v >= 13) && +v <= 19;
+
 // a new question clears the last answer
 const fresh = (key, ...clear) => st => { if (st.last !== st[key]) { if (st.last !== undefined) for (const c of clear) st[c] = ''; st.last = st[key]; } };
 
 export const KS3 = {
+  kreq: { tidy: fresh('req', 'do'), read(st) {
+    const [, ok, why] = REQS[st.req]; if (!st.do) return { text: ['Could you test this requirement?', 'Choose one.'] };
+    return { text: [(st.do === 'test') === ok ? (ok ? 'Yes, it can be tested.' : 'Yes, it is too vague to test.') : 'Look again.', (st.do === 'test') === ok ? why : 'Think about how you would check it.'] };
+  } },
+  kui: { read: ({ p, v }) => ({ text: UI[p][v] }) },
+  kaccess: { read(st) { const all = Object.keys(EASE), off = all.find(q => !st[q]); return { text: [`${all.filter(q => st[q]).length} of 5 changes made.`, off ? EASE[off] : 'Now many more people can use the app.'] }; } },
+  kage: { read({ v, bug }) {
+    const t = AGES[v], want = teen(v), got = teen(v, bug), why = { normal: 'It is a typical value.', boundary: 'It is right at the edge of what is allowed.', erroneous: v === 'ten' ? 'It is not a number.' : 'It is outside the range.' };
+    return { text: [`${v} is ${t} data. ${why[t]}`, want === got ? (bug ? 'This test passes, so it does not find the mistake in the code.' : `The app ${got ? 'accepts' : 'rejects'} it, so this test passes.`) : 'The app rejects it by mistake. This test found the mistake.'] };
+  } },
   kmark: { read: ({ typed }) => ({ text: whole(typed) ? [`get_valid_mark returns ${+typed}.`, `grade_for then returns ${level(+typed)}.`] : [`${typed} is not a whole number from 0 to 100.`, 'get_valid_mark asks again and returns nothing yet.'] }) },
   kops: { read: ({ op }) => ({ text: LISTOPS[op].say }) },
   kboard: { read({ g, r, c }) {

@@ -496,3 +496,39 @@ pt1 | Load | Each line of the file becomes a pair in the dictionary. | Aisha 82,
 pt2 | Add | A new key adds a new pair. | The dictionary gets a fourth pair, Dev 77.
 pt3 | Show the top score | The subroutine finds the largest value. | Chloe is lit in the dictionary. The screen says Top score: Chloe with 91.
 pt4 | Save | The whole dictionary is written back to the file. | The file now has four lines, and the last one is Dev,77.
+
+@ app-development k15
+= Designing before building > The development cycle | round-the-cycle | Six phases, again and again
+cy1 | Analysis | Find out who the app is for and what it must do. | A phone in the middle of six blocks. Analysis is lit and the phone asks who it is for.
+cy2 | Design | Plan the screens and how they join up. | Design is lit. The phone shows a sketch of a screen made from grey boxes.
+cy3 | Implementation | Build the app. | Implementation is lit. The phone shows a task list with a button that says Add a task.
+cy4 | Testing | Check that it works, even when things go wrong. | Testing is lit. A red bug sits on the phone.
+cy5 | Evaluation | Ask whether the app solves the original problem. | Evaluation is lit. The phone shows a list of requirements with two ticks and one cross.
+cy6 | Maintenance | Fix problems, add features, then go round again. | Maintenance is lit. The phone shows version 1.1 and an arrow leads back to Analysis.
+= Designing before building > Requirements | can-you-test-it | Try it: can you test it?
+kreq | Choose a requirement, then your answer | A good requirement can be checked. | A card says Make it good. Two stands say Can be tested and Too vague.
+! kreq | [{"type":"choice","key":"req","label":"Requirement","values":["good","taps","list","nice","easy","keep"],"names":["Make it good","Two taps","Separate list","Looks nice","Easy to use","Still there"],"start":"good"},{"type":"choice","key":"do","label":"Your answer","values":["test","vague"],"names":["Can be tested","Too vague"],"start":""}]
+= Designing before building > Wireframes | sketch-first | From sketch to screen
+wf1 | Wireframe | It shows where things go, with no colours or fonts. | A phone with a sketch made from grey lines and boxes. Labels point to the title, the task list and the button.
+wf2 | Navigation diagram | Each arrow shows which button leads to which screen. | Three sketched phone screens joined by arrows marked Tap a task, Back, Add and Save.
+wf3 | Finished screens | Colours and words come last, when the layout works. | The same three screens in full colour, called My tasks, Maths and Add a task.
+= User interface design > Principles | poor-or-better | Try it: poor or better design
+kui | Choose a principle, then a design | Compare what the user sees. | Two phones. After a tap on Save the second phone looks the same, with no sign that it worked.
+! kui | [{"type":"choice","key":"p","label":"Principle","values":["same","feed","clear","undo","simple"],"names":["Consistency","Feedback","Clarity","Forgiveness","Simplicity"],"start":"feed"},{"type":"choice","key":"v","label":"Design","values":[0,1],"names":["Poor","Better"],"start":0}]
+= User interface design > Accessibility | easier-for-everyone | Try it: make the app easier to use
+kaccess | Switch each change on | See what it does and who it helps. | A phone with a tiny button, pale words and small text. A second phone lies on its side and its screen has not turned.
+! kaccess | [{"type":"switches","key":"on","label":"Changes","keys":["big","bold","text","label","turn"],"names":["Bigger button","Stronger contrast","Bigger text","Screen reader labels","Turns with the phone"],"start":[false,false,false,false,false],"cols":2}]
+= User interface design > Knowing your audience | two-audiences | Two audiences
+au1 | Young children | They need large controls, few words and instant feedback. | A child stands under a screen with four huge picture buttons.
+au2 | Experts | They need a lot of information, fast. | An adult stands under a screen full of small numbers, a chart and many controls.
+au3 | Swap the two apps | Now each design fails. | The screens have changed places. There is a red cross by the child and by the adult.
+= Testing and evaluation > Test data | test-the-edges | Try it: test the edges
+kage | Choose test data, then the code | Find the value that shows the mistake. | A number line from 11 to 21 with 13 to 19 in green. The value 16 is normal data and the app accepts it.
+! kage | [{"type":"choice","key":"v","label":"Age typed in","values":["16","13","19","12","20","ten"],"names":["16","13","19","12","20","ten"],"start":"16"},{"type":"choice","key":"bug","label":"Code","values":[false,true],"names":["Correct","With a mistake"],"start":false}]
+= Testing and evaluation > A test plan | fill-in-the-plan | Fill in the test plan
+tp1 | Normal data | The task is added, just as expected. | A phone shows the task Maths. The first row of the plan says Task added in green.
+tp2 | An empty title | The app crashes, so this test has found a bug. | The phone says the app has stopped. The second row of the plan says App crashed in red.
+tp3 | A very long title | The words spill out of the box, so that is another bug. | Words run off the edge of the phone. The third row of the plan says Text overflowed in red.
+= Testing and evaluation > Evaluating | did-it-work | Did it do the job?
+ev1 | Check each requirement | Be honest about what is met, partly met or not met. | A board with four requirements. Two are met, one is partly met and one is not met.
+ev2 | Watch someone new | Count how many times they stop to think. | A person looks at a phone. Three question marks float above and a counter says 3 stops.
