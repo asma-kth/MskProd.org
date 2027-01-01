@@ -419,3 +419,80 @@ kdivide | Take away one thing | Can this person still book a doctor? | A bridge 
 = Ethics and the impact of technology > Environmental impact | keep-your-phone | Try it: how long do you keep a phone?
 kwaste | Choose how long to keep each phone | Count how many you use in 12 years. | Six phones in a row above a line of 12 years. Each phone is kept for 2 years.
 ! kwaste | [{"type":"range","key":"y","label":"Keep each phone for","values":[2,3,4,6],"names":["2 years","3 years","4 years","6 years"],"start":2}]
+
+@ data-representation k13
+= Binary and hexadecimal > Binary to denary | add-the-ones | From binary to denary
+bd1 | Write the place values | They double from right to left. | The bits 1 1 0 1 0 0 1 0 in a row. Above them are the place values 128, 64, 32, 16, 8, 4, 2 and 1.
+bd2 | Add where there is a 1 | 128 + 64 + 16 + 2 = 210. | The place values above the four ones move up and add to 210.
+= Binary and hexadecimal > Denary to binary | does-it-fit | Try it: does it fit?
+kfit | Start with the biggest place value | Move the slider to try the next one. | A tray that is 156 long. A block of 128 is inside it. A block of 64 is too long for the 28 that is left.
+! kfit | [{"type":"choice","key":"num","label":"Number","values":[156,77,210,45],"names":["156","77","210","45"],"start":156},{"type":"range","key":"at","label":"Place values tried","values":[0,1,2,3,4,5,6,7,8],"names":["0","1","2","3","4","5","6","7","8"],"start":2}]
+= Binary and hexadecimal > Hexadecimal | hex-colours | Try it: mix a colour
+kpaint | Choose how much red, green and blue | Each colour is two hex digits. | An orange car with the code FF6600. Three tubes show full red, some green and no blue.
+! kpaint | [{"type":"range","key":"r","label":"Red","values":[0,51,102,153,204,255],"names":["00","33","66","99","CC","FF"],"start":255},{"type":"range","key":"g","label":"Green","values":[0,51,102,153,204,255],"names":["00","33","66","99","CC","FF"],"start":102},{"type":"range","key":"b","label":"Blue","values":[0,51,102,153,204,255],"names":["00","33","66","99","CC","FF"],"start":0}]
+= Binary and hexadecimal > Converting | binary-to-hex | Binary to hex
+hx1 | Split into nibbles | Count four bits at a time from the right. | The bits 1 1 0 1 0 1 1 0 split into two groups of four.
+hx2 | Convert each nibble | 13 is D and 6 stays 6, so the answer is D6. | The left group adds to 13, which is D. The right group adds to 6.
+= Binary and hexadecimal > Converting | two-nibbles | Try it: flip the bits
+khex | Press a bit to change it | Each nibble makes one hex digit. | The bits 0 0 1 0 and 1 1 1 1 with the hex digits 2 and F above them.
+! khex | [{"type":"switches","key":"h","label":"First nibble","keys":["h8","h4","h2","h1"],"names":["8","4","2","1"],"start":[false,false,true,false],"cols":4},{"type":"switches","key":"l","label":"Second nibble","keys":["l8","l4","l2","l1"],"names":["8","4","2","1"],"start":[true,true,true,true],"cols":4}]
+= Binary and hexadecimal > Converting | hex-to-denary | Hex to denary
+ha1 | The first digit counts sixteens | 3 × 16 = 48. | The hex number 3A. Below the 3 are three squares of 16 blocks.
+ha2 | The second digit counts ones | A is 10, and 48 + 10 = 58. | Below the A are ten single blocks. The total is 58.
+= Binary addition and units > The four rules | add-the-bits | Try it: add one column
+krule | Press the bits | Two ones make one two, and it moves to the next column. | Two bits are 1. Their two balls join to make one ball worth 2 in the next column. The answer is 1 0.
+! krule | [{"type":"switches","key":"q","label":"Bits","keys":["a","b","c"],"names":["Top","Bottom","Carried in"],"start":[true,true,false],"cols":3}]
+= Binary addition and units > The four rules | column-by-column | Try it: add two numbers
+kadd | Work from right to left | Move the slider to add the next column. | 106 and 53 in binary, one above the other. The three columns on the right have been added.
+! kadd | [{"type":"choice","key":"sum","label":"Sum","values":[1,2,3],"names":["106 + 53","77 + 54","58 + 23"],"start":1},{"type":"range","key":"done","label":"Columns added","values":[0,1,2,3,4,5,6,7,8],"names":["0","1","2","3","4","5","6","7","8"],"start":6}]
+= Binary addition and units > Overflow | overflow | Adding 1 to 255
+ov1 | The largest 8 bit number | Eight ones make 255. | Eight bits on a shelf that is exactly eight bits wide. All of them are 1.
+ov2 | Add 1 | 256 needs 9 bits, so the last carry is lost and 0 is stored. | All eight bits are now 0. A ninth bit has fallen off the end of the shelf.
+= Binary addition and units > Units | climb-the-units | Try it: choose the best unit
+kunit | Climb one step at a time | Each step up divides by 1000. | Five steps marked bytes, KB, MB, GB and TB. A sign on the first step says 5,292,000 bytes.
+! kunit | [{"type":"choice","key":"file","label":"File","values":["pic","song","film"],"names":["A picture","A song","A film"],"start":"song"},{"type":"range","key":"unit","label":"Unit","values":[0,1,2,3,4],"names":["bytes","KB","MB","GB","TB"],"start":0}]
+= Representing text, images and sound > Text | type-a-character | Try it: type a character
+kchar | Type any character | Try a letter, the digit 5 and an emoji. | A key with the letter A, the number 65 and one byte that holds 0 1 0 0 0 0 0 1.
+! kchar | [{"type":"text","key":"ch","label":"Your character","start":"A","max":2}]
+= Representing text, images and sound > Images | picture-size | Try it: how big is the picture?
+kpic | Change the resolution and the colour depth | The size of the block is the size of the file. | A picture 500 pixels wide and 400 pixels high. It is 8 layers deep, one for each bit. The file is 200 KB.
+! kpic | [{"type":"choice","key":"w","label":"Resolution","values":[250,500,1000],"names":["250 × 200","500 × 400","1000 × 800"],"start":500},{"type":"choice","key":"d","label":"Colour depth","values":[1,8,24],"names":["1 bit","8 bits","24 bits"],"start":8}]
+= Representing text, images and sound > Images | picture-width | Try it: why metadata matters
+kmeta | The file is one long list of 64 pixels | Find the width that makes a picture. | The 64 pixels are in rows of 7 and look like a jumble.
+! kmeta | [{"type":"range","key":"w","label":"Width in the metadata","values":[6,7,8,9,10],"names":["6","7","8","9","10"],"start":7}]
+= Representing text, images and sound > Sound | sound-size | Try it: how big is the recording?
+kclip | Change the recording | Every part makes the file bigger. | A wave with 44,100 samples a second, 16 bits for each sample and 60 seconds. The file is 5.292 MB.
+! kclip | [{"type":"choice","key":"rate","label":"Sample rate in hertz","values":[8000,22050,44100],"names":["8,000","22,050","44,100"],"start":44100},{"type":"choice","key":"d","label":"Bit depth","values":[8,16],"names":["8 bits","16 bits"],"start":16},{"type":"choice","key":"s","label":"Seconds","values":[10,30,60],"names":["10","30","60"],"start":60}]
+
+@ python-programming k14
+= Structuring a program > Subroutines | two-subroutines | Try it: type a mark
+kmark | Choose what the user types | Each subroutine does one job and passes its answer on. | Two machines marked get_valid_mark and grade_for. The mark 82 goes through the first one and the second one gives Distinction.
+! kmark | [{"type":"choice","key":"typed","label":"The user types","values":["82","64","30","150","abc"],"names":["82","64","30","150","abc"],"start":"82"}]
+= Structuring a program > Subroutines | function-or-procedure | Function or procedure?
+fu1 | A function | It gives a value back to the program. | A machine marked grade_for is given 82. It sends Distinction back into a box marked grade.
+fu2 | A procedure | It does a job and gives nothing back. | A second machine marked show_grade is given 82. It shows Distinction on a screen.
+= Structuring a program > Local and global variables | inside-the-room | Inside the subroutine
+lo1 | Call it | 50 goes into the room with the name amount. | A house with two rooms. 50 goes from the main program into the room marked add_tax.
+lo2 | Make a local variable | tax exists only inside this room. | A box marked tax with 10.0 in it appears in the add_tax room beside amount.
+lo3 | Return | 60.0 comes back, and the local variables disappear. | The add_tax room is dark and empty. The main program has a box marked total with 60.0 in it.
+lo4 | Ask for tax outside | The main program cannot see it, so Python stops with a NameError. | The main program asks for tax. A red sign says NameError, name tax is not defined.
+= Lists, 2D lists and dictionaries > Working with lists | change-the-list | Try it: change the list
+kops | Choose a line of code | Watch which items move. | The list 45, 78, 12, 90, 33. The code sorted makes a second list in order above it.
+! kops | [{"type":"choice","key":"op","label":"Run","values":["sort","copy","append","insert","remove","index","has"],"names":["sort","sorted","append","insert","remove","index","in"],"start":"copy"}]
+= Lists, 2D lists and dictionaries > 2D lists | row-then-column | Try it: row first, then column
+kboard | Choose a row and a column | See what happens when the row or the column does not exist. | A noughts and crosses board. Row 1 and column 2 are lit and they cross at O.
+! kboard | [{"type":"choice","key":"g","label":"2D list","values":["board","seats"],"names":["board","seats"],"start":"board"},{"type":"range","key":"r","label":"Row","values":[0,1,2,3],"names":["0","1","2","3"],"start":1},{"type":"range","key":"c","label":"Column","values":[0,1,2,3],"names":["0","1","2","3"],"start":2}]
+= Lists, 2D lists and dictionaries > Dictionaries | labelled-drawers | Try it: open a drawer
+kdict | Choose a line of code | The key is the label on the drawer. | A cabinet with drawers marked name, year and score. The name drawer is open and holds Aisha.
+! kdict | [{"type":"choice","key":"op","label":"Run","values":["get","set","add","miss","all"],"names":["Look up name","Change score","Add house","Look up age","Loop"],"start":"get"}]
+= Files and building a real program > Reading and writing files | file-modes | Try it: write, append or read
+kfile | Choose a mode | Compare the file before and after. | The file had Aisha and Ben. After append mode it has Aisha, Ben and Chloe.
+! kfile | [{"type":"choice","key":"mode","label":"Mode","values":["w","a","r"],"names":["w for write","a for append","r for read"],"start":"a"}]
+= Files and building a real program > Reading and writing files | new-line | Why each line needs a newline
+nl1 | With the newline character | Each record gets its own line. | The code writes two records and each one ends with a newline character. The file has two lines.
+nl2 | Without it | The records run together on one line. | The newline characters are gone. The file has one line that says Aisha,82Ben,64.
+= Files and building a real program > Extension: putting it together | four-jobs | One program, four jobs
+pt1 | Load | Each line of the file becomes a pair in the dictionary. | Aisha 82, Ben 64 and Chloe 91 move from the file into a dictionary.
+pt2 | Add | A new key adds a new pair. | The dictionary gets a fourth pair, Dev 77.
+pt3 | Show the top score | The subroutine finds the largest value. | Chloe is lit in the dictionary. The screen says Top score: Chloe with 91.
+pt4 | Save | The whole dictionary is written back to the file. | The file now has four lines, and the last one is Dev,77.

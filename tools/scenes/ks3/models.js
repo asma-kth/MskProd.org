@@ -218,10 +218,78 @@ export const ETHICS = {
 };
 export const LACKS = { none: ['Everything is in place.', 'This person can book online.'], net: ['There is no reliable internet here.', 'This happens more in the countryside.'], device: ['There is no suitable device.', 'Some families cannot afford one.'], skill: ['This person has not learned how to book online.', 'This affects some older people.'] };
 
+// which place values fit into a number, tried from the left
+export const fit = (num, at = 8) => { const bits = []; let left = num; for (let i = 0; i < at; i++) { const p = 128 >> i; bits.push(p <= left ? 1 : 0); if (bits[i]) left -= p; } return { bits, left }; };
+export const hex = v => v.toString(16).toUpperCase().padStart(2, '0'), bin = (v, w = 8) => v.toString(2).padStart(w, '0');
+export const nibble = (st, q) => [8, 4, 2, 1].reduce((t, p) => t + (st[q + p] ? p : 0), 0);
+// add two 8 bit numbers from right to left. c[i + 1] is what is carried into column i, and c[0] is carried out at the end
+export const SUMS = { 1: [106, 53], 2: [77, 54], 3: [58, 23] };
+export function adding(p, q) { const a = [], b = [], s = [], c = Array(9).fill(0); for (let i = 7; i >= 0; i--) { a[i] = p >> (7 - i) & 1; b[i] = q >> (7 - i) & 1; const t = a[i] + b[i] + c[i + 1]; s[i] = t % 2; c[i] = t > 1 ? 1 : 0; } return { a, b, c, s }; }
+export const UNITS = ['bytes', 'KB', 'MB', 'GB', 'TB'], FILES = { pic: 200000, song: 5292000, film: 4000000000 };
+// a number in full, with commas and without spare zeros after the point
+export const full = v => { const [i, d] = v.toFixed(12).replace(/\.?0+$/, '').split('.'); return n(+i) + (d ? '.' + d : ''); };
+export const size = bytes => bytes >= 1e6 ? full(bytes / 1e6) + ' MB' : full(bytes / 1e3) + ' KB';
+export const utf8 = ch => [...new TextEncoder().encode(ch)];
+// a picture of 64 pixels in one long list. It only makes sense when the width is 8
+export const FACE = '1000000111000011111111111211112111111111111331110111111000111100';
+
+// what someone types when the program asks for a mark, and what the program from the lesson does with it
+export const whole = t => /^[0-9]+$/.test(t) && +t <= 100, level = m => (m >= 70 ? 'Distinction' : m >= 50 ? 'Pass' : 'Fail');
+// one change to the list [45, 78, 12, 90, 33]: what the list holds afterwards, a copy if one is made, and what Python gives back
+export const START = [45, 78, 12, 90, 33], up = L => [...L].sort((a, b) => a - b);
+export const LISTOPS = {
+  sort: { code: 'scores.sort()', list: up(START), say: ['The list itself is now in order.', 'The old order is gone.'] },
+  copy: { code: 'print(sorted(scores))', list: START, copy: up(START), say: ['sorted makes a new list in order.', 'scores itself has not changed.'] },
+  append: { code: 'scores.append(60)', list: [...START, 60], say: ['60 goes on the end.', 'Nothing else moves.'] },
+  insert: { code: 'scores.insert(0, 5)', list: [5, ...START], say: ['5 goes in at index 0.', 'Everything else moves up one place.'] },
+  remove: { code: 'scores.remove(12)', list: START.filter(v => v !== 12), say: ['The value 12 is taken out.', 'The items after it move down one place.'] },
+  index: { code: 'print(scores.index(90))', list: START, hit: 90, out: '3', say: ['90 is at index 3.', 'The first index is 0.'] },
+  has: { code: 'print(90 in scores)', list: START, hit: 90, out: 'True', say: ['90 is in the list, so Python gives True.', 'It does not tell you where.'] },
+};
+export const GRIDS = { board: [['X', 'O', 'X'], ['O', 'X', 'O'], ['X', 'O', 'X']], seats: [['Ali', 'Zoe', 'Sam', 'Mia'], ['Leo', 'Eva', 'Max', 'Ivy']] };
+export const DICT = {
+  get: { code: ['print(student["name"])'], open: 'name', out: ['Aisha'], say: ['The key "name" gives the value "Aisha".', 'You do not need to know its position.'] },
+  set: { code: ['student["score"] = 90'], open: 'score', out: [], say: ['The key "score" is already there, so its value changes.', '82 is replaced by 90.'] },
+  add: { code: ['student["house"] = "Blue"'], open: 'house', out: [], say: ['The key "house" is new, so a new pair is added.', 'The dictionary now has 4 pairs.'] },
+  miss: { code: ['print(student["age"])'], open: '', out: ["KeyError: 'age'"], bad: true, say: ['There is no key "age".', 'Python stops with a KeyError.'] },
+  all: { code: ['for key in student:', '    print(key, "=", student[key])'], open: 'all', out: ['name = Aisha', 'year = 9', 'score = 82'], say: ['The loop visits every key in turn.', 'student[key] gives the value for each one.'] },
+};
+export const MODES = {
+  w: { now: ['Chloe,91'], say: ['Write mode erases the file first.', 'Aisha and Ben are gone.'] },
+  a: { now: ['Aisha,82', 'Ben,64', 'Chloe,91'], say: ['Append mode adds to the end.', 'Aisha and Ben are still there.'] },
+  r: { now: ['Aisha,82', 'Ben,64'], say: ['Read mode only looks at the file.', 'The file does not change.'] },
+};
+
 // a new question clears the last answer
 const fresh = (key, ...clear) => st => { if (st.last !== st[key]) { if (st.last !== undefined) for (const c of clear) st[c] = ''; st.last = st[key]; } };
 
 export const KS3 = {
+  kmark: { read: ({ typed }) => ({ text: whole(typed) ? [`get_valid_mark returns ${+typed}.`, `grade_for then returns ${level(+typed)}.`] : [`${typed} is not a whole number from 0 to 100.`, 'get_valid_mark asks again and returns nothing yet.'] }) },
+  kops: { read: ({ op }) => ({ text: LISTOPS[op].say }) },
+  kboard: { read({ g, r, c }) {
+    const G = GRIDS[g], R = G.length, W = G[0].length, upto = q => [...Array(q).keys()].join(', ').replace(/, (\d)$/, ' and $1');
+    if (r >= R) return { text: [`Python stops with an IndexError. There is no row ${r}.`, `The rows are ${upto(R)}.`] }; if (c >= W) return { text: [`Python stops with an IndexError. There is no column ${c}.`, `The columns are ${upto(W)}.`] };
+    return { text: [`${g}[${r}][${c}] is "${G[r][c]}".`, `Go to row ${r} first, then along to column ${c}.`] };
+  } },
+  kdict: { read: ({ op }) => ({ text: DICT[op].say }) },
+  kfile: { read: ({ mode }) => ({ text: MODES[mode].say }) },
+  kfit: { read(st) {
+    const { bits, left } = fit(st.num, st.at), p = 128 >> (st.at - 1), before = st.at ? left + (bits[st.at - 1] ? p : 0) : 0;
+    if (!st.at) return { text: [`Make ${st.num} from the place values.`, 'Start with the biggest one, 128.'] };
+    return { text: [bits[st.at - 1] ? `${p} fits into ${before}. Write 1 and ${left ? `${left} is left` : 'nothing is left'}.` : before ? `${p} does not fit into ${before}. Write 0.` : `Nothing is left, so write 0 for ${p}.`, st.at < 8 ? `So far: ${bits.join('')}.` : `${st.num} in binary is ${bits.join('')}.`] };
+  } },
+  kpaint: { read: ({ r, g, b }) => ({ text: [`The code ${hex(r)}${hex(g)}${hex(b)} has 6 digits. In binary it has 24.`, r === g && g === b ? 'Equal amounts make black, grey or white.' : 'FF is the most of a colour and 00 is none of it.'] }) },
+  khex: { read(st) { const a = nibble(st, 'h'), b = nibble(st, 'l'), h = hex(a * 16 + b), w = v => v > 9 ? `${v} is ${hex(v)[1]}` : `${v} stays ${v}`; return { text: [`${w(a)} and ${w(b)}, so ${bin(a, 4)} ${bin(b, 4)} is ${h}.`, `In denary: ${a} × 16 + ${b} = ${a * 16 + b}.`] }; } },
+  krule: { read(st) { const a = +!!st.a, b = +!!st.b, c = +!!st.c, t = a + b + c; return { text: [`${a} + ${b}${c ? ' + 1' : ''} = ${t}`, t < 2 ? `Write ${t}.` : `${t} in binary is ${bin(t, 2)}, so write ${t % 2} and carry 1.`] }; } },
+  kadd: { read(st) {
+    const [p, q] = SUMS[st.sum], { a, b, c, s } = adding(p, q), i = 8 - st.done; if (!st.done) return { text: ['Start with the column on the right.', 'Work from right to left.'] };
+    const t = a[i] + b[i] + c[i + 1], now = `${a[i]} + ${b[i]}${c[i + 1] ? ' + 1 carried' : ''}: write ${t % 2}${t > 1 ? ' and carry 1' : ''}.`; return { text: [now, st.done < 8 ? `${8 - st.done} column${st.done < 7 ? 's' : ''} to go.` : `The answer is ${s.join('')}, which is ${p + q}.`] };
+  } },
+  kunit: { read(st) { const v = FILES[st.file] / 1000 ** st.unit, u = UNITS[st.unit]; return { text: [`${full(v)} ${u}`, v >= 1000 ? 'Still a long number. Divide by 1000 again.' : v >= 1 ? 'This is the easiest way to write it.' : 'Too far. The number is now less than 1.'] }; } },
+  kchar: { tidy(st) { st.ch = [...String(st.ch)].pop() || 'A'; }, read(st) { const v = st.ch.codePointAt(0), k = utf8(st.ch).length, name = st.ch === ' ' ? 'A space' : /[0-9]/.test(st.ch) ? `The character ${st.ch}` : st.ch; return { text: [`${name} has the number ${n(v)}.`, k === 1 ? 'It is in ASCII, so it is stored in 1 byte.' : `It is not in ASCII, so it is stored in ${k} bytes.`] }; } },
+  kpic: { read({ w, d }) { const h = w * .8, bits = w * h * d; return { text: [`${w} × ${h} × ${d} = ${n(bits)} bits`, `Divide by 8 to get ${n(bits / 8)} bytes, which is ${size(bits / 8)}.`] }; } },
+  kmeta: { read: ({ w }) => ({ text: w === 8 ? ['With a width of 8 every row starts in the right place.', 'Now you can see the picture.'] : [`With a width of ${w} the rows start in the wrong place.`, 'The pixels are the same. Only the metadata is wrong.'] }) },
+  kclip: { read({ rate, d, s }) { const bits = rate * d * s; return { text: [`${n(rate)} × ${d} × ${s} = ${n(bits)} bits`, `Divide by 8 to get ${n(bits / 8)} bytes, which is ${size(bits / 8)}.`] }; } },
   kprotect: { read({ act }) { const [ok, rule, why] = PROTECT[act]; return { text: [`This ${ok ? 'follows' : 'breaks'} the rule: ${rule.toLowerCase()}.`, why] }; } },
   kcopy: { read({ pic }) { const [ok, a, b] = COPY[pic]; return { text: [`${ok ? 'Yes' : 'No'}. ${a}`, b] }; } },
   klaw: { tidy: fresh('story', 'a'), read(st) { const [law, , why] = CASES[st.story]; if (!st.a) return { text: ['Read the story.', 'Which law is it about?'] }; return { text: st.a === law ? [`Yes, the ${LAWS[law]}.`, why] : ['Not that law.', 'Think about what was taken, used or asked for.'] }; } },
