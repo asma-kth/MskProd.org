@@ -302,10 +302,40 @@ export const BLAME = {
 };
 export const FOUR = ['who', 'cost', 'chose', 'ok'];
 
+// the dragon of the 3D lesson is built from simple shapes. This counts its triangles when a full circle has `s` corners
+export const LEVELS = [5, 8, 14, 26, 48];
+export const faces = s => { const n = f => Math.max(4, Math.round(s * f)), ball = f => 2 * n(f) * (Math.max(3, Math.round(n(f) * .6)) - 1); return 4 * ball(1) + 6 * ball(.6) + 4 * ball(.4) + 18 * Math.max(3, Math.round(s / 2)) + 2 * Math.max(4, s) * n(.5) + 4 * (1 + 3 * Math.max(1, Math.round(s / 6))); };
+const big = n => n.toLocaleString('en-GB');
+export const AXES = { x: ['across', 'wide'], y: ['depth', 'deep'], z: ['height', 'tall'] };
+// where the ball is in frame f of 48, from 0 to 1. Easing starts and stops gradually
+export const between = (f, ease) => { const u = (f - 1) / 47; return ease ? .5 - .5 * Math.cos(Math.PI * u) : u; };
+export const FARM = { frames: 24 * 60, minutes: 30, hours: n => 24 * 60 * 30 / 60 / n };
+const LIGHT = { point: 'A point light shines in every direction from one spot, like a bulb.', sun: 'The light comes from far away, so its rays are parallel.', spot: 'A spot light shines in a cone, like a stage light.', area: 'The light comes from a whole surface, like a window, so it is soft.' };
+const LOOK = { metal: ['polished metal', 'brushed metal', 'dull metal'], clear: ['clear glass', 'frosted glass', 'frosted glass'], plain: ['shiny plastic', 'smooth plastic', 'rubber'] };
+export const SHOT = { low: 'A low angle makes the dragon look powerful.', eye: 'At eye level the dragon looks natural.', high: 'A high angle makes the dragon look small.' };
+export const LIFE = { ease: 'easing', squash: 'squash and stretch', antic: 'anticipation', follow: 'follow through' };
+const listed = a => (a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]), title = t => t[0].toUpperCase() + t.slice(1);
+
 // a new question clears the last answer
 const fresh = (key, ...clear) => st => { if (st.last !== st[key]) { if (st.last !== undefined) for (const c of clear) st[c] = ''; st.last = st[key]; } };
 
 export const KS3 = {
+  kpoly: { read: ({ q }) => { const n = faces(LEVELS[q]); return { text: [`This dragon has ${big(n)} faces.`, `A game at 60 frames a second draws ${big(n * 60)} faces every second.`] }; } },
+  kaxes: { read({ op, axis, n }) {
+    const [way, size] = AXES[axis], t = op === 'move' ? `The car has moved ${n} ${n === 1 ? 'step' : 'steps'} along ${axis}.` : op === 'turn' ? `The car has turned ${n * 30} degrees around ${axis}.` : `The car is ${n ? [1, 1.25, 1.5, 1.75, 2][n] + ' times as ' + size : 'its normal size'}.`;
+    return { text: [t, axis === 'x' ? 'Here x goes across.' : `Here ${axis} is the ${way}.`] };
+  } },
+  kmat: { read: ({ rough, metal, clear }) => ({ text: [metal && clear ? 'No real metal is transparent, but a computer can draw one.' : `It looks like ${LOOK[metal ? 'metal' : clear ? 'clear' : 'plain'][rough < 2 ? 0 : rough < 3 ? 1 : 2]}.`, 'The shape is the same. Only the material has changed.'] }) },
+  kbeam: { read: ({ kind }) => ({ text: [LIGHT[kind]] }) },
+  klights: { read({ key, fill, back }) {
+    const n = key + fill + back; if (!n) return { text: ['No lights, so the camera sees almost nothing.', 'Start with the key light.'] };
+    if (n === 3) return { text: ['This is three point lighting.', 'The shape is clear, the shadows are soft and the edge is bright.'] };
+    return { text: [key ? 'The key light is the main light.' : 'The main light is missing.', fill && key ? 'The fill light lifts the shadows on the other side.' : back && key ? 'The back light separates the dragon from the background.' : key ? 'One side is still dark.' : fill && back ? 'The shape is hard to see.' : fill ? 'The fill light alone is weak.' : 'The back light alone shows only an edge.'] };
+  } },
+  kcam: { read: ({ high, lens }) => ({ text: [SHOT[high], lens === 'wide' ? 'A short focal length shows more of the scene.' : 'A long focal length shows less, so the dragon fills the picture.'] }) },
+  kkeys: { read: ({ f, ease }) => ({ text: [f === 1 || f === 48 ? `Frame ${f} is a keyframe. The animator sets it.` : `Frame ${f} is one of the 46 frames that the software makes.`, ease ? 'Easing: it starts and stops gradually.' : 'No easing: it moves at a constant speed.'] }) },
+  kmove: { read(st) { const on = Object.keys(LIFE).filter(q => st[q]); return { text: [on.length ? title(listed(on.map(q => LIFE[q]))) + (on.length > 1 ? ' are on.' : ' is on.') : 'Nothing is on yet.', ['The jump looks like a machine.', 'It looks a little more real.', 'It looks more real.', 'Nearly there.', 'Now the jump looks alive.'][on.length]] }; } },
+  kfarm: { read({ n }) { const h = FARM.hours(n), t = h >= 24 ? (h === 24 ? '1 day' : `${h / 24} days`) : h === 1 ? '1 hour' : `${h} hours`; return { text: ['One minute of film is 1440 frames. At 30 minutes each, that is 720 hours of work.', n === 1 ? `One computer needs ${t}.` : `${n} computers share the work and need ${t}.`] }; } },
   kmeet: { read: ({ use }) => ({ text: [`It learned from ${MEET[use][0]}.`, `Now it can ${MEET[use][1]}.`] }) },
   kbias: { read({ pears }) { const r = trained(pears), n = q => r[q].filter(Boolean).length; return { text: [`It names ${n('apples')} of 10 apples and ${n('pears')} of 10 pears correctly.`, pears < 6 ? 'It has seen few pears, so it is bad at pears.' : pears < 10 ? 'With more pears to learn from, it makes fewer mistakes.' : 'With equal training data it is good at both.'] }; } },
   kblame: { read: ({ who }) => ({ text: BLAME[who] }) },

@@ -577,3 +577,57 @@ li5 | Recycling | The metals can go back into new devices. | A green arrow leads
 = The wider impact of computing > How to think about it | four-questions | Try it: build an argument that stands up
 kfour | Answer the four questions | Each answer adds a leg to the table. | A table with two legs leans over. Two of the four questions about face cameras at a school have answers.
 ! kfour | [{"type":"switches","key":"legs","label":"Questions","keys":["who","cost","chose","ok"],"names":["Who benefits?","Who bears the cost?","Who decided?","What would make it OK?"],"start":[true,true,false,false],"cols":2}]
+
+@ 3d-modelling-and-animation k17
+= How 3D models are built > The building blocks | parts-of-a-cube | Vertices, edges, faces and the mesh | all
+me1 | Vertex | A vertex is a single point in 3D space. | Eight orange points at the corners of a cube. Two of them show their x, y and z coordinates.
+me2 | Edge | An edge is a straight line between two vertices. | Twelve blue lines join the eight points.
+me3 | Face | A face is a flat surface with edges all round it. | Six green faces close the cube.
+me4 | Mesh | All the vertices, edges and faces together are the mesh. | The cube stands beside a dragon made of many small triangles.
+= How 3D models are built > Polygon count | more-polygons | Try it: more polygons, more detail | all
+kpoly | Change the number of faces | Watch the outline get smoother and the work grow. | A dragon made of flat triangles. The sign above it says how many faces it has.
+! kpoly | [{"type":"range","key":"q","label":"Faces","values":[0,1,2,3,4],"names":["350","592","1,662","6,210","20,676"],"start":1},{"type":"switches","key":"show","label":"Show","keys":["mesh"],"names":["Mesh lines"],"start":[true]}]
+= How 3D models are built > Polygon count | film-or-game | One dragon, a film and a game
+fg1 | In a film | Each frame is made before you watch it, so it can take hours. | A smooth dragon on a stand marked film, with a clock.
+fg2 | In a game | Each frame is made while you play, so the dragon is simpler. | A dragon with flat faces on a stand marked game, with a stopwatch.
+fg3 | 60 frames in one second | There are 1000 milliseconds in a second, so each frame gets about 16.7. | A bar for one second is cut into 60 slices. One slice is marked 16.7 milliseconds.
+= How 3D models are built > Modelling techniques | build-a-chair | Build a chair | all
+mo1 | Primitive | Start from a basic shape such as a cube. | A cube, a ball and a cylinder. The cube is chosen.
+mo2 | Loop cut | Add a ring of new edges. | The cube is now a flat seat with an orange ring of edges near its back.
+mo3 | Extrude | Pull a face out to make new geometry. | The strip at the back of the seat has been pulled up to make the back of the chair.
+mo4 | Mirror | Build one half and the computer makes the other half. | Two legs on the left are copied to the right through a see through plane.
+mo5 | Subdivide | Split faces into smaller ones to add detail. | The seat has a soft cushion made of many small faces.
+= How 3D models are built > Coordinates | three-axes | Try it: move, rotate and scale
+kaxes | Choose a change and an axis | Then use the slider. | A toy car beside three arrows. The red arrow x goes across, the green arrow y goes back and the blue arrow z goes up.
+! kaxes | [{"type":"choice","key":"op","label":"Change","values":["move","turn","scale"],"names":["Move","Rotate","Scale"],"start":"move"},{"type":"choice","key":"axis","label":"Axis","values":["x","y","z"],"names":["x","y","z"],"start":"x"},{"type":"range","key":"n","label":"Amount","values":[0,1,2,3,4],"names":["0","1","2","3","4"],"start":2}]
+= Materials, lighting and cameras > Materials and textures | dragon-material | Try it: what is the dragon made of? | all
+kmat | Change the material | The shape stays the same. | A statue of a dragon in front of a wall of squares. It looks like shiny plastic.
+! kmat | [{"type":"range","key":"rough","label":"Roughness","values":[0,1,2,3,4],"names":["very smooth","smooth","medium","rough","very rough"],"start":1},{"type":"switches","key":"kind","label":"Turn on","keys":["metal","clear"],"names":["Metallic","Transparent"],"start":[false,false]},{"type":"choice","key":"col","label":"Colour","values":["red","blue","gold"],"names":["Red","Blue","Gold"],"start":"red"}]
+= Materials, lighting and cameras > Materials and textures | wrap-a-picture | Detail from a picture
+tx1 | Model every brick | Each brick has 6 faces, so the wall needs hundreds. | A wall built from 38 separate bricks, which is 228 faces.
+tx2 | Or use a texture | One flat face with a picture of bricks looks almost the same. | Beside the wall stands one flat face with a picture of bricks on it.
+tx3 | UV mapping | First the model is unfolded until it is flat. | A cube has opened into a cross of six squares with the names of its sides.
+tx4 | Wrap it | Now a flat picture fits the model exactly. | A flat picture of a cat in the shape of a cross, and the same picture on a cube.
+= Materials, lighting and cameras > Lighting | kinds-of-light | Try it: four kinds of light
+kbeam | Choose a light | Look at the shape of its rays. | A dark stage with a dragon. A glowing bulb sends rays in every direction.
+! kbeam | [{"type":"choice","key":"kind","label":"Light","values":["point","sun","spot","area"],"names":["Point","Sun","Spot","Area"],"start":"point"}]
+= Materials, lighting and cameras > Lighting | three-point-lighting | Try it: three point lighting
+klights | Switch the lights on one at a time | See what each one adds. | A dragon between three lamps. Only the key light is on, so one side of the dragon is dark.
+! klights | [{"type":"switches","key":"on","label":"Lights","keys":["key","fill","back"],"names":["Key light","Fill light","Back light"],"start":[true,false,false]}]
+= Materials, lighting and cameras > Cameras | camera-angle | Try it: be the camera operator
+kcam | Move the camera and change the lens | The screen shows what the camera sees. | A camera near the ground points up at a dragon. On the screen the dragon looks tall.
+! kcam | [{"type":"choice","key":"high","label":"Angle","values":["low","eye","high"],"names":["Low","Eye level","High"],"start":"low"},{"type":"choice","key":"lens","label":"Focal length","values":["wide","long"],"names":["Short","Long"],"start":"wide"}]
+= Animation and rendering > Keyframes | set-two-keyframes | Try it: two keyframes, 48 frames
+kkeys | Move through the frames | The animator sets only the first and the last one. | A ball on a track with faint copies for every frame. Frames 1 and 48 are marked as keyframes.
+! kkeys | [{"type":"range","key":"f","label":"Frame","values":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48],"names":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48"],"start":16},{"type":"switches","key":"how","label":"Turn on","keys":["ease"],"names":["Easing"],"start":[false]}]
+= Animation and rendering > Making it look right | bring-it-to-life | Try it: make the jump look alive
+kmove | Turn these on one at a time | Watch what each one changes. | A small rabbit jumps from left to right. It keeps the same shape all the way.
+! kmove | [{"type":"switches","key":"on","label":"Turn on","keys":["ease","squash","antic","follow"],"names":["Easing","Squash and stretch","Anticipation","Follow through"],"start":[false,false,false,false],"cols":2}]
+= Animation and rendering > Rendering | from-mesh-to-picture | From mesh to finished picture
+re1 | The model | First there is only a mesh. | A grey dragon covered in mesh lines on a small stage.
+re2 | Materials and lights | Then it gets materials, textures and lights. | The dragon is now green and orange, with a lamp beside it.
+re3 | Rendering | The computer works out the colour of every pixel that the camera can see. | A camera points at the dragon. A large picture is filling in from the top, and the rest is still big blocks.
+re4 | One frame | The frame is finished, and now the next one starts. | A finished picture of the dragon.
+= Animation and rendering > Rendering | render-farm | Try it: run a render farm
+kfarm | Choose how many computers share the work | See how long one minute of film takes. | Ten computers in two rows. The sign says 3 days and three of its thirty squares are filled.
+! kfarm | [{"type":"range","key":"n","label":"Computers","values":[1,10,30,120,720],"names":["1","10","30","120","720"],"start":10}]
