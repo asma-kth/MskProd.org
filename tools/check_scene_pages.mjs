@@ -36,7 +36,8 @@ async function page(o = {}, where) {
   return p;
 }
 const open = (p, t) => p.goto(`${BASE}/${by(t)[0].course}/${t}/`, { waitUntil: 'domcontentloaded' });
-const centre = (p, name) => p.evaluate(n => document.querySelector(`#scene-${n} .scene-stage`).scrollIntoView({ block: 'center', behavior: 'instant' }), name);
+// two pictures later the browser has told the player what is in view
+const centre = (p, name) => p.evaluate(n => { document.querySelector(`#scene-${n} .scene-stage`).scrollIntoView({ block: 'center', behavior: 'instant' }); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r)))); }, name);
 const drawn = (p, name) => p.waitForFunction(n => { const F = MskScenes.active; return MskScenes.ready && F && F.fig.id === 'scene-' + n && F.fig.classList.contains('is-drawn'); }, name, { timeout: 40000 }).then(() => true, () => false);
 
 if (only.includes('pages')) {
@@ -101,14 +102,15 @@ const TAPS = ['bits', 'rle', 'cables', 'gates', 'paging', 'compile', 'float', 'k
   'sortjob', 'type', 'kshare', 'kdata', 'kwhich', 'kreq', 'path', 'event', 'kbits', 'kpc', 'kphish', 'kclaim', 'klist', 'khard', 'kpacket', 'klaw', 'kethics', 'khex', 'krule', 'kboard', 'kblame', 'klights'];
 if (only.includes('controls')) {
   let at = ''; const p = await page({ viewport: { width: 700, height: 800 } }, () => at);
-  const state = () => p.evaluate(() => { const F = MskScenes.active; return { s: { ...F.state }, read: F.read ? F.read.innerText : '', az: F.goal ? F.goal.az : F.view.az, at: F.at, playing: F.playing, t: F.t }; });
+  // the figure in view, or the one being tested when a press has scrolled its picture off the screen
+  const state = () => p.evaluate(n => { const F = MskScenes.active || MskScenes.figs.find(f => f.fig.id === 'scene-' + n); return { s: { ...F.state }, read: F.read ? F.read.innerText : '', az: F.goal ? F.goal.az : F.view.az, at: F.at, playing: F.playing, t: F.t }; }, at);
   // the same moment drawn with two sets of settings: a difference can only come from the settings
-  const differ = (a, b) => p.evaluate(([a, b]) => {
-    const F = MskScenes.active, S = MskScenes.stage, id = F.steps[F.at].beat, r = F.box.getBoundingClientRect(), keep = { ...S.state }, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = 480; c.height = 300;
+  const differ = (a, b) => p.evaluate(([a, b, n]) => {
+    const F = MskScenes.active || MskScenes.figs.find(f => f.fig.id === 'scene-' + n), S = MskScenes.stage, id = F.steps[F.at].beat, r = F.box.getBoundingClientRect(), keep = { ...S.state }, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = 480; c.height = 300;
     S.resize(Math.round(r.width), Math.round(r.height), r.width); if (S.lighter) S.lighter(true);
     const see = q => { Object.assign(S.state, q); S.draw(id, S.dur(id) + .5, true); S.draw(id, S.dur(id) + .5, true); g.clearRect(0, 0, 480, 300); (S.gl ? [...S.canvas.children] : [S.canvas]).forEach(e => g.drawImage(e, 0, 0, 480, 300)); return g.getImageData(0, 0, 480, 300).data; }, x = see(a), y = see(b);
     Object.assign(S.state, keep); return x.some((v, i) => Math.abs(v - y[i]) > 24);
-  }, [a, b]);
+  }, [a, b, at]);
   for (const f of mine(figs.filter(f => f.model && (!opt.figs || opt.figs.split(',').includes(f.name))))) {
     at = f.name; await open(p, f.topic); await centre(p, f.name); if (!ok(await drawn(p, f.name), f.name + ' is drawn')) continue;
     const box = p.locator('#scene-' + f.name), one = (await state()).s; let told = false; ok(!await differ(one, one), f.name + ' looks the same twice');
@@ -128,7 +130,7 @@ if (only.includes('controls')) {
     ok(told, f.name + ': the words follow the controls');
     // tapping the picture does the same job as the buttons
     if (TAPS.includes(f.model)) {
-      await centre(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await differ(was.s, was.s);
+      await centre(p, f.name); await drawn(p, f.name); const was = await state(), r = await box.locator('.scene-stage').boundingBox(); await differ(was.s, was.s);
       const spot = await p.evaluate(() => { const F = MskScenes.active; for (let y = .05; y < 1; y += .03) for (let x = .05; x < 1; x += .03) { const act = MskScenes.stage.pick(F.steps[F.at].beat, x, y); if (act && (act.length < 2 || F.state[act[0]] !== act[1])) return [x, y]; } });
       if (!ok(spot, f.name + ' has something to tap')) continue;
       await p.mouse.click(r.x + r.width * spot[0], r.y + r.height * spot[1]);
@@ -137,7 +139,7 @@ if (only.includes('controls')) {
     await box.locator('button', { hasText: 'Reset' }).click(); const back = await state(); const start = tidy(f); ok(Object.keys(start).every(k => JSON.stringify(back.s[k]) === JSON.stringify(start[k])), `${f.name} resets: ${JSON.stringify(back.s)}`);
     await box.locator('.scene-stage').focus(); await p.keyboard.press('ArrowRight'); ok((await state()).az !== 0, f.name + ' turns with the arrow keys');
     if (f.course === 'ks5') { const last = box.locator('.scene-bar button').last(); await last.focus(); const seen = await p.waitForFunction(n => { const s = document.querySelector(`#scene-${n} .scene-stage`).getBoundingClientRect(), q = document.activeElement.getBoundingClientRect(); return s.top > 40 && s.top < 100 && q.top >= s.bottom - 1 && q.bottom <= innerHeight + 1; }, f.name, { timeout: 5000 }).then(() => true, () => false); ok(seen, `${f.name}: the picture stays in view above the last button`); }
-    if (await p.evaluate(() => { const F = MskScenes.active; F.t = 0; F.fig.scrollIntoView({ block: 'center', behavior: 'instant' }); return F.playing; })) { await p.evaluate(() => MskScenes.active.play.click()); ok(!(await state()).playing, f.name + ' pauses'); }
+    await centre(p, f.name); await drawn(p, f.name); if (await p.evaluate(() => { const F = MskScenes.active; F.t = 0; F.fig.scrollIntoView({ block: 'center', behavior: 'instant' }); return F.playing; })) { await p.evaluate(() => MskScenes.active.play.click()); ok(!(await state()).playing, f.name + ' pauses'); }
   }
   if (part === 1 && !opt.figs && has('ks5')) {
     at = 'a level steps'; const t = 'structure-and-function-of-the-processor', mine = by(t).filter(f => !f.model), a = mine.find(f => f.steps.length > 2), z = mine.find(f => f.no !== a.no); await open(p, t); await centre(p, a.name); await drawn(p, a.name); const box = p.locator('#scene-' + a.name);
@@ -146,6 +148,12 @@ if (only.includes('controls')) {
     await centre(p, z.name); ok(await drawn(p, z.name), `a figure from another lesson (${a.no}, then ${z.no}) opens`); ok(await p.evaluate(() => document.querySelectorAll('.scene-canvas').length) === 1, 'one 3D picture on the page');
     await p.evaluate(() => { const F = MskScenes.active; F.t = 1e3; }); await p.waitForTimeout(1200); ok(!(await state()).playing, 'it stops by itself');
     await p.evaluate(() => MskScenes.stage.gl.dispatchEvent(new Event('webglcontextlost', { cancelable: true }))); ok(await p.evaluate(() => document.querySelectorAll('.is-flat').length > 0 && !document.querySelector('.scene canvas')), 'losing 3D goes back to the pictures');
+  }
+  if (part === 1 && !opt.figs) for (const [, topic, name] of [['ks3', 'computational-thinking', 'k-toast-steps'], ['ks4', 'boolean-logic', 'gate-lab']].filter(q => has(q[0]))) {
+    at = name; await open(p, topic); await centre(p, name); await drawn(p, name); const was = await state(), last = () => p.evaluate(n => { const q = [...document.querySelectorAll(`#scene-${n} .scene-ctl button`)].filter(e => e.offsetWidth).pop(); q.scrollIntoView({ block: 'start', behavior: 'instant' }); scrollBy({ top: 40, behavior: 'instant' }); }, name);
+    await last(); ok(await p.waitForFunction(() => !MskScenes.active, null, { timeout: 5000 }).then(() => true, () => false), name + ' stops when its picture is off the screen');
+    await p.evaluate(n => [...document.querySelectorAll(`#scene-${n} .scene-ctl button`)].filter(e => e.offsetWidth).pop().click(), name); await centre(p, name); ok(await drawn(p, name), name + ' starts again when it is back'); const now = await state();
+    ok(JSON.stringify(now.s) !== JSON.stringify(was.s) && await p.evaluate(s => Object.keys(s).every(k => MskScenes.stage.state[k] === s[k]), now.s), name + ' shows what was pressed meanwhile');
   }
   if (part === 1 && !opt.figs) for (const [, topic, one, two] of [['ks3', 'using-computers', 'k-camera', 'k-saving'], ['ks4', 'architecture-of-the-cpu', 'cpu-parts', 'cpu-registers']].filter(q => has(q[0]))) {
     at = one; await open(p, topic); await centre(p, one); await drawn(p, one); const box = p.locator('#scene-' + one);
