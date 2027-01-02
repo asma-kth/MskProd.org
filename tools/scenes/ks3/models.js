@@ -21,7 +21,7 @@ export function stepsFor(st) {
 }
 // the corners of the line drawn by: repeat (sides) { move, turn }
 export function polygon(sides, turn) { const p = [[0, 0]]; for (let i = 0; i < sides; i++) { const a = i * turn * Math.PI / 180, [x, z] = p[i]; p.push([x + Math.cos(a), z + Math.sin(a)]); } return p; }
-export const SHAPE = { 3: 'A triangle', 4: 'A square', 5: 'A pentagon', 6: 'A hexagon', 8: 'An octagon' };
+export const SHAPE = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 8: 'octagon' };
 const EVENTS = { flag: 'The green flag starts one script.', space: 'The space key starts one script.', click: 'Clicking the sprite starts one script.', message: 'The message starts one script.' };
 const side = (v, a, b) => (v ? `${Math.abs(v)} ${v > 0 ? a : b}` : '');
 
@@ -41,9 +41,9 @@ export const ERRORS = {
 
 // the parts inside a computer: name, job, and a fact worth knowing
 export const PARTS = {
-  cpu: ['CPU', 'It carries out the instructions and does all the calculating.', 'People call it the brain of the computer.'],
+  cpu: ['CPU', 'It carries out the instructions and does the calculations.', 'People call it the brain of the computer.'],
   ram: ['RAM', 'It holds the programs and data being used right now.', 'It is emptied when the power goes.'],
-  ssd: ['SSD storage', 'It keeps your files for good, even when the power is off.', 'Some computers use a hard drive instead.'],
+  ssd: ['SSD storage', 'It keeps your files, even when the power is off.', 'Some computers use a hard drive instead.'],
   mb: ['Motherboard', 'It is the main circuit board that every other part plugs into.', 'The parts send each other data through it.'],
   psu: ['Power supply', 'It turns mains electricity into the low voltages that the parts need.', 'Never open one: it can give you a shock.'],
   gpu: ['Graphics card', 'It works out the pictures and video on the screen.', 'It matters most for games and video editing.'],
@@ -436,7 +436,7 @@ export const KS3 = {
   } },
   keven: { read({ num }) { const r = num % 2; return { text: [`${num} divided by 2 leaves a remainder of ${r}, so ${num} MOD 2 = ${r}.`, r ? 'The answer is No, so the output is Odd.' : 'The answer is Yes, so the output is Even.'] }; } },
   kdata: { tidy: fresh('val', 'kind'), read(st) {
-    if (!st.kind) return { text: [`What kind of test data is ${st.val} ?`, 'Choose one.'] };
+    if (!st.kind) return { text: [`The value is ${st.val}. What kind of test data is it?`, 'Choose one.'] };
     const t = TEST[st.val], why = { normal: 'It is a typical value that should work.', boundary: 'It is right at the edge of what is allowed.', erroneous: /"/.test(st.val) ? 'It is text, and an age must be a number.' : 'It is outside the range, so it must be rejected.' };
     return { text: [t === st.kind ? `Yes, ${st.val} is ${t} data.` : `Not ${st.kind}.`, t === st.kind ? why[t] : /"/.test(st.val) ? 'Could an age ever look like that?' : 'Compare it with 0 and 120.'] };
   } },
@@ -467,7 +467,7 @@ export const KS3 = {
   kimage: { read: ({ res, depth }) => ({ text: [`${res} × ${res} = ${n(res * res)} pixels, with ${depth === 24 ? 'over 16 million' : 2 ** depth} colours to choose from.`, `The file stores ${n(res * res * depth)} bits.`] }) },
   ksound: { read: ({ rate }) => ({ text: [`The wave is measured ${rate} times.`, rate < 12 ? 'The steps do not follow the wave closely.' : rate < 40 ? 'The steps follow the wave better, and the file is bigger.' : 'The steps are close to the real wave, and the file is the biggest.'] }) },
   type: { tidy: fresh('val', 'ty'), read(st) {
-    if (!st.ty) return { text: [`What type is ${st.val} ?`, 'Choose one.'] };
+    if (!st.ty) return { text: [`The value is ${st.val}. What type is it?`, 'Choose one.'] };
     const t = TYPES[st.val]; return t === st.ty ? { text: [`Yes. ${st.val} is ${/^[aeiou]/.test(t) ? 'an' : 'a'} ${t}.`, `It is ${TYPED[t]}.`] } : { text: [`Not ${st.ty}.`, /"/.test(st.val) ? 'Look at the quotation marks.' : t === 'bool' ? 'It can only be True or False.' : 'Is there a decimal point?'] };
   } },
   grade: { read({ mark, order }) {
@@ -483,7 +483,7 @@ export const KS3 = {
   fork: { read({ score: v }) { return { text: v > 10 ? [`${v} > 10 is true, so Pixel says You win!`, 'The else path is skipped.'] : [`${v} > 10 is false, so Pixel says Keep going.`, v === 10 ? '10 is not greater than 10.' : 'The first path is skipped.'] }; } },
   shape: { read({ sides: n, turn: t }) {
     const all = n * t, sum = `${n} turns of ${t} make ${all} degrees.`;
-    return { text: [sum, all === 360 ? `That is a full turn. ${SHAPE[n]} is closed.` : all < 360 ? 'That is less than a full turn, so there is a gap.' : 'That is more than a full turn, so Pixel goes over old lines.'] };
+    return { text: [sum, all === 360 ? `That is a full turn, so the ${SHAPE[n]} is closed.` : all < 360 ? 'That is less than a full turn, so there is a gap.' : 'That is more than a full turn, so Pixel goes over old lines.'] };
   } },
   event: { tidy(st) { st.did ||= ''; st.n ||= 0; if (st.act) { st.did = st.act; st.n++; st.act = 0; } }, read: ({ did }) => ({ text: did ? [EVENTS[did], 'The other three keep waiting.'] : ['All four scripts are waiting.', 'Choose an event.'] }) },
   sortjob: { tidy: fresh('dev', 'job'), read(st) {
