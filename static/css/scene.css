@@ -67,7 +67,7 @@
 .scene-choice { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .scene-choice .scene-lab { flex: 1 0 100%; }
 .scene-chip { min-width: 44px; padding-inline: .8rem; }
-.scene-chip[hidden], .scene-ctl > [hidden] { display: none; }
+.scene-chip[hidden], .scene-ctl > [hidden] { display: none !important; }
 .scene-cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); max-width: 26rem; }
 .scene-cols .scene-lab { grid-column: 1 / -1; }
 .scene-cols .scene-chip { min-width: 0; padding-inline: 0; }
@@ -135,15 +135,26 @@
   .scene-btn { padding-inline: .8rem; }
 }
 @media (max-width: 350px) { .scene-pixels { grid-template-columns: repeat(4, minmax(0, 1fr)); } .scene-cols[data-cols="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* on a wider screen small groups of buttons stand side by side, so that picture, buttons and words fit in one window */
+@media screen and (min-width: 641px) {
+  .scene:not(.pro) .scene-ctl { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
+  .scene:not(.pro) .scene-ctl > * { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .scene:not(.pro) .scene-ctl > .scene-range { flex: 1 1 clamp(12rem, calc(var(--n, 1) * 1.5rem), 15rem); row-gap: .4rem; }
+  .scene:not(.pro) .scene-ctl > :is(.scene-pixels, .scene-cols, .scene-btn, .is-long) { flex: 1 1 100%; }
+  .scene:not(.pro) .scene-ctl > .scene-cols { max-width: 26rem; }
+  .scene:not(.pro) .scene-ctl > :nth-last-child(4):first-child, .scene:not(.pro) .scene-ctl > :nth-last-child(4):first-child ~ * { flex-basis: 40%; }
+  .scene:not(.pro) .scene-choice:not(.scene-cols, .scene-pixels) { display: block; margin: 0 -.4rem -.4rem 0; }
+  .scene:not(.pro) .scene-choice:not(.scene-cols, .scene-pixels) .scene-lab { display: block; margin-bottom: .4rem; }
+  .scene:not(.pro) .scene-choice:not(.scene-cols, .scene-pixels) .scene-chip { margin: 0 .4rem .4rem 0; }
+}
+/* in a short window a picture leaves room for its words and its Next button */
+@media screen and (min-height: 560px) { .is-live:not(.pro, [data-controls], :fullscreen) .scene-stage { width: 100%; max-height: max(18rem, calc(100vh - 13.5rem)); } }
 /* the picture of an interactive figure stays in view while its controls scroll past underneath */
 @supports (overflow: clip) {
   @media screen and (min-height: 560px) {
     .is-live[data-controls]:not(:fullscreen) { overflow: clip; }
-    .is-live.pro[data-controls]:not(:fullscreen) .scene-stage { position: sticky; top: 4.45rem; z-index: 1; width: 100%; max-height: max(11rem, 50vh); }
-    .is-live.pro[data-controls] :is(.scene-ctl, .scene-bar) :is(button, input) { scroll-margin-top: calc(var(--tall, 20rem) + .5rem); }
-  }
-  @media screen and (min-height: 560px) and (max-width: 640px) {
-    .is-live[data-controls]:not(:fullscreen) .scene-stage { position: sticky; top: 4.45rem; z-index: 1; }
+    .is-live[data-controls]:not(:fullscreen) .scene-stage { position: sticky; top: 4.45rem; z-index: 1; width: 100%; max-height: max(18rem, 60vh); }
+    .is-live.pro[data-controls]:not(:fullscreen) .scene-stage { max-height: max(11rem, 50vh); }
     .is-live[data-controls] :is(.scene-ctl, .scene-bar) :is(button, input) { scroll-margin-top: calc(var(--tall, 20rem) + .5rem); }
   }
 }

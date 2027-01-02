@@ -1,6 +1,6 @@
 // The 3D figures in a real browser. Run it on a built dist/.
 //   node tools/check_scene_pages.mjs [--dist=dist] [--axe=axe.min.js] [--course=ks3|ks4|ks5] [--only=pages,controls,slow,calm,flat,steps,flash] [--part=1/2]
-//   pages     every lesson page at three widths: pictures, words, no overflow, axe
+//   pages     every lesson page at three widths: pictures, words, no overflow, axe, and everything in view in a small laptop window
 //   steps     every step of every figure can be drawn, and every lesson's 3D opens
 //   controls  every interactive figure: buttons, sliders, taps, keyboard, turning, pausing (--figs=a,b for only those)
 //   slow      a slow device draws less while things move, and shows every pixel at rest
@@ -55,6 +55,27 @@ if (only.includes('pages')) {
         shown: [...document.querySelectorAll('.scene-steps')].every(o => [...o.children].filter(l => !l.hidden).length === 1) }; });
       ok(r.ids.sort().join() === by(t).map(f => f.name).sort().join(), t + ' has its figures: ' + r.ids); ok(r.wide <= 0 && !r.out, `${t} at ${w}: sideways overflow ${r.wide}, ${r.out} parts`); ok(!r.small.length, `${t} at ${w}: small targets ${r.small[0]}`); ok(r.shown, t + ' shows one step at a time'); ok(!r.flat, `${t} still has ${r.flat} flat drawings`);
       if (axe && w !== 390) { await p.evaluate(axe); const v = await p.evaluate(() => axe.run('.scene', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'], rules: { region: { enabled: false } } }).then(r => r.violations.map(v => v.id + ' ' + v.nodes[0].target + ' ' + v.nodes[0].failureSummary.slice(0, 160)))); ok(!v.length, `${t} at ${w}: ${v.join('; ')}`); }
+    }
+    await p.context().close();
+  }
+  // a small laptop and an iPad on its side: the whole picture stays in view whichever control is used, and a step fits in the window with its words and its Next button
+  for (const [width, height] of [[1366, 625], [1180, 740]]) {
+    const p = await page({ viewport: { width, height } }, () => `${at} at ${width} by ${height}`);
+    await p.addInitScript(() => { window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} }; });
+    for (const t of mine(topics)) {
+      at = t; await open(p, t); await p.waitForFunction(() => window.MskScenes); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate(() => {
+        const bar = [...document.querySelectorAll('header')].find(e => /sticky|fixed/.test(getComputedStyle(e).position)), head = bar ? bar.getBoundingClientRect().height : 0, out = [];
+        for (const f of document.querySelectorAll('figure.scene')) {
+          const pic = f.querySelector('.scene-stage'), name = f.id.slice(6);
+          if (f.dataset.controls) for (const c of f.querySelectorAll('.scene-ctl button, .scene-ctl input, .scene-bar button')) {
+            if (!c.offsetWidth) continue; scrollBy({ top: c.getBoundingClientRect().bottom - innerHeight + 24, behavior: 'instant' }); const q = c.getBoundingClientRect(), s = pic.getBoundingClientRect();
+            if (s.top < head - 1 || s.bottom > innerHeight + 1 || q.top < s.bottom - 1) { out.push(`${name}: the picture is not whole beside ${c.textContent || c.type}`); break; }
+          } else { const over = (f.querySelector('.scene-bar') || f.querySelector('.scene-steps')).getBoundingClientRect().bottom - pic.getBoundingClientRect().top - (innerHeight - head); if (over > 24) out.push(`${name}: a step is ${Math.round(over)} pixels too tall`); }
+        }
+        return { all: document.querySelectorAll('figure.scene').length, out };
+      });
+      n += r.all - r.out.length; r.out.forEach(q => ok(false, `${q}, at ${width} by ${height}`));
     }
     await p.context().close();
   }

@@ -202,7 +202,7 @@ function controls(F, bar) {
       const id = F.fig.id + '-' + c.key, inp = el('input', '', { type: 'range', id, min: 0, max: c.values.length - 1, step: 1 }), out = el('output', '', { for: id });
       F.set[c.key] = () => { const i = c.values.indexOf(F.state[c.key]); inp.value = i; out.textContent = c.names[i]; inp.setAttribute('aria-valuetext', c.names[i]); };
       inp.addEventListener('input', () => set(F, c.key, c.values[+inp.value]));
-      wrap.append(el('div', 'scene-range', {}, el('label', '', { for: id }, c.label), inp, out));
+      const g = el('div', 'scene-range', {}, el('label', '', { for: id }, c.label), inp, out); g.style.setProperty('--n', c.values.length); wrap.append(g);
     } else if (c.type === 'choice') {
       const g = el('div', 'scene-choice', { role: 'group', 'aria-label': c.label }), bs = c.values.map((v, i) => button('scene-chip', c.names[i], null, () => set(F, c.key, v)));
       F.set[c.key] = () => bs.forEach((b, i) => b.setAttribute('aria-pressed', String(F.state[c.key] === c.values[i])));
